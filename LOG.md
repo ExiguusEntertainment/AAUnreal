@@ -444,6 +444,26 @@ Progress is appended here while the unattended playable-loop work continues. PLA
 - All three workers stopped. No cloud/hazard/UI/physics followup was integrated after this checkpoint. Frozen pending packages/dependencies/hashes are recorded in Saved/AgentWork/PENDING_INTEGRATION.md; original static validation is not a runtime pass.
 - MovingThrowRuntime is explicitly unimplemented. Its unverified metadata prerequisite is saved as MovingThrowRuntime-WIP.patch with WIP_NOTES.md and CHANGED_FILES.json. Pure MovingThrowCore remains separately frozen/unbuilt. NPC muzzle is audit-only at Saved/AgentWork/NpcProjectileMuzzle/WIP.md; no feature patch was created.
 - EarnedDestructionConcealment and StraightProjectileClock remain frozen/unintegrated. Source raw movement divides by8, while original ServerUpdate sync/carry cadence differs from the native fixed70 movement convention; do not repeat the earlier unqualified exact-wallclock velocity claim. Current L32 OrangeWizard uses the still-approximate homing path.
+
+
+## 2026-11-27 21:15 CST - review launch crash diagnosed and routed around
+
+- The only captured crash report from the review launch is for process82924 and is an Unreal assertion in ShaderCompilerThreadRunnable: it could not create a transfer file under `C:/Users/lysle/UnrealShaderWorkingDir`. That path is denied in this workspace sandbox; this report predates the successful WadTown session and does not identify a gameplay-code crash.
+- Relaunched with `-ShaderWorkingDir=F:/lshields/UnrealAA/UnrealAA/Saved/ShaderWorkingDir`. The log confirms `/Game/Maps/WadTown` loaded and the current `UnrealEditor` process remains responsive; the successful run has no shader-transfer assertion.
+- UE's normal Zen install copy also targets a protected profile directory. Started the bundled Zen server with Asio HTTP on port8558 and project-local data under `Saved/ZenReviewCacheAsio`, then connected using `-NoZenAutoLaunch=127.0.0.1:8558`. No source/content changes were made.
+- A background Turnkey SDK check failed separately when AutomationTool tried writing under the protected profile's `Programs/AutomationTool/Saved/Logs`; it is nonfatal to the already-running game. If a crash occurs during gameplay after this successful launch, capture a new crash report and correlate it with the in-game action.
+
+## 2026-11-27 21:37:25 -06:00 - background launch helper cleanup
+
+- The zenserver.exe --help terminal command had completed; I also stopped its leftover idle zenserver process (PID114804), which owned no network port.
+- The PowerShell launcher command had returned. Its child Zen server (PID65664) is still listening on 127.0.0.1:8558 with active connections from the running game (PID55872), so it remains until the game closes.
+
+
+## 2026-11-28 09:09:01 -06:00 - added direct game launcher
+
+- Added RunGame.bat at the project root. It checks or starts the project-local Zen server, uses Saved/ShaderWorkingDir to avoid the confirmed sandbox shader-temp crash, and starts UnrealEditor with the game window visible on WadTown. It writes a timestamped log under Saved/Logs.
+- The game process had been closed by the user; the Zen cache helper remained running and the launcher will reuse it. The batch was not started from the Codex shell so it can be launched directly from File Explorer in the user's desktop session.
+
 - Final verification found no running Unreal/build process and main/origin matched. Existing unrelated local changes remain outside this work. This final review-stop record is committed/pushed separately. No further feature work will run until requested.
 - Controls reminder: Tab toggles mouse look; Ctrl attacks/uses Ready, left mouse attacks in mouse look, right mouse/Enter casts (cursor right mouse without runes examines).
 ## 2026-11-29 - high-resolution PBR texture conversions

@@ -756,6 +756,8 @@ Source audit follow-up: `CREDATA.H` marks Shadow (1003), Apollo (1010), Griffon 
 
 ### Asset follow-ups
 
+- A&A source texture PNGs are available at `G:\lshields\Projects\AAPRG\LatestAssets\A&A Assets\textures`. Use these as references for the separate high resolution PBR texture set; preserve the original imported textures and plan a later mode swap.
+
 - [ ] Find the original `MARBGRAY` texture and restore it to the L30 import. The supplied `PICS.RES` lacks it, so the affected lower wall bands use the default material when exposed. Check a raised floor at sector 147 after restoring the art.
 - [ ] Restore `MARBGRAY` and `AASHITTY` in L31 when the source textures are available. The L31 importer uses the default material for those surfaces.
 - [ ] Restore `MARBGRAY` in L22. The import uses the default material for the affected surfaces.
