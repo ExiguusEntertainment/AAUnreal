@@ -1,0 +1,13 @@
+Amulets & Armor - Unreal Port v0.01
+Windows development preview
+
+This is an early playable preview of the Amulets & Armor Unreal Engine 5.6 port.
+
+The installer includes the current Windows game build and imported campaign maps. The project is still in active development; this is not a finished or complete campaign release. Some encounters, presentation details, controls, and save/revisit behaviors remain under development.
+
+Controls
+- Tab toggles mouse-look mode.
+- In mouse-look mode, left mouse attacks; right mouse or Enter casts a selected spell.
+- In cursor mode, Ctrl attacks or uses the ready item. Right mouse examines an object when no runes are selected.
+
+To uninstall, use Windows Settings > Apps > Installed apps > Amulets & Armor 0.01.

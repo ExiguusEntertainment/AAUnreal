@@ -191,7 +191,7 @@ void ANativeWadScenery::Tick(float DeltaSeconds)
         }
     }
 
-    const FVector Facing = NativeWadBillboard::FaceView(*Sprite, *Controller);
+    const FVector Facing = NativeWadBillboard::AlignToCamera(*Sprite, *Controller);
     if (Facing.IsNearlyZero())
     {
         return;

@@ -4790,19 +4790,19 @@ namespace
                 {
                     return Finish(&Player, TEXT("could not inspect L65's barrel and animated hanging brazier"));
                 }
-                const FVector Facing = (Eye - Anchor).GetSafeNormal2D();
+                const FVector CameraForward = View.Vector().GetSafeNormal2D();
                 const FVector Center = Sprite->GetComponentLocation();
                 const double HalfHeight = Sprite->GetStaticMesh()->GetBounds().BoxExtent.Y
                     * FMath::Abs(Sprite->GetComponentTransform().GetScale3D().Y);
                 const double Edge = Center.Z + (bBraziers ? HalfHeight : -HalfHeight);
                 const double Surface = bBraziers ? Surfaces.Y : Level.GetWalkingHeight(Sector);
-                if (FVector::DotProduct(Sprite->GetUpVector(), -Facing) < 0.995
+                if (FVector::DotProduct(Sprite->GetUpVector(), CameraForward) < 0.995
                     || !FVector2D(Center).Equals(FVector2D(Anchor), 0.05)
                     || !FMath::IsNearlyEqual(Edge, Surface, 0.05)
                     || !FMath::IsNearlyEqual(Anchor.Z, Surface, 0.05)
                     || Prop->GetSourceAngle() != 0)
                 {
-                    return Finish(&Player, TEXT("an L65 sprite failed to face the camera upright around its authored mount"));
+                    return Finish(&Player, TEXT("an L65 sprite failed to align with the camera while preserving its authored mount"));
                 }
                 (bBraziers ? bHanging : bFloor) = true;
             }
@@ -4819,7 +4819,7 @@ namespace
                 }
                 if (++NextPoint == 4)
                 {
-                    UE_LOG(LogTemp, Display, TEXT("Verified L65's barrel and animated brazier face both views with fixed floor and ceiling mounts."));
+                    UE_LOG(LogTemp, Display, TEXT("Verified L65's barrel and animated brazier align with both camera headings and retain their floor and ceiling mounts."));
                     return Finish(&Player);
                 }
             }

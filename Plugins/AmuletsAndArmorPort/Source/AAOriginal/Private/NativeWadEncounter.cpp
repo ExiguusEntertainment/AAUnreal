@@ -38,7 +38,7 @@ namespace
         const APlayerController* Controller = Sprite.GetWorld()->GetFirstPlayerController();
         if (Controller && Controller->GetViewTarget())
         {
-            NativeWadBillboard::FaceView(Sprite, *Controller);
+            NativeWadBillboard::AlignToCamera(Sprite, *Controller);
         }
     }
 
