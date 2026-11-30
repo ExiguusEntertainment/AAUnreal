@@ -1,0 +1,532 @@
+{
+  "textures": [
+    {
+      "name": "ALTWATR"
+    },
+    {
+      "name": "ANUTHWL2"
+    },
+    {
+      "name": "ANUTHWL"
+    },
+    {
+      "name": "AUTOP1"
+    },
+    {
+      "name": "AUTOP"
+    },
+    {
+      "name": "BIGDOOR1"
+    },
+    {
+      "name": "BIGDOOR2"
+    },
+    {
+      "name": "BIGDOOR3"
+    },
+    {
+      "name": "BIGDOOR4"
+    },
+    {
+      "name": "BIGDOOR6"
+    },
+    {
+      "name": "BLDSTP"
+    },
+    {
+      "name": "BLFLR"
+    },
+    {
+      "name": "BLODRIP4"
+    },
+    {
+      "name": "BLU64"
+    },
+    {
+      "name": "BONEDOOR"
+    },
+    {
+      "name": "BOOKS"
+    },
+    {
+      "name": "BRNTIL"
+    },
+    {
+      "name": "CHIKTIL"
+    },
+    {
+      "name": "CLYCL"
+    },
+    {
+      "name": "COLUM1"
+    },
+    {
+      "name": "COLUM2"
+    },
+    {
+      "name": "CRKLWAL"
+    },
+    {
+      "name": "CRYPFCCD"
+    },
+    {
+      "name": "CRYPGRND"
+    },
+    {
+      "name": "CRYPT4"
+    },
+    {
+      "name": "CUR10"
+    },
+    {
+      "name": "DARKLEAF"
+    },
+    {
+      "name": "DECWAL"
+    },
+    {
+      "name": "DEDSTEP"
+    },
+    {
+      "name": "DEDWAL"
+    },
+    {
+      "name": "DGITEX05"
+    },
+    {
+      "name": "DGITEX06"
+    },
+    {
+      "name": "DGITEX07"
+    },
+    {
+      "name": "DGITEX08"
+    },
+    {
+      "name": "DGITEX09"
+    },
+    {
+      "name": "DGITEX11"
+    },
+    {
+      "name": "DGITEX12"
+    },
+    {
+      "name": "DGITEX13"
+    },
+    {
+      "name": "DGITEX14"
+    },
+    {
+      "name": "DGITEX19"
+    },
+    {
+      "name": "DGITEX20"
+    },
+    {
+      "name": "DGITEX21"
+    },
+    {
+      "name": "DGITEX23"
+    },
+    {
+      "name": "DGITEX26"
+    },
+    {
+      "name": "DGITEX30"
+    },
+    {
+      "name": "DGITEX32"
+    },
+    {
+      "name": "DGITEX37"
+    },
+    {
+      "name": "DGITEX38"
+    },
+    {
+      "name": "DGITEX42"
+    },
+    {
+      "name": "DGITEX43"
+    },
+    {
+      "name": "DGITEX44"
+    },
+    {
+      "name": "DGITEX45"
+    },
+    {
+      "name": "DGITEX47"
+    },
+    {
+      "name": "DNGRWAL"
+    },
+    {
+      "name": "DOORBIFF"
+    },
+    {
+      "name": "DRANT1"
+    },
+    {
+      "name": "DRK42"
+    },
+    {
+      "name": "DRKWOOD"
+    },
+    {
+      "name": "FART2"
+    },
+    {
+      "name": "FART3"
+    },
+    {
+      "name": "FART"
+    },
+    {
+      "name": "FATASS"
+    },
+    {
+      "name": "FINAL04"
+    },
+    {
+      "name": "FINAL05"
+    },
+    {
+      "name": "FINAL06"
+    },
+    {
+      "name": "FINAL09"
+    },
+    {
+      "name": "FINAL11"
+    },
+    {
+      "name": "FINAL13"
+    },
+    {
+      "name": "FINAL19"
+    },
+    {
+      "name": "FINAL22"
+    },
+    {
+      "name": "FINAL23"
+    },
+    {
+      "name": "FINAL25"
+    },
+    {
+      "name": "FINAL26"
+    },
+    {
+      "name": "FINAL27"
+    },
+    {
+      "name": "FINAL28"
+    },
+    {
+      "name": "FINAL30"
+    },
+    {
+      "name": "FINAL33"
+    },
+    {
+      "name": "FLAT19"
+    },
+    {
+      "name": "FLAT1_1"
+    },
+    {
+      "name": "FLAT22"
+    },
+    {
+      "name": "FLAT2"
+    },
+    {
+      "name": "FLAT4"
+    },
+    {
+      "name": "FLAT5_1"
+    },
+    {
+      "name": "FLAT5_2"
+    },
+    {
+      "name": "FLORR3"
+    },
+    {
+      "name": "FLORR4"
+    },
+    {
+      "name": "FLORR5"
+    },
+    {
+      "name": "GNDGRS"
+    },
+    {
+      "name": "GRASS2"
+    },
+    {
+      "name": "GRASS"
+    },
+    {
+      "name": "GRDGLW"
+    },
+    {
+      "name": "GRNYWAL"
+    },
+    {
+      "name": "GROUND"
+    },
+    {
+      "name": "GRTVIN"
+    },
+    {
+      "name": "HLYGY2"
+    },
+    {
+      "name": "HLYGY"
+    },
+    {
+      "name": "HLYHED"
+    },
+    {
+      "name": "LAVA2"
+    },
+    {
+      "name": "LAVAL"
+    },
+    {
+      "name": "LAVFLR"
+    },
+    {
+      "name": "LAWN1"
+    },
+    {
+      "name": "MARBGRAY"
+    },
+    {
+      "name": "MARBL01"
+    },
+    {
+      "name": "MARBL02"
+    },
+    {
+      "name": "MARBLE3"
+    },
+    {
+      "name": "ME"
+    },
+    {
+      "name": "METDOR"
+    },
+    {
+      "name": "MONOLITH"
+    },
+    {
+      "name": "MSSTIL"
+    },
+    {
+      "name": "MUCHO"
+    },
+    {
+      "name": "MURAL3A"
+    },
+    {
+      "name": "NFTYDOR"
+    },
+    {
+      "name": "NUTHWAL"
+    },
+    {
+      "name": "POSHCLYN"
+    },
+    {
+      "name": "POSHFLOR"
+    },
+    {
+      "name": "PULPIT1"
+    },
+    {
+      "name": "PUSS"
+    },
+    {
+      "name": "RSTTIL2"
+    },
+    {
+      "name": "RSTTIL"
+    },
+    {
+      "name": "SPTTIL"
+    },
+    {
+      "name": "STAINWAL"
+    },
+    {
+      "name": "STONE2"
+    },
+    {
+      "name": "STONEWL2"
+    },
+    {
+      "name": "SWIT1D"
+    },
+    {
+      "name": "SWIT1U"
+    },
+    {
+      "name": "T00103"
+    },
+    {
+      "name": "T00104"
+    },
+    {
+      "name": "T00110"
+    },
+    {
+      "name": "T00111"
+    },
+    {
+      "name": "T00114"
+    },
+    {
+      "name": "T00138"
+    },
+    {
+      "name": "T13"
+    },
+    {
+      "name": "T17"
+    },
+    {
+      "name": "T18"
+    },
+    {
+      "name": "T19"
+    },
+    {
+      "name": "T1"
+    },
+    {
+      "name": "T20"
+    },
+    {
+      "name": "T23"
+    },
+    {
+      "name": "T25"
+    },
+    {
+      "name": "T26"
+    },
+    {
+      "name": "T33"
+    },
+    {
+      "name": "T39"
+    },
+    {
+      "name": "T43"
+    },
+    {
+      "name": "T50"
+    },
+    {
+      "name": "T52"
+    },
+    {
+      "name": "T55"
+    },
+    {
+      "name": "T59"
+    },
+    {
+      "name": "T62"
+    },
+    {
+      "name": "T66"
+    },
+    {
+      "name": "T67"
+    },
+    {
+      "name": "T68"
+    },
+    {
+      "name": "T69"
+    },
+    {
+      "name": "T70"
+    },
+    {
+      "name": "T71"
+    },
+    {
+      "name": "T75"
+    },
+    {
+      "name": "TILE6"
+    },
+    {
+      "name": "TOOMFLR1"
+    },
+    {
+      "name": "TRPWTR01"
+    },
+    {
+      "name": "TRPWTR02"
+    },
+    {
+      "name": "TSLATE02"
+    },
+    {
+      "name": "TUNNL2"
+    },
+    {
+      "name": "TUNNL3"
+    },
+    {
+      "name": "TUNNL4"
+    },
+    {
+      "name": "WALFNK"
+    },
+    {
+      "name": "WALL1003"
+    },
+    {
+      "name": "WALL1004"
+    },
+    {
+      "name": "WALL1005"
+    },
+    {
+      "name": "WALL1006"
+    },
+    {
+      "name": "WALL3"
+    },
+    {
+      "name": "WATER_01"
+    },
+    {
+      "name": "WATER_02"
+    },
+    {
+      "name": "WCOLOR3"
+    },
+    {
+      "name": "WDFLOR"
+    },
+    {
+      "name": "WODDR2"
+    },
+    {
+      "name": "WODDR3"
+    },
+    {
+      "name": "WODDR4"
+    }
+  ]
+}

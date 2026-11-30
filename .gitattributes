@@ -15,3 +15,7 @@
 *.exr    filter=lfs diff=lfs merge=lfs -text
 *.hdr    filter=lfs diff=lfs merge=lfs -text
 *.dds    filter=lfs diff=lfs merge=lfs -text
+
+# High-resolution and source texture libraries
+Content/HighResTextures/*.png filter=lfs diff=lfs merge=lfs -text
+Content/OriginalTextures/*.png filter=lfs diff=lfs merge=lfs -text

@@ -446,3 +446,67 @@ Progress is appended here while the unattended playable-loop work continues. PLA
 - EarnedDestructionConcealment and StraightProjectileClock remain frozen/unintegrated. Source raw movement divides by8, while original ServerUpdate sync/carry cadence differs from the native fixed70 movement convention; do not repeat the earlier unqualified exact-wallclock velocity claim. Current L32 OrangeWizard uses the still-approximate homing path.
 - Final verification found no running Unreal/build process and main/origin matched. Existing unrelated local changes remain outside this work. This final review-stop record is committed/pushed separately. No further feature work will run until requested.
 - Controls reminder: Tab toggles mouse look; Ctrl attacks/uses Ready, left mouse attacks in mouse look, right mouse/Enter casts (cursor right mouse without runes examines).
+## 2026-11-29 - high-resolution PBR texture conversions
+
+- Completed the L30 texture conversion set: 54 texture folders with six PNG maps each (base color, legacy/base texture copy, normal, roughness, metalness, height).
+- Prepared L20 with 33 texture folders / 198 files. Eight textures reused the L30 generated set. `BLODRIP1` has no matching PNG in the authorized source texture folder.
+- Prepared L10 with 57 texture folders / 341 files. Twenty texture names reuse sets from L20/L30. Thirty six unique conversions completed; `DGITEX05` is partial because its height map failed, and `FLAT5_2` failed before producing maps.
+- The 3D AI Studio MCP reported only 2 credits remaining, so additional 7-credit material jobs could not start. L10 still needs: `FLAT5_2`, `NFTYWAL`, `RSTTIL2`, `SCLWAL2`, `SKUL`, `SPPRTSTN`, `SPTTIL`, `STAINWAL`, `STRNGDR`, `STRNWAL`, `T00133`, `T00136`, `T20`, `T26`, `T55`, `TILE1`, `TILE1LIP`, `TILE2`, `TILE3`, `TILE3A`, `TILE4`, `TILE5`, `UR`, `URMAJ`, `WALL1005`, `WALSTN`, `WDDN2`, `WDSPPRT`, `WODDR`.
+- Generated source maps are stored under `Content/HighResTextures/{L30,L20,L10}`. Original game textures remain in place. The PBR maps have not yet been imported as Unreal assets or connected to a runtime comparison toggle.
+
+## 2026-11-29 - consolidated high-resolution texture layout
+
+- Flattened generated assets into `Content/HighResTextures` with no level or texture subfolders. There are 695 uniquely named PNG maps at the root.
+- Duplicate filenames from textures shared across levels were SHA-256 checked and were identical; redundant copies were removed. No conflicts or zero-byte files were found.
+- The map coverage and incomplete conversion notes above still apply. Original game textures remain untouched. Unreal import and the runtime comparison toggle are still pending.
+
+## 2026-11-29 - original PNG texture backup
+
+- Copied all 544 original PNGs from the authorized A&A texture source folder into `Content/OriginalTextures`.
+- Verified every copied file against the source with SHA-256; no missing files or mismatches. The external source folder was left unchanged.
+
+## 2026-11-29 - resolution and seamless-repeat requirements
+
+- Audited the consolidated PBR base-color maps: 54 are 1024x1024; 62 retain smaller source dimensions (including 128x128 and 64x64). The recent image-to-material conversions did not consistently upscale the source art.
+- `material_from_image` has no prompt or output-resolution parameter. For the next conversion pass, first use an image-edit step with the original texture as reference and a prompt that preserves/reinterprets its material and motif, creates a seamless repeating tile on both axes, and outputs a square 1024x1024 image. Verify its actual pixel dimensions and edge tiling before using it to generate PBR maps; verify all resulting maps are also 1024x1024.
+- Prompt template: `Reinterpret this source texture as a detailed higher-resolution version of the same surface, preserving its recognizable material, colors, and motif. Make it a seamless, tileable repeating texture on both horizontal and vertical axes, with all four edges matching cleanly. Output a square 1024x1024 image. No lighting gradients, cast shadows, perspective, borders, or added objects.`
+- Further MCP conversions are currently blocked by insufficient credits. The already-converted PNGs remain available; originals are preserved under `Content/OriginalTextures`.
+
+## 2026-11-29 - 1024 seamless texture reprocessing, first three batches
+
+- Reinterpreted the undersized textures from their backed-up originals with the MCP, explicitly prompting for a detailed square 1024x1024 surface that repeats seamlessly on both axes. A BIGDOOR3 3x3 tile preview showed clean joins, and its PBR maps verified at 1024x1024.
+- Before the user requested pausing after batches, the MCP jobs had already been submitted for all 62 undersized textures; all 62 PBR generations completed.
+- Downloaded and verified the first 24 sets (three batches of eight), then replaced their smaller high-resolution files. The added DGITEX05 height map also repaired its earlier partial set.
+- `Content/HighResTextures` now has 696 PNGs; 468 are 1024x1024. The other 38 undersized sets have generated MCP results but are not yet downloaded into the project. Stop here and continue only when asked.
+- Original PNGs remain unchanged in `Content/OriginalTextures`.
+
+## 2026-11-29 - downloaded remaining 1024 texture results
+
+- Downloaded the remaining 38 already-generated texture sets in batches of eight (last batch of six). No new image or material generation jobs were submitted.
+- Replaced the prior smaller files in the flat `Content/HighResTextures` folder after checking staged files. Global audit: 696 PNGs across 116 texture names; all files are 1024x1024, and all 116 sets have BaseColor, Normal, Roughness, Metalness, and Height maps. `_Texture.png` aliases for the 62 reprocessed sets match BaseColor byte-for-byte.
+- The 62 undersized texture sets are now fully downloaded and dimension-verified. Original PNGs remain preserved in `Content/OriginalTextures`.
+
+
+## 2026-11-29 - next 30 map texture upgrades
+
+- Completed the next 30 high-frequency map textures with exact original PNG sources: `DGITEX42`, `FINAL09`, `FLAT5_2`, `BIGDOOR2`, `FLAT4`, `SPTTIL`, `WALL3`, `WDFLOR`, `T20`, `T66`, `BIGDOOR4`, `DGITEX11`, `WODDR2`, `DGITEX32`, `DGITEX38`, `FINAL11`, `FINAL13`, `FINAL22`, `FINAL30`, `FLAT5_1`, `LAVA2`, `T13`, `T18`, `T55`, `WALL1004`, `WALL1005`, `AUTOP`, `BIGDOOR1`, `CRKLWAL`, and `CRYPGRND`.
+- Each source was reinterpreted as a seamless 1024x1024 surface, then converted to BaseColor, Normal, Roughness, Metalness, and Height maps. Added matching `_Texture` copies. All 180 files were checked at 1024x1024; every alias is byte-identical to its BaseColor.
+- `AUTOP`'s first PBR job failed to write its Normal map because the MCP reported no space left on its server. A single retry completed all five maps successfully.
+- Added these 30 sets to the flat `Content/HighResTextures` library. It now contains 876 PNGs across 146 complete six-map sets. Original PNGs remain unchanged in `Content/OriginalTextures`.
+- Staging and dimension checks are under `Saved/TextureUpgradeStaging/Extra30`. No commit or push was made.
+
+
+## 2026-11-29 - following 30 map texture upgrades
+
+- Completed the next 30 map textures with exact original PNG sources: `RSTTIL2`, `TOOMFLR1`, `T43`, `WODDR4`, `T50`, `DGITEX26`, `WALFNK`, `WALL1006`, `DGITEX19`, `DGITEX23`, `MARBLE3`, `STAINWAL`, `T26`, `BLDSTP`, `CRYPFCCD`, `CUR10`, `DGITEX47`, `FLORR3`, `FLORR5`, `NUTHWAL`, `T52`, `DOORBIFF`, `T1`, `T25`, `FINAL28`, `MARBL01`, `TRPWTR01`, `TUNNL4`, `ANUTHWL`, and `BLFLR`.
+- Reinterpreted each source as a seamless repeating 1024x1024 texture, generated BaseColor, Normal, Roughness, Metalness, and Height, and added `_Texture` copies. All 180 files passed 1024x1024 checks; every alias is byte-identical to its BaseColor.
+- Added the 30 sets to `Content/HighResTextures`. The library now contains 1056 PNGs across 176 complete six-map sets, with no resolution or completeness issues. Original PNGs remain unchanged.
+- Contact sheet and 3x3 tiling previews are in `Saved/TextureUpgradeStaging/Next30/Preview.png` and `Saved/TextureUpgradeStaging/Next30/SeamPreview.png`. No commit or push was made.
+
+
+## 2026-11-29 - standalone PBR texture preview tool
+
+- Added a browser-based preview workbench under `tools/texture-preview`; it does not alter Unreal runtime code or imported assets.
+- The viewer applies BaseColor, Normal, Roughness, Metalness, and Height maps through Three.js MeshStandardMaterial. It includes sphere, rounded-box, cylinder, and torus previews, three adjustable directional lights, a procedural sky reflection, and a checker-tile floor.
+- Added texture search, repeat scaling, map toggles, normal/height controls, orbit/zoom/pan, and a launcher that rebuilds the manifest from the current high-resolution texture folder.
+- Local server smoke check returned HTTP 200 for the page, generated manifest (176 textures), and a sample BaseColor PNG. The browser UI could not be visually inspected because the browser access host was unavailable in this session.

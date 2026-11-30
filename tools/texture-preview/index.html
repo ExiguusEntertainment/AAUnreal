@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amulets &amp; Armor Texture Preview</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">AMULETS &amp; ARMOR · MATERIAL WORKBENCH</div>
+      <h1>Texture Preview</h1>
+    </div>
+    <div id="status" class="status" role="status">Loading texture list…</div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel controls">
+      <section class="control-section">
+        <label class="section-title" for="textureSearch">Texture</label>
+        <input id="textureSearch" type="search" placeholder="Filter textures…" autocomplete="off">
+        <select id="textureSelect" size="7" aria-label="Choose a texture"></select>
+        <div class="texture-readout"><span id="textureName">—</span><span id="textureCount"></span></div>
+      </section>
+
+      <section class="control-section">
+        <label class="section-title" for="shapeSelect">Preview object</label>
+        <select id="shapeSelect">
+          <option value="sphere">Sphere</option>
+          <option value="box">Rounded box</option>
+          <option value="cylinder">Cylinder</option>
+          <option value="torus">Torus</option>
+        </select>
+        <label class="slider-row" for="repeatSlider"><span>Tile repeat</span><output id="repeatValue">1×</output></label>
+        <input id="repeatSlider" type="range" min="1" max="8" step="1" value="1">
+      </section>
+
+      <section class="control-section">
+        <div class="section-title">PBR maps</div>
+        <label class="check-row"><input id="normalToggle" type="checkbox" checked><span>Normal</span></label>
+        <label class="check-row"><input id="roughnessToggle" type="checkbox" checked><span>Roughness</span></label>
+        <label class="check-row"><input id="metalnessToggle" type="checkbox" checked><span>Metalness</span></label>
+        <label class="check-row"><input id="heightToggle" type="checkbox" checked><span>Height / displacement</span></label>
+        <label class="slider-row" for="normalSlider"><span>Normal strength</span><output id="normalValue">1.0</output></label>
+        <input id="normalSlider" type="range" min="0" max="2" step="0.05" value="1">
+        <label class="slider-row" for="heightSlider"><span>Height amount</span><output id="heightValue">0.04</output></label>
+        <input id="heightSlider" type="range" min="0" max="0.15" step="0.005" value="0.04">
+      </section>
+
+      <section class="control-section">
+        <div class="section-title">Three-point lighting</div>
+        <label class="slider-row" for="keySlider"><span>Key · warm</span><output id="keyValue">3.0</output></label>
+        <input id="keySlider" type="range" min="0" max="6" step="0.1" value="3">
+        <label class="slider-row" for="fillSlider"><span>Fill · cool</span><output id="fillValue">1.2</output></label>
+        <input id="fillSlider" type="range" min="0" max="4" step="0.1" value="1.2">
+        <label class="slider-row" for="rimSlider"><span>Rim · neutral</span><output id="rimValue">2.0</output></label>
+        <input id="rimSlider" type="range" min="0" max="5" step="0.1" value="2">
+        <label class="slider-row" for="environmentSlider"><span>Sky reflections</span><output id="environmentValue">1.0</output></label>
+        <input id="environmentSlider" type="range" min="0" max="2.5" step="0.05" value="1">
+      </section>
+
+      <section class="control-section button-row">
+        <button id="resetView" type="button">Reset view</button>
+        <button id="reloadTextures" type="button">Reload maps</button>
+      </section>
+
+      <p class="hint">Drag to orbit · wheel to zoom · right-drag to pan</p>
+      <p class="hint small">The <code>_Texture</code> file is the legacy BaseColor copy. BaseColor is loaded once; the other four PBR maps are applied independently.</p>
+    </aside>
+
+    <section class="viewport" aria-label="3D material preview">
+      <canvas id="previewCanvas"></canvas>
+      <div class="viewport-caption"><span id="loadingLabel">Preparing preview…</span><span>Studio lights · tiled floor · sky reflections</span></div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
