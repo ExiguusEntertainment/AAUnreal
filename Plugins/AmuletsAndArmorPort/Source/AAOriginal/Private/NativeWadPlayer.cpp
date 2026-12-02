@@ -43,7 +43,8 @@ ANativeWadPlayer::ANativeWadPlayer(const FObjectInitializer& ObjectInitializer)
     bUseControllerRotationYaw = true;
     GetCharacterMovement()->MaxWalkSpeed = 190.0f;
     GetCharacterMovement()->JumpZVelocity = float(SourceVerticalSpeed(19200));
-    GetCharacterMovement()->MaxStepHeight = 40.0f;
+    // Leave collision tolerance for source sector steps with a full player capsule.
+    GetCharacterMovement()->MaxStepHeight = 44.0f;
     ViewCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FirstPersonCamera"));
     ViewCamera->SetupAttachment(GetCapsuleComponent());
     ViewCamera->SetRelativeLocation(FVector(0, 0, BaseEyeHeight));
@@ -72,6 +73,9 @@ void ANativeWadPlayer::BeginPlay()
         NativeLevel = *Level;
     }
     ReadTravelOptions(GetWorld()->URL);
+    // The player's timed effects and initial concealment roll must be ready
+    // before live WAD encounters receive their first Tick after level travel.
+    TickItemStatuses(0.0f);
     bRestoreCheckpointOnTick = GetWorld()->URL.HasOption(TEXT("WadLoad"));
     if (!bRestoreCheckpointOnTick && !GetWorld()->URL.HasOption(TEXT("WadPhysicalCoins")))
     {
@@ -370,6 +374,9 @@ void ANativeWadPlayer::Tick(float DeltaSeconds)
         if (bRestoreCheckpointOnTick)
         {
             RestoreWadCheckpoint();
+            // Checkpoint effects override the URL state; seed concealment from
+            // that restored state before encounter actors can react to the player.
+            TickItemStatuses(0.0f);
         }
         else
         {

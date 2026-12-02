@@ -530,3 +530,60 @@ Progress is appended here while the unattended playable-loop work continues. PLA
 - The viewer applies BaseColor, Normal, Roughness, Metalness, and Height maps through Three.js MeshStandardMaterial. It includes sphere, rounded-box, cylinder, and torus previews, three adjustable directional lights, a procedural sky reflection, and a checker-tile floor.
 - Added texture search, repeat scaling, map toggles, normal/height controls, orbit/zoom/pan, and a launcher that rebuilds the manifest from the current high-resolution texture folder.
 - Local server smoke check returned HTTP 200 for the page, generated manifest (176 textures), and a sample BaseColor PNG. The browser UI could not be visually inspected because the browser access host was unavailable in this session.
+
+
+## 2026-11-30 19:13 CST - Loop 5 L32 and L71 investigation
+
+- Built the Editor successfully and ran all 169 AAOriginal.WAD automation tests after the gameplay-review changes; all 169 passed. Evidence: Saved/Logs/PlayableLoops-Loop5-PostChange-WAD-Automation.log.
+- The earned Town Store route sells the Priest's three surplus cure items normally and buys the eight invisibility scrolls, three Lava Walking potions, mana recovery, and permitted weapon from earned currency. A scroll now activates on the first L32 arrival tick through normal ready/use controls; the moving character is hidden from all 43 live L32 encounters. L32's delayed-switch gates pass. Evidence: Saved/Logs/PlayableLoops-Destruction-Loop5-L32ArrivalInvisibility.log.
+- The first L71 route waypoint was wrong. A source-sector survey identified the 96-unit floor rise at the passage near (360, 96), so the review route was corrected to approach (360, 176) and jump toward (360, 88). The Priest's normal jump reaches 44 units and collides with the sector wall. An earned Amulet of Jumping would add 10,000 source jump power, but costs 32,000 copper; the carried wallet after necessary supplies is 8,200 and the Bank balance is zero. No supplies or money were granted. The full route remains unverified and Loop 5 remains open.
+- Current code changes are uncommitted. The next investigation is an alternate source-authored L71 route or another legitimately earned traversal option. If none exists, the campaign's original-class Priest constraint and required equipment economy need review before proceeding through L70/L61/L40.
+
+## 2026-11-30 20:55 CST - L71 walk-only route verified
+
+Started the native `CampaignL71Chain` replay from `NativeWadCampaignL71Review.sav` in the earned Destruction profile, bypassing the failed Town-to-L32 replay. The Priest followed the walk-only L71 route and the game saved and verified arrival at L70. L70 then activated its gate-56 switch and exited into L61. The follow-on L61 route timed out at point 12 while trying to jump toward `(-416, 3160)`; that is a separate open Loop 5 issue. The current runtime evidence confirms the Priest does not need jump equipment for L71's alternate route.
+## 2026-12-01 - Loop 5 L61 and L40 continuation
+
+- Rebuilt `UnrealAAEditor` successfully after the movement and campaign replay changes. The L61 walk-around passes the pressure-plate/key route and enters L40; the Priest step height is 44 to clear source sector steps with the capsule.
+- Fresh L61-to-L40 replays with restored L40 encounters verify the four Orange Dragons, six Hydras, and one Momma Dragon remain active; both lift puzzles, both switches and gate 41, the flight supply lift, the authored flight potion and amulet, and crossing the raised gate all pass.
+- L40 now refreshes the last earned invisibility scroll at the L61 exit before the map transition. Travel initializes the player effects/concealment before the first encounter tick. The flight review readies the authored Flying Amulet before the potion expires and follows a raised direct flight approach toward the orb.
+- The fresh route still fails before collecting the Orb of Destruction: Thing195's melee and Thing196's missile can kill the Priest on the orb approach. Several route iterations also showed capsule waypoints or gate-switch interaction positions that required correction. Final evidence is `Saved/Logs/PlayableLoops-Destruction-Loop5-StartupConcealment.log`: L40 gate and flight-ledged checks pass; the route fails at point 67 near `(2269, 3021, 390)` to Thing195.
+- The older `PlayableLoops-CampaignTown6Chain-OriginalClassL61GroundedInvisibility.log` proves a prior orb pickup, Key 4, exit, Town Hall reward, and fresh-process reload, but predates the current restored-creature requirement. Loop 5 remains open until the active-encounter orb approach, turn-in, and reload pass together.
+- No commit or push was made. Current code changes are uncommitted.
+## 2026-12-02 - Loop 5 L70 east route
+
+- Continued the fresh L70 campaign replay from the saved arrival checkpoint. Retained the earned Electric Attack scroll in the Town 5 supply profile so the priest can defeat the lava-crossing archer, then jump the sector rise. Fresh runs have verified that fight and the original invisibility use.
+- Used the L70 WAD geometry to replace guessed straight-line waypoints with a path through gaps in the eastern boulder rows. The latest replay passed those gaps, defeated the east-side archer, and reached the east-corridor wall near `(694, 182)`.
+- The route currently fails at the horizontal wall before the north hall. A new waypoint detours around its west end; that change is built but still needs a replay. L70 exit, L61/L40 with restored encounters, Town Hall turn-in/reward, and fresh-process reload remain unverified together. Loop 5 remains open; no commit or push was made.
+
+## 2026-12-01 19:30 CST - Loop 5 progress audit
+
+- User requested an audit of whether repeated replays are producing progress. Assessment: L32/L71 and earlier L61/L40 checks supply real partial evidence, but the recent L70 work has become an inefficient cycle of waypoint edits, rebuilds, and entrance replays. No complete Loop 5 proof or new Git commit exists.
+- Latest L70 result: Loop5-L70RockCornerDetour.log fails at step 26, player (339.755,119.836), target (320,128), with no recorded movement hit. Prior versions reached other parts of the east connector but did not complete L70. Higher step indices reflect added waypoints and do not establish campaign progress.
+- Most changes are in NativeWadGameplayReview.cpp (automation routes, combat driving, supplies), rather than new game features. Player runtime changes currently include step height 40 to 44 and initialization of timed effects/concealment after travel/checkpoint restore; these require separate parity review.
+- Recommended next approach: diagnose stuck movement with target/detour/input/state telemetry, derive a capsule-clear route with floor/ceiling elevations, preserve immutable earned checkpoint inputs, and require repeatable L70 completion before another full campaign replay. Avoid further coordinate-by-coordinate retries. Latest Unreal review process has exited.
+
+## 2026-12-01 - Loop 5 route diagnosis and lift proof
+
+- Replaced L70's circuitous boulder/east-wall detours with the source stair lane at x=608. Separate jumps cross the two final stair lips; the live replay verifies activity 5 and the upper lift. An island-edge landing triggers activity 1 and opens the lower passage while leaving the central enemy active.
+- Released review combat strafe controls before handing back to normal route actions. Added driver-state diagnostics for stalled movement.
+- The revised replay reaches the lower switch approach, where expired lava protection caused death. Added normal Lava Walking refresh on L70 (already used on L61/L40), conserved already-active invisibility effects, and budgeted seven invisibility scrolls, two Lava Walking potions and four healing potions through earned Store trades. The revised full chain is pending.
+- Headless diagnosis now uses fixed seed and fixed 60 Hz simulation to reduce repeated wall-clock combat time. This does not grant items, alter creature stats, or bypass collision. Evidence: Saved/Logs/Loop5-L70UpperIsland.log.
+## 2026-12-01 - Loop 5 continuous-route verification
+
+- The revised source-sector routes now complete L32, the walk-only L71 passage, L70's stair lane and switches, and L61's plate/key route continuously from the earned Town 5 checkpoint. Store provisioning uses nine Invisibility scrolls, two Electric Attack scrolls and one healing potion, paid for through the original wallet and normal surplus-item sales. Optional L72 gem and helmet-sale experiments were removed. Owned Lava Walking replaces purchased lava potions.
+- `Saved/Logs/Loop5-L40ExitPass2.log` proves L40 with all eleven original dragon/Hydra encounters active: orb, Key 4, final switch, reopened return door, original exit, and Town Hall's 100 gold / 350,000 XP reward. Corrected the diagonal return corridor, door interaction, and flight steering/braking.
+- The subsequent full Town 5-to-L40 replay (`Saved/Logs/Loop5-FullRoute.log`) reached the final return corridor but died to dragon Thing168. The isolated L40 pass is therefore insufficient to close the loop. Testing normal owned Cleric Confuse inputs as an escape tactic; no creature balance, item grants or collision bypasses are used.
+- Fresh-process reward verification now compares XP and copper against the actual saved result because legitimate combat and Store purchases change those totals. Loop 5 remains open until the final continuous replay and restart pass.
+
+## 2026-12-01 21:20 CST - Loop 5 completed
+
+- `Saved/Logs/Loop5-FinalContinuous.log` passes the complete earned Town 5 -> L32 -> L71 -> L70 -> L61 -> L40 -> Town Hall chain in one process. All eleven restored L40 dragon/Hydra encounters are verified live. The Priest uses owned Confuse (runes 25, 100 mana) through ordinary input while steering out of dragon melee range; no gameplay balance or encounter suppression was added.
+- The original Orb and Key 4 pickups, door 123, final switch/activity 40, return door and original exit pass. Town Hall consumes the Orb and applies exactly 100 gold and 350,000 XP.
+- `Saved/Logs/Loop5-FinalRestart.log` opens that run's `NativeWadCampaignTown6Review` in a new process. Priest level 8, 829,829 XP, 10,000 copper, all seven completed returns and no final Orb restore. Enter dismisses the result without repeating gold or XP; `NativeWadOriginalClassCampaignCompleteReview` is saved. Profile: `Saved/Loop5FullProof`.
+- Final Editor build succeeds. All 169 AAOriginal.WAD regressions passed in `Loop5-Final-WAD-Automation.log`; the final source-scope check repeats them in `Loop5-ReleaseCheckpoint-WAD-Automation.log`. Cheap Store provisioning and velocity-controlled flight are scoped to Destruction/L40 so earlier review routes retain their prior behavior. Timed concealment initialization after travel/restore and capsule step tolerance remain the runtime fixes.
+- These are muted headless checks at fixed 60 Hz with a fixed seed; no new screenshots are claimed. The existing Windows release has not been rebuilt. Loop 13 remains responsible for the final packaged campaign from an empty profile. PLAN marks Loop 5 complete and replaces its stale blocked status.
+
+- Final regression follow-up: the scope-check suite exposed a random `AliveZeroControls` failure. Its high-stealth fixture sometimes starts concealed now that BeginPlay correctly initializes concealment. The test now deterministically establishes visible exposure with a normal zero-delta player status tick before asserting enemy acquisition of an alive zero-health player. Gameplay concealment and enemy rules remain unchanged. The final rerun is `Saved/Logs/Loop5-Verified-WAD-Automation.log`.
+
+- Final result: `Loop5-Verified-WAD-Automation.log` completed with 169 successes, zero failed tests and exit code 0 after the fixture correction. Source, test and plan/log changes are ready for the completed Loop 5 Git checkpoint.

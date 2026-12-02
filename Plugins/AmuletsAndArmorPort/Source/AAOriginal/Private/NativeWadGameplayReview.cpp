@@ -1092,98 +1092,145 @@ namespace
         {ECampaignAction::OpenDoor, {0, 0, 65}, 133}, {ECampaignAction::Walk, {120, 2396, 0}},
         {ECampaignAction::Walk, {8, 2280, 0}}, {ECampaignAction::Use, {8, 2242, 43}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 141}, {ECampaignAction::Walk, {8, 2188, 0}},
-        {ECampaignAction::Walk, {-48, 2044, 0}}, {ECampaignAction::Walk, {-200, 1972, 0}},
-        {ECampaignAction::Walk, {-224, 1932, 0}}, {ECampaignAction::Walk, {-208, 1820, 0}},
+        {ECampaignAction::Walk, {-48, 2044, 0}},
+        {ECampaignAction::UseFlightItem, {}, 361, TEXT("refresh L32 concealment at the narrow Bad Knight passage")},
+        {ECampaignAction::DefeatCreature, {}, 190, TEXT("the Bad Knight guarding L32's narrow passage")},
+        // The chamber begins 24 source units higher across the x=-104 sector edge.
+        {ECampaignAction::Jump, {-184, 2000, 0}, 160}, {ECampaignAction::Walk, {-184, 2010, 0}},
+        {ECampaignAction::Jump, {-220, 2010, 0}, 40}, {ECampaignAction::Walk, {-220, 1980, 0}},
+        {ECampaignAction::Jump, {-224, 1932, 0}, 60},
+        {ECampaignAction::Jump, {-208, 1880, 0}, 60}, {ECampaignAction::Walk, {-208, 1900, 0}},
+        {ECampaignAction::Jump, {-208, 1860, 0}, 45}, {ECampaignAction::Walk, {-208, 1845, 0}},
+        {ECampaignAction::Jump, {-208, 1810, 0}, 50},
         {ECampaignAction::Walk, {-176, 1788, 0}}, {ECampaignAction::Walk, {132, 1788, 0}},
         {ECampaignAction::Use, {172, 1788, 235}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 218},
         {ECampaignAction::Walk, {248, 1732, 0}}, {ECampaignAction::Walk, {368, 1596, 0}},
         {ECampaignAction::Walk, {360, 1540, 0}}, {ECampaignAction::Walk, {272, 1492, 0}},
         {ECampaignAction::Walk, {-37, 1465, 0}}, {ECampaignAction::Use, {-37, 1425, 163}},
-        {ECampaignAction::OpenDoor, {0, 0, 65}, 206}, {ECampaignAction::Walk, {-36, 1404, 0}},
+        {ECampaignAction::UseFlightItem, {}, 361, TEXT("conceal before opening the eastern L32 cross-room")},
+        {ECampaignAction::OpenDoor, {0, 0, 65}, 206},
+        {ECampaignAction::Walk, {-36, 1404, 0}},
         {ECampaignAction::Walk, {56, 1332, 0}}, {ECampaignAction::Walk, {689, 1382, 0}},
         {ECampaignAction::Use, {689, 1424, 42}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 207},
+        {ECampaignAction::Walk, {660, 1424, 0}}, {ECampaignAction::Jump, {660, 1465, 0}, 40},
         {ECampaignAction::Walk, {696, 1465, 0}}, {ECampaignAction::Walk, {744, 1512, 0}},
         {ECampaignAction::Use, {775, 1512, 59}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 208},
-        {ECampaignAction::Walk, {944, 1468, 0}}, {ECampaignAction::Walk, {1016, 1372, 0}},
+        {ECampaignAction::Walk, {944, 1468, 0}}, {ECampaignAction::Jump, {1008, 1382, 0}, 100},
+        {ECampaignAction::Walk, {1016, 1372, 0}},
+        {ECampaignAction::Jump, {1000, 1300, 0}, 55}, {ECampaignAction::Jump, {1000, 1280, 0}, 40},
+        {ECampaignAction::Jump, {1000, 1260, 0}, 40}, {ECampaignAction::Jump, {1000, 1220, 0}, 40},
         {ECampaignAction::Walk, {1000, 1073, 0}}, {ECampaignAction::Use, {1000, 1032, 195}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 216}, {ECampaignAction::Walk, {1000, 983, 0}},
+        {ECampaignAction::UseFlightItem, {}, 361, TEXT("conceal the exposed L32 switch approach")},
+        {ECampaignAction::DefeatCreature, {}, 220, TEXT("the missile guard covering L32's switch approach")},
         {ECampaignAction::Walk, {936, 932, 0}}, {ECampaignAction::Walk, {832, 924, 0}},
+        {ECampaignAction::UseFlightItem, {}, 361, TEXT("refresh concealment before L32's switch guardians")},
+        {ECampaignAction::DefeatCreature, {}, 7, TEXT("the Wizard firing into L32's switch approach")},
+        {ECampaignAction::DefeatCreature, {}, 219, TEXT("the melee guard at L32's return switch")},
         {ECampaignAction::Walk, {706, 836, 0}}, {ECampaignAction::Use, {656, 836, 196}},
         {ECampaignAction::Ceiling, {0, 0, 328}, 108}, {ECampaignAction::Ceiling, {0, 0, 280}, 233,
             TEXT("L32's delayed switch opens both gates")},
+        {ECampaignAction::DefeatCreature, {}, 230, TEXT("the Gargoyle covering L32's return from the switch")},
+        {ECampaignAction::UseFlightItem, {}, 361, TEXT("conceal the return through the restored L32 guards")},
+        // Drop below the west wall endpoint and the restored Bad Knights before rejoining the door lane.
+        {ECampaignAction::Walk, {700, 836, 0}}, {ECampaignAction::Walk, {700, 690, 0}},
+        {ECampaignAction::Walk, {960, 690, 0}}, {ECampaignAction::Walk, {960, 975, 0}},
         {ECampaignAction::Walk, {993, 975, 0}}, {ECampaignAction::Use, {993, 1016, 195}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 216}, {ECampaignAction::Walk, {1039, 1285, 0}},
         {ECampaignAction::Walk, {1080, 1486, 0}}, {ECampaignAction::Use, {1120, 1492, 75}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 52}, {ECampaignAction::Walk, {1294, 1492, 0}},
         {ECampaignAction::Use, {1336, 1492, 75}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 220},
+        {ECampaignAction::UseFlightItem, {}, 361, TEXT("conceal the L32 final-door guardian")},
+        {ECampaignAction::DefeatCreature, {}, 176, TEXT("the Evil Orange Wizard guarding L32's final door")},
         {ECampaignAction::Walk, {1805, 1536, 0}}, {ECampaignAction::Use, {1845, 1536, 11}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 127}, {ECampaignAction::Walk, {1950, 1535, 0}},
     };
     const FCampaignAction Campaign71[] = {
         {ECampaignAction::Rejuvenate, {0, 0, 3400}},
+        {ECampaignAction::UseFlightItem, {}, 361, TEXT("refresh L71 concealment after the arrival recovery")},
         {ECampaignAction::Walk, {-1240, -1300, 0}}, {ECampaignAction::Walk, {-1240, -1342, 0}},
         {ECampaignAction::Use, {-1280, -1342, -77}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 73},
         {ECampaignAction::Walk, {-1353, -1342, 0}}, {ECampaignAction::Walk, {-1808, -1296, 0}},
         {ECampaignAction::Walk, {-2120, -704, 0}}, {ECampaignAction::Walk, {-2168, -88, 0}},
         {ECampaignAction::Walk, {-1968, 528, 0}}, {ECampaignAction::Walk, {-1712, 1008, 0}},
         {ECampaignAction::Walk, {-1480, 2024, 0}}, {ECampaignAction::Walk, {-1392, 2320, 0}},
+        {ECampaignAction::UseFlightItem, {}, 361, TEXT("refresh L71 concealment after the eastern archer encounter")},
         {ECampaignAction::Walk, {-808, 2464, 0}}, {ECampaignAction::Walk, {-528, 2408, 0}},
         {ECampaignAction::Use, {-528, 2368, 23}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 59},
-        {ECampaignAction::Walk, {-528, 2296, 0}}, {ECampaignAction::Walk, {-392, 1832, 0}},
-        {ECampaignAction::Walk, {-142, 1640, 0}}, {ECampaignAction::Use, {-142, 1600, 43}},
-        {ECampaignAction::OpenDoor, {0, 0, 65}, 27}, {ECampaignAction::Walk, {-184, 1360, 0}},
-        {ECampaignAction::Walk, {-592, 1128, 0}}, {ECampaignAction::Walk, {-552, 880, 0}},
-        {ECampaignAction::Walk, {272, 472, 0}}, {ECampaignAction::Walk, {442, 153, 0}},
-        {ECampaignAction::Jump, {442, 44, 0}, 112}, {ECampaignAction::Walk, {224, -42, 0}},
-        {ECampaignAction::Walk, {-483, 58, 0}}, {ECampaignAction::Walk, {-746, -64, 0}},
-        {ECampaignAction::Floor, {0, 0, 200}, 84, TEXT("L71's entry strip raises platform 84 to Z200")},
-        {ECampaignAction::Walk, {-489, -73, 0}}, {ECampaignAction::Use, {-464, -73, 48}},
-        {ECampaignAction::Floor, {0, 0, 16}, 84, TEXT("L71's switch lowers platform 84 to Z16")},
-        {ECampaignAction::Floor, {0, 0, 200}, 84, TEXT("L71's platform returns to Z200 after the delay")},
-        {ECampaignAction::Walk, {-491, 146, 0}}, {ECampaignAction::Walk, {56, 824, 0}},
-        {ECampaignAction::Use, {56, 866, -77}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 109},
-        {ECampaignAction::Walk, {56, 944, 0}}, {ECampaignAction::Walk, {232, 1224, 0}},
-        {ECampaignAction::Walk, {628, 1225, 0}}, {ECampaignAction::Use, {670, 1225, 83}},
-        {ECampaignAction::OpenDoor, {0, 0, 65}, 101}, {ECampaignAction::Walk, {800, 1296, 0}},
-        {ECampaignAction::Walk, {1464, 1768, 0}}, {ECampaignAction::Walk, {2448, 2640, 0}},
-        {ECampaignAction::Walk, {2416, 3256, 0}}, {ECampaignAction::Walk, {1992, 3496, 0}},
-        {ECampaignAction::Walk, {1610, 3500, 0}}, {ECampaignAction::Walk, {944, 3904, 0}},
-        {ECampaignAction::Walk, {456, 4260, 0}},
+        {ECampaignAction::Walk, {-528, 2296, 0}}, {ECampaignAction::Walk, {-440, 1832, 0}},
+        {ECampaignAction::Jump, {-392, 1800, 0}, 60},
+        {ECampaignAction::Walk, {120, 1824, 0}}, {ECampaignAction::Walk, {196, 1800, 0}},
+        {ECampaignAction::Walk, {196, 2308, 0}},
+        {ECampaignAction::Use, {236, 2348, 23}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 57},
+        {ECampaignAction::UseFlightItem, {}, 361, TEXT("refresh L71 concealment for the final creature-lined corridor")},
+        {ECampaignAction::Walk, {456, 2856, 0}}, {ECampaignAction::Walk, {696, 3232, 0}},
+        {ECampaignAction::Walk, {688, 4056, 0}}, {ECampaignAction::Walk, {424, 4256, 0}},
     };
     const FCampaignAction Campaign70[] = {
-        {ECampaignAction::Rejuvenate, {0, 0, 3400}},
+        {ECampaignAction::Rejuvenate, {0, 0, 2500}},
         {ECampaignAction::Walk, {-1346, 496, 0}}, {ECampaignAction::Use, {-1304, 496, -165}},
-        {ECampaignAction::OpenDoor, {0, 0, 65}, 19}, {ECampaignAction::Walk, {-472, 497, 0}},
+        {ECampaignAction::OpenDoor, {0, 0, 65}, 19},
+        // Follow the authored central corridor through the lava passage while
+        // concealed; the archers have clear sightlines across this narrow hall.
+        // Approach the lava ledge under concealment, clear its archer with the
+        // earned Electric Attack, then jump across the low sector rise.
+        {ECampaignAction::Walk, {-714, 502, 0}},
+        {ECampaignAction::DefeatCreature, {}, 72, TEXT("L70's archer guarding the lava crossing")},
+        {ECampaignAction::Jump, {-600, 502, 0}, 220},
+        {ECampaignAction::Walk, {-472, 497, 0}},
         {ECampaignAction::Use, {-432, 497, -165}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 25},
         {ECampaignAction::Walk, {-352, 464, 0}},
         {ECampaignAction::Walk, {-240, 320, 0}}, {ECampaignAction::Walk, {-208, 184, 0}},
         {ECampaignAction::Walk, {48, 136, 0}}, {ECampaignAction::Walk, {168, 176, 0}},
-        {ECampaignAction::Walk, {360, 128, 0}}, {ECampaignAction::Walk, {584, 176, 0}},
-        {ECampaignAction::Walk, {608, 224, 0}}, {ECampaignAction::TouchSector, {611, 476, 0}, 36},
+        {ECampaignAction::UseFlightItem, {}, 361, TEXT("refresh L70 concealment before crossing the eastern rock ring")},
+        // Stay in the gaps between the ring rocks and enter the stair lane
+        // from the north. Its solid side walls cannot be crossed laterally.
+        {ECampaignAction::Walk, {224, 144, 0}}, {ECampaignAction::Walk, {224, 112, 0}},
+        {ECampaignAction::Walk, {384, 112, 0}}, {ECampaignAction::Walk, {384, 144, 0}},
+        {ECampaignAction::Walk, {544, 144, 0}}, {ECampaignAction::Walk, {608, 176, 0}},
+        {ECampaignAction::Walk, {608, 208, 0}}, {ECampaignAction::Jump, {608, 250, 0}, 50},
+        {ECampaignAction::Walk, {608, 390, 0}}, {ECampaignAction::Jump, {608, 430, 0}, 45},
+        {ECampaignAction::Jump, {608, 480, 0}, 55},
+        {ECampaignAction::TouchSector, {611, 476, 0}, 36},
         {ECampaignAction::Floor, {0, 0, 0}, 36, TEXT("L70's pressure lift reaches the upper hall")},
         {ECampaignAction::Walk, {655, 496, 0}}, {ECampaignAction::Use, {672, 496, 43}},
-        {ECampaignAction::OpenDoor, {0, 0, 65}, 35}, {ECampaignAction::TouchSector, {1270, 496, 0}, 1},
+        {ECampaignAction::OpenDoor, {0, 0, 65}, 35},
+        {ECampaignAction::Walk, {1140, 496, 0}}, {ECampaignAction::Jump, {1190, 496, 0}, 55},
+        {ECampaignAction::Jump, {1230, 470, 0}, 55}, {ECampaignAction::TouchSector, {1230, 470, 0}, 1},
         {ECampaignAction::Ceiling, {0, 0, -88}, 53, TEXT("L70's upper hall opens the lower passage")},
         {ECampaignAction::Walk, {730, 496, 0}}, {ECampaignAction::Use, {688, 496, 43}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 35}, {ECampaignAction::Walk, {610, 474, 0}},
-        {ECampaignAction::Walk, {608, 416, 0}}, {ECampaignAction::Walk, {596, 184, 0}},
-        {ECampaignAction::Walk, {544, 160, 0}}, {ECampaignAction::Walk, {240, 136, 0}},
+        {ECampaignAction::Walk, {608, 416, 0}}, {ECampaignAction::Walk, {608, 176, 0}},
+        {ECampaignAction::Walk, {544, 144, 0}}, {ECampaignAction::Walk, {384, 144, 0}},
+        {ECampaignAction::Walk, {384, 112, 0}}, {ECampaignAction::Walk, {224, 112, 0}},
+        {ECampaignAction::Walk, {224, 144, 0}},
         {ECampaignAction::Walk, {120, 176, 0}}, {ECampaignAction::Walk, {-72, 128, 0}},
         {ECampaignAction::Walk, {-200, 176, 0}}, {ECampaignAction::Walk, {-232, 240, 0}},
         {ECampaignAction::Walk, {-200, 392, 0}}, {ECampaignAction::Walk, {-92, 495, 0}},
         // Approach from below the switch: the direct diagonal clips its raised pedestal at (384, 592).
-        {ECampaignAction::Walk, {218, 495, 0}}, {ECampaignAction::Walk, {330, 640, 0}},
-        {ECampaignAction::Walk, {400, 640, 0}}, {ECampaignAction::Walk, {400, 617, 0}},
+        {ECampaignAction::UseFlightItem, {}, 361, TEXT("conceal L70's lower switch approach")},
+        {ECampaignAction::Walk, {218, 495, 0}}, {ECampaignAction::Walk, {218, 680, 0}},
+        {ECampaignAction::Walk, {432, 680, 0}}, {ECampaignAction::Walk, {432, 620, 0}},
         {ECampaignAction::Use, {400, 592, -146}},
         {ECampaignAction::Ceiling, {0, 0, 190}, 56, TEXT("L70's switch raises gate 56")},
-        {ECampaignAction::Walk, {319, 580, 0}}, {ECampaignAction::Jump, {273, 520, 0}, 65},
+        {ECampaignAction::Walk, {432, 680, 0}}, {ECampaignAction::Walk, {218, 680, 0}},
+        {ECampaignAction::Walk, {218, 495, 0}}, {ECampaignAction::Walk, {-92, 495, 0}},
         {ECampaignAction::Walk, {-144, 448, 0}}, {ECampaignAction::Walk, {-232, 320, 0}},
         {ECampaignAction::Walk, {-208, 184, 0}}, {ECampaignAction::Walk, {-160, 160, 0}},
-        {ECampaignAction::Walk, {168, 176, 0}}, {ECampaignAction::Walk, {360, 128, 0}},
-        {ECampaignAction::Walk, {584, 176, 0}}, {ECampaignAction::Walk, {608, 224, 0}},
+        {ECampaignAction::Walk, {168, 176, 0}}, {ECampaignAction::Walk, {224, 144, 0}},
+        {ECampaignAction::Walk, {224, 112, 0}}, {ECampaignAction::Walk, {384, 112, 0}},
+        {ECampaignAction::Walk, {384, 144, 0}}, {ECampaignAction::Walk, {544, 144, 0}},
+        {ECampaignAction::Walk, {608, 176, 0}}, {ECampaignAction::Walk, {608, 208, 0}},
+        {ECampaignAction::Jump, {608, 250, 0}, 50},
+        {ECampaignAction::Walk, {608, 390, 0}}, {ECampaignAction::Jump, {608, 430, 0}, 45},
+        {ECampaignAction::Jump, {608, 480, 0}, 55},
         {ECampaignAction::TouchSector, {611, 476, 0}, 36}, {ECampaignAction::Floor, {0, 0, 0}, 36},
         {ECampaignAction::Walk, {655, 496, 0}}, {ECampaignAction::Use, {672, 496, 43}},
-        {ECampaignAction::OpenDoor, {0, 0, 65}, 35}, {ECampaignAction::Walk, {1696, 496, 0}},
+        {ECampaignAction::OpenDoor, {0, 0, 65}, 35},
+        // The trigger island is already activated. Pass its northern edge
+        // instead of walking into its live central guardian on the exit trip.
+        {ECampaignAction::Walk, {1000, 400, 0}}, {ECampaignAction::Walk, {1420, 400, 0}},
+        {ECampaignAction::Walk, {1696, 496, 0}},
         {ECampaignAction::Walk, {1976, 486, 0}},
     };
     const FCampaignAction Campaign61[] = {
@@ -1193,9 +1240,14 @@ namespace
         {ECampaignAction::Walk, {1368, 2838, 0}}, {ECampaignAction::Walk, {1328, 3028, 0}},
         {ECampaignAction::Walk, {1160, 3108, 0}}, {ECampaignAction::Walk, {656, 3132, 0}},
         {ECampaignAction::Walk, {440, 3156, 0}}, {ECampaignAction::Walk, {86, 2275, 0}},
-        {ECampaignAction::Walk, {-18, 2275, 0}}, {ECampaignAction::Walk, {-328, 3154, 0}},
-        {ECampaignAction::Jump, {-416, 3160, 0}, 61},
-        {ECampaignAction::Walk, {-712, 2868, 0}}, {ECampaignAction::Walk, {-776, 2868, 0}},
+        {ECampaignAction::Walk, {-18, 2275, 0}},
+        // Circle the north end of the 48-unit rise through the authored 8/22/10-unit steps.
+        {ECampaignAction::Walk, {-88, 2596, 0}}, {ECampaignAction::Walk, {-88, 2916, 0}},
+        {ECampaignAction::Walk, {-112, 3236, 0}}, {ECampaignAction::Walk, {-128, 3556, 0}},
+        {ECampaignAction::Walk, {-344, 3820, 0}}, {ECampaignAction::Walk, {-392, 3820, 0}},
+        {ECampaignAction::Walk, {-392, 3760, 0}}, {ECampaignAction::Walk, {-392, 3396, 0}},
+        {ECampaignAction::Walk, {-440, 3076, 0}}, {ECampaignAction::Walk, {-664, 2868, 0}},
+        {ECampaignAction::Walk, {-776, 2868, 0}},
         {ECampaignAction::Walk, {-832, 2922, 0}}, {ECampaignAction::Walk, {-832, 2982, 0}},
         {ECampaignAction::Ceiling, {0, 0, 380}, 143}, {ECampaignAction::Ceiling, {0, 0, 264}, 62,
             TEXT("L61's pressure plate opens both ceilings")},
@@ -1246,7 +1298,7 @@ namespace
         {ECampaignAction::Walk, {404, -1858, 0}},
         {ECampaignAction::Walk, {302, -1808, 0}}, {ECampaignAction::Use, {252, -1808, 884}},
         {ECampaignAction::Ceiling, {0, 0, 444}, 41, TEXT("L40's two switches open gate 41")},
-        {ECampaignAction::Walk, {232, -1874, 0}}, {ECampaignAction::Walk, {120, -1850, 0}},
+        {ECampaignAction::Walk, {232, -1874, 0}}, {ECampaignAction::Walk, {148, -1780, 0}},
         {ECampaignAction::Walk, {32, -1754, 0}}, {ECampaignAction::Walk, {32, -1594, 0}},
         {ECampaignAction::Walk, {32, -690, 0}}, {ECampaignAction::Walk, {0, -340, 0}},
         {ECampaignAction::Jump, {-24, -270, 0}, 65}, {ECampaignAction::Walk, {-24, -128, 0}},
@@ -1258,6 +1310,11 @@ namespace
         {ECampaignAction::Walk, {-41, 336, 0}},
         {ECampaignAction::Pickup, {-56, 372, 715}, NativeWadRules::FlyingPotion, TEXT("the original L40 potion of flying")},
         {ECampaignAction::Pickup, {-16, 347, 714}, NativeWadRules::FlyingAmulet, TEXT("the original L40 amulet of flying")},
+        {ECampaignAction::UseFlightItem, {}, NativeWadRules::FlyingAmulet},
+        {ECampaignAction::Rejuvenate, {0, 0, 4440}},
+        {ECampaignAction::UseFlightItem, {}, 362, TEXT("L40 mana recovery on the safe flight-supply platform")},
+        {ECampaignAction::ManaAtLeast, {0, 0, 5000}},
+        {ECampaignAction::UseFlightItem, {}, 361, TEXT("use the final earned concealment scroll before the Orb and return flight")},
         {ECampaignAction::UseFlightItem, {}, NativeWadRules::FlyingPotion},
         {ECampaignAction::Fly, {-31, 256, 790}}, {ECampaignAction::Fly, {-32, 128, 790}},
         {ECampaignAction::Fly, {160, 128, 650}}, {ECampaignAction::Fly, {160, 740, 520}},
@@ -1267,29 +1324,47 @@ namespace
         {ECampaignAction::Fly, {-576, 2510, 445}}, {ECampaignAction::Fly, {-1235, 2990, 445}},
         {ECampaignAction::Fly, {-1336, 3142, 445}}, {ECampaignAction::Fly, {-1336, 3444, 431}},
         {ECampaignAction::Fly, {-1224, 3590, 431}}, {ECampaignAction::Fly, {-208, 3686, 412}},
-        {ECampaignAction::Fly, {-56, 3714, 412}}, {ECampaignAction::Fly, {-56, 3714, 35}},
+        {ECampaignAction::Fly, {-56, 3714, 412}, 160, TEXT("L40's amulet carries the Priest past the northern wall corner")},
+        {ECampaignAction::Fly, {-56, 3714, 35}, 160, TEXT("L40 lands on the return side of the northern corner")},
         {ECampaignAction::Fly, {808, 3878, 35}}, {ECampaignAction::Fly, {1072, 3822, 35}},
         {ECampaignAction::Fly, {1368, 3350, 35}}, {ECampaignAction::Fly, {1430, 3322, 285}},
-        {ECampaignAction::Fly, {1880, 3126, 285}}, {ECampaignAction::Fly, {2267, 3023, 234}},
+        {ECampaignAction::Fly, {1740, 3250, 285}},
+        // Keep the remaining flight route uninterrupted after the safe-platform
+        // supply and healing actions above.
+        {ECampaignAction::Fly, {2267, 3023, 400}},
+        {ECampaignAction::Fly, {2304, 3008, 260}},
         {ECampaignAction::Frame, {2304, 3008, 220}, INDEX_NONE, TEXT("orb-island")},
         {ECampaignAction::Pickup, {2304, 3008, 212}, NativeWadRules::OrbOfDestruction, TEXT("the original L40 Orb of Destruction pickup")},
-        {ECampaignAction::Fly, {2376, 3040, 234}}, {ECampaignAction::Pickup, {2336, 3040, 212}, NativeWadRules::Key4},
-        {ECampaignAction::Fly, {1880, 3126, 285}}, {ECampaignAction::Fly, {1430, 3322, 285}},
+        {ECampaignAction::Pickup, {2336, 3040, 212}, NativeWadRules::Key4, TEXT("L40 Key 4 beside the Orb of Destruction")},
+        {ECampaignAction::Fly, {2376, 3040, 400}},
+        {ECampaignAction::Fly, {1430, 3322, 285}},
         {ECampaignAction::Fly, {1368, 3350, 35}}, {ECampaignAction::Fly, {1072, 3822, 35}},
-        {ECampaignAction::Fly, {808, 3878, 35}}, {ECampaignAction::Fly, {-56, 3714, 35}},
-        {ECampaignAction::Fly, {-56, 3714, 420}}, {ECampaignAction::Fly, {-208, 3686, 420}},
+        {ECampaignAction::Fly, {808, 3878, 35}},
+        {ECampaignAction::Fly, {-56, 3714, 35}, 160, TEXT("L40 returns around the north corner with the Orb and Key 4")},
+        {ECampaignAction::Fly, {-56, 3714, 420}, 160, TEXT("L40 rises above the northern corner on its return route")},
+        {ECampaignAction::Fly, {-208, 3686, 420}},
         {ECampaignAction::Fly, {-1224, 3590, 431}}, {ECampaignAction::Fly, {-1336, 3444, 431}},
-        {ECampaignAction::Fly, {-1336, 3142, 445}}, {ECampaignAction::Fly, {-1235, 2990, 445}},
-        {ECampaignAction::Fly, {-576, 2510, 445}}, {ECampaignAction::Fly, {456, 2502, 443}},
+        {ECampaignAction::Fly, {-1336, 3142, 445}},
+        // The southwest wall endpoint at (-1312,3104) blocks a direct line
+        // from the north corner to the Key 4 corridor. Pass south of it while
+        // staying inside sector 85, then rejoin the open corridor.
+        {ECampaignAction::Fly, {-1360, 3030, 445}}, {ECampaignAction::Fly, {-1235, 2990, 445}},
+        // Stay between the long diagonal corridor walls on the return trip.
+        {ECampaignAction::Fly, {-408, 2504, 445}}, {ECampaignAction::Fly, {456, 2504, 445}},
+        {ECampaignAction::Fly, {456, 2502, 443}},
         {ECampaignAction::Fly, {496, 2582, 443}}, {ECampaignAction::Use, {515, 2624, 465}},
         {ECampaignAction::OpenDoor, {0, 0, 56}, 123, TEXT("L40 Key 4 opens door 123")},
         {ECampaignAction::Fly, {552, 2646, 443}}, {ECampaignAction::Fly, {680, 2630, 433}},
         {ECampaignAction::Fly, {752, 2558, 423}}, {ECampaignAction::Use, {752, 2512, 445}},
         {ECampaignAction::Floor, {0, 0, 430}, 128, TEXT("L40's last switch lowers the platforms and opens the exit route")},
-        {ECampaignAction::Fly, {680, 2630, 441}}, {ECampaignAction::Fly, {556, 2646, 441}},
-        {ECampaignAction::Use, {526, 2624, 465}}, {ECampaignAction::OpenDoor, {0, 0, 56}, 123},
-        {ECampaignAction::Fly, {456, 2502, 443}}, {ECampaignAction::Fly, {0, 2526, 441}},
-        {ECampaignAction::Fly, {-184, 2894, 439}}, {ECampaignAction::Fly, {-122, 3296, 439}},
+        {ECampaignAction::Fly, {680, 2630, 443}}, {ECampaignAction::Fly, {544, 2660, 443}},
+        {ECampaignAction::UseLockedDoor, {532, 2608, 465}, 123, TEXT("L40 reopens its unlocked Key 4 door from the return side")},
+        {ECampaignAction::Fly, {496, 2582, 443}}, {ECampaignAction::Fly, {472, 2504, 445}},
+        {ECampaignAction::Fly, {224, 2504, 445}}, {ECampaignAction::Fly, {-24, 2536, 439}},
+        // Keep moving through the exit lane: its flying dragon can catch a
+        // character that slows down at each intermediate waypoint.
+        {ECampaignAction::Fly, {-152, 2872, 439}, 64}, {ECampaignAction::Fly, {-168, 2960, 439}, 64},
+        {ECampaignAction::Fly, {-136, 3264, 439}, 96}, {ECampaignAction::Fly, {-122, 3330, 439}},
     };
     const FCampaignAction Campaign64[] = {
         {ECampaignAction::Rejuvenate, {0, 0, 2050}}, {ECampaignAction::ManaAtLeast, {0, 0, 3350}},
@@ -2072,7 +2147,13 @@ namespace
         TOptional<FVector2D> CampaignObstacleAfter;
         TWeakObjectPtr<ANativeWadGuardian> WalkBlockingEnemy;
         bool bCampaignConcealmentVerified = false;
+        bool bL71ArrivalConcealmentUsed = false;
+        bool bL70ArrivalConcealmentUsed = false;
         bool bL61ArrivalConcealmentUsed = false;
+        int32 L32InvisibilityBefore = INDEX_NONE;
+        double L32InvisibilityUseAt = -1.0;
+        bool bL32InvisibilityUsed = false;
+        bool bL32ConcealmentVerified = false;
         int32 L40InvisibilityBefore = INDEX_NONE;
         double L40InvisibilityUseAt = -1.0;
         bool bL40InvisibilityUsed = false;
@@ -2102,6 +2183,8 @@ namespace
         const FCampaignRoute* CampaignRoute = nullptr;
         const FCampaignTurnIn* CampaignLaunch = nullptr;
         int32 CampaignPickupCount = INDEX_NONE;
+        int32 CampaignActionItemType = INDEX_NONE;
+        int32 CampaignActionItemCountBefore = INDEX_NONE;
         int32 CampaignGoldBeforeExit = 0;
         bool bCampaignActionStarted = false;
         bool bCampaignExitRecorded = false;
@@ -2201,13 +2284,20 @@ namespace
             }
         }
 
-        void Stop(ANativeWadPlayer& Player)
+        void Stop(ANativeWadPlayer& Player, bool bBrakeFlight = true)
         {
             if (bWalking)
             {
                 SendKey(Player, EKeys::W, IE_Released);
                 Player.GetCharacterMovement()->StopMovementImmediately();
                 bWalking = false;
+            }
+            if (bBrakeFlight && Player.CanFly() && CampaignRoute && CampaignRoute->Map == 40)
+            {
+                const FVector2D Velocity(Player.GetVelocity());
+                const double PerFrameAcceleration = Player.GetCharacterMovement()->GetMaxAcceleration()
+                    * FMath::Max(0.001f, Player.GetWorld()->GetDeltaSeconds());
+                Player.AddMovementInput(FVector(-Velocity.GetSafeNormal(), 0), FMath::Min(1.0, Velocity.Size() / PerFrameAcceleration));
             }
         }
 
@@ -2243,6 +2333,10 @@ namespace
             CampaignObstacleAfter.Reset();
             WalkBlockingEnemy.Reset();
             bCampaignConcealmentVerified = false;
+            L32InvisibilityBefore = INDEX_NONE;
+            L32InvisibilityUseAt = -1.0;
+            bL32InvisibilityUsed = false;
+            bL32ConcealmentVerified = false;
             L40InvisibilityBefore = INDEX_NONE;
             L40InvisibilityUseAt = -1.0;
             bL40InvisibilityUsed = false;
@@ -2277,6 +2371,21 @@ namespace
             {
                 Stop(Player);
                 return true;
+            }
+            if (Player.CanFly() && CampaignRoute && CampaignRoute->Map == 40)
+            {
+                // Flying has no ground friction. Full forward input while
+                // turning at a point can orbit it indefinitely. Steer toward
+                // a desired velocity and reduce that velocity near the target.
+                Stop(Player, false);
+                UCharacterMovementComponent* Movement = Player.GetCharacterMovement();
+                const FVector2D DesiredVelocity = Offset.GetClampedToMaxSize(Movement->GetMaxSpeed() / 3.0) * 3.0;
+                const FVector2D Error = DesiredVelocity - FVector2D(Player.GetVelocity());
+                const double PerFrameAcceleration = Movement->GetMaxAcceleration()
+                    * FMath::Max(0.001f, Player.GetWorld()->GetDeltaSeconds());
+                Player.GetController()->SetControlRotation(FVector(Offset, 0).Rotation());
+                Player.AddMovementInput(FVector(Error.GetSafeNormal(), 0), FMath::Min(1.0, Error.Size() / PerFrameAcceleration));
+                return false;
             }
             Player.GetController()->SetControlRotation(FVector(Offset, 0).Rotation());
             Walk(Player);
@@ -5691,7 +5800,9 @@ namespace
                 const FCollisionQueryParams Query(SCENE_QUERY_STAT(CampaignForegroundEnemy), false, &Player);
                 Player.GetWorld()->LineTraceSingleByChannel(Hit, Start,
                     Start + (Target - Start).GetSafeNormal() * 100.0, ECC_Visibility, Query);
-                if (auto* Foreground = Cast<ANativeWadGuardian>(Hit.GetActor()); Foreground && Foreground != &Boss && !Foreground->IsDefeated())
+                if (auto* Foreground = Cast<ANativeWadGuardian>(Hit.GetActor()); Foreground && Foreground != &Boss && !Foreground->IsDefeated()
+                    && (!CampaignRoute || CampaignRoute->Map != 70
+                        || FVector::DistSquared2D(Player.GetActorLocation(), Foreground->GetActorLocation()) <= FMath::Square(100.0)))
                 {
                     bFightingForeground = true;
                     FightCampaignEncounter(Player, *Foreground);
@@ -5704,8 +5815,24 @@ namespace
             const FCollisionQueryParams SightQuery(SCENE_QUERY_STAT(CampaignMeleeSight), false, &Player);
             Player.GetWorld()->LineTraceSingleByChannel(MeleeSight, View,
                 View + (Target - View).GetSafeNormal() * 110.0, ECC_Visibility, SightQuery);
+            if (!bFightingForeground && CampaignRoute && CampaignRoute->Map == 70)
+            {
+                if (auto* MeleeBlocker = Cast<ANativeWadGuardian>(MeleeSight.GetActor()); MeleeBlocker
+                    && MeleeBlocker != &Boss && !MeleeBlocker->IsDefeated()
+                    && FVector::DistSquared2D(Player.GetActorLocation(), MeleeBlocker->GetActorLocation()) <= FMath::Square(110.0))
+                {
+                    bFightingForeground = true;
+                    UE_LOG(LogTemp, Display, TEXT("L70 melee line is blocked by nearby %s; clearing it before resuming the named target."),
+                        *MeleeBlocker->GetActorNameOrLabel());
+                    FightCampaignEncounter(Player, *MeleeBlocker);
+                    bFightingForeground = false;
+                    return false;
+                }
+            }
             int32 Strafe = 0;
-            if (Cast<ANativeWadScenery>(MeleeSight.GetActor()) && CampaignRoute && (CampaignRoute->Map == 73 || CampaignRoute->Map == 61))
+            const double Distance = FVector::Dist2D(Player.GetActorLocation(), Target);
+            if (CampaignRoute && ((CampaignRoute->Map == 73 || CampaignRoute->Map == 61)
+                || (CampaignRoute->Map == 70 && Boss.GetSourceType() == 1014 && Distance > 45.0)))
             {
                 const FVector Toward = (Target - Player.GetActorLocation()).GetSafeNormal2D();
                 const FVector Right(-Toward.Y, Toward.X, 0);
@@ -5725,7 +5852,6 @@ namespace
                 }
             }
             SetCombatStrafe(Player, Strafe);
-            const double Distance = FVector::Dist2D(Player.GetActorLocation(), Target);
             const bool bExiguus = Boss.GetEncounterName() == TEXT("Exiguus");
             const bool bElymas = Boss.GetEncounterName() == TEXT("Elymas");
             const bool bSkeleton = Boss.GetEncounterName() == TEXT("Skeleton Knight") || Boss.GetSourceType() == 1025;
@@ -5737,7 +5863,8 @@ namespace
             const bool bRangedArcher = Boss.GetSourceType() == 1014 && RangedWeapon != 0
                 && Player.GetMana() > 500 && Distance > 96.0;
             if (Boss.GetSourceType() == 1014 && Player.GetStatusPower(NativeWadRules::ElectricityAttackStatus) == 0
-                && Player.GetItemCount(370) > 0)
+                && Player.GetItemCount(370) > 0
+                && (!CampaignRoute || CampaignRoute->Map != 70 || Distance <= 150.0))
             {
                 Stop(Player);
                 if (Player.GetReadyItem() != 370 || Player.IsInventoryOpen()) { ReadyCampaignItem(Player, 370); }
@@ -5793,6 +5920,8 @@ namespace
                 && SafeCombatGround(**CombatLevel, Player, FVector(Retreat, Player.GetActorLocation().Z));
             const bool bBack = !Boss.IsDefeated() && !bRangedArcher && Strafe == 0 && !Player.IsConcealed() && (bExiguusRetreat || bElymasRetreat || bGriffonRetreat || (bSkeleton && Distance < 43.0)
                 || ((bLegionaryOrArcher || bShadow) && Distance < 61.0) || (bGargoyle && Distance < 72.0));
+            const bool bL70ArcherDodgeAdvance = CampaignRoute && CampaignRoute->Map == 70
+                && bLegionaryOrArcher && Distance > 50.0 && Strafe != 0;
             if (bBack != bCombatBacking)
             {
                 SendKey(Player, EKeys::S, bBack ? IE_Pressed : IE_Released);
@@ -5809,10 +5938,11 @@ namespace
                 return true;
             }
             CombatWeapon = BestReviewMeleeWeapon(Player);
+            const bool bL70MeleeArcher = CampaignRoute && CampaignRoute->Map == 70 && Boss.GetSourceType() == 1014;
             const double Reach = bRangedArcher ? 300.0 : bGargoyle || bGriffon ? 86.0 : bExiguus || bElymas ? 77.0
-                : bLegionaryOrArcher || bShadow ? 74.0 : bSkeleton ? 64.0 : 54.0;
-            if (Strafe != 0) { Stop(Player); }
-            else if (!bBack && Distance > Reach)
+                : bL70MeleeArcher ? 54.0 : bLegionaryOrArcher || bShadow ? 74.0 : bSkeleton ? 64.0 : 54.0;
+            if (Strafe != 0 && !bL70ArcherDodgeAdvance) { Stop(Player); }
+            else if (!bBack && (Distance > Reach || bL70ArcherDodgeAdvance))
             {
                 WalkTo(Player, FVector2D(Target));
             }
@@ -5839,7 +5969,10 @@ namespace
                 return false;
             }
             const int32 Potion = Player.GetItemCount(GreaterHealingPotion) > 0 ? GreaterHealingPotion : HealingPotion;
-            if (Player.GetHealth() < Player.GetMaxHealth() / 2 && Player.GetItemCount(Potion) > 0)
+            const int32 HealingThreshold = CampaignRoute && CampaignRoute->Map == 70
+                ? (Player.GetMaxHealth() * 3) / 4 : Player.GetMaxHealth() / 2;
+            if (Player.GetHealth() < HealingThreshold
+                && Player.GetItemCount(Potion) > (CampaignRoute && CampaignRoute->Map == 32 ? 2 : 0))
             {
                 if (Player.GetReadyItem() != Potion || Player.IsInventoryOpen())
                 {
@@ -5862,7 +5995,8 @@ namespace
                 ReadyCampaignItem(Player, Weapon);
                 return false;
             }
-            if (Strafe == 0 && Distance < (bRangedArcher ? 450.0 : 96.0) && (!bRangedArcher || Player.GetMana() > 300))
+            if ((Strafe == 0 || (bL70MeleeArcher && Distance <= 96.0))
+                && Distance < (bRangedArcher ? 450.0 : 96.0) && (!bRangedArcher || Player.GetMana() > 300))
             {
                 Press(Player, EKeys::LeftControl);
             }
@@ -6523,9 +6657,9 @@ namespace
                     ? FMath::Min(2300, Player.GetMaxHealth() * 3 / 4)
                     : Potion == GreaterHealingPotion ? 1050 : 1300;
                 const bool bNeedsHealing = Player.GetHealth() < HealBelow;
-                const bool bUsePotion = bElmore || ((bNeedsHealing || Player.IsInventoryOpen())
+                const bool bUsePotion = (CampaignRoute->Map != 32 || Player.GetItemCount(Potion) > 2) && (bElmore || ((bNeedsHealing || Player.IsInventoryOpen())
                     && (CampaignRoute->Quest == 3 || CampaignRoute->Quest == 5 || CampaignRoute->Map == 51 || CampaignRoute->Map == 44 || bRangedApproach
-                        || FParse::Param(FCommandLine::Get(), TEXT("WadReviewPlayerCombat"))));
+                        || FParse::Param(FCommandLine::Get(), TEXT("WadReviewPlayerCombat")))));
                 if (bUsePotion && Player.GetItemCount(Potion) > 0)
                 {
                     if (Player.GetReadyItem() != Potion || Player.IsInventoryOpen())
@@ -6713,27 +6847,147 @@ namespace
                 return false;
             }
             case ECampaignAction::UseFlightItem:
+            {
+                Stop(Player);
+                SetFlightThrust(Player, false);
+                if (Step.Index == 361 && !bCampaignActionStarted
+                    && Step.Label && (FCString::Stricmp(Step.Label, TEXT("refresh L32 concealment at the narrow Bad Knight passage")) == 0
+                        || FCString::Stricmp(Step.Label, TEXT("conceal the L32 final-door guardian")) == 0
+                        || FCString::Stricmp(Step.Label, TEXT("refresh concealment before L32's switch guardians")) == 0
+                        || FCString::Stricmp(Step.Label, TEXT("refresh L71 concealment after the arrival recovery")) == 0
+                        || FCString::Stricmp(Step.Label, TEXT("refresh L71 concealment for the final creature-lined corridor")) == 0
+                        || FCString::Stricmp(Step.Label, TEXT("refresh L70 concealment before crossing the eastern rock ring")) == 0)
+                    && Player.GetStatusPower(NativeWadRules::InvisibleStatus) > 0)
+                {
+                    UE_LOG(LogTemp, Display, TEXT("Kept the active invisibility effect at %s."), Step.Label);
+                    return true;
+                }
+                if (Step.Index == 361 && !bCampaignActionStarted && Player.GetItemCount(361) == 0)
+                {
+                    if (CampaignRoute->Map == 40)
+                    { return Finish(&Player, TEXT("the final L40 concealment action has no reserved earned scroll")); }
+                    UE_LOG(LogTemp, Display, TEXT("No spare invisibility scroll remained for %s."), Step.Label);
+                    return true;
+                }
+                if (Step.Index == 362 && Player.GetItemCount(362) == 0)
+                {
+                    UE_LOG(LogTemp, Display, TEXT("No mana recovery scroll was available at L40's supplies; the Priest continues with earned spell mana."));
+                    return true;
+                }
+                if (!bCampaignActionStarted && Step.Index != NativeWadRules::FlyingPotion && Step.Index != NativeWadRules::FlyingScroll
+                    && Step.Index != NativeWadRules::FlyingAmulet && Player.GetItemCount(Step.Index) == 0)
+                {
+                    UE_LOG(LogTemp, Display, TEXT("No carried item %d remained for the authored campaign consumable action."), Step.Index);
+                    return true;
+                }
                 if (bCampaignActionStarted)
                 {
-                    return Player.CanFly();
+                    if (Step.Index == 361)
+                    {
+                        if (Player.GetStatusPower(NativeWadRules::InvisibleStatus) > 0)
+                        {
+                            UE_LOG(LogTemp, Display, TEXT("Activated the earned invisibility scroll at the authored campaign concealment point."));
+                            return true;
+                        }
+                        return false;
+                    }
+                    if (Step.Index == NativeWadRules::FlyingPotion || Step.Index == NativeWadRules::FlyingScroll
+                        || Step.Index == NativeWadRules::FlyingAmulet)
+                    {
+                        return Player.CanFly();
+                    }
+                    return CampaignActionItemType == Step.Index && CampaignActionItemCountBefore != INDEX_NONE
+                        && Player.GetItemCount(Step.Index) < CampaignActionItemCountBefore;
+                }
+                if (Step.Index == NativeWadRules::FlyingAmulet)
+                {
+                    const auto HasWornFlightAmulet = [&Player]()
+                    {
+                        const int32 Slot = Player.GetJewelryInventorySlot(NativeWadRules::NeckSlot);
+                        return Player.GetCarriedItems().IsValidIndex(Slot)
+                            && Player.GetCarriedItems()[Slot] == NativeWadRules::FlyingAmulet;
+                    };
+                    if (HasWornFlightAmulet()) { return true; }
+                    if (!Player.IsInventoryOpen()) { Press(Player, EKeys::I); return false; }
+                    const int32 Slot = FindReviewItemSlot(Player, NativeWadRules::FlyingAmulet);
+                    if (!SelectReviewBagItem(Player, Slot)) { return false; }
+                    if (FParse::Param(FCommandLine::Get(), TEXT("nullrhi")))
+                    {
+                        Player.ClickJewelrySlot(NativeWadRules::NeckSlot);
+                    }
+                    else
+                    {
+                        ClickReviewPoint(Player, {30, 161});
+                        ClickReviewPoint(Player, NativeWadInventoryView::JewelryBoxes[NativeWadRules::NeckSlot].GetCenter());
+                    }
+                    Press(Player, EKeys::I);
+                    if (!HasWornFlightAmulet()) { return false; }
+                    UE_LOG(LogTemp, Display, TEXT("Equipped L40's original flying amulet in the neck slot; continuous flight now stays active while other items are used."));
+                    return true;
                 }
                 if (Player.GetReadyItem() != Step.Index || Player.IsInventoryOpen())
                 {
                     ReadyCampaignItem(Player, Step.Index);
                     return false;
                 }
-                if (Step.Index == NativeWadRules::FlyingAmulet)
+                CampaignActionItemType = Step.Index;
+                CampaignActionItemCountBefore = Player.GetItemCount(Step.Index);
+                if (CampaignActionItemCountBefore <= 0)
                 {
-                    return Player.CanFly();
+                    UE_LOG(LogTemp, Display, TEXT("No carried item %d remained for the authored campaign consumable action."), Step.Index);
+                    return true;
                 }
                 Press(Player, EKeys::LeftControl);
                 bCampaignActionStarted = true;
                 return false;
+            }
             case ECampaignAction::FlightEnded:
                 return !Player.CanFly() && Player.GetCharacterMovement()->IsMovingOnGround();
             case ECampaignAction::Fly:
             {
+                // Use the Priest's owned control spell while escaping a nearby
+                // dragon. Keep steering during rune entry instead of hovering
+                // in melee range to trade repeated healing casts for hits.
+                if (CampaignRoute->Map == 40 && Player.GetCharacterClass() == 4
+                    && Player.CanFly() && Player.GetMana() >= 100
+                    && Player.HasRune(2) && Player.HasRune(5))
+                {
+                    ANativeWadGuardian* Threat = nullptr;
+                    double Nearest = FMath::Square(240.0);
+                    for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld()); Enemy; ++Enemy)
+                    {
+                        const double Distance = FVector::DistSquared(Player.GetActorLocation(), Enemy->GetActorLocation());
+                        if (Enemy->GetSourceType() == 1021 && !Enemy->IsDefeated() && !Enemy->IsHidden()
+                            && Enemy->HasAcquiredTarget() && Distance < Nearest && Enemy->CanSeePlayer(Player))
+                        {
+                            Threat = *Enemy;
+                            Nearest = Distance;
+                        }
+                    }
+                    if (Threat)
+                    {
+                        WalkTo(Player, FVector2D(Step.Target));
+                        SetFlightThrust(Player, Step.Target.Z - Player.GetActorLocation().Z > 12.0);
+                        Aim(Player, Threat->GetActorLocation());
+                        const FString Runes = Player.GetRunes();
+                        if (Runes.IsEmpty()) { Press(Player, EKeys::NumPadTwo); }
+                        else if (Runes == TEXT("2")) { Press(Player, EKeys::NumPadFive); }
+                        else if (Runes == TEXT("25")) { Press(Player, EKeys::RightMouseButton); }
+                        else { Press(Player, EKeys::BackSpace); }
+                        return false;
+                    }
+                    // A successful projectile can clear the target between
+                    // rune-entry frames. Do not strand a partial control spell.
+                    if (Player.GetRunes() == TEXT("2") || Player.GetRunes() == TEXT("25"))
+                    { Press(Player, EKeys::BackSpace); return false; }
+                }
                 const int32 HealBelow = CampaignRoute->Map == 72 ? Player.GetMaxHealth() * 3 / 4 : 2300;
+                if (CampaignRoute->Map == 40 && Player.GetHealth() < 2600
+                    && Player.GetMana() >= NativeWadRules::RejuvenateCost)
+                {
+                    CastCampaignRejuvenate(Player);
+                    return false;
+                }
                 if ((CampaignRoute->Map == 72 || CampaignRoute->Map == 73 || CampaignRoute->Map == 44)
                     && (Player.GetHealth() < HealBelow || Player.IsInventoryOpen()))
                 {
@@ -6753,9 +7007,32 @@ namespace
                 }
                 if (!Player.CanFly())
                 {
+                    if (CampaignRoute->Map == 40 && Player.GetItemCount(NativeWadRules::FlyingAmulet) > 0)
+                    {
+                        // A source control effect can suppress the readied
+                        // amulet. Re-readying it is the original way to restore
+                        // its flight owner; toggle through the carried weapon
+                        // when the amulet is already in the ready hand.
+                        const int32 ReadyType = Player.GetReadyItem() == NativeWadRules::FlyingAmulet
+                            ? BestReviewMeleeWeapon(Player) : NativeWadRules::FlyingAmulet;
+                        ReadyCampaignItem(Player, ReadyType);
+                        return false;
+                    }
                     return false;
                 }
-                const double Difference = Step.Target.Z - Player.GetActorLocation().Z;
+                double DesiredZ = Step.Target.Z;
+                FVector2D FlightLimits;
+                if (Level.GetSectorSurfaceHeights(Level.FindWadSector(FVector2D(Player.GetActorLocation())), FlightLimits))
+                {
+                    DesiredZ = FMath::Max(DesiredZ, Level.GetActorLocation().Z + FlightLimits.X
+                        + Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 1.0);
+                    if (FlightLimits.Y - FlightLimits.X > Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 2.0 + 2.0)
+                    {
+                        DesiredZ = FMath::Min(DesiredZ, Level.GetActorLocation().Z + FlightLimits.Y
+                            - Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight() - 1.0);
+                    }
+                }
+                const double Difference = DesiredZ - Player.GetActorLocation().Z;
                 SetFlightThrust(Player, Difference > 12.0);
                 if (FMath::Abs(Difference) > 30.0)
                 {
@@ -6859,7 +7136,23 @@ namespace
                     return false;
                 }
                 Aim(Player, Step.Target);
+                if (CampaignRoute && CampaignRoute->Map == 70)
+                {
+                    FHitResult UseHit;
+                    const FVector Eye = Player.GetPawnViewLocation();
+                    Player.GetWorld()->LineTraceSingleByChannel(UseHit, Eye, Step.Target, ECC_Visibility,
+                        FCollisionQueryParams(SCENE_QUERY_STAT(CampaignUseDiagnostic), true, &Player));
+                    UE_LOG(LogTemp, Display, TEXT("L70 use from %s toward %s hits %s on %s at %s."),
+                        *Eye.ToCompactString(), *Step.Target.ToCompactString(), *GetNameSafe(UseHit.GetComponent()),
+                        *GetNameSafe(UseHit.GetActor()), *UseHit.ImpactPoint.ToCompactString());
+                }
                 Press(Player, EKeys::E);
+                if (CampaignRoute && CampaignRoute->Map == 40)
+                {
+                    UE_LOG(LogTemp, Display, TEXT("L40 use from %s toward %s: %s; door123 lock=%d, Key4=%d."),
+                        *Player.GetPawnViewLocation().ToCompactString(), *Step.Target.ToCompactString(),
+                        *Player.GetInteractionMessage(), Level.GetDoorLockStrength(123), Player.GetItemCount(NativeWadRules::Key4));
+                }
                 return true;
             case ECampaignAction::UseLockedDoor:
             {
@@ -7252,7 +7545,23 @@ namespace
                 }
                 NextPoint = static_cast<int32>(Saved - CampaignRoute->Actions.GetData()) + 1;
             }
-            if ((CampaignRoute->Map == 61 || CampaignRoute->Map == 40) && Player.GetStatusPower(NativeWadRules::LavaWalkStatus) == 0
+            if ((CampaignRoute->Map == 70 || CampaignRoute->Map == 61 || CampaignRoute->Map == 40)
+                && Player.GetStatusPower(NativeWadRules::LavaWalkStatus) == 0
+                && Player.GetItemCount(813) == 0 && Level->FindLavaSurfaceZ(Player.GetActorLocation()).IsSet()
+                && NativeWadRules::SchoolForClass(Player.GetCharacterClass()) == NativeWadRules::ESpellSchool::Cleric
+                && Player.HasRune(1) && Player.HasRune(2) && Player.HasRune(5) && Player.GetMana() >= 1500)
+            {
+                Stop(Player);
+                const FString Runes = Player.GetRunes();
+                if (Runes.IsEmpty()) { Press(Player, EKeys::NumPadTwo); }
+                else if (Runes == TEXT("2")) { Press(Player, EKeys::NumPadOne); }
+                else if (Runes == TEXT("21")) { Press(Player, EKeys::NumPadFive); }
+                else if (Runes == TEXT("215")) { Press(Player, EKeys::RightMouseButton); }
+                else { Press(Player, EKeys::BackSpace); }
+                CampaignStepTime = -1.0;
+                return true;
+            }
+            if ((CampaignRoute->Map == 70 || CampaignRoute->Map == 61 || CampaignRoute->Map == 40) && Player.GetStatusPower(NativeWadRules::LavaWalkStatus) == 0
                 && Player.GetItemCount(813) > 0 && Level->FindLavaSurfaceZ(Player.GetActorLocation()).IsSet())
             {
                 Stop(Player);
@@ -7272,16 +7581,28 @@ namespace
                     CampaignStepTime = -1.0;
                     return true;
                 }
-                const bool bRefreshL61Arrival = CampaignRoute->Map == 61 && NextPoint == 0 && !bL61ArrivalConcealmentUsed;
-                // Keep the original three/two/one uses on L71/L70/L61 and reserve
-                // one earned scroll for L40's flight through the restored dragons.
-                const int32 ReservedInvisibility = CampaignRoute->Map == 71 ? 4 : CampaignRoute->Map == 70 ? 2 : 1;
-                if ((Player.GetStatusPower(NativeWadRules::InvisibleStatus) == 0 || bRefreshL61Arrival)
+                // Let an active source invisibility effect survive a map
+                // transition. Refresh only after it expires so the carried
+                // scroll budget also covers L32's guarded return passage.
+                const int32 ReservedInvisibility = CampaignRoute->Map == 71 ? 4 : CampaignRoute->Map == 70 ? 3 : 1;
+                if (NextPoint == 0 && Player.GetStatusPower(NativeWadRules::InvisibleStatus) > 0)
+                {
+                    bL71ArrivalConcealmentUsed |= CampaignRoute->Map == 71;
+                    bL70ArrivalConcealmentUsed |= CampaignRoute->Map == 70;
+                    bL61ArrivalConcealmentUsed |= CampaignRoute->Map == 61;
+                }
+                if (Player.GetStatusPower(NativeWadRules::InvisibleStatus) == 0
                     && Player.GetItemCount(361) > ReservedInvisibility)
                 {
                     Stop(Player);
                     if (Player.GetReadyItem() != 361 || Player.IsInventoryOpen()) { ReadyCampaignItem(Player, 361); }
-                    else { Press(Player, EKeys::LeftControl); bL61ArrivalConcealmentUsed |= CampaignRoute->Map == 61; }
+                    else
+                    {
+                        Press(Player, EKeys::LeftControl);
+                        bL71ArrivalConcealmentUsed |= CampaignRoute->Map == 71;
+                        bL70ArrivalConcealmentUsed |= CampaignRoute->Map == 70;
+                        bL61ArrivalConcealmentUsed |= CampaignRoute->Map == 61;
+                    }
                     CampaignStepTime = -1.0;
                     return true;
                 }
@@ -7300,31 +7621,84 @@ namespace
                     UE_LOG(LogTemp, Display, TEXT("Verified the original invisibility effect conceals the moving campaign character from %d live L%d creatures."), HiddenFrom, CampaignRoute->Map);
                 }
             }
+            // Preserve the last earned scroll for L40's Orb approach. The
+            // preceding map's active effect may still carry over naturally.
             if (CampaignRoute->Map == 72 && NextPoint > 2 && !Player.CanFly() && Player.GetItemCount(NativeWadRules::FlyingPotion) > 0)
             {
                 Stop(Player);
                 SetFlightThrust(Player, false);
                 if (Player.GetReadyItem() != NativeWadRules::FlyingPotion || Player.IsInventoryOpen())
-                {
-                    ReadyCampaignItem(Player, NativeWadRules::FlyingPotion);
-                }
+                { ReadyCampaignItem(Player, NativeWadRules::FlyingPotion); }
                 else { Press(Player, EKeys::LeftControl); }
                 CampaignStepTime = -1.0;
                 return true;
             }
             TConstArrayView<FCampaignAction> Actions = CampaignRoute->Actions;
-            // This prelude leaves Campaign40 and all its action indices intact.
-            // Start the purchased concealment at the supplies platform, rather
-            // than consuming its duration during the two preliminary lift puzzles.
-            if (CampaignRoute->Map == 40 && Actions.IsValidIndex(NextPoint)
-                && Actions[NextPoint].Action == ECampaignAction::UseFlightItem
-                && Actions[NextPoint].Index == NativeWadRules::FlyingPotion && !bL40InvisibilityUsed)
+            if (CampaignRoute->Map == 32 && !bL32InvisibilityUsed)
+            {
+                if (L32InvisibilityBefore == INDEX_NONE)
+                {
+                    L32InvisibilityBefore = Player.GetItemCount(361);
+                    if (L32InvisibilityBefore < 1)
+                    {
+                        return Finish(&Player, TEXT("the earned L32 concealment scroll is missing on arrival"));
+                    }
+                }
+                if (L32InvisibilityUseAt >= 0.0)
+                {
+                    if (Player.GetItemCount(361) == L32InvisibilityBefore - 1
+                        && Player.GetStatusPower(NativeWadRules::InvisibleStatus) > 0)
+                    {
+                        bL32InvisibilityUsed = true;
+                        UE_LOG(LogTemp, Display, TEXT("Verified one earned invisibility scroll was consumed through normal controls at L32 arrival."));
+                    }
+                    else if (Player.GetItemCount(361) != L32InvisibilityBefore || Current.GetTimeSeconds() - L32InvisibilityUseAt > 2.0)
+                    {
+                        return Finish(&Player, TEXT("L32 arrival concealment did not consume exactly one scroll and apply its source effect"));
+                    }
+                    return true;
+                }
+                Stop(Player);
+                if (Player.GetReadyItem() != 361 || Player.IsInventoryOpen())
+                {
+                    ReadyCampaignItem(Player, 361);
+                }
+                else
+                {
+                    L32InvisibilityUseAt = Current.GetTimeSeconds();
+                    Press(Player, EKeys::LeftControl);
+                }
+                return true;
+            }
+            if (CampaignRoute->Map == 32 && bL32InvisibilityUsed && !bL32ConcealmentVerified)
+            {
+                int32 HiddenFrom = 0;
+                for (TActorIterator<ANativeWadGuardian> Enemy(&Current); Enemy; ++Enemy)
+                {
+                    if (Enemy->IsHidden() || Enemy->IsDefeated()) { continue; }
+                    if (Enemy->CanSeePlayer(Player))
+                    {
+                        return Finish(&Player, TEXT("an active L32 encounter could still see the character after earned concealment"));
+                    }
+                    ++HiddenFrom;
+                }
+                if (HiddenFrom == 0)
+                {
+                    return Finish(&Player, TEXT("L32 lost its live encounter set before the concealment check"));
+                }
+                bL32ConcealmentVerified = true;
+                UE_LOG(LogTemp, Display, TEXT("Verified the moving L32 character is concealed from all %d live imported encounters."), HiddenFrom);
+            }
+            // Verify the carried L61 concealment at L40 arrival. The final
+            // earned L40 scroll is reserved for the Orb approach so its timed
+            // effect covers the return flight.
+            if (CampaignRoute->Map == 40 && NextPoint == 1 && !bL40InvisibilityUsed)
             {
                 Stop(Player);
                 if (L40InvisibilityBefore == INDEX_NONE)
                 {
                     L40InvisibilityBefore = Player.GetItemCount(361);
-                    if (L40InvisibilityBefore < 1)
+                    if (L40InvisibilityBefore < 1 && Player.GetStatusPower(NativeWadRules::InvisibleStatus) == 0)
                     { return Finish(&Player, TEXT("the L40 flight requires its reserved earned invisibility scroll")); }
                     int32 Dragons = 0, Hydras = 0, Mommas = 0;
                     for (TActorIterator<ANativeWadGuardian> Enemy(&Current); Enemy; ++Enemy)
@@ -7341,7 +7715,17 @@ namespace
                     { return Finish(&Player, TEXT("the L40 concealment route is missing restored source creatures")); }
                     UE_LOG(LogTemp, Display, TEXT("Verified L40 retains four live Orange Dragons, six live Hydras, and one live Momma Dragon before using earned concealment."));
                 }
-                if (L40InvisibilityUseAt >= 0.0)
+                if (Player.GetStatusPower(NativeWadRules::InvisibleStatus) > 0)
+                {
+                    bL40InvisibilityUsed = true;
+                    UE_LOG(LogTemp, Display, TEXT("Carried the refreshed L61 invisibility effect into L40 before its creatures could acquire the player."));
+                }
+                else if (Player.GetItemCount(361) == 1)
+                {
+                    bL40InvisibilityUsed = true;
+                    UE_LOG(LogTemp, Display, TEXT("Preserved the final earned invisibility scroll for L40's Orb approach; early puzzle travel uses cover and healing."));
+                }
+                else if (L40InvisibilityUseAt >= 0.0)
                 {
                     if (Player.GetItemCount(361) == L40InvisibilityBefore - 1
                         && Player.GetStatusPower(NativeWadRules::InvisibleStatus) > 0)
@@ -7506,13 +7890,17 @@ namespace
             {
                 const FVector Location = Player.GetActorLocation();
                 ANativeWadGuardian* Nearby = RouteCombatTarget.Get();
+                const double CombatSelectionRadius = CampaignRoute->Map == 70 ? 120.0
+                    : CampaignRoute->Map == 61 ? 250.0 : 100.0;
+                const double CombatRetentionRadius = CampaignRoute->Map == 70 ? 160.0
+                    : CampaignRoute->Map == 61 ? 400.0 : 200.0;
                 if (!Nearby || Nearby->GetWorld() != &Current || Nearby->GetSourceType() != ThreatType
                     || Nearby->IsDefeated() || Nearby->IsHidden()
-                    || FVector::DistSquared2D(Nearby->GetActorLocation(), Location) > FMath::Square(CampaignRoute->Map == 70 ? 600.0 : CampaignRoute->Map == 61 ? 400.0 : 200.0)
+                    || FVector::DistSquared2D(Nearby->GetActorLocation(), Location) > FMath::Square(CombatRetentionRadius)
                     || FMath::Abs(Nearby->GetActorLocation().Z - Location.Z) >= (CampaignRoute->Map == 61 ? 120.0 : 45.0))
                 {
                     Nearby = nullptr;
-                    double Closest = FMath::Square(CampaignRoute->Map == 70 ? 450.0 : CampaignRoute->Map == 61 ? 250.0 : 100.0);
+                    double Closest = FMath::Square(CombatSelectionRadius);
                     for (TActorIterator<ANativeWadGuardian> Target(&Current); Target; ++Target)
                     {
                         const FVector Offset = Target->GetActorLocation() - Location;
@@ -7603,22 +7991,40 @@ namespace
                 }
                 if (Step.Action == ECampaignAction::Walk || Step.Action == ECampaignAction::Jump || Step.Action == ECampaignAction::Fly)
                 {
+                    UE_LOG(LogTemp, Display, TEXT("Movement driver walking=%d strafe=%d backing=%d inventory=%d mode=%d velocity=%s pending=%s detour=%s after=%s control=%s"),
+                        bWalking, CombatStrafe, bCombatBacking, Player.IsInventoryOpen(), int32(Player.GetCharacterMovement()->MovementMode),
+                        *Player.GetVelocity().ToCompactString(), *Player.GetPendingMovementInputVector().ToCompactString(),
+                        CampaignObstacleDetour ? *CampaignObstacleDetour->ToString() : TEXT("none"),
+                        CampaignObstacleAfter ? *CampaignObstacleAfter->ToString() : TEXT("none"), *Player.GetControlRotation().ToString());
                     const UCapsuleComponent* Capsule = Player.GetCapsuleComponent();
                     const FVector Start = Player.GetActorLocation();
                     const FVector End(Step.Target.X, Step.Target.Y, Start.Z);
+                    UE_LOG(LogTemp, Display, TEXT("Movement environment sector=%d current=%s."),
+                        (*Level)->FindWadSector(FVector2D(Start)),
+                        *(*Level)->GetCurrentInput(Start - FVector(0, 0, Capsule->GetScaledCapsuleHalfHeight()), false).ToString());
                     FCollisionQueryParams Trace(SCENE_QUERY_STAT(CampaignWalkFailure), false, &Player);
                     Trace.bFindInitialOverlaps = false;
                     FHitResult Hit;
                     Current.SweepSingleByChannel(Hit, Start, End, FQuat::Identity, ECC_Pawn,
                         FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(), Capsule->GetScaledCapsuleHalfHeight()), Trace);
-                    UE_LOG(LogTemp, Display, TEXT("Campaign movement at Z%.2f hit %s on %s at %s. Jump peak Z%.2f."),
-                        Start.Z, *GetNameSafe(Hit.GetComponent()), *GetNameSafe(Hit.GetActor()), *Hit.ImpactPoint.ToCompactString(), CampaignJumpPeak);
+                    const FBoxSphereBounds HitBounds = Hit.GetComponent() ? Hit.GetComponent()->Bounds : FBoxSphereBounds();
+                    UE_LOG(LogTemp, Display, TEXT("Campaign movement at Z%.2f hit %s on %s at %s (center %s, extent %s, normal %s). Jump peak Z%.2f."),
+                        Start.Z, *GetNameSafe(Hit.GetComponent()), *GetNameSafe(Hit.GetActor()), *Hit.ImpactPoint.ToCompactString(),
+                        *HitBounds.Origin.ToCompactString(), *HitBounds.BoxExtent.ToCompactString(), *Hit.ImpactNormal.ToCompactString(), CampaignJumpPeak);
                 }
                 return Finish(&Player, *FString::Printf(TEXT("L%d step %d timed out waiting for action %d toward %s"), CampaignRoute->Map,
                     NextPoint, int32(Step.Action), *Step.Target.ToCompactString()));
             }
+            // Route combat may finish between ticks or be interrupted by concealment.
+            // Release its lateral input before returning control to waypoint movement.
+            SetCombatStrafe(Player, 0);
             if (TickCampaignAction(**Level, Player, Step))
             {
+                if (CampaignRoute->Map == 40 && Step.Action == ECampaignAction::Fly)
+                {
+                    UE_LOG(LogTemp, Display, TEXT("L40 flight step %d reached %s at %s, velocity %s."), NextPoint,
+                        *Step.Target.ToCompactString(), *Player.GetActorLocation().ToCompactString(), *Player.GetVelocity().ToCompactString());
+                }
                 if (CampaignRoute->Map == 20 && NextPoint == 1 && Step.Action == ECampaignAction::ManaAtLeast
                     && !Player.SaveWadCheckpoint(TEXT("NativeWadCampaignL20RestedReview")))
                 {
@@ -7939,7 +8345,11 @@ namespace
             if (TownReview == ETownReview::ServicesLoadout || bCampaignShop)
             {
                 const UNativeWadHudData* Catalog = UNativeWadHudData::LoadCatalog();
-                const int32 Melee = Player.CanUseWadItem(IronLongSword) ? IronLongSword
+                // A modest class-permitted mace leaves enough earned-gold
+                // budget for the return-flight concealment scroll.
+                const bool bDestructionBudget = bCampaignShop && Progress.ResultQuest == 5;
+                const int32 Melee = bDestructionBudget && Player.CanUseWadItem(NativeWadRules::IronMace)
+                    ? NativeWadRules::IronMace : Player.CanUseWadItem(IronLongSword) ? IronLongSword
                     : Player.CanUseWadItem(NativeWadRules::IronMace) ? Progress.ShopTier >= 4 ? 28873 : NativeWadRules::IronMace : 202;
                 const bool bBuyMelee = Player.GetItemCount(Melee) == 0;
                 int64 Before = Progress.GetWalletCopper();
@@ -7951,18 +8361,51 @@ namespace
                 const bool bBeforeElmore = bCampaignShop && Progress.ResultQuest == 1;
                 const bool bBeforeDestruction = bCampaignShop && Progress.ResultQuest == 5;
                 const int32 AttackScrolls = bBeforeDestruction ? FMath::Max(0, 2 - Player.GetItemCount(370)) : 0;
-                const int32 InvisibleScrolls = bBeforeDestruction ? FMath::Max(0, 7 - Player.GetItemCount(361)) : 0;
-                const int32 LavaPotions = bBeforeDestruction ? FMath::Max(0, 3 - Player.GetItemCount(813)) : 0;
-                const bool bBuyMana = bBeforeDestruction && Player.GetItemCount(362) == 0;
+                const int32 InvisibleScrolls = bBeforeDestruction ? FMath::Max(0, 9 - Player.GetItemCount(361)) : 0;
+                const int32 LavaPotions = 0; // The carried Cleric runes provide Lavawalk.
+                const bool bBuyMana = false;
                 const int32 WeaponPrice = (bBuyMelee ? ItemPrice(Melee) : 0) + AttackScrolls * ItemPrice(370) + InvisibleScrolls * ItemPrice(361) + LavaPotions * ItemPrice(813) + (bBuyMana ? ItemPrice(362) : 0);
-                while (bBeforeDestruction && Progress.bSucceeded && Before < WeaponPrice && Player.GetItemCount(807) > 1)
+                const int32 DestructionHealingTarget = bBeforeDestruction ? 1 : 3;
+                const int64 DestructionSupplyTarget = WeaponPrice
+                    + FMath::Max(0, DestructionHealingTarget - Player.GetItemCount(GreaterHealingPotion)) * ItemPrice(GreaterHealingPotion);
+                if (bBeforeDestruction)
+                {
+                    UE_LOG(LogTemp, Display, TEXT("Destruction Store plan: wallet=%lld bank=%lld melee=%d x%d invis=%d x%d lava=%d x%d mana=%d x%d total=%d; unit prices invis=%d lava=%d electric=%d healing=%d."),
+                        Progress.GetWalletCopper(), Progress.BankCopper, Melee, bBuyMelee ? 1 : 0, 361, InvisibleScrolls, 813, LavaPotions, 362, bBuyMana ? 1 : 0, WeaponPrice,
+                        ItemPrice(361), ItemPrice(813), ItemPrice(370), ItemPrice(GreaterHealingPotion));
+                    TMap<int32, int32> CarriedItemCounts;
+                    for (const int32 Type : Player.GetCarriedItems())
+                    {
+                        if (Type > 0) { ++CarriedItemCounts.FindOrAdd(Type); }
+                    }
+                    for (const TPair<int32, int32>& Entry : CarriedItemCounts)
+                    {
+                        UE_LOG(LogTemp, Display, TEXT("Destruction pre-Store carried item %d x%d, price %d, ready=%d."),
+                            Entry.Key, Entry.Value, ItemPrice(Entry.Key), Player.GetReadyItem() == Entry.Key);
+                    }
+                }
+                // Prefer selling the duplicate steel mace before cures when
+                // balancing the L70 healing reserve.
+                if (bBeforeDestruction && Progress.bSucceeded && Before < DestructionSupplyTarget
+                    && Player.GetItemCount(28873) > 0 && Player.GetItemCount(NativeWadRules::IronMace) > 0)
+                {
+                    const int32 SteelMaces = Player.GetItemCount(28873);
+                    const int32 Slot = Player.GetCarriedItems().Find(28873);
+                    if (!StowItem() || !Player.TakeInventoryItem(Slot) || !Player.TradeWadTownItem(Slot, true, false)
+                        || Player.GetItemCount(28873) != SteelMaces - 1 || Progress.GetWalletCopper() <= Before)
+                    { return Finish(&Player, TEXT("the normal Store sale of the duplicate earned steel mace failed")); }
+                    UE_LOG(LogTemp, Display, TEXT("Verified normal Store sale of one duplicate earned steel mace for %lld copper; the iron mace remains carried."),
+                        Progress.GetWalletCopper() - Before);
+                    Before = Progress.GetWalletCopper();
+                }
+                while (bBeforeDestruction && Progress.bSucceeded && Before < DestructionSupplyTarget && Player.GetItemCount(807) > 0)
                 {
                     const int32 Cures = Player.GetItemCount(807);
                     const int32 Slot = Player.GetCarriedItems().Find(807);
                     if (!StowItem() || !Player.TakeInventoryItem(Slot) || !Player.TradeWadTownItem(Slot, true, false)
                         || Player.GetItemCount(807) != Cures - 1 || Progress.GetWalletCopper() <= Before)
                     { return Finish(&Player, TEXT("the normal sale of one surplus earned cure failed")); }
-                    UE_LOG(LogTemp, Display, TEXT("Verified normal Store sale of one surplus earned cure 807 for %lld copper; %d cures retained to fund the final concealment supply."),
+                    UE_LOG(LogTemp, Display, TEXT("Verified normal Store sale of one earned cure 807 for %lld copper; %d cures retained."),
                         Progress.GetWalletCopper() - Before, Player.GetItemCount(807));
                     Before = Progress.GetWalletCopper();
                 }
@@ -8020,7 +8463,8 @@ namespace
                 }
                 if (Progress.GetWalletCopper() != Before - Price || Player.GetItemCount(Melee) == 0
                     || Player.GetItemCount(GreaterHealingPotion) != PotionsBefore + BuyCount
-                    || (bBeforeDestruction && (Player.GetItemCount(370) < 2 || Player.GetItemCount(361) < 7 || Player.GetItemCount(813) < 3 || Player.GetItemCount(362) == 0))
+                    || (bBeforeDestruction && (Player.GetItemCount(361) < 9
+                        || Player.GetItemCount(370) < 2 || Player.GetItemCount(GreaterHealingPotion) < 1))
                     || !Player.SaveWadCheckpoint(bBeforeElmore ? TEXT("NativeWadElmoreProvisionedTown")
                         : Progress.ResultQuest == 2 ? TEXT("NativeWadUndeadProvisionedTown") : TEXT("NativeWadProvisionedTownReview")))
                 {
@@ -8029,7 +8473,7 @@ namespace
                 UE_LOG(LogTemp, Display, TEXT("Verified earned-gold purchases of permitted weapon %d and %d healing potions."), Melee, BuyCount);
                 if (bBeforeDestruction)
                 {
-                    UE_LOG(LogTemp, Display, TEXT("Verified the earned Destruction loadout includes two electric-attack scrolls, seven invisibility scrolls (three for L71, two for L70, one for L61, one for L40), three Lava Walking potions (two reserved for L70), and mana recovery."));
+                    UE_LOG(LogTemp, Display, TEXT("Verified the earned Destruction loadout includes two Electric Attack scrolls, nine Invisibility scrolls, one Greater Healing potion, and the owned Lavawalk runes through normal Store purchases."));
                 }
                 if (bCampaignShop)
                 {
@@ -13908,10 +14352,18 @@ namespace
                 auto& Quest = Travel->Quest;
                 if (NextPoint == 0)
                 {
+                    const auto* Save = Cast<UNativeWadCheckpoint>(UGameplayStatics::LoadGameFromSlot(
+                        TEXT("NativeWadCampaignTown6Review"), 0));
+                    if (!Save) { return Finish(Player, TEXT("the final campaign checkpoint is missing")); }
+                    const FURL SavedURL(nullptr, *(Save->LevelPackage + TEXT("?") + Save->PlayerOptions), TRAVEL_Absolute);
+                    const int32 SavedExperience = FCString::Atoi(SavedURL.GetOption(TEXT("WadXP="), TEXT("-1")));
+                    // Combat choices and earned Store purchases change XP and change remaining copper.
+                    // Verify exact restoration against the saved result, plus the campaign reward floor.
                     if (Player->GetCharacterClass() != 4 || Player->GetCharacterLevel() != 8
-                        || Player->GetExperience() != 825122 || Quest.Active != INDEX_NONE
+                        || Player->GetExperience() != SavedExperience || SavedExperience < 825122 || Quest.Active != INDEX_NONE
                         || Quest.ResultQuest != 6 || !Quest.bSucceeded || !Quest.bShowResult
-                        || Quest.GetWalletCopper() != 10100 || Player->GetItemCount(NativeWadRules::OrbOfDestruction) != 0)
+                        || Quest.GetWalletCopper() != Save->Quest.GetWalletCopper() || Quest.GetWalletCopper() < 10000
+                        || Player->GetItemCount(NativeWadRules::OrbOfDestruction) != 0)
                     { return Finish(Player, TEXT("the original Priest's final reward, progression, or consumed orb did not restore")); }
                     for (const int32 Map : {22, 60, 153, 12, 44, 72, 40})
                     {
@@ -13932,7 +14384,8 @@ namespace
                 if (Quest.Gold != CampaignGoldBeforeExit || Player->GetExperience() != ExperienceBeforeTravel
                     || Quest.Active != INDEX_NONE || !Player->SaveWadCheckpoint(TEXT("NativeWadOriginalClassCampaignCompleteReview")))
                 { return Finish(Player, TEXT("dismissing the final result repeated a reward or could not save")); }
-                UE_LOG(LogTemp, Display, TEXT("Verified original-class campaign restart: Priest level 8, XP 825122, seven completed returns, consumed final orb, and no duplicate reward after normal result dismissal."));
+                UE_LOG(LogTemp, Display, TEXT("Verified original-class campaign restart: Priest level 8, XP %d, wallet %lld copper, seven completed returns, consumed final orb, and no duplicate reward after normal result dismissal."),
+                    Player->GetExperience(), Quest.GetWalletCopper());
                 return Finish(Player);
             }
             if (bScriptDoorLockReload)

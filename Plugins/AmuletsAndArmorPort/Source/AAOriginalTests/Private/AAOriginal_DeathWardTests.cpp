@@ -243,6 +243,16 @@ bool FAAOriginalAliveZeroControls::RunTest(const FString& Parameters)
     TestEqual(TEXT("Space at alive zero health does not revive or refill stats"), Player->GetHealth(), 0);
     TestEqual(TEXT("Space at alive zero health preserves mana"), Player->GetMana(), Mana);
     TestTrue(TEXT("Alive-zero Space performs the normal jump instead"), Player->GetCharacterMovement()->Velocity.Z > 0.0 && Player->GetActorLocation().Equals(Before));
+    // BeginPlay now initializes source stealth before creatures tick. This
+    // high-stealth fixture must explicitly roll visible: the assertion below
+    // tests zero-health liveness, not whether concealment blocks acquisition.
+    int32 VisibleSeed = 0;
+    const int32 Threshold = ConcealmentThreshold(Player->GetEffectiveAttribute(StealthAttribute), false, false);
+    do { FMath::RandInit(VisibleSeed++); } while (FMath::RandRange(0, 199) < Threshold);
+    FMath::RandInit(VisibleSeed - 1);
+    Fixture.World->TimeSeconds += 3.1;
+    Player->Tick(0.0f);
+    TestFalse(TEXT("The alive-zero acquisition fixture is visibly exposed"), Player->IsConcealed());
     ANativeWadGuardian* Enemy = Fixture.World->SpawnActor<ANativeWadGuardian>(FVector(0, 0, 32), FRotator::ZeroRotator);
     if (!TestNotNull(TEXT("A real creature can assess the zero-health player"), Enemy)) { return false; }
     FWadEncounterProfile Profile;
