@@ -806,3 +806,10 @@ Issues recorded during the April review. The current checkout now creates separa
 ## Current Environment Note
 
 - Unreal headless startup currently fails on this machine without a DDC workaround because the default cache graph has no writable node. Current verification uses a persistent writable filesystem cache: set `UE-LocalDataCachePath` to `Saved/ReviewFileDDC` and pass `-ddc=InstalledNoZenLocalFallback -NoZenAutoLaunch=127.0.0.1:8558`. This avoids a Zen background service and repeated memory-only rebuilds; see the Loop8/9 logs.
+
+
+## 2026-12-03 - v0.02 Windows preview release
+
+- [x] Build Win64 Shipping, package all 30 campaign maps and Town, compile the versioned installer, and verify its extracted payload hashes.
+- [x] Exercise the extracted Shipping game with an isolated profile: Priest creation/preview, Town-to-L30, classic Equipment rendering, F5 save, and F9 load. Evidence: ReviewArtifacts/Release-v0.02-verification.json and Release-v0.02-*.png.
+- [ ] Outside review: run the v0.02 installer/upgrade UI and review a complete campaign in this Shipping build. Existing local v0.01 registration was preserved during automated payload testing.

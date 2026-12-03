@@ -1,0 +1,38 @@
+﻿{
+    "version":  "0.02",
+    "compiledGameCommit":  "cb0f4758fbaa0480e09a3f35c9087d16eefacd75",
+    "releaseTagCommit":  "dd0ecdc2f6962ca2c092ee9aa3116aeac3fa82c9",
+    "provenanceNote":  "Tag adds release-note corrections only; compiled game inputs are identical.",
+    "configuration":  "Win64 Shipping",
+    "cookErrors":  0,
+    "cookedMapCount":  31,
+    "cookedCharacterBodyTextures":  384,
+    "extractedPayloadFilesVerified":  33,
+    "installerBytes":  386506191,
+    "installerSha256":  "4d8783ff13ff87afaa2afb978125da99c1b9b6a80e5e900f56ffbff2e32c08e9",
+    "shippingSmoke":  {
+                          "configuration":  "Shipping",
+                          "consoleHookUsed":  false,
+                          "muted":  true,
+                          "createdName":  "Release002",
+                          "canonicalSaveBytes":  33953,
+                          "canonicalSaveContainsL30":  true,
+                          "images":  [
+                                         "01-roster.png",
+                                         "02-create.png",
+                                         "03-character-preview.png",
+                                         "04-town.png",
+                                         "05-first-briefing.png",
+                                         "06-l30-equipment.png",
+                                         "07-saved.png",
+                                         "08-loaded.png"
+                                     ]
+                      },
+    "installUpgradeFlowTested":  false,
+    "existingLocalVersionPreserved":  "0.01",
+    "limitations":  [
+                        "Full uninterrupted campaign playthrough not tested in this Shipping build.",
+                        "Upgrade/uninstall UI not exercised; independently extracted installer payload tested."
+                    ],
+    "releaseUrl":  "https://github.com/ExiguusEntertainment/AAUnreal/releases/tag/v0.02"
+}
