@@ -12490,7 +12490,8 @@ namespace
                         || !Player.IsWornInventorySlot(Slot)) { return false; }
                 }
                 return Player.GetReadyItem() == IronMace && Player.GetStatusPower(StrengthStatus) == 20
-                    && Player.GetStatusPower(SpellShieldStatus) == 5 && Player.GetEffectiveAttribute(AccuracyAttribute) == 45
+                    && Player.GetStatusPower(SpellShieldStatus) == 5 && Player.GetStatusPower(AccuracyStatus) == 10
+                    && Player.GetEffectiveAttribute(AccuracyAttribute) == FMath::Min(100,Player.GetAttributes()[AccuracyAttribute]+10)
                     && (Player.GetResistanceMask() & DamageFlag(EProjectileDamage::Poison)) != 0;
             };
             if (NextPoint == 0)

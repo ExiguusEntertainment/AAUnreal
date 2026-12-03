@@ -106,8 +106,14 @@ bool FAAOriginalItemInfAuthoredItems::RunTest(const FString& Parameters)
     TArray<uint8> Cpc;if (!FFileHelper::LoadFileToArray(Cpc,*(Objects()/Items.FindChecked(712).Picture)) || Cpc.Num()<4) { return false; }
     TestEqual(TEXT("Original padded shield width remains64, with no inferred crop"),int32(Cpc[2])|int32(Cpc[3])<<8,64);
     TestEqual(TEXT("Original padded shield height remains64"),int32(Cpc[0])|int32(Cpc[1])<<8,64);
-    // DISOAF's signed value field is deliberately unchanged by this art-only fix.
+    // DISOAF prints this unsigned price word as signed16. Art selection still
+    // preserves the non-price gameplay rules above; prices follow compiled OAF.
     TArray<int32> Amulet;if (!ReadNumbers(Objects()/TEXT("AMULET00/AMULET00.INF"),Amulet)) { return false; }
-    TestEqual(TEXT("The original signed metadata is preserved, not silently repriced"),Items.FindChecked(600).Details.ValueCopper,Amulet[4]);
+    TArray<uint8> Oaf;
+    if (!FFileHelper::LoadFileToArray(Oaf,*(Objects()/TEXT("AMULET00/AMULET00.OAF"))) || Oaf.Num()<14) { return false; }
+    const int32 CompiledPrice=int32(Oaf[12])|(int32(Oaf[13])<<8);
+    TestEqual(TEXT("Signed INF spelling preserves the compiled unsigned price word"),int32(uint16(Amulet[4])),CompiledPrice);
+    TestEqual(TEXT("Original compiled Amulet00 price is44000 copper"),CompiledPrice,44000);
+    TestEqual(TEXT("Imported price follows compiled unsigned metadata"),Items.FindChecked(600).Details.ValueCopper,CompiledPrice);
     return true;
 }

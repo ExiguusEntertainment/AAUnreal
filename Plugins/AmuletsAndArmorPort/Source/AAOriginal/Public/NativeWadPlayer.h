@@ -52,6 +52,9 @@ public:
     int32 GetEquippedWeapon() const;
     uint8 GetMeleeDamageMask() const;
     int32 GetArmorRating() const;
+    int32 GetMagicShieldPower() const;
+    int32 GetWornSlot(int32 Location) const
+    { return Location >= 0 && Location < NativeWadRules::EquipmentSlotCount ? WornSlots[Location] : INDEX_NONE; }
     int32 GetArmorClass(int32 Location) const;
     uint8 GetResistanceMask() const;
     bool IsWornInventorySlot(int32 Slot) const;
@@ -372,6 +375,7 @@ public:
     AAORIGINAL_API void ClickHUD(const FVector2D& Position);
     AAORIGINAL_API FVector2D InventorySlotCenter(int32 Slot) const;
     bool HasClassicHud() const { return ClassicData != nullptr; }
+    AAORIGINAL_API FName GetOpenBanner() const;
     bool IsNotesOpen() const;
     void HandleNotesCharacter(TCHAR Character);
     void HandleNotesKey(const FKey& Key, bool bControl = false, bool bAlt = false);
@@ -399,6 +403,9 @@ private:
     void ToggleJournal();
     void ToggleOptions();
     void ToggleControls();
+    void ToggleEquipment();
+    void ToggleStatistics();
+    void ToggleAmmo();
     void ScrollClassicText(int32 Delta);
     void UpdateOptionsSlider(FVector2D ViewportPoint);
     void ChangeInventoryPage(int32 Offset);

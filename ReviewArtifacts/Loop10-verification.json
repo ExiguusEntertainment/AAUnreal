@@ -1,0 +1,91 @@
+{
+  "scope": "Loop10: Town Hall between adventures and original single-player gameplay banners",
+  "status": "complete",
+  "builds": {
+    "editor": "Loop10-Final-Editor-Build.log: Succeeded",
+    "game": "Loop10-Final-Game-Build.log: Succeeded"
+  },
+  "automation": {
+    "log": "Loop10-Complete-WAD-Automation.log",
+    "passed": 216,
+    "failed": 0
+  },
+  "earned_journey": {
+    "log": "Loop10-Earned-Town.log",
+    "start": "Unmodified copy of Loop9 canonical named slot0 Priest, level3/61046XP, wallet1116 copper, bank0",
+    "checks": [
+      "Original Inn pointer controls: unaffordable suite refuses; small room charges200 and applies source recovery",
+      "Original Bank: deposit900 copper in gold, withdraw300 through three one-gold clicks; bank600 remains",
+      "Original Store: unaffordable purchase refuses; buy potion800 and mana scroll362 for150 each, place both actual held objects in bags",
+      "Town and gameplay Equipment use live original seven-layer PlayerDraw body at217,19, natural-size jewelry and source fields500..507",
+      "Normal next-adventure selection/briefing/accept opens L25 at298,1636",
+      "Original Alt+keypad8/9/1 opens Equipment/Statistics/Ammo without entering runes; Alt+keypad6 opens Finances",
+      "One-silver retrieval/return preserves wallet and bank",
+      "Ready-hand examination while bag open returns actual known description without identification, consumption, casting or mana cost",
+      "Original close returns movement focus; real W input moves the pawn; normal checkpoint saves"
+    ],
+    "end": {
+      "class": 4,
+      "level": 3,
+      "xp": 61046,
+      "wallet": 16,
+      "bank": 600,
+      "quest": 1
+    },
+    "no_grants_or_overrides": true
+  },
+  "restart": {
+    "log": "Loop10-Earned-Restart.log",
+    "checks": [
+      "Exact name/slot/class/level/XP/maxima/six base attributes",
+      "Exact carried object types/ready/held/armor/jewelry indices",
+      "Exact wallet/bank/active quest/shop tier and sorted earlier-map records"
+    ],
+    "scope": "Current vitals/effect durations may advance naturally; this witness compares the listed persistent fields and map names, not a deep world-snapshot hash"
+  },
+  "controlled_reviews": [
+    {
+      "log": "Loop10-Unsigned-Bank-Verified.log",
+      "fixture": "Isolated copy of the earlier final hero with explicitly controlled0/35000-copper purse and tier7; not earned progression",
+      "checks": [
+        "Stock611 originally requires adventure7",
+        "Real Bank pointer handlers refuse at0, buy for35000 and sell for11666 copper"
+      ]
+    },
+    {
+      "logs": [
+        "Loop10-Five-Jewelry-Verified.log",
+        "Loop10-Five-Jewelry-Restart.log"
+      ],
+      "fixture": "Existing explicitly controlled jewelry fixture grants its test objects and disables encounters; no campaign traversal claim",
+      "checks": [
+        "Necklace and all four ring locations",
+        "Two independent strength-ring owners, spell shield, poison resistance, accuracy+10 above actual base",
+        "Normal ring removal/replacement retains readied mace",
+        "Fresh process restores owned equipment/effects and original rendering"
+      ]
+    }
+  ],
+  "source_price_audit": {
+    "inf_oaf_matches": 452,
+    "corrected_amulet_types": 16,
+    "affected_bank_stock_types": 7,
+    "semantics": "INF signed printing decoded as uint16; source uint32 color multiply then division then uint16 return narrowing",
+    "catalog_checks": "All208 authored Store/Bank entries checked against original source",
+    "migration": "Refreshed saved ClassicHud catalog; item types in character saves need no schema migration"
+  },
+  "remaining_scope": [
+    "Original Communicate form/Alt+keypad5 belongs to planned multiplayer",
+    "Esc/rebinding, physical Journal-page transfers, message history and full rendered-pixel picking remain their existing followups",
+    "Loop11 presentation comparisons and Loop13 uninterrupted packaged campaign remain open"
+  ],
+  "images": [
+    "Loop10-town-equipment.png",
+    "Loop10-level-equipment.png",
+    "Loop10-level-statistics.png",
+    "Loop10-ready-look.png",
+    "Loop10-unsigned-bank-price.png",
+    "Loop10-jewelry-restored.png",
+    "Loop10-earned-restart.png"
+  ]
+}

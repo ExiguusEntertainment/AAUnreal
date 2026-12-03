@@ -19,6 +19,7 @@
 #include "NativeWadLook.h"
 #include "NativeWadLevel.h"
 #include "NativeWadEffectIcons.h"
+#include "NativeWadEquipmentView.h"
 #include "Materials/MaterialInterface.h"
 #include "TextureResource.h"
 #include "UObject/ConstructorHelpers.h"
@@ -271,6 +272,9 @@ void ANativeWadHUD::BeginPlay()
         InputComponent->BindKey(FInputChord(EKeys::NumPadTwo, EModifierKey::Alt), IE_Pressed, this, &ANativeWadHUD::ToggleNotes);
         InputComponent->BindKey(FInputChord(EKeys::NumPadThree, EModifierKey::Alt), IE_Pressed, this, &ANativeWadHUD::ToggleJournal);
         InputComponent->BindKey(FInputChord(EKeys::NumPadFour, EModifierKey::Alt), IE_Pressed, this, &ANativeWadHUD::ToggleOptions);
+        InputComponent->BindKey(FInputChord(EKeys::NumPadEight, EModifierKey::Alt), IE_Pressed, this, &ANativeWadHUD::ToggleEquipment);
+        InputComponent->BindKey(FInputChord(EKeys::NumPadNine, EModifierKey::Alt), IE_Pressed, this, &ANativeWadHUD::ToggleStatistics);
+        InputComponent->BindKey(FInputChord(EKeys::NumPadOne, EModifierKey::Alt), IE_Pressed, this, &ANativeWadHUD::ToggleAmmo);
         InputComponent->BindKey(EKeys::F1, IE_Pressed, this, &ANativeWadHUD::ToggleControls);
     }
 }
@@ -331,7 +335,7 @@ bool ANativeWadHUD::ExamineAt(const FVector2D& ViewportPoint)
     if (!Player || !Controller || !ClassicData || Player->IsMouseLook() || Layout.Scale <= 0.0) { return false; }
     const FVector2D Point = (ViewportPoint - Layout.Origin) / Layout.Scale;
     int32 ItemSlot = Ready.IsInside(Point) ? Player->GetReadySlot() : INDEX_NONE;
-    if (Player->IsInventoryOpen() && Form == EForm::Inventory)
+    if (Player->IsInventoryOpen() && Form == EForm::Inventory && NativeWadInventoryView::InBag(Point))
     {
         InventoryPage=Player->GetBagPage();
         ItemSlot=Player->BagItemAt(InventoryPage,Point);
@@ -506,6 +510,9 @@ void ANativeWadHUD::HandleNotesKey(const FKey& Key, bool bControl, bool bAlt)
     if (bAlt && Key == EKeys::NumPadTwo) { ToggleNotes(); return; }
     if (bAlt && Key == EKeys::NumPadThree) { ToggleJournal(); return; }
     if (bAlt && Key == EKeys::NumPadFour) { ToggleOptions(); return; }
+    if (bAlt && Key == EKeys::NumPadEight) { ToggleEquipment(); return; }
+    if (bAlt && Key == EKeys::NumPadNine) { ToggleStatistics(); return; }
+    if (bAlt && Key == EKeys::NumPadOne) { ToggleAmmo(); return; }
     if (NotesEditor->Key(Key, bControl)) { StoreNotes(); }
 }
 
@@ -513,6 +520,18 @@ void ANativeWadHUD::ToggleNotes() { ToggleForm(EForm::Notes); }
 void ANativeWadHUD::ToggleJournal() { ToggleForm(EForm::Journal); }
 void ANativeWadHUD::ToggleOptions() { ToggleForm(EForm::Options); }
 void ANativeWadHUD::ToggleControls() { ToggleForm(EForm::Controls); }
+void ANativeWadHUD::ToggleEquipment() { ToggleForm(EForm::Equipment); }
+void ANativeWadHUD::ToggleStatistics() { ToggleForm(EForm::Statistics); }
+void ANativeWadHUD::ToggleAmmo() { ToggleForm(EForm::Ammo); }
+
+FName ANativeWadHUD::GetOpenBanner() const
+{
+    const auto* Player=Cast<ANativeWadPlayer>(GetOwningPawn());
+    if(!Player||!Player->IsInventoryOpen()){return NAME_None;}
+    static const FName Names[]={TEXT("Inventory"),TEXT("Equipment"),TEXT("Statistics"),TEXT("Journal"),TEXT("Ammo"),
+        TEXT("Finances"),TEXT("Notes"),TEXT("Options"),TEXT("Controls"),TEXT("Look")};
+    const int32 Index=int32(Form);return Index<UE_ARRAY_COUNT(Names)?Names[Index]:NAME_None;
+}
 
 void ANativeWadHUD::ScrollClassicText(int32 Delta)
 {
@@ -1023,32 +1042,9 @@ void ANativeWadHUD::DrawHUD()
         Screen.Picture(TEXT("EQPBAR"), {209, 0});
         Screen.Picture(TEXT("CLOSEWIN"), Close.Min);
         Screen.Picture(TEXT("2INVBUTN"), BagEquipmentButton.Min);
-        const TArray<int32>& Items = Player->GetCarriedItems();
-        int32 Armor[EquipmentSlotCount] = {};
-        for (int32 Location = 0; Location < EquipmentSlotCount; ++Location)
+        if(const auto* Art=NativeWadEquipmentView::LoadArt())
         {
-            const int32 Slot = Player->WornSlots[Location];
-            if (Items.IsValidIndex(Slot))
-            {
-                Screen.Item(Items[Slot], ArmorBoxes[Location]);
-                if (const FWadInventoryDetails* Item = Player->GetItemRules(Items[Slot]))
-                {
-                    Armor[Location] = Item->ArmorValue;
-                }
-            }
-        }
-        static_assert(UE_ARRAY_COUNT(JewelryBoxes) == JewelrySlotCount);
-        for (int32 Location = 0; Location < JewelrySlotCount; ++Location)
-        {
-            const int32 Slot = Player->GetJewelryInventorySlot(Location);
-            if (Items.IsValidIndex(Slot)) { Screen.Item(Items[Slot], JewelryBoxes[Location]); }
-        }
-        // BAN00002.FRM lists these fields in two columns.
-        const int32 Values[] = {Armor[HeadSlot], Armor[ChestSlot], Armor[LeftArmSlot], Armor[RightArmSlot],
-            Armor[LegsSlot], Armor[LegsSlot], Armor[ShieldSlot], Player->GetArmorRating()};
-        for (int32 Index = 0; Index < UE_ARRAY_COUNT(Values); ++Index)
-        {
-            Screen.Text(FString::Printf(TEXT("%d%%"), Values[Index]), Index < 4 ? 241 : 294, 99 + 9 * (Index % 4), 17, 1, true);
+            NativeWadEquipmentView::Draw(*Canvas,*ClassicData,*Art,*Player,Screen.Layout.Origin,Screen.Layout.Scale);
         }
         return;
     }

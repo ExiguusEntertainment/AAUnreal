@@ -20,6 +20,7 @@
 #include "NativeWadLevel.h"
 #include "NativeWadReview.h"
 #include "NativeWadEquipmentJourneyReview.h"
+#include "NativeWadTownLoopReview.h"
 #include "NativeWadSourceLightingReview.h"
 #include "SectorMeshBuilderActor.h"
 #include "Engine/SceneCapture2D.h"
@@ -1341,6 +1342,10 @@ public:
                 else if (Review == TEXT("nightvision"))
                 {
                     bStarted = StartNativeWadNightVisionReview(InWorld, Output, ImageSize);
+                }
+                else if (Review.StartsWith(TEXT("loop10")))
+                {
+                    bStarted=StartNativeWadTownLoopReview(InWorld,Output,Review);
                 }
                 else if (Review.StartsWith(TEXT("equipmentmapping")) || Review.StartsWith(TEXT("equipmenttraction")))
                 {

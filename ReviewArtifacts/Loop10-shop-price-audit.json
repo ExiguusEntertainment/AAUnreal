@@ -1,0 +1,245 @@
+{
+  "readable_types": 452,
+  "compiled_price_matches": 452,
+  "signed_inf_prices": [
+    {
+      "type": 600,
+      "resource": "amulet00/amulet00.res",
+      "inf_word": -21536,
+      "compiled_word": 44000,
+      "percent": 100,
+      "source_copper": 44000,
+      "wide_copper": 44000
+    },
+    {
+      "type": 601,
+      "resource": "amulet01/amulet01.res",
+      "inf_word": -15536,
+      "compiled_word": 50000,
+      "percent": 100,
+      "source_copper": 50000,
+      "wide_copper": 50000
+    },
+    {
+      "type": 602,
+      "resource": "amulet02/amulet02.res",
+      "inf_word": -25536,
+      "compiled_word": 40000,
+      "percent": 100,
+      "source_copper": 40000,
+      "wide_copper": 40000
+    },
+    {
+      "type": 603,
+      "resource": "amulet03/amulet03.res",
+      "inf_word": -23536,
+      "compiled_word": 42000,
+      "percent": 100,
+      "source_copper": 42000,
+      "wide_copper": 42000
+    },
+    {
+      "type": 604,
+      "resource": "amulet04/amulet04.res",
+      "inf_word": -23536,
+      "compiled_word": 42000,
+      "percent": 100,
+      "source_copper": 42000,
+      "wide_copper": 42000
+    },
+    {
+      "type": 605,
+      "resource": "amulet05/amulet05.res",
+      "inf_word": -25536,
+      "compiled_word": 40000,
+      "percent": 100,
+      "source_copper": 40000,
+      "wide_copper": 40000
+    },
+    {
+      "type": 606,
+      "resource": "amulet06/amulet06.res",
+      "inf_word": -30536,
+      "compiled_word": 35000,
+      "percent": 100,
+      "source_copper": 35000,
+      "wide_copper": 35000
+    },
+    {
+      "type": 607,
+      "resource": "amulet07/amulet07.res",
+      "inf_word": -27536,
+      "compiled_word": 38000,
+      "percent": 100,
+      "source_copper": 38000,
+      "wide_copper": 38000
+    },
+    {
+      "type": 609,
+      "resource": "amulet09/amulet09.res",
+      "inf_word": -25536,
+      "compiled_word": 40000,
+      "percent": 100,
+      "source_copper": 40000,
+      "wide_copper": 40000
+    },
+    {
+      "type": 611,
+      "resource": "amulet11/amulet11.res",
+      "inf_word": -30536,
+      "compiled_word": 35000,
+      "percent": 100,
+      "source_copper": 35000,
+      "wide_copper": 35000
+    },
+    {
+      "type": 613,
+      "resource": "amulet13/amulet13.res",
+      "inf_word": -5536,
+      "compiled_word": 60000,
+      "percent": 100,
+      "source_copper": 60000,
+      "wide_copper": 60000
+    },
+    {
+      "type": 615,
+      "resource": "amulet15/amulet15.res",
+      "inf_word": -15536,
+      "compiled_word": 50000,
+      "percent": 100,
+      "source_copper": 50000,
+      "wide_copper": 50000
+    },
+    {
+      "type": 616,
+      "resource": "amulet16/amulet16.res",
+      "inf_word": -30536,
+      "compiled_word": 35000,
+      "percent": 100,
+      "source_copper": 35000,
+      "wide_copper": 35000
+    },
+    {
+      "type": 617,
+      "resource": "amulet17/amulet17.res",
+      "inf_word": -30536,
+      "compiled_word": 35000,
+      "percent": 100,
+      "source_copper": 35000,
+      "wide_copper": 35000
+    },
+    {
+      "type": 618,
+      "resource": "amulet18/amulet18.res",
+      "inf_word": -30536,
+      "compiled_word": 35000,
+      "percent": 100,
+      "source_copper": 35000,
+      "wide_copper": 35000
+    },
+    {
+      "type": 619,
+      "resource": "amulet19/amulet19.res",
+      "inf_word": -15536,
+      "compiled_word": 50000,
+      "percent": 100,
+      "source_copper": 50000,
+      "wide_copper": 50000
+    }
+  ],
+  "adjusted_overflows": [],
+  "stock_counts": {
+    "STORE.C": 187,
+    "BANKUI.C": 21
+  },
+  "stock_affected": [
+    {
+      "type": 600,
+      "resource": "amulet00/amulet00.res",
+      "inf_word": -21536,
+      "compiled_word": 44000,
+      "percent": 100,
+      "source_copper": 44000,
+      "wide_copper": 44000
+    },
+    {
+      "type": 602,
+      "resource": "amulet02/amulet02.res",
+      "inf_word": -25536,
+      "compiled_word": 40000,
+      "percent": 100,
+      "source_copper": 40000,
+      "wide_copper": 40000
+    },
+    {
+      "type": 603,
+      "resource": "amulet03/amulet03.res",
+      "inf_word": -23536,
+      "compiled_word": 42000,
+      "percent": 100,
+      "source_copper": 42000,
+      "wide_copper": 42000
+    },
+    {
+      "type": 605,
+      "resource": "amulet05/amulet05.res",
+      "inf_word": -25536,
+      "compiled_word": 40000,
+      "percent": 100,
+      "source_copper": 40000,
+      "wide_copper": 40000
+    },
+    {
+      "type": 609,
+      "resource": "amulet09/amulet09.res",
+      "inf_word": -25536,
+      "compiled_word": 40000,
+      "percent": 100,
+      "source_copper": 40000,
+      "wide_copper": 40000
+    },
+    {
+      "type": 611,
+      "resource": "amulet11/amulet11.res",
+      "inf_word": -30536,
+      "compiled_word": 35000,
+      "percent": 100,
+      "source_copper": 35000,
+      "wide_copper": 35000
+    },
+    {
+      "type": 619,
+      "resource": "amulet19/amulet19.res",
+      "inf_word": -15536,
+      "compiled_word": 50000,
+      "percent": 100,
+      "source_copper": 50000,
+      "wide_copper": 50000
+    }
+  ],
+  "unregistered_authoring_txt_types": [
+    29,
+    56,
+    57,
+    66,
+    67,
+    68,
+    69,
+    70,
+    108,
+    109,
+    440,
+    441,
+    442,
+    450,
+    451,
+    452,
+    453,
+    700,
+    12988,
+    21180,
+    25276,
+    33468
+  ],
+  "catalog_status": "Not loaded or mutated by agent. Run AA.RefreshWadItemRules then ShopPriceCatalog to verify saved catalog. No character-save migration."
+}

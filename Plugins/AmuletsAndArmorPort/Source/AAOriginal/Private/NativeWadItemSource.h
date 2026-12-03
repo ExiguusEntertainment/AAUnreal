@@ -30,7 +30,7 @@ AAORIGINAL_API bool ParseWadObjectInitialPicture(TConstArrayView<int32> Values, 
 AAORIGINAL_API bool ApplyWadShippedPotion826Rule(TConstArrayView<uint8> Bytes,FWadInventoryDetails& Details,FString& Error);
 
 AAORIGINAL_API bool ReadWadAuthoredItems(const TSet<int32>& ThingTypes, TMap<int32, FWadAuthoredItem>& Items, FOutputDevice& Output);
-bool ReadWadShopStock(bool bBank, TMap<int32, int32>& Tiers, FOutputDevice& Output);
+AAORIGINAL_API bool ReadWadShopStock(bool bBank, TMap<int32, int32>& Tiers, FOutputDevice& Output);
 bool ReadWadStartingEquipment(TArray<FWadStartingEquipment>& Equipment, FOutputDevice& Output);
 
 #endif

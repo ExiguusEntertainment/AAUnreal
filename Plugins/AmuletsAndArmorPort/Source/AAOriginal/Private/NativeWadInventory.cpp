@@ -287,14 +287,8 @@ uint8 ANativeWadPlayer::GetResistanceMask() const
     return Mask;
 }
 
-int32 ANativeWadPlayer::GetArmorRating() const
+int32 ANativeWadPlayer::GetMagicShieldPower() const
 {
-    const auto Rating = [&](int32 Location)
-    {
-        const int32 Slot = WornSlots[Location];
-        const FWadInventoryDetails* Rules = CarriedItems.IsValidIndex(Slot) ? GetItemRules(CarriedItems[Slot]) : nullptr;
-        return Rules && CanUseWadItem(CarriedItems[Slot]) ? Rules->ArmorValue : 0;
-    };
     int32 Shield = GetStatusPower(SpellShieldStatus);
     for (int32 Index = 0; Index < UE_ARRAY_COUNT(ShieldSeconds); ++Index)
     {
@@ -303,9 +297,20 @@ int32 ANativeWadPlayer::GetArmorRating() const
             Shield += TimedEffects.Power(EWadTimedEffectKind::ShieldPotion, Index);
         }
     }
+    return Shield;
+}
+
+int32 ANativeWadPlayer::GetArmorRating() const
+{
+    const auto Rating = [&](int32 Location)
+    {
+        const int32 Slot = WornSlots[Location];
+        const FWadInventoryDetails* Rules = CarriedItems.IsValidIndex(Slot) ? GetItemRules(CarriedItems[Slot]) : nullptr;
+        return Rules && CanUseWadItem(CarriedItems[Slot]) ? Rules->ArmorValue : 0;
+    };
     // STATS.C caps only magical shielding at ninety before comparing each body
     // piece. Its shield-hand contribution to the weighted average is disabled.
-    Shield = FMath::Clamp(Shield, 0, 90);
+    const int32 Shield = FMath::Clamp(GetMagicShieldPower(), 0, 90);
     return (2 * (FMath::Max(Shield, Rating(HeadSlot)) + FMath::Max(Shield, Rating(RightArmSlot)) + FMath::Max(Shield, Rating(LeftArmSlot)))
         + 4 * (FMath::Max(Shield, Rating(LegsSlot)) + FMath::Max(Shield, Rating(ChestSlot)))) / 14;
 }

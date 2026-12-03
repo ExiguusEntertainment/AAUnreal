@@ -7,6 +7,7 @@
 #include "Misc/Paths.h"
 #include "Internationalization/Regex.h"
 #include "NativeWadRules.h"
+#include "NativeWadShopPrice.h"
 
 namespace
 {
@@ -347,7 +348,7 @@ namespace
         Item.MoveAttributes = uint16(Values[7]);
         Item.Details.WorldAttributes = uint16(Values[2]);
         Item.Weight = Values[3];
-        Item.Details.ValueCopper = Values[4];
+        if (!NativeWadShopPrice::TrySourceValue(Values[4], 0, Item.Details.ValueCopper)) { return false; }
         Item.bPassable = (Values[2] & (0x0001 | 0x2000)) != 0 || Item.Radius == 0;
         Item.bHanging = (Values[7] & 0x0200) != 0;
         Item.bRaised = (Values[7] & 0x0400) != 0;
@@ -368,7 +369,7 @@ bool ParseWadObjectInitialPicture(TConstArrayView<int32> Values, int32& SignedPi
     int32 Cursor = Header + Stances*StanceFields;
     int32 First = 0;
     // DISOAF prints some unsigned16 fields through signed16 (e.g. amulet values).
-    // Preserve those original bit patterns and existing price/rule interpretation.
+    // Preserve their original bit patterns; consumers decode each field's signedness.
     const auto Word = [](int32 Value) { return Value >= MIN_int16 && Value <= MAX_uint16; };
     for (int32 Stance = 0; Stance < Stances; ++Stance)
     {
@@ -484,8 +485,11 @@ bool ReadWadAuthoredItems(const TSet<int32>& ThingTypes, TMap<int32, FWadAuthore
             Output.Logf(TEXT("Missing original unidentified description for item %d."), Type);
         }
         Item.Details.UnidentifiedDescription.TrimStartAndEndInline();
-        constexpr int32 ValuePercent[] = {100, 5, 25, 50, 100, 150, 200, 300, 400, 600, 800, 1200, 100, 100, 100, 100};
-        Item.Details.ValueCopper = int32(int64(Item.Details.ValueCopper) * ValuePercent[(Type >> 12) & 15] / 100);
+        if (!NativeWadShopPrice::TrySourceValue(Item.Details.ValueCopper, Type, Item.Details.ValueCopper))
+        {
+            Output.Logf(TEXT("Could not decode the original unsigned price for item %d."), Type);
+            return false;
+        }
         ReadInventoryRules(Source, Lines, Item.Details);
         if(Type==826)
         {

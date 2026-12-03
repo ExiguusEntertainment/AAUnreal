@@ -12,6 +12,7 @@
 #include "NativeWadCheckpoint.h"
 #include "NativeWadHudData.h"
 #include "NativeWadInventoryView.h"
+#include "NativeWadEquipmentView.h"
 #include "NativeWadStockLayout.h"
 #include "NativeWadIdentification.h"
 #include "TextureResource.h"
@@ -1129,18 +1130,7 @@ void ANativeWadTownHUD::DrawService(const UNativeWadTownData& Content, const FWa
         Screen.Picture(TEXT("EQPBAR"), 209, 0);
         Screen.Button(BannerClose);
         Screen.Button(BagButton);
-        static_assert(UE_ARRAY_COUNT(ArmorBoxes) == NativeWadRules::EquipmentSlotCount);
-        for (int32 Location = 0; Location < NativeWadRules::EquipmentSlotCount; ++Location)
-        {
-            const int32 Slot = Player.WornSlots[Location];
-            if (Items.IsValidIndex(Slot)) { DrawItem(Items[Slot], ArmorBoxes[Location]); }
-        }
-        static_assert(UE_ARRAY_COUNT(JewelryBoxes) == NativeWadRules::JewelrySlotCount);
-        for (int32 Location = 0; Location < NativeWadRules::JewelrySlotCount; ++Location)
-        {
-            const int32 Slot = Player.GetJewelryInventorySlot(Location);
-            if (Items.IsValidIndex(Slot)) { DrawItem(Items[Slot], JewelryBoxes[Location]); }
-        }
+        NativeWadEquipmentView::Draw(*Canvas,*Catalog,Content,Player,Screen.Layout.Origin,Screen.Layout.Scale);
     }
     else
     {
