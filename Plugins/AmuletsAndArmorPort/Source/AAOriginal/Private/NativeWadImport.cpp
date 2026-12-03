@@ -20,10 +20,27 @@ void ConfigureWadLumen(FPostProcessSettings& Settings)
     Settings.LumenSceneLightingUpdateSpeed = 4.0f;
     Settings.bOverride_LumenFinalGatherLightingUpdateSpeed = true;
     Settings.LumenFinalGatherLightingUpdateSpeed = 4.0f;
+    ConfigureWadExposure(Settings);
+}
+
+void ConfigureWadExposure(FPostProcessSettings& Settings)
+{
     Settings.bOverride_AutoExposureMinBrightness = true;
     Settings.bOverride_AutoExposureMaxBrightness = true;
-    Settings.AutoExposureMinBrightness = -2.0f;
-    Settings.AutoExposureMaxBrightness = -2.0f;
+    Settings.AutoExposureMinBrightness = 0.0f;
+    Settings.AutoExposureMaxBrightness = 0.0f;
+    Settings.bOverride_AutoExposureMethod = true;
+    Settings.AutoExposureMethod = AEM_Manual;
+    Settings.bOverride_AutoExposureApplyPhysicalCameraExposure = true;
+    Settings.AutoExposureApplyPhysicalCameraExposure = false;
+    Settings.bOverride_AutoExposureBias = true;
+    Settings.AutoExposureBias = 0.0f;
+    Settings.bOverride_AutoExposureBiasCurve = true;
+    Settings.AutoExposureBiasCurve = nullptr;
+    Settings.bOverride_LocalExposureHighlightContrastScale = true;
+    Settings.bOverride_LocalExposureShadowContrastScale = true;
+    Settings.LocalExposureHighlightContrastScale = 1.0f;
+    Settings.LocalExposureShadowContrastScale = 1.0f;
 }
 
 #if WITH_EDITOR
@@ -3671,6 +3688,8 @@ bool SaveNativeWadItemRules(FOutputDevice& Output)
     Types.Append(CreatedItemTypes);
     const TSet<int32> DangerousItemTypes{825, 826, 827, 907}; // Typed USE/READY owners need rules and ordinary death-drop art.
     Types.Append(DangerousItemTypes);
+    const TSet<int32> UtilityItemTypes{60,117,143,359,369,378,384,401,956,4092};
+    Types.Append(UtilityItemTypes); // Include original non-shop utility and GET-only objects.
     for (const int32 Type : {411, 417, 418, 419, 432, 435, 604, 610, 612, 614, 615, 712, 954, 37569, 37573, 41669, 45765}) { Types.Add(Type); }
     for (const int32 Type : {352, 353, 606, 607, 616, 617, 618})
     {
@@ -3786,7 +3805,7 @@ bool SaveNativeWadItemRules(FOutputDevice& Output)
         Details.WorldRadius = Item.Radius;
         const FString MaterialPackage = Item.WorldMaterialPackage();
         const FString MaterialPath = MaterialPackage + TEXT(".") + FPackageName::GetShortName(MaterialPackage);
-        if ((NativeWadRules::CoinValueCopper(Type) > 0 || Type == 350 || Type == 351 || Type == 373 || Type == NativeWadRules::OrbOfDefense || OrdinaryTreasureTypes.Contains(Type) || CreatedItemTypes.Contains(Type) || DangerousItemTypes.Contains(Type))
+        if ((NativeWadRules::CoinValueCopper(Type) > 0 || Type == 350 || Type == 351 || Type == 373 || Type == NativeWadRules::OrbOfDefense || OrdinaryTreasureTypes.Contains(Type) || CreatedItemTypes.Contains(Type) || DangerousItemTypes.Contains(Type) || UtilityItemTypes.Contains(Type))
             && !FindObject<UMaterialInterface>(nullptr, *MaterialPath)
             && !FPackageName::DoesPackageExist(MaterialPackage) && !Import.SpriteMaterial(Item.AssetName(), Item.Picture))
         {

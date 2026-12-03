@@ -1,5 +1,8 @@
 #include "Modules/ModuleManager.h"
 #include "CoreMinimal.h"
+#include "Engine/Engine.h"
+#include "Misc/CoreDelegates.h"
+#include "SceneViewExtension.h"
 #include "Algo/AnyOf.h"
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
@@ -16,6 +19,7 @@
 #include "NativeWadImport.h"
 #include "NativeWadLevel.h"
 #include "NativeWadReview.h"
+#include "NativeWadEquipmentJourneyReview.h"
 #include "NativeWadSourceLightingReview.h"
 #include "SectorMeshBuilderActor.h"
 #include "Engine/SceneCapture2D.h"
@@ -36,9 +40,16 @@
 
 class FAAOriginalModule : public IModuleInterface, public FSelfRegisteringExec
 {
+    TSharedPtr<ISceneViewExtension, ESPMode::ThreadSafe> ExposureViewExtension;
+    void RegisterExposureViewExtension()
+    {
+        ExposureViewExtension = CreateWadExposureViewExtension();
+    }
 public:
     virtual void StartupModule() override
     {
+        if (GEngine && GEngine->ViewExtensions.IsValid()) { RegisterExposureViewExtension(); }
+        else { FCoreDelegates::OnPostEngineInit.AddRaw(this, &FAAOriginalModule::RegisterExposureViewExtension); }
 #if WITH_EDITOR
         if (GIsEditor && !IsRunningCommandlet())
         {
@@ -49,6 +60,8 @@ public:
 
     virtual void ShutdownModule() override
     {
+        FCoreDelegates::OnPostEngineInit.RemoveAll(this);
+        ExposureViewExtension.Reset();
 #if WITH_EDITOR
         if (GIsEditor && !IsRunningCommandlet())
         {
@@ -1311,6 +1324,10 @@ public:
                 else if (Review == TEXT("nightvision"))
                 {
                     bStarted = StartNativeWadNightVisionReview(InWorld, Output, ImageSize);
+                }
+                else if (Review.StartsWith(TEXT("equipmentmapping")) || Review.StartsWith(TEXT("equipmenttraction")))
+                {
+                    bStarted = StartNativeWadEquipmentJourneyReview(InWorld, Output, Review);
                 }
                 else if (Review == TEXT("magicmap") || Review == TEXT("magicmapreload"))
                 {

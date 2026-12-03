@@ -356,6 +356,8 @@ public:
     void CountBlockedScriptMissile() { ++ScriptMissilesBlocked; }
     void LockScriptDoorsNear(const FVector2D& Impact);
     int32 GetDoorLockStrength(int32 Sector);
+    int32 FindDoorFromView(const FVector& Position, const FVector& Direction, double Reach, ANativeWadPlayer* Player);
+    bool PickDoorLock(int32 Sector);
     bool ModifyDoorLocksNear(const FVector2D& Impact, bool bLock, double Radius);
     bool WriteCheckpoint(FWadLevelCheckpoint& Checkpoint, bool bDiscardProjectiles = false) const;
     bool RestoreCheckpoint(const FWadLevelCheckpoint& Checkpoint);

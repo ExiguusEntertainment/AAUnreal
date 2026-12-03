@@ -244,9 +244,10 @@ namespace
                     auto* Card=Current->SpawnActor<AActor>();if (!Card) { return Finish(Player,TEXT("swatch creation failed")); }
                     auto* Mesh=NewObject<UStaticMeshComponent>(Card);Card->SetRootComponent(Mesh);Mesh->SetStaticMesh(Plane);
                     auto* Material=UMaterialInstanceDynamic::Create(Parent,Card);
-                    // Stay above the tonemapper's near-black toe: .003 produced
-                    // less than one 8-bit code value, too little for this proof.
-                    const float Color=Index==3?0.05f:Index==1?0.8f:0.03f;
+                    // Use measurable dark grey and an HDR white reference at
+                    // neutral fixed exposure. The previous .03/.8 cards relied
+                    // on the old exposure boost to escape black / reach white.
+                    const float Color=Index==3?0.20f:Index==1?4.0f:0.20f;
                     Material->SetVectorParameterValue(TEXT("SwatchColor"),FLinearColor(Color,Color,Color,1));Mesh->SetMaterial(0,Material);
                     FLinearColor Actual;
                     if (!Material->GetVectorParameterValue(FMaterialParameterInfo(TEXT("SwatchColor")),Actual)

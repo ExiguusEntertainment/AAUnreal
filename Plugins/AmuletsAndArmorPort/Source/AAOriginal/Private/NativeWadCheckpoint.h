@@ -36,6 +36,8 @@ struct FWadSavedEncounter
     double BerserkSeconds = 0.0;
     UPROPERTY()
     int32 BerserkTargetLife = 0;
+    UPROPERTY()
+    bool bWasStolenFrom = false;
 };
 
 USTRUCT()

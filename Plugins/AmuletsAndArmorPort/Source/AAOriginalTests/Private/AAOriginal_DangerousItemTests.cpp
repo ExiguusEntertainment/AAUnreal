@@ -1,5 +1,7 @@
 #include "Misc/AutomationTest.h"
 #include "Misc/ScopeExit.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
 #include "Misc/OutputDeviceNull.h"
 #include "Components/InputComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -129,7 +131,7 @@ bool FAAOriginalDangerousItemSource::RunTest(const FString& Parameters)
     const auto* Catalog=static_cast<UNativeWadHudData*>(LoadObject<UObject>(nullptr,UNativeWadHudData::ObjectPath));
     if (!TestNotNull(TEXT("Refreshed saved item catalog exists"),Catalog)) { return false; }
     const int32 Types[]={825,826,827,907};
-    const uint8 Masks[]={DamageFlag(EProjectileDamage::Poison),DamageFlag(EProjectileDamage::Fire),NormalDamage,DamageFlag(EProjectileDamage::Electricity)};
+    const uint8 Masks[]={DamageFlag(EProjectileDamage::Poison),DamageFlag(EProjectileDamage::Piercing),NormalDamage,DamageFlag(EProjectileDamage::Electricity)};
     for (int32 I=0; I<4; ++I)
     {
         const auto* Item=Items.Find(Types[I]);
@@ -166,7 +168,7 @@ bool FAAOriginalDangerousPotionUse::RunTest(const FString& Parameters)
     using namespace AAOriginalDangerousItemTests;
     using namespace NativeWadRules;
     const int32 Types[]={825,826,827};
-    const uint8 Masks[]={DamageFlag(EProjectileDamage::Poison),DamageFlag(EProjectileDamage::Fire),NormalDamage};
+    const uint8 Masks[]={DamageFlag(EProjectileDamage::Poison),DamageFlag(EProjectileDamage::Piercing),NormalDamage};
     const int32 ResistAmulets[]={606,607,0};
     for (int32 I=0; I<3; ++I)
     {
@@ -181,6 +183,7 @@ bool FAAOriginalDangerousPotionUse::RunTest(const FString& Parameters)
             const auto Hit=ResolvePlayerDamage(1000,Masks[I],P->GetResistanceMask(),0,P->GetArmorRating());
             if (!TestTrue(TEXT("Bound LeftControl invokes the actual USE trigger"),F.Press(EKeys::LeftControl))) { return false; }
             TestEqual(TEXT("USE applies the typed health formula including resistance and shielding"),P->GetHealth(),H-Hit.Health);
+            if(Types[I]==826){TestEqual(TEXT("Shipped piercing potion ignores magic armor and unrelated fire resistance"),H-P->GetHealth(),1000);}
             TestEqual(TEXT("Poison USE applies the typed poison side effect"),P->GetPoisonLevel(),Poison+Hit.Poison);
             TestEqual(TEXT("These typed actions do not spend mana"),P->GetMana(),M);
             TestEqual(TEXT("The used owner is consumed exactly once"),P->GetItemCount(Types[I]),0);
@@ -188,6 +191,14 @@ bool FAAOriginalDangerousPotionUse::RunTest(const FString& Parameters)
             TestEqual(TEXT("Consumption clears ready ownership"),P->GetReadyItem(),0);
         }
     }
+    FDangerousItemFixture Pierce(nullptr,TEXT("?WadClass=4?WadItems=309,310,311,312,313,314,315,316,317"));
+    if(!Pierce.Valid()||!Pierce.Wear(415,Ring1Slot)||!Pierce.Cast(TEXT("789"))||!Pierce.Player->CollectItem(826)||!Pierce.Ready(826)){return false;}
+    const int32 PierceHealth=Pierce.Player->GetHealth();
+    const auto ResistedPierce=ResolvePlayerDamage(1000,DamageFlag(EProjectileDamage::Piercing),Pierce.Player->GetResistanceMask(),0,Pierce.Player->GetArmorRating());
+    if(!TestTrue(TEXT("Ordinary source Spirit Shield cast supplies real piercing resistance"),(Pierce.Player->GetResistanceMask()&DamageFlag(EProjectileDamage::Piercing))!=0)
+        ||!Pierce.Press(EKeys::LeftControl)){return false;}
+    TestEqual(TEXT("Actual potion826 respects piercing resistance then source armor ordering"),Pierce.Player->GetHealth(),PierceHealth-ResistedPierce.Health);
+    TestTrue(TEXT("Resisted piercing is distinct from unresisted armor bypass"),ResistedPierce.Health<1000);
     FDangerousItemFixture Protected;
     if (!Protected.Valid() || !Protected.Cast(TEXT("1547"))) { return false; }
     for (int32 Type : Types)
@@ -322,5 +333,63 @@ bool FAAOriginalDangerousItemOwnership::RunTest(const FString& Parameters)
     TestEqual(TEXT("Checkpoint restoration contains one wand"),Restored.Player->GetItemCount(907),1);
     Restored.Player->SwapMouseAndReady(); Restored.Player->SwapMouseAndReady();
     TestEqual(TEXT("Only a later actual reREADY charges the restored wand"),Restored.Player->GetHealth(),F.Player->GetHealth()-200);
+    return true;
+}
+
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalShippedPotion826,"AAOriginal.WAD.Gameplay.ShippedPotion826Authority",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalShippedPotion826::RunTest(const FString&)
+{
+    using namespace NativeWadRules;
+    const FString Source=FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal/INVDESC");
+    FString Text,Error;TArray<uint8> Compiled,Archive;
+    if(!FFileHelper::LoadFileToString(Text,*(Source/TEXT("DES00826.TXT")))||!FFileHelper::LoadFileToArray(Compiled,*(Source/TEXT("DES00826")))
+        ||!FFileHelper::LoadFileToArray(Archive,*(Source/TEXT("INVDESC.RES")))){return false;}
+    TestTrue(TEXT("Original authoring TXT explicitly specifies fire"),Text.Contains(TEXT("TAKE FIRE DAMAGE")));
+    if(!TestEqual(TEXT("Original compiled item record is71 bytes"),Compiled.Num(),71)||Archive.Num()<14){return false;}
+    TestEqual(TEXT("Shipped second effect is PIERCING opcode43, not FIRE39"),int32(Compiled[12]),43);
+    const auto U32=[&](int32 At){return uint32(Archive[At])|(uint32(Archive[At+1])<<8)|(uint32(Archive[At+2])<<16)|(uint32(Archive[At+3])<<24);};
+    const uint32 Index=U32(4),DirectorySize=U32(8);const uint32 Count=uint32(Archive[12])|(uint32(Archive[13])<<8);
+    if(!TestTrue(TEXT("Actual source archive directory bounds"),U32(0)==0x21736552&&uint64(Count)*39==DirectorySize&&uint64(Index)+DirectorySize<=uint64(Archive.Num()))){return false;}
+    int32 Matches=0;
+    for(uint32 I=0;I<Count;++I)
+    {
+        const int32 At=int32(Index+I*39);const ANSICHAR Name[]="DES00826";
+        if(FMemory::Memcmp(Archive.GetData()+At+4,Name,8)||Archive[At+12]!=0){continue;}
+        const uint32 Offset=U32(At+18),Length=U32(At+22);
+        if(!TestTrue(TEXT("Packed compiled826 entry bounds"),Length==71&&uint64(Offset)+Length<=uint64(Archive.Num()))){return false;}
+        TestTrue(TEXT("Actual gameplay archive exactly matches validated loose compiled record"),!FMemory::Memcmp(Archive.GetData()+Offset,Compiled.GetData(),71));++Matches;
+    }
+    if(!TestEqual(TEXT("Exactly one unambiguous shipped descriptor826"),Matches,1)){return false;}
+    TMap<int32,FWadAuthoredItem> Items;FOutputDeviceNull Log;
+    if(!ReadWadAuthoredItems({826},Items,Log)||!Items.Contains(826)){return false;}
+    const auto Good=Items[826].Details;
+    TestEqual(TEXT("Imported rule follows shipped piercing authority"),Good.UseDamageMask,DamageFlag(EProjectileDamage::Piercing));
+    TestEqual(TEXT("Imported amount is the validated compiled word"),Good.UseDamagePower,1000);
+    TestTrue(TEXT("Applying validated source again is idempotent"),ApplyWadShippedPotion826Rule(Compiled,Items[826].Details,Error));
+    for(int32 Case=0;Case<12;++Case)
+    {
+        TArray<uint8> Bad=Compiled;
+        switch(Case)
+        {
+        case 0:Bad.Reset();break; // missing payload
+        case 1:Bad.Pop();break;
+        case 2:Bad.Add(0);break;
+        case 3:Bad[0]=3;break; // wrong category
+        case 4:Bad[4]=3;break; // damage moved to READY
+        case 5:Bad[12]=39;break; // authoring fire is not shipped826
+        case 6:Bad[27]=1;break; // unexpected duration
+        case 7:Bad[29]^=1;break; // changed power
+        case 8:Bad[19]^=1;break; // different message/item identity
+        case 9:Bad[68]=0;break; // changed class permissions
+        case 10:Bad[70]=1;break; // unique flag
+        case 11:Bad[17]=43;break; // hidden unused-slot effect
+        }
+        auto Kept=Good;
+        TestFalse(TEXT("Missing/malformed compiled source refuses rather than fallback to authoring"),ApplyWadShippedPotion826Rule(Bad,Kept,Error));
+        TestTrue(TEXT("Refusal preserves the entire prior valid dangerous rule"),Kept.UseDamagePower==Good.UseDamagePower&&Kept.UseDamageMask==Good.UseDamageMask
+            &&Kept.Description==Good.Description&&Kept.StackLimit==Good.StackLimit&&Kept.bConsumed==Good.bConsumed&&Kept.UsableClasses==Good.UsableClasses);
+    }
     return true;
 }

@@ -837,14 +837,15 @@ void ANativeWadGuardian::DropDefeatTreasure()
     if (bDefeatTreasureHandled) { return; }
     bDefeatTreasureHandled = true;
     const int32 SourceType = GetLookSourceType(); // The known legacy Guardian tags also establish its original treasure identity.
-    if (ResolveWadCreatureTreasure(SourceType, 0).ItemType == 0) { return; }
+    if (!bWasStolenFrom && ResolveWadCreatureTreasure(SourceType, 0).ItemType == 0) { return; }
     const TActorIterator<ANativeWadLevel> Level(GetWorld());
     if (!Level) { return; } // Isolated combat fixtures can run without a native map.
     const UNativeWadHudData* Catalog = UNativeWadHudData::LoadCatalog();
     const int32 OffsetX = uint16(FMath::Rand32()) % 6 - 3;
     const int32 OffsetY = uint16(FMath::Rand32()) % 6 - 3;
     const FWadCreatureTreasure Treasure = ResolveWadCreatureTreasure(SourceType, uint16(FMath::Rand32()));
-    const FWadCreatureTreasure Drops[] = {Treasure, {Treasure.AdditionalItemType}};
+    const TArray<FWadCreatureTreasure> Drops = bWasStolenFrom ? ResolveWadTreasureAfterTheft(SourceType)
+        : TArray<FWadCreatureTreasure>{Treasure, {Treasure.AdditionalItemType}};
     for (const auto& DropData : Drops)
     {
         if (DropData.ItemType == 0) { continue; }
@@ -970,6 +971,7 @@ void ANativeWadGuardian::ResetForGenerator()
     DipperTime = 0.0;
     bHasTarget = false;
     bDefeatTreasureHandled = false;
+    bWasStolenFrom = false;
     Sprite->SetMaterial(0, StandingMaterial);
     GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
     GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Block);
@@ -1294,7 +1296,7 @@ int32 ANativeWadPickup::GetAmmoQuantity() const
 bool ANativeWadPickup::Collect(ANativeWadPlayer& Player)
 {
     if (ItemType <= 0 || bCollectionCommitted || IsActorBeingDestroyed() || !IsAvailable()) { return false; }
-    if (ItemType == NativeWadPickupMetadata::JournalObjectType)
+    if (ItemType == NativeWadPickupMetadata::JournalObjectType || ItemType == 378)
     {
         // A journal scroll's GET effect consumes the world object immediately. It never needs
         // a carried-object identity; withdrawing a physical page is separate inventory work.
@@ -1307,8 +1309,8 @@ bool ANativeWadPickup::Collect(ANativeWadPlayer& Player)
         if (!Image || !Travel)
         {
             Player.ShowInteractionMessage(TEXT("You cannot read this journal entry."));
-            UE_LOG(LogTemp, Warning, TEXT("Cannot collect source journal object373: recorded=%d, page=%u, saved picture=%d, travel=%d."),
-                bAccessoryDataRecorded, uint32(AccessoryData), Image != nullptr, Travel != nullptr);
+            UE_LOG(LogTemp, Warning, TEXT("Cannot collect source journal object%d: recorded=%d, page=%u, saved picture=%d, travel=%d."),
+                ItemType, bAccessoryDataRecorded, uint32(AccessoryData), Image != nullptr, Travel != nullptr);
             return false;
         }
         const bool bAlready = Travel->JournalPages.Contains(AccessoryData);

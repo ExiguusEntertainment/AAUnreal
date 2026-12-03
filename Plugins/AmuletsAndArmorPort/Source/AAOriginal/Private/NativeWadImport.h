@@ -6,8 +6,11 @@ struct FPostProcessSettings;
 class UWorld;
 class UTexture2D;
 class UMaterialInterface;
+class ISceneViewExtension;
 
 void ConfigureWadLumen(FPostProcessSettings& Settings);
+AAORIGINAL_API void ConfigureWadExposure(FPostProcessSettings& Settings);
+AAORIGINAL_API TSharedRef<ISceneViewExtension, ESPMode::ThreadSafe> CreateWadExposureViewExtension();
 
 #if WITH_EDITOR
 AAORIGINAL_API bool MatchesNativeWadShieldFrameTexture(UTexture2D& Texture, bool bLegacy);

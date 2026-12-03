@@ -64,6 +64,49 @@ inline FWadCreatureTreasure ResolveWadCreatureTreasure(int32 SourceType, uint16 
     }
 }
 
+// CRELOGIC.C CreatureStolenFrom is deliberately a different table from death
+// treasure: e.g. an Elf Archer yields one copper, not its quiver.
+inline int32 ResolveWadStolenTreasure(int32 SourceType, uint16 Roll)
+{
+    switch (SourceType)
+    {
+    case 1002: return (Roll & 1) ? 102 : 362;
+    case 1006: case 37866: return 104;
+    case 1011: case 16368: return 202;
+    case 1018: return 100;
+    case 1019: return (Roll & 1) ? 202 : 822;
+    case 33787: return (Roll & 1) ? 202 : 825;
+    case 1032: return 416;
+    case 1035: return 818;
+    case 1036: return 106;
+    case 3000: case 3003: return 101;
+    case 3001: case 3002: case 4080: return 102;
+    case 24560: return 103;
+    case 33803: return 32968;
+    case 37883: return 234;
+    case 46075: return 415;
+    case 50158: return 417;
+    case 54268: return 908;
+    default: return 0;
+    }
+}
+
+inline TArray<FWadCreatureTreasure> ResolveWadTreasureAfterTheft(int32 SourceType)
+{
+    // CRELOGIC.C's stolen-from death branch retains these authored drops.
+    // Exiguus' orb and Elymas' notes are the native separate DefeatPickups.
+    switch (SourceType)
+    {
+    case 1008: return {{147, 2, 6}};
+    case 1009: return {{144, 0, 12}};
+    case 1014: return {{145, 3, 6}};
+    case 1015: return {{149, INDEX_NONE, 0, 6}, {373, INDEX_NONE, 0, 644}, {373, INDEX_NONE, 0, 647}};
+    case 37883: return {{373, INDEX_NONE, 0, 672}};
+    case 46075: return {{234}};
+    default: return {};
+    }
+}
+
 enum class EWadBoltEffect : uint8
 {
     Damage,
@@ -194,6 +237,10 @@ public:
     int32 GetRegeneratedHealth() const { return RegeneratedHealth; }
     double GetDipDepth() const;
     bool HasHandledDefeatTreasure() const { return bDefeatTreasureHandled; }
+    bool HasBeenStolenFrom() const { return bWasStolenFrom; }
+    void RestoreStolenFrom(bool bStolen) { bWasStolenFrom = bStolen; }
+    bool StealTreasure(ANativeWadPlayer& Player);
+    void AlertToThief(ANativeWadPlayer& Player);
     UFUNCTION(BlueprintPure, Category="WAD|Creature")
     UMaterialInterface* GetPortraitMaterial() const { return StandingMaterial.Get(); }
     FVector2D GetPortraitSize() const;
@@ -243,6 +290,7 @@ private:
     void FireBolt(AActor& Target);
     void DropDefeatTreasure();
     bool bDefeatTreasureHandled = false;
+    bool bWasStolenFrom = false;
     bool TickDipper(float DeltaSeconds, bool bRise);
     bool CanMoveOnLiquid(const FVector& Direction, float DeltaSeconds) const;
     TWeakObjectPtr<ANativeWadLevel> DipperLevel;

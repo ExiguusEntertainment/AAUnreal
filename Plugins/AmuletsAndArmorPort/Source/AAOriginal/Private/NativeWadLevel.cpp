@@ -181,9 +181,28 @@ void ANativeWadLevel::LockScriptDoorsNear(const FVector2D& Impact)
 
 bool ANativeWadLevel::UseDoorFromView(const FVector& Position, const FVector& Direction, double Reach, ANativeWadPlayer* Player)
 {
+    const int32 Sector = FindDoorFromView(Position, Direction, Reach, Player);
+    return Sector != INDEX_NONE && UseDoorForPlayer(Sector, Player);
+}
+
+bool ANativeWadLevel::PickDoorLock(int32 Sector)
+{
+    InitializeTopology();
+    if (!HasAuthority() || !DoorBySector.Contains(Sector)) { return false; }
+    const int32 Before = GetDoorLockStrength(Sector);
+    if (Before == 0) { return false; }
+    const int32 After = Before == NativeWadRules::AbsoluteDoorLock ? 0 : FMath::Max(0, Before - 10);
+    ScriptLockedDoors.Remove(Sector);
+    DoorLockStrengths.Add(Sector, After);
+    if (After == 0 && Doors[DoorBySector.FindChecked(Sector)].RequiredItem > 0) { UnlockedItemDoors.Add(Sector); }
+    return true;
+}
+
+int32 ANativeWadLevel::FindDoorFromView(const FVector& Position, const FVector& Direction, double Reach, ANativeWadPlayer* Player)
+{
     if (!GetWorld() || !GetWorld()->IsGameWorld() || !FMath::IsFinite(Reach) || Reach <= 0.0)
     {
-        return false;
+        return INDEX_NONE;
     }
     InitializeTopology();
     const FTransform& MapTransform = GetActorTransform();
@@ -231,14 +250,14 @@ bool ANativeWadLevel::UseDoorFromView(const FVector& Position, const FVector& Di
     }
     if (ClosestDoor == INDEX_NONE)
     {
-        return false;
+        return INDEX_NONE;
     }
     // Test the path up to the door boundary, allowing for its thin collision box.
     const FVector BeforeDoor = FMath::Lerp(Position, End, FMath::Max(0.0, Closest - 0.5 / Reach));
     FHitResult Hit;
     FCollisionQueryParams Query(SCENE_QUERY_STAT(UseNativeWadDoor), true, Player);
     Query.bFindInitialOverlaps = false;
-    return !GetWorld()->LineTraceSingleByChannel(Hit, Position, BeforeDoor, ECC_Visibility, Query) && UseDoorForPlayer(ClosestDoor, Player);
+    return !GetWorld()->LineTraceSingleByChannel(Hit, Position, BeforeDoor, ECC_Visibility, Query) ? ClosestDoor : INDEX_NONE;
 }
 
 void ANativeWadLevel::Tick(float DeltaSeconds)

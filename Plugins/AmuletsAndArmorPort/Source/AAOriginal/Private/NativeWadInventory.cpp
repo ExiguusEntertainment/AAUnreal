@@ -415,8 +415,9 @@ bool ANativeWadPlayer::CreateWadItemInMouseHandWithAccessoryData(int32 Type,int3
 
 bool ANativeWadPlayer::CreateCarriedItemInMouseHand(int32 Type,bool bRecorded,int32 AccessoryData)
 {
-    // EFFECT.C CREATE_OBJECT checks the hand after SPELLS.C has charged mana.
-    // It adds an ordinary inventory object without a GET/identify/use trigger.
+    // This native ownership constructor does not replay GET. Pickup/theft
+    // callers apply GET separately; physical journal transfers must retain
+    // their carried identity. Source spell targets here are ordinary objects.
     if (GetMouseHandItem() != 0)
     {
         ShowInteractionMessage(TEXT("Can't create while item is in hand."));
@@ -469,9 +470,17 @@ void ANativeWadPlayer::ApplyReadiedTypedItemEffect()
     // Native checkpoint/travel restoration rebuilds ownership without charging
     // another one-shot cost, unlike the original character-load reREADY loop.
     if (IsDefeated() || !CanUseWadItem(GetReadyItem())) { return; }
-    if (const FWadInventoryDetails* Rules = GetItemRules(GetReadyItem());
-        Rules && Rules->ReadyDamagePower > 0 && Rules->ReadyDamageMask)
-    { ReceiveTypedHit(Rules->ReadyDamagePower, Rules->ReadyDamageMask); }
+    if (const FWadInventoryDetails* Rules = GetItemRules(GetReadyItem()))
+    {
+        // Defense has an existing guarded READY path above; the other raw
+        // health modifiers use the same liveness-aware source health rules.
+        if (GetReadyItem() != OrbOfDefense && Rules->ReadyHealth < 0)
+        { ReceiveEncounterHit(-Rules->ReadyHealth); }
+        else if (Rules->ReadyHealth > 0)
+        { Health = FMath::Min(MaxHealth, Health + Rules->ReadyHealth); }
+        if (!IsDefeated() && Rules->ReadyDamagePower > 0 && Rules->ReadyDamageMask)
+        { ReceiveTypedHit(Rules->ReadyDamagePower, Rules->ReadyDamageMask); }
+    }
 }
 
 void ANativeWadPlayer::ApplyReadiedDefenseOrbEffect()
@@ -555,6 +564,8 @@ void ANativeWadPlayer::UseReadyHand()
         return;
     }
     if (UseIdentificationItem(ReadySlot)) { return; }
+    if (const FWadInventoryDetails* Rules = GetItemRules(Type); Rules && Rules->bThieving)
+    { RecordItemUseIdentification(Type); TryWadThieving(); return; }
     if (Type == Crossbow)
     {
         FireCrossbow();
@@ -859,6 +870,9 @@ void ANativeWadPlayer::UseConsumable(const FWadInventoryDetails& Details)
     {
         RemoveInventorySlot(ReadySlot);
     }
+    if (Details.Experience > 0) { AwardExperience(Details.Experience); }
+    if (Details.EarthquakeTicks > 0) { StartWadEarthquake(Details.EarthquakeTicks / double(TicksPerSecond)); }
+    if (Details.BlinkDistance > 0) { BlinkWadForward(Details.BlinkDistance); }
     // Native damage dispatch can immediately drop the inventory on defeat.
     // Detach a consumed potion first so its USE cannot also create a death drop.
     if (Details.UseDamagePower > 0 && Details.UseDamageMask)
@@ -873,7 +887,9 @@ void ANativeWadPlayer::UseConsumable(const FWadInventoryDetails& Details)
     }
     if (!IsDefeated())
     {
-        ShowInteractionMessage(BeforePoison > 0 && Details.PoisonDivisor > 1
+        ShowInteractionMessage(Details.EarthquakeTicks > 0 ? FString(TEXT("The ground shakes around you!!"))
+            : Details.Experience > 0 ? FString::Printf(TEXT("You gained %d experience."), Details.Experience)
+            : BeforePoison > 0 && Details.PoisonDivisor > 1
             ? PoisonLevel == 0 ? FString(TEXT("Your body is cleansed of all poison.")) : FString(TEXT("The poison in your body is less."))
             : Type == Berry ? FString(TEXT("You get berry juice all over your face."))
             : FString::Printf(TEXT("Used %s"), *GetInventoryItemDescription(Type)));

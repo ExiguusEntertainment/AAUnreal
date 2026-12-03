@@ -19,6 +19,7 @@
 #include "NativeWadHudData.h"
 #include "NativeWadNightVision.h"
 #include "NativeWadLevel.h"
+#include "NativeWadImport.h"
 #include "NativeWadMovement.h"
 #include "NativeWadScenery.h"
 #include "NativeWadTown.h"
@@ -49,6 +50,8 @@ ANativeWadPlayer::ANativeWadPlayer(const FObjectInitializer& ObjectInitializer)
     ViewCamera->SetupAttachment(GetCapsuleComponent());
     ViewCamera->SetRelativeLocation(FVector(0, 0, BaseEyeHeight));
     ViewCamera->bUsePawnControlRotation = true;
+    ConfigureWadExposure(ViewCamera->PostProcessSettings);
+    ViewCamera->SetPostProcessBlendWeight(1.0f);
 }
 
 void ANativeWadPlayer::CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult)
@@ -1057,6 +1060,27 @@ bool ANativeWadPlayer::CollectItemWithAccessoryData(int32 Type,int32 AccessoryDa
 
 bool ANativeWadPlayer::CollectCarriedItem(int32 Type,bool bRecorded,int32 AccessoryData)
 {
+    if (const FWadInventoryDetails* Rules = GetItemRules(Type); Rules && Rules->GetCoinCopper > 0)
+    {
+        auto* Travel = GetGameInstance() ? GetGameInstance()->GetSubsystem<UNativeWadTravelState>() : nullptr;
+        if (!Travel || Travel->Quest.GetWalletCopper() > FWadQuestProgress::WalletLimit - Rules->GetCoinCopper)
+        { ShowInteractionMessage(TEXT("Your purse cannot hold any more coins.")); return false; }
+        Travel->Quest.SetWalletCopper(Travel->Quest.GetWalletCopper() + Rules->GetCoinCopper);
+        ShowInteractionMessage(FString::Printf(TEXT("Picked up %d copper worth of coins"), Rules->GetCoinCopper));
+        return true;
+    }
+    // Gold pouches perform their GET effect immediately rather than becoming
+    // a carried object. Zero AccData means ten gold in EFFECT_MOD_PLAYER_WEALTH.
+    if (Type == 60)
+    {
+        auto* Travel = GetGameInstance() ? GetGameInstance()->GetSubsystem<UNativeWadTravelState>() : nullptr;
+        const int64 Copper = int64(bRecorded && AccessoryData > 0 ? AccessoryData : 10) * 100;
+        if (!Travel || Travel->Quest.GetWalletCopper() > FWadQuestProgress::WalletLimit - Copper)
+        { ShowInteractionMessage(TEXT("Your purse cannot hold any more coins.")); return false; }
+        Travel->Quest.SetWalletCopper(Travel->Quest.GetWalletCopper() + Copper);
+        ShowInteractionMessage(FString::Printf(TEXT("Picked up %lld gold"), Copper / 100));
+        return true;
+    }
     const bool bCoin = CoinValueCopper(Type) > 0;
     if (bCoin && !AddCoinsToPurse(Type))
     {

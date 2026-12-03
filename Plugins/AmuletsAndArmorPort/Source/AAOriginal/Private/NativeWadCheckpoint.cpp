@@ -206,7 +206,8 @@ bool ANativeWadLevel::WriteCheckpoint(FWadLevelCheckpoint& Checkpoint, bool bDis
             const FName TargetTag = Target && !Target->Tags.IsEmpty() ? Target->Tags[0] : NAME_None;
             Checkpoint.Encounters.Add(Encounter->Tags[0], {Encounter->GetActorTransform(), Encounter->GetEncounterHealth(),
                 Encounter->GetPoisonLevel(), Encounter->GetPoisonTime(), Encounter->GetSlowSeconds(), Encounter->GetEarthboundSeconds(),
-                Encounter->GetCreatureLife(), TargetTag, Encounter->GetBerserkSeconds(), Encounter->GetBerserkTargetLife()});
+                Encounter->GetCreatureLife(), TargetTag, Encounter->GetBerserkSeconds(), Encounter->GetBerserkTargetLife(),
+                Encounter->HasBeenStolenFrom()});
         }
     }
     return true;
@@ -483,6 +484,7 @@ bool ANativeWadLevel::RestoreCheckpoint(const FWadLevelCheckpoint& Checkpoint)
                 Encounter->RestorePoison(State->Poison, State->PoisonTime);
                 Encounter->RestoreControlEffects(State->SlowSeconds, State->EarthboundSeconds);
                 Encounter->RestoreCreatureLife(State->CreatureLife);
+                Encounter->RestoreStolenFrom(State->bWasStolenFrom);
                 RestoredEncounters.Add(Encounter->Tags[0], *Encounter);
             }
         }

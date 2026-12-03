@@ -49,6 +49,18 @@ struct FWadInventoryDetails
     UPROPERTY()
     int32 Water = 0;
     UPROPERTY()
+    int32 Experience = 0;
+    UPROPERTY()
+    int32 EarthquakeTicks = 0;
+    UPROPERTY()
+    int32 BlinkDistance = 0;
+    UPROPERTY()
+    bool bThieving = false;
+    UPROPERTY()
+    int32 ReadyHealth = 0;
+    UPROPERTY()
+    int32 GetCoinCopper = 0;
+    UPROPERTY()
     int32 PoisonDivisor = 1;
     UPROPERTY()
     bool bUsable = false;

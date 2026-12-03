@@ -153,6 +153,7 @@ public:
     bool TradeWadTownItem(int32 Selection, bool bSelling, bool bBank);
     bool RentWadRoom(int32 Room);
     void AwardExperience(int32 Amount);
+    bool TryWadThieving();
 
     static constexpr float CapsuleRadius = 10.0f;
     static constexpr float CapsuleHalfHeight = 27.0f;
@@ -303,6 +304,7 @@ private:
     double ShieldSeconds[NativeWadRules::ShieldPotionLast - NativeWadRules::ShieldPotionFirst + 1] = {};
     bool bOnWaterSurface = false;
     double QuakeTime = 0.0;
+    double LastWadThievingTime = 0.0;
     bool bRestoreCheckpointOnTick = false;
     bool bRestoreVisitedOnTick = true;
     bool bCheckpointRestored = false;

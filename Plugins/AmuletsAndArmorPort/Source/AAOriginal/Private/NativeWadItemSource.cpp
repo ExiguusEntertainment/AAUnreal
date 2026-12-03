@@ -128,6 +128,15 @@ namespace
             }
             const FString Trigger = Field(TEXT("EFFECT TRIGGER"), Index + 2, EndEffect);
             const int32 Power = FCString::Atoi(*Field(TEXT("EFFECT POWER"), Index + 2, EndEffect));
+            if (Trigger == TEXT("GET") && Name == TEXT("TAKE COIN"))
+            {
+                TArray<FString> Data;
+                Field(TEXT("EFFECT DATA"), Index + 2, EndEffect).ParseIntoArray(Data, TEXT(","), false);
+                int32 Denomination, Quantity;
+                if (Data.Num() == 3 && LexTryParseString(Denomination, *Data[0]) && LexTryParseString(Quantity, *Data[1])
+                    && Denomination >= 0 && Denomination < 4 && Quantity >= 0 && Quantity <= MAX_uint16)
+                { Details.GetCoinCopper += Quantity * CoinValueCopper(100 + 2 * Denomination); }
+            }
             if (Trigger == TEXT("USE") && (Type == TEXT("POTION") || Type == TEXT("SCROLL") || Type == TEXT("FOODSTUFF"))
                 && Name != TEXT("DISPLAY CANNED MESSAGE") && Name != TEXT("PLAY LOCAL SOUND")
                 && Name != TEXT("PLAY AREA SOUND") && Name != TEXT("COLOR FLASH"))
@@ -166,6 +175,7 @@ namespace
                     : SubEffect == TEXT("INVISIBLE") ? InvisibleStatus
                     : SubEffect == TEXT("STICKY FEET") ? StickyFeetStatus
                     : SubEffect == TEXT("NIGHT VISION") ? NightVisionStatus
+                    : SubEffect == TEXT("WATER BREATHING") ? WaterBreathingStatus
                     : SubEffect == TEXT("INVULNERABLE") ? InvulnerableStatus
                     : SubEffect == TEXT("TRANSLUCENT") ? TranslucentStatus
                     : SubEffect == TEXT("STRENGTH MOD") ? StrengthStatus
@@ -207,6 +217,8 @@ namespace
                     bUnknownUse = true;
                 }
             }
+            else if (Trigger == TEXT("READY") && Name == TEXT("MOD PLAYER HEALTH"))
+            { Details.ReadyHealth += Power; }
             else if (Trigger == TEXT("USE"))
             {
                 if (Name == TEXT("IDENTIFY READIED")) { Details.IdentificationScope = 1; }
@@ -215,12 +227,18 @@ namespace
                 else if (Name == TEXT("MOD PLAYER MANA")) { Details.Mana += Power; }
                 else if (Name == TEXT("MOD PLAYER FOOD")) { Details.Food += Power; }
                 else if (Name == TEXT("MOD PLAYER WATER")) { Details.Water += Power; }
+                else if (Name == TEXT("MOD PLAYER EXPERIENCE")) { Details.Experience += Power; }
+                else if (Name == TEXT("TRIGGER EARTHQUAKE"))
+                { Details.EarthquakeTicks = FCString::Atoi(*Field(TEXT("EFFECT DURATION"), Index + 2, EndEffect)); }
+                else if (Name == TEXT("JUMP FORWARD")) { Details.BlinkDistance = Power; }
+                else if (Name == TEXT("ACTIVATE THIEVING")) { Details.bThieving = true; }
                 else if (Name == TEXT("HALVE PLAYER POISON LEVEL")) { Details.PoisonDivisor = 2; }
                 // DES00807 uses SET PLAYER POISON LEVEL with the default power of zero.
                 // Reuse the existing clear representation; unsupported nonzero setters stay unusable.
                 else if (Name == TEXT("REMOVE PLAYER POISON") || (Name == TEXT("SET PLAYER POISON LEVEL") && Power == 0))
                 { Details.PoisonDivisor = MAX_int32; }
-                else if (Name != TEXT("DISPLAY CANNED MESSAGE") && Name != TEXT("PLAY LOCAL SOUND")) { bUnknownUse = true; }
+                else if (Name != TEXT("DISPLAY CANNED MESSAGE") && Name != TEXT("PLAY LOCAL SOUND")
+                    && Name != TEXT("PLAY AREA SOUND") && Name != TEXT("COLOR FLASH")) { bUnknownUse = true; }
             }
             else if (Type == TEXT("WEAPON") && Trigger == TEXT("READY") && Name == TEXT("READY WEAPON"))
             {
@@ -235,6 +253,7 @@ namespace
             Index = EndEffect;
         }
         Details.bUsable = !bUnknownUse && (Details.Health || Details.Mana || Details.Food || Details.Water
+            || Details.Experience || Details.EarthquakeTicks > 0 || Details.BlinkDistance > 0 || Details.bThieving
             || Details.PoisonDivisor > 1 || Details.IdentificationScope > 0 || Details.UseDamagePower > 0 || (Details.Status != INDEX_NONE && Details.StatusTicks > 0));
 
         if (Details.WeaponDamage <= 0)
@@ -390,6 +409,34 @@ FString FWadAuthoredItem::WorldMaterialPackage() const
     return TEXT("/Game/WadInterface/Inventory/Things/M_") + AssetName();
 }
 
+bool ApplyWadShippedPotion826Rule(TConstArrayView<uint8> Bytes,FWadInventoryDetails& Details,FString& Error)
+{
+    // EQUIP.H T_equipItemDescriptionBorland:3 header bytes,8 triggers,
+    //8 opcodes,8x3 little-endian words, destroy trigger, class mask, unique.
+    // Source EFFECT.H: USE=2, DISPLAY_CANNED_MESSAGE=23, TAKE_PIERCING=43.
+    // INVDESC.RES has this same exact record; the authoring TXT says FIRE.
+    const auto Refuse=[&](){Error=TEXT("Missing or changed shipped DES00826 record; refusing an unvalidated authoring-TXT fallback.");return false;};
+    if(Bytes.Num()!=71||Bytes[0]!=4||Bytes[1]!=255||Bytes[2]!=3){return Refuse();}
+    const auto Word=[&](int32 At){return uint16(uint16(Bytes[At])|(uint16(Bytes[At+1])<<8));};
+    for(int32 I=0;I<8;++I)
+    {
+        const uint8 Trigger=I<2?2:0;const uint8 Opcode=I==0?23:I==1?43:0;
+        if(Bytes[3+I]!=Trigger||Bytes[11+I]!=Opcode||Word(19+6*I)!=(I==0?826:0)
+            ||Word(21+6*I)!=0||Word(23+6*I)!=(I==1?1000:0)){return Refuse();}
+    }
+    if(Bytes[67]!=2||Word(68)!=NativeWadRules::AllClasses||Bytes[70]!=0){return Refuse();}
+    // Keep the independently parsed source metadata and all prior details
+    // unchanged unless both the narrow compiled schema and TXT base agree.
+    if(Details.SourceCategory!=4||Details.StackLimit!=Bytes[2]||!Details.bConsumed||!Details.bUsable||!Details.bIdentifyOnUse
+        ||Details.UseDamagePower!=Word(29)||Details.ReadyDamagePower!=0
+        ||(Details.UseDamageMask!=NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Fire)
+            &&Details.UseDamageMask!=NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Piercing)))
+    {Error=TEXT("Authoring base826 changed outside the audited shipped-damage mismatch; refusing partial rule replacement.");return false;}
+    Details.UseDamagePower=Word(29);
+    Details.UseDamageMask=NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Piercing);
+    Error.Reset();return true;
+}
+
 bool ReadWadAuthoredItems(const TSet<int32>& ThingTypes, TMap<int32, FWadAuthoredItem>& Items, FOutputDevice& Output)
 {
     const FString Source = FPaths::ProjectDir() /
@@ -409,6 +456,7 @@ bool ReadWadAuthoredItems(const TSet<int32>& ThingTypes, TMap<int32, FWadAuthore
         const FString InventoryPath = Source / TEXT("INVDESC") / File;
         if (!FPaths::FileExists(InventoryPath))
         {
+            if(Type==826){Output.Log(TEXT("Missing authoring base826; refusing to omit a previously valid shipped rule."));return false;}
             continue;
         }
         const int32 BasicType = Type & BasicTypeMask;
@@ -438,6 +486,14 @@ bool ReadWadAuthoredItems(const TSet<int32>& ThingTypes, TMap<int32, FWadAuthore
         constexpr int32 ValuePercent[] = {100, 5, 25, 50, 100, 150, 200, 300, 400, 600, 800, 1200, 100, 100, 100, 100};
         Item.Details.ValueCopper = int32(int64(Item.Details.ValueCopper) * ValuePercent[(Type >> 12) & 15] / 100);
         ReadInventoryRules(Source, Lines, Item.Details);
+        if(Type==826)
+        {
+            TArray<uint8> Compiled;FString Error;
+            if(!FFileHelper::LoadFileToArray(Compiled,*(Source/TEXT("INVDESC/DES00826")))
+                ||!ApplyWadShippedPotion826Rule(Compiled,Item.Details,Error))
+            {Output.Logf(TEXT("Could not validate shipped item826; existing catalog rule must be retained. %s"),*Error);return false;}
+            Output.Log(TEXT("Item826 uses validated shipped DES00826 piercing1000 rather than the differing authoring TXT fire rule."));
+        }
         Items.Add(Type, MoveTemp(Item));
     }
     return true;
