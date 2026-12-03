@@ -1,0 +1,164 @@
+#include "Misc/AutomationTest.h"
+#include "Engine/Engine.h"
+#include "Engine/GameInstance.h"
+#include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
+#include "InputCoreTypes.h"
+#include "Kismet/GameplayStatics.h"
+#include "NativeWadPlayer.h"
+#include "../../AAOriginal/Private/NativeWadCharacters.h"
+#include "../../AAOriginal/Private/NativeWadTown.h"
+
+namespace WadCharacterFrontendTests
+{
+    struct FFixture
+    {
+        UGameInstance* Instance=nullptr;
+        UWorld* World=nullptr;
+        ANativeWadPlayer* Player=nullptr;
+        ANativeWadTownHUD* HUD=nullptr;
+        explicit FFixture(bool bOpenRoster=true)
+        {
+            Instance=NewObject<UGameInstance>(GEngine);Instance->InitializeStandalone();World=Instance->GetWorld();
+            if(!World){return;}
+            World->URL=FURL(nullptr,TEXT("/Game/Maps/WadTown?WadClass=0?WadCreated=0?WadRuneRules=1?WadLevel=1?WadXP=0?WadNextXP=2000?WadItems=?WadReady=-1?WadReview"),TRAVEL_Absolute);
+            const FURL Town(nullptr,TEXT("/Game/Maps/WadTown?game=/Script/AAOriginal.NativeWadTownGameMode"),TRAVEL_Absolute);
+            if(!World->SetGameMode(Town)){return;}
+            Player=World->SpawnActor<ANativeWadPlayer>();auto* PC=World->SpawnActor<APlayerController>();
+            if(!Player||!PC){return;}
+            World->AddController(PC);PC->Possess(Player);Player->DispatchBeginPlay();
+            // Runtime class lookup avoids a private generated UCLASS export;
+            // the actual original HUD and actual canonical backend are used.
+            UClass* Class=FindObject<UClass>(nullptr,TEXT("/Script/AAOriginal.NativeWadTownHUD"));
+            if(!Class){return;}
+            FActorSpawnParameters Params;Params.Owner=PC;
+            HUD=static_cast<ANativeWadTownHUD*>(World->SpawnActor<AHUD>(Class,FTransform::Identity,Params));
+            if(HUD){HUD->PostInitializeComponents();if(bOpenRoster){HUD->OpenCharacterRoster();}}
+        }
+        ~FFixture()
+        {
+            if(Instance){Instance->Shutdown();}
+            if(World){GEngine->DestroyWorldContext(World);World->DestroyWorld(false);}
+        }
+        bool Valid()const{return World&&Player&&HUD;}
+        void Type(const TCHAR* Text)const{for(;*Text;++Text){HUD->CharacterChar(*Text);}}
+    };
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalCharacterFrontendEdit,"AAOriginal.WAD.Gameplay.CharacterFrontendEdit",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalCharacterFrontendEdit::RunTest(const FString&)
+{
+    using namespace WadCharacterFrontendTests;
+    using namespace NativeWadCharacters;
+    FScopedTestStorage Storage;FFixture F;
+    if(!F.Valid()){return false;}
+    TestEqual(TEXT("Original frontend begins with the five-slot roster"),F.HUD->GetCharacterFrontendPage(),FString(TEXT("Roster")));
+    TestEqual(TEXT("Fresh original roster selects slot zero"),F.HUD->GetSelectedCharacterSlot(),0);
+    F.HUD->CharacterKey(EKeys::C,true);
+    TestEqual(TEXT("Original Alt+C enters source creation"),F.HUD->GetCharacterFrontendPage(),FString(TEXT("Create")));
+    F.Type(TEXT("ABCDEFGHIJKLMNOPQRSTUVWXYZ"));
+    TestEqual(TEXT("Normal text handler enforces the original24-character field"),F.HUD->GetCharacterDraftName(),FString(TEXT("ABCDEFGHIJKLMNOPQRSTUVWX")));
+    F.HUD->CharacterKey(EKeys::Home);F.HUD->CharacterKey(EKeys::Delete);F.HUD->CharacterKey(EKeys::End);F.HUD->CharacterKey(EKeys::BackSpace);
+    TestEqual(TEXT("Name Home/Delete/End/Backspace edit actual source field content"),F.HUD->GetCharacterDraftName(),FString(TEXT("BCDEFGHIJKLMNOPQRSTUVW")));
+    F.HUD->CharacterKey(EKeys::Escape);
+    FString Error;auto* Roster=LoadRoster(Error);
+    TestTrue(TEXT("Cancel creates no character or starter inventory"),Roster&&!Roster->Slots[0].bOccupied&&F.Player->GetCharacterSlot()==INDEX_NONE);
+    F.HUD->CharacterKey(EKeys::Up);
+    TestEqual(TEXT("Roster keyboard wraps within exactly five slots"),F.HUD->GetSelectedCharacterSlot(),4);
+    F.HUD->CharacterKey(EKeys::Down);F.HUD->CharacterKey(EKeys::C,true);
+    for(int32 I=0;I<4;++I){F.HUD->CharacterKey(EKeys::Right);}
+    F.Type(TEXT("Frontend?Priest"));F.HUD->CharacterKey(EKeys::Enter);
+    TestEqual(TEXT("Normal accept saves and opens original load-preview screen"),F.HUD->GetCharacterFrontendPage(),FString(TEXT("Preview")));
+    TestEqual(TEXT("Original defaultCitizen plus four Right presses selectsPriest"),F.Player->GetCharacterClass(),int32(NativeWadRules::PriestClass));
+    TestEqual(TEXT("Normal creation preserves punctuation and identity"),F.Player->GetCharacterName(),FString(TEXT("Frontend?Priest")));
+    FNativeWadCharacterPreview Preview;
+    TestTrue(TEXT("The frontend used real disk canonical creation, not a UI-only kit"),ReadPreview(0,Preview,Error));
+    TestEqual(TEXT("Detached preview restores selected class"),Preview.Class,int32(NativeWadRules::PriestClass));
+    TestEqual(TEXT("Character creation awards no campaign experience"),Preview.Experience,0);
+    const TArray<int32> EarnedItems=F.Player->GetCarriedItems();
+    F.Player->AwardExperience(123);
+    F.HUD->OpenCharacterRoster();
+    if(!TestTrue(TEXT("Opening the roster refreshes the actual active named checkpoint"),ReadPreview(0,Preview,Error))){return false;}
+    TestEqual(TEXT("The roster previews live earned XP rather than the prior canonical snapshot"),Preview.Experience,123);
+    TestEqual(TEXT("Opening the roster awards no additional XP"),F.Player->GetExperience(),123);
+    TestTrue(TEXT("Opening the roster never grants a second starter kit"),F.Player->GetCarriedItems()==EarnedItems);
+    F.HUD->CharacterKey(EKeys::L,true);
+    TestEqual(TEXT("Normal Load presents the freshly saved active character"),F.HUD->GetCharacterFrontendPage(),FString(TEXT("Preview")));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalCharacterFrontendDelete,"AAOriginal.WAD.Gameplay.CharacterFrontendDelete",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalCharacterFrontendDelete::RunTest(const FString&)
+{
+    using namespace WadCharacterFrontendTests;
+    using namespace NativeWadCharacters;
+    FScopedTestStorage Storage;FFixture F;
+    if(!F.Valid()){return false;}
+    F.HUD->CharacterKey(EKeys::C,true);F.Type(TEXT("Delete Test"));F.HUD->CharacterKey(EKeys::Enter);
+    if(!TestEqual(TEXT("Character exists before password UI"),F.HUD->GetCharacterFrontendPage(),FString(TEXT("Preview")))){return false;}
+    F.HUD->CharacterKey(EKeys::S,true);
+    TestEqual(TEXT("Original Alt+S enters optional new-password prompt"),F.HUD->GetCharacterFrontendPage(),FString(TEXT("NewPassword")));
+    F.Type(TEXT("Secret"));F.HUD->CharacterKey(EKeys::Enter);F.HUD->CharacterKey(EKeys::Enter);
+    FString Error;
+    TestTrue(TEXT("Normal password prompt writes the actual case-insensitive local gate"),CheckPassword(0,TEXT("sECRET"),Error));
+    F.HUD->CharacterKey(EKeys::Escape);F.HUD->CharacterKey(EKeys::D,true);
+    TestEqual(TEXT("Protected delete requires original password prompt first"),F.HUD->GetCharacterFrontendPage(),FString(TEXT("DeletePassword")));
+    F.Type(TEXT("wrong"));F.HUD->CharacterKey(EKeys::Enter);F.HUD->CharacterKey(EKeys::Enter);
+    TestNotNull(TEXT("Incorrect delete password leaves canonical character intact"),LoadPreview(0,Error));
+    F.HUD->CharacterKey(EKeys::D,true);F.Type(TEXT("SECRET"));F.HUD->CharacterKey(EKeys::Enter);
+    TestEqual(TEXT("Correct password still requires explicit destructive confirmation"),F.HUD->GetCharacterFrontendPage(),FString(TEXT("DeleteConfirm")));
+    F.HUD->CharacterKey(EKeys::Escape);F.HUD->CharacterKey(EKeys::Enter);
+    TestNotNull(TEXT("Original No/cancel confirmation preserves actual character"),LoadPreview(0,Error));
+    F.HUD->CharacterKey(EKeys::D,true);F.Type(TEXT("secret"));F.HUD->CharacterKey(EKeys::Enter);F.HUD->CharacterKey(EKeys::Enter);
+    TestNull(TEXT("Confirmed normal UI delete removes actual canonical checkpoint"),LoadPreview(0,Error));
+    TestEqual(TEXT("Deleting the active slot invalidates runtime identity"),F.Player->GetCharacterSlot(),INDEX_NONE);
+    F.HUD->CharacterKey(EKeys::Enter);F.HUD->CharacterKey(EKeys::Escape);
+    TestEqual(TEXT("A deleted active character cannot cancel back into gameplay"),F.HUD->GetCharacterFrontendPage(),FString(TEXT("Roster")));
+    TestNull(TEXT("Leaving the prompt cannot resurrect the deleted character"),LoadPreview(0,Error));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalCharacterFrontendLegacy,"AAOriginal.WAD.Gameplay.CharacterFrontendLegacy",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalCharacterFrontendLegacy::RunTest(const FString&)
+{
+    using namespace WadCharacterFrontendTests;
+    using namespace NativeWadCharacters;
+    FScopedTestStorage Storage;
+    int32 Carried=0;
+    {
+        // Real old unnumbered save in isolated storage, before any roster exists.
+        FFixture Legacy(false);
+        if(!Legacy.Valid()||!Legacy.Player->ChooseWadClass(NativeWadRules::PriestClass)
+            ||!Legacy.Player->CollectItem(435)){return false;}
+        Legacy.Player->AwardExperience(321);Carried=Legacy.Player->GetCarriedItems().Num();
+        if(!TestTrue(TEXT("The compatible old hero exists on disk"),Legacy.Player->SaveWadCheckpoint())){return false;}
+    }
+    TArray<uint8> LegacyBefore,LegacyAfter;
+    if(!UGameplayStatics::LoadDataFromSlot(LegacyBefore,LegacySlot(),0)){return false;}
+    FFixture Fresh(false);
+    if(!Fresh.Valid()){return false;}
+    TestEqual(TEXT("Fresh frontend avatar starts with no old hero inventory"),Fresh.Player->GetCarriedItems().Num(),0);
+    Fresh.HUD->OpenCharacterRoster();
+    if(!UGameplayStatics::LoadDataFromSlot(LegacyAfter,LegacySlot(),0)){return false;}
+    TestTrue(TEXT("Browsing the legacy roster leaves the original unnumbered file byte-for-byte unchanged"),LegacyBefore==LegacyAfter);
+    TestEqual(TEXT("Opening the original roster adopts compatible legacy into visible slot zero"),Fresh.HUD->GetSelectedCharacterSlot(),0);
+    Fresh.HUD->CharacterKey(EKeys::L,true);
+    TestEqual(TEXT("Ordinary original Load reaches the adopted hero preview"),Fresh.HUD->GetCharacterFrontendPage(),FString(TEXT("Preview")));
+    FString Error;FNativeWadCharacterPreview P;
+    if(!TestTrue(TEXT("The normal frontend exposes a genuine canonical copy"),ReadPreview(0,P,Error))){return false;}
+    TestEqual(TEXT("Legacy fallback name is shown without recreating the class"),P.Name,FString(TEXT("Adventurer")));
+    TestEqual(TEXT("Legacy class survives frontend adoption"),P.Class,int32(NativeWadRules::PriestClass));
+    TestEqual(TEXT("Legacy earned experience survives frontend adoption"),P.Experience,321);
+    TestEqual(TEXT("Legacy inventory count is copied exactly, with no second kit"),P.CarriedItems.Num(),Carried);
+    TestTrue(TEXT("Previously owned nonstarter jewelry remains in the detached preview"),P.CarriedItems.Contains(435));
+    TestEqual(TEXT("Opening a detached preview grants nothing to the fresh active avatar"),Fresh.Player->GetCarriedItems().Num(),0);
+    Fresh.HUD->CharacterKey(EKeys::Escape);Fresh.HUD->CharacterKey(EKeys::D,true);
+    Fresh.HUD->CharacterKey(EKeys::Enter);Fresh.HUD->CharacterKey(EKeys::Enter);
+    Fresh.HUD->OpenCharacterRoster();Fresh.HUD->CharacterKey(EKeys::L,true);
+    TestEqual(TEXT("Existing empty roster does not silently re-adopt a deliberately deleted legacy copy"),Fresh.HUD->GetCharacterFrontendPage(),FString(TEXT("Message")));
+    TestNull(TEXT("Reopening the frontend cannot resurrect the deleted canonical"),LoadPreview(0,Error));
+    return true;
+}

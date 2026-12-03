@@ -12,6 +12,7 @@ struct AAORIGINAL_API FWadAuthoredItem
     FString Picture;
     int32 Weight = 0;
     int32 Radius = 0;
+    uint16 MoveAttributes = 0;
     bool bPassable = true;
     bool bHanging = false;
     bool bRaised = false;

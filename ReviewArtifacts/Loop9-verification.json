@@ -1,0 +1,77 @@
+{
+  "scope": "Loop 9: original character setup, spell feedback, earned advancement and persistence",
+  "automation": {
+    "log": "Saved/Logs/Loop9-Final-Verified-WAD-Automation.log",
+    "successes": 211,
+    "failures": 0
+  },
+  "passed_reviews": [
+    {
+      "log": "Loop9-NamedCharacter-UI-Final.log",
+      "checks": [
+        "Original Create/Accept/Begin mouse controls",
+        "Name/class/portrait/equipment miniature",
+        "Password change, wrong-password refusal and case-insensitive Begin"
+      ]
+    },
+    {
+      "log": "Loop9-Mage-Spell-Final.log",
+      "checks": [
+        "Original Mage creation and quest entry",
+        "Owned runes and 25-mana entry cost",
+        "Original spell sound/message/icon and private transient flash"
+      ],
+      "fixture": "Controlled 2000-XP threshold; not earned campaign progression"
+    },
+    {
+      "log": "Loop9-Mage-Restart-Clean.log",
+      "checks": [
+        "Fresh process restores same Mage, level and attributes",
+        "Active Feather Fall owner retained",
+        "Transient flash not replayed"
+      ]
+    },
+    {
+      "log": "Loop9-ColorFlash-Final.log",
+      "checks": [
+        "Source L41 sector350 activity211",
+        "GPU world/HUD/held-cursor color changes",
+        "Original 70-Hz decay",
+        "Normal retreat/re-entry does not retrigger",
+        "Independent view unchanged"
+      ],
+      "fixture": "Declared camera/held-item fixture; no campaign traversal claim"
+    },
+    {
+      "log": "Loop9-Earned-Final-Character.log",
+      "checks": [
+        "Legacy roster migration and normal Begin preserve earned final Priest",
+        "Level8/829829XP/5550maxHP/7570maxMP/20items/30worlds unchanged",
+        "No kit/XP/gold grants"
+      ],
+      "legacy_checkpoint_sha256": "21D018CD5411DEB9C332F8C8C95CEDEFB27030CB20D2191155B93BA44A7F0175",
+      "scope": "Previously earned final campaign save preserved, not a fresh current seven-quest run"
+    }
+  ],
+  "source_assets": {
+    "character_miniature_variants": 384,
+    "effect_icon_variants": 123,
+    "source_effect_icons": 41,
+    "verified_icon_pixels": 49398,
+    "spell_feedback_samples": 27,
+    "original_titles": 220
+  },
+  "pending": [
+    "Fresh named Priest first quest and canonical restart",
+    "Final Development game build after review-controller corrections"
+  ],
+  "reproduction": {
+    "automation": "powershell -File Saved/RunLoop9Tests.ps1 -Name Loop9-Complete-WAD-Automation",
+    "first_quest": "powershell -File Saved/RunLoop9Review.ps1 -Name Loop9-Named-FirstQuest-Final -Mode NamedFirstQuestResume -Profile Loop9NamedCampaignProfile -Slot NativeWadNamedStartReview -Headless",
+    "checkpoint_note": "The named start is an unchanged QA copy of the actual original-UI-created level1, XP0 character. Review profiles and logs are local ignored Saved data."
+  },
+  "remaining_scope": [
+    "Loop11: general message history/scrolling, generic item/level feedback, shared jump/hurt/Leap voice arbitration, indexed DAC and mixed-owner historical icon ordering",
+    "Loop13: fresh packaged continuous seven-quest campaign"
+  ]
+}

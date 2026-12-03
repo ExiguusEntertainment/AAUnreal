@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Subsystems/WorldSubsystem.h"
 #include "NativeWadScenery.generated.h"
 
 class ANativeWadLevel;
@@ -47,6 +48,11 @@ struct FWadSceneryDefinition
 
     UPROPERTY()
     uint16 SourceAttributes = 0;
+
+    // Full original OBJMOVE flags: support/gravity rules also need bits beyond
+    // the existing hanging, raised and liquid-surface presentation booleans.
+    UPROPERTY()
+    uint16 SourceMoveAttributes = 0;
 
     UPROPERTY()
     int32 FrameTicks = 0;
@@ -97,6 +103,10 @@ public:
     }
     const FWadSceneryDefinition& GetSceneryDefinition() const { return Definition; }
     int32 GetAnimationFrame() const { return CurrentFrame; }
+    double GetSourceUnstackedMount() const;
+    double GetSourceSupportTop() const;
+    void SetPickupSupportLift(double Lift);
+    double GetPickupSupportLift() const { return PickupSupportLift; }
     int32 GetMagicMapRadius() const { return Definition.Radius; }
     bool IsMagicMapInvisible() const { return (Definition.SourceAttributes & 0x0004) != 0; }
 
@@ -136,6 +146,7 @@ private:
 
     UPROPERTY()
     double MountOffset = 0.0;
+    double PickupSupportLift = 0.0;
 
     UPROPERTY()
     double LastMountedZ = 0.0;
@@ -148,4 +159,15 @@ private:
     int32 CurrentFrame = INDEX_NONE;
     int32 CurrentAngle = INDEX_NONE;
     FRandomStream Random;
+};
+
+// One fixed source snapshot after all actors BeginPlay. No per-frame world scan.
+AAORIGINAL_API void InitializeWadPickupSupports(UWorld& World);
+UCLASS()
+class AAORIGINAL_API UNativeWadPickupSupportWorld : public UWorldSubsystem
+{
+    GENERATED_BODY()
+public:
+    virtual bool DoesSupportWorldType(EWorldType::Type Type) const override;
+    virtual void OnWorldBeginPlay(UWorld& World) override;
 };

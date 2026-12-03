@@ -133,14 +133,14 @@ bool FAAOriginalNightVisionRunes::RunTest(const FString& Parameters)
         if (!Fixture.Valid() || !Fixture.Cast(Spell->Runes)) { return false; }
         const FString Owner=FWadPlayerEffects::SpellOwner(Id);
         TestEqual(TEXT("Ordinary rune keys and RightMouse cast exactly once"),Fixture.Player->GetSuccessfulCasts(),1);
-        TestEqual(TEXT("Ordinary casting pays the original mana"),Fixture.Player->GetMana(),30000-Spell->Mana);
+        TestEqual(TEXT("Ordinary casting pays the original mana"),Fixture.Player->GetMana(),30000-Spell->Mana-25*FCString::Strlen(Spell->Runes));
         TestEqual(TEXT("The original owner power reaches the real runtime accessor"),Fixture.Player->GetNightVisionPower(),Spell->Power);
         TestEqual(TEXT("The exact source duration enters its definition owner"),Fixture.Player->GetOwnedEffectRemaining(Owner),Spell->DurationTicks/double(TicksPerSecond));
         Fixture.Player->Tick(1.0f);
         if (!Fixture.Cast(Spell->Runes)) { return false; }
         TestEqual(TEXT("Same-definition refresh does not append another owner"),Fixture.Player->GetOwnedEffectCount(),1);
         TestEqual(TEXT("Same-definition refresh renews the original duration"),Fixture.Player->GetOwnedEffectRemaining(Owner),Spell->DurationTicks/double(TicksPerSecond));
-        Fixture.Player->RestoreWadVital(10,Spell->Mana-Fixture.Player->GetMana());
+        Fixture.Player->RestoreWadVital(10,Spell->Mana+25*FCString::Strlen(Spell->Runes)-Fixture.Player->GetMana());
         if (!Fixture.Cast(Spell->Runes)) { return false; }
         TestEqual(TEXT("Exactly the mana cost is insufficient in the original rules"),Fixture.Player->GetMana(),Spell->Mana);
         TestEqual(TEXT("Refusal grants neither another cast nor another owner"),Fixture.Player->GetSuccessfulCasts(),2);
@@ -149,7 +149,7 @@ bool FAAOriginalNightVisionRunes::RunTest(const FString& Parameters)
     FNightFixture WrongSchool(MageClass);
     if (!WrongSchool.Valid() || !WrongSchool.Cast(TEXT("4397"))) { return false; }
     TestEqual(TEXT("A Mage cannot cast the Cleric-only HolyLight source definition"),WrongSchool.Player->GetSuccessfulCasts(),0);
-    TestEqual(TEXT("Wrong-school rune entry does not spend mana"),WrongSchool.Player->GetMana(),30000);
+    TestEqual(TEXT("Wrong-school code pays only entry mana"),WrongSchool.Player->GetMana(),29900);
     TestEqual(TEXT("Wrong-school entry grants no temporary vision owner"),WrongSchool.Player->GetNightVisionPower(),0);
     return true;
 }

@@ -242,7 +242,7 @@ bool FAAOriginalShockAbsorption::RunTest(const FString& Parameters)
     if (!Fixture.Valid() || !Fixture.Drop(0.2)) { return false; }
     const int32 Mana = Fixture.Player->GetMana(), Casts = Fixture.Player->GetSuccessfulCasts();
     if (!TestTrue(TEXT("Cast Resist Impact using normal keypad 8/1 and RightMouse"), Fixture.CastImpact())) { return false; }
-    TestEqual(TEXT("The ordinary cast charges the original cost"), Fixture.Player->GetMana(), Mana - 500);
+    TestEqual(TEXT("The ordinary cast charges the original cost"), Fixture.Player->GetMana(), Mana - 500 - 50);
     TestEqual(TEXT("The ordinary cast is successful"), Fixture.Player->GetSuccessfulCasts(), Casts + 1);
     TestEqual(TEXT("The source spell owns its 30-second protection"), Fixture.Player->GetOwnedEffectRemaining(TEXT("spell:73")), 30.0);
     const int32 Before = Fixture.Player->GetHealth();
@@ -259,7 +259,7 @@ bool FAAOriginalShockAbsorption::RunTest(const FString& Parameters)
     const int32 After = Fixture.Player->GetHealth();
     if (!Fixture.Drop(250)) { return false; }
     TestTrue(TEXT("An actual impact hurts again after protection expires"), Fixture.Player->GetHealth() < After);
-    Fixture.Player->RestoreWadVital(10, 500 - Fixture.Player->GetMana());
+    Fixture.Player->RestoreWadVital(10, 550 - Fixture.Player->GetMana());
     const int32 RefusedCasts = Fixture.Player->GetSuccessfulCasts();
     Fixture.CastImpact();
     TestEqual(TEXT("Mana equal to the cost refuses the original spell"), Fixture.Player->GetMana(), 500);

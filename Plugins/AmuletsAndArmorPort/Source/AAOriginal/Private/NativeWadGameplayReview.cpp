@@ -40,6 +40,7 @@
 #include "Sound/SoundWave.h"
 #if WITH_EDITOR
 #include "AssetCompilingManager.h"
+#include "ShaderCompiler.h"
 #endif
 
 namespace
@@ -441,11 +442,15 @@ namespace
     const FTrailStep L531Trail[] = {
         {ETrailAction::Walk, {1136,360,0}}, {ETrailAction::Walk, {1360,360,0}},
         {ETrailAction::Walk, {2355,579,0}}, {ETrailAction::Leap, {2318,748,0}, 11, {2337,662}},
+        {ETrailAction::Walk, {2540,790,0}}, // South of original solid MEDTREE Thing68.
         {ETrailAction::Walk, {2827,960,0}}, {ETrailAction::Leap, {2906,1116,0}, 12, {2865,1036}},
         {ETrailAction::Walk, {2712,1096,0}}, {ETrailAction::Walk, {1432,1016,0}},
         {ETrailAction::Walk, {1400,1000,0}}, {ETrailAction::Walk, {1138,970,0}},
         {ETrailAction::Leap, {1260,1094,0}, 14, {1198,1032}},
-        {ETrailAction::Walk, {720,2008,0}}, {ETrailAction::Walk, {720,2288,0}}, {ETrailAction::Walk, {1344,2944,0}},
+        {ETrailAction::Walk, {720,2008,0}}, {ETrailAction::Walk, {720,2288,0}},
+        {ETrailAction::Walk, {1040,2600,0}}, {ETrailAction::Walk, {1040,2740,0}},
+        {ETrailAction::Walk, {1130,2840,0}}, // Around restored TREE4 trunks, including Thing44.
+        {ETrailAction::Walk, {1344,2944,0}},
         {ETrailAction::Capture, {1365,2973,62}, INDEX_NONE, {}, TEXT("l531-door-closed")},
         {ETrailAction::Door, {1365,2973,62}, 24},
         {ETrailAction::Capture, {1376,3025,62}, INDEX_NONE, {}, TEXT("l531-door-open")},
@@ -475,7 +480,7 @@ namespace
     };
 
     const FTrailStep L22Trail[] = {
-        {ETrailAction::Walk, {-2584,-528,0}}, {ETrailAction::Walk, {-2632,-528,0}},
+        {ETrailAction::Walk, {-2528,-528,0}}, {ETrailAction::Walk, {-2584,-528,0}}, {ETrailAction::Walk, {-2632,-528,0}},
         {ETrailAction::Walk, {-2672,-448,0}}, {ETrailAction::Walk, {-2632,-112,0}}, {ETrailAction::Walk, {-2568,-48,0}},
         {ETrailAction::Door, {-2568,0,137}, 134},
         {ETrailAction::Capture, {-2568,50,137}, INDEX_NONE, {}, TEXT("l22-door-open")},
@@ -1934,7 +1939,7 @@ namespace
     using EL22Action = EL22RouteAction;
     const FL22RouteStep L22TownRoute[] = {
         // From the original start, follow the southwest loop to the trap corridor.
-        {{-2584,-528,0}}, {{-2632,-528,0}}, {{-2672,-448,0}}, {{-2632,-112,0}}, {{-2568,-48,0}},
+        {{-2528,-528,0}}, {{-2584,-528,0}}, {{-2632,-528,0}}, {{-2672,-448,0}}, {{-2632,-112,0}}, {{-2568,-48,0}},
         {{-2568,0,137}, EL22Action::Door, 134}, {{-2568,76,0}}, {{-2688,432,0}}, {{-2672,520,0}},
         {{-2576,568,0}}, {{-2424,552,0}}, {{-2288,456,0}}, {{-2256,392,0}}, {{-2192,252,0}},
         {{-2149,193,57}, EL22Action::Door, 194}, {{-2140,193,0}}, {{-2048,48,0}}, {{-2000,-520,0}},
@@ -1975,7 +1980,7 @@ namespace
         {{-1056,2120,0}}, {{-1056,2112,57}, EL22Action::Door, 16}, {{-1056,2088,0}}, {{-1136,2008,0}},
         {{-1288,2016,0}}, {{-1312,2064,0}}, {{-1328,2344,0}}, {{-1336,2352,0}}, {{-1344,2360,0}},
         {{-1392,2384,0}}, {{-1608,2400,0}}, {{-1624,2404,0}}, {{-1624,2416,345}, EL22Action::Door, 101},
-        {{-1624,2464,0}}, {{-1620,2710,0}},
+        {{-1624,2464,0}}, {{-1584,2500,0}}, {{-1584,2580,0}}, {{-1620,2710,0}},
         {{-1620,2800,327}, EL22Action::Capture, INDEX_NONE, TEXT("town-exit")},
         {{-1620,2832,0}, EL22Action::Exit},
     };
@@ -2009,6 +2014,7 @@ namespace
         int32 ManaBeforeTravel = INDEX_NONE;
         int32 FoodBeforeTravel = INDEX_NONE;
         int32 StartingExperience = 0;
+        int64 WalletBeforeTravel = 0;
         int32 LevelBeforeTravel = 0;
         int32 ThresholdBeforeTravel = 0;
         int32 MaxHealthBeforeTravel = 0;
@@ -2026,6 +2032,23 @@ namespace
         bool bSecondMap = false;
         bool bCampaign = false;
         bool bFreshCampaign = false;
+        bool bNamedCampaign = false;
+        bool bNamedUIOnly = false;
+        bool bNamedReload = false;
+        bool bEarnedFinalCharacter = false;
+        int32 EarnedFinalStage=0;
+        int32 EarnedFinalXP=0,EarnedFinalMaxHealth=0,EarnedFinalMaxMana=0;
+        TArray<int32> EarnedFinalItems,EarnedFinalAttributes;
+        FWadQuestProgress EarnedFinalQuest;
+        TMap<FString,FWadLevelCheckpoint> EarnedFinalWorlds;
+        TSet<FString> EarnedFinalCompleted;
+        int32 NamedStage = 0;
+        double NamedCombatLogTime=0;
+        TArray<FVector2D> NamedCombatWalk;
+        TWeakObjectPtr<ANativeWadGuardian> NamedCombatTarget;
+        TMap<TWeakObjectPtr<ANativeWadGuardian>,int32> NamedDeferredThreats;
+        int32 NamedCastsBeforeTravel=0;
+        TWeakObjectPtr<UWorld> NamedPreviousWorld;
         bool bWholeCampaign = false;
         bool bCampaignBoughtSupplies = false;
         bool bCampaignArrivalVerified = false;
@@ -2277,7 +2300,8 @@ namespace
 
         void Walk(ANativeWadPlayer& Player)
         {
-            if (!bWalking)
+            const auto* Controller=Player.GetController<APlayerController>();
+            if (!bWalking||(Controller&&!Controller->IsInputKeyDown(EKeys::W)))
             {
                 SendKey(Player, EKeys::W, IE_Pressed);
                 bWalking = true;
@@ -2303,7 +2327,13 @@ namespace
 
         void SetCombatStrafe(ANativeWadPlayer& Player, int32 Direction)
         {
-            if (CombatStrafe == Direction) { return; }
+            const auto* Controller=Player.GetController<APlayerController>();
+            if (CombatStrafe == Direction)
+            {
+                if (Direction!=0&&Controller&&!Controller->IsInputKeyDown(Direction<0?EKeys::A:EKeys::D))
+                { SendKey(Player,Direction<0?EKeys::A:EKeys::D,IE_Pressed); }
+                return;
+            }
             if (CombatStrafe != 0) { SendKey(Player, CombatStrafe < 0 ? EKeys::A : EKeys::D, IE_Released); }
             CombatStrafe = Direction;
             Player.GetCharacterMovement()->StopMovementImmediately();
@@ -2329,6 +2359,10 @@ namespace
             SetFlightThrust(Player, false);
             CombatWeapon = INDEX_NONE;
             NextElymasCombatSample = 0.0;
+            NamedCombatLogTime = 0.0;
+            NamedCombatWalk.Reset();
+            NamedCombatTarget.Reset();NamedDeferredThreats.Reset();
+            if (bCombatBacking) { SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false; }
             CampaignObstacleDetour.Reset();
             CampaignObstacleAfter.Reset();
             WalkBlockingEnemy.Reset();
@@ -2357,10 +2391,10 @@ namespace
             NextPoint = 0;
         }
 
-        bool WalkTo(ANativeWadPlayer& Player, const FVector2D& Target)
+        bool WalkTo(ANativeWadPlayer& Player, const FVector2D& Target, double AcceptanceOverride=0.0)
         {
             const FVector2D Offset = Target - FVector2D(Player.GetActorLocation());
-            const double AcceptanceRadius = bRiverReview ? 16.0 : bRavineReview || bLiftCheckpointReview ? 12.0
+            const double AcceptanceRadius = AcceptanceOverride>0.0 ? AcceptanceOverride : bRiverReview ? 16.0 : bRavineReview || bLiftCheckpointReview ? 12.0
                 : bSecondMap || Stage == EStage::Arrival ? 14.0
                 : CampaignRoute && (CampaignRoute->Map == 34 || CampaignRoute->Map == 60
                     || CampaignRoute->Map == 151 || CampaignRoute->Map == 152 || CampaignRoute->Map == 153
@@ -2403,7 +2437,7 @@ namespace
 
         bool CaptureView(ANativeWadPlayer& Player, const TCHAR* Name, bool& bSaved, double BackUp = 0.0)
         {
-            if (bWholeCampaign && FParse::Param(FCommandLine::Get(), TEXT("nullrhi")))
+            if ((bWholeCampaign || bNamedCampaign) && FParse::Param(FCommandLine::Get(), TEXT("nullrhi")))
             {
                 bSaved = true;
                 return true;
@@ -2450,6 +2484,7 @@ namespace
                 Player.ChooseWadClass(Player.GetCharacterClass());
             }
             ExperienceBeforeTravel = Player.GetExperience();
+            if (const auto* Travel=Player.GetGameInstance()->GetSubsystem<UNativeWadTravelState>()) { WalletBeforeTravel=Travel->Quest.GetWalletCopper(); }
             HealthBeforeTravel = Player.GetHealth();
             ManaBeforeTravel = Player.GetMana();
             FoodBeforeTravel = Player.GetFood();
@@ -2488,6 +2523,8 @@ namespace
                 }
                 RiverProgressTime = FPlatformTime::Seconds();
             }
+            if (bNamedCampaign&&HandleNamedQuestCombat(Current,Player))
+            { RiverProgressTime=FPlatformTime::Seconds();return true; }
             const FL22RouteStep& Step = L22TownRoute[NextPoint];
             if (FPlatformTime::Seconds() - RiverProgressTime > 28.0)
             {
@@ -2552,7 +2589,16 @@ namespace
             case EL22Action::Journal:
                 if (TownReview != ETownReview::Failure && !bTrailActionPressed)
                 {
-                    Aim(Player, Step.Target);
+                    // Source support puts the book on TABLE01, so aim at the
+                    // actual authored item rather than the old floor proxy Z.
+                    ANativeWadPickup* Book = nullptr;
+                    for (TActorIterator<ANativeWadPickup> Item(&Current); Item; ++Item)
+                    {
+                        if (Item->GetItemType() == NativeWadRules::JugurthaJournal && Item->IsAvailable())
+                        { Book = *Item; break; }
+                    }
+                    if (!Book) { return Finish(&Player, TEXT("the L22 route lost the authored Journal pickup")); }
+                    Aim(Player, Book->GetActorLocation());
                     Press(Player, EKeys::E);
                     bTrailActionPressed = true;
                 }
@@ -2598,12 +2644,20 @@ namespace
         bool CaptureTownFrame(const TCHAR* Name, bool& bSaved)
         {
             // These headless route checks prove state only; rendered UI reviews still require an image.
-            if ((bWholeCampaign || CampaignLaunch || L25Review == EL25Review::ElmoreL151Exit || L25Review == EL25Review::ElmoreL152)
+            if ((bWholeCampaign || bNamedCampaign || CampaignLaunch || L25Review == EL25Review::ElmoreL151Exit || L25Review == EL25Review::ElmoreL152)
                 && FParse::Param(FCommandLine::Get(), TEXT("nullrhi")))
             {
                 bSaved = true;
                 return true;
             }
+#if WITH_EDITOR
+            if ((GShaderCompilingManager&&GShaderCompilingManager->IsCompiling())
+                || FAssetCompilingManager::Get().GetNumRemainingAssets()>0)
+            {
+                CaptureFrames=0;
+                return false;
+            }
+#endif
             const FString Image = FPaths::GetPath(Output) / (FPaths::GetBaseFilename(Output) + TEXT("-") + Name + TEXT(".png"));
             if (CaptureFrames++ == 0)
             {
@@ -2762,9 +2816,9 @@ namespace
                 {
                     const int32 Mana = Player.GetMana();
                     Click({249, 188});
-                    if (Result < 0 || Player.GetMana() >= Mana || !Player.GetRunes().IsEmpty())
+                    if (Result < 0 || Player.GetMana() >= Mana || Player.GetRunes() != TEXT("45"))
                     {
-                        return Finish(&Player, TEXT("the original Cast button did not spend mana and clear the runes"));
+                        return Finish(&Player, TEXT("the original Cast button did not spend mana and retain the runes"));
                     }
                     auto* Travel = Player.GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
                     if (!Travel)
@@ -3205,7 +3259,7 @@ namespace
                 }
                 if (!Player.HasCompletedWadLevel(TEXT("L22")) || !MatchesTownCharacter(Player)
                     || Travel.Quest.ResultQuest != 0 || Travel.Quest.bSucceeded != bSuccess || !Travel.Quest.bShowResult
-                    || Travel.Quest.Gold != (bSuccess ? 10 : 0) || Travel.Quest.ShopTier != (bSuccess ? 1 : 0)
+                    || Travel.Quest.GetWalletCopper() != WalletBeforeTravel + (bSuccess ? 1000 : 0) || Travel.Quest.ShopTier != (bSuccess ? 1 : 0)
                     || (bSuccess && !SavedL22Result(Travel)))
                 {
                     return Finish(&Player, TEXT("L22 returned the wrong quest result, reward, character, or visited level"));
@@ -3252,6 +3306,14 @@ namespace
                 if (!bSaved)
                 {
                     return Finish(&Player, TEXT("the town form capture was not written"));
+                }
+                if (bNamedCampaign)
+                {
+                    if (Player.GetCharacterName()!=TEXT("Loop9 Priest?") || Player.GetCharacterSlot()!=0
+                        || Player.GetCharacterClass()!=4 || Player.GetCharacterLevel()<2 || Player.GetExperience()<NativeWadRules::FirstLevelThreshold
+                        || !Player.SaveWadCheckpoint()) { return Finish(&Player,TEXT("new named character did not earn and save advancement through the real first quest")); }
+                    UE_LOG(LogTemp,Display,TEXT("Loop9 named first quest complete: class%d level%d XP%d next%d, wallet%lld, all five original maps and journal turn-in."),
+                        Player.GetCharacterClass(),Player.GetCharacterLevel(),Player.GetExperience(),Player.GetExperienceNeeded(),Travel.Quest.GetWalletCopper());
                 }
                 UE_LOG(LogTemp, Display, TEXT("Completed the original L22 spawn-to-town route, turned in the journal for ten gold, and saved the original town result."));
                 if (bWholeCampaign)
@@ -5831,14 +5893,15 @@ namespace
             }
             int32 Strafe = 0;
             const double Distance = FVector::Dist2D(Player.GetActorLocation(), Target);
-            if (CampaignRoute && ((CampaignRoute->Map == 73 || CampaignRoute->Map == 61)
-                || (CampaignRoute->Map == 70 && Boss.GetSourceType() == 1014 && Distance > 45.0)))
+            if ((bNamedCampaign && Distance > 180.0) || (CampaignRoute && ((CampaignRoute->Map == 73 || CampaignRoute->Map == 61)
+                || (CampaignRoute->Map == 70 && Boss.GetSourceType() == 1014 && Distance > 45.0))))
             {
                 const FVector Toward = (Target - Player.GetActorLocation()).GetSafeNormal2D();
                 const FVector Right(-Toward.Y, Toward.X, 0);
                 const TActorIterator<ANativeWadLevel> Level(Player.GetWorld());
                 const UCapsuleComponent* Capsule = Player.GetCapsuleComponent();
-                for (const int32 Sign : {-1, 1})
+                const int32 Preferred = bNamedCampaign && CombatStrafe != 0 ? CombatStrafe : -1;
+                for (const int32 Sign : {Preferred, -Preferred})
                 {
                     const FVector Candidate = Player.GetActorLocation() + Right * 24.0 * Sign;
                     FHitResult Hit;
@@ -5859,6 +5922,7 @@ namespace
             const bool bShadow = Boss.GetSourceType() == 1003;
             const bool bGargoyle = Boss.GetSourceType() == 1007;
             const bool bGriffon = Boss.GetSourceType() == 1023;
+            const bool bNamedMeleeKite=bNamedCampaign&&Boss.GetEncounterProfile().MeleeRange<=70.0f;
             const int32 RangedWeapon = Player.GetItemCount(902) > 0 ? 902 : 0;
             const bool bRangedArcher = Boss.GetSourceType() == 1014 && RangedWeapon != 0
                 && Player.GetMana() > 500 && Distance > 96.0;
@@ -5918,11 +5982,37 @@ namespace
             const TActorIterator<ANativeWadLevel> CombatLevel(Player.GetWorld());
             const bool bGriffonRetreat = bGriffon && Distance < 84.0 && CombatLevel
                 && SafeCombatGround(**CombatLevel, Player, FVector(Retreat, Player.GetActorLocation().Z));
-            const bool bBack = !Boss.IsDefeated() && !bRangedArcher && Strafe == 0 && !Player.IsConcealed() && (bExiguusRetreat || bElymasRetreat || bGriffonRetreat || (bSkeleton && Distance < 43.0)
+            bool bNamedCasterRetreat=false;
+            if (bNamedMeleeKite&&Distance<72.0&&CombatLevel)
+            {
+                const auto ClearStep=[&](const FVector& Candidate)
+                {
+                    FHitResult Hit;const auto* Capsule=Player.GetCapsuleComponent();
+                    return SafeCombatGround(**CombatLevel,Player,Candidate)
+                        &&!Player.GetWorld()->SweepSingleByChannel(Hit,Player.GetActorLocation(),Candidate,FQuat::Identity,ECC_Pawn,
+                            FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(),Capsule->GetScaledCapsuleHalfHeight()),SightQuery,
+                            FCollisionResponseParams(Capsule->GetCollisionResponseToChannels()));
+                };
+                bNamedCasterRetreat=ClearStep(FVector(Retreat,Player.GetActorLocation().Z));
+                if (!bNamedCasterRetreat)
+                {
+                    const FVector Back=(Player.GetActorLocation()-Target).GetSafeNormal2D();
+                    const FVector Right(Back.Y,-Back.X,0);
+                    for (const int32 Sign:{-1,1})
+                    {
+                        if (ClearStep(Player.GetActorLocation()+(Back+Right*Sign).GetSafeNormal2D()*24.0))
+                        { Strafe=Sign;bNamedCasterRetreat=true;break; }
+                    }
+                    SetCombatStrafe(Player,Strafe);
+                }
+            }
+            const bool bBack = !Boss.IsDefeated() && !bRangedArcher && (Strafe == 0||bNamedCasterRetreat) && !Player.IsConcealed() && (bExiguusRetreat || bElymasRetreat || bGriffonRetreat || bNamedCasterRetreat || (bSkeleton && Distance < 43.0)
                 || ((bLegionaryOrArcher || bShadow) && Distance < 61.0) || (bGargoyle && Distance < 72.0));
             const bool bL70ArcherDodgeAdvance = CampaignRoute && CampaignRoute->Map == 70
                 && bLegionaryOrArcher && Distance > 50.0 && Strafe != 0;
-            if (bBack != bCombatBacking)
+            const bool bNamedDodgeAdvance = bNamedCampaign && Strafe != 0 && Distance > 84.0;
+            const auto* CombatController=Player.GetController<APlayerController>();
+            if (bBack != bCombatBacking||(CombatController&&CombatController->IsInputKeyDown(EKeys::S)!=bBack))
             {
                 SendKey(Player, EKeys::S, bBack ? IE_Pressed : IE_Released);
                 bCombatBacking = bBack;
@@ -5940,9 +6030,9 @@ namespace
             CombatWeapon = BestReviewMeleeWeapon(Player);
             const bool bL70MeleeArcher = CampaignRoute && CampaignRoute->Map == 70 && Boss.GetSourceType() == 1014;
             const double Reach = bRangedArcher ? 300.0 : bGargoyle || bGriffon ? 86.0 : bExiguus || bElymas ? 77.0
-                : bL70MeleeArcher ? 54.0 : bLegionaryOrArcher || bShadow ? 74.0 : bSkeleton ? 64.0 : 54.0;
-            if (Strafe != 0 && !bL70ArcherDodgeAdvance) { Stop(Player); }
-            else if (!bBack && (Distance > Reach || bL70ArcherDodgeAdvance))
+                : bNamedMeleeKite ? 84.0 : bL70MeleeArcher ? 54.0 : bLegionaryOrArcher || bShadow ? 74.0 : bSkeleton ? 64.0 : 54.0;
+            if (Strafe != 0 && !bL70ArcherDodgeAdvance && !bNamedDodgeAdvance) { Stop(Player); }
+            else if (!bBack && (Distance > Reach || bL70ArcherDodgeAdvance || bNamedDodgeAdvance))
             {
                 WalkTo(Player, FVector2D(Target));
             }
@@ -5966,6 +6056,14 @@ namespace
                 {
                     Press(Player, EKeys::LeftControl);
                 }
+                return false;
+            }
+            const int32 NamedMana = bNamedCampaign ? OwnedReviewManaSupply(Player) : 0;
+            if (NamedMana&&Player.GetHealth()<Player.GetMaxHealth()*3/5
+                &&Player.GetMana()<=NativeWadRules::RejuvenateCost)
+            {
+                if (Player.GetReadyItem()!=NamedMana||Player.IsInventoryOpen()) { ReadyCampaignItem(Player,NamedMana); }
+                else { Press(Player,EKeys::LeftControl); }
                 return false;
             }
             const int32 Potion = Player.GetItemCount(GreaterHealingPotion) > 0 ? GreaterHealingPotion : HealingPotion;
@@ -5995,7 +6093,7 @@ namespace
                 ReadyCampaignItem(Player, Weapon);
                 return false;
             }
-            if ((Strafe == 0 || (bL70MeleeArcher && Distance <= 96.0))
+            if ((Strafe == 0 || bNamedCampaign || (bL70MeleeArcher && Distance <= 96.0))
                 && Distance < (bRangedArcher ? 450.0 : 96.0) && (!bRangedArcher || Player.GetMana() > 300))
             {
                 Press(Player, EKeys::LeftControl);
@@ -6505,6 +6603,7 @@ namespace
             {
                 Press(Player, EKeys::RightMouseButton);
             }
+            else { Press(Player, EKeys::BackSpace); }
         }
 
         bool ClickReviewPoint(ANativeWadPlayer& Player, FVector2D Point)
@@ -6675,7 +6774,7 @@ namespace
                 else if ((CampaignRoute->Map == 20 || CampaignRoute->Map == 60 || CampaignRoute->Quest == 3
                     || CampaignRoute->Quest == 5 || bElmore || bRangedApproach)
                     && (Player.GetHealth() < (bRangedApproach ? HealBelow : CampaignRoute->Map == 34 ? 1450 : 1050)
-                        || !Player.GetRunes().IsEmpty()))
+                        || Player.GetRunes() == TEXT("4")))
                 {
                     CastCampaignRejuvenate(Player);
                 }
@@ -7936,7 +8035,7 @@ namespace
                 }
             }
             if (CampaignRoute->Map == 34 && Step.Action == ECampaignAction::OpenDoor
-                && (Player.GetHealth() < 1450 || !Player.GetRunes().IsEmpty()))
+                && (Player.GetHealth() < 1450 || Player.GetRunes() == TEXT("4")))
             {
                 CastCampaignRejuvenate(Player);
             }
@@ -8580,6 +8679,128 @@ namespace
             return true;
         }
 
+        bool TickEarnedFinalCharacter(UWorld& Current,ANativeWadPlayer& Player)
+        {
+            if (!Player.HasRestoredWadCheckpoint()) { return true; }
+            auto* PC=Player.GetController<APlayerController>();
+            auto* HUD=PC?PC->GetHUD<ANativeWadTownHUD>():nullptr;
+            auto* Travel=Player.GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
+            if (!HUD||!Travel) { return Finish(&Player,TEXT("earned final character needs its original Town HUD")); }
+            if (EarnedFinalStage==0)
+            {
+                if (Player.GetCharacterClass()!=4||Player.GetCharacterLevel()!=8||Player.GetExperience()<825122
+                    ||Travel->Quest.Active!=INDEX_NONE||Travel->Quest.ResultQuest!=6||!Travel->Quest.bSucceeded)
+                { return Finish(&Player,TEXT("the declared earned final campaign source save is not complete")); }
+                EarnedFinalXP=Player.GetExperience();EarnedFinalMaxHealth=Player.GetMaxHealth();EarnedFinalMaxMana=Player.GetMaxMana();
+                EarnedFinalItems=Player.GetCarriedItems();EarnedFinalAttributes=TArray<int32>(Player.GetAttributes());
+                EarnedFinalQuest=Travel->Quest;EarnedFinalWorlds=Travel->VisitedLevels;EarnedFinalCompleted=Travel->CompletedLevels;
+                HUD->OpenCharacterRoster();HUD->CharacterKey(EKeys::L,true);++EarnedFinalStage;return true;
+            }
+            if (EarnedFinalStage==1)
+            {
+                if (HUD->GetCharacterFrontendPage()!=TEXT("Preview")||HUD->GetSelectedCharacterSlot()!=0)
+                { return Finish(&Player,TEXT("the earned legacy hero did not appear through ordinary roster Load")); }
+                bool Saved=false;
+                if (!CaptureTownFrame(TEXT("earned-final-character-preview"),Saved)) { return true; }
+                if (!Saved) { return Finish(&Player,TEXT("earned final character preview failed to render")); }
+                NamedPreviousWorld=&Current;HUD->CharacterKey(EKeys::B,true);++EarnedFinalStage;return true;
+            }
+            if (NamedPreviousWorld.Get()==&Current) { return true; }
+            if (Player.GetCharacterName()!=TEXT("Adventurer")||Player.GetCharacterSlot()!=0||Player.GetCharacterClass()!=4
+                ||Player.GetCharacterLevel()!=8||Player.GetExperience()!=EarnedFinalXP||Player.GetMaxHealth()!=EarnedFinalMaxHealth
+                ||Player.GetMaxMana()!=EarnedFinalMaxMana||Player.GetCarriedItems()!=EarnedFinalItems
+                ||Player.GetAttributes()!=EarnedFinalAttributes||Travel->CompletedLevels.Num()!=EarnedFinalCompleted.Num()
+                ||Travel->VisitedLevels.Num()!=EarnedFinalWorlds.Num()
+                ||!FWadQuestProgress::StaticStruct()->CompareScriptStruct(&Travel->Quest,&EarnedFinalQuest,0))
+            { return Finish(&Player,TEXT("normal Begin changed the earned final hero's progression, inventory, wallet or quests")); }
+            for (const auto& Key:EarnedFinalCompleted)
+            { if (!Travel->CompletedLevels.Contains(Key)) { return Finish(&Player,TEXT("an earned final completed level was lost")); } }
+            for (const auto& Pair:EarnedFinalWorlds)
+            {
+                const auto* Restored=Travel->VisitedLevels.Find(Pair.Key);
+                if (!Restored||!FWadLevelCheckpoint::StaticStruct()->CompareScriptStruct(Restored,&Pair.Value,0))
+                { return Finish(&Player,TEXT("an earned final world's actors, flags or saved geometry changed on roster Begin")); }
+            }
+            if (!Player.SaveWadCheckpoint()) { return Finish(&Player,TEXT("the earned final hero could not save its own canonical slot")); }
+            UE_LOG(LogTemp,Display,TEXT("Loop9 earned final Priest migrated and began through original roster: level8 XP%d, maxHP%d maxMP%d, %d items, %d worlds; all six attributes, completed levels, quest state and wallet unchanged. No XP, items or gold granted."),
+                EarnedFinalXP,EarnedFinalMaxHealth,EarnedFinalMaxMana,EarnedFinalItems.Num(),EarnedFinalWorlds.Num());
+            return Finish(&Player);
+        }
+
+        bool TickNamedCharacter(UWorld& Current, ANativeWadPlayer& Player)
+        {
+            auto* Controller=Player.GetController<APlayerController>();
+            auto* HUD=Controller?Controller->GetHUD<ANativeWadTownHUD>():nullptr;
+            if (!HUD) { return Finish(&Player,TEXT("named creation lost the original town HUD")); }
+            bool Saved=false;
+            switch (NamedStage)
+            {
+            case 0:
+                HUD->OpenCharacterRoster(); ++NamedStage; return true;
+            case 1:
+                if (!CaptureTownFrame(TEXT("character-roster"),Saved)) { return true; }
+                if (!Saved || HUD->GetCharacterFrontendPage()!=TEXT("Roster")) { return Finish(&Player,TEXT("original roster did not render")); }
+                if (FParse::Param(FCommandLine::Get(),TEXT("nullrhi"))) { HUD->CharacterKey(EKeys::C,true); }
+                else { ClickReviewPoint(Player,{205,53}); }
+                ++NamedStage; return true;
+            case 2:
+                if (HUD->GetCharacterFrontendPage()!=TEXT("Create")) { return Finish(&Player,TEXT("original Create button failed")); }
+                for (int32 I=0;I<4;++I) { HUD->CharacterKey(EKeys::Right); }
+                for (TCHAR Ch:FString(TEXT("Loop9 Priest?"))) { HUD->CharacterChar(Ch); }
+                ++NamedStage; return true;
+            case 3:
+                if (!CaptureTownFrame(TEXT("character-created"),Saved)) { return true; }
+                if (!Saved || HUD->GetCharacterDraftName()!=TEXT("Loop9 Priest?")) { return Finish(&Player,TEXT("original creation name entry failed")); }
+                if (FParse::Param(FCommandLine::Get(),TEXT("nullrhi"))) { HUD->CharacterKey(EKeys::Enter); }
+                else { ClickReviewPoint(Player,{150,186}); }
+                ++NamedStage; return true;
+            case 4:
+                if (!CaptureTownFrame(TEXT("character-preview"),Saved)) { return true; }
+                if (!Saved || HUD->GetCharacterFrontendPage()!=TEXT("Preview") || Player.GetCharacterName()!=TEXT("Loop9 Priest?")
+                    ||Player.GetCharacterSlot()!=0||Player.GetCharacterClass()!=4||Player.GetExperience()!=0||Player.GetCharacterLevel()!=1)
+                { return Finish(&Player,TEXT("fresh named source Priest was not created in slot zero")); }
+                NamedPreviousWorld=&Current;
+                if (FParse::Param(FCommandLine::Get(),TEXT("nullrhi"))) { HUD->CharacterKey(EKeys::B,true); }
+                else { ClickReviewPoint(Player,{60,172}); }
+                ++NamedStage; return true;
+            case 5:
+                if (NamedPreviousWorld.Get()==&Current || !Player.HasRestoredWadCheckpoint()) { return true; }
+                if (Player.GetCharacterName()!=TEXT("Loop9 Priest?")||Player.GetCharacterSlot()!=0||Player.GetCharacterClass()!=4
+                    ||Player.GetExperience()!=0||Player.GetCharacterLevel()!=1||Player.CanChooseWadClass())
+                { return Finish(&Player,TEXT("normal Begin failed to restore the new named character without regranting its kit")); }
+                UE_LOG(LogTemp,Display,TEXT("Loop9 original roster/Create/name/class/preview/Begin complete: named slot0 Priest, level1 XP0."));
+                ++NamedStage;
+                return true;
+            case 6:
+                if (!bNamedUIOnly) { return true; }
+                HUD->OpenCharacterRoster(); HUD->CharacterKey(EKeys::Enter);
+                ClickReviewPoint(Player,{130,172});
+                if (HUD->GetCharacterFrontendPage()!=TEXT("NewPassword")) { return Finish(&Player,TEXT("original Change Password button failed")); }
+                for (TCHAR Ch:FString(TEXT("ReviewPass"))) { HUD->CharacterChar(Ch); }
+                HUD->CharacterKey(EKeys::Enter); ++NamedStage; return true;
+            case 7:
+                if (!CaptureTownFrame(TEXT("character-password-changed"),Saved)) { return true; }
+                if (!Saved || HUD->GetCharacterFrontendPage()!=TEXT("Message")) { return Finish(&Player,TEXT("original password confirmation did not render")); }
+                HUD->CharacterKey(EKeys::Enter);
+                for (TCHAR Ch:FString(TEXT("wrong"))) { HUD->CharacterChar(Ch); }
+                HUD->CharacterKey(EKeys::Enter); ++NamedStage; return true;
+            case 8:
+                if (!CaptureTownFrame(TEXT("character-password-refused"),Saved)) { return true; }
+                if (!Saved || HUD->GetCharacterFrontendPage()!=TEXT("Message")) { return Finish(&Player,TEXT("wrong local password was not refused")); }
+                HUD->CharacterKey(EKeys::Enter);
+                for (int32 I=0;I<12;++I) { HUD->CharacterKey(EKeys::BackSpace); }
+                for (TCHAR Ch:FString(TEXT("reviewpass"))) { HUD->CharacterChar(Ch); }
+                NamedPreviousWorld=&Current; HUD->CharacterKey(EKeys::Enter); ++NamedStage; return true;
+            case 9:
+                if (NamedPreviousWorld.Get()==&Current || !Player.HasRestoredWadCheckpoint()) { return true; }
+                if (Player.GetCharacterName()!=TEXT("Loop9 Priest?") || Player.GetCharacterSlot()!=0 || Player.GetExperience()!=0)
+                { return Finish(&Player,TEXT("case-insensitive source local password failed normal Begin")); }
+                UE_LOG(LogTemp,Display,TEXT("Loop9 original frontend password controls verified: source ChangePassword popup, wrong-password refusal, case-insensitive normal Begin into unchanged slot0."));
+                return Finish(&Player);
+            }
+            return true;
+        }
+
         bool TickTown(UWorld& Current, ANativeWadPlayer& Player)
         {
             if (HeldKey)
@@ -8592,6 +8813,8 @@ namespace
                 HeldKey.Reset();
             }
             const bool bTown = Current.GetAuthGameMode<ANativeWadTownGameMode>() != nullptr;
+            if (bNamedCampaign && Current.URL.HasOption(TEXT("WadLoad")) && !Player.HasRestoredWadCheckpoint()) { return true; }
+            if (bNamedCampaign && NamedStage<(bNamedUIOnly?10:6)) { return TickNamedCharacter(Current,Player); }
             if (TownReview == ETownReview::Scroll)
             {
                 return bTown ? TickTownScroll(Player) : Finish(&Player, TEXT("town scrolled into a different map"));
@@ -8782,6 +9005,119 @@ namespace
                 FCollisionShape::MakeCapsule(ANativeWadPlayer::CapsuleRadius, ANativeWadPlayer::CapsuleHalfHeight), Query);
         }
 
+        int32 OwnedReviewManaSupply(const ANativeWadPlayer& Player) const
+        {
+            const auto* Catalog=UNativeWadHudData::LoadCatalog();
+            if (!Catalog) { return 0; }
+            for (const int32 Type:Player.GetCarriedItems())
+            {
+                const auto* Rules=Catalog->ItemDetails.Find(Type);
+                if (Rules&&Rules->bUsable&&Rules->Mana>0) { return Type; }
+            }
+            return 0;
+        }
+
+        bool HandleNamedQuestCombat(UWorld& Current,ANativeWadPlayer& Player)
+        {
+            using namespace NativeWadRules;
+            const TActorIterator<ANativeWadLevel> CombatLevel(&Current);
+            const int32 RouteToken=NextPoint+(bRiverReview?10000*int32(RiverStage):0);
+            const auto Eligible=[&](ANativeWadGuardian& Enemy)
+            {
+                if (Enemy.IsDefeated()||Enemy.IsHidden()||!Enemy.HasAcquiredTarget()||!Enemy.CanSeePlayer(Player)) { return false; }
+                const double Distance=FVector::DistSquared2D(Player.GetActorLocation(),Enemy.GetActorLocation());
+                if (Distance>=FMath::Square(double(FMath::Max(500,Enemy.GetEncounterProfile().BoltRange)))) { return false; }
+                const auto* Deferred=NamedDeferredThreats.Find(&Enemy);
+                if (Deferred&&*Deferred==RouteToken) { return false; }
+                if (Distance>FMath::Square(84.0)&&CombatLevel)
+                {
+                    // A visible shooter can be across a cliff or riverbank.
+                    // Keep the authored approach rather than chase off a ledge.
+                    const FVector Ahead=Player.GetActorLocation()+(Enemy.GetActorLocation()-Player.GetActorLocation()).GetSafeNormal2D()*24.0;
+                    const auto* Capsule=Player.GetCapsuleComponent();FHitResult Hit;
+                    const FCollisionQueryParams Query(SCENE_QUERY_STAT(NamedCombatApproach),false,&Player);
+                    if (!SafeCombatGround(**CombatLevel,Player,Ahead)
+                        ||Current.SweepSingleByChannel(Hit,Player.GetActorLocation(),Ahead,FQuat::Identity,ECC_Pawn,
+                            FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(),Capsule->GetScaledCapsuleHalfHeight()),Query,
+                            FCollisionResponseParams(Capsule->GetCollisionResponseToChannels())))
+                    { NamedDeferredThreats.Add(&Enemy,RouteToken);return false; }
+                }
+                return true;
+            };
+            ANativeWadGuardian* Threat=NamedCombatTarget.Get();
+            if (Threat&&!Eligible(*Threat)) { Threat=nullptr; }
+            double Nearest=Threat?FVector::DistSquared2D(Player.GetActorLocation(),Threat->GetActorLocation()):DBL_MAX;
+            for (TActorIterator<ANativeWadGuardian> Enemy(&Current);Enemy;++Enemy)
+            {
+                const double Distance=FVector::DistSquared2D(Player.GetActorLocation(),Enemy->GetActorLocation());
+                // Finish the selected enemy unless a nearby melee attacker
+                // needs interception; repeated nearest-target swaps waste hits.
+                if (Distance<Nearest&&(!Threat||Distance<FMath::Square(65.0))&&Eligible(**Enemy)) { Threat=*Enemy;Nearest=Distance; }
+            }
+            NamedCombatTarget=Threat;
+            if (Threat)
+            {
+                const FVector2D Here(Player.GetActorLocation());
+                if (NamedCombatWalk.IsEmpty()||FVector2D::Distance(Here,NamedCombatWalk.Last())>=20.0)
+                { NamedCombatWalk.Add(Here); }
+                if (Current.GetTimeSeconds()>=NamedCombatLogTime)
+                {
+                    UE_LOG(LogTemp,Display,TEXT("Named quest combat %s/type%d: enemyHP%d playerHP%d mana%d poison%d, player%s target%s."),
+                        *Threat->GetEncounterName(),Threat->GetSourceType(),Threat->GetEncounterHealth(),Player.GetHealth(),Player.GetMana(),Player.GetPoisonLevel(),
+                        *Player.GetActorLocation().ToCompactString(),*Threat->GetActorLocation().ToCompactString());
+                    const auto* Controller=Player.GetController<APlayerController>();
+                    UE_LOG(LogTemp,Display,TEXT("Named movement: velocity%s W%d/A%d/S%d/D%d, cached forward%d/back%d/strafe%d, ready%d inventory%d, returnpoints%d."),
+                        *Player.GetVelocity().ToCompactString(),Controller&&Controller->IsInputKeyDown(EKeys::W),Controller&&Controller->IsInputKeyDown(EKeys::A),
+                        Controller&&Controller->IsInputKeyDown(EKeys::S),Controller&&Controller->IsInputKeyDown(EKeys::D),bWalking,bCombatBacking,CombatStrafe,
+                        Player.GetReadyItem(),Player.IsInventoryOpen(),NamedCombatWalk.Num());
+                    NamedCombatLogTime=Current.GetTimeSeconds()+5.0;
+                }
+                FightCampaignEncounter(Player,*Threat);return true;
+            }
+            // Defeated enemies leave the threat scan before the combat helper's
+            // defeated branch runs. Release its held movement before resuming
+            // the authored walking route or preparing a recovery spell.
+            SetCombatStrafe(Player,0);
+            if (bCombatBacking)
+            {
+                SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false;
+                Player.GetCharacterMovement()->StopMovementImmediately();
+            }
+            if (Player.GetHealth()<Player.GetMaxHealth()*3/5)
+            {
+                const int32 Supply=Player.GetItemCount(HealingPotion)>0?HealingPotion:
+                    Player.GetMana()<RejuvenateCost+100?OwnedReviewManaSupply(Player):0;
+                if (Supply)
+                {
+                    Stop(Player);
+                    if (Player.GetReadyItem()!=Supply||Player.IsInventoryOpen()) { ReadyCampaignItem(Player,Supply); }
+                    else { Press(Player,EKeys::LeftControl); }
+                    return true;
+                }
+                if (Player.GetMana()>RejuvenateCost)
+                {
+                    Stop(Player);
+                    if (Player.IsInventoryOpen()) { Press(Player,EKeys::I); }
+                    else { CastCampaignRejuvenate(Player); }
+                    return true;
+                }
+            }
+            if (Player.IsInventoryOpen()||Player.GetReadyItem()==HealingPotion||Player.GetReadyItem()==OwnedReviewManaSupply(Player))
+            {
+                ReadyCampaignItem(Player,BestReviewMeleeWeapon(Player));
+                return true;
+            }
+            // Combat may carry the character into another room. Retrace the
+            // actual walked corridor before resuming the next authored point;
+            // aiming straight through its intervening wall would stall.
+            if (!NamedCombatWalk.IsEmpty())
+            {
+                if (WalkTo(Player,NamedCombatWalk.Last(),3.0)) { NamedCombatWalk.Pop(); }
+                return true;
+            }
+            return false;
+        }
+
         bool TickSlice(UWorld& Current, ANativeWadPlayer& Player)
         {
             using namespace NativeWadRules;
@@ -8812,12 +9148,21 @@ namespace
                 SendKey(Player, HeldKey.GetValue(), IE_Released);
                 HeldKey.Reset();
             }
+            if (bNamedCampaign&&!bSecondMap&&NextPoint>20&&HandleNamedQuestCombat(Current,Player))
+            { SliceProgressTime=Current.GetTimeSeconds();return true; }
             const TConstArrayView<FSliceStep> Route = bSecondMap ? MakeArrayView(L151Route) : MakeArrayView(SliceRoute);
             if (!Route.IsValidIndex(NextPoint))
             {
                 return Finish(&Player, TEXT("no route steps remain before travel"));
             }
             const FSliceStep& Step = Route[NextPoint];
+            if (bNamedCampaign&&(Step.Action==EAction::TrapStart||Step.Action==EAction::TrapCycle))
+            {
+                // The extra repeated-volley demonstration is an independent
+                // legacy slice test. A normal quest presses the puzzle inputs
+                // once below and advances instead of waiting for extra shots.
+                ++NextPoint;SliceProgressTime=Current.GetTimeSeconds();return true;
+            }
             if (Current.GetTimeSeconds() - SliceProgressTime > (Step.Action == EAction::Guardian ? 55.0 : 12.0))
             {
                 UE_LOG(LogTemp, Warning, TEXT("Slice stalled on action %d, target %s, sector %d, height %.0f."),
@@ -8855,10 +9200,12 @@ namespace
                 }
                 if (Step.Action == EAction::Ranged)
                 {
-                    bDone = Guardian->GetBoltsFired() > 0 && Player.GetHealth() == MaxHealth - 300;
+                    const int32 Raw=Guardian->GetEncounterProfile().BoltDamage;
+                    const int32 Expected=ResolvePlayerDamage(Raw,NormalDamage,Player.GetResistanceMask(),0,Player.GetArmorRating()).Health;
+                    bDone = Guardian->GetBoltsFired() > 0 && Player.GetHealth() == Player.GetMaxHealth() - Expected;
                     if (bDone)
                     {
-                        UE_LOG(LogTemp, Display, TEXT("Verified an original Guardian bolt hit for 300 damage."));
+                        UE_LOG(LogTemp, Display, TEXT("Verified original Guardian bolt raw%d, armor%d, resolved%d, health%d."),Raw,Player.GetArmorRating(),Expected,Player.GetHealth());
                     }
                     break;
                 }
@@ -8914,7 +9261,7 @@ namespace
                 bDone = ReadyInventoryItem(Player, Step.Sector, bReleasedKey);
                 if (bDone)
                 {
-                    UE_LOG(LogTemp, Display, TEXT("Readied item %d through the inventory slot and ready-hand box."), Step.Sector);
+                    UE_LOG(LogTemp, Display, TEXT("Readied permitted item %d through the inventory slot and ready-hand box (route requested %d)."), Player.GetReadyItem(), Step.Sector);
                 }
                 break;
             case EAction::Guardian:
@@ -9008,13 +9355,21 @@ namespace
                 {
                     return Finish(&Player, TEXT("the authored pickup is missing"));
                 }
-                if (FVector::Dist2D(Player.GetActorLocation(), Pickup->GetActorLocation()) > 40.0)
+                const bool bBarrelDagger=!bSecondMap&&Type==IronDagger;
+                if (bBarrelDagger)
+                {
+                    // Original dagger300 overlaps solid barrel215's footprint.
+                    // Walk around its west edge and look at the exposed south
+                    // cap; normal64-unit Use still performs both collision rays.
+                    if (!WalkTo(Player,FVector2D(1768,1323))) { break; }
+                }
+                else if (FVector::Dist2D(Player.GetActorLocation(), Pickup->GetActorLocation()) > 40.0)
                 {
                     WalkTo(Player, FVector2D(Pickup->GetActorLocation()));
                     break;
                 }
                 Stop(Player);
-                Aim(Player, Pickup->GetActorLocation());
+                Aim(Player, Pickup->GetActorLocation()+(bBarrelDagger?FVector(0,-9,0):FVector::ZeroVector));
                 if (CapturedItem != Type)
                 {
                     if (!CaptureView(Player, Step.Frame, bSaved))
@@ -9026,6 +9381,15 @@ namespace
                         return Finish(&Player, TEXT("could not capture the authored pickup"));
                     }
                     CapturedItem = Type;
+                    FHitResult Visible,Selectable;
+                    const FVector Start=Player.GetPawnViewLocation(),Direction=Player.GetControlRotation().Vector();
+                    FCollisionQueryParams Query(SCENE_QUERY_STAT(ReviewSlicePickup),true,&Player);
+                    const bool Blocked=Current.LineTraceSingleByChannel(Visible,Start,Start+Direction*64,ECC_Visibility,Query);
+                    Current.LineTraceSingleByChannel(Selectable,Start,Blocked?Visible.ImpactPoint:Start+Direction*64,ANativeWadPickup::InteractionChannel,Query);
+                    UE_LOG(LogTemp,Display,TEXT("Slice normal pickup%d: player%s, target%s, eye%s, visibility%s/%s at%s, selectable%s, bag%d, hand%d."),
+                        Type,*Player.GetActorLocation().ToString(),*Pickup->GetActorLocation().ToString(),*Start.ToString(),
+                        *GetNameSafe(Visible.GetActor()),*GetNameSafe(Visible.GetComponent()),*Visible.ImpactPoint.ToString(),
+                        *GetNameSafe(Selectable.GetActor()),Player.GetCarriedItems().Num(),Player.GetMouseHandItem());
                 }
                 if (!bReleasedKey)
                 {
@@ -9192,6 +9556,7 @@ namespace
             }
             case EAction::Travel:
                 ExperienceBeforeTravel = Player.GetExperience();
+                NamedCastsBeforeTravel=Player.GetSuccessfulCasts();
                 HealthBeforeTravel = Player.GetHealth();
                 ManaBeforeTravel = Player.GetMana();
                 FoodBeforeTravel = Player.GetFood();
@@ -9358,6 +9723,8 @@ namespace
                 Advance(ERiverStage::Arrival);
                 UE_LOG(LogTemp, Display, TEXT("Verified L301 thing 304 travels to the original L531 spawn, with the same XP, health and ready starter weapon."));
             }
+            if (bNamedCampaign&&RiverStage!=ERiverStage::Spawn&&HandleNamedQuestCombat(Current,Player))
+            { RiverProgressTime=FPlatformTime::Seconds();return true; }
             bool bSaved = false;
             switch (RiverStage)
             {
@@ -9387,7 +9754,7 @@ namespace
             case ERiverStage::Encounter:
             {
                 if (bWholeCampaign && Player.GetMana() > NativeWadRules::RejuvenateCost
-                    && (Player.GetHealth() < 1750 || !Player.GetRunes().IsEmpty()))
+                    && (Player.GetHealth() < 1750 || Player.GetRunes() == TEXT("4")))
                 {
                     CastCampaignRejuvenate(Player);
                     break;
@@ -9418,7 +9785,15 @@ namespace
                 break;
             }
             case ERiverStage::RiverBank:
-                if (NextPoint == 0)
+                if (bNamedCampaign&&NextPoint<2)
+                {
+                    // Walk north around original TREE3 Thing187, whose solid
+                    // trunk crosses the old straight bank waypoint segment.
+                    const FVector2D Detours[]={{2700,3240},{2600,3240}};
+                    if (WalkTo(Player,Detours[NextPoint])) { ++NextPoint;RiverProgressTime=FPlatformTime::Seconds(); }
+                    break;
+                }
+                if (NextPoint == (bNamedCampaign?2:0))
                 {
                     if (WalkTo(Player, FVector2D(2360, 3220)))
                     {
@@ -9705,6 +10080,8 @@ namespace
                     : TEXT("Completed the L531 to L31 ravine review, including L31's initial door and pressure plate."));
                 return Finish(&Player);
             }
+            if (bNamedCampaign&&HandleNamedQuestCombat(Current,Player))
+            { RiverProgressTime=FPlatformTime::Seconds();return true; }
             const FTrailStep& Step = Trail[NextPoint];
             if (FPlatformTime::Seconds() - RiverProgressTime > 23.0)
             {
@@ -10814,7 +11191,12 @@ namespace
                         return Finish(&Player, TEXT("a saved Mage attribute changed during reload"));
                     }
                 }
-                UE_LOG(LogTemp, Display, TEXT("Verified Mage progression and Feather Fall after a fresh process reload."));
+                if (Player.GetCharacterName()!=TEXT("Loop9 Mage") || Player.GetWadColorFlash().IsActive())
+                { return Finish(&Player,TEXT("named Mage identity or transient spell flash failed to restore correctly")); }
+                bool Saved=false;
+                if (!CaptureTownFrame(TEXT("mage-restored-active-feather-fall"),Saved)) { return true; }
+                if (!Saved) { return Finish(&Player,TEXT("restored Mage spell HUD could not be captured")); }
+                UE_LOG(LogTemp, Display, TEXT("Verified named Mage progression and Feather Fall after a fresh process reload; transient flash stays cleared."));
                 return Finish(&Player);
             }
             if (HeldKey)
@@ -10831,17 +11213,22 @@ namespace
             switch (NextPoint)
             {
             case 0:
-                SendKey(Player, EKeys::LeftAlt, IE_Pressed);
-                Press(Player, EKeys::N);
+                if (auto* HUD=Player.GetController<APlayerController>()->GetHUD<ANativeWadTownHUD>()) { HUD->OpenCharacterPicker(); }
                 break;
             case 1:
             case 2:
-                Press(Player, EKeys::Left);
+                Player.GetController<APlayerController>()->GetHUD<ANativeWadTownHUD>()->CharacterKey(EKeys::Right);
                 break;
             case 3:
-                Press(Player, EKeys::Enter);
+                if (auto* HUD=Player.GetController<APlayerController>()->GetHUD<ANativeWadTownHUD>())
+                {
+                    for (TCHAR Ch:FString(TEXT("Loop9 Mage"))) { HUD->CharacterChar(Ch); }
+                    HUD->CharacterKey(EKeys::Enter);
+                    HUD->CharacterKey(EKeys::Enter);
+                }
                 break;
             case 4:
+                if (!Player.HasRestoredWadCheckpoint()) { return true; }
                 if (Player.GetCharacterClass() != Mage || Player.GetMaxHealth() != 1700 || Player.GetMaxMana() != 3500)
                 {
                     return Finish(&Player, TEXT("choosing Mage did not set the authored starting stats"));
@@ -10873,9 +11260,9 @@ namespace
                 Press(Player, EKeys::NumPadSeven);
                 break;
             case 7:
-                if (Player.GetRunes() != TEXT("7") || Player.IsInventoryOpen())
+                if (Player.GetRunes() != (Player.HasRune(7)?TEXT("7"):TEXT("")) || Player.IsInventoryOpen())
                 {
-                    return Finish(&Player, TEXT("keypad 7 did not enter rune 7 independently of the inventory"));
+                    return Finish(&Player, TEXT("keypad 7 ignored owned-rune gating or opened the inventory"));
                 }
                 Press(Player, EKeys::BackSpace);
                 break;
@@ -10898,6 +11285,11 @@ namespace
                     NextPoint = 8;
                     return true;
                 }
+                {
+                    bool Saved=false;
+                    if (!CaptureTownFrame(TEXT("mage-active-feather-fall"),Saved)) { return true; }
+                    if (!Saved) { return Finish(&Player,TEXT("original Mage spell HUD could not be captured")); }
+                }
                 Player.AwardExperience(FirstLevelThreshold);
                 ++NextPoint;
                 return true;
@@ -10907,7 +11299,7 @@ namespace
                 {
                     return Finish(&Player, TEXT("Mage advancement failed to save"));
                 }
-                UE_LOG(LogTemp, Display, TEXT("Verified initial Mage selection, quest arrival, Feather Fall, and advancement."));
+                UE_LOG(LogTemp, Display, TEXT("Verified named Mage selection, quest arrival and Feather Fall; advancement here is a controlled supplied-threshold fixture."));
                 return Finish(&Player);
             }
             ++NextPoint;
@@ -14402,6 +14794,29 @@ namespace
                 UE_LOG(LogTemp, Display, TEXT("Verified L152's five-shot trap restores ordinary strength 190 after restart without an absolute lock or a duplicate volley."));
                 return Finish(Player);
             }
+            if (bEarnedFinalCharacter) { return TickEarnedFinalCharacter(*Current,*Player); }
+            if (bNamedReload)
+            {
+                if (!Player->HasRestoredWadCheckpoint()) { return true; }
+                const auto* Saved=Cast<UNativeWadCheckpoint>(UGameplayStatics::LoadGameFromSlot(TEXT("NativeWadCharacter0"),0));
+                if (!Saved) { return Finish(Player,TEXT("named canonical checkpoint is missing")); }
+                const FURL URL(nullptr,*(Saved->LevelPackage+TEXT("?")+Saved->PlayerOptions),TRAVEL_Absolute);
+                const auto* Travel=Player->GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
+                if (!Travel || Player->GetCharacterName()!=TEXT("Loop9 Priest?") || Player->GetCharacterSlot()!=0
+                    ||Player->GetCharacterLevel()<2 ||Player->GetExperience()!=FCString::Atoi(URL.GetOption(TEXT("WadXP="),TEXT("-1")))
+                    ||Player->GetCharacterLevel()!=FCString::Atoi(URL.GetOption(TEXT("WadLevel="),TEXT("-1")))
+                    ||Player->GetMaxHealth()!=FCString::Atoi(URL.GetOption(TEXT("WadMaxHealth="),TEXT("-1")))
+                    ||Player->GetMaxMana()!=FCString::Atoi(URL.GetOption(TEXT("WadMaxMana="),TEXT("-1")))
+                    ||Travel->Quest.ResultQuest!=0 ||!Travel->Quest.bSucceeded ||!SavedL22Result(*Travel)
+                    ||Travel->Quest.GetWalletCopper()!=Saved->Quest.GetWalletCopper())
+                { return Finish(Player,TEXT("named earned character advancement/quest state failed fresh-process reload")); }
+                TArray<FString> Attributes;FString(URL.GetOption(TEXT("WadAttributes="),TEXT(""))).ParseIntoArray(Attributes,TEXT(","));
+                if (Attributes.Num()!=Player->GetAttributes().Num()) { return Finish(Player,TEXT("named attributes were lost")); }
+                for (int32 I=0;I<Attributes.Num();++I)
+                { if (Player->GetAttributes()[I]!=FCString::Atoi(*Attributes[I])) { return Finish(Player,TEXT("named attribute growth changed on restart")); } }
+                UE_LOG(LogTemp,Display,TEXT("Loop9 fresh-process canonical named character reload verified: exact earned XP, level, maxima, six attributes, quest/journal/world state and wallet."));
+                return Finish(Player);
+            }
             if (bDoorMagicReview) { return TickDoorMagic(*Player); }
             if (bBerserkReview) { return TickBerserkWand(*Player); }
             if (bDispelReview) { return TickDispelEffects(*Player); }
@@ -14511,7 +14926,8 @@ namespace
                     }
                     if (bSlice && (Player->GetItemCount(NativeWadRules::Berry) != SliceStartingBerries
                         || Player->GetItemCount(NativeWadRules::IronDagger) != 1
-                        || Player->GetEquippedWeapon() != (Player->CanUseWadItem(NativeWadRules::IronDagger) ? NativeWadRules::IronDagger : NativeWadRules::IronMace) || Player->GetSuccessfulCasts() != 1
+                        || Player->GetEquippedWeapon() != (Player->CanUseWadItem(NativeWadRules::IronDagger) ? NativeWadRules::IronDagger : NativeWadRules::IronMace)
+                        || Player->GetSuccessfulCasts() != (bNamedCampaign?NamedCastsBeforeTravel:1)
                         || Player->GetExperience() != ExperienceBeforeTravel || Player->GetMana() != ManaBeforeTravel
                         || Player->GetFood() != FoodBeforeTravel || Player->GetHealth() != HealthBeforeTravel
                         || Player->GetCharacterLevel() != LevelBeforeTravel || Player->GetExperienceNeeded() != ThresholdBeforeTravel
@@ -14521,6 +14937,10 @@ namespace
                             AttributesBeforeTravel.Num() * sizeof(int32)) != 0
                         || Player->IsDefeated()))
                     {
+                        UE_LOG(LogTemp,Error,TEXT("Slice travel actual/expected: HP%d/%d MP%d/%d XP%d/%d food%d/%d casts%d/%d, berry%d/%d dagger%d, weapon%d."),
+                            Player->GetHealth(),HealthBeforeTravel,Player->GetMana(),ManaBeforeTravel,Player->GetExperience(),ExperienceBeforeTravel,
+                            Player->GetFood(),FoodBeforeTravel,Player->GetSuccessfulCasts(),bNamedCampaign?NamedCastsBeforeTravel:1,
+                            Player->GetItemCount(NativeWadRules::Berry),SliceStartingBerries,Player->GetItemCount(NativeWadRules::IronDagger),Player->GetEquippedWeapon());
                         return Finish(Player, TEXT("the gameplay state did not carry into L301"));
                     }
                     Camera.Reset();
@@ -14796,8 +15216,9 @@ bool StartNativeWadRiverReview(UWorld* World, const FString& OutputPath, int32 I
 
 bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int32 ImageSize, const FString& Mode)
 {
-    const bool bWholeCampaign = Mode == TEXT("freshcampaignchain");
-    const bool bFreshCampaign = Mode == TEXT("freshcampaign") || bWholeCampaign;
+    const bool bWholeCampaign = Mode == TEXT("freshcampaignchain") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume");
+    const bool bNamedCampaign = Mode == TEXT("namedcampaign") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume") || Mode == TEXT("namedfirstquestresume") || Mode == TEXT("namedcharacterui");
+    const bool bFreshCampaign = Mode == TEXT("freshcampaign") || bWholeCampaign || bNamedCampaign;
     const bool bCampaignChain = bWholeCampaign || (Mode.StartsWith(TEXT("campaign")) && Mode.EndsWith(TEXT("chain")));
     const bool bCampaignMovementSample = Mode == TEXT("campaignl20timing");
     const FString CampaignMode = bCampaignMovementSample ? TEXT("campaignl20") : bCampaignChain ? Mode.LeftChop(5) : Mode;
@@ -14847,7 +15268,7 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
         || TownReview == ETownReview::Inn || TownReview == ETownReview::InnReload
         || L25Review == EL25Review::ElmoreLaunch
         || UndeadReview == EUndeadReview::Launch || TempleReview == ETempleReview::Launch || CampaignLaunch
-        || Mode == TEXT("finalcampaignreload") || Mode == TEXT("characterpath") || Mode == TEXT("pendingcharacter") || (Mode == TEXT("classequipment") && World && !World->URL.HasOption(TEXT("WadLoad")));
+        || Mode == TEXT("namedearnedfinal") || Mode == TEXT("namedcharacterreload") || Mode == TEXT("finalcampaignreload") || Mode == TEXT("characterpath") || Mode == TEXT("pendingcharacter") || (Mode == TEXT("classequipment") && World && !World->URL.HasOption(TEXT("WadLoad")));
     const bool bHasReviewWorld = bStartsInTown ? World && World->IsGameWorld() && World->GetAuthGameMode<ANativeWadTownGameMode>()
         : GetReviewLevel(World, OutputPath, ImageSize) != nullptr;
     const FWorldContext* Context = bHasReviewWorld ? GEngine->GetWorldContextFromWorld(World) : nullptr;
@@ -15019,6 +15440,11 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     Review->bCampaignMovementSample = bCampaignMovementSample;
     Review->bFreshCampaign = bFreshCampaign;
     Review->bWholeCampaign = bWholeCampaign;
+    Review->bNamedCampaign = bNamedCampaign;
+    if (Mode == TEXT("namedcampaignresume") || Mode == TEXT("namedfirstquestresume")) { Review->NamedStage=6; }
+    Review->bNamedUIOnly = Mode == TEXT("namedcharacterui");
+    Review->bNamedReload = Mode == TEXT("namedcharacterreload");
+    Review->bEarnedFinalCharacter = Mode == TEXT("namedearnedfinal");
     Review->L25Review = L25Review;
     FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Review](float) { return Review->Tick(); }));
     return true;

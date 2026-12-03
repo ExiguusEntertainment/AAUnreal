@@ -7,6 +7,7 @@
 #include "Engine/Texture2D.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
+#include "InputCoreTypes.h"
 #include "Misc/PackageName.h"
 #include "NativeWadCheckpoint.h"
 #include "NativeWadHudData.h"
@@ -455,7 +456,7 @@ void ANativeWadPlayer::CompleteTownArrival()
 void ANativeWadPlayer::TownSelectPrevious() { if (auto* HUD = TownHUD(*this)) { HUD->SelectQuest(-1); } }
 void ANativeWadPlayer::TownSelectNext() { if (auto* HUD = TownHUD(*this)) { HUD->SelectQuest(1); } }
 void ANativeWadPlayer::TownQuest() { if (auto* HUD = TownHUD(*this)) { HUD->OpenQuest(); } }
-void ANativeWadPlayer::TownCharacter() { if (auto* HUD = TownHUD(*this)) { HUD->OpenCharacterPicker(); } }
+void ANativeWadPlayer::TownCharacter() { if (auto* HUD = TownHUD(*this)) { HUD->OpenCharacterRoster(); } }
 void ANativeWadPlayer::TownConfirm() { if (auto* HUD = TownHUD(*this)) { HUD->ConfirmAction(); } }
 void ANativeWadPlayer::TownCancel() { if (auto* HUD = TownHUD(*this)) { HUD->CancelAction(); } }
 void ANativeWadPlayer::TownScrollUp() { if (auto* HUD = TownHUD(*this)) { HUD->Scroll(-1); } }
@@ -640,6 +641,12 @@ void ANativeWadPlayer::TownClick()
 
 void ANativeWadTownHUD::SelectQuest(int32 Direction)
 {
+    if (IsCharacterFrontendOpen())
+    {
+        CharacterKey(GetCharacterFrontendPage() == TEXT("Create")
+            ? (Direction < 0 ? EKeys::Left : EKeys::Right) : (Direction < 0 ? EKeys::Up : EKeys::Down));
+        return;
+    }
     if (bCharacterPicker)
     {
         constexpr int32 Count = UE_ARRAY_COUNT(NativeWadRules::CharacterClasses);
@@ -659,6 +666,7 @@ void ANativeWadTownHUD::SelectQuest(int32 Direction)
 
 void ANativeWadTownHUD::OpenQuest()
 {
+    if (IsCharacterFrontendOpen()) { return; }
     const UNativeWadTownData* Content = NativeWadTown::FindContent(*GetWorld());
     const UNativeWadTravelState* Travel = TownTravel(*GetWorld());
     if (!Content || !Travel || !Content->Quests.IsValidIndex(Travel->Quest.Selected) || Travel->Quest.bShowResult || bDialogue || !Service.IsNone())
@@ -715,6 +723,7 @@ void ANativeWadTownHUD::StartQuest()
 
 void ANativeWadTownHUD::ConfirmAction()
 {
+    if (IsCharacterFrontendOpen()) { CharacterKey(EKeys::Enter); return; }
     if (bCharacterPicker)
     {
         if (auto* Player = Cast<ANativeWadPlayer>(GetOwningPawn()); Player && Player->ChooseWadClass(ChosenClass))
@@ -753,6 +762,7 @@ void ANativeWadTownHUD::ConfirmAction()
 
 void ANativeWadTownHUD::CancelAction()
 {
+    if (IsCharacterFrontendOpen()) { CharacterKey(EKeys::Escape); return; }
     if (bCharacterPicker)
     {
         bCharacterPicker = false;
@@ -793,6 +803,7 @@ void ANativeWadTownHUD::Scroll(int32 Direction)
 
 void ANativeWadTownHUD::OpenService(FName Name)
 {
+    if (IsCharacterFrontendOpen()) { return; }
     const UNativeWadTravelState* Travel = TownTravel(*GetWorld());
     if (ANativeWadPlayer* Player = Cast<ANativeWadPlayer>(GetOwningPawn());
         Player && Travel && !Travel->Quest.bShowResult && !bDialogue && !bCharacterPicker)
@@ -815,12 +826,8 @@ void ANativeWadTownHUD::OpenService(FName Name)
 
 void ANativeWadTownHUD::OpenCharacterPicker()
 {
-    if (const auto* Player = Cast<ANativeWadPlayer>(GetOwningPawn());
-        Player && Player->CanChooseWadClass() && Service.IsNone() && !bDialogue)
-    {
-        ChosenClass = Player->GetCharacterClass();
-        bCharacterPicker = true;
-    }
+    // Legacy review entry point; normal Alt+N opens the original five-slot roster.
+    OpenCharacterCreation();
 }
 
 bool ANativeWadTownHUD::RentRoom(int32 Room)
@@ -838,6 +845,7 @@ bool ANativeWadTownHUD::RentRoom(int32 Room)
 
 void ANativeWadTownHUD::ClickAction(const FVector2D& Position)
 {
+    if (ClickCharacterFrontend(Position)) { return; }
     const UNativeWadTownData* Content = NativeWadTown::FindContent(*GetWorld());
     UNativeWadTravelState* Travel = TownTravel(*GetWorld());
     if (!Content || !Travel)
@@ -1197,6 +1205,7 @@ void DrawWadBitmapText(UCanvas& Canvas, const FWadTownFont& Font, TConstArrayVie
 
 void ANativeWadTownHUD::EndPlay(const EEndPlayReason::Type Reason)
 {
+    ReleaseCharacterFrontend(false);
     if (auto* Controller = GetOwningPlayerController()) { Controller->CurrentMouseCursor = EMouseCursor::Default; }
     Super::EndPlay(Reason);
 }
@@ -1208,6 +1217,8 @@ void ANativeWadTownHUD::DrawHUD()
     {
         return;
     }
+    const auto* FlashOwner=Cast<ANativeWadPlayer>(GetOwningPawn());
+    ON_SCOPE_EXIT { if (FlashOwner) { DrawWadColorFlash(*Canvas,FlashOwner->GetWadColorFlash()); } };
     DrawRect(FLinearColor::Black, 0, 0, Canvas->ClipX, Canvas->ClipY);
     const UNativeWadTownData* Content = NativeWadTown::FindContent(*GetWorld());
     const UNativeWadTravelState* Travel = TownTravel(*GetWorld());
@@ -1215,6 +1226,7 @@ void ANativeWadTownHUD::DrawHUD()
     {
         return;
     }
+    if (DrawCharacterFrontend(*Content)) { return; }
     const FTownCanvas Screen{*Canvas, *Content, FTownLayout(Canvas->ClipX, Canvas->ClipY)};
     ON_SCOPE_EXIT
     {

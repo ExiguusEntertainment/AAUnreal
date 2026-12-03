@@ -8,6 +8,7 @@
 #include "Engine/Texture2D.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInterface.h"
 #include "NativeWadCheckpoint.h"
@@ -290,6 +291,23 @@ void ANativeWadLevel::RunWadScriptCommands(int32 Activity, int32 StartCommand, T
                 Scenery->SetSourceAngle(uint16(Angle));
             }
             break;
+        case EWadScriptOperation::ColorFlash:
+        {
+            const FIntVector RGB(FWadColorFlash::SignedScriptByte(Command.Position.X),
+                FWadColorFlash::SignedScriptByte(Command.Position.Y),FWadColorFlash::SignedScriptByte(Command.Position.Z));
+            if (ANativeWadPlayer* Pawn = Player.Get()) { Pawn->AddWadColorFlash(RGB); }
+            else if (Player.IsExplicitlyNull())
+            {
+                // No contextual owner means a source client-local event. A
+                // lost/destroyed contextual owner must never become a broadcast.
+                for (auto It=GetWorld()->GetPlayerControllerIterator();It;++It)
+                {
+                    if (APlayerController* Controller=It->Get();Controller&&Controller->IsLocalController())
+                    { if (auto* Local=Cast<ANativeWadPlayer>(Controller->GetPawn())) { Local->AddWadColorFlash(RGB); } }
+                }
+            }
+            break;
+        }
         case EWadScriptOperation::RestoreVitals:
             if (ANativeWadPlayer* Pawn = Player.Get())
             {

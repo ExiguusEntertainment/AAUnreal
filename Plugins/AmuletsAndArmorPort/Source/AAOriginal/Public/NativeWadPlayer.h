@@ -8,6 +8,8 @@
 #include "NativeWadMagicMap.h"
 #include "NativeWadBagLayout.h"
 #include "NativeWadCarriedObjectData.h"
+#include "NativeWadColorFlash.h"
+#include "NativeWadEffectIcons.h"
 #include "NativeWadPlayer.generated.h"
 
 class UPrimitiveComponent;
@@ -68,6 +70,17 @@ public:
     int32 GetLastMeleeRawDamage() const { return LastMeleeRawDamage; }
     bool WasLastMeleeCritical() const { return bLastMeleeCritical; }
     int32 GetCharacterClass() const { return CharacterClass; }
+    const FString& GetCharacterName() const { return CharacterName; }
+    int32 GetCharacterSlot() const { return CharacterSlot; }
+    FString GetCharacterTitle() const;
+    bool CreateNamedWadCharacter(int32 Slot, int32 Class, const FString& Name);
+    void ForgetDeletedWadCharacter(int32 Slot);
+    void AddWadColorFlash(FIntVector RGB) { ColorFlash.AddGlobalRGB(RGB); }
+    const FWadColorFlash& GetWadColorFlash() const { return ColorFlash; }
+    const FWadPlayerEffects& GetOwnedEffects() const { return TimedEffects; }
+    void NotifyWadRuneEntry(bool Accepted) { ManaFeedback.Notify(Accepted); }
+    FColor GetWadManaBackColor() const { return ManaFeedback.GetColor(); }
+    TArray<FWadActiveEffectIcon> GetWadEffectIcons() const;
     bool CanChooseWadClass() const;
     bool ChooseWadClass(int32 Index);
     int32 GetItemCount(int32 Type) const;
@@ -328,6 +341,11 @@ private:
     bool UseIdentificationItem(int32 Slot);
     FString InteractionMessage;
     FString Runes;
+    bool bClearRunesOnNextEntry = false;
+    FWadColorFlash ColorFlash;
+    FWadManaFeedback ManaFeedback;
+    FString CharacterName;
+    int32 CharacterSlot = INDEX_NONE;
     double MessageUntil = 0.0;
     double NextMeleeTime = 0.0;
     int32 LastMeleeRawDamage = 0;

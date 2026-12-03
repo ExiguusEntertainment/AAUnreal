@@ -80,7 +80,7 @@ bool FAAOriginalMagicMapRunes::RunTest(const FString& Parameters)
         const int32 Class=Spell->School==ESpellSchool::Mage?MageClass:Spell->School==ESpellSchool::Arcane?KnightClass:PriestClass;
         FMapFixture F(Class);if(!TestNotNull(TEXT("Rune player"),F.Player)){return false;}
         TestTrue(TEXT("Actual keypad and RightMouse cast"),F.Cast(Spell->Runes));
-        TestEqual(TEXT("Source strict charge"),F.Player->GetMana(),30000-Spell->Mana);
+        TestEqual(TEXT("Source strict charge"),F.Player->GetMana(),30000-Spell->Mana-25*FCString::Strlen(Spell->Runes));
         TestEqual(TEXT("Source owner duration"),F.Player->GetOwnedEffectRemaining(FWadPlayerEffects::SpellOwner(Definition)),27999.0/70.0);
         TestEqual(TEXT("Individual map tier through casting"),F.Player->GetMagicMap().Tier,Spell->Power);
         TestTrue(TEXT("Cast forces display on"),F.Player->GetMagicMap().bOn);
@@ -89,7 +89,7 @@ bool FAAOriginalMagicMapRunes::RunTest(const FString& Parameters)
         const int32 Position=F.Player->GetMagicMap().Position;F.Press(EKeys::Seven);
         TestEqual(TEXT("Row7 cycles six source positions"),F.Player->GetMagicMap().Position,(Position+1)%6);
         F.Player->Tick(400.0f);TestFalse(TEXT("Last owner expiry switches off"),F.Player->GetMagicMap().bOn);
-        FMapFixture Refused(Class,Spell->Mana);Refused.Cast(Spell->Runes);
+        FMapFixture Refused(Class,Spell->Mana+25*FCString::Strlen(Spell->Runes));Refused.Cast(Spell->Runes);
         TestEqual(TEXT("Exact cost refuses unchanged mana"),Refused.Player->GetMana(),Spell->Mana);
         TestEqual(TEXT("Refusal creates no owner"),Refused.Player->GetMagicMap().OwnerCount(),0);
     }

@@ -202,7 +202,7 @@ bool FAAOriginalTractionRuneSpells::RunTest(const FString& Parameters)
         if (!Fixture.Valid() || !Fixture.Cast(Spell->Runes)) { AddError(TEXT("Normal owned-rune input must cast traction"));return false; }
         auto* Player=Fixture.Player;
         const FString Owner=FString::Printf(TEXT("spell:%d"),Definition);
-        TestEqual(TEXT("Normal rune cast charges exact mana"),Player->GetMana(),29000);
+        TestEqual(TEXT("Normal rune cast charges exact mana"),Player->GetMana(),30000-1000-25*FCString::Strlen(Spell->Runes));
         TestEqual(TEXT("The original source definition owns thirty seconds"),Player->GetOwnedEffectRemaining(Owner),30.0);
         TestEqual(TEXT("Traction forces actual supporting ice friction to twelve"),Player->GetWadGroundFriction(Fixture.Floor),12);
         const double TractionDistance=Fixture.Coast(1);
@@ -214,7 +214,7 @@ bool FAAOriginalTractionRuneSpells::RunTest(const FString& Parameters)
         TestEqual(TEXT("Expiry restores source ice friction"),Player->GetWadGroundFriction(Fixture.Floor),2);
         const double IceDistance=Fixture.Coast(1);
         TestTrue(TEXT("Actual sliding resumes after owner expiry"),IceDistance>TractionDistance*2);
-        Player->RestoreWadVital(10,1000-Player->GetMana());
+        Player->RestoreWadVital(10,1000+25*FCString::Strlen(Spell->Runes)-Player->GetMana());
         const int32 Successful=Player->GetSuccessfulCasts();
         Fixture.Cast(Spell->Runes);
         TestEqual(TEXT("Mana equal to the source cost refuses traction"),Player->GetMana(),1000);

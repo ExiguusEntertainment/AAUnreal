@@ -22,6 +22,7 @@
 #include "NativeWadImport.h"
 #include "NativeWadMovement.h"
 #include "NativeWadScenery.h"
+#include "NativeWadSpellFeedback.h"
 #include "NativeWadTown.h"
 #include "TimerManager.h"
 
@@ -92,6 +93,33 @@ void ANativeWadPlayer::BeginPlay()
 
 void ANativeWadPlayer::ReadTravelOptions(const FURL& URL)
 {
+    Runes.Reset();
+    bClearRunesOnNextEntry=false;
+    ColorFlash.Reset();
+    ManaFeedback.Reset();
+    ColorFlash.UpdateClock(GetWorld()->GetTimeSeconds());
+    ManaFeedback.UpdateClock(GetWorld()->GetTimeSeconds());
+    CharacterName.Reset();
+    CharacterSlot = INDEX_NONE;
+    if (const TCHAR* Hex = URL.GetOption(TEXT("WadNameHex="), nullptr))
+    {
+        const FString Encoded(Hex);
+        if (Encoded.Len() <= 58 && Encoded.Len() % 2 == 0)
+        {
+            for (int32 I = 0; I < Encoded.Len(); I += 2)
+            {
+                if (!FChar::IsHexDigit(Encoded[I]) || !FChar::IsHexDigit(Encoded[I+1])) { CharacterName.Reset(); break; }
+                const int32 Ch = FParse::HexDigit(Encoded[I])*16 + FParse::HexDigit(Encoded[I+1]);
+                if (Ch < 32 || Ch > 126) { CharacterName.Reset(); break; }
+                CharacterName.AppendChar(TCHAR(Ch));
+            }
+        }
+    }
+    if (const TCHAR* Slot = URL.GetOption(TEXT("WadCharacterSlot="), nullptr))
+    {
+        int32 Parsed;
+        if (LexTryParseString(Parsed, Slot) && Parsed >= 0 && Parsed < 5) { CharacterSlot = Parsed; }
+    }
     MagicMap = FWadMagicMap();
     MagicMapLines.Reset();
     MagicMapGeometryRevision = MAX_uint32;
@@ -371,6 +399,8 @@ void ANativeWadPlayer::SetupPlayerInputComponent(UInputComponent* Input)
 void ANativeWadPlayer::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    ColorFlash.UpdateClock(GetWorld()->GetTimeSeconds());
+    ManaFeedback.UpdateClock(GetWorld()->GetTimeSeconds());
     if (bRestoreVisitedOnTick && GetController())
     {
         bRestoreVisitedOnTick = false;
@@ -527,6 +557,10 @@ FString ANativeWadPlayer::MakeTravelOptions() const
         }
     };
     Options += FString::Printf(TEXT("?WadClass=%d"), CharacterClass);
+    FString NameHex;
+    for (TCHAR Ch : CharacterName) { NameHex += FString::Printf(TEXT("%02X"), int32(Ch)); }
+    Options += TEXT("?WadNameHex=") + NameHex;
+    Options += FString::Printf(TEXT("?WadCharacterSlot=%d"), CharacterSlot);
     WriteDuration(TEXT("WadFlight"), FlightSeconds);
     Options += TEXT("?WadFlightOwners=") + EncodeFlightEquipmentOwners();
     // Older native readers conservatively suppress all gear if any owner is Earthbound.
@@ -799,6 +833,7 @@ void ANativeWadPlayer::ReceiveTypedHit(int32 Damage, uint8 DamageMask)
     if (IsDefeated() || Damage <= 0) { return; }
     if (DamageMask & SpecialDamage)
     {
+        const TArray<FWadTimedPlayerEffect> EffectsBefore = TimedEffects.GetEffects();
         if (DamageMask == SpecialDamageFlag(ESpecialDamage::Dispel))
         {
             // EFFECT.C removes one random temporary effect after excluding equipped effects.
@@ -835,6 +870,7 @@ void ANativeWadPlayer::ReceiveTypedHit(int32 Damage, uint8 DamageMask)
             GetController()->SetControlRotation(Rotation);
             ShowInteractionMessage(TEXT("You feel dizzy"));
         }
+        NativeWadSpellFeedback::PresentRemovedSpellEffects(*this, EffectsBefore, TimedEffects.GetEffects());
         return;
     }
     // STATS.C handles special controls before invulnerability, but blocks all
@@ -948,8 +984,10 @@ void ANativeWadPlayer::UpdateWaterWalking(const ANativeWadLevel& Level)
 
 void ANativeWadPlayer::TickItemStatuses(float DeltaSeconds)
 {
+    const TArray<FWadTimedPlayerEffect> EffectsBefore = TimedEffects.GetEffects();
     TimedEffects.Tick(DeltaSeconds);
     RefreshTimedEffectCache();
+    NativeWadSpellFeedback::PresentRemovedSpellEffects(*this, EffectsBefore, TimedEffects.GetEffects());
     PruneFlightEquipmentOwners();
     const int32 EffectiveSpeed = GetEffectiveAttribute(SpeedAttribute);
     // Keep the existing native baseline while applying the original MaxVWalking=(Speed/5)+10 modifier ratio.
@@ -1124,6 +1162,14 @@ void ANativeWadPlayer::RestoreWadVital(int32 Effect, int32 Amount)
 
 void ANativeWadPlayer::AwardExperience(int32 Amount)
 {
+    // STATS.C accepts signed XP changes. Loss clamps to zero but never removes
+    // an earned level or recalculates its threshold, attributes, or vitals.
+    // Use a widened addition so the largest negative command cannot overflow.
+    if (Amount <= 0)
+    {
+        Experience = int32(FMath::Max(int64(0), int64(Experience) + Amount));
+        return;
+    }
     Experience = int32(FMath::Min(int64(Experience) + FMath::Max(0, Amount), int64(MAX_int32)));
     while (Experience >= ExperienceNeeded && ExperienceNeeded < MAX_int32)
     {
@@ -1174,10 +1220,10 @@ void ANativeWadPlayer::EnterRuneKey(FKey Key)
 
 void ANativeWadPlayer::CastRejuvenate()
 {
-    if (IsDefeated() || bInventoryOpen)
-    {
-        return;
-    }
+    using namespace NativeWadSpellFeedback;
+    if (UGameplayStatics::IsGamePaused(this)) { Present(*this, CastResult(ECastResult::Paused)); return; }
+    if (IsDefeated()) { Present(*this, CastResult(ECastResult::Defeated)); return; }
+    if (bInventoryOpen || Runes.IsEmpty()) { return; }
     for (const TCHAR Rune : Runes)
     {
         if (!HasRune(Rune - TEXT('0')))
@@ -1196,16 +1242,16 @@ void ANativeWadPlayer::CastRejuvenate()
             {
                 continue;
             }
-            Runes.Reset();
+            bClearRunesOnNextEntry = true;
             if (Mana <= Spell.Mana)
             {
-                ShowInteractionMessage(FString::Printf(TEXT("Insufficient mana for %s."), Spell.Name));
+                Present(*this, CastResult(ECastResult::Exhausted));
                 return;
             }
             if (!SpellRollSucceeds(GetEffectiveAttribute(MagicAttribute), Spell.Hardness, CharacterLevel, FMath::RandRange(0, 99)))
             {
                 Mana -= Spell.Mana / 2;
-                ShowInteractionMessage(FString::Printf(TEXT("%s fizzled."), Spell.Name));
+                Present(*this, CastResult(ECastResult::Fizzle));
                 return;
             }
             if (Spell.Effect == ESpellEffect::Projectile)
@@ -1217,10 +1263,19 @@ void ANativeWadPlayer::CastRejuvenate()
             const double Duration = Spell.DurationTicks / double(TicksPerSecond);
             const int32 PoisonBefore = PoisonLevel;
             const FString EffectOwner = FWadPlayerEffects::SpellOwner(Spell.SourceDefinition);
-            bool bKeepEffectMessage = false;
+            // EFFECT.C removes the old source owner before restarting it.
+            // Emit its original stop cue without announcing restore/travel/death.
+            if (TimedEffects.Remaining(EffectOwner) > 0.0)
+            {
+                const TArray<FWadTimedPlayerEffect> EffectsBefore = TimedEffects.GetEffects();
+                TimedEffects.RemoveOwner(EffectOwner);
+                RefreshTimedEffectCache();
+                PresentRemovedSpellEffects(*this, EffectsBefore, TimedEffects.GetEffects());
+            }
+            bool bCreatedObject = true;
             switch (Spell.Effect)
             {
-            case ESpellEffect::CreateObject: bKeepEffectMessage = !CreateWadItemInMouseHand(Spell.Power); break;
+            case ESpellEffect::CreateObject: bCreatedObject = CreateWadItemInMouseHand(Spell.Power); break;
             case ESpellEffect::Leap: TryWadLeap(Spell.Power); break;
             case ESpellEffect::Blink: BlinkWadForward(Spell.Power); break;
             case ESpellEffect::Projectile: break;
@@ -1233,11 +1288,9 @@ void ANativeWadPlayer::CastRejuvenate()
             case ESpellEffect::Status: ApplyTimedEffect(EffectOwner, EWadTimedEffectKind::Status, Spell.Status, Spell.Power, Duration); break;
             case ESpellEffect::IdentifyEquipped:
                 IdentifyEquippedItems();
-                ShowInteractionMessage(TEXT("You understand your equipment better!"));
                 break;
             case ESpellEffect::IdentifyAll:
                 IdentifyAllCarriedItems();
-                ShowInteractionMessage(TEXT("You understand your inventory better!"));
                 break;
             case ESpellEffect::Heal: Health = FMath::Min(MaxHealth, Health + Spell.Power); break;
             case ESpellEffect::PurifyBlood:
@@ -1249,36 +1302,35 @@ void ANativeWadPlayer::CastRejuvenate()
                 break;
             }
             ++SuccessfulCasts;
-            if (!bKeepEffectMessage && Spell.Effect != ESpellEffect::IdentifyEquipped && Spell.Effect != ESpellEffect::IdentifyAll)
-            {
-                ShowInteractionMessage(Spell.Effect == ESpellEffect::PurifyBlood && PoisonBefore > 0
-                    ? TEXT("The poison in your body is less.") : Spell.Name);
-            }
+            Present(*this, EffectStarted(Spell, PoisonBefore, bCreatedObject));
             UE_LOG(LogTemp, Display, TEXT("Cast %s for %d mana."), Spell.Name, Spell.Mana);
             return;
         }
-        ShowInteractionMessage(TEXT("No known spell matches those runes."));
+        Present(*this, CastResult(ECastResult::Invalid));
         Runes.Reset();
+        bClearRunesOnNextEntry = false;
         return;
     }
-    Runes.Reset();
+    bClearRunesOnNextEntry = true;
     const int32 ManaBefore = Mana;
     const int32 HealthBefore = Health;
     const ERejuvenateResult Result = ResolveRejuvenate(Health, Mana, MaxHealth, GetEffectiveAttribute(MagicAttribute), CharacterLevel,
         FMath::RandRange(0, 99));
     if (Result == ERejuvenateResult::InsufficientMana)
     {
-        ShowInteractionMessage(TEXT("Insufficient mana for Rejuvenate"));
+        Present(*this, CastResult(ECastResult::Exhausted));
         return;
     }
     if (Result == ERejuvenateResult::Fizzle)
     {
-        ShowInteractionMessage(TEXT("Rejuvenate fizzled"));
+        Present(*this, CastResult(ECastResult::Fizzle));
         UE_LOG(LogTemp, Display, TEXT("Rejuvenate fizzled. Mana %d -> %d."), ManaBefore, Mana);
         return;
     }
     ++SuccessfulCasts;
-    ShowInteractionMessage(TEXT("Rejuvenate"));
+    const FWadSpell Rejuvenate{TEXT("45"), TEXT("Rejuvenate"), ESpellSchool::Cleric, ESpellEffect::Heal,
+        RejuvenateCost, RejuvenateHardness, 0, RejuvenatePower};
+    Present(*this, EffectStarted(Rejuvenate));
     UE_LOG(LogTemp, Display, TEXT("Cast Rejuvenate. Mana %d -> %d, health %d -> %d."), ManaBefore, Mana, HealthBefore, Health);
 }
 
@@ -1314,4 +1366,11 @@ ANativeWadGameMode::ANativeWadGameMode()
 {
     DefaultPawnClass = ANativeWadPlayer::StaticClass();
     HUDClass = ANativeWadHUD::StaticClass();
+}
+
+FString ANativeWadPlayer::GetCharacterTitle() const
+{
+    const auto* Catalog=UNativeWadHudData::LoadCatalog();
+    const int32 Index=CharacterClass*20+FMath::Clamp(CharacterLevel-1,0,19);
+    return Catalog&&Catalog->CharacterTitles.IsValidIndex(Index)?Catalog->CharacterTitles[Index]:FString();
 }

@@ -110,23 +110,23 @@ bool FAAOriginalDeathWardDamage::RunTest(const FString& Parameters)
 
     FDeathWardFixture Exact;
     if (!TestTrue(TEXT("Exact-lethal fixture is ready"), Exact.Valid()) || !Exact.Cast()) { return false; }
-    TestEqual(TEXT("Ordinary rune input pays the original1000 mana"), Exact.Player->GetMana(), 29000);
+    TestEqual(TEXT("Ordinary rune input pays the original1000 mana"), Exact.Player->GetMana(), 28925);
     TestEqual(TEXT("The original definition owns the30-second ward"), Exact.Player->GetOwnedEffectRemaining(TEXT("spell:12")), 30.0);
     TestEqual(TEXT("A successful ward cast is counted"), Exact.Player->GetSuccessfulCasts(), 1);
     Exact.Player->ReceiveEncounterHit(100);
     TestEqual(TEXT("Exact-lethal damage reaches real zero health"), Exact.Player->GetHealth(), 0);
     TestFalse(TEXT("An active ward leaves zero-health player alive"), Exact.Player->IsDefeated());
-    TestEqual(TEXT("Exact-lethal damage is not strict overkill and charges no ward mana"), Exact.Player->GetMana(), 29000);
+    TestEqual(TEXT("Exact-lethal damage is not strict overkill and charges no ward mana"), Exact.Player->GetMana(), 28925);
     Exact.Player->ReceiveEncounterHit(50);
-    TestEqual(TEXT("A further hit at zero charges its full health amount"), Exact.Player->GetMana(), 28950);
+    TestEqual(TEXT("A further hit at zero charges its full health amount"), Exact.Player->GetMana(), 28875);
     TestFalse(TEXT("A second hit at zero does not consume or defeat the ward"), Exact.Player->IsDefeated());
     Exact.Player->Tick(1.25f);
     TestEqual(TEXT("Timers still advance at zero health"), Exact.Player->GetOwnedEffectRemaining(TEXT("spell:12")), 28.75);
     Exact.Cast();
     TestEqual(TEXT("Recasting while alive at zero refreshes the same owner"), Exact.Player->GetOwnedEffectRemaining(TEXT("spell:12")), 30.0);
     TestEqual(TEXT("Recasting leaves one owner"), Exact.Player->GetOwnedEffectCount(), 1);
-    TestEqual(TEXT("Recasting at zero spends its normal cost"), Exact.Player->GetMana(), 27950);
-    Exact.Player->RestoreWadVital(10, 1000 - Exact.Player->GetMana());
+    TestEqual(TEXT("Recasting at zero spends its normal cost"), Exact.Player->GetMana(), 27800);
+    Exact.Player->RestoreWadVital(10, 1075 - Exact.Player->GetMana());
     Exact.Player->Tick(0.5f);
     Exact.Cast();
     TestEqual(TEXT("Exact mana cost refuses without spending at zero health"), Exact.Player->GetMana(), 1000);
@@ -135,7 +135,7 @@ bool FAAOriginalDeathWardDamage::RunTest(const FString& Parameters)
     FDeathWardFixture Overkill;
     if (!Overkill.Valid() || !Overkill.Cast()) { return false; }
     Overkill.Player->ReceiveEncounterHit(101);
-    TestEqual(TEXT("Overkill charges the full101, not only excess1"), Overkill.Player->GetMana(), 28899);
+    TestEqual(TEXT("Overkill charges the full101, not only excess1"), Overkill.Player->GetMana(), 28824);
     Overkill.Player->RestoreWadVital(10, -Overkill.Player->GetMana());
     Overkill.Player->ReceiveEncounterHit(500);
     TestEqual(TEXT("Ward mana loss saturates at zero"), Overkill.Player->GetMana(), 0);

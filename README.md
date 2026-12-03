@@ -43,10 +43,17 @@ The optional high-resolution library currently contains 176 texture sets at 1024
 
 Run [`tools/texture-preview/RunTexturePreview.bat`](tools/texture-preview/RunTexturePreview.bat) to browse the materials on a sphere, rounded box, cylinder, or torus under three-point lighting, sky reflections, and a tiled floor. The preview loads Three.js 0.180.0 from jsDelivr, so a network connection is needed for the library code. Its controls and setup are documented in [`tools/texture-preview/README.md`](tools/texture-preview/README.md).
 
+## Characters and saves
+
+A fresh Town start opens the original five-slot character roster. Select an empty slot and **Create**, enter a name, choose a class with the arrows, then accept and begin from the original character preview. Each class uses its original starting attributes and equipment. **Alt+N** reopens the roster in Town; optional passwords are local character-file controls.
+
+**F5** saves and **F9** loads the active character's own checkpoint. The first roster copies a compatible older unnamed checkpoint into slot 0 as Adventurer, preserving the original file and earned belongings. Named characters have separate inventory, Bank, journal, notes, quest progress and visited worlds.
+
 ## Current controls
 
 - `Tab` toggles mouse-look mode.
 - In mouse-look mode, left mouse attacks; right mouse or `Enter` casts a selected spell.
 - In cursor mode, `Ctrl` attacks or uses the ready item. Right mouse examines an object when no runes are selected.
+- Enter owned runes with the numeric keypad or original rune buttons. Each accepted entry costs 25 mana; casting also pays the spell's cost. A completed sequence remains available for repeated casting. The next rune starts a new sequence; `Backspace` clears all entered runes.
 
 These are the current tested control reminders; individual screens and actions can have additional context-sensitive inputs.

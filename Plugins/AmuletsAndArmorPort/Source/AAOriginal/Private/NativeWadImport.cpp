@@ -3,6 +3,9 @@
 #include "NativeWadArt.h"
 #include "NativeWadArtEditor.h"
 #include "NativeWadCreatureArt.h"
+#include "NativeWadSpellFeedback.h"
+#include "NativeWadEffectIconsEditor.h"
+#include "NativeWadCharacterMiniatureEditor.h"
 #include "Misc/FeedbackContext.h"
 #include "MaterialDomain.h"
 
@@ -1042,6 +1045,7 @@ struct FAAWadNativeImport
             }
             Pickup->ConfigureAuthored(Plane, ItemMaterials.FindChecked(Item->Picture), Type, FWadLevelCheckpoint::AuthoredItemsRevision,
                 Size, Item->Radius, Item->bPassable, Scenery);
+            Pickup->SetSourceMoveAttributes(Item->MoveAttributes);
             Pickup->SetAccessoryData(uint16(Thing.Flags)); // 3D_IO.C initializes source accessory data from raw map attributes.
             for (int32 Index = 0; Index < UE_ARRAY_COUNT(NativeWadRules::CrossbowAmmo); ++Index)
             {
@@ -1649,6 +1653,15 @@ struct FAAWadNativeImport
         return true;
     }
 
+    bool RefreshL41ColorFlash(ANativeWadLevel& Actor,const FDoomWadMapData& Map,FOutputDevice& Output)
+    {
+        const FString File=FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/S41.SRP");
+        const int32 Entries[]={211}; TArray<FWadScriptActivity> Parsed;
+        if (!ImportWadScriptActivities(File,Entries,Map.Sectors.Num(),Map.Sides.Num(),Parsed,Output)) { return false; }
+        const auto* Source=Parsed.FindByPredicate([](const auto& A){return A.Id==211;});
+        return Source && MergeWadColorFlashActivity(Actor.ImportedActivities,*Source,Output);
+    }
+
     bool RefreshL41ScriptMissiles(ANativeWadLevel& Actor, const FDoomWadMapData& Map, FOutputDevice& Output)
     {
         const FString Filename = FPaths::ProjectDir() / TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/S41.SRP");
@@ -1988,6 +2001,7 @@ struct FAAWadNativeImport
         constexpr int32 Raised = 0x0400;
         Definition.Radius = Values[1];
         Definition.SourceAttributes = uint16(Values[2]);
+        Definition.SourceMoveAttributes = uint16(Values[7]);
         Definition.bPassable = (Values[2] & (Passable | FullyPassable)) != 0 || Definition.Radius == 0;
         Definition.bStaysAboveLiquid = (Values[7] & DoNotSink) != 0;
         Definition.bHanging = (Values[7] & StickToCeiling) != 0;
@@ -2145,6 +2159,7 @@ struct FAAWadNativeImport
             const FString& Resource = Resources.FindChecked(Type);
             auto& Definition = Definitions.Add(Type);
             Definition.Radius = Source.Radius; Definition.SourceAttributes = Source.Attributes;
+            Definition.SourceMoveAttributes = Source.MoveAttributes;
             Definition.bPassable = (Source.Attributes & (0x0001 | 0x2000)) != 0 || Source.Radius == 0;
             Definition.bStaysAboveLiquid = (Source.MoveAttributes & 0x0100) != 0;
             Definition.bHanging = (Source.MoveAttributes & 0x0200) != 0;
@@ -4059,6 +4074,52 @@ namespace
         return Out.Atlas != nullptr;
     }
 
+    bool ImportCharacterFrontend(FAAWadNativeImport& Import, UNativeWadTownData& Content, FOutputDevice& Output)
+    {
+        TArray<FString> Pictures = {
+            TEXT("UI/LOGON/LOGON_BK"), TEXT("UI/LOGON/LOGON_B3"), TEXT("UI/LOGON/LOGON_B4"),
+            TEXT("UI/LOGON/LOGON_B5"), TEXT("UI/LOGON/LOGON_B6"), TEXT("UI/CREATEC/CRC_BACK"),
+            TEXT("UI/CREATEC/CRC_LST"), TEXT("UI/CREATEC/CRC_NXT"), TEXT("UI/CREATEC/CRC_ACC"),
+            TEXT("UI/CREATEC/CRC_CNC"), TEXT("UI/LOADC/LOADC_BK"), TEXT("UI/LOADC/LOADC_B1"),
+            TEXT("UI/LOADC/LOADC_B2"), TEXT("UI/LOADC/LOADC_B3"),
+            TEXT("UI/PROMPT/PMPTSTRN"), TEXT("UI/PROMPT/PMPTBOOL"), TEXT("UI/PROMPT/PMPTMESG"), TEXT("UI/PROMPT/YES"), TEXT("UI/PROMPT/NO")};
+        for (int32 I=0; I<11; ++I) { Pictures.Add(FString::Printf(TEXT("UI/CREATEC/CHAR%02d"), I)); }
+        for (const FString& Source : Pictures)
+        {
+            FIntPoint Size; TArray<FColor> Pixels;
+            if (!LoadWadInterfacePicture(Source, Size, Pixels)) { Output.Logf(TEXT("Missing original character art %s"), *Source); return false; }
+            const FString Name=FPaths::GetCleanFilename(Source);
+            UTexture2D* Texture=SaveInterfaceTexture(Import,TEXT("Town"),Name,Size,Pixels);
+            if (!Texture) { return false; }
+            Content.Pictures.Add(FName(*Name),Texture);
+        }
+        const FString Original=FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor");
+        Content.CharacterDescriptions.Reset();
+        for (int32 I=0; I<11; ++I)
+        {
+            FString Description;
+            if (!FFileHelper::LoadFileToString(Description,*(Original/FString::Printf(TEXT("Resources/ArtFinal/UI/CREATEC/DESC%02d.TXT"),I)))) { return false; }
+            Content.CharacterDescriptions.Add(Description);
+        }
+        FString Stats;
+        if (!FFileHelper::LoadFileToString(Stats,*(Original/TEXT("Source/STATS.C")))) { return false; }
+        const int32 Begin=Stats.Find(TEXT("const T_byte8 *G_statsLevelTitles"));
+        const int32 End=Stats.Find(TEXT("};"),ESearchCase::CaseSensitive,ESearchDir::FromStart,Begin);
+        if (Begin==INDEX_NONE || End==INDEX_NONE) { return false; }
+        Content.CharacterTitles.Reset();
+        for (int32 I=Begin; I<End; ++I)
+        {
+            if (Stats[I] != TCHAR('"')) { continue; }
+            const int32 Start=++I;
+            while (I<End && Stats[I] != TCHAR('"')) { ++I; }
+            Content.CharacterTitles.Add(Stats.Mid(Start,I-Start));
+        }
+        if (Content.CharacterTitles.Num()!=220) { Output.Logf(TEXT("Expected 220 source character titles, got %d"),Content.CharacterTitles.Num()); return false; }
+        if (!ImportWadCharacterMiniatureArt(Content,Output)) { return false; }
+        Import.QueueSave(Content);
+        return true;
+    }
+
     UNativeWadTownData* ImportTownContent(FAAWadNativeImport& Import, FOutputDevice& Output)
     {
         const FString Original = FPaths::ProjectDir() / TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor");
@@ -4135,6 +4196,7 @@ namespace
             Output.Log(TEXT("Town needs the authored quest data and original fonts."));
             return nullptr;
         }
+        if (!ImportCharacterFrontend(Import,*Content,Output)) { return nullptr; }
         Import.QueueSave(*Content);
         Output.Logf(TEXT("Imported %d quests, %d original town graphics and both bitmap fonts."),
             Content->Quests.Num(), Content->Pictures.Num());
@@ -4283,6 +4345,7 @@ bool SaveNativeWadHud(FOutputDevice& Output)
         }
         Data->Pictures.Add(FName(*Name), Texture);
     }
+    if (!ImportWadEffectIconArt(*Data,Output) || !NativeWadSpellFeedback::ImportCatalogSamples(*Data,Output)) { return false; }
     // Source object definitions give weights in tenths of a kilogram.
     const struct { int32 Type; int32 Weight; const TCHAR* Sprite; } Items[] = {
         {NativeWadRules::IronDagger, 5, TEXT("DAGGER/DAGGER.CPC")},
@@ -4332,6 +4395,23 @@ bool SaveNativeWadHud(FOutputDevice& Output)
     }
     Output.Logf(TEXT("Saved classic WAD HUD with %d pictures, %d item icons and FontTiny."),
         Data->Pictures.Num(), Data->Items.Num());
+    return true;
+}
+
+bool RefreshNativeWadCharacterFrontend(FOutputDevice& Output)
+{
+    FAAWadNativeImport Import;
+    Import.AssetRoot=TEXT("/Game/Maps/WadTown_Assets");
+    auto* Content=LoadObject<UNativeWadTownData>(nullptr,TEXT("/Game/Maps/WadTown_Assets/Town/TownData.TownData"));
+    auto* Hud=LoadObject<UNativeWadHudData>(nullptr,UNativeWadHudData::ObjectPath);
+    if (!Content || !Hud || !ImportCharacterFrontend(Import,*Content,Output)
+        || !ImportWadEffectIconArt(*Hud,Output) || !NativeWadSpellFeedback::ImportCatalogSamples(*Hud,Output)) { return false; }
+    Hud->CharacterTitles=Content->CharacterTitles;
+    Import.QueueSave(*Hud);
+    FAssetCompilingManager::Get().FinishAllCompilation();
+    for (UObject* Asset : Import.AssetsToSave)
+    { if (!SaveAsset(*Asset,*FPackageName::GetAssetPackageExtension())) { return false; } }
+    Output.Log(TEXT("Saved original character frontend and spell feedback catalogs."));
     return true;
 }
 
@@ -4837,6 +4917,20 @@ bool RefreshNativeWadAmbientAudio(const FString& MapPackage,const FString& WadPa
     if(!Level||(World->WorldType!=EWorldType::Editor&&World->WorldType!=EWorldType::Inactive)){return false;}
     if(!FAAWadNativeImport::InstallAmbientEmitters(*Level,*Map,WadPath,Output)){return false;}
     return SaveAsset(*World,*FPackageName::GetMapPackageExtension());
+}
+
+bool RefreshNativeWadColorFlash(FOutputDevice& Output)
+{
+    const FString File=FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L41.MAP");
+    if (!UDoomWadLoader::LoadDoomWadMap(File,TEXT("L41"))) { return false; }
+    const auto* Map=UDoomWadLoader::GetLastWadMapData();
+    auto* World=LoadObject<UWorld>(nullptr,TEXT("/Game/Maps/L41.L41"));
+    auto* Level=World&&Map?FAAWadNativeImport::FindMatchingLevel(*World,*Map):nullptr;
+    if (!Level || (World->WorldType!=EWorldType::Editor&&World->WorldType!=EWorldType::Inactive)) { return false; }
+    FAAWadNativeImport Import;
+    if (!Import.RefreshL41ColorFlash(*Level,*Map,Output) || !SaveAsset(*World,*FPackageName::GetMapPackageExtension())) { return false; }
+    Output.Log(TEXT("Saved bounded L41 activity211 source ColorFlash metadata; retained commands unchanged."));
+    return true;
 }
 
 bool RefreshNativeWadL41ScriptMissiles(const FString& MapPackage, FOutputDevice& Output)

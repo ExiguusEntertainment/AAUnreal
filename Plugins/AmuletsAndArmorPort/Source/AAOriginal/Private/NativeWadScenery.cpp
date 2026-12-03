@@ -8,6 +8,10 @@
 #include "NativeWadBillboard.h"
 #include "NativeWadLevel.h"
 #include "NativeWadRules.h"
+#include "NativeWadObjectSupport.h"
+#include "NativeWadHudData.h"
+#include "EngineUtils.h"
+#include "TimerManager.h"
 
 ANativeWadScenery::ANativeWadScenery()
 {
@@ -53,6 +57,7 @@ void ANativeWadScenery::Configure(ANativeWadLevel& Level, UStaticMesh* Plane, co
     ThingId = InThingId;
     SourceType = InSourceType;
     MountOffset = 0.0;
+    PickupSupportLift = 0.0;
     bHasMountedZ = false;
 
     Sprite->SetStaticMesh(Plane);
@@ -125,7 +130,7 @@ void ANativeWadScenery::UpdateElevation()
     // Retain explicit actor Z edits while continuing to track the moving source surface.
     if (bHasMountedZ && !FMath::IsNearlyEqual(GetActorLocation().Z, LastMountedZ))
     { MountOffset += GetActorLocation().Z - LastMountedZ; }
-    const double WorldZ = WadLevel->GetActorLocation().Z + Mount + MountOffset;
+    const double WorldZ = WadLevel->GetActorLocation().Z + Mount + MountOffset + (Definition.bHanging?0.0:PickupSupportLift);
     LastMountedZ = WorldZ;
     bHasMountedZ = true;
     if (!FMath::IsNearlyEqual(GetActorLocation().Z, WorldZ))
@@ -204,4 +209,102 @@ void ANativeWadScenery::Tick(float DeltaSeconds)
     {
         SetView(Frame, Angle);
     }
+}
+
+double ANativeWadScenery::GetSourceUnstackedMount() const
+{
+    FVector2D Heights;
+    if(!WadLevel||Definition.Frames.IsEmpty()||Definition.Frames[0].Views.IsEmpty()
+        ||!WadLevel->GetSectorSurfaceHeights(Sector,Heights)){return GetActorLocation().Z-PickupSupportLift;}
+    const double Height=Definition.Frames[0].Views[0].Size.Y;
+    const double Floor=Definition.bStaysAboveLiquid?Heights.X:WadLevel->GetWalkingHeight(Sector);
+    const double Mount=Definition.bHanging?Heights.Y:FMath::Max(Floor,FMath::Min(Floor+(Definition.bRaised?32.0:0.0),Heights.Y-Height));
+    return WadLevel->GetActorLocation().Z+Mount+MountOffset;
+}
+
+double ANativeWadScenery::GetSourceSupportTop() const
+{
+    if(Definition.Frames.IsEmpty()||Definition.Frames[0].Views.IsEmpty()){return GetSourceUnstackedMount();}
+    return GetSourceUnstackedMount()+(Definition.bHanging?0.0:Definition.Frames[0].Views[0].Size.Y);
+}
+
+void ANativeWadScenery::SetPickupSupportLift(double Lift)
+{
+    PickupSupportLift=FMath::IsFinite(Lift)?FMath::Max(0.0,Lift):0.0;
+    UpdateElevation();
+}
+
+bool UNativeWadPickupSupportWorld::DoesSupportWorldType(EWorldType::Type Type) const
+{return Type==EWorldType::Game||Type==EWorldType::PIE;}
+void UNativeWadPickupSupportWorld::OnWorldBeginPlay(UWorld& World)
+{
+    Super::OnWorldBeginPlay(World);
+    World.GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this,[this]
+    {if(UWorld* Current=GetWorld()){InitializeWadPickupSupports(*Current);}}));
+}
+
+void InitializeWadPickupSupports(UWorld& World)
+{
+    using namespace NativeWadObjectSupport;
+    ANativeWadLevel* Level=nullptr;for(TActorIterator<ANativeWadLevel> It(&World);It;++It){Level=*It;break;}
+    if(!Level){return;}
+    const auto* Catalog=UNativeWadHudData::LoadCatalog();if(!Catalog){return;}
+    struct FEntry{ANativeWadScenery* Actor=nullptr;FObject Object;};
+    TArray<FEntry> Sources;
+    for(TActorIterator<ANativeWadScenery> It(&World);It;++It)
+    {
+        const auto& D=It->GetSceneryDefinition();
+        if(It->IsHidden()||(D.SourceAttributes&1)||D.Frames.IsEmpty()||D.Frames[0].Views.IsEmpty()){continue;}
+        FObject Object;Object.Thing=It->GetSourceThingId();Object.XY=FVector2D(It->GetActorLocation());
+        Object.Radius=D.Radius;Object.Height=D.Frames[0].Views[0].Size.Y;Object.Attributes=D.SourceAttributes;
+        Object.Bottom=It->GetSourceSupportTop()-Object.Height;
+        Sources.Add({*It,Object});
+    }
+    Sources.Sort([](const FEntry& A,const FEntry& B)
+    {return A.Object.Thing==B.Object.Thing?A.Actor->GetPathName()<B.Actor->GetPathName():A.Object.Thing<B.Object.Thing;});
+    // Insert each source square in64-unit spatial bins. Query only the moving
+    // item's square; deduplicate and restore source order before the pure rule.
+    TMap<FIntPoint,TArray<int32>> Bins;
+    const auto Cell=[](double Value){return FMath::FloorToInt32(Value/64.0);};
+    for(int32 I=0;I<Sources.Num();++I)
+    {
+        const auto& O=Sources[I].Object;
+        for(int32 Y=Cell(O.XY.Y-O.Radius);Y<=Cell(O.XY.Y+O.Radius);++Y)
+        {for(int32 X=Cell(O.XY.X-O.Radius);X<=Cell(O.XY.X+O.Radius);++X){Bins.FindOrAdd({X,Y}).Add(I);}}
+    }
+    int32 Initialized=0;
+    for(TActorIterator<ANativeWadPickup> It(&World);It;++It)
+    {
+        if(It->IsDropped()||!It->IsAvailable()||It->HasSourceSupportCache()){continue;}
+        const auto* Rules=Catalog->ItemDetails.Find(It->GetItemType());
+        if(!Rules||Rules->SpriteSize.Y<=0){continue;}
+        const auto* Scene=It->GetSourceScenery();const auto* D=Scene?&Scene->GetSceneryDefinition():nullptr;
+        const FVector2D XY(It->GetActorLocation());
+        const int32 Sector=Level->FindWadSector(XY);FVector2D Heights;
+        if(Sector==INDEX_NONE||!Level->GetSectorSurfaceHeights(Sector,Heights)){continue;}
+        if(D&&(D->Frames.IsEmpty()||D->Frames[0].Views.IsEmpty())){continue;}
+        const bool Hanging=D?D->bHanging:It->IsSourceHanging();
+        if(Hanging){continue;}
+        const double Height=D?D->Frames[0].Views[0].Size.Y:Rules->SpriteSize.Y;
+        const double BaseFloor=Level->GetActorLocation().Z+(((D&&D->bStaysAboveLiquid)||(It->GetSourceMoveAttributes()&256))?Heights.X:Level->GetWalkingHeight(Sector));
+        FObject Moving;Moving.Thing=Scene?Scene->GetSourceThingId():INDEX_NONE;Moving.XY=XY;
+        Moving.Radius=D?D->Radius:Rules->WorldRadius;Moving.Height=int32(Height);Moving.Attributes=D?D->SourceAttributes:Rules->WorldAttributes;
+        Moving.Bottom=Scene?Scene->GetSourceUnstackedMount():It->GetActorLocation().Z-Height*0.5;
+        TSet<int32> Unique;
+        for(int32 Y=Cell(XY.Y-Moving.Radius);Y<=Cell(XY.Y+Moving.Radius);++Y)
+        {for(int32 X=Cell(XY.X-Moving.Radius);X<=Cell(XY.X+Moving.Radius);++X)
+            {if(const auto* Found=Bins.Find({X,Y})){for(int32 I:*Found){Unique.Add(I);}}}}
+        TArray<int32> Order=Unique.Array();Order.Sort();
+        TArray<ANativeWadScenery*> Candidates;
+        for(int32 I:Order)
+        {
+            const auto& E=Sources[I];const auto& O=E.Object;
+            if(E.Actor==Scene||FMath::Abs(XY.X-O.XY.X)>Moving.Radius+O.Radius||FMath::Abs(XY.Y-O.XY.Y)>Moving.Radius+O.Radius){continue;}
+            Candidates.Add(E.Actor);
+        }
+        It->InitializeSourceSupport(*Level,Sector,Moving.Bottom-BaseFloor,Height,Moving.Radius,Moving.Attributes,
+            D?D->SourceMoveAttributes:It->GetSourceMoveAttributes(),Candidates);
+        ++Initialized;
+    }
+    UE_LOG(LogTemp,Display,TEXT("Initialized cached source support for%d authored pickups from%d solid scenery records."),Initialized,Sources.Num());
 }

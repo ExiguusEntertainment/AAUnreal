@@ -18,6 +18,7 @@
 #include "NativeWadLevel.h"
 #include "NativeWadPlayer.h"
 #include "NativeWadScenery.h"
+#include "NativeWadObjectSupport.h"
 
 namespace
 {
@@ -1256,6 +1257,7 @@ void ANativeWadPickup::Destroyed()
 void ANativeWadPickup::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    UpdateSourceSupport();
     if (!Scenery)
     {
         FacePlayer(*Sprite);
@@ -1331,4 +1333,78 @@ bool ANativeWadPickup::Collect(ANativeWadPlayer& Player)
     }
     Destroy();
     return true;
+}
+
+bool ANativeWadPickup::IsSourceHanging() const
+{
+    if(SourceMoveAttributes&512){return true;}
+    // Legacy packages already attach ceiling objects to their named generated
+    // ceiling component; no external source read is needed to retain that mount.
+    const auto* Parent=GetRootComponent()?GetRootComponent()->GetAttachParent():nullptr;
+    return Parent&&Parent->GetName().Contains(TEXT("Ceiling"));
+}
+
+void ANativeWadPickup::InitializeSourceSupport(ANativeWadLevel& Level,int32 Sector,double Offset,double Height,int32 Radius,
+    uint16 Attributes,uint16 MoveFlags,TConstArrayView<ANativeWadScenery*> Candidates)
+{
+    if(bSourceSupportCached||bDropped){return;}
+    SupportLevel=&Level;SupportSector=Sector;SupportBaseOffset=Offset;SourceSupportHeight=Height;SourceSupportRadius=Radius;
+    SourceSupportAttributes=Attributes;SourceMoveAttributes=MoveFlags;
+    for(auto* Candidate:Candidates){SupportCandidates.Add(Candidate);}
+    bSourceSupportCached=true;bInitialSourceSupport=true;LastSupportZ=GetActorLocation().Z;
+    const auto* Parent=GetRootComponent()?GetRootComponent()->GetAttachParent():nullptr;
+    LastSupportAttachmentZ=Parent?Parent->GetComponentLocation().Z:0;
+    UpdateSourceSupport();
+}
+
+void ANativeWadPickup::UpdateSourceSupport()
+{
+    if(!bSourceSupportCached||!SupportLevel.IsValid()||bDropped||!IsAvailable()){return;}
+    FVector2D Heights;if(!SupportLevel->GetSectorSurfaceHeights(SupportSector,Heights)){return;}
+    const auto* D=Scenery?&Scenery->GetSceneryDefinition():nullptr;
+    const double Floor=SupportLevel->GetActorLocation().Z+((D&&D->bStaysAboveLiquid)||(SourceMoveAttributes&256)
+        ?Heights.X:SupportLevel->GetWalkingHeight(SupportSector));
+    // Preserve explicit standalone proxy edits while subtracting only real
+    // attachment movement; a moving floor must never become an extra offset.
+    const auto* Parent=GetRootComponent()?GetRootComponent()->GetAttachParent():nullptr;
+    const double AttachmentZ=Parent?Parent->GetComponentLocation().Z:0;
+    const double ExpectedZ=LastSupportZ+(Parent?AttachmentZ-LastSupportAttachmentZ:0);
+    if(!Scenery&&!FMath::IsNearlyEqual(GetActorLocation().Z,ExpectedZ))
+    {SupportBaseOffset+=GetActorLocation().Z-ExpectedZ;}
+    LastSupportAttachmentZ=AttachmentZ;
+    NativeWadObjectSupport::FObject Moving;
+    Moving.Thing=Scenery?Scenery->GetSourceThingId():INDEX_NONE;Moving.XY=FVector2D(GetActorLocation());
+    Moving.Height=int32(SourceSupportHeight);Moving.Radius=SourceSupportRadius;Moving.Attributes=SourceSupportAttributes;
+    Moving.Bottom=Scenery?Scenery->GetActorLocation().Z:GetActorLocation().Z-SourceSupportHeight*0.5;
+    TArray<NativeWadObjectSupport::FObject,TInlineAllocator<8>> Objects;
+    for(const auto& Weak:SupportCandidates)
+    {
+        const auto* Candidate=Weak.Get();if(!Candidate||Candidate->IsHidden()){continue;}
+        const auto& Definition=Candidate->GetSceneryDefinition();
+        if(Definition.Frames.IsEmpty()||Definition.Frames[0].Views.IsEmpty()){continue;}
+        auto& O=Objects.AddDefaulted_GetRef();O.Thing=Candidate->GetSourceThingId();O.XY=FVector2D(Candidate->GetActorLocation());
+        O.Radius=Definition.Radius;O.Attributes=Definition.SourceAttributes;O.Height=Definition.Frames[0].Views[0].Size.Y;
+        O.Bottom=Candidate->GetSourceSupportTop()-O.Height;
+    }
+    // Initial setup uses ObjMoveInit's negative-Z sentinel. Later updates use
+    // the live item's feet/top; source baselines still prevent recursive lifts.
+    const auto Result=NativeWadObjectSupport::Resolve(Moving,Objects,Floor,SupportLevel->GetActorLocation().Z+Heights.Y,bInitialSourceSupport);
+    bInitialSourceSupport=false;
+    SupportThing=Result.SupportThing;SupportLift=Result.Floor-Floor;
+    double TargetZ=Result.Floor+SupportBaseOffset+SourceSupportHeight*0.5;
+    if(Scenery)
+    {
+        if(SourceMoveAttributes&8){SupportLift=FMath::Max(SupportLift,LastSupportZ-SourceSupportHeight*0.5-Scenery->GetSourceUnstackedMount());}
+        Scenery->SetPickupSupportLift(SupportLift);
+        TargetZ=Scenery->GetActorLocation().Z+(D&&D->bHanging?-0.5:0.5)*SourceSupportHeight;
+    }
+    else if(SourceMoveAttributes&8)
+    {
+        // IGNORE_GRAVITY preserves its initialized mount instead of following
+        // subsequent descending surfaces as a gravity-bound item would.
+        TargetZ=FMath::Max(TargetZ,LastSupportZ);
+    }
+    LastSupportZ=TargetZ;
+    if(!FMath::IsNearlyEqual(GetActorLocation().Z,TargetZ))
+    {FVector Position=GetActorLocation();Position.Z=TargetZ;SetActorLocation(Position);}
 }

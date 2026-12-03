@@ -108,28 +108,28 @@ bool FAAOriginalUtilityRuneSpells::RunTest(const FString& Parameters)
         {
             if (!TestTrue(TEXT("Purify Blood casts through owned keypad runes and right mouse"), Fixture.Cast(TEXT("653")))) { return false; }
             TestEqual(TEXT("Purify Blood retains the source upper half, including the final poison point"), Player->GetPoisonLevel(), Expected);
-            TestEqual(TEXT("Purify Blood spends 750 mana per successful cast"), Player->GetMana(), ManaBefore - 750);
+            TestEqual(TEXT("Purify Blood spends 750 mana per successful cast"), Player->GetMana(), ManaBefore - 750 - 75);
             TestEqual(TEXT("Rune curing does not include a potion's water penalty"), Player->GetWater(), WaterBefore);
             TestEqual(TEXT("Rune curing does not heal"), Player->GetHealth(), HealthBefore);
-            TestEqual(TEXT("Purify Blood presents the source partial-cure message"), Player->GetInteractionMessage(), FString(TEXT("The poison in your body is less.")));
-            TestTrue(TEXT("Successful casts clear the entered rune sequence"), Player->GetRunes().IsEmpty());
+            TestEqual(TEXT("Purify Blood presents the source partial-cure message"), Player->GetInteractionMessage(), FString(TEXT("^009The poison in your body is less.")));
+            TestEqual(TEXT("Successful casts retain the entered rune sequence"), Player->GetRunes(), FString(TEXT("653")));
             ManaBefore = Player->GetMana();
         }
         Fixture.Cast(TEXT("415"));
         TestEqual(TEXT("Heal adds its source 5000 health"), Player->GetHealth(), HealthBefore + 5000);
-        TestEqual(TEXT("Heal spends its source 8000 mana"), Player->GetMana(), ManaBefore - 8000);
+        TestEqual(TEXT("Heal spends its source 8000 mana"), Player->GetMana(), ManaBefore - 8000 - 75);
         TestEqual(TEXT("Heal does not remove poison"), Player->GetPoisonLevel(), 1);
         Player->RestoreWadVital(9, Player->GetMaxHealth() - Player->GetHealth() - 100);
         Fixture.Cast(TEXT("415"));
         TestEqual(TEXT("Heal saturates at the character's maximum health"), Player->GetHealth(), Player->GetMaxHealth());
-        Player->RestoreWadVital(10, 8000 - Player->GetMana());
+        Player->RestoreWadVital(10, 8075 - Player->GetMana());
         const int32 Casts = Player->GetSuccessfulCasts();
         Fixture.Cast(TEXT("415"));
         TestEqual(TEXT("Mana equal to Heal's cost refuses without spending"), Player->GetMana(), 8000);
         TestEqual(TEXT("An exhausted cast does not count as successful"), Player->GetSuccessfulCasts(), Casts);
         Fixture.Cast(TEXT("154"));
         TestEqual(TEXT("Mage Shield is unavailable to a Cleric despite owned numeric runes"), Player->GetStatusPower(SpellShieldStatus), 0);
-        TestEqual(TEXT("A different school's code does not spend mana"), Player->GetMana(), 8000);
+        TestEqual(TEXT("A different school's code pays entry but no cast mana"), Player->GetMana(), 7925);
         TestEqual(TEXT("Spell use retains all nine owned runes"), Player->GetCarriedItems().Num(), 9);
     }
     {
@@ -138,11 +138,11 @@ bool FAAOriginalUtilityRuneSpells::RunTest(const FString& Parameters)
         if (!TestNotNull(TEXT("Created Mage for Shield and Fly"), Player)) { return false; }
         Fixture.Cast(TEXT("154"));
         TestEqual(TEXT("Mage Shield supplies source forty-percent protection"), Player->GetStatusPower(SpellShieldStatus), 40);
-        TestEqual(TEXT("Mage Shield costs 2000 mana"), Player->GetMana(), 28000);
+        TestEqual(TEXT("Mage Shield costs 2000 mana"), Player->GetMana(), 27925);
         Fixture.Cast(TEXT("167"));
         TestTrue(TEXT("Mage Fly activates the existing flight state"), Player->CanFly());
-        TestEqual(TEXT("Mage Fly costs 7000 mana"), Player->GetMana(), 21000);
-        Player->RestoreWadVital(10, 7000 - Player->GetMana());
+        TestEqual(TEXT("Mage Fly costs 7000 mana"), Player->GetMana(), 20850);
+        Player->RestoreWadVital(10, 7075 - Player->GetMana());
         const int32 Casts = Player->GetSuccessfulCasts();
         Fixture.Cast(TEXT("167"));
         TestEqual(TEXT("Mana equal to Fly's cost refuses without spending"), Player->GetMana(), 7000);
@@ -154,8 +154,8 @@ bool FAAOriginalUtilityRuneSpells::RunTest(const FString& Parameters)
         if (!TestNotNull(TEXT("Created Arcane-school character for Feather Fall"), Player)) { return false; }
         Fixture.Cast(TEXT("87"));
         TestTrue(TEXT("Arcane Feather Fall activates the existing falling protection"), Player->HasFeatherfall());
-        TestEqual(TEXT("Arcane Feather Fall costs 250 mana"), Player->GetMana(), 29750);
-        Player->RestoreWadVital(10, 250 - Player->GetMana());
+        TestEqual(TEXT("Arcane Feather Fall costs 250 mana"), Player->GetMana(), 29700);
+        Player->RestoreWadVital(10, 300 - Player->GetMana());
         const int32 Casts = Player->GetSuccessfulCasts();
         Fixture.Cast(TEXT("87"));
         TestEqual(TEXT("Mana equal to Feather Fall's cost refuses without spending"), Player->GetMana(), 250);
@@ -191,12 +191,12 @@ bool FAAOriginalOwnedStatusRuneSpells::RunTest(const FString& Parameters)
         const int32 ManaBefore = Player->GetMana();
         const int32 CastsBefore = Player->GetSuccessfulCasts();
         if (!TestTrue(*FString::Printf(TEXT("Definition %d casts through keypad runes and RightMouse"), Definition), Fixture.Cast(Spell->Runes))) { return false; }
-        TestEqual(TEXT("A successful status spell charges its exact source mana cost"), Player->GetMana(), ManaBefore - Spell->Mana);
+        TestEqual(TEXT("A successful status spell charges its exact source mana cost"), Player->GetMana(), ManaBefore - Spell->Mana - 25 * FCString::Strlen(Spell->Runes));
         TestEqual(TEXT("A successful status spell increments the cast counter"), Player->GetSuccessfulCasts(), CastsBefore + 1);
         TestEqual(TEXT("The actual source spell definition becomes the temporary owner"), Player->GetOwnedEffectRemaining(Owner), Duration);
         TestEqual(TEXT("The live status supplies the exact source power"), Player->GetStatusPower(Status), Spell->Power);
         TestEqual(TEXT("One successful cast creates one owner"), Player->GetOwnedEffectCount(), 1);
-        TestTrue(TEXT("The input rune sequence clears after a successful cast"), Player->GetRunes().IsEmpty());
+        TestEqual(TEXT("The input rune sequence is retained after a successful cast"), Player->GetRunes(), FString(Spell->Runes));
 
         Player->Tick(1.25f);
         TestEqual(TEXT("The real player tick decreases this source owner's remaining duration"),
@@ -206,10 +206,10 @@ bool FAAOriginalOwnedStatusRuneSpells::RunTest(const FString& Parameters)
         TestEqual(TEXT("Recasting refreshes the same owner back to the full source duration"), Player->GetOwnedEffectRemaining(Owner), Duration);
         TestEqual(TEXT("Refresh never duplicates the source definition owner"), Player->GetOwnedEffectCount(), 1);
         TestEqual(TEXT("Refresh never doubles the status power"), Player->GetStatusPower(Status), Spell->Power);
-        TestEqual(TEXT("Refresh spends one further full source cost"), Player->GetMana(), ManaBeforeRefresh - Spell->Mana);
+        TestEqual(TEXT("Refresh spends one further full source cost"), Player->GetMana(), ManaBeforeRefresh - Spell->Mana - 25 * FCString::Strlen(Spell->Runes));
         TestEqual(TEXT("Refresh counts as another successful cast"), Player->GetSuccessfulCasts(), CastsBefore + 2);
 
-        Player->RestoreWadVital(10, Spell->Mana - Player->GetMana());
+        Player->RestoreWadVital(10, Spell->Mana + 25 * FCString::Strlen(Spell->Runes) - Player->GetMana());
         Fixture.Cast(Spell->Runes);
         TestEqual(TEXT("Exact-cost mana is insufficient under the source strict comparison"), Player->GetMana(), Spell->Mana);
         TestEqual(TEXT("A refused cast does not increment the successful count"), Player->GetSuccessfulCasts(), CastsBefore + 2);
@@ -251,7 +251,7 @@ bool FAAOriginalIdentificationRuneScopes::RunTest(const FString& Parameters)
         TestFalse(TEXT("The carried ring starts unidentified"), Player->HasIdentifiedItemType(418));
         const int32 Casts = Player->GetSuccessfulCasts();
 
-        Player->RestoreWadVital(10, Spell->Mana - Player->GetMana());
+        Player->RestoreWadVital(10, Spell->Mana + 25 * FCString::Strlen(Spell->Runes) - Player->GetMana());
         if (!TestTrue(TEXT("Identify exact-cost refusal uses ordinary rune keys and RightMouse"), Fixture.Cast(Spell->Runes))) { return false; }
         TestEqual(TEXT("A refused Identify spell spends no mana"), Player->GetMana(), Spell->Mana);
         TestEqual(TEXT("A refused Identify spell does not count as successful"), Player->GetSuccessfulCasts(), Casts);
@@ -262,13 +262,13 @@ bool FAAOriginalIdentificationRuneScopes::RunTest(const FString& Parameters)
         const int32 Mana = Player->GetMana();
         while (!Player->GetRunes().IsEmpty()) { Fixture.Press(EKeys::BackSpace); }
         if (!TestTrue(TEXT("Identify casts through its actual source-school rune inputs"), Fixture.Cast(Spell->Runes))) { return false; }
-        TestEqual(TEXT("Identify spends its full source cost"), Player->GetMana(), Mana - Spell->Mana);
+        TestEqual(TEXT("Identify spends its full source cost"), Player->GetMana(), Mana - Spell->Mana - 25 * FCString::Strlen(Spell->Runes));
         TestEqual(TEXT("Identify increments the successful cast count"), Player->GetSuccessfulCasts(), Casts + 1);
         TestTrue(TEXT("Every Identify scope reveals the worn ring"), Player->HasIdentifiedItemType(417));
         const bool bAll = Spell->Effect == ESpellEffect::IdentifyAll;
         TestEqual(TEXT("Only Identify All reveals the unready bag object"), Player->HasIdentifiedItemType(418), bAll);
         TestEqual(TEXT("Identification displays the original scope-specific message"), Player->GetInteractionMessage(),
-            FString(bAll ? TEXT("You understand your inventory better!") : TEXT("You understand your equipment better!")));
+            FString(bAll ? TEXT("^009You understand your inventory better!") : TEXT("^009You understand your equipment better!")));
         TestEqual(TEXT("Instant identification creates no timed owner"), Player->GetOwnedEffectCount(), 0);
         TestEqual(TEXT("Identification preserves all carried items"), Player->GetCarriedItems().Num(), 11);
     }

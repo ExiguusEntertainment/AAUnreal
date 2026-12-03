@@ -18,6 +18,7 @@
 #include "NativeWadOptions.h"
 #include "NativeWadLook.h"
 #include "NativeWadLevel.h"
+#include "NativeWadEffectIcons.h"
 #include "Materials/MaterialInterface.h"
 #include "TextureResource.h"
 #include "UObject/ConstructorHelpers.h"
@@ -230,8 +231,9 @@ namespace
                 }
             }
 
-            // BANNER.C sets the mana display's palette entry to a dark red once the startup fade settles.
-            Rect({{177, 156}, {258, 179}}, FLinearColor::FromSRGBColor(FColor(80, 0, 0)));
+            // Private source palette225: rune accepted/refused feedback stays
+            // confined to the mana panel, without changing other players/art.
+            Rect({{177, 156}, {258, 179}}, FLinearColor::FromSRGBColor(Player.GetWadManaBackColor()));
             const double Mana = FMath::Clamp(Fractions[1], 0.0, 1.0);
             for (int32 Trail = 3; Trail >= 0; --Trail)
             {
@@ -788,6 +790,12 @@ void ANativeWadHUD::DrawHUD()
     {
         return;
     }
+    ON_SCOPE_EXIT
+    {
+        // Final owner composition includes classic art, early-return forms and
+        // the source held cursor drawn by the later guard below.
+        DrawWadColorFlash(*Canvas,Player->GetWadColorFlash());
+    };
     if (!ClassicData || ClassicData->Palette.Num() != 256)
     {
         DrawFallbackHUD(*Player);
@@ -842,6 +850,7 @@ void ANativeWadHUD::DrawHUD()
         DrawLine(X - 4.0f, Y, X + 4.0f, Y, FLinearColor::White);
         DrawLine(X, Y - 4.0f, X, Y + 4.0f, FLinearColor::White);
     }
+    DrawWadEffectIcons(*Canvas,*Player,*ClassicData,Screen.Layout.Origin,Screen.Layout.Scale);
     const double Time = GetWorld()->GetTimeSeconds();
     Screen.Gauges(*Player, Time);
     Screen.Item(Player->GetReadyItem(), Ready);
@@ -1082,12 +1091,6 @@ void ANativeWadHUD::DrawHUD()
         using namespace NativeWadRules;
         constexpr EAttribute StatRows[] = {StrengthAttribute, ConstitutionAttribute, AccuracyAttribute,
             StealthAttribute, MagicAttribute, SpeedAttribute};
-        constexpr const TCHAR* PriestTitles[] = {
-            TEXT("Flock Tender"), TEXT("Student"), TEXT("Scribe"), TEXT("Teacher"), TEXT("Evangelist"),
-            TEXT("Cleric"), TEXT("Elder"), TEXT("The Annointed"), TEXT("Parable Master"), TEXT("Master of Canon"),
-            TEXT("Bishop"), TEXT("Minor Prophet"), TEXT("Cross Bearer"), TEXT("Disciple"), TEXT("Sacred Branch"),
-            TEXT("Witness"), TEXT("Apostle"), TEXT("Saint"), TEXT("Herald of Glory"), TEXT("Illuminated One")
-        };
         Screen.Picture(TEXT("STABAR"), {209, 0});
         const FName Portrait(*FString::Printf(TEXT("SMPORT%02d"), Player->GetCharacterClass()));
         Screen.Picture(Portrait, {215, 27});
@@ -1097,11 +1100,8 @@ void ANativeWadHUD::DrawHUD()
             Screen.Text(FString::FromInt(Player->GetEffectiveAttribute(StatRows[Index])), 299, 37 + Index * 10, 14, 1, true);
         }
         Screen.Text(CharacterClasses[Player->GetCharacterClass()].Name, 240, 103, 73, 1, true);
-        if (Player->GetCharacterClass() == PriestClass)
-        {
-            Screen.Text(PriestTitles[FMath::Clamp(Player->GetCharacterLevel() - 1, 0, UE_ARRAY_COUNT(PriestTitles) - 1)],
-                240, 113, 73, 1, true);
-        }
+        Screen.Text(Player->GetCharacterName().IsEmpty()?TEXT("Adventurer"):Player->GetCharacterName(), 214, 17, 99, 1, true);
+        Screen.Text(Player->GetCharacterTitle(), 240, 113, 73, 1, true);
         Screen.Text(FString::FromInt(Player->GetExperience()), 263, 129, 50, 1, true);
         Screen.Text(FString::FromInt(Player->GetExperienceNeeded()), 263, 139, 50, 1, true);
         return;

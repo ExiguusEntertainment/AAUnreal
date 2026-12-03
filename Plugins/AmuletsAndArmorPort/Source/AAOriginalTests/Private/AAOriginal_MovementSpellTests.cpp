@@ -250,7 +250,7 @@ bool FAAOriginalMovementRuneSpells::RunTest(const FString& Parameters)
         const int32 Mana = Player->GetMana();
         const int32 Casts = Player->GetSuccessfulCasts();
         if (!TestTrue(TEXT("Movement spell uses physical keypad runes and RightMouse"), Fixture.Cast(Spell->Runes))) { return false; }
-        TestEqual(TEXT("Movement spell charges the exact original cost"), Player->GetMana(), Mana - Spell->Mana);
+        TestEqual(TEXT("Movement spell charges the exact original cost"), Player->GetMana(), Mana - Spell->Mana - 25 * FCString::Strlen(Spell->Runes));
         TestEqual(TEXT("Movement spell increments the successful cast counter"), Player->GetSuccessfulCasts(), Casts + 1);
         if (Spell->Effect == ESpellEffect::Leap)
         {
@@ -279,7 +279,7 @@ bool FAAOriginalMovementRuneSpells::RunTest(const FString& Parameters)
             Fixture.Remove(NeckSlot);
             TestEqual(TEXT("Ground/fall gravity resumes its half strength after flight is removed"), Movement->GetGravityZ(), -612.5f);
         }
-        Player->RestoreWadVital(10, Spell->Mana - Player->GetMana());
+        Player->RestoreWadVital(10, Spell->Mana + 25 * FCString::Strlen(Spell->Runes) - Player->GetMana());
         const int32 BeforeRefusal = Player->GetSuccessfulCasts();
         const FVector RefusalPosition = Player->GetActorLocation();
         const FVector RefusalVelocity = Movement->Velocity;

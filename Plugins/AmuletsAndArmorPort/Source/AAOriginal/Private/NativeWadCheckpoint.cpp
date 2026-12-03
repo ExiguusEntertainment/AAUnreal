@@ -1,4 +1,5 @@
 #include "NativeWadCheckpoint.h"
+#include "NativeWadCharacters.h"
 
 #include "Components/AudioComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -56,6 +57,11 @@ namespace
         if(!NativeWadBagState::ValidateOptions(URL,NativeWadBagState::CatalogRule)){return nullptr;}
         return Save;
     }
+}
+
+UNativeWadCheckpoint* NativeWadCharacters::ReadValidatedCheckpoint(const FString& Slot)
+{
+    return ReadCheckpoint(Slot);
 }
 
 void UNativeWadTravelState::UpdateBackgroundMusic(UWorld& World)
@@ -500,6 +506,8 @@ bool ANativeWadLevel::RestoreCheckpoint(const FWadLevelCheckpoint& Checkpoint)
 
 bool ANativeWadPlayer::SaveWadCheckpoint(const FString& Slot) const
 {
+    const FString Target = NativeWadCharacters::ResolveCheckpointSlot(*this, Slot);
+    if (Target.IsEmpty()) { return false; }
     if(!HasValidCarriedObjectData()){return false;}
     const auto& CheckedBag=GetBagLayout();const auto CheckedItems=GetBagItems();
     if(!CheckedBag.Validate(CheckedItems)||CheckedBag.Encode(CheckedItems).IsEmpty()){return false;}
@@ -530,10 +538,17 @@ bool ANativeWadPlayer::SaveWadCheckpoint(const FString& Slot) const
         Save->JournalPages = Travel->JournalPages;
         Save->PlayerNotes = Travel->PlayerNotes.Left(999);
     }
-    if (!UGameplayStatics::SaveGameToSlot(Save, Slot.IsEmpty() ? UNativeWadCheckpoint::Slot : Slot, 0))
+    if (NativeWadCharacters::IsValidSlot(CharacterSlot))
+    {
+        FString Error;
+        if (!NativeWadCharacters::WriteCanonical(*this, *Save, Error))
+        { UE_LOG(LogTemp,Warning,TEXT("%s"),*Error);return false; }
+    }
+    if (Target != NativeWadCharacters::CanonicalSlot(CharacterSlot) && !UGameplayStatics::SaveGameToSlot(Save, Target, 0))
     {
         return false;
     }
+    NativeWadCharacters::RecordCheckpointWrite(Target);
     UE_LOG(LogTemp, Display, TEXT("Saved WAD checkpoint in %s."), *Save->LevelPackage);
     return true;
 }
@@ -546,10 +561,13 @@ void ANativeWadPlayer::WadSave()
 
 void ANativeWadPlayer::WadLoad()
 {
-    const UNativeWadCheckpoint* Save = ReadCheckpoint(FString());
+    const FString Slot = NativeWadCharacters::ResolveCheckpointSlot(*this, FString());
+    FString Error;
+    const UNativeWadCheckpoint* Save = NativeWadCharacters::IsValidSlot(CharacterSlot)
+        ? NativeWadCharacters::LoadPreview(CharacterSlot,Error) : ReadCheckpoint(Slot);
     if (Save && FPackageName::DoesPackageExist(Save->LevelPackage))
     {
-        UGameplayStatics::OpenLevel(this, FName(Save->LevelPackage), true, TEXT("WadLoad"));
+        UGameplayStatics::OpenLevel(this, FName(Save->LevelPackage), true, TEXT("WadLoad=") + Slot);
         return;
     }
     ShowInteractionMessage(TEXT("No compatible checkpoint found"));
@@ -557,7 +575,16 @@ void ANativeWadPlayer::WadLoad()
 
 void ANativeWadPlayer::RestoreWadCheckpoint()
 {
-    const UNativeWadCheckpoint* Save = ReadCheckpoint(GetWorld()->URL.GetOption(TEXT("WadLoad="), TEXT("")));
+    const FString Requested=GetWorld()->URL.GetOption(TEXT("WadLoad="),TEXT(""));
+    const UNativeWadCheckpoint* Save=nullptr;
+    FString CharacterError;
+    bool bCharacterSlot=false;
+    for (int32 Slot=0;Slot<NativeWadCharacters::SlotCount;++Slot)
+    {
+        if (Requested.Equals(NativeWadCharacters::CanonicalSlot(Slot),ESearchCase::IgnoreCase))
+        { Save=NativeWadCharacters::LoadPreview(Slot,CharacterError);bCharacterSlot=true;break; }
+    }
+    if (!bCharacterSlot) { Save=ReadCheckpoint(Requested); }
     ANativeWadLevel* Level = NativeLevel.Get();
     if (!Save || Save->LevelPackage != CheckpointMap(*GetWorld()) || Save->bTown != IsInWadTown()
         || Save->Position.ContainsNaN() || Save->View.ContainsNaN()

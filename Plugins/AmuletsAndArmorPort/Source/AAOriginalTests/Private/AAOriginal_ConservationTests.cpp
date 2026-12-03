@@ -153,14 +153,14 @@ bool FAAOriginalSustenanceSpell::RunTest(const FString& Parameters)
     const FConservationInputs Keys(*Player);
     if (!TestEqual(TEXT("The source fixture is an Arcane Citizen"), Player->GetCharacterClass(), int32(CitizenClass))) { return false; }
     Keys.CastSustenance();
-    TestEqual(TEXT("The source 829 rune spell spends 1000 mana"), Player->GetMana(), 9000);
+    TestEqual(TEXT("Source 829 pays three25-mana entries plus1000 cast mana"), Player->GetMana(), 8925);
     TestEqual(TEXT("The actual rune spell applies Eternal Nourishment"), Player->GetStatusPower(EternalNourishmentStatus), 1);
     TestEqual(TEXT("A successful source cast is recorded"), Player->GetSuccessfulCasts(), 1);
     for (int32 Tick = 0; Tick < 66; ++Tick) { Player->Tick(6.0f); }
     TestEqual(TEXT("The source 27999-tick effect remains active after 396 seconds"), Player->GetStatusPower(EternalNourishmentStatus), 1);
     TestEqual(TEXT("Timed nourishment conserves food over repeated needs ticks"), Player->GetFood(), MaxFood);
     TestEqual(TEXT("Timed nourishment conserves water over repeated needs ticks"), Player->GetWater(), MaxFood);
-    Player->RestoreWadVital(10, 1000 - Player->GetMana());
+    Player->RestoreWadVital(10, 1075 - Player->GetMana());
     Keys.CastSustenance();
     TestEqual(TEXT("Mana equal to the source spell cost refuses without spending it"), Player->GetMana(), 1000);
     TestEqual(TEXT("A refused recast is not recorded as successful"), Player->GetSuccessfulCasts(), 1);

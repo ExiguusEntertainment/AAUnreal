@@ -2,6 +2,7 @@
 
 #include "NativeWadTown.h"
 #include "NativeWadRules.h"
+#include "NativeWadScript.h"
 #include "NativeWadHudData.generated.h"
 
 class UMaterialInterface;
@@ -169,6 +170,7 @@ public:
 
     UPROPERTY()
     TArray<FWadStartingEquipment> StartingEquipment;
+    UPROPERTY() TArray<FString> CharacterTitles;
 
     UPROPERTY()
     TObjectPtr<UMaterialInterface> PlasmaProjectile;
@@ -183,6 +185,10 @@ public:
     TMap<int32, TObjectPtr<UMaterialInterface>> WandProjectileMaterials;
     UPROPERTY()
     TMap<FName, TSoftObjectPtr<USoundWave>> MusicByMap;
+
+    // Original cast/effect feedback samples, cooked independently of level scripts.
+    UPROPERTY()
+    TMap<int32, FWadSoundSample> SpellFeedbackSounds;
 
     UPROPERTY()
     TMap<int32, FWadCreatureDescription> CreatureDescriptions;

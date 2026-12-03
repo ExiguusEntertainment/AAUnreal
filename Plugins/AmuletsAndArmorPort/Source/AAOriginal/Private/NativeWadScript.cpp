@@ -144,7 +144,7 @@ namespace
             }
             FWadScriptCommand Command;
             Command.SourceOffset = Reader.Tell() - 1;
-            bool bNewL41Missile = false;
+            bool bPreviouslyDeferred = false;
             switch (Opcode)
             {
             case 60:
@@ -332,6 +332,12 @@ namespace
                     Command.Operation = EWadScriptOperation::Earthquake;
                     Command.Ticks = Args[1];
                 }
+                else if (Opcode == 52 && Args[0] == 52)
+                {
+                    Command.Operation = EWadScriptOperation::ColorFlash;
+                    Command.Position = FIntVector(Args[1], Args[2], Args[3]);
+                    bPreviouslyDeferred = true;
+                }
                 else if (Opcode == 52 && Args[0] >= 7 && Args[0] <= 11)
                 {
                     Command.Operation = EWadScriptOperation::RestoreVitals;
@@ -345,7 +351,7 @@ namespace
                     || Args[0] == NativeWadRules::PoisonCrossbowBolt
                     || Args[0] == NativeWadRules::PiercingCrossbowBolt) && Args[7] > 0)
                 {
-                    bNewL41Missile = Args[0] == 4001 || Args[0] == 4002 || Args[0] == 4007 || Args[0] == 4009;
+                    bPreviouslyDeferred = Args[0] == 4001 || Args[0] == 4002 || Args[0] == 4007 || Args[0] == 4009;
                     Command.Operation = EWadScriptOperation::LaunchMissile;
                     Command.Position = FIntVector(Args[1], Args[2], Args[3]);
                     Command.Aim = FIntVector(Args[4], Args[5], Args[6]);
@@ -363,7 +369,7 @@ namespace
                 return false;
             }
             Activity.Commands.Add(MoveTemp(Command));
-            if (!bNewL41Missile) { Activity.LegacyResumeCommands.Add(Activity.Commands.Num()); }
+            if (!bPreviouslyDeferred) { Activity.LegacyResumeCommands.Add(Activity.Commands.Num()); }
         }
         if (NextActivity == INDEX_NONE)
         {
@@ -546,6 +552,37 @@ bool ImportWadScriptActivities(const FString& Filename, TConstArrayView<int32> A
         Output.Logf(TEXT("Imported WAD script activity %d with %d native commands."), Id, Activity.Commands.Num());
     }
     Out = MoveTemp(Pending);
+    return true;
+}
+#endif
+
+#if WITH_EDITOR
+bool MergeWadColorFlashActivity(TArray<FWadScriptActivity>& Saved, const FWadScriptActivity& Source, FOutputDevice& Output)
+{
+    auto* Existing = Saved.FindByPredicate([](const auto& A) { return A.Id == 211; });
+    if (!Existing || Source.Id != 211) { return false; }
+    const auto IsFlash = [](const auto& C) { return C.Operation == EWadScriptOperation::ColorFlash; };
+    const auto SourceFlashes = Source.Commands.FilterByPredicate(IsFlash);
+    if (SourceFlashes.Num() != 1 || SourceFlashes[0].SourceOffset != 36
+        || SourceFlashes[0].Target != 52 || SourceFlashes[0].Position != FIntVector(50,50,50)) { return false; }
+    const auto ExistingFlashes = Existing->Commands.FilterByPredicate(IsFlash);
+    if (ExistingFlashes.Num() > 1 || (ExistingFlashes.Num() == 1
+        && !FWadScriptCommand::StaticStruct()->CompareScriptStruct(&ExistingFlashes[0], &SourceFlashes[0], 0)))
+    { Output.Log(TEXT("ColorFlash refresh refuses an overridden flash command.")); return false; }
+    const auto Retained = [&](const FWadScriptActivity& A)
+    {
+        TArray<FWadScriptCommand> Commands;
+        for (auto C : A.Commands) { if (!IsFlash(C)) { C.SourceOffset=INDEX_NONE; Commands.Add(MoveTemp(C)); } }
+        return Commands;
+    };
+    const auto Before=Retained(*Existing), After=Retained(Source);
+    if (Before.Num()!=After.Num()) { return false; }
+    for (int32 I=0; I<Before.Num(); ++I)
+    {
+        if (!FWadScriptCommand::StaticStruct()->CompareScriptStruct(&Before[I], &After[I], 0))
+        { Output.Log(TEXT("ColorFlash refresh refuses an existing activity211 command override.")); return false; }
+    }
+    *Existing=Source;
     return true;
 }
 #endif

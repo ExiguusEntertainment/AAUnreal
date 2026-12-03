@@ -6,6 +6,8 @@
 
 class UTexture2D;
 class UCanvas;
+class FNativeWadCharacterFrontend;
+class SWidget;
 
 USTRUCT()
 struct FWadTownQuest
@@ -69,6 +71,11 @@ class UNativeWadTownData : public UDataAsset
 public:
     UPROPERTY()
     TArray<FWadTownQuest> Quests;
+    UPROPERTY() TArray<FString> CharacterDescriptions;
+    UPROPERTY() TArray<FString> CharacterTitles;
+    // Source INVENTOR.C subtype tables; keys retain the full packed item identity.
+    UPROPERTY() TMap<int32,int32> MiniatureArmorParts;
+    UPROPERTY() TMap<int32,int32> MiniatureWeaponParts;
     UPROPERTY()
     TMap<FName, TObjectPtr<UTexture2D>> Pictures;
     UPROPERTY()
@@ -123,6 +130,13 @@ public:
     void SelectQuest(int32 Direction);
     void OpenQuest();
     void OpenCharacterPicker();
+    AAORIGINAL_API void OpenCharacterRoster();
+    AAORIGINAL_API void CharacterKey(FKey Key, bool bAlt = false);
+    AAORIGINAL_API void CharacterChar(TCHAR Character);
+    AAORIGINAL_API bool IsCharacterFrontendOpen() const;
+    AAORIGINAL_API FString GetCharacterFrontendPage() const;
+    AAORIGINAL_API int32 GetSelectedCharacterSlot() const;
+    AAORIGINAL_API FString GetCharacterDraftName() const;
     void ConfirmAction();
     void CancelAction();
     void Scroll(int32 Direction);
@@ -136,6 +150,14 @@ public:
     int32 GetServiceStockPage() const{return StockPage;}
 
 private:
+    bool DrawCharacterFrontend(const UNativeWadTownData& Content);
+    bool ClickCharacterFrontend(FVector2D ViewportPoint);
+    void OpenCharacterCreation();
+    void ReleaseCharacterFrontend(bool bRestoreInput);
+    void SyncCharacterFrontendInput();
+    TSharedPtr<FNativeWadCharacterFrontend> CharacterFrontend;
+    TSharedPtr<SWidget> CharacterFrontendInput;
+    bool bCheckedCharacterFrontend = false;
     void StartQuest();
     void DrawService(const UNativeWadTownData& Content, const struct FWadQuestProgress& Progress, const ANativeWadPlayer& Player);
     void ClickService(const UNativeWadTownData& Content, struct FWadQuestProgress& Progress, const FVector2D& Point);

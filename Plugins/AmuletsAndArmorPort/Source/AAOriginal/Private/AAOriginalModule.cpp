@@ -965,6 +965,18 @@ public:
             return true;
         }
 #if WITH_EDITOR
+        else if (FParse::Command(&Cmd, TEXT("AA.REFRESHWADCOLORFLASH")))
+        {
+            if (!RefreshNativeWadColorFlash(Ar)) { UE_LOG(LogTemp,Error,TEXT("AA.RefreshWadColorFlash failed.")); }
+            UE_LOG(LogTemp,Display,TEXT("ColorFlash metadata refresh finished"));
+            return true;
+        }
+        else if (FParse::Command(&Cmd, TEXT("AA.REFRESHWADCHARACTERFRONTEND")))
+        {
+            if (!RefreshNativeWadCharacterFrontend(Ar)) { UE_LOG(LogTemp, Error, TEXT("AA.RefreshWadCharacterFrontend failed.")); }
+            UE_LOG(LogTemp, Display, TEXT("Character frontend refresh finished"));
+            return true;
+        }
         else if (FParse::Command(&Cmd, TEXT("AA.CREATECLASSICWADHUD")))
         {
             if (!SaveNativeWadHud(Ar))
@@ -1321,6 +1333,11 @@ public:
                 {
                     bStarted=StartNativeWadSourceLightingReview(InWorld,Output,ImageSize,Review==TEXT("sourcelightingbreload"));
                 }
+                else if (Review == TEXT("colorflash"))
+                {
+                    extern bool StartNativeWadColorFlashReview(UWorld*,const FString&);
+                    bStarted = StartNativeWadColorFlashReview(InWorld,Output);
+                }
                 else if (Review == TEXT("nightvision"))
                 {
                     bStarted = StartNativeWadNightVisionReview(InWorld, Output, ImageSize);
@@ -1381,7 +1398,7 @@ public:
                     || Review == TEXT("elmorel65exit") || Review == TEXT("elmorel34") || Review == TEXT("elmorel151reload")
                     || Review == TEXT("elmorel151exit") || Review == TEXT("elmorel152") || Review == TEXT("elmorel153puzzles")
                     || Review == TEXT("elmoreorb") || Review == TEXT("elmoreorbreturn") || Review == TEXT("elmoreorbempty")
-                    || Review.StartsWith(TEXT("undead")) || Review.StartsWith(TEXT("temple")) || Review.StartsWith(TEXT("campaign")))
+                    || Review.StartsWith(TEXT("undead")) || Review.StartsWith(TEXT("temple")) || Review.StartsWith(TEXT("campaign")) || Review.StartsWith(TEXT("named")))
                 {
                     bStarted = StartNativeWadExtensionReview(InWorld, Output, ImageSize, Review);
                 }

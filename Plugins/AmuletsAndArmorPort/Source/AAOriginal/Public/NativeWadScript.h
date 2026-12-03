@@ -34,7 +34,8 @@ enum class EWadScriptOperation : uint8
     ChangeSideTexture,
     AddJournalPage,
     ToggleWallSwitch,
-    DeactivateGenerator
+    DeactivateGenerator,
+    ColorFlash
 };
 
 USTRUCT()
@@ -121,7 +122,7 @@ struct FWadScriptActivity
     UPROPERTY()
     TArray<FWadScriptCommand> Commands;
 
-    // Translate pre-L41-missile checkpoints, whose parser omitted four missile types.
+    // Translate original command-index saves, omitting formerly deferred missiles/flash.
     UPROPERTY()
     TArray<int32> LegacyResumeCommands;
 };
@@ -144,6 +145,7 @@ struct FWadCreatureGeneratorState
 AAORIGINAL_API int32 ResolveWadScriptContinuation(const FWadScriptActivity& Activity, int32 LegacyIndex, int32 SourceOffset);
 
 #if WITH_EDITOR
+AAORIGINAL_API bool MergeWadColorFlashActivity(TArray<FWadScriptActivity>& Saved, const FWadScriptActivity& Source, FOutputDevice& Output);
 AAORIGINAL_API bool ImportWadScriptActivities(const FString& Filename, TConstArrayView<int32> ActivityIds, int32 SectorCount,
     int32 SideCount, TArray<FWadScriptActivity>& Out, FOutputDevice& Output);
 bool ImportWadSounds(const FString& Filename, const TArray<FWadScriptActivity>& Activities,

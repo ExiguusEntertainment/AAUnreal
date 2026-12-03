@@ -382,6 +382,18 @@ public:
     bool IsDropped() const { return bDropped; }
     double GetMagicMapRadius() const;
     bool IsMagicMapInvisible() const;
+    ANativeWadScenery* GetSourceScenery() const { return Scenery; }
+    bool HasSourceSupportCache() const { return bSourceSupportCached; }
+    bool IsSourceHanging() const;
+    uint16 GetSourceMoveAttributes() const { return SourceMoveAttributes; }
+    void SetSourceMoveAttributes(uint16 Flags) { SourceMoveAttributes=Flags; }
+    void InitializeSourceSupport(ANativeWadLevel& Level,int32 Sector,double Offset,double Height,int32 Radius,uint16 Attributes,
+        uint16 MoveFlags,TConstArrayView<ANativeWadScenery*> Candidates);
+    UFUNCTION(BlueprintPure,Category="WAD|Pickups")
+    int32 GetSupportThingId() const { return SupportThing; }
+    UFUNCTION(BlueprintPure,Category="WAD|Pickups")
+    double GetSupportLift() const { return SupportLift; }
+    void UpdateSourceSupport();
 
 private:
     friend struct FAAWadNativeImport; // Bounded editor art migration preserves actor/state identity.
@@ -406,6 +418,20 @@ private:
     uint16 AccessoryData = 0;
     bool bCollectionCommitted = false;
     bool bDropped = false;
+    UPROPERTY() uint16 SourceMoveAttributes=0;
+    bool bSourceSupportCached=false;
+    bool bInitialSourceSupport=true;
+    TWeakObjectPtr<ANativeWadLevel> SupportLevel;
+    TArray<TWeakObjectPtr<ANativeWadScenery>> SupportCandidates;
+    int32 SupportSector=INDEX_NONE;
+    int32 SupportThing=INDEX_NONE;
+    double SupportBaseOffset=0;
+    double SourceSupportHeight=0;
+    int32 SourceSupportRadius=0;
+    double SupportLift=0;
+    double LastSupportZ=0;
+    double LastSupportAttachmentZ=0;
+    uint16 SourceSupportAttributes=0;
 
     UPROPERTY()
     TObjectPtr<ANativeWadScenery> Scenery;

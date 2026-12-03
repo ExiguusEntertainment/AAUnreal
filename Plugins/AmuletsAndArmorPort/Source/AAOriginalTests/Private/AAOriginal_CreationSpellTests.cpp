@@ -129,7 +129,7 @@ bool FAAOriginalCreationRuneSpells::RunTest(const FString& Parameters)
         TestEqual(TEXT("Exactly one ordinary object is owned"), Player->GetItemCount(Spell->Power), 1);
         TestEqual(TEXT("Creation adds one object without replacing a rune"), Player->GetCarriedItems().Num(), 10);
         TestEqual(TEXT("Creation does not auto-ready the new object"), Player->GetReadyItem(), 0);
-        TestEqual(TEXT("Creation charges the full original mana cost"), Player->GetMana(), Mana - Spell->Mana);
+        TestEqual(TEXT("Creation charges the full original mana cost"), Player->GetMana(), Mana - Spell->Mana - 25 * FCString::Strlen(Spell->Runes));
         TestEqual(TEXT("Creation counts as one successful spell"), Player->GetSuccessfulCasts(), Casts + 1);
         TestEqual(TEXT("Creation does not consume the result as a healing spell"), Player->GetHealth(), Health);
         TestEqual(TEXT("Creation does not feed the character before using the result"), Player->GetFood(), Food);
@@ -141,13 +141,13 @@ bool FAAOriginalCreationRuneSpells::RunTest(const FString& Parameters)
         const int32 Held = Player->GetMouseHandSlot(), ManaBeforeBlocked = Player->GetMana();
         Fixture.Cast(Spell->Runes);
         TestTrue(TEXT("An occupied hand is never overwritten or silently stashed"), Items == Player->GetCarriedItems() && Player->GetMouseHandSlot() == Held);
-        TestEqual(TEXT("Source occupied-hand refusal happens after mana is paid"), Player->GetMana(), ManaBeforeBlocked - Spell->Mana);
+        TestEqual(TEXT("Source occupied-hand refusal happens after mana is paid"), Player->GetMana(), ManaBeforeBlocked - Spell->Mana - 25 * FCString::Strlen(Spell->Runes));
         TestEqual(TEXT("A successfully cast but blocked create still counts as a spell"), Player->GetSuccessfulCasts(), Casts + 2);
         TestEqual(TEXT("The original occupied-hand message survives generic spell feedback"), Player->GetInteractionMessage(), FString(TEXT("Can't create while item is in hand.")));
         TestFalse(TEXT("Blocked creation does not identify the retained object"), Player->HasIdentifiedItemType(Spell->Power));
 
         Player->StoreMouseHandInInventory();
-        Player->RestoreWadVital(10, Spell->Mana - Player->GetMana());
+        Player->RestoreWadVital(10, Spell->Mana + 25 * FCString::Strlen(Spell->Runes) - Player->GetMana());
         Fixture.Cast(Spell->Runes);
         TestEqual(TEXT("Exact-cost refusal spends no mana"), Player->GetMana(), Spell->Mana);
         TestEqual(TEXT("Exact-cost refusal creates no new object in an empty hand"), Player->GetMouseHandItem(), 0);

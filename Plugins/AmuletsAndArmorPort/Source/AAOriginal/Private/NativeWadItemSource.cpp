@@ -344,6 +344,7 @@ namespace
         }
         Item.Picture = FPaths::GetPath(Resource) / Picture;
         Item.Radius = Values[1];
+        Item.MoveAttributes = uint16(Values[7]);
         Item.Details.WorldAttributes = uint16(Values[2]);
         Item.Weight = Values[3];
         Item.Details.ValueCopper = Values[4];

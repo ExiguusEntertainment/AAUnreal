@@ -1135,18 +1135,24 @@ bool ANativeWadPlayer::HasRune(int32 Rune) const
 
 void ANativeWadPlayer::EnterRune(int32 Rune)
 {
-    if (!IsDefeated() && !bInventoryOpen && Runes.Len() < 4 && HasRune(Rune))
+    if (IsDefeated() || bInventoryOpen || !HasRune(Rune)) { return; }
+    if (bClearRunesOnNextEntry)
     {
-        Runes.AppendChar(TCHAR(TEXT('0') + Rune));
+        Runes.Reset();
+        bClearRunesOnNextEntry = false;
     }
+    if (Runes.Len() >= 4) { NotifyWadRuneEntry(false); return; }
+    // SPELLS.C pays before checking remaining mana: a refused last key can
+    // drain the remaining25 or fewer mana, but cannot enter the rune.
+    Mana = FMath::Max(0, Mana - 25);
+    if (Mana > 0) { Runes.AppendChar(TCHAR(TEXT('0') + Rune)); }
+    NotifyWadRuneEntry(Mana > 0);
 }
 
 void ANativeWadPlayer::RuneBackspace()
 {
-    if (!Runes.IsEmpty())
-    {
-        Runes.LeftChopInline(1);
-    }
+    // Source SpellsBackspace clears all four cells, without refunding entry mana.
+    Runes.Reset();
 }
 
 FVector2D ANativeWadHUD::FallbackInventorySlotCenter(int32 Slot) const
