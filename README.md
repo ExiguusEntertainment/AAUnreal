@@ -16,6 +16,13 @@ The roadmap and current completion evidence live in [`PLAN.md`](PLAN.md) and [`L
 
 ## Run the project
 
+Windows preview installers are published under [GitHub Releases](https://github.com/ExiguusEntertainment/AAUnreal/releases).
+To build the v0.02 Shipping installer on the development machine, run
+`powershell -File tools/release/BuildWindowsRelease.ps1 -Version 0.02`.
+This requires Unreal Engine 5.6 and Inno Setup 6. Output goes to
+`Saved/Releases/v0.02/Installer`, with a SHA-256 checksum; the packaged game
+also records its source commit in `ReleaseBuild.json`.
+
 The project targets Unreal Engine 5.6 (`UnrealAA.uproject`). Open that file with the Unreal Engine 5.6 launcher or editor to inspect and edit the project.
 
 On the current development machine, double-click [`RunGame.bat`](RunGame.bat) to launch the visible WadTown game window. The launcher starts or reuses the project's local Zen cache and uses project-local shader storage to avoid known machine-specific startup issues. Its engine path currently points to `M:\Games\UE_5.6`; update `scripts/run_game.ps1` if your Engine 5.6 installation is elsewhere.

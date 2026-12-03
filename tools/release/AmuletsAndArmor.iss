@@ -1,5 +1,7 @@
 #define AppName "Amulets & Armor"
-#define AppVersion "0.01"
+#ifndef AppVersion
+  #define AppVersion "0.02"
+#endif
 
 #ifndef StageDir
   #error StageDir must be supplied by BuildWindowsRelease.ps1
@@ -21,7 +23,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
 OutputDir={#OutputDir}
-OutputBaseFilename=AmuletsAndArmor-Setup-v0.01
+OutputBaseFilename=AmuletsAndArmor-Setup-v{#AppVersion}
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
@@ -43,5 +45,19 @@ Name: "{autoprograms}\{#AppName}"; Filename: "{app}\UnrealAA.exe"; WorkingDir: "
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\UnrealAA.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\Engine\Extras\Redist\en-us\UEPrereqSetup_x64.exe"; Parameters: "/quiet"; StatusMsg: "Installing Unreal Engine prerequisites..."; Flags: waituntilterminated skipifdoesntexist
+Filename: "{app}\Engine\Extras\Redist\en-us\vc_redist.x64.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "Installing Visual C++ prerequisites..."; Flags: shellexec waituntilterminated; Check: NeedsVCRuntime
 Filename: "{app}\UnrealAA.exe"; Description: "Launch {#AppName}"; WorkingDir: "{app}"; Flags: postinstall nowait skipifsilent
+
+[Code]
+function NeedsVCRuntime: Boolean;
+var
+  Installed, Major, Minor: Cardinal;
+  RuntimeKey: String;
+begin
+  RuntimeKey := 'SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64';
+  Result := True;
+  if RegQueryDWordValue(HKLM64, RuntimeKey, 'Installed', Installed) and
+     RegQueryDWordValue(HKLM64, RuntimeKey, 'Major', Major) and
+     RegQueryDWordValue(HKLM64, RuntimeKey, 'Minor', Minor) then
+    Result := (Installed <> 1) or (Major < 14) or ((Major = 14) and (Minor < 38));
+end;

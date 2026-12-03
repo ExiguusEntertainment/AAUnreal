@@ -1,0 +1,30 @@
+Amulets & Armor - Unreal Port v0.02
+Windows development preview - Unreal Engine 5.6
+
+Changes since v0.01
+- Original five-slot character creation, previews, local passwords and separate character saves.
+- Original class equipment/proficiencies, spell behavior and spell feedback.
+- Classic Equipment character rendering, jewelry, shielding values and original banner shortcuts.
+- Town Inn/Bank/Store controls, corrected unsigned shop prices, and save/restart improvements.
+- Source airborne ledge climbing, supported item placement and camera-aligned object sprites.
+- Fixed exposure: eye adaptation and local exposure are disabled.
+
+All 30 campaign maps are included. This remains an early playable preview.
+The current full campaign has not yet passed as one uninterrupted playthrough
+in this Shipping build. Presentation, some original rules and multiplayer
+remain in progress. Optional high-resolution PNG texture sets are not yet
+connected to the game's runtime materials.
+
+Controls
+- Tab toggles mouse-look mode.
+- In mouse-look mode, left mouse attacks; right mouse or Enter casts selected runes.
+- In cursor mode, Ctrl attacks/uses the ready item; right mouse examines with no runes selected.
+- Numeric keypad enters owned runes; Backspace clears them. Rune entry costs mana.
+- Alt+keypad7: Inventory; Alt+keypad8: Equipment; Alt+keypad9: Statistics.
+- Alt+keypad1: Ammunition; Alt+keypad6: Finances.
+- F5 saves and F9 loads the active character. Alt+N opens the character roster in Town.
+
+Install/update
+Run the installer. The existing per-user installation is updated using the
+same application identity as v0.01. Character saves are stored separately.
+To uninstall, use Windows Settings > Apps > Installed apps > Amulets & Armor.

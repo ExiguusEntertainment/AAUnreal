@@ -1,5 +1,7 @@
 param(
-    [string]$EngineRoot = 'M:\Games\UE_5.6'
+    [string]$EngineRoot = 'M:\Games\UE_5.6',
+    [ValidatePattern('^\d+\.\d+$')]
+    [string]$Version = '0.02'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -7,16 +9,22 @@ $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $projectFile = Join-Path $projectRoot 'UnrealAA.uproject'
 $uat = Join-Path $EngineRoot 'Engine\Build\BatchFiles\RunUAT.bat'
 $zenServer = Join-Path $EngineRoot 'Engine\Binaries\Win64\zenserver.exe'
-$releaseRoot = Join-Path $projectRoot 'Saved\Releases\v0.01'
-$archiveRoot = Join-Path $releaseRoot 'Package-v0.01'
-$stageRoot = Join-Path $releaseRoot 'Stage-v0.01'
+$releaseRoot = Join-Path $projectRoot "Saved\Releases\v$Version"
+$archiveRoot = Join-Path $releaseRoot "Package-v$Version"
+$stageRoot = Join-Path $releaseRoot "Stage-v$Version"
 $installerRoot = Join-Path $releaseRoot 'Installer'
 $zenData = Join-Path $releaseRoot 'ZenCache'
 $zenPort = 8558
 $logRoot = Join-Path $projectRoot 'Saved\Logs'
-$buildLog = Join-Path $logRoot 'Release-v0.01-Build.log'
+$buildLog = Join-Path $logRoot "Release-v$Version-Build.log"
 $installerScript = Join-Path $PSScriptRoot 'AmuletsAndArmor.iss'
-$releaseNotes = Join-Path $PSScriptRoot 'ReleaseNotes-v0.01.txt'
+$releaseNotes = Join-Path $PSScriptRoot "ReleaseNotes-v$Version.txt"
+$projectSettings = Get-Content -LiteralPath (Join-Path $projectRoot 'Config\DefaultGame.ini') -Raw
+if ($projectSettings -notmatch ('(?m)^ProjectVersion=' + [regex]::Escape($Version) + '\s*$')) {
+    throw "Config/DefaultGame.ini ProjectVersion must match requested release $Version."
+}
+$sourceCommit = (& git -C $projectRoot rev-parse HEAD).Trim()
+if ($LASTEXITCODE -ne 0) { throw 'Cannot identify the release source commit.' }
 
 foreach ($path in $projectFile, $uat, $zenServer, $installerScript, $releaseNotes) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
@@ -87,7 +95,7 @@ if (-not (Test-ZenReady)) {
 }
 
 try {
-    Write-Host "Building and cooking UnrealAA v0.01 with $EngineRoot"
+    Write-Host "Building and cooking UnrealAA v$Version with $EngineRoot"
     Write-Host "Using the project-local Zen cache on port $zenPort"
     Write-Host "Build log: $buildLog"
     & $uat @uatArgs 2>&1 | Tee-Object -FilePath $buildLog
@@ -101,7 +109,20 @@ try {
         throw "BuildCookRun finished but UnrealAA.exe was not found under $archiveRoot"
     }
     $stageRoot = $gameExe.Directory.FullName
-    Copy-Item -LiteralPath $releaseNotes -Destination (Join-Path $stageRoot 'README-v0.01.txt')
+    $prerequisite = Join-Path $stageRoot 'Engine\Extras\Redist\en-us\vc_redist.x64.exe'
+    if (-not (Test-Path -LiteralPath $prerequisite -PathType Leaf)) {
+        throw "The expected packaged x64 Visual C++ prerequisite is missing: $prerequisite"
+    }
+    Copy-Item -LiteralPath $releaseNotes -Destination (Join-Path $stageRoot "README-v$Version.txt")
+
+    [ordered]@{
+        version = $Version
+        sourceCommit = $sourceCommit
+        engine = 'Unreal Engine 5.6'
+        platform = 'Win64'
+        configuration = 'Shipping'
+        builtUtc = [DateTime]::UtcNow.ToString('o')
+    } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $stageRoot 'ReleaseBuild.json') -Encoding UTF8
 
     $hashes = Get-ChildItem -LiteralPath $stageRoot -Recurse -File |
         Get-FileHash -Algorithm SHA256 |
@@ -109,12 +130,12 @@ try {
     $hashes | Set-Content -LiteralPath (Join-Path $stageRoot 'SHA256SUMS.txt') -Encoding ASCII
 
     Write-Host "Compiling installer from $stageRoot"
-    & $iscc "/DStageDir=$stageRoot" "/DOutputDir=$installerRoot" $installerScript
+    & $iscc "/DAppVersion=$Version" "/DStageDir=$stageRoot" "/DOutputDir=$installerRoot" $installerScript
     if ($LASTEXITCODE -ne 0) {
         throw "Inno Setup failed with exit code $LASTEXITCODE"
     }
 
-    $installer = Join-Path $installerRoot 'AmuletsAndArmor-Setup-v0.01.exe'
+    $installer = Join-Path $installerRoot "AmuletsAndArmor-Setup-v$Version.exe"
     if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) {
         throw "Installer compiler returned success but output is missing: $installer"
     }
