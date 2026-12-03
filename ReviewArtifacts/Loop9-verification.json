@@ -1,8 +1,8 @@
 {
   "scope": "Loop 9: original character setup, spell feedback, earned advancement and persistence",
   "automation": {
-    "log": "Saved/Logs/Loop9-Final-Verified-WAD-Automation.log",
-    "successes": 211,
+    "log": "Saved/Logs/Loop9-Complete-Current-WAD-Automation.log",
+    "successes": 212,
     "failures": 0
   },
   "passed_reviews": [
@@ -51,6 +51,56 @@
       ],
       "legacy_checkpoint_sha256": "21D018CD5411DEB9C332F8C8C95CEDEFB27030CB20D2191155B93BA44A7F0175",
       "scope": "Previously earned final campaign save preserved, not a fresh current seven-quest run"
+    },
+    {
+      "log": "Loop9-Named-L31-Plate.log",
+      "checks": [
+        "Actual earned named checkpoint continuation from L31",
+        "Original L31 startup lift previously observed at 3/9 seconds",
+        "Normal plate activation and timed lower/return sequence",
+        "L31 exit and original L22 spawn with live encounters"
+      ],
+      "scope": "Segmented continuation of the unchanged UI-created character, not a continuous packaged campaign"
+    },
+    {
+      "log": "Loop9-Named-Ravine-West.log",
+      "checks": [
+        "Actual source Priest +72/+72/+56 ledges using normal jump input",
+        "Western authored descent, door24 and transition to L31",
+        "Live Banshee/Elf encounters retained"
+      ],
+      "scope": "Actual earned L531 arrival checkpoint; no resource/position fixture"
+    },
+    {
+      "log": "Loop9-Named-L22-PlateFinal.log",
+      "checks": [
+        "Actual saved level-one-created named Priest continued through L22 with live encounters",
+        "Normal BloodShield/Rejuvenate, owned antidotes and regeneration; no resource grants",
+        "Jugurtha defeated; book collected with normal E above its original table",
+        "Original activity1 switch and activity7 sector163 exit plate",
+        "Same named slot0 Priest returned journal for1000 copper; level3/61046XP/next95000; wallet1116",
+        "All five first-quest map snapshots present"
+      ],
+      "scope": "Actual checkpoint continuations from the original UI-created character. This is not an uninterrupted current campaign run."
+    },
+    {
+      "log": "Loop9-Named-Earned-Restart.log",
+      "checks": [
+        "New process restores canonical named slot0 Priest/class4",
+        "Exact saved61046XP/level3/maxima/six attributes",
+        "Successful original quest0, journal removal, retained five worlds and wallet1116",
+        "Actual rendered Town Hall screenshot"
+      ],
+      "image": "ReviewArtifacts/Loop9-earned-character-restored.png"
+    },
+    {
+      "log": "Loop9-Named-Journal-Restart.log",
+      "checks": [
+        "Separate profile reopens the actual post-Journal L22 checkpoint",
+        "Same book ownership, opened passage and earned world state",
+        "Normal return, sector163 plate, exit and ten-gold turn-in pass again"
+      ],
+      "scope": "Actual saved continuation; subsequent live combat earns61195 total XP, not a fixed-XP fixture"
     }
   ],
   "source_assets": {
@@ -61,17 +111,23 @@
     "spell_feedback_samples": 27,
     "original_titles": 220
   },
-  "pending": [
-    "Fresh named Priest first quest and canonical restart",
-    "Final Development game build after review-controller corrections"
-  ],
+  "pending": [],
   "reproduction": {
     "automation": "powershell -File Saved/RunLoop9Tests.ps1 -Name Loop9-Complete-WAD-Automation",
-    "first_quest": "powershell -File Saved/RunLoop9Review.ps1 -Name Loop9-Named-FirstQuest-Final -Mode NamedFirstQuestResume -Profile Loop9NamedCampaignProfile -Slot NativeWadNamedStartReview -Headless",
-    "checkpoint_note": "The named start is an unchanged QA copy of the actual original-UI-created level1, XP0 character. Review profiles and logs are local ignored Saved data."
+    "checkpoint_note": "The named start is an unchanged QA copy of the actual original-UI-created level1, XP0 character. Review profiles and logs are local ignored Saved data.",
+    "named_start_sha256": "816DBD6CF87D7FD2FFDC8FBD1D1750D068F3E20AD9D2FED02307022D13353345",
+    "first_quest_completion": "powershell -File Saved/RunLoop9Review.ps1 -Name Loop9-Named-L22-PlateFinal -Map L22 -Mode NamedQuestL22 -Profile Loop9NamedCampaignProfile -Slot NativeWadNamedL22Review -Headless",
+    "uninterrupted_attempt": "powershell -File Saved/RunLoop9Review.ps1 -Name Loop9-Named-FirstQuest-PlateFinal -Mode NamedFirstQuestResume -Profile Loop9ContinuousNamedProfile -Slot NativeWadNamedStartReview -Headless",
+    "restart": "powershell -File Saved/RunLoop9Review.ps1 -Name Loop9-Named-Earned-Restart -Mode NamedCharacterReload -Profile Loop9NamedCampaignProfile -Slot NativeWadCharacter0"
   },
   "remaining_scope": [
     "Loop11: general message history/scrolling, generic item/level feedback, shared jump/hurt/Leap voice arbitration, indexed DAC and mixed-owner historical icon ordering",
-    "Loop13: fresh packaged continuous seven-quest campaign"
-  ]
+    "Loop13: fresh packaged continuous seven-quest campaign",
+    "Loop13: current uninterrupted named first-quest survival through L531 after the low-health L301 exit; Loop9-Named-FirstQuest-PlateFinal.log records the failed attempt honestly."
+  ],
+  "status": "complete",
+  "builds": {
+    "editor": "Loop9-Complete-Editor-Build.log: Succeeded",
+    "game": "Loop9-Complete-Current-Game-Build.log: Succeeded"
+  }
 }

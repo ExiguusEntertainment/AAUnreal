@@ -448,8 +448,10 @@ namespace
         {ETrailAction::Walk, {1400,1000,0}}, {ETrailAction::Walk, {1138,970,0}},
         {ETrailAction::Leap, {1260,1094,0}, 14, {1198,1032}},
         {ETrailAction::Walk, {720,2008,0}}, {ETrailAction::Walk, {720,2288,0}},
-        {ETrailAction::Walk, {1040,2600,0}}, {ETrailAction::Walk, {1040,2740,0}},
-        {ETrailAction::Walk, {1130,2840,0}}, // Around restored TREE4 trunks, including Thing44.
+        {ETrailAction::Walk, {560,2360,0}}, {ETrailAction::Walk, {600,2480,0}},
+        {ETrailAction::Walk, {660,2520,0}}, {ETrailAction::Walk, {710,2700,0}}, // Safe14->5 descent west of the ambush/pit.
+        {ETrailAction::Walk, {800,2800,0}}, {ETrailAction::Walk, {900,2820,0}},
+        {ETrailAction::Walk, {1130,2840,0}},
         {ETrailAction::Walk, {1344,2944,0}},
         {ETrailAction::Capture, {1365,2973,62}, INDEX_NONE, {}, TEXT("l531-door-closed")},
         {ETrailAction::Door, {1365,2973,62}, 24},
@@ -1973,7 +1975,8 @@ namespace
         {{-1352,2368,0}}, {{-1344,2360,0}}, {{-1336,2352,0}}, {{-1312,2304,0}}, {{-1296,2024,0}},
         {{-1264,2008,0}}, {{-1128,2016,0}}, {{-1056,2080,0}}, {{-1056,2096,57}, EL22Action::Door, 16},
         {{-1056,2120,0}}, {{-968,2176,0}}, {{-920,2176,0}}, {{-896,2128,0}}, {{-912,1976,0}},
-        {{-1336,1680,0}}, {{-1432,1488,0}, EL22Action::Plate, 193},
+        {{-1336,1680,0}}, {{-1376,1624,0}}, {{-1360,1576,0}}, {{-1392,1552,0}},
+        {{-1408,1488,0}, EL22Action::Plate, 193},
         {{-1376,1584,26}, EL22Action::Capture, INDEX_NONE, TEXT("exit-plate")},
         // Return up the stair and through the exit gate to the campaign form.
         {{-1256,1760,0}}, {{-912,1976,0}}, {{-912,2168,0}}, {{-928,2176,0}}, {{-976,2168,0}},
@@ -2045,9 +2048,24 @@ namespace
         int32 NamedStage = 0;
         double NamedCombatLogTime=0;
         TArray<FVector2D> NamedCombatWalk;
+        double NamedReturnBestDistance=DBL_MAX;
+        double NamedReturnProgressTime=0;
+        int32 NamedReturnCount=INDEX_NONE;
+        double NamedReturnDoorPressAt=0;
         TWeakObjectPtr<ANativeWadGuardian> NamedCombatTarget;
         TMap<TWeakObjectPtr<ANativeWadGuardian>,int32> NamedDeferredThreats;
         int32 NamedCastsBeforeTravel=0;
+        double NamedRestLogTime=0;
+        bool bNamedSuppliesPrepared=false;
+        bool bNamedRavineRested=false;
+        bool bNamedL31Rested=false;
+        bool bNamedL22Rested=false;
+        bool bNamedL22MidRested=false;
+        int32 NamedL22PreparedDoor=INDEX_NONE;
+        bool bNamedL22Recovering=false;
+        bool bNamedL22JournalResume=false;
+        bool bNamedRavineResume=false;
+        double NamedConfuseCastAt=0;
         TWeakObjectPtr<UWorld> NamedPreviousWorld;
         bool bWholeCampaign = false;
         bool bCampaignBoughtSupplies = false;
@@ -2360,6 +2378,8 @@ namespace
             CombatWeapon = INDEX_NONE;
             NextElymasCombatSample = 0.0;
             NamedCombatLogTime = 0.0;
+            NamedRestLogTime = 0.0;
+            NamedConfuseCastAt = 0.0;
             NamedCombatWalk.Reset();
             NamedCombatTarget.Reset();NamedDeferredThreats.Reset();
             if (bCombatBacking) { SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false; }
@@ -2523,8 +2543,51 @@ namespace
                 }
                 RiverProgressTime = FPlatformTime::Seconds();
             }
+            if (bNamedCampaign&&!bNamedL22Rested&&NextPoint==0)
+            {
+                if (RestNamedCharacter(Current,Player)) { RiverProgressTime=FPlatformTime::Seconds();return true; }
+                bNamedL22Rested=true;
+                if (Player.SaveWadCheckpoint(TEXT("NativeWadNamedL22Review")))
+                { UE_LOG(LogTemp,Display,TEXT("Saved actual named first-quest L22 recovery checkpoint.")); }
+            }
             if (bNamedCampaign&&HandleNamedQuestCombat(Current,Player))
             { RiverProgressTime=FPlatformTime::Seconds();return true; }
+            bool bSafeDoorPreparation=true;
+            if (bNamedCampaign)
+            {
+                for (TActorIterator<ANativeWadGuardian> Enemy(&Current);Enemy;++Enemy)
+                {
+                    if (!Enemy->IsDefeated()&&!Enemy->IsHidden()&&Enemy->HasAcquiredTarget()&&Enemy->CanSeePlayer(Player)
+                        &&FVector::DistSquared2D(Player.GetActorLocation(),Enemy->GetActorLocation())
+                            <FMath::Square(double(FMath::Max(500,Enemy->GetEncounterProfile().BoltRange))))
+                    { bSafeDoorPreparation=false;break; }
+                }
+            }
+            const bool bPreparePoisonRoom=bNamedCampaign&&bSafeDoorPreparation&&L22TownRoute[NextPoint].Action==EL22Action::Door
+                &&!bTrailActionPressed;
+            if (bPreparePoisonRoom)
+            {
+                if (NamedL22PreparedDoor!=NextPoint) { NamedL22PreparedDoor=NextPoint;bNamedL22MidRested=false; }
+                if (!bNamedL22MidRested)
+                {
+                    if (RestNamedCharacter(Current,Player)) { RiverProgressTime=FPlatformTime::Seconds();return true; }
+                    bNamedL22MidRested=true;
+                }
+                if (Player.GetOwnedEffectRemaining(TEXT("spell:81"))<40.0)
+                {
+                    CastNamedBloodShield(Player,2500);
+                    RiverProgressTime=FPlatformTime::Seconds();return true;
+                }
+            }
+            // This is a survival walkthrough, not a speed run. Recover only
+            // when the actual encounter visibility test finds cleared cover.
+            // Do not refill immediately after a paid prebuff: use its duration.
+            if (bNamedCampaign&&!bPreparePoisonRoom&&!bTrailActionPressed
+                &&(bNamedL22Recovering||Player.GetHealth()<Player.GetMaxHealth()*3/4||Player.GetMana()<1500))
+            {
+                bNamedL22Recovering=RestNamedCharacter(Current,Player);
+                if (bNamedL22Recovering) { RiverProgressTime=FPlatformTime::Seconds();return true; }
+            }
             const FL22RouteStep& Step = L22TownRoute[NextPoint];
             if (FPlatformTime::Seconds() - RiverProgressTime > 28.0)
             {
@@ -2634,6 +2697,12 @@ namespace
             }
             if (bDone)
             {
+                if (bNamedCampaign&&Step.Action==EL22Action::Journal)
+                {
+                    if (!Player.SaveWadCheckpoint(TEXT("NativeWadNamedL22JournalReview")))
+                    { return Finish(&Player,TEXT("actual named Journal recovery checkpoint could not save")); }
+                    UE_LOG(LogTemp,Display,TEXT("Saved actual named L22 Journal pickup and earned encounter state for restart verification."));
+                }
                 ++NextPoint;
                 bTrailActionPressed = false;
                 RiverProgressTime = FPlatformTime::Seconds();
@@ -3248,6 +3317,15 @@ namespace
                 && !Snapshot->RemainingPickups.Contains(FName(TEXT("L22 Jugurtha Journal")));
         }
 
+        static bool SavedNamedFirstQuestMaps(const UNativeWadTravelState& Travel)
+        {
+            for (const TCHAR* Map:{TEXT("L30"),TEXT("L301"),TEXT("L531"),TEXT("L31"),TEXT("L22")})
+            {
+                if (!Travel.VisitedLevels.Contains(FString(TEXT("/Game/Maps/"))+Map)) { return false; }
+            }
+            return true;
+        }
+
         bool TickTownArrival(UWorld& Current, ANativeWadPlayer& Player, const UNativeWadTravelState& Travel)
         {
             const bool bSuccess = TownReview == ETownReview::Tour;
@@ -3311,6 +3389,7 @@ namespace
                 {
                     if (Player.GetCharacterName()!=TEXT("Loop9 Priest?") || Player.GetCharacterSlot()!=0
                         || Player.GetCharacterClass()!=4 || Player.GetCharacterLevel()<2 || Player.GetExperience()<NativeWadRules::FirstLevelThreshold
+                        || !SavedNamedFirstQuestMaps(Travel)
                         || !Player.SaveWadCheckpoint()) { return Finish(&Player,TEXT("new named character did not earn and save advancement through the real first quest")); }
                     UE_LOG(LogTemp,Display,TEXT("Loop9 named first quest complete: class%d level%d XP%d next%d, wallet%lld, all five original maps and journal turn-in."),
                         Player.GetCharacterClass(),Player.GetCharacterLevel(),Player.GetExperience(),Player.GetExperienceNeeded(),Travel.Quest.GetWalletCopper());
@@ -8815,6 +8894,33 @@ namespace
             const bool bTown = Current.GetAuthGameMode<ANativeWadTownGameMode>() != nullptr;
             if (bNamedCampaign && Current.URL.HasOption(TEXT("WadLoad")) && !Player.HasRestoredWadCheckpoint()) { return true; }
             if (bNamedCampaign && NamedStage<(bNamedUIOnly?10:6)) { return TickNamedCharacter(Current,Player); }
+            if (bNamedCampaign&&!bNamedUIOnly&&bTown&&!bNamedSuppliesPrepared)
+            {
+                // Use the actual starter purse and one unused Identify All
+                // scroll for supplies. These are ordinary Store transactions, not
+                // an inventory/wealth fixture or a repeated starter grant.
+                auto* TravelState=Player.GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
+                const auto* Catalog=UNativeWadHudData::LoadCatalog();
+                const auto* Mana=Catalog?Catalog->ItemDetails.Find(362):nullptr;
+                const auto* Identify=Catalog?Catalog->ItemDetails.Find(351):nullptr;
+                if (!TravelState||!Mana||!Identify||Mana->ValueCopper!=150||Identify->ValueCopper!=500) { return Finish(&Player,TEXT("named first-quest Store supply definition changed")); }
+                const int64 Before=TravelState->Quest.GetWalletCopper();const int32 Count=Player.GetItemCount(362);
+                const int32 SellSlot=Player.GetCarriedItems().Find(351);
+                if (SellSlot==INDEX_NONE||!Player.TakeInventoryItem(SellSlot)||!Player.TradeWadTownItem(SellSlot,true,false)
+                    ||TravelState->Quest.GetWalletCopper()!=Before+Identify->ValueCopper/3)
+                { return Finish(&Player,TEXT("normal Store sale of the unused starter Identify All scroll failed")); }
+                for (int32 I=0;I<3;++I)
+                {
+                    if (!Player.TradeWadTownItem(362,false,false))
+                    { return Finish(&Player,TEXT("normal first-quest mana-scroll purchase/stow failed")); }
+                    if (Player.GetMouseHandItem()) { Player.StoreMouseHandInInventory(); }
+                    if (Player.GetMouseHandItem()) { return Finish(&Player,TEXT("purchased mana scroll did not fit the character's real bags")); }
+                }
+                if (TravelState->Quest.GetWalletCopper()!=Before+Identify->ValueCopper/3-3*Mana->ValueCopper||Player.GetItemCount(362)!=Count+3)
+                { return Finish(&Player,TEXT("first-quest Store supply cost or inventory quantity differs")); }
+                UE_LOG(LogTemp,Display,TEXT("Named first-quest normal Store: sold unused351 for166 copper, bought three362 for450, wallet%lld ->%lld; retained all three cures."),Before,TravelState->Quest.GetWalletCopper());
+                bNamedSuppliesPrepared=true;return true;
+            }
             if (TownReview == ETownReview::Scroll)
             {
                 return bTown ? TickTownScroll(Player) : Finish(&Player, TEXT("town scrolled into a different map"));
@@ -9007,14 +9113,70 @@ namespace
 
         int32 OwnedReviewManaSupply(const ANativeWadPlayer& Player) const
         {
+            // L30 already has a cleared, covered recovery point before travel.
+            // Keep the purchased reserves for the following river encounters.
+            if (Player.GetWorld()->GetMapName().EndsWith(TEXT("L30"))) { return 0; }
             const auto* Catalog=UNativeWadHudData::LoadCatalog();
             if (!Catalog) { return 0; }
             for (const int32 Type:Player.GetCarriedItems())
             {
                 const auto* Rules=Catalog->ItemDetails.Find(Type);
-                if (Rules&&Rules->bUsable&&Rules->Mana>0) { return Type; }
+                if (Rules&&Rules->bUsable&&Rules->Mana>0&&Rules->Health>=0) { return Type; }
             }
             return 0;
+        }
+
+        void CastNamedBloodShield(ANativeWadPlayer& Player,int32 ManaReserve)
+        {
+            Stop(Player);SetCombatStrafe(Player,0);
+            if (bCombatBacking) { SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false; }
+            if (Player.IsInventoryOpen()) { Press(Player,EKeys::I); }
+            else if (Player.GetRunes().IsEmpty()) { Press(Player,EKeys::NumPadFive); }
+            else if (Player.GetRunes()==TEXT("5")) { Press(Player,EKeys::NumPadTwo); }
+            else if (Player.GetRunes()==TEXT("52"))
+            {
+                if (Player.GetMana()>ManaReserve&&Player.GetWorld()->GetTimeSeconds()>=NamedConfuseCastAt)
+                { Press(Player,EKeys::RightMouseButton);NamedConfuseCastAt=Player.GetWorld()->GetTimeSeconds()+0.5; }
+            }
+            else { Press(Player,EKeys::BackSpace); }
+        }
+
+        bool RestNamedCharacter(UWorld& Current,ANativeWadPlayer& Player)
+        {
+            if (!bNamedCampaign) { return false; }
+            if (Player.GetHealth()==Player.GetMaxHealth()&&Player.GetMana()==Player.GetMaxMana()&&Player.GetPoisonLevel()==0)
+            {
+                if (Player.GetEquippedWeapon()!=BestReviewMeleeWeapon(Player)||Player.IsInventoryOpen())
+                { ReadyCampaignItem(Player,BestReviewMeleeWeapon(Player));return true; }
+                return false;
+            }
+            for (TActorIterator<ANativeWadGuardian> Enemy(&Current);Enemy;++Enemy)
+            {
+                if (!Enemy->IsDefeated()&&!Enemy->IsHidden()&&Enemy->HasAcquiredTarget()&&Enemy->CanSeePlayer(Player)
+                    &&FVector::DistSquared2D(Player.GetActorLocation(),Enemy->GetActorLocation())
+                        <FMath::Square(double(FMath::Max(500,Enemy->GetEncounterProfile().BoltRange)))) { return false; }
+            }
+            Stop(Player);SetCombatStrafe(Player,0);
+            if (bCombatBacking) { SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false; }
+            const bool bReserveLastCure=Current.GetMapName().EndsWith(TEXT("L22"))&&Player.GetItemCount(807)==1&&Player.GetPoisonLevel()<100;
+            if (Player.GetPoisonLevel()>0&&Player.GetItemCount(807)>0&&!bReserveLastCure)
+            {
+                if (Player.GetReadyItem()!=807||Player.IsInventoryOpen()) { ReadyCampaignItem(Player,807); }
+                else { Press(Player,EKeys::LeftControl); }
+                return true;
+            }
+            if (Current.GetMapName().EndsWith(TEXT("L22"))&&Player.GetPoisonLevel()>0&&Player.GetMana()>1100
+                &&Player.GetOwnedEffectRemaining(TEXT("spell:81"))<15.0)
+            { CastNamedBloodShield(Player,1050);return true; }
+            if (Current.GetTimeSeconds()>=NamedRestLogTime)
+            {
+                UE_LOG(LogTemp,Display,TEXT("Named character rests in cleared cover using normal regeneration: HP%d/%d MP%d/%d, no visible active shooter."),
+                    Player.GetHealth(),Player.GetMaxHealth(),Player.GetMana(),Player.GetMaxMana());
+                NamedRestLogTime=Current.GetTimeSeconds()+20.0;
+            }
+            if (Player.GetHealth()<Player.GetMaxHealth()-250&&Player.GetMana()>NativeWadRules::RejuvenateCost+50)
+            { CastCampaignRejuvenate(Player); }
+            return true;
         }
 
         bool HandleNamedQuestCombat(UWorld& Current,ANativeWadPlayer& Player)
@@ -9027,6 +9189,10 @@ namespace
                 if (Enemy.IsDefeated()||Enemy.IsHidden()||!Enemy.HasAcquiredTarget()||!Enemy.CanSeePlayer(Player)) { return false; }
                 const double Distance=FVector::DistSquared2D(Player.GetActorLocation(),Enemy.GetActorLocation());
                 if (Distance>=FMath::Square(double(FMath::Max(500,Enemy.GetEncounterProfile().BoltRange)))) { return false; }
+                // On L301 the bank/current route is the approach to distant
+                // shooters. Fight close interceptors while traversing it;
+                // chasing across the river breaks that authored approach.
+                if (!Current.GetMapName().EndsWith(TEXT("L30"))&&Distance>FMath::Square(150.0)) { return false; }
                 const auto* Deferred=NamedDeferredThreats.Find(&Enemy);
                 if (Deferred&&*Deferred==RouteToken) { return false; }
                 if (Distance>FMath::Square(84.0)&&CombatLevel)
@@ -9055,10 +9221,63 @@ namespace
                 if (Distance<Nearest&&(!Threat||Distance<FMath::Square(65.0))&&Eligible(**Enemy)) { Threat=*Enemy;Nearest=Distance; }
             }
             NamedCombatTarget=Threat;
+            const bool CanConfuse=NativeWadRules::SchoolForClass(Player.GetCharacterClass())==NativeWadRules::ESpellSchool::Cleric
+                &&Player.HasRune(2)&&Player.HasRune(5)&&Player.GetMana()>175;
+            const auto ControlInsteadOfChase=[&](const ANativeWadGuardian& Enemy)
+            { return Enemy.GetSourceType()==1012||(Current.GetMapName().EndsWith(TEXT("L531"))&&Enemy.GetSourceType()==1018); };
+            if (CanConfuse)
+            {
+                for (TActorIterator<ANativeWadGuardian> Enemy(&Current);Enemy;++Enemy)
+                {
+                    if (ControlInsteadOfChase(**Enemy)&&!Enemy->IsDefeated()&&!Enemy->IsHidden()&&Enemy->HasAcquiredTarget()
+                        &&FVector::DistSquared2D(Player.GetActorLocation(),Enemy->GetActorLocation())<FMath::Square(400.0)
+                        &&Enemy->CanSeePlayer(Player)) { Threat=*Enemy;NamedCombatTarget=Threat;break; }
+                }
+            }
+            if (Threat&&ControlInsteadOfChase(*Threat)&&CanConfuse)
+            {
+                // Original Cleric Confuse (75/code25) breaks acquisition. The
+                // quest can pass the ravine's ranged ambush using this control.
+                Stop(Player);SetCombatStrafe(Player,0);
+                if (bCombatBacking) { SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false; }
+                Aim(Player,Threat->GetActorLocation()+FVector::UpVector*Threat->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.65);
+                if (Player.IsInventoryOpen()) { Press(Player,EKeys::I); }
+                else if (Player.GetRunes().IsEmpty()) { Press(Player,EKeys::NumPadTwo); }
+                else if (Player.GetRunes()==TEXT("2")) { Press(Player,EKeys::NumPadFive); }
+                else if (Player.GetRunes()==TEXT("25"))
+                {
+                    if (Current.GetTimeSeconds()>=NamedConfuseCastAt)
+                    { Press(Player,EKeys::RightMouseButton);NamedConfuseCastAt=Current.GetTimeSeconds()+0.5; }
+                }
+                else { Press(Player,EKeys::BackSpace); }
+                return true;
+            }
+            const int32 CureThreshold=Current.GetMapName().EndsWith(TEXT("L22"))&&Player.GetItemCount(807)==1?100:50;
+            if (Player.GetPoisonLevel()>=CureThreshold&&Player.GetItemCount(807)>0)
+            {
+                Stop(Player);SetCombatStrafe(Player,0);
+                if (bCombatBacking) { SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false; }
+                if (Player.GetReadyItem()!=807||Player.IsInventoryOpen()) { ReadyCampaignItem(Player,807); }
+                else { Press(Player,EKeys::LeftControl); }
+                return true;
+            }
+            const bool bPoisonThreat=Threat&&(Threat->GetEncounterProfile().MeleeDamageMask
+                &NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Poison))!=0;
+            if (Current.GetMapName().EndsWith(TEXT("L22"))&&(bPoisonThreat||Player.GetPoisonLevel()>0)
+                &&Player.HasRune(2)&&Player.HasRune(5)&&Player.GetMana()>1100
+                &&Player.GetOwnedEffectRemaining(TEXT("spell:81"))<15.0)
+            {
+                // Keep the original ward alive through poison melee and its
+                // aftermath instead of spending the entire reserve on healing.
+                CastNamedBloodShield(Player,1050);return true;
+            }
             if (Threat)
             {
+                NamedReturnCount=INDEX_NONE;
                 const FVector2D Here(Player.GetActorLocation());
-                if (NamedCombatWalk.IsEmpty()||FVector2D::Distance(Here,NamedCombatWalk.Last())>=20.0)
+                // Keep the actual collision-following curve. Sparse samples
+                // cut across corners when their straight chords are retraced.
+                if (NamedCombatWalk.IsEmpty()||FVector2D::Distance(Here,NamedCombatWalk.Last())>=2.0)
                 { NamedCombatWalk.Add(Here); }
                 if (Current.GetTimeSeconds()>=NamedCombatLogTime)
                 {
@@ -9102,7 +9321,7 @@ namespace
                     return true;
                 }
             }
-            if (Player.IsInventoryOpen()||Player.GetReadyItem()==HealingPotion||Player.GetReadyItem()==OwnedReviewManaSupply(Player))
+            if (Player.IsInventoryOpen()||Player.GetReadyItem()==HealingPotion||Player.GetReadyItem()==807||Player.GetReadyItem()==OwnedReviewManaSupply(Player))
             {
                 ReadyCampaignItem(Player,BestReviewMeleeWeapon(Player));
                 return true;
@@ -9112,7 +9331,36 @@ namespace
             // aiming straight through its intervening wall would stall.
             if (!NamedCombatWalk.IsEmpty())
             {
-                if (WalkTo(Player,NamedCombatWalk.Last(),3.0)) { NamedCombatWalk.Pop(); }
+                const FVector2D Here(Player.GetActorLocation());
+                const double RemainingDistance=FVector2D::Distance(Here,NamedCombatWalk.Last());
+                if (NamedReturnCount!=NamedCombatWalk.Num()||RemainingDistance<NamedReturnBestDistance-0.5)
+                {
+                    NamedReturnCount=NamedCombatWalk.Num();NamedReturnBestDistance=RemainingDistance;NamedReturnProgressTime=Current.GetTimeSeconds();
+                }
+                if (Current.GetTimeSeconds()-NamedReturnProgressTime>10.0)
+                { return Finish(&Player,TEXT("normal combat-path return stopped moving; inspect its last logged target")); }
+                if (Current.GetTimeSeconds()-NamedReturnProgressTime>0.5&&Current.GetTimeSeconds()>=NamedReturnDoorPressAt&&CombatLevel)
+                {
+                    Aim(Player,FVector(NamedCombatWalk.Last(),Player.GetPawnViewLocation().Z));
+                    const int32 ReturnDoorSector=CombatLevel->FindDoorFromView(Player.GetPawnViewLocation(),Player.GetControlRotation().Vector(),64.0,&Player);
+                    FVector2D Heights;
+                    if (ReturnDoorSector!=INDEX_NONE&&CombatLevel->GetSectorSurfaceHeights(ReturnDoorSector,Heights)
+                        &&Heights.Y-(Player.GetActorLocation().Z-Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight())<60.0)
+                    {
+                        Press(Player,EKeys::E);NamedReturnDoorPressAt=Current.GetTimeSeconds()+1.0;
+                        UE_LOG(LogTemp,Display,TEXT("Named combat return reopens authored door%d using normal E."),ReturnDoorSector);
+                    }
+                }
+                if (Current.GetTimeSeconds()>=NamedCombatLogTime)
+                {
+                    UE_LOG(LogTemp,Display,TEXT("Named combat return point%d to%s from%s, remaining%d HP%d MP%d."),
+                        NextPoint,*NamedCombatWalk.Last().ToString(),*Player.GetActorLocation().ToCompactString(),NamedCombatWalk.Num(),Player.GetHealth(),Player.GetMana());
+                    NamedCombatLogTime=Current.GetTimeSeconds()+10.0;
+                }
+                // Full-speed grounded steering can orbit a sub-capsule point.
+                // Dense samples keep the curve while this ordinary walking
+                // tolerance avoids requiring exact sub-frame coordinates.
+                if (WalkTo(Player,NamedCombatWalk.Last(),bRiverReview?16.0:8.0)) { NamedCombatWalk.Pop(); }
                 return true;
             }
             return false;
@@ -9555,6 +9803,7 @@ namespace
                 break;
             }
             case EAction::Travel:
+                if (RestNamedCharacter(Current,Player)) { SliceProgressTime=Current.GetTimeSeconds();return true; }
                 ExperienceBeforeTravel = Player.GetExperience();
                 NamedCastsBeforeTravel=Player.GetSuccessfulCasts();
                 HealthBeforeTravel = Player.GetHealth();
@@ -9716,6 +9965,9 @@ namespace
                 if (!bIsL531 || !XY.Equals(FVector2D(-144, -232), 3.0) || Player.GetExperience() != ExperienceBeforeTravel
                     || Player.GetHealth() != HealthBeforeTravel || Player.GetEquippedWeapon() != (Player.CanUseWadItem(NativeWadRules::IronDagger) ? NativeWadRules::IronDagger : NativeWadRules::IronMace))
                 {
+                    UE_LOG(LogTemp,Error,TEXT("River travel actual/expected HP%d/%d XP%d/%d weapon%d, ready%d, location%s, map%s."),
+                        Player.GetHealth(),HealthBeforeTravel,Player.GetExperience(),ExperienceBeforeTravel,
+                        Player.GetEquippedWeapon(),Player.GetReadyItem(),*Player.GetActorLocation().ToString(),*Current.GetMapName());
                     return Finish(&Player, TEXT("the authored L301 link did not bring the same player to the L531 spawn"));
                 }
                 Camera.Reset();
@@ -9723,8 +9975,15 @@ namespace
                 Advance(ERiverStage::Arrival);
                 UE_LOG(LogTemp, Display, TEXT("Verified L301 thing 304 travels to the original L531 spawn, with the same XP, health and ready starter weapon."));
             }
-            if (bNamedCampaign&&RiverStage!=ERiverStage::Spawn&&HandleNamedQuestCombat(Current,Player))
-            { RiverProgressTime=FPlatformTime::Seconds();return true; }
+            if (bNamedCampaign&&RiverStage!=ERiverStage::Spawn&&RiverStage!=ERiverStage::Jump&&RiverStage!=ERiverStage::Exit
+                &&RiverStage!=ERiverStage::Arrival&&HandleNamedQuestCombat(Current,Player))
+            {
+                RiverProgressTime=FPlatformTime::Seconds();
+                // An encounter is not an idle-current observation. Start a
+                // fresh full drift interval once normal combat/retracing ends.
+                if (RiverStage==ERiverStage::Drift) { DriftStarted=0.0; }
+                return true;
+            }
             bool bSaved = false;
             switch (RiverStage)
             {
@@ -9753,6 +10012,13 @@ namespace
                 break;
             case ERiverStage::Encounter:
             {
+                if (bNamedCampaign)
+                {
+                    // The named quest handles current visible threats above.
+                    // The legacy single-enemy demonstration must not chase a
+                    // deferred shooter straight across the riverbank/cliff.
+                    Advance(ERiverStage::RiverBank);break;
+                }
                 if (bWholeCampaign && Player.GetMana() > NativeWadRules::RejuvenateCost
                     && (Player.GetHealth() < 1750 || Player.GetRunes() == TEXT("4")))
                 {
@@ -9785,15 +10051,15 @@ namespace
                 break;
             }
             case ERiverStage::RiverBank:
-                if (bNamedCampaign&&NextPoint<2)
+                if (bNamedCampaign&&NextPoint<3)
                 {
                     // Walk north around original TREE3 Thing187, whose solid
                     // trunk crosses the old straight bank waypoint segment.
-                    const FVector2D Detours[]={{2700,3240},{2600,3240}};
+                    const FVector2D Detours[]={{3046,3218},{2700,3240},{2600,3240}};
                     if (WalkTo(Player,Detours[NextPoint])) { ++NextPoint;RiverProgressTime=FPlatformTime::Seconds(); }
                     break;
                 }
-                if (NextPoint == (bNamedCampaign?2:0))
+                if (NextPoint == (bNamedCampaign?3:0))
                 {
                     if (WalkTo(Player, FVector2D(2360, 3220)))
                     {
@@ -9891,10 +10157,18 @@ namespace
                 {
                     NextPoint = 0;
                     Advance(ERiverStage::Exit);
+                    if (bNamedCampaign)
+                    {
+                        SetCombatStrafe(Player,0);
+                        if (bCombatBacking) { SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false; }
+                        NamedCombatWalk.Reset();NamedCombatTarget.Reset();
+                    }
                     UE_LOG(LogTemp, Display, TEXT("Verified a jump from L301 sector 16 to the raised bank in sector 47."));
                 }
                 break;
             case ERiverStage::Exit:
+                if (bNamedCampaign&&Player.GetEquippedWeapon()!=BestReviewMeleeWeapon(Player))
+                { ReadyCampaignItem(Player,BestReviewMeleeWeapon(Player));break; }
                 if (NextPoint == 0)
                 {
                     if (WalkTo(Player, {-184,-940}))
@@ -10004,6 +10278,13 @@ namespace
                 bRavineStarted = true;
                 RiverProgressTime = FPlatformTime::Seconds();
             }
+            if (bNamedCampaign&&!bL22Journey&&!bNamedRavineRested&&NextPoint==0&&Current.GetMapName().EndsWith(TEXT("L531")))
+            {
+                if (RestNamedCharacter(Current,Player)) { RiverProgressTime=FPlatformTime::Seconds();return true; }
+                bNamedRavineRested=true;
+                if (Player.SaveWadCheckpoint(TEXT("NativeWadNamedL531Review")))
+                { UE_LOG(LogTemp,Display,TEXT("Saved actual named first-quest L531 arrival/recovery for process-restart continuation.")); }
+            }
             if (!bTrailArrived && &Current != SourceWorld.Get())
             {
                 const TCHAR* Destination = bL22Journey ? TEXT("L22") : TEXT("L31");
@@ -10080,8 +10361,37 @@ namespace
                     : TEXT("Completed the L531 to L31 ravine review, including L31's initial door and pressure plate."));
                 return Finish(&Player);
             }
-            if (bNamedCampaign&&HandleNamedQuestCombat(Current,Player))
+            if (bNamedCampaign&&bL22Journey&&!bNamedL31Rested&&NextPoint==0&&Current.GetMapName().EndsWith(TEXT("L31")))
+            {
+                if (RestNamedCharacter(Current,Player)) { RiverProgressTime=FPlatformTime::Seconds();return true; }
+                if (!bObservedStartupLiftReturn) { Stop(Player);RiverProgressTime=FPlatformTime::Seconds();return true; }
+                bNamedL31Rested=true;
+                if (Player.SaveWadCheckpoint(TEXT("NativeWadNamedL31Review")))
+                { UE_LOG(LogTemp,Display,TEXT("Saved actual named first-quest L31 recovery after observing original startup lift timing.")); }
+            }
+            const bool bCommittedJump=Trail.IsValidIndex(NextPoint)&&Trail[NextPoint].Action==ETrailAction::Leap&&bTrailActionPressed;
+            const bool bRavineBypass=bNamedCampaign&&Current.GetMapName().EndsWith(TEXT("L531"))&&NextPoint>=12;
+            const bool bTimedPlate=bNamedCampaign&&Current.GetMapName().EndsWith(TEXT("L31"))&&NextPoint>=13&&NextPoint<=16;
+            if (bNamedCampaign&&!bCommittedJump&&!bRavineBypass&&!bTimedPlate&&HandleNamedQuestCombat(Current,Player))
             { RiverProgressTime=FPlatformTime::Seconds();return true; }
+            if (bRavineBypass||bTimedPlate)
+            {
+                SetCombatStrafe(Player,0);
+                if (bCombatBacking) { SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false; }
+                NamedCombatWalk.Reset();NamedCombatTarget.Reset();
+                // Finish the authored traversal/timed input while using self
+                // recovery; optional targets must not interrupt the sequence.
+                if (Trail[NextPoint].Action==ETrailAction::Walk&&Player.GetHealth()<Player.GetMaxHealth()*3/5)
+                {
+                    const int32 Supply=OwnedReviewManaSupply(Player);
+                    if (Player.GetMana()<=NativeWadRules::RejuvenateCost+50&&Supply)
+                    {
+                        if (Player.GetReadyItem()!=Supply||Player.IsInventoryOpen()) { ReadyCampaignItem(Player,Supply); }
+                        else { Press(Player,EKeys::LeftControl); }
+                    }
+                    else if (!Player.IsInventoryOpen()&&Player.GetMana()>NativeWadRules::RejuvenateCost+50) { CastCampaignRejuvenate(Player); }
+                }
+            }
             const FTrailStep& Step = Trail[NextPoint];
             if (FPlatformTime::Seconds() - RiverProgressTime > 23.0)
             {
@@ -10098,8 +10408,12 @@ namespace
             case ETrailAction::Leap:
             {
                 const FVector2D Direction = (FVector2D(Step.Target) - Step.Edge).GetSafeNormal();
-                if (!bTrailActionPressed && FVector2D::DotProduct(Step.Edge - Position, Direction) <= 72.0
-                    && Player.GetVelocity().Size2D() >= 100.0)
+                const double EdgeDistance=FVector2D::DotProduct(Step.Edge-Position,Direction);
+                const double ApproachSpeed=FMath::Max(0.0,FVector2D::DotProduct(FVector2D(Player.GetVelocity()),Direction));
+                const double JumpWindow=bNamedCampaign?FMath::Clamp(ApproachSpeed*0.30,16.0,72.0):72.0;
+                const bool bStandingAtLedge=bNamedCampaign&&EdgeDistance<=Player.GetCapsuleComponent()->GetScaledCapsuleRadius()+8.0;
+                if (!bTrailActionPressed&&EdgeDistance<=JumpWindow&&(ApproachSpeed>=100.0||bStandingAtLedge)
+                    &&Player.GetCharacterMovement()->IsMovingOnGround())
                 {
                     Press(Player, EKeys::SpaceBar);
                     bTrailActionPressed = true;
@@ -10160,6 +10474,8 @@ namespace
                 break;
             }
             case ETrailAction::Link:
+                if (bNamedCampaign&&Player.GetEquippedWeapon()!=BestReviewMeleeWeapon(Player))
+                { ReadyCampaignItem(Player,BestReviewMeleeWeapon(Player));break; }
                 ExperienceBeforeTravel = Player.GetExperience();
                 HealthBeforeTravel = Player.GetHealth();
                 FoodBeforeTravel = Player.GetFood();
@@ -14698,6 +15014,32 @@ namespace
             {
                 return true;
             }
+            if (bNamedRavineResume)
+            {
+                if (!Player->HasRestoredWadCheckpoint()) { return true; }
+                if (Player->GetCharacterName()!=TEXT("Loop9 Priest?")||Player->GetCharacterSlot()!=0)
+                { return Finish(Player,TEXT("named ravine continuation lost its actual saved character")); }
+                RecordTownCharacter(*Player);bNamedRavineResume=false;
+                if (bNamedL22JournalResume)
+                {
+                    const TActorIterator<ANativeWadLevel> Level(Current);FVector2D Heights;
+                    if (Player->GetItemCount(NativeWadRules::JugurthaJournal)!=1||!Level
+                        ||!Level->GetSectorSurfaceHeights(15,Heights)||Heights.Y!=100.0)
+                    { return Finish(Player,TEXT("named Journal continuation lacks its actual book and opened passage")); }
+                    for (int32 I=0;I<UE_ARRAY_COUNT(L22TownRoute);++I)
+                    { if (L22TownRoute[I].Action==EL22Action::Journal) { NextPoint=I+1;break; } }
+                    RiverProgressTime=FPlatformTime::Seconds();bNamedL22JournalResume=false;
+                }
+                if (bL22Journey)
+                {
+                    const TActorIterator<ANativeWadLevel> Level(Current);FVector2D Heights;
+                    if (!Level||!Level->GetSectorSurfaceHeights(136,Heights)||Heights.X!=88)
+                    { return Finish(Player,TEXT("saved L31 continuation lost its completed startup lift")); }
+                    bObservedStartupLiftTop=bObservedStartupLiftReturn=true;
+                }
+                UE_LOG(LogTemp,Display,TEXT("Resumed the actual earned named L531 checkpoint: XP%d, HP%d, MP%d, wallet%lld; no supplied state."),
+                    Player->GetExperience(),Player->GetHealth(),Player->GetMana(),WalletBeforeTravel);
+            }
             if (bJournalPickupReview) { return TickJournalPickup(*Current, *Player); }
             if (bWardZeroReview) { return TickWardZero(*Current, *Player); }
             if (bEconomyReview)
@@ -14803,17 +15145,20 @@ namespace
                 const FURL URL(nullptr,*(Saved->LevelPackage+TEXT("?")+Saved->PlayerOptions),TRAVEL_Absolute);
                 const auto* Travel=Player->GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
                 if (!Travel || Player->GetCharacterName()!=TEXT("Loop9 Priest?") || Player->GetCharacterSlot()!=0
-                    ||Player->GetCharacterLevel()<2 ||Player->GetExperience()!=FCString::Atoi(URL.GetOption(TEXT("WadXP="),TEXT("-1")))
+                    ||Player->GetCharacterClass()!=4 ||Player->GetCharacterLevel()<2 ||Player->GetExperience()!=FCString::Atoi(URL.GetOption(TEXT("WadXP="),TEXT("-1")))
                     ||Player->GetCharacterLevel()!=FCString::Atoi(URL.GetOption(TEXT("WadLevel="),TEXT("-1")))
                     ||Player->GetMaxHealth()!=FCString::Atoi(URL.GetOption(TEXT("WadMaxHealth="),TEXT("-1")))
                     ||Player->GetMaxMana()!=FCString::Atoi(URL.GetOption(TEXT("WadMaxMana="),TEXT("-1")))
-                    ||Travel->Quest.ResultQuest!=0 ||!Travel->Quest.bSucceeded ||!SavedL22Result(*Travel)
+                    ||Travel->Quest.ResultQuest!=0 ||!Travel->Quest.bSucceeded ||!SavedL22Result(*Travel)||!SavedNamedFirstQuestMaps(*Travel)
                     ||Travel->Quest.GetWalletCopper()!=Saved->Quest.GetWalletCopper())
                 { return Finish(Player,TEXT("named earned character advancement/quest state failed fresh-process reload")); }
                 TArray<FString> Attributes;FString(URL.GetOption(TEXT("WadAttributes="),TEXT(""))).ParseIntoArray(Attributes,TEXT(","));
                 if (Attributes.Num()!=Player->GetAttributes().Num()) { return Finish(Player,TEXT("named attributes were lost")); }
                 for (int32 I=0;I<Attributes.Num();++I)
                 { if (Player->GetAttributes()[I]!=FCString::Atoi(*Attributes[I])) { return Finish(Player,TEXT("named attribute growth changed on restart")); } }
+                bool bSaved=false;
+                if (!CaptureTownFrame(TEXT("named-earned-town"),bSaved)) { return true; }
+                if (!bSaved) { return Finish(Player,TEXT("named earned town reload did not render")); }
                 UE_LOG(LogTemp,Display,TEXT("Loop9 fresh-process canonical named character reload verified: exact earned XP, level, maxima, six attributes, quest/journal/world state and wallet."));
                 return Finish(Player);
             }
@@ -15217,7 +15562,7 @@ bool StartNativeWadRiverReview(UWorld* World, const FString& OutputPath, int32 I
 bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int32 ImageSize, const FString& Mode)
 {
     const bool bWholeCampaign = Mode == TEXT("freshcampaignchain") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume");
-    const bool bNamedCampaign = Mode == TEXT("namedcampaign") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume") || Mode == TEXT("namedfirstquestresume") || Mode == TEXT("namedcharacterui");
+    const bool bNamedCampaign = Mode == TEXT("namedcampaign") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume") || Mode == TEXT("namedfirstquestresume") || Mode == TEXT("namedcharacterui") || Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal");
     const bool bFreshCampaign = Mode == TEXT("freshcampaign") || bWholeCampaign || bNamedCampaign;
     const bool bCampaignChain = bWholeCampaign || (Mode.StartsWith(TEXT("campaign")) && Mode.EndsWith(TEXT("chain")));
     const bool bCampaignMovementSample = Mode == TEXT("campaignl20timing");
@@ -15254,7 +15599,8 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
         : Mode == TEXT("elmorel153puzzles") ? EL25Review::ElmoreL153Puzzles : Mode == TEXT("elmoreorb") ? EL25Review::ElmoreOrb
         : Mode == TEXT("elmoreorbreturn") ? EL25Review::ElmoreOrbReturn : Mode == TEXT("elmoreorbempty") ? EL25Review::ElmoreOrbEmpty
         : EL25Review::None;
-    const ETownReview TownReview = Mode == TEXT("towntour") ? ETownReview::Tour : Mode == TEXT("townfailure") ? ETownReview::Failure
+    const ETownReview TownReview = Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") ? ETownReview::None
+        : Mode == TEXT("towntour") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal") ? ETownReview::Tour : Mode == TEXT("townfailure") ? ETownReview::Failure
         : Mode == TEXT("townreload") || L25Review == EL25Review::Exit ? ETownReview::Reload
         : Mode == TEXT("townstart") || bFreshCampaign ? ETownReview::Start
         : Mode == TEXT("townscroll") ? ETownReview::Scroll
@@ -15305,7 +15651,7 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     const bool bRevive = Mode == TEXT("revive") || Mode == TEXT("revivereload");
     const bool bMusic = Mode == TEXT("musictravel");
     const bool bCharacter = Mode == TEXT("characterpath") || Mode == TEXT("characterreload");
-    const bool bL22Journey = Mode == TEXT("l31tol22");
+    const bool bL22Journey = Mode == TEXT("l31tol22") || Mode == TEXT("namedquestl31");
     const bool bL22Trap = Mode == TEXT("l22trap");
     const bool bLiftCheckpoint = Mode == TEXT("liftsave") || Mode == TEXT("liftreload");
     const bool bDoorReload = Mode == TEXT("doorreload");
@@ -15425,7 +15771,7 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     Review->bInventoryReload = Mode == TEXT("inventoryreload");
     Review->bItemUseReview = bItemUse;
     Review->bItemUseReload = Mode == TEXT("itemusereload");
-    Review->bRavineReview = Mode == TEXT("ravine") || bL22Journey;
+    Review->bRavineReview = Mode == TEXT("ravine") || Mode == TEXT("namedquestl531") || bL22Journey;
     Review->bL22Journey = bL22Journey;
     Review->bL22TrapReview = bL22Trap;
     Review->bLiftCheckpointReview = bLiftCheckpoint;
@@ -15441,6 +15787,11 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     Review->bFreshCampaign = bFreshCampaign;
     Review->bWholeCampaign = bWholeCampaign;
     Review->bNamedCampaign = bNamedCampaign;
+    if (Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal"))
+    { Review->NamedStage=6;Review->bNamedSuppliesPrepared=true;Review->bNamedRavineRested=true;Review->bNamedRavineResume=true; }
+    if (Mode == TEXT("namedquestl31")) { Review->bNamedL31Rested=true; }
+    if (Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal")) { Review->bNamedL22Rested=true;Review->bL22Journey=false; }
+    Review->bNamedL22JournalResume=Mode == TEXT("namedquestl22journal");
     if (Mode == TEXT("namedcampaignresume") || Mode == TEXT("namedfirstquestresume")) { Review->NamedStage=6; }
     Review->bNamedUIOnly = Mode == TEXT("namedcharacterui");
     Review->bNamedReload = Mode == TEXT("namedcharacterreload");
