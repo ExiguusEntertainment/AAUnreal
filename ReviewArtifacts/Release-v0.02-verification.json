@@ -34,5 +34,8 @@
                         "Full uninterrupted campaign playthrough not tested in this Shipping build.",
                         "Upgrade/uninstall UI not exercised; independently extracted installer payload tested."
                     ],
-    "releaseUrl":  "https://github.com/ExiguusEntertainment/AAUnreal/releases/tag/v0.02"
+    "releaseUrl":  "https://github.com/ExiguusEntertainment/AAUnreal/releases/tag/v0.02",
+    "githubPublished":  true,
+    "githubAssetDigestMatches":  true,
+    "githubInstallerAssetId":  829203127
 }

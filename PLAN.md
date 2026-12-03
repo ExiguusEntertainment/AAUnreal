@@ -813,3 +813,4 @@ Issues recorded during the April review. The current checkout now creates separa
 - [x] Build Win64 Shipping, package all 30 campaign maps and Town, compile the versioned installer, and verify its extracted payload hashes.
 - [x] Exercise the extracted Shipping game with an isolated profile: Priest creation/preview, Town-to-L30, classic Equipment rendering, F5 save, and F9 load. Evidence: ReviewArtifacts/Release-v0.02-verification.json and Release-v0.02-*.png.
 - [ ] Outside review: run the v0.02 installer/upgrade UI and review a complete campaign in this Shipping build. Existing local v0.01 registration was preserved during automated payload testing.
+- [x] Publish v0.02 GitHub preview release with installer and checksum; verify uploaded size and GitHub SHA-256 digest against the local build.

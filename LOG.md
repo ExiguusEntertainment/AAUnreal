@@ -660,3 +660,4 @@ Started the native `CampaignL71Chain` replay from `NativeWadCampaignL71Review.sa
 - Initial GUI harness could not focus the window; AttachThreadInput fixed harness focus. No source-game fix was needed. Tests closed their own game processes.
 - Installer/upgrade UI was not executed; existing local v0.01 install registration remains unchanged. Full uninterrupted Shipping campaign review remains outstanding.
 - Tag v0.02 points at dd0ecdc2 (release notes correction); compiled game provenance is cb0f4758, with identical Source/Plugins/Content/Config inputs.
+- Published https://github.com/ExiguusEntertainment/AAUnreal/releases/tag/v0.02 with installer and SHA256 download. GitHub asset 829203127 reports 386,506,191 bytes and SHA256 4d8783ff13ff87afaa2afb978125da99c1b9b6a80e5e900f56ffbff2e32c08e9, matching the local build.
