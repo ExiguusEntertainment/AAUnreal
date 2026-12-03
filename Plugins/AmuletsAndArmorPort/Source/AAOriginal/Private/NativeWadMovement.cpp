@@ -1,8 +1,100 @@
 #include "NativeWadMovement.h"
 
 #include "Components/PrimitiveComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Engine/World.h"
 #include "NativeWadLevel.h"
 #include "NativeWadPlayer.h"
+
+void UNativeWadMovement::PhysFalling(float DeltaTime, int32 Iterations)
+{
+    TrySourceAirborneClimb(DeltaTime);
+    Super::PhysFalling(DeltaTime, Iterations);
+}
+
+bool UNativeWadMovement::TrySourceAirborneClimb(float DeltaTime)
+{
+    // 3D_COLLI.C Collide3dMoveToXYZ uses 8 + STATS.C ClimbHeight40 even
+    // airborne. This is a collision step onto a real floor, not extra jump
+    // velocity. A72-unit ledge still requires at least24 units of earned rise.
+    if (!HasValidData() || !IsFalling() || DeltaTime < MIN_TICK_TIME
+        || !Cast<ANativeWadPlayer>(CharacterOwner) || HasCustomGravity()) { return false; }
+    FVector Horizontal(Velocity.X, Velocity.Y, 0.0);
+    // Falling wall deflection can zero horizontal velocity before the next
+    // frame earns enough jump rise. Use the actual pending air acceleration
+    // for that frame, so holding forward still tests the wall once eligible.
+    if (Horizontal.IsNearlyZero())
+    {
+        Horizontal = FVector(Acceleration.X, Acceleration.Y, 0.0) * DeltaTime;
+    }
+    if (Horizontal.IsNearlyZero()) { return false; }
+    const UCapsuleComponent* Capsule = CharacterOwner->GetCapsuleComponent();
+    const double Radius = Capsule->GetScaledCapsuleRadius();
+    const double HalfHeight = Capsule->GetScaledCapsuleHalfHeight();
+    const FVector Start = UpdatedComponent->GetComponentLocation();
+    const FVector Forward = Horizontal.GetSafeNormal();
+    const FVector Delta = Forward * FMath::Max(2.0, Horizontal.Size() * double(DeltaTime));
+    const FCollisionShape Shape = Capsule->GetCollisionShape();
+    const FCollisionQueryParams Query(SCENE_QUERY_STAT(WadAirborneClimb), false, CharacterOwner);
+    const FCollisionResponseParams Response(Capsule->GetCollisionResponseToChannels());
+    const ECollisionChannel Channel = Capsule->GetCollisionObjectType();
+    FHitResult Wall;
+    if (!GetWorld()->SweepSingleByChannel(Wall, Start, Start + Delta, UpdatedComponent->GetComponentQuat(),
+        Channel, Shape, Query, Response) || Wall.bStartPenetrating
+        || !Cast<ANativeWadLevel>(Wall.GetActor()) || FMath::Abs(Wall.ImpactNormal.Z) > 0.2) { return false; }
+    constexpr double Climb = 48.0;
+    constexpr double Clearance = 0.1;
+    const double Feet = Start.Z - HalfHeight;
+    FVector Support = Wall.ImpactPoint + Forward * (Radius + 1.0);
+    FHitResult FloorHit;
+    if (!GetWorld()->LineTraceSingleByChannel(FloorHit, FVector(Support.X, Support.Y, Feet + Climb + Clearance),
+        FVector(Support.X, Support.Y, Feet), Channel, Query, Response)
+        || FloorHit.GetActor() != Wall.GetActor() || !IsWalkable(FloorHit)) { return false; }
+    const double Rise = FloorHit.ImpactPoint.Z - Feet;
+    if (Rise <= 0.0 || Rise > Climb) { return false; }
+    constexpr double SourcePlayerHeight = 60.0; // PLAYER.H PLAYER_OBJECT_HEIGHT.
+    const auto* Level = CastChecked<ANativeWadLevel>(Wall.GetActor());
+    if (!Level->GetSectors().IsEmpty())
+    {
+        const int32 OldSector = Level->FindWadSector(FVector2D(Start));
+        const int32 NewSector = Level->FindWadSector(FVector2D(Support));
+        FVector2D OldHeights, NewHeights;
+        if (!Level->GetSectorSurfaceHeights(OldSector, OldHeights)
+            || !Level->GetSectorSurfaceHeights(NewSector, NewHeights)) { return false; }
+        const double LevelZ = Level->GetActorLocation().Z;
+        const double SourceFloor = LevelZ + Level->GetWalkingHeight(NewSector);
+        const double LowestCeiling = LevelZ + FMath::Min(OldHeights.Y, NewHeights.Y);
+        // A same-actor walkable triangle may be the TOP of a closed door or
+        // ceiling mesh. Only the destination's actual source walking floor is
+        // eligible, with the original60-unit object height and strict clearance.
+        if (!FMath::IsNearlyEqual(FloorHit.ImpactPoint.Z, SourceFloor, 0.1)
+            || Feet + SourcePlayerHeight >= LowestCeiling
+            || SourceFloor + SourcePlayerHeight >= LowestCeiling) { return false; }
+    }
+    // Also cover synthetic geometry without source metadata and independently
+    // preserve the source60-unit height above the smaller physical UE capsule.
+    FHitResult Headroom;
+    if (GetWorld()->LineTraceSingleByChannel(Headroom, FVector(Start.X, Start.Y, Feet + Clearance),
+            FVector(Start.X, Start.Y, Feet + SourcePlayerHeight + Clearance), Channel, Query, Response)
+        || GetWorld()->LineTraceSingleByChannel(Headroom, FloorHit.ImpactPoint + FVector(0,0,Clearance),
+            FloorHit.ImpactPoint + FVector(0,0,SourcePlayerHeight + Clearance), Channel, Query, Response)) { return false; }
+    const FVector Raised = Start + FVector(0, 0, Rise + Clearance);
+    const FVector Beyond(Support.X, Support.Y, Raised.Z);
+    FHitResult Obstruction;
+    // Real capsule sweeps check the old column, the destination column, walls
+    // between them, and strict ceiling clearance above the proposed new feet.
+    // No horizontal movement is committed by this probe; normal PhysFalling
+    // below performs the player's actual horizontal displacement and gravity.
+    if (GetWorld()->SweepSingleByChannel(Obstruction, Start, Raised, UpdatedComponent->GetComponentQuat(),
+            Channel, Shape, Query, Response)
+        || GetWorld()->SweepSingleByChannel(Obstruction, Raised, Beyond, UpdatedComponent->GetComponentQuat(),
+            Channel, Shape, Query, Response)
+        || GetWorld()->OverlapBlockingTestByChannel(Beyond, UpdatedComponent->GetComponentQuat(),
+            Channel, Shape, Query, Response)) { return false; }
+    FHitResult Moved;
+    SafeMoveUpdatedComponent(Raised - Start, UpdatedComponent->GetComponentQuat(), true, Moved);
+    return !Moved.bBlockingHit;
+}
 
 void UNativeWadMovement::CalcVelocity(float DeltaTime, float Friction, bool bFluid, float BrakingDeceleration)
 {
