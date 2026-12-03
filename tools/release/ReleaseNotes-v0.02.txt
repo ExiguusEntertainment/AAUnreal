@@ -3,10 +3,10 @@ Windows development preview - Unreal Engine 5.6
 
 Changes since v0.01
 - Original five-slot character creation, previews, local passwords and separate character saves.
-- Original class equipment/proficiencies, spell behavior and spell feedback.
+- Source rune-entry costs, spell feedback, active-effect icons and color flashes.
 - Classic Equipment character rendering, jewelry, shielding values and original banner shortcuts.
-- Town Inn/Bank/Store controls, corrected unsigned shop prices, and save/restart improvements.
-- Source airborne ledge climbing, supported item placement and camera-aligned object sprites.
+- Corrected unsigned shop prices and improved character save/restart behavior.
+- Restored source airborne ledge climbing and supported item placement.
 - Fixed exposure: eye adaptation and local exposure are disabled.
 
 All 30 campaign maps are included. This remains an early playable preview.
