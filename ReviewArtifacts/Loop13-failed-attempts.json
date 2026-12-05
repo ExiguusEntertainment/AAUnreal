@@ -56,6 +56,11 @@
                          "name":  "Loop13-Fresh-20261205-11",
                          "passed":  false,
                          "outcome":  "First quest and L25/L20 passed continuously; expanded static-scenery detour regressed L60 Walk8. New measured static detours will be restricted to the reproduced L152 need; existing tower behavior retained."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-12",
+                         "passed":  false,
+                         "outcome":  "Both early quests and L34 passed continuously; L151 Walk18 repeated generic combat inventory-open/retrace-close conflict until defeat. Readiness input sequencing is being corrected without changing gameplay."
                      }
                  ]
 }

@@ -4,6 +4,7 @@
 #include "Algo/Find.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/BoxComponent.h"
+#include "Components/InputComponent.h"
 #include "Components/SceneCaptureComponent2D.h"
 #include "Components/StaticMeshComponent.h"
 #include "Containers/Ticker.h"
@@ -7000,7 +7001,27 @@ namespace
 
         void ReadyCampaignItem(ANativeWadPlayer& Player, int32 Type)
         {
-            if (!Player.IsInventoryOpen()) { Press(Player, EKeys::I); return; }
+            // Finish the ordinary UI equip transaction before movement or
+            // spell controllers can claim the opened bag. InputKey queues I
+            // until a later input tick, so use the existing HUD click path;
+            // headless reviews execute the registered production I binding.
+            const auto ToggleBagSynchronously = [&Player]()
+            {
+                const UInputComponent* Input = Player.InputComponent.Get();
+                if (!Input) { return false; }
+                for (const auto& Binding : Input->KeyBindings)
+                {
+                    if (Binding.KeyEvent == IE_Pressed && Binding.Chord == FInputChord(EKeys::I))
+                    { Binding.KeyDelegate.Execute(EKeys::I); return true; }
+                }
+                return false;
+            };
+            if (!Player.IsInventoryOpen())
+            {
+                if (FParse::Param(FCommandLine::Get(), TEXT("nullrhi"))) { ToggleBagSynchronously(); }
+                else { ShowReviewBag(Player); }
+                if (!Player.IsInventoryOpen()) { return; }
+            }
             if (Player.GetReadyItem() != Type)
             {
                 const int32 Slot = FindReviewItemSlot(Player, Type);
@@ -7008,7 +7029,8 @@ namespace
                 if (FParse::Param(FCommandLine::Get(), TEXT("nullrhi"))) { Player.ClickInventorySlot(INDEX_NONE); }
                 else { ClickReviewPoint(Player, NativeWadInventoryView::Ready.GetCenter()); }
             }
-            Press(Player, EKeys::I);
+            if (FParse::Param(FCommandLine::Get(), TEXT("nullrhi"))) { ToggleBagSynchronously(); }
+            else { ClickReviewPoint(Player, {309, 9}); }
         }
 
         void ForgetRecentCampaignDoor()
