@@ -1,4 +1,4 @@
-{
+﻿{
     "schema":  1,
     "scope":  "Historical failed/aborted fresh attempts, never counted as Loop 13 completion",
     "attempts":  [
@@ -86,6 +86,11 @@
                          "name":  "Loop13-Fresh-20261205-17",
                          "passed":  false,
                          "outcome":  "First three quests and 18 ordered maps passed continuously again; L12 boss engagement overwhelmed by nearby Skeletons. Completed checkpoint replay is not a substitute. Testing nearby-summon control priority once the real boss is being damaged."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-18",
+                         "passed":  false,
+                         "outcome":  "Failed in L30 after an unnecessary 840-unit optional archer pursuit and exposed breadcrumb return exhausted healing mana. No quest completed. Close-interceptor selection and checked same-goal rejoining were corrected afterward."
                      }
                  ]
 }

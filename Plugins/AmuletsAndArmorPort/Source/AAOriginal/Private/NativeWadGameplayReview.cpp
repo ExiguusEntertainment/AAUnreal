@@ -1317,7 +1317,9 @@ namespace
         {ECampaignAction::Walk, {1976, 486, 0}},
     };
     const FCampaignAction Campaign61[] = {
+        {ECampaignAction::ManaAtLeast, {0, 0, 0}},
         {ECampaignAction::Rejuvenate, {0, 0, 3200}},
+        {ECampaignAction::ManaAtLeast, {0, 0, 0}},
         {ECampaignAction::Walk, {1490, 2720, 0}}, {ECampaignAction::Walk, {1397, 2720, 0}},
         {ECampaignAction::Jump, {1362, 2720, 0}, 40},
         {ECampaignAction::Walk, {1368, 2838, 0}}, {ECampaignAction::Walk, {1328, 3028, 0}},
@@ -1369,7 +1371,9 @@ namespace
         {ECampaignAction::TouchSector, {-64, -2289, 0}, 51},
         {ECampaignAction::Floor, {0, 0, 690}, 51, TEXT("L40's west lift reaches the upper platform")},
         {ECampaignAction::Walk, {-164, -2306, 0}}, {ECampaignAction::Walk, {-331, -2314, 0}},
-        {ECampaignAction::Floor, {0, 0, 840}, 27}, {ECampaignAction::Walk, {-372, -2314, 0}},
+        // These lifts reverse immediately at the top. Walk off during the
+        // ascent; normal collision/step height controls boarding the landing.
+        {ECampaignAction::TouchSector, {-372, -2314, 0}, 18, TEXT("L40's west timed lift reaches the 840-unit landing")},
         {ECampaignAction::Walk, {-372, -1860, 0}},
         {ECampaignAction::Walk, {-236, -1808, 0}}, {ECampaignAction::Use, {-186, -1808, 884}},
         {ECampaignAction::Walk, {-372, -1860, 0}}, {ECampaignAction::Walk, {-372, -2314, 0}},
@@ -1378,7 +1382,7 @@ namespace
         {ECampaignAction::TouchSector, {128, -2289, 0}, 10},
         {ECampaignAction::Floor, {0, 0, 690}, 10, TEXT("L40's east lift reaches the upper platform")},
         {ECampaignAction::Walk, {227, -2306, 0}}, {ECampaignAction::Walk, {364, -2314, 0}},
-        {ECampaignAction::Floor, {0, 0, 840}, 26}, {ECampaignAction::Walk, {404, -2314, 0}},
+        {ECampaignAction::TouchSector, {404, -2314, 0}, 19, TEXT("L40's east timed lift reaches the 840-unit landing")},
         {ECampaignAction::Walk, {404, -1858, 0}},
         {ECampaignAction::Walk, {302, -1808, 0}}, {ECampaignAction::Use, {252, -1808, 884}},
         {ECampaignAction::Ceiling, {0, 0, 444}, 41, TEXT("L40's two switches open gate 41")},
@@ -7285,7 +7289,8 @@ namespace
                     ||Step.Action==ECampaignAction::Floor||Step.Action==ECampaignAction::Teleport)
                 ||(CampaignRoute&&(CampaignRoute->Map==61||(CampaignRoute->Quest==3&&CampaignRoute->Map!=12))&&(Step.Action==ECampaignAction::Use
                     ||Step.Action==ECampaignAction::OpenDoor||Step.Action==ECampaignAction::Floor
-                    ||Step.Action==ECampaignAction::Ceiling||Step.Action==ECampaignAction::TouchSector));
+                    ||Step.Action==ECampaignAction::Ceiling||Step.Action==ECampaignAction::TouchSector))
+                ||(CampaignRoute&&CampaignRoute->Map==61&&(Step.Action==ECampaignAction::ManaAtLeast||Step.Action==ECampaignAction::Rejuvenate));
             if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Quest != 3 && CampaignRoute->Quest != 4 && CampaignRoute->Map != 25 && CampaignRoute->Map != 61 && CampaignRoute->Map != 72)
                 || (Step.Action != ECampaignAction::Walk&&!ControlledAction)
                 || Now < CampaignWalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
@@ -7316,7 +7321,7 @@ namespace
                     {ExiguusEngaged=true;break;}
                 }
             }
-            const double RangeSquared=FMath::Square(Church||Undead||Temple?1000.0:GroundFliers?250.0:140.0);
+            const double RangeSquared=FMath::Square(Church||Undead||Temple||Forest?1000.0:GroundFliers?250.0:140.0);
             double Closest = DBL_MAX;
             for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld()); Enemy; ++Enemy)
             {
@@ -7373,7 +7378,7 @@ namespace
                 Aim(Player, Nearest->GetActorLocation() + FVector::UpVector * Nearest->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 0.35);
                 Press(Player, EKeys::RightMouseButton);
                 CampaignWalkConfuseAt = Now + 0.75;
-                CampaignTargetConfuseAt.Add(TWeakObjectPtr<ANativeWadGuardian>(Nearest),Now+3.0);
+                CampaignTargetConfuseAt.Add(TWeakObjectPtr<ANativeWadGuardian>(Nearest),Now+(Forest&&UseEarthbind?1.0:3.0));
                 if (WalkBlockingEnemy.Get() == Nearest) { WalkBlockingEnemy.Reset(); }
                 UE_LOG(LogTemp, Display, TEXT("L%d Walk %d uses ordinary Cleric %s %s against optional %s at %.1f units; continuing the original route between casts, no kill claimed. HP %d, MP %d."),
                     CampaignRoute->Map, NextPoint,UseEarthbind?TEXT("Earthbind"):TEXT("Confuse"),*Pattern,
@@ -10570,7 +10575,7 @@ namespace
             const FVector Start=Player.GetActorLocation();
             const FVector Goal(SliceRoute[NextPoint].Target.X,SliceRoute[NextPoint].Target.Y,Start.Z);
             const double Distance=FVector::Dist2D(Start,Goal);
-            if(Distance>256.0){return false;}
+            if(!FMath::IsFinite(Distance)){return false;}
             const auto* Capsule=Player.GetCapsuleComponent();
             FCollisionQueryParams Query(SCENE_QUERY_STAT(NamedSliceWalkRejoin),false,&Player);
             FHitResult Hit;
@@ -10610,10 +10615,9 @@ namespace
                 // A genuine close interceptor may still need ordinary combat.
                 if(bNamedCombatReturning&&Distance>FMath::Square(96.0)){return false;}
                 if (Distance>=FMath::Square(double(FMath::Max(500,Enemy.GetEncounterProfile().BoltRange)))) { return false; }
-                // On L301 the bank/current route is the approach to distant
-                // shooters. Fight close interceptors while traversing it;
-                // chasing across the river breaks that authored approach.
-                if (!Current.GetMapName().EndsWith(TEXT("L30"))&&Distance>FMath::Square(150.0)) { return false; }
+                // Follow the route past distant shooters on every named map.
+                // A long L30 chase exposes the entire return to other archers.
+                if (Distance>FMath::Square(150.0)) { return false; }
                 const auto* Deferred=NamedDeferredThreats.Find(&Enemy);
                 if (Deferred&&*Deferred==RouteToken) { return false; }
                 if (Distance>FMath::Square(84.0)&&CombatLevel)

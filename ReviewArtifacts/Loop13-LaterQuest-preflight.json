@@ -1,0 +1,56 @@
+﻿{
+    "schema":  1,
+    "scope":  "Separate earned-checkpoint diagnostics; not a fresh continuous campaign",
+    "profile":  "Saved/Loop13GroundingProgressionDiagnostic-01",
+    "continuousCampaignProof":  false,
+    "sourceCppSha256":  "1879AF6EEEA0D952C0BA300E80286902680C53BE967747A5510FBC62891EC5B5",
+    "latestExecutableSha256":  "F0358F39DE64FC7CC7C121D9924019C4A93855F76ED594DC42A111BB15DB7134",
+    "lostCity":  {
+                     "turnInGold":  75,
+                     "actualWandDamage":  1000,
+                     "originalWandPickup":  true,
+                     "observedMovementMode":  1,
+                     "originalPortal":  true,
+                     "observedApolloGroundingSeconds":  324.9,
+                     "log":  "Saved/Logs/Loop13-PortalRecognition-LostCity.log"
+                 },
+    "forest":  {
+                   "observedGroundedGriffons":  [
+                                                    {
+                                                        "thing":  209,
+                                                        "remainingSeconds":  273.28,
+                                                        "movementMode":  1
+                                                    },
+                                                    {
+                                                        "thing":  50,
+                                                        "remainingSeconds":  626.59,
+                                                        "movementMode":  1
+                                                    }
+                                                ],
+                   "originalKey8":  true,
+                   "exitedToL40":  true,
+                   "actualNormalManaRecovery":  true,
+                   "enteredFromActualEarnedL61Arrival":  true,
+                   "originalPlate":  true,
+                   "log":  "Saved/Logs/Loop13-ForestPreparation-Destruction.log"
+               },
+    "remaining":  "Fresh seven-quest process, matching final reload and rendered inspection",
+    "gameplayRulesChanged":  false,
+    "injectedSupplies":  false,
+    "hashScope":  "Current source/executable hashes apply to the Forest diagnostic. Lost City used an earlier candidate. Final continuity requires its own frozen executable/content manifest.",
+    "destruction":  {
+                        "log":  "Saved/Logs/Loop13-L40Boarding-Destruction.log",
+                        "scope":  "Separate actual earned L40 arrival continuation",
+                        "sourceCppSha256":  "0EF6AC7862E7793EDE762AB6FE36AA149E98410C8895618E6FAED772110E47CD",
+                        "executableSha256":  "60591B8AC9A2D44754E7260663220EE6B0165BD62232F7111602DDF4EA1371B6",
+                        "bothTimedLandings":  true,
+                        "allElevenOriginalEncountersRetained":  true,
+                        "originalFlightSupplies":  true,
+                        "reservedConcealment":  true,
+                        "originalOrbAndKey4":  true,
+                        "originalFinalSwitch":  true,
+                        "turnInGold":  100,
+                        "turnInXP":  350000,
+                        "continuousCampaignProof":  false
+                    }
+}
