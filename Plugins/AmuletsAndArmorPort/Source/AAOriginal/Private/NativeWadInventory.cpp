@@ -1,4 +1,5 @@
 #include "NativeWadItemFeedback.h"
+#include "NativeWadDeathDrops.h"
 #include "NativeWadPlayer.h"
 
 #include "Algo/Find.h"
@@ -969,67 +970,67 @@ void ANativeWadPlayer::DropDefeatedItems()
 {
     if(!EnsureCarriedObjectData()){return;}
     ANativeWadLevel* Level = NativeLevel.Get();
-    if (!Level)
+    if(!Level){return;}
+    EnsureBagLayout();
+    const FVector Origin=GetActorLocation();
+    const int32 DeathSector=Level->FindWadSector(FVector2D(Origin));
+    auto* Travel=UGameInstance::GetSubsystem<UNativeWadTravelState>(GetGameInstance());
+    NativeWadDeathDrops::FPlan Plan;FString Error;
+    if(!NativeWadDeathDrops::Resolve(CarriedItems,BagLayout.GetPlacements(),MakeArrayView(AmmoReserve),
+        Travel?Travel->Quest.GetWalletCopper():0,Level->IsWadSectorAcid(DeathSector),Plan,Error))
+    {UE_LOG(LogTemp,Error,TEXT("Death-drop ownership retained: %s"),*Error);return;}
+    const auto Drop = [&](int32 Type, const FWadCarriedObjectData* Metadata=nullptr)
     {
-        return;
-    }
-    const auto Drop = [&](int32 Type, int32 Index, const FWadCarriedObjectData* Metadata=nullptr)
-    {
-        const FVector Origin = GetActorLocation();
-        const FVector Candidate = Origin + FRotator(0.0, Index * 137.5, 0.0).Vector() * (18.0 + Index % 4 * 7.0);
-        for (const FVector& Location : {Candidate, Origin})
+        FVector2D Heights;
+        if(Level->GetSectorSurfaceHeights(DeathSector,Heights))
         {
-            FVector2D Heights;
-            const int32 Sector = Level->FindWadSector(FVector2D(Location - Level->GetActorLocation()));
-            if (Level->GetSectorSurfaceHeights(Sector, Heights))
+            const FWadInventoryDetails* Item=GetItemRules(Type);
+            const double Offset=Item?Item->SpriteSize.Y*0.5+1.0:12.0;
+            if(ANativeWadPickup* Pickup=ANativeWadPickup::SpawnDropped(*Level,Type,
+                FVector(Origin.X,Origin.Y,Level->GetActorLocation().Z+Heights.X+Offset)))
             {
-                const FWadInventoryDetails* Item = GetItemRules(Type);
-                const double Offset = Item ? Item->SpriteSize.Y * 0.5 + 1.0 : 12.0;
-                if (ANativeWadPickup* Pickup = ANativeWadPickup::SpawnDropped(*Level, Type,
-                    FVector(Location.X, Location.Y, Level->GetActorLocation().Z + Heights.X + Offset)))
-                {
-                    if(Metadata){Pickup->RestoreAccessoryData(Metadata->AccessoryData,Metadata->bAccessoryDataRecorded);}
-                    return Pickup;
-                }
+                if(Metadata){Pickup->RestoreAccessoryData(Metadata->AccessoryData,Metadata->bAccessoryDataRecorded);}
+                return Pickup;
             }
         }
         return static_cast<ANativeWadPickup*>(nullptr);
     };
-    for (int32 Slot = CarriedItems.Num() - 1; Slot >= 0; --Slot)
+    TArray<int32> RemoveSlots;
+    for(const auto& Row:Plan.Rows)
     {
-        const int32 Type = CarriedItems[Slot];
-        if ((Type < 300 || Type > 317) && Drop(Type, Slot, CarriedObjectData.Get(Slot)))
+        TArray<ANativeWadPickup*> Staged;bool bComplete=true;
+        for(const int32 Slot:Row.DroppedSlots)
         {
-            RemoveInventorySlot(Slot);
+            auto* Pickup=Drop(Row.Type,CarriedObjectData.Get(Slot));
+            if(!Pickup){bComplete=false;break;}Staged.Add(Pickup);
+        }
+        if(bComplete){RemoveSlots.Append(Row.Slots);}
+        else
+        {
+            for(auto* Pickup:Staged){Pickup->Destroy();}
+            UE_LOG(LogTemp,Warning,TEXT("Could not place death-drop row type %d; all %d owned copies retained without duplication."),Row.Type,Row.Slots.Num());
         }
     }
-    for (int32 Index = 0; Index < UE_ARRAY_COUNT(AmmoReserve); ++Index)
+    RemoveSlots.Sort(TGreater<int32>());
+    for(const int32 Slot:RemoveSlots){RemoveInventorySlot(Slot);}
+    if(Plan.bAcid)
     {
-        if (AmmoReserve[Index] > 0)
+        for(int32& Quantity:AmmoReserve){Quantity=0;}
+        if(Travel){Travel->Quest.SetWalletCopper(0);}
+        UE_LOG(LogTemp,Display,TEXT("Source acid defeat destroyed %d non-rune owners, all loose bolts and loose coins; bank/runes retained."),RemoveSlots.Num());
+        return;
+    }
+    for(const auto& Ammo:Plan.Ammo)
+    {
+        if(auto* Quiver=Drop(Ammo.Type))
         {
-            if (ANativeWadPickup* Quiver = Drop(CrossbowAmmo[Index].Quiver, Index))
-            {
-                Quiver->SetAuthoredAmmo(Index, AmmoReserve[Index]);
-                AmmoReserve[Index] = 0;
-            }
+            Quiver->SetAuthoredAmmo(Ammo.Index,Ammo.Quantity);AmmoReserve[Ammo.Index]=0;
         }
     }
-    if (auto* Travel = UGameInstance::GetSubsystem<UNativeWadTravelState>(GetGameInstance()))
+    if(Travel)
     {
-        const int64 Wallet = Travel->Quest.GetWalletCopper();
-        int64 Remaining = Wallet;
-        int64 Unplaced = 0;
-        // CLIENT.C drops one five-coin pile per denomination and clears loose change.
-        for (int32 Type = 107; Type >= 101; Type -= 2)
-        {
-            const int32 Unit = CoinValueCopper(Type - 1);
-            const int64 Count = Remaining / Unit;
-            Remaining %= Unit;
-            if (Count >= 5 && !Drop(Type, Type))
-            {
-                Unplaced += Count * Unit;
-            }
-        }
+        int64 Unplaced=0;
+        for(const auto& Coin:Plan.CoinPiles){if(!Drop(Coin.Type)){Unplaced+=Coin.OriginalCopper;}}
         Travel->Quest.SetWalletCopper(Unplaced);
     }
 }

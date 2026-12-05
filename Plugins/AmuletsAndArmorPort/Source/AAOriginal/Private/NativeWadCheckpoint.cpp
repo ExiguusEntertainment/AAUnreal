@@ -119,7 +119,7 @@ FName UNativeWadTravelState::BackgroundMusicName() const
     return IsValid(BackgroundMusic) && BackgroundMusic->Sound ? BackgroundMusic->Sound->GetFName() : NAME_None;
 }
 
-bool ANativeWadLevel::WriteCheckpoint(FWadLevelCheckpoint& Checkpoint, bool bDiscardProjectiles) const
+bool ANativeWadLevel::WriteCheckpoint(FWadLevelCheckpoint& OutCheckpoint, bool bDiscardProjectiles) const
 {
     FString LightingError;
     if(bUseSourceLightFeedback&&(SourceLightState.Version!=NativeWadLightRules::FeedbackStateVersion
@@ -129,6 +129,9 @@ bool ANativeWadLevel::WriteCheckpoint(FWadLevelCheckpoint& Checkpoint, bool bDis
     {
         return false;
     }
+    // Capture a replacement, never append to a caller's previous snapshot.
+    // Commit only after validation so a refused save retains its prior value.
+    FWadLevelCheckpoint Checkpoint;
     for (int32 Sector = 0; Sector < Sectors.Num(); ++Sector)
     {
         FVector2D Values;
@@ -216,6 +219,7 @@ bool ANativeWadLevel::WriteCheckpoint(FWadLevelCheckpoint& Checkpoint, bool bDis
                 Encounter->HasBeenStolenFrom()});
         }
     }
+    OutCheckpoint = MoveTemp(Checkpoint);
     return true;
 }
 

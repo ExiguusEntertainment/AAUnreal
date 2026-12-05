@@ -675,3 +675,22 @@ Loop 11 in progress: source descriptor feedback import/runtime consumers, origin
 - Evidence/reproduction: ReviewArtifacts/Loop11-verification.json, Loop11-audio-audit.json, selected PNG/JSON witnesses and scripts/verify_native_presentation.ps1. ClassicHud.uasset is the only changed Content asset.
 - Missing source sounds 5/15/1508/1510/1514/1036/9032, message 12 and TITLE remain documented no-ops/dependencies. Exact indexed world DAC, shared icon chronology, pan/channel/random pitch/music timbre, sheath/cross-equipped reREADY chronology and rendered-pixel picking remain explicit parity work. Existing legacy Slice helper still requests Priest-forbidden dagger 200; PLAN already tracks it, so no permission was widened.
 - Loop 12 is next; Loop 4 awaits the reported user location and Loop 13 the full current packaged campaign. Published v0.02 installer/tag unchanged. Multiplayer consideration: feedback/voice/text state stays per-player or per-HUD, script sound lifetime belongs to its level; network event delivery/authority remains future multiplayer work.
+
+
+### 2026-12-04 - Loop 12 in progress
+
+- Audited source defeat/drop/revival rules, quest failure/reward handling and changed-level checkpoint capture.
+- Implemented source row-limited death drops and acid destruction, collision-checked revival, effect expiry while defeated, and transactional replacement of reused level snapshots.
+- Editor Development build passes. Full WAD regression, Game Development build and isolated earned-save recovery reviews are in progress; Loop 12 remains open until those checks pass.
+
+
+### 2026-12-04 - Loop 12 complete
+
+- Restored original per-row death caps, acid destruction, exact death XY, all seven partial ammo quivers and denomination-specific coin penalties. Failed row placement rolls back; independent carried accessory identities and bank/runes remain intact.
+- Fixed unsafe engine teleport adjustment with exact entrance capsule validation. Space uses the current floor and refuses a blocked entrance. Timed effects continue expiring while defeated without reactivating movement.
+- Reused level checkpoint captures now replace their contents transactionally. Added a combined real disk/new-world player-and-world test for worn/ready gear, accessory data, Blood Shield duration, pending generator, moving gate, script state and consumed pickup.
+- Editor and Game Development builds pass. All 241 WAD tests pass (12 new groups). Tests exposed and resolved the teleport adjustment bug and missing saved mana-drain quiver 150 world art; required catalog/material/textures are included.
+- Earned L25: live defeat, byte-identical prior save after refused dead F5, normal Space, fresh-process drop restoration, ordinary recovery with earned Confuse, classic re-equipping and third-process exact-owner/no-duplicate verification pass. Twenty original carried owners return; 16 copper becomes 5 recoverable copper, bank 600 unchanged.
+- Independent earned L22 branches: normal G leaves the actual book behind for an empty-handed return; failure reload/normal Quest+Accept launches fresh L30 with old quest snapshots cleared. Separate successful turn-in consumes the book and awards exactly ten gold, no XP; fresh-process results do not replay the reward. These are independent branches, not a continuous failure-to-completion replay. Owned Blood Shield/Confuse and physical source plate/door actions preserve live encounters.
+- Review route corrections: open L25 entrance door 145; compare revival with authored spawn rather than the previous standing position; turn back when physically entering the L22 exit plate has already opened gate 193 rather than forcing an unnecessary approach into the guard.
+- All four original earned save files retain their initial SHA256 hashes. Automation stayed muted. Evidence and native-policy/multiplayer limits: ReviewArtifacts/Loop12-verification.json and Loop12-defeat-source-audit.json. Loop 13 and the original Loop 4 Editor route remain open; no release installer was rebuilt.

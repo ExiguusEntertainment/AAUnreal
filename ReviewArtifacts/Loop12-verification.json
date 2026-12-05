@@ -1,0 +1,112 @@
+{
+    "loop":  12,
+    "complete":  true,
+    "date":  "2026-12-04",
+    "builds":  {
+                   "game_development":  "Passed",
+                   "logs":  [
+                                "Saved/Logs/Loop12-Editor-Build.log",
+                                "Saved/Logs/Loop12-Game-Build.log"
+                            ],
+                   "editor_development":  "Passed"
+               },
+    "regression":  {
+                       "new_groups":  12,
+                       "log":  "Saved/Logs/Loop12-WAD-Automation.log",
+                       "scope":  "The complete AAOriginal.WAD automation suite. Includes one combined real disk save/new-world player restore of equipment, accessory data, elapsed Blood Shield, pending generator, moving gate, script state and consumed pickup.",
+                       "failed":  0,
+                       "passed":  241
+                   },
+    "earned_recovery":  {
+                            "source":  "NativeWadLoop10LevelReview, isolated copy of the earned named level 3 Priest",
+                            "wallet_after_recovery":  5,
+                            "process_modes":  [
+                                                  "loop12defeat",
+                                                  "loop12recover",
+                                                  "loop12recoveredreload"
+                                              ],
+                            "bank_copper":  600,
+                            "physical_drops":  15,
+                            "wallet_before":  16,
+                            "retained_runes":  6,
+                            "xp":  61046,
+                            "original_item_owners":  20,
+                            "verified":  [
+                                             "Live enemy defeat; no damage injection, grants, actor teleports or disabled encounters",
+                                             "Dead F5 refusal leaves earlier canonical save bytes unchanged",
+                                             "Normal Space restores the authored entrance, six runes and native full-health/half-mana policy",
+                                             "Fresh process restores all drops and bridge state",
+                                             "Ordinary movement, earned Confuse, E pickups and classic inventory controls recover exact owner metadata and armor/mace",
+                                             "Third process restores exact owners/equipment/currency with no recreated drops"
+                                         ]
+                        },
+    "quest_returns":  {
+                          "process_modes":  [
+                                                "questrecoveryfailure",
+                                                "questrecoveryfailurereload",
+                                                "questrecoverysuccess",
+                                                "questrecoverysuccessreload"
+                                            ],
+                          "success_wallet":  1116,
+                          "reward_copper":  1000,
+                          "verified":  [
+                                           "Actual earned book 957 is left in the world through bag/mouse-hand/G controls for the empty-handed branch",
+                                           "Owned Blood Shield and Confuse, live encounters, source doors and physical exit plate; no direct activity calls",
+                                           "Failure grants no reward, preserves character state and normal Quest/Accept launches fresh L30 without stale quest snapshots",
+                                           "Independent success consumes the book and awards exactly ten gold with no XP reward",
+                                           "Both result checkpoints reopen in fresh processes; reward is not replayed"
+                                       ],
+                          "limit":  "These branches do not claim a continuous failed-quest retry followed by completion. Original quests remain repeatable on a later adventure.",
+                          "source":  "NativeWadNamedL22JournalReview, two independent isolated copies",
+                          "xp":  51464,
+                          "failure_wallet":  116
+                      },
+    "original_source_saves":  {
+                                  "unchanged":  true,
+                                  "sha256":  {
+                                                 "value":  [
+                                                               {
+                                                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop10EarnedProfile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+                                                                   "Hash":  "C41F7BA2BBDD9CBE9D0BACAC3BD1519D764F5A2D3CCEE3D79374DA02CFF533FA"
+                                                               },
+                                                               {
+                                                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop10EarnedProfile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+                                                                   "Hash":  "1BCFEB073E793097AA25651A0DD1A45352C90FE019B4CF7D08CF24E784743A71"
+                                                               },
+                                                               {
+                                                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop10EarnedProfile\\Saved\\SaveGames\\NativeWadLoop10LevelReview.sav",
+                                                                   "Hash":  "C41F7BA2BBDD9CBE9D0BACAC3BD1519D764F5A2D3CCEE3D79374DA02CFF533FA"
+                                                               },
+                                                               {
+                                                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop10EarnedProfile\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+                                                                   "Hash":  "2F731889E64268440BF7B2DDD8478231BF5BFCDB650119EE1016080A5F76078F"
+                                                               }
+                                                           ],
+                                                 "Count":  4
+                                             }
+                              },
+    "native_policies":  [
+                            "Shipped drop-enabled default remains; original configuration toggle UI is still pending",
+                            "Failed staged row placement rolls back and retains that complete owner row",
+                            "Per-object auxiliary identity is preserved instead of repeating source shared row auxiliary data",
+                            "Blocked revival remains defeated for safe retry; exact source revival/paralysis timing remains a separate gap",
+                            "Dead save refusal is a native policy; source audit did not establish it as an original restriction"
+                        ],
+    "multiplayer":  "Current money/quest state is game-instance scoped and effect clocks are local-controller based. Per-player progression and authoritative remote-player clocks remain required before multiplayer.",
+    "remaining_loops":  {
+                            "loop13":  "Uninterrupted current packaged campaign from empty profile and final save reopening",
+                            "loop4":  "Original user Editor hitch/wall route still needs location/review"
+                        },
+    "installer_rebuilt":  false,
+    "evidence":  [
+                     "Loop12-earned-defeat.json",
+                     "Loop12-earned-recover.json",
+                     "Loop12-earned-recovered-reload.json",
+                     "Loop12-quest-failure-result.json",
+                     "Loop12-quest-failure-reload-result.json",
+                     "Loop12-quest-success-result.json",
+                     "Loop12-quest-success-reload-result.json",
+                     "Loop12-earned-recovery-state.json",
+                     "Loop12-defeat-source-audit.json"
+                 ]
+}

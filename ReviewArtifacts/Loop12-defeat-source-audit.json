@@ -1,0 +1,53 @@
+{
+    "scope":  "Loop 12 original defeat, drop, and revival source audit with bounded fixes. The agent did not run builds, Unreal, imports, or git. Root owns integrated verification.",
+    "source_rules":  {
+                         "death_caller":  "CLIENT.C:3133 ClientDied drops items only when ClientIsInView and ConfigDyingDropsItems are true; there is no separate multiplayer drop policy.",
+                         "view_guard":  "CLIENT.C:3018 ClientIsInView requires client game mode and no hard form. The ordinary inventory banner is allowed.",
+                         "shipped_default":  "Exe/config.ini:26 sets dyingdropsitems = 1. CONFIG.C:263 defaults to FALSE if the option is missing. The original configuration UI remains a separate open setting.",
+                         "runes":  "CLIENT.C:3047 ClientDropInventoryItem preserves exact uncolored types 300 through 317, including foreign-school runes. Keys and quest objects are not protected.",
+                         "row_limit":  "Each original inventory record drops at most 3 copies and then removes the entire record. Native bag leaders represent distinct records; held, ready, and worn owners remain separate.",
+                         "acid":  "PlayerGetAreaSector with SECTOR_TYPE_ACID destroys all non-rune inventory, loaded bolts, and loose coins. It does not check altitude, immersion, standing, or resistance. Bank balances are unchanged.",
+                         "ammo":  "Each nonempty reserve drops one partial quiver, in the original type order 144, 146, 147, 145, 149, 150, 148, with the exact uint16 quantity.",
+                         "coins":  "Each denomination containing at least 5 coins produces one five-coin pile. All loose coins, including the remainder, are cleared. The native aggregated wallet uses its existing canonical denomination decomposition.",
+                         "placement":  "CSYNCPCK.C:883 PLAYER_ACTION_DROP_AT uses exact death XY, ObjectSetUpSectors, and MapGetFloorHeight. It does not scatter or throw the drops. Existing native pickup floor attachment and support remain intact.",
+                         "revival":  "CLIENT.C:3182 tries the player start 4 times. PLAYER.C:1062 and OBJECT.C:686 check the current walking floor and object collision.",
+                         "effect_clock":  "UPDATE.C:355 calls EFFECT.C:740 while dead; only pause blocks effect advancement. Root owns the separate native clock fix."
+                     },
+    "native_policies":  {
+                            "metadata":  "Each carried owner retains its independent auxiliary data. The first 3 members of each source row carry their own values, instead of repeating the original shared row auxiliary value.",
+                            "placement_failure":  "All staged pickups in a failed row are destroyed; complete owned row including cap overflow is retained. Failed quiver/qualifying coin placement retains those holdings. Explicit native correction avoids silent loss or duplicates.",
+                            "blocked_revival":  "Keep the player defeated and allow normal Space retry if the current entrance is unavailable or its exact destination capsule is blocked. The source clears dead state even if all 4 teleport attempts fail. Native overlap validation prevents Unreal FindTeleportSpot from moving the capsule above a blocker or ceiling.",
+                            "stats":  "The established native policy restores full health and half mana on Space. Original STATS.C:753 resets those statistics at defeat. The native explicit defeated bit and alive-at-zero DeathWard model are preserved.",
+                            "paralysis":  "The existing native removal of Paralysis at revival remains an explicit approximation of the source movement effect. No general purge of temporary spells is added.",
+                            "drop_option":  "Native continues shipped drop-enabled default; original Escape/options toggle UI remains open."
+                        },
+    "interfaces":  {
+                       "expected_plan":  "NativeWadDeathDrops::Resolve(Types, Placements, Bolts, Wallet, bAcid, Plan, Error), with 7 bolt quantities. Snapshot original indices and row leaders before any mutation.",
+                       "plan_fields":  [
+                                           "Rows{Type,Slots,DroppedSlots}",
+                                           "RetainedRuneSlots",
+                                           "RemovedSlots",
+                                           "DroppedSlots",
+                                           "Ammo{Index,Type,Quantity}",
+                                           "CoinPiles{Type,OriginalCopper}"
+                                       ]
+                   },
+    "changed_files":  [
+                          "Public/NativeWadDeathDrops.h",
+                          "Private/NativeWadInventory.cpp DropDefeatedItems only",
+                          "Private/NativeWadEncounter.cpp SpawnDropped world XY lookup only",
+                          "Private/NativeWadPlayer.cpp JumpOrRevive only",
+                          "AAOriginalTests/Private/AAOriginal_DeathDropTests.cpp",
+                          "AAOriginalTests/Private/AAOriginal_DeathWardTests.cpp fixture geometry only"
+                      ],
+    "tests":  [
+                  "AAOriginal.WAD.Inventory.DeathDropPlan",
+                  "AAOriginal.WAD.Inventory.DeathDropRuntime",
+                  "AAOriginal.WAD.Inventory.DeathDropPlacementFailure",
+                  "AAOriginal.WAD.Inventory.DeathDropRowRollback",
+                  "AAOriginal.WAD.Gameplay.RevivalCollision",
+                  "AAOriginal.WAD.Inventory.DeathDropPersistence"
+              ],
+    "test_limits":  "Tests cover translated levels, exact XY and moving-floor attachment, per-row caps, independent auxiliary identities, rune and bank retention, consumed-item absence, acid destruction, all 7 ammo families, rollback after a real first actor spawn, the current entrance floor, blocked Space retry, and real disk serialization with fresh actor and level restoration. Root owns independent process and earned-route proof.",
+    "verification_status":  "Final integrated verification passes: all 241 WAD tests and Editor/Game Development builds. All seven independent process review modes pass; see Loop12-verification.json for earned-route scope and remaining native policies. Saved mana-drain quiver 150 rules, icon, world material and world texture are included. Exact entrance overlap validation and the strengthened physical fixture pass."
+}

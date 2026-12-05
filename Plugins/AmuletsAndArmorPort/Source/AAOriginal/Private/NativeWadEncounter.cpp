@@ -1202,7 +1202,7 @@ ANativeWadPickup* ANativeWadPickup::SpawnDropped(ANativeWadLevel& Level, int32 T
 {
     const UNativeWadHudData* Catalog = UNativeWadHudData::LoadCatalog();
     const FWadInventoryDetails* Details = Catalog ? Catalog->ItemDetails.Find(Type) : nullptr;
-    const int32 Sector = Level.FindWadSector(FVector2D(Position - Level.GetActorLocation()));
+    const int32 Sector = Level.FindWadSector(FVector2D(Position));
     if (!Details || Details->SpriteSize.X <= 0 || Details->SpriteSize.Y <= 0 || Sector == INDEX_NONE)
     {
         return nullptr;

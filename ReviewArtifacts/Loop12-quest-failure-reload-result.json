@@ -1,0 +1,16 @@
+{
+	"fresh_process_reward_not_replayed": true,
+	"rendered": true,
+	"failure_replay_reaches_original_first_map": true,
+	"success": true,
+	"error": "",
+	"branch": "Failure",
+	"reload": true,
+	"stage": 5,
+	"route_point": 0,
+	"scope": "Two independent isolated copies of the same earned named L22 book checkpoint. Failure proves normal empty-handed return and fresh replay launch; success separately proves original turn-in and restart, not a continuous failed-to-completed replay.",
+	"xp": 51464,
+	"name": "Loop9 Priest?",
+	"health": 2348,
+	"position": "X=1608.000 Y=432.000 Z=29.000"
+}

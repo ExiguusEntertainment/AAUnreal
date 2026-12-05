@@ -437,11 +437,14 @@ void ANativeWadPlayer::Tick(float DeltaSeconds)
                 5 * FMath::Cos(0.8 * Phase))), 0.0f);
         }
     }
-    if (const APlayerController* Player = Cast<APlayerController>(GetController()); Player && Player->IsLocalController() && !IsDefeated())
+    if (const APlayerController* Player = Cast<APlayerController>(GetController()); Player && Player->IsLocalController())
     {
+        // UPDATE.C continues EffectUpdate while dead. Timed ownership must not
+        // freeze until revival, but a defeated pawn must remain immobile.
+        TickItemStatuses(DeltaSeconds);
+        if (IsDefeated()) { return; }
         const float Forward = float(Player->IsInputKeyDown(EKeys::W)) - float(Player->IsInputKeyDown(EKeys::S));
         const float Right = float(Player->IsInputKeyDown(EKeys::D)) - float(Player->IsInputKeyDown(EKeys::A));
-        TickItemStatuses(DeltaSeconds);
         UCharacterMovementComponent* Movement = GetCharacterMovement();
         const bool bFlying = CanFly();
         if (bFlying && !Movement->IsFlying())
@@ -816,7 +819,27 @@ void ANativeWadPlayer::JumpOrRevive()
     {
         return;
     }
-    SetActorTransform(ReviveTransform, false, nullptr, ETeleportType::TeleportPhysics);
+    const auto* Level=NativeLevel.Get();
+    const int32 Sector=Level->FindWadSector(FVector2D(ReviveTransform.GetLocation()));
+    FVector2D Heights;FVector Destination=ReviveTransform.GetLocation();
+    if(!Level->GetSectorSurfaceHeights(Sector,Heights))
+    {ShowInteractionMessage(TEXT("The level entrance is unavailable. Press Space to retry."));return;}
+    Destination.Z=Level->GetActorLocation().Z+Level->GetWalkingHeight(Sector)+GetCapsuleComponent()->GetScaledCapsuleHalfHeight()+2.0;
+    const double Head=Destination.Z+GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+    // OBJECT.C ObjectTeleport checks the destination's current walking floor
+    // and occupancy. Native correction: stay defeated if no safe entrance can
+    // be found, rather than reviving in place after four unsuccessful attempts.
+    const UCapsuleComponent* Capsule=GetCapsuleComponent();
+    const FCollisionQueryParams Query(SCENE_QUERY_STAT(WadReviveEntrance),false,this);
+    const FCollisionResponseParams Response(Capsule->GetCollisionResponseToChannels());
+    // FindTeleportSpot may push above a blocker/ceiling; source teleportation
+    // instead tests the exact destination. Do not allow that Z adjustment to
+    // bypass the authored entrance's validated floor and headroom.
+    if(Head>Level->GetActorLocation().Z+Heights.Y
+        ||GetWorld()->OverlapBlockingTestByChannel(Destination,ReviveTransform.GetRotation(),Capsule->GetCollisionObjectType(),
+            Capsule->GetCollisionShape(),Query,Response)
+        ||!TeleportTo(Destination,ReviveTransform.Rotator(),false,true))
+    {ShowInteractionMessage(TEXT("The level entrance is blocked. Press Space to retry."));return;}
     GetController()->SetControlRotation(ReviveTransform.Rotator());
     GetCharacterMovement()->StopMovementImmediately();
     GetCharacterMovement()->SetMovementMode(MOVE_Falling);
@@ -1007,6 +1030,7 @@ void ANativeWadPlayer::TickItemStatuses(float DeltaSeconds)
     RefreshTimedEffectCache();
     NativeWadSpellFeedback::PresentRemovedSpellEffects(*this, EffectsBefore, TimedEffects.GetEffects());
     PruneFlightEquipmentOwners();
+    if (IsDefeated()) { return; }
     const int32 EffectiveSpeed = GetEffectiveAttribute(SpeedAttribute);
     // Keep the existing native baseline while applying the original MaxVWalking=(Speed/5)+10 modifier ratio.
     const float SpeedRatio = float(EffectiveSpeed / 5 + 10) / float(EffectiveAttribute(Attributes[SpeedAttribute], 0) / 5 + 10);

@@ -4,6 +4,7 @@
 #include "Misc/Paths.h"
 #include "Misc/ScopeExit.h"
 #include "Components/InputComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
@@ -15,6 +16,7 @@
 #include "NativeWadLevel.h"
 #include "NativeWadPlayer.h"
 #include "NativeWadRules.h"
+#include "UObject/UnrealType.h"
 #include "../../AAOriginal/Private/NativeWadCheckpoint.h"
 
 namespace
@@ -35,7 +37,19 @@ namespace
                 TEXT("?WadLevel=100?WadAttributes=100,100,100,100,100,100?WadMaxHealth=30000?WadHealth=100")
                 TEXT("?WadMaxMana=30000?WadMana=30000?WadFood=0?WadWater=0?WadReady=-1?WadItems=300,301,302,303,304,305,306,307,308"));
             World->URL = FURL(nullptr, *(Options + Extra), TRAVEL_Absolute);
-            if (bLevel && !World->SpawnActor<ANativeWadLevel>()) { return; }
+            if (bLevel)
+            {
+                auto* Level=World->SpawnActor<ANativeWadLevel>();
+                const auto* Property=FindFProperty<FArrayProperty>(ANativeWadLevel::StaticClass(),TEXT("Sectors"));
+                if(!Level||!Property){return;}
+                auto& Sectors=*Property->ContainerPtrToValuePtr<TArray<FAAWadNativeSector>>(Level);
+                auto& Sector=Sectors.AddDefaulted_GetRef();
+                Sector.RepairedBoundaryPoints={{-500,-500},{500,-500},{500,-500},{500,500},{500,500},{-500,500},{-500,500},{-500,-500}};
+                Sector.Floor=NewObject<UStaticMeshComponent>(Level);Sector.Ceiling=NewObject<UStaticMeshComponent>(Level);
+                Sector.Floor->SetupAttachment(Level->GetRootComponent());Sector.Ceiling->SetupAttachment(Level->GetRootComponent());
+                Sector.Ceiling->SetRelativeLocation(FVector(0,0,256));Sector.Floor->RegisterComponent();Sector.Ceiling->RegisterComponent();
+                Level->SetSectorFloorZ(0,0);
+            }
             Player = World->SpawnActor<ANativeWadPlayer>(FVector(100, 0, 32), FRotator::ZeroRotator);
             APlayerController* Controller = World->SpawnActor<APlayerController>();
             if (!Player || !Controller) { return; }

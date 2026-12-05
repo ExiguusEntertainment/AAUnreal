@@ -3691,6 +3691,10 @@ bool SaveNativeWadItemRules(FOutputDevice& Output)
         return false;
     }
     TSet<int32> Types;
+    // Every loaded ammunition kind must be representable as a world quiver on death,
+    // including kinds absent from authored pickups and shop stock.
+    TSet<int32> DeathQuiverTypes;
+    for (const auto& Ammo : NativeWadRules::CrossbowAmmo) { Types.Add(Ammo.Quiver); DeathQuiverTypes.Add(Ammo.Quiver); }
     Types.Add(NativeWadRules::StartingWaterGourd);
     Types.Add(234); // Original electric mace, also used by the ready/unready review.
     // Every branch of the restored ordinary creature treasure tables needs saved
@@ -3821,7 +3825,7 @@ bool SaveNativeWadItemRules(FOutputDevice& Output)
         Details.WorldRadius = Item.Radius;
         const FString MaterialPackage = Item.WorldMaterialPackage();
         const FString MaterialPath = MaterialPackage + TEXT(".") + FPackageName::GetShortName(MaterialPackage);
-        if ((NativeWadRules::CoinValueCopper(Type) > 0 || Type == 350 || Type == 351 || Type == 373 || Type == NativeWadRules::OrbOfDefense || OrdinaryTreasureTypes.Contains(Type) || CreatedItemTypes.Contains(Type) || DangerousItemTypes.Contains(Type) || UtilityItemTypes.Contains(Type))
+        if ((NativeWadRules::CoinValueCopper(Type) > 0 || Type == 350 || Type == 351 || Type == 373 || Type == NativeWadRules::OrbOfDefense || OrdinaryTreasureTypes.Contains(Type) || CreatedItemTypes.Contains(Type) || DangerousItemTypes.Contains(Type) || UtilityItemTypes.Contains(Type) || DeathQuiverTypes.Contains(Type))
             && !FindObject<UMaterialInterface>(nullptr, *MaterialPath)
             && !FPackageName::DoesPackageExist(MaterialPackage) && !Import.SpriteMaterial(Item.AssetName(), Item.Picture))
         {
