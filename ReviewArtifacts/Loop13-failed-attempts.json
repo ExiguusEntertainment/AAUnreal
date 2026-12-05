@@ -76,6 +76,11 @@
                          "name":  "Loop13-Fresh-20261205-15",
                          "passed":  false,
                          "outcome":  "Both early quests passed continuously, including revised L22 and L25. L34 return Walk135 stalled on an incidental live-creature detour while the pending original goal swept clear. Adding current-collision revalidation of grounded detours."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-16",
+                         "passed":  false,
+                         "outcome":  "First three quests and 18 ordered map entries passed continuously. L12 Walk91 repeatedly fought optional summons and retraced east away from Exiguus, depleting healing/mana before a summon defeat. Checking owned control and real summoner priority; original Exiguus defeat and Orb remain required."
                      }
                  ]
 }

@@ -46,6 +46,14 @@ Loop 12 ownership note: carried item/accessory owners belong to the defeated pla
 
 Loop 13 is in progress. The current standalone Windows Development package contains all 30 cooked maps. A fresh named Priest has completed the first quest and Andrew, then L34 and L151 continuously, reaching L152 (13 ordered maps); the whole-campaign run remains open. Resumed earned-state diagnostics have separately verified the reservoir flight, L153 trap bypass, center key and Orb pickup; these do not prove campaign continuity. Input-controller retries now handle closed ordinary doors, live lane blockers, and safe return from combat without changing gameplay rules. Each whole-campaign retry starts from an empty isolated profile. Verification will record the continuous map/quest sequence and compare the final named character and archived world state after a separate process restart. Loop 12 remains complete with 241 passing WAD tests and its evidence in ReviewArtifacts/Loop12-verification.json. Keep Loop 13 open until the actual packaged run and strict final reload pass. The original Editor hitch/wall location remains open under Loop 4. Published v0.02 is unchanged, and the remaining feature-parity backlog is not complete.
 
+### Newly recorded parity followups
+
+These source-audit findings are separate from the bounded Loop 13 campaign verification:
+
+- [ ] Restore Exiguus's source Normal plus Mana Drain melee and Electricity/Fire/Poison resistance. The current legacy native profile has Normal melee and lacks those resistance flags. Normal mace damage and owned Confuse remain source-valid tactics for this verification.
+- [ ] Restore Electric Skeleton 1025's source Poison/Electricity resistance flags. Its current native profile has the typed melee attack but no resistance mask.
+- [ ] Investigate the L12 generator warning `WAD generator 1000 is missing creature 7` after several summoned Skeleton defeats; verify pool reuse and source summon limits without suppressing the warning or weakening encounters.
+
 ### Loop 13 verification checkpoints
 
 - [x] Build the current standalone Win64 Development package with all 30 cooked maps and compiled campaign-verification tools. Editor build and all 241 WAD tests pass. Build logs: Saved/Logs/Loop13-Package-Build.log and Loop13-Package-Verification-Build.log. The published v0.02 installer remains unchanged.

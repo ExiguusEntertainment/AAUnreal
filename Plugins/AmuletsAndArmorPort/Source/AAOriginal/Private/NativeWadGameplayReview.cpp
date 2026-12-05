@@ -7082,7 +7082,8 @@ namespace
         {
             const int32 LookType=Enemy.GetLookSourceType();
             const bool ChurchKnight=CampaignRoute&&CampaignRoute->Map==25&&(LookType==1008||LookType==1009);
-            return CampaignRoute && (CampaignRoute->Quest == 2 || ChurchKnight) && CampaignWalkCreature(Player, &Enemy)
+            const bool UndeadApproach=CampaignRoute&&CampaignRoute->Map==12&&(LookType==1032||LookType==1025);
+            return CampaignRoute && (CampaignRoute->Quest == 2 || ChurchKnight || UndeadApproach) && CampaignWalkCreature(Player, &Enemy)
                 && (Enemy.GetEncounterProfile().MeleeDamage > 0 || Enemy.GetEncounterProfile().BoltDamage > 0)
                 && NativeWadRules::SchoolForClass(Player.GetCharacterClass()) == NativeWadRules::ESpellSchool::Cleric
                 && Player.HasRune(2) && Player.HasRune(5);
@@ -7091,23 +7092,26 @@ namespace
         bool ControlOptionalCampaignWalkEncounter(ANativeWadPlayer& Player, const FCampaignAction& Step)
         {
             const double Now = Player.GetWorld()->GetTimeSeconds();
-            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Map != 25) || Step.Action != ECampaignAction::Walk
+            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Map != 25 && CampaignRoute->Map != 12) || Step.Action != ECampaignAction::Walk
                 || Now < CampaignWalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
             ANativeWadGuardian* Nearest = nullptr;
             const bool Church=CampaignRoute->Map==25;
-            const double RangeSquared=FMath::Square(Church?1000.0:140.0);
+            const bool Undead=CampaignRoute->Map==12;
+            const double RangeSquared=FMath::Square(Church||Undead?1000.0:140.0);
             double Closest = DBL_MAX;
             for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld()); Enemy; ++Enemy)
             {
                 const double Distance = FVector::DistSquared2D(Player.GetActorLocation(), Enemy->GetActorLocation());
                 if (!IsOptionalCampaignWalkEncounter(Player, **Enemy) || !CampaignWalkCreature(Player, *Enemy)
                     || !Enemy->HasAcquiredTarget() || !Enemy->CanSeePlayer(Player) || Distance >= RangeSquared
-                    || FMath::Abs(Enemy->GetActorLocation().Z - Player.GetActorLocation().Z) >= (Church?200.0:45.0)) { continue; }
+                    || FMath::Abs(Enemy->GetActorLocation().Z - Player.GetActorLocation().Z) >= (Church||Undead?200.0:45.0)) { continue; }
                 // Prefer the distant firing lane over a close body, without
                 // excluding foot Knights: native distance-keeping Knights
                 // can still fire inside their source minimum bolt range.
-                const double Priority=Distance+(Church&&Enemy->GetEncounterProfile().MeleeDamage==0
-                    &&Distance<FMath::Square(Enemy->GetEncounterProfile().MinBoltRange)?RangeSquared:0.0);
+                const bool Defer=(Church&&Enemy->GetEncounterProfile().MeleeDamage==0
+                    &&Distance<FMath::Square(Enemy->GetEncounterProfile().MinBoltRange))
+                    ||(Undead&&Enemy->GetLookSourceType()!=1032);
+                const double Priority=Distance+(Defer?RangeSquared:0.0);
                 if(Priority>=Closest){continue;}
                 FHitResult Hit;
                 const FVector Target = Enemy->GetActorLocation() + FVector::UpVector * Enemy->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 0.35;
@@ -7116,7 +7120,7 @@ namespace
                 { Nearest = *Enemy; Closest = Priority; }
             }
             if (!Nearest) { return false; }
-            if(Church&&Player.HasRune(4)&&Player.GetHealth()<Player.GetMaxHealth()/2
+            if((Church||Undead)&&Player.HasRune(4)&&Player.GetHealth()<Player.GetMaxHealth()/2
                 &&Player.GetMana()>NativeWadRules::RejuvenateCost)
             {CastCampaignRejuvenate(Player);return true;}
             Stop(Player);
