@@ -7523,13 +7523,36 @@ namespace
                     const bool bTowerWalk = CampaignRoute->Map == 70 || CampaignRoute->Map == 71;
                     if (CampaignObstacleDetour)
                     {
-                        if (WalkTo(Player, CampaignObstacleDetour.GetValue(),CampaignObstacleAcceptance))
+                        bool Invalidated=false;
+                        if(!Player.CanFly()&&Player.GetCharacterMovement()->IsMovingOnGround())
                         {
-                            CampaignObstacleDetour = CampaignObstacleAfter;
-                            CampaignObstacleAfter.Reset();
-                            if(!CampaignObstacleDetour){CampaignObstacleAcceptance=0;}
+                            const auto* DetourCapsule=Player.GetCapsuleComponent();
+                            const FVector Start=Player.GetActorLocation();
+                            const FVector Target(CampaignObstacleDetour.GetValue(),Start.Z);
+                            FCollisionQueryParams Query(SCENE_QUERY_STAT(CampaignActiveDetour),false,&Player);
+                            Query.bFindInitialOverlaps=false;
+                            FHitResult Hit;
+                            const auto Responses=FCollisionResponseParams(DetourCapsule->GetCollisionResponseToChannels());
+                            const auto Shape=DetourCapsule->GetCollisionShape();
+                            if(Player.GetWorld()->SweepSingleByChannel(Hit,Start,Target,FQuat::Identity,ECC_Pawn,Shape,Query,Responses)
+                                ||Player.GetWorld()->OverlapBlockingTestByChannel(Target,FQuat::Identity,ECC_Pawn,Shape,Query,Responses))
+                            {
+                                UE_LOG(LogTemp,Display,TEXT("L%d Walk %d invalidates a now-blocked grounded detour to %s: actor %s, component %s; rechecking the same pending goal."),
+                                    CampaignRoute->Map,NextPoint,*Target.ToCompactString(),*GetNameSafe(Hit.GetActor()),*GetNameSafe(Hit.GetComponent()));
+                                CampaignObstacleDetour.Reset();CampaignObstacleAfter.Reset();CampaignObstacleAcceptance=0;
+                                Stop(Player);Invalidated=true;
+                            }
                         }
-                        return false;
+                        if(!Invalidated)
+                        {
+                            if (WalkTo(Player, CampaignObstacleDetour.GetValue(),CampaignObstacleAcceptance))
+                            {
+                                CampaignObstacleDetour = CampaignObstacleAfter;
+                                CampaignObstacleAfter.Reset();
+                                if(!CampaignObstacleDetour){CampaignObstacleAcceptance=0;}
+                            }
+                            return false;
+                        }
                     }
                     const FVector Start = Player.GetActorLocation();
                     const FVector End(Step.Target.X, Step.Target.Y, Start.Z);

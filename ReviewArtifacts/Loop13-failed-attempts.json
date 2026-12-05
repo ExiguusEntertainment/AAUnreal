@@ -71,6 +71,11 @@
                          "name":  "Loop13-Fresh-20261205-14",
                          "passed":  false,
                          "outcome":  "L22 and real journal turn-in passed continuously. Arrived L25 with full health (2,960), then died to original 300-damage Knight ranged fire during exposed bridge/body detour. Checking owned Confuse response to actual shooters."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-15",
+                         "passed":  false,
+                         "outcome":  "Both early quests passed continuously, including revised L22 and L25. L34 return Walk135 stalled on an incidental live-creature detour while the pending original goal swept clear. Adding current-collision revalidation of grounded detours."
                      }
                  ]
 }

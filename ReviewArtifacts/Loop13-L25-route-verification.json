@@ -1,0 +1,20 @@
+{
+    "scope":  "Resumed earned L25 arrival diagnostic; not fresh campaign continuity proof",
+    "passed":  true,
+    "sourceAttempt":  "Loop13-Fresh-20261205-14",
+    "arrivalSlot":  "NativeWadCampaignL25Review",
+    "arrivalSaveSha256":  "B7BCCBAF9E31BEBC95DFA540BA1DE1F5EF58F3C38D9C4C277192AB3E092C07E8",
+    "sourceCommit":  "b7753354",
+    "executableSha256":  "63308FF7F875411CAD6C0E8CFEBC9A37BB466B3659BC26CC0521BFBEADAFC6D0",
+    "log":  "Saved/Logs/Loop13-Church-Scoped-Final.log",
+    "destination":  20,
+    "ownedClericConfuse":  true,
+    "sourceKnightTypes":  [
+                              1008,
+                              1009
+                          ],
+    "actualAcquisitionAndVisibilityRequired":  true,
+    "groundedPrecisionDetourAcceptance":  2,
+    "productionGameplayRulesChanged":  false,
+    "continuousCampaignProof":  false
+}
