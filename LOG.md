@@ -777,3 +777,15 @@ Loop 11 in progress: source descriptor feedback import/runtime consumers, origin
 - New return-segment sweeps record actual live Guardian capsule obstructions, including a Shadow on the lighthouse return. Normal visible-body combat clears these; nearby optional creatures are still excluded unless they actually block the return.
 - Return failures now print the actual capsule hit, velocity and W/A/S/D state. Genuine fight interruptions reset only the short return-progress sample; the ninety-second overall bound remains in force.
 - Source and staged binaries are identical. A new empty-profile run remains necessary; this diagnostic does not complete Loop 13.
+
+### Loop 13 - fresh attempt 07 reaches the stair corner
+- Current Game and Editor builds pass, with 241 WAD tests passing and no failures. Attempt 07 completed the first two quests and passed L64/L65 without continuation loads.
+- Return-segment blocker handling passed the earlier Walk 20 stall. L34 then stopped at Walk 39 against source wall 443 after accepting the previous corner waypoint within its existing twelve-unit radius.
+- Actual position (-732.326, 1805.844) leaves insufficient capsule clearance for the next northwestern chord. Checking a navigation-only clearance point through the original open portal; no geometry, player dimensions or objective rules will change.
+- Loop 13 remains open. The successful resumed lighthouse diagnostics are not a substitute for whole-campaign continuity.
+
+### Loop 13 - tolerance-safe lighthouse centerline passes
+- Source geometry audit found a curved stair centerline with at least 24.93 units of clearance from relevant walls, exceeding the existing capsule radius ten plus arrival radius twelve and wall thickness.
+- Both directions now walk the same original portal and stair lane through clear centerline points. Successive source floor changes remain sixteen units with at least 120 units of visible headroom; player collision, map geometry and objectives are unchanged.
+- Diagnostic 15, copied from attempt 07's actual arrival, passes through L151 with both required Skeleton defeats. Game build and staged/source executable hash comparison pass.
+- Starting another fresh campaign is still required; Loop 13 remains open.

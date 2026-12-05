@@ -31,6 +31,11 @@
                          "name":  "Loop13-Fresh-20261205-06",
                          "passed":  false,
                          "outcome":  "First two quests and L64/L65 passed; stopped in L34 Walk 20 retracing a crowded return segment."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-07",
+                         "passed":  false,
+                         "outcome":  "First two quests and L64/L65 passed; return blocker cleared, then L34 Walk 39 hit a stair corner after earlier waypoint tolerance."
                      }
                  ]
 }
