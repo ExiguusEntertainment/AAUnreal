@@ -1,0 +1,83 @@
+param(
+    [Parameter(Mandatory)][string]$PackageRoot,
+    [string]$Name = ('Loop13-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss')),
+    [ValidateSet('Campaign','Reload')][string]$Phase = 'Campaign',
+    [switch]$Render
+)
+
+$ErrorActionPreference = 'Stop'
+$taskRoot = Split-Path -Parent $PSScriptRoot
+if ($Name -notmatch '^Loop13-[A-Za-z0-9-]+$') { throw 'Use a unique Loop13- name.' }
+$packagePath = (Resolve-Path -LiteralPath $PackageRoot).Path
+$executable = Join-Path $packagePath 'UnrealAA/Binaries/Win64/UnrealAA.exe'
+if (!(Test-Path -LiteralPath $executable -PathType Leaf)) { throw "Missing packaged executable: $executable" }
+$profile = Join-Path $taskRoot "Saved/${Name}Profile"
+$evidence = Join-Path $taskRoot "ReviewArtifacts/$Name"
+$manifestPath = Join-Path $evidence 'Invocation.json'
+if ($Phase -eq 'Campaign') {
+    if (Test-Path -LiteralPath $profile) { throw 'Campaign verification requires a new, empty profile.' }
+    New-Item -ItemType Directory -Path $profile, $evidence | Out-Null
+    $manifest = [ordered]@{
+        name = $Name; phase = 'Campaign'; profile = $profile; initiallyEmpty = $true
+        sourceCommit = (& git -C $taskRoot rev-parse HEAD).Trim()
+        executable = $executable; executableSha256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash
+        configuration = 'Development'; startedUtc = [DateTime]::UtcNow.ToString('o')
+        archiveFiles = @(Get-ChildItem -LiteralPath (Join-Path $packagePath 'UnrealAA/Content/Paks') -File |
+            Get-FileHash -Algorithm SHA256 | Select-Object Path,Hash)
+    }
+    $manifest | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $manifestPath -Encoding UTF8
+} else {
+    if (!(Test-Path -LiteralPath $manifestPath -PathType Leaf)) { throw 'Missing original campaign invocation.' }
+    $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+    if ((Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash -ne $manifest.executableSha256) {
+        throw 'Final restart must use the same packaged executable.'
+    }
+    foreach ($archive in $manifest.archiveFiles) {
+        if ((Get-FileHash -LiteralPath $archive.Path -Algorithm SHA256).Hash -ne $archive.Hash) {
+            throw 'The packaged content changed before final restart.'
+        }
+    }
+    if (!(Test-Path -LiteralPath (Join-Path $profile 'Saved/SaveGames/NativeWadCampaignTown6Review.sav'))) {
+        throw 'Missing final save produced by this continuous campaign.'
+    }
+}
+
+$log = Join-Path $taskRoot "Saved/Logs/$Name-$Phase.log"
+$output = Join-Path $evidence "$Phase.png"
+$map = if ($Phase -eq 'Campaign') { '/Game/Maps/WadTown?WadCampaignVerification' }
+    else { '/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown6Review?WadCampaignVerification' }
+$mode = if ($Phase -eq 'Campaign') { 'loop13campaign' } else { 'loop13reload' }
+$renderer = if ($Render) { '-RenderOffscreen' } else { '-nullrhi' }
+$options = @($map, '-unattended', '-nop4', '-nosplash', '-NoEOS', '-nosound', $renderer,
+    '-FixedSeed', '-UseFixedTimeStep', '-FPS=60', '-ResX=640', '-ResY=400',
+    "-UserDir=$profile", "-abslog=$log", '-TestExit=Native WAD port review finished',
+    "-ExecCmds=AA.ExportNativeWadPortReview $mode $output 512")
+if ($Phase -eq 'Campaign') { $options += '-WadReviewFireWand' }
+# Run directly so no helper process can silently replace the verified game.
+& $executable @options *> ($log + '.stdout')
+$gameExit = $LASTEXITCODE
+$text = Get-Content -LiteralPath $log -Raw
+if ($gameExit -ne 0 -or $text -match '(?i)review failed|Fatal error|verification failed') {
+    throw "$Phase failed; see $log"
+}
+if ($text -notmatch 'Native WAD port review finished') { throw 'No explicit review completion.' }
+if ($Phase -eq 'Campaign') {
+    if ($text -match 'WAD player defeated at') { throw 'Continuity failed: defeat occurred.' }
+    # Create/Begin normally reloads its just-created canonical slot in Town.
+    # The in-game observer permits that bootstrap only, before the first L30.
+    $state = Get-Content -LiteralPath (Join-Path $evidence 'Loop13-campaign-state.json') -Raw | ConvertFrom-Json
+    if (!$state.passed -or !$state.complete) { throw "Continuous observer did not pass: $($state.error)" }
+    if ($text -notmatch 'turned in the journal for ten gold') { throw 'The first quest did not complete.' }
+    foreach ($quest in 1..6) {
+        if ($text -notmatch "Verified campaign quest $quest turn-in:") { throw "Missing quest $quest result." }
+    }
+    if ($text -notmatch 'Verified the L72 wand dealt 1000 damage to the fire-resistant Apollo') {
+        throw 'The Lost City wand shot was not verified.'
+    }
+} else {
+    $state = Get-Content -LiteralPath (Join-Path $evidence 'Reload.json') -Raw | ConvertFrom-Json
+    if (!$state.passed) { throw "Final restart did not pass: $($state.error)" }
+}
+Select-String -LiteralPath $log -Pattern 'Verified campaign quest|turned in the journal|Loop 13|verification' |
+    Select-Object -Last 20 | ForEach-Object Line
+Write-Output "Completed $Phase in $profile. Evidence: $evidence"

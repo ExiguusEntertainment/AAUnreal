@@ -1353,6 +1353,17 @@ public:
                     extern bool StartNativeWadQuestRecoveryReview(UWorld*,const FString&,const FString&);
                     bStarted=StartNativeWadQuestRecoveryReview(InWorld,Output,Review);
                 }
+                else if (Review==TEXT("loop13campaign")||Review==TEXT("loop13reload"))
+                {
+                    extern bool StartNativeWadCampaignVerification(UWorld*,const FString&,const FString&);
+                    if(Review==TEXT("loop13reload"))
+                    {bStarted=StartNativeWadCampaignVerification(InWorld,Output,TEXT("reload"));}
+                    else
+                    {
+                        bStarted=StartNativeWadCampaignVerification(InWorld,Output,TEXT("observe"));
+                        if(bStarted){bStarted=StartNativeWadExtensionReview(InWorld,Output,ImageSize,TEXT("namedcampaignchain"));}
+                    }
+                }
                 else if (Review==TEXT("loop12survey")||Review==TEXT("loop12defeat")||Review==TEXT("loop12recover")||Review==TEXT("loop12recoveredreload"))
                 {
                     extern bool StartNativeWadRecoveryReview(UWorld*,const FString&,const FString&);

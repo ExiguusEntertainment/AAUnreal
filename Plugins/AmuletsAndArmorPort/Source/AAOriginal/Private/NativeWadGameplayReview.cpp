@@ -2058,6 +2058,7 @@ namespace
         double NamedRestLogTime=0;
         bool bNamedSuppliesPrepared=false;
         bool bNamedRavineRested=false;
+        bool bNamedRavineRecovering=false;
         bool bNamedL31Rested=false;
         bool bNamedL22Rested=false;
         bool bNamedL22MidRested=false;
@@ -2066,6 +2067,7 @@ namespace
         bool bNamedL22JournalResume=false;
         bool bNamedRavineResume=false;
         double NamedConfuseCastAt=0;
+        bool bNamedL22PlateRimVerified=false;
         TWeakObjectPtr<UWorld> NamedPreviousWorld;
         bool bWholeCampaign = false;
         bool bCampaignBoughtSupplies = false;
@@ -2546,11 +2548,32 @@ namespace
             if (bNamedCampaign&&!bNamedL22Rested&&NextPoint==0)
             {
                 if (RestNamedCharacter(Current,Player)) { RiverProgressTime=FPlatformTime::Seconds();return true; }
-                bNamedL22Rested=true;
-                if (Player.SaveWadCheckpoint(TEXT("NativeWadNamedL22Review")))
+                bNamedL22Rested=NamedRestComplete(Player);
+                if (bNamedL22Rested&&Player.SaveWadCheckpoint(TEXT("NativeWadNamedL22Review")))
                 { UE_LOG(LogTemp,Display,TEXT("Saved actual named first-quest L22 recovery checkpoint.")); }
             }
-            if (bNamedCampaign&&HandleNamedQuestCombat(Current,Player))
+            int32 PlatePoint=INDEX_NONE;
+            for(int32 I=0;I<UE_ARRAY_COUNT(L22TownRoute);++I)
+            {if(L22TownRoute[I].Action==EL22Action::Plate){PlatePoint=I;break;}}
+            FVector2D PhysicalExitGate;
+            if(bNamedCampaign&&PlatePoint!=INDEX_NONE&&NextPoint>=PlatePoint-4&&NextPoint<=PlatePoint
+                &&Player.GetItemCount(NativeWadRules::JugurthaJournal)==1&&Level->GetWadScriptBlockCount(1)==1
+                &&Level->FindWadSector(Position)==163&&Level->GetSectorSurfaceHeights(193,PhysicalExitGate)
+                &&PhysicalExitGate.Equals({280,380},0.01))
+            {
+                Stop(Player);SetCombatStrafe(Player,0);
+                if(bCombatBacking){SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false;}
+                NamedCombatWalk.Reset();NamedCombatTarget.Reset();
+                NextPoint=PlatePoint+1;bTrailActionPressed=false;bNamedL22PlateRimVerified=true;
+                RiverProgressTime=FPlatformTime::Seconds();
+                UE_LOG(LogTemp,Display,TEXT("Named first quest physically entered source plate163 rim at %s; book/story complete and exit193 really280/380. Returning without walking into guarded center."),
+                    *Player.GetActorLocation().ToCompactString());
+                return true;
+            }
+            const bool bLeavePlateRim=bNamedL22PlateRimVerified&&NextPoint>=PlatePoint+1&&NextPoint<=PlatePoint+2;
+            if(bNamedCampaign&&!bLeavePlateRim&&ControlNamedL22PoisonGroup(Current,Player))
+            {RiverProgressTime=FPlatformTime::Seconds();return true;}
+            if (bNamedCampaign&&!bLeavePlateRim&&HandleNamedQuestCombat(Current,Player))
             { RiverProgressTime=FPlatformTime::Seconds();return true; }
             bool bSafeDoorPreparation=true;
             if (bNamedCampaign)
@@ -2571,7 +2594,7 @@ namespace
                 if (!bNamedL22MidRested)
                 {
                     if (RestNamedCharacter(Current,Player)) { RiverProgressTime=FPlatformTime::Seconds();return true; }
-                    bNamedL22MidRested=true;
+                    bNamedL22MidRested=NamedRestComplete(Player);
                 }
                 if (Player.GetOwnedEffectRemaining(TEXT("spell:81"))<40.0)
                 {
@@ -9141,10 +9164,16 @@ namespace
             else { Press(Player,EKeys::BackSpace); }
         }
 
+        bool NamedRestComplete(const ANativeWadPlayer& Player) const
+        {
+            return Player.GetHealth()==Player.GetMaxHealth()&&Player.GetMana()==Player.GetMaxMana()
+                &&Player.GetPoisonLevel()==0;
+        }
+
         bool RestNamedCharacter(UWorld& Current,ANativeWadPlayer& Player)
         {
             if (!bNamedCampaign) { return false; }
-            if (Player.GetHealth()==Player.GetMaxHealth()&&Player.GetMana()==Player.GetMaxMana()&&Player.GetPoisonLevel()==0)
+            if (NamedRestComplete(Player))
             {
                 if (Player.GetEquippedWeapon()!=BestReviewMeleeWeapon(Player)||Player.IsInventoryOpen())
                 { ReadyCampaignItem(Player,BestReviewMeleeWeapon(Player));return true; }
@@ -9154,7 +9183,17 @@ namespace
             {
                 if (!Enemy->IsDefeated()&&!Enemy->IsHidden()&&Enemy->HasAcquiredTarget()&&Enemy->CanSeePlayer(Player)
                     &&FVector::DistSquared2D(Player.GetActorLocation(),Enemy->GetActorLocation())
-                        <FMath::Square(double(FMath::Max(500,Enemy->GetEncounterProfile().BoltRange)))) { return false; }
+                        <FMath::Square(double(FMath::Max(500,Enemy->GetEncounterProfile().BoltRange))))
+                {
+                    if(Current.GetTimeSeconds()>=NamedRestLogTime)
+                    {
+                        UE_LOG(LogTemp,Display,TEXT("Named recovery interrupted: visible %s type %d at %.0f units; HP %d/%d MP %d/%d. Continue the ordinary cover/combat approach and retry recovery."),
+                            *Enemy->GetName(),Enemy->GetSourceType(),FVector::Dist2D(Player.GetActorLocation(),Enemy->GetActorLocation()),
+                            Player.GetHealth(),Player.GetMaxHealth(),Player.GetMana(),Player.GetMaxMana());
+                        NamedRestLogTime=Current.GetTimeSeconds()+5.0;
+                    }
+                    return false;
+                }
             }
             Stop(Player);SetCombatStrafe(Player,0);
             if (bCombatBacking) { SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false; }
@@ -9179,6 +9218,93 @@ namespace
             return true;
         }
 
+        bool PrepareNamedRavineSurvival(ANativeWadPlayer& Player)
+        {
+            // Use owned supplies and source spells during the traversal's door
+            // and screenshot waits too. These are ordinary input sequences;
+            // live encounters, missile damage and resource costs remain active.
+            int32 Supply=0;
+            if(Player.GetPoisonLevel()>=10&&Player.GetItemCount(807)>0){Supply=807;}
+            else if(Player.GetHealth()<Player.GetMaxHealth()*3/4)
+            {
+                if(Player.GetItemCount(GreaterHealingPotion)>0){Supply=GreaterHealingPotion;}
+                else if(Player.GetItemCount(HealingPotion)>0){Supply=HealingPotion;}
+                else if(Player.GetMana()<=NativeWadRules::RejuvenateCost+50){Supply=OwnedReviewManaSupply(Player);}
+            }
+            if(Supply)
+            {
+                if(Player.GetReadyItem()!=Supply||Player.IsInventoryOpen()){ReadyCampaignItem(Player,Supply);}
+                else{Press(Player,EKeys::LeftControl);}
+                return true;
+            }
+            if(Player.GetHealth()<Player.GetMaxHealth()*3/4
+                &&Player.GetMana()>NativeWadRules::RejuvenateCost+50)
+            {
+                if(Player.IsInventoryOpen()){Press(Player,EKeys::I);}
+                else{CastCampaignRejuvenate(Player);}
+                return true;
+            }
+            // Blood Shield protects against the authored Druid poison, not
+            // physical Elf arrows. Keep enough mana for one healing cast.
+            if(Player.HasRune(5)&&Player.HasRune(2)&&Player.GetMana()>2050
+                &&Player.GetOwnedEffectRemaining(TEXT("spell:81"))<15.0)
+            {
+                CastNamedBloodShield(Player,2000);
+                return true;
+            }
+            if(Player.IsInventoryOpen()||Player.GetEquippedWeapon()!=BestReviewMeleeWeapon(Player))
+            {ReadyCampaignItem(Player,BestReviewMeleeWeapon(Player));return true;}
+            return false;
+        }
+
+        bool NamedL22BookApproach(const UWorld& Current) const
+        {
+            if(!bNamedCampaign||!Current.GetMapName().EndsWith(TEXT("L22"))){return false;}
+            for(int32 I=0;I<UE_ARRAY_COUNT(L22TownRoute);++I)
+            {
+                if(L22TownRoute[I].Action==EL22Action::Switch)
+                {return NextPoint>=I-5;}
+            }
+            return false;
+        }
+
+        bool ControlNamedL22PoisonGroup(UWorld& Current,ANativeWadPlayer& Player)
+        {
+            const double Now=Current.GetTimeSeconds();
+            if(!NamedL22BookApproach(Current)||Now<NamedConfuseCastAt||Player.GetMana()<=175
+                ||!Player.HasRune(2)||!Player.HasRune(5)){return false;}
+            ANativeWadGuardian* Threat=nullptr;double Nearest=140.0*140.0;
+            for(TActorIterator<ANativeWadGuardian> Enemy(&Current);Enemy;++Enemy)
+            {
+                const int32 Type=Enemy->GetSourceType();
+                const double Distance=FVector::DistSquared2D(Player.GetActorLocation(),Enemy->GetActorLocation());
+                if((Type==46075||Type==33787)&&!Enemy->IsDefeated()&&!Enemy->IsHidden()
+                    &&Enemy->HasAcquiredTarget()&&Enemy->CanSeePlayer(Player)&&Distance<Nearest
+                    &&FMath::Abs(Enemy->GetActorLocation().Z-Player.GetActorLocation().Z)<96.0)
+                {Threat=*Enemy;Nearest=Distance;}
+            }
+            if(!Threat){return false;}
+            Stop(Player);SetCombatStrafe(Player,0);
+            if(bCombatBacking){SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false;}
+            // This optional group need not die to operate the switch or collect
+            // the journal. Source25 drops acquisition/turns it; it is NOT a stun.
+            // Resume the authored walk between attempts instead of pursuing it
+            // into a corner and spending the whole reserve on healing poison.
+            NamedCombatWalk.Reset();NamedCombatTarget.Reset();
+            if(Player.IsInventoryOpen()){Press(Player,EKeys::I);}
+            else if(Player.GetRunes().IsEmpty()){Press(Player,EKeys::NumPadTwo);}
+            else if(Player.GetRunes()==TEXT("2")){Press(Player,EKeys::NumPadFive);}
+            else if(Player.GetRunes()==TEXT("25"))
+            {
+                Aim(Player,Threat->GetActorLocation()+FVector::UpVector*Threat->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.65);
+                Press(Player,EKeys::RightMouseButton);NamedConfuseCastAt=Now+0.75;
+                UE_LOG(LogTemp,Display,TEXT("Named L22 ordinary Confuse25 attempt against optional live %s type%d at %.1fu, HP%d MP%d; continue journal route between casts, no kill claimed."),
+                    *Threat->GetEncounterName(),Threat->GetSourceType(),FMath::Sqrt(Nearest),Player.GetHealth(),Player.GetMana());
+            }
+            else{Press(Player,EKeys::BackSpace);}
+            return true;
+        }
+
         bool HandleNamedQuestCombat(UWorld& Current,ANativeWadPlayer& Player)
         {
             using namespace NativeWadRules;
@@ -9187,6 +9313,8 @@ namespace
             const auto Eligible=[&](ANativeWadGuardian& Enemy)
             {
                 if (Enemy.IsDefeated()||Enemy.IsHidden()||!Enemy.HasAcquiredTarget()||!Enemy.CanSeePlayer(Player)) { return false; }
+                if(NamedL22BookApproach(Current)&&(Enemy.GetSourceType()==46075||Enemy.GetSourceType()==33787))
+                {return false;} // Control/pass this optional group; source book objective has no kill gate.
                 const double Distance=FVector::DistSquared2D(Player.GetActorLocation(),Enemy.GetActorLocation());
                 if (Distance>=FMath::Square(double(FMath::Max(500,Enemy.GetEncounterProfile().BoltRange)))) { return false; }
                 // On L301 the bank/current route is the approach to distant
@@ -10281,8 +10409,8 @@ namespace
             if (bNamedCampaign&&!bL22Journey&&!bNamedRavineRested&&NextPoint==0&&Current.GetMapName().EndsWith(TEXT("L531")))
             {
                 if (RestNamedCharacter(Current,Player)) { RiverProgressTime=FPlatformTime::Seconds();return true; }
-                bNamedRavineRested=true;
-                if (Player.SaveWadCheckpoint(TEXT("NativeWadNamedL531Review")))
+                bNamedRavineRested=NamedRestComplete(Player);
+                if (bNamedRavineRested&&Player.SaveWadCheckpoint(TEXT("NativeWadNamedL531Review")))
                 { UE_LOG(LogTemp,Display,TEXT("Saved actual named first-quest L531 arrival/recovery for process-restart continuation.")); }
             }
             if (!bTrailArrived && &Current != SourceWorld.Get())
@@ -10365,13 +10493,24 @@ namespace
             {
                 if (RestNamedCharacter(Current,Player)) { RiverProgressTime=FPlatformTime::Seconds();return true; }
                 if (!bObservedStartupLiftReturn) { Stop(Player);RiverProgressTime=FPlatformTime::Seconds();return true; }
-                bNamedL31Rested=true;
-                if (Player.SaveWadCheckpoint(TEXT("NativeWadNamedL31Review")))
+                bNamedL31Rested=NamedRestComplete(Player);
+                if (bNamedL31Rested&&Player.SaveWadCheckpoint(TEXT("NativeWadNamedL31Review")))
                 { UE_LOG(LogTemp,Display,TEXT("Saved actual named first-quest L31 recovery after observing original startup lift timing.")); }
             }
             const bool bCommittedJump=Trail.IsValidIndex(NextPoint)&&Trail[NextPoint].Action==ETrailAction::Leap&&bTrailActionPressed;
             const bool bRavineBypass=bNamedCampaign&&Current.GetMapName().EndsWith(TEXT("L531"))&&NextPoint>=12;
             const bool bTimedPlate=bNamedCampaign&&Current.GetMapName().EndsWith(TEXT("L31"))&&NextPoint>=13&&NextPoint<=16;
+            if(bNamedCampaign&&Current.GetMapName().EndsWith(TEXT("L531"))&&!bRavineBypass
+                &&Trail.IsValidIndex(NextPoint)&&Trail[NextPoint].Action==ETrailAction::Walk
+                &&(bNamedRavineRecovering||Player.GetHealth()<Player.GetMaxHealth()*3/4||Player.GetMana()<1500))
+            {
+                // Arrival can be threatened before it is fully recovered.
+                // Retry in actual cleared cover along the authored approach;
+                // an unsafe rest never sets the completion flag.
+                bNamedRavineRecovering=RestNamedCharacter(Current,Player);
+                if(bNamedRavineRecovering){RiverProgressTime=FPlatformTime::Seconds();return true;}
+                bNamedRavineRested|=NamedRestComplete(Player);
+            }
             if (bNamedCampaign&&!bCommittedJump&&!bRavineBypass&&!bTimedPlate&&HandleNamedQuestCombat(Current,Player))
             { RiverProgressTime=FPlatformTime::Seconds();return true; }
             if (bRavineBypass||bTimedPlate)
@@ -10381,7 +10520,14 @@ namespace
                 NamedCombatWalk.Reset();NamedCombatTarget.Reset();
                 // Finish the authored traversal/timed input while using self
                 // recovery; optional targets must not interrupt the sequence.
-                if (Trail[NextPoint].Action==ETrailAction::Walk&&Player.GetHealth()<Player.GetMaxHealth()*3/5)
+                if(bRavineBypass&&PrepareNamedRavineSurvival(Player))
+                {
+                    RiverProgressTime=FPlatformTime::Seconds();
+                    // Keep walking while using a self spell, but finish the
+                    // input/gear action before another stationary capture or E.
+                    if(Trail[NextPoint].Action!=ETrailAction::Walk){Stop(Player);return true;}
+                }
+                else if (bTimedPlate&&Trail[NextPoint].Action==ETrailAction::Walk&&Player.GetHealth()<Player.GetMaxHealth()*3/5)
                 {
                     const int32 Supply=OwnedReviewManaSupply(Player);
                     if (Player.GetMana()<=NativeWadRules::RejuvenateCost+50&&Supply)
@@ -15005,7 +15151,7 @@ namespace
             APlayerController* Controller = Current ? Current->GetFirstPlayerController() : nullptr;
             ANativeWadPlayer* Player = Controller ? Cast<ANativeWadPlayer>(Controller->GetPawn()) : nullptr;
             const double Now = FPlatformTime::Seconds();
-            if (Now - StartTime > (bFreshCampaign || CampaignRoute || CampaignLaunch ? 900.0
+            if (Now - StartTime > (bWholeCampaign ? 3600.0 : bFreshCampaign || CampaignRoute || CampaignLaunch ? 900.0
                 : bRiverReview || bRavineReview || TownReview == ETownReview::Tour || TownReview == ETownReview::Failure
                 ? 270.0 : bSlice ? 180.0 : 120.0))
             {

@@ -694,3 +694,18 @@ Loop 11 in progress: source descriptor feedback import/runtime consumers, origin
 - Independent earned L22 branches: normal G leaves the actual book behind for an empty-handed return; failure reload/normal Quest+Accept launches fresh L30 with old quest snapshots cleared. Separate successful turn-in consumes the book and awards exactly ten gold, no XP; fresh-process results do not replay the reward. These are independent branches, not a continuous failure-to-completion replay. Owned Blood Shield/Confuse and physical source plate/door actions preserve live encounters.
 - Review route corrections: open L25 entrance door 145; compare revival with authored spawn rather than the previous standing position; turn back when physically entering the L22 exit plate has already opened gate 193 rather than forcing an unnecessary approach into the guard.
 - All four original earned save files retain their initial SHA256 hashes. Automation stayed muted. Evidence and native-policy/multiplayer limits: ReviewArtifacts/Loop12-verification.json and Loop12-defeat-source-audit.json. Loop 13 and the original Loop 4 Editor route remain open; no release installer was rebuilt.
+
+
+### 2026-12-05 - Loop 13 started
+
+- Starting current standalone Win64 Development package with cooked campaign maps and full automation logs. The published v0.02 installer is unchanged.
+- Acceptance: one normally created original-class character, empty isolated profile, all seven quests in one process without checkpoint continuation, then a second process reopens the final Town save. Diagnostic retries do not count as continuity.
+- Auditing whole-campaign review routes and the previously failed first-quest L531 approach. Loop 13 stays open until the packaged route and final restart pass.
+
+- Audit: use NamedCampaignChain for original roster/Create/Priest/name/Begin and seven quests. The frontend legitimately reloads its just-created canonical slot once before L30; continuity rejects later saved-game continuation. Existing final reload has fixed level/XP assumptions and limited fields, so a strict named player/world witness comparator is being added without expanding gameplay APIs.
+
+- Baseline diagnostic (Editor, FixedSeed, empty profile) traversed L30, L301, L531 and L31 continuously, including three L531 jumps, then reached L22. It was defeated at route point 84 near (-1772,2180) by Thing 64's authored missile. This is a failed diagnostic, not packaged completion; the exact ranged-threat/resource situation is under review.
+
+- Current Windows Development package built successfully: full cook/stage/archive 829 seconds; code-only verification-tool rebuild/stage/archive 105 seconds. All 30 maps cooked, zero cook errors. Editor build and all 241 WAD tests pass.
+- Added guarded Loop 13 observer/reload verification, per-attempt empty-profile/hash launcher, explicit Lost City wand-shot proof, and bounded source-input rest/control tactics. Bootstrap creation observation passes in an Editor diagnostic; whole packaged campaign and strict final reload remain open.
+- First-quest tactic is source-faithful: Jugurtha/Ulfilas do not have to die for the original journal objective. Late corridor uses normal owned Confuse while walking; no named-guard kill is claimed when bypassed. Exiguus/Elymas required encounters retain normal player combat. Final results must distinguish diagnostics from continuous package proof.

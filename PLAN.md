@@ -44,7 +44,16 @@ Loop 12 ownership note: carried item/accessory owners belong to the defeated pla
 
 ## Current continuation checkpoint
 
-Loop 12 is complete. All 241 WAD tests, Editor/Game Development builds, the three-process earned L25 recovery and four independent earned L22 quest-return/restart reviews pass. Source defeat rules, expired effects while dead, replacement snapshots and exact collision-safe revival are fixed; missing mana-drain quiver 150 rules/world art are saved with the source. See ReviewArtifacts/Loop12-verification.json and Loop12-defeat-source-audit.json. Original earned checkpoints are unchanged. Loop 13 is next: rebuild the Windows package and complete all seven quests continuously from an empty profile, then reopen the final save in another process. The original Editor hitch/wall location remains open under Loop 4. Published v0.02 was not rebuilt with this pass; the low-health L531 retry and remaining parity backlog are not complete.
+Loop 13 is in progress. A current standalone Windows Development package is cooking all 30 maps. The named whole-campaign controller is being audited and tested from an empty isolated profile; interrupted resting must not count as full recovery. Verification will record the continuous map/quest sequence and compare the final named character and archived world state after a separate process restart. Loop 12 remains complete with 241 passing WAD tests and its evidence in ReviewArtifacts/Loop12-verification.json. Keep Loop 13 open until the actual packaged run and strict final reload pass. The original Editor hitch/wall location remains open under Loop 4. Published v0.02 is unchanged, and the remaining feature-parity backlog is not complete.
+
+### Loop 13 verification checkpoints
+
+- [x] Build the current standalone Win64 Development package with all 30 cooked maps and compiled campaign-verification tools. Editor build and all 241 WAD tests pass. Build logs: Saved/Logs/Loop13-Package-Build.log and Loop13-Package-Verification-Build.log. The published v0.02 installer remains unchanged.
+- [ ] Complete the original named Priest's seven quests in one packaged process from an empty profile. Record ordered map entries, exact Town rewards and the actual final checkpoint. The frontend's one reload of its newly created canonical slot is part of normal Create/Begin; no later save continuation is permitted.
+- [ ] Reopen that final checkpoint in a second process using the same executable/content hashes. Compare named advancement, item and equipment owners, auxiliary data, journal/notes, ledger, spell durations and all 30 archived worlds; dismiss the result without an extra reward.
+- [ ] Inspect rendered final evidence, archive the verification report, and commit/push the completed Loop 13 result. Keep the overarching loop open until every check passes.
+
+Run `scripts/verify_native_campaign.ps1 -PackageRoot Saved/Builds/Loop13-Current-Win64/Windows -Name Loop13-<unique-name>` for the fresh campaign. Reuse that name with `-Phase Reload -Render` only after it passes. The launcher uses normal creation and `NamedCampaignChain`, requires the actual Lost City wand shot, keeps sound muted, and never copies a pre-existing save into the fresh profile. The campaign uses fixed 60 Hz simulation without rendered frames; the separate final reload can capture the actual rendered Town interface. Inspect the explicit JSON/log results, not only the process exit code.
 
 ### Loop 12 review commands
 
