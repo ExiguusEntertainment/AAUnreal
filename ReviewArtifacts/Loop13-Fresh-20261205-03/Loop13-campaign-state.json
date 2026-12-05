@@ -1,0 +1,85 @@
+{
+	"character_name": "Loop9 Priest?",
+	"initial_xp": 0,
+	"initial_level": 1,
+	"schema": 1,
+	"passed": false,
+	"complete": false,
+	"error": "",
+	"bootstrap_named_begin_loads": 1,
+	"maps": [ 30, 301, 531, 31, 22, 25, 20, 60, 64 ],
+	"entries": [
+		{
+			"map": 30,
+			"xp": 0,
+			"wallet": 116,
+			"active_quest": 0
+		},
+		{
+			"map": 301,
+			"xp": 10412,
+			"wallet": 116,
+			"active_quest": 0
+		},
+		{
+			"map": 531,
+			"xp": 15179,
+			"wallet": 116,
+			"active_quest": 0
+		},
+		{
+			"map": 31,
+			"xp": 17370,
+			"wallet": 116,
+			"active_quest": 0
+		},
+		{
+			"map": 22,
+			"xp": 24029,
+			"wallet": 116,
+			"active_quest": 0
+		},
+		{
+			"map": 25,
+			"xp": 49162,
+			"wallet": 1116,
+			"active_quest": 1
+		},
+		{
+			"map": 20,
+			"xp": 49162,
+			"wallet": 1116,
+			"active_quest": 1
+		},
+		{
+			"map": 60,
+			"xp": 49162,
+			"wallet": 1116,
+			"active_quest": 1
+		},
+		{
+			"map": 64,
+			"xp": 49162,
+			"wallet": 1316,
+			"active_quest": 2
+		}
+	],
+	"returns": [
+		{
+			"quest": 0,
+			"last_map": 22,
+			"gold_reward": 10,
+			"xp_reward": 0,
+			"xp_after": 49162,
+			"wallet_after": 1116
+		},
+		{
+			"quest": 1,
+			"last_map": 60,
+			"gold_reward": 20,
+			"xp_reward": 0,
+			"xp_after": 49162,
+			"wallet_after": 3116
+		}
+	]
+}

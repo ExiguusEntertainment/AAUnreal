@@ -1,0 +1,7 @@
+﻿{
+    "phase":  "Campaign",
+    "processId":  8808,
+    "startedUtc":  "2026-12-05T08:57:08.6289919Z",
+    "fixedSimulationHz":  60,
+    "benchmarkUncapped":  true
+}

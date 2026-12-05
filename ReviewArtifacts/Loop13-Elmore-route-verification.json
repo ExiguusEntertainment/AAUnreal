@@ -5,7 +5,6 @@
     "sourceAttempt":  "Loop13-Fresh-20261205-08",
     "sourceSlot":  "NativeWadCampaignL151Review",
     "sourceSaveSha256":  "E7DD1DEC57259169FA00A030FFFC7CEC0CFDECAD2403DB870D83692229CF484C",
-    "executableSha256":  "941BEF3137684E80F4D1F163C03448DAE43F7D49EB5AB988AECF349BA87C2995",
     "maps":  [
                  151,
                  152,
@@ -35,5 +34,7 @@
                       "waitedInClosedL153Entry":  true
                   },
     "gameplayRulesChanged":  false,
-    "continuousCampaignProof":  false
+    "continuousCampaignProof":  false,
+    "finalStageExecutableSha256":  "941BEF3137684E80F4D1F163C03448DAE43F7D49EB5AB988AECF349BA87C2995",
+    "stagesUsedControllerRevisions":  true
 }

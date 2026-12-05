@@ -732,7 +732,7 @@ namespace
         {ECampaignAction::Rejuvenate, {0, 0, 2800}}, {ECampaignAction::ManaAtLeast, {0, 0, 4200}},
         {ECampaignAction::Use, {-162, -138, 139}}, {ECampaignAction::Floor, {0, 0, 96}, 138},
         {ECampaignAction::Walk, {-457, 315, 0}}, {ECampaignAction::Walk, {-1145, 699, 0}},
-        {ECampaignAction::Walk, {-1993, 739, 0}}, {ECampaignAction::Walk, {-2025, 803, 0}},
+        {ECampaignAction::Walk, {-2005, 739, 0}}, {ECampaignAction::Walk, {-2025, 803, 0}},
         {ECampaignAction::Walk, {-2025, 1819, 0}}, {ECampaignAction::Walk, {-1865, 2339, 0}},
         {ECampaignAction::Walk, {-849, 2915, 0}}, {ECampaignAction::Walk, {-584, 2940, 0}},
         {ECampaignAction::Jump, {-460, 2940, 0}, 123},
@@ -1112,7 +1112,7 @@ namespace
         {ECampaignAction::Walk, {-176, 1788, 0}}, {ECampaignAction::Walk, {132, 1788, 0}},
         {ECampaignAction::Use, {172, 1788, 235}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 218},
         {ECampaignAction::Walk, {248, 1732, 0}}, {ECampaignAction::Walk, {368, 1596, 0}},
-        {ECampaignAction::Walk, {360, 1540, 0}}, {ECampaignAction::Walk, {272, 1492, 0}},
+        {ECampaignAction::Walk, {368, 1528, 0}}, {ECampaignAction::Walk, {272, 1492, 0}},
         {ECampaignAction::Walk, {-37, 1465, 0}}, {ECampaignAction::Use, {-37, 1425, 163}},
         {ECampaignAction::UseFlightItem, {}, 361, TEXT("conceal before opening the eastern L32 cross-room")},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 206},
@@ -1167,7 +1167,7 @@ namespace
         {ECampaignAction::Walk, {-528, 2296, 0}}, {ECampaignAction::Walk, {-440, 1832, 0}},
         {ECampaignAction::Jump, {-392, 1800, 0}, 60},
         {ECampaignAction::Walk, {120, 1824, 0}}, {ECampaignAction::Walk, {196, 1800, 0}},
-        {ECampaignAction::Walk, {196, 2308, 0}},
+        {ECampaignAction::Walk, {212, 2312, 0}},
         {ECampaignAction::Use, {236, 2348, 23}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 57},
         {ECampaignAction::UseFlightItem, {}, 361, TEXT("refresh L71 concealment for the final creature-lined corridor")},
         {ECampaignAction::Walk, {456, 2856, 0}}, {ECampaignAction::Walk, {696, 3232, 0}},
@@ -1187,8 +1187,9 @@ namespace
         {ECampaignAction::Walk, {-472, 497, 0}},
         {ECampaignAction::Use, {-432, 497, -165}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 25},
         {ECampaignAction::Walk, {-352, 464, 0}},
-        {ECampaignAction::Walk, {-240, 320, 0}}, {ECampaignAction::Walk, {-208, 184, 0}},
-        {ECampaignAction::Walk, {48, 136, 0}}, {ECampaignAction::Walk, {168, 176, 0}},
+        {ECampaignAction::Walk, {-240, 320, 0}}, {ECampaignAction::Walk, {-224, 176, 0}},
+        {ECampaignAction::Walk, {48, 136, 0}}, {ECampaignAction::Walk, {64, 176, 0}},
+        {ECampaignAction::Walk, {168, 176, 0}},
         {ECampaignAction::UseFlightItem, {}, 361, TEXT("refresh L70 concealment before crossing the eastern rock ring")},
         // Stay in the gaps between the ring rocks and enter the stair lane
         // from the north. Its solid side walls cannot be crossed laterally.
@@ -1211,7 +1212,8 @@ namespace
         {ECampaignAction::Walk, {544, 144, 0}}, {ECampaignAction::Walk, {384, 144, 0}},
         {ECampaignAction::Walk, {384, 112, 0}}, {ECampaignAction::Walk, {224, 112, 0}},
         {ECampaignAction::Walk, {224, 144, 0}},
-        {ECampaignAction::Walk, {120, 176, 0}}, {ECampaignAction::Walk, {-72, 128, 0}},
+        {ECampaignAction::Walk, {208, 176, 0}}, {ECampaignAction::Walk, {120, 176, 0}},
+        {ECampaignAction::Walk, {-72, 128, 0}},
         {ECampaignAction::Walk, {-200, 176, 0}}, {ECampaignAction::Walk, {-232, 240, 0}},
         {ECampaignAction::Walk, {-200, 392, 0}}, {ECampaignAction::Walk, {-92, 495, 0}},
         // Approach from below the switch: the direct diagonal clips its raised pedestal at (384, 592).
@@ -1245,8 +1247,9 @@ namespace
         {ECampaignAction::Walk, {1490, 2720, 0}}, {ECampaignAction::Walk, {1397, 2720, 0}},
         {ECampaignAction::Jump, {1362, 2720, 0}, 40},
         {ECampaignAction::Walk, {1368, 2838, 0}}, {ECampaignAction::Walk, {1328, 3028, 0}},
-        {ECampaignAction::Walk, {1160, 3108, 0}}, {ECampaignAction::Walk, {656, 3132, 0}},
-        {ECampaignAction::Walk, {440, 3156, 0}}, {ECampaignAction::Walk, {86, 2275, 0}},
+        {ECampaignAction::Walk, {1160, 3108, 0}}, {ECampaignAction::Walk, {656, 3120, 0}},
+        {ECampaignAction::Walk, {544, 3156, 0}}, {ECampaignAction::Walk, {440, 3156, 0}},
+        {ECampaignAction::Walk, {86, 2275, 0}},
         {ECampaignAction::Walk, {-18, 2275, 0}},
         // Circle the north end of the 48-unit rise through the authored 8/22/10-unit steps.
         {ECampaignAction::Walk, {-88, 2596, 0}}, {ECampaignAction::Walk, {-88, 2916, 0}},
@@ -1305,7 +1308,8 @@ namespace
         {ECampaignAction::Walk, {404, -1858, 0}},
         {ECampaignAction::Walk, {302, -1808, 0}}, {ECampaignAction::Use, {252, -1808, 884}},
         {ECampaignAction::Ceiling, {0, 0, 444}, 41, TEXT("L40's two switches open gate 41")},
-        {ECampaignAction::Walk, {232, -1874, 0}}, {ECampaignAction::Walk, {148, -1780, 0}},
+        {ECampaignAction::Walk, {232, -1874, 0}}, {ECampaignAction::Walk, {176, -1880, 0}},
+        {ECampaignAction::Walk, {148, -1780, 0}}, {ECampaignAction::Walk, {32, -1784, 0}},
         {ECampaignAction::Walk, {32, -1754, 0}}, {ECampaignAction::Walk, {32, -1594, 0}},
         {ECampaignAction::Walk, {32, -690, 0}}, {ECampaignAction::Walk, {0, -340, 0}},
         {ECampaignAction::Jump, {-24, -270, 0}, 65}, {ECampaignAction::Walk, {-24, -128, 0}},
@@ -1552,11 +1556,12 @@ namespace
         {ECampaignAction::Rejuvenate, {0, 0, 1950}}, {ECampaignAction::ManaAtLeast, {0, 0, 3200}},
         {ECampaignAction::Walk, {1446, 2066, 0}}, {ECampaignAction::Use, {1446, 2019, 121}},
         {ECampaignAction::OpenDoor, {0, 0, 64}, 50}, {ECampaignAction::Walk, {1446, 1992, 0}},
-        {ECampaignAction::Walk, {1470, 1816, 0}}, {ECampaignAction::Walk, {1742, 1488, 0}},
-        {ECampaignAction::Walk, {1734, 1320, 0}}, {ECampaignAction::Walk, {1638, 1032, 0}},
-        {ECampaignAction::Walk, {1630, 1024, 0}}, {ECampaignAction::Walk, {822, 608, 0}},
+        {ECampaignAction::Walk, {1470, 1816, 0}}, {ECampaignAction::Walk, {1770, 1460, 0}},
+        {ECampaignAction::Walk, {1770, 1272, 0}}, {ECampaignAction::Walk, {1680, 960, 0}},
+        {ECampaignAction::Walk, {1080, 800, 0}}, {ECampaignAction::Walk, {822, 608, 0}},
         {ECampaignAction::Walk, {742, 544, 0}}, {ECampaignAction::Walk, {-274, 544, 0}},
-        {ECampaignAction::Walk, {-602, 504, 0}}, {ECampaignAction::Walk, {-658, 448, 0}},
+        {ECampaignAction::Walk, {-470, 548, 0}}, {ECampaignAction::Walk, {-602, 504, 0}},
+        {ECampaignAction::Walk, {-690, 450, 0}},
         {ECampaignAction::Walk, {-634, 312, 0}}, {ECampaignAction::Walk, {-390, 66, 0}},
         {ECampaignAction::Jump, {-390, -45, 0}, 106}, {ECampaignAction::Walk, {-421, -107, 0}},
         {ECampaignAction::Pickup, {-388, -130, 140}, NativeWadRules::ElmoreKey6, TEXT("the L152 reservoir key")},
@@ -1577,14 +1582,16 @@ namespace
         {ECampaignAction::Fly, {-302, -258, 170}}, {ECampaignAction::Fly, {-565, -135, 170}},
         // Use the earned flight to leave Elmore's bank instead of landing beside
         // his normal-damage resistance. Wait in the next map's closed entry.
-        {ECampaignAction::Fly, {-658, 448, 170}}, {ECampaignAction::Fly, {-490, 536, 170}},
+        {ECampaignAction::Fly, {-690, 450, 170}}, {ECampaignAction::Fly, {-490, 536, 170}},
         {ECampaignAction::Fly, {-378, 488, 170}}, {ECampaignAction::Fly, {-42, 49, 85}},
         {ECampaignAction::Use, {-48, -3, 40}}, {ECampaignAction::OpenDoor, {0, 0, 120}, 54},
         {ECampaignAction::Fly, {-25, -94, 85}}, {ECampaignAction::Fly, {-16, -250, 85}},
     };
     const FCampaignAction Campaign153[] = {
         {ECampaignAction::FlightEnded, {}, INDEX_NONE, TEXT("L153's closed entry lets carried flight expire before grounded traversal")},
-        {ECampaignAction::Rejuvenate, {0, 0, 2050}}, {ECampaignAction::ManaAtLeast, {0, 0, 3200}},
+        // Recover in the closed entry before the original scripted missile
+        // passage. The old minimum assumed a healthier arrival checkpoint.
+        {ECampaignAction::Rejuvenate, {0, 0, 99999}}, {ECampaignAction::ManaAtLeast, {0, 0, 3200}},
         {ECampaignAction::Walk, {1552, 2433, 0}}, {ECampaignAction::Use, {1552, 2395, 64}},
         {ECampaignAction::OpenDoor, {0, 0, 75}, 66}, {ECampaignAction::Walk, {1466, 2216, 0}},
         {ECampaignAction::Walk, {531, 1895, 0}}, {ECampaignAction::Walk, {471, 1891, 0}},
@@ -1757,8 +1764,8 @@ namespace
         {ECampaignAction::Walk, {1207, 1538, 0}}, {ECampaignAction::Walk, {1235, 1398, 0}},
         {ECampaignAction::Walk, {1523, 1210, 0}}, {ECampaignAction::Walk, {1507, 990, 0}},
         {ECampaignAction::Walk, {1479, 962, 0}}, {ECampaignAction::Walk, {1323, 982, 0}},
-        {ECampaignAction::Walk, {1291, 1014, 0}}, {ECampaignAction::Walk, {1267, 1178, 0}},
-        {ECampaignAction::Walk, {1079, 1186, 0}}, {ECampaignAction::Walk, {1001, 1039, 0}},
+        {ECampaignAction::Walk, {1291, 1014, 0}}, {ECampaignAction::Walk, {1267, 1194, 0}},
+        {ECampaignAction::Walk, {1067, 1186, 0}}, {ECampaignAction::Walk, {1001, 1039, 0}},
         {ECampaignAction::Walk, {981, 766, 0}}, {ECampaignAction::Use, {981, 729, 43}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 13}, {ECampaignAction::Walk, {923, 678, 0}},
         {ECampaignAction::Walk, {415, 302, 0}}, {ECampaignAction::Walk, {100, 284, 0}},
@@ -1770,7 +1777,7 @@ namespace
         {ECampaignAction::Walk, {-389, 786, 0}},
         {ECampaignAction::Use, {-429, 786, 43}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 45},
         {ECampaignAction::Walk, {-480, 786, 0}}, {ECampaignAction::Walk, {-481, 862, 0}},
-        {ECampaignAction::Walk, {-465, 970, 0}}, {ECampaignAction::Walk, {-257, 1022, 0}},
+        {ECampaignAction::Walk, {-465, 986, 0}}, {ECampaignAction::Walk, {-257, 1022, 0}},
         {ECampaignAction::Walk, {1, 1023, 0}}, {ECampaignAction::Use, {29, 1023, 44}},
         {ECampaignAction::Floor, {0, 0, 16}, 48, TEXT("L75's exit switch lowers the first lift")},
         {ECampaignAction::Walk, {-469, 974, 0}}, {ECampaignAction::Walk, {-749, 167, 0}},
@@ -1784,7 +1791,7 @@ namespace
         {ECampaignAction::Rejuvenate, {0, 0, 2700}}, {ECampaignAction::ManaAtLeast, {0, 0, 2200}},
         {ECampaignAction::Walk, {-1210, -674, 0}}, {ECampaignAction::Use, {-1210, -708, 210}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 192}, {ECampaignAction::Walk, {-1165, -734, 0}},
-        {ECampaignAction::Walk, {-1117, -734, 0}}, {ECampaignAction::Walk, {-957, -526, 0}},
+        {ECampaignAction::Walk, {-1101, -734, 0}}, {ECampaignAction::Walk, {-957, -526, 0}},
         {ECampaignAction::Walk, {-957, -442, 0}}, {ECampaignAction::Walk, {-931, -370, 0}},
         {ECampaignAction::Walk, {-864, -326, 0}}, {ECampaignAction::Walk, {-709, -174, 0}},
         {ECampaignAction::Walk, {-499, -48, 0}},
@@ -1820,13 +1827,13 @@ namespace
         {ECampaignAction::Walk, {3334, 2432, 0}}, {ECampaignAction::Walk, {3734, 3104, 0}},
         {ECampaignAction::Use, {3780, 3104, 43}}, {ECampaignAction::OpenDoor, {0, 0, 60}, 172},
         {ECampaignAction::Walk, {4294, 3120, 0}}, {ECampaignAction::Walk, {4318, 3168, 0}},
-        {ECampaignAction::Walk, {4302, 3592, 0}}, {ECampaignAction::Walk, {4266, 3616, 0}},
+        {ECampaignAction::Walk, {4302, 3608, 0}}, {ECampaignAction::Walk, {4266, 3616, 0}},
         {ECampaignAction::Use, {4224, 3616, 43}}, {ECampaignAction::OpenDoor, {0, 0, 60}, 229},
         {ECampaignAction::Walk, {4142, 3600, 0}}, {ECampaignAction::Walk, {4040, 3340, 0}},
         {ECampaignAction::Pickup, {4040, 3376, 12}, NativeWadRules::Key1, TEXT("the original L12 key")},
         {ECampaignAction::Walk, {4150, 3616, 0}}, {ECampaignAction::Use, {4192, 3616, 43}},
         {ECampaignAction::OpenDoor, {0, 0, 60}, 229}, {ECampaignAction::Walk, {4294, 3600, 0}},
-        {ECampaignAction::Walk, {4318, 3552, 0}}, {ECampaignAction::Walk, {4302, 3128, 0}},
+        {ECampaignAction::Walk, {4318, 3552, 0}}, {ECampaignAction::Walk, {4302, 3112, 0}},
         {ECampaignAction::Walk, {4254, 3104, 0}}, {ECampaignAction::Walk, {3838, 3104, 0}},
         {ECampaignAction::Use, {3796, 3104, 43}}, {ECampaignAction::OpenDoor, {0, 0, 60}, 172},
         {ECampaignAction::Walk, {3502, 3128, 0}},
@@ -2212,6 +2219,7 @@ namespace
         TWeakObjectPtr<ANativeWadGuardian> ElementalTarget;
         TOptional<FVector2D> CampaignObstacleDetour;
         TOptional<FVector2D> CampaignObstacleAfter;
+        double CampaignObstacleAcceptance=0;
         TWeakObjectPtr<ANativeWadGuardian> WalkBlockingEnemy;
         TWeakObjectPtr<UWorld> CampaignWalkPathWorld;
         int32 CampaignWalkPathPoint=INDEX_NONE;
@@ -7123,7 +7131,9 @@ namespace
             if(!Player.GetCharacterMovement()->IsMovingOnGround()){return false;}
             const FVector Start=Player.GetActorLocation(),Goal(Target.X,Target.Y,Start.Z);
             const double Distance=FVector::Dist2D(Start,Goal);
-            if(Distance>256.0){return false;}
+            // The entire pending leg is checked below. A long clear corridor
+            // needs no incidental combat backtrack solely because of length.
+            if(!FMath::IsFinite(Distance)){return false;}
             const auto* Capsule=Player.GetCapsuleComponent();FHitResult Hit;
             const auto Shape=FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(),Capsule->GetScaledCapsuleHalfHeight());
             const FCollisionQueryParams Query(SCENE_QUERY_STAT(CampaignWalkRejoin),false,&Player);
@@ -7133,6 +7143,11 @@ namespace
                 ||World->OverlapBlockingTestByChannel(Goal,FQuat::Identity,ECC_Pawn,Shape,Query,Responses)){return false;}
             const int32 Count=FMath::Max(1,FMath::CeilToInt(Distance/8.0));
             const double Feet=Start.Z-Capsule->GetScaledCapsuleHalfHeight();
+            const int32 StartSector=Level.FindWadSector(FVector2D(Start));FVector2D StartHeights;
+            if(!Level.GetSectorSurfaceHeights(StartSector,StartHeights)){return false;}
+            const double StartFloor=Level.GetActorLocation().Z+Level.GetWalkingHeight(StartSector);
+            if(FMath::Abs(StartFloor-Feet)>24.0){return false;}
+            double PreviousFloor=StartFloor;
             for(int32 I=0;I<=Count;++I)
             {
                 const FVector Point=FMath::Lerp(Start,Goal,double(I)/Count);
@@ -7140,9 +7155,12 @@ namespace
                 if(!Level.GetSectorSurfaceHeights(Sector,Heights)){return false;}
                 const double Floor=Level.GetActorLocation().Z+Level.GetWalkingHeight(Sector);
                 const double Ceiling=Level.GetActorLocation().Z+Heights.Y;
-                if(FMath::Abs(Floor-Feet)>24.0||Feet+FMath::Max(60.0,double(Capsule->GetScaledCapsuleHalfHeight()*2))>=Ceiling){return false;}
+                if(FMath::Abs(Floor-PreviousFloor)>24.0
+                    ||Floor+(Feet-StartFloor)+FMath::Max(60.0,double(Capsule->GetScaledCapsuleHalfHeight()*2))>=Ceiling){return false;}
+                PreviousFloor=Floor;
             }
-            return true;
+            const FVector SupportedGoal=Goal+FVector::UpVector*(PreviousFloor-StartFloor);
+            return !World->OverlapBlockingTestByChannel(SupportedGoal,FQuat::Identity,ECC_Pawn,Shape,Query,Responses);
         }
         bool ReturnCampaignWalkCombat(ANativeWadLevel& Level,ANativeWadPlayer& Player,const FCampaignAction& Step)
         {
@@ -7155,7 +7173,11 @@ namespace
             ReturnQuery.bFindInitialOverlaps=false;
             if(TailDistance>8.0)
             {
-                const FVector End=FMath::Lerp(ReturnStart,ReturnTail,(TailDistance-8.0)/TailDistance);
+                // Character movement retains a small collision contact margin.
+                // Include it so a body just beyond the eight-unit arrival
+                // boundary cannot stop motion while remaining invisible here.
+                const double ProbeDistance=FMath::Min(TailDistance,TailDistance-8.0+1.0);
+                const FVector End=FMath::Lerp(ReturnStart,ReturnTail,ProbeDistance/TailDistance);
                 Player.GetWorld()->SweepSingleByChannel(ReturnHit,ReturnStart,End,FQuat::Identity,ECC_Pawn,
                     FCollisionShape::MakeCapsule(ReturnCapsule->GetScaledCapsuleRadius(),ReturnCapsule->GetScaledCapsuleHalfHeight()),
                     ReturnQuery,FCollisionResponseParams(ReturnCapsule->GetCollisionResponseToChannels()));
@@ -7163,11 +7185,32 @@ namespace
             const auto LogReturnBlock=[&]()
             {
                 const auto* Controller=Player.GetController<APlayerController>();
-                UE_LOG(LogTemp,Display,TEXT("L%d Walk %d return collision: from %s tail %s distance %.2f; hit %s component %s at %s, hit distance %.2f, velocity %s, actual W %d A %d S %d D %d, cached walking %d backing %d strafe %d."),
+                UE_LOG(LogTemp,Display,TEXT("L%d Walk %d return collision: from %s tail %s distance %.2f; hit %s component %s at %s, hit distance %.2f, velocity %s, actual W %d A %d S %d D %d, cached walking %d backing %d strafe %d, inventory %d paralysis %d mode %d pending %s."),
                     CampaignRoute->Map,NextPoint,*Player.GetActorLocation().ToCompactString(),*ReturnTail.ToCompactString(),TailDistance,
                     *GetNameSafe(ReturnHit.GetActor()),*GetNameSafe(ReturnHit.GetComponent()),*ReturnHit.ImpactPoint.ToCompactString(),ReturnHit.Distance,
                     *Player.GetVelocity().ToCompactString(),Controller&&Controller->IsInputKeyDown(EKeys::W),Controller&&Controller->IsInputKeyDown(EKeys::A),
-                    Controller&&Controller->IsInputKeyDown(EKeys::S),Controller&&Controller->IsInputKeyDown(EKeys::D),bWalking,bCombatBacking,CombatStrafe);
+                    Controller&&Controller->IsInputKeyDown(EKeys::S),Controller&&Controller->IsInputKeyDown(EKeys::D),bWalking,bCombatBacking,CombatStrafe,
+                    Player.IsInventoryOpen(),Player.IsParalyzed(),int32(Player.GetCharacterMovement()->MovementMode),*Player.GetPendingMovementInputVector().ToCompactString());
+                const auto* Movement=Player.GetCharacterMovement();
+                const auto* Support=Movement->CurrentFloor.HitResult.GetComponent();
+                UE_LOG(LogTemp,Display,TEXT("Return movement support %s on %s, friction %d, max speed %.2f, acceleration %s, capsule %.2f/%.2f."),
+                    *GetNameSafe(Support),*GetNameSafe(Movement->CurrentFloor.HitResult.GetActor()),Player.GetWadGroundFriction(Support),
+                    Movement->GetMaxSpeed(),*Movement->GetCurrentAcceleration().ToCompactString(),ReturnCapsule->GetScaledCapsuleRadius(),ReturnCapsule->GetScaledCapsuleHalfHeight());
+                const auto TraceReturnProbe=[&](const TCHAR* ProbeLabel,const FVector& ProbeEnd)
+                {
+                    FCollisionQueryParams FullQuery(ReturnQuery);FullQuery.bFindInitialOverlaps=true;FHitResult Full;
+                    Player.GetWorld()->SweepSingleByChannel(Full,ReturnStart,ProbeEnd,FQuat::Identity,ReturnCapsule->GetCollisionObjectType(),
+                        ReturnCapsule->GetCollisionShape(),FullQuery,FCollisionResponseParams(ReturnCapsule->GetCollisionResponseToChannels()));
+                    const FBoxSphereBounds Bounds=Full.GetComponent()?Full.GetComponent()->Bounds:FBoxSphereBounds();
+                    UE_LOG(LogTemp,Display,TEXT("Return full %s to %s: hit %s component %s distance %.3f penetrating %d depth %.3f, point %s normal %s, center %s extent %s."),
+                        ProbeLabel,*ProbeEnd.ToCompactString(),*GetNameSafe(Full.GetActor()),*GetNameSafe(Full.GetComponent()),Full.Distance,
+                        Full.bStartPenetrating,Full.PenetrationDepth,*Full.ImpactPoint.ToCompactString(),*Full.ImpactNormal.ToCompactString(),
+                        *Bounds.Origin.ToCompactString(),*Bounds.BoxExtent.ToCompactString());
+                };
+                const FVector Direction=(FVector(ReturnTail.X,ReturnTail.Y,ReturnStart.Z)-ReturnStart).GetSafeNormal();
+                TraceReturnProbe(TEXT("tail"),FVector(ReturnTail.X,ReturnTail.Y,ReturnStart.Z));
+                TraceReturnProbe(TEXT("ahead"),ReturnStart+Direction*32.0);
+                TraceReturnProbe(TEXT("goal"),FVector(Step.Target.X,Step.Target.Y,ReturnStart.Z));
             };
             const auto Fail=[&](const TCHAR* Error)
             {LogReturnBlock();bCampaignWalkPathFailed=true;Finish(&Player,Error);return true;};
@@ -7187,6 +7230,25 @@ namespace
                 &&FVector2D::DistSquared(FVector2D(Step.Target),FVector2D(-980,1660))<FMath::Square(200.0))
             {return false;}
             // Actual nearby attackers retain priority over navigation recovery.
+            // The route encounter controller may be between the ordinary I,
+            // equip and attack inputs. Let it retain that live encounter under
+            // its own range/height rules instead of closing its inventory and
+            // starting a retrace between each pair of inputs.
+            if (const auto* Active = RouteCombatTarget.Get(); Active
+                && Active->GetWorld() == Player.GetWorld() && !Active->IsDefeated() && !Active->IsHidden()
+                && !((CampaignRoute->Map == 72 || CampaignRoute->Map == 73) && Player.CanFly())
+                && !((CampaignRoute->Map == 70 || CampaignRoute->Map == 61)
+                    && Player.GetStatusPower(NativeWadRules::InvisibleStatus) > 0))
+            {
+                const int32 Type = CampaignRoute->Map == 72 || CampaignRoute->Map == 73 ? 1011
+                    : CampaignRoute->Map == 70 ? 1014 : CampaignRoute->Map == 61 ? 1023
+                    : CampaignRoute->Map == 153 ? 1007 : INDEX_NONE;
+                const double Range = CampaignRoute->Map == 70 ? 160.0 : CampaignRoute->Map == 61 ? 400.0 : 200.0;
+                if (Active->GetSourceType() == Type
+                    && FVector::DistSquared2D(Active->GetActorLocation(), Player.GetActorLocation()) <= FMath::Square(Range)
+                    && FMath::Abs(Active->GetActorLocation().Z - Player.GetActorLocation().Z) < (CampaignRoute->Map == 61 ? 120.0 : 45.0))
+                { return false; }
+            }
             ANativeWadGuardian* Blocking=ValidatedWalkBlockingEnemy(Player,Step);
             if(auto* TailCreature=CampaignWalkCreature(Player,ReturnHit.GetActor());TailCreature
                 &&(TailCreature->GetEncounterProfile().MeleeDamage>0||TailCreature->GetEncounterProfile().BoltDamage>0))
@@ -7229,6 +7291,14 @@ namespace
                         CampaignRoute->Map,NextPoint,*Blocking->GetName());
                 }
                 FightCampaignEncounter(Player,*Blocking);CampaignStepTime=-1.0;return true;
+            }
+            if(Player.IsInventoryOpen())
+            {
+                // A disappearing combat blocker can interrupt item readiness
+                // immediately after its normal I key opened the inventory.
+                ClearCampaignCombatMovement(Player);Stop(Player);Press(Player,EKeys::I);
+                UE_LOG(LogTemp,Display,TEXT("L%d Walk %d closes inventory after combat before resuming normal movement."),CampaignRoute->Map,NextPoint);
+                return true;
             }
             if(!bCampaignWalkReturning)
             {
@@ -7392,10 +7462,11 @@ namespace
                     const bool bTowerWalk = CampaignRoute->Map == 70 || CampaignRoute->Map == 71;
                     if (CampaignObstacleDetour)
                     {
-                        if (WalkTo(Player, CampaignObstacleDetour.GetValue()))
+                        if (WalkTo(Player, CampaignObstacleDetour.GetValue(),CampaignObstacleAcceptance))
                         {
                             CampaignObstacleDetour = CampaignObstacleAfter;
                             CampaignObstacleAfter.Reset();
+                            if(!CampaignObstacleDetour){CampaignObstacleAcceptance=0;}
                         }
                         return false;
                     }
@@ -7409,7 +7480,7 @@ namespace
                     Query.bFindInitialOverlaps = false;
                     FHitResult Obstacle;
                     if (SweepCampaignWalkObstacle(Player, Step, Obstacle)
-                        && ((bTowerWalk && Cast<ANativeWadScenery>(Obstacle.GetActor())) || CampaignWalkCreature(Player, Obstacle.GetActor())))
+                        && (Cast<ANativeWadScenery>(Obstacle.GetActor()) || CampaignWalkCreature(Player, Obstacle.GetActor())))
                     {
                         if (bTowerWalk && CampaignWalkCreature(Player, Obstacle.GetActor())
                             && FVector::DistSquared2D(Start, End) < FMath::Square(40.0))
@@ -7422,6 +7493,53 @@ namespace
                         const FVector Side(-Direction.Y, Direction.X, 0);
                         const FVector Extent = Obstacle.GetComponent()->Bounds.BoxExtent;
                         const bool bCreature = CampaignWalkCreature(Player, Obstacle.GetActor()) != nullptr;
+                        if(!bCreature)
+                        {
+                            const FVector Relative=Obstacle.GetComponent()->Bounds.Origin-Start;
+                            const double SideCenter=FVector::DotProduct(Relative,Side);
+                            const double ForwardCenter=FVector::DotProduct(Relative,Direction);
+                            const double SideExtent=FMath::Abs(Side.X)*Extent.X+FMath::Abs(Side.Y)*Extent.Y;
+                            const double ForwardExtent=FMath::Abs(Direction.X)*Extent.X+FMath::Abs(Direction.Y)*Extent.Y;
+                            const double Radius=Capsule->GetScaledCapsuleRadius();
+                            const double Feet=Start.Z-Capsule->GetScaledCapsuleHalfHeight();
+                            const double BodyHeight=FMath::Max(60.0,double(Capsule->GetScaledCapsuleHalfHeight()*2));
+                            const auto ClearLeg=[&](const FVector& A,const FVector& B)
+                            {
+                                FHitResult Hit;
+                                if(Player.GetWorld()->SweepSingleByChannel(Hit,A,B,FQuat::Identity,ECC_Pawn,Shape,Query,Responses)
+                                    ||Player.GetWorld()->OverlapBlockingTestByChannel(B,FQuat::Identity,ECC_Pawn,Shape,Query,Responses)){return false;}
+                                const int32 Samples=FMath::Max(1,FMath::CeilToInt(FVector::Dist2D(A,B)/8.0));
+                                for(int32 I=0;I<=Samples;++I)
+                                {
+                                    const FVector Point=FMath::Lerp(A,B,double(I)/Samples);
+                                    const int32 Sector=Level.FindWadSector(FVector2D(Point));FVector2D Heights;
+                                    if(!Level.GetSectorSurfaceHeights(Sector,Heights)){return false;}
+                                    const double Floor=Level.GetActorLocation().Z+Level.GetWalkingHeight(Sector);
+                                    const double Ceiling=Level.GetActorLocation().Z+Heights.Y;
+                                    if(FMath::Abs(Floor-Feet)>24.0||FMath::Max(Floor,Feet)+BodyHeight>=Ceiling){return false;}
+                                }
+                                return true;
+                            };
+                            for(const double Padding:{4.0,12.0,24.0})
+                            {
+                                for(const double Sign:{1.0,-1.0})
+                                {
+                                    const FVector Detour=Start+Side*(SideCenter+Sign*(SideExtent+Radius+Padding));
+                                    const FVector After=Detour+Direction*FMath::Max(0.0,ForwardCenter+ForwardExtent+Radius+Padding);
+                                    if(!ClearLeg(Start,Detour)||!ClearLeg(Detour,After)){continue;}
+                                    Stop(Player);
+                                    CampaignObstacleDetour=FVector2D(Detour);CampaignObstacleAfter=FVector2D(After);
+                                    // Keep the checked corner: ordinary 12u Walk
+                                    // acceptance would cut a 4u-clear detour short.
+                                    CampaignObstacleAcceptance=2.0;
+                                    UE_LOG(LogTemp,Display,TEXT("L%d Walk %d skirts measured scenery %s via %s then %s, padding %.0f, checked capsule and dense support on both legs; original goal unchanged."),
+                                        CampaignRoute->Map,NextPoint,*Obstacle.GetActor()->GetActorNameOrLabel(),*Detour.ToCompactString(),*After.ToCompactString(),Padding);
+                                    return false;
+                                }
+                            }
+                        }
+                        if(bCreature)
+                        {
                         const double Clearance = (bCreature ? 1.0 : 2.0) * (FMath::Max(Extent.X, Extent.Y) + Capsule->GetScaledCapsuleRadius()) + 12.0;
                         const double ForwardClearance = bCreature ? Obstacle.Distance + 2.0 * Clearance : Clearance;
                         for (const double Sign : {1.0, -1.0})
@@ -7435,10 +7553,12 @@ namespace
                             {
                                 CampaignObstacleDetour = FVector2D(Detour);
                                 CampaignObstacleAfter = FVector2D(After);
+                                CampaignObstacleAcceptance=0;
                                 UE_LOG(LogTemp, Display, TEXT("The campaign replay walks around obstacle %s via %s."),
                                     *Obstacle.GetActor()->GetActorNameOrLabel(), *Detour.ToCompactString());
                                 return false;
                             }
+                        }
                         }
                         if (auto* Blocking = CampaignWalkCreature(Player, Obstacle.GetActor()))
                         {

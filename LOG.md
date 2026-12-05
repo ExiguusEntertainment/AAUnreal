@@ -803,3 +803,20 @@ Loop 11 in progress: source descriptor feedback import/runtime consumers, origin
 - Source Elmore1036 resists Normal damage, so the route uses remaining earned flight to leave through the original door/exit and lets it expire in L153's closed entry. The temporary stationary-duel controller was removed. No damage, resistance, duration or movement rules changed.
 - Resumed L153 passes its keys, switches, both flight corridors and Orb of Defense, then turns it in for exactly 150,000 XP and zero gold. Earned result is level five, 262,591 XP. Evidence: ReviewArtifacts/Loop13-Elmore-route-verification.json.
 - These checkpoints are diagnostic continuations. Starting a fresh whole-campaign run remains required before Loop 13 can close.
+
+### Loop 13 - fresh attempt 09 reaches L152
+- Commit 290d1d7a is pushed. Current Game and Editor builds pass; all 241 WAD tests pass.
+- Fresh attempt 09 completed the first two quests, L34 and L151 continuously, reaching the thirteenth ordered map without continuation loads.
+- It stopped at L152 Walk 9 after the prior corner was accepted within twelve units, cutting source geometry at a forty-eight-unit step. Checking a tolerance-safe centerline through the same passage.
+- Parallel source geometry audits now cover remaining ordinary walking corners in later quests before the next full retry. They do not alter maps, collision, dimensions, objectives or gameplay rules. Loop 13 remains open.
+
+### Loop 13 - wider static route audit and solid scenery
+- Parallel source-WAD audits checked later grounded corner turns, distinguishing real wall-height overlap from active flight and stepable terrain. Same-passage navigation refinements were applied to high-confidence grounded cases; conditional L73 overflight and an unresolved L12 wall-slide segment remain unchanged.
+- The new L152 bends passed the observed step wall in a resumed replay. That run then met a real solid scenery actor centered at (-208,552). Checked scenery avoidance had been limited to L70/L71; expanding it to campaign maps with capsule and dense-ground checks is in progress.
+- No runtime victory is claimed for static candidates. The full fresh campaign and strict second-process reload remain outstanding. Static audit evidence: ReviewArtifacts/Loop13-route-clearance-audit.json.
+
+### Loop 13 - contact blockers, scenery and combat input ownership
+- L152 resumed replay now passes to L153 with measured scenery detours and a one-unit contact margin on the actual return-capsule probe. The previous return probe ended only 0.02 units away and missed a creature at 0.101 units; movement skin stopped normal walking there.
+- L153 exposed an inventory input conflict: retracing closed the bag between ordinary equip inputs. Active route combat now retains ownership within its existing liveness, range, height, flight and invisibility rules. The replay then defeated the original Gargoyle and passed the first switch.
+- Recovering fully in the closed L153 entry uses only the earned Rejuvenate spell. The current lower-level character still dies to three original 980-damage trap missiles at the center-key approach. Checking a source-valid avoidance/protection tactic; no damage or health rules were changed.
+- Editor and Game builds pass. The first updated Editor suite passed all 241 AAOriginal.WAD tests with zero failures; another suite is checking the final ownership exclusions and entry recovery. Loop 13 remains open; no complete fresh campaign or strict final reload is claimed.

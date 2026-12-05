@@ -1,0 +1,139 @@
+﻿{
+    "schema":  1,
+    "scope":  "Static source-WAD clearance audit of review-controller navigation. Candidate risks are not claimed as reproduced game failures.",
+    "gameplayGeometryChanged":  false,
+    "capsuleRadius":  10,
+    "runtimeObserved":  [
+                            {
+                                "map":  34,
+                                "walls":  [
+                                              443,
+                                              540
+                                          ],
+                                "fixedBy":  "Same-passage centerline and collision-checked combat returns"
+                            },
+                            {
+                                "map":  152,
+                                "walls":  [
+                                              143
+                                          ],
+                                "fixedBy":  "Same-passage bends around the 48-unit step and later tight corners",
+                                "additionalObservedObstacle":  "Solid scenery centered at (-208,552)"
+                            }
+                        ],
+    "groundedCandidatesAdjusted":  [
+                                       {
+                                           "map":  75,
+                                           "walls":  [
+                                                         78,
+                                                         948,
+                                                         49,
+                                                         242,
+                                                         966
+                                                     ]
+                                       },
+                                       {
+                                           "map":  10,
+                                           "walls":  [
+                                                         371,
+                                                         869
+                                                     ]
+                                       },
+                                       {
+                                           "map":  12,
+                                           "walls":  [
+                                                         430,
+                                                         431,
+                                                         820
+                                                     ]
+                                       },
+                                       {
+                                           "map":  51,
+                                           "walls":  [
+                                                         462,
+                                                         545
+                                                     ]
+                                       },
+                                       {
+                                           "map":  32,
+                                           "walls":  [
+                                                         541,
+                                                         559
+                                                     ]
+                                       },
+                                       {
+                                           "map":  70,
+                                           "walls":  [
+                                                         238,
+                                                         242,
+                                                         267,
+                                                         268,
+                                                         269
+                                                     ]
+                                       },
+                                       {
+                                           "map":  71,
+                                           "walls":  [
+                                                         251,
+                                                         499
+                                                     ]
+                                       },
+                                       {
+                                           "map":  61,
+                                           "walls":  [
+                                                         210,
+                                                         595
+                                                     ]
+                                       },
+                                       {
+                                           "map":  40,
+                                           "scope":  "Pre-flight east-lift approach",
+                                           "walls":  [
+                                                         174,
+                                                         175,
+                                                         90
+                                                     ]
+                                       }
+                                   ],
+    "runtimeValidationOfLaterCandidates":  "Pending current fresh whole-campaign run",
+    "conditionalUntouched":  [
+                                 {
+                                     "map":  73,
+                                     "walls":  [
+                                                   82,
+                                                   106
+                                               ],
+                                     "reason":  "Active flight makes XY-only intersection insufficient evidence"
+                                 },
+                                 {
+                                     "map":  12,
+                                     "segment":  [
+                                                     [
+                                                         -162,
+                                                         3120
+                                                     ],
+                                                     [
+                                                         -186,
+                                                         3040
+                                                     ],
+                                                     [
+                                                         -449,
+                                                         2944
+                                                     ]
+                                                 ],
+                                     "walls":  [
+                                                   712,
+                                                   744
+                                               ],
+                                     "reason":  "Prior route passed; no justified replacement from static evidence alone"
+                                 }
+                             ],
+    "unflagged":  [
+                      231,
+                      52,
+                      41,
+                      44,
+                      74,
+                      72
+                  ]
+}

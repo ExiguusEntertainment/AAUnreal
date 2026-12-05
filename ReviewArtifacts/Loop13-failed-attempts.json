@@ -41,6 +41,11 @@
                          "name":  "Loop13-Fresh-20261205-08",
                          "passed":  false,
                          "outcome":  "First two quests and L34 passed continuously; L151 combined timeout expired during active multi-enemy combat and return progress."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-09",
+                         "passed":  false,
+                         "outcome":  "First two quests, L34 and L151 passed; L152 Walk 9 hit a wall after a tight preceding waypoint tolerance."
                      }
                  ]
 }
