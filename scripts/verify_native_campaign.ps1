@@ -33,9 +33,27 @@ if ($Phase -eq 'Campaign') {
     if ((Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash -ne $manifest.executableSha256) {
         throw 'Final restart must use the same packaged executable.'
     }
+    # Existing invocation manifests record absolute paths. Use only their leaf
+    # names to verify the content actually selected by this PackageRoot.
+    $expectedArchives = @{}
     foreach ($archive in $manifest.archiveFiles) {
-        if ((Get-FileHash -LiteralPath $archive.Path -Algorithm SHA256).Hash -ne $archive.Hash) {
-            throw 'The packaged content changed before final restart.'
+        $archiveName = [IO.Path]::GetFileName([string]$archive.Path)
+        if ([string]::IsNullOrWhiteSpace($archiveName) -or $archive.Hash -notmatch '^[0-9A-Fa-f]{64}$' -or
+            $expectedArchives.ContainsKey($archiveName)) {
+            throw 'The original campaign archive manifest is invalid.'
+        }
+        $expectedArchives[$archiveName] = [string]$archive.Hash
+    }
+    $currentArchives = @(Get-ChildItem -LiteralPath (Join-Path $packagePath 'UnrealAA/Content/Paks') -File)
+    if ($expectedArchives.Count -eq 0 -or $currentArchives.Count -ne $expectedArchives.Count) {
+        throw 'The packaged archive filename set changed before final restart.'
+    }
+    foreach ($archive in $currentArchives) {
+        if (!$expectedArchives.ContainsKey($archive.Name)) {
+            throw "Unexpected packaged archive before final restart: $($archive.Name)"
+        }
+        if ((Get-FileHash -LiteralPath $archive.FullName -Algorithm SHA256).Hash -ne $expectedArchives[$archive.Name]) {
+            throw "The packaged content changed before final restart: $($archive.Name)"
         }
     }
     if (!(Test-Path -LiteralPath (Join-Path $profile 'Saved/SaveGames/NativeWadCampaignTown6Review.sav'))) {

@@ -732,3 +732,8 @@ Loop 11 in progress: source descriptor feedback import/runtime consumers, origin
 - Fresh attempt 04 stopped at a trap gate that closed behind combat. The pending Walk 43 remained on the player's current side of the gate.
 - Added a review-controller rejoin only when the actual player capsule has a clear path, a clear destination, and safe ground sampled every eight units. It retains the pending objective and uses ordinary walking; no gameplay, collision, or gate rules changed.
 - Game Development build passed; staged and source executable SHA256 values match. A new empty-profile campaign run is required before calling this verified.
+
+### Loop 13 - current regression and reload package guard
+- Latest Editor Development build passed and WAD automation completed 241 tests with 241 successes and no failures.
+- Reload now verifies the exact archive filename set and hashes in the selected package root. PowerShell parsing and matching/mismatching manifest cases passed validation.
+- Fresh attempt 05 has passed the L30 trap-gate return and reached L22. Full seven-quest continuity and final restart remain pending.
