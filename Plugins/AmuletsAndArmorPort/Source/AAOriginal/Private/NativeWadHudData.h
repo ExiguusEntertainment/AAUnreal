@@ -8,6 +8,24 @@
 class UMaterialInterface;
 class USoundWave;
 
+// Exact ordered presentation records from the shipped Borland INVDESC data.
+// Trigger/opcode numbers are EFFECT.H values; these never replay gameplay effects.
+USTRUCT()
+struct FWadItemFeedbackRecord
+{
+    GENERATED_BODY()
+    UPROPERTY() int32 Trigger=0;
+    UPROPERTY() int32 Opcode=0;
+    UPROPERTY() FIntVector Data=FIntVector::ZeroValue;
+};
+
+USTRUCT()
+struct FWadItemFeedbackDescriptor
+{
+    GENERATED_BODY()
+    UPROPERTY() TArray<FWadItemFeedbackRecord> Records;
+};
+
 USTRUCT()
 struct FWadInventoryDetails
 {
@@ -189,6 +207,11 @@ public:
     // Original cast/effect feedback samples, cooked independently of level scripts.
     UPROPERTY()
     TMap<int32, FWadSoundSample> SpellFeedbackSounds;
+
+    UPROPERTY()
+    TMap<int32, FWadItemFeedbackDescriptor> ItemFeedback;
+    UPROPERTY()
+    TMap<int32, FString> CannedMessages;
 
     UPROPERTY()
     TMap<int32, FWadCreatureDescription> CreatureDescriptions;

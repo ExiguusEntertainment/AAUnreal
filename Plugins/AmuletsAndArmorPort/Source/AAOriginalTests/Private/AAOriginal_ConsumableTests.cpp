@@ -52,7 +52,8 @@ bool FAAOriginalPoisonCures::RunTest(const FString& Parameters)
         Press(TEXT("LeftControl"));
         TestEqual(TEXT("The source weaker cure retains the upper half of odd poison"), Player->GetPoisonLevel(), Expected);
         TestEqual(TEXT("The weaker cure is consumed once"), Player->GetItemCount(806), 0);
-        TestEqual(TEXT("The source partial-cure message is shown"), Player->GetInteractionMessage(), FString(TEXT("The poison in your body is less.")));
+        TestEqual(TEXT("Original canned taste precedes colored partial-cure text"), Player->GetInteractionMessage(),
+            FString(TEXT("The potion tastes like tea.\n^009The poison in your body is less.")));
     }
     TestEqual(TEXT("Four weaker cures each cost 200 water"), Player->GetWater(), FMath::Max(0, Water - 800));
     Player->CollectItem(807);
@@ -60,7 +61,8 @@ bool FAAOriginalPoisonCures::RunTest(const FString& Parameters)
     Press(TEXT("LeftControl"));
     TestEqual(TEXT("The original full cure clears the final point"), Player->GetPoisonLevel(), 0);
     TestEqual(TEXT("The full cure is consumed once"), Player->GetItemCount(807), 0);
-    TestEqual(TEXT("The source full-cure message is shown"), Player->GetInteractionMessage(), FString(TEXT("Your body is cleansed of all poison.")));
+    TestEqual(TEXT("Original canned taste precedes colored full-cure text"), Player->GetInteractionMessage(),
+        FString(TEXT("The potion tastes like tea.\n^009Your body is cleansed of all poison.")));
     TestEqual(TEXT("Curing does not restore health"), Player->GetHealth(), Health);
     TestEqual(TEXT("Curing does not spend or restore mana"), Player->GetMana(), Mana);
     TestEqual(TEXT("Curing leaves other inventory alone"), Player->GetItemCount(NativeWadRules::Berry), 1);

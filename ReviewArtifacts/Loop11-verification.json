@@ -1,0 +1,143 @@
+﻿{
+    "scope":  "Loop 11: source feedback, audio and rendered presentation",
+    "status":  "complete",
+    "date":  "2026-12-04",
+    "builds":  {
+                   "editor":  "Loop11-Editor-NightVision-Review-Build.log: Succeeded",
+                   "game":  "Loop11-Game-NightVision-Review-Build.log: Succeeded"
+               },
+    "automation":  {
+                       "failed":  0,
+                       "note":  "Final suite covers production changes; subsequent changes only correct the NightVision review witness for source rune-entry cost and cast-flash isolation.",
+                       "log":  "Loop11-Verified-WAD-Automation.log",
+                       "passed":  229
+                   },
+    "catalog":  {
+                    "runtimeReadsOriginalArchives":  false,
+                    "itemRequiredSamplesImported":  19,
+                    "sharedRequiredSamplesImported":  43,
+                    "sourceDescriptors":  474,
+                    "cannedMessages":  88,
+                    "asset":  "Content/WadInterface/Graphics/ClassicHud.uasset"
+                },
+    "checks":  {
+                   "scriptAudio":  {
+                                       "verified":  [
+                                                        "Actual saved S30 activity15/sample5003 metadata and PCM hash.",
+                                                        "Active NonRealtime mixer; source gain255/127/10 with no height attenuation.",
+                                                        "Master0 throughout fixture; live mute/gain retains playback, duration stop and EndPlay verified.",
+                                                        "Shared owner jump/hurt/Leap gate; independent second player; channel releases after duration."
+                                                    ],
+                                       "proof":  "Loop11-ScriptAreaAudio.json",
+                                       "log":  "Loop11-ScriptAreaAudio.log"
+                                   },
+                   "music":  {
+                                 "verified":  "30 authored map tracks resolve; controlled native travel L30 MUSIC2 -\u003e L301 MUSIC3 -\u003e L61 L1 continues beyond full loop. Not a walked campaign route.",
+                                 "log":  "Loop11-MusicTravel.log"
+                             },
+                   "colorFlash":  {
+                                      "verified":  "Controlled normal-W L41 plate211/sector350, private50RGB flash,70Hz decay and no second trigger; actual world/HUD/held-cursor pixels.",
+                                      "log":  "Loop11-ColorFlash.log"
+                                  },
+                   "walk":  {
+                                "verified":  "Normal movement from original L30 spawn (1608,432) through door147 to (2762.6,1515.8); sector14 light84 -\u003e160 -\u003e84, closed/open/crossed captures.",
+                                "log":  "Loop11-Walk.log"
+                            },
+                   "link":  {
+                                "verified":  "Separate controlled exit-approach placement and native L301 transition, not a complete walked L30-to-L301 route.",
+                                "log":  "Loop11-Link.log"
+                            },
+                   "ambient":  {
+                                   "verified":  "Both L301 water loops play beyond a sample duration and stop outside authored500 radius; focused fixture.",
+                                   "log":  "Loop11-Ambient.log"
+                               },
+                   "sky":  {
+                               "verified":  "Original L25 saved view, exact sky shader/no fallback and16 settled frames; warning pixels1319 -\u003e0. Saved sphere1600scale, sky assets/map and original earned save unchanged; review readiness corrected.",
+                               "proof":  "Loop11-Sky-Final-result.json",
+                               "log":  "Loop11-Sky-Final.log"
+                           },
+                   "historyAndItem":  {
+                                          "verified":  [
+                                                           "Original Tiny glyph colors/shadow and four persistent rows; PageUp/PageDown real inputs.",
+                                                           "Original glow/flicker text palette privately composed; black advancement placeholder fixed.",
+                                                           "Normal Ctrl heals/consumes potion and emits ordered source taste/heal messages and flash."
+                                                       ],
+                                          "fixture":  "Controlled supplied potion800/injured Priest; encounters temporarily frozen/restored, no campaign-progress claim.",
+                                          "log":  "Loop11-HistoryItems.log"
+                                      },
+                   "nightVision":  {
+                                       "verified":  "Controlled exact-render-resource two-view GPU proof: foreground52.38 -\u003e94.32, independent viewer max difference0, sky unchanged,45180 unchanged static HUD pixels after real cast flash decays.",
+                                       "log":  "Loop11-NightVision.log"
+                                   }
+               },
+    "limits":  [
+                   "No full uninterrupted campaign or new Shipping installer built in this pass; published v0.02 remains unchanged.",
+                   "Source-missing sounds5,15,1508,1510,1514,1036,9032, message12 and listed missing textures have no fabricated replacements.",
+                   "Indexed world DAC/translucency composition, full shared icon chronology, source pan/channel limits/random pitch, original music timbre and missing TITLE remain explicit followups.",
+                   "Text animation uses independent per-view randomness, preserving gameplay RNG; this is not original global rand interleaving.",
+                   "Existing legacy Slice fixture still requests Priest-forbidden dagger200; its open PLAN followup remains; no gameplay permission was widened.",
+                   "Loop4 original Editor hitch/wall report still needs the user route; next single-player loop is12."
+               ],
+    "evidence":  [
+                     {
+                         "file":  "Loop11-HistoryItems-scrolled-up.png",
+                         "sha256":  "eab80fa7c3347c2ac624153dfb05e1b7e294071176fad2f6eead474ba36fc041"
+                     },
+                     {
+                         "file":  "Loop11-HistoryItems-potion-feedback.png",
+                         "sha256":  "b006092b89927d4d6d4442e47edf7f8c07cf723999d79bfe4fea3e7ce5ff7a00"
+                     },
+                     {
+                         "file":  "Loop11-Sky-Final-restored-earned-equipment.png",
+                         "sha256":  "6a53dd82ca44c634a3d6f67989da985fbedceeb2b791a2211abdda2ba0f37f5e"
+                     },
+                     {
+                         "file":  "Loop11-Sky-Final-result.json",
+                         "sha256":  "f44761f2faab81b7db21dafd5a482c2999a3a947f905d811fb7d4b1784643545"
+                     },
+                     {
+                         "file":  "Loop11-Walk-closed.png",
+                         "sha256":  "a421563dfd25f9d4ad8c628e839f78ceef999eee4218902ab051d1c40857e273"
+                     },
+                     {
+                         "file":  "Loop11-Walk-open.png",
+                         "sha256":  "77b60ceb0db178bfea5e67ad94dc196f020133e0145c30fb83960839bbd782f0"
+                     },
+                     {
+                         "file":  "Loop11-Walk-crossed.png",
+                         "sha256":  "59d1efab308fb6f4acc11b537eaa322634d211be8225add4c7ac0ba8b10f07d9"
+                     },
+                     {
+                         "file":  "Loop11-NightVision-hud-off.png",
+                         "sha256":  "ecf67bd29d7a8c973f993b06491cd58e59f67ffcb151c36b07e8192391137e52"
+                     },
+                     {
+                         "file":  "Loop11-NightVision-hud-on.png",
+                         "sha256":  "bc1b620501530dec2194023d72d8c6c9aee0caf80986ce3685852bc583400cfe"
+                     },
+                     {
+                         "file":  "Loop11-NightVision-swatch-a-off.png",
+                         "sha256":  "66d73b31282730ad0db46619b100aee14c38bffa07a623e49fd9becbb6487381"
+                     },
+                     {
+                         "file":  "Loop11-NightVision-swatch-a-on.png",
+                         "sha256":  "dfd3f944f143e8d6a2ebbad0a0490e53e65da8e6b5c70447d9af9e94bb9ccc32"
+                     },
+                     {
+                         "file":  "Loop11-ColorFlash-source-before.png",
+                         "sha256":  "ce1b0ab1d8ce15d32592f43cc35a12c83d56e5792af3aec88c0f2f183bc05f61"
+                     },
+                     {
+                         "file":  "Loop11-ColorFlash-source-flash.png",
+                         "sha256":  "9e5dd320206e22c42ec7b7bd63a5219a281626e26af2f95fa373f206a10b6c73"
+                     },
+                     {
+                         "file":  "Loop11-ColorFlash-source-decayed.png",
+                         "sha256":  "3c92ec4f8debceebeaa82e953870d9e9a801dcb96a6aab73bf130abbc1baa718"
+                     },
+                     {
+                         "file":  "Loop11-ScriptAreaAudio.json",
+                         "sha256":  "82b923f906a80cb805c4496299d50e6263b07e56cefbf59710b1d891c56fdc0c"
+                     }
+                 ]
+}

@@ -21,3 +21,4 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
 bool StartNativeWadMagicMapReview(UWorld* World, const FString& OutputPath, bool bReload);
 
 bool StartNativeWadNightVisionReview(UWorld* World, const FString& OutputPath, int32 ImageSize);
+bool StartNativeWadPresentationReview(UWorld* World, const FString& OutputPath);

@@ -10,10 +10,12 @@
 #include "NativeWadCarriedObjectData.h"
 #include "NativeWadColorFlash.h"
 #include "NativeWadEffectIcons.h"
+#include "NativeWadMessageHistory.h"
 #include "NativeWadPlayer.generated.h"
 
 class UPrimitiveComponent;
 class UCameraComponent;
+class UAudioComponent;
 class UMaterialInstanceDynamic;
 class ANativeWadLevel;
 class UNativeWadHudData;
@@ -133,6 +135,10 @@ public:
     bool ShouldShowEncounterHUD() const;
     FString GetInteractionMessage() const;
     void ShowInteractionMessage(FString Message);
+    bool MakeWadVoiceSound(int32 Sound);
+    TConstArrayView<FString> GetMessageHistory() const { return MessageHistory.Visible(); }
+    void ScrollMessagesUp() { MessageHistory.Up(); }
+    void ScrollMessagesDown() { MessageHistory.Down(); }
     void ReceiveEncounterHit(int32 Damage);
     void ReceivePhysicalHit(int32 Damage);
     void ReceiveTypedHit(int32 Damage, uint8 DamageMask);
@@ -343,13 +349,15 @@ private:
     void RecordItemUseIdentification(int32 Type);
     bool UseIdentificationItem(int32 Slot);
     FString InteractionMessage;
+    FWadMessageHistory MessageHistory;
+    TWeakObjectPtr<UAudioComponent> WadVoice;
+    bool bSuppressNextHurtVoice = false;
     FString Runes;
     bool bClearRunesOnNextEntry = false;
     FWadColorFlash ColorFlash;
     FWadManaFeedback ManaFeedback;
     FString CharacterName;
     int32 CharacterSlot = INDEX_NONE;
-    double MessageUntil = 0.0;
     double NextMeleeTime = 0.0;
     int32 LastMeleeRawDamage = 0;
     bool bLastMeleeCritical = false;

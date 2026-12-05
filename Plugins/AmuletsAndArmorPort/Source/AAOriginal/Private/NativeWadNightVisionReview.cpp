@@ -187,8 +187,14 @@ namespace
             }
             if (Phase==2)
             {
-                if (Player->GetSuccessfulCasts()!=1||Player->GetMana()!=27000||Player->GetNightVisionPower()!=80
-                    ||Player->GetOwnedEffectRemaining(TEXT("spell:36"))<=0) { return Finish(Player,TEXT("normal source36 cast/cost/owner failed")); }
+                // SPELLS.C charges25 per entered rune in addition to the3000 cast.
+                if (Player->GetSuccessfulCasts()!=1||Player->GetMana()!=30000-3*25-3000||Player->GetNightVisionPower()!=80
+                    ||Player->GetOwnedEffectRemaining(TEXT("spell:36"))<=0)
+                {
+                    UE_LOG(LogTemp,Error,TEXT("NightVision source36 actual casts%d mana%d power%d ownerSeconds%.3f; expected1/26925/80/positive."),
+                        Player->GetSuccessfulCasts(),Player->GetMana(),Player->GetNightVisionPower(),Player->GetOwnedEffectRemaining(TEXT("spell:36")));
+                    return Finish(Player,TEXT("normal source36 cast/cost/owner failed"));
+                }
                 Player->GetCharacterMovement()->StopMovementImmediately();Player->GetCharacterMovement()->DisableMovement();
                 Player->SetActorLocation(FVector(0,0,5000),false,nullptr,ETeleportType::TeleportPhysics);
                 Controller->SetControlRotation(FRotator::ZeroRotator);
@@ -314,6 +320,10 @@ namespace
             }
             if (Phase==5)
             {
+                // The real cast also adds EFFECT.C's private negative RGB flash.
+                // Compare postprocess-only HUD pixels after this independently
+                // tested transient decays, rather than comparing different fades.
+                if (Player->GetWadColorFlash().GetOffsets()!=FIntVector::ZeroValue) { return true; }
                 if (++Frames<3) { return true; }Frames=0;Phase=6;return true;
             }
             if (Phase==6)

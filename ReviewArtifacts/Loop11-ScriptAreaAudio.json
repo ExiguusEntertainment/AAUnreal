@@ -1,0 +1,112 @@
+{
+	"passed": true,
+	"scope": "Controlled remote listener fixture; saved L30 activity15 AreaSound/PCM, no campaign claim, no grants or content writes.",
+	"error": "",
+	"observations": [
+		{
+			"stage": 0,
+			"actual_voice":
+			{
+				"sound": 5003,
+				"radius": 500,
+				"max_volume": 255,
+				"source_volume": 255,
+				"playing": true,
+				"effective_gain": 1,
+				"engine_attenuation": false
+			},
+			"master_gain": 0
+		},
+		{
+			"stage": 1,
+			"actual_voice":
+			{
+				"sound": 5003,
+				"radius": 500,
+				"max_volume": 255,
+				"source_volume": 127,
+				"playing": true,
+				"effective_gain": 0.49803924560546875,
+				"engine_attenuation": false
+			},
+			"master_gain": 0
+		},
+		{
+			"stage": 2,
+			"actual_voice":
+			{
+				"sound": 5003,
+				"radius": 500,
+				"max_volume": 255,
+				"source_volume": 127,
+				"playing": true,
+				"effective_gain": 0.49803924560546875,
+				"engine_attenuation": false
+			},
+			"master_gain": 0
+		},
+		{
+			"stage": 3,
+			"actual_voice":
+			{
+				"sound": 5003,
+				"radius": 500,
+				"max_volume": 255,
+				"source_volume": 10,
+				"playing": true,
+				"effective_gain": 0.039215687662363052,
+				"engine_attenuation": false
+			},
+			"master_gain": 0
+		},
+		{
+			"stage": 4,
+			"actual_voice":
+			{
+				"sound": 5003,
+				"radius": 500,
+				"max_volume": 255,
+				"source_volume": 10,
+				"playing": true,
+				"effective_gain": 0,
+				"engine_attenuation": false
+			},
+			"master_gain": 0
+		},
+		{
+			"stage": 5,
+			"actual_voice":
+			{
+				"sound": 5003,
+				"radius": 500,
+				"max_volume": 255,
+				"source_volume": 10,
+				"playing": true,
+				"effective_gain": 0.019607843831181526,
+				"engine_attenuation": false
+			},
+			"master_gain": 0
+		},
+		{
+			"stage": 7,
+			"actual_voice":
+			{
+				"sound": 5003,
+				"radius": 500,
+				"max_volume": 255,
+				"source_volume": 255,
+				"playing": true,
+				"effective_gain": 1,
+				"engine_attenuation": false
+			},
+			"master_gain": 0
+		},
+		{
+			"voice_gate": "jump9020 started; same-owner hurt9010/Leap2000 refused; independent owner hurt9010 started",
+			"effective_voice_gain": 0
+		},
+		{
+			"voice_gate": "after natural jump/hurt completion the first owner started Leap2000"
+		}
+	]
+}

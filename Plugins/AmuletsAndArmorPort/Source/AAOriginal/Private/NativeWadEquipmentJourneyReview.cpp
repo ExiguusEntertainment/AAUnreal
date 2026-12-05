@@ -6,6 +6,7 @@
 #include "NativeWadTown.h"
 #include "NativeWadInventoryView.h"
 #include "NativeWadNightVision.h"
+#include "NativeWadShaderReadiness.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Containers/Ticker.h"
@@ -28,6 +29,7 @@
 #include "Serialization/JsonWriter.h"
 #include "UnrealClient.h"
 #if WITH_EDITOR
+#include "AssetCompilingManager.h"
 #include "ShaderCompiler.h"
 #endif
 
@@ -40,6 +42,7 @@ namespace NativeWadEquipmentJourneyReview
         bool bMapping=false,bReload=false,bFailedImage=false;
         int32 DiagnosticBudget=24;
         int32 Step=0,Frames=0,Ring=0,Price=0,OriginalXP=0,OriginalCarrots=0,OriginalCount=0;
+        int32 CaptureReadyFrames=0;bool bCaptureSkyChecked=false,bCaptureHadSky=false;
         int32 OriginalCasts=0,PickupThing=59;int64 OriginalWallet=0,OriginalBank=0;
         double Started=FPlatformTime::Seconds(),Until=0,ActionTime=0,JumpPeak=0,BasePeak=0,BoostPeak=0,InitialSpeed=0;
         double ReleaseRatio[2]={0,0};bool bSawAir=false,bApexImage=false;
@@ -102,12 +105,49 @@ namespace NativeWadEquipmentJourneyReview
         }
         bool Capture(const TCHAR* Label)
         {
+            // Focused render evidence must use the actual authored sky shader,
+            // not its temporary compilation fallback. Preparing the material is
+            // review-only; the game scene, sky bounds and exposure stay intact.
+            if(!bCaptureSkyChecked)
+            {
+                bCaptureHadSky=false;
+                if(auto* Current=World())
+                {
+                    for(TActorIterator<ANativeWadLevel> Level(Current);Level;++Level)
+                    {
+                        TInlineComponentArray<UStaticMeshComponent*> Components(*Level);
+                        for(auto* Component:Components)
+                        {
+                            if(Component->GetName()!=TEXT("AuthoredBackdrop")){continue;}
+                            auto* Material=Component->GetMaterial(0);
+                            if(!Material||(!NativeWadShaderReadiness::IsGameThreadReady(*Material)
+                                &&!NativeWadShaderReadiness::Prepare(*Material))
+                                ||!NativeWadShaderReadiness::IsReady(*Material)){return false;}
+                            bCaptureHadSky=true;
+                            UE_LOG(LogTemp,Display,TEXT("Equipment capture sky ready: %s scale%s center%s; exact authored shader, no fallback."),
+                                *Material->GetPathName(),*Component->GetComponentScale().ToString(),*Component->GetComponentLocation().ToString());
+                        }
+                    }
+                }
+                bCaptureSkyChecked=true;
+            }
 #if WITH_EDITOR
-            if (GShaderCompilingManager && GShaderCompilingManager->IsCompiling()) { return false; }
+            if ((GShaderCompilingManager&&GShaderCompilingManager->IsCompiling())
+                ||FAssetCompilingManager::Get().GetNumRemainingAssets()!=0)
+            {CaptureReadyFrames=0;Frames=0;bCaptureSkyChecked=false;return false;}
 #endif
+            // Material/asset completion can enqueue render-thread updates. Wait
+            // for a stable run of rendered frames before requesting the image.
+            if(++CaptureReadyFrames<16){return false;}
             const FString File=FPaths::GetPath(Output)/(FPaths::GetBaseFilename(Output)+TEXT("-")+Label+TEXT(".png"));
             if(Frames++==0){IFileManager::Get().MakeDirectory(*FPaths::GetPath(File),true);IFileManager::Get().Delete(*File);FScreenshotRequest::RequestScreenshot(File,true,false);}
-            if(Frames<16){return false;}Frames=0;
+            if(Frames<16){return false;}Frames=0;CaptureReadyFrames=0;bCaptureSkyChecked=false;
+            // Reload validation rereads its source proof each tick. Publish the
+            // retained render observation only on this final capture tick.
+            Proof->SetBoolField(TEXT("capture_contains_authored_sky"),bCaptureHadSky);
+            if(bCaptureHadSky){Proof->SetBoolField(TEXT("sky_exact_render_resource_ready"),true);}
+            else{Proof->RemoveField(TEXT("sky_exact_render_resource_ready"));}
+            Proof->SetNumberField(TEXT("capture_settled_ready_frames"),16);
             if(!IFileManager::Get().FileExists(*File)){bFailedImage=true;}return !bFailedImage;
         }
         bool Spot(ANativeWadLevel& L,ANativeWadPlayer& P,FVector2D XY,FVector& Out,double Headroom=180,bool Verbose=false)

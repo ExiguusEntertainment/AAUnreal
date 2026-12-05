@@ -62,5 +62,6 @@ A fresh Town start opens the original five-slot character roster. Select an empt
 - In mouse-look mode, left mouse attacks; right mouse or `Enter` casts a selected spell.
 - In cursor mode, `Ctrl` attacks or uses the ready item. Right mouse examines an object when no runes are selected.
 - Enter owned runes with the numeric keypad or original rune buttons. Each accepted entry costs 25 mana; casting also pays the spell's cost. A completed sequence remains available for repeated casting. The next rune starts a new sequence; `Backspace` clears all entered runes.
+- `Page Up` / `Page Down` scroll the retained messages. The mouse wheel changes inventory pages or scrolls an open form.
 
 These are the current tested control reminders; individual screens and actions can have additional context-sensitive inputs.

@@ -1,0 +1,282 @@
+﻿{
+    "scope":  "Read-only original31SRP census; no runtime audio or Content mutation performed by agent. ScriptAreaAudio review is an explicitly controlled real-device fixture, not a campaign claim.",
+    "source":  {
+                   "script_files":  31,
+                   "commands":  541,
+                   "sound12":  2,
+                   "area_sound19":  539,
+                   "object_sound26":  0,
+                   "unique_samples":  29,
+                   "missing_samples":  [
+                                           5,
+                                           15,
+                                           1508,
+                                           1510,
+                                           1514
+                                       ],
+                   "missing_calls":  [
+                                         {
+                                             "script":  "S151.SRP",
+                                             "activities":  [
+                                                                1
+                                                            ],
+                                             "sound":  1514,
+                                             "code_offset":  5
+                                         },
+                                         {
+                                             "script":  "S153.SRP",
+                                             "activities":  [
+                                                                1
+                                                            ],
+                                             "sound":  15,
+                                             "code_offset":  195
+                                         },
+                                         {
+                                             "script":  "S64.SRP",
+                                             "activities":  [
+                                                                1
+                                                            ],
+                                             "sound":  5,
+                                             "code_offset":  68
+                                         },
+                                         {
+                                             "script":  "S64.SRP",
+                                             "activities":  [
+                                                                1
+                                                            ],
+                                             "sound":  1508,
+                                             "code_offset":  83
+                                         },
+                                         {
+                                             "script":  "S64.SRP",
+                                             "activities":  [
+                                                                2
+                                                            ],
+                                             "sound":  5,
+                                             "code_offset":  191
+                                         },
+                                         {
+                                             "script":  "S64.SRP",
+                                             "activities":  [
+                                                                2
+                                                            ],
+                                             "sound":  1508,
+                                             "code_offset":  206
+                                         },
+                                         {
+                                             "script":  "S64.SRP",
+                                             "activities":  [
+                                                                201
+                                                            ],
+                                             "sound":  1510,
+                                             "code_offset":  797
+                                         },
+                                         {
+                                             "script":  "S65.SRP",
+                                             "activities":  [
+                                                                30
+                                                            ],
+                                             "sound":  1508,
+                                             "code_offset":  749
+                                         },
+                                         {
+                                             "script":  "S65.SRP",
+                                             "activities":  [
+                                                                30
+                                                            ],
+                                             "sound":  1508,
+                                             "code_offset":  776
+                                         }
+                                     ]
+               },
+    "music":  [
+                  {
+                      "map":  "L10",
+                      "source_track":  "MUSIC4",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L12",
+                      "source_track":  "MUSIC5",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L151",
+                      "source_track":  "MUSIC5",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L152",
+                      "source_track":  "MUSIC6",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L153",
+                      "source_track":  "MUSIC1",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L20",
+                      "source_track":  "MUSIC3",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L22",
+                      "source_track":  "MUSIC6",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L231",
+                      "source_track":  "MUSIC2",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L25",
+                      "source_track":  "MUSIC2",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L30",
+                      "source_track":  "MUSIC2",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L301",
+                      "source_track":  "MUSIC3",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L31",
+                      "source_track":  "MUSIC5",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L32",
+                      "source_track":  "MUSIC2",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L34",
+                      "source_track":  "MUSIC4",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L40",
+                      "source_track":  "MUSIC6",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L41",
+                      "source_track":  "MUSIC4",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L44",
+                      "source_track":  "MUSIC5",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L51",
+                      "source_track":  "MUSIC2",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L52",
+                      "source_track":  "MUSIC3",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L531",
+                      "source_track":  "MUSIC4",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L60",
+                      "source_track":  "MUSIC4",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L61",
+                      "source_track":  "L1",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L64",
+                      "source_track":  "MUSIC2",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L65",
+                      "source_track":  "MUSIC3",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L70",
+                      "source_track":  "MUSIC4",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L71",
+                      "source_track":  "MUSIC3",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L72",
+                      "source_track":  "MUSIC4",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L73",
+                      "source_track":  "MUSIC3",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L74",
+                      "source_track":  "MUSIC2",
+                      "asset_present":  true
+                  },
+                  {
+                      "map":  "L75",
+                      "source_track":  "MUSIC3",
+                      "asset_present":  true
+                  }
+              ],
+    "known_source_dependencies":  [
+                                      "TITLE requested by Source/UPDATE.C:168; no TITLE.HMI/MID/MUS asset found in supplied source tree or native music assets.",
+                                      "Authentic MELODIC.BNK/DRUM.BNK timbre matching remains separate from current HMI-compatible OPL render."
+                                  ],
+    "native_corrections_and_approximations":  [
+                                                  "Script AreaSound gain now uses source integer XY/distance/radius, ignores Z, updates while playing, preserves outside-radius one-shot minimum10 and zero-inside-edge completion.",
+                                                  "Unreal stereo spatialization is not literal AREASND.C folded16-bit angle panning; original global voice limits/arbitration and one-shot random frequency shift remain approximations.",
+                                                  "Music fades0.2s, persists same-track playback across native travel and has no original TITLE frontend track. Existing MusicTravel checks distinct track transitions and one complete L1 loop.",
+                                                  "Transient script voices are intentionally not serialized/replayed on checkpoint restoration."
+                                              ],
+    "source_references":  [
+                              "Source/SCRIPT.C:1973 ICommandSound",
+                              "Source/SCRIPT.C:2195 ICommandAreaSound",
+                              "Source/AREASND.C:684 ICalculateVolume",
+                              "Source/AREASND.C:567 IUpdateActiveSounds",
+                              "Source/AREASND.C:852 IAreaSoundDeterminePan",
+                              "Source/3D_VIEW.C:5340 IQuickSquareRoot and5440 CalculateDistance",
+                              "Source/MAP.C:156 and298 map music stop/select",
+                              "Source/SOUND.C:324/1397 SoundSetBackgroundMusic"
+                          ],
+    "verification":  {
+                         "existing_reviews":  [
+                                                  "Ambient inL301: stream/waterfall samples beyond one loop, leave radius",
+                                                  "MusicTravel inL30: MUSIC2-\u003eL301 MUSIC3-\u003eL61 L1 past firstfulltrackduration"
+                                              ],
+                         "new_review":  "ScriptAreaAudio inL30?WadScriptAudioReview, activeaudio required, alwaysmastermuted, preferablyNonRealtime backend; JSON proves actual saved S30activity15 sample5003 gain/movement/options/end/shutdown and per-owner jump/hurt/Leap gating.",
+                         "new_tests":  [
+                                           "AAOriginal.WAD.Audio.ScriptAreaGain",
+                                           "AAOriginal.WAD.Audio.ScriptAreaSource"
+                                       ],
+                         "status":  "Passed: ScriptAreaAudio, Ambient, MusicTravel; NonRealtime mixer confirmed, master muted for controlled AreaSound/voice checks.",
+                         "fixture_selection_note":  "L30 intentionally imports activities0,15,16,17,18,19,21,22,31,40,201; source10 is valid authoring data but not a saved L30 runtime entry. Review uses exact installed15:5003,(139,1433),radius500,volume255; half-radius250 gives127. No Content refresh."
+                     },
+    "item_and_voice_missing_assets":  [
+                                          "1036: DES00028 crossbow latch; absent from SOUNDS.RES.",
+                                          "9032: SOUND_PLAYER_DEAD; absent from SOUNDS.RES.",
+                                          "MSG00012: absent from loose messages and PICS.RES; original no-op preserved."
+                                      ]
+}

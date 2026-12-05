@@ -1,3 +1,4 @@
+#include "NativeWadItemFeedback.h"
 #include "NativeWadIdentification.h"
 
 #include "Engine/GameInstance.h"
@@ -97,11 +98,13 @@ bool ANativeWadPlayer::UseIdentificationItem(int32 Slot)
     const int32 Type = CarriedItems[Slot];
     const FWadInventoryDetails* Rules = GetItemRules(Type);
     if (!Rules || !Rules->bUsable || Rules->IdentificationScope < 1 || Rules->IdentificationScope > 2) { return false; }
+    const auto Feedback=NativeWadItemFeedback::Capture(*this,Type,NativeWadItemFeedback::ETrigger::Use);
     if (Rules->IdentificationScope == 1) { IdentifyEquippedItems(); }
     else { IdentifyAllCarriedItems(); }
     RecordItemUseIdentification(Type);
     if (Rules->bConsumed) { RemoveInventorySlot(Slot); }
-    ShowInteractionMessage(Rules->IdentificationScope == 1
-        ? TEXT("You understand your equipment better!") : TEXT("You understand your inventory better!"));
+    if (!Feedback.IsEmpty()) { NativeWadSpellFeedback::Present(*this,Feedback); }
+    else { ShowInteractionMessage(Rules->IdentificationScope == 1
+        ? TEXT("You understand your equipment better!") : TEXT("You understand your inventory better!")); }
     return true;
 }

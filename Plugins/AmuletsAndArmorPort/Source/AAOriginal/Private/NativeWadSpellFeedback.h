@@ -18,6 +18,7 @@ namespace NativeWadSpellFeedback
         int32 Sound = 0;
         uint8 Volume = 255;
         bool bAreaSound = true;
+        int32 AreaRadius = 500;
     };
 
     AAORIGINAL_API TArray<FCue> CastResult(ECastResult Result);

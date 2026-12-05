@@ -20,6 +20,7 @@
 #include "NativeWadLevel.h"
 #include "NativeWadEffectIcons.h"
 #include "NativeWadEquipmentView.h"
+#include "NativeWadTextPalette.h"
 #include "Materials/MaterialInterface.h"
 #include "TextureResource.h"
 #include "UObject/ConstructorHelpers.h"
@@ -132,6 +133,7 @@ namespace
         UCanvas& Canvas;
         const UNativeWadHudData& Data;
         FHudLayout Layout;
+        TArray<FColor> TextPalette;
 
         FLinearColor Color(uint8 Index) const
         {
@@ -190,7 +192,7 @@ namespace
 
         void Text(const FString& Value, int32 X, int32 Y, int32 AvailableWidth, int32 Rows = 1, bool bCenter = false) const
         {
-            DrawWadBitmapText(Canvas, Data.Tiny, Data.Palette, Value, Layout.At({double(X), double(Y)}),
+            DrawWadBitmapText(Canvas, Data.Tiny, TextPalette, Value, Layout.At({double(X), double(Y)}),
                 Layout.Scale, AvailableWidth, Rows, 0, bCenter, White);
         }
 
@@ -820,7 +822,8 @@ void ANativeWadHUD::DrawHUD()
         DrawFallbackHUD(*Player);
         return;
     }
-    const FHudCanvas Screen{*Canvas, *ClassicData, FHudLayout(Canvas->ClipX, Canvas->ClipY)};
+    const FHudCanvas Screen{*Canvas, *ClassicData, FHudLayout(Canvas->ClipX, Canvas->ClipY),
+        NativeWadTextPalette::ForView(*this,ClassicData->Palette,GetWorld()->GetTimeSeconds())};
     ON_SCOPE_EXIT
     {
         if (auto* Controller = GetOwningPlayerController())
@@ -909,7 +912,16 @@ void ANativeWadHUD::DrawHUD()
     Status(FString::Printf(TEXT("%d%%"), (Player->GetWater() + 19) / 20), 180);
     const FString Load = bKnownWeight ? FString::Printf(TEXT("%.1f KG"), Weight / 10.0) : TEXT("--");
     Status(Load, 188);
-    Screen.Text(Player->GetInteractionMessage(), 6, 5, Player->IsInventoryOpen() ? 198 : 306, 4);
+    // Source MESSAGE.C retains four rows until scrolled or the adventure ends.
+    // Draw separately so a long entry cannot wrap over the following entry.
+    int32 MessageY = 5;
+    for (const FString& Message : Player->GetMessageHistory())
+    {
+        DrawWadBitmapText(*Canvas, ClassicData->Tiny, Screen.TextPalette, Message,
+            Screen.Layout.At({6.0, double(MessageY)}), Screen.Layout.Scale,
+            Player->IsInventoryOpen() ? 198 : 306, 1, 0, false, 211, true);
+        MessageY += 10;
+    }
 
     // Keep the original labels visible, with the forms beyond the current port greyed out.
     const FLinearColor Disabled(0, 0, 0, 0.55);
@@ -942,10 +954,10 @@ void ANativeWadHUD::DrawHUD()
             Tile.BlendMode = SE_BLEND_Translucent;
             Canvas->DrawItem(Tile);
         }
-        DrawWadBitmapText(*Canvas, ClassicData->Medium, ClassicData->Palette, LookName,
+        DrawWadBitmapText(*Canvas, ClassicData->Medium, Screen.TextPalette, LookName,
             Screen.Layout.At({214, 91}), Screen.Layout.Scale, 100, 1, 0, true, White);
         const int32 Rows = 45 / FMath::Max(1, ClassicData->Tiny.Height);
-        DrawWadBitmapText(*Canvas, ClassicData->Tiny, ClassicData->Palette, LookDescription,
+        DrawWadBitmapText(*Canvas, ClassicData->Tiny, Screen.TextPalette, LookDescription,
             Screen.Layout.At({214, 102}), Screen.Layout.Scale, 92, Rows, LookScroll, false, White);
         const int32 TotalRows = NativeWadOptions::TextLineCount(LookDescription, ClassicData->Tiny, 92);
         if (TotalRows > Rows)
@@ -982,7 +994,7 @@ void ANativeWadHUD::DrawHUD()
         const FString& Text = bOptions ? NativeWadOptions::Credits() : NativeWadOptions::Controls();
         const int32 Scroll = bOptions ? OptionsScroll : ControlsScroll;
         const int32 Rows = (bOptions ? 75 : 132) / FMath::Max(1, ClassicData->Tiny.Height);
-        DrawWadBitmapText(*Canvas, ClassicData->Tiny, ClassicData->Palette, Text,
+        DrawWadBitmapText(*Canvas, ClassicData->Tiny, Screen.TextPalette, Text,
             Screen.Layout.At({214, bOptions ? 73.0 : 16.0}), Screen.Layout.Scale, 92, Rows, Scroll, false, White);
         const int32 TotalRows = NativeWadOptions::TextLineCount(Text, ClassicData->Tiny, 92);
         if (TotalRows > Rows)
@@ -1109,7 +1121,7 @@ void ANativeWadHUD::DrawHUD()
         const auto DrawCount = [&](int64 Coins, int32 Type, FVector2D Start, int32 FieldWidth)
         {
             const FString Count = LexToString(NativeWadRules::CoinDenominationCount(Coins, Type));
-            DrawWadBitmapText(*Canvas, ClassicData->Medium, ClassicData->Palette, Count, Screen.Layout.At(Start),
+            DrawWadBitmapText(*Canvas, ClassicData->Medium, Screen.TextPalette, Count, Screen.Layout.At(Start),
                 Screen.Layout.Scale, FieldWidth, 1, 0, true, White);
         };
         for (int32 Row = 0; Row < UE_ARRAY_COUNT(CoinButtons); ++Row)

@@ -1,3 +1,4 @@
+#include "NativeWadItemFeedback.h"
 #include "NativeWadPlayer.h"
 
 #include "Algo/Find.h"
@@ -343,7 +344,8 @@ void ANativeWadPlayer::EquipArmor(int32 Slot, const FWadInventoryDetails& Detail
     {
         ReadySlot = INDEX_NONE;
     }
-    ShowInteractionMessage(FString::Printf(TEXT("Equipped %s"), *GetInventoryItemDescription(CarriedItems[Slot])));
+    if (!NativeWadItemFeedback::Present(*this,CarriedItems[Slot],NativeWadItemFeedback::ETrigger::Ready))
+    { ShowInteractionMessage(FString::Printf(TEXT("Equipped %s"), *GetInventoryItemDescription(CarriedItems[Slot]))); }
 }
 
 bool ANativeWadPlayer::EquipJewelry(int32 Slot, const FWadInventoryDetails& Details, int32 Location)
@@ -388,7 +390,8 @@ bool ANativeWadPlayer::EquipJewelry(int32 Slot, const FWadInventoryDetails& Deta
     ActivateFlightEquipmentOwner(Slot);
     if (CarriedItems[Slot] == 435) { ReadyMagicMapRing(); }
     SynchronizeMagicMapOwners();
-    ShowInteractionMessage(FString::Printf(TEXT("Equipped %s"), *GetInventoryItemDescription(CarriedItems[Slot])));
+    if (!NativeWadItemFeedback::Present(*this,CarriedItems[Slot],NativeWadItemFeedback::ETrigger::Ready))
+    { ShowInteractionMessage(FString::Printf(TEXT("Equipped %s"), *GetInventoryItemDescription(CarriedItems[Slot]))); }
     return true;
 }
 
@@ -465,7 +468,8 @@ bool ANativeWadPlayer::SwapMouseAndReady()
     if (GetReadyItem() == 435) { ReadyMagicMapRing(); }
     SynchronizeMagicMapOwners();
     if (IsDefeated()) { return true; }
-    ShowInteractionMessage(FString::Printf(TEXT("Ready hand: %s"), *GetInventoryItemDescription(GetReadyItem())));
+    if (NativeWadItemFeedback::Capture(*this,GetReadyItem(),NativeWadItemFeedback::ETrigger::Ready).IsEmpty())
+    { ShowInteractionMessage(FString::Printf(TEXT("Ready hand: %s"), *GetInventoryItemDescription(GetReadyItem()))); }
     return true;
 }
 
@@ -477,6 +481,8 @@ void ANativeWadPlayer::ApplyReadiedTypedItemEffect()
     if (IsDefeated() || !CanUseWadItem(GetReadyItem())) { return; }
     if (const FWadInventoryDetails* Rules = GetItemRules(GetReadyItem()))
     {
+        if (GetReadyItem() != OrbOfDefense)
+        { NativeWadItemFeedback::Present(*this,GetReadyItem(),NativeWadItemFeedback::ETrigger::Ready); }
         // Defense has an existing guarded READY path above; the other raw
         // health modifiers use the same liveness-aware source health rules.
         if (GetReadyItem() != OrbOfDefense && Rules->ReadyHealth < 0)
@@ -491,6 +497,7 @@ void ANativeWadPlayer::ApplyReadiedTypedItemEffect()
 void ANativeWadPlayer::ApplyReadiedDefenseOrbEffect()
 {
     if (GetReadyItem() != OrbOfDefense) { return; }
+    NativeWadItemFeedback::Present(*this,OrbOfDefense,NativeWadItemFeedback::ETrigger::Ready);
     TGuardValue<bool> Applying(bApplyingDefenseOrbReady, true);
     ReceiveEncounterHit(300);
     // Normal in-level death drops the orb. If a drop could not be placed,
@@ -539,7 +546,8 @@ void ANativeWadPlayer::ClickArmorSlot(int32 Location)
     if (!CanUseWadItem(Type)) { ShowInteractionMessage(TEXT("Your class can't equip this item.")); return; }
     WornSlots[Location] = SelectedInventorySlot;
     SelectedInventorySlot = Previous;
-    ShowInteractionMessage(FString::Printf(TEXT("Equipped %s"), *GetInventoryItemDescription(Type)));
+    if (!NativeWadItemFeedback::Present(*this,Type,NativeWadItemFeedback::ETrigger::Ready))
+    { ShowInteractionMessage(FString::Printf(TEXT("Equipped %s"), *GetInventoryItemDescription(Type))); }
 }
 
 void ANativeWadPlayer::ClickJewelrySlot(int32 Location)
@@ -596,18 +604,21 @@ void ANativeWadPlayer::UseReadyHand()
     }
     if (Type == FlyingPotion || Type == FlyingScroll)
     {
+        const auto Feedback = NativeWadItemFeedback::Capture(*this,Type,NativeWadItemFeedback::ETrigger::Use);
         if (RemoveInventorySlot(ReadySlot))
         {
             RecordItemUseIdentification(Type);
             const double Duration = Type == FlyingPotion ? FlyingPotionSeconds : FlyingScrollSeconds;
             ApplyTimedEffect(FWadPlayerEffects::ConsumableOwner(Type), EWadTimedEffectKind::Flight, INDEX_NONE, 1, Duration);
-            ShowInteractionMessage(TEXT("You feel as light as the air around you!"));
+            if (!Feedback.IsEmpty()) { NativeWadSpellFeedback::Present(*this,Feedback); }
+            else { ShowInteractionMessage(TEXT("You feel as light as the air around you!")); }
             UE_LOG(LogTemp, Display, TEXT("Used WAD flight item %d for %.2f seconds."), Type, Duration);
         }
         return;
     }
     if (Type == WaterWalkPotion || Type == FeatherfallPotion)
     {
+        const auto Feedback = NativeWadItemFeedback::Capture(*this,Type,NativeWadItemFeedback::ETrigger::Use);
         if (RemoveInventorySlot(ReadySlot))
         {
             RecordItemUseIdentification(Type);
@@ -620,18 +631,21 @@ void ANativeWadPlayer::UseReadyHand()
             {
                 ApplyTimedEffect(FWadPlayerEffects::ConsumableOwner(Type), EWadTimedEffectKind::FeatherFall, INDEX_NONE, 1, FeatherfallPotionSeconds);
             }
-            ShowInteractionMessage(FString::Printf(TEXT("Used %s"), *GetInventoryItemDescription(Type)));
+            if (!Feedback.IsEmpty()) { NativeWadSpellFeedback::Present(*this,Feedback); }
+            else { ShowInteractionMessage(FString::Printf(TEXT("Used %s"), *GetInventoryItemDescription(Type))); }
         }
         return;
     }
     if (Type >= ShieldPotionFirst && Type <= ShieldPotionLast)
     {
+        const auto Feedback = NativeWadItemFeedback::Capture(*this,Type,NativeWadItemFeedback::ETrigger::Use);
         if (RemoveInventorySlot(ReadySlot))
         {
             RecordItemUseIdentification(Type);
             ApplyTimedEffect(FWadPlayerEffects::ConsumableOwner(Type), EWadTimedEffectKind::ShieldPotion,
                 Type - ShieldPotionFirst, 10 + 5 * (Type - ShieldPotionFirst), ShieldPotionSeconds);
-            ShowInteractionMessage(TEXT("You feel protected!"));
+            if (!Feedback.IsEmpty()) { NativeWadSpellFeedback::Present(*this,Feedback); }
+            else { ShowInteractionMessage(TEXT("You feel protected!")); }
         }
         return;
     }
@@ -855,6 +869,10 @@ bool ANativeWadPlayer::LaunchWadProjectile(const FWadWandProjectile& Projectile)
 void ANativeWadPlayer::UseConsumable(const FWadInventoryDetails& Details)
 {
     const int32 Type = GetReadyItem();
+    using NativeWadItemFeedback::EUseBarrier;
+    const EUseBarrier Barrier=Details.Experience>0?EUseBarrier::Experience:Details.UseDamagePower>0
+        ?EUseBarrier::TypedDamage:Details.Health<0?EUseBarrier::RawHealthDamage:EUseBarrier::None;
+    const auto Feedback = NativeWadItemFeedback::CaptureUse(*this,Type,Barrier);
     RecordItemUseIdentification(Type);
     const int32 BeforeHealth = Health;
     const int32 BeforeFood = Food;
@@ -875,22 +893,31 @@ void ANativeWadPlayer::UseConsumable(const FWadInventoryDetails& Details)
     {
         RemoveInventorySlot(ReadySlot);
     }
-    if (Details.Experience > 0) { AwardExperience(Details.Experience); }
+    if (Details.Experience > 0)
+    {
+        NativeWadSpellFeedback::Present(*this,Feedback.BeforeAction);
+        AwardExperience(Details.Experience);
+    }
     if (Details.EarthquakeTicks > 0) { StartWadEarthquake(Details.EarthquakeTicks / double(TicksPerSecond)); }
     if (Details.BlinkDistance > 0) { BlinkWadForward(Details.BlinkDistance); }
     // Native damage dispatch can immediately drop the inventory on defeat.
     // Detach a consumed potion first so its USE cannot also create a death drop.
     if (Details.UseDamagePower > 0 && Details.UseDamageMask)
-    { ReceiveTypedHit(Details.UseDamagePower, Details.UseDamageMask); }
+    {
+        if(Barrier==EUseBarrier::TypedDamage){NativeWadSpellFeedback::Present(*this,Feedback.BeforeAction);}
+        ReceiveTypedHit(Details.UseDamagePower, Details.UseDamageMask);
+    }
     if (Details.Health < 0)
     {
+        if(Barrier==EUseBarrier::RawHealthDamage){NativeWadSpellFeedback::Present(*this,Feedback.BeforeAction);}
         ReceiveEncounterHit(-Details.Health);
     }
     else
     {
         Health = FMath::Min(MaxHealth, Health + Details.Health);
     }
-    if (!IsDefeated())
+    if (!Feedback.IsEmpty()) { NativeWadSpellFeedback::Present(*this,Feedback.AfterAction); }
+    else if (!IsDefeated())
     {
         ShowInteractionMessage(Details.EarthquakeTicks > 0 ? FString(TEXT("The ground shakes around you!!"))
             : Details.Experience > 0 ? FString::Printf(TEXT("You gained %d experience."), Details.Experience)

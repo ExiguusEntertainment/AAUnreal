@@ -61,7 +61,7 @@ struct FWadTownFont
 
 void DrawWadBitmapText(UCanvas& Canvas, const FWadTownFont& Font, TConstArrayView<FColor> Palette,
     const FString& Text, FVector2D Origin, double Scale, int32 Width, int32 Rows, int32 Scroll,
-    bool bCenter, uint8 Ink);
+    bool bCenter, uint8 Ink, bool bShadow = false);
 
 UCLASS()
 class UNativeWadTownData : public UDataAsset

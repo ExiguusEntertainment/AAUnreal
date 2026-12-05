@@ -149,7 +149,7 @@ namespace NativeWadOptions
             TEXT("^009E\n^007Open, activate, or pick up\n\n^009Space\n^007Jump; revive after defeat\n\n")
             TEXT("^009Keypad 1-9\n^007Enter owned spell runes\n^009Right mouse / Enter\n^007Cast entered spell\n^009Backspace\n^007Remove last rune\n\n")
             TEXT("^009Right mouse (cursor)\n^007Examine a creature when no spell runes are entered\n\n")
-            TEXT("^009I / Alt+keypad 7\n^007Inventory\n^009G\n^007Drop selected item\n^009Wheel / PgUp / PgDn\n^007Change inventory page or scroll open form\n\n")
+            TEXT("^009I / Alt+keypad 7\n^007Inventory\n^009G\n^007Drop selected item\n^009Wheel\n^007Change inventory page or scroll open form\n^009PgUp / PgDn\n^007Scroll retained messages\n\n")
             TEXT("^009Alt+keypad 6\n^007Finances\n^009Alt+keypad 2\n^007Player-written Notes\n^009Alt+keypad 3\n^007Authored Journal pages\n\n")
             TEXT("^009Alt+keypad 4\n^007Music and effects options\n^009F1\n^007Open / close Controls\n^009F5 / F9\n^007Save / load checkpoint\n\n")
             TEXT("^009Row 1 / 2 / 3 / 4 / 7\n^007Magic map: show, rotate, translucency, transparency, position.\n\n")

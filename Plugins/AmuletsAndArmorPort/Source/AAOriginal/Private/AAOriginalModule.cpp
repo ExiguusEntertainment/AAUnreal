@@ -1343,6 +1343,15 @@ public:
                 {
                     bStarted = StartNativeWadNightVisionReview(InWorld, Output, ImageSize);
                 }
+                else if (Review == TEXT("scriptareaaudio"))
+                {
+                    extern bool StartNativeWadScriptAudioReview(UWorld*,const FString&);
+                    bStarted=StartNativeWadScriptAudioReview(InWorld,Output);
+                }
+                else if (Review == TEXT("loop11presentation"))
+                {
+                    bStarted=StartNativeWadPresentationReview(InWorld,Output);
+                }
                 else if (Review.StartsWith(TEXT("loop10")))
                 {
                     bStarted=StartNativeWadTownLoopReview(InWorld,Output,Review);

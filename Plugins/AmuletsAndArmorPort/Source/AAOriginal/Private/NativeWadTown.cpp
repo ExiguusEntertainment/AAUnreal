@@ -1,4 +1,5 @@
 #include "NativeWadTown.h"
+#include "NativeWadTextPalette.h"
 
 #include "CanvasItem.h"
 #include "Misc/ScopeExit.h"
@@ -270,6 +271,7 @@ namespace
         UCanvas& Canvas;
         const UNativeWadTownData& Data;
         FTownLayout Layout;
+        TArray<FColor> TextPalette;
 
         void Tile(const UTexture2D& Image, int32 X, int32 Y, FVector2D Size, const FLinearColor& Color,
             FVector2D UV = FVector2D::ZeroVector, FVector2D UVEnd = FVector2D(1, 1)) const
@@ -305,7 +307,7 @@ namespace
         void Text(const FString& Value, const FWadTownFont& Font, int32 X, int32 Y,
             int32 Width, int32 Rows = 1, int32 Scroll = 0, bool bCenter = false) const
         {
-            DrawWadBitmapText(Canvas, Font, Data.Palette, Value, Layout.At(X, Y), Layout.Scale, Width, Rows, Scroll, bCenter, TextBrown);
+            DrawWadBitmapText(Canvas, Font, TextPalette, Value, Layout.At(X, Y), Layout.Scale, Width, Rows, Scroll, bCenter, TextBrown);
         }
 
         void FormField(const FString& Value, const FWadTownFont& Font, int32 X, int32 Y, int32 Right, int32 Bottom) const
@@ -325,7 +327,7 @@ namespace
             Fill(X, Y, 1, Height, 66);
             Fill(X + 1, Bottom, Width, 1, 70);
             Fill(Right, Y + 1, 1, Height, 70);
-            DrawWadBitmapText(Canvas, Font, Data.Palette, Value, Layout.At(X + 1, Y + 1),
+            DrawWadBitmapText(Canvas, Font, TextPalette, Value, Layout.At(X + 1, Y + 1),
                 Layout.Scale, Width, 1, 0, true, 210);
         }
     };
@@ -1052,7 +1054,8 @@ void ANativeWadTownHUD::DrawService(const UNativeWadTownData& Content, const FWa
 {
     using namespace NativeWadInventoryView;
     const int32 HeldSlot = Player.GetMouseHandSlot();
-    const FTownCanvas Screen{*Canvas, Content, FTownLayout(Canvas->ClipX, Canvas->ClipY)};
+    const FTownCanvas Screen{*Canvas, Content, FTownLayout(Canvas->ClipX, Canvas->ClipY),
+        NativeWadTextPalette::ForView(*this,Content.Palette,GetWorld()->GetTimeSeconds())};
     if (Service == TEXT("Inn"))
     {
         Screen.Picture(TEXT("INNBACK"), 4, 3);
@@ -1163,7 +1166,7 @@ void ANativeWadTownHUD::DrawService(const UNativeWadTownData& Content, const FWa
 
 void DrawWadBitmapText(UCanvas& Canvas, const FWadTownFont& Font, TConstArrayView<FColor> Palette,
     const FString& Text, FVector2D Origin, double Scale, int32 Width, int32 Rows, int32 Scroll,
-    bool bCenter, uint8 Ink)
+    bool bCenter, uint8 Ink, bool bShadow)
 {
     if (!Font.Atlas || !Font.Atlas->GetResource() || Font.Widths.Num() != 256 || Font.Height <= 0 || Palette.Num() != 256)
     {
@@ -1186,6 +1189,13 @@ void DrawWadBitmapText(UCanvas& Canvas, const FWadTownFont& Font, TConstArrayVie
                     Font.Atlas->GetResource(), FVector2D(DrawWidth, Font.Height) * Scale, UV, UVEnd,
                     FLinearColor::FromSRGBColor(Palette[Ch.PaletteIndex]));
                 Item.BlendMode = SE_BLEND_Translucent;
+                if (bShadow)
+                {
+                    FCanvasTileItem Shadow = Item;
+                    Shadow.Position += FVector2D(Scale, Scale);
+                    Shadow.SetColor(FLinearColor::Black);
+                    Canvas.DrawItem(Shadow);
+                }
                 Canvas.DrawItem(Item);
             }
             PenX += Font.Widths[Ch.Glyph];
@@ -1217,7 +1227,8 @@ void ANativeWadTownHUD::DrawHUD()
         return;
     }
     if (DrawCharacterFrontend(*Content)) { return; }
-    const FTownCanvas Screen{*Canvas, *Content, FTownLayout(Canvas->ClipX, Canvas->ClipY)};
+    const FTownCanvas Screen{*Canvas, *Content, FTownLayout(Canvas->ClipX, Canvas->ClipY),
+        NativeWadTextPalette::ForView(*this,Content->Palette,GetWorld()->GetTimeSeconds())};
     ON_SCOPE_EXIT
     {
         const auto* Player = Cast<ANativeWadPlayer>(GetOwningPawn());

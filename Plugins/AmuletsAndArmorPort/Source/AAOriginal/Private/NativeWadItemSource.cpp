@@ -115,6 +115,7 @@ namespace
         }
 
         bool bUnknownUse = false;
+        bool bFeedbackUse = false;
         for (int32 Index = 0; Index + 1 < End; ++Index)
         {
             if (Lines[Index] != TEXT("EFFECT"))
@@ -129,6 +130,8 @@ namespace
             }
             const FString Trigger = Field(TEXT("EFFECT TRIGGER"), Index + 2, EndEffect);
             const int32 Power = FCString::Atoi(*Field(TEXT("EFFECT POWER"), Index + 2, EndEffect));
+            bFeedbackUse |= Trigger == TEXT("USE") && (Name == TEXT("DISPLAY CANNED MESSAGE")
+                || Name == TEXT("PLAY LOCAL SOUND") || Name == TEXT("PLAY AREA SOUND") || Name == TEXT("COLOR FLASH"));
             if (Trigger == TEXT("GET") && Name == TEXT("TAKE COIN"))
             {
                 TArray<FString> Data;
@@ -253,7 +256,7 @@ namespace
             }
             Index = EndEffect;
         }
-        Details.bUsable = !bUnknownUse && (Details.Health || Details.Mana || Details.Food || Details.Water
+        Details.bUsable = !bUnknownUse && (bFeedbackUse || Details.Health || Details.Mana || Details.Food || Details.Water
             || Details.Experience || Details.EarthquakeTicks > 0 || Details.BlinkDistance > 0 || Details.bThieving
             || Details.PoisonDivisor > 1 || Details.IdentificationScope > 0 || Details.UseDamagePower > 0 || (Details.Status != INDEX_NONE && Details.StatusTicks > 0));
 

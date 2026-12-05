@@ -4,6 +4,7 @@
 #include "NativeWadArtEditor.h"
 #include "NativeWadCreatureArt.h"
 #include "NativeWadSpellFeedback.h"
+#include "NativeWadItemFeedback.h"
 #include "NativeWadEffectIconsEditor.h"
 #include "NativeWadCharacterMiniatureEditor.h"
 #include "Misc/FeedbackContext.h"
@@ -3875,6 +3876,8 @@ bool SaveNativeWadItemRules(FOutputDevice& Output)
         }
     }
     Output.Logf(TEXT("Identified authored music for %d levels."), Catalog->MusicByMap.Num());
+    if (!NativeWadItemFeedback::ImportCatalog(*Catalog,Output)
+        || !NativeWadSpellFeedback::ImportCatalogSamples(*Catalog,Output)) { return false; }
     if (!SaveAsset(*Catalog, *FPackageName::GetAssetPackageExtension()))
     {
         return false;
@@ -4345,7 +4348,8 @@ bool SaveNativeWadHud(FOutputDevice& Output)
         }
         Data->Pictures.Add(FName(*Name), Texture);
     }
-    if (!ImportWadEffectIconArt(*Data,Output) || !NativeWadSpellFeedback::ImportCatalogSamples(*Data,Output)) { return false; }
+    if (!ImportWadEffectIconArt(*Data,Output) || !NativeWadSpellFeedback::ImportCatalogSamples(*Data,Output)
+        || !NativeWadItemFeedback::ImportCatalog(*Data,Output)) { return false; }
     // Source object definitions give weights in tenths of a kilogram.
     const struct { int32 Type; int32 Weight; const TCHAR* Sprite; } Items[] = {
         {NativeWadRules::IronDagger, 5, TEXT("DAGGER/DAGGER.CPC")},

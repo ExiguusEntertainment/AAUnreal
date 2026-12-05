@@ -284,7 +284,7 @@ void ANativeWadLevel::Tick(float DeltaSeconds)
     AdvanceSourceLightFeedback(DeltaSeconds);
     if (ActiveDoors.IsEmpty() && ActivitySlides.IsEmpty() && PendingPickupGenerators.IsEmpty() && !bRunDayClock
         && ScrollingSectors.IsEmpty() && ScrollingSides.IsEmpty() && AmbientEmitters.IsEmpty() && !HasPendingCreatureGenerators()
-        && !bUseSourceLightFeedback)
+        && PlayingScriptAreaSounds.IsEmpty() && !bUseSourceLightFeedback)
     {
         SetActorTickEnabled(false);
     }

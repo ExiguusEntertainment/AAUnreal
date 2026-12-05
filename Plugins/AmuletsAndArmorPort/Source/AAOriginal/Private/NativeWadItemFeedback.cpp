@@ -1,0 +1,167 @@
+#include "NativeWadItemFeedback.h"
+#include "NativeWadPlayer.h"
+#include "NativeWadColorFlash.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "HAL/FileManager.h"
+#include "NativeWadScript.h"
+
+namespace NativeWadItemFeedback
+{
+    bool DecodeDescriptor(TConstArrayView<uint8> Bytes,FWadItemFeedbackDescriptor& Out)
+    {
+        if(Bytes.Num()!=71){return false;}
+        FWadItemFeedbackDescriptor Result;
+        const auto Word=[&](int32 Offset){return int32(Bytes[Offset])|(int32(Bytes[Offset+1])<<8);};
+        for(int32 I=0;I<8;++I)
+        {
+            if(Bytes[3+I]>6){return false;}
+            FWadItemFeedbackRecord R;R.Trigger=Bytes[3+I];R.Opcode=Bytes[11+I];
+            R.Data={Word(19+6*I),Word(21+6*I),Word(23+6*I)};
+            Result.Records.Add(R);
+        }
+        Out=MoveTemp(Result);return true;
+    }
+
+    static TArray<NativeWadSpellFeedback::FCue> ResolveRecords(const FWadItemFeedbackDescriptor& Descriptor,
+        const TMap<int32,FString>& Messages,ETrigger Trigger,FContext& Context)
+    {
+        using namespace NativeWadSpellFeedback;
+        TArray<FCue> Result;
+        for(const auto& R:Descriptor.Records)
+        {
+            if(R.Trigger!=int32(Trigger)){continue;}
+            const int32 Power=int16(uint16(R.Data.Z));
+            switch(R.Opcode)
+            {
+            case 23: // MessageDisplayMessage deliberately does nothing for missing resources.
+                if(const auto* Text=Messages.Find(R.Data.X)){Result.Add({*Text});}break;
+            case 24: { FCue Cue;Cue.Sound=R.Data.X;Cue.bAreaSound=true;Cue.AreaRadius=R.Data.Y;Result.Add(Cue);break; }
+            case 25: { FCue Cue;Cue.Sound=R.Data.X;Cue.Volume=uint8(R.Data.Y);Cue.bAreaSound=false;Result.Add(Cue);break; }
+            case 52:
+                Result.Add({FString(),{FWadColorFlash::SignedScriptByte(R.Data.X),FWadColorFlash::SignedScriptByte(R.Data.Y),FWadColorFlash::SignedScriptByte(R.Data.Z)}});break;
+            case 9: // STATS.C positive health feedback occurs even at maximum health.
+                if(Power>0){Result.Add({TEXT("^009You feel healthier!"),{Power>>5,Power>>5,Power>>5},2012,128,false});}break;
+            case 10:
+                if(Power>0&&Context.Mana<Context.MaxMana)
+                {Result.Add({TEXT("^009You feel a surge of power!"),{Power>>6,Power>>6,0},2012,128,false});}
+                Context.Mana=FMath::Clamp(Context.Mana+Power,0,Context.MaxMana);break;
+            case 12:
+                Result.Add({Context.Poison>0?TEXT("^009The poison in your body is less."):TEXT(""),{25,25,25},2001});
+                Context.Poison-=Context.Poison>>1;break;
+            case 13:
+                if(Power==0&&Context.Poison>0){Result.Add({TEXT("^009Your body is cleansed of all poison."),{25,25,25},2001});}
+                Context.Poison=uint8(Power);break;
+            case 5: Result.Append(PlayerEffectStarted(R.Data.X,R.Data.Z));break;
+            }
+        }
+        return Result;
+    }
+
+    TArray<NativeWadSpellFeedback::FCue> Resolve(const FWadItemFeedbackDescriptor& Descriptor,
+        const TMap<int32,FString>& Messages,ETrigger Trigger,FContext Context)
+    {return ResolveRecords(Descriptor,Messages,Trigger,Context);}
+
+    FPhasedCues SplitUse(const FWadItemFeedbackDescriptor& Descriptor,
+        const TMap<int32,FString>& Messages,EUseBarrier Barrier,FContext Context)
+    {
+        int32 Boundary=INDEX_NONE;
+        for(int32 I=0;I<Descriptor.Records.Num();++I)
+        {
+            const auto& R=Descriptor.Records[I];if(R.Trigger!=int32(ETrigger::Use)){continue;}
+            if((Barrier==EUseBarrier::Experience&&R.Opcode==37)
+                ||(Barrier==EUseBarrier::TypedDamage&&R.Opcode>=38&&R.Opcode<=45)
+                ||(Barrier==EUseBarrier::RawHealthDamage&&R.Opcode==9&&int16(uint16(R.Data.Z))<0))
+            {Boundary=I;break;}
+        }
+        FWadItemFeedbackDescriptor Before,After;
+        for(int32 I=0;I<Descriptor.Records.Num();++I)
+        {(Boundary!=INDEX_NONE&&I<Boundary?Before:After).Records.Add(Descriptor.Records[I]);}
+        FPhasedCues Result;
+        Result.BeforeAction=ResolveRecords(Before,Messages,ETrigger::Use,Context);
+        Result.AfterAction=ResolveRecords(After,Messages,ETrigger::Use,Context);
+        return Result;
+    }
+
+    FPhasedCues CaptureUse(const ANativeWadPlayer& Player,int32 Type,EUseBarrier Barrier)
+    {
+        const auto* Catalog=UNativeWadHudData::LoadCatalog();
+        const auto* Descriptor=Catalog?Catalog->ItemFeedback.Find(Type):nullptr;
+        if(!Descriptor||Player.CanChooseWadClass()){return {};}
+        return SplitUse(*Descriptor,Catalog->CannedMessages,Barrier,{Player.GetMana(),Player.GetMaxMana(),Player.GetPoisonLevel()});
+    }
+
+    TArray<NativeWadSpellFeedback::FCue> Capture(const ANativeWadPlayer& Player,int32 Type,ETrigger Trigger)
+    {
+        const auto* Catalog=UNativeWadHudData::LoadCatalog();
+        const auto* Descriptor=Catalog?Catalog->ItemFeedback.Find(Type):nullptr;
+        if(!Descriptor){return {};}
+        // Creation installs starter equipment silently; native load/travel reconstructs
+        // ownership without replaying READY. This is not the user's sound preference.
+        if(Player.CanChooseWadClass()){return {};}
+        return Resolve(*Descriptor,Catalog->CannedMessages,Trigger,{Player.GetMana(),Player.GetMaxMana(),Player.GetPoisonLevel()});
+    }
+
+    bool Present(ANativeWadPlayer& Player,int32 Type,ETrigger Trigger)
+    {
+        const auto Cues=Capture(Player,Type,Trigger);
+        if(Cues.IsEmpty()){return false;}
+        NativeWadSpellFeedback::Present(Player,Cues);return true;
+    }
+
+    NativeWadSpellFeedback::FCue Advancement()
+    {return {TEXT("^036You feel more experienced!!!"),{40,40,40},6014,255,false};}
+
+#if WITH_EDITOR
+    bool ImportCatalog(UNativeWadHudData& Catalog,FOutputDevice& Output)
+    {
+        const FString Root=FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal");
+        TArray<FString> Files;IFileManager::Get().FindFiles(Files,*(Root/TEXT("INVDESC/DES*.TXT")),true,false);
+        Files.Sort();TMap<int32,FWadItemFeedbackDescriptor> Descriptors;TMap<int32,FString> Messages;
+        TSet<int32> RequiredSounds{6014};int32 MissingMessages=0;
+        for(const auto& File:Files)
+        {
+            const FString Stem=FPaths::GetBaseFilename(File);int32 Type=0;
+            if(!Stem.StartsWith(TEXT("DES"))||!LexTryParseString(Type,*Stem.Mid(3))||Type<0||Type>MAX_uint16){return false;}
+            TArray<uint8> Bytes;FWadItemFeedbackDescriptor Descriptor;
+            if(!FFileHelper::LoadFileToArray(Bytes,*(Root/TEXT("INVDESC")/Stem))||!DecodeDescriptor(Bytes,Descriptor))
+            {Output.Logf(TEXT("Invalid original item feedback record %s."),*Stem);return false;}
+            for(const auto& R:Descriptor.Records)
+            {
+                if(R.Opcode==24||R.Opcode==25){RequiredSounds.Add(R.Data.X);}
+                if(R.Opcode==5)
+                {for(const auto& Cue:NativeWadSpellFeedback::PlayerEffectStarted(R.Data.X,R.Data.Z)){if(Cue.Sound){RequiredSounds.Add(Cue.Sound);}}}
+                if(R.Opcode==23&&!Messages.Contains(R.Data.X))
+                {
+                    FString Text;
+                    if(!FFileHelper::LoadFileToString(Text,*(Root/TEXT("MESSAGES")/FString::Printf(TEXT("MSG%05d.TXT"),R.Data.X))))
+                    {
+                        // MSG00012 is also absent from the shipped PICS.RES: original PictureExist fails.
+                        if(R.Data.X!=12){Output.Logf(TEXT("Missing original canned message%d."),R.Data.X);return false;}
+                        ++MissingMessages;continue;
+                    }
+                    Text.TrimEndInline();Messages.Add(R.Data.X,MoveTemp(Text));
+                }
+            }
+            Descriptors.Add(Type,MoveTemp(Descriptor));
+        }
+        if(Descriptors.IsEmpty()){return false;}
+        // Intrinsic positive health/mana and poison/player-effect cues use existing spell samples.
+        RequiredSounds.Add(2012);RequiredSounds.Add(2001);
+        TMap<int32,FWadSoundSample> Samples;
+        const int32 SourceMissingSounds[]={1036}; // DES00028/SOUND_LATCH has no entry in the shipped SOUNDS.RES.
+        if(!ImportWadSoundSamples(FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/SOUNDS.RES"),RequiredSounds,Samples,Output,SourceMissingSounds))
+        {
+            for(int32 Id:RequiredSounds)
+            {if(Id!=1036&&!Samples.Contains(Id)){Output.Logf(TEXT("Missing required original item feedback sample%d; catalog not changed."),Id);}}
+            return false;
+        }
+        Catalog.ItemFeedback=MoveTemp(Descriptors);Catalog.CannedMessages=MoveTemp(Messages);
+        for(const auto& Pair:Samples)
+        {if(!Catalog.SpellFeedbackSounds.Contains(Pair.Key)||Catalog.SpellFeedbackSounds[Pair.Key].UnsignedSamples.IsEmpty()){Catalog.SpellFeedbackSounds.Add(Pair.Key,Pair.Value);}}
+        Output.Logf(TEXT("Imported %d original item feedback descriptors, %d canned messages, %d required sounds; %d source-missing MSG00012 references remain no-ops."),
+            Catalog.ItemFeedback.Num(),Catalog.CannedMessages.Num(),Samples.Num(),MissingMessages);
+        return true;
+    }
+#endif
+}

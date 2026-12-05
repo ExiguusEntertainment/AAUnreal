@@ -341,6 +341,8 @@ public:
     // Read-only audio inspection for saved-content verification and runtime diagnostics.
     UFUNCTION(BlueprintPure, Category="WAD|Audio")
     FString DescribeWadAmbientAudio() const;
+    UFUNCTION(BlueprintPure, Category="WAD|Audio")
+    FString DescribeWadScriptAreaAudio() const;
     const TArray<FWadAmbientEmitter>& GetWadAmbientEmitters() const { return AmbientEmitters; }
     // External native activators use the same budgeted interpreter as authored sector/switch callbacks.
     bool RunWadActivity(int32 Activity, ANativeWadPlayer* Player = nullptr);
@@ -413,6 +415,7 @@ private:
     void LaunchActivityMissile(const FWadScriptCommand& Command);
     void TickSurfaceScroll(float DeltaSeconds);
     void TickAmbientEmitters(float DeltaSeconds);
+    void TickScriptAreaSounds();
     void TeleportActivityPlayer(ANativeWadPlayer& Player, const FVector2D& Destination);
 
     struct FActivitySlide
@@ -461,6 +464,17 @@ private:
 
     UPROPERTY(Transient)
     TMap<int32, TObjectPtr<UAudioComponent>> PlayingEmitters;
+
+    struct FScriptAreaVoice
+    {
+        TWeakObjectPtr<UAudioComponent> Audio;
+        FIntPoint Position;
+        int32 Sound=0;
+        int32 Radius=0;
+        int32 MaxVolume=0;
+        int32 SourceVolume=0;
+    };
+    TArray<FScriptAreaVoice> PlayingScriptAreaSounds;
 
     UPROPERTY(Transient)
     TSet<int32> CompletedAmbientOneShots;

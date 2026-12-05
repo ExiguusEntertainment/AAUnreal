@@ -15,6 +15,26 @@
 
 namespace WadSpellFeedbackTests
 {
+    // Independently inspect each exact archive payload, rather than only counting
+    // the samples returned by the production importer.
+    bool SourceSound(TConstArrayView<uint8> Archive,int32 Sound,TArray<uint8>& Out)
+    {
+        if(Archive.Num()<14||FMemory::Memcmp(Archive.GetData(),"Res!",4)!=0){return false;}
+        const auto Read=[&](int32 At,int32 Width)
+        {uint32 Result=0;for(int32 I=0;I<Width;++I){Result|=uint32(Archive[At+I])<<(I*8);}return Result;};
+        const uint32 Start=Read(4,4),Size=Read(8,4),Count=Read(12,2);
+        if(Size!=Count*39||uint64(Start)+Size>uint64(Archive.Num())){return false;}
+        const FString Expected=FString::Printf(TEXT("snd#%d"),Sound);
+        for(uint32 I=0;I<Count;++I)
+        {
+            const int32 At=int32(Start+39*I);ANSICHAR Name[15]={};FMemory::Memcpy(Name,Archive.GetData()+At+4,14);
+            if(FString(ANSI_TO_TCHAR(Name))!=Expected){continue;}
+            const uint32 Offset=Read(At+18,4),Length=Read(At+22,4);
+            if(!Length||uint64(Offset)+Length>Start){return false;}
+            Out.Reset();Out.Append(Archive.GetData()+Offset,int32(Length));return true;
+        }
+        return false;
+    }
     struct FInputFixture
     {
         UWorld* World = nullptr;
@@ -103,8 +123,26 @@ bool FAAOriginalSpellFeedbackSource::RunTest(const FString&)
     if (!TestNotNull(TEXT("Native catalog class is registered"), CatalogClass)) { return false; }
     auto* Catalog = static_cast<UNativeWadHudData*>(NewObject<UObject>(GetTransientPackage(), CatalogClass));
     FOutputDeviceNull Log;
-    TestTrue(TEXT("All27 actually used original cast/effect samples exist"), ImportCatalogSamples(*Catalog, Log));
-    TestEqual(TEXT("No substitute/missing sample accepted"), Catalog->SpellFeedbackSounds.Num(), 27);
+    TestTrue(TEXT("All43 shipped cast/effect/advancement/voice samples exist"), ImportCatalogSamples(*Catalog, Log));
+    TestEqual(TEXT("Exact expanded sample whitelist, with no substitutes"), Catalog->SpellFeedbackSounds.Num(), 43);
+    TSet<int32> Expected;
+    for(int32 Id=1000;Id<=1010;++Id){Expected.Add(Id);}
+    for(int32 Id=2000;Id<=2016;++Id){if(Id!=2003){Expected.Add(Id);}}
+    Expected.Add(6014);
+    for(int32 Id=9010;Id<=9017;++Id){Expected.Add(Id);}
+    for(int32 Id=9020;Id<=9022;++Id){Expected.Add(Id);}
+    for(int32 Id:{9030,9031,9033,9034}){Expected.Add(Id);}
+    TArray<uint8> Archive;
+    if(!TestTrue(TEXT("Read original sound archive independently"),FFileHelper::LoadFileToArray(Archive,*(Base/TEXT("Exe/SOUNDS.RES"))))){return false;}
+    for(int32 Id:Expected)
+    {
+        TArray<uint8> Original;const auto* Saved=Catalog->SpellFeedbackSounds.Find(Id);
+        if(!TestTrue(*FString::Printf(TEXT("Expected source sample%d is present"),Id),Saved&&WadSpellFeedbackTests::SourceSound(Archive,Id,Original))){return false;}
+        TestTrue(*FString::Printf(TEXT("Every saved sample%d byte matches its original payload"),Id),Saved->UnsignedSamples==Original);
+    }
+    TArray<uint8> Missing;
+    TestFalse(TEXT("Source death9032 is genuinely absent"),WadSpellFeedbackTests::SourceSound(Archive,9032,Missing));
+    TestFalse(TEXT("Absent death9032 is not substituted"),Catalog->SpellFeedbackSounds.Contains(9032));
     return true;
 }
 
@@ -229,5 +267,52 @@ bool FAAOriginalSpellStopFeedback::RunTest(const FString&)
     TestTrue(TEXT("Dispel retains actual equipment"), Equipped.Player->HasEquippedItem(WaterWalkRing));
     TestEqual(TEXT("Dispel does not announce loss of the still-equipped effect"), Equipped.Player->GetInteractionMessage(),
         FString(TEXT("Dispel preserves worn owner")));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalConsumableStopFeedback,"AAOriginal.WAD.Gameplay.ConsumableStopFeedback",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalConsumableStopFeedback::RunTest(const FString&)
+{
+    using namespace WadSpellFeedbackTests;
+    using namespace NativeWadRules;
+    const auto Drink=[](FInputFixture& F)
+    {
+        if(!F.Player->CollectItem(WaterWalkPotion)||!F.Press(EKeys::I)){return false;}
+        F.Player->StoreMouseHandInInventory();
+        F.Player->ClickInventorySlot(F.Player->GetCarriedItems().Find(WaterWalkPotion));
+        F.Player->ClickInventorySlot(INDEX_NONE);
+        return F.Press(EKeys::I)&&F.Player->GetReadyItem()==WaterWalkPotion&&F.Press(EKeys::LeftControl);
+    };
+    FInputFixture Alone;
+    if(!Alone.Player||!Alone.EnablePlayerTick()||!TestTrue(TEXT("Normal owned potion use"),Drink(Alone))){return false;}
+    TestEqual(TEXT("Consumed potion becomes a single timed owner"),Alone.Player->GetOwnedEffectCount(),1);
+    TestEqual(TEXT("Potion object was actually consumed"),Alone.Player->GetItemCount(WaterWalkPotion),0);
+    Alone.Player->ShowInteractionMessage(TEXT("Before consumable expires"));
+    Alone.Player->Tick(float(WaterWalkPotionSeconds+1));
+    TestEqual(TEXT("Actual last item owner expiry announces original effect stop"),Alone.Player->GetInteractionMessage(),FString(TEXT("^014Your feet no longer feel warm.")));
+    TestEqual(TEXT("Actual potion owner was removed"),Alone.Player->GetOwnedEffectCount(),0);
+
+    FInputFixture Mixed;
+    if(!Mixed.Player||!Mixed.EnablePlayerTick()){return false;}
+    Mixed.Press(EKeys::NumPadTwo);Mixed.Press(EKeys::NumPadOne);Mixed.Press(EKeys::RightMouseButton);
+    if(!TestEqual(TEXT("Actual original120second spell owner"),Mixed.Player->GetOwnedEffectCount(),1)){return false;}
+    Mixed.Player->Tick(60.0f);
+    if(!TestTrue(TEXT("Normal potion adds an independent later owner"),Drink(Mixed))){return false;}
+    TestEqual(TEXT("Spell plus item remain independent"),Mixed.Player->GetOwnedEffectCount(),2);
+    Mixed.Player->ShowInteractionMessage(TEXT("Potion still protects me"));
+    Mixed.Player->Tick(61.0f);
+    TestEqual(TEXT("Earlier spell expiry leaves potion owner"),Mixed.Player->GetOwnedEffectCount(),1);
+    TestEqual(TEXT("Mixed-owner expiry does not falsely announce lost protection"),Mixed.Player->GetInteractionMessage(),FString(TEXT("Potion still protects me")));
+    Mixed.Player->Tick(11.0f);
+    TestEqual(TEXT("Final item expiry removes remaining owner"),Mixed.Player->GetOwnedEffectCount(),0);
+    TestEqual(TEXT("Final item after spell announces exact original stop message"),Mixed.Player->GetInteractionMessage(),FString(TEXT("^014Your feet no longer feel warm.")));
+
+    FWadTimedPlayerEffect Legacy;Legacy.Owner=FWadPlayerEffects::LegacyOwner(EWadTimedEffectKind::WaterWalk,INDEX_NONE);
+    Legacy.Kind=EWadTimedEffectKind::WaterWalk;Legacy.Power=1;Legacy.Seconds=1;
+    const TArray<FWadTimedPlayerEffect> Before{Legacy},After;
+    Mixed.Player->ShowInteractionMessage(TEXT("Ambiguous legacy provenance"));
+    NativeWadSpellFeedback::PresentRemovedSpellEffects(*Mixed.Player,Before,After);
+    TestEqual(TEXT("Ambiguous legacy owner remains deliberately silent"),Mixed.Player->GetInteractionMessage(),FString(TEXT("Ambiguous legacy provenance")));
     return true;
 }

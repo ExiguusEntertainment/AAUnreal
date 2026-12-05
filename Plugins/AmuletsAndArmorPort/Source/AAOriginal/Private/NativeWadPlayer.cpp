@@ -1,4 +1,6 @@
+#include "NativeWadItemFeedback.h"
 #include "NativeWadPlayer.h"
+#include "NativeWadPlayerVoice.h"
 
 #include "Algo/AnyOf.h"
 #include "Algo/Count.h"
@@ -367,8 +369,10 @@ void ANativeWadPlayer::SetupPlayerInputComponent(UInputComponent* Input)
     Input->BindKey(FInputChord(EKeys::NumPadSix, EModifierKey::Alt), IE_Pressed, this, &ANativeWadPlayer::ToggleFinances);
     Input->BindKey(EKeys::I, IE_Pressed, this, &ANativeWadPlayer::ToggleInventory);
     Input->BindKey(EKeys::G, IE_Pressed, this, &ANativeWadPlayer::DropInventoryItem);
-    Input->BindKey(EKeys::PageUp, IE_Pressed, this, &ANativeWadPlayer::InventoryPageUp);
-    Input->BindKey(EKeys::PageDown, IE_Pressed, this, &ANativeWadPlayer::InventoryPageDown);
+    Input->BindKey(EKeys::PageUp, IE_Pressed, this, &ANativeWadPlayer::ScrollMessagesUp);
+    Input->BindKey(EKeys::PageDown, IE_Pressed, this, &ANativeWadPlayer::ScrollMessagesDown);
+    Input->BindKey(EKeys::PageUp, IE_Repeat, this, &ANativeWadPlayer::ScrollMessagesUp);
+    Input->BindKey(EKeys::PageDown, IE_Repeat, this, &ANativeWadPlayer::ScrollMessagesDown);
     Input->BindKey(EKeys::MouseScrollUp, IE_Pressed, this, &ANativeWadPlayer::InventoryPageUp);
     Input->BindKey(EKeys::MouseScrollDown, IE_Pressed, this, &ANativeWadPlayer::InventoryPageDown);
     Input->BindKey(EKeys::Tab, IE_Pressed, this, &ANativeWadPlayer::ToggleMouseLook);
@@ -755,13 +759,14 @@ bool ANativeWadPlayer::ShouldShowEncounterHUD() const
 
 FString ANativeWadPlayer::GetInteractionMessage() const
 {
-    return GetWorld()->GetTimeSeconds() < MessageUntil ? InteractionMessage : FString();
+    // MESSAGE.C's alternate Town textbox retains its last message too.
+    return InteractionMessage;
 }
 
 void ANativeWadPlayer::ShowInteractionMessage(FString Message)
 {
+    MessageHistory.Add(Message);
     InteractionMessage = MoveTemp(Message);
-    MessageUntil = GetWorld()->GetTimeSeconds() + 4.0;
 }
 
 void ANativeWadPlayer::ReceiveEncounterHit(int32 Damage)
@@ -770,6 +775,8 @@ void ANativeWadPlayer::ReceiveEncounterHit(int32 Damage)
     const bool bWard = GetStatusPower(DeathWardStatus) > 0;
     if (GetStatusPower(InvulnerableStatus) <= 0)
     {
+        if (!bSuppressNextHurtVoice) { MakeWadVoiceSound(NativeWadPlayerVoice::Hurt(Damage,Health,FMath::RandRange(0,3))); }
+        bSuppressNextHurtVoice = false;
         // STATS.C charges the FULL health hit only for strict overkill; an
         // exact-lethal hit reaches zero without charging ward mana.
         if (Damage > Health)
@@ -787,6 +794,7 @@ void ANativeWadPlayer::ReceiveEncounterHit(int32 Damage)
 void ANativeWadPlayer::DefeatWadPlayer(int32 Damage)
 {
     if (IsDefeated()) { return; }
+    MakeWadVoiceSound(9032);
     bDefeated = true;
     UE_LOG(LogTemp, Display, TEXT("WAD player defeated at %s by %d damage; poison %d, flight %.2f seconds."),
         *GetActorLocation().ToCompactString(), Damage, PoisonLevel, FlightSeconds);
@@ -833,6 +841,11 @@ void ANativeWadPlayer::ReceiveTypedHit(int32 Damage, uint8 DamageMask)
     if (IsDefeated() || Damage <= 0) { return; }
     if (DamageMask & SpecialDamage)
     {
+        if (DamageMask == SpecialDamageFlag(ESpecialDamage::Push) || DamageMask == SpecialDamageFlag(ESpecialDamage::Pull)
+            || DamageMask == SpecialDamageFlag(ESpecialDamage::Confuse)) { MakeWadVoiceSound(9031); }
+        else if (DamageMask == SpecialDamageFlag(ESpecialDamage::Berserk)) { MakeWadVoiceSound(9034); }
+        else if (DamageMask == SpecialDamageFlag(ESpecialDamage::Dispel)) { MakeWadVoiceSound(9030); }
+        else if (DamageMask == SpecialDamageFlag(ESpecialDamage::Slow)) { MakeWadVoiceSound(9033); bSuppressNextHurtVoice=true; }
         const TArray<FWadTimedPlayerEffect> EffectsBefore = TimedEffects.GetEffects();
         if (DamageMask == SpecialDamageFlag(ESpecialDamage::Dispel))
         {
@@ -896,6 +909,7 @@ void ANativeWadPlayer::ReceiveTrapPoison(int32 Damage)
 
 void ANativeWadPlayer::ReceiveTrapParalysis()
 {
+    MakeWadVoiceSound(9033);
     if (IsDefeated()) { return; }
     // Share the source incoming owner with Slow, while retaining the established freeze behavior.
     ApplyTimedEffect(FWadPlayerEffects::IncomingControlOwner, EWadTimedEffectKind::Paralysis, INDEX_NONE, 1, 10.0);
@@ -922,6 +936,10 @@ bool ANativeWadPlayer::TryWadLeap(int32 ExtraPower)
     const uint16 Power = SourceLeapPower(GetWadJumpPower(), ExtraPower);
     Movement->JumpZVelocity = float(SourceVerticalSpeed(Power));
     const bool bAirborne = !Movement->IsMovingOnGround();
+    if (!bAirborne)
+    {
+        if (FMath::RandRange(0,1)==0) { MakeWadVoiceSound(NativeWadPlayerVoice::Jump(0,FMath::RandRange(0,2))); }
+    }
     const int32 Thrust = bAirborne ? (Power >> 2) + (Power >> 3) : Power;
     Movement->Velocity.Z += SourceVerticalSpeed(Thrust);
     Movement->SetMovementMode(CanFly() ? MOVE_Flying : MOVE_Falling);
@@ -1104,7 +1122,8 @@ bool ANativeWadPlayer::CollectCarriedItem(int32 Type,bool bRecorded,int32 Access
         if (!Travel || Travel->Quest.GetWalletCopper() > FWadQuestProgress::WalletLimit - Rules->GetCoinCopper)
         { ShowInteractionMessage(TEXT("Your purse cannot hold any more coins.")); return false; }
         Travel->Quest.SetWalletCopper(Travel->Quest.GetWalletCopper() + Rules->GetCoinCopper);
-        ShowInteractionMessage(FString::Printf(TEXT("Picked up %d copper worth of coins"), Rules->GetCoinCopper));
+        if (!NativeWadItemFeedback::Present(*this,Type,NativeWadItemFeedback::ETrigger::Get))
+        { ShowInteractionMessage(FString::Printf(TEXT("Picked up %d copper worth of coins"), Rules->GetCoinCopper)); }
         return true;
     }
     // Gold pouches perform their GET effect immediately rather than becoming
@@ -1133,8 +1152,9 @@ bool ANativeWadPlayer::CollectCarriedItem(int32 Type,bool bRecorded,int32 Access
     }
     const FString Description = GetInventoryItemDescription(Type);
     FString Name;
-    ShowInteractionMessage(FString::Printf(TEXT("Picked up %s"),
-        Description.Split(TEXT(" ["), &Name, nullptr) ? *Name : *Description));
+    if (!NativeWadItemFeedback::Present(*this,Type,NativeWadItemFeedback::ETrigger::Get))
+    { ShowInteractionMessage(FString::Printf(TEXT("Picked up %s"),
+        Description.Split(TEXT(" ["), &Name, nullptr) ? *Name : *Description)); }
     return true;
 }
 
@@ -1200,7 +1220,8 @@ void ANativeWadPlayer::AwardExperience(int32 Amount)
         }
         MaxHealth = FMath::Min(30000, MaxHealth + (Attributes[ConstitutionAttribute] + 10) * 10);
         MaxMana = FMath::Min(30000, MaxMana + (Attributes[MagicAttribute] + 10) * 10);
-        ShowInteractionMessage(TEXT("You feel more experienced!"));
+        const TArray<NativeWadSpellFeedback::FCue> Feedback{NativeWadItemFeedback::Advancement()};
+        NativeWadSpellFeedback::Present(*this,Feedback);
         UE_LOG(LogTemp, Display, TEXT("WAD %s reached level %d. XP %d, next %d, max health %d, max mana %d."),
             CharacterClasses[CharacterClass].Name, CharacterLevel, Experience, ExperienceNeeded, MaxHealth, MaxMana);
     }
@@ -1356,7 +1377,10 @@ void ANativeWadPlayer::TickNeeds(float DeltaSeconds)
             // STATS.C prevents periodic poison injury while protected, but the
             // remaining poison still decays normally when the needs tick runs.
             if ((GetResistanceMask() & DamageFlag(EProjectileDamage::Poison)) == 0)
-            { ReceiveEncounterHit(PoisonLevel * 2); }
+            {
+                MakeWadVoiceSound(9033);bSuppressNextHurtVoice=true;
+                ReceiveEncounterHit(PoisonLevel * 2);
+            }
             PoisonLevel = FMath::Max(0, PoisonLevel - FMath::Max(5, GetEffectiveAttribute(ConstitutionAttribute) >> 2));
         }
     }

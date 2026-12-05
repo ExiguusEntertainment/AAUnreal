@@ -229,7 +229,7 @@ namespace NativeWadSpellFeedback
             const int32 Type = SourcePlayerEffectType(Effect);
             int32* Total = Totals.Find(Type);
             if (!Total) { continue; }
-            if (Effect.Owner.StartsWith(TEXT("spell:")))
+            if (Effect.Owner.StartsWith(TEXT("spell:")) || Effect.Owner.StartsWith(TEXT("item:")))
             {
                 const FString Message = PlayerEffectStopped(Type, Effect.Power, *Total);
                 if (!Message.IsEmpty()) { Player.ShowInteractionMessage(Message); }
@@ -247,10 +247,14 @@ namespace NativeWadSpellFeedback
             if (!Cue.Message.IsEmpty()) { Messages.Add(Cue.Message); }
             if (Cue.Flash != FIntVector::ZeroValue) { Player.AddWadColorFlash(Cue.Flash); }
             if (!Cue.Sound) { continue; }
+            if (Cue.Sound == 2000) { Player.MakeWadVoiceSound(Cue.Sound); continue; }
             const FWadSoundSample* Sample = Catalog ? Catalog->SpellFeedbackSounds.Find(Cue.Sound) : nullptr;
             if (!Sample || Sample->UnsignedSamples.IsEmpty())
             {
-                UE_LOG(LogTemp, Warning, TEXT("Missing original spell feedback sample%d; no substitute played."), Cue.Sound);
+                if(Cue.Sound==1036)
+                {UE_LOG(LogTemp, Display, TEXT("Original descriptor sound1036 has no shipped PCM; no substitute played."));}
+                else
+                {UE_LOG(LogTemp, Warning, TEXT("Missing original spell feedback sample%d; no substitute played."), Cue.Sound);}
                 continue;
             }
             // Same original unsigned8 mono/11000Hz conversion as script audio.
@@ -269,7 +273,7 @@ namespace NativeWadSpellFeedback
             {
                 USoundAttenuation* Attenuation = NewObject<USoundAttenuation>();
                 Attenuation->Attenuation.AttenuationShapeExtents = FVector::ZeroVector;
-                Attenuation->Attenuation.FalloffDistance = 500.0f;
+                Attenuation->Attenuation.FalloffDistance = float(FMath::Max(0,Cue.AreaRadius));
                 Audio = UGameplayStatics::SpawnSoundAtLocation(&Player, Wave, Player.GetActorLocation(), FRotator::ZeroRotator,
                     Volume, 1.0f, 0.0f, Attenuation);
             }
@@ -293,6 +297,12 @@ namespace NativeWadSpellFeedback
         TSet<int32> Required;
         for (int32 Id = 1000; Id <= 1010; ++Id) { Required.Add(Id); }
         for (int32 Id = 2000; Id <= 2016; ++Id) { if (Id != 2003) { Required.Add(Id); } } //2003 has no live spell cue.
+        Required.Add(6014); // STATS.C per-level local advancement feedback.
+        for (int32 Id=9010;Id<=9017;++Id) { Required.Add(Id); }
+        for (int32 Id=9020;Id<=9022;++Id) { Required.Add(Id); }
+        for (int32 Id : {9030,9031,9033,9034}) { Required.Add(Id); }
+        // SOUND_PLAYER_DIE9032 is named in SOUNDS.H but absent from the shipped archive.
+        Output.Log(TEXT("Original voice9032 has no shipped PCM; no substitute will be imported."));
         TMap<int32, FWadSoundSample> Samples;
         const FString Archive = FPaths::ProjectDir() / TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/SOUNDS.RES");
         if (!ImportWadSoundSamples(Archive, Required, Samples, Output)) { return false; }
