@@ -7615,7 +7615,8 @@ namespace
                             {
                                 CampaignObstacleDetour = FVector2D(Detour);
                                 CampaignObstacleAfter = FVector2D(After);
-                                CampaignObstacleAcceptance=0;
+                                CampaignObstacleAcceptance=!Player.CanFly()&&Player.GetCharacterMovement()->IsMovingOnGround()?2.0:0.0;
+                                if(CampaignObstacleAcceptance>0.0){Stop(Player);}
                                 UE_LOG(LogTemp, Display, TEXT("The campaign replay walks around obstacle %s via %s."),
                                     *Obstacle.GetActor()->GetActorNameOrLabel(), *Detour.ToCompactString());
                                 return false;

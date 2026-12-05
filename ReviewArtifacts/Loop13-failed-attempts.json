@@ -55,7 +55,7 @@
                      {
                          "name":  "Loop13-Fresh-20261205-11",
                          "passed":  false,
-                         "outcome":  "First quest and L25/L20 passed continuously; expanded static-scenery detour regressed L60 Walk8. New measured static detours will be restricted to the reproduced L152 need; existing tower behavior retained."
+                         "outcome":  "First quest and L25/L20 passed continuously; expanded static-scenery detour regressed L60 Walk 8. New measured static detours will be restricted to the reproduced L152 need; existing tower behavior retained."
                      },
                      {
                          "name":  "Loop13-Fresh-20261205-12",
@@ -70,7 +70,7 @@
                      {
                          "name":  "Loop13-Fresh-20261205-14",
                          "passed":  false,
-                         "outcome":  "L22 and real journal turn-in passed continuously. Arrived L25 with full2960health, then died to original300-damage Knight ranged fire during exposed bridge/body detour. Checking owned Confuse response to actual shooters."
+                         "outcome":  "L22 and real journal turn-in passed continuously. Arrived L25 with full health (2,960), then died to original 300-damage Knight ranged fire during exposed bridge/body detour. Checking owned Confuse response to actual shooters."
                      }
                  ]
 }
