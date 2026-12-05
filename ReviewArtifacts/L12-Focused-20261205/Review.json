@@ -1,0 +1,49 @@
+﻿{
+    "scope":  "L12 only, resumed actual earned Priest arrival; not fresh campaign proof",
+    "maximumAttempts":  5,
+    "sourceCheckpoint":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13GroundingProgressionDiagnostic-01/Saved/SaveGames/NativeWadCampaignL12Review.sav",
+    "sourceCheckpointSha256":  "042FEF18B3B54FA440C0BC35FDE79D88ED490B3BB866C4DEDEFFBEC02099CB11",
+    "attempts":  [
+                     {
+                         "attempt":  1,
+                         "startedUtc":  "2026-12-05T15:49:57.1114468Z",
+                         "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13L12Focused-20261205-1",
+                         "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/L12-Focused-20261205-1.log",
+                         "executableSha256":  "A189FBCFBDF6AE3F53ACE3875843942E8C7D6CFEDF7CC70ABC0A794BD405BCF3",
+                         "sourceCppSha256":  "66EA37198AE02A6EBD65569256A585D4911A693BF40BD1281C239963EB295B6A",
+                         "processId":  65832,
+                         "passed":  true,
+                         "outcome":  "L12 completed: actual Exiguus defeat, Orb pickup, original portal/exit and 50-gold quest turn-in",
+                         "elapsedSeconds":  63.14,
+                         "originalCheckpointUnchanged":  true
+                     }
+                 ],
+    "passed":  true,
+    "attemptsUsed":  1,
+    "stoppedAfterSuccess":  true,
+    "gameplayOrControllerChanged":  false,
+    "review":  {
+                   "bossHealthSamples":  [
+                                             10000,
+                                             9118,
+                                             7910,
+                                             6564,
+                                             5186,
+                                             3882,
+                                             2244,
+                                             1236
+                                         ],
+                   "actualBossDefeat":  true,
+                   "orb955Collected":  true,
+                   "originalPortalAndExit":  true,
+                   "questGold":  50,
+                   "questXP":  0,
+                   "observedWeaponType":  201,
+                   "greaterHealingDosesUsed":  2,
+                   "insulateCasts":  3,
+                   "electricSkeletonsDefeated":  3,
+                   "remainingObservation":  "Two Electric Skeleton blockers were defeated before the sustained boss finish, and one afterward. This is a successful current-build level replay, not proof of optimal uninterrupted boss contact or fresh campaign completion.",
+                   "protectedOriginalSaveHashesUnchanged":  4,
+                   "renderedCapture":  false
+               }
+}
