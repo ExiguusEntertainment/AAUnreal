@@ -1,0 +1,16 @@
+{
+    "scope":  "Resumed earned L22 journal checkpoint diagnostic; not fresh campaign continuity proof",
+    "passed":  true,
+    "sourceAttempt":  "Loop13-Fresh-20261205-13",
+    "arrivalSlot":  "NativeWadNamedL22JournalReview",
+    "arrivalSaveSha256":  "E76E357148B154C6F00456EB552036634BF0037AF2614098B3C18200399C7349",
+    "sourceCommit":  "bc02c2b7",
+    "executableSha256":  "A581953F8C5C160DF46A6D1C1E26D0B18D137D4C08B695A8DC10E9215ABF0C47",
+    "log":  "Saved/Logs/Loop13-L22-Resume-State.log",
+    "journalTurnInGold":  10,
+    "sourceGateFloor":  280,
+    "sourceGateCeiling":  380,
+    "transientBlockCounterIsNotSaved":  true,
+    "productionGameplayRulesChanged":  false,
+    "continuousCampaignProof":  false
+}

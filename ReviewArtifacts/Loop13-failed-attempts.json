@@ -66,6 +66,11 @@
                          "name":  "Loop13-Fresh-20261205-13",
                          "passed":  false,
                          "outcome":  "L22 journal collected, then poison defeat on return: optional Confuse starved healing/ward after long recovery expired Blood Shield. Owned cures had already been legitimately consumed. Correcting review-controller survival and cooldown priority."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-14",
+                         "passed":  false,
+                         "outcome":  "L22 and real journal turn-in passed continuously. Arrived L25 with full2960health, then died to original300-damage Knight ranged fire during exposed bridge/body detour. Checking owned Confuse response to actual shooters."
                      }
                  ]
 }

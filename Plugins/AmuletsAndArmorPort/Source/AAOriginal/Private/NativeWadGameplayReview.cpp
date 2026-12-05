@@ -522,7 +522,8 @@ namespace
     constexpr const TCHAR* Campaign60ReadySlot = TEXT("NativeWadCampaignL60ReadyReview");
 
     const FCampaignAction Campaign25[] = {
-        {ECampaignAction::Rejuvenate, {0, 0, 1800}, INDEX_NONE, TEXT("the same character recovers with Rejuvenate before entering the churchyard")},
+        {ECampaignAction::Rejuvenate, {0, 0, 99999}, INDEX_NONE, TEXT("the same character recovers with Rejuvenate before entering the churchyard")},
+        {ECampaignAction::ManaAtLeast, {0, 0, 3000}},
         {ECampaignAction::Walk, {160, 1525, 0}}, {ECampaignAction::Use, {116, 1494, -155}},
         {ECampaignAction::OpenDoor, {0, 0, 100}, 145, TEXT("L25's entrance door opens from the original spawn")},
         {ECampaignAction::Walk, {100, 1466, 0}},
@@ -2244,7 +2245,7 @@ namespace
         double CampaignWalkReturnBlockedLogAt=0;
         int32 L34WalkCombatPoint = INDEX_NONE;
         double L34WalkCombatStarted = 0.0;
-        double ElmoreWalkConfuseAt = 0.0;
+        double CampaignWalkConfuseAt = 0.0;
         double L34UnsafeCombatLogAt = 0.0;
         int32 CampaignRecentDoor = INDEX_NONE;
         int32 CampaignRecentDoorWalkPoint = INDEX_NONE;
@@ -2503,7 +2504,7 @@ namespace
             WalkBlockingEnemy.Reset();
             L34WalkCombatPoint = INDEX_NONE;
             L34WalkCombatStarted = 0.0;
-            ElmoreWalkConfuseAt = 0.0;
+            CampaignWalkConfuseAt = 0.0;
             L34UnsafeCombatLogAt = 0.0;
             bLighthouseEntranceRejoining = false;
             ForgetRecentCampaignDoor();
@@ -7077,34 +7078,47 @@ namespace
                 Query, FCollisionResponseParams(Capsule->GetCollisionResponseToChannels())) && Hit.Distance < 96.0;
         }
 
-        bool IsOptionalElmoreWalkEncounter(ANativeWadPlayer& Player, ANativeWadGuardian& Enemy) const
+        bool IsOptionalCampaignWalkEncounter(ANativeWadPlayer& Player, ANativeWadGuardian& Enemy) const
         {
-            return CampaignRoute && CampaignRoute->Quest == 2 && CampaignWalkCreature(Player, &Enemy)
+            const int32 LookType=Enemy.GetLookSourceType();
+            const bool ChurchKnight=CampaignRoute&&CampaignRoute->Map==25&&(LookType==1008||LookType==1009);
+            return CampaignRoute && (CampaignRoute->Quest == 2 || ChurchKnight) && CampaignWalkCreature(Player, &Enemy)
                 && (Enemy.GetEncounterProfile().MeleeDamage > 0 || Enemy.GetEncounterProfile().BoltDamage > 0)
                 && NativeWadRules::SchoolForClass(Player.GetCharacterClass()) == NativeWadRules::ESpellSchool::Cleric
                 && Player.HasRune(2) && Player.HasRune(5);
         }
 
-        bool ControlOptionalElmoreWalkEncounter(ANativeWadPlayer& Player, const FCampaignAction& Step)
+        bool ControlOptionalCampaignWalkEncounter(ANativeWadPlayer& Player, const FCampaignAction& Step)
         {
             const double Now = Player.GetWorld()->GetTimeSeconds();
-            if (!CampaignRoute || CampaignRoute->Quest != 2 || Step.Action != ECampaignAction::Walk
-                || Now < ElmoreWalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
+            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Map != 25) || Step.Action != ECampaignAction::Walk
+                || Now < CampaignWalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
             ANativeWadGuardian* Nearest = nullptr;
-            double Closest = FMath::Square(140.0);
+            const bool Church=CampaignRoute->Map==25;
+            const double RangeSquared=FMath::Square(Church?1000.0:140.0);
+            double Closest = DBL_MAX;
             for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld()); Enemy; ++Enemy)
             {
                 const double Distance = FVector::DistSquared2D(Player.GetActorLocation(), Enemy->GetActorLocation());
-                if (!IsOptionalElmoreWalkEncounter(Player, **Enemy) || !CampaignWalkCreature(Player, *Enemy)
-                    || !Enemy->HasAcquiredTarget() || !Enemy->CanSeePlayer(Player) || Distance >= Closest
-                    || FMath::Abs(Enemy->GetActorLocation().Z - Player.GetActorLocation().Z) >= 45.0) { continue; }
+                if (!IsOptionalCampaignWalkEncounter(Player, **Enemy) || !CampaignWalkCreature(Player, *Enemy)
+                    || !Enemy->HasAcquiredTarget() || !Enemy->CanSeePlayer(Player) || Distance >= RangeSquared
+                    || FMath::Abs(Enemy->GetActorLocation().Z - Player.GetActorLocation().Z) >= (Church?200.0:45.0)) { continue; }
+                // Prefer the distant firing lane over a close body, without
+                // excluding foot Knights: native distance-keeping Knights
+                // can still fire inside their source minimum bolt range.
+                const double Priority=Distance+(Church&&Enemy->GetEncounterProfile().MeleeDamage==0
+                    &&Distance<FMath::Square(Enemy->GetEncounterProfile().MinBoltRange)?RangeSquared:0.0);
+                if(Priority>=Closest){continue;}
                 FHitResult Hit;
                 const FVector Target = Enemy->GetActorLocation() + FVector::UpVector * Enemy->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 0.35;
                 if (Player.GetWorld()->LineTraceSingleByChannel(Hit, Player.GetPawnViewLocation(), Target, ECC_Visibility,
                     FCollisionQueryParams(SCENE_QUERY_STAT(ElmoreOptionalWalkControl), false, &Player)) && Hit.GetActor() == *Enemy)
-                { Nearest = *Enemy; Closest = Distance; }
+                { Nearest = *Enemy; Closest = Priority; }
             }
             if (!Nearest) { return false; }
+            if(Church&&Player.HasRune(4)&&Player.GetHealth()<Player.GetMaxHealth()/2
+                &&Player.GetMana()>NativeWadRules::RejuvenateCost)
+            {CastCampaignRejuvenate(Player);return true;}
             Stop(Player);
             ClearCampaignCombatMovement(Player);
             if (Player.IsInventoryOpen()) { Press(Player, EKeys::I); }
@@ -7114,7 +7128,7 @@ namespace
             {
                 Aim(Player, Nearest->GetActorLocation() + FVector::UpVector * Nearest->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 0.35);
                 Press(Player, EKeys::RightMouseButton);
-                ElmoreWalkConfuseAt = Now + 0.75;
+                CampaignWalkConfuseAt = Now + 0.75;
                 if (WalkBlockingEnemy.Get() == Nearest) { WalkBlockingEnemy.Reset(); }
                 UE_LOG(LogTemp, Display, TEXT("L%d Walk %d uses ordinary Cleric Confuse 25 against optional %s at %.1f units; continuing the original route between casts, no kill claimed. HP %d, MP %d."),
                     CampaignRoute->Map, NextPoint, *Nearest->GetActorNameOrLabel(), FMath::Sqrt(Closest), Player.GetHealth(), Player.GetMana());
@@ -7126,7 +7140,7 @@ namespace
         bool IsCloseL34WalkThreat(ANativeWadPlayer& Player, ANativeWadGuardian& Enemy, double Radius) const
         {
             if (!CampaignRoute || CampaignRoute->Map != 34 || Player.IsConcealed()
-                || IsOptionalElmoreWalkEncounter(Player, Enemy)
+                || IsOptionalCampaignWalkEncounter(Player, Enemy)
                 || !CampaignWalkCreature(Player, &Enemy) || !Enemy.HasAcquiredTarget() || !Enemy.CanSeePlayer(Player)
                 || (Enemy.GetEncounterProfile().MeleeDamage <= 0 && Enemy.GetEncounterProfile().BoltDamage <= 0)
                 || FVector::DistSquared2D(Player.GetActorLocation(), Enemy.GetActorLocation()) > FMath::Square(Radius)
@@ -7272,7 +7286,7 @@ namespace
             // that active pursuit into a breadcrumb return one frame later.
             if(CampaignRoute->Map==34&&LighthouseTarget.IsValid()&&!LighthouseTarget->IsDefeated()
                 &&!LighthouseTarget->IsHidden()&&LighthouseTarget->GetWorld()==Player.GetWorld()
-                &&!IsOptionalElmoreWalkEncounter(Player,*LighthouseTarget)
+                &&!IsOptionalCampaignWalkEncounter(Player,*LighthouseTarget)
                 &&LighthouseTarget->CanSeePlayer(Player)
                 &&FVector2D::DistSquared(FVector2D(Step.Target),FVector2D(-980,1660))<FMath::Square(200.0))
             {return false;}
@@ -7320,7 +7334,7 @@ namespace
             }
             for(TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld());!Blocking&&Enemy;++Enemy)
             {
-                if(!Player.IsConcealed()&&CampaignWalkCreature(Player,*Enemy)&&!IsOptionalElmoreWalkEncounter(Player,**Enemy)&&Enemy->HasAcquiredTarget()&&Enemy->CanSeePlayer(Player)
+                if(!Player.IsConcealed()&&CampaignWalkCreature(Player,*Enemy)&&!IsOptionalCampaignWalkEncounter(Player,**Enemy)&&Enemy->HasAcquiredTarget()&&Enemy->CanSeePlayer(Player)
                     &&(Enemy->GetEncounterProfile().MeleeDamage>0||Enemy->GetEncounterProfile().BoltDamage>0)
                     &&FVector::DistSquared2D(Player.GetActorLocation(),Enemy->GetActorLocation())<=FMath::Square(80.0)
                     &&FMath::Abs(Player.GetActorLocation().Z-Enemy->GetActorLocation().Z)<45.0){Blocking=*Enemy;}
@@ -8734,8 +8748,8 @@ namespace
             const FCampaignAction& Step = Actions[NextPoint];
             bCampaignWalkAction=bNamedCampaign&&Step.Action==ECampaignAction::Walk;
             if (Step.Action == ECampaignAction::Walk && LighthouseTarget.IsValid()
-                && IsOptionalElmoreWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
-            if (ControlOptionalElmoreWalkEncounter(Player, Step)) { return true; }
+                && IsOptionalCampaignWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
+            if (ControlOptionalCampaignWalkEncounter(Player, Step)) { return true; }
             if(!bCampaignWalkAction){ClearCampaignWalkPath();}
             else if(ReturnCampaignWalkCombat(**Level,Player,Step)){return !bCampaignWalkPathFailed;}
             if (CampaignRoute->Map == 34 && Step.Action == ECampaignAction::Walk && L34WalkCombatPoint == NextPoint
@@ -8749,7 +8763,7 @@ namespace
             {
                 ANativeWadGuardian* Nearest = LighthouseTarget.Get();
                 if (!Nearest || Nearest->IsDefeated() || !Nearest->CanSeePlayer(Player)
-                    || IsOptionalElmoreWalkEncounter(Player, *Nearest))
+                    || IsOptionalCampaignWalkEncounter(Player, *Nearest))
                 {
                     Nearest = nullptr;
                     double Closest = FMath::Square(150.0);
@@ -8757,7 +8771,7 @@ namespace
                     {
                         const FVector Offset = Target->GetActorLocation() - Player.GetActorLocation();
                         if ((Target->GetSourceType() == 1003 || Target->GetEncounterName() == TEXT("Skeleton Knight"))
-                            && !Target->IsDefeated() && !Target->IsHidden() && !IsOptionalElmoreWalkEncounter(Player, **Target)
+                            && !Target->IsDefeated() && !Target->IsHidden() && !IsOptionalCampaignWalkEncounter(Player, **Target)
                             && FMath::Abs(Offset.Z) < 38.0 && Offset.SizeSquared2D() < Closest && Target->CanSeePlayer(Player))
                         {
                             Closest = Offset.SizeSquared2D();

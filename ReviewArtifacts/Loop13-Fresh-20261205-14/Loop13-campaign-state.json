@@ -1,0 +1,59 @@
+{
+	"character_name": "Loop9 Priest?",
+	"initial_xp": 0,
+	"initial_level": 1,
+	"schema": 1,
+	"passed": false,
+	"complete": false,
+	"error": "continuous campaign character was defeated",
+	"bootstrap_named_begin_loads": 1,
+	"maps": [ 30, 301, 531, 31, 22, 25 ],
+	"entries": [
+		{
+			"map": 30,
+			"xp": 0,
+			"wallet": 116,
+			"active_quest": 0
+		},
+		{
+			"map": 301,
+			"xp": 10316,
+			"wallet": 116,
+			"active_quest": 0
+		},
+		{
+			"map": 531,
+			"xp": 15242,
+			"wallet": 116,
+			"active_quest": 0
+		},
+		{
+			"map": 31,
+			"xp": 17464,
+			"wallet": 116,
+			"active_quest": 0
+		},
+		{
+			"map": 22,
+			"xp": 23677,
+			"wallet": 116,
+			"active_quest": 0
+		},
+		{
+			"map": 25,
+			"xp": 48664,
+			"wallet": 1116,
+			"active_quest": 1
+		}
+	],
+	"returns": [
+		{
+			"quest": 0,
+			"last_map": 22,
+			"gold_reward": 10,
+			"xp_reward": 0,
+			"xp_after": 48664,
+			"wallet_after": 1116
+		}
+	]
+}
