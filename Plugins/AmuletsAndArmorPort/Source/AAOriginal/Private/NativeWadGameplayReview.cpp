@@ -1946,6 +1946,7 @@ namespace
         {ECampaignAction::Use, {-2486, 3600, -537}}, {ECampaignAction::OpenDoor, {0, 0, 60}, 45},
         {ECampaignAction::Walk, {-2718, 3600, 0}}, {ECampaignAction::Use, {-2758, 3600, -537}},
         {ECampaignAction::OpenDoor, {0, 0, 60}, 40}, {ECampaignAction::Walk, {-2946, 3600, 0}},
+        {ECampaignAction::Walk, {-3520, 3600, 0}},
         {ECampaignAction::Walk, {-3724, 3670, 0}}, {ECampaignAction::Walk, {-3806, 3671, 0}},
         {ECampaignAction::Walk, {-3895, 3671, 0}},
         {ECampaignAction::Floor, {0, 0, 0}, 294, TEXT("L12's boss chamber plate opens the Town Hall exit")},
