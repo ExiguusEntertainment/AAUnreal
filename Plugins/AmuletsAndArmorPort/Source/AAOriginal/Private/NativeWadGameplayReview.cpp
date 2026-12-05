@@ -1837,6 +1837,8 @@ namespace
         {ECampaignAction::Walk, {1067, 1186, 0}}, {ECampaignAction::Walk, {1001, 1039, 0}},
         {ECampaignAction::Walk, {981, 766, 0}}, {ECampaignAction::Use, {981, 729, 43}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 13}, {ECampaignAction::Walk, {923, 678, 0}},
+        // The direct diagonal clips the acid depression and its 50-unit lip.
+        {ECampaignAction::Walk, {640, 640, 0}}, {ECampaignAction::Walk, {600, 400, 0}},
         {ECampaignAction::Walk, {415, 302, 0}}, {ECampaignAction::Walk, {100, 284, 0}},
         {ECampaignAction::Use, {60, 284, 43}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 5},
         {ECampaignAction::Walk, {-93, 322, 0}}, {ECampaignAction::Walk, {-248, 413, 0}},
