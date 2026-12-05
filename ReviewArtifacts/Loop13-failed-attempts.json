@@ -91,6 +91,11 @@
                          "name":  "Loop13-Fresh-20261205-18",
                          "passed":  false,
                          "outcome":  "Failed in L30 after an unnecessary 840-unit optional archer pursuit and exposed breadcrumb return exhausted healing mana. No quest completed. Close-interceptor selection and checked same-goal rejoining were corrected afterward."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-19",
+                         "passed":  false,
+                         "outcome":  "Reached L30 lower-room Walk65, then died while fighting optional Druids with low healing mana. The later source-valid correction extends normal starter-rune Confuse to optional L30 Druids and Elf Archers without chasing distant targets."
                      }
                  ]
 }

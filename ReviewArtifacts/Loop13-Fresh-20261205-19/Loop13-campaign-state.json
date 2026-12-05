@@ -1,0 +1,20 @@
+{
+	"character_name": "Loop9 Priest?",
+	"initial_xp": 0,
+	"initial_level": 1,
+	"schema": 1,
+	"passed": false,
+	"complete": false,
+	"error": "continuous campaign character was defeated",
+	"bootstrap_named_begin_loads": 1,
+	"maps": [ 30 ],
+	"entries": [
+		{
+			"map": 30,
+			"xp": 0,
+			"wallet": 116,
+			"active_quest": 0
+		}
+	],
+	"returns": []
+}

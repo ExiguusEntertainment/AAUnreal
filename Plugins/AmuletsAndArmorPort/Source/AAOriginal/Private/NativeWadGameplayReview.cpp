@@ -10648,8 +10648,10 @@ namespace
             NamedCombatTarget=Threat;
             const bool CanConfuse=NativeWadRules::SchoolForClass(Player.GetCharacterClass())==NativeWadRules::ESpellSchool::Cleric
                 &&Player.HasRune(2)&&Player.HasRune(5)&&Player.GetMana()>175;
+            const bool InitialMap=Current.GetMapName().EndsWith(TEXT("L30"));
             const auto ControlInsteadOfChase=[&](const ANativeWadGuardian& Enemy)
-            { return Enemy.GetSourceType()==1012||(Current.GetMapName().EndsWith(TEXT("L531"))&&Enemy.GetSourceType()==1018); };
+            { return Enemy.GetSourceType()==1012||(Current.GetMapName().EndsWith(TEXT("L531"))&&Enemy.GetSourceType()==1018)
+                ||(InitialMap&&(Enemy.GetSourceType()==1018||Enemy.GetSourceType()==1019)); };
             if (CanConfuse)
             {
                 for (TActorIterator<ANativeWadGuardian> Enemy(&Current);Enemy;++Enemy)
@@ -10661,6 +10663,14 @@ namespace
             }
             if (Threat&&ControlInsteadOfChase(*Threat)&&CanConfuse)
             {
+                if(InitialMap)
+                {
+                    // Control these optional shooters without starting a new
+                    // pursuit. Discard an old chase only through the fully
+                    // checked return to the same pending route waypoint.
+                    if(CombatLevel){RejoinNamedSliceWalk(Current,**CombatLevel,Player);}
+                    NamedCombatTarget.Reset();
+                }
                 // Continue the actual route between control casts. Holding
                 // here throughout the cooldown can pin a poisoned player in
                 // melee and starve the route's recovery/protection decisions.
@@ -10676,7 +10686,12 @@ namespace
                 else if (Player.GetRunes()==TEXT("25"))
                 {
                     if (Current.GetTimeSeconds()>=NamedConfuseCastAt)
-                    { Press(Player,EKeys::RightMouseButton);NamedConfuseCastAt=Current.GetTimeSeconds()+0.5; }
+                    {
+                        Press(Player,EKeys::RightMouseButton);NamedConfuseCastAt=Current.GetTimeSeconds()+(InitialMap?0.75:0.5);
+                        if(InitialMap)
+                        {UE_LOG(LogTemp,Display,TEXT("Named L30 ordinary Confuse attempt against optional %s at %.1f units; continuing the route without a kill claim. HP %d MP %d."),
+                            *Threat->GetActorNameOrLabel(),FVector::Dist2D(Player.GetActorLocation(),Threat->GetActorLocation()),Player.GetHealth(),Player.GetMana());}
+                    }
                 }
                 else { Press(Player,EKeys::BackSpace); }
                 return true;
