@@ -1,0 +1,634 @@
+{
+  "schema": 1,
+  "title": "Loop 13 static grounded route-leg versus solid scenery audit",
+  "createdUtc": "2026-12-05T12:13:05.988118+00:00",
+  "staticOnly": true,
+  "noRuntimeProof": true,
+  "runtimeVerified": false,
+  "routeSource": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+  "routeSourceSha256AtArtifactWrite": "34dcd88b0da02362ec582e753a67d4ea2d0015da03fb09c7d445e760f38d79f8",
+  "sourceRoot": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor",
+  "auditedMaps": [
+    52,
+    41,
+    44,
+    74,
+    73,
+    72,
+    32,
+    71,
+    70,
+    61,
+    40
+  ],
+  "checkedNominalGroundedLegs": 358,
+  "checkedLegsPerMap": {
+    "52": 9,
+    "41": 98,
+    "44": 10,
+    "74": 27,
+    "73": 38,
+    "72": 0,
+    "32": 31,
+    "71": 20,
+    "70": 55,
+    "61": 48,
+    "40": 22
+  },
+  "nominalObjectIntersections": 12,
+  "distinctIntersectingLegs": 10,
+  "countCorrection": "The earlier chat summary mistakenly totaled these per-map counts as 458. Their actual sum is 358; the 12 object intersections and 10 distinct affected legs are unchanged.",
+  "method": [
+    "Parsed original MAP THINGS, VERTEXES, LINEDEFS, SIDEDEFS and SECTORS; sector containment uses boundary ray parity.",
+    "Parsed OBJS.FL exact full-type associations and original INF radius/attributes/move flags; initial stance/frame/angle selects the CPC whose header gives height.",
+    "Excluded creature definitions, passable/FULLY_PASSABLE objects, hanging objects, unsupported object styles, and non-scenery inventory items except existing legacy decoration mappings.",
+    "Checked nominal grounded Walk centerlines retaining the last authored Walk position across nonmoving Use/OpenDoor/Ceiling/feedback actions.",
+    "Skipped active flight and legs with uncertain origin following Jump/Fly/Teleport/TouchSector/CrossDoor/Place/Floor; began known routes from their authored spawn.",
+    "Required centerline intersection with the unexpanded radius-by-radius XY box, source vertical overlap with a grounded 54-unit body, adequate source ceiling and initial CPC height above 44 units."
+  ],
+  "caveats": [
+    "This is a static source-data warning list, not a record of failed runtime movement. Existing actual-collision obstacle detours may already clear every reported object.",
+    "Combat displacement, pickup approach movement, arrival tolerances, saved transforms, moving surfaces, source-object support and active effects carried from prior maps were not simulated.",
+    "Map steps and original Thing indices are zero-based. Coordinates identify the intended legs if controller rows are later edited.",
+    "Route source SHA256 was recorded at artifact write; the parent may have edited other controller sections after the inline audit. This artifact makes no executable correspondence claim.",
+    "No map, source asset, production rule, actor position or gameplay state was edited; no game process was launched for this audit."
+  ],
+  "intersections": [
+    {
+      "map": 41,
+      "stepIndexZeroBased": 31,
+      "action": "Walk",
+      "fromXY": [
+        2976,
+        3672
+      ],
+      "toXY": [
+        2976,
+        4688
+      ],
+      "thingIndexZeroBased": 397,
+      "fullSourceType": 675,
+      "resource": "RKWG4",
+      "objectXY": [
+        2984,
+        4340
+      ],
+      "radius": 20,
+      "cpcInitialFrameHeight": 56,
+      "sourceObjectAttributes": 0,
+      "sourceMoveAttributes": 0,
+      "sourceScript": 0,
+      "hanging": false,
+      "passable": false,
+      "nominalObstacleBox": {
+        "minXYZ": [
+          2964,
+          4320,
+          -60
+        ],
+        "maxXYZ": [
+          3004,
+          4360,
+          -4
+        ]
+      },
+      "sampledGroundSector": 121,
+      "sourceGroundFloor": -60,
+      "sourceGroundCeiling": 248,
+      "nominalGroundedPlayerZRange": [
+        -60,
+        -6
+      ],
+      "intersection": "Centerline intersects the unexpanded static XY obstacle box; not merely an expanded-capsule corner flag.",
+      "verticalCaveat": "Vertical overlap uses original static sector heights and the source CPC first-frame height. No runtime pose, custom override, step-up or detour outcome was observed."
+    },
+    {
+      "map": 41,
+      "stepIndexZeroBased": 31,
+      "action": "Walk",
+      "fromXY": [
+        2976,
+        3672
+      ],
+      "toXY": [
+        2976,
+        4688
+      ],
+      "thingIndexZeroBased": 399,
+      "fullSourceType": 676,
+      "resource": "RKWG5",
+      "objectXY": [
+        2992,
+        3980
+      ],
+      "radius": 20,
+      "cpcInitialFrameHeight": 54,
+      "sourceObjectAttributes": 0,
+      "sourceMoveAttributes": 0,
+      "sourceScript": 0,
+      "hanging": false,
+      "passable": false,
+      "nominalObstacleBox": {
+        "minXYZ": [
+          2972,
+          3960,
+          -60
+        ],
+        "maxXYZ": [
+          3012,
+          4000,
+          -6
+        ]
+      },
+      "sampledGroundSector": 121,
+      "sourceGroundFloor": -60,
+      "sourceGroundCeiling": 248,
+      "nominalGroundedPlayerZRange": [
+        -60,
+        -6
+      ],
+      "intersection": "Centerline intersects the unexpanded static XY obstacle box; not merely an expanded-capsule corner flag.",
+      "verticalCaveat": "Vertical overlap uses original static sector heights and the source CPC first-frame height. No runtime pose, custom override, step-up or detour outcome was observed."
+    },
+    {
+      "map": 41,
+      "stepIndexZeroBased": 31,
+      "action": "Walk",
+      "fromXY": [
+        2976,
+        3672
+      ],
+      "toXY": [
+        2976,
+        4688
+      ],
+      "thingIndexZeroBased": 400,
+      "fullSourceType": 677,
+      "resource": "RKWG6",
+      "objectXY": [
+        2984,
+        4156
+      ],
+      "radius": 20,
+      "cpcInitialFrameHeight": 52,
+      "sourceObjectAttributes": 0,
+      "sourceMoveAttributes": 0,
+      "sourceScript": 0,
+      "hanging": false,
+      "passable": false,
+      "nominalObstacleBox": {
+        "minXYZ": [
+          2964,
+          4136,
+          -60
+        ],
+        "maxXYZ": [
+          3004,
+          4176,
+          -8
+        ]
+      },
+      "sampledGroundSector": 258,
+      "sourceGroundFloor": -60,
+      "sourceGroundCeiling": 240,
+      "nominalGroundedPlayerZRange": [
+        -60,
+        -6
+      ],
+      "intersection": "Centerline intersects the unexpanded static XY obstacle box; not merely an expanded-capsule corner flag.",
+      "verticalCaveat": "Vertical overlap uses original static sector heights and the source CPC first-frame height. No runtime pose, custom override, step-up or detour outcome was observed."
+    },
+    {
+      "map": 41,
+      "stepIndexZeroBased": 43,
+      "action": "Walk",
+      "fromXY": [
+        3248,
+        2064
+      ],
+      "toXY": [
+        3160,
+        1048
+      ],
+      "thingIndexZeroBased": 245,
+      "fullSourceType": 4074,
+      "resource": "TREE4",
+      "objectXY": [
+        3176,
+        1378
+      ],
+      "radius": 15,
+      "cpcInitialFrameHeight": 57,
+      "sourceObjectAttributes": 0,
+      "sourceMoveAttributes": 0,
+      "sourceScript": 0,
+      "hanging": false,
+      "passable": false,
+      "nominalObstacleBox": {
+        "minXYZ": [
+          3161,
+          1363,
+          -10
+        ],
+        "maxXYZ": [
+          3191,
+          1393,
+          47
+        ]
+      },
+      "sampledGroundSector": 40,
+      "sourceGroundFloor": -10,
+      "sourceGroundCeiling": 192,
+      "nominalGroundedPlayerZRange": [
+        -10,
+        44
+      ],
+      "intersection": "Centerline intersects the unexpanded static XY obstacle box; not merely an expanded-capsule corner flag.",
+      "verticalCaveat": "Vertical overlap uses original static sector heights and the source CPC first-frame height. No runtime pose, custom override, step-up or detour outcome was observed."
+    },
+    {
+      "map": 41,
+      "stepIndexZeroBased": 44,
+      "action": "Walk",
+      "fromXY": [
+        3160,
+        1048
+      ],
+      "toXY": [
+        3216,
+        840
+      ],
+      "thingIndexZeroBased": 244,
+      "fullSourceType": 4074,
+      "resource": "TREE4",
+      "objectXY": [
+        3176,
+        928
+      ],
+      "radius": 15,
+      "cpcInitialFrameHeight": 57,
+      "sourceObjectAttributes": 0,
+      "sourceMoveAttributes": 0,
+      "sourceScript": 0,
+      "hanging": false,
+      "passable": false,
+      "nominalObstacleBox": {
+        "minXYZ": [
+          3161,
+          913,
+          -10
+        ],
+        "maxXYZ": [
+          3191,
+          943,
+          47
+        ]
+      },
+      "sampledGroundSector": 40,
+      "sourceGroundFloor": -10,
+      "sourceGroundCeiling": 192,
+      "nominalGroundedPlayerZRange": [
+        -10,
+        44
+      ],
+      "intersection": "Centerline intersects the unexpanded static XY obstacle box; not merely an expanded-capsule corner flag.",
+      "verticalCaveat": "Vertical overlap uses original static sector heights and the source CPC first-frame height. No runtime pose, custom override, step-up or detour outcome was observed."
+    },
+    {
+      "map": 41,
+      "stepIndexZeroBased": 148,
+      "action": "Walk",
+      "fromXY": [
+        5824,
+        5608
+      ],
+      "toXY": [
+        6504,
+        6288
+      ],
+      "thingIndexZeroBased": 27,
+      "fullSourceType": 11,
+      "resource": "COLUMN",
+      "objectXY": [
+        6336,
+        6176
+      ],
+      "radius": 32,
+      "cpcInitialFrameHeight": 123,
+      "sourceObjectAttributes": 0,
+      "sourceMoveAttributes": 0,
+      "sourceScript": 0,
+      "hanging": false,
+      "passable": false,
+      "nominalObstacleBox": {
+        "minXYZ": [
+          6304,
+          6144,
+          128
+        ],
+        "maxXYZ": [
+          6368,
+          6208,
+          251
+        ]
+      },
+      "sampledGroundSector": 201,
+      "sourceGroundFloor": 128,
+      "sourceGroundCeiling": 512,
+      "nominalGroundedPlayerZRange": [
+        128,
+        182
+      ],
+      "intersection": "Centerline intersects the unexpanded static XY obstacle box; not merely an expanded-capsule corner flag.",
+      "verticalCaveat": "Vertical overlap uses original static sector heights and the source CPC first-frame height. No runtime pose, custom override, step-up or detour outcome was observed."
+    },
+    {
+      "map": 41,
+      "stepIndexZeroBased": 150,
+      "action": "Walk",
+      "fromXY": [
+        6688,
+        6448
+      ],
+      "toXY": [
+        6408,
+        7416
+      ],
+      "thingIndexZeroBased": 264,
+      "fullSourceType": 4077,
+      "resource": "TREE7",
+      "objectXY": [
+        6528,
+        7024
+      ],
+      "radius": 15,
+      "cpcInitialFrameHeight": 160,
+      "sourceObjectAttributes": 0,
+      "sourceMoveAttributes": 0,
+      "sourceScript": 0,
+      "hanging": false,
+      "passable": false,
+      "nominalObstacleBox": {
+        "minXYZ": [
+          6513,
+          7009,
+          64
+        ],
+        "maxXYZ": [
+          6543,
+          7039,
+          224
+        ]
+      },
+      "sampledGroundSector": 196,
+      "sourceGroundFloor": 64,
+      "sourceGroundCeiling": 512,
+      "nominalGroundedPlayerZRange": [
+        64,
+        118
+      ],
+      "intersection": "Centerline intersects the unexpanded static XY obstacle box; not merely an expanded-capsule corner flag.",
+      "verticalCaveat": "Vertical overlap uses original static sector heights and the source CPC first-frame height. No runtime pose, custom override, step-up or detour outcome was observed."
+    },
+    {
+      "map": 74,
+      "stepIndexZeroBased": 50,
+      "action": "Walk",
+      "fromXY": [
+        -1345,
+        737
+      ],
+      "toXY": [
+        -1425,
+        1249
+      ],
+      "thingIndexZeroBased": 13,
+      "fullSourceType": 80,
+      "resource": "MEDTREE",
+      "objectXY": [
+        -1394,
+        981
+      ],
+      "radius": 15,
+      "cpcInitialFrameHeight": 86,
+      "sourceObjectAttributes": 0,
+      "sourceMoveAttributes": 0,
+      "sourceScript": 0,
+      "hanging": false,
+      "passable": false,
+      "nominalObstacleBox": {
+        "minXYZ": [
+          -1409,
+          966,
+          0
+        ],
+        "maxXYZ": [
+          -1379,
+          996,
+          86
+        ]
+      },
+      "sampledGroundSector": 84,
+      "sourceGroundFloor": 0,
+      "sourceGroundCeiling": 200,
+      "nominalGroundedPlayerZRange": [
+        0,
+        54
+      ],
+      "intersection": "Centerline intersects the unexpanded static XY obstacle box; not merely an expanded-capsule corner flag.",
+      "verticalCaveat": "Vertical overlap uses original static sector heights and the source CPC first-frame height. No runtime pose, custom override, step-up or detour outcome was observed."
+    },
+    {
+      "map": 73,
+      "stepIndexZeroBased": 37,
+      "action": "Walk",
+      "fromXY": [
+        -3128,
+        -562
+      ],
+      "toXY": [
+        -3048,
+        -343
+      ],
+      "thingIndexZeroBased": 82,
+      "fullSourceType": 137,
+      "resource": "CHAIR01",
+      "objectXY": [
+        -3114,
+        -517
+      ],
+      "radius": 10,
+      "cpcInitialFrameHeight": 63,
+      "sourceObjectAttributes": 0,
+      "sourceMoveAttributes": 0,
+      "sourceScript": 0,
+      "hanging": false,
+      "passable": false,
+      "nominalObstacleBox": {
+        "minXYZ": [
+          -3124,
+          -527,
+          136
+        ],
+        "maxXYZ": [
+          -3104,
+          -507,
+          199
+        ]
+      },
+      "sampledGroundSector": 244,
+      "sourceGroundFloor": 136,
+      "sourceGroundCeiling": 264,
+      "nominalGroundedPlayerZRange": [
+        136,
+        190
+      ],
+      "intersection": "Centerline intersects the unexpanded static XY obstacle box; not merely an expanded-capsule corner flag.",
+      "verticalCaveat": "Before the authored FlyingPotion action. Vertical overlap uses original static sector heights and the source CPC first-frame height. No runtime pose, custom override, step-up or detour outcome was observed."
+    },
+    {
+      "map": 32,
+      "stepIndexZeroBased": 63,
+      "action": "Walk",
+      "fromXY": [
+        832,
+        924
+      ],
+      "toXY": [
+        706,
+        836
+      ],
+      "thingIndexZeroBased": 155,
+      "fullSourceType": 47,
+      "resource": "CB03",
+      "objectXY": [
+        788,
+        884
+      ],
+      "radius": 10,
+      "cpcInitialFrameHeight": 64,
+      "sourceObjectAttributes": 0,
+      "sourceMoveAttributes": 256,
+      "sourceScript": 0,
+      "hanging": false,
+      "passable": false,
+      "nominalObstacleBox": {
+        "minXYZ": [
+          778,
+          874,
+          152
+        ],
+        "maxXYZ": [
+          798,
+          894,
+          216
+        ]
+      },
+      "sampledGroundSector": 51,
+      "sourceGroundFloor": 152,
+      "sourceGroundCeiling": 328,
+      "nominalGroundedPlayerZRange": [
+        152,
+        206
+      ],
+      "intersection": "Centerline intersects the unexpanded static XY obstacle box; not merely an expanded-capsule corner flag.",
+      "verticalCaveat": "Move attribute 256 mounts above liquid; actual walking/liquid depth must be checked if runtime differs. Vertical overlap uses original static sector heights and the source CPC first-frame height. No runtime pose, custom override, step-up or detour outcome was observed."
+    },
+    {
+      "map": 61,
+      "stepIndexZeroBased": 10,
+      "action": "Walk",
+      "fromXY": [
+        440,
+        3156
+      ],
+      "toXY": [
+        86,
+        2275
+      ],
+      "thingIndexZeroBased": 6,
+      "fullSourceType": 4077,
+      "resource": "TREE7",
+      "objectXY": [
+        128,
+        2328
+      ],
+      "radius": 15,
+      "cpcInitialFrameHeight": 160,
+      "sourceObjectAttributes": 0,
+      "sourceMoveAttributes": 0,
+      "sourceScript": 0,
+      "hanging": false,
+      "passable": false,
+      "nominalObstacleBox": {
+        "minXYZ": [
+          113,
+          2313,
+          0
+        ],
+        "maxXYZ": [
+          143,
+          2343,
+          160
+        ]
+      },
+      "sampledGroundSector": 118,
+      "sourceGroundFloor": 0,
+      "sourceGroundCeiling": 408,
+      "nominalGroundedPlayerZRange": [
+        0,
+        54
+      ],
+      "intersection": "Centerline intersects the unexpanded static XY obstacle box; not merely an expanded-capsule corner flag.",
+      "verticalCaveat": "Vertical overlap uses original static sector heights and the source CPC first-frame height. No runtime pose, custom override, step-up or detour outcome was observed."
+    },
+    {
+      "map": 61,
+      "stepIndexZeroBased": 34,
+      "action": "Walk",
+      "fromXY": [
+        -960,
+        1976
+      ],
+      "toXY": [
+        -1976,
+        1776
+      ],
+      "thingIndexZeroBased": 9,
+      "fullSourceType": 4077,
+      "resource": "TREE7",
+      "objectXY": [
+        -1856,
+        1800
+      ],
+      "radius": 15,
+      "cpcInitialFrameHeight": 160,
+      "sourceObjectAttributes": 0,
+      "sourceMoveAttributes": 0,
+      "sourceScript": 0,
+      "hanging": false,
+      "passable": false,
+      "nominalObstacleBox": {
+        "minXYZ": [
+          -1871,
+          1785,
+          0
+        ],
+        "maxXYZ": [
+          -1841,
+          1815,
+          160
+        ]
+      },
+      "sampledGroundSector": 118,
+      "sourceGroundFloor": 0,
+      "sourceGroundCeiling": 408,
+      "nominalGroundedPlayerZRange": [
+        0,
+        54
+      ],
+      "intersection": "Centerline intersects the unexpanded static XY obstacle box; not merely an expanded-capsule corner flag.",
+      "verticalCaveat": "Vertical overlap uses original static sector heights and the source CPC first-frame height. No runtime pose, custom override, step-up or detour outcome was observed."
+    }
+  ]
+}

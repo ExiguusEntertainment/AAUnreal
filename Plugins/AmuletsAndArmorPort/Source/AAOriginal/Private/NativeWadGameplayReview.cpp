@@ -719,6 +719,7 @@ namespace
         {ECampaignAction::Walk, {3179, 3501, 0}},
         {ECampaignAction::Walk, {3221, 3536, 0}}, {ECampaignAction::Walk, {3975, 3518, 0}},
         {ECampaignAction::Walk, {4034, 3535, 0}},
+        {ECampaignAction::Pickup, {4048, 3540, 0}, 316, TEXT("the original L60 Cleric Rune 8 beside Andrew's relic")},
         {ECampaignAction::Pickup, {4034, 3573, 330}, GreaterHealingPotion, TEXT("the first authored L60 healing potion")},
         {ECampaignAction::Pickup, {4034, 3500, 330}, GreaterHealingPotion, TEXT("the second authored L60 healing potion")},
         {ECampaignAction::Pickup, {4020, 3516, 330}, NativeWadRules::AndrewNecklace, TEXT("the original Necklace of Andrew pickup")},
@@ -764,7 +765,11 @@ namespace
         {ECampaignAction::Walk, {-65, 1931, 0}}, {ECampaignAction::Walk, {-129, 1499, 0}},
         {ECampaignAction::Walk, {-157, 1466, 0}},
         {ECampaignAction::Use, {-157, 1424, 140}}, {ECampaignAction::Floor, {0, 0, 0}, 144},
-        {ECampaignAction::Floor, {0, 0, 0}, 124}, {ECampaignAction::Walk, {-848, 2231, 0}},
+        {ECampaignAction::Floor, {0, 0, 0}, 124},
+        // The column and raised pedestal leave a narrow diagonal opening.
+        // Walk its checked centerline before the open descent to the bridge.
+        {ECampaignAction::Walk, {-180, 1568, 0}, 2}, {ECampaignAction::Walk, {-200, 1588, 0}, 2},
+        {ECampaignAction::Walk, {-240, 1640, 0}, 2}, {ECampaignAction::Walk, {-848, 2231, 0}},
         {ECampaignAction::Use, {-848, 2288, 43}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 113},
         {ECampaignAction::Walk, {-969, 2403, 0}},
         {ECampaignAction::Walk, {-1049, 2427, 0}}, {ECampaignAction::Walk, {-1244, 2781, 0}},
@@ -852,6 +857,13 @@ namespace
         {ECampaignAction::Ceiling, {0, 0, 140}, 112, TEXT("L41's four correct plates open the Key 6 gate")},
         {ECampaignAction::Walk, {64, 2615, 0}}, {ECampaignAction::Walk, {64, 2850, 0}},
         {ECampaignAction::Walk, {-76, 2942, 0}}, {ECampaignAction::Pickup, {-76, 2910, 52}, NativeWadRules::ElmoreKey6},
+        // The original one-use fountain restores the depleted key-wing
+        // resources. Follow the north wall around its solid chairs.
+        {ECampaignAction::Walk, {-76, 2976, 0}},
+        {ECampaignAction::TouchSector, {-320, 2976, 0}, 350},
+        {ECampaignAction::HealthAtLeast, {0, 0, 3000}, INDEX_NONE, TEXT("L41's original one-use fountain restores health")},
+        {ECampaignAction::ManaAtLeast, {0, 0, 4500}, INDEX_NONE, TEXT("L41's original one-use fountain restores mana")},
+        {ECampaignAction::Walk, {-76, 2976, 0}}, {ECampaignAction::Walk, {-76, 2942, 0}},
         {ECampaignAction::Walk, {64, 2850, 0}}, {ECampaignAction::Walk, {64, 2615, 0}},
         {ECampaignAction::Walk, {64, 1872, 0}}, {ECampaignAction::Walk, {368, 1864, 0}},
         {ECampaignAction::Use, {368, 1824, 43}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 92},
@@ -1841,6 +1853,11 @@ namespace
         {ECampaignAction::Walk, {4294, 3120, 0}}, {ECampaignAction::Walk, {4318, 3168, 0}},
         {ECampaignAction::Walk, {4302, 3608, 0}}, {ECampaignAction::Walk, {4266, 3616, 0}},
         {ECampaignAction::Use, {4224, 3616, 43}}, {ECampaignAction::OpenDoor, {0, 0, 60}, 229},
+        {ECampaignAction::Walk, {4142, 3600, 0}},
+        {ECampaignAction::Walk, {3850, 3616, 0}}, {ECampaignAction::Walk, {3624, 3616, 0}},
+        {ECampaignAction::Walk, {3624, 3440, 0}},
+        {ECampaignAction::Pickup, {3630, 3410, 0}, 317, TEXT("the original L12 Cleric Rune 9")},
+        {ECampaignAction::Walk, {3624, 3616, 0}}, {ECampaignAction::Walk, {3850, 3616, 0}},
         {ECampaignAction::Walk, {4142, 3600, 0}}, {ECampaignAction::Walk, {4040, 3340, 0}},
         {ECampaignAction::Pickup, {4040, 3376, 12}, NativeWadRules::Key1, TEXT("the original L12 key")},
         {ECampaignAction::Walk, {4150, 3616, 0}}, {ECampaignAction::Use, {4192, 3616, 43}},
@@ -7083,23 +7100,55 @@ namespace
             const int32 LookType=Enemy.GetLookSourceType();
             const bool ChurchKnight=CampaignRoute&&CampaignRoute->Map==25&&(LookType==1008||LookType==1009);
             const bool UndeadApproach=CampaignRoute&&CampaignRoute->Map==12&&(LookType==1032||LookType==1025);
-            return CampaignRoute && (CampaignRoute->Quest == 2 || ChurchKnight || UndeadApproach) && CampaignWalkCreature(Player, &Enemy)
+            const bool TempleGuard=CampaignRoute&&CampaignRoute->Quest==4
+                &&(LookType==1002||LookType==1003||LookType==1006||LookType==1007||LookType==1020
+                    ||LookType==1025||LookType==1035||LookType==33803||LookType==37886);
+            return CampaignRoute && (CampaignRoute->Quest == 2 || ChurchKnight || UndeadApproach || TempleGuard) && CampaignWalkCreature(Player, &Enemy)
                 && (Enemy.GetEncounterProfile().MeleeDamage > 0 || Enemy.GetEncounterProfile().BoltDamage > 0)
                 && NativeWadRules::SchoolForClass(Player.GetCharacterClass()) == NativeWadRules::ESpellSchool::Cleric
                 && Player.HasRune(2) && Player.HasRune(5);
         }
 
+        bool ProtectCampaignFromElements(ANativeWadPlayer& Player)
+        {
+            if(!bNamedCampaign||!CampaignRoute
+                ||NativeWadRules::SchoolForClass(Player.GetCharacterClass())!=NativeWadRules::ESpellSchool::Cleric
+                ||!Player.HasRune(8)||!Player.HasRune(9)){return false;}
+            const FVector Position=Player.GetActorLocation();
+            const bool Electric=CampaignRoute->Map==12&&Position.X<-2500&&Position.Y>3400&&Position.Z<-450;
+            const bool Fire=CampaignRoute->Map==41&&Position.X>5500&&Position.Y>5300;
+            if(!Electric&&!Fire){return false;}
+            const FString Pattern=Electric?TEXT("589"):TEXT("189");
+            if(!Player.HasRune(Electric?5:1)){return false;}
+            const auto Status=Electric?NativeWadRules::ElectricityResistStatus:NativeWadRules::FireResistStatus;
+            const double Remaining=Player.GetOwnedEffectRemaining(Electric?TEXT("spell:96"):TEXT("spell:94"));
+            if(Player.GetStatusPower(Status)>0&&(Remaining<=0.0||Remaining>10.0)){return false;}
+            const FString Runes=Player.GetRunes();
+            const bool Preparing=!Runes.IsEmpty()&&Pattern.StartsWith(Runes);
+            if(Player.GetMana()<=1000||(!Preparing&&Player.GetMana()<=1075)){return false;}
+            // Use the actually collected advanced runes through ordinary
+            // keypad/cast inputs. The native spell pays and rolls normally.
+            ClearCampaignCombatMovement(Player);Stop(Player);
+            if(Player.IsInventoryOpen()){Press(Player,EKeys::I);}
+            else if(!Runes.IsEmpty()&&!Preparing){Press(Player,EKeys::BackSpace);}
+            else if(Runes.Len()<Pattern.Len()){Press(Player,ReviewRuneKeys[Pattern[Runes.Len()]-TEXT('1')]);}
+            else{Press(Player,EKeys::RightMouseButton);}
+            return true;
+        }
+
         bool ControlOptionalCampaignWalkEncounter(ANativeWadPlayer& Player, const FCampaignAction& Step)
         {
             const double Now = Player.GetWorld()->GetTimeSeconds();
-            const bool UndeadAction=CampaignRoute&&CampaignRoute->Map==12
-                &&(Step.Action==ECampaignAction::Defeat||Step.Action==ECampaignAction::Floor||Step.Action==ECampaignAction::Teleport);
-            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Map != 25 && CampaignRoute->Map != 12)
-                || (Step.Action != ECampaignAction::Walk&&!UndeadAction)
+            const bool ControlledAction=CampaignRoute&&(CampaignRoute->Map==12||CampaignRoute->Quest==4)
+                &&(Step.Action==ECampaignAction::Defeat||Step.Action==ECampaignAction::DefeatCreature
+                    ||Step.Action==ECampaignAction::Floor||Step.Action==ECampaignAction::Teleport);
+            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Quest != 4 && CampaignRoute->Map != 25 && CampaignRoute->Map != 12)
+                || (Step.Action != ECampaignAction::Walk&&!ControlledAction)
                 || Now < CampaignWalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
             ANativeWadGuardian* Nearest = nullptr;
             const bool Church=CampaignRoute->Map==25;
             const bool Undead=CampaignRoute->Map==12;
+            const bool Temple=CampaignRoute->Quest==4;
             bool ExiguusEngaged=false;
             if(Undead)
             {
@@ -7110,14 +7159,14 @@ namespace
                     {ExiguusEngaged=true;break;}
                 }
             }
-            const double RangeSquared=FMath::Square(Church||Undead?1000.0:140.0);
+            const double RangeSquared=FMath::Square(Church||Undead||Temple?1000.0:140.0);
             double Closest = DBL_MAX;
             for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld()); Enemy; ++Enemy)
             {
                 const double Distance = FVector::DistSquared2D(Player.GetActorLocation(), Enemy->GetActorLocation());
                 if (!IsOptionalCampaignWalkEncounter(Player, **Enemy) || !CampaignWalkCreature(Player, *Enemy)
                     || !Enemy->HasAcquiredTarget() || !Enemy->CanSeePlayer(Player) || Distance >= RangeSquared
-                    || FMath::Abs(Enemy->GetActorLocation().Z - Player.GetActorLocation().Z) >= (Church||Undead?200.0:45.0)) { continue; }
+                    || FMath::Abs(Enemy->GetActorLocation().Z - Player.GetActorLocation().Z) >= (Church||Undead||Temple?200.0:45.0)) { continue; }
                 // Prefer the distant firing lane over a close body, without
                 // excluding foot Knights: native distance-keeping Knights
                 // can still fire inside their source minimum bolt range.
@@ -7141,7 +7190,7 @@ namespace
                 { Nearest = *Enemy; Closest = Priority; }
             }
             if (!Nearest) { return false; }
-            if((Church||Undead)&&Player.HasRune(4)&&Player.GetHealth()<Player.GetMaxHealth()/2
+            if((Church||Undead||Temple)&&Player.HasRune(4)&&Player.GetHealth()<Player.GetMaxHealth()/2
                 &&Player.GetMana()>NativeWadRules::RejuvenateCost)
             {CastCampaignRejuvenate(Player);return true;}
             Stop(Player);
@@ -7546,6 +7595,9 @@ namespace
                 }
                 {
                     const bool bTowerWalk = CampaignRoute->Map == 70 || CampaignRoute->Map == 71;
+                    const int32 Map=CampaignRoute->Map;
+                    const bool bMeasuredScenery=!Player.CanFly()&&Player.GetCharacterMovement()->IsMovingOnGround()
+                        &&(Map==152||Map==41||Map==74||Map==73||Map==32||Map==61);
                     if (CampaignObstacleDetour)
                     {
                         bool Invalidated=false;
@@ -7589,7 +7641,7 @@ namespace
                     Query.bFindInitialOverlaps = false;
                     FHitResult Obstacle;
                     if (SweepCampaignWalkObstacle(Player, Step, Obstacle)
-                        && (((bTowerWalk || CampaignRoute->Map == 152) && Cast<ANativeWadScenery>(Obstacle.GetActor()))
+                        && (((bTowerWalk || bMeasuredScenery) && Cast<ANativeWadScenery>(Obstacle.GetActor()))
                             || CampaignWalkCreature(Player, Obstacle.GetActor())))
                     {
                         if (bTowerWalk && CampaignWalkCreature(Player, Obstacle.GetActor())
@@ -7603,7 +7655,7 @@ namespace
                         const FVector Side(-Direction.Y, Direction.X, 0);
                         const FVector Extent = Obstacle.GetComponent()->Bounds.BoxExtent;
                         const bool bCreature = CampaignWalkCreature(Player, Obstacle.GetActor()) != nullptr;
-                        if(!bCreature && CampaignRoute->Map == 152)
+                        if(!bCreature && bMeasuredScenery)
                         {
                             const FVector Relative=Obstacle.GetComponent()->Bounds.Origin-Start;
                             const double SideCenter=FVector::DotProduct(Relative,Side);
@@ -7726,6 +7778,12 @@ namespace
                 if (Level.FindWadSector(FVector2D(Player.GetActorLocation())) == Step.Index)
                 {
                     Stop(Player);
+                    if(CampaignRoute->Map==41&&Step.Index==350)
+                    {
+                        FWadLevelCheckpoint State;
+                        if(!Level.WriteCheckpoint(State)||!State.Variables.IsValidIndex(21)||State.Variables[21]!=1){return false;}
+                        UE_LOG(LogTemp,Display,TEXT("Verified native L41 activity 211 consumed its one-use fountain through sector 350; source variable 21 is set."));
+                    }
                     return true;
                 }
                 WalkTo(Player, FVector2D(Step.Target));
@@ -8796,6 +8854,7 @@ namespace
             }
             const FCampaignAction& Step = Actions[NextPoint];
             bCampaignWalkAction=bNamedCampaign&&Step.Action==ECampaignAction::Walk;
+            if(ProtectCampaignFromElements(Player)){return true;}
             if (Step.Action == ECampaignAction::Walk && LighthouseTarget.IsValid()
                 && IsOptionalCampaignWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
             if (ControlOptionalCampaignWalkEncounter(Player, Step)) { return true; }
