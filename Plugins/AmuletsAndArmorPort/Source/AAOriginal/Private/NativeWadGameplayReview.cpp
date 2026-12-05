@@ -1239,7 +1239,7 @@ namespace
         {ECampaignAction::Walk, {432, 680, 0}}, {ECampaignAction::Walk, {218, 680, 0}},
         {ECampaignAction::Walk, {218, 495, 0}}, {ECampaignAction::Walk, {-92, 495, 0}},
         {ECampaignAction::Walk, {-144, 448, 0}}, {ECampaignAction::Walk, {-232, 320, 0}},
-        {ECampaignAction::Walk, {-208, 184, 0}}, {ECampaignAction::Walk, {-160, 160, 0}},
+        {ECampaignAction::Walk, {-224, 176, 0}}, {ECampaignAction::Walk, {-160, 160, 0}},
         {ECampaignAction::Walk, {168, 176, 0}}, {ECampaignAction::Walk, {224, 144, 0}},
         {ECampaignAction::Walk, {224, 112, 0}}, {ECampaignAction::Walk, {384, 112, 0}},
         {ECampaignAction::Walk, {384, 144, 0}}, {ECampaignAction::Walk, {544, 144, 0}},
@@ -2263,6 +2263,7 @@ namespace
         int32 L34WalkCombatPoint = INDEX_NONE;
         double L34WalkCombatStarted = 0.0;
         double CampaignWalkConfuseAt = 0.0;
+        TMap<TWeakObjectPtr<ANativeWadGuardian>, double> CampaignTargetConfuseAt;
         double L34UnsafeCombatLogAt = 0.0;
         int32 CampaignRecentDoor = INDEX_NONE;
         int32 CampaignRecentDoorWalkPoint = INDEX_NONE;
@@ -2522,6 +2523,7 @@ namespace
             L34WalkCombatPoint = INDEX_NONE;
             L34WalkCombatStarted = 0.0;
             CampaignWalkConfuseAt = 0.0;
+            CampaignTargetConfuseAt.Reset();
             L34UnsafeCombatLogAt = 0.0;
             bLighthouseEntranceRejoining = false;
             ForgetRecentCampaignDoor();
@@ -6187,6 +6189,20 @@ namespace
             }
             const bool bExiguus = Boss.GetEncounterName() == TEXT("Exiguus");
             const bool bElymas = Boss.GetEncounterName() == TEXT("Elymas");
+            const FVector CombatPosition=Player.GetActorLocation();
+            if(bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==12&&bExiguus
+                &&Target.X>-3090&&CombatPosition.X>-3200&&CombatPosition.X<-3062
+                &&CombatPosition.Y>3650&&CombatPosition.Y<3800
+                &&Cast<ANativeWadLevel>(MeleeSight.GetActor()))
+            {
+                // Source column x[-3122,-3090], y[3648,3712] blocks
+                // the direct chase. Walk its open north corridor normally.
+                const FVector2D Around=CombatPosition.Y<3756
+                    ?FVector2D(-3160,3760):FVector2D(-3050,3760);
+                ClearCampaignCombatMovement(Player);
+                WalkTo(Player,Around,4.0);
+                return false;
+            }
             const bool bSkeleton = Boss.GetEncounterName() == TEXT("Skeleton Knight") || Boss.GetSourceType() == 1025;
             const bool bLegionaryOrArcher = Boss.GetSourceType() == 1011 || Boss.GetSourceType() == 1014;
             const bool bShadow = Boss.GetSourceType() == 1003;
@@ -6256,6 +6272,7 @@ namespace
             const bool bGriffonRetreat = bGriffon && Distance < 84.0 && CombatLevel
                 && SafeCombatGround(**CombatLevel, Player, FVector(Retreat, Player.GetActorLocation().Z));
             bool bNamedCasterRetreat=false;
+            bool bBossSideStep=false;
             if (bNamedMeleeKite&&Distance<72.0&&CombatLevel)
             {
                 const auto ClearStep=[&](const FVector& Candidate)
@@ -6276,9 +6293,19 @@ namespace
                         if (ClearStep(Player.GetActorLocation()+(Back+Right*Sign).GetSafeNormal2D()*24.0))
                         { Strafe=Sign;bNamedCasterRetreat=true;break; }
                     }
+                    // When the arena edge blocks every backward step, use
+                    // a checked lateral step rather than stand in melee range.
+                    if(!bNamedCasterRetreat&&(bExiguus||bElymas))
+                    {
+                        for(const int32 Sign:{-1,1})
+                        {
+                            if(ClearStep(Player.GetActorLocation()+Right*Sign*24.0))
+                            {Strafe=Sign;bBossSideStep=true;break;}
+                        }
+                    }
                 }
             }
-            bool bBack = !Boss.IsDefeated() && !bRangedArcher && (Strafe == 0||bNamedCasterRetreat) && !Player.IsConcealed() && (bExiguusRetreat || bElymasRetreat || bGriffonRetreat || bNamedCasterRetreat || (bSkeleton && Distance < 43.0)
+            bool bBack = !bBossSideStep && !Boss.IsDefeated() && !bRangedArcher && (Strafe == 0||bNamedCasterRetreat) && !Player.IsConcealed() && (bExiguusRetreat || bElymasRetreat || bGriffonRetreat || bNamedCasterRetreat || (bSkeleton && Distance < 43.0)
                 || ((bLegionaryOrArcher || bShadow) && Distance < 61.0) || (bGargoyle && Distance < 72.0));
             const bool bL70ArcherDodgeAdvance = CampaignRoute && CampaignRoute->Map == 70
                 && bLegionaryOrArcher && Distance > 50.0 && Strafe != 0;
@@ -6287,7 +6314,7 @@ namespace
             const bool bL70MeleeArcher = CampaignRoute && CampaignRoute->Map == 70 && Boss.GetSourceType() == 1014;
             const double Reach = bRangedArcher ? 300.0 : bGargoyle || bGriffon ? 86.0 : bExiguus || bElymas ? 77.0
                 : bNamedMeleeKite ? 84.0 : bL70MeleeArcher ? 54.0 : bLegionaryOrArcher || bShadow ? 74.0 : bSkeleton ? 64.0 : 54.0;
-            bool bAdvance = !(Strafe != 0 && !bL70ArcherDodgeAdvance && !bNamedDodgeAdvance)
+            bool bAdvance = !bBossSideStep && !(Strafe != 0 && !bL70ArcherDodgeAdvance && !bNamedDodgeAdvance)
                 && !bBack && (Distance > Reach || bL70ArcherDodgeAdvance || bNamedDodgeAdvance);
             TOptional<double> L34FallVelocity;
             if (!SafeL34CombatMovement(Player, Target, bAdvance, bBack, Strafe))
@@ -7145,6 +7172,12 @@ namespace
             if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Quest != 4 && CampaignRoute->Map != 25 && CampaignRoute->Map != 12)
                 || (Step.Action != ECampaignAction::Walk&&!ControlledAction)
                 || Now < CampaignWalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
+            const FVector ControlPosition=Player.GetActorLocation();
+            const bool ReserveWard=Player.HasRune(8)&&Player.HasRune(9)
+                &&((CampaignRoute->Map==12&&ControlPosition.X<-2500&&ControlPosition.Y>3400&&ControlPosition.Z<-450)
+                    ||(CampaignRoute->Map==41&&ControlPosition.X>5500&&ControlPosition.Y>5300));
+            // Keep enough earned mana to renew the owned elemental ward.
+            if(ReserveWard&&Player.GetMana()<=1200){return false;}
             ANativeWadGuardian* Nearest = nullptr;
             const bool Church=CampaignRoute->Map==25;
             const bool Undead=CampaignRoute->Map==12;
@@ -7164,6 +7197,8 @@ namespace
             for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld()); Enemy; ++Enemy)
             {
                 const double Distance = FVector::DistSquared2D(Player.GetActorLocation(), Enemy->GetActorLocation());
+                const double* TargetReadyAt=CampaignTargetConfuseAt.Find(TWeakObjectPtr<ANativeWadGuardian>(*Enemy));
+                if(TargetReadyAt&&Now<*TargetReadyAt){continue;}
                 if (!IsOptionalCampaignWalkEncounter(Player, **Enemy) || !CampaignWalkCreature(Player, *Enemy)
                     || !Enemy->HasAcquiredTarget() || !Enemy->CanSeePlayer(Player) || Distance >= RangeSquared
                     || FMath::Abs(Enemy->GetActorLocation().Z - Player.GetActorLocation().Z) >= (Church||Undead||Temple?200.0:45.0)) { continue; }
@@ -7203,6 +7238,7 @@ namespace
                 Aim(Player, Nearest->GetActorLocation() + FVector::UpVector * Nearest->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 0.35);
                 Press(Player, EKeys::RightMouseButton);
                 CampaignWalkConfuseAt = Now + 0.75;
+                CampaignTargetConfuseAt.Add(TWeakObjectPtr<ANativeWadGuardian>(Nearest),Now+3.0);
                 if (WalkBlockingEnemy.Get() == Nearest) { WalkBlockingEnemy.Reset(); }
                 UE_LOG(LogTemp, Display, TEXT("L%d Walk %d uses ordinary Cleric Confuse 25 against optional %s at %.1f units; continuing the original route between casts, no kill claimed. HP %d, MP %d."),
                     CampaignRoute->Map, NextPoint, *Nearest->GetActorNameOrLabel(), FVector::Dist2D(Player.GetActorLocation(),Nearest->GetActorLocation()), Player.GetHealth(), Player.GetMana());
