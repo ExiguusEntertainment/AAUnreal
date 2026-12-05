@@ -7092,7 +7092,10 @@ namespace
         bool ControlOptionalCampaignWalkEncounter(ANativeWadPlayer& Player, const FCampaignAction& Step)
         {
             const double Now = Player.GetWorld()->GetTimeSeconds();
-            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Map != 25 && CampaignRoute->Map != 12) || Step.Action != ECampaignAction::Walk
+            const bool UndeadAction=CampaignRoute&&CampaignRoute->Map==12
+                &&(Step.Action==ECampaignAction::Defeat||Step.Action==ECampaignAction::Floor||Step.Action==ECampaignAction::Teleport);
+            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Map != 25 && CampaignRoute->Map != 12)
+                || (Step.Action != ECampaignAction::Walk&&!UndeadAction)
                 || Now < CampaignWalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
             ANativeWadGuardian* Nearest = nullptr;
             const bool Church=CampaignRoute->Map==25;
@@ -7135,7 +7138,7 @@ namespace
                 CampaignWalkConfuseAt = Now + 0.75;
                 if (WalkBlockingEnemy.Get() == Nearest) { WalkBlockingEnemy.Reset(); }
                 UE_LOG(LogTemp, Display, TEXT("L%d Walk %d uses ordinary Cleric Confuse 25 against optional %s at %.1f units; continuing the original route between casts, no kill claimed. HP %d, MP %d."),
-                    CampaignRoute->Map, NextPoint, *Nearest->GetActorNameOrLabel(), FMath::Sqrt(Closest), Player.GetHealth(), Player.GetMana());
+                    CampaignRoute->Map, NextPoint, *Nearest->GetActorNameOrLabel(), FVector::Dist2D(Player.GetActorLocation(),Nearest->GetActorLocation()), Player.GetHealth(), Player.GetMana());
             }
             else { Press(Player, EKeys::BackSpace); }
             return true;

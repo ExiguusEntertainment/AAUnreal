@@ -1,0 +1,18 @@
+{
+    "scope":  "Resumed earned L12 arrival diagnostic; not fresh campaign continuity proof",
+    "passed":  true,
+    "sourceAttempt":  "Loop13-Fresh-20261205-16",
+    "arrivalSlot":  "NativeWadCampaignL12Review",
+    "arrivalSaveSha256":  "31B59C3AF2F517F0BC7C2A3DE6DF391E5B96CF130FBCB8E9C5FE922DE26902BD",
+    "executableSha256":  "00338E61A7ACD88E84D597E960F52D591AA57543334F89594F6BDFFBAD37536E",
+    "log":  "Saved/Logs/Loop13-Summon-Escape.log",
+    "exiguusActuallyDefeated":  true,
+    "originalOrb955Collected":  true,
+    "originalPlateAndPortalVerified":  true,
+    "turnInQuest":  3,
+    "rewardGold":  50,
+    "rewardXP":  0,
+    "ownedClericConfuse":  true,
+    "productionGameplayRulesChanged":  false,
+    "continuousCampaignProof":  false
+}
