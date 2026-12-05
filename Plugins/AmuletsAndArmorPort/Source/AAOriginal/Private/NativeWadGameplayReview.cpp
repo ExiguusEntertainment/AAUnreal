@@ -495,7 +495,7 @@ namespace
     enum class ETempleReview { None, Launch, L51, L52, Reload };
     enum class ECampaignAction { Place, Walk, Jump, Use, Floor, Ceiling, OpenDoor, HealthAtLeast, Pickup, Defeat, Frame,
         Rejuvenate, ManaAtLeast, StatueAngle, Checkpoint, Teleport, CeilingAtMost, TouchSector, DefeatCreature,
-        UseFlightItem, Fly, JumpPickup, FlightEnded, CornerJump, UseLockedDoor, CrossDoor, FireWand, WaitBoulder };
+        UseFlightItem, Fly, JumpPickup, FlightEnded, CornerJump, UseLockedDoor, CrossDoor, FireWand, WaitBoulder, VariableEquals, WaterWalk };
 
     struct FCampaignAction
     {
@@ -890,11 +890,16 @@ namespace
         {ECampaignAction::Walk, {3984, 432, 0}}, {ECampaignAction::Walk, {3344, 328, 0}},
         {ECampaignAction::Walk, {3264, 152, 0}}, {ECampaignAction::Walk, {3704, -840, 0}},
         {ECampaignAction::Walk, {3704, -1856, 0}}, {ECampaignAction::Walk, {3552, -2018, 0}},
+        {ECampaignAction::Rejuvenate, {0, 0, 2800}}, {ECampaignAction::ManaAtLeast, {0, 0, 3500}},
+        {ECampaignAction::WaterWalk, {}},
         {ECampaignAction::Use, {3552, -2048, 42}},
         {ECampaignAction::Ceiling, {0, 0, 130}, 220, TEXT("L41 timed switch raises gate 220 to Z130")},
-        {ECampaignAction::Walk, {3704, -1312, 0}}, {ECampaignAction::Walk, {3528, -816, 0}},
-        {ECampaignAction::Walk, {3352, -720, 0}}, {ECampaignAction::Walk, {3320, -720, 0}},
-        {ECampaignAction::Walk, {3200, -960, 0}}, {ECampaignAction::Walk, {3200, -1976, 0}},
+        {ECampaignAction::Walk, {3704, -1312, 0}, 12, TEXT("L41 timed gate sprint")},
+        {ECampaignAction::Walk, {3528, -816, 0}, 12, TEXT("L41 timed gate sprint")},
+        {ECampaignAction::Walk, {3352, -720, 0}, 5, TEXT("L41 timed gate sprint")},
+        {ECampaignAction::Walk, {3320, -720, 0}, 2, TEXT("L41 timed gate sprint")},
+        {ECampaignAction::Walk, {3200, -960, 0}, 12, TEXT("L41 timed gate sprint")},
+        {ECampaignAction::Walk, {3200, -1976, 0}},
         {ECampaignAction::Walk, {3248, -2768, 0}}, {ECampaignAction::Walk, {3856, -2864, 0}},
         {ECampaignAction::Teleport, {3996, -3044, 0}, INDEX_NONE, nullptr, {3872, 3747}},
         {ECampaignAction::Walk, {3872, 4022, 0}}, {ECampaignAction::Use, {3872, 4064, 43}},
@@ -907,8 +912,13 @@ namespace
         {ECampaignAction::Walk, {5296, 624, 0}},
         {ECampaignAction::Teleport, {5300, 732, 0}, INDEX_NONE, nullptr, {1344, 3746}},
         {ECampaignAction::Walk, {1536, 4128, 0}}, {ECampaignAction::Walk, {1816, 4216, 0}},
-        {ECampaignAction::Walk, {1856, 4956, 0}}, {ECampaignAction::Floor, {0, 0, 0}, 271},
-        {ECampaignAction::Walk, {1856, 5232, 0}}, {ECampaignAction::Walk, {1856, 6248, 0}},
+        {ECampaignAction::Walk, {1856, 4956, 0}},
+        // Re-arm the original timed lift by actually leaving its plate,
+        // waiting for its source lock to clear, then boarding a fresh cycle.
+        {ECampaignAction::Walk, {1728, 5120, 0}}, {ECampaignAction::VariableEquals, {}, 6},
+        {ECampaignAction::Floor, {0, 0, -256}, 271},
+        {ECampaignAction::Walk, {1856, 5120, 0}}, {ECampaignAction::Floor, {0, 0, 0}, 271},
+        {ECampaignAction::Walk, {1856, 5320, 0}}, {ECampaignAction::Walk, {1856, 6248, 0}},
         {ECampaignAction::Walk, {1808, 6544, 0}}, {ECampaignAction::Walk, {1360, 6688, 0}},
         {ECampaignAction::Walk, {1352, 6736, 0}},
         {ECampaignAction::Walk, {1352, 6784, 0}},
@@ -983,6 +993,8 @@ namespace
         {ECampaignAction::OpenDoor, {0, 0, 65}, 108}, {ECampaignAction::Walk, {212, 743, 0}},
         {ECampaignAction::Use, {232, 784, 92}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 111},
         {ECampaignAction::DefeatCreature, {}, 38, TEXT("the Bad Knight guarding L74's switch hall")},
+        {ECampaignAction::Walk, {232, 743, 0}}, {ECampaignAction::Use, {232, 784, 92}},
+        {ECampaignAction::OpenDoor, {0, 0, 65}, 111},
         {ECampaignAction::Walk, {227, 1015, 0}}, {ECampaignAction::Walk, {208, 1150, 0}},
         {ECampaignAction::Use, {208, 1200, 92}},
         {ECampaignAction::Ceiling, {0, 0, 152}, 104, TEXT("L74's switch raises gate 104")},
@@ -2572,12 +2584,12 @@ namespace
                 Stop(Player);
                 return true;
             }
-            if (AcceptanceOverride > 0.0 && AcceptanceOverride <= 4.0
+            if (AcceptanceRadius <= 8.0
                 && !Player.CanFly() && Offset.SizeSquared() < FMath::Square(24.0))
             {
-                // Precise scenery corners can be smaller than the running
+                // Tight arrival radii can be smaller than the running
                 // turning radius. Release and re-press W for short grounded
-                // approach strides instead of orbiting a two-unit goal.
+                // approach strides instead of orbiting the pending goal.
                 Stop(Player);
             }
             if (Player.CanFly() && CampaignRoute && CampaignRoute->Map == 40)
@@ -7148,7 +7160,7 @@ namespace
                 ||!Player.HasRune(8)||!Player.HasRune(9)){return false;}
             const FVector Position=Player.GetActorLocation();
             const bool Electric=CampaignRoute->Map==12&&Position.X<-2500&&Position.Y>3400&&Position.Z<-450;
-            const bool Fire=CampaignRoute->Map==41&&Position.X>5500&&Position.Y>5300;
+            const bool Fire=CampaignRoute->Map==41;
             if(!Electric&&!Fire){return false;}
             const FString Pattern=Electric?TEXT("589"):TEXT("189");
             if(!Player.HasRune(Electric?5:1)){return false;}
@@ -7180,7 +7192,7 @@ namespace
             const FVector ControlPosition=Player.GetActorLocation();
             const bool ReserveWard=Player.HasRune(8)&&Player.HasRune(9)
                 &&((CampaignRoute->Map==12&&ControlPosition.X<-2500&&ControlPosition.Y>3400&&ControlPosition.Z<-450)
-                    ||(CampaignRoute->Map==41&&ControlPosition.X>5500&&ControlPosition.Y>5300));
+                    ||CampaignRoute->Map==41);
             // Keep enough earned mana to renew the owned elemental ward.
             if(ReserveWard&&Player.GetMana()<=1200){return false;}
             ANativeWadGuardian* Nearest = nullptr;
@@ -7593,7 +7605,11 @@ namespace
                     ? FMath::Min(2300, Player.GetMaxHealth() * 3 / 4)
                     : Potion == GreaterHealingPotion ? 1050 : 1300;
                 const bool bNeedsHealing = Player.GetHealth() < HealBelow;
+                const bool bLiftCrossing=CampaignRoute->Map==41&&Step.Target.X==1856
+                    &&(Step.Target.Y==5120||Step.Target.Y==5320);
+                const bool bTimedGateSprint=Step.Label&&FCString::Strcmp(Step.Label,TEXT("L41 timed gate sprint"))==0;
                 const bool bUsePotion = (CampaignRoute->Map != 32 || Player.GetItemCount(Potion) > 2)
+                    && !bLiftCrossing&&!bTimedGateSprint
                     && (bNeedsHealing || Player.IsInventoryOpen())
                     && (bElmore || CampaignRoute->Quest == 3 || CampaignRoute->Quest == 5
                         || CampaignRoute->Map == 51 || CampaignRoute->Map == 44 || bRangedApproach
@@ -7610,7 +7626,7 @@ namespace
                         Press(Player, EKeys::LeftControl);
                     }
                 }
-                else if ((CampaignRoute->Map == 20 || CampaignRoute->Map == 60 || CampaignRoute->Quest == 3
+                else if (!bLiftCrossing&&!bTimedGateSprint&&(CampaignRoute->Map == 20 || CampaignRoute->Map == 60 || CampaignRoute->Quest == 3
                     || CampaignRoute->Quest == 5 || bElmore || bRangedApproach)
                     && (Player.GetHealth() < (bRangedApproach ? HealBelow : CampaignRoute->Map == 34 ? 1450 : 1050)
                         || Player.GetRunes() == TEXT("4")))
@@ -8306,6 +8322,28 @@ namespace
                         : Step.Action == ECampaignAction::CeilingAtMost ? Heights.Y <= Step.Target.Z
                         : FMath::IsNearlyEqual(Step.Action == ECampaignAction::Floor ? Heights.X : Heights.Y, Step.Target.Z, 0.01));
             }
+            case ECampaignAction::VariableEquals:
+            {
+                Stop(Player);
+                FWadLevelCheckpoint State;
+                return Level.WriteCheckpoint(State)&&State.Variables.IsValidIndex(Step.Index)
+                    &&State.Variables[Step.Index]==Step.Target.Z;
+            }
+            case ECampaignAction::WaterWalk:
+            {
+                ClearCampaignCombatMovement(Player);Stop(Player);
+                if(Player.IsWaterWalking()&&Player.GetOwnedEffectRemaining(TEXT("spell:71"))>40.0){return true;}
+                if(NativeWadRules::SchoolForClass(Player.GetCharacterClass())!=NativeWadRules::ESpellSchool::Cleric
+                    ||!Player.HasRune(1)||!Player.HasRune(2))
+                {return Finish(&Player,TEXT("the timed water crossing needs the actual owned Cleric Water Walk runes"));}
+                if(Player.GetMana()<=550){return false;}
+                if(Player.IsInventoryOpen()){Press(Player,EKeys::I);}
+                else if(Player.GetRunes().IsEmpty()){Press(Player,EKeys::NumPadTwo);}
+                else if(Player.GetRunes()==TEXT("2")){Press(Player,EKeys::NumPadOne);}
+                else if(Player.GetRunes()==TEXT("21")){Press(Player,EKeys::RightMouseButton);}
+                else{Press(Player,EKeys::BackSpace);}
+                return false;
+            }
             case ECampaignAction::Pickup:
             {
                 FVector Position = Step.Target;
@@ -8895,10 +8933,15 @@ namespace
             }
             const FCampaignAction& Step = Actions[NextPoint];
             bCampaignWalkAction=bNamedCampaign&&Step.Action==ECampaignAction::Walk;
-            if(ProtectCampaignFromElements(Player)){return true;}
+            const bool bLiftWindow=CampaignRoute->Map==41
+                &&((Step.Action==ECampaignAction::Floor&&Step.Index==271)
+                    ||(Step.Action==ECampaignAction::Walk&&Step.Target.X==1856
+                        &&(Step.Target.Y==5120||Step.Target.Y==5320)));
+            const bool bTimedGateWindow=Step.Label&&FCString::Strcmp(Step.Label,TEXT("L41 timed gate sprint"))==0;
+            if(!bLiftWindow&&!bTimedGateWindow&&ProtectCampaignFromElements(Player)){return true;}
             if (Step.Action == ECampaignAction::Walk && LighthouseTarget.IsValid()
                 && IsOptionalCampaignWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
-            if (ControlOptionalCampaignWalkEncounter(Player, Step)) { return true; }
+            if (!bLiftWindow&&!bTimedGateWindow&&ControlOptionalCampaignWalkEncounter(Player, Step)) { return true; }
             if(!bCampaignWalkAction){ClearCampaignWalkPath();}
             else if(ReturnCampaignWalkCombat(**Level,Player,Step)){return !bCampaignWalkPathFailed;}
             if (CampaignRoute->Map == 34 && Step.Action == ECampaignAction::Walk && L34WalkCombatPoint == NextPoint

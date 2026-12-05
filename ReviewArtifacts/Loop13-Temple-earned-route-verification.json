@@ -1,0 +1,21 @@
+﻿{
+    "scope":  "Earned-state Temple diagnostic. L41 and L44 completed in one process from the actual L41 arrival. Earlier Temple prefix used successive controller revisions; not fresh whole-campaign proof.",
+    "passed":  true,
+    "log":  "Saved/Logs/Loop13-WaterSprint-L41Chain.log",
+    "profile":  "Saved/Loop13RuneProgressionDiagnostic-01",
+    "executableSha256":  "122BEBF99B5A68DB3469A29F3E291DF5B5678A8605516C9BAFB49F635DA9301F",
+    "actualL41Fountain":  true,
+    "ownedFrostCoatRenewed":  true,
+    "ownedWaterWalk21":  true,
+    "timedGate220Crossed":  true,
+    "timedLift271RearmedAndCrossed":  true,
+    "actualL44SkeletonGuards":  true,
+    "actualElymasDefeatAndNotes":  true,
+    "originalPlatesKeyAndReturnDoor":  true,
+    "quest":  4,
+    "rewardGold":  35,
+    "rewardXP":  200000,
+    "town4SaveSha256":  "C845C25F7895215E71154F9FFE12406EA4A3401A9CD96C7FAAC45C3CD3608285",
+    "gameplayRulesChanged":  false,
+    "freshContinuityProof":  false
+}
