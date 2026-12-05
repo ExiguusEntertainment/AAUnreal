@@ -96,6 +96,11 @@
                          "name":  "Loop13-Fresh-20261205-19",
                          "passed":  false,
                          "outcome":  "Reached L30 lower-room Walk65, then died while fighting optional Druids with low healing mana. The later source-valid correction extends normal starter-rune Confuse to optional L30 Druids and Elf Archers without chasing distant targets."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-20",
+                         "passed":  false,
+                         "outcome":  "Timed out alive in L30 at Slice point76, position(67.420,769.031), pending(20,816). Confuse and an earned healing dose worked, but navigation remained blocked. No quest completed. User requested a status assessment after the prolonged retry cycle; no further automatic retry was launched."
                      }
                  ]
 }
