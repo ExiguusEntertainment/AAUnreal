@@ -1,0 +1,16 @@
+{
+    "scope":  "Isolated earned-checkpoint diagnostic; not continuous campaign proof",
+    "source_attempt":  "Loop13-Fresh-20261205-03",
+    "source_slot":  "NativeWadCampaignL64Review",
+    "mode":  "CampaignL64",
+    "named_controller_tactics":  true,
+    "passed":  true,
+    "source_map":  64,
+    "destination_map":  65,
+    "blue_barbarians_defeated":  2,
+    "door38_normal_e_retries":  3,
+    "runtime_rules_changed":  false,
+    "collision_changed":  false,
+    "source_log":  "Saved/Logs/Loop13-RecentDoor-Diagnostic.log",
+    "executable_sha256":  "B5C292401A23619C8FB59CC398049CEF9EAB47DC3923D710D37B6BB9135AA17E"
+}

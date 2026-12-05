@@ -1387,8 +1387,11 @@ namespace
         {ECampaignAction::Walk, {1299, 161, 0}}, {ECampaignAction::Walk, {1267, -247, 0}},
         {ECampaignAction::Walk, {1131, -319, 0}}, {ECampaignAction::Walk, {299, -391, 0}},
         {ECampaignAction::Walk, {59, -367, 0}}, {ECampaignAction::Walk, {27, -335, 0}},
+        // Thing 448 guards sector 37's narrow passage at (24, -56).
+        // Clear the live Blue Barbarian with normal attacks before walking to door 38.
+        {ECampaignAction::DefeatCreature, {}, 448, TEXT("the Blue Barbarian guarding L64's north passage")},
         {ECampaignAction::Walk, {19, 249, 0}}, {ECampaignAction::Use, {18, 280, 44}},
-        {ECampaignAction::OpenDoor, {0, 0, 60}, 38}, {ECampaignAction::Walk, {3, 305, 0}},
+        {ECampaignAction::OpenDoor, {0, 0, 65}, 38}, {ECampaignAction::Walk, {3, 305, 0}},
         {ECampaignAction::Walk, {-43, 354, 0}},
         {ECampaignAction::Use, {-77, 356, 45}}, {ECampaignAction::OpenDoor, {0, 0, 75}, 279},
         {ECampaignAction::Walk, {-117, 353, 0}}, {ECampaignAction::Walk, {-349, 337, 0}},
@@ -2198,6 +2201,11 @@ namespace
         TOptional<FVector2D> CampaignObstacleDetour;
         TOptional<FVector2D> CampaignObstacleAfter;
         TWeakObjectPtr<ANativeWadGuardian> WalkBlockingEnemy;
+        int32 CampaignRecentDoor = INDEX_NONE;
+        int32 CampaignRecentDoorWalkPoint = INDEX_NONE;
+        int32 CampaignRecentDoorRetries = 0;
+        double CampaignRecentDoorNextUse = 0.0;
+        TWeakObjectPtr<UWorld> CampaignRecentDoorWorld;
         bool bCampaignConcealmentVerified = false;
         bool bL71ArrivalConcealmentUsed = false;
         bool bL70ArrivalConcealmentUsed = false;
@@ -2399,6 +2407,7 @@ namespace
             CampaignObstacleDetour.Reset();
             CampaignObstacleAfter.Reset();
             WalkBlockingEnemy.Reset();
+            ForgetRecentCampaignDoor();
             bCampaignConcealmentVerified = false;
             L32InvisibilityBefore = INDEX_NONE;
             L32InvisibilityUseAt = -1.0;
@@ -5956,6 +5965,12 @@ namespace
 
         bool FightCampaignEncounter(ANativeWadPlayer& Player, ANativeWadGuardian& Boss)
         {
+            if (Boss.IsDefeated() || Boss.IsHidden())
+            {
+                Stop(Player);
+                ClearCampaignCombatMovement(Player);
+                return Boss.IsDefeated();
+            }
             const FVector Target = Boss.GetActorLocation() + FVector::UpVector
                 * Boss.GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 0.35;
             if (!bFightingForeground && CampaignRoute && (CampaignRoute->Map == 72 || CampaignRoute->Map == 73 || CampaignRoute->Map == 61))
@@ -6035,7 +6050,6 @@ namespace
                     }
                 }
             }
-            SetCombatStrafe(Player, Strafe);
             const bool bExiguus = Boss.GetEncounterName() == TEXT("Exiguus");
             const bool bElymas = Boss.GetEncounterName() == TEXT("Elymas");
             const bool bSkeleton = Boss.GetEncounterName() == TEXT("Skeleton Knight") || Boss.GetSourceType() == 1025;
@@ -6051,6 +6065,7 @@ namespace
                 && Player.GetItemCount(370) > 0
                 && (!CampaignRoute || CampaignRoute->Map != 70 || Distance <= 150.0))
             {
+                SetCombatStrafe(Player, Strafe);
                 Stop(Player);
                 if (Player.GetReadyItem() != 370 || Player.IsInventoryOpen()) { ReadyCampaignItem(Player, 370); }
                 else { Press(Player, EKeys::LeftControl); }
@@ -6061,7 +6076,7 @@ namespace
                 && Player.HasRune(1) && Player.HasRune(2) && Player.GetMana() > 2100 && Distance > 140.0)
             {
                 Stop(Player);
-                SetCombatStrafe(Player, 0);
+                ClearCampaignCombatMovement(Player);
                 Aim(Player, Target);
                 if (Player.GetRunes().IsEmpty()) { Press(Player, EKeys::NumPadOne); }
                 else if (Player.GetRunes() == TEXT("1")) { Press(Player, EKeys::NumPadTwo); }
@@ -6124,9 +6139,11 @@ namespace
                         if (ClearStep(Player.GetActorLocation()+(Back+Right*Sign).GetSafeNormal2D()*24.0))
                         { Strafe=Sign;bNamedCasterRetreat=true;break; }
                     }
-                    SetCombatStrafe(Player,Strafe);
                 }
             }
+            // Apply the final safe direction once. Clearing an existing diagonal
+            // before choosing it again brakes the character twice every frame.
+            SetCombatStrafe(Player, Boss.IsDefeated() ? 0 : Strafe);
             const bool bBack = !Boss.IsDefeated() && !bRangedArcher && (Strafe == 0||bNamedCasterRetreat) && !Player.IsConcealed() && (bExiguusRetreat || bElymasRetreat || bGriffonRetreat || bNamedCasterRetreat || (bSkeleton && Distance < 43.0)
                 || ((bLegionaryOrArcher || bShadow) && Distance < 61.0) || (bGargoyle && Distance < 72.0));
             const bool bL70ArcherDodgeAdvance = CampaignRoute && CampaignRoute->Map == 70
@@ -6144,7 +6161,6 @@ namespace
             }
             if (Boss.IsDefeated())
             {
-                SetCombatStrafe(Player, 0);
                 Stop(Player);
                 return true;
             }
@@ -6853,6 +6869,54 @@ namespace
             Press(Player, EKeys::I);
         }
 
+        void ForgetRecentCampaignDoor()
+        {
+            CampaignRecentDoor = INDEX_NONE;
+            CampaignRecentDoorWalkPoint = INDEX_NONE;
+            CampaignRecentDoorRetries = 0;
+            CampaignRecentDoorNextUse = 0.0;
+            CampaignRecentDoorWorld.Reset();
+        }
+
+        ANativeWadGuardian* CampaignWalkCreature(ANativeWadPlayer& Player, AActor* Actor) const
+        {
+            auto* Enemy = Cast<ANativeWadGuardian>(Actor);
+            // Rolling rail hazards also use Guardian actors, but cannot be damaged.
+            return Enemy && Enemy->GetWorld() == Player.GetWorld() && !Enemy->IsDefeated() && !Enemy->IsHidden()
+                && Enemy->GetEncounterProfile().RailStart == Enemy->GetEncounterProfile().RailEnd ? Enemy : nullptr;
+        }
+
+        bool SweepCampaignWalkObstacle(ANativeWadPlayer& Player, const FCampaignAction& Step, FHitResult& Hit) const
+        {
+            const auto* Capsule = Player.GetCapsuleComponent();
+            const FVector Start = Player.GetActorLocation();
+            FCollisionQueryParams Query(SCENE_QUERY_STAT(CampaignWalkBlocker), false, &Player);
+            Query.bFindInitialOverlaps = false;
+            return Player.GetWorld()->SweepSingleByChannel(Hit, Start, FVector(Step.Target.X, Step.Target.Y, Start.Z),
+                FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(), Capsule->GetScaledCapsuleHalfHeight()),
+                Query, FCollisionResponseParams(Capsule->GetCollisionResponseToChannels())) && Hit.Distance < 96.0;
+        }
+
+        ANativeWadGuardian* ValidatedWalkBlockingEnemy(ANativeWadPlayer& Player, const FCampaignAction& Step) const
+        {
+            if (Step.Action != ECampaignAction::Walk) { return nullptr; }
+            auto* Enemy = CampaignWalkCreature(Player, WalkBlockingEnemy.Get());
+            FHitResult Hit;
+            return Enemy && SweepCampaignWalkObstacle(Player, Step, Hit) && Hit.GetActor() == Enemy ? Enemy : nullptr;
+        }
+
+        void ClearCampaignCombatMovement(ANativeWadPlayer& Player)
+        {
+            SetCombatStrafe(Player, 0);
+            const auto* Controller = Player.GetController<APlayerController>();
+            if (bCombatBacking || (Controller && Controller->IsInputKeyDown(EKeys::S)))
+            {
+                SendKey(Player, EKeys::S, IE_Released);
+                bCombatBacking = false;
+                Player.GetCharacterMovement()->StopMovementImmediately();
+            }
+        }
+
         bool TickCampaignAction(ANativeWadLevel& Level, ANativeWadPlayer& Player, const FCampaignAction& Step)
         {
             switch (Step.Action)
@@ -6861,12 +6925,17 @@ namespace
                 return PlaceReviewPlayer(Level, Player, FVector2D(Step.Target));
             case ECampaignAction::Walk:
             {
-                if (ANativeWadGuardian* Blocking = WalkBlockingEnemy.Get(); Blocking && Blocking->GetWorld() == Player.GetWorld()
-                    && !Blocking->IsDefeated())
+                if (ANativeWadGuardian* Blocking = ValidatedWalkBlockingEnemy(Player, Step))
                 {
                     FightCampaignEncounter(Player, *Blocking);
                     CampaignStepTime = -1.0;
                     return false;
+                }
+                if (WalkBlockingEnemy.IsValid())
+                {
+                    // A retreating creature no longer occupying this walk must
+                    // not drag the route into an unrelated pursuit.
+                    ClearCampaignCombatMovement(Player);
                 }
                 WalkBlockingEnemy.Reset();
                 const bool bElmore = CampaignRoute->Quest == 2;
@@ -6916,8 +6985,8 @@ namespace
                         if (FMath::Abs(Difference) > 24.0) { Stop(Player); return false; }
                     }
                 }
-                if (CampaignRoute->Map == 70 || CampaignRoute->Map == 71)
                 {
+                    const bool bTowerWalk = CampaignRoute->Map == 70 || CampaignRoute->Map == 71;
                     if (CampaignObstacleDetour)
                     {
                         if (WalkTo(Player, CampaignObstacleDetour.GetValue()))
@@ -6936,12 +7005,10 @@ namespace
                     FCollisionQueryParams Query(SCENE_QUERY_STAT(CampaignSceneryDetour), false, &Player);
                     Query.bFindInitialOverlaps = false;
                     FHitResult Obstacle;
-                    if (Player.GetWorld()->SweepSingleByChannel(Obstacle, Start, End, FQuat::Identity, ECC_Pawn, Shape, Query, Responses)
-                        && Obstacle.Distance < 96.0
-                        && (Cast<ANativeWadScenery>(Obstacle.GetActor())
-                            || ((CampaignRoute->Map == 71 || CampaignRoute->Map == 70) && Cast<ANativeWadGuardian>(Obstacle.GetActor()))))
+                    if (SweepCampaignWalkObstacle(Player, Step, Obstacle)
+                        && ((bTowerWalk && Cast<ANativeWadScenery>(Obstacle.GetActor())) || CampaignWalkCreature(Player, Obstacle.GetActor())))
                     {
-                        if ((CampaignRoute->Map == 71 || CampaignRoute->Map == 70) && Cast<ANativeWadGuardian>(Obstacle.GetActor())
+                        if (bTowerWalk && CampaignWalkCreature(Player, Obstacle.GetActor())
                             && FVector::DistSquared2D(Start, End) < FMath::Square(40.0))
                         {
                             UE_LOG(LogTemp, Display, TEXT("The concealed tower replay continues from beside the archer occupying waypoint %s."),
@@ -6951,7 +7018,7 @@ namespace
                         const FVector Direction = (End - Start).GetSafeNormal2D();
                         const FVector Side(-Direction.Y, Direction.X, 0);
                         const FVector Extent = Obstacle.GetComponent()->Bounds.BoxExtent;
-                        const bool bCreature = Cast<ANativeWadGuardian>(Obstacle.GetActor()) != nullptr;
+                        const bool bCreature = CampaignWalkCreature(Player, Obstacle.GetActor()) != nullptr;
                         const double Clearance = (bCreature ? 1.0 : 2.0) * (FMath::Max(Extent.X, Extent.Y) + Capsule->GetScaledCapsuleRadius()) + 12.0;
                         const double ForwardClearance = bCreature ? Obstacle.Distance + 2.0 * Clearance : Clearance;
                         for (const double Sign : {1.0, -1.0})
@@ -6970,7 +7037,7 @@ namespace
                                 return false;
                             }
                         }
-                        if (auto* Blocking = Cast<ANativeWadGuardian>(Obstacle.GetActor()))
+                        if (auto* Blocking = CampaignWalkCreature(Player, Obstacle.GetActor()))
                         {
                             WalkBlockingEnemy = Blocking;
                             Stop(Player);
@@ -6978,6 +7045,39 @@ namespace
                             CampaignStepTime = -1.0;
                             return false;
                         }
+                    }
+                }
+                // Combat can outlast a door's holding time. Associate only the
+                // immediately preceding completed OpenDoor with this Walk, and
+                // require both physical blockage and the normal E ray to agree.
+                if (CampaignRecentDoor != INDEX_NONE && CampaignRecentDoorWorld.Get() == Player.GetWorld()
+                    && CampaignRecentDoorWalkPoint == NextPoint)
+                {
+                    FHitResult Blocked;
+                    const FVector View = Player.GetPawnViewLocation();
+                    const FVector Direction = (FVector(Step.Target.X, Step.Target.Y, View.Z) - View).GetSafeNormal();
+                    const double RequiredCeiling = Level.GetActorTransform().InverseTransformPosition(Player.GetActorLocation()
+                        + FVector::UpVector * Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight()).Z + 2.0;
+                    FVector2D Heights;
+                    if (SweepCampaignWalkObstacle(Player, Step, Blocked) && Blocked.GetActor() == &Level
+                        && Level.GetDoors().ContainsByPredicate([this](const FAAWadNativeDoor& Entry) { return Entry.Sector == CampaignRecentDoor; })
+                        && Level.GetSectorSurfaceHeights(CampaignRecentDoor, Heights) && Heights.Y < RequiredCeiling
+                        && Level.FindDoorFromView(View, Direction, 112.0, &Player) == CampaignRecentDoor)
+                    {
+                        Stop(Player);
+                        const double Now = Player.GetWorld()->GetTimeSeconds();
+                        if (Now >= CampaignRecentDoorNextUse)
+                        {
+                            if (CampaignRecentDoorRetries >= 12)
+                            { return Finish(&Player, *FString::Printf(TEXT("the crossing exhausted twelve normal E retries for timed door %d"), CampaignRecentDoor)); }
+                            Aim(Player, View + Direction * 112.0);
+                            Press(Player, EKeys::E);
+                            ++CampaignRecentDoorRetries;
+                            CampaignRecentDoorNextUse = Now + 0.4;
+                            UE_LOG(LogTemp, Display, TEXT("L%d crossing retries timed door %d with normal E (attempt %d, ceiling %.2f, required %.2f)."),
+                                CampaignRoute->Map, CampaignRecentDoor, CampaignRecentDoorRetries, Heights.Y, RequiredCeiling);
+                        }
+                        return false;
                     }
                 }
                 return WalkTo(Player, FVector2D(Step.Target));
@@ -7522,19 +7622,24 @@ namespace
                 }
                 if (!Drop)
                 {
+                    Stop(Player);
+                    ClearCampaignCombatMovement(Player);
                     return false;
                 }
                 if (!bCampaignActionStarted && !Drop->IsAvailable()
                     && (Player.GetCharacterMovement()->IsMovingOnGround() || Player.CanFly()))
                 {
+                    bool bFoundTarget = false;
                     for (TActorIterator<ANativeWadGuardian> It(Player.GetWorld()); It; ++It)
                     {
                         if (It->GetEncounterName() == Step.Label)
                         {
+                            bFoundTarget = true;
                             bCampaignActionStarted = FightCampaignEncounter(Player, **It);
                             break;
                         }
                     }
+                    if (!bFoundTarget) { Stop(Player); ClearCampaignCombatMovement(Player); }
                 }
                 else if (Drop->IsAvailable() && !bCampaignActionStarted)
                 {
@@ -7550,6 +7655,7 @@ namespace
                 {
                     return false;
                 }
+                ClearCampaignCombatMovement(Player);
                 if (FVector::DistSquared2D(Player.GetActorLocation(), Drop->GetActorLocation()) > FMath::Square(42.0))
                 {
                     WalkTo(Player, FVector2D(Drop->GetActorLocation()));
@@ -7565,6 +7671,8 @@ namespace
                 {
                     if (It->ActorHasTag(Tag)) { return FightCampaignEncounter(Player, **It); }
                 }
+                Stop(Player);
+                ClearCampaignCombatMovement(Player);
                 return false;
             }
             case ECampaignAction::Frame:
@@ -8030,6 +8138,9 @@ namespace
                 ExperienceBeforeTravel = Player.GetExperience();
             }
             const FCampaignAction& Step = Actions[NextPoint];
+            if (CampaignRecentDoor != INDEX_NONE && (CampaignRecentDoorWorld.Get() != &Current
+                || Step.Action != ECampaignAction::Walk || CampaignRecentDoorWalkPoint != NextPoint))
+            { ForgetRecentCampaignDoor(); }
             if (CampaignRoute->Map == 34 && Step.Action == ECampaignAction::Walk
                 && FVector2D::DistSquared(FVector2D(Step.Target), FVector2D(-980, 1660)) < FMath::Square(200.0))
             {
@@ -8235,11 +8346,13 @@ namespace
                 return Finish(&Player, *FString::Printf(TEXT("L%d step %d timed out waiting for action %d toward %s"), CampaignRoute->Map,
                     NextPoint, int32(Step.Action), *Step.Target.ToCompactString()));
             }
-            // Route combat may finish between ticks or be interrupted by concealment.
-            // Release its lateral input before returning control to waypoint movement.
-            SetCombatStrafe(Player, 0);
+            // Preserve held combat input only while this action is fighting.
+            // A cached walk target has to still physically block the current path.
+            const bool bCombatAction = Step.Action == ECampaignAction::Defeat || Step.Action == ECampaignAction::DefeatCreature;
+            if (!bCombatAction && !ValidatedWalkBlockingEnemy(Player, Step)) { ClearCampaignCombatMovement(Player); }
             if (TickCampaignAction(**Level, Player, Step))
             {
+                if (bCombatAction) { ClearCampaignCombatMovement(Player); }
                 if (CampaignRoute->Map == 40 && Step.Action == ECampaignAction::Fly)
                 {
                     UE_LOG(LogTemp, Display, TEXT("L40 flight step %d reached %s at %s, velocity %s."), NextPoint,
@@ -8257,6 +8370,14 @@ namespace
                 else if (Step.Label && Step.Action != ECampaignAction::Frame && Step.Action != ECampaignAction::Checkpoint)
                 {
                     UE_LOG(LogTemp, Display, TEXT("Verified %s."), Step.Label);
+                }
+                ForgetRecentCampaignDoor();
+                if (Step.Action == ECampaignAction::OpenDoor
+                    && Level->GetDoors().ContainsByPredicate([&Step](const FAAWadNativeDoor& Entry) { return Entry.Sector == Step.Index; }))
+                {
+                    CampaignRecentDoor = Step.Index;
+                    CampaignRecentDoorWalkPoint = NextPoint + 1;
+                    CampaignRecentDoorWorld = &Current;
                 }
                 ++NextPoint;
                 bCampaignActionStarted = false;
@@ -15772,6 +15893,19 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
         });
     const auto* CampaignLaunch = Algo::FindByPredicate(CampaignQuests,
         [&CampaignMode](const FCampaignTurnIn& Quest) { return CampaignMode == FString::Printf(TEXT("campaigntown%d"), Quest.Quest); });
+    const bool bNamedTacticsDiagnostic = FParse::Param(FCommandLine::Get(), TEXT("WadReviewNamedTactics"));
+    if (bNamedTacticsDiagnostic)
+    {
+        FString UserDirectory;
+        FParse::Value(FCommandLine::Get(), TEXT("UserDir="), UserDirectory);
+        FPaths::NormalizeDirectoryName(UserDirectory);
+        if (!CampaignRoute || !World || FString(World->URL.GetOption(TEXT("WadLoad="), TEXT(""))).IsEmpty()
+            || !FPaths::GetCleanFilename(UserDirectory).StartsWith(TEXT("Loop13"), ESearchCase::CaseSensitive))
+        {
+            UE_LOG(LogTemp, Error, TEXT("WadReviewNamedTactics requires a CampaignRoute mode, an explicit WadLoad checkpoint, and a Loop13 UserDir. This diagnostic is not continuous campaign evidence."));
+            return false;
+        }
+    }
     const ETempleReview TempleReview = Mode == TEXT("templelaunch") ? ETempleReview::Launch
         : Mode == TEXT("templel51") ? ETempleReview::L51 : Mode == TEXT("templel52") ? ETempleReview::L52
         : Mode == TEXT("templel52reload") ? ETempleReview::Reload : ETempleReview::None;
@@ -15985,6 +16119,12 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     Review->bFreshCampaign = bFreshCampaign;
     Review->bWholeCampaign = bWholeCampaign;
     Review->bNamedCampaign = bNamedCampaign;
+    if (bNamedTacticsDiagnostic)
+    {
+        Review->bNamedCampaign = true;
+        Review->NamedStage = 6;
+        UE_LOG(LogTemp, Display, TEXT("Enabled named controller tactics for an isolated earned-checkpoint diagnostic only; this run does not prove campaign continuity."));
+    }
     if (Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal"))
     { Review->NamedStage=6;Review->bNamedSuppliesPrepared=true;Review->bNamedRavineRested=true;Review->bNamedRavineResume=true; }
     if (Mode == TEXT("namedquestl31")) { Review->bNamedL31Rested=true; }
