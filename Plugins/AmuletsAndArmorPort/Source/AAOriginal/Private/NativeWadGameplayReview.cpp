@@ -7100,6 +7100,16 @@ namespace
             ANativeWadGuardian* Nearest = nullptr;
             const bool Church=CampaignRoute->Map==25;
             const bool Undead=CampaignRoute->Map==12;
+            bool ExiguusEngaged=false;
+            if(Undead)
+            {
+                for(TActorIterator<ANativeWadGuardian> Boss(Player.GetWorld());Boss;++Boss)
+                {
+                    if(Boss->GetLookSourceType()==1032&&!Boss->IsDefeated()
+                        &&Boss->GetEncounterHealth()<Boss->GetEncounterProfile().MaxHealth)
+                    {ExiguusEngaged=true;break;}
+                }
+            }
             const double RangeSquared=FMath::Square(Church||Undead?1000.0:140.0);
             double Closest = DBL_MAX;
             for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld()); Enemy; ++Enemy)
@@ -7114,7 +7124,15 @@ namespace
                 const bool Defer=(Church&&Enemy->GetEncounterProfile().MeleeDamage==0
                     &&Distance<FMath::Square(Enemy->GetEncounterProfile().MinBoltRange))
                     ||(Undead&&Enemy->GetLookSourceType()!=1032);
-                const double Priority=Distance+(Defer?RangeSquared:0.0);
+                double Priority=Distance+(Defer?RangeSquared:0.0);
+                if(Undead&&ExiguusEngaged)
+                {
+                    // Once the real boss is being damaged, control nearby
+                    // summons rather than repeatedly spending the spell on
+                    // a boss whose next mace hit immediately draws aggro.
+                    Priority=Distance+(Enemy->GetLookSourceType()==1032?RangeSquared
+                        :Distance<FMath::Square(140.0)?0.0:2.0*RangeSquared);
+                }
                 if(Priority>=Closest){continue;}
                 FHitResult Hit;
                 const FVector Target = Enemy->GetActorLocation() + FVector::UpVector * Enemy->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 0.35;
@@ -16652,10 +16670,10 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
         FString UserDirectory;
         FParse::Value(FCommandLine::Get(), TEXT("UserDir="), UserDirectory);
         FPaths::NormalizeDirectoryName(UserDirectory);
-        if (!CampaignRoute || !World || FString(World->URL.GetOption(TEXT("WadLoad="), TEXT(""))).IsEmpty()
+        if ((!CampaignRoute&&!CampaignLaunch) || !World || FString(World->URL.GetOption(TEXT("WadLoad="), TEXT(""))).IsEmpty()
             || !FPaths::GetCleanFilename(UserDirectory).StartsWith(TEXT("Loop13"), ESearchCase::CaseSensitive))
         {
-            UE_LOG(LogTemp, Error, TEXT("WadReviewNamedTactics requires a CampaignRoute mode, an explicit WadLoad checkpoint, and a Loop13 UserDir. This diagnostic is not continuous campaign evidence."));
+            UE_LOG(LogTemp, Error, TEXT("WadReviewNamedTactics requires a campaign route or Town launch mode, an explicit WadLoad checkpoint, and a Loop13 UserDir. This diagnostic is not continuous campaign evidence."));
             return false;
         }
     }

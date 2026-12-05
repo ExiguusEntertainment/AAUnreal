@@ -81,6 +81,11 @@
                          "name":  "Loop13-Fresh-20261205-16",
                          "passed":  false,
                          "outcome":  "First three quests and 18 ordered map entries passed continuously. L12 Walk91 repeatedly fought optional summons and retraced east away from Exiguus, depleting healing/mana before a summon defeat. Checking owned control and real summoner priority; original Exiguus defeat and Orb remain required."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-17",
+                         "passed":  false,
+                         "outcome":  "First three quests and 18 ordered maps passed continuously again; L12 boss engagement overwhelmed by nearby Skeletons. Completed checkpoint replay is not a substitute. Testing nearby-summon control priority once the real boss is being damaged."
                      }
                  ]
 }
