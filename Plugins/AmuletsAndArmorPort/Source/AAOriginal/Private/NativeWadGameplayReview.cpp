@@ -7498,7 +7498,8 @@ namespace
                     Query.bFindInitialOverlaps = false;
                     FHitResult Obstacle;
                     if (SweepCampaignWalkObstacle(Player, Step, Obstacle)
-                        && (Cast<ANativeWadScenery>(Obstacle.GetActor()) || CampaignWalkCreature(Player, Obstacle.GetActor())))
+                        && (((bTowerWalk || CampaignRoute->Map == 152) && Cast<ANativeWadScenery>(Obstacle.GetActor()))
+                            || CampaignWalkCreature(Player, Obstacle.GetActor())))
                     {
                         if (bTowerWalk && CampaignWalkCreature(Player, Obstacle.GetActor())
                             && FVector::DistSquared2D(Start, End) < FMath::Square(40.0))
@@ -7511,7 +7512,7 @@ namespace
                         const FVector Side(-Direction.Y, Direction.X, 0);
                         const FVector Extent = Obstacle.GetComponent()->Bounds.BoxExtent;
                         const bool bCreature = CampaignWalkCreature(Player, Obstacle.GetActor()) != nullptr;
-                        if(!bCreature)
+                        if(!bCreature && CampaignRoute->Map == 152)
                         {
                             const FVector Relative=Obstacle.GetComponent()->Bounds.Origin-Start;
                             const double SideCenter=FVector::DotProduct(Relative,Side);
@@ -7556,7 +7557,7 @@ namespace
                                 }
                             }
                         }
-                        if(bCreature)
+                        if(bCreature || bTowerWalk)
                         {
                         const double Clearance = (bCreature ? 1.0 : 2.0) * (FMath::Max(Extent.X, Extent.Y) + Capsule->GetScaledCapsuleRadius()) + 12.0;
                         const double ForwardClearance = bCreature ? Obstacle.Distance + 2.0 * Clearance : Clearance;

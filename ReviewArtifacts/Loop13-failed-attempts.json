@@ -51,6 +51,11 @@
                          "name":  "Loop13-Fresh-20261205-10",
                          "passed":  false,
                          "outcome":  "First quest completed continuously. L25 scenery detour orbited a two-unit goal at running speed and reached its finite Walk timeout."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-11",
+                         "passed":  false,
+                         "outcome":  "First quest and L25/L20 passed continuously; expanded static-scenery detour regressed L60 Walk8. New measured static detours will be restricted to the reproduced L152 need; existing tower behavior retained."
                      }
                  ]
 }
