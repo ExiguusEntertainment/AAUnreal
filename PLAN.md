@@ -49,6 +49,7 @@ Loop 13 is in progress. A current standalone Windows Development package is cook
 ### Loop 13 verification checkpoints
 
 - [x] Build the current standalone Win64 Development package with all 30 cooked maps and compiled campaign-verification tools. Editor build and all 241 WAD tests pass. Build logs: Saved/Logs/Loop13-Package-Build.log and Loop13-Package-Verification-Build.log. The published v0.02 installer remains unchanged.
+- [x] Complete the named first quest continuously from original creation in the packaged game. Attempt Loop13-Fresh-20261205-03 traversed L30/L301/L531/L31/L22, collected and returned the journal for ten gold, then continued directly into Andrew. This resolves the outstanding uninterrupted first-quest retry; it is not yet proof of all seven quests.
 - [ ] Complete the original named Priest's seven quests in one packaged process from an empty profile. Record ordered map entries, exact Town rewards and the actual final checkpoint. The frontend's one reload of its newly created canonical slot is part of normal Create/Begin; no later save continuation is permitted.
 - [ ] Reopen that final checkpoint in a second process using the same executable/content hashes. Compare named advancement, item and equipment owners, auxiliary data, journal/notes, ledger, spell durations and all 30 archived worlds; dismiss the result without an extra reward.
 - [ ] Inspect rendered final evidence, archive the verification report, and commit/push the completed Loop 13 result. Keep the overarching loop open until every check passes.
