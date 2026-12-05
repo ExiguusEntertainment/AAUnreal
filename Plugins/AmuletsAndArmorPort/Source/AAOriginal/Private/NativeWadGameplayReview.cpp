@@ -817,10 +817,25 @@ namespace
         {ECampaignAction::Ceiling, {0, 0, 50}, 94, TEXT("L52's second plate opens the gate to Z50")},
         {ECampaignAction::TouchSector, {-944, 3248, 0}, 97},
         {ECampaignAction::Ceiling, {0, 0, 75}, 94, TEXT("L52's third plate opens the gate to Z75")},
+        // The two southern guards can enter only after the source gate opens.
+        // Meet them on the north side, clear them normally, then reset the
+        // actual three-plate puzzle before attempting its timed crossing.
         {ECampaignAction::Walk, {-1400, 3120, 0}},
+        {ECampaignAction::DefeatCreature, {}, 196, TEXT("L52's western gate knight")},
+        {ECampaignAction::DefeatCreature, {}, 197, TEXT("L52's eastern gate knight")},
+        {ECampaignAction::CeilingAtMost, {0, 0, 0}, 94},
+        {ECampaignAction::Rejuvenate, {0, 0, 2800}}, {ECampaignAction::ManaAtLeast, {0, 0, 4200}},
+        {ECampaignAction::TouchSector, {-1360, 3670, 0}, 106},
+        {ECampaignAction::Ceiling, {0, 0, 25}, 94},
+        {ECampaignAction::TouchSector, {-1830, 3552, 0}, 96},
+        {ECampaignAction::Ceiling, {0, 0, 50}, 94},
+        {ECampaignAction::TouchSector, {-944, 3248, 0}, 97},
+        {ECampaignAction::Ceiling, {0, 0, 75}, 94},
+        {ECampaignAction::Walk, {-1400, 3120, 0}, 12, TEXT("L52 timed gate crossing")},
         // Anchor the approach through gate 94 after nearby combat, then
         // clear the original tree before turning toward the western exit.
-        {ECampaignAction::Walk, {-1536, 3000, 0}}, {ECampaignAction::Walk, {-1536, 2800, 0}},
+        {ECampaignAction::Walk, {-1344, 3000, 0}, 12, TEXT("L52 timed gate crossing")},
+        {ECampaignAction::Walk, {-1344, 2800, 0}, 12, TEXT("L52 timed gate crossing")},
         {ECampaignAction::Walk, {-1720, 2600, 0}}, {ECampaignAction::Walk, {-2416, 2104, 0}},
         {ECampaignAction::Walk, {-2472, 1088, 0}}, {ECampaignAction::Walk, {-2480, 440, 0}},
         {ECampaignAction::Walk, {-2568, 432, 0}}, {ECampaignAction::Walk, {-3128, 1424, 0}},
@@ -2313,6 +2328,7 @@ namespace
         double CampaignWalkConfuseAt = 0.0;
         double CampaignBoulderTraceAt = 0.0;
         TMap<TWeakObjectPtr<ANativeWadGuardian>, double> CampaignTargetConfuseAt;
+        TSet<TWeakObjectPtr<ANativeWadGuardian>> CampaignObservedGrounding;
         double L34UnsafeCombatLogAt = 0.0;
         int32 CampaignRecentDoor = INDEX_NONE;
         int32 CampaignRecentDoorWalkPoint = INDEX_NONE;
@@ -2574,6 +2590,7 @@ namespace
             CampaignWalkConfuseAt = 0.0;
             CampaignBoulderTraceAt = 0.0;
             CampaignTargetConfuseAt.Reset();
+            CampaignObservedGrounding.Reset();
             L34UnsafeCombatLogAt = 0.0;
             bLighthouseEntranceRejoining = false;
             ForgetRecentCampaignDoor();
@@ -7214,8 +7231,9 @@ namespace
                 &&(LookType==1002||LookType==1003||LookType==1006||LookType==1007||LookType==1020
                     ||LookType==1025||LookType==1035||LookType==33803||LookType==37886);
             const bool ForestGriffon=CampaignRoute&&CampaignRoute->Map==61&&LookType==1023;
+            const bool AerialApollo=CampaignRoute&&CampaignRoute->Map==72&&LookType==1010;
             return CampaignRoute && (CampaignRoute->Quest == 2 || (CampaignRoute->Quest==3&&CampaignRoute->Map!=12)
-                || ChurchKnight || UndeadApproach || TempleGuard || ForestGriffon) && CampaignWalkCreature(Player, &Enemy)
+                || ChurchKnight || UndeadApproach || TempleGuard || ForestGriffon || AerialApollo) && CampaignWalkCreature(Player, &Enemy)
                 && (Enemy.GetEncounterProfile().MeleeDamage > 0 || Enemy.GetEncounterProfile().BoltDamage > 0)
                 && NativeWadRules::SchoolForClass(Player.GetCharacterClass()) == NativeWadRules::ESpellSchool::Cleric
                 && Player.HasRune(2) && Player.HasRune(5);
@@ -7229,7 +7247,7 @@ namespace
                 ||!Player.HasRune(8)||!Player.HasRune(9)){return false;}
             const FVector Position=Player.GetActorLocation();
             const bool Electric=CampaignRoute->Map==12&&Position.X<-2500&&Position.Y>3400&&Position.Z<-450;
-            const bool Fire=CampaignRoute->Map==41||CampaignRoute->Map==72
+            const bool Fire=CampaignRoute->Map==32||CampaignRoute->Map==41||CampaignRoute->Map==72
                 ||CampaignRoute->Map==70||CampaignRoute->Map==40;
             if(!Electric&&!Fire){return false;}
             const FString Pattern=Electric?TEXT("589"):TEXT("189");
@@ -7260,13 +7278,15 @@ namespace
         {
             if(Player.GetCharacterMovement()->IsFalling()&&!Player.CanFly()){return false;}
             const double Now = Player.GetWorld()->GetTimeSeconds();
-            const bool ControlledAction=CampaignRoute&&(CampaignRoute->Map==12||CampaignRoute->Quest==4)
+            const bool ControlledAction=CampaignRoute&&CampaignRoute->Map==72
+                &&(Step.Action==ECampaignAction::Fly||Step.Action==ECampaignAction::Teleport)
+                ||CampaignRoute&&(CampaignRoute->Map==12||CampaignRoute->Quest==4)
                 &&(Step.Action==ECampaignAction::Defeat||Step.Action==ECampaignAction::DefeatCreature
                     ||Step.Action==ECampaignAction::Floor||Step.Action==ECampaignAction::Teleport)
                 ||(CampaignRoute&&(CampaignRoute->Map==61||(CampaignRoute->Quest==3&&CampaignRoute->Map!=12))&&(Step.Action==ECampaignAction::Use
                     ||Step.Action==ECampaignAction::OpenDoor||Step.Action==ECampaignAction::Floor
                     ||Step.Action==ECampaignAction::Ceiling||Step.Action==ECampaignAction::TouchSector));
-            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Quest != 3 && CampaignRoute->Quest != 4 && CampaignRoute->Map != 25 && CampaignRoute->Map != 61)
+            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Quest != 3 && CampaignRoute->Quest != 4 && CampaignRoute->Map != 25 && CampaignRoute->Map != 61 && CampaignRoute->Map != 72)
                 || (Step.Action != ECampaignAction::Walk&&!ControlledAction)
                 || Now < CampaignWalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
             const FVector ControlPosition=Player.GetActorLocation();
@@ -7280,9 +7300,10 @@ namespace
             const bool Undead=CampaignRoute->Map==12;
             const bool Temple=CampaignRoute->Quest==4;
             const bool Forest=CampaignRoute->Map==61;
+            const bool GroundFliers=Forest||CampaignRoute->Map==72;
             const FString CurrentRunes=Player.GetRunes();
             const bool PreparingEarthbind=!CurrentRunes.IsEmpty()&&FString(TEXT("637")).StartsWith(CurrentRunes);
-            const bool UseEarthbind=Forest&&Player.HasRune(3)&&Player.HasRune(6)&&Player.HasRune(7)
+            const bool UseEarthbind=GroundFliers&&Player.HasRune(3)&&Player.HasRune(6)&&Player.HasRune(7)
                 &&(Player.GetMana()>600||(PreparingEarthbind&&Player.GetMana()>500));
             const FString Pattern=UseEarthbind?TEXT("637"):TEXT("25");
             bool ExiguusEngaged=false;
@@ -7295,17 +7316,27 @@ namespace
                     {ExiguusEngaged=true;break;}
                 }
             }
-            const double RangeSquared=FMath::Square(Church||Undead||Temple?1000.0:Forest?250.0:140.0);
+            const double RangeSquared=FMath::Square(Church||Undead||Temple?1000.0:GroundFliers?250.0:140.0);
             double Closest = DBL_MAX;
             for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld()); Enemy; ++Enemy)
             {
                 const double Distance = FVector::DistSquared2D(Player.GetActorLocation(), Enemy->GetActorLocation());
-                if(Forest&&Enemy->GetEarthboundSeconds()>15.0){continue;}
+                if(GroundFliers&&Enemy->GetEarthboundSeconds()>15.0)
+                {
+                    if(!CampaignObservedGrounding.Contains(TWeakObjectPtr<ANativeWadGuardian>(*Enemy)))
+                    {
+                        CampaignObservedGrounding.Add(TWeakObjectPtr<ANativeWadGuardian>(*Enemy));
+                        UE_LOG(LogTemp,Display,TEXT("Verified L%d actual grounding of %s: %.2f seconds remain, position %s, movement mode %d; no kill claimed."),
+                            CampaignRoute->Map,*Enemy->GetActorNameOrLabel(),Enemy->GetEarthboundSeconds(),
+                            *Enemy->GetActorLocation().ToCompactString(),int32(Enemy->GetCharacterMovement()->MovementMode));
+                    }
+                    continue;
+                }
                 const double* TargetReadyAt=CampaignTargetConfuseAt.Find(TWeakObjectPtr<ANativeWadGuardian>(*Enemy));
-                if((Undead||Temple||Forest)&&TargetReadyAt&&Now<*TargetReadyAt){continue;}
+                if((Undead||Temple||GroundFliers)&&TargetReadyAt&&Now<*TargetReadyAt){continue;}
                 if (!IsOptionalCampaignWalkEncounter(Player, **Enemy) || !CampaignWalkCreature(Player, *Enemy)
                     || !Enemy->HasAcquiredTarget() || !Enemy->CanSeePlayer(Player) || Distance >= RangeSquared
-                    || FMath::Abs(Enemy->GetActorLocation().Z - Player.GetActorLocation().Z) >= (Church||Undead||Temple?200.0:Forest?120.0:45.0)) { continue; }
+                    || FMath::Abs(Enemy->GetActorLocation().Z - Player.GetActorLocation().Z) >= (Church||Undead||Temple?200.0:GroundFliers?120.0:45.0)) { continue; }
                 // Prefer the distant firing lane over a close body, without
                 // excluding foot Knights: native distance-keeping Knights
                 // can still fire inside their source minimum bolt range.
@@ -7378,6 +7409,7 @@ namespace
 
         void ClearCampaignWalkPath()
         {
+            WalkBlockingEnemy.Reset();
             CampaignWalkPath.Reset();CampaignWalkPathWorld.Reset();CampaignWalkPathPoint=INDEX_NONE;
             bCampaignWalkReturning=false;bCampaignWalkRejoining=false;CampaignWalkReturnCount=INDEX_NONE;
             bCampaignWalkPathFailed=false;
@@ -7538,6 +7570,7 @@ namespace
                     FCollisionQueryParams(SCENE_QUERY_STAT(CampaignVisibleReturnBlocker),false,&Player))&&Visible.GetActor()==TailCreature)
                 {
                     Blocking=TailCreature;
+                    WalkBlockingEnemy=TailCreature;
                     if(Now>=CampaignWalkReturnBlockedLogAt)
                     {
                         LogReturnBlock();
@@ -7614,7 +7647,12 @@ namespace
                     UE_LOG(LogTemp,Display,TEXT("L%d Walk %d retrace uses normal E on blocking door %d, attempt %d."),CampaignRoute->Map,NextPoint,ReturnDoorSector,CampaignWalkReturnDoorRetries);
                 }
             }
-            const bool bSameSupportHeight=FMath::Abs(Player.GetActorLocation().Z-Goal.Z)<=8.0;
+            // Grounded samples can include the capsule's transient step-up
+            // position. Reaching that XY on the settled floor still retraces
+            // the walked step; never demand an artificial vertical position.
+            const bool bSameSupportHeight=Player.GetCharacterMovement()->IsMovingOnGround()
+                &&FMath::Abs(Player.GetActorLocation().Z-Goal.Z)
+                <=FMath::Max(8.0,double(Player.GetCharacterMovement()->MaxStepHeight));
             if(WalkTo(Player,FVector2D(Goal),bSameSupportHeight?8.0:1.0)&&bSameSupportHeight){CampaignWalkPath.Pop();}
             CampaignStepTime=-1.0;return true;
         }
@@ -7623,7 +7661,20 @@ namespace
         {
             if (Step.Action != ECampaignAction::Walk) { return nullptr; }
             auto* Enemy = CampaignWalkCreature(Player, WalkBlockingEnemy.Get());
-
+            // Retain only a previously admitted physical blocker while the
+            // ordinary fight is in reach. A new breadcrumb can be at our feet;
+            // that must not cancel combat between equip and attack inputs.
+            if(Enemy&&!Player.IsConcealed()
+                &&(Enemy->GetEncounterProfile().MeleeDamage>0||Enemy->GetEncounterProfile().BoltDamage>0)
+                &&FVector::DistSquared2D(Player.GetActorLocation(),Enemy->GetActorLocation())<=FMath::Square(96.0)
+                &&FMath::Abs(Player.GetActorLocation().Z-Enemy->GetActorLocation().Z)<45.0)
+            {
+                const FVector Body=Enemy->GetActorLocation()+FVector::UpVector*Enemy->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.35;
+                FHitResult Visible;
+                if(Player.GetWorld()->LineTraceSingleByChannel(Visible,Player.GetPawnViewLocation(),Body,ECC_Visibility,
+                    FCollisionQueryParams(SCENE_QUERY_STAT(CampaignRetainedWalkBlocker),false,&Player))&&Visible.GetActor()==Enemy)
+                {return Enemy;}
+            }
             FHitResult Hit;
             return Enemy && ((SweepCampaignWalkObstacle(Player, Step, Hit) && Hit.GetActor() == Enemy)
                 || IsCloseL34WalkThreat(Player, *Enemy, 96.0)) ? Enemy : nullptr;
@@ -7649,6 +7700,19 @@ namespace
                 return PlaceReviewPlayer(Level, Player, FVector2D(Step.Target));
             case ECampaignAction::Walk:
             {
+                if(bNamedCampaign&&CampaignRoute->Map==52&&Step.Target.Equals(FVector(-1344,3000,0),0.01))
+                {
+                    const FVector Position=Player.GetActorLocation();
+                    const double Radius=Player.GetCapsuleComponent()->GetScaledCapsuleRadius();
+                    // The three plate/ceiling checks have already passed. A
+                    // fight may carry us fully through gate 94 before this
+                    // north approach anchor; retain that real crossing.
+                    if(Position.Y<2880-Radius&&Position.X>-1792+Radius&&Position.X<-1280-Radius)
+                    {
+                        UE_LOG(LogTemp,Display,TEXT("L52 already physically crossed gate 94 during the approach; continuing to the south anchor."));
+                        ClearCampaignCombatMovement(Player);Stop(Player);return true;
+                    }
+                }
                 if (ANativeWadGuardian* Blocking = ValidatedWalkBlockingEnemy(Player, Step))
                 {
                     BeginL34WalkCombat(Player);
@@ -7695,7 +7759,8 @@ namespace
                 const bool bNeedsHealing = Player.GetHealth() < HealBelow;
                 const bool bLiftCrossing=CampaignRoute->Map==41&&Step.Target.X==1856
                     &&(Step.Target.Y==5120||Step.Target.Y==5320);
-                const bool bTimedGateSprint=Step.Label&&FCString::Strcmp(Step.Label,TEXT("L41 timed gate sprint"))==0;
+                const bool bTimedGateSprint=Step.Label&&(FCString::Strcmp(Step.Label,TEXT("L41 timed gate sprint"))==0
+                    ||FCString::Strcmp(Step.Label,TEXT("L52 timed gate crossing"))==0);
                 const bool bUsePotion = (CampaignRoute->Map != 32 || Player.GetItemCount(Potion) > 2)
                     && !bLiftCrossing&&!bTimedGateSprint
                     && (bNeedsHealing || Player.IsInventoryOpen())
@@ -8171,6 +8236,9 @@ namespace
                     const int32 Potion = Player.GetItemCount(GreaterHealingPotion) > 0 ? GreaterHealingPotion : HealingPotion;
                     if (Player.GetItemCount(Potion) > 0)
                     {
+                        // Clear stale combat steering only while actually
+                        // equipping/using a dose, not every depleted frame.
+                        ClearCampaignCombatMovement(Player);Stop(Player);
                         if (Player.GetReadyItem() != Potion || Player.IsInventoryOpen())
                         {
                             ReadyCampaignItem(Player, Potion);
@@ -8179,6 +8247,14 @@ namespace
                         {
                             Press(Player, EKeys::LeftControl);
                         }
+                        return false;
+                    }
+                    if(CampaignRoute->Map==72&&Player.GetHealth()<2800&&Player.GetMana()>2200)
+                    {
+                        // Use earned Priest healing after the carried doses
+                        // run out, retaining the wand and ward mana reserve.
+                        ClearCampaignCombatMovement(Player);Stop(Player);
+                        CastCampaignRejuvenate(Player);
                         return false;
                     }
                 }
@@ -9063,7 +9139,8 @@ namespace
                 &&((Step.Action==ECampaignAction::Floor&&Step.Index==271)
                     ||(Step.Action==ECampaignAction::Walk&&Step.Target.X==1856
                         &&(Step.Target.Y==5120||Step.Target.Y==5320)));
-            const bool bTimedGateWindow=Step.Label&&FCString::Strcmp(Step.Label,TEXT("L41 timed gate sprint"))==0;
+            const bool bTimedGateWindow=Step.Label&&(FCString::Strcmp(Step.Label,TEXT("L41 timed gate sprint"))==0
+                ||FCString::Strcmp(Step.Label,TEXT("L52 timed gate crossing"))==0);
             if(!bLiftWindow&&!bTimedGateWindow&&ProtectCampaignFromElements(Player)){return true;}
             if (Step.Action == ECampaignAction::Walk && LighthouseTarget.IsValid()
                 && IsOptionalCampaignWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
@@ -9321,7 +9398,19 @@ namespace
             // A cached walk target has to still physically block the current path.
             const bool bCombatAction = Step.Action == ECampaignAction::Defeat || Step.Action == ECampaignAction::DefeatCreature;
             if (!bCombatAction && !ValidatedWalkBlockingEnemy(Player, Step)) { ClearCampaignCombatMovement(Player); }
-            if (TickCampaignAction(**Level, Player, Step))
+            // Normal movement may touch a portal before reaching its adjacent
+            // approach anchor. Keep that real arrival; the following Teleport
+            // action still checks the same destination instead of retracing
+            // an unreachable point on the other side of the portal.
+            const bool bEnteredNextPortal=(Step.Action==ECampaignAction::Walk||Step.Action==ECampaignAction::Fly)
+                &&NextPoint+1<Actions.Num()&&Actions[NextPoint+1].Action==ECampaignAction::Teleport
+                &&FVector2D(Player.GetActorLocation()).Equals(Actions[NextPoint+1].Destination,6.0);
+            if(bEnteredNextPortal)
+            {
+                ClearCampaignCombatMovement(Player);Stop(Player);SetFlightThrust(Player,false);
+                UE_LOG(LogTemp,Display,TEXT("L%d step %d physically entered the following original portal; retaining its destination check."),CampaignRoute->Map,NextPoint);
+            }
+            if (bEnteredNextPortal || TickCampaignAction(**Level, Player, Step))
             {
                 if(Step.Action==ECampaignAction::Walk){ClearCampaignWalkPath();bCampaignWalkAction=false;}
                 if (bCombatAction) { ClearCampaignCombatMovement(Player); }
