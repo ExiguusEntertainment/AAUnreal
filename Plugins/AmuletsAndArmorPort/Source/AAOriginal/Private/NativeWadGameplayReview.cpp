@@ -2053,7 +2053,16 @@ namespace
         int32 NamedReturnCount=INDEX_NONE;
         double NamedReturnDoorPressAt=0;
         TWeakObjectPtr<ANativeWadGuardian> NamedCombatTarget;
+        TWeakObjectPtr<ANativeWadGuardian> NamedPursuitTarget;
+        int32 NamedPursuitRoute=INDEX_NONE;
+        int32 NamedPursuitHealth=0;
+        double NamedPursuitDistance=DBL_MAX;
+        double NamedPursuitProgressAt=0;
+        bool bNamedCombatReturning=false;
         TMap<TWeakObjectPtr<ANativeWadGuardian>,int32> NamedDeferredThreats;
+        int32 NamedDoorRetryPoint=INDEX_NONE;
+        int32 NamedDoorAttempts=0;
+        double NamedDoorRetryAt=0;
         int32 NamedCastsBeforeTravel=0;
         double NamedRestLogTime=0;
         bool bNamedSuppliesPrepared=false;
@@ -2383,6 +2392,8 @@ namespace
             NamedRestLogTime = 0.0;
             NamedConfuseCastAt = 0.0;
             NamedCombatWalk.Reset();
+            bNamedCombatReturning=false;NamedPursuitTarget.Reset();NamedPursuitRoute=INDEX_NONE;
+            NamedDoorRetryPoint=INDEX_NONE;
             NamedCombatTarget.Reset();NamedDeferredThreats.Reset();
             if (bCombatBacking) { SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false; }
             CampaignObstacleDetour.Reset();
@@ -2566,7 +2577,7 @@ namespace
                 NamedCombatWalk.Reset();NamedCombatTarget.Reset();
                 NextPoint=PlatePoint+1;bTrailActionPressed=false;bNamedL22PlateRimVerified=true;
                 RiverProgressTime=FPlatformTime::Seconds();
-                UE_LOG(LogTemp,Display,TEXT("Named first quest physically entered source plate163 rim at %s; book/story complete and exit193 really280/380. Returning without walking into guarded center."),
+                UE_LOG(LogTemp,Display,TEXT("Named first quest entered the rim of source plate 163 at %s; book/story complete and exit 193 at 280/380. Taking the return route."),
                     *Player.GetActorLocation().ToCompactString());
                 return true;
             }
@@ -2633,11 +2644,19 @@ namespace
                 {
                     return Finish(&Player, TEXT("the L22 route lost an authored door"));
                 }
-                if (!bTrailActionPressed)
+                if(NamedDoorRetryPoint!=NextPoint)
+                {NamedDoorRetryPoint=NextPoint;NamedDoorAttempts=0;NamedDoorRetryAt=0;}
+                const bool bDoorStillClosed=!FMath::IsNearlyEqual(Heights.Y,RouteDoor->OpenZ);
+                if (!bTrailActionPressed||(bNamedCampaign&&bDoorStillClosed&&NamedDoorAttempts<8
+                    &&Current.GetTimeSeconds()>=NamedDoorRetryAt))
                 {
                     Aim(Player, Step.Target);
                     Press(Player, EKeys::E);
                     bTrailActionPressed = true;
+                    ++NamedDoorAttempts;NamedDoorRetryAt=Current.GetTimeSeconds()+1.0;
+                    if(bNamedCampaign&&NamedDoorAttempts>1)
+                    {UE_LOG(LogTemp,Display,TEXT("Named L22 reopens door %d with ordinary E attempt %d after interruption; ceiling %.1f target %.1f."),
+                        Step.Sector,NamedDoorAttempts,Heights.Y,RouteDoor->OpenZ);}
                 }
                 bDone = FMath::IsNearlyEqual(Heights.Y, RouteDoor->OpenZ);
                 if (bDone)
@@ -9298,7 +9317,7 @@ namespace
             {
                 Aim(Player,Threat->GetActorLocation()+FVector::UpVector*Threat->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.65);
                 Press(Player,EKeys::RightMouseButton);NamedConfuseCastAt=Now+0.75;
-                UE_LOG(LogTemp,Display,TEXT("Named L22 ordinary Confuse25 attempt against optional live %s type%d at %.1fu, HP%d MP%d; continue journal route between casts, no kill claimed."),
+                UE_LOG(LogTemp,Display,TEXT("Named L22 ordinary Confuse 25 attempt against optional live %s type %d at %.1f units, HP %d MP %d; continuing the journal route between casts, no kill claimed."),
                     *Threat->GetEncounterName(),Threat->GetSourceType(),FMath::Sqrt(Nearest),Player.GetHealth(),Player.GetMana());
             }
             else{Press(Player,EKeys::BackSpace);}
@@ -9310,12 +9329,17 @@ namespace
             using namespace NativeWadRules;
             const TActorIterator<ANativeWadLevel> CombatLevel(&Current);
             const int32 RouteToken=NextPoint+(bRiverReview?10000*int32(RiverStage):0);
+            if(NamedCombatWalk.IsEmpty()){bNamedCombatReturning=false;}
             const auto Eligible=[&](ANativeWadGuardian& Enemy)
             {
                 if (Enemy.IsDefeated()||Enemy.IsHidden()||!Enemy.HasAcquiredTarget()||!Enemy.CanSeePlayer(Player)) { return false; }
                 if(NamedL22BookApproach(Current)&&(Enemy.GetSourceType()==46075||Enemy.GetSourceType()==33787))
                 {return false;} // Control/pass this optional group; source book objective has no kill gate.
                 const double Distance=FVector::DistSquared2D(Player.GetActorLocation(),Enemy.GetActorLocation());
+                // Once retracing an actual walked curve, distant reacquisition
+                // cannot restart pursuit and append the same corner forever.
+                // A genuine close interceptor may still need ordinary combat.
+                if(bNamedCombatReturning&&Distance>FMath::Square(96.0)){return false;}
                 if (Distance>=FMath::Square(double(FMath::Max(500,Enemy.GetEncounterProfile().BoltRange)))) { return false; }
                 // On L301 the bank/current route is the approach to distant
                 // shooters. Fight close interceptors while traversing it;
@@ -9399,13 +9423,35 @@ namespace
                 // aftermath instead of spending the entire reserve on healing.
                 CastNamedBloodShield(Player,1050);return true;
             }
+            if(Threat)
+            {
+                const double Distance=FVector::Dist2D(Player.GetActorLocation(),Threat->GetActorLocation());
+                const double Now=Current.GetTimeSeconds();
+                if(NamedPursuitTarget.Get()!=Threat||NamedPursuitRoute!=RouteToken)
+                {
+                    NamedPursuitTarget=Threat;NamedPursuitRoute=RouteToken;
+                    NamedPursuitDistance=Distance;NamedPursuitHealth=Threat->GetEncounterHealth();NamedPursuitProgressAt=Now;
+                }
+                else if(Distance<NamedPursuitDistance-8.0||Threat->GetEncounterHealth()<NamedPursuitHealth)
+                {
+                    NamedPursuitDistance=FMath::Min(NamedPursuitDistance,Distance);
+                    NamedPursuitHealth=FMath::Min(NamedPursuitHealth,Threat->GetEncounterHealth());NamedPursuitProgressAt=Now;
+                }
+                if(Distance>96.0&&Now-NamedPursuitProgressAt>6.0)
+                {
+                    UE_LOG(LogTemp,Display,TEXT("Named pursuit deferred %s type %d for route %d: no 8-unit approach or damage for 6 seconds, distance %.1f HP %d. Retracing the recorded %d-point walked curve."),
+                        *Threat->GetName(),Threat->GetSourceType(),RouteToken,Distance,Threat->GetEncounterHealth(),NamedCombatWalk.Num());
+                    NamedDeferredThreats.Add(Threat,RouteToken);NamedCombatTarget.Reset();Threat=nullptr;
+                    bNamedCombatReturning=!NamedCombatWalk.IsEmpty();
+                }
+            }
             if (Threat)
             {
                 NamedReturnCount=INDEX_NONE;
                 const FVector2D Here(Player.GetActorLocation());
                 // Keep the actual collision-following curve. Sparse samples
                 // cut across corners when their straight chords are retraced.
-                if (NamedCombatWalk.IsEmpty()||FVector2D::Distance(Here,NamedCombatWalk.Last())>=2.0)
+                if (!bNamedCombatReturning&&(NamedCombatWalk.IsEmpty()||FVector2D::Distance(Here,NamedCombatWalk.Last())>=2.0))
                 { NamedCombatWalk.Add(Here); }
                 if (Current.GetTimeSeconds()>=NamedCombatLogTime)
                 {
@@ -9459,6 +9505,7 @@ namespace
             // aiming straight through its intervening wall would stall.
             if (!NamedCombatWalk.IsEmpty())
             {
+                bNamedCombatReturning=true;
                 const FVector2D Here(Player.GetActorLocation());
                 const double RemainingDistance=FVector2D::Distance(Here,NamedCombatWalk.Last());
                 if (NamedReturnCount!=NamedCombatWalk.Num()||RemainingDistance<NamedReturnBestDistance-0.5)
@@ -9488,7 +9535,11 @@ namespace
                 // Full-speed grounded steering can orbit a sub-capsule point.
                 // Dense samples keep the curve while this ordinary walking
                 // tolerance avoids requiring exact sub-frame coordinates.
-                if (WalkTo(Player,NamedCombatWalk.Last(),bRiverReview?16.0:8.0)) { NamedCombatWalk.Pop(); }
+                if (WalkTo(Player,NamedCombatWalk.Last(),bRiverReview?16.0:8.0))
+                {
+                    NamedCombatWalk.Pop();
+                    if(NamedCombatWalk.IsEmpty()){bNamedCombatReturning=false;}
+                }
                 return true;
             }
             return false;

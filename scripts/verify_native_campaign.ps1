@@ -20,6 +20,7 @@ if ($Phase -eq 'Campaign') {
     $manifest = [ordered]@{
         name = $Name; phase = 'Campaign'; profile = $profile; initiallyEmpty = $true
         sourceCommit = (& git -C $taskRoot rev-parse HEAD).Trim()
+        runnerSha256 = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash
         executable = $executable; executableSha256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash
         configuration = 'Development'; startedUtc = [DateTime]::UtcNow.ToString('o')
         archiveFiles = @(Get-ChildItem -LiteralPath (Join-Path $packagePath 'UnrealAA/Content/Paks') -File |
@@ -49,14 +50,30 @@ $map = if ($Phase -eq 'Campaign') { '/Game/Maps/WadTown?WadCampaignVerification'
 $mode = if ($Phase -eq 'Campaign') { 'loop13campaign' } else { 'loop13reload' }
 $renderer = if ($Render) { '-RenderOffscreen' } else { '-nullrhi' }
 $options = @($map, '-unattended', '-nop4', '-nosplash', '-NoEOS', '-nosound', $renderer,
-    '-FixedSeed', '-UseFixedTimeStep', '-FPS=60', '-ResX=640', '-ResY=400',
-    "-UserDir=$profile", "-abslog=$log", '-TestExit=Native WAD port review finished',
+    '-FixedSeed', '-benchmark', '-UseFixedTimeStep', '-FPS=60', '-ResX=640', '-ResY=400',
+    '-stdout', '-FullStdOutLogOutput',
+    "-UserDir=$($profile.Replace('\','/'))", "-abslog=$($log.Replace('\','/'))", '-TestExit=Native WAD port review finished',
     "-ExecCmds=AA.ExportNativeWadPortReview $mode $output 512")
 if ($Phase -eq 'Campaign') { $options += '-WadReviewFireWand' }
-# Run directly so no helper process can silently replace the verified game.
-& $executable @options *> ($log + '.stdout')
-$gameExit = $LASTEXITCODE
-$text = Get-Content -LiteralPath $log -Raw
+# Windows GUI executables need an explicit process wait. Each argument is quoted
+# because Start-Process joins ArgumentList into the native command line.
+$nativeArguments = ($options | ForEach-Object { '"' + $_.Replace('"','\"') + '"' }) -join ' '
+$game = Start-Process -FilePath $executable -ArgumentList $nativeArguments -WorkingDirectory (Split-Path -Parent $executable) `
+    -WindowStyle Hidden -PassThru -RedirectStandardOutput ($log + '.stdout') -RedirectStandardError ($log + '.stderr')
+$null = $game.Handle
+$processRecord = [ordered]@{phase=$Phase; processId=$game.Id; startedUtc=[DateTime]::UtcNow.ToString('o'); fixedSimulationHz=60; benchmarkUncapped=$true}
+$processRecord | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $evidence "$Phase-process.json") -Encoding UTF8
+$deadline = [DateTime]::UtcNow.AddMinutes(75)
+try {
+    while (!$game.WaitForExit(1000)) {
+        if ([DateTime]::UtcNow -gt $deadline) { throw 'Campaign process exceeded its bounded verification window.' }
+    }
+    $gameExit = $game.ExitCode
+} finally {
+    if (!$game.HasExited) { Stop-Process -Id $game.Id -Force }
+}
+$text = if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Raw }
+    else { Get-Content -LiteralPath ($log + '.stdout') -Raw }
 if ($gameExit -ne 0 -or $text -match '(?i)review failed|Fatal error|verification failed') {
     throw "$Phase failed; see $log"
 }
