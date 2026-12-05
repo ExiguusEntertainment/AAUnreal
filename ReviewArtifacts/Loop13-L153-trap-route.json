@@ -1,0 +1,394 @@
+{
+    "kind":  "static_source_route_checks_only",
+    "runtime_status":  "Trap bypass, center key, Orb pickup and return flight passed in a resumed earned-state diagnostic. Full L153 return and fresh campaign remain pending.",
+    "source_map":  "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L153.MAP",
+    "source_map_sha256":  "98cae5f40e16bf85dca2c76dc5a776a1ae0e27c3400547bcef3cf58f82af0251",
+    "source_script":  "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/S153.SRP",
+    "units":  "Original map XY units, native scale 1. Measurements are 2D Euclidean segment distances.",
+    "player":  {
+                   "capsule_radius":  10,
+                   "capsule_half_height":  27,
+                   "standing_center_z":  141.15,
+                   "walking_floor":  112,
+                   "ceiling":  400
+               },
+    "route":  {
+                  "inbound":  [
+                                  [
+                                      832,
+                                      -995
+                                  ],
+                                  [
+                                      832,
+                                      -1104
+                                  ],
+                                  [
+                                      680,
+                                      -1104
+                                  ],
+                                  [
+                                      540,
+                                      -1104
+                                  ],
+                                  [
+                                      540,
+                                      -1320
+                                  ],
+                                  [
+                                      460,
+                                      -1320
+                                  ],
+                                  [
+                                      460,
+                                      -1452
+                                  ]
+                              ],
+                  "return":  "Reverse inbound as far as (832,-1104), then existing (834,-1082), normal E/OpenDoor162. Pickup does not advance into the item location.",
+                  "precision":  "Every new lane Walk uses explicit acceptance4. Existing approach/return actions retain their original acceptance.",
+                  "requirements":  [
+                                       "Door162 must be opened through normal E before inbound crossing.",
+                                       "Actual Walk movement must attain the ordinary acceptance region; no waypoint skip or actor relocation.",
+                                       "Dynamic enemies and exact character-controller motion remain runtime verification, not this static proof."
+                                   ]
+              },
+    "segments":  [
+                     {
+                         "from":  [
+                                      832,
+                                      -995
+                                  ],
+                         "to":  [
+                                    832,
+                                    -1104
+                                ],
+                         "arrival_acceptance":  4,
+                         "capsule_radius":  10,
+                         "conservative_envelope":  14,
+                         "minimum_spare":  2.0,
+                         "clearances":  {
+                                            "source_blocking_boundary":  {
+                                                                             "distance":  32.0,
+                                                                             "linedef":  765
+                                                                         },
+                                            "trigger_plate_boundary":  {
+                                                                           "distance":  16.0,
+                                                                           "linedef":  847
+                                                                       },
+                                            "water_pool_boundary":  {
+                                                                        "distance":  350.907395,
+                                                                        "linedef":  820
+                                                                    },
+                                            "solid_scenery_boxes":  {
+                                                                        "distance":  322.614321,
+                                                                        "thing_indices_checked":  [
+                                                                                                      400,
+                                                                                                      401
+                                                                                                  ]
+                                                                    }
+                                        }
+                     },
+                     {
+                         "from":  [
+                                      832,
+                                      -1104
+                                  ],
+                         "to":  [
+                                    680,
+                                    -1104
+                                ],
+                         "arrival_acceptance":  4,
+                         "capsule_radius":  10,
+                         "conservative_envelope":  14,
+                         "minimum_spare":  2.0,
+                         "clearances":  {
+                                            "source_blocking_boundary":  {
+                                                                             "distance":  16.0,
+                                                                             "linedef":  813
+                                                                         },
+                                            "trigger_plate_boundary":  {
+                                                                           "distance":  16.0,
+                                                                           "linedef":  847
+                                                                       },
+                                            "water_pool_boundary":  {
+                                                                        "distance":  261.564524,
+                                                                        "linedef":  820
+                                                                    },
+                                            "solid_scenery_boxes":  {
+                                                                        "distance":  183.17205,
+                                                                        "thing_indices_checked":  [
+                                                                                                      400,
+                                                                                                      401
+                                                                                                  ]
+                                                                    }
+                                        }
+                     },
+                     {
+                         "from":  [
+                                      680,
+                                      -1104
+                                  ],
+                         "to":  [
+                                    540,
+                                    -1104
+                                ],
+                         "arrival_acceptance":  4,
+                         "capsule_radius":  10,
+                         "conservative_envelope":  14,
+                         "minimum_spare":  2.0,
+                         "clearances":  {
+                                            "source_blocking_boundary":  {
+                                                                             "distance":  16.0,
+                                                                             "linedef":  817
+                                                                         },
+                                            "trigger_plate_boundary":  {
+                                                                           "distance":  57.0,
+                                                                           "linedef":  841
+                                                                       },
+                                            "water_pool_boundary":  {
+                                                                        "distance":  240.0,
+                                                                        "linedef":  820
+                                                                    },
+                                            "solid_scenery_boxes":  {
+                                                                        "distance":  97.3242,
+                                                                        "thing_indices_checked":  [
+                                                                                                      400,
+                                                                                                      401
+                                                                                                  ]
+                                                                    }
+                                        }
+                     },
+                     {
+                         "from":  [
+                                      540,
+                                      -1104
+                                  ],
+                         "to":  [
+                                    540,
+                                    -1320
+                                ],
+                         "arrival_acceptance":  4,
+                         "capsule_radius":  10,
+                         "conservative_envelope":  14,
+                         "minimum_spare":  2.0,
+                         "clearances":  {
+                                            "source_blocking_boundary":  {
+                                                                             "distance":  16.0,
+                                                                             "linedef":  817
+                                                                         },
+                                            "trigger_plate_boundary":  {
+                                                                           "distance":  36.0,
+                                                                           "linedef":  853
+                                                                       },
+                                            "water_pool_boundary":  {
+                                                                        "distance":  24.0,
+                                                                        "linedef":  820
+                                                                    },
+                                            "solid_scenery_boxes":  {
+                                                                        "distance":  16.0,
+                                                                        "thing_indices_checked":  [
+                                                                                                      400,
+                                                                                                      401
+                                                                                                  ]
+                                                                    }
+                                        }
+                     },
+                     {
+                         "from":  [
+                                      540,
+                                      -1320
+                                  ],
+                         "to":  [
+                                    460,
+                                    -1320
+                                ],
+                         "arrival_acceptance":  4,
+                         "capsule_radius":  10,
+                         "conservative_envelope":  14,
+                         "minimum_spare":  10.0,
+                         "clearances":  {
+                                            "source_blocking_boundary":  {
+                                                                             "distance":  44.0,
+                                                                             "linedef":  816
+                                                                         },
+                                            "trigger_plate_boundary":  {
+                                                                           "distance":  79.876828,
+                                                                           "linedef":  853
+                                                                       },
+                                            "water_pool_boundary":  {
+                                                                        "distance":  24.0,
+                                                                        "linedef":  819
+                                                                    },
+                                            "solid_scenery_boxes":  {
+                                                                        "distance":  40.0,
+                                                                        "thing_indices_checked":  [
+                                                                                                      400,
+                                                                                                      401
+                                                                                                  ]
+                                                                    }
+                                        }
+                     },
+                     {
+                         "from":  [
+                                      460,
+                                      -1320
+                                  ],
+                         "to":  [
+                                    460,
+                                    -1452
+                                ],
+                         "arrival_acceptance":  4,
+                         "capsule_radius":  10,
+                         "conservative_envelope":  14,
+                         "minimum_spare":  6.0,
+                         "clearances":  {
+                                            "source_blocking_boundary":  {
+                                                                             "distance":  44.0,
+                                                                             "linedef":  816
+                                                                         },
+                                            "trigger_plate_boundary":  {
+                                                                           "distance":  136.528385,
+                                                                           "linedef":  853
+                                                                       },
+                                            "water_pool_boundary":  {
+                                                                        "distance":  20.0,
+                                                                        "linedef":  818
+                                                                    },
+                                            "solid_scenery_boxes":  {
+                                                                        "distance":  40.0,
+                                                                        "thing_indices_checked":  [
+                                                                                                      400,
+                                                                                                      401
+                                                                                                  ]
+                                                                    }
+                                        }
+                     }
+                 ],
+    "source_collision_rule_for_static_check":  "Include one-sided lines, explicit BLOCKING flags, adjacent floors above112+maxstep44, and adjacent ceilings below the standing capsule top168.15. Include both651 scenery collision boxes separately.",
+    "scenery":  {
+                    "source_type":  651,
+                    "resource":  "DEDTRE2",
+                    "inf":  "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal/OBJS/DEDTRE2/DEDTRE2.INF",
+                    "inf_sha256":  "1a00e5902b38e954178433d7af042703b834514e7141008319284556872890a3",
+                    "radius":  40,
+                    "source_attributes":  0,
+                    "source_move_attributes":  0,
+                    "things":  {
+                                   "400":  [
+                                               704,
+                                               -1462
+                                           ],
+                                   "401":  [
+                                               484,
+                                               -1240
+                                           ]
+                               },
+                    "native_collision":  "Axis-aligned box radius40. Runtime failure log corroborated Thing401 extent(40,40,74.5); height does not affect this horizontal avoidance."
+                },
+    "door162":  {
+                    "x_span":  [
+                                   800,
+                                   864
+                               ],
+                    "y_span":  [
+                                   -1049,
+                                   -1033
+                               ],
+                    "floor":  112,
+                    "authored_ceiling":  240,
+                    "centerline_x":  832,
+                    "side_clearance":  32,
+                    "sides":  [
+                                  825,
+                                  827
+                              ],
+                    "portal_lines":  [
+                                         829,
+                                         830
+                                     ]
+                },
+    "pickup":  {
+                   "thing":  402,
+                   "source_type":  259,
+                   "source_xy":  [
+                                     460,
+                                     -1480
+                                 ],
+                   "imported_z":  124,
+                   "standing_approach":  [
+                                             460,
+                                             -1452
+                                         ],
+                   "horizontal_distance":  28,
+                   "standing_eye_z":  163.15,
+                   "eye_to_pickup_distance":  48.132344,
+                   "normal_use_reach":  64
+               },
+    "trap":  {
+                 "trigger_sectors":  [
+                                         166,
+                                         169,
+                                         170
+                                     ],
+                 "script_activity":  5,
+                 "first_missile":  {
+                                       "type":  4006,
+                                       "from":  [
+                                                    643,
+                                                    -1177,
+                                                    152
+                                                ],
+                                       "toward":  [
+                                                      827,
+                                                      -1310,
+                                                      152
+                                                  ],
+                                       "source_speed":  50
+                                   },
+                 "wait_ticks":  70,
+                 "second_missile":  "Reverse of first launch",
+                 "typed_damage":  "Electricity 1000, radius 100. This route avoids entering the three source trigger plates; it does not alter their damage or activation."
+             },
+    "limitations":  [
+                        "Original source-sector topology and saved current collision may differ if assets were manually modified; candidate runtime must verify actual collision.",
+                        "No claim of zero dynamic combat risk or campaign continuity.",
+                        "No spell, health, inventory, enemy, geometry, trigger, or damage changes are part of these checks."
+                    ],
+    "runtime_log":  "Saved/Logs/Loop13-L153-Scenery-Lane.log",
+    "final_return_static_check":  {
+                                      "route":  [
+                                                    [
+                                                        976,
+                                                        232
+                                                    ],
+                                                    [
+                                                        928,
+                                                        120
+                                                    ],
+                                                    [
+                                                        808,
+                                                        112
+                                                    ],
+                                                    [
+                                                        834,
+                                                        -32
+                                                    ]
+                                                ],
+                                      "minimumClearance":  24.821,
+                                      "capsuleRadius":  10,
+                                      "arrivalTolerance":  12,
+                                      "originalImpossibleGoal":  [
+                                                                     867,
+                                                                     152
+                                                                 ],
+                                      "blockingThing":  340,
+                                      "blockingBoxCenter":  [
+                                                                872,
+                                                                184
+                                                            ],
+                                      "blockingBoxExtent":  32,
+                                      "secondRockThing":  383,
+                                      "floor":  32,
+                                      "ceiling":  200,
+                                      "runtimePassed":  false
+                                  }
+}

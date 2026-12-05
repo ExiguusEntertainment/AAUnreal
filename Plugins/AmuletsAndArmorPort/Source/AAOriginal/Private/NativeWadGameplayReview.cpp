@@ -1653,9 +1653,17 @@ namespace
         {ECampaignAction::Walk, {1018, -784, 0}}, {ECampaignAction::Walk, {978, -936, 0}},
         {ECampaignAction::Walk, {954, -960, 0}}, {ECampaignAction::Walk, {858, -976, 0}},
         {ECampaignAction::Walk, {832, -995, 0}}, {ECampaignAction::Use, {832, -1033, 155}},
-        {ECampaignAction::OpenDoor, {0, 0, 64}, 162}, {ECampaignAction::Walk, {810, -1128, 0}},
-        {ECampaignAction::Walk, {486, -1452, 0}},
+        {ECampaignAction::OpenDoor, {0, 0, 64}, 162},
+        // Stay in the original north/west wall lane, outside the three
+        // missile-trigger plates. Its 32-unit width needs precise arrivals.
+        {ECampaignAction::Walk, {832, -1104, 0}, 4}, {ECampaignAction::Walk, {680, -1104, 0}, 4},
+        {ECampaignAction::Walk, {540, -1104, 0}, 4}, {ECampaignAction::Walk, {540, -1320, 0}, 4},
+        {ECampaignAction::Walk, {460, -1320, 0}, 4},
+        {ECampaignAction::Walk, {460, -1452, 0}, 4},
         {ECampaignAction::Pickup, {460, -1480, 124}, NativeWadRules::ElmoreKey3, TEXT("the L153 center vault key")},
+        {ECampaignAction::Walk, {460, -1320, 0}, 4}, {ECampaignAction::Walk, {540, -1320, 0}, 4},
+        {ECampaignAction::Walk, {540, -1104, 0}, 4},
+        {ECampaignAction::Walk, {680, -1104, 0}, 4}, {ECampaignAction::Walk, {832, -1104, 0}, 4},
         {ECampaignAction::Walk, {834, -1082, 0}}, {ECampaignAction::Use, {832, -1049, 155}},
         {ECampaignAction::OpenDoor, {0, 0, 64}, 162}, {ECampaignAction::Walk, {850, -984, 0}},
         {ECampaignAction::Walk, {874, -960, 0}}, {ECampaignAction::Walk, {970, -944, 0}},
@@ -1711,7 +1719,9 @@ namespace
         {ECampaignAction::Walk, {1206, 320, 0}}, {ECampaignAction::Use, {1168, 320, 72}},
         {ECampaignAction::OpenDoor, {0, 0, 70}, 92}, {ECampaignAction::Walk, {1020, 246, 0}},
         {ECampaignAction::Walk, {976, 232, 0}}, {ECampaignAction::Use, {950, 207, 72}},
-        {ECampaignAction::OpenDoor, {0, 0, 70}, 212}, {ECampaignAction::Walk, {867, 152, 0}},
+        {ECampaignAction::OpenDoor, {0, 0, 70}, 212},
+        // The old goal (867,152) sits on solid scenery Thing 340's box.
+        {ECampaignAction::Walk, {928, 120, 0}}, {ECampaignAction::Walk, {808, 112, 0}},
         {ECampaignAction::Walk, {834, -32, 0}}, {ECampaignAction::Walk, {834, -208, 0}},
         {ECampaignAction::Walk, {832, -282, 0}},
     };
@@ -7607,7 +7617,9 @@ namespace
                         return false;
                     }
                 }
-                return WalkTo(Player, FVector2D(Step.Target));
+                // Walk uses a positive Index only for an authored arrival
+                // tolerance; all ordinary routes keep the default tolerance.
+                return WalkTo(Player, FVector2D(Step.Target), Step.Index > 0 ? Step.Index : 0.0);
             }
             case ECampaignAction::TouchSector:
                 if (Level.FindWadSector(FVector2D(Player.GetActorLocation())) == Step.Index)
