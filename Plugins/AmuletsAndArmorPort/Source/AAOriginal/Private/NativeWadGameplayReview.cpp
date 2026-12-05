@@ -7331,7 +7331,7 @@ namespace
             Stop(Player);
             ClearCampaignCombatMovement(Player);
             if (Player.IsInventoryOpen()) { Press(Player, EKeys::I); }
-            else if (Pattern.StartsWith(CurrentRunes)&&CurrentRunes.Len()<Pattern.Len())
+            else if ((CurrentRunes.IsEmpty()||Pattern.StartsWith(CurrentRunes))&&CurrentRunes.Len()<Pattern.Len())
             {Press(Player,ReviewRuneKeys[Pattern[CurrentRunes.Len()]-TEXT('1')]);}
             else if (CurrentRunes == Pattern)
             {
