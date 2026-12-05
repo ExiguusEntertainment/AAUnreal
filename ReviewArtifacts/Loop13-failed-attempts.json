@@ -36,6 +36,11 @@
                          "name":  "Loop13-Fresh-20261205-07",
                          "passed":  false,
                          "outcome":  "First two quests and L64/L65 passed; return blocker cleared, then L34 Walk 39 hit a stair corner after earlier waypoint tolerance."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-08",
+                         "passed":  false,
+                         "outcome":  "First two quests and L34 passed continuously; L151 combined timeout expired during active multi-enemy combat and return progress."
                      }
                  ]
 }

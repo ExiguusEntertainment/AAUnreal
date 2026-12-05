@@ -789,3 +789,17 @@ Loop 11 in progress: source descriptor feedback import/runtime consumers, origin
 - Both directions now walk the same original portal and stair lane through clear centerline points. Successive source floor changes remain sixteen units with at least 120 units of visible headroom; player collision, map geometry and objectives are unchanged.
 - Diagnostic 15, copied from attempt 07's actual arrival, passes through L151 with both required Skeleton defeats. Game build and staged/source executable hash comparison pass.
 - Starting another fresh campaign is still required; Loop 13 remains open.
+
+### Loop 13 - Elmore resource and reservoir checks
+- Fresh attempt 08 passed L34 continuously and reached L151, the twelfth ordered map. Its ninety-second combined combat/retrace budget expired during real progress with W held and no collision; five attackers and two Barbarian defeats were recorded.
+- The combined allowance is now bounded at five minutes, retaining the ten-second no-progress check. Elmore walking routes use owned Cleric Confuse across their maps, rather than seeking every optional fight; a copied earned L151 replay now reaches L152.
+- L152 precheck exposed an intended deep fall: source sector 27 is dry, and original arithmetic exactly matches 3,479 raw impact damage. No fall or protection rule was changed.
+- The route now collects original L152 Thing 260's Feather Fall potion (817) from the west-bank room, consumes one through normal input, verifies the effect, descends safely, and collects all three original flying potions.
+- The subsequent wait for flight expiry exposed drift and missing self-defense. Fixing that controller wait with normal braking/combat inputs before the next fresh run. Diagnostics remain distinct from continuity proof; Loop 13 is open.
+
+### Loop 13 - earned Elmore diagnostics pass through Town return
+- L151 now passes using normal owned Cleric Confuse for optional encounters. The combined five-minute combat/return bound retains the ten-second no-progress watchdog.
+- L152's original west-bank Feather Fall potion is collected and consumed before the dry reservoir drop; effect and one-item consumption are verified. All three original flying potions are collected.
+- Source Elmore1036 resists Normal damage, so the route uses remaining earned flight to leave through the original door/exit and lets it expire in L153's closed entry. The temporary stationary-duel controller was removed. No damage, resistance, duration or movement rules changed.
+- Resumed L153 passes its keys, switches, both flight corridors and Orb of Defense, then turns it in for exactly 150,000 XP and zero gold. Earned result is level five, 262,591 XP. Evidence: ReviewArtifacts/Loop13-Elmore-route-verification.json.
+- These checkpoints are diagnostic continuations. Starting a fresh whole-campaign run remains required before Loop 13 can close.

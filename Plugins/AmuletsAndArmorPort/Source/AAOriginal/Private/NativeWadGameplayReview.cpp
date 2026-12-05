@@ -1560,7 +1560,13 @@ namespace
         {ECampaignAction::Walk, {-634, 312, 0}}, {ECampaignAction::Walk, {-390, 66, 0}},
         {ECampaignAction::Jump, {-390, -45, 0}, 106}, {ECampaignAction::Walk, {-421, -107, 0}},
         {ECampaignAction::Pickup, {-388, -130, 140}, NativeWadRules::ElmoreKey6, TEXT("the L152 reservoir key")},
-        {ECampaignAction::Walk, {-568, -152, 0}}, {ECampaignAction::Use, {-531.5, -134, 77}},
+        {ECampaignAction::Walk, {-568, -152, 0}},
+        // Source Thing 260 provides Feather Fall on the accessible west bank.
+        {ECampaignAction::Walk, {-700, -300, 0}}, {ECampaignAction::Walk, {-880, -392, 0}},
+        {ECampaignAction::Pickup, {-912, -392, 0}, NativeWadRules::FeatherfallPotion, TEXT("L152's authored west-bank Feather Fall potion")},
+        {ECampaignAction::Walk, {-700, -300, 0}}, {ECampaignAction::Walk, {-568, -152, 0}},
+        {ECampaignAction::UseFlightItem, {}, NativeWadRules::FeatherfallPotion, TEXT("protect the reservoir descent with its collected Feather Fall potion")},
+        {ECampaignAction::Use, {-531.5, -134, 77}},
         {ECampaignAction::Floor, {0, 0, -476}, 27, TEXT("L152's hidden switch lowers the reservoir floor")},
         {ECampaignAction::Walk, {-308, -321, 0}}, {ECampaignAction::Walk, {-306, -460, 0}},
         {ECampaignAction::Pickup, {-324, -487, -464}, NativeWadRules::FlyingPotion},
@@ -1569,13 +1575,15 @@ namespace
         {ECampaignAction::UseFlightItem, {}, NativeWadRules::FlyingPotion},
         {ECampaignAction::Fly, {-306, -322, -407}}, {ECampaignAction::Fly, {-302, -258, -395}},
         {ECampaignAction::Fly, {-302, -258, 170}}, {ECampaignAction::Fly, {-565, -135, 170}},
-        {ECampaignAction::FlightEnded, {}, INDEX_NONE, TEXT("L152's flight supplies leave two carried potions")},
-        {ECampaignAction::Walk, {-658, 448, 0}}, {ECampaignAction::Jump, {-490, 536, 0}, 180},
-        {ECampaignAction::Walk, {-378, 488, 0}}, {ECampaignAction::Walk, {-42, 49, 0}},
-        {ECampaignAction::Use, {-48, -3, 40}}, {ECampaignAction::OpenDoor, {0, 0, 64}, 54},
-        {ECampaignAction::Walk, {-25, -94, 0}}, {ECampaignAction::Walk, {-16, -250, 0}},
+        // Use the earned flight to leave Elmore's bank instead of landing beside
+        // his normal-damage resistance. Wait in the next map's closed entry.
+        {ECampaignAction::Fly, {-658, 448, 170}}, {ECampaignAction::Fly, {-490, 536, 170}},
+        {ECampaignAction::Fly, {-378, 488, 170}}, {ECampaignAction::Fly, {-42, 49, 85}},
+        {ECampaignAction::Use, {-48, -3, 40}}, {ECampaignAction::OpenDoor, {0, 0, 120}, 54},
+        {ECampaignAction::Fly, {-25, -94, 85}}, {ECampaignAction::Fly, {-16, -250, 85}},
     };
     const FCampaignAction Campaign153[] = {
+        {ECampaignAction::FlightEnded, {}, INDEX_NONE, TEXT("L153's closed entry lets carried flight expire before grounded traversal")},
         {ECampaignAction::Rejuvenate, {0, 0, 2050}}, {ECampaignAction::ManaAtLeast, {0, 0, 3200}},
         {ECampaignAction::Walk, {1552, 2433, 0}}, {ECampaignAction::Use, {1552, 2395, 64}},
         {ECampaignAction::OpenDoor, {0, 0, 75}, 66}, {ECampaignAction::Walk, {1466, 2216, 0}},
@@ -2217,7 +2225,7 @@ namespace
         double CampaignWalkReturnBlockedLogAt=0;
         int32 L34WalkCombatPoint = INDEX_NONE;
         double L34WalkCombatStarted = 0.0;
-        double L34WalkConfuseAt = 0.0;
+        double ElmoreWalkConfuseAt = 0.0;
         double L34UnsafeCombatLogAt = 0.0;
         int32 CampaignRecentDoor = INDEX_NONE;
         int32 CampaignRecentDoorWalkPoint = INDEX_NONE;
@@ -2476,7 +2484,7 @@ namespace
             WalkBlockingEnemy.Reset();
             L34WalkCombatPoint = INDEX_NONE;
             L34WalkCombatStarted = 0.0;
-            L34WalkConfuseAt = 0.0;
+            ElmoreWalkConfuseAt = 0.0;
             L34UnsafeCombatLogAt = 0.0;
             bLighthouseEntranceRejoining = false;
             ForgetRecentCampaignDoor();
@@ -7014,31 +7022,31 @@ namespace
                 Query, FCollisionResponseParams(Capsule->GetCollisionResponseToChannels())) && Hit.Distance < 96.0;
         }
 
-        bool IsOptionalL34WalkEncounter(ANativeWadPlayer& Player, ANativeWadGuardian& Enemy) const
+        bool IsOptionalElmoreWalkEncounter(ANativeWadPlayer& Player, ANativeWadGuardian& Enemy) const
         {
-            return CampaignRoute && CampaignRoute->Map == 34 && CampaignWalkCreature(Player, &Enemy)
+            return CampaignRoute && CampaignRoute->Quest == 2 && CampaignWalkCreature(Player, &Enemy)
                 && (Enemy.GetEncounterProfile().MeleeDamage > 0 || Enemy.GetEncounterProfile().BoltDamage > 0)
                 && NativeWadRules::SchoolForClass(Player.GetCharacterClass()) == NativeWadRules::ESpellSchool::Cleric
                 && Player.HasRune(2) && Player.HasRune(5);
         }
 
-        bool ControlOptionalL34WalkEncounter(ANativeWadPlayer& Player, const FCampaignAction& Step)
+        bool ControlOptionalElmoreWalkEncounter(ANativeWadPlayer& Player, const FCampaignAction& Step)
         {
             const double Now = Player.GetWorld()->GetTimeSeconds();
-            if (!CampaignRoute || CampaignRoute->Map != 34 || Step.Action != ECampaignAction::Walk
-                || Now < L34WalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
+            if (!CampaignRoute || CampaignRoute->Quest != 2 || Step.Action != ECampaignAction::Walk
+                || Now < ElmoreWalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
             ANativeWadGuardian* Nearest = nullptr;
             double Closest = FMath::Square(140.0);
             for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld()); Enemy; ++Enemy)
             {
                 const double Distance = FVector::DistSquared2D(Player.GetActorLocation(), Enemy->GetActorLocation());
-                if (!IsOptionalL34WalkEncounter(Player, **Enemy) || !CampaignWalkCreature(Player, *Enemy)
+                if (!IsOptionalElmoreWalkEncounter(Player, **Enemy) || !CampaignWalkCreature(Player, *Enemy)
                     || !Enemy->HasAcquiredTarget() || !Enemy->CanSeePlayer(Player) || Distance >= Closest
                     || FMath::Abs(Enemy->GetActorLocation().Z - Player.GetActorLocation().Z) >= 45.0) { continue; }
                 FHitResult Hit;
                 const FVector Target = Enemy->GetActorLocation() + FVector::UpVector * Enemy->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 0.35;
                 if (Player.GetWorld()->LineTraceSingleByChannel(Hit, Player.GetPawnViewLocation(), Target, ECC_Visibility,
-                    FCollisionQueryParams(SCENE_QUERY_STAT(L34OptionalWalkControl), false, &Player)) && Hit.GetActor() == *Enemy)
+                    FCollisionQueryParams(SCENE_QUERY_STAT(ElmoreOptionalWalkControl), false, &Player)) && Hit.GetActor() == *Enemy)
                 { Nearest = *Enemy; Closest = Distance; }
             }
             if (!Nearest) { return false; }
@@ -7051,10 +7059,10 @@ namespace
             {
                 Aim(Player, Nearest->GetActorLocation() + FVector::UpVector * Nearest->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 0.35);
                 Press(Player, EKeys::RightMouseButton);
-                L34WalkConfuseAt = Now + 0.75;
+                ElmoreWalkConfuseAt = Now + 0.75;
                 if (WalkBlockingEnemy.Get() == Nearest) { WalkBlockingEnemy.Reset(); }
-                UE_LOG(LogTemp, Display, TEXT("L34 Walk %d uses ordinary Cleric Confuse 25 against optional %s at %.1f units; continuing the original route between casts, no kill claimed. HP %d, MP %d."),
-                    NextPoint, *Nearest->GetActorNameOrLabel(), FMath::Sqrt(Closest), Player.GetHealth(), Player.GetMana());
+                UE_LOG(LogTemp, Display, TEXT("L%d Walk %d uses ordinary Cleric Confuse 25 against optional %s at %.1f units; continuing the original route between casts, no kill claimed. HP %d, MP %d."),
+                    CampaignRoute->Map, NextPoint, *Nearest->GetActorNameOrLabel(), FMath::Sqrt(Closest), Player.GetHealth(), Player.GetMana());
             }
             else { Press(Player, EKeys::BackSpace); }
             return true;
@@ -7063,7 +7071,7 @@ namespace
         bool IsCloseL34WalkThreat(ANativeWadPlayer& Player, ANativeWadGuardian& Enemy, double Radius) const
         {
             if (!CampaignRoute || CampaignRoute->Map != 34 || Player.IsConcealed()
-                || IsOptionalL34WalkEncounter(Player, Enemy)
+                || IsOptionalElmoreWalkEncounter(Player, Enemy)
                 || !CampaignWalkCreature(Player, &Enemy) || !Enemy.HasAcquiredTarget() || !Enemy.CanSeePlayer(Player)
                 || (Enemy.GetEncounterProfile().MeleeDamage <= 0 && Enemy.GetEncounterProfile().BoltDamage <= 0)
                 || FVector::DistSquared2D(Player.GetActorLocation(), Enemy.GetActorLocation()) > FMath::Square(Radius)
@@ -7164,14 +7172,17 @@ namespace
             const auto Fail=[&](const TCHAR* Error)
             {LogReturnBlock();bCampaignWalkPathFailed=true;Finish(&Player,Error);return true;};
             const double Now=Player.GetWorld()->GetTimeSeconds();
-            if(Now-CampaignWalkPathStarted>90.0)
-            {return Fail(TEXT("campaign Walk combat and retrace exceeded ninety seconds"));}
+            // A long authored walk can encounter several live creatures before
+            // retracing. Keep a finite total budget without timing out active
+            // combat/path progress; the ten-second return stall guard remains.
+            if(Now-CampaignWalkPathStarted>300.0)
+            {return Fail(TEXT("campaign Walk combat and retrace exceeded five minutes"));}
             // The dedicated lighthouse helper owns its already-selected live
             // encounter, including the ordinary 80..150u approach. Do not turn
             // that active pursuit into a breadcrumb return one frame later.
             if(CampaignRoute->Map==34&&LighthouseTarget.IsValid()&&!LighthouseTarget->IsDefeated()
                 &&!LighthouseTarget->IsHidden()&&LighthouseTarget->GetWorld()==Player.GetWorld()
-                &&!IsOptionalL34WalkEncounter(Player,*LighthouseTarget)
+                &&!IsOptionalElmoreWalkEncounter(Player,*LighthouseTarget)
                 &&LighthouseTarget->CanSeePlayer(Player)
                 &&FVector2D::DistSquared(FVector2D(Step.Target),FVector2D(-980,1660))<FMath::Square(200.0))
             {return false;}
@@ -7200,7 +7211,7 @@ namespace
             }
             for(TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld());!Blocking&&Enemy;++Enemy)
             {
-                if(!Player.IsConcealed()&&CampaignWalkCreature(Player,*Enemy)&&!IsOptionalL34WalkEncounter(Player,**Enemy)&&Enemy->HasAcquiredTarget()&&Enemy->CanSeePlayer(Player)
+                if(!Player.IsConcealed()&&CampaignWalkCreature(Player,*Enemy)&&!IsOptionalElmoreWalkEncounter(Player,**Enemy)&&Enemy->HasAcquiredTarget()&&Enemy->CanSeePlayer(Player)
                     &&(Enemy->GetEncounterProfile().MeleeDamage>0||Enemy->GetEncounterProfile().BoltDamage>0)
                     &&FVector::DistSquared2D(Player.GetActorLocation(),Enemy->GetActorLocation())<=FMath::Square(80.0)
                     &&FMath::Abs(Player.GetActorLocation().Z-Enemy->GetActorLocation().Z)<45.0){Blocking=*Enemy;}
@@ -7566,6 +7577,9 @@ namespace
             {
                 Stop(Player);
                 SetFlightThrust(Player, false);
+                const bool bReservoirFeatherfall = CampaignRoute->Map == 152 && Step.Index == NativeWadRules::FeatherfallPotion;
+                if (bReservoirFeatherfall && !bCampaignActionStarted && Player.GetItemCount(Step.Index) <= 0)
+                { return Finish(&Player, TEXT("the L152 reservoir descent is missing its collected Feather Fall potion")); }
                 if (Step.Index == 361 && !bCampaignActionStarted
                     && Step.Label && (FCString::Stricmp(Step.Label, TEXT("refresh L32 concealment at the narrow Bad Knight passage")) == 0
                         || FCString::Stricmp(Step.Label, TEXT("conceal the L32 final-door guardian")) == 0
@@ -7598,6 +7612,17 @@ namespace
                 }
                 if (bCampaignActionStarted)
                 {
+                    if (bReservoirFeatherfall)
+                    {
+                        if (CampaignActionItemType != Step.Index || CampaignActionItemCountBefore <= 0)
+                        { return Finish(&Player, TEXT("the L152 Feather Fall use lost its actual inventory baseline")); }
+                        const int32 Count = Player.GetItemCount(Step.Index);
+                        if (Count == CampaignActionItemCountBefore) { return false; }
+                        if (Count != CampaignActionItemCountBefore - 1 || !Player.HasFeatherfall())
+                        { return Finish(&Player, TEXT("the L152 descent did not consume exactly one collected potion and activate Feather Fall")); }
+                        UE_LOG(LogTemp, Display, TEXT("Verified L152 consumed one collected source Feather Fall potion through normal ready/use input; the descent is protected."));
+                        return true;
+                    }
                     if (Step.Index == 361)
                     {
                         if (Player.GetStatusPower(NativeWadRules::InvisibleStatus) > 0)
@@ -8539,8 +8564,8 @@ namespace
             const FCampaignAction& Step = Actions[NextPoint];
             bCampaignWalkAction=bNamedCampaign&&Step.Action==ECampaignAction::Walk;
             if (Step.Action == ECampaignAction::Walk && LighthouseTarget.IsValid()
-                && IsOptionalL34WalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
-            if (ControlOptionalL34WalkEncounter(Player, Step)) { return true; }
+                && IsOptionalElmoreWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
+            if (ControlOptionalElmoreWalkEncounter(Player, Step)) { return true; }
             if(!bCampaignWalkAction){ClearCampaignWalkPath();}
             else if(ReturnCampaignWalkCombat(**Level,Player,Step)){return !bCampaignWalkPathFailed;}
             if (CampaignRoute->Map == 34 && Step.Action == ECampaignAction::Walk && L34WalkCombatPoint == NextPoint
@@ -8554,7 +8579,7 @@ namespace
             {
                 ANativeWadGuardian* Nearest = LighthouseTarget.Get();
                 if (!Nearest || Nearest->IsDefeated() || !Nearest->CanSeePlayer(Player)
-                    || IsOptionalL34WalkEncounter(Player, *Nearest))
+                    || IsOptionalElmoreWalkEncounter(Player, *Nearest))
                 {
                     Nearest = nullptr;
                     double Closest = FMath::Square(150.0);
@@ -8562,7 +8587,7 @@ namespace
                     {
                         const FVector Offset = Target->GetActorLocation() - Player.GetActorLocation();
                         if ((Target->GetSourceType() == 1003 || Target->GetEncounterName() == TEXT("Skeleton Knight"))
-                            && !Target->IsDefeated() && !Target->IsHidden() && !IsOptionalL34WalkEncounter(Player, **Target)
+                            && !Target->IsDefeated() && !Target->IsHidden() && !IsOptionalElmoreWalkEncounter(Player, **Target)
                             && FMath::Abs(Offset.Z) < 38.0 && Offset.SizeSquared2D() < Closest && Target->CanSeePlayer(Player))
                         {
                             Closest = Offset.SizeSquared2D();

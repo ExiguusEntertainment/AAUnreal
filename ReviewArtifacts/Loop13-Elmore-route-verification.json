@@ -1,0 +1,39 @@
+﻿{
+    "schema":  1,
+    "passed":  true,
+    "scope":  "Resumed earned-state diagnostic chain for Elmore; not fresh whole-campaign continuity proof",
+    "sourceAttempt":  "Loop13-Fresh-20261205-08",
+    "sourceSlot":  "NativeWadCampaignL151Review",
+    "sourceSaveSha256":  "E7DD1DEC57259169FA00A030FFFC7CEC0CFDECAD2403DB870D83692229CF484C",
+    "executableSha256":  "941BEF3137684E80F4D1F163C03448DAE43F7D49EB5AB988AECF349BA87C2995",
+    "maps":  [
+                 151,
+                 152,
+                 153
+             ],
+    "logs":  [
+                 "Saved/Logs/Loop13-Elmore-Control.log",
+                 "Saved/Logs/Loop13-Reservoir-Exit.log",
+                 "Saved/Logs/Loop13-Elmore-L153.log"
+             ],
+    "townReturn":  {
+                       "quest":  2,
+                       "goldReward":  0,
+                       "xpReward":  150000,
+                       "levelAfter":  5,
+                       "xpAfter":  262591
+                   },
+    "reservoir":  {
+                      "sourceFeatherFallThing":  260,
+                      "potionType":  817,
+                      "collectedAndConsumedNormally":  true,
+                      "effectVerified":  true,
+                      "originalFallFormulaPreserved":  true,
+                      "originalRawUnprotectedImpact":  3479,
+                      "originalFlyingPotionsCollected":  3,
+                      "exitUsedRemainingFlight":  true,
+                      "waitedInClosedL153Entry":  true
+                  },
+    "gameplayRulesChanged":  false,
+    "continuousCampaignProof":  false
+}
