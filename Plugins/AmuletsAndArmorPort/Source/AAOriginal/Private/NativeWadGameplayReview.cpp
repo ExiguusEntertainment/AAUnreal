@@ -7211,7 +7211,8 @@ namespace
                 &&(LookType==1002||LookType==1003||LookType==1006||LookType==1007||LookType==1020
                     ||LookType==1025||LookType==1035||LookType==33803||LookType==37886);
             const bool ForestGriffon=CampaignRoute&&CampaignRoute->Map==61&&LookType==1023;
-            return CampaignRoute && (CampaignRoute->Quest == 2 || ChurchKnight || UndeadApproach || TempleGuard || ForestGriffon) && CampaignWalkCreature(Player, &Enemy)
+            return CampaignRoute && (CampaignRoute->Quest == 2 || (CampaignRoute->Quest==3&&CampaignRoute->Map!=12)
+                || ChurchKnight || UndeadApproach || TempleGuard || ForestGriffon) && CampaignWalkCreature(Player, &Enemy)
                 && (Enemy.GetEncounterProfile().MeleeDamage > 0 || Enemy.GetEncounterProfile().BoltDamage > 0)
                 && NativeWadRules::SchoolForClass(Player.GetCharacterClass()) == NativeWadRules::ESpellSchool::Cleric
                 && Player.HasRune(2) && Player.HasRune(5);
@@ -7259,10 +7260,10 @@ namespace
             const bool ControlledAction=CampaignRoute&&(CampaignRoute->Map==12||CampaignRoute->Quest==4)
                 &&(Step.Action==ECampaignAction::Defeat||Step.Action==ECampaignAction::DefeatCreature
                     ||Step.Action==ECampaignAction::Floor||Step.Action==ECampaignAction::Teleport)
-                ||(CampaignRoute&&CampaignRoute->Map==61&&(Step.Action==ECampaignAction::Use
+                ||(CampaignRoute&&(CampaignRoute->Map==61||(CampaignRoute->Quest==3&&CampaignRoute->Map!=12))&&(Step.Action==ECampaignAction::Use
                     ||Step.Action==ECampaignAction::OpenDoor||Step.Action==ECampaignAction::Floor
                     ||Step.Action==ECampaignAction::Ceiling||Step.Action==ECampaignAction::TouchSector));
-            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Quest != 4 && CampaignRoute->Map != 25 && CampaignRoute->Map != 12 && CampaignRoute->Map != 61)
+            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Quest != 3 && CampaignRoute->Quest != 4 && CampaignRoute->Map != 25 && CampaignRoute->Map != 61)
                 || (Step.Action != ECampaignAction::Walk&&!ControlledAction)
                 || Now < CampaignWalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
             const FVector ControlPosition=Player.GetActorLocation();
