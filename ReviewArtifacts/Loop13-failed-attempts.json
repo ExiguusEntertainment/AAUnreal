@@ -1,0 +1,36 @@
+﻿{
+    "schema":  1,
+    "scope":  "Historical failed/aborted fresh attempts, never counted as Loop 13 completion",
+    "attempts":  [
+                     {
+                         "name":  "Loop13-Fresh-20261205-01",
+                         "passed":  false,
+                         "outcome":  "Aborted: initial GUI launcher did not capture/wait for its owned process."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-02",
+                         "passed":  false,
+                         "outcome":  "Aborted: L30 pursuit and breadcrumb return oscillation."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-03",
+                         "passed":  false,
+                         "outcome":  "First two quests passed continuously; stopped at live Blue Barbarian blocking L64."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-04",
+                         "passed":  false,
+                         "outcome":  "Stopped retracing through an L30 trap gate closed behind combat."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-05",
+                         "passed":  false,
+                         "outcome":  "First two quests and L64/L65 passed; stopped at L34 wall after combat displaced its approach."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-06",
+                         "passed":  false,
+                         "outcome":  "First two quests and L64/L65 passed; stopped in L34 Walk 20 retracing a crowded return segment."
+                     }
+                 ]
+}

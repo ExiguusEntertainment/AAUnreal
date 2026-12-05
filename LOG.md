@@ -760,3 +760,20 @@ Loop 11 in progress: source descriptor feedback import/runtime consumers, origin
 - The final observed player had 2,938 health and 4,470 mana. Optional encounters use owned Confuse; physically blocking bodies still use normal combat when checked detours do not fit.
 - Source wall 443 explains the false Shadow fight: body contact began only 6.09 units before a waypoint already accepted within twelve. L34 blocker sweeps now stop ten units short; actual walking acceptance and geometry are unchanged.
 - The latest Game Development build passes and staged/source executable hashes match. Evidence: ReviewArtifacts/Loop13-L34-route-verification.json. This resumed diagnostic does not satisfy the fresh continuous campaign checkpoint.
+
+### Loop 13 - current code regression passes
+- Commit ffbfdff4 is pushed. Its staged Game executable matches the source build and starts fresh campaign attempt 06 from a new empty profile.
+- Current Editor Development build passes; full WAD regression completed 241 tests with 241 successes and no failures.
+- A separate read-only audit found no item, XP, position or objective grants in the new control paths. Mandatory objectives remain gated by real action results. Four original earned-profile save hashes still match.
+
+### Loop 13 - fresh attempt 06 exposes a moving return blocker
+- Fresh attempt 06 completed the first two quests and passed L64/L65, then stopped in L34 Walk 20 while retracing six recorded positions. It never loaded a campaign continuation.
+- The final position was only about ten units from the next recorded return point. Several confused creatures had moved within contact range; the pending-goal blocker check did not inspect the separate return segment.
+- Adding actual return-segment body checks and explicit hit/input diagnostics, preserving the existing movement, collision, objective and timeout rules. New diagnostics use attempt 06's actual L34 arrival state, rather than the earlier attempt 05 arrival.
+- All 241 current WAD regressions passed before this controller change. Loop 13 remains open; the passing L34 diagnostic is not substituted for fresh continuity.
+
+### Loop 13 - return blocker handling passes earned L34 replay
+- The latest Game build passes. Diagnostic 14, copied from attempt 06's actual lower-health L34 arrival save, completes the entire route and reaches L151.
+- New return-segment sweeps record actual live Guardian capsule obstructions, including a Shadow on the lighthouse return. Normal visible-body combat clears these; nearby optional creatures are still excluded unless they actually block the return.
+- Return failures now print the actual capsule hit, velocity and W/A/S/D state. Genuine fight interruptions reset only the short return-progress sample; the ninety-second overall bound remains in force.
+- Source and staged binaries are identical. A new empty-profile run remains necessary; this diagnostic does not complete Loop 13.

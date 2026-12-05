@@ -29,5 +29,16 @@
                                  "goalToShadow":  38.327,
                                  "shortenedEndpointToShadow":  44.641,
                                  "contactBeforeGoal":  6.087
-                             }
+                             },
+    "latestDiagnostic":  {
+                             "passed":  true,
+                             "profile":  "Saved/Loop13L34Diagnostic-14",
+                             "sourceAttempt":  "Loop13-Fresh-20261205-06",
+                             "sourceSaveSha256":  "1CBFD04C27579E8EF1211D87AB882383C18C0620080309DDCD45CD362FBD7E17",
+                             "executableSha256":  "3BA6072B9BFFC9189B183FD9CDD6CCD5FF63FF95D2756EB66ACB5190B44CEBF5",
+                             "log":  "Saved/Logs/Loop13-Return-Blocker.log",
+                             "arrivedAt":  151,
+                             "actualReturnBodyHitsRecorded":  true,
+                             "continuousCampaignProof":  false
+                         }
 }

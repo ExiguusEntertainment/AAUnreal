@@ -2210,6 +2210,7 @@ namespace
         int32 CampaignWalkReturnCount=INDEX_NONE,CampaignWalkReturnDoorRetries=0;
         double CampaignWalkReturnDoorAt=0;
         double CampaignWalkReturnLogAt=0;
+        double CampaignWalkReturnBlockedLogAt=0;
         int32 L34WalkCombatPoint = INDEX_NONE;
         double L34WalkCombatStarted = 0.0;
         double L34WalkConfuseAt = 0.0;
@@ -7085,6 +7086,7 @@ namespace
             bCampaignWalkReturning=false;bCampaignWalkRejoining=false;CampaignWalkReturnCount=INDEX_NONE;
             bCampaignWalkPathFailed=false;
             CampaignWalkReturnDoorRetries=0;CampaignWalkReturnDoorAt=0;
+            CampaignWalkReturnBlockedLogAt=0;
         }
         void SampleCampaignWalkPath(ANativeWadPlayer& Player)
         {
@@ -7133,8 +7135,30 @@ namespace
         bool ReturnCampaignWalkCombat(ANativeWadLevel& Level,ANativeWadPlayer& Player,const FCampaignAction& Step)
         {
             if(CampaignWalkPath.IsEmpty()){return false;}
+            const FVector ReturnTail=CampaignWalkPath.Last(),ReturnStart=Player.GetActorLocation();
+            const double TailDistance=FVector::Dist2D(ReturnStart,ReturnTail);
+            const auto* ReturnCapsule=Player.GetCapsuleComponent();
+            FHitResult ReturnHit;
+            FCollisionQueryParams ReturnQuery(SCENE_QUERY_STAT(CampaignReturnTailBlocker),false,&Player);
+            ReturnQuery.bFindInitialOverlaps=false;
+            if(TailDistance>8.0)
+            {
+                const FVector End=FMath::Lerp(ReturnStart,ReturnTail,(TailDistance-8.0)/TailDistance);
+                Player.GetWorld()->SweepSingleByChannel(ReturnHit,ReturnStart,End,FQuat::Identity,ECC_Pawn,
+                    FCollisionShape::MakeCapsule(ReturnCapsule->GetScaledCapsuleRadius(),ReturnCapsule->GetScaledCapsuleHalfHeight()),
+                    ReturnQuery,FCollisionResponseParams(ReturnCapsule->GetCollisionResponseToChannels()));
+            }
+            const auto LogReturnBlock=[&]()
+            {
+                const auto* Controller=Player.GetController<APlayerController>();
+                UE_LOG(LogTemp,Display,TEXT("L%d Walk %d return collision: from %s tail %s distance %.2f; hit %s component %s at %s, hit distance %.2f, velocity %s, actual W %d A %d S %d D %d, cached walking %d backing %d strafe %d."),
+                    CampaignRoute->Map,NextPoint,*Player.GetActorLocation().ToCompactString(),*ReturnTail.ToCompactString(),TailDistance,
+                    *GetNameSafe(ReturnHit.GetActor()),*GetNameSafe(ReturnHit.GetComponent()),*ReturnHit.ImpactPoint.ToCompactString(),ReturnHit.Distance,
+                    *Player.GetVelocity().ToCompactString(),Controller&&Controller->IsInputKeyDown(EKeys::W),Controller&&Controller->IsInputKeyDown(EKeys::A),
+                    Controller&&Controller->IsInputKeyDown(EKeys::S),Controller&&Controller->IsInputKeyDown(EKeys::D),bWalking,bCombatBacking,CombatStrafe);
+            };
             const auto Fail=[&](const TCHAR* Error)
-            {bCampaignWalkPathFailed=true;Finish(&Player,Error);return true;};
+            {LogReturnBlock();bCampaignWalkPathFailed=true;Finish(&Player,Error);return true;};
             const double Now=Player.GetWorld()->GetTimeSeconds();
             if(Now-CampaignWalkPathStarted>90.0)
             {return Fail(TEXT("campaign Walk combat and retrace exceeded ninety seconds"));}
@@ -7149,6 +7173,27 @@ namespace
             {return false;}
             // Actual nearby attackers retain priority over navigation recovery.
             ANativeWadGuardian* Blocking=ValidatedWalkBlockingEnemy(Player,Step);
+            if(auto* TailCreature=CampaignWalkCreature(Player,ReturnHit.GetActor());TailCreature
+                &&(TailCreature->GetEncounterProfile().MeleeDamage>0||TailCreature->GetEncounterProfile().BoltDamage>0))
+            {
+                // Confuse clears acquisition, not physical collision. Only a
+                // creature actually blocking this return segment qualifies;
+                // optional nearby neighbors retain their existing exclusion.
+                FHitResult Visible;
+                const FVector Body=TailCreature->GetActorLocation()+FVector::UpVector*TailCreature->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.35;
+                if(Player.GetWorld()->LineTraceSingleByChannel(Visible,Player.GetPawnViewLocation(),Body,ECC_Visibility,
+                    FCollisionQueryParams(SCENE_QUERY_STAT(CampaignVisibleReturnBlocker),false,&Player))&&Visible.GetActor()==TailCreature)
+                {
+                    Blocking=TailCreature;
+                    if(Now>=CampaignWalkReturnBlockedLogAt)
+                    {
+                        LogReturnBlock();
+                        UE_LOG(LogTemp,Display,TEXT("L%d Walk %d fights physically blocking return creature %s, source type %d, through ordinary attack inputs; acquisition/optional status does not remove its capsule."),
+                            CampaignRoute->Map,NextPoint,*TailCreature->GetName(),TailCreature->GetSourceType());
+                        CampaignWalkReturnBlockedLogAt=Now+2.0;
+                    }
+                }
+            }
             for(TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld());!Blocking&&Enemy;++Enemy)
             {
                 if(!Player.IsConcealed()&&CampaignWalkCreature(Player,*Enemy)&&!IsOptionalL34WalkEncounter(Player,**Enemy)&&Enemy->HasAcquiredTarget()&&Enemy->CanSeePlayer(Player)
@@ -7164,6 +7209,7 @@ namespace
                     // Append its actually walked branch to the retained prefix,
                     // then reverse that branch when this fight ends.
                     bCampaignWalkReturning=false;
+                    CampaignWalkReturnCount=INDEX_NONE;
                     UE_LOG(LogTemp,Display,TEXT("L%d Walk %d retrace interrupted by actual close attacker %s; recording its walked branch."),
                         CampaignRoute->Map,NextPoint,*Blocking->GetName());
                 }
@@ -7193,6 +7239,8 @@ namespace
             {CampaignWalkReturnCount=CampaignWalkPath.Num();CampaignWalkReturnBest=Distance;CampaignWalkReturnProgress=Now;}
             if(Now-CampaignWalkReturnProgress>10.0)
             {return Fail(TEXT("campaign Walk retrace made no progress for ten seconds"));}
+            if(Now-CampaignWalkReturnProgress>0.5&&Now>=CampaignWalkReturnBlockedLogAt)
+            {LogReturnBlock();CampaignWalkReturnBlockedLogAt=Now+2.0;}
             if(Now-CampaignWalkReturnProgress>0.5&&Now>=CampaignWalkReturnDoorAt)
             {
                 const FVector View=Player.GetPawnViewLocation(),Face(Goal.X,Goal.Y,View.Z);
