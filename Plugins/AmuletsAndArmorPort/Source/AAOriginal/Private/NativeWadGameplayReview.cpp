@@ -2201,6 +2201,19 @@ namespace
         TOptional<FVector2D> CampaignObstacleDetour;
         TOptional<FVector2D> CampaignObstacleAfter;
         TWeakObjectPtr<ANativeWadGuardian> WalkBlockingEnemy;
+        TWeakObjectPtr<UWorld> CampaignWalkPathWorld;
+        int32 CampaignWalkPathPoint=INDEX_NONE;
+        TArray<FVector> CampaignWalkPath;
+        bool bCampaignWalkAction=false,bCampaignWalkReturning=false,bCampaignWalkRejoining=false;
+        bool bCampaignWalkPathFailed=false;
+        double CampaignWalkPathStarted=0,CampaignWalkReturnProgress=0,CampaignWalkReturnBest=DBL_MAX;
+        int32 CampaignWalkReturnCount=INDEX_NONE,CampaignWalkReturnDoorRetries=0;
+        double CampaignWalkReturnDoorAt=0;
+        double CampaignWalkReturnLogAt=0;
+        int32 L34WalkCombatPoint = INDEX_NONE;
+        double L34WalkCombatStarted = 0.0;
+        double L34WalkConfuseAt = 0.0;
+        double L34UnsafeCombatLogAt = 0.0;
         int32 CampaignRecentDoor = INDEX_NONE;
         int32 CampaignRecentDoorWalkPoint = INDEX_NONE;
         int32 CampaignRecentDoorRetries = 0;
@@ -2224,6 +2237,7 @@ namespace
         TWeakObjectPtr<ANativeWadGuardian> AmmoTarget;
         TWeakObjectPtr<ANativeWadGuardian> LighthouseTarget;
         int32 LighthouseStairPoint = INDEX_NONE;
+        bool bLighthouseEntranceRejoining = false;
         TWeakObjectPtr<ANativeWadGuardian> RouteCombatTarget;
         double RouteCombatStarted = 0.0;
         bool bInventoryReview = false;
@@ -2389,6 +2403,54 @@ namespace
                 && Limits.Y - Limits.X >= 56.0;
         }
 
+        bool SafeL34CombatMovement(ANativeWadPlayer& Player, const FVector& Target, bool bForward, bool bBack, int32 Strafe) const
+        {
+            if (!CampaignRoute || CampaignRoute->Map != 34) { return true; }
+            if (!Player.GetCharacterMovement()->IsMovingOnGround()) { return false; }
+            const TActorIterator<ANativeWadLevel> Level(Player.GetWorld());
+            if (!Level) { return false; }
+            const FVector Start = Player.GetActorLocation();
+            const auto* Capsule = Player.GetCapsuleComponent();
+            const FTransform Transform = Level->GetActorTransform();
+            const int32 SupportSector = Level->FindWadSector(FVector2D(Start));
+            FVector2D CurrentHeights;
+            if (!Level->GetSectorSurfaceHeights(SupportSector, CurrentHeights)) { return false; }
+            const double CapsuleHeight = Transform.InverseTransformPosition(Start + FVector::UpVector * Capsule->GetScaledCapsuleHalfHeight()).Z
+                - Transform.InverseTransformPosition(Start - FVector::UpVector * Capsule->GetScaledCapsuleHalfHeight()).Z;
+            const double Radius = Capsule->GetScaledCapsuleRadius();
+            const auto SafeDirection = [&](const FVector& Direction)
+            {
+                if (Direction.IsNearlyZero()) { return true; }
+                double PreviousFloors[5] = {};
+                // Check the capsule footprint along a 32-unit movement margin.
+                // The caller brakes immediately through ordinary review controls.
+                for (int32 Sample = 0; Sample <= 8; ++Sample)
+                {
+                    const FVector Center = Start + Direction.GetSafeNormal2D() * (Sample * 4.0);
+                    int32 FootprintIndex = 0;
+                    for (const FVector Offset : {FVector::ZeroVector, FVector(Radius, 0, 0), FVector(-Radius, 0, 0),
+                        FVector(0, Radius, 0), FVector(0, -Radius, 0)})
+                    {
+                        const int32 Sector = Level->FindWadSector(FVector2D(Center + Offset));
+                        FVector2D Heights;
+                        if (!Level->GetSectorSurfaceHeights(Sector, Heights)) { return false; }
+                        const double Floor = Level->GetWalkingHeight(Sector);
+                        // Each footprint track starts on its own actual support;
+                        // a grounded capsule may already span several stair treads.
+                        if ((Sample > 0 && FMath::Abs(Floor - PreviousFloors[FootprintIndex]) > 24.0)
+                            || Heights.Y < Floor + CapsuleHeight + 2.0) { return false; }
+                        PreviousFloors[FootprintIndex++] = Floor;
+                    }
+                }
+                return true;
+            };
+            const FVector Toward = (Target - Start).GetSafeNormal2D();
+            const FVector Right(-Toward.Y, Toward.X, 0);
+            const FVector Input = Toward * (int32(bForward) - int32(bBack)) + Right * Strafe;
+            // Turning can leave velocity pointing away from the current input.
+            return SafeDirection(Input) && SafeDirection(Player.GetVelocity().GetSafeNormal2D());
+        }
+
         void BeginCampaignMap(UWorld& Current, ANativeWadPlayer& Player)
         {
             Stop(Player);
@@ -2407,6 +2469,11 @@ namespace
             CampaignObstacleDetour.Reset();
             CampaignObstacleAfter.Reset();
             WalkBlockingEnemy.Reset();
+            L34WalkCombatPoint = INDEX_NONE;
+            L34WalkCombatStarted = 0.0;
+            L34WalkConfuseAt = 0.0;
+            L34UnsafeCombatLogAt = 0.0;
+            bLighthouseEntranceRejoining = false;
             ForgetRecentCampaignDoor();
             bCampaignConcealmentVerified = false;
             L32InvisibilityBefore = INDEX_NONE;
@@ -5965,6 +6032,9 @@ namespace
 
         bool FightCampaignEncounter(ANativeWadPlayer& Player, ANativeWadGuardian& Boss)
         {
+
+            if(bNamedCampaign&&bCampaignWalkAction&&!Boss.IsDefeated()&&!Boss.IsHidden())
+            {RecordCampaignWalkCombat(Player);}
             if (Boss.IsDefeated() || Boss.IsHidden())
             {
                 Stop(Player);
@@ -6084,13 +6154,15 @@ namespace
                 else { Press(Player, EKeys::BackSpace); }
                 return false;
             }
-            if ((bElymas || bExiguus || bLegionaryOrArcher || bGriffon) && Now >= NextElymasCombatSample)
+            if ((bNamedCampaign || bElymas || bExiguus || bLegionaryOrArcher || bGriffon) && Now >= NextElymasCombatSample)
             {
                 UE_LOG(LogTemp, Display, TEXT("%s combat: boss health %d, player health %d, distance %.1f. Player %s, boss %s, ready item %d, weapon %d."),
                     *Boss.GetEncounterName(), Boss.GetEncounterHealth(), Player.GetHealth(), Distance,
                     *Player.GetActorLocation().ToCompactString(), *Target.ToCompactString(), Player.GetReadyItem(), CombatWeapon);
                 UE_LOG(LogTemp, Display, TEXT("Combat aim is blocked by %s on %s. Strafe %d."),
                     *GetNameSafe(MeleeSight.GetComponent()), *GetNameSafe(MeleeSight.GetActor()), Strafe);
+                UE_LOG(LogTemp, Display, TEXT("Campaign combat resources: map %d, point %d, mana %d, runes [%s], inventory open %d, blocking enemy %s."),
+                    CampaignRoute ? CampaignRoute->Map : INDEX_NONE, NextPoint, Player.GetMana(), *Player.GetRunes(), Player.IsInventoryOpen(), *GetNameSafe(WalkBlockingEnemy.Get()));
                 NextElymasCombatSample = Now + 5.0;
             }
             // The eastern chamber has authored stairs down to the approach corridor.
@@ -6141,14 +6213,40 @@ namespace
                     }
                 }
             }
-            // Apply the final safe direction once. Clearing an existing diagonal
-            // before choosing it again brakes the character twice every frame.
-            SetCombatStrafe(Player, Boss.IsDefeated() ? 0 : Strafe);
-            const bool bBack = !Boss.IsDefeated() && !bRangedArcher && (Strafe == 0||bNamedCasterRetreat) && !Player.IsConcealed() && (bExiguusRetreat || bElymasRetreat || bGriffonRetreat || bNamedCasterRetreat || (bSkeleton && Distance < 43.0)
+            bool bBack = !Boss.IsDefeated() && !bRangedArcher && (Strafe == 0||bNamedCasterRetreat) && !Player.IsConcealed() && (bExiguusRetreat || bElymasRetreat || bGriffonRetreat || bNamedCasterRetreat || (bSkeleton && Distance < 43.0)
                 || ((bLegionaryOrArcher || bShadow) && Distance < 61.0) || (bGargoyle && Distance < 72.0));
             const bool bL70ArcherDodgeAdvance = CampaignRoute && CampaignRoute->Map == 70
                 && bLegionaryOrArcher && Distance > 50.0 && Strafe != 0;
             const bool bNamedDodgeAdvance = bNamedCampaign && Strafe != 0 && Distance > 84.0;
+            CombatWeapon = BestReviewMeleeWeapon(Player);
+            const bool bL70MeleeArcher = CampaignRoute && CampaignRoute->Map == 70 && Boss.GetSourceType() == 1014;
+            const double Reach = bRangedArcher ? 300.0 : bGargoyle || bGriffon ? 86.0 : bExiguus || bElymas ? 77.0
+                : bNamedMeleeKite ? 84.0 : bL70MeleeArcher ? 54.0 : bLegionaryOrArcher || bShadow ? 74.0 : bSkeleton ? 64.0 : 54.0;
+            bool bAdvance = !(Strafe != 0 && !bL70ArcherDodgeAdvance && !bNamedDodgeAdvance)
+                && !bBack && (Distance > Reach || bL70ArcherDodgeAdvance || bNamedDodgeAdvance);
+            TOptional<double> L34FallVelocity;
+            if (!SafeL34CombatMovement(Player, Target, bAdvance, bBack, Strafe))
+            {
+                const double VerticalVelocity = Player.GetVelocity().Z;
+                L34FallVelocity = VerticalVelocity;
+                Strafe = 0;
+                bBack = false;
+                bAdvance = false;
+                Stop(Player);
+                ClearCampaignCombatMovement(Player);
+                Player.GetCharacterMovement()->StopMovementImmediately();
+                // Do not turn repeated safety braking during an existing fall
+                // into artificial hovering or a reversal of that fall.
+                Player.GetCharacterMovement()->Velocity.Z = VerticalVelocity;
+                if (Player.GetWorld()->GetTimeSeconds() >= L34UnsafeCombatLogAt)
+                {
+                    UE_LOG(LogTemp, Display, TEXT("L34 combat holds at %s: combined movement or drift lacks safe support/headroom; continuing normal attacks and healing."),
+                        *Player.GetActorLocation().ToCompactString());
+                    L34UnsafeCombatLogAt = Player.GetWorld()->GetTimeSeconds() + 5.0;
+                }
+            }
+            // Apply the final checked direction once, preserving diagonal speed.
+            SetCombatStrafe(Player, Boss.IsDefeated() ? 0 : Strafe);
             const auto* CombatController=Player.GetController<APlayerController>();
             if (bBack != bCombatBacking||(CombatController&&CombatController->IsInputKeyDown(EKeys::S)!=bBack))
             {
@@ -6164,12 +6262,8 @@ namespace
                 Stop(Player);
                 return true;
             }
-            CombatWeapon = BestReviewMeleeWeapon(Player);
-            const bool bL70MeleeArcher = CampaignRoute && CampaignRoute->Map == 70 && Boss.GetSourceType() == 1014;
-            const double Reach = bRangedArcher ? 300.0 : bGargoyle || bGriffon ? 86.0 : bExiguus || bElymas ? 77.0
-                : bNamedMeleeKite ? 84.0 : bL70MeleeArcher ? 54.0 : bLegionaryOrArcher || bShadow ? 74.0 : bSkeleton ? 64.0 : 54.0;
             if (Strafe != 0 && !bL70ArcherDodgeAdvance && !bNamedDodgeAdvance) { Stop(Player); }
-            else if (!bBack && (Distance > Reach || bL70ArcherDodgeAdvance || bNamedDodgeAdvance))
+            else if (bAdvance)
             {
                 WalkTo(Player, FVector2D(Target));
             }
@@ -6182,6 +6276,8 @@ namespace
                     Player.GetCharacterMovement()->StopMovementImmediately();
                 }
             }
+            if (L34FallVelocity.IsSet() && Player.GetCharacterMovement()->IsFalling())
+            { Player.GetCharacterMovement()->Velocity.Z = L34FallVelocity.GetValue(); }
             Aim(Player, Target);
             if (Boss.GetSourceType() == 1014 && Player.GetMana() <= 100 && Player.GetItemCount(362) > 0)
             {
@@ -6724,6 +6820,13 @@ namespace
 
         void CastCampaignRejuvenate(ANativeWadPlayer& Player)
         {
+            // Rune entry and casting ignore input while the bag has focus.
+            // Close it through the normal input path before choosing a rune.
+            if (Player.IsInventoryOpen())
+            {
+                Press(Player, EKeys::I);
+                return;
+            }
             if (Player.GetMana() < NativeWadRules::RejuvenateCost)
             {
                 return;
@@ -6890,19 +6993,231 @@ namespace
         {
             const auto* Capsule = Player.GetCapsuleComponent();
             const FVector Start = Player.GetActorLocation();
+            FVector End(Step.Target.X, Step.Target.Y, Start.Z);
+            if (CampaignRoute && CampaignRoute->Map == 34)
+            {
+                // L34 WalkTo already accepts twelve units. Do not start an
+                // unrelated fight beyond the point this walk needs to reach.
+                const FVector Offset = End - Start;
+                if (Offset.SizeSquared2D() < FMath::Square(12.0)) { return false; }
+                End -= Offset.GetSafeNormal2D() * 10.0;
+            }
             FCollisionQueryParams Query(SCENE_QUERY_STAT(CampaignWalkBlocker), false, &Player);
             Query.bFindInitialOverlaps = false;
-            return Player.GetWorld()->SweepSingleByChannel(Hit, Start, FVector(Step.Target.X, Step.Target.Y, Start.Z),
+            return Player.GetWorld()->SweepSingleByChannel(Hit, Start, End,
                 FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(), Capsule->GetScaledCapsuleHalfHeight()),
                 Query, FCollisionResponseParams(Capsule->GetCollisionResponseToChannels())) && Hit.Distance < 96.0;
+        }
+
+        bool IsOptionalL34WalkEncounter(ANativeWadPlayer& Player, ANativeWadGuardian& Enemy) const
+        {
+            return CampaignRoute && CampaignRoute->Map == 34 && CampaignWalkCreature(Player, &Enemy)
+                && (Enemy.GetEncounterProfile().MeleeDamage > 0 || Enemy.GetEncounterProfile().BoltDamage > 0)
+                && NativeWadRules::SchoolForClass(Player.GetCharacterClass()) == NativeWadRules::ESpellSchool::Cleric
+                && Player.HasRune(2) && Player.HasRune(5);
+        }
+
+        bool ControlOptionalL34WalkEncounter(ANativeWadPlayer& Player, const FCampaignAction& Step)
+        {
+            const double Now = Player.GetWorld()->GetTimeSeconds();
+            if (!CampaignRoute || CampaignRoute->Map != 34 || Step.Action != ECampaignAction::Walk
+                || Now < L34WalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
+            ANativeWadGuardian* Nearest = nullptr;
+            double Closest = FMath::Square(140.0);
+            for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld()); Enemy; ++Enemy)
+            {
+                const double Distance = FVector::DistSquared2D(Player.GetActorLocation(), Enemy->GetActorLocation());
+                if (!IsOptionalL34WalkEncounter(Player, **Enemy) || !CampaignWalkCreature(Player, *Enemy)
+                    || !Enemy->HasAcquiredTarget() || !Enemy->CanSeePlayer(Player) || Distance >= Closest
+                    || FMath::Abs(Enemy->GetActorLocation().Z - Player.GetActorLocation().Z) >= 45.0) { continue; }
+                FHitResult Hit;
+                const FVector Target = Enemy->GetActorLocation() + FVector::UpVector * Enemy->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 0.35;
+                if (Player.GetWorld()->LineTraceSingleByChannel(Hit, Player.GetPawnViewLocation(), Target, ECC_Visibility,
+                    FCollisionQueryParams(SCENE_QUERY_STAT(L34OptionalWalkControl), false, &Player)) && Hit.GetActor() == *Enemy)
+                { Nearest = *Enemy; Closest = Distance; }
+            }
+            if (!Nearest) { return false; }
+            Stop(Player);
+            ClearCampaignCombatMovement(Player);
+            if (Player.IsInventoryOpen()) { Press(Player, EKeys::I); }
+            else if (Player.GetRunes().IsEmpty()) { Press(Player, EKeys::NumPadTwo); }
+            else if (Player.GetRunes() == TEXT("2")) { Press(Player, EKeys::NumPadFive); }
+            else if (Player.GetRunes() == TEXT("25"))
+            {
+                Aim(Player, Nearest->GetActorLocation() + FVector::UpVector * Nearest->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 0.35);
+                Press(Player, EKeys::RightMouseButton);
+                L34WalkConfuseAt = Now + 0.75;
+                if (WalkBlockingEnemy.Get() == Nearest) { WalkBlockingEnemy.Reset(); }
+                UE_LOG(LogTemp, Display, TEXT("L34 Walk %d uses ordinary Cleric Confuse 25 against optional %s at %.1f units; continuing the original route between casts, no kill claimed. HP %d, MP %d."),
+                    NextPoint, *Nearest->GetActorNameOrLabel(), FMath::Sqrt(Closest), Player.GetHealth(), Player.GetMana());
+            }
+            else { Press(Player, EKeys::BackSpace); }
+            return true;
+        }
+
+        bool IsCloseL34WalkThreat(ANativeWadPlayer& Player, ANativeWadGuardian& Enemy, double Radius) const
+        {
+            if (!CampaignRoute || CampaignRoute->Map != 34 || Player.IsConcealed()
+                || IsOptionalL34WalkEncounter(Player, Enemy)
+                || !CampaignWalkCreature(Player, &Enemy) || !Enemy.HasAcquiredTarget() || !Enemy.CanSeePlayer(Player)
+                || (Enemy.GetEncounterProfile().MeleeDamage <= 0 && Enemy.GetEncounterProfile().BoltDamage <= 0)
+                || FVector::DistSquared2D(Player.GetActorLocation(), Enemy.GetActorLocation()) > FMath::Square(Radius)
+                || FMath::Abs(Player.GetActorLocation().Z - Enemy.GetActorLocation().Z) >= 45.0)
+            { return false; }
+            const FVector Target = Enemy.GetActorLocation() + FVector::UpVector * Enemy.GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 0.35;
+            FHitResult Hit;
+            return Player.GetWorld()->LineTraceSingleByChannel(Hit, Player.GetPawnViewLocation(), Target, ECC_Visibility,
+                FCollisionQueryParams(SCENE_QUERY_STAT(L34VisibleWalkThreat), false, &Player)) && Hit.GetActor() == &Enemy;
+        }
+
+        void BeginL34WalkCombat(ANativeWadPlayer& Player)
+        {
+            if (CampaignRoute && CampaignRoute->Map == 34 && L34WalkCombatPoint != NextPoint)
+            {
+                L34WalkCombatPoint = NextPoint;
+                L34WalkCombatStarted = Player.GetWorld()->GetTimeSeconds();
+            }
+        }
+
+        void ClearCampaignWalkPath()
+        {
+            CampaignWalkPath.Reset();CampaignWalkPathWorld.Reset();CampaignWalkPathPoint=INDEX_NONE;
+            bCampaignWalkReturning=false;bCampaignWalkRejoining=false;CampaignWalkReturnCount=INDEX_NONE;
+            bCampaignWalkPathFailed=false;
+            CampaignWalkReturnDoorRetries=0;CampaignWalkReturnDoorAt=0;
+        }
+        void SampleCampaignWalkPath(ANativeWadPlayer& Player)
+        {
+            if(!Player.GetCharacterMovement()->IsMovingOnGround()){return;}
+            const FVector Position=Player.GetActorLocation();
+            if(CampaignWalkPath.IsEmpty()||FVector::DistSquared(Position,CampaignWalkPath.Last())>=4.0)
+            {CampaignWalkPath.Add(Position);}
+        }
+        void RecordCampaignWalkCombat(ANativeWadPlayer& Player)
+        {
+            if(CampaignWalkPathWorld.Get()!=Player.GetWorld()||CampaignWalkPathPoint!=NextPoint)
+            {
+                ClearCampaignWalkPath();CampaignWalkPathWorld=Player.GetWorld();CampaignWalkPathPoint=NextPoint;
+                CampaignWalkPathStarted=Player.GetWorld()->GetTimeSeconds();
+            }
+            bCampaignWalkRejoining=false;
+            if(CampaignWalkPath.IsEmpty()){bCampaignWalkReturning=false;CampaignWalkReturnCount=INDEX_NONE;}
+            if(!bCampaignWalkReturning){SampleCampaignWalkPath(Player);}
+        }
+        bool ClearCampaignWalkRejoin(ANativeWadLevel& Level,ANativeWadPlayer& Player,const FVector& Target)
+        {
+            if(!Player.GetCharacterMovement()->IsMovingOnGround()){return false;}
+            const FVector Start=Player.GetActorLocation(),Goal(Target.X,Target.Y,Start.Z);
+            const double Distance=FVector::Dist2D(Start,Goal);
+            if(Distance>256.0){return false;}
+            const auto* Capsule=Player.GetCapsuleComponent();FHitResult Hit;
+            const auto Shape=FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(),Capsule->GetScaledCapsuleHalfHeight());
+            const FCollisionQueryParams Query(SCENE_QUERY_STAT(CampaignWalkRejoin),false,&Player);
+            const FCollisionResponseParams Responses(Capsule->GetCollisionResponseToChannels());
+            UWorld* World=Player.GetWorld();
+            if(World->SweepSingleByChannel(Hit,Start,Goal,FQuat::Identity,ECC_Pawn,Shape,Query,Responses)
+                ||World->OverlapBlockingTestByChannel(Goal,FQuat::Identity,ECC_Pawn,Shape,Query,Responses)){return false;}
+            const int32 Count=FMath::Max(1,FMath::CeilToInt(Distance/8.0));
+            const double Feet=Start.Z-Capsule->GetScaledCapsuleHalfHeight();
+            for(int32 I=0;I<=Count;++I)
+            {
+                const FVector Point=FMath::Lerp(Start,Goal,double(I)/Count);
+                const int32 Sector=Level.FindWadSector(FVector2D(Point));FVector2D Heights;
+                if(!Level.GetSectorSurfaceHeights(Sector,Heights)){return false;}
+                const double Floor=Level.GetActorLocation().Z+Level.GetWalkingHeight(Sector);
+                const double Ceiling=Level.GetActorLocation().Z+Heights.Y;
+                if(FMath::Abs(Floor-Feet)>24.0||Feet+FMath::Max(60.0,double(Capsule->GetScaledCapsuleHalfHeight()*2))>=Ceiling){return false;}
+            }
+            return true;
+        }
+        bool ReturnCampaignWalkCombat(ANativeWadLevel& Level,ANativeWadPlayer& Player,const FCampaignAction& Step)
+        {
+            if(CampaignWalkPath.IsEmpty()){return false;}
+            const auto Fail=[&](const TCHAR* Error)
+            {bCampaignWalkPathFailed=true;Finish(&Player,Error);return true;};
+            const double Now=Player.GetWorld()->GetTimeSeconds();
+            if(Now-CampaignWalkPathStarted>90.0)
+            {return Fail(TEXT("campaign Walk combat and retrace exceeded ninety seconds"));}
+            // The dedicated lighthouse helper owns its already-selected live
+            // encounter, including the ordinary 80..150u approach. Do not turn
+            // that active pursuit into a breadcrumb return one frame later.
+            if(CampaignRoute->Map==34&&LighthouseTarget.IsValid()&&!LighthouseTarget->IsDefeated()
+                &&!LighthouseTarget->IsHidden()&&LighthouseTarget->GetWorld()==Player.GetWorld()
+                &&!IsOptionalL34WalkEncounter(Player,*LighthouseTarget)
+                &&LighthouseTarget->CanSeePlayer(Player)
+                &&FVector2D::DistSquared(FVector2D(Step.Target),FVector2D(-980,1660))<FMath::Square(200.0))
+            {return false;}
+            // Actual nearby attackers retain priority over navigation recovery.
+            ANativeWadGuardian* Blocking=ValidatedWalkBlockingEnemy(Player,Step);
+            for(TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld());!Blocking&&Enemy;++Enemy)
+            {
+                if(!Player.IsConcealed()&&CampaignWalkCreature(Player,*Enemy)&&!IsOptionalL34WalkEncounter(Player,**Enemy)&&Enemy->HasAcquiredTarget()&&Enemy->CanSeePlayer(Player)
+                    &&(Enemy->GetEncounterProfile().MeleeDamage>0||Enemy->GetEncounterProfile().BoltDamage>0)
+                    &&FVector::DistSquared2D(Player.GetActorLocation(),Enemy->GetActorLocation())<=FMath::Square(80.0)
+                    &&FMath::Abs(Player.GetActorLocation().Z-Enemy->GetActorLocation().Z)<45.0){Blocking=*Enemy;}
+            }
+            if(Blocking)
+            {
+                if(bCampaignWalkReturning)
+                {
+                    // A real close interceptor may displace the return too.
+                    // Append its actually walked branch to the retained prefix,
+                    // then reverse that branch when this fight ends.
+                    bCampaignWalkReturning=false;
+                    UE_LOG(LogTemp,Display,TEXT("L%d Walk %d retrace interrupted by actual close attacker %s; recording its walked branch."),
+                        CampaignRoute->Map,NextPoint,*Blocking->GetName());
+                }
+                FightCampaignEncounter(Player,*Blocking);CampaignStepTime=-1.0;return true;
+            }
+            if(!bCampaignWalkReturning)
+            {
+                bCampaignWalkReturning=true;ClearCampaignCombatMovement(Player);Stop(Player);
+                CampaignObstacleDetour.Reset();CampaignObstacleAfter.Reset();LighthouseTarget.Reset();
+                CampaignWalkReturnLogAt=0;
+            }
+            if(ClearCampaignWalkRejoin(Level,Player,Step.Target))
+            {
+                UE_LOG(LogTemp,Display,TEXT("L%d Walk %d safely rejoins the same pending goal from %s; discarding %d combat samples without advancing the objective."),
+                    CampaignRoute->Map,NextPoint,*Player.GetActorLocation().ToCompactString(),CampaignWalkPath.Num());
+                CampaignWalkPath.Reset();bCampaignWalkRejoining=true;WalkBlockingEnemy.Reset();return false;
+            }
+            const FVector Goal=CampaignWalkPath.Last();
+            const double Distance=FVector::Dist2D(Player.GetActorLocation(),Goal);
+            if(Now>=CampaignWalkReturnLogAt)
+            {
+                UE_LOG(LogTemp,Display,TEXT("L%d Walk %d retraces %d recorded grounded combat samples from %s toward %s; pending goal %s."),
+                    CampaignRoute->Map,NextPoint,CampaignWalkPath.Num(),*Player.GetActorLocation().ToCompactString(),*Goal.ToCompactString(),*Step.Target.ToCompactString());
+                CampaignWalkReturnLogAt=Now+5.0;
+            }
+            if(CampaignWalkReturnCount!=CampaignWalkPath.Num()||Distance<CampaignWalkReturnBest-0.5)
+            {CampaignWalkReturnCount=CampaignWalkPath.Num();CampaignWalkReturnBest=Distance;CampaignWalkReturnProgress=Now;}
+            if(Now-CampaignWalkReturnProgress>10.0)
+            {return Fail(TEXT("campaign Walk retrace made no progress for ten seconds"));}
+            if(Now-CampaignWalkReturnProgress>0.5&&Now>=CampaignWalkReturnDoorAt)
+            {
+                const FVector View=Player.GetPawnViewLocation(),Face(Goal.X,Goal.Y,View.Z);
+                const int32 ReturnDoorSector=Level.FindDoorFromView(View,(Face-View).GetSafeNormal(),112.0,&Player);FVector2D Heights;
+                if(ReturnDoorSector!=INDEX_NONE&&Level.GetSectorSurfaceHeights(ReturnDoorSector,Heights)
+                    &&Level.GetActorLocation().Z+Heights.Y<Player.GetActorLocation().Z+Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight())
+                {
+                    if(CampaignWalkReturnDoorRetries>=12){return Fail(TEXT("campaign Walk retrace exhausted twelve normal door retries"));}
+                    Aim(Player,Face);Press(Player,EKeys::E);++CampaignWalkReturnDoorRetries;CampaignWalkReturnDoorAt=Now+1.0;
+                    UE_LOG(LogTemp,Display,TEXT("L%d Walk %d retrace uses normal E on blocking door %d, attempt %d."),CampaignRoute->Map,NextPoint,ReturnDoorSector,CampaignWalkReturnDoorRetries);
+                }
+            }
+            const bool bSameSupportHeight=FMath::Abs(Player.GetActorLocation().Z-Goal.Z)<=8.0;
+            if(WalkTo(Player,FVector2D(Goal),bSameSupportHeight?8.0:1.0)&&bSameSupportHeight){CampaignWalkPath.Pop();}
+            CampaignStepTime=-1.0;return true;
         }
 
         ANativeWadGuardian* ValidatedWalkBlockingEnemy(ANativeWadPlayer& Player, const FCampaignAction& Step) const
         {
             if (Step.Action != ECampaignAction::Walk) { return nullptr; }
             auto* Enemy = CampaignWalkCreature(Player, WalkBlockingEnemy.Get());
+
             FHitResult Hit;
-            return Enemy && SweepCampaignWalkObstacle(Player, Step, Hit) && Hit.GetActor() == Enemy ? Enemy : nullptr;
+            return Enemy && ((SweepCampaignWalkObstacle(Player, Step, Hit) && Hit.GetActor() == Enemy)
+                || IsCloseL34WalkThreat(Player, *Enemy, 96.0)) ? Enemy : nullptr;
         }
 
         void ClearCampaignCombatMovement(ANativeWadPlayer& Player)
@@ -6927,6 +7242,7 @@ namespace
             {
                 if (ANativeWadGuardian* Blocking = ValidatedWalkBlockingEnemy(Player, Step))
                 {
+                    BeginL34WalkCombat(Player);
                     FightCampaignEncounter(Player, *Blocking);
                     CampaignStepTime = -1.0;
                     return false;
@@ -6938,6 +7254,28 @@ namespace
                     ClearCampaignCombatMovement(Player);
                 }
                 WalkBlockingEnemy.Reset();
+                if (CampaignRoute->Map == 34)
+                {
+                    ANativeWadGuardian* Nearest = nullptr;
+                    double Closest = FMath::Square(80.0);
+                    for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld()); Enemy; ++Enemy)
+                    {
+                        const double Distance = FVector::DistSquared2D(Player.GetActorLocation(), Enemy->GetActorLocation());
+                        if (Distance <= Closest && IsCloseL34WalkThreat(Player, **Enemy, 80.0))
+                        { Nearest = *Enemy; Closest = Distance; }
+                    }
+                    if (Nearest)
+                    {
+                        WalkBlockingEnemy = Nearest;
+                        BeginL34WalkCombat(Player);
+                        Stop(Player);
+                        UE_LOG(LogTemp, Display, TEXT("L34 Walk %d defends against nearby %s at %.1f units without advancing the route."),
+                            NextPoint, *Nearest->GetActorNameOrLabel(), FMath::Sqrt(Closest));
+                        FightCampaignEncounter(Player, *Nearest);
+                        CampaignStepTime = -1.0;
+                        return false;
+                    }
+                }
                 const bool bElmore = CampaignRoute->Quest == 2;
                 const bool bRangedApproach = CampaignRoute->Map == 41 || CampaignRoute->Map == 70 || CampaignRoute->Map == 71
                     || CampaignRoute->Map == 61 || CampaignRoute->Map == 40;
@@ -6946,9 +7284,11 @@ namespace
                     ? FMath::Min(2300, Player.GetMaxHealth() * 3 / 4)
                     : Potion == GreaterHealingPotion ? 1050 : 1300;
                 const bool bNeedsHealing = Player.GetHealth() < HealBelow;
-                const bool bUsePotion = (CampaignRoute->Map != 32 || Player.GetItemCount(Potion) > 2) && (bElmore || ((bNeedsHealing || Player.IsInventoryOpen())
-                    && (CampaignRoute->Quest == 3 || CampaignRoute->Quest == 5 || CampaignRoute->Map == 51 || CampaignRoute->Map == 44 || bRangedApproach
-                        || FParse::Param(FCommandLine::Get(), TEXT("WadReviewPlayerCombat")))));
+                const bool bUsePotion = (CampaignRoute->Map != 32 || Player.GetItemCount(Potion) > 2)
+                    && (bNeedsHealing || Player.IsInventoryOpen())
+                    && (bElmore || CampaignRoute->Quest == 3 || CampaignRoute->Quest == 5
+                        || CampaignRoute->Map == 51 || CampaignRoute->Map == 44 || bRangedApproach
+                        || FParse::Param(FCommandLine::Get(), TEXT("WadReviewPlayerCombat")));
                 if (bUsePotion && Player.GetItemCount(Potion) > 0)
                 {
                     if (Player.GetReadyItem() != Potion || Player.IsInventoryOpen())
@@ -7039,7 +7379,11 @@ namespace
                         }
                         if (auto* Blocking = CampaignWalkCreature(Player, Obstacle.GetActor()))
                         {
+                            // Confuse changes heading/acquisition, not solidity.
+                            // If no checked detour fits, clear this real blocker with normal combat.
+
                             WalkBlockingEnemy = Blocking;
+                            BeginL34WalkCombat(Player);
                             Stop(Player);
                             FightCampaignEncounter(Player, *Blocking);
                             CampaignStepTime = -1.0;
@@ -7691,6 +8035,9 @@ namespace
 
         bool TickCampaign(UWorld& Current, ANativeWadPlayer& Player)
         {
+            bCampaignWalkAction=false;
+            if(CampaignWalkPathWorld.Get()!=&Current||CampaignWalkPathPoint!=NextPoint){ClearCampaignWalkPath();}
+            else if(!CampaignWalkPath.IsEmpty()&&!bCampaignWalkReturning){SampleCampaignWalkPath(Player);}
             const double FrameTime = FPlatformTime::Seconds();
             if (CampaignRoute && CampaignRoute->Map == 20 && &Current == SourceWorld.Get() && bWalking && PreviousCampaignFrame > 0.0)
             {
@@ -8138,14 +8485,24 @@ namespace
                 ExperienceBeforeTravel = Player.GetExperience();
             }
             const FCampaignAction& Step = Actions[NextPoint];
+            bCampaignWalkAction=bNamedCampaign&&Step.Action==ECampaignAction::Walk;
+            if (Step.Action == ECampaignAction::Walk && LighthouseTarget.IsValid()
+                && IsOptionalL34WalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
+            if (ControlOptionalL34WalkEncounter(Player, Step)) { return true; }
+            if(!bCampaignWalkAction){ClearCampaignWalkPath();}
+            else if(ReturnCampaignWalkCombat(**Level,Player,Step)){return !bCampaignWalkPathFailed;}
+            if (CampaignRoute->Map == 34 && Step.Action == ECampaignAction::Walk && L34WalkCombatPoint == NextPoint
+                && Current.GetTimeSeconds() - L34WalkCombatStarted > 90.0)
+            { return Finish(&Player, TEXT("L34 could not clear its close Walk attackers within ninety seconds")); }
             if (CampaignRecentDoor != INDEX_NONE && (CampaignRecentDoorWorld.Get() != &Current
                 || Step.Action != ECampaignAction::Walk || CampaignRecentDoorWalkPoint != NextPoint))
             { ForgetRecentCampaignDoor(); }
-            if (CampaignRoute->Map == 34 && Step.Action == ECampaignAction::Walk
+            if (!bCampaignWalkRejoining&&CampaignRoute->Map == 34 && Step.Action == ECampaignAction::Walk
                 && FVector2D::DistSquared(FVector2D(Step.Target), FVector2D(-980, 1660)) < FMath::Square(200.0))
             {
                 ANativeWadGuardian* Nearest = LighthouseTarget.Get();
-                if (!Nearest || Nearest->IsDefeated() || !Nearest->CanSeePlayer(Player))
+                if (!Nearest || Nearest->IsDefeated() || !Nearest->CanSeePlayer(Player)
+                    || IsOptionalL34WalkEncounter(Player, *Nearest))
                 {
                     Nearest = nullptr;
                     double Closest = FMath::Square(150.0);
@@ -8153,7 +8510,7 @@ namespace
                     {
                         const FVector Offset = Target->GetActorLocation() - Player.GetActorLocation();
                         if ((Target->GetSourceType() == 1003 || Target->GetEncounterName() == TEXT("Skeleton Knight"))
-                            && !Target->IsDefeated() && !Target->IsHidden()
+                            && !Target->IsDefeated() && !Target->IsHidden() && !IsOptionalL34WalkEncounter(Player, **Target)
                             && FMath::Abs(Offset.Z) < 38.0 && Offset.SizeSquared2D() < Closest && Target->CanSeePlayer(Player))
                         {
                             Closest = Offset.SizeSquared2D();
@@ -8189,6 +8546,41 @@ namespace
                     }
                     CampaignStepTime = -1.0;
                     return true;
+                }
+                if (FVector2D(Step.Target).Equals({-982, 1681}, 1.0) && (bLighthouseEntranceRejoining || Position.Y < 1621.0))
+                {
+                    const auto* Capsule = Player.GetCapsuleComponent();
+                    const FCollisionShape Shape = FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(), Capsule->GetScaledCapsuleHalfHeight());
+                    const FCollisionQueryParams Query(SCENE_QUERY_STAT(LighthouseEntranceRejoin), false, &Player);
+                    const FCollisionResponseParams Responses(Capsule->GetCollisionResponseToChannels());
+                    const FVector Rejoin(-950, 1590, Position.Z);
+                    const FVector Goal(Step.Target.X, Step.Target.Y, Position.Z);
+                    FHitResult DirectHit, RejoinHit, ExitHit;
+                    if (!bLighthouseEntranceRejoining
+                        && Current.SweepSingleByChannel(DirectHit, Position, Goal, FQuat::Identity, ECC_Pawn, Shape, Query, Responses)
+                        && DirectHit.GetActor() == *Level
+                        && SafeCombatGround(**Level, Player, Rejoin) && SafeCombatGround(**Level, Player, Goal)
+                        && !Current.SweepSingleByChannel(RejoinHit, Position, Rejoin, FQuat::Identity, ECC_Pawn, Shape, Query, Responses)
+                        && !Current.SweepSingleByChannel(ExitHit, Rejoin, Goal, FQuat::Identity, ECC_Pawn, Shape, Query, Responses))
+                    {
+                        bLighthouseEntranceRejoining = true;
+                        UE_LOG(LogTemp, Display, TEXT("L34 combat displaced the approach beside the lighthouse wall; walking back through the checked entrance at (-950, 1590)."));
+                    }
+                    if (bLighthouseEntranceRejoining)
+                    {
+                        const double Now = Current.GetTimeSeconds();
+                        if (CampaignStepTime < 0.0) { CampaignStepTime = Now; }
+                        if (Now - CampaignStepTime > 30.0)
+                        { return Finish(&Player, TEXT("the L34 entrance rejoin exceeded the original Walk timeout")); }
+                        ClearCampaignCombatMovement(Player);
+                        if (!SafeCombatGround(**Level, Player, Rejoin)) { Stop(Player); }
+                        else if (WalkTo(Player, FVector2D(Rejoin)))
+                        {
+                            bLighthouseEntranceRejoining = false;
+                            UE_LOG(LogTemp, Display, TEXT("L34 reached the checked lighthouse entrance; resuming the original Walk waypoint."));
+                        }
+                        return true;
+                    }
                 }
             }
             if (CampaignRoute->Map == 73)
@@ -8352,6 +8744,7 @@ namespace
             if (!bCombatAction && !ValidatedWalkBlockingEnemy(Player, Step)) { ClearCampaignCombatMovement(Player); }
             if (TickCampaignAction(**Level, Player, Step))
             {
+                if(Step.Action==ECampaignAction::Walk){ClearCampaignWalkPath();bCampaignWalkAction=false;}
                 if (bCombatAction) { ClearCampaignCombatMovement(Player); }
                 if (CampaignRoute->Map == 40 && Step.Action == ECampaignAction::Fly)
                 {

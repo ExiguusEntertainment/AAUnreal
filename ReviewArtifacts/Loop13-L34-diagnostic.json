@@ -1,0 +1,47 @@
+﻿{
+    "schema":  1,
+    "scope":  "Failed fresh campaign checkpoint; not proof of Loop 13 completion",
+    "attempt":  "Loop13-Fresh-20261205-05",
+    "passed":  false,
+    "maps":  [
+                 30,
+                 301,
+                 531,
+                 31,
+                 22,
+                 25,
+                 20,
+                 60,
+                 64,
+                 65,
+                 34
+             ],
+    "successfulReturns":  2,
+    "failure":  {
+                    "map":  34,
+                    "point":  20,
+                    "action":  "Walk",
+                    "target":  [
+                                   -982,
+                                   1681
+                               ],
+                    "player":  [
+                                   -1005.056,
+                                   1614.978,
+                                   85.15
+                               ],
+                    "sourceWall":  540,
+                    "wallStart":  [
+                                      -1034,
+                                      1636
+                                  ],
+                    "wallEnd":  [
+                                    -991,
+                                    1621
+                                ],
+                    "diagnosis":  "Combat displaced the approach onto a solid wall; the source entrance is to the right."
+                },
+    "gameplayRulesChanged":  false,
+    "sourceCommit":  "855b378c",
+    "log":  "Saved/Logs/Loop13-Fresh-20261205-05-Campaign.log"
+}

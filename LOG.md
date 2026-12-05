@@ -737,3 +737,26 @@ Loop 11 in progress: source descriptor feedback import/runtime consumers, origin
 - Latest Editor Development build passed and WAD automation completed 241 tests with 241 successes and no failures.
 - Reload now verifies the exact archive filename set and hashes in the selected package root. PowerShell parsing and matching/mismatching manifest cases passed validation.
 - Fresh attempt 05 has passed the L30 trap-gate return and reached L22. Full seven-quest continuity and final restart remain pending.
+
+### Loop 13 - fresh campaign reaches lighthouse
+- Attempt 05 completed both the journal quest and Andrew in one process, then passed L64 and L65 and reached L34 (eleven ordered maps, two exact Town returns).
+- It stopped at Walk 20 beside source wall 540 after combat displaced its approach. The wall is correct; the entrance lies to the right. Loop 13 remains open.
+- A copied earned L34 arrival diagnostic reached point 56 but died to a live Skeleton Knight. Neither failed run counts as campaign completion. Original earned-profile save hashes remain unchanged.
+
+### Loop 13 - isolate L34 controller failures
+- The copied earned L34 diagnostic reproduced death in a courtyard fight. Gating healthy potion preparation allowed the next diagnostic to clear that fight, retrieve the lighthouse key, cross the crusher, and reach the return passage before dying to a nearby attacker ignored by straight waypoint walking.
+- Added narrowly scoped close-threat defense for L34 and closed inventory before review Rejuvenate input. A subsequent diagnostic exposed the broader control issue: combat displacement around corners requires retracing the actual walked path before resuming a pending waypoint.
+- Implementing a separate campaign combat-return path using ordinary movement, with collision/ground-checked direct rejoin and bounded progress. Failed diagnostics are not continuous campaign proof; Loop 13 remains open.
+
+### Loop 13 - conservative campaign movement and Priest tactics
+- Grounded combat breadcrumbs now retrace actual movement or rejoin the same pending goal after full capsule/support checks. This passed the earlier L34 wall failures in diagnostic runs.
+- The original Lich and a 400-mana scripted drain made a stationary optional duel fail. Source-supported Cleric Confuse allowed the key route to continue; no Lich kill was claimed.
+- A later diagnostic caught combat following an enemy over a deep drop. L34 movement now checks combined input and drift against depth-aware support and headroom, while preserving gravity during any existing fall.
+- That diagnostic passed the drop and crusher but exhausted resources after many optional duels. Extending normal Confuse control to optional L34 walking threats is being tested; explicit defeat objectives remain required.
+- These are review-controller changes. The fresh seven-quest run and final restart have not yet passed, so Loop 13 remains open.
+
+### Loop 13 - earned L34 diagnostic passes to L151
+- Diagnostic 13 passes the complete lighthouse route from the actual attempt 05 arrival save to L151, including both required Skeleton defeats (Things 213 and 215), key, crusher, switches and return passage.
+- The final observed player had 2,938 health and 4,470 mana. Optional encounters use owned Confuse; physically blocking bodies still use normal combat when checked detours do not fit.
+- Source wall 443 explains the false Shadow fight: body contact began only 6.09 units before a waypoint already accepted within twelve. L34 blocker sweeps now stop ten units short; actual walking acceptance and geometry are unchanged.
+- The latest Game Development build passes and staged/source executable hashes match. Evidence: ReviewArtifacts/Loop13-L34-route-verification.json. This resumed diagnostic does not satisfy the fresh continuous campaign checkpoint.

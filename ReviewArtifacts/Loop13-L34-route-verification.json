@@ -1,0 +1,33 @@
+﻿{
+    "schema":  1,
+    "passed":  true,
+    "scope":  "Resumed diagnostic from attempt 05 earned L34 arrival; not whole-campaign continuity proof",
+    "profile":  "Saved/Loop13L34Diagnostic-13",
+    "sourceSaveSha256":  "F4885875850100A18EA78D38BB09EB0BDC873A111846D6E4906CC776DF59C9E3",
+    "executableSha256":  "711300DF79F177BA5CBFD0241CF9AC74EE1B20EA8A00C43D54BBC660D9C220B5",
+    "log":  "Saved/Logs/Loop13-L34-Stairs.log",
+    "arrivedAt":  151,
+    "requiredDefeats":  [
+                            213,
+                            215
+                        ],
+    "lastObservedHealth":  2938,
+    "lastObservedMana":  4470,
+    "gameplayRulesChanged":  false,
+    "controls":  [
+                     "Owned Cleric Confuse, normal rune input and mana",
+                     "Checked capsule detours; real blocking creatures defeated normally",
+                     "Grounded combat breadcrumbs and same-goal rejoin",
+                     "Per-step support/headroom checks; normal door E retries"
+                 ],
+    "acceptanceCorrection":  {
+                                 "existingWalkAcceptance":  12,
+                                 "sweepStopsShort":  10,
+                                 "sourceWall":  443,
+                                 "shadowRadius":  32,
+                                 "playerRadius":  10,
+                                 "goalToShadow":  38.327,
+                                 "shortenedEndpointToShadow":  44.641,
+                                 "contactBeforeGoal":  6.087
+                             }
+}
