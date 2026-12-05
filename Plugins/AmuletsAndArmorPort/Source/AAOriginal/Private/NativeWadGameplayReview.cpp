@@ -798,10 +798,14 @@ namespace
         {ECampaignAction::Ceiling, {0, 0, 50}, 94, TEXT("L52's second plate opens the gate to Z50")},
         {ECampaignAction::TouchSector, {-944, 3248, 0}, 97},
         {ECampaignAction::Ceiling, {0, 0, 75}, 94, TEXT("L52's third plate opens the gate to Z75")},
-        {ECampaignAction::Walk, {-1400, 3120, 0}}, {ECampaignAction::Walk, {-2416, 2104, 0}},
+        {ECampaignAction::Walk, {-1400, 3120, 0}},
+        // Anchor the approach through gate 94 after nearby combat, then
+        // clear the original tree before turning toward the western exit.
+        {ECampaignAction::Walk, {-1536, 3000, 0}}, {ECampaignAction::Walk, {-1536, 2800, 0}},
+        {ECampaignAction::Walk, {-1720, 2600, 0}}, {ECampaignAction::Walk, {-2416, 2104, 0}},
         {ECampaignAction::Walk, {-2472, 1088, 0}}, {ECampaignAction::Walk, {-2480, 440, 0}},
         {ECampaignAction::Walk, {-2568, 432, 0}}, {ECampaignAction::Walk, {-3128, 1424, 0}},
-        {ECampaignAction::Walk, {-3442, 1467, 0}},
+        {ECampaignAction::Walk, {-3442, 1440, 0}},
     };
     const FCampaignAction Campaign41[] = {
         {ECampaignAction::Rejuvenate, {0, 0, 2800}}, {ECampaignAction::ManaAtLeast, {0, 0, 4200}},
@@ -984,7 +988,8 @@ namespace
         {ECampaignAction::Ceiling, {0, 0, 152}, 104, TEXT("L74's switch raises gate 104")},
         {ECampaignAction::Frame, {208, 1200, 92}, INDEX_NONE, TEXT("city-switch")},
         {ECampaignAction::Walk, {232, 839, 0}}, {ECampaignAction::Use, {232, 800, 92}},
-        {ECampaignAction::OpenDoor, {0, 0, 65}, 111}, {ECampaignAction::Walk, {144, 680, 0}},
+        {ECampaignAction::OpenDoor, {0, 0, 65}, 111}, {ECampaignAction::Walk, {232, 744, 0}},
+        {ECampaignAction::Walk, {144, 680, 0}},
         {ECampaignAction::Use, {144, 640, 91}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 108},
         {ECampaignAction::Walk, {136, 568, 0}}, {ECampaignAction::Use, {96, 568, 91}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 105}, {ECampaignAction::Walk, {-49, 562, 0}},

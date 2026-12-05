@@ -1,0 +1,20 @@
+﻿{
+    "scope":  "Resumed actual earned L12 arrival, following legitimate Rune 8 collection in L60 and Rune 9 collection in L12; not continuous campaign proof",
+    "passed":  true,
+    "log":  "Saved/Logs/Loop13-Column-L12.log",
+    "sourceBase":  "84ec737d",
+    "controllerChanges":  "Per-target control cooldown, owned-ward mana reserve, checked boss lateral escape and source-column north bypass",
+    "sourceProfile":  "Saved/Loop13RuneProgressionDiagnostic-01",
+    "originalRune8Collected":  true,
+    "originalRune9Collected":  true,
+    "insulateRenewedThroughNormalInputs":  true,
+    "exiguusDefeated":  true,
+    "originalOrbCollected":  true,
+    "originalPlateFloorAndPortal":  true,
+    "quest":  3,
+    "rewardGold":  50,
+    "rewardXP":  0,
+    "gameplayRulesChanged":  false,
+    "freshContinuityProof":  false,
+    "laterCandidateRegression":  "d0f7b75f: Game and Editor Development builds succeeded; 241 WAD tests passed, zero failures. Includes later L70 route bend."
+}
