@@ -1,0 +1,76 @@
+﻿[2026.12.05-16.20.09:308][  0]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.05-16.20.09:351][  0]LogTemp: Display: Initialized cached source support for84 authored pickups from204 solid scenery records.
+[2026.12.05-16.20.09:361][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L30.
+[2026.12.05-16.20.09:392][  2]LogTemp: Display: Resumed actual earned L30 checkpoint at step 74, V(X=12.18, Y=504.43, Z=-0.85), HP 1437 MP 2941 XP 774; no supplied state, stop at L301.
+[2026.12.05-16.20.09:956][201]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 454 at 31.9 units; continuing the route without a kill claim. HP 1437 MP 2891.
+[2026.12.05-16.20.09:956][201]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.20.09:956][201]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.20.09:981][212]LogTemp: Display: Ran imported WAD script activity 19.
+[2026.12.05-16.20.10:053][245]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 453 at 59.5 units; continuing the route without a kill claim. HP 1437 MP 2791.
+[2026.12.05-16.20.10:054][245]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.05-16.20.10:161][290]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 453 at 128.1 units; continuing the route without a kill claim. HP 1454 MP 2880.
+[2026.12.05-16.20.10:162][290]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.20.10:162][290]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.20.10:266][335]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 453 at 201.0 units; continuing the route without a kill claim. HP 1454 MP 2780.
+[2026.12.05-16.20.10:267][335]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.05-16.20.10:301][349]LogTemp: Display: Ran imported WAD script activity 15.
+[2026.12.05-16.20.10:368][380]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 453 at 287.9 units; continuing the route without a kill claim. HP 1356 MP 2730.
+[2026.12.05-16.20.10:368][380]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.05-16.20.10:468][425]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 453 at 334.9 units; continuing the route without a kill claim. HP 1356 MP 2680.
+[2026.12.05-16.20.10:468][425]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.20.10:468][425]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.20.11:257][814]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 403 at 100.7 units; continuing the route without a kill claim. HP 1373 MP 2719.
+[2026.12.05-16.20.11:257][814]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.20.11:257][814]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.20.11:751][ 56]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 395 at 41.5 units; continuing the route without a kill claim. HP 1390 MP 2758.
+[2026.12.05-16.20.11:751][ 56]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.20.11:751][ 56]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.20.11:852][100]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 395 at 88.7 units; continuing the route without a kill claim. HP 1390 MP 2658.
+[2026.12.05-16.20.11:852][100]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.05-16.20.11:942][145]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 395 at 165.6 units; continuing the route without a kill claim. HP 1390 MP 2608.
+[2026.12.05-16.20.11:942][145]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.20.11:942][145]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.20.12:039][190]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 395 at 153.9 units; continuing the route without a kill claim. HP 1390 MP 2508.
+[2026.12.05-16.20.12:039][190]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.05-16.20.12:138][235]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 395 at 197.9 units; continuing the route without a kill claim. HP 1390 MP 2458.
+[2026.12.05-16.20.12:139][235]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.20.12:139][235]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.20.13:631][877]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 397 at 397.8 units; continuing the route without a kill claim. HP 1424 MP 2636.
+[2026.12.05-16.20.13:631][877]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.20.13:631][877]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.20.13:718][921]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 397 at 339.7 units; continuing the route without a kill claim. HP 1424 MP 2536.
+[2026.12.05-16.20.13:718][921]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.20.13:719][921]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.20.13:855][983]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 397 at 235.2 units; continuing the route without a kill claim. HP 1424 MP 2436.
+[2026.12.05-16.20.13:856][983]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.20.13:856][983]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.20.13:987][ 38]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 397 at 201.3 units; continuing the route without a kill claim. HP 1424 MP 2336.
+[2026.12.05-16.20.13:987][ 38]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.20.13:987][ 38]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.20.14:105][ 83]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 397 at 208.4 units; continuing the route without a kill claim. HP 1441 MP 2375.
+[2026.12.05-16.20.14:105][ 83]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.05-16.20.14:206][128]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 397 at 198.5 units; continuing the route without a kill claim. HP 1441 MP 2325.
+[2026.12.05-16.20.14:206][128]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.20.14:207][128]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.20.14:331][173]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 397 at 228.3 units; continuing the route without a kill claim. HP 1441 MP 2225.
+[2026.12.05-16.20.14:331][173]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.20.14:331][173]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.20.14:380][193]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1441/2200 MP2125/3500, no visible active shooter.
+[2026.12.05-16.20.14:387][196]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.20.14:388][196]LogTemp: Display: Cast Rejuvenate. Mana 2075 -> 1075, health 1441 -> 1941.
+[2026.12.05-16.20.14:390][197]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.20.14:391][197]LogTemp: Display: Cast Rejuvenate. Mana 1075 -> 75, health 1941 -> 2200.
+[2026.12.05-16.20.16:674][395]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2200/2200 MP492/3500, no visible active shooter.
+[2026.12.05-16.20.19:058][594]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2200/2200 MP1048/3500, no visible active shooter.
+[2026.12.05-16.20.21:556][793]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2200/2200 MP1462/3500, no visible active shooter.
+[2026.12.05-16.20.24:344][994]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2200/2200 MP1876/3500, no visible active shooter.
+[2026.12.05-16.20.27:063][213]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2200/2200 MP2428/3500, no visible active shooter.
+[2026.12.05-16.20.29:523][394]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2200/2200 MP2842/3500, no visible active shooter.
+[2026.12.05-16.20.31:825][595]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2200/2200 MP3253/3500, no visible active shooter.
+[2026.12.05-16.20.32:776][ 75]LogTemp: Display: Entered WAD level link sector 157 (thing 394), loading /Game/Maps/L301.
+[2026.12.05-16.20.32:777][ 75]LogTemp: Display: Archived WAD level /Game/Maps/L30 on departure.
+[2026.12.05-16.20.32:884][ 75]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.05-16.20.32:896][ 75]LogTemp: Display: Initialized cached source support for36 authored pickups from207 solid scenery records.
+[2026.12.05-16.20.32:897][ 76]LogTemp: Display: Entered native L301 at source player start (3440, 2944).
+[2026.12.05-16.20.32:897][ 76]LogTemp: Display: Completed bounded earned L30 continuation. L301 arrival: level 1, health 2200/2200, mana 3500/3500, food 1956, XP 774/2000, starter weapon ready.
+[2026.12.05-16.20.32:898][ 76]LogTemp: Display: Native WAD port review finished

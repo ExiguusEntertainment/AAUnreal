@@ -401,7 +401,10 @@ namespace
         {EAction::Capture, {}, INDEX_NONE, 0, TEXT("switch")},
         {EAction::Checkpoint},
         // Walk back through the pressure-plate corridor and take the now-open exit.
-        {EAction::Walk, {80,580,0}}, {EAction::Walk, {80,696,0}}, {EAction::Walk, {20,816,0}},
+        {EAction::Walk, {80,580,0}}, {EAction::Walk, {80,696,0}},
+        // Turn west before the solid corner at (56,784), including when
+        // a nearby encounter has displaced the approach to the east.
+        {EAction::Walk, {20,752,0}}, {EAction::Walk, {20,816,0}},
         {EAction::Walk, {48,1200,0}}, {EAction::Walk, {144,1460,0}}, {EAction::Walk, {360,1908,0}},
         {EAction::Walk, {392,2112,0}}, {EAction::Walk, {416,2152,0}}, {EAction::Walk, {412,2224,0}},
         {EAction::Walk, {380,2256,0}}, {EAction::Walk, {252,2324,0}}, {EAction::Walk, {-108,2404,0}},

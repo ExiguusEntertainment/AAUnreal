@@ -1,0 +1,70 @@
+﻿{
+    "scope":  "Remaining L30 route only, resumed actual earned post-switch checkpoint; not a full level from spawn or a campaign proof",
+    "maximumAttempts":  5,
+    "sourceCheckpoint":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Fresh-20261205-20Profile/Saved/SaveGames/NativeWadCheckpointReview.sav",
+    "sourceCheckpointSha256":  "BE5C0EE117F7764EE010FCA4B18B68EAC94208572516E6CAD81F6D359BF1C57B",
+    "attempts":  [
+                     {
+                         "attempt":  1,
+                         "startedUtc":  "2026-12-05T16:20:05.3794962Z",
+                         "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13L30Focused-20261205-1",
+                         "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/L30-Focused-20261205-1.log",
+                         "executableSha256":  "3EA1981CFBE2A26775DAA9B9E91004C1545F7D346168B52C0CAFF5D0E4744FD8",
+                         "sourceCppSha256":  "B97B884D37FFF29995141EBC812EEE08D3F5D372D4E49060D134AB6E58DA5783",
+                         "processId":  48596,
+                         "passed":  true,
+                         "outcome":  "Actual earned L30 checkpoint continuation reached original L301 arrival with carried state preserved",
+                         "elapsedSeconds":  26.87,
+                         "originalCheckpointUnchanged":  true
+                     }
+                 ],
+    "passed":  true,
+    "attemptsUsed":  1,
+    "stoppedAfterSuccess":  true,
+    "repair":  {
+                   "oldStoppedPosition":  [
+                                              67.42,
+                                              769.031
+                                          ],
+                   "oldGoal":  [
+                                   20,
+                                   816
+                               ],
+                   "blockingCorner":  [
+                                          56,
+                                          784
+                                      ],
+                   "capsuleRadius":  10,
+                   "oldMinimumClearance":  2.6,
+                   "addedWaypoint":  [
+                                         20,
+                                         752
+                                     ],
+                   "newIntendedLegClearances":  [
+                                                    47.96,
+                                                    36
+                                                ],
+                   "recoveryClearanceFromStoppedPosition":  17.95,
+                   "unchangedStepHeight":  44,
+                   "scope":  "Private test-driver walking waypoint; no native geometry, collision, enemies or player-stat changes"
+               },
+    "observed":  {
+                     "initialPosition":  [
+                                             12.18,
+                                             504.43,
+                                             -0.85
+                                         ],
+                     "initialHealth":  1437,
+                     "initialMana":  2941,
+                     "initialXP":  774,
+                     "actualL301Arrival":  [
+                                               3440,
+                                               2944
+                                           ],
+                     "finalHealth":  2200,
+                     "finalMana":  3500,
+                     "finalXP":  774,
+                     "carriedStateVerified":  true,
+                     "freshWholeLevelOrCampaignProof":  false
+                 }
+}

@@ -1,0 +1,13 @@
+﻿{
+    "passed":  true,
+    "gameBuild":  "Saved/Logs/L30Focused-Game-Build.log",
+    "editorBuild":  "Saved/Logs/QuestReplay-Final-Editor-Build.log",
+    "automationLog":  "Saved/Logs/QuestReplay-Final-WAD-Automation.log",
+    "successes":  242,
+    "failures":  0,
+    "sourceCommitBeforeFinalWaypoint":  "cf531c7b",
+    "finalGameplayReviewCppSha256":  "B97B884D37FFF29995141EBC812EEE08D3F5D372D4E49060D134AB6E58DA5783",
+    "protectedOriginalSaveFilesUnchanged":  4,
+    "earlierSuccessfulL12ExecutablePreserved":  true,
+    "fullCampaignLaunched":  false
+}
