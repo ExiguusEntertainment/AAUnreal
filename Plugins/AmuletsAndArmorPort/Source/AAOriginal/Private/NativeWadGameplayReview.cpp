@@ -2546,6 +2546,14 @@ namespace
                 Stop(Player);
                 return true;
             }
+            if (AcceptanceOverride > 0.0 && AcceptanceOverride <= 4.0
+                && !Player.CanFly() && Offset.SizeSquared() < FMath::Square(24.0))
+            {
+                // Precise scenery corners can be smaller than the running
+                // turning radius. Release and re-press W for short grounded
+                // approach strides instead of orbiting a two-unit goal.
+                Stop(Player);
+            }
             if (Player.CanFly() && CampaignRoute && CampaignRoute->Map == 40)
             {
                 // Flying has no ground friction. Full forward input while

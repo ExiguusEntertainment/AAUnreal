@@ -1,6 +1,6 @@
 {
     "kind":  "static_source_route_checks_only",
-    "runtime_status":  "Trap bypass, center key, Orb pickup and return flight passed in a resumed earned-state diagnostic. Full L153 return and fresh campaign remain pending.",
+    "runtime_status":  "Passed resumed earned-state L153 diagnostic through the original quest 2 Town turn-in. This is not fresh campaign continuity proof.",
     "source_map":  "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L153.MAP",
     "source_map_sha256":  "98cae5f40e16bf85dca2c76dc5a776a1ae0e27c3400547bcef3cf58f82af0251",
     "source_script":  "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/S153.SRP",
@@ -353,7 +353,7 @@
                         "No claim of zero dynamic combat risk or campaign continuity.",
                         "No spell, health, inventory, enemy, geometry, trigger, or damage changes are part of these checks."
                     ],
-    "runtime_log":  "Saved/Logs/Loop13-L153-Scenery-Lane.log",
+    "runtime_log":  "Saved/Logs/Loop13-L153-Final-Return.log",
     "final_return_static_check":  {
                                       "route":  [
                                                     [
@@ -389,6 +389,17 @@
                                       "secondRockThing":  383,
                                       "floor":  32,
                                       "ceiling":  200,
-                                      "runtimePassed":  false
-                                  }
+                                      "runtimePassed":  true
+                                  },
+    "runtime":  {
+                    "sourceCommit":  "921a8ac0",
+                    "executableSha256":  "7B9E7B35B0913D9DAD3EA93FACFF0F075E3C9245742F954E9C8B0B910925BBD0",
+                    "profile":  "Saved/Loop13L152Diagnostic-08",
+                    "arrivalSlot":  "NativeWadCampaignL153Review",
+                    "arrivalSaveSha256":  "B9713EFAE264AE4E3BBC8AA8945468034E7BB7F2E09B405ACA517CCB569E30F8",
+                    "turnInQuest":  2,
+                    "rewardGold":  0,
+                    "rewardXP":  150000,
+                    "continuousCampaignProof":  false
+                }
 }

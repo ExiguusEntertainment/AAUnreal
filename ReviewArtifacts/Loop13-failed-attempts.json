@@ -1,4 +1,4 @@
-﻿{
+{
     "schema":  1,
     "scope":  "Historical failed/aborted fresh attempts, never counted as Loop 13 completion",
     "attempts":  [
@@ -46,6 +46,11 @@
                          "name":  "Loop13-Fresh-20261205-09",
                          "passed":  false,
                          "outcome":  "First two quests, L34 and L151 passed; L152 Walk 9 hit a wall after a tight preceding waypoint tolerance."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-10",
+                         "passed":  false,
+                         "outcome":  "First quest completed continuously. L25 scenery detour orbited a two-unit goal at running speed and reached its finite Walk timeout."
                      }
                  ]
 }
