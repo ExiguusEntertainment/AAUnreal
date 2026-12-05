@@ -1,0 +1,18 @@
+{
+	"earned_replay_journey_passed": true,
+	"wallet_before": 7116,
+	"xp": 301926,
+	"result_dismissed_without_extra_reward": true,
+	"rendered": true,
+	"paid_copper": 300,
+	"wallet_after": 6816,
+	"original_store_pointer_and_bag_inputs": true,
+	"old_auxiliary_equipment_and_worlds_preserved": true,
+	"shopping_slot": "NativeWadQuestReplayShopping",
+	"passed": true,
+	"complete": true,
+	"reload": false,
+	"stage": 10,
+	"error": "",
+	"scope": "Earned Andrew quest replay branch: original Store pointer handlers and bag placement, then independent checkpoint reload; not a continuous seven-quest campaign."
+}

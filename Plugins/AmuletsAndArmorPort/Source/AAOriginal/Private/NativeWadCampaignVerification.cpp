@@ -29,7 +29,6 @@
 namespace WadCampaignVerification
 {
     constexpr int32 Maps[]={30,301,531,31,22,25,20,60,64,65,34,151,152,153,231,75,10,12,51,52,41,44,74,73,72,32,71,70,61,40};
-    constexpr int32 LastMaps[]={22,60,153,12,44,72,40};
     constexpr const TCHAR* FinalAlias=TEXT("NativeWadCampaignTown6Review");
     constexpr const TCHAR* ObservedAlias=TEXT("NativeWadLoop13ObservedFinal");
     constexpr const TCHAR* ReloadAlias=TEXT("NativeWadLoop13ReloadVerified");
@@ -87,11 +86,8 @@ namespace WadCampaignVerification
         {const auto* Other=B.VisitedLevels.Find(Level.Key);if(!Other||!FWadLevelCheckpoint::StaticStruct()->CompareScriptStruct(&Level.Value,Other,0)){Error=TEXT("archived world changed: ")+Level.Key;return false;}}
         for(int32 Map:Maps)
         {if(!B.VisitedLevels.Contains(NativeWadTown::MapPackage(Map))){Error=FString::Printf(TEXT("missing archived world L%d"),Map);return false;}}
-        // Production marks CompletedLevels only when taking a Town return.
-        // Ordered observation plus all 30 archives proves traversal; require the
-        // seven actual return flags and preserve the complete set exactly above.
-        for(int32 Map:LastMaps)
-        {if(!B.CompletedLevels.Contains(FString::Printf(TEXT("L%d"),Map))){Error=FString::Printf(TEXT("missing completed return L%d"),Map);return false;}}
+        // CompletedLevels records actual return maps, including legitimate
+        // earlier-map returns. Preserve it exactly; coverage is proved by runs.
         return true;
     }
     bool LivePlayer(const ANativeWadPlayer& P,const UNativeWadTravelState& T,const UNativeWadCheckpoint& Save,FString& Error)
@@ -122,15 +118,18 @@ namespace WadCampaignVerification
         FName Context;FString Output;bool bReload=false,bNamed=false,bEnterDown=false,bEntryPending=false;
         int32 Stage=0,BootstrapLoads=0,Frames=0;double Started=FPlatformTime::Seconds(),ActionAt=0,ReloadSimulationStarted=0;
         TWeakObjectPtr<UWorld> LastWorld;FString Name;
-        TArray<int32> Seen;TArray<TSharedPtr<FJsonValue>> Entries,Returns;
-        int32 LastXP=0;int64 LastWallet=0;bool bHaveLedger=false;
+        TArray<int32> Seen,RunMaps;TArray<TSharedPtr<FJsonValue>> Entries,Returns;
+        TArray<FWadTownQuest> QuestRules;TMap<int32,int32> ExpectedStarts;
+        TSet<int32> CoveredMaps,SuccessfulQuests;
+        int32 RunQuest=INDEX_NONE;bool bRunOpen=false;
+        int32 LastXP=0,LastObjectiveCount=0;int64 LastWallet=0;bool bHaveLedger=false;
         TSharedPtr<FJsonObject> Report=MakeShared<FJsonObject>();
         TStrongObjectPtr<UNativeWadCheckpoint> Witness,Final;
         FString StatePath()const{return FPaths::GetPath(Output)/TEXT("Loop13-campaign-state.json");}
         UWorld* World()const{if(GEngine){for(const auto& C:GEngine->GetWorldContexts()){if(C.ContextHandle==Context){return C.World();}}}return nullptr;}
         bool Write(bool Complete,const FString& Error=FString())
         {
-            Report->SetNumberField(TEXT("schema"),1);Report->SetBoolField(TEXT("passed"),Complete&&Error.IsEmpty());Report->SetBoolField(TEXT("complete"),Complete);
+            Report->SetNumberField(TEXT("schema"),2);Report->SetBoolField(TEXT("passed"),Complete&&Error.IsEmpty());Report->SetBoolField(TEXT("complete"),Complete);
             Report->SetStringField(TEXT("error"),Error);Report->SetNumberField(TEXT("bootstrap_named_begin_loads"),BootstrapLoads);
             TArray<TSharedPtr<FJsonValue>> MapValues;for(int32 Map:Seen){MapValues.Add(MakeShared<FJsonValueNumber>(Map));}
             Report->SetArrayField(TEXT("maps"),MapValues);Report->SetArrayField(TEXT("entries"),Entries);Report->SetArrayField(TEXT("returns"),Returns);
@@ -166,31 +165,71 @@ namespace WadCampaignVerification
                 Report->SetNumberField(TEXT("initial_xp"),0);Report->SetNumberField(TEXT("initial_level"),1);Write(false);
             }
             if(P.GetCharacterName()!=Name||P.GetCharacterSlot()!=0||P.GetCharacterClass()!=4){return Finish(TEXT("campaign character identity changed"));}
+            if(Town)
+            {
+                const auto* Data=NativeWadTown::FindContent(W);
+                if(!Data){return Finish(TEXT("Town quest definitions are unavailable"));}
+                QuestRules=Data->Quests;
+                for(int32 Q=0;Q<QuestRules.Num();++Q)
+                {
+                    if(QuestRules[Q].Maps.IsEmpty()){return Finish(TEXT("source quest has no maps"));}
+                    const int32 Resume=T.Quest.ResumeMaps.FindRef(Q);
+                    ExpectedStarts.Add(Q,QuestRules[Q].Maps.Contains(Resume)?Resume:QuestRules[Q].Maps[0]);
+                }
+            }
             if(bEntryPending&&!Town)
             {
-                if(Seen.Num()>=UE_ARRAY_COUNT(Maps)||Map!=Maps[Seen.Num()]||T.Quest.Active!=Returns.Num())
-                {return Finish(FString::Printf(TEXT("unexpected campaign map L%d or active quest at entry %d"),Map,Seen.Num()));}
-                Seen.Add(Map);auto Entry=MakeShared<FJsonObject>();Entry->SetNumberField(TEXT("map"),Map);Entry->SetNumberField(TEXT("xp"),P.GetExperience());
+                const int32 Quest=T.Quest.Active;
+                if(!QuestRules.IsValidIndex(Quest)){return Finish(TEXT("map entry has no valid active source quest"));}
+                if(!bRunOpen)
+                {
+                    if(Map!=ExpectedStarts.FindRef(Quest)){return Finish(TEXT("quest did not begin at its source first/resume map"));}
+                    RunQuest=Quest;RunMaps.Reset();LastObjectiveCount=0;bRunOpen=true;
+                }
+                if(Quest!=RunQuest||!WadCampaignVerification::AppendRunMap(QuestRules[Quest].Maps,RunMaps,Map))
+                {return Finish(FString::Printf(TEXT("invalid source map sequence L%d for quest %d run %d"),Map,Quest,Returns.Num()));}
+                Seen.Add(Map);CoveredMaps.Add(Map);auto Entry=MakeShared<FJsonObject>();Entry->SetNumberField(TEXT("map"),Map);Entry->SetNumberField(TEXT("xp"),P.GetExperience());
+                Entry->SetNumberField(TEXT("run"),Returns.Num());
                 Entry->SetNumberField(TEXT("wallet"),T.Quest.GetWalletCopper());Entry->SetNumberField(TEXT("active_quest"),T.Quest.Active);
                 Entries.Add(MakeShared<FJsonValueObject>(Entry));if(!Write(false)){return Finish(TEXT("could not persist map provenance"));}
             }
             bEntryPending=false;
-            if(!Town){LastXP=P.GetExperience();LastWallet=T.Quest.GetWalletCopper();bHaveLedger=true;return true;}
-            if(T.ArrivingFromMap!=0){LastXP=P.GetExperience();LastWallet=T.Quest.GetWalletCopper();bHaveLedger=true;return true;}
-            if(T.Quest.bShowResult&&T.Quest.bSucceeded&&T.Quest.ResultQuest==Returns.Num())
+            if(!Town)
             {
-                const int32 Quest=Returns.Num();const auto* Data=NativeWadTown::FindContent(W);
-                if(!Data||!Data->Quests.IsValidIndex(Quest)||!bHaveLedger||Seen.IsEmpty()||Seen.Last()!=LastMaps[Quest]||T.Quest.Active!=INDEX_NONE
-                    ||P.GetItemCount(Data->Quests[Quest].QuestItem)!=0||P.GetExperience()!=LastXP+Data->Quests[Quest].Experience
-                    ||T.Quest.GetWalletCopper()!=LastWallet+int64(Data->Quests[Quest].Gold)*100)
+                LastXP=P.GetExperience();LastWallet=T.Quest.GetWalletCopper();bHaveLedger=true;
+                if(bRunOpen&&QuestRules.IsValidIndex(RunQuest))
+                {LastObjectiveCount=QuestRules[RunQuest].QuestItem==0?0:P.GetItemCount(QuestRules[RunQuest].QuestItem);}
+                return true;
+            }
+            if(T.ArrivingFromMap!=0){LastXP=P.GetExperience();LastWallet=T.Quest.GetWalletCopper();bHaveLedger=true;return true;}
+            if(T.Quest.bShowResult&&bRunOpen)
+            {
+                const int32 Quest=RunQuest;const auto* Data=NativeWadTown::FindContent(W);
+                if(!Data||!Data->Quests.IsValidIndex(Quest)||!bHaveLedger||RunMaps.IsEmpty()
+                    ||T.Quest.ResultQuest!=Quest||T.Quest.Active!=INDEX_NONE)
+                {return Finish(TEXT("source Town result does not match its active run"));}
+                const auto& Rule=Data->Quests[Quest];const bool Success=T.Quest.bSucceeded;
+                const bool OwnedObjective=Rule.QuestItem==0||LastObjectiveCount>0;
+                const int32 ObjectiveAfter=Rule.QuestItem==0?0:P.GetItemCount(Rule.QuestItem);
+                const int32 ExpectedObjectiveAfter=LastObjectiveCount-((Success&&!Rule.bKeepItem&&Rule.QuestItem!=0)?1:0);
+                if(Success!=OwnedObjective||ObjectiveAfter!=ExpectedObjectiveAfter
+                    ||P.GetExperience()!=LastXP+(Success?Rule.Experience:0)
+                    ||T.Quest.GetWalletCopper()!=LastWallet+(Success?int64(Rule.Gold)*100:0))
                 {return Finish(TEXT("source Town return or reward delta does not match the continuous ledger"));}
-                auto Row=MakeShared<FJsonObject>();Row->SetNumberField(TEXT("quest"),Quest);Row->SetNumberField(TEXT("last_map"),LastMaps[Quest]);
-                Row->SetNumberField(TEXT("gold_reward"),Data->Quests[Quest].Gold);Row->SetNumberField(TEXT("xp_reward"),Data->Quests[Quest].Experience);
+                auto Row=MakeShared<FJsonObject>();Row->SetNumberField(TEXT("quest"),Quest);Row->SetNumberField(TEXT("run"),Returns.Num());
+                Row->SetNumberField(TEXT("last_map"),RunMaps.Last());Row->SetBoolField(TEXT("succeeded"),Success);
+                Row->SetBoolField(TEXT("objective_owned_before_return"),OwnedObjective);
+                Row->SetNumberField(TEXT("objective_count_before"),LastObjectiveCount);Row->SetNumberField(TEXT("objective_count_after"),ObjectiveAfter);
+                TArray<TSharedPtr<FJsonValue>> Visits;for(int32 Visit:RunMaps){Visits.Add(MakeShared<FJsonValueNumber>(Visit));}
+                Row->SetArrayField(TEXT("maps"),Visits);
+                Row->SetNumberField(TEXT("gold_reward"),Success?Rule.Gold:0);Row->SetNumberField(TEXT("xp_reward"),Success?Rule.Experience:0);
+                Row->SetNumberField(TEXT("xp_before"),LastXP);Row->SetNumberField(TEXT("wallet_before"),LastWallet);
                 Row->SetNumberField(TEXT("xp_after"),P.GetExperience());Row->SetNumberField(TEXT("wallet_after"),T.Quest.GetWalletCopper());Returns.Add(MakeShared<FJsonValueObject>(Row));
-                bHaveLedger=false;
-                if(Quest==6)
+                bHaveLedger=false;bRunOpen=false;if(Success){SuccessfulQuests.Add(Quest);}
+                bool AllMaps=true;for(int32 Required:Maps){AllMaps&=CoveredMaps.Contains(Required);}
+                if(Success&&Quest==6&&AllMaps&&SuccessfulQuests.Num()==QuestRules.Num())
                 {
-                    if(Seen.Num()!=UE_ARRAY_COUNT(Maps)||BootstrapLoads!=1||T.Quest.ShopTier!=7){return Finish(TEXT("final result lacks all 30 ordered maps, original Begin or stock tier 7"));}
+                    if(BootstrapLoads!=1||T.Quest.ShopTier!=7){return Finish(TEXT("final result lacks original Begin or source stock tier 7"));}
                     // Explicitly authorized final checkpoint witness. This also
                     // updates the isolated character's canonical file normally.
                     if(!P.SaveWadCheckpoint(ObservedAlias)){return Finish(TEXT("could not write observed final checkpoint witness"));}
@@ -201,11 +240,10 @@ namespace WadCampaignVerification
                     Report->SetStringField(TEXT("observed_final_slot"),ObservedAlias);Report->SetBoolField(TEXT("observer_performed_one_checkpoint_witness"),true);
                     FString Error;if(!WorldState(*Witness,*Witness,false,Error)){return Finish(Error);}
                     if(!Write(true)){return Finish(TEXT("could not persist final provenance"));}
-                    UE_LOG(LogTemp,Display,TEXT("Loop 13 campaign observation complete: same named Priest, 30 ordered maps, 7 successful returns, final checkpoint witness."));return false;
+                    UE_LOG(LogTemp,Display,TEXT("Loop 13 campaign observation complete: same named Priest, all 30 maps covered with source-valid quest runs and exact earned returns, final checkpoint witness."));return false;
                 }
                 if(!Write(false)){return Finish(TEXT("could not persist Town return provenance"));}
             }
-            else if(T.Quest.bShowResult&&!T.Quest.bSucceeded){return Finish(TEXT("continuous campaign returned empty-handed"));}
             return true;
         }
         bool Reload(UWorld& W,ANativeWadPlayer& P,UNativeWadTravelState& T,APlayerController& PC)
@@ -218,20 +256,15 @@ namespace WadCampaignVerification
                 bool Passed=false,Complete=false;FString Encoded,ExpectedHash;double Schema=0,InitialXP=-1,InitialLevel=0,Bootstrap=0,WitnessFrame=0;
                 const TArray<TSharedPtr<FJsonValue>>* RecordedMaps=nullptr;const TArray<TSharedPtr<FJsonValue>>* RecordedReturns=nullptr;
                 if(!Source->TryGetBoolField(TEXT("passed"),Passed)||!Passed||!Source->TryGetBoolField(TEXT("complete"),Complete)||!Complete
-                    ||!Source->TryGetNumberField(TEXT("schema"),Schema)||Schema!=1||!Source->TryGetNumberField(TEXT("initial_xp"),InitialXP)||InitialXP!=0
+                    ||!Source->TryGetNumberField(TEXT("schema"),Schema)||Schema!=2||!Source->TryGetNumberField(TEXT("initial_xp"),InitialXP)||InitialXP!=0
                     ||!Source->TryGetNumberField(TEXT("initial_level"),InitialLevel)||InitialLevel!=1
                     ||!Source->TryGetNumberField(TEXT("bootstrap_named_begin_loads"),Bootstrap)||Bootstrap!=1
                     ||!Source->TryGetNumberField(TEXT("witness_frame_seconds"),WitnessFrame)||!FMath::IsFinite(WitnessFrame)||WitnessFrame<=0||WitnessFrame>1.0
                     ||!Source->TryGetStringField(TEXT("witness_base64"),Encoded)||!Source->TryGetStringField(TEXT("witness_sha1"),ExpectedHash)
-                    ||!Source->TryGetArrayField(TEXT("maps"),RecordedMaps)||RecordedMaps->Num()!=UE_ARRAY_COUNT(Maps)
-                    ||!Source->TryGetArrayField(TEXT("returns"),RecordedReturns)||RecordedReturns->Num()!=7){return Finish(TEXT("campaign provenance is incomplete"));}
-                for(int32 I=0;I<RecordedMaps->Num();++I){if(!(*RecordedMaps)[I].IsValid()||(*RecordedMaps)[I]->Type!=EJson::Number||(*RecordedMaps)[I]->AsNumber()!=Maps[I]){return Finish(TEXT("recorded campaign order changed"));}}
-                for(int32 I=0;I<RecordedReturns->Num();++I)
-                {
-                    const TSharedPtr<FJsonObject>* Row=nullptr;double Quest=-1,Last=-1;
-                    if(!(*RecordedReturns)[I].IsValid()||!(*RecordedReturns)[I]->TryGetObject(Row)||!Row||!(*Row)->TryGetNumberField(TEXT("quest"),Quest)
-                        ||Quest!=I||!(*Row)->TryGetNumberField(TEXT("last_map"),Last)||Last!=LastMaps[I]){return Finish(TEXT("recorded Town return order changed"));}
-                }
+                    ||!Source->TryGetArrayField(TEXT("maps"),RecordedMaps)
+                    ||!Source->TryGetArrayField(TEXT("returns"),RecordedReturns)){return Finish(TEXT("campaign provenance is incomplete"));}
+                const auto* Data=NativeWadTown::FindContent(W);FString ProvenanceError;
+                if(!Data||!ValidateNativeWadCampaignRuns(*Source,*Data,ProvenanceError)){return Finish(ProvenanceError);}
                 TArray<uint8> Bytes;if(!FBase64::Decode(Encoded,Bytes)||Hash(Bytes)!=ExpectedHash){return Finish(TEXT("campaign witness is corrupt"));}
                 Witness.Reset(Cast<UNativeWadCheckpoint>(UGameplayStatics::LoadGameFromMemory(Bytes)));
                 Final.Reset(Cast<UNativeWadCheckpoint>(UGameplayStatics::LoadGameFromSlot(FinalAlias,0)));
@@ -284,6 +317,75 @@ namespace WadCampaignVerification
             return bReload?Reload(*W,*P,*T,*PC):Observe(*W,*P,*T);
         }
     };
+}
+
+bool ValidateNativeWadCampaignRuns(const FJsonObject& Proof,const UNativeWadTownData& Data,FString& Error)
+{
+    const auto Fail=[&](const TCHAR* Reason){Error=Reason;return false;};
+    const TArray<TSharedPtr<FJsonValue>>* Runs=nullptr;const TArray<TSharedPtr<FJsonValue>>* Maps=nullptr;
+    const TArray<TSharedPtr<FJsonValue>>* Entries=nullptr;
+    if(!Proof.TryGetArrayField(TEXT("returns"),Runs)||!Proof.TryGetArrayField(TEXT("maps"),Maps)
+        ||!Proof.TryGetArrayField(TEXT("entries"),Entries)||Runs->Num()<Data.Quests.Num()||Maps->Num()!=Entries->Num())
+    {return Fail(TEXT("missing per-run return or map-entry provenance"));}
+    const auto Integer=[](const FJsonObject& Row,const TCHAR* Key,int64& Value)
+    {
+        double Number=0;
+        if(!Row.TryGetNumberField(Key,Number)||!FMath::IsFinite(Number)||Number<0||Number>9007199254740991.0
+            ||Number!=FMath::FloorToDouble(Number)){return false;}
+        Value=int64(Number);return true;
+    };
+    TSet<int32> Covered,Successes;int32 VisitIndex=0;
+    for(int32 RunIndex=0;RunIndex<Runs->Num();++RunIndex)
+    {
+        const TSharedPtr<FJsonObject>* Row=nullptr;
+        if(!(*Runs)[RunIndex].IsValid()||!(*Runs)[RunIndex]->TryGetObject(Row)||!Row){return Fail(TEXT("invalid run row"));}
+        int64 QuestId=0,Ordinal=0,Last=0,XPBefore=0,XPAfter=0,WalletBefore=0,WalletAfter=0,XPReward=0,GoldReward=0;
+        bool Success=false,OwnedObjective=false;int64 ObjectiveBefore=0,ObjectiveAfter=0;
+        const TArray<TSharedPtr<FJsonValue>>* Visits=nullptr;
+        if(!Integer(**Row,TEXT("quest"),QuestId)||QuestId>=Data.Quests.Num()||!Integer(**Row,TEXT("run"),Ordinal)||Ordinal!=RunIndex
+            ||!Integer(**Row,TEXT("last_map"),Last)||!(*Row)->TryGetBoolField(TEXT("succeeded"),Success)
+            ||!(*Row)->TryGetBoolField(TEXT("objective_owned_before_return"),OwnedObjective)
+            ||!Integer(**Row,TEXT("objective_count_before"),ObjectiveBefore)||!Integer(**Row,TEXT("objective_count_after"),ObjectiveAfter)
+            ||!(*Row)->TryGetArrayField(TEXT("maps"),Visits)||Visits->IsEmpty()
+            ||!Integer(**Row,TEXT("xp_before"),XPBefore)||!Integer(**Row,TEXT("xp_after"),XPAfter)
+            ||!Integer(**Row,TEXT("wallet_before"),WalletBefore)||!Integer(**Row,TEXT("wallet_after"),WalletAfter)
+            ||!Integer(**Row,TEXT("xp_reward"),XPReward)||!Integer(**Row,TEXT("gold_reward"),GoldReward))
+        {return Fail(TEXT("incomplete run identity, result or ledger"));}
+        const auto& Rule=Data.Quests[int32(QuestId)];TArray<int32> Chain;
+        if(OwnedObjective!=(Rule.QuestItem==0||ObjectiveBefore>0)||Success!=OwnedObjective
+            ||(Rule.QuestItem==0&&(ObjectiveBefore!=0||ObjectiveAfter!=0))
+            ||ObjectiveAfter!=ObjectiveBefore-((Success&&!Rule.bKeepItem&&Rule.QuestItem!=0)?1:0))
+        {return Fail(TEXT("quest success or source item consumption lacks its observed pre-return objective"));}
+        if(XPReward!=(Success?Rule.Experience:0)||GoldReward!=(Success?Rule.Gold:0)
+            ||XPAfter!=XPBefore+XPReward||WalletAfter!=WalletBefore+GoldReward*100)
+        {return Fail(TEXT("run reward does not match its source quest and exact ledger delta"));}
+        for(const auto& Value:*Visits)
+        {
+            double MapNumber=0;
+            if(!Value.IsValid()||!Value->TryGetNumber(MapNumber)||!FMath::IsFinite(MapNumber)
+                ||MapNumber<1||MapNumber>MAX_int32||MapNumber!=FMath::FloorToDouble(MapNumber)
+                ||!WadCampaignVerification::AppendRunMap(Rule.Maps,Chain,int32(MapNumber)))
+            {return Fail(TEXT("run skipped or reordered its authored source map chain"));}
+            if(!Maps->IsValidIndex(VisitIndex)||!(*Maps)[VisitIndex].IsValid()
+                ||(*Maps)[VisitIndex]->Type!=EJson::Number||(*Maps)[VisitIndex]->AsNumber()!=MapNumber)
+            {return Fail(TEXT("flat map visits differ from the per-run map chain"));}
+            const TSharedPtr<FJsonObject>* Entry=nullptr;int64 EntryQuest=0,EntryRun=0,EntryMap=0;
+            if(!(*Entries)[VisitIndex].IsValid()||!(*Entries)[VisitIndex]->TryGetObject(Entry)||!Entry
+                ||!Integer(**Entry,TEXT("run"),EntryRun)||EntryRun!=RunIndex
+                ||!Integer(**Entry,TEXT("active_quest"),EntryQuest)||EntryQuest!=QuestId
+                ||!Integer(**Entry,TEXT("map"),EntryMap)||EntryMap!=int64(MapNumber))
+            {return Fail(TEXT("observed map entry differs from its run identity"));}
+            Covered.Add(int32(MapNumber));++VisitIndex;
+        }
+        if(Chain.Last()!=Last){return Fail(TEXT("run return map differs from its last observed source map"));}
+        if(Success){Successes.Add(int32(QuestId));}
+        if(RunIndex==Runs->Num()-1&&(!Success||QuestId!=6)){return Fail(TEXT("final witness is not the successful final quest return"));}
+    }
+    if(VisitIndex!=Maps->Num()||Successes.Num()!=Data.Quests.Num())
+    {return Fail(TEXT("unassigned map visits or missing successful quest coverage"));}
+    for(int32 Required:WadCampaignVerification::Maps)
+    {if(!Covered.Contains(Required)){return Fail(TEXT("campaign is missing an original map visit"));}}
+    return true;
 }
 
 bool StartNativeWadCampaignVerification(UWorld* World,const FString& Output,const FString& Mode)

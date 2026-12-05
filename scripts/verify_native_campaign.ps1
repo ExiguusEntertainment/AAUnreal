@@ -102,6 +102,51 @@ if ($Phase -eq 'Campaign') {
     # The in-game observer permits that bootstrap only, before the first L30.
     $state = Get-Content -LiteralPath (Join-Path $evidence 'Loop13-campaign-state.json') -Raw | ConvertFrom-Json
     if (!$state.passed -or !$state.complete) { throw "Continuous observer did not pass: $($state.error)" }
+    if ($state.schema -ne 2) { throw 'Missing per-run campaign provenance schema 2.' }
+    $requiredMaps = @(30,301,531,31,22,25,20,60,64,65,34,151,152,153,231,75,10,12,51,52,41,44,74,73,72,32,71,70,61,40)
+    $coveredMaps = @($state.maps | Sort-Object -Unique)
+    foreach ($requiredMap in $requiredMaps) {
+        if ($coveredMaps -notcontains $requiredMap) { throw "Missing observed original map L$requiredMap." }
+    }
+    # Visits and returns may repeat. Each return belongs to a distinct observed
+    # source quest run, and its actual reward must match its before/after ledger.
+    $successfulQuests = @()
+    $visitIndex = 0
+    $runs = @($state.returns)
+    for ($runIndex = 0; $runIndex -lt $runs.Count; $runIndex++) {
+        $run = $runs[$runIndex]
+        if ($run.run -ne $runIndex -or $run.quest -lt 0 -or $run.quest -gt 6 -or @($run.maps).Count -eq 0) {
+            throw 'Invalid per-run quest identity or map sequence.'
+        }
+        foreach ($visit in $run.maps) {
+            if ($visitIndex -ge @($state.maps).Count -or $state.maps[$visitIndex] -ne $visit -or
+                $state.entries[$visitIndex].run -ne $runIndex -or
+                $state.entries[$visitIndex].active_quest -ne $run.quest -or $state.entries[$visitIndex].map -ne $visit) {
+                throw 'Observed map entries differ from their per-run sequence.'
+            }
+            $visitIndex++
+        }
+        if ($run.last_map -ne $run.maps[-1] -or
+            [long]$run.xp_after -ne ([long]$run.xp_before + [long]$run.xp_reward) -or
+            [long]$run.wallet_after -ne ([long]$run.wallet_before + 100 * [long]$run.gold_reward)) {
+            throw 'A quest return has an inconsistent earned reward ledger.'
+        }
+        if ([bool]$run.succeeded -ne [bool]$run.objective_owned_before_return) {
+            throw 'Quest success lacks its observed owned objective before the return.'
+        }
+        if ($run.succeeded) { $successfulQuests += $run.quest }
+        elseif ($run.xp_reward -ne 0 -or $run.gold_reward -ne 0) { throw 'An unsuccessful return awarded resources.' }
+    }
+    if ($visitIndex -ne @($state.maps).Count -or @($state.entries).Count -ne $visitIndex) {
+        throw 'Observed visits are not fully assigned to quest runs.'
+    }
+    foreach ($quest in 0..6) {
+        if ($successfulQuests -notcontains $quest) { throw "Missing successful source quest $quest coverage." }
+    }
+    if ($runs.Count -eq 0 -or $runs[-1].quest -ne 6 -or !$runs[-1].succeeded) {
+        throw 'Campaign did not finish with the successful final quest return.'
+    }
+
     if ($text -notmatch 'turned in the journal for ten gold') { throw 'The first quest did not complete.' }
     foreach ($quest in 1..6) {
         if ($text -notmatch "Verified campaign quest $quest turn-in:") { throw "Missing quest $quest result." }

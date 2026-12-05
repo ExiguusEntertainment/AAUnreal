@@ -1,0 +1,248 @@
+﻿[2026.12.05-16.14.32:993][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/WadTown.
+[2026.12.05-16.14.33:033][  1]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/WadTown.
+[2026.12.05-16.14.33:047][  2]LogTemp: Display: Enabled named controller tactics for an isolated earned-checkpoint diagnostic only; this run does not prove campaign continuity.
+[2026.12.05-16.14.33:052][ 10]LogTemp: Display: Starting WAD quest 1 at L25 from town.
+[2026.12.05-16.14.33:165][ 11]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.05-16.14.33:193][ 11]LogTemp: Display: Initialized cached source support for34 authored pickups from95 solid scenery records.
+[2026.12.05-16.14.33:220][ 11]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L25.
+[2026.12.05-16.14.33:235][ 11]LogTemp: Display: Quest replay verified fresh L25: 1 consumed pickups restored, 1 defeated enemies alive; character, bank, Store tier and unrelated worlds preserved.
+[2026.12.05-16.14.33:258][ 12]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L25.
+[2026.12.05-16.14.33:258][ 12]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.05-16.14.33:266][ 15]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.33:266][ 15]LogTemp: Display: Cast Rejuvenate. Mana 5252 -> 4252, health 2798 -> 3298.
+[2026.12.05-16.14.33:267][ 16]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.33:267][ 16]LogTemp: Display: Cast Rejuvenate. Mana 4252 -> 3252, health 3298 -> 3798.
+[2026.12.05-16.14.33:269][ 17]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.33:269][ 17]LogTemp: Display: Cast Rejuvenate. Mana 3252 -> 2252, health 3798 -> 3830.
+[2026.12.05-16.14.33:271][ 18]LogTemp: Display: Verified the same character recovers with Rejuvenate before entering the churchyard.
+[2026.12.05-16.14.34:735][261]LogTemp: Display: Verified L25's entrance door opens from the original spawn.
+[2026.12.05-16.14.35:185][583]LogTemp: Display: Ran imported WAD script activity 2.
+[2026.12.05-16.14.35:453][763]LogTemp: Display: Verified L25's bridge switch can be used from the entrance side.
+[2026.12.05-16.14.35:628][926]LogTemp: Display: The campaign replay walks around obstacle WAD Knight Thing 8 via V(X=-337.63, Y=404.21, Z=-186.65).
+[2026.12.05-16.14.35:719][994]LogTemp: Display: L25 Walk 10 uses ordinary Cleric Confuse 25 against optional WAD Knight Thing 74 at 580.5 units; continuing the original route between casts, no kill claimed. HP 3556, MP 3901.
+[2026.12.05-16.14.35:719][994]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.14.35:719][994]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.14.35:789][ 39]LogTemp: Display: L25 Walk 10 uses ordinary Cleric Confuse 25 against optional WAD Knight Thing 4 at 653.1 units; continuing the original route between casts, no kill claimed. HP 3262, MP 3801.
+[2026.12.05-16.14.35:790][ 39]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.14.35:790][ 39]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.14.36:597][499]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.05-16.14.36:918][680]LogTemp: Display: Verified L25's plate opens the timed gate after the bridge crossing.
+[2026.12.05-16.14.36:919][681]LogTemp: Display: L25 Walk 18 uses ordinary Cleric Confuse 25 against optional WAD Knight Thing 5 at 542.8 units; continuing the original route between casts, no kill claimed. HP 2714, MP 4379.
+[2026.12.05-16.14.36:919][681]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.14.36:919][681]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.14.36:993][726]LogTemp: Display: L25 Walk 18 uses ordinary Cleric Confuse 25 against optional WAD Knight Thing 5 at 415.3 units; continuing the original route between casts, no kill claimed. HP 2714, MP 4279.
+[2026.12.05-16.14.36:993][726]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.14.36:993][726]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.14.37:121][831]LogTemp: Display: L25 Walk 18 uses ordinary Cleric Confuse 25 against optional WAD Knight Thing 5 at 130.6 units; continuing the original route between casts, no kill claimed. HP 2420, MP 4179.
+[2026.12.05-16.14.37:121][831]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.14.37:122][831]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.14.37:184][876]LogTemp: Display: L25 Walk 19 uses ordinary Cleric Confuse 25 against optional WAD Knight Thing 5 at 124.8 units; continuing the original route between casts, no kill claimed. HP 2420, MP 4079.
+[2026.12.05-16.14.37:185][876]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.14.37:185][876]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.14.37:255][921]LogTemp: Display: L25 Walk 19 uses ordinary Cleric Confuse 25 against optional WAD Knight Thing 5 at 70.4 units; continuing the original route between casts, no kill claimed. HP 2440, MP 4318.
+[2026.12.05-16.14.37:255][921]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.14.37:256][921]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.14.38:232][663]LogTemp: Display: Ran imported WAD script activity 10.
+[2026.12.05-16.14.38:493][851]LogTemp: Display: Ran imported WAD script activity 12.
+[2026.12.05-16.14.38:594][912]LogTemp: Display: WAD generator 0 released item 258.
+[2026.12.05-16.14.38:751][ 32]LogTemp: Display: Verified L25's two pressure plates raise the exit gate.
+[2026.12.05-16.14.38:857][114]LogTemp: Display: Collected WAD item type 258. Count 1.
+[2026.12.05-16.14.38:860][116]LogTemp: Display: Verified the character is ready to cross L25's exit hall.
+[2026.12.05-16.14.38:929][167]LogTemp: Display: Ran imported WAD script activity 12.
+[2026.12.05-16.14.39:165][352]LogTemp: Display: L25 Walk 34 uses ordinary Cleric Confuse 25 against optional WAD Knight Thing 84 at 546.3 units; continuing the original route between casts, no kill claimed. HP 2520, MP 5571.
+[2026.12.05-16.14.39:165][352]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.14.39:165][352]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.14.39:215][397]LogTemp: Display: L25 Walk 34 uses ordinary Cleric Confuse 25 against optional WAD Knight Thing 84 at 424.3 units; continuing the original route between casts, no kill claimed. HP 2520, MP 5471.
+[2026.12.05-16.14.39:215][397]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.14.39:215][397]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.14.39:450][584]LogTemp: Display: L25 Walk 38 uses ordinary Cleric Confuse 25 against optional WAD Knight Thing 46 at 251.7 units; continuing the original route between casts, no kill claimed. HP 2520, MP 5371.
+[2026.12.05-16.14.39:450][584]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.05-16.14.39:450][584]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.05-16.14.39:646][742]LogTemp: Display: Verified L25's generated key opens the passage to L20.
+[2026.12.05-16.14.39:772][815]LogTemp: Display: Entered WAD level link sector 149 (thing 85), loading /Game/Maps/L20.
+[2026.12.05-16.14.39:773][815]LogTemp: Display: Archived WAD level /Game/Maps/L25 on departure.
+[2026.12.05-16.14.39:894][816]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.05-16.14.39:912][816]LogTemp: Display: Initialized cached source support for43 authored pickups from79 solid scenery records.
+[2026.12.05-16.14.39:940][817]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L20.
+[2026.12.05-16.14.39:940][817]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.05-16.14.39:943][818]LogTemp: Display: Verified the carried character rests and heals inside L20's entrance.
+[2026.12.05-16.14.39:975][819]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L20.
+[2026.12.05-16.14.39:975][819]LogTemp: Display: Verified L20's entrance lets the carried character replenish mana.
+[2026.12.05-16.14.41:666][667]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.41:667][667]LogTemp: Display: Cast Rejuvenate. Mana 5760 -> 4760, health 914 -> 1414.
+[2026.12.05-16.14.42:519][987]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.42:519][987]LogTemp: Display: Cast Rejuvenate. Mana 5097 -> 4097, health 846 -> 1346.
+[2026.12.05-16.14.43:310][299]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.43:311][299]LogTemp: Display: Cast Rejuvenate. Mana 4434 -> 3434, health 1366 -> 1866.
+[2026.12.05-16.14.43:313][300]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.43:313][300]LogTemp: Display: Cast Rejuvenate. Mana 3434 -> 2434, health 1866 -> 2366.
+[2026.12.05-16.14.47:603][ 43]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.47:603][ 43]LogTemp: Display: Cast Rejuvenate. Mana 3780 -> 2780, health 973 -> 1473.
+[2026.12.05-16.14.48:512][358]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.48:513][358]LogTemp: Display: Cast Rejuvenate. Mana 3116 -> 2116, health 904 -> 1404.
+[2026.12.05-16.14.48:653][412]LogTemp: Display: Ran imported WAD script activity 4.
+[2026.12.05-16.14.49:312][618]LogTemp: Display: Verified L20's timed entrance to the switch wing opens.
+[2026.12.05-16.14.49:362][638]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.05-16.14.50:135][929]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.50:135][929]LogTemp: Display: Cast Rejuvenate. Mana 2788 -> 1788, health 854 -> 1354.
+[2026.12.05-16.14.50:922][249]LogTemp: Display: Ran imported WAD script activity 7.
+[2026.12.05-16.14.50:922][250]LogTemp: Display: Launched WAD script missile 888 from X=-1472.000 Y=2660.000 Z=20.000.
+[2026.12.05-16.14.51:026][319]LogTemp: Display: Ran imported WAD script activity 5.
+[2026.12.05-16.14.51:739][857]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.51:739][857]LogTemp: Display: Cast Rejuvenate. Mana 2793 -> 1793, health 1117 -> 1617.
+[2026.12.05-16.14.51:739][858]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.51:741][858]LogTemp: Display: Cast Rejuvenate. Mana 1793 -> 793, health 1617 -> 2117.
+[2026.12.05-16.14.55:574][770]LogTemp: Display: Ran imported WAD script activity 7.
+[2026.12.05-16.14.55:575][770]LogTemp: Display: Launched WAD script missile 888 from X=-1472.000 Y=2660.000 Z=20.000.
+[2026.12.05-16.14.56:020][ 29]LogTemp: Display: Ran imported WAD script activity 2.
+[2026.12.05-16.14.56:935][615]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.56:935][615]LogTemp: Display: Cast Rejuvenate. Mana 4132 -> 3132, health 837 -> 1337.
+[2026.12.05-16.14.57:166][762]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.05-16.14.57:175][769]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.57:176][769]LogTemp: Display: Cast Rejuvenate. Mana 3132 -> 2132, health 1043 -> 1543.
+[2026.12.05-16.14.57:479][955]LogTemp: Display: Ran imported WAD script activity 3.
+[2026.12.05-16.14.57:741][125]LogTemp: Display: Verified L20's switch opens the exit approach.
+[2026.12.05-16.14.57:742][126]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.57:742][126]LogTemp: Display: Cast Rejuvenate. Mana 2465 -> 1465, health 974 -> 1474.
+[2026.12.05-16.14.58:096][346]LogTemp: Display: Ran imported WAD script activity 8.
+[2026.12.05-16.14.58:409][527]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.58:409][527]LogTemp: Display: Cast Rejuvenate. Mana 1798 -> 798, health 905 -> 1405.
+[2026.12.05-16.14.58:706][719]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.05-16.14.59:260][ 85]LogTemp: Display: Ran imported WAD script activity 6.
+[2026.12.05-16.14.59:546][265]LogTemp: Display: Verified L20's inside switch reopens the timed entrance.
+[2026.12.05-16.14.59:571][266]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L20.
+[2026.12.05-16.14.59:573][267]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.14.59:573][267]LogTemp: Display: Cast Rejuvenate. Mana 1794 -> 794, health 1168 -> 1668.
+[2026.12.05-16.15.00:006][619]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.15.00:006][619]LogTemp: Display: Cast Rejuvenate. Mana 1126 -> 126, health 1687 -> 2187.
+[2026.12.05-16.15.04:649][523]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.05-16.15.04:916][732]LogTemp: Display: Verified the player jumps onto L20's return step.
+[2026.12.05-16.15.05:635][241]LogTemp: Display: Ran imported WAD script activity 12.
+[2026.12.05-16.15.05:730][314]LogTemp: Display: Ran imported WAD script activity 12.
+[2026.12.05-16.15.05:887][420]LogTemp: Display: Verified L20's pressure plate opens the original exit.
+[2026.12.05-16.15.06:561][848]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.15.06:561][848]LogTemp: Display: Cast Rejuvenate. Mana 4750 -> 3750, health 983 -> 1483.
+[2026.12.05-16.15.06:666][914]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.15.06:666][914]LogTemp: Display: Cast Rejuvenate. Mana 3750 -> 2750, health 895 -> 1395.
+[2026.12.05-16.15.07:645][508]LogTemp: Display: Entered WAD level link sector 131 (thing 138), loading /Game/Maps/L60.
+[2026.12.05-16.15.07:645][508]LogTemp: Display: Archived WAD level /Game/Maps/L20 on departure.
+[2026.12.05-16.15.07:836][509]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.05-16.15.07:876][509]LogTemp: Display: Initialized cached source support for74 authored pickups from71 solid scenery records.
+[2026.12.05-16.15.07:902][510]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L60.
+[2026.12.05-16.15.07:902][510]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.05-16.15.07:915][513]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.15.07:915][513]LogTemp: Display: Cast Rejuvenate. Mana 3358 -> 2358, health 1139 -> 1639.
+[2026.12.05-16.15.07:918][514]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.15.07:919][514]LogTemp: Display: Cast Rejuvenate. Mana 2358 -> 1358, health 1639 -> 2139.
+[2026.12.05-16.15.14:762][670]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L60.
+[2026.12.05-16.15.15:274][814]LogTemp: Display: Verified L60's entrance opens from the original spawn.
+[2026.12.05-16.15.17:470][742]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.15.17:470][742]LogTemp: Display: Cast Rejuvenate. Mana 3979 -> 2979, health 819 -> 1319.
+[2026.12.05-16.15.17:470][742]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.15.17:470][743]LogTemp: Display: Cast Rejuvenate. Mana 2979 -> 1979, health 1025 -> 1525.
+[2026.12.05-16.15.25:937][715]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.05-16.15.25:937][716]LogTemp: Display: WAD spell feedback sound2009 volume255 area1 bytes13400.
+[2026.12.05-16.15.25:937][716]LogTemp: Display: Cast Lavawalk for 1500 mana.
+[2026.12.05-16.15.28:341][792]LogTemp: Display: Collected WAD item type 315. Count 2.
+[2026.12.05-16.15.28:341][792]LogTemp: Display: Verified the original L60 Cleric Rune 7.
+[2026.12.05-16.15.32:017][417]LogTemp: Display: WAD landing impact: source ZV -35840, raw normal damage 131, health 1279 -> 1151.
+[2026.12.05-16.15.32:038][425]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.05-16.15.32:247][508]LogTemp: Display: Ran imported WAD script activity 4.
+[2026.12.05-16.15.32:449][597]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.05-16.15.32:463][603]LogTemp: Display: Ran imported WAD script activity 4.
+[2026.12.05-16.15.32:623][676]LogTemp: Display: Verified L60's first statue faces the exit.
+[2026.12.05-16.15.32:662][691]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.05-16.15.32:925][801]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.05-16.15.33:327][977]LogTemp: Display: Ran imported WAD script activity 5.
+[2026.12.05-16.15.33:506][ 65]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.05-16.15.33:967][278]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.05-16.15.34:074][326]LogTemp: Display: Ran imported WAD script activity 6.
+[2026.12.05-16.15.34:267][413]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.05-16.15.34:285][421]LogTemp: Display: Ran imported WAD script activity 6.
+[2026.12.05-16.15.34:483][510]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.05-16.15.34:735][614]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.05-16.15.35:116][790]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.05-16.15.35:681][ 42]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.05-16.15.35:865][126]LogTemp: Display: Ran imported WAD script activity 8.
+[2026.12.05-16.15.36:053][214]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.05-16.15.36:343][346]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.05-16.15.36:756][529]LogTemp: Display: Ran imported WAD script activity 7.
+[2026.12.05-16.15.36:921][599]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.05-16.15.36:940][607]LogTemp: Display: Ran imported WAD script activity 7.
+[2026.12.05-16.15.37:123][696]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.05-16.15.37:140][704]LogTemp: Display: Ran imported WAD script activity 7.
+[2026.12.05-16.15.37:350][792]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.05-16.15.37:606][885]LogTemp: Display: Verified L60's five statues raise the original crossing.
+[2026.12.05-16.15.37:998][ 43]LogTemp: Display: Knight of Andrew Crossbowman combat: boss health 3000, player health 1219, distance 75.5. Player V(X=2789.93, Y=2010.25, Z=96.15), boss V(X=2747.30, Y=1947.95, Z=111.00), ready item 201, weapon -1.
+[2026.12.05-16.15.37:998][ 43]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_12. Strafe 0.
+[2026.12.05-16.15.37:998][ 43]LogTemp: Display: Campaign combat resources: map 60, point 123, mana 5810, runes [215], inventory open 0, blocking enemy None.
+[2026.12.05-16.15.38:000][ 44]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.15.38:000][ 44]LogTemp: Display: Used WAD item 801. Health 1219 -> 3719, food 855 -> 855.
+[2026.12.05-16.15.38:009][ 47]LogTemp: Display: L60 Walk 123 retraces 1 recorded grounded combat samples from V(X=2789.93, Y=2010.25, Z=96.15) toward V(X=2789.93, Y=2010.25, Z=96.15); pending goal V(X=2741.00, Y=1872.00).
+[2026.12.05-16.15.38:031][ 55]LogTemp: Display: WAD melee hit: raw damage 221, critical=0.
+[2026.12.05-16.15.38:142][109]LogTemp: Display: WAD melee hit: raw damage 242, critical=0.
+[2026.12.05-16.15.38:270][164]LogTemp: Display: WAD melee hit: raw damage 194, critical=0.
+[2026.12.05-16.15.38:413][217]LogTemp: Display: WAD melee hit: raw damage 172, critical=0.
+[2026.12.05-16.15.38:570][271]LogTemp: Display: WAD melee hit: raw damage 174, critical=0.
+[2026.12.05-16.15.38:730][325]LogTemp: Display: WAD melee hit: raw damage 229, critical=0.
+[2026.12.05-16.15.38:776][343]LogTemp: Display: Knight of Andrew Crossbowman combat: boss health 1802, player health 2855, distance 82.3. Player V(X=2754.41, Y=1904.09, Z=96.15), boss V(X=2744.00, Y=1822.49, Z=111.00), ready item 201, weapon 201.
+[2026.12.05-16.15.38:777][343]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_12. Strafe 0.
+[2026.12.05-16.15.38:777][343]LogTemp: Display: Campaign combat resources: map 60, point 123, mana 5810, runes [215], inventory open 0, blocking enemy NativeWadGuardian_12.
+[2026.12.05-16.15.38:885][379]LogTemp: Display: WAD melee hit: raw damage 239, critical=0.
+[2026.12.05-16.15.38:979][409]LogTemp: Display: L60 Walk 123 safely rejoins the same pending goal from V(X=2749.32, Y=1827.11, Z=96.15); discarding 67 combat samples without advancing the objective.
+[2026.12.05-16.15.39:917][782]LogTemp: Display: Knight of Andrew Crossbowman combat: boss health 3000, player health 1991, distance 125.1. Player V(X=2485.35, Y=2282.95, Z=96.15), boss V(X=2610.09, Y=2292.25, Z=110.85), ready item 201, weapon 201.
+[2026.12.05-16.15.39:917][782]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_8. Strafe 0.
+[2026.12.05-16.15.39:918][782]LogTemp: Display: Campaign combat resources: map 60, point 132, mana 5810, runes [215], inventory open 0, blocking enemy None.
+[2026.12.05-16.15.39:919][783]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2485.91, Y=2282.97, Z=96.15) toward V(X=2485.35, Y=2282.95, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.39:943][793]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2503.79, Y=2283.61, Z=96.15) toward V(X=2503.24, Y=2283.60, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.39:971][804]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2522.75, Y=2284.32, Z=96.15) toward V(X=2521.12, Y=2284.25, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.39:999][814]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2540.64, Y=2284.96, Z=96.15) toward V(X=2540.08, Y=2284.94, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:024][823]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2555.36, Y=2285.48, Z=96.15) toward V(X=2554.81, Y=2285.46, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:057][833]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2573.25, Y=2286.06, Z=96.15) toward V(X=2572.70, Y=2286.05, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:087][843]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2591.14, Y=2286.63, Z=96.15) toward V(X=2590.59, Y=2286.61, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:114][852]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2605.87, Y=2287.08, Z=96.15) toward V(X=2605.31, Y=2287.07, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:140][862]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2623.76, Y=2287.60, Z=96.15) toward V(X=2623.20, Y=2287.59, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:168][872]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2641.65, Y=2288.10, Z=96.15) toward V(X=2641.10, Y=2288.09, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:195][881]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2656.38, Y=2288.51, Z=96.15) toward V(X=2655.83, Y=2288.50, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:221][891]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2674.27, Y=2288.97, Z=96.15) toward V(X=2673.72, Y=2288.96, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:250][901]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2692.17, Y=2289.42, Z=96.15) toward V(X=2691.62, Y=2289.41, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:274][910]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2706.90, Y=2289.78, Z=96.15) toward V(X=2706.35, Y=2289.77, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:304][920]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2724.79, Y=2290.19, Z=96.15) toward V(X=2724.24, Y=2290.18, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:334][930]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2742.69, Y=2290.60, Z=96.15) toward V(X=2742.14, Y=2290.59, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:362][939]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.05-16.15.40:362][939]LogTemp: Display: Used WAD item 801. Health 1715 -> 3830, food 852 -> 852.
+[2026.12.05-16.15.40:367][941]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2761.14, Y=2291.01, Z=96.15) toward V(X=2760.03, Y=2290.99, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:392][951]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2779.04, Y=2291.37, Z=96.15) toward V(X=2778.48, Y=2291.36, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:422][961]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2796.94, Y=2291.73, Z=96.15) toward V(X=2796.38, Y=2291.72, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:449][972]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2815.91, Y=2292.10, Z=96.15) toward V(X=2814.28, Y=2292.07, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:484][982]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2833.81, Y=2292.44, Z=96.15) toward V(X=2833.25, Y=2292.43, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:507][991]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2848.54, Y=2292.71, Z=96.15) toward V(X=2847.99, Y=2292.70, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:531][  1]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2866.44, Y=2293.04, Z=96.15) toward V(X=2865.88, Y=2293.03, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:555][ 11]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2884.33, Y=2293.36, Z=96.15) toward V(X=2883.78, Y=2293.35, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.40:584][ 22]LogTemp: Display: L60 Walk 132 retraces 1 recorded grounded combat samples from V(X=2903.31, Y=2293.70, Z=96.15) toward V(X=2901.68, Y=2293.67, Z=96.15); pending goal V(X=3005.00, Y=2296.00).
+[2026.12.05-16.15.42:602][910]LogTemp: Display: Knight of Andrew Crossbowman combat: boss health 3000, player health 2396, distance 122.4. Player V(X=3836.57, Y=3520.65, Z=317.11), boss V(X=3958.26, Y=3533.77, Z=331.85), ready item 201, weapon 201.
+[2026.12.05-16.15.42:602][910]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_7. Strafe 0.
+[2026.12.05-16.15.42:602][910]LogTemp: Display: Campaign combat resources: map 60, point 150, mana 5810, runes [215], inventory open 0, blocking enemy None.
+[2026.12.05-16.15.42:603][910]LogTemp: Display: L60 Walk 150 retraces 1 recorded grounded combat samples from V(X=3837.13, Y=3520.64, Z=317.11) toward V(X=3836.57, Y=3520.65, Z=317.11); pending goal V(X=3975.00, Y=3518.00).
+[2026.12.05-16.15.42:631][921]LogTemp: Display: L60 Walk 150 retraces 1 recorded grounded combat samples from V(X=3858.17, Y=3520.74, Z=317.11) toward V(X=3857.62, Y=3520.75, Z=317.11); pending goal V(X=3975.00, Y=3518.00).
+[2026.12.05-16.15.42:766][973]LogTemp: Display: Ran imported WAD script activity 3.
+[2026.12.05-16.15.42:792][982]LogTemp: Display: Collected WAD item type 316. Count 2.
+[2026.12.05-16.15.42:794][983]LogTemp: Display: Verified the original L60 Cleric Rune 8 beside Andrew's relic.
+[2026.12.05-16.15.42:799][984]LogTemp: Display: Collected WAD item type 801. Count 3.
+[2026.12.05-16.15.42:801][985]LogTemp: Display: Verified the first authored L60 healing potion.
+[2026.12.05-16.15.42:804][986]LogTemp: Display: Collected WAD item type 801. Count 4.
+[2026.12.05-16.15.42:807][987]LogTemp: Display: Verified the second authored L60 healing potion.
+[2026.12.05-16.15.42:811][988]LogTemp: Display: Collected WAD item type 958. Count 1.
+[2026.12.05-16.15.42:814][989]LogTemp: Display: Verified the original Necklace of Andrew pickup.
+[2026.12.05-16.15.43:089][ 94]LogTemp: Display: Verified L60's pedestal opens the original exit gate.
+[2026.12.05-16.15.43:089][ 94]LogTemp: Display: WAD generator 3 released Knight of Andrew Crossbowman (1/5).
+[2026.12.05-16.15.43:648][337]LogTemp: Display: WAD generator 3 released Knight of Andrew Crossbowman (2/5).
+[2026.12.05-16.15.43:734][373]LogTemp: Display: Archived WAD level /Game/Maps/L60 on departure.
+[2026.12.05-16.15.43:734][373]LogTemp: Display: Entered WAD campaign form 20004.
+[2026.12.05-16.15.43:821][374]LogTemp: Display: WAD quest 1 concluded at L60. Success=1, gold=71.
+[2026.12.05-16.15.43:846][374]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/WadTown.
+[2026.12.05-16.15.43:848][374]LogTemp: Display: Quest replay journey passed: Andrew replayed after Undead through L25/L20/L60, new necklace consumed, 20 gold paid exactly once.
+[2026.12.05-16.15.43:871][375]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/WadTown.
+[2026.12.05-16.15.43:872][375]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.05-16.15.43:872][375]LogTemp: Display: L20 movement timing: 6806 sampled frames, 0 over 100 ms, longest 7.2 ms.
+[2026.12.05-16.15.43:872][375]LogTemp: Display: Native WAD port review finished

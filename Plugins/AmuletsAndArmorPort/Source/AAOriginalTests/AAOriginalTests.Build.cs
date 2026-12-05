@@ -20,6 +20,7 @@ public class AAOriginalTests : ModuleRules
         {
             "Projects",
             "InputCore",
+            "Json",
             "RHI",
             "RenderCore",
             "ProceduralMeshComponent"

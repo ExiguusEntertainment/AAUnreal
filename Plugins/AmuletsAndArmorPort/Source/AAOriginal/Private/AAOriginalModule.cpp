@@ -1348,6 +1348,16 @@ public:
                     extern bool StartNativeWadScriptAudioReview(UWorld*,const FString&);
                     bStarted=StartNativeWadScriptAudioReview(InWorld,Output);
                 }
+                else if (Review==TEXT("questreplayjourney"))
+                {
+                    extern bool StartNativeWadQuestReplayJourney(UWorld*,const FString&);
+                    bStarted=StartNativeWadQuestReplayJourney(InWorld,Output);
+                }
+                else if (Review==TEXT("questreplayshop")||Review==TEXT("questreplayreload"))
+                {
+                    extern bool StartNativeWadQuestReplayCommerceReview(UWorld*,const FString&,const FString&);
+                    bStarted=StartNativeWadQuestReplayCommerceReview(InWorld,Output,Review);
+                }
                 else if (Review.StartsWith(TEXT("questrecovery")))
                 {
                     extern bool StartNativeWadQuestRecoveryReview(UWorld*,const FString&,const FString&);

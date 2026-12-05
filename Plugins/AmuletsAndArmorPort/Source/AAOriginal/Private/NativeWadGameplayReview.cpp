@@ -2154,6 +2154,7 @@ namespace
         bool bCampaign = false;
         bool bFreshCampaign = false;
         bool bNamedCampaign = false;
+        bool bNamedL30CheckpointResume=false,bNamedL30Only=false;
         bool bNamedUIOnly = false;
         bool bNamedReload = false;
         bool bEarnedFinalCharacter = false;
@@ -8711,9 +8712,12 @@ namespace
             const bool bTown = Current.GetAuthGameMode<ANativeWadTownGameMode>() != nullptr;
             if (bTown && CampaignLaunch)
             {
-                if ((!bWholeCampaign && !Player.HasRestoredWadCheckpoint()) || Quest.ResultQuest != CampaignLaunch->Quest - 1 || !Quest.bSucceeded)
+                // StartQuest sets Active before the old Town world unloads.
+                // Keep waiting for its already accepted normal travel request.
+                if(NextPoint>=3&&Quest.Active==CampaignLaunch->Quest){return true;}
+                if ((!bWholeCampaign && !Player.HasRestoredWadCheckpoint()) || Quest.Active != INDEX_NONE)
                 {
-                    return Finish(&Player, TEXT("the next quest needs the previous successful Town Hall checkpoint"));
+                    return Finish(&Player, TEXT("quest selection needs a restored Town character with no active adventure"));
                 }
                 if (Quest.bShowResult)
                 {
@@ -8723,11 +8727,13 @@ namespace
                 {
                     return TickTownServices(Current, Player, Quest, true);
                 }
-                else if (NextPoint == 0 && Quest.Selected == CampaignLaunch->Quest - 1)
+                else if (NextPoint == 0)
                 {
-                    RecordTownCharacter(Player);
-                    Press(Player, EKeys::Right);
-                    ++NextPoint;
+                    // Earlier quests and legitimate repeats remain selectable.
+                    // Use the normal selector rather than assuming ResultQuest+1.
+                    if(Quest.Selected!=CampaignLaunch->Quest)
+                    {Press(Player,Quest.Selected>CampaignLaunch->Quest?EKeys::Left:EKeys::Right);}
+                    else{RecordTownCharacter(Player);++NextPoint;}
                 }
                 else if (NextPoint == 1 && Quest.Selected == CampaignLaunch->Quest)
                 {
@@ -16505,6 +16511,25 @@ namespace
             {
                 return true;
             }
+            if(bNamedL30CheckpointResume)
+            {
+                if(!Player->HasRestoredWadCheckpoint()){return true;}
+                const auto* Travel=Player->GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
+                const TActorIterator<ANativeWadLevel> Level(Current);FVector2D Gate,Floor;
+                if(!Current->GetMapName().EndsWith(TEXT("L30"))||!Travel||Travel->Quest.Active!=0
+                    ||Player->GetCharacterSlot()!=0||Player->GetCharacterName()!=TEXT("Loop9 Priest?")||Player->IsDefeated()
+                    ||!Level||!Level->GetSectorSurfaceHeights(129,Gate)||!FMath::IsNearlyEqual(Gate.Y,120.0,0.05)
+                    ||!Level->GetSectorSurfaceHeights(176,Floor)||!FMath::IsNearlyEqual(Floor.X,0.0,0.05))
+                {return Finish(Player,TEXT("bounded L30 continuation requires its actual earned post-switch checkpoint"));}
+                int32 Checkpoint=INDEX_NONE;
+                for(int32 I=0;I<UE_ARRAY_COUNT(SliceRoute);++I){if(SliceRoute[I].Action==EAction::Checkpoint){Checkpoint=I;break;}}
+                if(Checkpoint==INDEX_NONE){return Finish(Player,TEXT("L30 route checkpoint was not found"));}
+                NextPoint=Checkpoint+1;Stage=EStage::Spawn;SourceWorld=Current;
+                SliceStartingBerries=Player->GetItemCount(NativeWadRules::Berry);StartingExperience=Player->GetExperience();
+                SliceProgressTime=Current->GetTimeSeconds();bNamedL30CheckpointResume=false;
+                UE_LOG(LogTemp,Display,TEXT("Resumed actual earned L30 checkpoint at step %d, %s, HP %d MP %d XP %d; no supplied state, stop at L301."),
+                    NextPoint,*Player->GetActorLocation().ToCompactString(),Player->GetHealth(),Player->GetMana(),Player->GetExperience());
+            }
             if (bNamedRavineResume)
             {
                 if (!Player->HasRestoredWadCheckpoint()) { return true; }
@@ -16582,9 +16607,10 @@ namespace
                     if (!Save) { return Finish(Player, TEXT("the final campaign checkpoint is missing")); }
                     const FURL SavedURL(nullptr, *(Save->LevelPackage + TEXT("?") + Save->PlayerOptions), TRAVEL_Absolute);
                     const int32 SavedExperience = FCString::Atoi(SavedURL.GetOption(TEXT("WadXP="), TEXT("-1")));
+                    const int32 SavedLevel = FCString::Atoi(SavedURL.GetOption(TEXT("WadLevel="), TEXT("-1")));
                     // Combat choices and earned Store purchases change XP and change remaining copper.
                     // Verify exact restoration against the saved result, plus the campaign reward floor.
-                    if (Player->GetCharacterClass() != 4 || Player->GetCharacterLevel() != 8
+                    if (Player->GetCharacterClass() != 4 || Player->GetCharacterLevel() != SavedLevel
                         || Player->GetExperience() != SavedExperience || SavedExperience < 825122 || Quest.Active != INDEX_NONE
                         || Quest.ResultQuest != 6 || !Quest.bSucceeded || !Quest.bShowResult
                         || Quest.GetWalletCopper() != Save->Quest.GetWalletCopper() || Quest.GetWalletCopper() < 10000
@@ -16609,8 +16635,8 @@ namespace
                 if (Quest.Gold != CampaignGoldBeforeExit || Player->GetExperience() != ExperienceBeforeTravel
                     || Quest.Active != INDEX_NONE || !Player->SaveWadCheckpoint(TEXT("NativeWadOriginalClassCampaignCompleteReview")))
                 { return Finish(Player, TEXT("dismissing the final result repeated a reward or could not save")); }
-                UE_LOG(LogTemp, Display, TEXT("Verified original-class campaign restart: Priest level 8, XP %d, wallet %lld copper, seven completed returns, consumed final orb, and no duplicate reward after normal result dismissal."),
-                    Player->GetExperience(), Quest.GetWalletCopper());
+                UE_LOG(LogTemp, Display, TEXT("Verified original-class campaign restart: Priest level %d, XP %d, wallet %lld copper, all seven quests completed, consumed final orb, and no duplicate reward after normal result dismissal."),
+                    Player->GetCharacterLevel(), Player->GetExperience(), Quest.GetWalletCopper());
                 return Finish(Player);
             }
             if (bScriptDoorLockReload)
@@ -16789,11 +16815,13 @@ namespace
                     UE_LOG(LogTemp, Display, TEXT("Entered native L301 at source player start (3440, 2944)."));
                     if (bSlice)
                     {
-                        UE_LOG(LogTemp, Display, TEXT("Completed continuous L30 gameplay slice. L301 arrival: level %d, health %d/%d, mana %d/%d, food %d, XP %d/%d, starter weapon ready."),
+                        UE_LOG(LogTemp, Display, TEXT("%s L301 arrival: level %d, health %d/%d, mana %d/%d, food %d, XP %d/%d, starter weapon ready."),
+                            bNamedL30Only?TEXT("Completed bounded earned L30 continuation."):TEXT("Completed continuous L30 gameplay slice."),
                             Player->GetCharacterLevel(), Player->GetHealth(), Player->GetMaxHealth(), Player->GetMana(), Player->GetMaxMana(),
                             Player->GetFood(), Player->GetExperience(), Player->GetExperienceNeeded());
                     }
                 }
+                if(bNamedL30Only){return Finish(Player);}
                 if (bFreshCampaign)
                 {
                     BeginCampaignMap(*Current, *Player);
@@ -17052,9 +17080,15 @@ bool StartNativeWadRiverReview(UWorld* World, const FString& OutputPath, int32 I
 
 bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int32 ImageSize, const FString& Mode)
 {
+    const bool bL30Checkpoint=Mode==TEXT("namedl30checkpoint");
     const bool bWholeCampaign = Mode == TEXT("freshcampaignchain") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume");
-    const bool bNamedCampaign = Mode == TEXT("namedcampaign") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume") || Mode == TEXT("namedfirstquestresume") || Mode == TEXT("namedcharacterui") || Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal");
-    const bool bFreshCampaign = Mode == TEXT("freshcampaign") || bWholeCampaign || bNamedCampaign;
+    const bool bNamedCampaign = bL30Checkpoint || Mode == TEXT("namedcampaign") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume") || Mode == TEXT("namedfirstquestresume") || Mode == TEXT("namedcharacterui") || Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal");
+    const bool bFreshCampaign = !bL30Checkpoint&&(Mode == TEXT("freshcampaign") || bWholeCampaign || bNamedCampaign);
+    if(bL30Checkpoint)
+    {
+        FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
+        if(!World||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT(""))).IsEmpty()||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13"))){return false;}
+    }
     const bool bCampaignChain = bWholeCampaign || (Mode.StartsWith(TEXT("campaign")) && Mode.EndsWith(TEXT("chain")));
     const bool bCampaignMovementSample = Mode == TEXT("campaignl20timing");
     const FString CampaignMode = bCampaignMovementSample ? TEXT("campaignl20") : bCampaignChain ? Mode.LeftChop(5) : Mode;
@@ -17187,7 +17221,7 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
         : bNotes ? (Mode == TEXT("notesreload") ? TEXT("L301") : TEXT("L30"))
         : bInventory || bItemUse || bEconomy || bRanged || bWand || bAmmo || bDispel || bRuneProjectile || bConfusion || bResistance || bUtility || bPoisonCure || bOptions || bJewelry || bLook || bRevive || bMusic || bCharacter
             || Mode == TEXT("classequipment") || Mode == TEXT("elementalmelee") || Mode == TEXT("projectilewands") || Mode == TEXT("runeownership") || Mode == TEXT("runelegacy") ? TEXT("L30")
-        : bL22Journey || bDoorReload ? TEXT("L31")
+        : bL30Checkpoint ? TEXT("L30") : bL22Journey || bDoorReload ? TEXT("L31")
         : bL22Trap || TownReview == ETownReview::Tour || TownReview == ETownReview::Failure ? TEXT("L22")
         : bLiftCheckpoint ? TEXT("L151") : TEXT("L531");
     if (!Context || !World->GetMapName().EndsWith(StartMap))
@@ -17291,6 +17325,8 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     Review->bFreshCampaign = bFreshCampaign;
     Review->bWholeCampaign = bWholeCampaign;
     Review->bNamedCampaign = bNamedCampaign;
+    if(bL30Checkpoint)
+    {Review->bSlice=true;Review->bCampaign=true;Review->NamedStage=6;Review->bNamedSuppliesPrepared=true;Review->bNamedL30CheckpointResume=true;Review->bNamedL30Only=true;}
     if (bNamedTacticsDiagnostic)
     {
         Review->bNamedCampaign = true;
