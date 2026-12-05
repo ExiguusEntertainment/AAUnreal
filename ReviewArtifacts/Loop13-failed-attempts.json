@@ -61,6 +61,11 @@
                          "name":  "Loop13-Fresh-20261205-12",
                          "passed":  false,
                          "outcome":  "Both early quests and L34 passed continuously; L151 Walk18 repeated generic combat inventory-open/retrace-close conflict until defeat. Readiness input sequencing is being corrected without changing gameplay."
+                     },
+                     {
+                         "name":  "Loop13-Fresh-20261205-13",
+                         "passed":  false,
+                         "outcome":  "L22 journal collected, then poison defeat on return: optional Confuse starved healing/ward after long recovery expired Blood Shield. Owned cures had already been legitimately consumed. Correcting review-controller survival and cooldown priority."
                      }
                  ]
 }

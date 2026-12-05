@@ -2682,10 +2682,11 @@ namespace
             int32 PlatePoint=INDEX_NONE;
             for(int32 I=0;I<UE_ARRAY_COUNT(L22TownRoute);++I)
             {if(L22TownRoute[I].Action==EL22Action::Plate){PlatePoint=I;break;}}
-            FVector2D PhysicalExitGate;
+            FVector2D PhysicalExitGate, JournalPassage;
             if(bNamedCampaign&&PlatePoint!=INDEX_NONE&&NextPoint>=PlatePoint-4&&NextPoint<=PlatePoint
-                &&Player.GetItemCount(NativeWadRules::JugurthaJournal)==1&&Level->GetWadScriptBlockCount(1)==1
+                &&Player.GetItemCount(NativeWadRules::JugurthaJournal)==1
                 &&Level->FindWadSector(Position)==163&&Level->GetSectorSurfaceHeights(193,PhysicalExitGate)
+                &&Level->GetSectorSurfaceHeights(15,JournalPassage)&&FMath::IsNearlyEqual(JournalPassage.Y,100.0,0.01)
                 &&PhysicalExitGate.Equals({280,380},0.01))
             {
                 Stop(Player);SetCombatStrafe(Player,0);
@@ -2698,6 +2699,8 @@ namespace
                 return true;
             }
             const bool bLeavePlateRim=bNamedL22PlateRimVerified&&NextPoint>=PlatePoint+1&&NextPoint<=PlatePoint+2;
+            if(bNamedCampaign&&!bLeavePlateRim&&ControlNamedL22Survival(Current,Player))
+            {RiverProgressTime=FPlatformTime::Seconds();return true;}
             if(bNamedCampaign&&!bLeavePlateRim&&ControlNamedL22PoisonGroup(Current,Player))
             {RiverProgressTime=FPlatformTime::Seconds();return true;}
             if (bNamedCampaign&&!bLeavePlateRim&&HandleNamedQuestCombat(Current,Player))
@@ -2741,6 +2744,10 @@ namespace
             const FL22RouteStep& Step = L22TownRoute[NextPoint];
             if (FPlatformTime::Seconds() - RiverProgressTime > 28.0)
             {
+                FVector2D ExitState;
+                Level->GetSectorSurfaceHeights(193,ExitState);
+                UE_LOG(LogTemp,Error,TEXT("L22 stalled exit state: gate 193 %s, activity 1 blocks %d, journal count %d, plate-rim verified %d."),
+                    *ExitState.ToString(),Level->GetWadScriptBlockCount(1),Player.GetItemCount(NativeWadRules::JugurthaJournal),bNamedL22PlateRimVerified);
                 UE_LOG(LogTemp, Error, TEXT("L22 route stalled at %d moving toward %s, sector %d, action %d, health %d."),
                     NextPoint, *Step.Target.ToString(), Level->FindWadSector(Position), int32(Step.Action), Player.GetHealth());
                 return Finish(&Player, TEXT("the L22 town route stopped making progress"));
@@ -10041,6 +10048,38 @@ namespace
             return false;
         }
 
+        bool ControlNamedL22Survival(UWorld& Current,ANativeWadPlayer& Player)
+        {
+            if(!NamedL22BookApproach(Current)){return false;}
+            bool ActivePoisonThreat=false;
+            for(TActorIterator<ANativeWadGuardian> Enemy(&Current);Enemy;++Enemy)
+            {
+                if((Enemy->GetSourceType()==46075||Enemy->GetSourceType()==33787)
+                    &&!Enemy->IsDefeated()&&!Enemy->IsHidden()&&Enemy->HasAcquiredTarget()
+                    &&Enemy->CanSeePlayer(Player)
+                    &&FVector::DistSquared2D(Player.GetActorLocation(),Enemy->GetActorLocation())<FMath::Square(160.0))
+                {ActivePoisonThreat=true;break;}
+            }
+            if(!ActivePoisonThreat&&Player.GetPoisonLevel()==0){return false;}
+            // Emergency owned supplies and spells must precede optional Confuse.
+            // A long safe mana rest may have expired the paid poison ward.
+            if(Player.GetPoisonLevel()>=50&&Player.GetItemCount(807)>0)
+            {
+                Stop(Player);SetCombatStrafe(Player,0);
+                if(Player.GetReadyItem()!=807||Player.IsInventoryOpen()){ReadyCampaignItem(Player,807);}
+                else{Press(Player,EKeys::LeftControl);}
+                return true;
+            }
+            if(Player.GetHealth()<Player.GetMaxHealth()/2&&Player.GetMana()>NativeWadRules::RejuvenateCost)
+            {CastCampaignRejuvenate(Player);return true;}
+            if(Player.HasRune(2)&&Player.HasRune(5)&&Player.GetMana()>1100
+                &&Player.GetOwnedEffectRemaining(TEXT("spell:81"))<15.0)
+            {CastNamedBloodShield(Player,1050);return true;}
+            if(Player.GetHealth()<Player.GetMaxHealth()*3/4&&Player.GetMana()>NativeWadRules::RejuvenateCost)
+            {CastCampaignRejuvenate(Player);return true;}
+            return false;
+        }
+
         bool ControlNamedL22PoisonGroup(UWorld& Current,ANativeWadPlayer& Player)
         {
             const double Now=Current.GetTimeSeconds();
@@ -10173,6 +10212,10 @@ namespace
             }
             if (Threat&&ControlInsteadOfChase(*Threat)&&CanConfuse)
             {
+                // Continue the actual route between control casts. Holding
+                // here throughout the cooldown can pin a poisoned player in
+                // melee and starve the route's recovery/protection decisions.
+                if(Current.GetTimeSeconds()<NamedConfuseCastAt){return false;}
                 // Original Cleric Confuse (75/code25) breaks acquisition. The
                 // quest can pass the ravine's ranged ambush using this control.
                 Stop(Player);SetCombatStrafe(Player,0);
