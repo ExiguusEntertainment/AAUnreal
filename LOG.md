@@ -727,3 +727,8 @@ Loop 11 in progress: source descriptor feedback import/runtime consumers, origin
 - The renewed named L64 diagnostic now passes: it defeats both Blue Barbarians with actual attacks, reopens timed door 38 through three normal E presses, completes the authored lift/exit route and reaches L65 with the earned character. This is an explicitly resumed diagnostic, not continuous campaign proof. The next full attempt will start empty again using the tested controller changes.
 
 - Reusable recent-door association also passes the same named L64 diagnostic: two ordinary Barbarian defeats, three normal E retries, actual arrival in L65. Association requires the recently completed imported door, nearby level collision, the same view-ray target and insufficient headroom; it expires after crossing/unrelated actions. Collision, door timing, player dimensions, NPC AI and damage remain unchanged. Evidence: ReviewArtifacts/Loop13-L64-diagnostic.json.
+
+### Loop 13 - safe L30 return to pending waypoint
+- Fresh attempt 04 stopped at a trap gate that closed behind combat. The pending Walk 43 remained on the player's current side of the gate.
+- Added a review-controller rejoin only when the actual player capsule has a clear path, a clear destination, and safe ground sampled every eight units. It retains the pending objective and uses ordinary walking; no gameplay, collision, or gate rules changed.
+- Game Development build passed; staged and source executable SHA256 values match. A new empty-profile campaign run is required before calling this verified.

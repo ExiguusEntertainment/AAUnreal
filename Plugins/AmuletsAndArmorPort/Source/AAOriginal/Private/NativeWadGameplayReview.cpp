@@ -9445,6 +9445,37 @@ namespace
             return true;
         }
 
+        bool RejoinNamedSliceWalk(UWorld& Current,ANativeWadLevel& Level,ANativeWadPlayer& Player)
+        {
+            if(!bNamedCampaign||bSecondMap||bRiverReview||!Current.GetMapName().EndsWith(TEXT("L30"))
+                ||NextPoint<0||NextPoint>=UE_ARRAY_COUNT(SliceRoute)||SliceRoute[NextPoint].Action!=EAction::Walk
+                ||NamedCombatWalk.IsEmpty()||!Player.GetCharacterMovement()->IsMovingOnGround()) {return false;}
+            const FVector Start=Player.GetActorLocation();
+            const FVector Goal(SliceRoute[NextPoint].Target.X,SliceRoute[NextPoint].Target.Y,Start.Z);
+            const double Distance=FVector::Dist2D(Start,Goal);
+            if(Distance>256.0){return false;}
+            const auto* Capsule=Player.GetCapsuleComponent();
+            FCollisionQueryParams Query(SCENE_QUERY_STAT(NamedSliceWalkRejoin),false,&Player);
+            FHitResult Hit;
+            const auto Shape=FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(),Capsule->GetScaledCapsuleHalfHeight());
+            const FCollisionResponseParams Response(Capsule->GetCollisionResponseToChannels());
+            if(Current.SweepSingleByChannel(Hit,Start,Goal,FQuat::Identity,ECC_Pawn,Shape,Query,Response)
+                ||Current.OverlapBlockingTestByChannel(Goal,FQuat::Identity,ECC_Pawn,Shape,Query,Response)){return false;}
+            const int32 Samples=FMath::Max(1,FMath::CeilToInt(Distance/8.0));
+            for(int32 I=0;I<=Samples;++I)
+            {if(!SafeCombatGround(Level,Player,FMath::Lerp(Start,Goal,double(I)/Samples))){return false;}}
+            // Activity15 can close the thin sector162 gate behind a fight.
+            // Do not require reversing that incidental chase when the same
+            // still-pending authored Walk has a clear, safe route from here.
+            UE_LOG(LogTemp,Display,TEXT("Named L30 returns to pending Walk %d at %s through verified clear %.1f-unit capsule path; discarding %d obsolete chase points, no objective advanced."),
+                NextPoint,*Goal.ToCompactString(),Distance,NamedCombatWalk.Num());
+            NamedCombatWalk.Reset();NamedCombatTarget.Reset();bNamedCombatReturning=false;
+            NamedReturnCount=INDEX_NONE;
+            Stop(Player);SetCombatStrafe(Player,0);
+            if(bCombatBacking){SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false;}
+            return true;
+        }
+
         bool HandleNamedQuestCombat(UWorld& Current,ANativeWadPlayer& Player)
         {
             using namespace NativeWadRules;
@@ -9626,6 +9657,7 @@ namespace
             // aiming straight through its intervening wall would stall.
             if (!NamedCombatWalk.IsEmpty())
             {
+                if(CombatLevel&&RejoinNamedSliceWalk(Current,**CombatLevel,Player)){return false;}
                 bNamedCombatReturning=true;
                 const FVector2D Here(Player.GetActorLocation());
                 const double RemainingDistance=FVector2D::Distance(Here,NamedCombatWalk.Last());
