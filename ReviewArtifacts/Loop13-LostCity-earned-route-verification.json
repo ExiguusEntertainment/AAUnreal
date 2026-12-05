@@ -1,0 +1,24 @@
+﻿{
+    "scope":  "Successive earned-state diagnostics through Lost City, not one fresh campaign process",
+    "passed":  true,
+    "logs":  [
+                 "Saved/Logs/Loop13-CityStair-LostCity.log",
+                 "Saved/Logs/Loop13-RailCombat-LostCity.log",
+                 "Saved/Logs/Loop13-ApolloWard-L72.log"
+             ],
+    "l74ActualKnightSwitchDoorsAndExit":  true,
+    "l73ActualLegionariesThreeFlightPotionsAndPlates":  true,
+    "l73RealFlightExpiryAndHazardAwareCombat":  true,
+    "l73ActualRecoveryAndReturnDoors":  true,
+    "l72OwnedFrostCoat":  true,
+    "l72ActualPortalAndWand":  true,
+    "actualWandDamageToApollo":  1000,
+    "shotHorizontalDistance":  637.2,
+    "quest":  5,
+    "rewardGold":  75,
+    "rewardXP":  0,
+    "finalSegmentExecutableSha256":  "D549D34A66628C5BC21FB7365709FAA5C2E95E2E9663E030D9A50FDC40F98F40",
+    "town5SaveSha256":  "7393D8C9622B3AEDD1421D43CC9E1B511E646A48C0A21A448621BDC687A71659",
+    "gameplayRulesChanged":  false,
+    "freshContinuityProof":  false
+}

@@ -1009,8 +1009,12 @@ namespace
         {ECampaignAction::OpenDoor, {0, 0, 65}, 24}, {ECampaignAction::Walk, {-929, 457, 0}},
         {ECampaignAction::Walk, {-1250, 438, 0}}, {ECampaignAction::Use, {-1290, 438, 43}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 187}, {ECampaignAction::Walk, {-1321, 465, 0}},
-        {ECampaignAction::Walk, {-1361, 545, 0}}, {ECampaignAction::Walk, {-1345, 737, 0}},
-        {ECampaignAction::Walk, {-1425, 1249, 0}}, {ECampaignAction::Walk, {-1425, 1553, 0}},
+        {ECampaignAction::Walk, {-1361, 545, 0}},
+        // Approach the 24-unit intermediate stair before the raised west
+        // triangle; the old apex clipped a direct 48-unit step.
+        {ECampaignAction::Walk, {-1344, 680, 0}, 2}, {ECampaignAction::Walk, {-1312, 800, 0}, 2},
+        {ECampaignAction::Walk, {-1312, 1056, 0}, 2}, {ECampaignAction::Walk, {-1440, 1136, 0}, 2},
+        {ECampaignAction::Walk, {-1425, 1249, 0}, 2}, {ECampaignAction::Walk, {-1425, 1553, 0}},
         {ECampaignAction::Walk, {-2017, 2050, 0}}, {ECampaignAction::Use, {-2040, 2081, 27}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 127}, {ECampaignAction::Walk, {-2145, 2241, 0}},
         {ECampaignAction::Walk, {-2145, 2430, 0}},
@@ -1069,6 +1073,7 @@ namespace
         {ECampaignAction::Walk, {-3825, 1346, 0}},
         {ECampaignAction::CrossDoor, {-3728, 1346, 19}, 150, TEXT("the plate-wing return door"), {-3825, 1346}},
         {ECampaignAction::Walk, {-3329, 1328, 0}},
+        {ECampaignAction::FlightEnded, {}, INDEX_NONE, TEXT("L73 flight expires before the rolling boulder lane")},
         {ECampaignAction::Walk, {-3260, 866, 0}},
         {ECampaignAction::WaitBoulder, {-3180, -3050, 0}, 223, TEXT("L73's boulder clears the return route")},
         {ECampaignAction::CrossDoor, {-3260, 776, 59}, 249, TEXT("the return door beyond L73's boulder"), {-3260, 866}},
@@ -2280,6 +2285,7 @@ namespace
         int32 L34WalkCombatPoint = INDEX_NONE;
         double L34WalkCombatStarted = 0.0;
         double CampaignWalkConfuseAt = 0.0;
+        double CampaignBoulderTraceAt = 0.0;
         TMap<TWeakObjectPtr<ANativeWadGuardian>, double> CampaignTargetConfuseAt;
         double L34UnsafeCombatLogAt = 0.0;
         int32 CampaignRecentDoor = INDEX_NONE;
@@ -2540,6 +2546,7 @@ namespace
             L34WalkCombatPoint = INDEX_NONE;
             L34WalkCombatStarted = 0.0;
             CampaignWalkConfuseAt = 0.0;
+            CampaignBoulderTraceAt = 0.0;
             CampaignTargetConfuseAt.Reset();
             L34UnsafeCombatLogAt = 0.0;
             bLighthouseEntranceRejoining = false;
@@ -6333,6 +6340,34 @@ namespace
                 : bNamedMeleeKite ? 84.0 : bL70MeleeArcher ? 54.0 : bLegionaryOrArcher || bShadow ? 74.0 : bSkeleton ? 64.0 : 54.0;
             bool bAdvance = !bBossSideStep && !(Strafe != 0 && !bL70ArcherDodgeAdvance && !bNamedDodgeAdvance)
                 && !bBack && (Distance > Reach || bL70ArcherDodgeAdvance || bNamedDodgeAdvance);
+            if(bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==73)
+            {
+                const FVector2D Forward=(FVector2D(Target)-FVector2D(Player.GetActorLocation())).GetSafeNormal();
+                const FVector2D Right(-Forward.Y,Forward.X);
+                const FVector2D Motion=Forward*((bAdvance?1.0:0.0)-(bBack?1.0:0.0))+Right*Strafe;
+                const FVector2D Start(Player.GetActorLocation()),Candidate=Start+Motion.GetSafeNormal()*32.0;
+                for(TActorIterator<ANativeWadGuardian> Hazard(Player.GetWorld());!Motion.IsNearlyZero()&&Hazard;++Hazard)
+                {
+                    const auto& Rail=Hazard->GetEncounterProfile();
+                    if(Hazard->IsHidden()||!Hazard->IsActorTickEnabled()||Rail.RailStart==Rail.RailEnd){continue;}
+                    const FVector2D RailOrigin=CombatLevel?FVector2D(CombatLevel->GetActorLocation()):FVector2D::ZeroVector;
+                    const FVector2D RailStart=RailOrigin+Rail.RailStart,Axis=Rail.RailEnd-Rail.RailStart;
+                    const auto RailDistance=[&](const FVector2D& Point)
+                    {
+                        const double Fraction=FMath::Clamp(FVector2D::DotProduct(Point-RailStart,Axis)/Axis.SizeSquared(),0.0,1.0);
+                        return FVector2D::Distance(Point,RailStart+Axis*Fraction);
+                    };
+                    const double Clearance=Rail.CollisionRadius+Player.GetCapsuleComponent()->GetScaledCapsuleRadius()+16.0;
+                    if(RailDistance(Candidate)<Clearance&&RailDistance(Candidate)<RailDistance(Start))
+                    {
+                        // Finish the nearby fight from the safe side of the
+                        // rolling lane instead of kiting back into its path.
+                        bAdvance=false;bBack=false;Strafe=0;
+                        ClearCampaignCombatMovement(Player);Stop(Player);
+                        break;
+                    }
+                }
+            }
             TOptional<double> L34FallVelocity;
             if (!SafeL34CombatMovement(Player, Target, bAdvance, bBack, Strafe))
             {
@@ -7160,7 +7195,7 @@ namespace
                 ||!Player.HasRune(8)||!Player.HasRune(9)){return false;}
             const FVector Position=Player.GetActorLocation();
             const bool Electric=CampaignRoute->Map==12&&Position.X<-2500&&Position.Y>3400&&Position.Z<-450;
-            const bool Fire=CampaignRoute->Map==41;
+            const bool Fire=CampaignRoute->Map==41||CampaignRoute->Map==72;
             if(!Electric&&!Fire){return false;}
             const FString Pattern=Electric?TEXT("589"):TEXT("189");
             if(!Player.HasRune(Electric?5:1)){return false;}
@@ -7215,7 +7250,7 @@ namespace
             {
                 const double Distance = FVector::DistSquared2D(Player.GetActorLocation(), Enemy->GetActorLocation());
                 const double* TargetReadyAt=CampaignTargetConfuseAt.Find(TWeakObjectPtr<ANativeWadGuardian>(*Enemy));
-                if(TargetReadyAt&&Now<*TargetReadyAt){continue;}
+                if((Undead||Temple)&&TargetReadyAt&&Now<*TargetReadyAt){continue;}
                 if (!IsOptionalCampaignWalkEncounter(Player, **Enemy) || !CampaignWalkCreature(Player, *Enemy)
                     || !Enemy->HasAcquiredTarget() || !Enemy->CanSeePlayer(Player) || Distance >= RangeSquared
                     || FMath::Abs(Enemy->GetActorLocation().Z - Player.GetActorLocation().Z) >= (Church||Undead||Temple?200.0:45.0)) { continue; }
@@ -8933,6 +8968,20 @@ namespace
             }
             const FCampaignAction& Step = Actions[NextPoint];
             bCampaignWalkAction=bNamedCampaign&&Step.Action==ECampaignAction::Walk;
+            if(bNamedCampaign&&CampaignRoute->Map==73&&Current.GetTimeSeconds()>=CampaignBoulderTraceAt
+                &&Player.GetActorLocation().Y>650&&Player.GetActorLocation().Y<950)
+            {
+                CampaignBoulderTraceAt=Current.GetTimeSeconds()+1.0;
+                for(TActorIterator<ANativeWadGuardian> Hazard(&Current);Hazard;++Hazard)
+                {
+                    const auto& RailProfile=Hazard->GetEncounterProfile();
+                    if(RailProfile.RailStart==RailProfile.RailEnd){continue;}
+                    UE_LOG(LogTemp,Display,TEXT("L73 rail trace: step %d, time %.2f, player %s velocity %s walk limit %.1f flying %d; %s at %s speed %.1f rail %s -> %s."),
+                        NextPoint,Current.GetTimeSeconds(),*Player.GetActorLocation().ToCompactString(),*Player.GetVelocity().ToCompactString(),
+                        Player.GetCharacterMovement()->MaxWalkSpeed,Player.CanFly(),*Hazard->GetName(),*Hazard->GetActorLocation().ToCompactString(),
+                        RailProfile.WalkSpeed,*RailProfile.RailStart.ToString(),*RailProfile.RailEnd.ToString());
+                }
+            }
             const bool bLiftWindow=CampaignRoute->Map==41
                 &&((Step.Action==ECampaignAction::Floor&&Step.Index==271)
                     ||(Step.Action==ECampaignAction::Walk&&Step.Target.X==1856
