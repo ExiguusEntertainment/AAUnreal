@@ -1,0 +1,17 @@
+﻿{
+    "scope":  "Resumed original earned L60 arrival; not fresh campaign proof",
+    "passed":  true,
+    "profile":  "Saved/Loop13GroundingProgressionDiagnostic-01",
+    "log":  "Saved/Logs/Loop13-Rune7-L60.log",
+    "originalRune315PickedUp":  true,
+    "unlockedDoor209UsedNormally":  true,
+    "ownedLavawalk215Used":  true,
+    "quest":  1,
+    "rewardGold":  20,
+    "rewardXP":  0,
+    "sourceCppSha256":  "B2DF3C17A868E69260F450AA59801FBD25B9A50B2650C2CF8ABA1C8C1146DBA9",
+    "executableSha256":  "3FB7CA90282613E43EACF738B5E4C093FC34DB63F6ACEECFA8E6DC7A98A9CB36",
+    "sourceGameplayChanged":  false,
+    "seededItems":  false,
+    "continuousCampaignProof":  false
+}

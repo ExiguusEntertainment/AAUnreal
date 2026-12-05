@@ -495,7 +495,7 @@ namespace
     enum class ETempleReview { None, Launch, L51, L52, Reload };
     enum class ECampaignAction { Place, Walk, Jump, Use, Floor, Ceiling, OpenDoor, HealthAtLeast, Pickup, Defeat, Frame,
         Rejuvenate, ManaAtLeast, StatueAngle, Checkpoint, Teleport, CeilingAtMost, TouchSector, DefeatCreature,
-        UseFlightItem, Fly, JumpPickup, FlightEnded, CornerJump, UseLockedDoor, CrossDoor, FireWand, WaitBoulder, VariableEquals, WaterWalk };
+        UseFlightItem, Fly, JumpPickup, FlightEnded, CornerJump, UseLockedDoor, CrossDoor, FireWand, WaitBoulder, VariableEquals, WaterWalk, LavaWalk };
 
     struct FCampaignAction
     {
@@ -663,7 +663,26 @@ namespace
         {ECampaignAction::Walk, {1117, -912, 0}}, {ECampaignAction::Walk, {1333, -736, 0}},
         {ECampaignAction::Walk, {1429, -752, 0}}, {ECampaignAction::Walk, {1453, -792, 0}},
         {ECampaignAction::Walk, {1469, -936, 0}}, {ECampaignAction::Walk, {1493, -960, 0}},
-        {ECampaignAction::Walk, {2509, -960, 0}}, {ECampaignAction::Walk, {2621, -944, 0}},
+        {ECampaignAction::Walk, {2509, -960, 0}},
+        // The original Cleric Rune 7 unlocks Earthbind for the later flying
+        // encounters. Reach its side room through the unlocked southern door.
+        {ECampaignAction::ManaAtLeast, {}}, {ECampaignAction::LavaWalk, {}},
+        {ECampaignAction::Walk, {2448, -960, 0}}, {ECampaignAction::Walk, {2448, -1048, 0}},
+        {ECampaignAction::Walk, {2448, -1192, 0}}, {ECampaignAction::Use, {2448, -1232, 190}},
+        {ECampaignAction::OpenDoor, {0, 0, 100}, 209}, {ECampaignAction::Walk, {2448, -1280, 0}},
+        {ECampaignAction::Walk, {2448, -1344, 0}}, {ECampaignAction::Walk, {1984, -1344, 0}},
+        {ECampaignAction::Walk, {1984, -1504, 0}}, {ECampaignAction::Walk, {1696, -1504, 0}},
+        {ECampaignAction::Walk, {1696, -1248, 0}}, {ECampaignAction::Walk, {1568, -1216, 0}},
+        {ECampaignAction::Walk, {1328, -1216, 0}},
+        {ECampaignAction::Pickup, {1292, -1234, 0}, 315, TEXT("the original L60 Cleric Rune 7")},
+        {ECampaignAction::Walk, {1328, -1216, 0}}, {ECampaignAction::Walk, {1568, -1216, 0}},
+        {ECampaignAction::Walk, {1696, -1248, 0}}, {ECampaignAction::Walk, {1696, -1504, 0}},
+        {ECampaignAction::Walk, {1984, -1504, 0}}, {ECampaignAction::Walk, {1984, -1344, 0}},
+        {ECampaignAction::Walk, {2448, -1344, 0}}, {ECampaignAction::Walk, {2448, -1280, 0}},
+        {ECampaignAction::Use, {2448, -1248, 190}}, {ECampaignAction::OpenDoor, {0, 0, 100}, 209},
+        {ECampaignAction::Walk, {2448, -1192, 0}}, {ECampaignAction::Walk, {2448, -1048, 0}},
+        {ECampaignAction::Walk, {2448, -960, 0}}, {ECampaignAction::Walk, {2509, -960, 0}},
+        {ECampaignAction::Walk, {2621, -944, 0}},
         {ECampaignAction::Walk, {2645, -896, 0}}, {ECampaignAction::Walk, {2637, -288, 0}},
         {ECampaignAction::Walk, {2629, -280, 0}}, {ECampaignAction::Walk, {2485, -168, 0}},
         {ECampaignAction::Walk, {2421, -112, 0}}, {ECampaignAction::Walk, {2381, -72, 0}},
@@ -1169,6 +1188,7 @@ namespace
         {ECampaignAction::Walk, {936, 932, 0}}, {ECampaignAction::Walk, {832, 924, 0}},
         {ECampaignAction::UseFlightItem, {}, 361, TEXT("refresh concealment before L32's switch guardians")},
         {ECampaignAction::DefeatCreature, {}, 7, TEXT("the Wizard firing into L32's switch approach")},
+        {ECampaignAction::Walk, {832, 924, 0}}, {ECampaignAction::Walk, {744, 924, 0}},
         {ECampaignAction::DefeatCreature, {}, 219, TEXT("the melee guard at L32's return switch")},
         {ECampaignAction::Walk, {706, 836, 0}}, {ECampaignAction::Use, {656, 836, 196}},
         {ECampaignAction::Ceiling, {0, 0, 328}, 108}, {ECampaignAction::Ceiling, {0, 0, 280}, 233,
@@ -1210,7 +1230,10 @@ namespace
         {ECampaignAction::Walk, {688, 4056, 0}}, {ECampaignAction::Walk, {424, 4256, 0}},
     };
     const FCampaignAction Campaign70[] = {
-        {ECampaignAction::Rejuvenate, {0, 0, 2500}},
+        {ECampaignAction::ManaAtLeast, {}}, {ECampaignAction::Rejuvenate, {0, 0, 3500}},
+        {ECampaignAction::ManaAtLeast, {}},
+        {ECampaignAction::LavaWalk, {}},
+        {ECampaignAction::UseFlightItem, {}, 361, TEXT("refresh L70 concealment after arrival preparation")},
         {ECampaignAction::Walk, {-1346, 496, 0}}, {ECampaignAction::Use, {-1304, 496, -165}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 19},
         // Follow the authored central corridor through the lava passage while
@@ -1240,7 +1263,7 @@ namespace
         {ECampaignAction::Walk, {655, 496, 0}}, {ECampaignAction::Use, {672, 496, 43}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 35},
         {ECampaignAction::Walk, {1140, 496, 0}}, {ECampaignAction::Jump, {1190, 496, 0}, 55},
-        {ECampaignAction::Jump, {1230, 470, 0}, 55}, {ECampaignAction::TouchSector, {1230, 470, 0}, 1},
+        {ECampaignAction::TouchSector, {1230, 470, 0}, 1},
         {ECampaignAction::Ceiling, {0, 0, -88}, 53, TEXT("L70's upper hall opens the lower passage")},
         {ECampaignAction::Walk, {730, 496, 0}}, {ECampaignAction::Use, {688, 496, 43}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 35}, {ECampaignAction::Walk, {610, 474, 0}},
@@ -2592,7 +2615,8 @@ namespace
                 return true;
             }
             if (AcceptanceRadius <= 8.0
-                && !Player.CanFly() && Offset.SizeSquared() < FMath::Square(24.0))
+                && !Player.CanFly() && Player.GetCharacterMovement()->IsMovingOnGround()
+                && Offset.SizeSquared() < FMath::Square(24.0))
             {
                 // Tight arrival radii can be smaller than the running
                 // turning radius. Release and re-press W for short grounded
@@ -6964,6 +6988,10 @@ namespace
 
         void CastCampaignRejuvenate(ANativeWadPlayer& Player)
         {
+            // Keep the owned lava protection affordable while traversing L70.
+            // Replacing terrain damage with repeated healing exhausts mana.
+            if(bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==70
+                &&Player.HasRune(1)&&Player.HasRune(2)&&Player.HasRune(5)&&Player.GetMana()<=3700){return;}
             // Rune entry and casting ignore input while the bag has focus.
             // Close it through the normal input path before choosing a rune.
             if (Player.IsInventoryOpen())
@@ -7182,7 +7210,8 @@ namespace
             const bool TempleGuard=CampaignRoute&&CampaignRoute->Quest==4
                 &&(LookType==1002||LookType==1003||LookType==1006||LookType==1007||LookType==1020
                     ||LookType==1025||LookType==1035||LookType==33803||LookType==37886);
-            return CampaignRoute && (CampaignRoute->Quest == 2 || ChurchKnight || UndeadApproach || TempleGuard) && CampaignWalkCreature(Player, &Enemy)
+            const bool ForestGriffon=CampaignRoute&&CampaignRoute->Map==61&&LookType==1023;
+            return CampaignRoute && (CampaignRoute->Quest == 2 || ChurchKnight || UndeadApproach || TempleGuard || ForestGriffon) && CampaignWalkCreature(Player, &Enemy)
                 && (Enemy.GetEncounterProfile().MeleeDamage > 0 || Enemy.GetEncounterProfile().BoltDamage > 0)
                 && NativeWadRules::SchoolForClass(Player.GetCharacterClass()) == NativeWadRules::ESpellSchool::Cleric
                 && Player.HasRune(2) && Player.HasRune(5);
@@ -7190,18 +7219,26 @@ namespace
 
         bool ProtectCampaignFromElements(ANativeWadPlayer& Player)
         {
+            if(Player.GetCharacterMovement()->IsFalling()&&!Player.CanFly()){return false;}
             if(!bNamedCampaign||!CampaignRoute
                 ||NativeWadRules::SchoolForClass(Player.GetCharacterClass())!=NativeWadRules::ESpellSchool::Cleric
                 ||!Player.HasRune(8)||!Player.HasRune(9)){return false;}
             const FVector Position=Player.GetActorLocation();
             const bool Electric=CampaignRoute->Map==12&&Position.X<-2500&&Position.Y>3400&&Position.Z<-450;
-            const bool Fire=CampaignRoute->Map==41||CampaignRoute->Map==72;
+            const bool Fire=CampaignRoute->Map==41||CampaignRoute->Map==72
+                ||CampaignRoute->Map==70||CampaignRoute->Map==40;
             if(!Electric&&!Fire){return false;}
             const FString Pattern=Electric?TEXT("589"):TEXT("189");
             if(!Player.HasRune(Electric?5:1)){return false;}
             const auto Status=Electric?NativeWadRules::ElectricityResistStatus:NativeWadRules::FireResistStatus;
             const double Remaining=Player.GetOwnedEffectRemaining(Electric?TEXT("spell:96"):TEXT("spell:94"));
             if(Player.GetStatusPower(Status)>0&&(Remaining<=0.0||Remaining>10.0)){return false;}
+            if(Fire&&(CampaignRoute->Map==70||CampaignRoute->Map==61||CampaignRoute->Map==40)
+                &&Player.GetMana()<=2700)
+            {
+                const TActorIterator<ANativeWadLevel> Terrain(Player.GetWorld());
+                if(Terrain&&Terrain->FindLavaSurfaceZ(Player.GetActorLocation()).IsSet()){return false;}
+            }
             const FString Runes=Player.GetRunes();
             const bool Preparing=!Runes.IsEmpty()&&Pattern.StartsWith(Runes);
             if(Player.GetMana()<=1000||(!Preparing&&Player.GetMana()<=1075)){return false;}
@@ -7217,11 +7254,15 @@ namespace
 
         bool ControlOptionalCampaignWalkEncounter(ANativeWadPlayer& Player, const FCampaignAction& Step)
         {
+            if(Player.GetCharacterMovement()->IsFalling()&&!Player.CanFly()){return false;}
             const double Now = Player.GetWorld()->GetTimeSeconds();
             const bool ControlledAction=CampaignRoute&&(CampaignRoute->Map==12||CampaignRoute->Quest==4)
                 &&(Step.Action==ECampaignAction::Defeat||Step.Action==ECampaignAction::DefeatCreature
-                    ||Step.Action==ECampaignAction::Floor||Step.Action==ECampaignAction::Teleport);
-            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Quest != 4 && CampaignRoute->Map != 25 && CampaignRoute->Map != 12)
+                    ||Step.Action==ECampaignAction::Floor||Step.Action==ECampaignAction::Teleport)
+                ||(CampaignRoute&&CampaignRoute->Map==61&&(Step.Action==ECampaignAction::Use
+                    ||Step.Action==ECampaignAction::OpenDoor||Step.Action==ECampaignAction::Floor
+                    ||Step.Action==ECampaignAction::Ceiling||Step.Action==ECampaignAction::TouchSector));
+            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Quest != 4 && CampaignRoute->Map != 25 && CampaignRoute->Map != 12 && CampaignRoute->Map != 61)
                 || (Step.Action != ECampaignAction::Walk&&!ControlledAction)
                 || Now < CampaignWalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
             const FVector ControlPosition=Player.GetActorLocation();
@@ -7234,6 +7275,12 @@ namespace
             const bool Church=CampaignRoute->Map==25;
             const bool Undead=CampaignRoute->Map==12;
             const bool Temple=CampaignRoute->Quest==4;
+            const bool Forest=CampaignRoute->Map==61;
+            const FString CurrentRunes=Player.GetRunes();
+            const bool PreparingEarthbind=!CurrentRunes.IsEmpty()&&FString(TEXT("637")).StartsWith(CurrentRunes);
+            const bool UseEarthbind=Forest&&Player.HasRune(3)&&Player.HasRune(6)&&Player.HasRune(7)
+                &&(Player.GetMana()>600||(PreparingEarthbind&&Player.GetMana()>500));
+            const FString Pattern=UseEarthbind?TEXT("637"):TEXT("25");
             bool ExiguusEngaged=false;
             if(Undead)
             {
@@ -7244,16 +7291,17 @@ namespace
                     {ExiguusEngaged=true;break;}
                 }
             }
-            const double RangeSquared=FMath::Square(Church||Undead||Temple?1000.0:140.0);
+            const double RangeSquared=FMath::Square(Church||Undead||Temple?1000.0:Forest?250.0:140.0);
             double Closest = DBL_MAX;
             for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld()); Enemy; ++Enemy)
             {
                 const double Distance = FVector::DistSquared2D(Player.GetActorLocation(), Enemy->GetActorLocation());
+                if(Forest&&Enemy->GetEarthboundSeconds()>15.0){continue;}
                 const double* TargetReadyAt=CampaignTargetConfuseAt.Find(TWeakObjectPtr<ANativeWadGuardian>(*Enemy));
-                if((Undead||Temple)&&TargetReadyAt&&Now<*TargetReadyAt){continue;}
+                if((Undead||Temple||Forest)&&TargetReadyAt&&Now<*TargetReadyAt){continue;}
                 if (!IsOptionalCampaignWalkEncounter(Player, **Enemy) || !CampaignWalkCreature(Player, *Enemy)
                     || !Enemy->HasAcquiredTarget() || !Enemy->CanSeePlayer(Player) || Distance >= RangeSquared
-                    || FMath::Abs(Enemy->GetActorLocation().Z - Player.GetActorLocation().Z) >= (Church||Undead||Temple?200.0:45.0)) { continue; }
+                    || FMath::Abs(Enemy->GetActorLocation().Z - Player.GetActorLocation().Z) >= (Church||Undead||Temple?200.0:Forest?120.0:45.0)) { continue; }
                 // Prefer the distant firing lane over a close body, without
                 // excluding foot Knights: native distance-keeping Knights
                 // can still fire inside their source minimum bolt range.
@@ -7283,17 +7331,18 @@ namespace
             Stop(Player);
             ClearCampaignCombatMovement(Player);
             if (Player.IsInventoryOpen()) { Press(Player, EKeys::I); }
-            else if (Player.GetRunes().IsEmpty()) { Press(Player, EKeys::NumPadTwo); }
-            else if (Player.GetRunes() == TEXT("2")) { Press(Player, EKeys::NumPadFive); }
-            else if (Player.GetRunes() == TEXT("25"))
+            else if (Pattern.StartsWith(CurrentRunes)&&CurrentRunes.Len()<Pattern.Len())
+            {Press(Player,ReviewRuneKeys[Pattern[CurrentRunes.Len()]-TEXT('1')]);}
+            else if (CurrentRunes == Pattern)
             {
                 Aim(Player, Nearest->GetActorLocation() + FVector::UpVector * Nearest->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 0.35);
                 Press(Player, EKeys::RightMouseButton);
                 CampaignWalkConfuseAt = Now + 0.75;
                 CampaignTargetConfuseAt.Add(TWeakObjectPtr<ANativeWadGuardian>(Nearest),Now+3.0);
                 if (WalkBlockingEnemy.Get() == Nearest) { WalkBlockingEnemy.Reset(); }
-                UE_LOG(LogTemp, Display, TEXT("L%d Walk %d uses ordinary Cleric Confuse 25 against optional %s at %.1f units; continuing the original route between casts, no kill claimed. HP %d, MP %d."),
-                    CampaignRoute->Map, NextPoint, *Nearest->GetActorNameOrLabel(), FVector::Dist2D(Player.GetActorLocation(),Nearest->GetActorLocation()), Player.GetHealth(), Player.GetMana());
+                UE_LOG(LogTemp, Display, TEXT("L%d Walk %d uses ordinary Cleric %s %s against optional %s at %.1f units; continuing the original route between casts, no kill claimed. HP %d, MP %d."),
+                    CampaignRoute->Map, NextPoint,UseEarthbind?TEXT("Earthbind"):TEXT("Confuse"),*Pattern,
+                    *Nearest->GetActorNameOrLabel(), FVector::Dist2D(Player.GetActorLocation(),Nearest->GetActorLocation()), Player.GetHealth(), Player.GetMana());
             }
             else { Press(Player, EKeys::BackSpace); }
             return true;
@@ -8223,7 +8272,8 @@ namespace
                 const bool bAtTarget = WalkTo(Player, Target);
                 // Keep the running speed and jump when the remaining distance reaches the takeoff range.
                 const double Now = Level.GetWorld()->GetTimeSeconds();
-                const bool bRetryJump = CampaignRoute->Map == 61 || CampaignRoute->Map == 71 || CampaignRoute->Map == 153;
+                const bool bRetryJump = CampaignRoute->Map == 61 || CampaignRoute->Map == 70
+                    || CampaignRoute->Map == 71 || CampaignRoute->Map == 153;
                 if ((!bCampaignActionStarted || (bRetryJump && !bAtTarget && Now - LastCampaignJumpTime > 1.0))
                     && bOnGround
                     && FVector2D::DistSquared(Target, FVector2D(Player.GetActorLocation())) <= FMath::Square(Step.Index))
@@ -8379,6 +8429,24 @@ namespace
                 else{Press(Player,EKeys::BackSpace);}
                 return false;
             }
+            case ECampaignAction::LavaWalk:
+            {
+                ClearCampaignCombatMovement(Player);Stop(Player);
+                if(Player.GetStatusPower(NativeWadRules::LavaWalkStatus)>0
+                    &&Player.GetOwnedEffectRemaining(TEXT("spell:92"))>15.0){return true;}
+                if(NativeWadRules::SchoolForClass(Player.GetCharacterClass())!=NativeWadRules::ESpellSchool::Cleric
+                    ||!Player.HasRune(1)||!Player.HasRune(2)||!Player.HasRune(5))
+                {return Finish(&Player,TEXT("the lava crossing needs the actual owned Cleric Lavawalk runes"));}
+                if(Player.GetMana()<=1575){return false;}
+                const FString Runes=Player.GetRunes();
+                if(Player.IsInventoryOpen()){Press(Player,EKeys::I);}
+                else if(Runes.IsEmpty()){Press(Player,EKeys::NumPadTwo);}
+                else if(Runes==TEXT("2")){Press(Player,EKeys::NumPadOne);}
+                else if(Runes==TEXT("21")){Press(Player,EKeys::NumPadFive);}
+                else if(Runes==TEXT("215")){Press(Player,EKeys::RightMouseButton);}
+                else{Press(Player,EKeys::BackSpace);}
+                return false;
+            }
             case ECampaignAction::Pickup:
             {
                 FVector Position = Step.Target;
@@ -8411,7 +8479,9 @@ namespace
             case ECampaignAction::HealthAtLeast:
                 return Player.GetHealth() >= Step.Target.Z;
             case ECampaignAction::ManaAtLeast:
-                return Player.GetMana() >= Step.Target.Z;
+                // A zero target means a full normal rest. Existing positive
+                // thresholds retain their original exact minimum checks.
+                return Player.GetMana() >= (Step.Target.Z>0.0?Step.Target.Z:Player.GetMaxMana());
             case ECampaignAction::Checkpoint:
                 return Player.SaveWadCheckpoint(Step.Label);
             case ECampaignAction::StatueAngle:
@@ -8702,13 +8772,16 @@ namespace
                 }
                 NextPoint = static_cast<int32>(Saved - CampaignRoute->Actions.GetData()) + 1;
             }
-            if ((CampaignRoute->Map == 70 || CampaignRoute->Map == 61 || CampaignRoute->Map == 40)
-                && Player.GetStatusPower(NativeWadRules::LavaWalkStatus) == 0
+            if ((CampaignRoute->Map == 60 || CampaignRoute->Map == 70 || CampaignRoute->Map == 61 || CampaignRoute->Map == 40)
+                && (Player.GetStatusPower(NativeWadRules::LavaWalkStatus) == 0
+                    ||(Player.GetOwnedEffectRemaining(TEXT("spell:92"))>0.0
+                        &&Player.GetOwnedEffectRemaining(TEXT("spell:92"))<=5.0))
                 && Player.GetItemCount(813) == 0 && Level->FindLavaSurfaceZ(Player.GetActorLocation()).IsSet()
+                && (Player.GetCharacterMovement()->IsMovingOnGround()||Player.CanFly())
                 && NativeWadRules::SchoolForClass(Player.GetCharacterClass()) == NativeWadRules::ESpellSchool::Cleric
-                && Player.HasRune(1) && Player.HasRune(2) && Player.HasRune(5) && Player.GetMana() >= 1500)
+                && Player.HasRune(1) && Player.HasRune(2) && Player.HasRune(5) && Player.GetMana() > 1575)
             {
-                Stop(Player);
+                ClearCampaignCombatMovement(Player);Stop(Player);
                 const FString Runes = Player.GetRunes();
                 if (Runes.IsEmpty()) { Press(Player, EKeys::NumPadTwo); }
                 else if (Runes == TEXT("2")) { Press(Player, EKeys::NumPadOne); }
@@ -9106,7 +9179,7 @@ namespace
                 }
             }
             const int32 ThreatType = CampaignRoute->Map == 72 || CampaignRoute->Map == 73 ? 1011 : CampaignRoute->Map == 70 ? 1014
-                : CampaignRoute->Map == 61 ? 1023 : CampaignRoute->Map == 153 ? 1007 : INDEX_NONE;
+                : CampaignRoute->Map == 61 && !bNamedCampaign ? 1023 : CampaignRoute->Map == 153 ? 1007 : INDEX_NONE;
             if (ThreatType != INDEX_NONE && !((CampaignRoute->Map == 72 || CampaignRoute->Map == 73) && Player.CanFly())
                 && !((CampaignRoute->Map == 70 || CampaignRoute->Map == 61) && Player.GetStatusPower(NativeWadRules::InvisibleStatus) > 0)
                 && (Step.Action == ECampaignAction::Walk || Step.Action == ECampaignAction::Use
@@ -9620,17 +9693,17 @@ namespace
                             Entry.Key, Entry.Value, ItemPrice(Entry.Key), Player.GetReadyItem() == Entry.Key);
                     }
                 }
-                // Prefer selling the duplicate steel mace before cures when
-                // balancing the L70 healing reserve.
+                // Destruction uses source walk-arounds and the carried flying
+                // amulet. Sell an unused potion before the stronger mace.
                 if (bBeforeDestruction && Progress.bSucceeded && Before < DestructionSupplyTarget
-                    && Player.GetItemCount(28873) > 0 && Player.GetItemCount(NativeWadRules::IronMace) > 0)
+                    && Player.GetItemCount(NativeWadRules::FlyingPotion) > 0)
                 {
-                    const int32 SteelMaces = Player.GetItemCount(28873);
-                    const int32 Slot = Player.GetCarriedItems().Find(28873);
+                    const int32 FlyingPotions = Player.GetItemCount(NativeWadRules::FlyingPotion);
+                    const int32 Slot = Player.GetCarriedItems().Find(NativeWadRules::FlyingPotion);
                     if (!StowItem() || !Player.TakeInventoryItem(Slot) || !Player.TradeWadTownItem(Slot, true, false)
-                        || Player.GetItemCount(28873) != SteelMaces - 1 || Progress.GetWalletCopper() <= Before)
-                    { return Finish(&Player, TEXT("the normal Store sale of the duplicate earned steel mace failed")); }
-                    UE_LOG(LogTemp, Display, TEXT("Verified normal Store sale of one duplicate earned steel mace for %lld copper; the iron mace remains carried."),
+                        || Player.GetItemCount(NativeWadRules::FlyingPotion) != FlyingPotions - 1 || Progress.GetWalletCopper() <= Before)
+                    { return Finish(&Player, TEXT("the normal Store sale of the surplus earned flight potion failed")); }
+                    UE_LOG(LogTemp, Display, TEXT("Verified normal Store sale of one unused earned flight potion for %lld copper; keeping the stronger mace when supplies permit."),
                         Progress.GetWalletCopper() - Before);
                     Before = Progress.GetWalletCopper();
                 }
@@ -9644,6 +9717,30 @@ namespace
                     UE_LOG(LogTemp, Display, TEXT("Verified normal Store sale of one earned cure 807 for %lld copper; %d cures retained."),
                         Progress.GetWalletCopper() - Before, Player.GetItemCount(807));
                     Before = Progress.GetWalletCopper();
+                }
+                while(bBeforeDestruction&&Progress.bSucceeded&&Before<DestructionSupplyTarget
+                    &&Player.GetItemCount(GreaterHealingPotion)>DestructionHealingTarget)
+                {
+                    const int32 Potions=Player.GetItemCount(GreaterHealingPotion);
+                    const int32 Slot=Player.GetCarriedItems().Find(GreaterHealingPotion);
+                    if(!StowItem()||!Player.TakeInventoryItem(Slot)||!Player.TradeWadTownItem(Slot,true,false)
+                        ||Player.GetItemCount(GreaterHealingPotion)!=Potions-1||Progress.GetWalletCopper()<=Before)
+                    {return Finish(&Player,TEXT("the normal Store sale of a surplus earned healing potion failed"));}
+                    UE_LOG(LogTemp,Display,TEXT("Verified normal Store sale of one surplus earned healing potion for %lld copper; %d retained for Destruction."),
+                        Progress.GetWalletCopper()-Before,Player.GetItemCount(GreaterHealingPotion));
+                    Before=Progress.GetWalletCopper();
+                }
+                if(bBeforeDestruction&&Progress.bSucceeded&&Before<DestructionSupplyTarget
+                    &&Player.GetItemCount(28873)>0&&Player.GetItemCount(NativeWadRules::IronMace)>0)
+                {
+                    const int32 SteelMaces=Player.GetItemCount(28873);
+                    const int32 Slot=Player.GetCarriedItems().Find(28873);
+                    if(!StowItem()||!Player.TakeInventoryItem(Slot)||!Player.TradeWadTownItem(Slot,true,false)
+                        ||Player.GetItemCount(28873)!=SteelMaces-1||Progress.GetWalletCopper()<=Before)
+                    {return Finish(&Player,TEXT("the normal fallback Store sale of the spare earned steel mace failed"));}
+                    UE_LOG(LogTemp,Display,TEXT("Verified fallback Store sale of the spare steel mace for %lld copper; the iron mace remains carried."),
+                        Progress.GetWalletCopper()-Before);
+                    Before=Progress.GetWalletCopper();
                 }
                 const int32 PotionLimit = bBeforeElmore || Progress.ResultQuest == 2 ? 6 : 18;
                 const int32 BuyCount = int32(FMath::Clamp<int64>((Before - WeaponPrice) / 300, 0, PotionLimit));
