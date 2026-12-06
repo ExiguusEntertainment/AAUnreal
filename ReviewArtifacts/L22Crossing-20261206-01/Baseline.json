@@ -1,0 +1,20 @@
+{
+	"passed": true,
+	"complete": true,
+	"crossed": false,
+	"reproduced_closed_door": true,
+	"scope": "Actual earned L22 checkpoint continuation, door 101 crossing only; no quest completion or fresh campaign claim.",
+	"slot": "NativeWadL22ClosedCrossing",
+	"name": "Loop9 Priest?",
+	"xp": 30600,
+	"health": 2590,
+	"point": 71,
+	"position": "X=-1637.645 Y=2405.445 Z=325.106",
+	"ceiling": 296,
+	"required_ceiling": 354.10559917812998,
+	"viewed_door": 101,
+	"level_blocks_capsule": true,
+	"sweep_distance": 0.30809473991394043,
+	"normal_E_reopens": 0,
+	"controlled_pause_after_open_seconds": 4
+}

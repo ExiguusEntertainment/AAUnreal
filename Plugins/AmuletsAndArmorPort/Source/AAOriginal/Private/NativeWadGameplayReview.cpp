@@ -40,6 +40,7 @@
 #include "NativeWadTown.h"
 #include "NativeWadCampaignPreparation.h"
 #include "NativeWadCampaignRetry.h"
+#include "NativeWadDoorCrossingReview.h"
 #include "Json.h"
 #include "Sound/SoundWave.h"
 #if WITH_EDITOR
@@ -2199,6 +2200,9 @@ namespace
         int32 NamedL22PreparedDoor=INDEX_NONE;
         bool bNamedL22Recovering=false;
         bool bNamedL22JournalResume=false;
+        bool bL22CrossingReview=false,bL22CrossingObserveOnly=false,bL22CrossingResume=false;
+        double L22CrossingPauseUntil=0,L22CrossingNextTrace=0;
+        int32 L22CrossingReopens=0;
         bool bNamedRavineResume=false;
         double NamedConfuseCastAt=0;
         bool bNamedL22PlateRimVerified=false;
@@ -2773,6 +2777,54 @@ namespace
                 && AttributesBeforeTravel == Player.GetAttributes();
         }
 
+        bool ProbeL22Crossing(ANativeWadLevel& Level,ANativeWadPlayer& Player,const FVector& Target,int32 DoorSector,
+            FHitResult& Hit,FVector2D& Heights,double& Required,int32& Viewed)
+        {
+            const FVector View=Player.GetPawnViewLocation();
+            const FVector Direction=(FVector(Target.X,Target.Y,View.Z)-View).GetSafeNormal();
+            Required=Level.GetActorTransform().InverseTransformPosition(Player.GetActorLocation()
+                +FVector::UpVector*Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight()).Z+2.0;
+            Viewed=Level.FindDoorFromView(View,Direction,112.0,&Player);
+            const FCampaignAction Probe{ECampaignAction::Walk,Target};
+            const bool Blocked=SweepCampaignWalkObstacle(Player,Probe,Hit);
+            return Level.GetSectorSurfaceHeights(DoorSector,Heights)&&NativeWadDoorCrossingReview::CanReopen(DoorSector,Viewed,true,
+                Level.GetDoors().ContainsByPredicate([DoorSector](const FAAWadNativeDoor& Entry){return Entry.Sector==DoorSector;}),
+                Blocked&&Hit.GetActor()==&Level,Heights.Y,Required);
+        }
+        void TraceL22Crossing(ANativeWadLevel& Level,ANativeWadPlayer& Player,const TCHAR* Phase,bool Force=false)
+        {
+            if(!Force&&(!bL22CrossingReview||NextPoint<70||NextPoint>71||FPlatformTime::Seconds()<L22CrossingNextTrace)){return;}
+            L22CrossingNextTrace=FPlatformTime::Seconds()+1.0;
+            FHitResult Hit;FVector2D Heights;double Required=0;int32 Viewed=INDEX_NONE;
+            const bool Reopen=ProbeL22Crossing(Level,Player,L22TownRoute[71].Target,101,Hit,Heights,Required,Viewed);
+            UE_LOG(LogTemp,Display,TEXT("L22 crossing witness: phase=%s point=%d ceiling101=%.3f required=%.3f sweep=%d actor=%s component=%s distance=%.3f viewedDoor=%d guarded=%d rest=%d mana=%d combatReturn=%d samples=%d position=%s."),
+                Phase,NextPoint,Heights.Y,Required,Hit.bBlockingHit,*GetNameSafe(Hit.GetActor()),*GetNameSafe(Hit.GetComponent()),Hit.Distance,
+                Viewed,Reopen,bNamedL22Recovering,Player.GetMana(),bNamedCombatReturning,NamedCombatWalk.Num(),*Player.GetActorLocation().ToCompactString());
+        }
+        bool FinishL22Crossing(ANativeWadLevel& Level,ANativeWadPlayer& Player,bool Crossed)
+        {
+            if(!Player.GetCharacterMovement()->IsMovingOnGround()){Stop(Player);return true;}
+            FHitResult Hit;FVector2D Heights;double Required=0;int32 Viewed=INDEX_NONE;
+            const bool Blocked=ProbeL22Crossing(Level,Player,L22TownRoute[71].Target,101,Hit,Heights,Required,Viewed);
+            const TCHAR* Slot=Crossed?TEXT("NativeWadL22CrossingVerified"):TEXT("NativeWadL22ClosedCrossing");
+            if(!Player.SaveWadCheckpoint(Slot)){return Finish(&Player,TEXT("could not save actual focused L22 crossing witness"));}
+            auto Proof=MakeShared<FJsonObject>();Proof->SetBoolField(TEXT("passed"),true);Proof->SetBoolField(TEXT("complete"),true);
+            Proof->SetBoolField(TEXT("crossed"),Crossed);Proof->SetBoolField(TEXT("reproduced_closed_door"),!Crossed&&Blocked);
+            Proof->SetStringField(TEXT("scope"),TEXT("Actual earned L22 checkpoint continuation, door 101 crossing only; no quest completion or fresh campaign claim."));
+            Proof->SetStringField(TEXT("slot"),Slot);Proof->SetStringField(TEXT("name"),Player.GetCharacterName());
+            Proof->SetNumberField(TEXT("xp"),Player.GetExperience());Proof->SetNumberField(TEXT("health"),Player.GetHealth());
+            Proof->SetNumberField(TEXT("point"),NextPoint);Proof->SetStringField(TEXT("position"),Player.GetActorLocation().ToString());
+            Proof->SetNumberField(TEXT("ceiling"),Heights.Y);Proof->SetNumberField(TEXT("required_ceiling"),Required);
+            Proof->SetNumberField(TEXT("viewed_door"),Viewed);Proof->SetBoolField(TEXT("level_blocks_capsule"),Hit.bBlockingHit&&Hit.GetActor()==&Level);
+            Proof->SetNumberField(TEXT("sweep_distance"),Hit.Distance);Proof->SetNumberField(TEXT("normal_E_reopens"),L22CrossingReopens);
+            Proof->SetNumberField(TEXT("controlled_pause_after_open_seconds"),bL22CrossingObserveOnly?4:0);
+            FString Text;FJsonSerializer::Serialize(Proof,TJsonWriterFactory<>::Create(&Text));
+            if(!FFileHelper::SaveStringToFile(Text,*FPaths::ChangeExtension(Output,TEXT("json"))))
+            {return Finish(&Player,TEXT("could not write focused L22 crossing proof"));}
+            TraceL22Crossing(Level,Player,Crossed?TEXT("crossed"):TEXT("reproduced"),true);
+            UE_LOG(LogTemp,Display,TEXT("Focused L22 crossing %s; stopped with the actual source state saved."),Crossed?TEXT("passed"):TEXT("reproduced closed door"));
+            return Finish(&Player);
+        }
         bool TickL22TownRoute(UWorld& Current, ANativeWadPlayer& Player)
         {
             const TActorIterator<ANativeWadLevel> Level(&Current);
@@ -2781,6 +2833,7 @@ namespace
             {
                 return Finish(&Player, TEXT("L22 lost its native level or living player"));
             }
+            if(bL22CrossingReview&&NextPoint>=72){return FinishL22Crossing(**Level,Player,true);}
             if (RiverProgressTime == 0.0)
             {
                 if (!Position.Equals({-2432, -228}, 3.0))
@@ -2856,9 +2909,13 @@ namespace
                 &&(bNamedL22Recovering||Player.GetHealth()<Player.GetMaxHealth()*3/4||Player.GetMana()<1500))
             {
                 bNamedL22Recovering=RestNamedCharacter(Current,Player);
+                TraceL22Crossing(**Level,Player,TEXT("regeneration"));
                 if (bNamedL22Recovering) { RiverProgressTime=FPlatformTime::Seconds();return true; }
             }
+            if(bL22CrossingObserveOnly&&NextPoint==71&&Current.GetTimeSeconds()<L22CrossingPauseUntil)
+            {Stop(Player);TraceL22Crossing(**Level,Player,TEXT("controlled pause"));RiverProgressTime=FPlatformTime::Seconds();return true;}
             const FL22RouteStep& Step = L22TownRoute[NextPoint];
+            TraceL22Crossing(**Level,Player,TEXT("route"));
             if (FPlatformTime::Seconds() - RiverProgressTime > 28.0)
             {
                 FVector2D ExitState;
@@ -2874,6 +2931,34 @@ namespace
             switch (Step.Action)
             {
             case EL22Action::Walk:
+                if(bNamedCampaign&&NextPoint>0&&L22TownRoute[NextPoint-1].Action==EL22Action::Door)
+                {
+                    FHitResult Hit;FVector2D DoorHeights;double Required=0;int32 Viewed=INDEX_NONE;
+                    const int32 DoorSector=L22TownRoute[NextPoint-1].Sector;
+                    if(ProbeL22Crossing(**Level,Player,Step.Target,DoorSector,Hit,DoorHeights,Required,Viewed))
+                    {
+                        if(bL22CrossingObserveOnly)
+                        {
+                            if(NextPoint==71&&Hit.Distance<=1.0){return FinishL22Crossing(**Level,Player,false);}
+                        }
+                        else
+                        {
+                            Stop(Player);
+                            if(Player.IsInventoryOpen()){Press(Player,EKeys::I);return true;}
+                            if(NamedDoorRetryPoint!=NextPoint){NamedDoorRetryPoint=NextPoint;NamedDoorAttempts=0;NamedDoorRetryAt=0;}
+                            if(Current.GetTimeSeconds()>=NamedDoorRetryAt)
+                            {
+                                if(NamedDoorAttempts>=12){return Finish(&Player,TEXT("L22 crossing exhausted twelve normal E reopening attempts"));}
+                                const FVector View=Player.GetPawnViewLocation();Aim(Player,{Step.Target.X,Step.Target.Y,View.Z});Press(Player,EKeys::E);
+                                ++NamedDoorAttempts;NamedDoorRetryAt=Current.GetTimeSeconds()+0.4;
+                                if(bL22CrossingReview&&DoorSector==101){++L22CrossingReopens;}
+                                UE_LOG(LogTemp,Display,TEXT("L22 crossing reopens timed door %d with normal E attempt %d; ceiling %.3f, required %.3f, point %d unchanged."),
+                                    DoorSector,NamedDoorAttempts,DoorHeights.Y,Required,NextPoint);
+                            }
+                            return true;
+                        }
+                    }
+                }
                 bDone = WalkTo(Player, FVector2D(Step.Target));
                 break;
             case EL22Action::Door:
@@ -2902,6 +2987,8 @@ namespace
                 if (bDone)
                 {
                     UE_LOG(LogTemp, Display, TEXT("Verified E opens L22 door %d to Z%.0f."), Step.Sector, Heights.Y);
+                    if(bL22CrossingReview&&NextPoint==70)
+                    {L22CrossingPauseUntil=Current.GetTimeSeconds()+(bL22CrossingObserveOnly?4.0:0.0);TraceL22Crossing(**Level,Player,TEXT("opened"),true);}
                 }
                 break;
             }
@@ -16767,6 +16854,19 @@ namespace
                 if (Player->GetCharacterName()!=TEXT("Loop9 Priest?")||Player->GetCharacterSlot()!=0)
                 { return Finish(Player,TEXT("named ravine continuation lost its actual saved character")); }
                 RecordTownCharacter(*Player);bNamedRavineResume=false;
+                if(bL22CrossingResume)
+                {
+                    const TActorIterator<ANativeWadLevel> Level(Current);FVector2D Heights;
+                    const auto* Travel=Player->GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
+                    if(!Level||!Current->GetMapName().EndsWith(TEXT("L22"))||!Travel||Travel->Quest.Active!=0
+                        ||Player->GetItemCount(NativeWadRules::JugurthaJournal)!=0||!Level->GetSectorSurfaceHeights(101,Heights)
+                        ||!FMath::IsNearlyEqual(Heights.Y,296.0,0.01)
+                        ||FVector2D::Distance(FVector2D(Player->GetActorLocation()),FVector2D(-1632,2406))>16.0)
+                    {return Finish(Player,TEXT("focused crossing continuation lacks its actual closed-door checkpoint"));}
+                    NextPoint=71;RiverProgressTime=FPlatformTime::Seconds();bL22CrossingResume=false;
+                    UE_LOG(LogTemp,Display,TEXT("Resumed actual blocked L22 crossing at point 71, ceiling 101 %.3f, position %s; no supplied state."),
+                        Heights.Y,*Player->GetActorLocation().ToCompactString());
+                }
                 if (bNamedL22JournalResume)
                 {
                     const TActorIterator<ANativeWadLevel> Level(Current);FVector2D Heights;
@@ -17312,13 +17412,21 @@ bool StartNativeWadRiverReview(UWorld* World, const FString& OutputPath, int32 I
 bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int32 ImageSize, const FString& Mode)
 {
     const bool bL30Checkpoint=Mode==TEXT("namedl30checkpoint");
+    const bool bL22Crossing=Mode==TEXT("namedquestl22crossing");
     const bool bWholeCampaign = Mode == TEXT("freshcampaignchain") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume");
-    const bool bNamedCampaign = bL30Checkpoint || Mode == TEXT("namedcampaign") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume") || Mode == TEXT("namedfirstquestresume") || Mode == TEXT("namedcharacterui") || Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal");
+    const bool bNamedCampaign = bL30Checkpoint || bL22Crossing || Mode == TEXT("namedcampaign") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume") || Mode == TEXT("namedfirstquestresume") || Mode == TEXT("namedcharacterui") || Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal");
     const bool bFreshCampaign = !bL30Checkpoint&&(Mode == TEXT("freshcampaign") || bWholeCampaign || bNamedCampaign);
     if(bL30Checkpoint)
     {
         FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
         if(!World||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT(""))).IsEmpty()||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13"))){return false;}
+    }
+    if(bL22Crossing)
+    {
+        FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
+        const FString Slot=World?World->URL.GetOption(TEXT("WadLoad="),TEXT("")):TEXT("");
+        if(!World||!World->GetMapName().EndsWith(TEXT("L22"))||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13"))
+            ||(Slot!=TEXT("NativeWadNamedL22Review")&&Slot!=TEXT("NativeWadL22ClosedCrossing"))){return false;}
     }
     const bool bCampaignChain = bWholeCampaign || (Mode.StartsWith(TEXT("campaign")) && Mode.EndsWith(TEXT("chain")));
     const bool bCampaignMovementSample = Mode == TEXT("campaignl20timing");
@@ -17369,7 +17477,7 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
         : Mode == TEXT("elmoreorbreturn") ? EL25Review::ElmoreOrbReturn : Mode == TEXT("elmoreorbempty") ? EL25Review::ElmoreOrbEmpty
         : EL25Review::None;
     const ETownReview TownReview = Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") ? ETownReview::None
-        : Mode == TEXT("towntour") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal") ? ETownReview::Tour : Mode == TEXT("townfailure") ? ETownReview::Failure
+        : Mode == TEXT("towntour") || bL22Crossing || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal") ? ETownReview::Tour : Mode == TEXT("townfailure") ? ETownReview::Failure
         : Mode == TEXT("townreload") || L25Review == EL25Review::Exit ? ETownReview::Reload
         : Mode == TEXT("townstart") || bFreshCampaign ? ETownReview::Start
         : Mode == TEXT("townscroll") ? ETownReview::Scroll
@@ -17564,10 +17672,13 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
         Review->NamedStage = 6;
         UE_LOG(LogTemp, Display, TEXT("Enabled named controller tactics for an isolated earned-checkpoint diagnostic only; this run does not prove campaign continuity."));
     }
-    if (Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal"))
+    if (Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal") || bL22Crossing)
     { Review->NamedStage=6;Review->bNamedSuppliesPrepared=true;Review->bNamedRavineRested=true;Review->bNamedRavineResume=true; }
     if (Mode == TEXT("namedquestl31")) { Review->bNamedL31Rested=true; }
-    if (Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal")) { Review->bNamedL22Rested=true;Review->bL22Journey=false; }
+    if (Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal") || bL22Crossing) { Review->bNamedL22Rested=true;Review->bL22Journey=false; }
+    Review->bL22CrossingReview=bL22Crossing;
+    Review->bL22CrossingObserveOnly=bL22Crossing&&FParse::Param(FCommandLine::Get(),TEXT("WadL22CrossingObserveOnly"));
+    Review->bL22CrossingResume=bL22Crossing&&FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))==TEXT("NativeWadL22ClosedCrossing");
     Review->bNamedL22JournalResume=Mode == TEXT("namedquestl22journal");
     if (Mode == TEXT("namedcampaignresume") || Mode == TEXT("namedfirstquestresume")) { Review->NamedStage=6; }
     Review->bNamedUIOnly = Mode == TEXT("namedcharacterui");

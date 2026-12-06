@@ -1,0 +1,49 @@
+﻿[2026.12.06-22.03.04:460][  0]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.06-22.03.04:499][  0]LogTemp: Display: Initialized cached source support for32 authored pickups from43 solid scenery records.
+[2026.12.06-22.03.04:510][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L22.
+[2026.12.06-22.03.04:529][  2]LogTemp: Display: Resumed actual blocked L22 crossing at point 71, ceiling 101 296.000, position V(X=-1637.65, Y=2405.44, Z=325.11); no supplied state.
+[2026.12.06-22.03.04:529][  2]LogTemp: Display: Resumed the actual earned named L531 checkpoint: XP30600, HP2590, MP3970, wallet116; no supplied state.
+[2026.12.06-22.03.04:529][  2]LogTemp: Display: L22 crossing witness: phase=route point=71 ceiling101=296.000 required=354.106 sweep=1 actor=NativeWadLevel_0 component=BoxComponent_165 distance=0.308 viewedDoor=101 guarded=1 rest=0 mana=3970 combatReturn=0 samples=0 position=V(X=-1637.65, Y=2405.44, Z=325.11).
+[2026.12.06-22.03.04:530][  2]LogTemp: Display: L22 crossing reopens timed door 101 with normal E attempt 1; ceiling 296.000, required 354.106, point 71 unchanged.
+[2026.12.06-22.03.04:567][ 26]LogTemp: Display: L22 crossing reopens timed door 101 with normal E attempt 2; ceiling 319.467, required 354.106, point 71 unchanged.
+[2026.12.06-22.03.04:572][ 30]LogTemp: Display: Named quest combat Druid/type1019: enemyHP509 playerHP2590 mana3970 poison0, playerV(X=-1637.65, Y=2405.44, Z=325.11) targetV(X=-1659.08, Y=2473.06, Z=313.50).
+[2026.12.06-22.03.04:572][ 30]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints1.
+[2026.12.06-22.03.04:572][ 30]LogTemp: Display: Druid combat: boss health 509, player health 2590, distance 70.9. Player V(X=-1637.65, Y=2405.44, Z=325.11), boss V(X=-1659.08, Y=2473.06, Z=324.52), ready item 201, weapon -1.
+[2026.12.06-22.03.04:572][ 30]LogTemp: Display: Combat aim is blocked by BoxComponent_165 on NativeWadLevel_0. Strafe 0.
+[2026.12.06-22.03.04:572][ 30]LogTemp: Display: Campaign combat resources: map -1, point 71, mana 3970, runes [], inventory open 0, blocking enemy None.
+[2026.12.06-22.03.04:669][101]LogTemp: Display: WAD melee hit: raw damage 110, critical=0.
+[2026.12.06-22.03.04:858][256]LogTemp: Display: WAD melee hit: raw damage 125, critical=0.
+[2026.12.06-22.03.04:945][315]LogTemp: Display: WAD melee hit: raw damage 100, critical=0.
+[2026.12.06-22.03.04:961][330]LogTemp: Display: Named quest combat Druid/type1019: enemyHP1659 playerHP2492 mana3970 poison0, playerV(X=-1568.60, Y=2363.12, Z=309.15) targetV(X=-1620.22, Y=2413.97, Z=329.65).
+[2026.12.06-22.03.04:961][330]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints20.
+[2026.12.06-22.03.04:961][330]LogTemp: Display: Druid combat: boss health 1659, player health 2492, distance 72.4. Player V(X=-1568.60, Y=2363.12, Z=309.15), boss V(X=-1620.22, Y=2413.97, Z=340.68), ready item 201, weapon 201.
+[2026.12.06-22.03.04:962][330]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_9. Strafe 0.
+[2026.12.06-22.03.04:962][330]LogTemp: Display: Campaign combat resources: map -1, point 71, mana 3970, runes [], inventory open 0, blocking enemy None.
+[2026.12.06-22.03.05:022][376]LogTemp: Display: WAD melee hit: raw damage 121, critical=0.
+[2026.12.06-22.03.05:089][435]LogTemp: Display: WAD melee hit: raw damage 166, critical=0.
+[2026.12.06-22.03.05:235][551]LogTemp: Display: WAD melee hit: raw damage 170, critical=0.
+[2026.12.06-22.03.05:308][610]LogTemp: Display: WAD melee hit: raw damage 148, critical=0.
+[2026.12.06-22.03.05:329][630]LogTemp: Display: Named quest combat Druid/type1019: enemyHP1054 playerHP2510 mana3970 poison0, playerV(X=-1386.68, Y=2365.99, Z=245.15) targetV(X=-1457.87, Y=2372.25, Z=281.65).
+[2026.12.06-22.03.05:329][630]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints20.
+[2026.12.06-22.03.05:329][630]LogTemp: Display: Druid combat: boss health 1054, player health 2510, distance 71.5. Player V(X=-1386.68, Y=2365.99, Z=245.15), boss V(X=-1457.87, Y=2372.25, Z=292.67), ready item 201, weapon 201.
+[2026.12.06-22.03.05:329][630]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_9. Strafe 0.
+[2026.12.06-22.03.05:329][630]LogTemp: Display: Campaign combat resources: map -1, point 71, mana 3970, runes [], inventory open 0, blocking enemy None.
+[2026.12.06-22.03.05:376][670]LogTemp: Display: WAD melee hit: raw damage 140, critical=0.
+[2026.12.06-22.03.05:448][730]LogTemp: Display: WAD melee hit: raw damage 167, critical=0.
+[2026.12.06-22.03.05:515][790]LogTemp: Display: WAD melee hit: raw damage 107, critical=0.
+[2026.12.06-22.03.05:647][911]LogTemp: Display: WAD melee hit: raw damage 128, critical=0.
+[2026.12.06-22.03.05:672][930]LogTemp: Display: Named quest combat Druid/type1019: enemyHP512 playerHP2381 mana3970 poison0, playerV(X=-1328.53, Y=2243.32, Z=197.15) targetV(X=-1315.90, Y=2315.91, Z=217.65).
+[2026.12.06-22.03.05:672][930]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints20.
+[2026.12.06-22.03.05:672][930]LogTemp: Display: Druid combat: boss health 512, player health 2381, distance 73.7. Player V(X=-1328.53, Y=2243.32, Z=197.15), boss V(X=-1315.90, Y=2315.91, Z=228.68), ready item 201, weapon 201.
+[2026.12.06-22.03.05:672][930]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_9. Strafe 0.
+[2026.12.06-22.03.05:672][930]LogTemp: Display: Campaign combat resources: map -1, point 71, mana 3970, runes [], inventory open 0, blocking enemy None.
+[2026.12.06-22.03.05:719][971]LogTemp: Display: WAD melee hit: raw damage 97, critical=0.
+[2026.12.06-22.03.06:028][233]LogTemp: Display: Named combat return point71 toX=-1633.596 Y=2392.669 fromV(X=-1628.63, Y=2385.28, Z=324.98), remaining6 HP2154 MP3970.
+[2026.12.06-22.03.06:053][257]LogTemp: Display: L22 crossing witness: phase=route point=71 ceiling101=296.000 required=353.980 sweep=1 actor=NativeWadLevel_0 component=BoxComponent_165 distance=7.212 viewedDoor=101 guarded=1 rest=0 mana=3970 combatReturn=0 samples=0 position=V(X=-1635.05, Y=2398.55, Z=324.98).
+[2026.12.06-22.03.06:054][257]LogTemp: Display: L22 crossing reopens timed door 101 with normal E attempt 3; ceiling 296.000, required 353.980, point 71 unchanged.
+[2026.12.06-22.03.06:087][281]LogTemp: Display: L22 crossing reopens timed door 101 with normal E attempt 4; ceiling 319.467, required 353.980, point 71 unchanged.
+[2026.12.06-22.03.06:120][305]LogTemp: Display: L22 crossing reopens timed door 101 with normal E attempt 5; ceiling 342.933, required 354.150, point 71 unchanged.
+[2026.12.06-22.03.06:210][357]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L22.
+[2026.12.06-22.03.06:210][358]LogTemp: Display: L22 crossing witness: phase=crossed point=72 ceiling101=384.000 required=338.150 sweep=0 actor=None component=None distance=0.000 viewedDoor=-1 guarded=0 rest=0 mana=3970 combatReturn=0 samples=0 position=V(X=-1632.66, Y=2443.62, Z=309.15).
+[2026.12.06-22.03.06:210][358]LogTemp: Display: Focused L22 crossing passed; stopped with the actual source state saved.
+[2026.12.06-22.03.06:210][358]LogTemp: Display: Native WAD port review finished

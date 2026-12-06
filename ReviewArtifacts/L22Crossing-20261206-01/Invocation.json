@@ -1,0 +1,59 @@
+﻿{
+    "sourceCommit":  "7d4a107a4d311fed57b55423617c7e0a58d5de85",
+    "scope":  "Archived earned L22 continuation and actual closed-door checkpoint; no fresh campaign",
+    "maximumLaunches":  3,
+    "actualLaunches":  2,
+    "runnerSha256":  "6D468D574E7E4BA0A8C5BCD5E733A7888DEC4C4598872E85D3EF132DE2B66A22",
+    "executableSha256":  "8899180B3739C4E7C1EF496B02A6F964C755AB77D66AF6B58E8875B3ECA4F6AB",
+    "sourceArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Policies-20261206-01\\Checkpoints",
+    "sourceFiles":  [
+                        {
+                            "sha256":  "B74B1A4DF0C97B57A980958F3B843AF2FA42F1B99BD2578AFE970DD8FF784D33",
+                            "name":  "NativeWadCharacter0.sav"
+                        },
+                        {
+                            "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1",
+                            "name":  "NativeWadCharacterRoster.sav"
+                        },
+                        {
+                            "sha256":  "B74B1A4DF0C97B57A980958F3B843AF2FA42F1B99BD2578AFE970DD8FF784D33",
+                            "name":  "NativeWadNamedL22Review.sav"
+                        }
+                    ],
+    "archives":  [
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\L22Crossing-20261206\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                         "Hash":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                     },
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\L22Crossing-20261206\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                         "Hash":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                     },
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\L22Crossing-20261206\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                         "Hash":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                     },
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\L22Crossing-20261206\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                         "Hash":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                     },
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\L22Crossing-20261206\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                         "Hash":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                     }
+                 ],
+    "candidateSourceFiles":  [
+                                 {
+                                     "sha256":  "14610DB2F44B6E67D0D2932E771345125A88C42AF5D7DC2A641A21F15DA01C83",
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadDoorCrossingReview.h"
+                                 },
+                                 {
+                                     "sha256":  "AB8EB01364DC81E4D5469A5B495D616E1AB8D47AAC35785F99273B80E7037101",
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp"
+                                 },
+                                 {
+                                     "sha256":  "5CB316935C66FD41ECBB5011136409F1000E7F8C79040D197ACC6B84A1BB7083",
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_DoorCrossingReviewTests.cpp"
+                                 }
+                             ]
+}

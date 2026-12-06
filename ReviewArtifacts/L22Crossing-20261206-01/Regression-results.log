@@ -1,0 +1,256 @@
+﻿LogInit: Command Line: -unattended -nop4 -nosplash -NoEOS -nosound -nullrhi -ddc=InstalledNoZenLocalFallback -NoZenAutoLaunch=127 .0.0.1:8558 -UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/PreparationRegressionProfile -abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/L22Crossing-WAD-Automation.log -TestExit="Automation Test Queue Empty" -ExecCmds="Automation RunTests AAOriginal.WAD"
+[2026.12.06-22.03.32:814][592]LogAutomationController: Display: Test Completed. Result={Success} Name={AuthoredMipCodec} Path={AAOriginal.WAD.Art.AuthoredMipCodec}
+[2026.12.06-22.03.33:010][595]LogAutomationController: Display: Test Completed. Result={Success} Name={ExactImporterRequestManifest} Path={AAOriginal.WAD.Art.ExactImporterRequestManifest}
+[2026.12.06-22.03.33:110][598]LogAutomationController: Display: Test Completed. Result={Success} Name={ExactWorldMipUpload} Path={AAOriginal.WAD.Art.ExactWorldMipUpload}
+[2026.12.06-22.03.33:161][601]LogAutomationController: Display: Test Completed. Result={Success} Name={ExplicitRouteDomains} Path={AAOriginal.WAD.Art.ExplicitRouteDomains}
+[2026.12.06-22.03.33:187][604]LogAutomationController: Display: Test Completed. Result={Success} Name={FullIdentityProvenance} Path={AAOriginal.WAD.Art.FullIdentityProvenance}
+[2026.12.06-22.03.33:246][607]LogAutomationController: Display: Test Completed. Result={Success} Name={MaterialLodPreservesOutputs} Path={AAOriginal.WAD.Art.MaterialLodPreservesOutputs}
+[2026.12.06-22.03.33:299][610]LogAutomationController: Display: Test Completed. Result={Success} Name={OriginalSurfaceMips} Path={AAOriginal.WAD.Art.OriginalSurfaceMips}
+[2026.12.06-22.03.33:324][613]LogAutomationController: Display: Test Completed. Result={Success} Name={PaletteDomains} Path={AAOriginal.WAD.Art.PaletteDomains}
+[2026.12.06-22.03.33:349][616]LogAutomationController: Display: Test Completed. Result={Success} Name={SharedCreatureSourceRecipes} Path={AAOriginal.WAD.Art.SharedCreatureSourceRecipes}
+[2026.12.06-22.03.33:374][619]LogAutomationController: Display: Test Completed. Result={Success} Name={SourceMipDecisions} Path={AAOriginal.WAD.Art.SourceMipDecisions}
+[2026.12.06-22.03.33:418][622]LogAutomationController: Display: Test Completed. Result={Success} Name={SourceProvenance} Path={AAOriginal.WAD.Art.SourceProvenance}
+[2026.12.06-22.03.33:443][625]LogAutomationController: Display: Test Completed. Result={Success} Name={SurfaceRouteProvenance} Path={AAOriginal.WAD.Art.SurfaceRouteProvenance}
+[2026.12.06-22.03.33:490][628]LogAutomationController: Display: Test Completed. Result={Success} Name={AmbientMarkerSource} Path={AAOriginal.WAD.Audio.AmbientMarkerSource}
+[2026.12.06-22.03.33:515][631]LogAutomationController: Display: Test Completed. Result={Success} Name={AmbientMigration} Path={AAOriginal.WAD.Audio.AmbientMigration}
+[2026.12.06-22.03.33:845][633]LogAutomationController: Display: Test Completed. Result={Success} Name={AmbientMutedPlayback} Path={AAOriginal.WAD.Audio.AmbientMutedPlayback}
+[2026.12.06-22.03.33:869][636]LogAutomationController: Display: Test Completed. Result={Success} Name={AmbientSpatialGroups} Path={AAOriginal.WAD.Audio.AmbientSpatialGroups}
+[2026.12.06-22.03.33:887][638]LogAutomationController: Display: Test Completed. Result={Success} Name={ScriptAreaGain} Path={AAOriginal.WAD.Audio.ScriptAreaGain}
+[2026.12.06-22.03.33:913][641]LogAutomationController: Display: Test Completed. Result={Success} Name={ScriptAreaSource} Path={AAOriginal.WAD.Audio.ScriptAreaSource}
+[2026.12.06-22.03.33:938][644]LogAutomationController: Display: Test Completed. Result={Success} Name={BoundedPreparationPolicy} Path={AAOriginal.WAD.Campaign.BoundedPreparationPolicy}
+[2026.12.06-22.03.33:963][647]LogAutomationController: Display: Test Completed. Result={Success} Name={PreparationBankDenominations} Path={AAOriginal.WAD.Campaign.PreparationBankDenominations}
+[2026.12.06-22.03.33:988][650]LogAutomationController: Display: Test Completed. Result={Success} Name={PreparationMinimumBaskets} Path={AAOriginal.WAD.Campaign.PreparationMinimumBaskets}
+[2026.12.06-22.03.34:013][653]LogAutomationController: Display: Test Completed. Result={Success} Name={PreparationSourcePrerequisites} Path={AAOriginal.WAD.Campaign.PreparationSourcePrerequisites}
+[2026.12.06-22.03.36:944][656]LogAutomationController: Display: Test Completed. Result={Success} Name={QuestFailureRecovery} Path={AAOriginal.WAD.Campaign.QuestFailureRecovery}
+[2026.12.06-22.03.36:979][659]LogAutomationController: Display: Test Completed. Result={Success} Name={QuestRewardSingleArrival} Path={AAOriginal.WAD.Campaign.QuestRewardSingleArrival}
+[2026.12.06-22.03.37:003][662]LogAutomationController: Display: Test Completed. Result={Success} Name={RepeatedRunProvenance} Path={AAOriginal.WAD.Campaign.RepeatedRunProvenance}
+[2026.12.06-22.03.37:021][664]LogAutomationController: Display: Test Completed. Result={Success} Name={RetryAuditJson} Path={AAOriginal.WAD.Campaign.RetryAuditJson}
+[2026.12.06-22.03.37:045][667]LogAutomationController: Display: Test Completed. Result={Success} Name={RetryLifecycle} Path={AAOriginal.WAD.Campaign.RetryLifecycle}
+[2026.12.06-22.03.37:063][669]LogAutomationController: Display: Test Completed. Result={Success} Name={RetryLimitsAndContinuity} Path={AAOriginal.WAD.Campaign.RetryLimitsAndContinuity}
+[2026.12.06-22.03.37:417][672]LogAutomationController: Display: Test Completed. Result={Success} Name={RetryNormalSpaceRuntime} Path={AAOriginal.WAD.Campaign.RetryNormalSpaceRuntime}
+[2026.12.06-22.03.37:449][675]LogAutomationController: Display: Test Completed. Result={Success} Name={RetryOwnership} Path={AAOriginal.WAD.Campaign.RetryOwnership}
+[2026.12.06-22.03.37:474][678]LogAutomationController: Display: Test Completed. Result={Success} Name={TimedDoorCrossingGuard} Path={AAOriginal.WAD.Campaign.TimedDoorCrossingGuard}
+[2026.12.06-22.03.37:515][681]LogAutomationController: Display: Test Completed. Result={Success} Name={TownTransactionLedger} Path={AAOriginal.WAD.Campaign.TownTransactionLedger}
+[2026.12.06-22.03.37:540][684]LogAutomationController: Display: Test Completed. Result={Success} Name={MiniatureEquipment} Path={AAOriginal.WAD.Characters.MiniatureEquipment}
+[2026.12.06-22.03.38:010][686]LogAutomationController: Display: Test Completed. Result={Success} Name={MiniatureSavedPixels} Path={AAOriginal.WAD.Characters.MiniatureSavedPixels}
+[2026.12.06-22.03.40:771][689]LogAutomationController: Display: Test Completed. Result={Success} Name={MiniatureSource} Path={AAOriginal.WAD.Characters.MiniatureSource}
+[2026.12.06-22.03.40:834][691]LogAutomationController: Display: Test Completed. Result={Success} Name={DiskRevisitPendingState} Path={AAOriginal.WAD.Checkpoint.DiskRevisitPendingState}
+[2026.12.06-22.03.40:905][693]LogAutomationController: Display: Test Completed. Result={Success} Name={PlayerAndWorldDiskRestore} Path={AAOriginal.WAD.Checkpoint.PlayerAndWorldDiskRestore}
+[2026.12.06-22.03.40:923][696]LogAutomationController: Display: Test Completed. Result={Success} Name={ReplacementCapture} Path={AAOriginal.WAD.Checkpoint.ReplacementCapture}
+[2026.12.06-22.03.40:981][699]LogAutomationController: Display: Test Completed. Result={Success} Name={AcidPersistence} Path={AAOriginal.WAD.Gameplay.AcidPersistence}
+[2026.12.06-22.03.41:007][701]LogAutomationController: Display: Test Completed. Result={Success} Name={AcidProtection} Path={AAOriginal.WAD.Gameplay.AcidProtection}
+[2026.12.06-22.03.41:040][704]LogAutomationController: Display: Test Completed. Result={Success} Name={AcidStandingAndWalking} Path={AAOriginal.WAD.Gameplay.AcidStandingAndWalking}
+[2026.12.06-22.03.41:063][706]LogAutomationController: Display: Test Completed. Result={Success} Name={AcidTerrainSource} Path={AAOriginal.WAD.Gameplay.AcidTerrainSource}
+[2026.12.06-22.03.41:089][709]LogAutomationController: Display: Test Completed. Result={Success} Name={AliveZeroControls} Path={AAOriginal.WAD.Gameplay.AliveZeroControls}
+[2026.12.06-22.03.41:113][712]LogAutomationController: Display: Test Completed. Result={Success} Name={BankPassiveEffects} Path={AAOriginal.WAD.Gameplay.BankPassiveEffects}
+[2026.12.06-22.03.41:134][714]LogAutomationController: Display: Test Completed. Result={Success} Name={BansheeScream} Path={AAOriginal.WAD.Gameplay.BansheeScream}
+[2026.12.06-22.03.41:157][717]LogAutomationController: Display: Test Completed. Result={Success} Name={BerserkTarget} Path={AAOriginal.WAD.Gameplay.BerserkTarget}
+[2026.12.06-22.03.41:182][720]LogAutomationController: Display: Test Completed. Result={Success} Name={CameraNearPlane} Path={AAOriginal.WAD.Gameplay.CameraNearPlane}
+[2026.12.06-22.03.41:259][723]LogAutomationController: Display: Test Completed. Result={Success} Name={CharacterBeginDestination} Path={AAOriginal.WAD.Gameplay.CharacterBeginDestination}
+[2026.12.06-22.03.41:322][726]LogAutomationController: Display: Test Completed. Result={Success} Name={CharacterFrontendDelete} Path={AAOriginal.WAD.Gameplay.CharacterFrontendDelete}
+[2026.12.06-22.03.41:368][729]LogAutomationController: Display: Test Completed. Result={Success} Name={CharacterFrontendEdit} Path={AAOriginal.WAD.Gameplay.CharacterFrontendEdit}
+[2026.12.06-22.03.41:416][732]LogAutomationController: Display: Test Completed. Result={Success} Name={CharacterFrontendLegacy} Path={AAOriginal.WAD.Gameplay.CharacterFrontendLegacy}
+[2026.12.06-22.03.41:480][734]LogAutomationController: Display: Test Completed. Result={Success} Name={CharacterLegacyAndDeletion} Path={AAOriginal.WAD.Gameplay.CharacterLegacyAndDeletion}
+[2026.12.06-22.03.41:540][737]LogAutomationController: Display: Test Completed. Result={Success} Name={CharacterLegacyInitialization} Path={AAOriginal.WAD.Gameplay.CharacterLegacyInitialization}
+[2026.12.06-22.03.41:567][739]LogAutomationController: Display: Test Completed. Result={Success} Name={CharacterProgressionCapsRestart} Path={AAOriginal.WAD.Gameplay.CharacterProgressionCapsRestart}
+[2026.12.06-22.03.41:606][741]LogAutomationController: Display: Test Completed. Result={Success} Name={CharacterRosterRules} Path={AAOriginal.WAD.Gameplay.CharacterRosterRules}
+[2026.12.06-22.03.41:629][744]LogAutomationController: Display: Test Completed. Result={Success} Name={CharacterSignedExperience} Path={AAOriginal.WAD.Gameplay.CharacterSignedExperience}
+[2026.12.06-22.03.41:739][747]LogAutomationController: Display: Test Completed. Result={Success} Name={CharacterSlotIsolation} Path={AAOriginal.WAD.Gameplay.CharacterSlotIsolation}
+[2026.12.06-22.03.41:782][749]LogAutomationController: Display: Test Completed. Result={Success} Name={CharacterSourceGrowth} Path={AAOriginal.WAD.Gameplay.CharacterSourceGrowth}
+[2026.12.06-22.03.41:803][752]LogAutomationController: Display: Test Completed. Result={Success} Name={ConservationItems} Path={AAOriginal.WAD.Gameplay.ConservationItems}
+[2026.12.06-22.03.41:828][755]LogAutomationController: Display: Test Completed. Result={Success} Name={ConsumableStopFeedback} Path={AAOriginal.WAD.Gameplay.ConsumableStopFeedback}
+[2026.12.06-22.03.41:890][757]LogAutomationController: Display: Test Completed. Result={Success} Name={CreationHandPersistence} Path={AAOriginal.WAD.Gameplay.CreationHandPersistence}
+[2026.12.06-22.03.41:940][760]LogAutomationController: Display: Test Completed. Result={Success} Name={CreationRuneSpells} Path={AAOriginal.WAD.Gameplay.CreationRuneSpells}
+[2026.12.06-22.03.42:057][762]LogAutomationController: Display: Test Completed. Result={Success} Name={CreatureTreasure} Path={AAOriginal.WAD.Gameplay.CreatureTreasure}
+[2026.12.06-22.03.42:134][764]LogAutomationController: Display: Test Completed. Result={Success} Name={DangerousItemOwnership} Path={AAOriginal.WAD.Gameplay.DangerousItemOwnership}
+[2026.12.06-22.03.42:313][767]LogAutomationController: Display: Test Completed. Result={Success} Name={DangerousItemSource} Path={AAOriginal.WAD.Gameplay.DangerousItemSource}
+[2026.12.06-22.03.42:368][770]LogAutomationController: Display: Test Completed. Result={Success} Name={DangerousPotionUse} Path={AAOriginal.WAD.Gameplay.DangerousPotionUse}
+[2026.12.06-22.03.42:406][773]LogAutomationController: Display: Test Completed. Result={Success} Name={DeathWardDamage} Path={AAOriginal.WAD.Gameplay.DeathWardDamage}
+[2026.12.06-22.03.42:439][776]LogAutomationController: Display: Test Completed. Result={Success} Name={DeathWardLifecycle} Path={AAOriginal.WAD.Gameplay.DeathWardLifecycle}
+[2026.12.06-22.03.42:499][779]LogAutomationController: Display: Test Completed. Result={Success} Name={DeathWardPersistence} Path={AAOriginal.WAD.Gameplay.DeathWardPersistence}
+[2026.12.06-22.03.42:524][782]LogAutomationController: Display: Test Completed. Result={Success} Name={DefeatedEffectClock} Path={AAOriginal.WAD.Gameplay.DefeatedEffectClock}
+[2026.12.06-22.03.42:562][785]LogAutomationController: Display: Test Completed. Result={Success} Name={DefenseOrbEffects} Path={AAOriginal.WAD.Gameplay.DefenseOrbEffects}
+[2026.12.06-22.03.42:590][788]LogAutomationController: Display: Test Completed. Result={Success} Name={DestructionCreatures} Path={AAOriginal.WAD.Gameplay.DestructionCreatures}
+[2026.12.06-22.03.42:614][791]LogAutomationController: Display: Test Completed. Result={Success} Name={DestructionOrbUse} Path={AAOriginal.WAD.Gameplay.DestructionOrbUse}
+[2026.12.06-22.03.42:640][794]LogAutomationController: Display: Test Completed. Result={Success} Name={DoorMagicStrength} Path={AAOriginal.WAD.Gameplay.DoorMagicStrength}
+[2026.12.06-22.03.42:670][797]LogAutomationController: Display: Test Completed. Result={Success} Name={EarlyCreatureCombat} Path={AAOriginal.WAD.Gameplay.EarlyCreatureCombat}
+[2026.12.06-22.03.42:695][800]LogAutomationController: Display: Test Completed. Result={Success} Name={EffectOwnerPersistence} Path={AAOriginal.WAD.Gameplay.EffectOwnerPersistence}
+[2026.12.06-22.03.42:720][803]LogAutomationController: Display: Test Completed. Result={Success} Name={EffectOwners} Path={AAOriginal.WAD.Gameplay.EffectOwners}
+[2026.12.06-22.03.42:738][805]LogAutomationController: Display: Test Completed. Result={Success} Name={ElementalDamage} Path={AAOriginal.WAD.Gameplay.ElementalDamage}
+[2026.12.06-22.03.42:755][807]LogAutomationController: Display: Test Completed. Result={Success} Name={EnchantedArmor} Path={AAOriginal.WAD.Gameplay.EnchantedArmor}
+[2026.12.06-22.03.42:811][809]LogAutomationController: Display: Test Completed. Result={Success} Name={FallMovementEffects} Path={AAOriginal.WAD.Gameplay.FallMovementEffects}
+[2026.12.06-22.03.42:832][812]LogAutomationController: Display: Test Completed. Result={Success} Name={FlightEquipmentOwners} Path={AAOriginal.WAD.Gameplay.FlightEquipmentOwners}
+[2026.12.06-22.03.42:858][815]LogAutomationController: Display: Test Completed. Result={Success} Name={FlightOwnerCodec} Path={AAOriginal.WAD.Gameplay.FlightOwnerCodec}
+[2026.12.06-22.03.42:919][818]LogAutomationController: Display: Test Completed. Result={Success} Name={FlightOwnerPersistence} Path={AAOriginal.WAD.Gameplay.FlightOwnerPersistence}
+[2026.12.06-22.03.42:944][821]LogAutomationController: Display: Test Completed. Result={Success} Name={FlightTemporaryOwners} Path={AAOriginal.WAD.Gameplay.FlightTemporaryOwners}
+[2026.12.06-22.03.42:970][824]LogAutomationController: Display: Test Completed. Result={Success} Name={FlyingCreature} Path={AAOriginal.WAD.Gameplay.FlyingCreature}
+[2026.12.06-22.03.42:995][827]LogAutomationController: Display: Test Completed. Result={Success} Name={GoldPouchGet} Path={AAOriginal.WAD.Gameplay.GoldPouchGet}
+[2026.12.06-22.03.43:020][830]LogAutomationController: Display: Test Completed. Result={Success} Name={HydraDipper} Path={AAOriginal.WAD.Gameplay.HydraDipper}
+[2026.12.06-22.03.43:048][833]LogAutomationController: Display: Test Completed. Result={Success} Name={IdentificationRuneScopes} Path={AAOriginal.WAD.Gameplay.IdentificationRuneScopes}
+[2026.12.06-22.03.43:073][836]LogAutomationController: Display: Test Completed. Result={Success} Name={IdentificationUse} Path={AAOriginal.WAD.Gameplay.IdentificationUse}
+[2026.12.06-22.03.43:102][839]LogAutomationController: Display: Test Completed. Result={Success} Name={InvulnerabilityDamageOrder} Path={AAOriginal.WAD.Gameplay.InvulnerabilityDamageOrder}
+[2026.12.06-22.03.43:136][842]LogAutomationController: Display: Test Completed. Result={Success} Name={InvulnerabilityPersistence} Path={AAOriginal.WAD.Gameplay.InvulnerabilityPersistence}
+[2026.12.06-22.03.43:165][845]LogAutomationController: Display: Test Completed. Result={Success} Name={InvulnerabilityRuneSpell} Path={AAOriginal.WAD.Gameplay.InvulnerabilityRuneSpell}
+[2026.12.06-22.03.43:199][848]LogAutomationController: Display: Test Completed. Result={Success} Name={ItemKnowledge} Path={AAOriginal.WAD.Gameplay.ItemKnowledge}
+[2026.12.06-22.03.43:243][851]LogAutomationController: Display: Test Completed. Result={Success} Name={JournalPickupGet} Path={AAOriginal.WAD.Gameplay.JournalPickupGet}
+[2026.12.06-22.03.43:268][854]LogAutomationController: Display: Test Completed. Result={Success} Name={L151CheckpointIdentity} Path={AAOriginal.WAD.Gameplay.L151CheckpointIdentity}
+[2026.12.06-22.03.43:290][856]LogAutomationController: Display: Test Completed. Result={Success} Name={L151CombatFamilies} Path={AAOriginal.WAD.Gameplay.L151CombatFamilies}
+[2026.12.06-22.03.43:307][858]LogAutomationController: Display: Test Completed. Result={Success} Name={LavaTypedDamage} Path={AAOriginal.WAD.Gameplay.LavaTypedDamage}
+[2026.12.06-22.03.43:336][861]LogAutomationController: Display: Test Completed. Result={Success} Name={LightningWandReady} Path={AAOriginal.WAD.Gameplay.LightningWandReady}
+[2026.12.06-22.03.43:361][864]LogAutomationController: Display: Test Completed. Result={Success} Name={MagicMapOwners} Path={AAOriginal.WAD.Gameplay.MagicMapOwners}
+[2026.12.06-22.03.43:481][867]LogAutomationController: Display: Test Completed. Result={Success} Name={MagicMapRunes} Path={AAOriginal.WAD.Gameplay.MagicMapRunes}
+[2026.12.06-22.03.43:511][870]LogAutomationController: Display: Test Completed. Result={Success} Name={MagicMapSourceMarkers} Path={AAOriginal.WAD.Gameplay.MagicMapSourceMarkers}
+[2026.12.06-22.03.43:530][872]LogAutomationController: Display: Test Completed. Result={Success} Name={MouseHandBagPage} Path={AAOriginal.WAD.Gameplay.MouseHandBagPage}
+[2026.12.06-22.03.43:580][875]LogAutomationController: Display: Test Completed. Result={Success} Name={MouseHandRestore} Path={AAOriginal.WAD.Gameplay.MouseHandRestore}
+[2026.12.06-22.03.43:663][878]LogAutomationController: Display: Test Completed. Result={Success} Name={MovementRuneSpells} Path={AAOriginal.WAD.Gameplay.MovementRuneSpells}
+[2026.12.06-22.03.43:688][881]LogAutomationController: Display: Test Completed. Result={Success} Name={NightVisionOwners} Path={AAOriginal.WAD.Gameplay.NightVisionOwners}
+[2026.12.06-22.03.43:731][884]LogAutomationController: Display: Test Completed. Result={Success} Name={NightVisionPersistence} Path={AAOriginal.WAD.Gameplay.NightVisionPersistence}
+[2026.12.06-22.03.43:799][886]LogAutomationController: Display: Test Completed. Result={Success} Name={NightVisionRunes} Path={AAOriginal.WAD.Gameplay.NightVisionRunes}
+[2026.12.06-22.03.43:820][889]LogAutomationController: Display: Test Completed. Result={Success} Name={ObjectSupportRules} Path={AAOriginal.WAD.Gameplay.ObjectSupportRules}
+[2026.12.06-22.03.43:839][891]LogAutomationController: Display: Test Completed. Result={Success} Name={ObjectSupportRuntime} Path={AAOriginal.WAD.Gameplay.ObjectSupportRuntime}
+[2026.12.06-22.03.43:868][894]LogAutomationController: Display: Test Completed. Result={Success} Name={ObjectSupportRuntimeStrict} Path={AAOriginal.WAD.Gameplay.ObjectSupportRuntimeStrict}
+[2026.12.06-22.03.43:925][896]LogAutomationController: Display: Test Completed. Result={Success} Name={OrangeWizardJournalLife} Path={AAOriginal.WAD.Gameplay.OrangeWizardJournalLife}
+[2026.12.06-22.03.43:958][899]LogAutomationController: Display: Test Completed. Result={Success} Name={OrdinarySceneryCollision} Path={AAOriginal.WAD.Gameplay.OrdinarySceneryCollision}
+[2026.12.06-22.03.43:993][902]LogAutomationController: Display: Test Completed. Result={Success} Name={OrdinarySceneryRefresh} Path={AAOriginal.WAD.Gameplay.OrdinarySceneryRefresh}
+[2026.12.06-22.03.44:280][905]LogAutomationController: Display: Test Completed. Result={Success} Name={OrdinaryTreasureCollection} Path={AAOriginal.WAD.Gameplay.OrdinaryTreasureCollection}
+[2026.12.06-22.03.44:334][908]LogAutomationController: Display: Test Completed. Result={Success} Name={OrdinaryTreasureLives} Path={AAOriginal.WAD.Gameplay.OrdinaryTreasureLives}
+[2026.12.06-22.03.44:378][911]LogAutomationController: Display: Test Completed. Result={Success} Name={OrdinaryTreasureTables} Path={AAOriginal.WAD.Gameplay.OrdinaryTreasureTables}
+[2026.12.06-22.03.44:499][913]LogAutomationController: Display: Test Completed. Result={Success} Name={OwnedStatusRuneSpells} Path={AAOriginal.WAD.Gameplay.OwnedStatusRuneSpells}
+[2026.12.06-22.03.44:516][916]LogAutomationController: Display: Test Completed. Result={Success} Name={PackedDipperCheckpoint} Path={AAOriginal.WAD.Gameplay.PackedDipperCheckpoint}
+[2026.12.06-22.03.44:553][919]LogAutomationController: Display: Test Completed. Result={Success} Name={PackedDruidCombat} Path={AAOriginal.WAD.Gameplay.PackedDruidCombat}
+[2026.12.06-22.03.44:587][922]LogAutomationController: Display: Test Completed. Result={Success} Name={PackedDruidSource} Path={AAOriginal.WAD.Gameplay.PackedDruidSource}
+[2026.12.06-22.03.44:654][925]LogAutomationController: Display: Test Completed. Result={Success} Name={PackedDruidTreasureCheckpoint} Path={AAOriginal.WAD.Gameplay.PackedDruidTreasureCheckpoint}
+[2026.12.06-22.03.44:691][928]LogAutomationController: Display: Test Completed. Result={Success} Name={PackedEncounterMissiles} Path={AAOriginal.WAD.Gameplay.PackedEncounterMissiles}
+[2026.12.06-22.03.44:727][931]LogAutomationController: Display: Test Completed. Result={Success} Name={PackedEncounterSource} Path={AAOriginal.WAD.Gameplay.PackedEncounterSource}
+[2026.12.06-22.03.44:910][933]LogAutomationController: Display: Test Completed. Result={Success} Name={PackedEncounterTreasure} Path={AAOriginal.WAD.Gameplay.PackedEncounterTreasure}
+[2026.12.06-22.03.44:942][936]LogAutomationController: Display: Test Completed. Result={Success} Name={PackedEncounterTypedDamage} Path={AAOriginal.WAD.Gameplay.PackedEncounterTypedDamage}
+[2026.12.06-22.03.44:994][938]LogAutomationController: Display: Test Completed. Result={Success} Name={PhysicalFallDamage} Path={AAOriginal.WAD.Gameplay.PhysicalFallDamage}
+[2026.12.06-22.03.45:026][941]LogAutomationController: Display: Test Completed. Result={Success} Name={PickupAuxiliarySave} Path={AAOriginal.WAD.Gameplay.PickupAuxiliarySave}
+[2026.12.06-22.03.45:051][944]LogAutomationController: Display: Test Completed. Result={Success} Name={PlayerElementalDamage} Path={AAOriginal.WAD.Gameplay.PlayerElementalDamage}
+[2026.12.06-22.03.45:076][947]LogAutomationController: Display: Test Completed. Result={Success} Name={PoisonCures} Path={AAOriginal.WAD.Gameplay.PoisonCures}
+[2026.12.06-22.03.45:205][949]LogAutomationController: Display: Test Completed. Result={Success} Name={PriestAirborneClimb} Path={AAOriginal.WAD.Gameplay.PriestAirborneClimb}
+[2026.12.06-22.03.45:224][952]LogAutomationController: Display: Test Completed. Result={Success} Name={RejuvenateOutcomes} Path={AAOriginal.WAD.Gameplay.RejuvenateOutcomes}
+[2026.12.06-22.03.45:242][954]LogAutomationController: Display: Test Completed. Result={Success} Name={RetainedMouseHand} Path={AAOriginal.WAD.Gameplay.RetainedMouseHand}
+[2026.12.06-22.03.45:275][957]LogAutomationController: Display: Test Completed. Result={Success} Name={RevivalCollision} Path={AAOriginal.WAD.Gameplay.RevivalCollision}
+[2026.12.06-22.03.45:304][960]LogAutomationController: Display: Test Completed. Result={Success} Name={RuneEntryEconomy} Path={AAOriginal.WAD.Gameplay.RuneEntryEconomy}
+[2026.12.06-22.03.45:331][963]LogAutomationController: Display: Test Completed. Result={Success} Name={ShippedPotion826Authority} Path={AAOriginal.WAD.Gameplay.ShippedPotion826Authority}
+[2026.12.06-22.03.45:381][966]LogAutomationController: Display: Test Completed. Result={Success} Name={ShockAbsorption} Path={AAOriginal.WAD.Gameplay.ShockAbsorption}
+[2026.12.06-22.03.49:600][969]LogAutomationController: Display: Test Completed. Result={Success} Name={ShopPriceCatalog} Path={AAOriginal.WAD.Gameplay.ShopPriceCatalog}
+[2026.12.06-22.03.49:939][972]LogAutomationController: Display: Test Completed. Result={Success} Name={ShopPriceSource} Path={AAOriginal.WAD.Gameplay.ShopPriceSource}
+[2026.12.06-22.03.49:964][975]LogAutomationController: Display: Test Completed. Result={Success} Name={ShopPriceWords} Path={AAOriginal.WAD.Gameplay.ShopPriceWords}
+[2026.12.06-22.03.49:993][977]LogAutomationController: Display: Test Completed. Result={Success} Name={SkeletonKnightLifecycle} Path={AAOriginal.WAD.Gameplay.SkeletonKnightLifecycle}
+[2026.12.06-22.03.50:043][979]LogAutomationController: Display: Test Completed. Result={Success} Name={SkeletonKnightSource} Path={AAOriginal.WAD.Gameplay.SkeletonKnightSource}
+[2026.12.06-22.03.50:066][982]LogAutomationController: Display: Test Completed. Result={Success} Name={SourceAttributeRules} Path={AAOriginal.WAD.Gameplay.SourceAttributeRules}
+[2026.12.06-22.03.50:092][985]LogAutomationController: Display: Test Completed. Result={Success} Name={SourceFallFormula} Path={AAOriginal.WAD.Gameplay.SourceFallFormula}
+[2026.12.06-22.03.50:122][987]LogAutomationController: Display: Test Completed. Result={Success} Name={SourceJumpArc} Path={AAOriginal.WAD.Gameplay.SourceJumpArc}
+[2026.12.06-22.03.50:152][990]LogAutomationController: Display: Test Completed. Result={Success} Name={SourceJumpMovement} Path={AAOriginal.WAD.Gameplay.SourceJumpMovement}
+[2026.12.06-22.03.50:366][993]LogAutomationController: Display: Test Completed. Result={Success} Name={SourceStatusSpells} Path={AAOriginal.WAD.Gameplay.SourceStatusSpells}
+[2026.12.06-22.03.50:391][996]LogAutomationController: Display: Test Completed. Result={Success} Name={SpellFeedbackCues} Path={AAOriginal.WAD.Gameplay.SpellFeedbackCues}
+[2026.12.06-22.03.50:994][999]LogAutomationController: Display: Test Completed. Result={Success} Name={SpellFeedbackSource} Path={AAOriginal.WAD.Gameplay.SpellFeedbackSource}
+[2026.12.06-22.03.51:019][  2]LogAutomationController: Display: Test Completed. Result={Success} Name={SpellStopFeedback} Path={AAOriginal.WAD.Gameplay.SpellStopFeedback}
+[2026.12.06-22.03.51:044][  5]LogAutomationController: Display: Test Completed. Result={Success} Name={StarterIdentification} Path={AAOriginal.WAD.Gameplay.StarterIdentification}
+[2026.12.06-22.03.51:069][  8]LogAutomationController: Display: Test Completed. Result={Success} Name={SustenanceSpell} Path={AAOriginal.WAD.Gameplay.SustenanceSpell}
+[2026.12.06-22.03.51:103][ 11]LogAutomationController: Display: Test Completed. Result={Success} Name={SweptBlink} Path={AAOriginal.WAD.Gameplay.SweptBlink}
+[2026.12.06-22.03.51:170][ 13]LogAutomationController: Display: Test Completed. Result={Success} Name={TerrainFrictionLaw} Path={AAOriginal.WAD.Gameplay.TerrainFrictionLaw}
+[2026.12.06-22.03.51:196][ 15]LogAutomationController: Display: Test Completed. Result={Success} Name={ThievingCreature} Path={AAOriginal.WAD.Gameplay.ThievingCreature}
+[2026.12.06-22.03.51:222][ 18]LogAutomationController: Display: Test Completed. Result={Success} Name={ThievingDoors} Path={AAOriginal.WAD.Gameplay.ThievingDoors}
+[2026.12.06-22.03.51:255][ 20]LogAutomationController: Display: Test Completed. Result={Success} Name={ThievingSourceRules} Path={AAOriginal.WAD.Gameplay.ThievingSourceRules}
+[2026.12.06-22.03.51:286][ 22]LogAutomationController: Display: Test Completed. Result={Success} Name={TractionFlowAndAir} Path={AAOriginal.WAD.Gameplay.TractionFlowAndAir}
+[2026.12.06-22.03.51:321][ 25]LogAutomationController: Display: Test Completed. Result={Success} Name={TractionRingPersistence} Path={AAOriginal.WAD.Gameplay.TractionRingPersistence}
+[2026.12.06-22.03.51:384][ 28]LogAutomationController: Display: Test Completed. Result={Success} Name={TractionRuneSpells} Path={AAOriginal.WAD.Gameplay.TractionRuneSpells}
+[2026.12.06-22.03.51:413][ 31]LogAutomationController: Display: Test Completed. Result={Success} Name={UtilityRuneSpells} Path={AAOriginal.WAD.Gameplay.UtilityRuneSpells}
+[2026.12.06-22.03.51:447][ 34]LogAutomationController: Display: Test Completed. Result={Success} Name={UtilityScrollUse} Path={AAOriginal.WAD.Gameplay.UtilityScrollUse}
+[2026.12.06-22.03.51:472][ 37]LogAutomationController: Display: Test Completed. Result={Success} Name={WallPenetrationRecovery} Path={AAOriginal.WAD.Gameplay.WallPenetrationRecovery}
+[2026.12.06-22.03.51:496][ 40]LogAutomationController: Display: Test Completed. Result={Success} Name={WaterBreathingOwner} Path={AAOriginal.WAD.Gameplay.WaterBreathingOwner}
+[2026.12.06-22.03.51:521][ 43]LogAutomationController: Display: Test Completed. Result={Success} Name={WornJewelry} Path={AAOriginal.WAD.Gameplay.WornJewelry}
+[2026.12.06-22.03.51:546][ 46]LogAutomationController: Display: Test Completed. Result={Success} Name={MagicMapObserver} Path={AAOriginal.WAD.Geometry.MagicMapObserver}
+[2026.12.06-22.03.51:572][ 49]LogAutomationController: Display: Test Completed. Result={Success} Name={MagicMapRaster} Path={AAOriginal.WAD.Geometry.MagicMapRaster}
+[2026.12.06-22.03.51:870][ 52]LogAutomationController: Display: Test Completed. Result={Success} Name={EffectIconSavedArt} Path={AAOriginal.WAD.Import.EffectIconSavedArt}
+[2026.12.06-22.03.51:974][ 55]LogAutomationController: Display: Test Completed. Result={Success} Name={ItemInitialFrameAuthoredItems} Path={AAOriginal.WAD.Import.ItemInitialFrameAuthoredItems}
+[2026.12.06-22.03.51:999][ 58]LogAutomationController: Display: Test Completed. Result={Success} Name={ItemInitialFrameBounds} Path={AAOriginal.WAD.Import.ItemInitialFrameBounds}
+[2026.12.06-22.03.54:917][ 61]LogAutomationController: Display: Test Completed. Result={Success} Name={ItemInitialFrameSource} Path={AAOriginal.WAD.Import.ItemInitialFrameSource}
+[2026.12.06-22.04.03:987][ 64]LogAutomationController: Display: Test Completed. Result={Success} Name={Journal378Bindings} Path={AAOriginal.WAD.Import.Journal378Bindings}
+[2026.12.06-22.04.05:649][ 66]LogAutomationController: Display: Test Completed. Result={Success} Name={L151AuthoredEncounters} Path={AAOriginal.WAD.Import.L151AuthoredEncounters}
+[2026.12.06-22.04.12:732][ 69]LogAutomationController: Display: Test Completed. Result={Success} Name={L41ScriptMissileArt} Path={AAOriginal.WAD.Import.L41ScriptMissileArt}
+[2026.12.06-22.04.12:820][ 71]LogAutomationController: Display: Test Completed. Result={Success} Name={OrdinarySceneryOriginalMount} Path={AAOriginal.WAD.Import.OrdinarySceneryOriginalMount}
+[2026.12.06-22.04.13:743][ 73]LogAutomationController: Display: Test Completed. Result={Success} Name={OrdinaryScenerySource} Path={AAOriginal.WAD.Import.OrdinaryScenerySource}
+[2026.12.06-22.04.24:179][ 76]LogAutomationController: Display: Test Completed. Result={Success} Name={PackedDruidArtAndCounts} Path={AAOriginal.WAD.Import.PackedDruidArtAndCounts}
+[2026.12.06-22.04.57:107][ 78]LogAutomationController: Display: Test Completed. Result={Success} Name={PackedEncounterArtAndCounts} Path={AAOriginal.WAD.Import.PackedEncounterArtAndCounts}
+[2026.12.06-22.04.57:350][ 80]LogAutomationController: Display: Test Completed. Result={Success} Name={ShieldFrameBindings} Path={AAOriginal.WAD.Import.ShieldFrameBindings}
+[2026.12.06-22.04.57:577][ 82]LogAutomationController: Display: Test Completed. Result={Success} Name={ShieldFrameSourceGuards} Path={AAOriginal.WAD.Import.ShieldFrameSourceGuards}
+[2026.12.06-22.04.57:726][ 84]LogAutomationController: Display: Test Completed. Result={Success} Name={AudioOptionsWriteRetry} Path={AAOriginal.WAD.Interface.AudioOptionsWriteRetry}
+[2026.12.06-22.04.57:857][ 86]LogAutomationController: Display: Test Completed. Result={Success} Name={ClassicAudioOptions} Path={AAOriginal.WAD.Interface.ClassicAudioOptions}
+[2026.12.06-22.04.57:953][ 88]LogAutomationController: Display: Test Completed. Result={Success} Name={ColorFlashModel} Path={AAOriginal.WAD.Interface.ColorFlashModel}
+[2026.12.06-22.04.58:047][ 90]LogAutomationController: Display: Test Completed. Result={Success} Name={CreatureLook} Path={AAOriginal.WAD.Interface.CreatureLook}
+[2026.12.06-22.04.58:128][ 92]LogAutomationController: Display: Test Completed. Result={Success} Name={CreatureLookIdentity} Path={AAOriginal.WAD.Interface.CreatureLookIdentity}
+[2026.12.06-22.04.58:206][ 94]LogAutomationController: Display: Test Completed. Result={Success} Name={EffectIconLayout} Path={AAOriginal.WAD.Interface.EffectIconLayout}
+[2026.12.06-22.04.58:272][ 96]LogAutomationController: Display: Test Completed. Result={Success} Name={EffectIconOwners} Path={AAOriginal.WAD.Interface.EffectIconOwners}
+[2026.12.06-22.04.58:336][ 98]LogAutomationController: Display: Test Completed. Result={Success} Name={EffectIconSourcePixels} Path={AAOriginal.WAD.Interface.EffectIconSourcePixels}
+[2026.12.06-22.04.58:399][100]LogAutomationController: Display: Test Completed. Result={Success} Name={EquipmentLivePresentation} Path={AAOriginal.WAD.Interface.EquipmentLivePresentation}
+[2026.12.06-22.04.58:427][102]LogAutomationController: Display: Test Completed. Result={Success} Name={NightVisionPendingLifecycle} Path={AAOriginal.WAD.Interface.NightVisionPendingLifecycle}
+[2026.12.06-22.04.58:478][104]LogAutomationController: Display: Test Completed. Result={Success} Name={NightVisionPrivateViews} Path={AAOriginal.WAD.Interface.NightVisionPrivateViews}
+[2026.12.06-22.04.58:488][106]LogAutomationController: Display: Test Completed. Result={Success} Name={PlayerNotes} Path={AAOriginal.WAD.Interface.PlayerNotes}
+[2026.12.06-22.04.58:505][108]LogAutomationController: Display: Test Completed. Result={Success} Name={SharedJournalCatalog} Path={AAOriginal.WAD.Interface.SharedJournalCatalog}
+[2026.12.06-22.04.58:524][110]LogAutomationController: Display: Test Completed. Result={Success} Name={SourceManaFeedback} Path={AAOriginal.WAD.Interface.SourceManaFeedback}
+[2026.12.06-22.04.58:540][112]LogAutomationController: Display: Test Completed. Result={Success} Name={TextPaletteArithmetic} Path={AAOriginal.WAD.Interface.TextPaletteArithmetic}
+[2026.12.06-22.04.58:560][114]LogAutomationController: Display: Test Completed. Result={Success} Name={TextPaletteClockIsolation} Path={AAOriginal.WAD.Interface.TextPaletteClockIsolation}
+[2026.12.06-22.04.58:598][117]LogAutomationController: Display: Test Completed. Result={Success} Name={BagCapacityAndCodec} Path={AAOriginal.WAD.Inventory.BagCapacityAndCodec}
+[2026.12.06-22.04.58:706][119]LogAutomationController: Display: Test Completed. Result={Success} Name={BagCheckpointAtomicity} Path={AAOriginal.WAD.Inventory.BagCheckpointAtomicity}
+[2026.12.06-22.04.58:716][121]LogAutomationController: Display: Test Completed. Result={Success} Name={BagEdgesAndTraversal} Path={AAOriginal.WAD.Inventory.BagEdgesAndTraversal}
+[2026.12.06-22.04.58:740][124]LogAutomationController: Display: Test Completed. Result={Success} Name={BagNativeCapacity} Path={AAOriginal.WAD.Inventory.BagNativeCapacity}
+[2026.12.06-22.04.58:803][126]LogAutomationController: Display: Test Completed. Result={Success} Name={BagNativeCheckpoint} Path={AAOriginal.WAD.Inventory.BagNativeCheckpoint}
+[2026.12.06-22.04.58:820][129]LogAutomationController: Display: Test Completed. Result={Success} Name={BagSourceBitmaps} Path={AAOriginal.WAD.Inventory.BagSourceBitmaps}
+[2026.12.06-22.04.58:845][132]LogAutomationController: Display: Test Completed. Result={Success} Name={BagSourceGeometry} Path={AAOriginal.WAD.Inventory.BagSourceGeometry}
+[2026.12.06-22.04.58:870][135]LogAutomationController: Display: Test Completed. Result={Success} Name={BagStacksAndOwners} Path={AAOriginal.WAD.Inventory.BagStacksAndOwners}
+[2026.12.06-22.04.58:949][137]LogAutomationController: Display: Test Completed. Result={Success} Name={CarriedMetadataPersistence} Path={AAOriginal.WAD.Inventory.CarriedMetadataPersistence}
+[2026.12.06-22.04.59:021][140]LogAutomationController: Display: Test Completed. Result={Success} Name={CarriedMetadataPreflight} Path={AAOriginal.WAD.Inventory.CarriedMetadataPreflight}
+[2026.12.06-22.04.59:043][142]LogAutomationController: Display: Test Completed. Result={Success} Name={CarriedMetadataRuntime} Path={AAOriginal.WAD.Inventory.CarriedMetadataRuntime}
+[2026.12.06-22.04.59:066][145]LogAutomationController: Display: Test Completed. Result={Success} Name={CarriedMetadataTown} Path={AAOriginal.WAD.Inventory.CarriedMetadataTown}
+[2026.12.06-22.04.59:133][147]LogAutomationController: Display: Test Completed. Result={Success} Name={CarriedMetadataWorld} Path={AAOriginal.WAD.Inventory.CarriedMetadataWorld}
+[2026.12.06-22.04.59:151][149]LogAutomationController: Display: Test Completed. Result={Success} Name={CarriedObjectCodec} Path={AAOriginal.WAD.Inventory.CarriedObjectCodec}
+[2026.12.06-22.04.59:166][151]LogAutomationController: Display: Test Completed. Result={Success} Name={CarriedObjectData} Path={AAOriginal.WAD.Inventory.CarriedObjectData}
+[2026.12.06-22.04.59:243][153]LogAutomationController: Display: Test Completed. Result={Success} Name={CarriedObjectLimits} Path={AAOriginal.WAD.Inventory.CarriedObjectLimits}
+[2026.12.06-22.04.59:346][155]LogAutomationController: Display: Test Completed. Result={Success} Name={DeathDropPersistence} Path={AAOriginal.WAD.Inventory.DeathDropPersistence}
+[2026.12.06-22.04.59:365][158]LogAutomationController: Display: Test Completed. Result={Success} Name={DeathDropPlacementFailure} Path={AAOriginal.WAD.Inventory.DeathDropPlacementFailure}
+[2026.12.06-22.04.59:390][161]LogAutomationController: Display: Test Completed. Result={Success} Name={DeathDropPlan} Path={AAOriginal.WAD.Inventory.DeathDropPlan}
+[2026.12.06-22.04.59:434][163]LogAutomationController: Display: Test Completed. Result={Success} Name={DeathDropRowRollback} Path={AAOriginal.WAD.Inventory.DeathDropRowRollback}
+[2026.12.06-22.04.59:492][165]LogAutomationController: Display: Test Completed. Result={Success} Name={DeathDropRuntime} Path={AAOriginal.WAD.Inventory.DeathDropRuntime}
+[2026.12.06-22.04.59:512][168]LogAutomationController: Display: Test Completed. Result={Success} Name={MerchantFootprints} Path={AAOriginal.WAD.Inventory.MerchantFootprints}
+[2026.12.06-22.04.59:532][170]LogAutomationController: Display: Test Completed. Result={Success} Name={ModernBagPreflight} Path={AAOriginal.WAD.Inventory.ModernBagPreflight}
+[2026.12.06-22.05.02:646][172]LogAutomationController: Display: Test Completed. Result={Success} Name={FeedbackCatalog} Path={AAOriginal.WAD.Items.FeedbackCatalog}
+[2026.12.06-22.05.02:785][174]LogAutomationController: Display: Test Completed. Result={Success} Name={FeedbackNormalUse} Path={AAOriginal.WAD.Items.FeedbackNormalUse}
+[2026.12.06-22.05.02:829][176]LogAutomationController: Display: Test Completed. Result={Success} Name={FeedbackSource} Path={AAOriginal.WAD.Items.FeedbackSource}
+[2026.12.06-22.05.02:911][179]LogAutomationController: Display: Test Completed. Result={Success} Name={FeedbackUseOrdering} Path={AAOriginal.WAD.Items.FeedbackUseOrdering}
+[2026.12.06-22.05.03:059][180]LogAutomationController: Display: Test Completed. Result={Success} Name={UtilitySource} Path={AAOriginal.WAD.Items.UtilitySource}
+[2026.12.06-22.05.03:093][183]LogAutomationController: Display: Test Completed. Result={Success} Name={BoundaryAreaCoverage} Path={AAOriginal.WAD.L30.BoundaryAreaCoverage}
+[2026.12.06-22.05.04:032][185]LogAutomationController: Display: Test Completed. Result={Success} Name={FixedWalls} Path={AAOriginal.WAD.L30.FixedWalls}
+[2026.12.06-22.05.04:343][187]LogAutomationController: Display: Test Completed. Result={Success} Name={Footprints} Path={AAOriginal.WAD.L30.Footprints}
+[2026.12.06-22.05.04:356][189]LogAutomationController: Display: Test Completed. Result={Success} Name={MapData} Path={AAOriginal.WAD.L30.MapData}
+[2026.12.06-22.05.04:372][191]LogAutomationController: Display: Test Completed. Result={Success} Name={SectorCoverage} Path={AAOriginal.WAD.L30.SectorCoverage}
+[2026.12.06-22.05.04:544][194]LogAutomationController: Display: Test Completed. Result={Success} Name={SectorMotion} Path={AAOriginal.WAD.L30.SectorMotion}
+[2026.12.06-22.05.04:694][196]LogAutomationController: Display: Test Completed. Result={Success} Name={Textures} Path={AAOriginal.WAD.L30.Textures}
+[2026.12.06-22.05.04:708][198]LogAutomationController: Display: Test Completed. Result={Success} Name={OverlappingBoundary} Path={AAOriginal.WAD.L52.OverlappingBoundary}
+[2026.12.06-22.05.04:724][200]LogAutomationController: Display: Test Completed. Result={Success} Name={CrossedBoundary} Path={AAOriginal.WAD.L73.CrossedBoundary}
+[2026.12.06-22.05.04:742][202]LogAutomationController: Display: Test Completed. Result={Success} Name={SourceFeedbackArithmetic} Path={AAOriginal.WAD.Lighting.SourceFeedbackArithmetic}
+[2026.12.06-22.05.04:804][204]LogAutomationController: Display: Test Completed. Result={Success} Name={SourceFeedbackCheckpointStrictness} Path={AAOriginal.WAD.Lighting.SourceFeedbackCheckpointStrictness}
+[2026.12.06-22.05.04:857][206]LogAutomationController: Display: Test Completed. Result={Success} Name={SourceFeedbackClockAndPresentation} Path={AAOriginal.WAD.Lighting.SourceFeedbackClockAndPresentation}
+[2026.12.06-22.05.04:917][209]LogAutomationController: Display: Test Completed. Result={Success} Name={SourceFeedbackCookedCenters} Path={AAOriginal.WAD.Lighting.SourceFeedbackCookedCenters}
+[2026.12.06-22.05.04:967][212]LogAutomationController: Display: Test Completed. Result={Success} Name={SourceMetadataAll30} Path={AAOriginal.WAD.Lighting.SourceMetadataAll30}
+[2026.12.06-22.05.05:014][214]LogAutomationController: Display: Test Completed. Result={Success} Name={SourceMetadataLeavesLegacyMode} Path={AAOriginal.WAD.Lighting.SourceMetadataLeavesLegacyMode}
+[2026.12.06-22.05.05:039][217]LogAutomationController: Display: Test Completed. Result={Success} Name={SourceMetadataPreflight} Path={AAOriginal.WAD.Lighting.SourceMetadataPreflight}
+[2026.12.06-22.05.05:063][220]LogAutomationController: Display: Test Completed. Result={Success} Name={L25SkyCoverage} Path={AAOriginal.WAD.Presentation.L25SkyCoverage}
+[2026.12.06-22.05.05:089][223]LogAutomationController: Display: Test Completed. Result={Success} Name={MessageHistory} Path={AAOriginal.WAD.Presentation.MessageHistory}
+[2026.12.06-22.05.05:108][225]LogAutomationController: Display: Test Completed. Result={Success} Name={MessageHistoryInputAndIsolation} Path={AAOriginal.WAD.Presentation.MessageHistoryInputAndIsolation}
+[2026.12.06-22.05.05:130][228]LogAutomationController: Display: Test Completed. Result={Success} Name={PlayerVoiceSource} Path={AAOriginal.WAD.Presentation.PlayerVoiceSource}
+[2026.12.06-22.05.05:157][230]LogAutomationController: Display: Test Completed. Result={Success} Name={FixedExposure} Path={AAOriginal.WAD.Rendering.FixedExposure}
+[2026.12.06-22.05.05:196][232]LogAutomationController: Display: Test Completed. Result={Success} Name={ColorFlashDispatch} Path={AAOriginal.WAD.Scripts.ColorFlashDispatch}
+[2026.12.06-22.05.05:240][234]LogAutomationController: Display: Test Completed. Result={Success} Name={ColorFlashLostContext} Path={AAOriginal.WAD.Scripts.ColorFlashLostContext}
+[2026.12.06-22.05.05:257][236]LogAutomationController: Display: Test Completed. Result={Success} Name={ColorFlashMigration} Path={AAOriginal.WAD.Scripts.ColorFlashMigration}
+[2026.12.06-22.05.05:417][238]LogAutomationController: Display: Test Completed. Result={Success} Name={ColorFlashSource} Path={AAOriginal.WAD.Scripts.ColorFlashSource}
+[2026.12.06-22.05.05:474][240]LogAutomationController: Display: Test Completed. Result={Success} Name={L41MissileCheckpoint} Path={AAOriginal.WAD.Scripts.L41MissileCheckpoint}
+[2026.12.06-22.05.05:532][242]LogAutomationController: Display: Test Completed. Result={Success} Name={L41MissileImpacts} Path={AAOriginal.WAD.Scripts.L41MissileImpacts}
+[2026.12.06-22.05.05:552][245]LogAutomationController: Display: Test Completed. Result={Success} Name={L41MissileSource} Path={AAOriginal.WAD.Scripts.L41MissileSource}
+[2026.12.06-22.05.05:607][247]LogAutomationController: Display: Test Completed. Result={Success} Name={SourceMissingPictureFallback} Path={AAOriginal.WAD.Textures.SourceMissingPictureFallback}
+[2026.12.06-22.05.05:624][249]LogAutomationController: Display: Test Completed. Result={Success} Name={LoadBasic} Path={AAOriginal.WAD.LoadBasic}
+[2026.12.06-22.05.05:625][249]LogAutomationCommandLine: Display: ...Automation Test Queue Empty 253 tests performed.
+[2026.12.06-22.05.05:625][250]LogExit: Display: **** TestExit: Automation Test Queue Empty ****

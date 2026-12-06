@@ -1,0 +1,50 @@
+﻿{
+    "complete":  true,
+    "passed":  true,
+    "sameExecutableAndContent":  true,
+    "freshCampaignLaunches":  0,
+    "actualBlockedCheckpointSha256":  "F7AA96C1CEF0FF3C3BFA262D21EC7048AD034F4937B6D62E32BD698C37BC9422",
+    "stoppedAtPoint":  72,
+    "focusedLaunches":  2,
+    "scope":  "Controlled normal pause confirms timed closure, then the actual blocked save crosses through normal E; no full L22/quest/campaign completion claim",
+    "wadTestsPassed":  253,
+    "wadTestsFailed":  0,
+    "originalArchivedSourceUnchanged":  true,
+    "protectedOriginalSaveCount":  4,
+    "checkpointArchives":  [
+                               {
+                                   "sha256":  "F7AA96C1CEF0FF3C3BFA262D21EC7048AD034F4937B6D62E32BD698C37BC9422",
+                                   "file":  "ReviewArtifacts\\L22Crossing-20261206-01\\Checkpoints\\Baseline\\NativeWadL22ClosedCrossing.sav"
+                               },
+                               {
+                                   "sha256":  "F7AA96C1CEF0FF3C3BFA262D21EC7048AD034F4937B6D62E32BD698C37BC9422",
+                                   "file":  "ReviewArtifacts\\L22Crossing-20261206-01\\Checkpoints\\Baseline\\NativeWadCharacter0.sav"
+                               },
+                               {
+                                   "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1",
+                                   "file":  "ReviewArtifacts\\L22Crossing-20261206-01\\Checkpoints\\Baseline\\NativeWadCharacterRoster.sav"
+                               },
+                               {
+                                   "sha256":  "A8F41F65861273AD88CDF83AC5707D91DBEF4B26EAE863AD07CE929736A11E70",
+                                   "file":  "ReviewArtifacts\\L22Crossing-20261206-01\\Checkpoints\\Fixed\\NativeWadL22CrossingVerified.sav"
+                               },
+                               {
+                                   "sha256":  "A8F41F65861273AD88CDF83AC5707D91DBEF4B26EAE863AD07CE929736A11E70",
+                                   "file":  "ReviewArtifacts\\L22Crossing-20261206-01\\Checkpoints\\Fixed\\NativeWadCharacter0.sav"
+                               },
+                               {
+                                   "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1",
+                                   "file":  "ReviewArtifacts\\L22Crossing-20261206-01\\Checkpoints\\Fixed\\NativeWadCharacterRoster.sav"
+                               }
+                           ],
+    "evidence":  {
+                     "crossedCeiling":  384,
+                     "crossedXP":  32179,
+                     "crossedPoint":  72,
+                     "crossedHealth":  2056,
+                     "baselineSweepDistance":  0.30809473991394043,
+                     "baselineCeiling":  296,
+                     "baselineRequired":  354.10559917812998,
+                     "normalEAttempts":  5
+                 }
+}
