@@ -1,0 +1,60 @@
+﻿{
+    "campaignPassed":  false,
+    "boundedAttemptCompleted":  true,
+    "freshAttemptsLaunched":  1,
+    "additionalFreshAttemptsQueued":  0,
+    "maximumMinutes":  20,
+    "sourceCommit":  "fe0c636f45b989e8b5dd1f439c4dec7911fee896",
+    "executableAndContentUnchanged":  true,
+    "initiallyEmpty":  true,
+    "maps":  [
+                 30,
+                 301,
+                 531,
+                 31,
+                 22
+             ],
+    "orderedMapCount":  5,
+    "questReturns":  0,
+    "observedDefeats":  0,
+    "townTransactionRows":  4,
+    "blocker":  "Alive L22 navigation stalled after a Druid encounter at pending route point 71.",
+    "actualPosition":  [
+                           -1632.019,
+                           2405.681,
+                           325.15
+                       ],
+    "targetXY":  [
+                     -1632,
+                     2448
+                 ],
+    "sector":  35,
+    "health":  2590,
+    "journalCount":  0,
+    "gate193":  [
+                    280,
+                    280
+                ],
+    "sourceActivity1Blocks":  0,
+    "errorLog":  "Blocker.log",
+    "checkpoints":  [
+                        {
+                            "sha256":  "B74B1A4DF0C97B57A980958F3B843AF2FA42F1B99BD2578AFE970DD8FF784D33",
+                            "file":  "ReviewArtifacts\\Loop13-Policies-20261206-01\\Checkpoints\\NativeWadNamedL22Review.sav"
+                        },
+                        {
+                            "sha256":  "B74B1A4DF0C97B57A980958F3B843AF2FA42F1B99BD2578AFE970DD8FF784D33",
+                            "file":  "ReviewArtifacts\\Loop13-Policies-20261206-01\\Checkpoints\\NativeWadCharacter0.sav"
+                        },
+                        {
+                            "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1",
+                            "file":  "ReviewArtifacts\\Loop13-Policies-20261206-01\\Checkpoints\\NativeWadCharacterRoster.sav"
+                        }
+                    ],
+    "protectedOriginalSavesUnchanged":  4,
+    "allProcessesStopped":  true,
+    "likelyCause":  "Door 101 likely reclosed during mana regeneration after point 70; capsule front matches source slab y = 2416 within 0.319 units. Final live ceiling and sweep were not captured.",
+    "nextFocusedMode":  "namedquestl22 from archived NativeWadNamedL22Review.sav; log ceiling 101 and the blocking sweep, then stop after crossing at point 72.",
+    "fullCampaignCompleted":  false,
+    "integratedAutomaticReplayBranchExercised":  false
+}
