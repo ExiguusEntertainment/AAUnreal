@@ -4,12 +4,15 @@
 #include "NativeWadLevel.h"
 #include "NativeWadPlayer.h"
 #include "NativeWadTown.h"
+#include "NativeWadHudData.h"
+#include "NativeWadPreparationPolicy.h"
 #include "Containers/Ticker.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "HAL/FileManager.h"
 #include "Json.h"
 #include "Kismet/GameplayStatics.h"
@@ -46,13 +49,16 @@ namespace
     {
         FName Context;FString Output;double Started=FPlatformTime::Seconds();int32 Phase=0,LastMap=0,PreReturnXP=0;
         int64 PreReturnWallet=0;bool NecklaceObserved=false;
+        bool Preparation=false;int32 ReplayOrdinal=0;int64 DeficitAtLaunch=0;
         TStrongObjectPtr<UNativeWadCheckpoint> Baseline;
         TWeakObjectPtr<UWorld> CheckedWorld;
         TArray<int32> Entries;TSharedRef<FJsonObject> Proof=MakeShared<FJsonObject>();
         bool Write(bool Passed,const FString& Error=FString())
         {
             Proof->SetBoolField(TEXT("passed"),Passed);Proof->SetBoolField(TEXT("complete"),Passed);Proof->SetStringField(TEXT("error"),Error);
-            Proof->SetStringField(TEXT("scope"),TEXT("Actual earned character returns from completed Undead to replay Andrew through normal Town controls; separate from fresh campaign proof."));
+            Proof->SetStringField(TEXT("scope"),Preparation
+                ?TEXT("Actual earned Lost City character replays Andrew for a measured Destruction preparation cash deficit; Town preflight, not an aborted field attempt or fresh campaign.")
+                :TEXT("Actual earned character returns from completed Undead to replay Andrew through normal Town controls; separate from fresh campaign proof."));
             TArray<TSharedPtr<FJsonValue>> Maps;for(int32 Map:Entries){Maps.Add(MakeShared<FJsonValueNumber>(Map));}Proof->SetArrayField(TEXT("maps"),Maps);
             FString Text;FJsonSerializer::Serialize(Proof,TJsonWriterFactory<>::Create(&Text));
             IFileManager::Get().MakeDirectory(*FPaths::GetPath(Output),true);
@@ -70,6 +76,20 @@ namespace
             }
             return true;
         }
+        NativeWadPreparationPolicy::FAssessment Assess(const ANativeWadPlayer& P,const UNativeWadTravelState& T,int32 Completed)const
+        {
+            NativeWadPreparationPolicy::FAssessment A;A.WalletCopper=T.Quest.GetWalletCopper();A.BankCopper=T.Quest.BankCopper;A.CompletedReplays=Completed;
+            const auto* Catalog=UNativeWadHudData::LoadCatalog();const auto* Town=NativeWadTown::FindContent(*P.GetWorld());
+            const auto* Invisible=Catalog?Catalog->ItemDetails.Find(361):nullptr;const auto* Electric=Catalog?Catalog->ItemDetails.Find(370):nullptr;
+            A.bPrerequisitesReady=P.GetCharacterClass()==4&&P.HasRune(1)&&P.HasRune(2)&&P.HasRune(5)&&P.HasRune(8)&&P.HasRune(9)
+                &&(P.GetItemCount(201)>0||P.GetItemCount(28873)>0)&&P.GetItemCount(801)>0&&Invisible&&Electric;
+            if(!A.bPrerequisitesReady){return A;}
+            const int32 NeedInvisible=FMath::Max(0,9-P.GetItemCount(361)),NeedElectric=FMath::Max(0,2-P.GetItemCount(370));
+            A.MissingItemCostCopper=int64(NeedInvisible)*Invisible->ValueCopper+int64(NeedElectric)*Electric->ValueCopper;
+            const int32* InvisibleTier=Town?Town->StoreStock.Find(361):nullptr;const int32* ElectricTier=Town?Town->StoreStock.Find(370):nullptr;
+            A.bRequiredStockAvailable=(NeedInvisible==0||(InvisibleTier&&*InvisibleTier<=T.Quest.ShopTier))
+                &&(NeedElectric==0||(ElectricTier&&*ElectricTier<=T.Quest.ShopTier));return A;
+        }
         bool Tick()
         {
             const auto* Ctx=GEngine->GetWorldContextFromHandle(Context);UWorld* W=Ctx?Ctx->World():nullptr;
@@ -80,8 +100,32 @@ namespace
             if(Phase==0)
             {
                 if(!P->HasRestoredWadCheckpoint()||!W->GetAuthGameMode<ANativeWadTownGameMode>()){return true;}
-                if(T->Quest.ResultQuest!=3||!T->Quest.bSucceeded||T->Quest.Active!=INDEX_NONE||T->Quest.ResumeMaps.Contains(1))
-                {return Fail(TEXT("requires actual successful Undead return with previously finished Andrew"));}
+                if(!T->Quest.bSucceeded||T->Quest.Active!=INDEX_NONE||T->Quest.ResumeMaps.Contains(1)
+                    ||(!Preparation&&T->Quest.ResultQuest!=3))
+                {return Fail(TEXT("requires an actual successful earned Town return with previously finished Andrew"));}
+                if(Preparation)
+                {
+                    if(!FParse::Value(FCommandLine::Get(),TEXT("WadPreparationRepeat="),ReplayOrdinal)||ReplayOrdinal<1
+                        ||ReplayOrdinal>NativeWadPreparationPolicy::MaxEarlierQuestReplays
+                        ||T->Quest.ResultQuest!=(ReplayOrdinal==1?5:1))
+                    {return Fail(TEXT("preparation replay ordinal/source result violates the three-run limit"));}
+                    FString Text;TSharedPtr<FJsonObject> Previous;bool Passed=false;
+                    const FString Prior=FPaths::GetPath(Output)/(ReplayOrdinal==1?TEXT("Preparation-probe.json"):TEXT("QuestReplay-journey.json"));
+                    if(!FFileHelper::LoadFileToString(Text,*Prior)||!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Previous)
+                        ||!Previous.IsValid()||!Previous->TryGetBoolField(TEXT("passed"),Passed)||!Passed)
+                    {return Fail(TEXT("missing actual prior preparation/replay proof"));}
+                    auto A=Assess(*P,*T,ReplayOrdinal-1);
+                    if(ReplayOrdinal>1)
+                    {double Before=0;if(!Previous->TryGetNumberField(TEXT("deficit_before_replay"),Before)){return Fail(TEXT("missing prior deficit"));}
+                        A.PreviousDeficitCopper=int64(Before);A.bPreviousReplaySucceeded=T->Quest.bSucceeded;}
+                    const auto Decision=NativeWadPreparationPolicy::Evaluate(A);
+                    if(Decision.Decision!=NativeWadPreparationPolicy::EDecision::ReplayEarlierQuest)
+                    {return Fail(TEXT("preparation policy refused unnecessary, unavailable, unsuccessful or unproductive grinding"));}
+                    DeficitAtLaunch=Decision.DeficitCopper;
+                    Proof->SetNumberField(TEXT("deficit_before_replay"),double(DeficitAtLaunch));Proof->SetNumberField(TEXT("replay_ordinal"),ReplayOrdinal);
+                    Proof->SetNumberField(TEXT("maximum_replays"),NativeWadPreparationPolicy::MaxEarlierQuestReplays);
+                    UE_LOG(LogTemp,Display,TEXT("Preparation policy starts earlier quest replay %d of 3 for actual cash deficit %lld; retaining the planned scrolls."),ReplayOrdinal,DeficitAtLaunch);
+                }
                 for(int32 Map:ReplayMaps){if(!T->VisitedLevels.Contains(ReplayPackage(Map)))
                     {return Fail(TEXT("baseline does not contain the already played Andrew maps"));}}
                 if(!P->HasCompletedWadLevel(TEXT("L60"))){return Fail(TEXT("baseline does not contain Andrew's completed return"));}
@@ -105,6 +149,9 @@ namespace
             {
                 if(T->Quest.Active!=1){return Fail(TEXT("normal Town selection did not launch Andrew"));}
                 for(int32 Map:ReplayMaps){if(T->VisitedLevels.Contains(ReplayPackage(Map))){return Fail(TEXT("new quest retained stale Andrew map snapshots"));}}
+                // The route controller also waits for this landing before moving.
+                // Keep the normal checkpoint guard: a first-frame falling pawn cannot save.
+                if(!P->GetCharacterMovement()->IsMovingOnGround()){return true;}
                 if(!P->SaveWadCheckpoint(TEXT("NativeWadQuestReplayArrival"))){return Fail(TEXT("could not witness actual fresh L25 arrival"));}
                 const auto* Arrival=Cast<UNativeWadCheckpoint>(UGameplayStatics::LoadGameFromSlot(TEXT("NativeWadQuestReplayArrival"),0));
                 if(!Arrival||!SameReplayOwner(*Base,*Arrival)){return Fail(TEXT("relaunch changed advancement, gear, item metadata, bank, knowledge or Store tier"));}
@@ -140,8 +187,20 @@ namespace
                     Proof->SetNumberField(TEXT("xp_after_turnin"),P->GetExperience());Proof->SetNumberField(TEXT("wallet_before_turnin"),double(PreReturnWallet));
                     Proof->SetNumberField(TEXT("wallet_after_turnin"),double(T->Quest.GetWalletCopper()));
                     Proof->SetBoolField(TEXT("unrelated_worlds_preserved"),true);
+                    if(Preparation)
+                    {
+                        if(P->GetItemCount(361)!=9||P->GetItemCount(370)!=1){return Fail(TEXT("earlier quest consumed or lost the retained preparation scrolls"));}
+                        auto A=Assess(*P,*T,ReplayOrdinal);A.bPreviousReplaySucceeded=T->Quest.bSucceeded;A.PreviousDeficitCopper=DeficitAtLaunch;
+                        const auto Decision=NativeWadPreparationPolicy::Evaluate(A);
+                        if(Decision.Decision!=NativeWadPreparationPolicy::EDecision::Ready&&Decision.Decision!=NativeWadPreparationPolicy::EDecision::ReplayEarlierQuest)
+                        {return Fail(TEXT("preparation policy stopped after unsuccessful progress or the repeat limit"));}
+                        Proof->SetStringField(TEXT("preparation_decision"),Decision.Decision==NativeWadPreparationPolicy::EDecision::Ready?TEXT("Ready"):TEXT("ReplayEarlierQuest"));
+                        Proof->SetNumberField(TEXT("deficit_copper"),double(Decision.DeficitCopper));Proof->SetNumberField(TEXT("completed_replays"),ReplayOrdinal);
+                        Proof->SetNumberField(TEXT("remaining_item_cost_copper"),double(A.MissingItemCostCopper));
+                        Proof->SetBoolField(TEXT("preparation_scrolls_retained"),true);
+                    }
                     if(!Write(true)){return Fail(TEXT("could not write repeated quest proof"));}
-                    UE_LOG(LogTemp,Display,TEXT("Quest replay journey passed: Andrew replayed after Undead through L25/L20/L60, new necklace consumed, 20 gold paid exactly once."));
+                    UE_LOG(LogTemp,Display,TEXT("Quest replay journey passed: Andrew replayed through L25/L20/L60, new necklace consumed, 20 gold paid exactly once."));
                     return false; // The route controller owns the completion marker.
                 }
             }
@@ -149,11 +208,16 @@ namespace
         }
     };
 }
-bool StartNativeWadQuestReplayJourney(UWorld* World,const FString& Output)
+namespace
+{
+bool StartReplayJourney(UWorld* World,const FString& Output,bool Preparation)
 {
     FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
     const auto* Context=World?GEngine->GetWorldContextFromWorld(World):nullptr;
     if(!Context||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13"))||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT(""))).IsEmpty()){return false;}
-    auto Review=MakeShared<FReplayJourney>();Review->Context=Context->ContextHandle;Review->Output=Output;
+    auto Review=MakeShared<FReplayJourney>();Review->Context=Context->ContextHandle;Review->Output=Output;Review->Preparation=Preparation;
     FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Review](float){return Review->Tick();}));return true;
 }
+}
+bool StartNativeWadQuestReplayJourney(UWorld* World,const FString& Output){return StartReplayJourney(World,Output,false);}
+bool StartNativeWadPreparationJourney(UWorld* World,const FString& Output){return StartReplayJourney(World,Output,true);}

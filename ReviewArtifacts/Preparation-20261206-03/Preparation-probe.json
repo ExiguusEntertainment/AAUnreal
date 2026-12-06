@@ -1,0 +1,18 @@
+{
+	"original_cash": 7716,
+	"deficit_copper": 384,
+	"decision": "ReplayEarlierQuest",
+	"initial_slot": "NativeWadPreparationInitial",
+	"atomic_unaffordable_purchase_refused": true,
+	"partial_cash": 66,
+	"remaining_cost": 450,
+	"partial_slot": "NativeWadPreparationPartial",
+	"rendered": true,
+	"passed": true,
+	"complete": true,
+	"reload": false,
+	"stage": 9,
+	"error": "",
+	"mode": "preparationprobe",
+	"scope": "One earned Lost City Priest branch: actual Town affordability/refusal, bounded earlier Andrew replay, original Store purchases and normal Destruction launch. No field abort or full Destruction completion claimed."
+}

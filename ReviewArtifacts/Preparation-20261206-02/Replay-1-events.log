@@ -1,0 +1,9 @@
+﻿[2026.12.06-15.45.11:285][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/WadTown.
+[2026.12.06-15.45.11:286][  1]LogTemp: Display: Preparation policy starts earlier quest replay 1 of 3 for actual cash deficit 384; retaining the planned scrolls.
+[2026.12.06-15.45.11:322][  1]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/WadTown.
+[2026.12.06-15.45.11:341][  2]LogTemp: Display: Enabled named controller tactics for an isolated earned-checkpoint diagnostic only; this run does not prove campaign continuity.
+[2026.12.06-15.45.11:345][  8]LogTemp: Display: Starting WAD quest 1 at L25 from town.
+[2026.12.06-15.45.11:449][  9]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.06-15.45.11:473][  9]LogTemp: Display: Initialized cached source support for34 authored pickups from95 solid scenery records.
+[2026.12.06-15.45.11:474][ 10]LogTemp: Error: Quest replay journey failed: could not witness actual fresh L25 arrival
+[2026.12.06-15.45.11:474][ 10]LogTemp: Display: Native WAD port review finished

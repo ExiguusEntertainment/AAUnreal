@@ -1,0 +1,7 @@
+﻿{
+    "passed":  false,
+    "gameLaunched":  false,
+    "earlierQuestReplays":  0,
+    "error":  "PowerShell treated a Git line-ending warning as a setup error before any game launch; corrected per-command read-only safecrlf setting",
+    "supersededBy":  "Preparation-20261206-02"
+}

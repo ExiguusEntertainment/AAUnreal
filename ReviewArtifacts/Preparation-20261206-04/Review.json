@@ -1,0 +1,49 @@
+﻿{
+    "passed":  true,
+    "scope":  "Bounded actual earned Priest Town preparation, earlier Andrew replay, original Store, normal L32 launch and independent reload; not a full campaign or aborted field attempt",
+    "sourceCheckpointUnchanged":  true,
+    "candidateSourceUnchanged":  true,
+    "sameExecutableAndContentAllFourPhases":  true,
+    "originalProtectedSaveCount":  4,
+    "totalEarlierQuestLaunchesThisRound":  3,
+    "maximumEarlierQuestLaunchesThisRound":  3,
+    "finalSequenceCompletedReplays":  1,
+    "diagnostics":  [
+                        "01: setup failure, no game",
+                        "02: observer saved before landing; one quest launch, no completion",
+                        "03: quest replay passed, completion guard rejected valid combat-held sword",
+                        "Handoff01: no quest replay; stow/purchase passed, arrival comparison missed authored page603",
+                        "Handoff02: no quest replay; corrected Complete/Reload passed"
+                    ],
+    "finalSequence":  "Preparation-20261206-04",
+    "sourceState":  "Actual Lost City return; Priest level7 XP586473, cash7716, bank0, Store tier6",
+    "cash":  {
+                 "remainingPurchase":  450,
+                 "reward":  2000,
+                 "afterReplay":  2066,
+                 "final":  1616,
+                 "afterPartial":  66,
+                 "partialPurchases":  7650,
+                 "initial":  7716
+             },
+    "preparedItems":  {
+                          "invisibility361":  9,
+                          "electric370":  2
+                      },
+    "sourceJournal603":  {
+                             "script":  "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/S32.SRP",
+                             "sha256":  "D78064C780551D33BF36DA5891BECA256B6FEA7E6E4D7478989F61D4887906B9",
+                             "activity":  0,
+                             "opcode":  65,
+                             "page":  603,
+                             "asset":  "/Game/Maps/L32_Assets/Journal/T_NOTE0603.T_NOTE0603"
+                         },
+    "gameBuild":  "Succeeded",
+    "editorBuild":  "Succeeded",
+    "wadTestsPassed":  243,
+    "wadTestsFailed":  0,
+    "storeScreenshotsVisuallyInspected":  true,
+    "fullCampaignLaunched":  false,
+    "fullDestructionCompleted":  false,
+    "noMoreRunsQueued":  true
+}

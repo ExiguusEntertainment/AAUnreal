@@ -1,0 +1,32 @@
+﻿{
+    "passed":  true,
+    "complete":  true,
+    "maximumEarlierQuestReplays":  3,
+    "priorEarlierQuestLaunches":  2,
+    "completedReplays":  1,
+    "launchedReplays":  1,
+    "phase":  "Stopped after successful prepared arrival and reload",
+    "error":  "",
+    "phases":  [
+                   {
+                       "phase":  "Probe",
+                       "result":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Preparation-20261206-04\\Preparation-probe.json",
+                       "passed":  true
+                   },
+                   {
+                       "phase":  "Replay-1",
+                       "result":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Preparation-20261206-04\\QuestReplay-journey.json",
+                       "passed":  true
+                   },
+                   {
+                       "phase":  "Complete",
+                       "result":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Preparation-20261206-04\\Preparation-complete.json",
+                       "passed":  true
+                   },
+                   {
+                       "phase":  "Reload",
+                       "result":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Preparation-20261206-04\\Preparation-reload.json",
+                       "passed":  true
+                   }
+               ]
+}

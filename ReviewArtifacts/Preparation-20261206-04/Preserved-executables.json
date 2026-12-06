@@ -1,0 +1,23 @@
+﻿[
+    {
+        "Name":  "L12",
+        "Path":  "Saved/Builds/Loop13-Current-Win64/Windows/UnrealAA/Binaries/Win64/UnrealAA.exe",
+        "Expected":  "A189FBCFBDF6AE3F53ACE3875843942E8C7D6CFEDF7CC70ABC0A794BD405BCF3",
+        "Current":  "A189FBCFBDF6AE3F53ACE3875843942E8C7D6CFEDF7CC70ABC0A794BD405BCF3",
+        "Unchanged":  true
+    },
+    {
+        "Name":  "QuestReplay",
+        "Path":  "Saved/Builds/QuestReplay-20261205/Windows/UnrealAA/Binaries/Win64/UnrealAA.exe",
+        "Expected":  "CA3AF63598E047D24B05B5C6D5D96DFB344FF2BFD5D1A8EAD4E8380726D13001",
+        "Current":  "CA3AF63598E047D24B05B5C6D5D96DFB344FF2BFD5D1A8EAD4E8380726D13001",
+        "Unchanged":  true
+    },
+    {
+        "Name":  "L30",
+        "Path":  "Saved/Builds/L30Focused-20261205/Windows/UnrealAA/Binaries/Win64/UnrealAA.exe",
+        "Expected":  "3EA1981CFBE2A26775DAA9B9E91004C1545F7D346168B52C0CAFF5D0E4744FD8",
+        "Current":  "3EA1981CFBE2A26775DAA9B9E91004C1545F7D346168B52C0CAFF5D0E4744FD8",
+        "Unchanged":  true
+    }
+]

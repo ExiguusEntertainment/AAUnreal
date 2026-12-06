@@ -1,0 +1,63 @@
+﻿{
+    "name":  "Preparation-20261206-04",
+    "scope":  "Actual earned Lost City Priest, Town cash refusal, capped Andrew replays, original Store and prepared L32 entry/reload; no dungeon abort or full campaign claim",
+    "sourceCommit":  "977a62c47fcfa08bc99cb4b5e52c868b13288f25",
+    "sourceDirtyAtLaunch":  true,
+    "candidateSourceFiles":  [
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/AAOriginalModule.cpp",
+                                     "sha256":  "284AD4B14539F957C21E5AB26BE1A181A73BC4D8097AFF67F939A43E6E720EEC"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadPreparationPolicy.h",
+                                     "sha256":  "DDE93D28B523C974783489FF809A69D54772C0175B956B90CF9B2F0AB9CF1E67"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadQuestReplayCommerceReview.cpp",
+                                     "sha256":  "072DF5D534578D5D3531EFDA979BB4F68C86A44D0E5965ED9A36BDB905C248A9"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadQuestReplayReview.cpp",
+                                     "sha256":  "B56DD5BAA0912A3AD2599C0B606F25CFBB98A3776268D110DF7F8FD5FDEB494A"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadQuestReplayReview.h",
+                                     "sha256":  "B5DB16CA0C91A8901D677108F65A5E811ED93C65C3E446AF7F295190DCA200EF"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_PreparationPolicyTests.cpp",
+                                     "sha256":  "B8DB02D6B5C8FA03F8B71821C18A4BBD3B91C62E2137654B973A5E57EF76C5D7"
+                                 }
+                             ],
+    "sourceCheckpoint":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignTown5Review.sav",
+    "sourceCheckpointSha256":  "4DFED34D20AFEB00F33B61BBE1A3F2851B1BAEFA855DFC270439CAFE2077062D",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Preparation-20261206-04Profile",
+    "executableSha256":  "CCCD692B3429A4275C3E2326945857597620A400747E5A95A26860BAD916AC51",
+    "archives":  [
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Preparation-20261206\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                         "Hash":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                     },
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Preparation-20261206\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                         "Hash":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                     },
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Preparation-20261206\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                         "Hash":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                     },
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Preparation-20261206\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                         "Hash":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                     },
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Preparation-20261206\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                         "Hash":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                     }
+                 ],
+    "maximumEarlierQuestReplays":  3,
+    "startedUtc":  "2026-12-06T15:58:05.0336975Z",
+    "runnerSha256":  "E48827F1A9D3C5CCA31F35B5AEA92A7075269DAD8D4F1E78F1125283EF85DA69",
+    "priorEarlierQuestLaunches":  2,
+    "maximumAdditionalEarlierQuestLaunches":  1
+}

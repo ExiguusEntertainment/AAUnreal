@@ -1348,6 +1348,16 @@ public:
                     extern bool StartNativeWadScriptAudioReview(UWorld*,const FString&);
                     bStarted=StartNativeWadScriptAudioReview(InWorld,Output);
                 }
+                else if (Review==TEXT("preparationjourney"))
+                {
+                    extern bool StartNativeWadPreparationJourney(UWorld*,const FString&);
+                    bStarted=StartNativeWadPreparationJourney(InWorld,Output);
+                }
+                else if (Review==TEXT("preparationprobe")||Review==TEXT("preparationcomplete")||Review==TEXT("preparationreload"))
+                {
+                    extern bool StartNativeWadQuestReplayCommerceReview(UWorld*,const FString&,const FString&);
+                    bStarted=StartNativeWadQuestReplayCommerceReview(InWorld,Output,Review);
+                }
                 else if (Review==TEXT("questreplayjourney"))
                 {
                     extern bool StartNativeWadQuestReplayJourney(UWorld*,const FString&);

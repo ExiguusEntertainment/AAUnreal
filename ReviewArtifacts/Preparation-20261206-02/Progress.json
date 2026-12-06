@@ -1,0 +1,21 @@
+﻿{
+    "passed":  false,
+    "complete":  false,
+    "maximumEarlierQuestReplays":  3,
+    "completedReplays":  0,
+    "launchedReplays":  1,
+    "phase":  "Replay-1",
+    "error":  "Replay-1 did not pass; inspect F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\Preparation-20261206-02-Replay-1.log",
+    "phases":  [
+                   {
+                       "phase":  "Probe",
+                       "result":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Preparation-20261206-02\\Preparation-probe.json",
+                       "passed":  true
+                   },
+                   {
+                       "phase":  "Replay-1",
+                       "result":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Preparation-20261206-02\\QuestReplay-journey.json",
+                       "passed":  false
+                   }
+               ]
+}
