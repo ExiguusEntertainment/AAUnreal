@@ -1,0 +1,9 @@
+﻿{
+    "complete":  true,
+    "earlierQuestLaunches":  0,
+    "cases":  [
+                  "Bank",
+                  "Buy"
+              ],
+    "passed":  true
+}

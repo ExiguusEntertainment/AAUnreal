@@ -1,0 +1,153 @@
+#include "Misc/AutomationTest.h"
+#include "Engine/Engine.h"
+#include "Engine/GameInstance.h"
+#include "Engine/World.h"
+#include "GameFramework/GameModeBase.h"
+#include "NativeWadPlayer.h"
+#include "Json.h"
+#include "../../AAOriginal/Private/NativeWadTown.h"
+#include "../../AAOriginal/Private/NativeWadHudData.h"
+#include "../../AAOriginal/Private/NativeWadCheckpoint.h"
+#include "../../AAOriginal/Private/NativeWadTownLedger.h"
+
+#if WITH_DEV_AUTOMATION_TESTS
+namespace AATownLedgerTests
+{
+    struct FFixture
+    {
+        UGameInstance* Instance=nullptr;UWorld* World=nullptr;ANativeWadPlayer* Player=nullptr;
+        UNativeWadTravelState* Travel=nullptr;
+        FFixture()
+        {
+            Instance=NewObject<UGameInstance>(GEngine);Instance->InitializeStandalone();World=Instance->GetWorld();if(!World){return;}
+            World->URL=FURL(nullptr,TEXT("/Game/Maps/WadTown?game=/Script/AAOriginal.NativeWadTownGameMode?WadCreated=1?WadClass=4?WadItems=201"),TRAVEL_Absolute);
+            if(!World->SetGameMode(World->URL)){return;}
+            Player=World->SpawnActor<ANativeWadPlayer>();if(!Player){return;}Player->DispatchBeginPlay();
+            Travel=Instance->GetSubsystem<UNativeWadTravelState>();
+            auto* Data=static_cast<UNativeWadTownData*>(LoadObject<UObject>(nullptr,TEXT("/Game/Maps/WadTown_Assets/Town/TownData.TownData")));
+            UClass* ContentClass=FindObject<UClass>(nullptr,TEXT("/Script/AAOriginal.NativeWadTownContent"));
+            if(!Data||!ContentClass||!Travel){return;}
+            auto* Content=static_cast<ANativeWadTownContent*>(World->SpawnActor(ContentClass));if(!Content){return;}Content->Data=Data;
+            // Explicit controlled ledger fixture, not earned campaign resources.
+            Travel->Quest.bShowResult=false;Travel->Quest.ShopTier=7;
+            Travel->Quest.SetWalletCopper(1000);Travel->Quest.BankCopper=500;
+        }
+        bool Valid()const{return Player&&Travel&&World&&World->GetAuthGameMode()
+            &&World->GetAuthGameMode()->GetClass()->GetFName()==FName(TEXT("NativeWadTownGameMode"));}
+        ~FFixture(){if(Instance){Instance->Shutdown();}if(World){GEngine->DestroyWorldContext(World);World->DestroyWorld(false);}}
+    };
+    TSharedRef<FJsonObject> Copy(const TSharedRef<FJsonObject>& Original)
+    {
+        FString Text;FJsonSerializer::Serialize(Original,TJsonWriterFactory<>::Create(&Text));TSharedPtr<FJsonObject> Result;
+        FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Result);return Result.ToSharedRef();
+    }
+}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAATownLedger,"AAOriginal.WAD.Campaign.TownTransactionLedger",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAATownLedger::RunTest(const FString& Parameters)
+{
+    using namespace NativeWadTownLedger;AATownLedgerTests::FFixture F;
+    if(!TestTrue(TEXT("controlled real Town/player fixture"),F.Valid())){return false;}
+    TestFalse(TEXT("unrelated gameplay does not enable a ledger"),IsEnabled(*F.World));
+    TestFalse(TEXT("ordinary refused invalid trade"),F.Player->TradeWadTownItem(INDEX_NONE,false,false));
+    TestEqual(TEXT("disabled trades create no rows"),Revision(*F.World),0);
+    TestTrue(TEXT("fixture retains a distinct accessory-bearing object"),F.Player->CollectItemWithAccessoryData(200,17));
+    F.Player->StoreMouseHandInInventory();Begin(*F.Instance);
+    TestTrue(TEXT("explicit opt-in enables only this GameInstance"),IsEnabled(*F.World));
+    TestFalse(TEXT("invalid native attempt is recorded as refused"),F.Player->TradeWadTownItem(INDEX_NONE,false,false));
+    const auto* Catalog=static_cast<UNativeWadHudData*>(LoadObject<UObject>(nullptr,UNativeWadHudData::ObjectPath));
+    const auto* Potion=Catalog?Catalog->ItemDetails.Find(801):nullptr;
+    if(!TestNotNull(TEXT("actual potion source rules"),Potion)){return false;}
+    TestEqual(TEXT("source greater healing potion costs 300 copper"),Potion->ValueCopper,300);
+    TestTrue(TEXT("actual production Store purchase"),F.Player->TradeWadTownItem(801,false,false));
+    const int32 Purchased=F.Player->GetMouseHandSlot();
+    TestTrue(TEXT("actual production sale removes the bought object"),F.Player->TradeWadTownItem(Purchased,true,false));
+    TestEqual(TEXT("accepted native trades plus refusal have sequential rows"),Revision(*F.World),3);
+    FString Error;auto Proof=CaptureJson(*F.World);
+    const bool ValidNativeTrades=ValidateJson(*Proof,Error);
+    if(!ValidNativeTrades)
+    {
+        AddInfo(FString(TEXT("Native Town ledger validation reason: "))+Error);
+        FString Diagnostic;FJsonSerializer::Serialize(Proof,TJsonWriterFactory<>::Create(&Diagnostic));
+        AddInfo(FString(TEXT("Controlled Town ledger diagnostic: "))+Diagnostic);
+    }
+    TestTrue(TEXT("actual purchase/sale/refusal source prices and ownership validate"),ValidNativeTrades);
+    const auto LegacyPurchase=Proof->GetArrayField(TEXT("rows"))[1]->AsObject();
+    TestFalse(TEXT("fixture exercises actual uninitialized legacy knowledge"),LegacyPurchase->GetObjectField(TEXT("before"))->GetBoolField(TEXT("identification_recorded")));
+    TestTrue(TEXT("native purchase initializes legacy knowledge"),LegacyPurchase->GetObjectField(TEXT("after"))->GetBoolField(TEXT("identification_recorded")));
+    TestEqual(TEXT("legacy purchase learns six starter Cleric rune types and three carried item types"),LegacyPurchase->GetObjectField(TEXT("after"))->GetArrayField(TEXT("identified")).Num(),9);
+    TestEqual(TEXT("source buy 300 and sale 100 net purse effect"),int64(Proof->GetNumberField(TEXT("net_wallet_delta"))),int64(-200));
+    TestEqual(TEXT("Store trades preserve bank"),int64(Proof->GetNumberField(TEXT("net_bank_delta"))),int64(0));
+    Proof->GetArrayField(TEXT("rows"))[0]->AsObject()->SetNumberField(TEXT("ordinal"),99);
+    TestTrue(TEXT("CaptureJson returns detached immutable snapshots"),ValidateJson(*CaptureJson(*F.World),Error));
+    Proof=CaptureJson(*F.World);
+    auto Changed=AATownLedgerTests::Copy(Proof);auto Row=Changed->GetArrayField(TEXT("rows"))[1]->AsObject();
+    Row->SetNumberField(TEXT("source_unit_price"),301);
+    TestFalse(TEXT("wrong source price cannot validate"),ValidateJson(*Changed,Error));
+    Changed=AATownLedgerTests::Copy(Proof);Row=Changed->GetArrayField(TEXT("rows"))[1]->AsObject();
+    Row->GetObjectField(TEXT("before"))->SetBoolField(TEXT("identification_recorded"),true);
+    TestFalse(TEXT("initialized knowledge cannot use the legacy all-carried learning exception"),ValidateJson(*Changed,Error));
+    Changed=AATownLedgerTests::Copy(Proof);Row=Changed->GetArrayField(TEXT("rows"))[1]->AsObject();
+    auto Knowledge=Row->GetObjectField(TEXT("after"))->GetArrayField(TEXT("identified"));Knowledge.RemoveAt(0);
+    Row->GetObjectField(TEXT("after"))->SetArrayField(TEXT("identified"),Knowledge);
+    TestFalse(TEXT("legacy initialization cannot omit a carried type"),ValidateJson(*Changed,Error));
+    Changed=AATownLedgerTests::Copy(Proof);Row=Changed->GetArrayField(TEXT("rows"))[1]->AsObject();
+    Knowledge=Row->GetObjectField(TEXT("after"))->GetArrayField(TEXT("identified"));Knowledge.Insert(MakeShared<FJsonValueNumber>(700),2);
+    Row->GetObjectField(TEXT("after"))->SetArrayField(TEXT("identified"),Knowledge);
+    TestFalse(TEXT("legacy initialization cannot invent knowledge of an uncarried type"),ValidateJson(*Changed,Error));
+    Changed=AATownLedgerTests::Copy(Proof);Row=Changed->GetArrayField(TEXT("rows"))[0]->AsObject();
+    Row->GetObjectField(TEXT("after"))->SetBoolField(TEXT("identification_recorded"),true);
+    TestFalse(TEXT("refused purchase cannot initialize legacy knowledge"),ValidateJson(*Changed,Error));
+    Changed=AATownLedgerTests::Copy(Proof);Row=Changed->GetArrayField(TEXT("rows"))[2]->AsObject();
+    Row->GetObjectField(TEXT("after"))->SetBoolField(TEXT("identification_recorded"),false);
+    TestFalse(TEXT("sale cannot erase the recorded identification state"),ValidateJson(*Changed,Error));
+    Changed=AATownLedgerTests::Copy(Proof);Row=Changed->GetArrayField(TEXT("rows"))[0]->AsObject();Row->SetNumberField(TEXT("ordinal"),1);
+    TestFalse(TEXT("ordinal gaps/out-of-order attempts rejected"),ValidateJson(*Changed,Error));
+    Changed=AATownLedgerTests::Copy(Proof);Changed->SetNumberField(TEXT("net_wallet_delta"),-199);
+    TestFalse(TEXT("aggregate wallet cannot conceal one unrecorded copper"),ValidateJson(*Changed,Error));
+    Changed=AATownLedgerTests::Copy(Proof);Row=Changed->GetArrayField(TEXT("rows"))[0]->AsObject();
+    Row->GetObjectField(TEXT("after"))->GetArrayField(TEXT("objects"))[1]->AsObject()->SetNumberField(TEXT("accessory"),18);
+    TestFalse(TEXT("refused attempt cannot mutate retained accessory metadata"),ValidateJson(*Changed,Error));
+    Changed=AATownLedgerTests::Copy(Proof);Row=Changed->GetArrayField(TEXT("rows"))[1]->AsObject();
+    Row->GetObjectField(TEXT("after"))->SetNumberField(TEXT("wallet"),-1);
+    TestFalse(TEXT("negative after-wallet rejected"),ValidateJson(*Changed,Error));
+    Changed=AATownLedgerTests::Copy(Proof);Row=Changed->GetArrayField(TEXT("rows"))[1]->AsObject();
+    Row->GetObjectField(TEXT("after"))->SetNumberField(TEXT("wallet"),double(MAX_int64));
+    TestFalse(TEXT("overflow/out-of-source-range cash rejected"),ValidateJson(*Changed,Error));
+    Changed=AATownLedgerTests::Copy(Proof);Row=Changed->GetArrayField(TEXT("rows"))[2]->AsObject();
+    Row->GetObjectField(TEXT("after"))->GetArrayField(TEXT("objects"))[1]->AsObject()->SetNumberField(TEXT("accessory"),18);
+    TestFalse(TEXT("accepted sale cannot corrupt a different retained object"),ValidateJson(*Changed,Error));
+    // Controlled bank-row fixtures exercise the same transaction recorder and
+    // original denomination/conservation rules. Actual HUD coin-button input is
+    // covered by the separate commerce journey; no claim of earned transfers.
+    {
+        FTransaction Deposit(*F.Player,TEXT("deposit"),true,1,100);
+        const int64 Amount=NativeWadRules::CoinDenominationCount(F.Travel->Quest.GetWalletCopper(),104)*100;
+        F.Travel->Quest.BankCopper+=Amount;F.Travel->Quest.SetWalletCopper(F.Travel->Quest.GetWalletCopper()-Amount);Deposit.Accept();
+    }
+    {
+        FTransaction Withdraw(*F.Player,TEXT("withdraw"),true,2,10);
+        F.Travel->Quest.BankCopper-=10;F.Travel->Quest.SetWalletCopper(F.Travel->Quest.GetWalletCopper()+10);Withdraw.Accept();
+    }
+    {FTransaction Refused(*F.Player,TEXT("withdraw"),true,0,1000);}
+    Proof=CaptureJson(*F.World);
+    TestTrue(TEXT("original denomination bank rows and unchanged refusal validate"),ValidateJson(*Proof,Error));
+    Changed=AATownLedgerTests::Copy(Proof);Row=Changed->GetArrayField(TEXT("rows"))[4]->AsObject();
+    Row->GetObjectField(TEXT("after"))->SetBoolField(TEXT("identification_recorded"),false);
+    TestFalse(TEXT("bank transfer cannot mutate identification initialization"),ValidateJson(*Changed,Error));
+    TestEqual(TEXT("bank ledger counts all transfer attempts"),Revision(*F.World),6);
+    Changed=AATownLedgerTests::Copy(Proof);Row=Changed->GetArrayField(TEXT("rows"))[4]->AsObject();
+    Row->GetObjectField(TEXT("after"))->SetNumberField(TEXT("bank"),Row->GetObjectField(TEXT("after"))->GetNumberField(TEXT("bank"))+1);
+    TestFalse(TEXT("bank transfer cannot create one copper"),ValidateJson(*Changed,Error));
+    UWorld* OtherWorld=UWorld::CreateWorld(EWorldType::Game,false);
+    if(TestNotNull(TEXT("second world surface"),OtherWorld))
+    {
+        OtherWorld->SetGameInstance(F.Instance);
+        TestEqual(TEXT("same GameInstance ledger survives a world change"),Revision(*OtherWorld),6);
+        OtherWorld->DestroyWorld(false);
+    }
+    Begin(*F.World);TestEqual(TEXT("explicit new session resets ledger"),Revision(*F.World),0);
+    TestTrue(TEXT("empty enabled session validates final dismissal with no transactions"),ValidateJson(*CaptureJson(*F.World),Error));
+    return true;
+}
+#endif

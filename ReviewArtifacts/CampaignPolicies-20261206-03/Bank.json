@@ -1,0 +1,2536 @@
+{
+	"passed": true,
+	"complete": true,
+	"error": "",
+	"scope": "Actual earned Lost City Town: original Bank deposit, automatic original-UI withdrawals and measured funding refusal; no quest replay launched.",
+	"preparation":
+	{
+		"target_quest": 6,
+		"completed_replays": 0,
+		"decision": "ReplayEarlierQuest",
+		"reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+		"state": 2,
+		"wallet_copper": 7716,
+		"bank_copper": 0,
+		"missing_cost_copper": 8100,
+		"deficit_copper": 384,
+		"paid_copper": 0,
+		"withdrawn_copper": 7000,
+		"items_bought": 0,
+		"healing_minima": "quest1:2 basic-or-better; quest2/3/4:6 Greater; quest5:3 Greater; quest6:1 Greater",
+		"missing_items": [
+			{
+				"type": 361,
+				"missing": 9,
+				"unit_price": 800,
+				"stock_tier": 6
+			},
+			{
+				"type": 370,
+				"missing": 2,
+				"unit_price": 450,
+				"stock_tier": 2
+			}
+		]
+	},
+	"town_transactions":
+	{
+		"schema": 1,
+		"enabled": true,
+		"session": "60FD78A5-4B11-7E11-F229-D280473CBFFF",
+		"overflowed": false,
+		"row_count": 8,
+		"net_wallet_delta": 0,
+		"net_bank_delta": 0,
+		"rows": [
+			{
+				"action": "deposit",
+				"bank_shop": true,
+				"selection": 0,
+				"type": 0,
+				"source_unit_price": 1000,
+				"before":
+				{
+					"wallet": 7716,
+					"bank": 0,
+					"tier": 6,
+					"ready": -1,
+					"hand": -1,
+					"metadata_valid": true,
+					"identification_recorded": true,
+					"objects": [
+						{
+							"type": 309,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 310,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 311,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 312,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 313,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 314,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 201,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 701,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 703,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 246,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 249,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 248,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 245,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 200,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 315,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 316,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 317,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 28873,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 805,
+							"accessory": 0,
+							"recorded": true
+						}
+					],
+					"worn": [ -1, 9, 8, 10, 7, -1 ],
+					"jewelry": [ -1, -1, -1, -1, -1 ],
+					"identified": [ 19, 201, 243, 245, 246, 248, 249, 309, 310, 311, 312, 313, 314, 351, 362, 701, 702, 703, 800, 801, 805, 807, 817, 28873 ]
+				},
+				"after":
+				{
+					"wallet": 716,
+					"bank": 7000,
+					"tier": 6,
+					"ready": -1,
+					"hand": -1,
+					"metadata_valid": true,
+					"identification_recorded": true,
+					"objects": [
+						{
+							"type": 309,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 310,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 311,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 312,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 313,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 314,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 201,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 701,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 703,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 246,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 249,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 248,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 245,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 200,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 315,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 316,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 317,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 28873,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 805,
+							"accessory": 0,
+							"recorded": true
+						}
+					],
+					"worn": [ -1, 9, 8, 10, 7, -1 ],
+					"jewelry": [ -1, -1, -1, -1, -1 ],
+					"identified": [ 19, 201, 243, 245, 246, 248, 249, 309, 310, 311, 312, 313, 314, 351, 362, 701, 702, 703, 800, 801, 805, 807, 817, 28873 ]
+				},
+				"accepted": true,
+				"ordinal": 0,
+				"item_count_before": 0,
+				"item_count_after": 0
+			},
+			{
+				"action": "withdraw",
+				"bank_shop": true,
+				"selection": 0,
+				"type": 0,
+				"source_unit_price": 1000,
+				"before":
+				{
+					"wallet": 716,
+					"bank": 7000,
+					"tier": 6,
+					"ready": -1,
+					"hand": -1,
+					"metadata_valid": true,
+					"identification_recorded": true,
+					"objects": [
+						{
+							"type": 309,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 310,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 311,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 312,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 313,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 314,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 201,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 701,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 703,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 246,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 249,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 248,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 245,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 200,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 315,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 316,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 317,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 28873,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 805,
+							"accessory": 0,
+							"recorded": true
+						}
+					],
+					"worn": [ -1, 9, 8, 10, 7, -1 ],
+					"jewelry": [ -1, -1, -1, -1, -1 ],
+					"identified": [ 19, 201, 243, 245, 246, 248, 249, 309, 310, 311, 312, 313, 314, 351, 362, 701, 702, 703, 800, 801, 805, 807, 817, 28873 ]
+				},
+				"after":
+				{
+					"wallet": 1716,
+					"bank": 6000,
+					"tier": 6,
+					"ready": -1,
+					"hand": -1,
+					"metadata_valid": true,
+					"identification_recorded": true,
+					"objects": [
+						{
+							"type": 309,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 310,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 311,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 312,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 313,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 314,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 201,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 701,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 703,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 246,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 249,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 248,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 245,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 200,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 315,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 316,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 317,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 28873,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 805,
+							"accessory": 0,
+							"recorded": true
+						}
+					],
+					"worn": [ -1, 9, 8, 10, 7, -1 ],
+					"jewelry": [ -1, -1, -1, -1, -1 ],
+					"identified": [ 19, 201, 243, 245, 246, 248, 249, 309, 310, 311, 312, 313, 314, 351, 362, 701, 702, 703, 800, 801, 805, 807, 817, 28873 ]
+				},
+				"accepted": true,
+				"ordinal": 1,
+				"item_count_before": 0,
+				"item_count_after": 0
+			},
+			{
+				"action": "withdraw",
+				"bank_shop": true,
+				"selection": 0,
+				"type": 0,
+				"source_unit_price": 1000,
+				"before":
+				{
+					"wallet": 1716,
+					"bank": 6000,
+					"tier": 6,
+					"ready": -1,
+					"hand": -1,
+					"metadata_valid": true,
+					"identification_recorded": true,
+					"objects": [
+						{
+							"type": 309,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 310,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 311,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 312,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 313,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 314,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 201,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 701,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 703,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 246,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 249,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 248,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 245,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 200,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 315,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 316,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 317,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 28873,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 805,
+							"accessory": 0,
+							"recorded": true
+						}
+					],
+					"worn": [ -1, 9, 8, 10, 7, -1 ],
+					"jewelry": [ -1, -1, -1, -1, -1 ],
+					"identified": [ 19, 201, 243, 245, 246, 248, 249, 309, 310, 311, 312, 313, 314, 351, 362, 701, 702, 703, 800, 801, 805, 807, 817, 28873 ]
+				},
+				"after":
+				{
+					"wallet": 2716,
+					"bank": 5000,
+					"tier": 6,
+					"ready": -1,
+					"hand": -1,
+					"metadata_valid": true,
+					"identification_recorded": true,
+					"objects": [
+						{
+							"type": 309,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 310,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 311,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 312,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 313,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 314,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 201,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 701,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 703,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 246,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 249,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 248,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 245,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 200,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 315,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 316,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 317,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 28873,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 805,
+							"accessory": 0,
+							"recorded": true
+						}
+					],
+					"worn": [ -1, 9, 8, 10, 7, -1 ],
+					"jewelry": [ -1, -1, -1, -1, -1 ],
+					"identified": [ 19, 201, 243, 245, 246, 248, 249, 309, 310, 311, 312, 313, 314, 351, 362, 701, 702, 703, 800, 801, 805, 807, 817, 28873 ]
+				},
+				"accepted": true,
+				"ordinal": 2,
+				"item_count_before": 0,
+				"item_count_after": 0
+			},
+			{
+				"action": "withdraw",
+				"bank_shop": true,
+				"selection": 0,
+				"type": 0,
+				"source_unit_price": 1000,
+				"before":
+				{
+					"wallet": 2716,
+					"bank": 5000,
+					"tier": 6,
+					"ready": -1,
+					"hand": -1,
+					"metadata_valid": true,
+					"identification_recorded": true,
+					"objects": [
+						{
+							"type": 309,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 310,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 311,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 312,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 313,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 314,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 201,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 701,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 703,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 246,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 249,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 248,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 245,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 200,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 315,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 316,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 317,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 28873,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 805,
+							"accessory": 0,
+							"recorded": true
+						}
+					],
+					"worn": [ -1, 9, 8, 10, 7, -1 ],
+					"jewelry": [ -1, -1, -1, -1, -1 ],
+					"identified": [ 19, 201, 243, 245, 246, 248, 249, 309, 310, 311, 312, 313, 314, 351, 362, 701, 702, 703, 800, 801, 805, 807, 817, 28873 ]
+				},
+				"after":
+				{
+					"wallet": 3716,
+					"bank": 4000,
+					"tier": 6,
+					"ready": -1,
+					"hand": -1,
+					"metadata_valid": true,
+					"identification_recorded": true,
+					"objects": [
+						{
+							"type": 309,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 310,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 311,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 312,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 313,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 314,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 201,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 701,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 703,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 246,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 249,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 248,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 245,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 200,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 315,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 316,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 317,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 28873,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 805,
+							"accessory": 0,
+							"recorded": true
+						}
+					],
+					"worn": [ -1, 9, 8, 10, 7, -1 ],
+					"jewelry": [ -1, -1, -1, -1, -1 ],
+					"identified": [ 19, 201, 243, 245, 246, 248, 249, 309, 310, 311, 312, 313, 314, 351, 362, 701, 702, 703, 800, 801, 805, 807, 817, 28873 ]
+				},
+				"accepted": true,
+				"ordinal": 3,
+				"item_count_before": 0,
+				"item_count_after": 0
+			},
+			{
+				"action": "withdraw",
+				"bank_shop": true,
+				"selection": 0,
+				"type": 0,
+				"source_unit_price": 1000,
+				"before":
+				{
+					"wallet": 3716,
+					"bank": 4000,
+					"tier": 6,
+					"ready": -1,
+					"hand": -1,
+					"metadata_valid": true,
+					"identification_recorded": true,
+					"objects": [
+						{
+							"type": 309,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 310,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 311,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 312,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 313,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 314,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 201,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 701,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 703,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 246,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 249,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 248,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 245,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 200,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 315,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 316,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 317,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 28873,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 805,
+							"accessory": 0,
+							"recorded": true
+						}
+					],
+					"worn": [ -1, 9, 8, 10, 7, -1 ],
+					"jewelry": [ -1, -1, -1, -1, -1 ],
+					"identified": [ 19, 201, 243, 245, 246, 248, 249, 309, 310, 311, 312, 313, 314, 351, 362, 701, 702, 703, 800, 801, 805, 807, 817, 28873 ]
+				},
+				"after":
+				{
+					"wallet": 4716,
+					"bank": 3000,
+					"tier": 6,
+					"ready": -1,
+					"hand": -1,
+					"metadata_valid": true,
+					"identification_recorded": true,
+					"objects": [
+						{
+							"type": 309,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 310,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 311,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 312,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 313,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 314,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 201,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 701,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 703,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 246,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 249,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 248,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 245,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 200,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 315,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 316,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 317,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 28873,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 805,
+							"accessory": 0,
+							"recorded": true
+						}
+					],
+					"worn": [ -1, 9, 8, 10, 7, -1 ],
+					"jewelry": [ -1, -1, -1, -1, -1 ],
+					"identified": [ 19, 201, 243, 245, 246, 248, 249, 309, 310, 311, 312, 313, 314, 351, 362, 701, 702, 703, 800, 801, 805, 807, 817, 28873 ]
+				},
+				"accepted": true,
+				"ordinal": 4,
+				"item_count_before": 0,
+				"item_count_after": 0
+			},
+			{
+				"action": "withdraw",
+				"bank_shop": true,
+				"selection": 0,
+				"type": 0,
+				"source_unit_price": 1000,
+				"before":
+				{
+					"wallet": 4716,
+					"bank": 3000,
+					"tier": 6,
+					"ready": -1,
+					"hand": -1,
+					"metadata_valid": true,
+					"identification_recorded": true,
+					"objects": [
+						{
+							"type": 309,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 310,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 311,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 312,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 313,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 314,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 201,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 701,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 703,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 246,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 249,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 248,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 245,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 200,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 315,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 316,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 317,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 28873,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 805,
+							"accessory": 0,
+							"recorded": true
+						}
+					],
+					"worn": [ -1, 9, 8, 10, 7, -1 ],
+					"jewelry": [ -1, -1, -1, -1, -1 ],
+					"identified": [ 19, 201, 243, 245, 246, 248, 249, 309, 310, 311, 312, 313, 314, 351, 362, 701, 702, 703, 800, 801, 805, 807, 817, 28873 ]
+				},
+				"after":
+				{
+					"wallet": 5716,
+					"bank": 2000,
+					"tier": 6,
+					"ready": -1,
+					"hand": -1,
+					"metadata_valid": true,
+					"identification_recorded": true,
+					"objects": [
+						{
+							"type": 309,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 310,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 311,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 312,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 313,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 314,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 201,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 701,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 703,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 246,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 249,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 248,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 245,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 200,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 315,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 316,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 317,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 28873,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 805,
+							"accessory": 0,
+							"recorded": true
+						}
+					],
+					"worn": [ -1, 9, 8, 10, 7, -1 ],
+					"jewelry": [ -1, -1, -1, -1, -1 ],
+					"identified": [ 19, 201, 243, 245, 246, 248, 249, 309, 310, 311, 312, 313, 314, 351, 362, 701, 702, 703, 800, 801, 805, 807, 817, 28873 ]
+				},
+				"accepted": true,
+				"ordinal": 5,
+				"item_count_before": 0,
+				"item_count_after": 0
+			},
+			{
+				"action": "withdraw",
+				"bank_shop": true,
+				"selection": 0,
+				"type": 0,
+				"source_unit_price": 1000,
+				"before":
+				{
+					"wallet": 5716,
+					"bank": 2000,
+					"tier": 6,
+					"ready": -1,
+					"hand": -1,
+					"metadata_valid": true,
+					"identification_recorded": true,
+					"objects": [
+						{
+							"type": 309,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 310,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 311,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 312,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 313,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 314,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 201,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 701,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 703,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 246,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 249,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 248,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 245,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 200,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 315,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 316,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 317,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 28873,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 805,
+							"accessory": 0,
+							"recorded": true
+						}
+					],
+					"worn": [ -1, 9, 8, 10, 7, -1 ],
+					"jewelry": [ -1, -1, -1, -1, -1 ],
+					"identified": [ 19, 201, 243, 245, 246, 248, 249, 309, 310, 311, 312, 313, 314, 351, 362, 701, 702, 703, 800, 801, 805, 807, 817, 28873 ]
+				},
+				"after":
+				{
+					"wallet": 6716,
+					"bank": 1000,
+					"tier": 6,
+					"ready": -1,
+					"hand": -1,
+					"metadata_valid": true,
+					"identification_recorded": true,
+					"objects": [
+						{
+							"type": 309,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 310,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 311,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 312,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 313,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 314,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 201,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 701,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 703,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 246,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 249,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 248,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 245,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 200,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 315,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 316,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 317,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 28873,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 805,
+							"accessory": 0,
+							"recorded": true
+						}
+					],
+					"worn": [ -1, 9, 8, 10, 7, -1 ],
+					"jewelry": [ -1, -1, -1, -1, -1 ],
+					"identified": [ 19, 201, 243, 245, 246, 248, 249, 309, 310, 311, 312, 313, 314, 351, 362, 701, 702, 703, 800, 801, 805, 807, 817, 28873 ]
+				},
+				"accepted": true,
+				"ordinal": 6,
+				"item_count_before": 0,
+				"item_count_after": 0
+			},
+			{
+				"action": "withdraw",
+				"bank_shop": true,
+				"selection": 0,
+				"type": 0,
+				"source_unit_price": 1000,
+				"before":
+				{
+					"wallet": 6716,
+					"bank": 1000,
+					"tier": 6,
+					"ready": -1,
+					"hand": -1,
+					"metadata_valid": true,
+					"identification_recorded": true,
+					"objects": [
+						{
+							"type": 309,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 310,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 311,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 312,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 313,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 314,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 201,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 701,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 703,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 246,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 249,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 248,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 245,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 200,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 315,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 316,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 317,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 28873,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 805,
+							"accessory": 0,
+							"recorded": true
+						}
+					],
+					"worn": [ -1, 9, 8, 10, 7, -1 ],
+					"jewelry": [ -1, -1, -1, -1, -1 ],
+					"identified": [ 19, 201, 243, 245, 246, 248, 249, 309, 310, 311, 312, 313, 314, 351, 362, 701, 702, 703, 800, 801, 805, 807, 817, 28873 ]
+				},
+				"after":
+				{
+					"wallet": 7716,
+					"bank": 0,
+					"tier": 6,
+					"ready": -1,
+					"hand": -1,
+					"metadata_valid": true,
+					"identification_recorded": true,
+					"objects": [
+						{
+							"type": 309,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 310,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 311,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 312,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 313,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 314,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 201,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 701,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 702,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 703,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 246,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 249,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 19,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 248,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 245,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 200,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 315,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 316,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 317,
+							"accessory": 0,
+							"recorded": true
+						},
+						{
+							"type": 28873,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 801,
+							"accessory": 0,
+							"recorded": false
+						},
+						{
+							"type": 805,
+							"accessory": 0,
+							"recorded": true
+						}
+					],
+					"worn": [ -1, 9, 8, 10, 7, -1 ],
+					"jewelry": [ -1, -1, -1, -1, -1 ],
+					"identified": [ 19, 201, 243, 245, 246, 248, 249, 309, 310, 311, 312, 313, 314, 351, 362, 701, 702, 703, 800, 801, 805, 807, 817, 28873 ]
+				},
+				"accepted": true,
+				"ordinal": 7,
+				"item_count_before": 0,
+				"item_count_after": 0
+			}
+		]
+	}
+}

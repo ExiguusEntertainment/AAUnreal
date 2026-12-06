@@ -1,5 +1,8 @@
 #include "NativeWadTown.h"
 #include "NativeWadTextPalette.h"
+#include "NativeWadTownLedger.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Paths.h"
 
 #include "CanvasItem.h"
 #include "Misc/ScopeExit.h"
@@ -583,6 +586,7 @@ bool ANativeWadPlayer::ChooseWadClass(int32 Index)
 
 bool ANativeWadPlayer::TradeWadTownItem(int32 Selection, bool bSelling, bool bBank)
 {
+    NativeWadTownLedger::FTransaction Transaction(*this,bSelling?TEXT("sale"):TEXT("purchase"),bBank,Selection);
     UNativeWadTravelState* Travel = TownTravel(*GetWorld());
     const UNativeWadTownData* Content = NativeWadTown::FindContent(*GetWorld());
     if (IsDefeated() || !IsInWadTown() || !Travel || !Content || Travel->Quest.bShowResult || Selection == INDEX_NONE
@@ -607,6 +611,7 @@ bool ANativeWadPlayer::TradeWadTownItem(int32 Selection, bool bSelling, bool bBa
         }
         Progress.SetWalletCopper(Progress.GetWalletCopper() + Price);
         ShowInteractionMessage(FString::Printf(TEXT("Sold for %s"), *FormatMoney(Price)));
+        Transaction.Accept();
         return true;
     }
     if (GetMouseHandItem() != 0) { return false; }
@@ -629,6 +634,7 @@ bool ANativeWadPlayer::TradeWadTownItem(int32 Selection, bool bSelling, bool bBa
     // STORE.C identifies the exact purchased type after the transaction succeeds.
     IdentifyItemType(Type);
     ShowInteractionMessage(FString::Printf(TEXT("Bought for %s"), *FormatMoney(Rules->ValueCopper)));
+    Transaction.Accept();
     return true;
 }
 
@@ -857,6 +863,15 @@ void ANativeWadTownHUD::ClickAction(const FVector2D& Position)
     }
     int32 Width = 0, Height = 0;
     GetOwningPlayerController()->GetViewportSize(Width, Height);
+    if(Width<=0||Height<=0)
+    {
+        FString ReviewDirectory;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),ReviewDirectory);
+        FPaths::NormalizeDirectoryName(ReviewDirectory);
+        if(FParse::Param(FCommandLine::Get(),TEXT("nullrhi"))
+            &&FParse::Param(FCommandLine::Get(),TEXT("WadReviewLogicalTownViewport"))
+            &&FPaths::GetCleanFilename(ReviewDirectory).StartsWith(TEXT("Loop13")))
+        {Width=640;Height=400;}
+    }
     const FTownLayout Layout(Width, Height);
     if (Layout.Scale <= 0)
     {
@@ -999,20 +1014,24 @@ void ANativeWadTownHUD::ClickService(const UNativeWadTownData& Content, FWadQues
             const int64 Wallet = Progress.GetWalletCopper();
             if (Clicked(CoinButton(Row, false)))
             {
+                NativeWadTownLedger::FTransaction Transaction(*Player,TEXT("deposit"),true,Row,Coins[Row]);
                 const int64 Deposit = CoinCount(Wallet, Row) * Coins[Row];
                 if (Progress.BankCopper <= FWadQuestProgress::WalletLimit - Deposit)
                 {
                     Progress.BankCopper += Deposit;
                     Progress.SetWalletCopper(Wallet - Deposit);
+                    Transaction.Accept();
                 }
                 return;
             }
             if (Clicked(CoinButton(Row, true)))
             {
+                NativeWadTownLedger::FTransaction Transaction(*Player,TEXT("withdraw"),true,Row,Coins[Row]);
                 if (Progress.BankCopper >= Coins[Row] && Wallet <= FWadQuestProgress::WalletLimit - Coins[Row])
                 {
                     Progress.BankCopper -= Coins[Row];
                     Progress.SetWalletCopper(Wallet + Coins[Row]);
+                    Transaction.Accept();
                 }
                 return;
             }

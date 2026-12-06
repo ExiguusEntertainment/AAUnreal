@@ -38,6 +38,9 @@
 #include "Misc/FileHelper.h"
 #include "NativeWadScenery.h"
 #include "NativeWadTown.h"
+#include "NativeWadCampaignPreparation.h"
+#include "NativeWadCampaignRetry.h"
+#include "Json.h"
 #include "Sound/SoundWave.h"
 #if WITH_EDITOR
 #include "AssetCompilingManager.h"
@@ -2202,6 +2205,24 @@ namespace
         TWeakObjectPtr<UWorld> NamedPreviousWorld;
         bool bWholeCampaign = false;
         bool bCampaignBoughtSupplies = false;
+        NativeWadCampaignPreparation::FController CampaignPreparation;
+        int32 PreparationTarget=INDEX_NONE,PreparationReplays=0,PendingPreparationQuest=INDEX_NONE;
+        TOptional<int64> PreparationPreviousDeficit;
+        bool bPreparationPreviousSucceeded=false;
+        TArray<TSharedPtr<FJsonValue>> PreparationDecisions;
+        int32 CampaignRunOrdinal=0;
+        NativeWadCampaignRetry::FPolicy CampaignRetry;
+        TWeakObjectPtr<UWorld> RetryWorld;
+        TArray<FVector> RetryGroundTrail;
+        TSet<TWeakObjectPtr<ANativeWadPickup>> RetryKnownDrops;
+        TArray<TWeakObjectPtr<ANativeWadPickup>> RetryDrops;
+        TArray<FWadCarriedObjectData> RetryWorn,RetryJewelry;
+        TArray<FWadCarriedObjectData> RetryBeforeObjects;
+        TArray<int32> RetryBeforeAmmo;
+        FWadCarriedObjectData RetryReady,RetryHand;
+        bool bRetryGroundPath=true,bRetryRecovering=false,bRetryDeathCaptured=false;
+        int32 RetryTrailIndex=0,RetryPendingPoint=0,RetryDropIndex=0;
+        double RetryRecoveryStarted=0;
         bool bCampaignArrivalVerified = false;
         bool bArrivalCaptured = false;
         bool bCheckpointReview = false;
@@ -8726,6 +8747,39 @@ namespace
                 {
                     Press(Player, EKeys::Enter);
                 }
+                else if(bWholeCampaign&&!bCampaignBoughtSupplies)
+                {
+                    if(PreparationTarget!=CampaignLaunch->Quest)
+                    {
+                        PreparationTarget=CampaignLaunch->Quest;
+                        CampaignPreparation.Reset(PreparationTarget,PreparationReplays,PreparationPreviousDeficit,bPreparationPreviousSucceeded);
+                    }
+                    const auto Prepared=CampaignPreparation.Tick(Current,Player);
+                    using NativeWadCampaignPreparation::EState;
+                    if(Prepared.State==EState::Busy){return true;}
+                    auto Row=MakeShared<FJsonObject>();Row->SetNumberField(TEXT("target_quest"),PreparationTarget);
+                    Row->SetNumberField(TEXT("completed_replays"),PreparationReplays);Row->SetNumberField(TEXT("state"),int32(Prepared.State));
+                    Row->SetStringField(TEXT("reason"),Prepared.Reason);Row->SetNumberField(TEXT("deficit_copper"),double(Prepared.DeficitCopper));
+                    Row->SetNumberField(TEXT("wallet"),double(Quest.GetWalletCopper()));Row->SetNumberField(TEXT("bank"),double(Quest.BankCopper));
+                    TSharedPtr<FJsonObject> Detail;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(CampaignPreparation.Describe()),Detail);
+                    if(Detail.IsValid()){Row->SetObjectField(TEXT("preparation"),Detail.ToSharedRef());}
+                    PreparationDecisions.Add(MakeShared<FJsonValueObject>(Row));
+                    auto Audit=MakeShared<FJsonObject>();Audit->SetArrayField(TEXT("decisions"),PreparationDecisions);
+                    FString Text;FJsonSerializer::Serialize(Audit,TJsonWriterFactory<>::Create(&Text));
+                    if(!FFileHelper::SaveStringToFile(Text,*(FPaths::GetPath(Output)/TEXT("Campaign-preparation.json"))))
+                    {return Finish(&Player,TEXT("could not persist automatic preparation decision"));}
+                    if(Prepared.State==EState::Stopped){return Finish(&Player,*Prepared.Reason);}
+                    if(Prepared.State==EState::Ready){bCampaignBoughtSupplies=true;return true;}
+                    if(PreparationTarget<=1||PreparationReplays>=3||PendingPreparationQuest!=INDEX_NONE)
+                    {return Finish(&Player,TEXT("automatic preparation cannot launch an unproductive or unbounded earlier-quest replay"));}
+                    PreparationPreviousDeficit=Prepared.DeficitCopper;bPreparationPreviousSucceeded=false;
+                    PendingPreparationQuest=PreparationTarget;CampaignLaunch=&CampaignQuests[0];
+                    // Replay Andrew with the earned carried loadout, keeping the target's supplies.
+                    bCampaignBoughtSupplies=true;CampaignRoute=nullptr;BeginCampaignMap(Current,Player);
+                    UE_LOG(LogTemp,Display,TEXT("Automatic preparation: quest %d needs %lld more copper; replaying Andrew, attempt %d of 3."),
+                        PendingPreparationQuest,Prepared.DeficitCopper,PreparationReplays+1);
+                    return true;
+                }
                 else if (bCampaignChain && CampaignLaunch->Quest >= 2 && CampaignLaunch->Quest <= 6 && !bCampaignBoughtSupplies)
                 {
                     return TickTownServices(Current, Player, Quest, true);
@@ -8782,7 +8836,19 @@ namespace
                         Reward->Quest, Reward->Gold, Reward->Experience);
                     if (bWholeCampaign && Reward->Quest < UE_ARRAY_COUNT(CampaignQuests))
                     {
-                        CampaignLaunch = &CampaignQuests[Reward->Quest];
+                        if(PendingPreparationQuest!=INDEX_NONE)
+                        {
+                            if(Reward->Quest!=1||!Quest.bSucceeded){return Finish(&Player,TEXT("preparation replay did not earn Andrew's actual successful result"));}
+                            ++PreparationReplays;bPreparationPreviousSucceeded=true;
+                            const int32 Target=PendingPreparationQuest;PendingPreparationQuest=INDEX_NONE;
+                            CampaignLaunch=&CampaignQuests[Target-1];PreparationTarget=Target;
+                            CampaignPreparation.Reset(Target,PreparationReplays,PreparationPreviousDeficit,true);
+                        }
+                        else
+                        {
+                            CampaignLaunch = &CampaignQuests[Reward->Quest];PreparationTarget=INDEX_NONE;
+                            PreparationReplays=0;PreparationPreviousDeficit.Reset();bPreparationPreviousSucceeded=false;
+                        }
                         CampaignRoute = nullptr;
                         bCampaignBoughtSupplies = false;
                         BeginCampaignMap(Current, Player);
@@ -8810,6 +8876,7 @@ namespace
                         return Finish(&Player, TEXT("the campaign did not reach the authored spawn with its previous state"));
                     }
                     bCampaignArrivalVerified = true;
+                    if(bWholeCampaign&&CampaignLaunch){++CampaignRunOrdinal;}
                 }
                 // Verify the handoff before settling, since an active potion can delay checkpointing past a recovery tick.
                 if (Player.GetCharacterMovement()->IsMovingOnGround())
@@ -16498,6 +16565,161 @@ namespace
             return true;
         }
 
+        bool TickCampaignRecovery(UWorld& Current,ANativeWadPlayer& Player,bool& Handled)
+        {
+            using namespace NativeWadCampaignRetry;
+            using ERetryAction=NativeWadCampaignRetry::EAction;
+            Handled=false;
+            const int32 Map=NativeWadTown::MapNumber(Current.RemovePIEPrefix(Current.GetMapName()));
+            if(RetryWorld.Get()!=&Current)
+            {
+                if(bRetryRecovering||CampaignRetry.IsWaitingForRevival())
+                {return Finish(&Player,TEXT("world changed during declared same-map recovery"));}
+                RetryWorld=&Current;RetryGroundTrail.Reset();RetryKnownDrops.Reset();RetryDrops.Reset();
+                bRetryGroundPath=true;bRetryDeathCaptured=false;
+            }
+            if(Map<=0){Publish(Current,CampaignRetry,false);return true;}
+            const double Now=FPlatformTime::Seconds();
+            if(Player.IsDefeated()&&!bRetryDeathCaptured)
+            {
+                bRetryDeathCaptured=true;RetryPendingPoint=NextPoint;RetryDropIndex=0;RetryDrops.Reset();
+                for(TActorIterator<ANativeWadPickup> Item(&Current);Item;++Item)
+                {if(Item->IsDropped()&&Item->IsAvailable()&&!RetryKnownDrops.Contains(*Item)){RetryDrops.Add(*Item);}}
+                UE_LOG(LogTemp,Display,TEXT("Campaign defeat at L%d pending point %d: %d actual new drops; grounded recovery supported=%d."),
+                    Map,RetryPendingPoint,RetryDrops.Num(),bRetryGroundPath&&!RetryGroundTrail.IsEmpty());
+            }
+            const bool Supported=bRetryGroundPath&&!RetryGroundTrail.IsEmpty();
+            const auto Decision=CampaignRetry.Tick(Current,Player,Map,CampaignRunOrdinal,
+                bRetryDeathCaptured?RetryPendingPoint:NextPoint,Supported,Now);
+            Publish(Current,CampaignRetry,bRetryRecovering||CampaignRetry.IsWaitingForRevival());
+            if(Decision.Action==ERetryAction::Stop){return Finish(&Player,*Decision.Reason);}
+            if(Decision.Action!=ERetryAction::Continue||bRetryRecovering)
+            {
+                Handled=true;ClearCampaignCombatMovement(Player);Stop(Player);SetFlightThrust(Player,false);
+                if(HeldKey){SendKey(Player,HeldKey.GetValue(),IE_Released);SendKey(Player,EKeys::LeftAlt,IE_Released);HeldKey.Reset();}
+            }
+            if(Decision.Action==ERetryAction::PressSpace){Press(Player,EKeys::SpaceBar);return true;}
+            if(Decision.Action==ERetryAction::Wait){return true;}
+            if(Decision.Action==ERetryAction::RestartSameMap)
+            {
+                if(FVector::Dist2D(Player.GetActorLocation(),RetryGroundTrail[0])>8.0)
+                {return Finish(&Player,TEXT("normal revival did not reach the recorded ground-path entrance"));}
+                bRetryRecovering=true;RetryTrailIndex=0;RetryRecoveryStarted=Now;
+                NamedCombatTarget.Reset();NamedPursuitTarget.Reset();NamedCombatWalk.Reset();
+                CampaignObstacleDetour.Reset();CampaignObstacleAfter.Reset();WalkBlockingEnemy.Reset();
+            }
+            if(bRetryRecovering)
+            {
+                if(Now-RetryRecoveryStarted>120){return Finish(&Player,TEXT("normal breadcrumb/drop recovery exceeded two minutes"));}
+                if(Player.IsInventoryOpen()&&(RetryTrailIndex<RetryGroundTrail.Num()||RetryDropIndex<RetryDrops.Num()))
+                {Press(Player,EKeys::I);return true;}
+                if(RetryTrailIndex<RetryGroundTrail.Num())
+                {
+                    if(WalkTo(Player,FVector2D(RetryGroundTrail[RetryTrailIndex]),2.0)){++RetryTrailIndex;}
+                    return true;
+                }
+                if(RetryDropIndex<RetryDrops.Num())
+                {
+                    auto* Drop=RetryDrops[RetryDropIndex].Get();
+                    if(!Drop||!Drop->IsAvailable()){++RetryDropIndex;return true;}
+                    if(FVector::Dist2D(Player.GetActorLocation(),Drop->GetActorLocation())>42.0)
+                    {WalkTo(Player,FVector2D(Drop->GetActorLocation()),20.0);return true;}
+                    Aim(Player,Drop->GetActorLocation());Press(Player,EKeys::E);return true;
+                }
+                TArray<FWadCarriedObjectData> Remaining=RetryBeforeObjects;
+                for(int32 I=0;I<Player.GetCarriedItems().Num();++I)
+                {
+                    const auto* Object=Player.GetCarriedObjectData(I);const int32 Match=Object?Remaining.Find(*Object):INDEX_NONE;
+                    if(Match==INDEX_NONE){return Finish(&Player,TEXT("drop recovery changed full object type/accessory ownership"));}
+                    Remaining.RemoveAt(Match);
+                }
+                if(!Remaining.IsEmpty()){return Finish(&Player,TEXT("not all original object owners were recovered; no gear may be supplied"));}
+                for(int32 I=0;I<RetryBeforeAmmo.Num();++I)
+                {if(Player.GetAmmoReserve(I)!=RetryBeforeAmmo[I]){return Finish(&Player,TEXT("drop recovery did not restore the original loose ammunition"));}}
+                FString GearError;
+                const auto RestoreLocation=[&](const FWadCarriedObjectData& Wanted,int32 CurrentSlot,int32 Location,bool Jewelry)
+                {
+                    if(Wanted.Type<=0){return CurrentSlot==INDEX_NONE;}
+                    const auto* Actual=Player.GetCarriedObjectData(CurrentSlot);
+                    if(Actual&&*Actual==Wanted){return true;}
+                    int32 Slot=INDEX_NONE;
+                    for(int32 I=0;I<Player.GetCarriedItems().Num();++I)
+                    {const auto* Object=Player.GetCarriedObjectData(I);if(Object&&*Object==Wanted){Slot=I;break;}}
+                    if(Slot==INDEX_NONE){return false;}
+                    if(SelectReviewBagItem(Player,Slot))
+                    {
+                        const auto* Selected=Player.GetCarriedObjectData(Player.GetMouseHandSlot());
+                        if(!Selected||!(*Selected==Wanted)){GearError=TEXT("original bag stack cannot select the required equipment accessory owner");return false;}
+                        if(Jewelry)
+                        {
+                            if(FParse::Param(FCommandLine::Get(),TEXT("nullrhi"))){Player.ClickJewelrySlot(Location);}
+                            else{ClickReviewPoint(Player,{30,161});ClickReviewPoint(Player,NativeWadInventoryView::JewelryBoxes[Location].GetCenter());}
+                        }
+                        else{PlaceReviewArmor(Player,Location);}
+                    }
+                    return false;
+                };
+                for(int32 I=0;I<RetryWorn.Num();++I)
+                {if(!RestoreLocation(RetryWorn[I],Player.GetWornSlot(I),I,false)){return GearError.IsEmpty()?true:Finish(&Player,*GearError);}}
+                for(int32 I=0;I<RetryJewelry.Num();++I)
+                {if(!RestoreLocation(RetryJewelry[I],Player.GetJewelryInventorySlot(I),I,true)){return GearError.IsEmpty()?true:Finish(&Player,*GearError);}}
+                const auto MatchesOwner=[&](const FWadCarriedObjectData& Wanted,int32 Slot)
+                {const auto* Object=Player.GetCarriedObjectData(Slot);return Wanted.Type>0?Object&&*Object==Wanted:Slot==INDEX_NONE;};
+                if(!MatchesOwner(RetryReady,Player.GetReadySlot()))
+                {
+                    if(Player.GetMouseHandItem()!=0){StowReviewMouseHand(Player);return true;}
+                    if(RetryReady.Type==0){Player.SwapMouseAndReady();StowReviewMouseHand(Player);return true;}
+                    int32 Slot=INDEX_NONE;for(int32 I=0;I<Player.GetCarriedItems().Num();++I)
+                    {const auto* Object=Player.GetCarriedObjectData(I);if(Object&&*Object==RetryReady){Slot=I;break;}}
+                    if(Slot==INDEX_NONE){return Finish(&Player,TEXT("normal drop recovery lost the previous ready object's accessory identity"));}
+                    if(SelectReviewBagItem(Player,Slot))
+                    {
+                        if(!MatchesOwner(RetryReady,Player.GetMouseHandSlot()))
+                        {return Finish(&Player,TEXT("original bag stack cannot expose the required ready accessory owner"));}
+                        if(FParse::Param(FCommandLine::Get(),TEXT("nullrhi"))){Player.ClickInventorySlot(INDEX_NONE);}
+                        else{ClickReviewPoint(Player,NativeWadInventoryView::Ready.GetCenter());}
+                    }
+                    return true;
+                }
+                if(!MatchesOwner(RetryHand,Player.GetMouseHandSlot()))
+                {
+                    if(RetryHand.Type==0){StowReviewMouseHand(Player);return true;}
+                    int32 Slot=INDEX_NONE;for(int32 I=0;I<Player.GetCarriedItems().Num();++I)
+                    {const auto* Object=Player.GetCarriedObjectData(I);if(Object&&*Object==RetryHand){Slot=I;break;}}
+                    if(Slot==INDEX_NONE){return Finish(&Player,TEXT("normal drop recovery lost the previous held object's accessory identity"));}
+                    if(SelectReviewBagItem(Player,Slot)&&!MatchesOwner(RetryHand,Player.GetMouseHandSlot()))
+                    {return Finish(&Player,TEXT("original bag stack cannot expose the required held accessory owner"));}
+                    return true;
+                }
+                if(Player.IsInventoryOpen()){Press(Player,EKeys::I);return true;}
+                FString Error;
+                if(NextPoint!=RetryPendingPoint||!CampaignRetry.MarkRecoveryComplete(Current,Player,Map,CampaignRunOrdinal,RetryPendingPoint,Now,Error))
+                {return Finish(&Player,*(TEXT("normal recovery changed its pending objective or ownership: ")+Error));}
+                bRetryRecovering=false;bRetryDeathCaptured=false;
+                CampaignStepTime=-1;RiverProgressTime=Now;Publish(Current,CampaignRetry,false);
+                UE_LOG(LogTemp,Display,TEXT("Campaign normal recovery complete at L%d: actual drops retrieved and original equipment restored; resuming pending point %d without a reload or puzzle reset."),Map,NextPoint);
+                return true;
+            }
+            if(!Player.IsDefeated())
+            {
+                const FVector Position=Player.GetActorLocation();
+                if(!RetryGroundTrail.IsEmpty()&&(!Player.GetCharacterMovement()->IsMovingOnGround()
+                    ||FVector::Dist2D(Position,RetryGroundTrail.Last())>96.0)){bRetryGroundPath=false;}
+                if(Player.GetCharacterMovement()->IsMovingOnGround()
+                    &&(RetryGroundTrail.IsEmpty()||FVector::Dist2D(Position,RetryGroundTrail.Last())>=1.0))
+                {if(RetryGroundTrail.Num()<32768){RetryGroundTrail.Add(Position);}else{bRetryGroundPath=false;}}
+                RetryKnownDrops.Reset();for(TActorIterator<ANativeWadPickup> Item(&Current);Item;++Item)
+                {if(Item->IsDropped()){RetryKnownDrops.Add(*Item);}}
+                const auto ObjectAt=[&](int32 Slot){const auto* Object=Player.GetCarriedObjectData(Slot);return Object?*Object:FWadCarriedObjectData();};
+                RetryWorn.Reset();for(int32 I=0;I<NativeWadRules::EquipmentSlotCount;++I){RetryWorn.Add(ObjectAt(Player.GetWornSlot(I)));}
+                RetryJewelry.Reset();for(int32 I=0;I<NativeWadRules::JewelrySlotCount;++I){RetryJewelry.Add(ObjectAt(Player.GetJewelryInventorySlot(I)));}
+                RetryReady=ObjectAt(Player.GetReadySlot());RetryHand=ObjectAt(Player.GetMouseHandSlot());
+                RetryBeforeObjects.Reset();for(int32 I=0;I<Player.GetCarriedItems().Num();++I){RetryBeforeObjects.Add(ObjectAt(I));}
+                RetryBeforeAmmo.Reset();for(int32 I=0;I<7;++I){RetryBeforeAmmo.Add(Player.GetAmmoReserve(I));}
+            }
+            return true;
+        }
+
         bool Tick()
         {
             UWorld* Current = World();
@@ -16513,6 +16735,12 @@ namespace
             if (!Player)
             {
                 return true;
+            }
+            if(bWholeCampaign)
+            {
+                bool Handled=false;
+                if(!TickCampaignRecovery(*Current,*Player,Handled)){return false;}
+                if(Handled){return true;}
             }
             if(bNamedL30CheckpointResume)
             {

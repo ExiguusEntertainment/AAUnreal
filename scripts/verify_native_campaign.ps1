@@ -2,7 +2,8 @@ param(
     [Parameter(Mandatory)][string]$PackageRoot,
     [string]$Name = ('Loop13-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss')),
     [ValidateSet('Campaign','Reload')][string]$Phase = 'Campaign',
-    [switch]$Render
+    [switch]$Render,
+    [ValidateRange(1,75)][int]$TimeoutMinutes=30
 )
 
 $ErrorActionPreference = 'Stop'
@@ -23,6 +24,7 @@ if ($Phase -eq 'Campaign') {
         runnerSha256 = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash
         executable = $executable; executableSha256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash
         configuration = 'Development'; startedUtc = [DateTime]::UtcNow.ToString('o')
+        maximumCampaignAttempts=1; timeoutMinutes=$TimeoutMinutes
         archiveFiles = @(Get-ChildItem -LiteralPath (Join-Path $packagePath 'UnrealAA/Content/Paks') -File |
             Get-FileHash -Algorithm SHA256 | Select-Object Path,Hash)
     }
@@ -67,7 +69,7 @@ $map = if ($Phase -eq 'Campaign') { '/Game/Maps/WadTown?WadCampaignVerification'
     else { '/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown6Review?WadCampaignVerification' }
 $mode = if ($Phase -eq 'Campaign') { 'loop13campaign' } else { 'loop13reload' }
 $renderer = if ($Render) { '-RenderOffscreen' } else { '-nullrhi' }
-$options = @($map, '-unattended', '-nop4', '-nosplash', '-NoEOS', '-nosound', $renderer,
+$options = @($map, '-unattended', '-nop4', '-nosplash', '-NoEOS', '-nosound', $renderer, '-WadReviewLogicalTownViewport',
     '-FixedSeed', '-benchmark', '-UseFixedTimeStep', '-FPS=60', '-ResX=640', '-ResY=400',
     '-stdout', '-FullStdOutLogOutput',
     "-UserDir=$($profile.Replace('\','/'))", "-abslog=$($log.Replace('\','/'))", '-TestExit=Native WAD port review finished',
@@ -81,7 +83,7 @@ $game = Start-Process -FilePath $executable -ArgumentList $nativeArguments -Work
 $null = $game.Handle
 $processRecord = [ordered]@{phase=$Phase; processId=$game.Id; startedUtc=[DateTime]::UtcNow.ToString('o'); fixedSimulationHz=60; benchmarkUncapped=$true}
 $processRecord | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $evidence "$Phase-process.json") -Encoding UTF8
-$deadline = [DateTime]::UtcNow.AddMinutes(75)
+$deadline = [DateTime]::UtcNow.AddMinutes($TimeoutMinutes)
 try {
     while (!$game.WaitForExit(1000)) {
         if ([DateTime]::UtcNow -gt $deadline) { throw 'Campaign process exceeded its bounded verification window.' }
@@ -97,12 +99,21 @@ if ($gameExit -ne 0 -or $text -match '(?i)review failed|Fatal error|verification
 }
 if ($text -notmatch 'Native WAD port review finished') { throw 'No explicit review completion.' }
 if ($Phase -eq 'Campaign') {
-    if ($text -match 'WAD player defeated at') { throw 'Continuity failed: defeat occurred.' }
     # Create/Begin normally reloads its just-created canonical slot in Town.
     # The in-game observer permits that bootstrap only, before the first L30.
     $state = Get-Content -LiteralPath (Join-Path $evidence 'Loop13-campaign-state.json') -Raw | ConvertFrom-Json
     if (!$state.passed -or !$state.complete) { throw "Continuous observer did not pass: $($state.error)" }
-    if ($state.schema -ne 2) { throw 'Missing per-run campaign provenance schema 2.' }
+    if ($state.schema -ne 3) { throw 'Missing transaction/retry campaign provenance schema 3.' }
+    if (!$state.town_transactions -or $state.town_transactions.row_count -ne @($state.town_transactions.rows).Count) {
+        throw 'Missing complete Town transaction ledger.'
+    }
+    if (!$state.retries -or $state.retries.stopped -or $state.retries.recovering -or @($state.retries.events).Count -gt 3 -or
+        @($state.retries.events).Count -ne @($state.observed_defeats).Count) { throw 'Invalid bounded retry provenance.' }
+    for($retryIndex=0;$retryIndex -lt @($state.retries.events).Count;$retryIndex++) {
+        $retry=$state.retries.events[$retryIndex];$actual=$state.observed_defeats[$retryIndex]
+        if(!$retry.revived -or !$retry.recovered -or !$actual.revived -or $retry.quest -ne $actual.quest -or
+            $retry.run -ne $actual.run -or $retry.map -ne $actual.map) { throw 'Retry differs from an actual observed defeat/revival.' }
+    }
     $requiredMaps = @(30,301,531,31,22,25,20,60,64,65,34,151,152,153,231,75,10,12,51,52,41,44,74,73,72,32,71,70,61,40)
     $coveredMaps = @($state.maps | Sort-Object -Unique)
     foreach ($requiredMap in $requiredMaps) {

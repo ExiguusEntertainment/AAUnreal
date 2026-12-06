@@ -1,0 +1,20 @@
+﻿{
+    "sourceCommit":  "e90f29924422c40e7df7706909dbd63b651ad0fc",
+    "runnerSha256":  "48D19A31B3CB7FBC31D3B660B0BF9FF80454649293F34BA536E05099A77456CC",
+    "executableSha256":  "EF2D56C4363608370B9D30431B06156DBA108B2A49D8B356D7F9AD6EBE639FC8",
+    "earlierQuestLaunches":  0,
+    "cases":  [
+                  {
+                      "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-CampaignPolicies-20261206-03-BankProfile",
+                      "sourceCheckpoint":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignTown5Review.sav",
+                      "case":  "Bank",
+                      "sourceSha256":  "4DFED34D20AFEB00F33B61BBE1A3F2851B1BAEFA855DFC270439CAFE2077062D"
+                  },
+                  {
+                      "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-CampaignPolicies-20261206-03-BuyProfile",
+                      "sourceCheckpoint":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Preparation-20261206-04Profile\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+                      "case":  "Buy",
+                      "sourceSha256":  "4026E9007C129F97988AD860A6C997F213688C01114C9C53EC3B6B656CD13321"
+                  }
+              ]
+}

@@ -3,6 +3,8 @@
 #include "NativeWadPlayerEffects.h"
 #include "NativeWadCheckpoint.h"
 #include "NativeWadTown.h"
+#include "NativeWadTownLedger.h"
+#include "NativeWadCampaignRetry.h"
 #include "Containers/Ticker.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
@@ -125,11 +127,23 @@ namespace WadCampaignVerification
         int32 LastXP=0,LastObjectiveCount=0;int64 LastWallet=0;bool bHaveLedger=false;
         TSharedPtr<FJsonObject> Report=MakeShared<FJsonObject>();
         TStrongObjectPtr<UNativeWadCheckpoint> Witness,Final;
+        int32 TownLedgerRevision=INDEX_NONE;
+        int64 TownNetWallet=0,TownNetBank=0,TownWallet=0,TownBank=0;
+        bool bTownMoneyObserved=false;
+        TArray<TSharedPtr<FJsonValue>> Liveness;
+        TWeakObjectPtr<UWorld> DefeatWorld;
+        TWeakObjectPtr<ANativeWadPlayer> DefeatPawn;
+        bool bDefeatPending=false;
+        int32 DefeatQuest=INDEX_NONE;
         FString StatePath()const{return FPaths::GetPath(Output)/TEXT("Loop13-campaign-state.json");}
         UWorld* World()const{if(GEngine){for(const auto& C:GEngine->GetWorldContexts()){if(C.ContextHandle==Context){return C.World();}}}return nullptr;}
         bool Write(bool Complete,const FString& Error=FString())
         {
-            Report->SetNumberField(TEXT("schema"),2);Report->SetBoolField(TEXT("passed"),Complete&&Error.IsEmpty());Report->SetBoolField(TEXT("complete"),Complete);
+            Report->SetNumberField(TEXT("schema"),3);Report->SetBoolField(TEXT("passed"),Complete&&Error.IsEmpty());Report->SetBoolField(TEXT("complete"),Complete);
+            if(!bReload&&World()){Report->SetObjectField(TEXT("town_transactions"),NativeWadTownLedger::CaptureJson(*World()));}
+            if(!bReload&&World())
+            {const auto Retry=NativeWadCampaignRetry::CaptureJson(*World());if(Retry.IsValid()){Report->SetObjectField(TEXT("retries"),Retry.ToSharedRef());}}
+            Report->SetArrayField(TEXT("observed_defeats"),Liveness);
             Report->SetStringField(TEXT("error"),Error);Report->SetNumberField(TEXT("bootstrap_named_begin_loads"),BootstrapLoads);
             TArray<TSharedPtr<FJsonValue>> MapValues;for(int32 Map:Seen){MapValues.Add(MakeShared<FJsonValueNumber>(Map));}
             Report->SetArrayField(TEXT("maps"),MapValues);Report->SetArrayField(TEXT("entries"),Entries);Report->SetArrayField(TEXT("returns"),Returns);
@@ -145,6 +159,25 @@ namespace WadCampaignVerification
         {
             const bool Changed=LastWorld.Get()!=&W;const int32 Map=NativeWadTown::MapNumber(W.RemovePIEPrefix(W.GetMapName()));
             const bool Town=NativeWadTown::FindContent(W)!=nullptr;
+            const int32 Revision=NativeWadTownLedger::Revision(W);
+            int64 NetWallet=TownNetWallet,NetBank=TownNetBank;
+            if(Revision!=TownLedgerRevision)
+            {
+                const auto Ledger=NativeWadTownLedger::CaptureJson(W);FString Error;
+                if(!NativeWadTownLedger::ValidateJson(*Ledger,Error)){return Finish(TEXT("Town transaction ledger: ")+Error);}
+                NetWallet=int64(Ledger->GetNumberField(TEXT("net_wallet_delta")));
+                NetBank=int64(Ledger->GetNumberField(TEXT("net_bank_delta")));
+            }
+            if(Town&&!Changed&&bTownMoneyObserved&&T.ArrivingFromMap==0)
+            {
+                if(T.Quest.GetWalletCopper()!=TownWallet+NetWallet-TownNetWallet||T.Quest.BankCopper!=TownBank+NetBank-TownNetBank)
+                {return Finish(TEXT("Town money changed outside the recorded transaction ledger"));}
+            }
+            bTownMoneyObserved=bNamed&&Town&&T.ArrivingFromMap==0;
+            TownWallet=T.Quest.GetWalletCopper();TownBank=T.Quest.BankCopper;
+            const bool LedgerChanged=Revision!=TownLedgerRevision;
+            TownLedgerRevision=Revision;TownNetWallet=NetWallet;TownNetBank=NetBank;
+            if(LedgerChanged&&!Write(false)){return Finish(TEXT("could not persist Town transaction ledger"));}
             if(Changed)
             {
                 LastWorld=&W;bEntryPending=true;
@@ -230,6 +263,17 @@ namespace WadCampaignVerification
                 if(Success&&Quest==6&&AllMaps&&SuccessfulQuests.Num()==QuestRules.Num())
                 {
                     if(BootstrapLoads!=1||T.Quest.ShopTier!=7){return Finish(TEXT("final result lacks original Begin or source stock tier 7"));}
+                    const auto Retry=NativeWadCampaignRetry::CaptureJson(W);FString RetryError;
+                    if(!Retry.IsValid()||!NativeWadCampaignRetry::ValidateJson(*Retry,RetryError,true)
+                        ||Retry->GetArrayField(TEXT("events")).Num()!=Liveness.Num()||bDefeatPending)
+                    {return Finish(TEXT("bounded retry audit does not match actual observed defeats: ")+RetryError);}
+                    for(int32 I=0;I<Liveness.Num();++I)
+                    {
+                        const auto Actual=Liveness[I]->AsObject(),Declared=Retry->GetArrayField(TEXT("events"))[I]->AsObject();
+                        for(const TCHAR* Key:{TEXT("map"),TEXT("quest"),TEXT("run")})
+                        {if(Actual->GetNumberField(Key)!=Declared->GetNumberField(Key)){return Finish(TEXT("declared retry differs from the actual defeated quest/map/run"));}}
+                        if(!Actual->GetBoolField(TEXT("revived"))){return Finish(TEXT("actual defeat never reached normal revival"));}
+                    }
                     // Explicitly authorized final checkpoint witness. This also
                     // updates the isolated character's canonical file normally.
                     if(!P.SaveWadCheckpoint(ObservedAlias)){return Finish(TEXT("could not write observed final checkpoint witness"));}
@@ -256,7 +300,7 @@ namespace WadCampaignVerification
                 bool Passed=false,Complete=false;FString Encoded,ExpectedHash;double Schema=0,InitialXP=-1,InitialLevel=0,Bootstrap=0,WitnessFrame=0;
                 const TArray<TSharedPtr<FJsonValue>>* RecordedMaps=nullptr;const TArray<TSharedPtr<FJsonValue>>* RecordedReturns=nullptr;
                 if(!Source->TryGetBoolField(TEXT("passed"),Passed)||!Passed||!Source->TryGetBoolField(TEXT("complete"),Complete)||!Complete
-                    ||!Source->TryGetNumberField(TEXT("schema"),Schema)||Schema!=2||!Source->TryGetNumberField(TEXT("initial_xp"),InitialXP)||InitialXP!=0
+                    ||!Source->TryGetNumberField(TEXT("schema"),Schema)||Schema!=3||!Source->TryGetNumberField(TEXT("initial_xp"),InitialXP)||InitialXP!=0
                     ||!Source->TryGetNumberField(TEXT("initial_level"),InitialLevel)||InitialLevel!=1
                     ||!Source->TryGetNumberField(TEXT("bootstrap_named_begin_loads"),Bootstrap)||Bootstrap!=1
                     ||!Source->TryGetNumberField(TEXT("witness_frame_seconds"),WitnessFrame)||!FMath::IsFinite(WitnessFrame)||WitnessFrame<=0||WitnessFrame>1.0
@@ -265,6 +309,32 @@ namespace WadCampaignVerification
                     ||!Source->TryGetArrayField(TEXT("returns"),RecordedReturns)){return Finish(TEXT("campaign provenance is incomplete"));}
                 const auto* Data=NativeWadTown::FindContent(W);FString ProvenanceError;
                 if(!Data||!ValidateNativeWadCampaignRuns(*Source,*Data,ProvenanceError)){return Finish(ProvenanceError);}
+                const TSharedPtr<FJsonObject>* Ledger=nullptr;
+                if(!Source->TryGetObjectField(TEXT("town_transactions"),Ledger)||!Ledger||!NativeWadTownLedger::ValidateJson(**Ledger,ProvenanceError))
+                {return Finish(TEXT("final Town transaction ledger is invalid: ")+ProvenanceError);}
+                Report->SetObjectField(TEXT("town_transactions"),(*Ledger).ToSharedRef());
+                Report->SetBoolField(TEXT("recorded_town_transactions_validated"),true);
+                const TSharedPtr<FJsonObject>* Retry=nullptr;
+                if(!Source->TryGetObjectField(TEXT("retries"),Retry)||!Retry||!NativeWadCampaignRetry::ValidateJson(**Retry,ProvenanceError,true))
+                {return Finish(TEXT("final bounded retry audit is invalid: ")+ProvenanceError);}
+                const TArray<TSharedPtr<FJsonValue>>* ActualDefeats=nullptr;
+                const auto& RetryEvents=(*Retry)->GetArrayField(TEXT("events"));
+                if(!Source->TryGetArrayField(TEXT("observed_defeats"),ActualDefeats)||ActualDefeats->Num()!=RetryEvents.Num())
+                {return Finish(TEXT("saved retry audit differs from independent actual defeat edges"));}
+                for(int32 I=0;I<ActualDefeats->Num();++I)
+                {
+                    const TSharedPtr<FJsonObject>* Edge=nullptr;bool Revived=false;
+                    if(!(*ActualDefeats)[I].IsValid()||!(*ActualDefeats)[I]->TryGetObject(Edge)||!Edge
+                        ||!(*Edge)->TryGetBoolField(TEXT("revived"),Revived)||!Revived)
+                    {return Finish(TEXT("saved actual defeat edge lacks normal revival"));}
+                    const auto Declared=RetryEvents[I]->AsObject();
+                    for(const TCHAR* Field:{TEXT("map"),TEXT("quest"),TEXT("run")})
+                    {double Actual=-1,Expected=-2;if(!(*Edge)->TryGetNumberField(Field,Actual)||!Declared->TryGetNumberField(Field,Expected)||Actual!=Expected)
+                        {return Finish(TEXT("saved retry identity differs from independent observed defeat"));}}
+                }
+                Liveness=*ActualDefeats;
+                Report->SetObjectField(TEXT("retries"),(*Retry).ToSharedRef());
+                Report->SetBoolField(TEXT("recorded_retries_validated"),true);
                 TArray<uint8> Bytes;if(!FBase64::Decode(Encoded,Bytes)||Hash(Bytes)!=ExpectedHash){return Finish(TEXT("campaign witness is corrupt"));}
                 Witness.Reset(Cast<UNativeWadCheckpoint>(UGameplayStatics::LoadGameFromMemory(Bytes)));
                 Final.Reset(Cast<UNativeWadCheckpoint>(UGameplayStatics::LoadGameFromSlot(FinalAlias,0)));
@@ -285,6 +355,7 @@ namespace WadCampaignVerification
             if(Stage==2)
             {
                 if(FPlatformTime::Seconds()-ActionAt<0.5){return true;}
+                if(NativeWadTownLedger::Revision(W)!=0){return Finish(TEXT("final reload performed an unexpected commerce/bank transaction"));}
                 if(!P.SaveWadCheckpoint(ReloadAlias)){return Finish(TEXT("verified reload could not save to its new alias"));}
                 auto* Saved=Cast<UNativeWadCheckpoint>(UGameplayStatics::LoadGameFromSlot(ReloadAlias,0));FString Error;
                 if(!Saved||!WorldState(*Final,*Saved,true,Error)||!PlayerOptions(Final->PlayerOptions,Saved->PlayerOptions,W.GetTimeSeconds()-ReloadSimulationStarted+W.GetDeltaSeconds(),Error))
@@ -313,7 +384,30 @@ namespace WadCampaignVerification
             UWorld* W=World();auto* PC=W?W->GetFirstPlayerController():nullptr;auto* P=PC?Cast<ANativeWadPlayer>(PC->GetPawn()):nullptr;
             if(bReload&&FPlatformTime::Seconds()-Started>180){return Finish(TEXT("bounded final reload verification timed out"));}
             if(!P||!W->GetGameInstance()){return true;}auto* T=W->GetGameInstance()->GetSubsystem<UNativeWadTravelState>();if(!T){return Finish(TEXT("missing character travel state"));}
-            if(P->IsDefeated()){return Finish(TEXT("continuous campaign character was defeated"));}
+            if(P->IsDefeated())
+            {
+                if(bReload||!bNamed||!bRunOpen||NativeWadTown::FindContent(*W))
+                {return Finish(TEXT("defeat occurred outside a declared active campaign run"));}
+                if(!bDefeatPending)
+                {
+                    if(Liveness.Num()>=3){return Finish(TEXT("campaign exceeded three declared defeats"));}
+                    auto Edge=MakeShared<FJsonObject>();Edge->SetNumberField(TEXT("quest"),T->Quest.Active);
+                    Edge->SetNumberField(TEXT("run"),Returns.Num());Edge->SetNumberField(TEXT("map"),NativeWadTown::MapNumber(W->RemovePIEPrefix(W->GetMapName())));
+                    Edge->SetBoolField(TEXT("revived"),false);Edge->SetNumberField(TEXT("xp"),P->GetExperience());
+                    Edge->SetNumberField(TEXT("wallet_after_defeat"),double(T->Quest.GetWalletCopper()));Edge->SetNumberField(TEXT("bank"),double(T->Quest.BankCopper));
+                    Liveness.Add(MakeShared<FJsonValueObject>(Edge));DefeatWorld=W;DefeatPawn=P;DefeatQuest=T->Quest.Active;bDefeatPending=true;
+                    if(!Write(false)){return Finish(TEXT("could not persist actual defeat edge"));}
+                }
+                return true;
+            }
+            if(bDefeatPending)
+            {
+                if(DefeatWorld.Get()!=W||DefeatPawn.Get()!=P||T->Quest.Active!=DefeatQuest)
+                {return Finish(TEXT("normal same-world revival changed the pawn, world or quest"));}
+                const auto Edge=Liveness.Last()->AsObject();Edge->SetBoolField(TEXT("revived"),true);
+                Edge->SetNumberField(TEXT("wallet_after_revival"),double(T->Quest.GetWalletCopper()));
+                bDefeatPending=false;if(!Write(false)){return Finish(TEXT("could not persist actual revival edge"));}
+            }
             return bReload?Reload(*W,*P,*T,*PC):Observe(*W,*P,*T);
         }
     };
@@ -397,5 +491,6 @@ bool StartNativeWadCampaignVerification(UWorld* World,const FString& Output,cons
     {UE_LOG(LogTemp,Error,TEXT("Loop 13 verification needs explicit isolated Loop 13 UserDir and the declared fresh/final checkpoint startup."));return false;}
     const auto* Context=GEngine?GEngine->GetWorldContextFromWorld(World):nullptr;if(!Context){return false;}
     auto Review=MakeShared<WadCampaignVerification::FVerification>();Review->Context=Context->ContextHandle;Review->Output=Output;Review->bReload=Reload;
+    NativeWadTownLedger::Begin(*World);
     FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Review](float){return Review->Tick();}));return true;
 }

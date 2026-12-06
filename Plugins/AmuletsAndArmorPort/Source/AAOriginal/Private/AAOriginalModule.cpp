@@ -1348,6 +1348,11 @@ public:
                     extern bool StartNativeWadScriptAudioReview(UWorld*,const FString&);
                     bStarted=StartNativeWadScriptAudioReview(InWorld,Output);
                 }
+                else if(Review==TEXT("campaignpolicybank")||Review==TEXT("campaignpolicybuy"))
+                {
+                    extern bool StartNativeWadCampaignPolicyReview(UWorld*,const FString&,bool);
+                    bStarted=StartNativeWadCampaignPolicyReview(InWorld,Output,Review==TEXT("campaignpolicybank"));
+                }
                 else if (Review==TEXT("preparationjourney"))
                 {
                     extern bool StartNativeWadPreparationJourney(UWorld*,const FString&);

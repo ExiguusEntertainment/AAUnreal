@@ -1,0 +1,135 @@
+#include "Misc/AutomationTest.h"
+#include "NativeWadRules.h"
+#include "../../AAOriginal/Private/NativeWadCampaignPreparation.h"
+
+#if WITH_DEV_AUTOMATION_TESTS
+namespace WadCampaignPreparationBasketTests
+{
+    TArray<NativeWadCampaignPreparation::FItem> Catalog()
+    {
+        // Source catalog projection: class permission and prices are inputs,
+        // as they are when the controller reads the actual imported catalogs.
+        return {{201,1,200,0,15,true,true},{28873,0,600,4,35,true,true},
+            {800,0,150,0,0,true,false},{801,4,300,1,0,true,false},
+            {802,0,500,2,0,true,false},{361,0,800,6,0,true,false},
+            {370,0,450,2,0,true,false}};
+    }
+    NativeWadCampaignPreparation::FItem& Item(TArray<NativeWadCampaignPreparation::FItem>& Items,int32 Type)
+    {
+        return *Items.FindByPredicate([&](const auto& I){return I.Type==Type;});
+    }
+    NativeWadPreparationPolicy::FResult Decision(const NativeWadCampaignPreparation::FBasket& B,int64 Wallet,int64 Bank=0)
+    {
+        NativeWadPreparationPolicy::FAssessment A;A.WalletCopper=Wallet;A.BankCopper=Bank;
+        A.MissingItemCostCopper=B.CostCopper;A.bRequiredStockAvailable=B.bStockAvailable;
+        A.bPrerequisitesReady=B.bValid&&B.bPrerequisitesReady;
+        return NativeWadPreparationPolicy::Evaluate(A);
+    }
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FWadCampaignPreparationMinimumBaskets,
+    "AAOriginal.WAD.Campaign.PreparationMinimumBaskets",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FWadCampaignPreparationMinimumBaskets::RunTest(const FString& Parameters)
+{
+    using namespace WadCampaignPreparationBasketTests;
+    using namespace NativeWadCampaignPreparation;
+    auto Items=Catalog();
+    auto B=BuildBasket(6,NativeWadRules::PriestClass,6,true,Items);
+    TestTrue(TEXT("Lost City stock supports the source Destruction basket"),B.bValid&&B.bPrerequisitesReady&&B.bStockAvailable);
+    TestEqual(TEXT("only nine invisibility and two electric scrolls are missing"),B.Missing.Num(),2);
+    TestEqual(TEXT("actual remaining source prices total 8100"),B.CostCopper,int64(8100));
+    TestEqual(TEXT("earned 7716 cash leaves an actual 384 shortage"),Decision(B,7716).DeficitCopper,int64(384));
+    TestTrue(TEXT("shortage selects a real earlier quest"),Decision(B,7716).Decision==NativeWadPreparationPolicy::EDecision::ReplayEarlierQuest);
+    Item(Items,361).Count=9;Item(Items,370).Count=1;
+    B=BuildBasket(6,NativeWadRules::PriestClass,6,true,Items);
+    TestEqual(TEXT("partial purchases are not repurchased"),B.Missing.Num(),1);
+    TestEqual(TEXT("one remaining electric scroll costs 450"),B.CostCopper,int64(450));
+    TestEqual(TEXT("partial buying preserves the same funding deficit"),Decision(B,66).DeficitCopper,int64(384));
+    TestTrue(TEXT("real earlier reward can fund the last supply"),Decision(B,2066).Decision==NativeWadPreparationPolicy::EDecision::Ready);
+
+    for(int32 Quest:{2,3,4})
+    {
+        B=BuildBasket(Quest,NativeWadRules::PriestClass,6,true,Items);
+        TestEqual(FString::Printf(TEXT("quest %d missing two of six Greater Healing"),Quest),B.CostCopper,int64(600));
+        TestTrue(TEXT("no weapon upgrade or spare appears beside adequate owned melee"),B.Missing.Num()==1&&B.Missing[0].Type==801&&B.Missing[0].Count==2);
+    }
+    B=BuildBasket(5,NativeWadRules::PriestClass,6,true,Items);
+    TestEqual(TEXT("Lost City does not spend on surplus healing"),B.Missing.Num(),0);
+    Item(Items,801).Count=1;Item(Items,800).Count=1;
+    B=BuildBasket(1,NativeWadRules::PriestClass,6,true,Items);
+    TestEqual(TEXT("Andrew accepts two existing basic-or-better heals"),B.CostCopper,int64(0));
+    Item(Items,800).Count=0;
+    B=BuildBasket(1,NativeWadRules::PriestClass,6,true,Items);
+    TestTrue(TEXT("Andrew buys just one basic potion rather than Greater stock"),B.Missing.Num()==1&&B.Missing[0].Type==800&&B.CostCopper==150);
+    Item(Items,801).Count=4;Item(Items,801).Price=299;
+    B=BuildBasket(4,NativeWadRules::PriestClass,6,true,Items);
+    TestEqual(TEXT("basket uses actual catalog prices rather than hardcoded money"),B.CostCopper,int64(598));
+    Item(Items,201).Count=0;Item(Items,28873).Count=1;
+    B=BuildBasket(5,NativeWadRules::PriestClass,6,true,Items);
+    TestEqual(TEXT("owned Steel prevents unnecessary modest melee purchase"),B.Missing.Num(),0);
+    Item(Items,28873).Count=0;
+    B=BuildBasket(5,NativeWadRules::PriestClass,6,true,Items);
+    TestTrue(TEXT("missing melee buys one permitted modest weapon"),B.Missing.Num()==1&&B.Missing[0].Type==201&&B.Missing[0].Count==1);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FWadCampaignPreparationSourcePrerequisites,
+    "AAOriginal.WAD.Campaign.PreparationSourcePrerequisites",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FWadCampaignPreparationSourcePrerequisites::RunTest(const FString& Parameters)
+{
+    using namespace WadCampaignPreparationBasketTests;
+    using namespace NativeWadCampaignPreparation;
+    using E=NativeWadPreparationPolicy::EDecision;
+    auto Items=Catalog();auto B=BuildBasket(6,NativeWadRules::PriestClass,4,true,Items);
+    TestTrue(TEXT("money cannot unlock source invisibility stock"),Decision(B,100000).Decision==E::StopStockLocked);
+    B=BuildBasket(6,NativeWadRules::MageClass,6,true,Items);
+    TestTrue(TEXT("unimplemented other-class route stops explicitly"),Decision(B,100000).Decision==E::StopMissingPrerequisite);
+    B=BuildBasket(6,NativeWadRules::PriestClass,6,false,Items);
+    TestTrue(TEXT("cash does not substitute for Lavawalk runes"),Decision(B,100000).Decision==E::StopMissingPrerequisite);
+    Item(Items,361).Count=9;Item(Items,370).Count=2;
+    B=BuildBasket(6,NativeWadRules::PriestClass,0,true,Items);
+    TestTrue(TEXT("already owned supplies do not require unlocked stock"),B.Missing.IsEmpty()&&Decision(B,0).Decision==E::Ready);
+    Item(Items,370).Count=0;Item(Items,370).bPermitted=false;
+    B=BuildBasket(6,NativeWadRules::PriestClass,6,true,Items);
+    TestTrue(TEXT("class-refused required supply stops before shopping"),Decision(B,100000).Decision==E::StopMissingPrerequisite);
+    Items=Catalog();const auto Duplicate=Items[0];Items.Add(Duplicate);
+    TestFalse(TEXT("duplicate full-type projections rejected"),BuildBasket(6,NativeWadRules::PriestClass,6,true,Items).bValid);
+    Items=Catalog();Items[0].Count=-1;
+    TestFalse(TEXT("negative ownership rejected"),BuildBasket(6,NativeWadRules::PriestClass,6,true,Items).bValid);
+    Items=Catalog();Items[0].Price=-1;
+    TestFalse(TEXT("negative source prices rejected"),BuildBasket(6,NativeWadRules::PriestClass,6,true,Items).bValid);
+    Items=Catalog();Items.RemoveAll([](const auto& I){return I.Type==370;});
+    TestTrue(TEXT("absent source definitions cannot be granted"),Decision(BuildBasket(6,NativeWadRules::PriestClass,6,true,Items),100000).Decision==E::StopMissingPrerequisite);
+    TestFalse(TEXT("unknown quest target rejected"),BuildBasket(7,NativeWadRules::PriestClass,6,true,Items).bValid);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FWadCampaignPreparationBankDenominations,
+    "AAOriginal.WAD.Campaign.PreparationBankDenominations",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FWadCampaignPreparationBankDenominations::RunTest(const FString& Parameters)
+{
+    using namespace NativeWadCampaignPreparation;
+    constexpr int64 Coins[]={1000,100,10,1};int64 Wallet=66,Bank=1000;int32 Steps=0;
+    for(;Steps<100;++Steps)
+    {
+        const int32 Row=WithdrawalRow(Wallet,Bank,450);if(Row==INDEX_NONE){break;}
+        if(!TestTrue(TEXT("row is an original coin arrow"),Row>=0&&Row<4)){return false;}
+        Wallet+=Coins[Row];Bank-=Coins[Row];
+        TestTrue(TEXT("withdrawal never exceeds required cash"),Wallet<=450);
+    }
+    TestEqual(TEXT("exact shortage withdrawn from real bank"),Wallet,int64(450));
+    TestEqual(TEXT("unneeded bank balance preserved"),Bank,int64(616));
+    TestEqual(TEXT("largest useful source denomination minimizes clicks"),Steps,15);
+    Wallet=66;Bank=50;
+    for(int32 N=0;N<10;++N){const int32 Row=WithdrawalRow(Wallet,Bank,450);if(Row==INDEX_NONE){break;}Wallet+=Coins[Row];Bank-=Coins[Row];}
+    TestEqual(TEXT("insufficient bank is withdrawn before a funding replay"),Bank,int64(0));
+    TestEqual(TEXT("withdrawal preserves total earned funds"),Wallet,int64(116));
+    TestEqual(TEXT("sufficient cash does not withdraw spare coins"),WithdrawalRow(450,1000,450),INDEX_NONE);
+    TestEqual(TEXT("empty bank has no actionable arrow"),WithdrawalRow(66,0,450),INDEX_NONE);
+    TestEqual(TEXT("invalid negative purse refuses action"),WithdrawalRow(-1,1000,450),INDEX_NONE);
+    return true;
+}
+#endif
