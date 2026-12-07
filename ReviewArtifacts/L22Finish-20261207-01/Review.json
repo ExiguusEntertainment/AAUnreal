@@ -1,0 +1,13 @@
+﻿{
+    "passage15":  100,
+    "complete":  false,
+    "passed":  false,
+    "gate193":  [
+                    280,
+                    280
+                ],
+    "freshCampaignLaunches":  0,
+    "townReturnVerified":  false,
+    "reason":  "Walk stalled at point 127 before exit plate",
+    "journalAcquired":  true
+}

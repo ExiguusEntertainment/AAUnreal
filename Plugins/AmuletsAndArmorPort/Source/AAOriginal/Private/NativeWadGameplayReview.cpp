@@ -2100,7 +2100,8 @@ namespace
         {{-1352,2368,0}}, {{-1344,2360,0}}, {{-1336,2352,0}}, {{-1312,2304,0}}, {{-1296,2024,0}},
         {{-1264,2008,0}}, {{-1128,2016,0}}, {{-1056,2080,0}}, {{-1056,2096,57}, EL22Action::Door, 16},
         {{-1056,2120,0}}, {{-968,2176,0}}, {{-920,2176,0}}, {{-896,2128,0}}, {{-912,1976,0}},
-        {{-1336,1680,0}}, {{-1376,1624,0}}, {{-1360,1576,0}}, {{-1392,1552,0}},
+        // Walk around the optional Druid and across the plate's straight west edge.
+        {{-1336,1680,0}}, {{-1428,1640,0}}, {{-1428,1552,0}}, {{-1392,1552,0}},
         {{-1408,1488,0}, EL22Action::Plate, 193},
         {{-1376,1584,26}, EL22Action::Capture, INDEX_NONE, TEXT("exit-plate")},
         // Return up the stair and through the exit gate to the campaign form.
@@ -2201,6 +2202,7 @@ namespace
         bool bNamedL22Recovering=false;
         bool bNamedL22JournalResume=false;
         bool bL22CrossingReview=false,bL22CrossingObserveOnly=false,bL22CrossingResume=false;
+        bool bL22FinishReview=false,bL22FinishResume=false;
         double L22CrossingPauseUntil=0,L22CrossingNextTrace=0;
         int32 L22CrossingReopens=0;
         bool bNamedRavineResume=false;
@@ -2918,6 +2920,15 @@ namespace
             TraceL22Crossing(**Level,Player,TEXT("route"));
             if (FPlatformTime::Seconds() - RiverProgressTime > 28.0)
             {
+                const auto* Capsule=Player.GetCapsuleComponent();
+                const auto* Movement=Player.GetCharacterMovement();
+                FHitResult Obstruction;
+                SweepCampaignWalkObstacle(Player,{ECampaignAction::Walk,Step.Target},Obstruction);
+                UE_LOG(LogTemp,Error,TEXT("L22 stall collision: actor %s component %s distance %.3f normal %s; support %s mode %d step %.1f capsule %.1f/%.1f velocity %s."),
+                    *GetNameSafe(Obstruction.GetActor()),*GetNameSafe(Obstruction.GetComponent()),Obstruction.Distance,*Obstruction.ImpactNormal.ToCompactString(),
+                    *GetNameSafe(Movement->CurrentFloor.HitResult.GetComponent()),int32(Movement->MovementMode),Movement->MaxStepHeight,
+                    Capsule->GetScaledCapsuleRadius(),Capsule->GetScaledCapsuleHalfHeight(),*Player.GetVelocity().ToCompactString());
+                if(bL22FinishReview){Player.SaveWadCheckpoint(TEXT("NativeWadL22FinishStalled"));}
                 FVector2D ExitState;
                 Level->GetSectorSurfaceHeights(193,ExitState);
                 UE_LOG(LogTemp,Error,TEXT("L22 stalled exit state: gate 193 %s, activity 1 blocks %d, journal count %d, plate-rim verified %d."),
@@ -2959,7 +2970,7 @@ namespace
                         }
                     }
                 }
-                bDone = WalkTo(Player, FVector2D(Step.Target));
+                bDone = WalkTo(Player, FVector2D(Step.Target),NextPoint>=PlatePoint-3&&NextPoint<PlatePoint?2.0:0.0);
                 break;
             case EL22Action::Door:
             {
@@ -3066,6 +3077,13 @@ namespace
             }
             if (bDone)
             {
+                if(bL22FinishReview)
+                {
+                    FVector2D Passage(0,0),Gate(0,0);Level->GetSectorSurfaceHeights(15,Passage);Level->GetSectorSurfaceHeights(193,Gate);
+                    UE_LOG(LogTemp,Display,TEXT("L22 finish progress: completed point %d action %d, position %s, health %d mana %d poison %d, journal %d, passage 15 %.1f, gate 193 %.1f/%.1f, activity 1 blocks %d, activity 7 blocks %d."),
+                        NextPoint,int32(Step.Action),*Player.GetActorLocation().ToCompactString(),Player.GetHealth(),Player.GetMana(),Player.GetPoisonLevel(),
+                        Player.GetItemCount(NativeWadRules::JugurthaJournal),Passage.Y,Gate.X,Gate.Y,Level->GetWadScriptBlockCount(1),Level->GetWadScriptBlockCount(7));
+                }
                 if (bNamedCampaign&&Step.Action==EL22Action::Journal)
                 {
                     if (!Player.SaveWadCheckpoint(TEXT("NativeWadNamedL22JournalReview")))
@@ -16854,6 +16872,24 @@ namespace
                 if (Player->GetCharacterName()!=TEXT("Loop9 Priest?")||Player->GetCharacterSlot()!=0)
                 { return Finish(Player,TEXT("named ravine continuation lost its actual saved character")); }
                 RecordTownCharacter(*Player);bNamedRavineResume=false;
+                if(bL22FinishResume)
+                {
+                    const TActorIterator<ANativeWadLevel> Level(Current);FVector2D Passage(0,0),Gate(0,0);
+                    const auto* Travel=Player->GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
+                    if(!Level||!Current->GetMapName().EndsWith(TEXT("L22"))||!Travel||Travel->Quest.Active!=0
+                        ||Player->GetCharacterClass()!=4||Player->GetExperience()!=32179
+                        ||Player->GetItemCount(NativeWadRules::JugurthaJournal)!=0
+                        ||FVector2D::Distance(FVector2D(Player->GetActorLocation()),FVector2D(-1632.661,2443.621))>3.0
+                        ||!Level->GetSectorSurfaceHeights(15,Passage)||!FMath::IsNearlyEqual(Passage.Y,0.0,0.01)
+                        ||!Level->GetSectorSurfaceHeights(193,Gate)||!Gate.Equals({280,280},0.01))
+                    {return Finish(Player,TEXT("first-quest finish requires its actual earned point 72 checkpoint and untouched remaining puzzles"));}
+                    for(int32 Map:{30,301,531,31})
+                    {if(!Travel->VisitedLevels.Contains(FString::Printf(TEXT("/Game/Maps/L%d"),Map)))
+                        {return Finish(Player,TEXT("first-quest finish lost a previous earned archived map"));}}
+                    NextPoint=72;RiverProgressTime=FPlatformTime::Seconds();bTrailActionPressed=false;bL22FinishResume=false;
+                    UE_LOG(LogTemp,Display,TEXT("Resumed actual earned L22 point 72 for journal/plate/Town return: HP %d MP %d XP %d, passage 15 %.1f, gate 193 %.1f/%.1f; no supplied state."),
+                        Player->GetHealth(),Player->GetMana(),Player->GetExperience(),Passage.Y,Gate.X,Gate.Y);
+                }
                 if(bL22CrossingResume)
                 {
                     const TActorIterator<ANativeWadLevel> Level(Current);FVector2D Heights;
@@ -17413,8 +17449,9 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
 {
     const bool bL30Checkpoint=Mode==TEXT("namedl30checkpoint");
     const bool bL22Crossing=Mode==TEXT("namedquestl22crossing");
+    const bool bL22Finish=Mode==TEXT("namedquestl22finish");
     const bool bWholeCampaign = Mode == TEXT("freshcampaignchain") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume");
-    const bool bNamedCampaign = bL30Checkpoint || bL22Crossing || Mode == TEXT("namedcampaign") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume") || Mode == TEXT("namedfirstquestresume") || Mode == TEXT("namedcharacterui") || Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal");
+    const bool bNamedCampaign = bL30Checkpoint || bL22Crossing || bL22Finish || Mode == TEXT("namedcampaign") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume") || Mode == TEXT("namedfirstquestresume") || Mode == TEXT("namedcharacterui") || Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal");
     const bool bFreshCampaign = !bL30Checkpoint&&(Mode == TEXT("freshcampaign") || bWholeCampaign || bNamedCampaign);
     if(bL30Checkpoint)
     {
@@ -17427,6 +17464,12 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
         const FString Slot=World?World->URL.GetOption(TEXT("WadLoad="),TEXT("")):TEXT("");
         if(!World||!World->GetMapName().EndsWith(TEXT("L22"))||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13"))
             ||(Slot!=TEXT("NativeWadNamedL22Review")&&Slot!=TEXT("NativeWadL22ClosedCrossing"))){return false;}
+    }
+    if(bL22Finish)
+    {
+        FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
+        if(!World||!World->GetMapName().EndsWith(TEXT("L22"))||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13"))
+            ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadL22CrossingVerified")){return false;}
     }
     const bool bCampaignChain = bWholeCampaign || (Mode.StartsWith(TEXT("campaign")) && Mode.EndsWith(TEXT("chain")));
     const bool bCampaignMovementSample = Mode == TEXT("campaignl20timing");
@@ -17477,7 +17520,7 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
         : Mode == TEXT("elmoreorbreturn") ? EL25Review::ElmoreOrbReturn : Mode == TEXT("elmoreorbempty") ? EL25Review::ElmoreOrbEmpty
         : EL25Review::None;
     const ETownReview TownReview = Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") ? ETownReview::None
-        : Mode == TEXT("towntour") || bL22Crossing || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal") ? ETownReview::Tour : Mode == TEXT("townfailure") ? ETownReview::Failure
+        : Mode == TEXT("towntour") || bL22Crossing || bL22Finish || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal") ? ETownReview::Tour : Mode == TEXT("townfailure") ? ETownReview::Failure
         : Mode == TEXT("townreload") || L25Review == EL25Review::Exit ? ETownReview::Reload
         : Mode == TEXT("townstart") || bFreshCampaign ? ETownReview::Start
         : Mode == TEXT("townscroll") ? ETownReview::Scroll
@@ -17672,10 +17715,11 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
         Review->NamedStage = 6;
         UE_LOG(LogTemp, Display, TEXT("Enabled named controller tactics for an isolated earned-checkpoint diagnostic only; this run does not prove campaign continuity."));
     }
-    if (Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal") || bL22Crossing)
+    if (Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal") || bL22Crossing || bL22Finish)
     { Review->NamedStage=6;Review->bNamedSuppliesPrepared=true;Review->bNamedRavineRested=true;Review->bNamedRavineResume=true; }
     if (Mode == TEXT("namedquestl31")) { Review->bNamedL31Rested=true; }
-    if (Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal") || bL22Crossing) { Review->bNamedL22Rested=true;Review->bL22Journey=false; }
+    if (Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal") || bL22Crossing || bL22Finish) { Review->bNamedL22Rested=true;Review->bL22Journey=false; }
+    Review->bL22FinishReview=bL22Finish;Review->bL22FinishResume=bL22Finish;
     Review->bL22CrossingReview=bL22Crossing;
     Review->bL22CrossingObserveOnly=bL22Crossing&&FParse::Param(FCommandLine::Get(),TEXT("WadL22CrossingObserveOnly"));
     Review->bL22CrossingResume=bL22Crossing&&FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))==TEXT("NativeWadL22ClosedCrossing");

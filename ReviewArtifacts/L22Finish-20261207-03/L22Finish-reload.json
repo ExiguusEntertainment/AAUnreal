@@ -1,0 +1,20 @@
+{
+	"journey_snapshot_sha1": "31A410DFE1E5AFA41F7C95CA653A2B85B535B597",
+	"full_alias_and_live_state_match": true,
+	"wallet_before": 1116,
+	"xp_before": 39857,
+	"archived_worlds_deep_compared": 5,
+	"normal_result_dismissal_no_extra_reward": true,
+	"wallet_after": 1116,
+	"xp_after": 39857,
+	"verified_alias": "NativeWadL22FinishReloadVerified",
+	"rendered": true,
+	"render_scope": "Original Town interface after normal Enter dismissal in the independent reload process.",
+	"schema": 1,
+	"passed": true,
+	"complete": true,
+	"error": "",
+	"reload": true,
+	"stage": 4,
+	"scope": "Earned named Priest continuation from the archived L22 crossing checkpoint; original remaining route, journal 957 turn-in and ten-gold reward, then an independent exact Town checkpoint reload. Not a fresh campaign or replay of the earlier maps."
+}

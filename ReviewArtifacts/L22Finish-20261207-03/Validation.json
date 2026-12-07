@@ -1,0 +1,72 @@
+﻿{
+    "passed":  true,
+    "testsPassed":  253,
+    "testsFailed":  0,
+    "gameBuild":  "L22Finish-WestApproach-Game-Build.log",
+    "editorBuild":  "L22Finish-WestApproach-Editor-Build.log",
+    "sourceFilesUnchanged":  [
+                                 {
+                                     "unchanged":  true,
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/AAOriginalModule.cpp"
+                                 },
+                                 {
+                                     "unchanged":  true,
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp"
+                                 },
+                                 {
+                                     "unchanged":  true,
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadL22FinishReview.cpp"
+                                 },
+                                 {
+                                     "unchanged":  true,
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadL22FinishReview.h"
+                                 }
+                             ],
+    "protectedOriginals":  [
+                               {
+                                   "unchanged":  true,
+                                   "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop10EarnedProfile\\Saved\\SaveGames\\NativeWadCharacter0.sav"
+                               },
+                               {
+                                   "unchanged":  true,
+                                   "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop10EarnedProfile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav"
+                               },
+                               {
+                                   "unchanged":  true,
+                                   "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop10EarnedProfile\\Saved\\SaveGames\\NativeWadLoop10LevelReview.sav"
+                               },
+                               {
+                                   "unchanged":  true,
+                                   "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop10EarnedProfile\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav"
+                               }
+                           ],
+    "savedCheckpoints":  [
+                             {
+                                 "sha256":  "0A8A000749918E8B9800D1BCA11D56EB60B4A9BCB51304B74EE9ADF300667BEA",
+                                 "name":  "NativeWadCharacter0.sav"
+                             },
+                             {
+                                 "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1",
+                                 "name":  "NativeWadCharacterRoster.sav"
+                             },
+                             {
+                                 "sha256":  "0A8A000749918E8B9800D1BCA11D56EB60B4A9BCB51304B74EE9ADF300667BEA",
+                                 "name":  "NativeWadL22FinishDismissed.sav"
+                             },
+                             {
+                                 "sha256":  "0A8A000749918E8B9800D1BCA11D56EB60B4A9BCB51304B74EE9ADF300667BEA",
+                                 "name":  "NativeWadL22FinishReloadVerified.sav"
+                             },
+                             {
+                                 "sha256":  "9B0459A276D81DC1C982ADC56AD6ACB1234ECCE97BAAC471C396C00F375FCE3C",
+                                 "name":  "NativeWadL22FinishTown.sav"
+                             }
+                         ],
+    "journeyLaunchesThisRound":  3,
+    "freshCampaignLaunches":  0,
+    "priorAttempts":  [
+                          "L22Finish-20261207-01",
+                          "L22Finish-20261207-02"
+                      ],
+    "renderedTownInspected":  true
+}

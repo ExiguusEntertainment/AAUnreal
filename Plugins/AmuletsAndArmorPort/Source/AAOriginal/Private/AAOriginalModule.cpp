@@ -1348,6 +1348,13 @@ public:
                     extern bool StartNativeWadScriptAudioReview(UWorld*,const FString&);
                     bStarted=StartNativeWadScriptAudioReview(InWorld,Output);
                 }
+                else if(Review==TEXT("l22finish")||Review==TEXT("l22finishreload"))
+                {
+                    extern bool StartNativeWadL22FinishReview(UWorld*,const FString&,bool);
+                    const bool Reload=Review==TEXT("l22finishreload");
+                    bStarted=StartNativeWadL22FinishReview(InWorld,Output,Reload);
+                    if(bStarted&&!Reload){bStarted=StartNativeWadExtensionReview(InWorld,Output,ImageSize,TEXT("namedquestl22finish"));}
+                }
                 else if(Review==TEXT("campaignpolicybank")||Review==TEXT("campaignpolicybuy"))
                 {
                     extern bool StartNativeWadCampaignPolicyReview(UWorld*,const FString&,bool);

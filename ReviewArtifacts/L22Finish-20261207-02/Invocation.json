@@ -1,0 +1,66 @@
+﻿{
+    "scope":  "Actual earned L22 point72 continuation through journal, plate and original Town return; independent same-build reload; not a fresh campaign",
+    "sourceCommit":  "71928899db539770e6184bec99528d22992e9a98",
+    "sourceDirtyAtBuild":  true,
+    "candidateSourceFiles":  [
+                                 {
+                                     "sha256":  "CC9783CA0830A7A3702870702BF2526B53117C40554306FDE4668B0A783A2E90",
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/AAOriginalModule.cpp"
+                                 },
+                                 {
+                                     "sha256":  "877F983120780F7311AF01997FABD7208FD6B0E24AFC70E5B6C9247F4D86E9E6",
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp"
+                                 },
+                                 {
+                                     "sha256":  "4C0A4B9DE725F07D4047C459BF0B7F31952D75806F552F909ACE7EAC2371DFDE",
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadL22FinishReview.cpp"
+                                 },
+                                 {
+                                     "sha256":  "753423BD119CD1F58303299D08EC4031E8EB40C6DBE1CBC8D0F2A7AE0414CDC6",
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadL22FinishReview.h"
+                                 }
+                             ],
+    "sourceArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L22Crossing-20261206-01\\Checkpoints\\Fixed",
+    "sourceFiles":  [
+                        {
+                            "sha256":  "A8F41F65861273AD88CDF83AC5707D91DBEF4B26EAE863AD07CE929736A11E70",
+                            "name":  "NativeWadCharacter0.sav"
+                        },
+                        {
+                            "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1",
+                            "name":  "NativeWadCharacterRoster.sav"
+                        },
+                        {
+                            "sha256":  "A8F41F65861273AD88CDF83AC5707D91DBEF4B26EAE863AD07CE929736A11E70",
+                            "name":  "NativeWadL22CrossingVerified.sav"
+                        }
+                    ],
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L22Finish-20261207-02Profile",
+    "runnerSha256":  "815E7A204C16487055C14C8DBD2E8EEC4EDD922602A994E68B897D6BF0EC0362",
+    "executableSha256":  "3056B9D969CA2F50F8E4198B2C3B5034300303B78729A88311AA7336609721BC",
+    "archives":  [
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\L22Finish-20261207\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                         "Hash":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                     },
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\L22Finish-20261207\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                         "Hash":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                     },
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\L22Finish-20261207\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                         "Hash":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                     },
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\L22Finish-20261207\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                         "Hash":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                     },
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\L22Finish-20261207\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                         "Hash":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                     }
+                 ],
+    "freshCampaignLaunches":  0,
+    "journeyLaunches":  1,
+    "startedUtc":  "2026-12-07T22:04:55.5330778Z"
+}
