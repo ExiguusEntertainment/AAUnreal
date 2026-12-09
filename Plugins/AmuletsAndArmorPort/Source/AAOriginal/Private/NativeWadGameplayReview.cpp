@@ -41,6 +41,7 @@
 #include "NativeWadCampaignPreparation.h"
 #include "NativeWadCampaignRetry.h"
 #include "NativeWadDoorCrossingReview.h"
+#include "NativeWadRecoveryDoorReview.h"
 #include "Json.h"
 #include "Sound/SoundWave.h"
 #if WITH_EDITOR
@@ -2221,6 +2222,9 @@ namespace
         NativeWadCampaignRetry::FPolicy CampaignRetry;
         TWeakObjectPtr<UWorld> RetryWorld;
         TArray<FVector> RetryGroundTrail;
+        NativeWadRecoveryDoorReview::FCrossedDoors RetryCrossedDoors;
+        NativeWadRecoveryDoorReview::FRetryState RetryDoorState;
+        double RetryProgressLogAt=0;
         TSet<TWeakObjectPtr<ANativeWadPickup>> RetryKnownDrops;
         TArray<TWeakObjectPtr<ANativeWadPickup>> RetryDrops;
         TArray<FWadCarriedObjectData> RetryWorn,RetryJewelry;
@@ -2493,6 +2497,11 @@ namespace
             }
             if (Failure)
             {
+                if(bWholeCampaign&&Player&&!Player->IsDefeated())
+                {
+                    const bool Saved=Player->SaveWadCheckpoint(TEXT("NativeWadCampaignFailureReview"));
+                    UE_LOG(LogTemp,Display,TEXT("Campaign failure checkpoint %s under the normal settled-player save guard."),Saved?TEXT("saved"):TEXT("unavailable"));
+                }
                 const FString Location = Player ? Player->GetActorLocation().ToString() : TEXT("no player");
                 UE_LOG(LogTemp, Error, TEXT("Native WAD walk review failed at stage %d, point %d (%s): %s"),
                     int32(Stage), NextPoint, *Location, Failure);
@@ -16690,6 +16699,7 @@ namespace
                 if(bRetryRecovering||CampaignRetry.IsWaitingForRevival())
                 {return Finish(&Player,TEXT("world changed during declared same-map recovery"));}
                 RetryWorld=&Current;RetryGroundTrail.Reset();RetryKnownDrops.Reset();RetryDrops.Reset();
+                RetryCrossedDoors.Reset();RetryDoorState.Reset();RetryProgressLogAt=0;
                 bRetryGroundPath=true;bRetryDeathCaptured=false;
             }
             if(Map<=0){Publish(Current,CampaignRetry,false);return true;}
@@ -16719,6 +16729,7 @@ namespace
                 if(FVector::Dist2D(Player.GetActorLocation(),RetryGroundTrail[0])>8.0)
                 {return Finish(&Player,TEXT("normal revival did not reach the recorded ground-path entrance"));}
                 bRetryRecovering=true;RetryTrailIndex=0;RetryRecoveryStarted=Now;
+                RetryDoorState.Reset();RetryProgressLogAt=0;
                 NamedCombatTarget.Reset();NamedPursuitTarget.Reset();NamedCombatWalk.Reset();
                 CampaignObstacleDetour.Reset();CampaignObstacleAfter.Reset();WalkBlockingEnemy.Reset();
             }
@@ -16729,6 +16740,29 @@ namespace
                 {Press(Player,EKeys::I);return true;}
                 if(RetryTrailIndex<RetryGroundTrail.Num())
                 {
+                    const TActorIterator<ANativeWadLevel> RecoveryLevel(&Current);
+                    if(!RecoveryLevel){return Finish(&Player,TEXT("breadcrumb recovery lost its unchanged native level"));}
+                    const auto DoorDecision=NativeWadRecoveryDoorReview::Probe(**RecoveryLevel,Player,RetryGroundTrail[RetryTrailIndex],
+                        TConstArrayView<FVector>(RetryGroundTrail.GetData()+RetryTrailIndex,RetryGroundTrail.Num()-RetryTrailIndex),
+                        RetryCrossedDoors.GetKnownCrossed(),RetryDoorState,Now);
+                    using EDoorAction=NativeWadRecoveryDoorReview::EAction;
+                    if(DoorDecision.Action==EDoorAction::Stop){return Finish(&Player,*DoorDecision.Reason);}
+                    if(DoorDecision.Action==EDoorAction::Wait)
+                    {Stop(Player);if(Player.IsInventoryOpen()){Press(Player,EKeys::I);}return true;}
+                    if(DoorDecision.Action==EDoorAction::PressE)
+                    {
+                        Stop(Player);Aim(Player,DoorDecision.AimTarget);Press(Player,EKeys::E);
+                        UE_LOG(LogTemp,Display,TEXT("Recovery reopens previously crossed door %d with ordinary E attempt %d; breadcrumb %d/%d unchanged, ceiling %.3f required %.3f, level hit %.3f in sector %d."),
+                            DoorDecision.Door,DoorDecision.Attempt,RetryTrailIndex,RetryGroundTrail.Num(),DoorDecision.Ceiling,DoorDecision.RequiredCeiling,DoorDecision.Hit.Distance,DoorDecision.ContactSector);
+                        return true;
+                    }
+                    if(Now>=RetryProgressLogAt)
+                    {
+                        RetryProgressLogAt=Now+5.0;
+                        UE_LOG(LogTemp,Display,TEXT("Recovery walks breadcrumb %d/%d toward %s from %s; %d actually crossed doors recorded, original route point %d unchanged."),
+                            RetryTrailIndex,RetryGroundTrail.Num(),*RetryGroundTrail[RetryTrailIndex].ToCompactString(),*Player.GetActorLocation().ToCompactString(),
+                            RetryCrossedDoors.GetKnownCrossed().Num(),NextPoint);
+                    }
                     if(WalkTo(Player,FVector2D(RetryGroundTrail[RetryTrailIndex]),2.0)){++RetryTrailIndex;}
                     return true;
                 }
@@ -16816,6 +16850,8 @@ namespace
             }
             if(!Player.IsDefeated())
             {
+                const TActorIterator<ANativeWadLevel> RecoveryLevel(&Current);
+                if(RecoveryLevel){RetryCrossedDoors.Observe(**RecoveryLevel,Player);}
                 const FVector Position=Player.GetActorLocation();
                 if(!RetryGroundTrail.IsEmpty()&&(!Player.GetCharacterMovement()->IsMovingOnGround()
                     ||FVector::Dist2D(Position,RetryGroundTrail.Last())>96.0)){bRetryGroundPath=false;}

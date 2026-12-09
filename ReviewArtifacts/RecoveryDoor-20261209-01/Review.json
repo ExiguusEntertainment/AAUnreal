@@ -1,0 +1,79 @@
+﻿{
+    "candidateSourceFiles":  [
+                                 {
+                                     "sha256":  "B2FEDE93F7B06AD3E4AAC735278DE3104E639E07FDEA8F6DB75C691670334BC7",
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp"
+                                 },
+                                 {
+                                     "sha256":  "808CE6643726D5C4E2108AF3430521477E8A43381E37DD3B1752A89026C700CB",
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadRecoveryDoorReview.h"
+                                 },
+                                 {
+                                     "sha256":  "5B44A09A10AC302C43881D3E32EE9AAC2EDC02501A80E5CF79253D64C900BB9B",
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadRecoveryDoorReview.cpp"
+                                 },
+                                 {
+                                     "sha256":  "5ADEFCB7C4E91DCF977EA3F78B7792D713487326204D3D27114B3212AB2DE87D",
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_RecoveryDoorTests.cpp"
+                                 }
+                             ],
+    "sourceCommit":  "053fc591f60d55612a6d04f9b5e79ccb1263b2f2",
+    "complete":  true,
+    "passed":  true,
+    "candidatePackage":  "Saved/Builds/Loop13-RecoveryDoor-20261209/Windows",
+    "focusedTests":  [
+                         "RecoveryDoor134Runtime",
+                         "RecoveryDoorBounds",
+                         "RecoveryDoorContactTopology",
+                         "RecoveryDoorGuard",
+                         "RecoveryDoorHistory"
+                     ],
+    "archives":  [
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-RecoveryDoor-20261209\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                         "Hash":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                     },
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-RecoveryDoor-20261209\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                         "Hash":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                     },
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-RecoveryDoor-20261209\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                         "Hash":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                     },
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-RecoveryDoor-20261209\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                         "Hash":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                     },
+                     {
+                         "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-RecoveryDoor-20261209\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                         "Hash":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                     }
+                 ],
+    "executableSha256":  "D03EF83AAAC31E269AD32D1FD76BE51DD7F7B3BCD2F4D13C6E667FB0429D953C",
+    "freshCampaignLaunchesAfterFailure":  0,
+    "fullCampaignVerified":  false,
+    "normalGameRulesChanged":  false,
+    "scope":  "Focused controller recovery-door correction with controlled native source-door/capsule/input fixture, not earned full recovery or campaign completion",
+    "earnedFullRecoveryVerified":  false,
+    "protectedOriginals":  [
+                               {
+                                   "unchanged":  true,
+                                   "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop10EarnedProfile\\Saved\\SaveGames\\NativeWadCharacter0.sav"
+                               },
+                               {
+                                   "unchanged":  true,
+                                   "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop10EarnedProfile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav"
+                               },
+                               {
+                                   "unchanged":  true,
+                                   "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop10EarnedProfile\\Saved\\SaveGames\\NativeWadLoop10LevelReview.sav"
+                               },
+                               {
+                                   "unchanged":  true,
+                                   "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop10EarnedProfile\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav"
+                               }
+                           ],
+    "testsPassed":  258,
+    "testsFailed":  0
+}
