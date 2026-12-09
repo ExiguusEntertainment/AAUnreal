@@ -1,0 +1,17 @@
+{
+	"journey_snapshot_sha1": "8C9270BD6D01CF54DC8D59F6F423480D95BBDBCC",
+	"saved_active_world_deep_equal": true,
+	"verified_alias": "NativeWadIntegratedPreparationReloadVerified",
+	"elapsed_simulation_allowance": 0.066666672006249428,
+	"all_stable_options_and_archived_worlds_equal": true,
+	"no_repeated_reward": true,
+	"rendered": false,
+	"schema": 1,
+	"passed": true,
+	"complete": true,
+	"reload": true,
+	"error": "",
+	"stage": 2,
+	"scope": "One-process earned Lost City continuation: automatic target 6 shortage requests one real Andrew replay, original necklace reward and automatic missing-only Store preparation, then normal L32 arrival. Separate-process exact checkpoint reload; no fresh or full campaign claim.",
+	"entries": []
+}

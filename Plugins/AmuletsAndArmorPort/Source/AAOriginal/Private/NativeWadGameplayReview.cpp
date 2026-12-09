@@ -2210,6 +2210,7 @@ namespace
         bool bNamedL22PlateRimVerified=false;
         TWeakObjectPtr<UWorld> NamedPreviousWorld;
         bool bWholeCampaign = false;
+        bool bIntegratedPreparationReview = false;
         bool bCampaignBoughtSupplies = false;
         NativeWadCampaignPreparation::FController CampaignPreparation;
         int32 PreparationTarget=INDEX_NONE,PreparationReplays=0,PendingPreparationQuest=INDEX_NONE;
@@ -8992,6 +8993,14 @@ namespace
                         return Finish(&Player, TEXT("could not save the authored arrival"));
                     }
                     UE_LOG(LogTemp, Display, TEXT("Verified campaign arrival at L%d."), Destination);
+                    if(bIntegratedPreparationReview&&Destination==32)
+                    {
+                        if(PreparationReplays!=1||PendingPreparationQuest!=INDEX_NONE||PreparationTarget!=6
+                            ||!bCampaignBoughtSupplies||!CampaignLaunch||CampaignLaunch->Quest!=6)
+                        {return Finish(&Player,TEXT("integrated preparation did not resume its original target after exactly one actual replay"));}
+                        UE_LOG(LogTemp,Display,TEXT("Integrated automatic preparation completed: one Andrew replay, target 6 resumed at original L32 spawn; stopping before dungeon actions."));
+                        return Finish(&Player);
+                    }
                     if (bCampaignChain && !Arrival->Actions.IsEmpty())
                     {
                         CampaignRoute = Arrival;
@@ -16841,6 +16850,8 @@ namespace
             {
                 return true;
             }
+            if(bIntegratedPreparationReview&&Current->URL.HasOption(TEXT("WadLoad"))&&!Player->HasRestoredWadCheckpoint())
+            {return true;}
             if(bWholeCampaign)
             {
                 bool Handled=false;
@@ -17450,9 +17461,16 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     const bool bL30Checkpoint=Mode==TEXT("namedl30checkpoint");
     const bool bL22Crossing=Mode==TEXT("namedquestl22crossing");
     const bool bL22Finish=Mode==TEXT("namedquestl22finish");
-    const bool bWholeCampaign = Mode == TEXT("freshcampaignchain") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume");
-    const bool bNamedCampaign = bL30Checkpoint || bL22Crossing || bL22Finish || Mode == TEXT("namedcampaign") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume") || Mode == TEXT("namedfirstquestresume") || Mode == TEXT("namedcharacterui") || Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal");
-    const bool bFreshCampaign = !bL30Checkpoint&&(Mode == TEXT("freshcampaign") || bWholeCampaign || bNamedCampaign);
+    const bool bIntegratedPreparation=Mode==TEXT("integratedpreparation");
+    const bool bWholeCampaign = bIntegratedPreparation || Mode == TEXT("freshcampaignchain") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume");
+    const bool bNamedCampaign = bIntegratedPreparation || bL30Checkpoint || bL22Crossing || bL22Finish || Mode == TEXT("namedcampaign") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume") || Mode == TEXT("namedfirstquestresume") || Mode == TEXT("namedcharacterui") || Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal");
+    const bool bFreshCampaign = !bIntegratedPreparation&&!bL30Checkpoint&&(Mode == TEXT("freshcampaign") || bWholeCampaign || bNamedCampaign);
+    if(bIntegratedPreparation)
+    {
+        FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
+        if(!World||!World->GetMapName().EndsWith(TEXT("WadTown"))||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13-"))
+            ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadCampaignTown5Review")){return false;}
+    }
     if(bL30Checkpoint)
     {
         FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
@@ -17480,7 +17498,7 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
             return !Route.Actions.IsEmpty() && CampaignMode == FString::Printf(TEXT("campaignl%d"), Route.Map);
         });
     const auto* CampaignLaunch = Algo::FindByPredicate(CampaignQuests,
-        [&CampaignMode](const FCampaignTurnIn& Quest) { return CampaignMode == FString::Printf(TEXT("campaigntown%d"), Quest.Quest); });
+        [&CampaignMode,bIntegratedPreparation](const FCampaignTurnIn& Quest) { return bIntegratedPreparation?Quest.Quest==6:CampaignMode == FString::Printf(TEXT("campaigntown%d"), Quest.Quest); });
     const bool bNamedTacticsDiagnostic = FParse::Param(FCommandLine::Get(), TEXT("WadReviewNamedTactics"));
     if (bNamedTacticsDiagnostic)
     {
@@ -17706,7 +17724,9 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     Review->bCampaignMovementSample = bCampaignMovementSample;
     Review->bFreshCampaign = bFreshCampaign;
     Review->bWholeCampaign = bWholeCampaign;
+    Review->bIntegratedPreparationReview=bIntegratedPreparation;
     Review->bNamedCampaign = bNamedCampaign;
+    if(bIntegratedPreparation){Review->NamedStage=6;Review->bNamedSuppliesPrepared=true;}
     if(bL30Checkpoint)
     {Review->bSlice=true;Review->bCampaign=true;Review->NamedStage=6;Review->bNamedSuppliesPrepared=true;Review->bNamedL30CheckpointResume=true;Review->bNamedL30Only=true;}
     if (bNamedTacticsDiagnostic)

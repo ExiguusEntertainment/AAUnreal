@@ -1,0 +1,28 @@
+﻿{
+    "passed":  false,
+    "complete":  false,
+    "phase":  "Journey",
+    "error":  "Journey did not pass; inspect F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\IntegratedPreparation-20261209-01-Journey.log and F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-01\\IntegratedPreparation-journey.json.",
+    "scope":  "One continuous earned Town preparation, earlier-quest funding if required, original Store and L32 arrival; independent same-build reload. No full campaign claim.",
+    "freshCampaignLaunches":  0,
+    "maximumJourneyLaunches":  1,
+    "maximumReloadLaunches":  1,
+    "journeyLaunches":  1,
+    "reloadLaunches":  0,
+    "automaticRetries":  0,
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-IntegratedPreparation-20261209-01Profile",
+    "phases":  [
+                   {
+                       "phase":  "Journey",
+                       "passed":  false,
+                       "exitCode":  0,
+                       "result":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-01\\IntegratedPreparation-journey.json",
+                       "resultSha256":  "51EDAFD9C38F586B94A5FA355712F708AB1E18B344958769CE70566EF8D85D91",
+                       "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\IntegratedPreparation-20261209-01-Journey.log",
+                       "logSha256":  "1EA7E71487629CA439ECBCDE1E86E772F0E692B044993943607A9F938A30F2AE"
+                   }
+               ],
+    "startedUtc":  "2026-12-09T08:59:48.1929970Z",
+    "failedPhase":  "Journey",
+    "finishedUtc":  "2026-12-09T09:00:56.7354265Z"
+}

@@ -1,0 +1,7 @@
+﻿[2026.12.09-09.05.27:364][  0]LogTemp: Display: Clearing the OS Cache
+[2026.12.09-09.05.29:104][  0]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.09-09.05.29:163][  0]LogTemp: Display: Initialized cached source support for74 authored pickups from107 solid scenery records.
+[2026.12.09-09.05.29:903][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L32.
+[2026.12.09-09.05.30:065][  2]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L32.
+[2026.12.09-09.05.30:087][  3]LogTemp: Display: Integrated preparation independent reload passed: stable player/quest/ownership and archived worlds exact; active source clock, AI movement and timers bounded to normal ticks.
+[2026.12.09-09.05.30:087][  3]LogTemp: Display: Native WAD port review finished

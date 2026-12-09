@@ -1,0 +1,72 @@
+﻿{
+    "passed":  true,
+    "complete":  true,
+    "phase":  "Stopped after integrated journey and independent reload",
+    "error":  "",
+    "scope":  "One continuous earned Town preparation, earlier-quest funding if required, original Store and L32 arrival; independent same-build reload. No full campaign claim.",
+    "freshCampaignLaunches":  0,
+    "maximumJourneyLaunches":  1,
+    "maximumReloadLaunches":  1,
+    "journeyLaunches":  1,
+    "reloadLaunches":  1,
+    "automaticRetries":  0,
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-IntegratedPreparation-20261209-02Profile",
+    "phases":  [
+                   {
+                       "phase":  "Journey",
+                       "passed":  true,
+                       "exitCode":  0,
+                       "result":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-02\\IntegratedPreparation-journey.json",
+                       "resultSha256":  "C81D9B1A46632D117F936282F285E92DF8C9844DE3A50634A7E9A9D670E299BC",
+                       "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\IntegratedPreparation-20261209-02-Journey.log",
+                       "logSha256":  "352D96BC70DC700486CA1944B23DE51E4EF381304A1E982E3CC449F781575124"
+                   },
+                   {
+                       "phase":  "Reload",
+                       "passed":  true,
+                       "exitCode":  0,
+                       "result":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-02\\IntegratedPreparation-reload.json",
+                       "resultSha256":  "FDE76AC196EF3762E7B731138E8B0B15053F35540DB4F8761DEAC5CF57D7F4E5",
+                       "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\IntegratedPreparation-20261209-02-Reload.log",
+                       "logSha256":  "E917A4FCC772342460821848BD4DBFA4572A9B9519FBE15FF6A19F907555463F"
+                   }
+               ],
+    "startedUtc":  "2026-12-09T09:04:11.9089460Z",
+    "independentReload":  true,
+    "sameExecutableAndContent":  true,
+    "originalSourceSavesUnchanged":  true,
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-02\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCampaignTown1Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-02\\Checkpoints\\Final\\NativeWadCampaignTown1Review.sav",
+                                "sha256":  "59CADDE9CD5B7092618262310B07FCC8C444D5692B66219B814E122C77D6BC4A"
+                            },
+                            {
+                                "name":  "NativeWadCampaignTown5Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-02\\Checkpoints\\Final\\NativeWadCampaignTown5Review.sav",
+                                "sha256":  "4DFED34D20AFEB00F33B61BBE1A3F2851B1BAEFA855DFC270439CAFE2077062D"
+                            },
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-02\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "8F427020A5420A48A651AF96833F8C48B334F1EE04CBB49C47F9F92CEB65BD3F"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-02\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            },
+                            {
+                                "name":  "NativeWadIntegratedPreparationReady.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-02\\Checkpoints\\Final\\NativeWadIntegratedPreparationReady.sav",
+                                "sha256":  "EEC4ACFDE90DFD545CD253E2DCEF2D4C494C3D15B7C9EA6D3083174B18F9A785"
+                            },
+                            {
+                                "name":  "NativeWadIntegratedPreparationReloadVerified.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-02\\Checkpoints\\Final\\NativeWadIntegratedPreparationReloadVerified.sav",
+                                "sha256":  "8F427020A5420A48A651AF96833F8C48B334F1EE04CBB49C47F9F92CEB65BD3F"
+                            }
+                        ],
+    "finishedUtc":  "2026-12-09T09:05:33.6016658Z"
+}

@@ -1,0 +1,32 @@
+﻿[
+    {
+        "name":  "NativeWadCampaignTown1Review.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-02\\Checkpoints\\Final\\NativeWadCampaignTown1Review.sav",
+        "sha256":  "59CADDE9CD5B7092618262310B07FCC8C444D5692B66219B814E122C77D6BC4A"
+    },
+    {
+        "name":  "NativeWadCampaignTown5Review.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-02\\Checkpoints\\Final\\NativeWadCampaignTown5Review.sav",
+        "sha256":  "4DFED34D20AFEB00F33B61BBE1A3F2851B1BAEFA855DFC270439CAFE2077062D"
+    },
+    {
+        "name":  "NativeWadCharacter0.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-02\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+        "sha256":  "8F427020A5420A48A651AF96833F8C48B334F1EE04CBB49C47F9F92CEB65BD3F"
+    },
+    {
+        "name":  "NativeWadCharacterRoster.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-02\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+        "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+    },
+    {
+        "name":  "NativeWadIntegratedPreparationReady.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-02\\Checkpoints\\Final\\NativeWadIntegratedPreparationReady.sav",
+        "sha256":  "EEC4ACFDE90DFD545CD253E2DCEF2D4C494C3D15B7C9EA6D3083174B18F9A785"
+    },
+    {
+        "name":  "NativeWadIntegratedPreparationReloadVerified.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\IntegratedPreparation-20261209-02\\Checkpoints\\Final\\NativeWadIntegratedPreparationReloadVerified.sav",
+        "sha256":  "8F427020A5420A48A651AF96833F8C48B334F1EE04CBB49C47F9F92CEB65BD3F"
+    }
+]

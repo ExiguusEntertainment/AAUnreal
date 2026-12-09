@@ -1355,6 +1355,13 @@ public:
                     bStarted=StartNativeWadL22FinishReview(InWorld,Output,Reload);
                     if(bStarted&&!Reload){bStarted=StartNativeWadExtensionReview(InWorld,Output,ImageSize,TEXT("namedquestl22finish"));}
                 }
+                else if(Review==TEXT("integratedpreparation")||Review==TEXT("integratedpreparationreload"))
+                {
+                    extern bool StartNativeWadIntegratedPreparationReview(UWorld*,const FString&,bool);
+                    const bool Reload=Review==TEXT("integratedpreparationreload");
+                    bStarted=StartNativeWadIntegratedPreparationReview(InWorld,Output,Reload);
+                    if(bStarted&&!Reload){bStarted=StartNativeWadExtensionReview(InWorld,Output,ImageSize,TEXT("integratedpreparation"));}
+                }
                 else if(Review==TEXT("campaignpolicybank")||Review==TEXT("campaignpolicybuy"))
                 {
                     extern bool StartNativeWadCampaignPolicyReview(UWorld*,const FString&,bool);

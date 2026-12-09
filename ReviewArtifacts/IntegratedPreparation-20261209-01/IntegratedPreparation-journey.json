@@ -1,0 +1,111 @@
+{
+	"source_alias": "NativeWadCampaignTown5Review",
+	"character_name": "Loop9 Priest?",
+	"initial_wallet": 7716,
+	"schema": 1,
+	"passed": false,
+	"complete": false,
+	"reload": false,
+	"error": "L32 briefing page is not the original imported journal 603",
+	"stage": 2,
+	"scope": "One-process earned Lost City continuation: automatic target 6 shortage requests one real Andrew replay, original necklace reward and automatic missing-only Store preparation, then normal L32 arrival. Separate-process exact checkpoint reload; no fresh or full campaign claim.",
+	"entries": [
+		{
+			"map": 25,
+			"active_quest": 1,
+			"wallet": 7716
+		},
+		{
+			"map": 20,
+			"active_quest": 1,
+			"wallet": 7716
+		},
+		{
+			"map": 60,
+			"active_quest": 1,
+			"wallet": 7716
+		},
+		{
+			"map": 32,
+			"active_quest": 6,
+			"wallet": 1616
+		}
+	],
+	"native_preparation":
+	{
+		"decisions": [
+			{
+				"target_quest": 6,
+				"completed_replays": 0,
+				"state": 2,
+				"reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+				"deficit_copper": 384,
+				"wallet": 7716,
+				"bank": 0,
+				"preparation":
+				{
+					"target_quest": 6,
+					"completed_replays": 0,
+					"decision": "ReplayEarlierQuest",
+					"reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+					"state": 2,
+					"wallet_copper": 7716,
+					"bank_copper": 0,
+					"missing_cost_copper": 8100,
+					"deficit_copper": 384,
+					"paid_copper": 0,
+					"withdrawn_copper": 0,
+					"items_bought": 0,
+					"healing_minima": "quest1:2 basic-or-better; quest2/3/4:6 Greater; quest5:3 Greater; quest6:1 Greater",
+					"missing_items": [
+						{
+							"type": 361,
+							"missing": 9,
+							"unit_price": 800,
+							"stock_tier": 6
+						},
+						{
+							"type": 370,
+							"missing": 2,
+							"unit_price": 450,
+							"stock_tier": 2
+						}
+					]
+				}
+			},
+			{
+				"target_quest": 6,
+				"completed_replays": 1,
+				"state": 1,
+				"reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+				"deficit_copper": 0,
+				"wallet": 1616,
+				"bank": 0,
+				"preparation":
+				{
+					"target_quest": 6,
+					"completed_replays": 1,
+					"decision": "Ready",
+					"reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+					"state": 1,
+					"wallet_copper": 1616,
+					"bank_copper": 0,
+					"missing_cost_copper": 0,
+					"deficit_copper": 0,
+					"paid_copper": 8100,
+					"withdrawn_copper": 0,
+					"items_bought": 11,
+					"healing_minima": "quest1:2 basic-or-better; quest2/3/4:6 Greater; quest5:3 Greater; quest6:1 Greater",
+					"missing_items": []
+				}
+			}
+		]
+	},
+	"reward_copper": 2000,
+	"quest_reward_xp": 0,
+	"wallet_before_turnin": 7716,
+	"wallet_after_turnin": 9716,
+	"xp_before_turnin": 591373,
+	"xp_after_turnin": 591373,
+	"actual_missing_supply_cost": 8100
+}

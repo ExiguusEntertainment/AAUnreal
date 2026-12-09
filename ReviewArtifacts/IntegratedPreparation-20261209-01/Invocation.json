@@ -1,0 +1,322 @@
+﻿{
+    "name":  "IntegratedPreparation-20261209-01",
+    "scope":  "One continuous earned Town preparation, earlier-quest funding if required, original Store and L32 arrival; independent same-build reload. No full campaign claim.",
+    "sourceCommit":  "df57f0e85ace9bb1f637142bb679532bdacfbb0d",
+    "sourceDirtyAtLaunch":  true,
+    "candidateSourceFiles":  [
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/AAOriginalModule.cpp",
+                                     "exists":  true,
+                                     "sha256":  "3B8172C6DE2E9F879C2B8A5BE0A41E0839FBB36F38CBC93931251ED03DF06293"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                                     "exists":  true,
+                                     "sha256":  "E325DC60AC0608AB57CFA6385289AF5FDD3783EC6B93A116D66DA1AF176426EF"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadIntegratedPreparationReview.cpp",
+                                     "exists":  true,
+                                     "sha256":  "822F684E1E3A2EF20EE19C008B690155E1B5A705ADAADF7E5ED2EC8592A17BE9"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadIntegratedPreparationReview.h",
+                                     "exists":  true,
+                                     "sha256":  "7FF74B04C04FFCD9FD42256D1FD626D96ADFF2223ADDE9B329F4EA9293C88624"
+                                 }
+                             ],
+    "sourceSaveDirectory":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames",
+    "sourceFiles":  [
+                        {
+                            "name":  "NativeWadCampaignL10Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL10Review.sav",
+                            "sha256":  "8B54AD4FC6BB236CE71E271E2845C94189D15B1B42FF1C10C78F3E9CE16A6BF7"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL12Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL12Review.sav",
+                            "sha256":  "042FEF18B3B54FA440C0BC35FDE79D88ED490B3BB866C4DEDEFFBEC02099CB11"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL151Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL151Review.sav",
+                            "sha256":  "267AC611472E31B75EC263CDA33FC859959744735D664E06AE78CF247F0C24BE"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL152Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL152Review.sav",
+                            "sha256":  "56EB35B6CCDD482A70F71A357915F194EC3305BBA2F7AE0043193C9B4962697C"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL153Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL153Review.sav",
+                            "sha256":  "9AFF22C30273FA4D444E3E5284ACBC5E9BBAA0B98C4E0A5EF0DC2C11A42D7C8B"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL20RestedReview.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL20RestedReview.sav",
+                            "sha256":  "2ABB150F9FED4B861AEA9B2A55025B4A912DCF33406C822096E3CC0DCB549392"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL20ReturnReview.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL20ReturnReview.sav",
+                            "sha256":  "2BDE8815FD1E2E424AEA049C5628E678EB7D49CC5C55487621976AEB4B2C3D69"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL20Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL20Review.sav",
+                            "sha256":  "658D3ABF1CDD2997C2BA05756FD078D6C2C1D439BF9B625A8AC8902516CB2962"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL231Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL231Review.sav",
+                            "sha256":  "F8F17138AD1BCE0E12B58F86FF115B9D0D7457DD7634F0BD67ADCC1EA508EC5F"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL25Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL25Review.sav",
+                            "sha256":  "B7BCCBAF9E31BEBC95DFA540BA1DE1F5EF58F3C38D9C4C277192AB3E092C07E8"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL32Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL32Review.sav",
+                            "sha256":  "657908ABAFA93DB57DFFBE519F6043DD9F2EF87744285C2A2052E27C5460BD33"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL34ReturnReview.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL34ReturnReview.sav",
+                            "sha256":  "1B593B39BF7C3F283191A6AF3BD031591145BABC9F4981E36A9C5A844831E6D4"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL34Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL34Review.sav",
+                            "sha256":  "74349AF0C2CB1528EB206E5BBF537CD342C726A5A06C01124D6D95590648A95F"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL40Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL40Review.sav",
+                            "sha256":  "E2365F3486D6985D5880CB98F9CFD5B790D6D737EE599EA4F6E7D43B4EA08BD2"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL41Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL41Review.sav",
+                            "sha256":  "973CF0DD848973D74ECF5AEFFE0040AA6F0740614E376BA58C95859B16891F9B"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL44Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL44Review.sav",
+                            "sha256":  "D5563F5B0954D699BC64B8F462382AF3ED1FCF13363361A356BF9E4081786BA4"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL51Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL51Review.sav",
+                            "sha256":  "E3FACCD767B4B47E132047EB56FEE306C9DD5CC9D781897D113A2F23EC4CDB6C"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL52Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL52Review.sav",
+                            "sha256":  "6CB71F2BF79B56F329E7D3B1A9D5F7A582EE69480A93D360D22FB600FC3CBC0C"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL60ReadyReview.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+                            "sha256":  "D0E536EF0FF8A3D9C4D9FF55B5EF61BFC515DEC34B68526F460F0F58965B1A26"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL60Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL60Review.sav",
+                            "sha256":  "DBAC4368C84D2BA004BA4F06A0028798E3713759B470A635AA3A7BC85698C119"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL61Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL61Review.sav",
+                            "sha256":  "D43117C9D277399FD31D428FA1502A97800B5E5B0710D7D54815C812B65A062B"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL64RestedReview.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL64RestedReview.sav",
+                            "sha256":  "EDEC2ECCE5DF10774FA58777C4EFE2942B53CB1DF3E7835F2E235BAACC5F0917"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL64Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL64Review.sav",
+                            "sha256":  "1224D5D3C065D06C0632D3242A96D1973858ECBB1F32E23151B5D508D4E752E9"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL65Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL65Review.sav",
+                            "sha256":  "9C4BE926620C3D23F45E4A86AA4633955E3AB9A0AC4C418CC33F020C3555C3E9"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL70Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL70Review.sav",
+                            "sha256":  "861DB454842C41E95AEDF645642898F501DF4EB3F11BB3B83A199A7E84661A4F"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL71Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL71Review.sav",
+                            "sha256":  "C86F20FEA583290B1E871093C9C1D2B0478EBEF7D12F2F0A0F6CC441D646416E"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL72Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL72Review.sav",
+                            "sha256":  "C49E4B7035EB6E7159A6C6536BC00B1FB8ADB9D4D37B7E6D7340D213CC35CF04"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL73Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL73Review.sav",
+                            "sha256":  "3103890D6BB1210E937E4B3B2A603CD8B3548C803176B545C00D585D84D9238C"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL74Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL74Review.sav",
+                            "sha256":  "3B32E731437EB42B8DDB31E9B0BACB1CC561D6792EAAA2C02C4CC1AACC305CBA"
+                        },
+                        {
+                            "name":  "NativeWadCampaignL75Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignL75Review.sav",
+                            "sha256":  "E08A8A447B4352BC612F7BCC07D7CA36102FC8BA440DDC60393A52DF2B527C53"
+                        },
+                        {
+                            "name":  "NativeWadCampaignTown1Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+                            "sha256":  "FB5A452AD64697BCEB389DE02BD441042FEEB3E88361DBE434A81EEBBCA90EB2"
+                        },
+                        {
+                            "name":  "NativeWadCampaignTown2Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignTown2Review.sav",
+                            "sha256":  "B1355E00F4E75D24BD85D0CA6903198AA59C2566E1D4A2FB6994A942B59E23AF"
+                        },
+                        {
+                            "name":  "NativeWadCampaignTown3Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignTown3Review.sav",
+                            "sha256":  "E470CB898D21CCF125242CC0C036A4643DEE9FEBE93A3C0D6B5E1D8F6542550E"
+                        },
+                        {
+                            "name":  "NativeWadCampaignTown4Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignTown4Review.sav",
+                            "sha256":  "5AD0289A2BC82D0C9F2F0142420498A712C2DA6346AEA2204385A49C1B456D07"
+                        },
+                        {
+                            "name":  "NativeWadCampaignTown5Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignTown5Review.sav",
+                            "sha256":  "4DFED34D20AFEB00F33B61BBE1A3F2851B1BAEFA855DFC270439CAFE2077062D"
+                        },
+                        {
+                            "name":  "NativeWadCampaignTown6Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCampaignTown6Review.sav",
+                            "sha256":  "117193266531FCC5A08A489A3332E9F0C76268BC598B0E302C8ADCA77364EB22"
+                        },
+                        {
+                            "name":  "NativeWadCharacter0.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+                            "sha256":  "117193266531FCC5A08A489A3332E9F0C76268BC598B0E302C8ADCA77364EB22"
+                        },
+                        {
+                            "name":  "NativeWadCharacterRoster.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+                            "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                        },
+                        {
+                            "name":  "NativeWadCheckpointReview.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+                            "sha256":  "C76313CAF45A66A232D1DB0730B724AA3B4C92E43B40313250A8EF8A105303B7"
+                        },
+                        {
+                            "name":  "NativeWadDoorReview.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadDoorReview.sav",
+                            "sha256":  "BFE5F7B82CD99086EAE2EFA15A06496ADAAD3E5B45F33EA78A5C15F118E7E686"
+                        },
+                        {
+                            "name":  "NativeWadElmoreProvisionedTown.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadElmoreProvisionedTown.sav",
+                            "sha256":  "586D9800108DD32D61358D74A4555F91B9FBA089FC6CE7F866C3C061C722CCB5"
+                        },
+                        {
+                            "name":  "NativeWadFreshCampaignTown0.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadFreshCampaignTown0.sav",
+                            "sha256":  "C40A07AB9AB1CD7583A3FEAF224F2B4C8A232155B6437CEF394248AF63AF4152"
+                        },
+                        {
+                            "name":  "NativeWadL73AllPotionsReview.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadL73AllPotionsReview.sav",
+                            "sha256":  "5CAB36642219A13757864633F3F20CF491848C1E941C4876D00AA0CC9F590579"
+                        },
+                        {
+                            "name":  "NativeWadL73PotionsReview.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadL73PotionsReview.sav",
+                            "sha256":  "AD4900564944263356FD13D8B08BDB8DB3D831C03AB56701F4A40A1A846A1070"
+                        },
+                        {
+                            "name":  "NativeWadL73RecoveryReview.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadL73RecoveryReview.sav",
+                            "sha256":  "548F50F598FB32D2A2ADA3A350A0821323984D7EAD009EF9A95F8DF5A5903BA5"
+                        },
+                        {
+                            "name":  "NativeWadNamedL22JournalReview.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+                            "sha256":  "B17AA88171953E01684D835592B4566838A7EE53089D227B00CA34C59FA5D6FC"
+                        },
+                        {
+                            "name":  "NativeWadNamedL22Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+                            "sha256":  "B389920B6C4EDA77730279BE406E55ABBDB4F746817AB67C13C45947286AE28B"
+                        },
+                        {
+                            "name":  "NativeWadNamedL31Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+                            "sha256":  "6078E5EFD55024BFE9A797D1751EB6F1A6A0AD386EB03776150F4982CEC8C01F"
+                        },
+                        {
+                            "name":  "NativeWadNamedL531Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadNamedL531Review.sav",
+                            "sha256":  "122AE49113BAB1AA08E0AE3E32243488F281F2C3FDA76CB9CBDB94E2E60E2F6A"
+                        },
+                        {
+                            "name":  "NativeWadProvisionedTownReview.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadProvisionedTownReview.sav",
+                            "sha256":  "54A06DCE274B800CD0E9819E0FE5712FEF9C24844715A83C9FF69FF1DA7BF103"
+                        },
+                        {
+                            "name":  "NativeWadUndeadProvisionedTown.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13GroundingProgressionDiagnostic-01\\Saved\\SaveGames\\NativeWadUndeadProvisionedTown.sav",
+                            "sha256":  "4FD6065AEFB2F74863BF84D57A1818C6C7F42342F9741AFF390491C3837AF0A0"
+                        }
+                    ],
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-IntegratedPreparation-20261209-01Profile",
+    "executable":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-20261209\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "executableSha256":  "9B411B3CAF27DE7EE8217775F2734FB0FF3D7E85AF397B591C391EA9E2484AE4",
+    "archives":  [
+                     {
+                         "name":  "global.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-20261209\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                         "sha256":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                     },
+                     {
+                         "name":  "global.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-20261209\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                         "sha256":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.pak",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-20261209\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                         "sha256":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-20261209\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                         "sha256":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-20261209\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                         "sha256":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                     }
+                 ],
+    "runnerSha256":  "20204AB33B0FFE000428DFB0E956C2FD7D679E905C014E7766AE0D182F86422C",
+    "sourceProfileCopies":  1,
+    "maximumJourneyLaunches":  1,
+    "maximumReloadLaunches":  1,
+    "automaticRetries":  0,
+    "startedUtc":  "2026-12-09T08:59:50.7934459Z"
+}

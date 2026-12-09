@@ -1,0 +1,43 @@
+﻿{
+    "passed":  true,
+    "protectedOriginals":  [
+                               {
+                                   "unchanged":  true,
+                                   "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop10EarnedProfile\\Saved\\SaveGames\\NativeWadCharacter0.sav"
+                               },
+                               {
+                                   "unchanged":  true,
+                                   "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop10EarnedProfile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav"
+                               },
+                               {
+                                   "unchanged":  true,
+                                   "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop10EarnedProfile\\Saved\\SaveGames\\NativeWadLoop10LevelReview.sav"
+                               },
+                               {
+                                   "unchanged":  true,
+                                   "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop10EarnedProfile\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav"
+                               }
+                           ],
+    "journeyLaunchesThisRound":  2,
+    "testsPassed":  253,
+    "freshCampaignLaunches":  0,
+    "candidateSources":  [
+                             {
+                                 "unchanged":  true,
+                                 "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/AAOriginalModule.cpp"
+                             },
+                             {
+                                 "unchanged":  true,
+                                 "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp"
+                             },
+                             {
+                                 "unchanged":  true,
+                                 "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadIntegratedPreparationReview.cpp"
+                             },
+                             {
+                                 "unchanged":  true,
+                                 "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadIntegratedPreparationReview.h"
+                             }
+                         ],
+    "testsFailed":  0
+}
