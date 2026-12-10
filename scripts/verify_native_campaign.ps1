@@ -65,6 +65,15 @@ if ($Phase -eq 'Campaign') {
 
 $log = Join-Path $taskRoot "Saved/Logs/$Name-$Phase.log"
 $output = Join-Path $evidence "$Phase.png"
+if ($Phase -eq 'Reload') {
+    $reloadResultPath = Join-Path $evidence 'Reload.json'
+    if (Test-Path -LiteralPath $reloadResultPath -PathType Leaf) {
+        Remove-Item -LiteralPath $reloadResultPath -Force
+    }
+    if ($Render -and (Test-Path -LiteralPath $output -PathType Leaf)) {
+        Remove-Item -LiteralPath $output -Force
+    }
+}
 $map = if ($Phase -eq 'Campaign') { '/Game/Maps/WadTown?WadCampaignVerification' }
     else { '/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown6Review?WadCampaignVerification' }
 $mode = if ($Phase -eq 'Campaign') { 'loop13campaign' } else { 'loop13reload' }
@@ -82,6 +91,12 @@ $game = Start-Process -FilePath $executable -ArgumentList $nativeArguments -Work
     -WindowStyle Hidden -PassThru -RedirectStandardOutput ($log + '.stdout') -RedirectStandardError ($log + '.stderr')
 $null = $game.Handle
 $processRecord = [ordered]@{phase=$Phase; processId=$game.Id; startedUtc=[DateTime]::UtcNow.ToString('o'); fixedSimulationHz=60; benchmarkUncapped=$true}
+if ($Phase -eq 'Reload') {
+    # The campaign manifest remains immutable. Record both runner revisions
+    # because acceptance can be hardened after the campaign was launched.
+    $processRecord['runnerSha256'] = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash
+    $processRecord['campaignRunnerSha256'] = [string]$manifest.runnerSha256
+}
 $processRecord | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $evidence "$Phase-process.json") -Encoding UTF8
 $deadline = [DateTime]::UtcNow.AddMinutes($TimeoutMinutes)
 try {
@@ -166,8 +181,23 @@ if ($Phase -eq 'Campaign') {
         throw 'The Lost City wand shot was not verified.'
     }
 } else {
-    $state = Get-Content -LiteralPath (Join-Path $evidence 'Reload.json') -Raw | ConvertFrom-Json
-    if (!$state.passed) { throw "Final restart did not pass: $($state.error)" }
+    if (!(Test-Path -LiteralPath $reloadResultPath -PathType Leaf)) {
+        throw 'Final restart did not produce a new Reload.json completion witness.'
+    }
+    $state = Get-Content -LiteralPath $reloadResultPath -Raw | ConvertFrom-Json
+    if ($state.passed -isnot [bool] -or !$state.passed -or $state.complete -isnot [bool] -or !$state.complete) {
+        throw "Final restart did not pass and complete: $($state.error)"
+    }
+    foreach ($field in @('final_alias_matches_continuous_witness','all_30_worlds_deep_equal',
+        'normal_result_dismissal_no_extra_reward','recorded_town_transactions_validated','recorded_retries_validated')) {
+        if ($state.$field -isnot [bool] -or !$state.$field) { throw "Final restart lacks required witness: $field" }
+    }
+    if ($state.rendered -isnot [bool] -or $state.rendered -ne [bool]$Render) {
+        throw 'Final restart rendered witness differs from the requested renderer.'
+    }
+    if ($Render -and !(Test-Path -LiteralPath $output -PathType Leaf)) {
+        throw 'Rendered final restart did not produce a new Reload.png.'
+    }
 }
 Select-String -LiteralPath $log -Pattern 'Verified campaign quest|turned in the journal|Loop 13|verification' |
     Select-Object -Last 20 | ForEach-Object Line
