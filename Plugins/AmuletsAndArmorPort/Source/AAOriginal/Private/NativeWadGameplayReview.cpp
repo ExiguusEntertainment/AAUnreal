@@ -6375,7 +6375,7 @@ namespace
             return true;
         }
 
-        bool FightCampaignEncounter(ANativeWadPlayer& Player, ANativeWadGuardian& Boss)
+        bool FightCampaignEncounter(ANativeWadPlayer& Player, ANativeWadGuardian& Boss, bool bHoldPosition = false)
         {
 
             if(bNamedCampaign&&bCampaignWalkAction&&!Boss.IsDefeated()&&!Boss.IsHidden())
@@ -6401,7 +6401,7 @@ namespace
                 if (Attacker)
                 {
                     bFightingForeground = true;
-                    FightCampaignEncounter(Player, *Attacker);
+                    FightCampaignEncounter(Player, *Attacker, bHoldPosition);
                     bFightingForeground = false;
                     return false;
                 }
@@ -6418,7 +6418,7 @@ namespace
                         || FVector::DistSquared2D(Player.GetActorLocation(), Foreground->GetActorLocation()) <= FMath::Square(100.0)))
                 {
                     bFightingForeground = true;
-                    FightCampaignEncounter(Player, *Foreground);
+                    FightCampaignEncounter(Player, *Foreground, bHoldPosition);
                     bFightingForeground = false;
                     return false;
                 }
@@ -6437,7 +6437,7 @@ namespace
                     bFightingForeground = true;
                     UE_LOG(LogTemp, Display, TEXT("L70 melee line is blocked by nearby %s; clearing it before resuming the named target."),
                         *MeleeBlocker->GetActorNameOrLabel());
-                    FightCampaignEncounter(Player, *MeleeBlocker);
+                    FightCampaignEncounter(Player, *MeleeBlocker, bHoldPosition);
                     bFightingForeground = false;
                     return false;
                 }
@@ -6621,6 +6621,13 @@ namespace
                         break;
                     }
                 }
+            }
+            if (bHoldPosition)
+            {
+                // The caller has a real blocker in native melee reach. Keep
+                // normal equipment, healing and attacks without pursuing its
+                // center or displacing a physically constrained route anchor.
+                bAdvance = false; bBack = false; Strafe = 0;
             }
             TOptional<double> L34FallVelocity;
             if (CampaignRoute && CampaignRoute->Map == 44 && NextPoint >= 24 && NextPoint <= 29
@@ -7439,11 +7446,12 @@ namespace
             FVector End(Step.Target.X, Step.Target.Y, Start.Z);
             if (CampaignRoute && CampaignRoute->Map == 34)
             {
-                // L34 WalkTo already accepts twelve units. Do not start an
+                // Honor the pending Walk's actual acceptance. Do not start an
                 // unrelated fight beyond the point this walk needs to reach.
                 const FVector Offset = End - Start;
-                if (Offset.SizeSquared2D() < FMath::Square(12.0)) { return false; }
-                End -= Offset.GetSafeNormal2D() * 10.0;
+                const double Acceptance = Step.Index > 0 ? double(Step.Index) : 12.0;
+                if (Offset.SizeSquared2D() < FMath::Square(Acceptance)) { return false; }
+                End -= Offset.GetSafeNormal2D() * FMath::Max(0.0, Acceptance - 2.0);
             }
             FCollisionQueryParams Query(SCENE_QUERY_STAT(CampaignWalkBlocker), false, &Player);
             Query.bFindInitialOverlaps = false;
@@ -7928,6 +7936,22 @@ namespace
                 || IsCloseL34WalkThreat(Player, *Enemy, 96.0)) ? Enemy : nullptr;
         }
 
+        ANativeWadGuardian* CloseL34AnchorMeleeBlocker(ANativeWadPlayer& Player, const FCampaignAction& Step) const
+        {
+            FHitResult Obstacle;
+            if (!SweepCampaignWalkObstacle(Player, Step, Obstacle)) { return nullptr; }
+            auto* Blocker = CampaignWalkCreature(Player, Obstacle.GetActor());
+            if (!Blocker) { return nullptr; }
+            const FVector View = Player.GetPawnViewLocation();
+            const FVector Body = Blocker->GetActorLocation() + FVector::UpVector
+                * Blocker->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 0.35;
+            FHitResult Melee;
+            return Player.GetWorld()->LineTraceSingleByChannel(Melee, View,
+                View + (Body - View).GetSafeNormal() * 78.0, ECC_Visibility,
+                FCollisionQueryParams(SCENE_QUERY_STAT(L34AnchorMeleeBlocker), true, &Player))
+                && Melee.GetActor() == Blocker ? Blocker : nullptr;
+        }
+
         void ClearCampaignCombatMovement(ANativeWadPlayer& Player)
         {
             SetCombatStrafe(Player, 0);
@@ -7949,13 +7973,23 @@ namespace
             case ECampaignAction::Walk:
             {
                 if (bNamedCampaign && CampaignRoute->Map == 34 && Step.Label
-                    && FCString::Strcmp(Step.Label, TEXT("L34 concave corridor approach")) == 0
-                    && Player.GetActorLocation().X > -992.0)
+                    && FCString::Strcmp(Step.Label, TEXT("L34 concave corridor approach")) == 0)
                 {
-                    // Physically clear the concave wall before allowing a
-                    // cached melee target to redirect the ordinary walk.
-                    // Keep using actual owned healing while moving under fire.
+                    // Own this entire transit until the actual anchor is
+                    // reached. A coordinate threshold used to alternate the
+                    // walk with generic pursuit/detour/retrace every few frames.
+                    CampaignObstacleDetour.Reset(); CampaignObstacleAfter.Reset();
                     WalkBlockingEnemy.Reset(); ClearCampaignCombatMovement(Player);
+                    if (auto* Blocker = CloseL34AnchorMeleeBlocker(Player, Step))
+                    {
+                        BeginL34WalkCombat(Player);
+                        FightCampaignEncounter(Player, *Blocker, true);
+                        CampaignStepTime = -1.0;
+                        return false;
+                    }
+                    // A distant body does not justify chasing it. Continue
+                    // toward the unchanged anchor, with native collision and
+                    // ordinary owned healing still authoritative.
                     if (Player.GetHealth() < Player.GetMaxHealth() * 3 / 4)
                     {
                         const int32 Potion = Player.GetItemCount(GreaterHealingPotion) > 0 ? GreaterHealingPotion : HealingPotion;
@@ -9331,7 +9365,8 @@ namespace
                 { return Action.Label && FCString::Strcmp(Action.Label, TEXT("L34 concave corridor approach")) == 0; });
                 if (!Anchor || !FPaths::GetCleanFilename(UserDirectory).StartsWith(TEXT("Loop13-"))
                     || FString(Current.URL.GetOption(TEXT("WadLoad="), TEXT(""))) != TEXT("NativeWadCampaignFailureReview")
-                    || !FVector2D(Player.GetActorLocation()).Equals({-937.184, -1777.133}, 12.0))
+                    || (!FVector2D(Player.GetActorLocation()).Equals({-937.184, -1777.133}, 12.0)
+                        && !FVector2D(Player.GetActorLocation()).Equals({-991.185, -1777.636}, 12.0)))
                 { return Finish(&Player, TEXT("the L34 corner diagnostic requires its actual blocked-walk checkpoint")); }
                 NextPoint = int32(Anchor - Actions.GetData());
             }
@@ -9572,8 +9607,7 @@ namespace
             }
             const FCampaignAction& Step = Actions[NextPoint];
             const bool CornerAnchor = CampaignRoute->Map == 34 && Step.Label
-                && FCString::Strcmp(Step.Label, TEXT("L34 concave corridor approach")) == 0
-                && Player.GetActorLocation().X > -992.0;
+                && FCString::Strcmp(Step.Label, TEXT("L34 concave corridor approach")) == 0;
             bCampaignWalkAction=bNamedCampaign&&Step.Action==ECampaignAction::Walk&&!CornerAnchor;
             if (CornerAnchor) { ClearCampaignWalkPath(); WalkBlockingEnemy.Reset(); ClearCampaignCombatMovement(Player); }
             if(bNamedCampaign&&CampaignRoute->Map==73&&Current.GetTimeSeconds()>=CampaignBoulderTraceAt
@@ -9599,7 +9633,10 @@ namespace
             if(!bLiftWindow&&!bTimedGateWindow&&ProtectCampaignFromElements(Player)){return true;}
             if (Step.Action == ECampaignAction::Walk && LighthouseTarget.IsValid()
                 && IsOptionalCampaignWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
-            if (!bLiftWindow&&!bTimedGateWindow&&ControlOptionalCampaignWalkEncounter(Player, Step)) { return true; }
+            // Keep normal crowd control while travelling, but do not let its
+            // readiness sequence interrupt an actual melee-range path blocker.
+            if (!bLiftWindow&&!bTimedGateWindow&&!(CornerAnchor&&CloseL34AnchorMeleeBlocker(Player,Step))
+                &&ControlOptionalCampaignWalkEncounter(Player, Step)) { return true; }
             if(!bCampaignWalkAction){ClearCampaignWalkPath();}
             else if(ReturnCampaignWalkCombat(**Level,Player,Step)){return !bCampaignWalkPathFailed;}
             if (CampaignRoute->Map == 34 && Step.Action == ECampaignAction::Walk && L34WalkCombatPoint == NextPoint

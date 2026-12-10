@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "scope": "Incomplete continuous fresh campaign attempt. Two original quests succeeded across 11 unique ordered maps. One real L22 defeat was revived and recovered in the same world. Stopped alive at L34 point 142; no full campaign completion or independent final reload is claimed.",
+  "source_commit": "64c0c41f0c8dfc484cd495b45f9f9a16d1a7380e",
+  "executable_sha256": "CBCD058CCC08A116360E99F427D0C35031E565062E7334D75BC46329D648FF7C",
+  "provenance": {
+    "file": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-08/Loop13-campaign-state.json",
+      "sha256": "bd995eba11f9aba82ef393087dde849c7b1d54dd0b14805eb800b6f3dfaa1f7b"
+    },
+    "ordered_map_entries": [
+      30,
+      301,
+      531,
+      31,
+      22,
+      25,
+      20,
+      60,
+      64,
+      65,
+      34
+    ],
+    "map_entry_count": 11,
+    "unique_map_count": 11,
+    "successful_returns": [
+      {
+        "quest": 0,
+        "run": 0,
+        "last_map": 22,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          30,
+          301,
+          531,
+          31,
+          22
+        ],
+        "gold_reward": 10,
+        "xp_reward": 0,
+        "xp_before": 41950,
+        "wallet_before": 5,
+        "xp_after": 41950,
+        "wallet_after": 1005
+      },
+      {
+        "quest": 1,
+        "run": 1,
+        "last_map": 60,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          25,
+          20,
+          60
+        ],
+        "gold_reward": 20,
+        "xp_reward": 0,
+        "xp_before": 42585,
+        "wallet_before": 705,
+        "xp_after": 42585,
+        "wallet_after": 2705
+      }
+    ],
+    "distinct_successful_quest_ids": [
+      0,
+      1
+    ],
+    "observed_defeats": [
+      {
+        "quest": 0,
+        "run": 0,
+        "map": 22,
+        "revived": true,
+        "xp": 32111,
+        "wallet_after_defeat": 0,
+        "bank": 0,
+        "wallet_after_revival": 0
+      }
+    ],
+    "completed_same_world_recoveries": 1,
+    "observer_error_field": ""
+  },
+  "recovery": {
+    "map": 22,
+    "pending_point": 75,
+    "native_log": "[2026.12.10-11.56.52:652][858]LogTemp: Display: Campaign normal recovery complete at L22: actual drops retrieved and original equipment restored; resuming pending point 75 without a reload or puzzle reset.",
+    "original_equipment_restored": true,
+    "same_world": true,
+    "reload_or_puzzle_reset": false,
+    "scope": "Native completion log plus persisted retries.before/after_recovery object/auxiliary, ammunition, wallet, XP ledger; object indices may change after real drop pickup."
+  },
+  "failure": {
+    "map": 34,
+    "stage": 0,
+    "point": 142,
+    "pending_walk_goal": [
+      -1008,
+      -1752
+    ],
+    "actual_failure_pose": [
+      -991.185,
+      -1777.636,
+      -70.85
+    ],
+    "native_log": "[2026.12.10-12.02.43:629][504]LogTemp: Error: Native WAD walk review failed at stage 0, point 142 (X=-991.185 Y=-1777.636 Z=-70.850): L34 step 142 timed out waiting for action 1 toward V(X=-1008.00, Y=-1752.00)",
+    "alive": true,
+    "saved_health": 3020,
+    "saved_mana": 4470,
+    "saved_xp": 74295,
+    "saved_food": 848,
+    "saved_water": 1869,
+    "actual_failure_checkpoint": "NativeWadCampaignFailureReview",
+    "canonical_identical_to_failure_checkpoint": true,
+    "context": "The controller repeatedly retraced and invalidated grounded detours around actual Creature Thing 209 near the concave anchor. An authored Skeleton Knight was defeated shortly before the timeout; the pending original walk goal was still not reached. This is a controller route timeout, not a second player defeat."
+  },
+  "archived_aliases": [
+    "NativeWadCampaignFailureReview",
+    "NativeWadCampaignL34Review",
+    "NativeWadL34CornerApproachReview",
+    "NativeWadCharacter0",
+    "NativeWadCharacterRoster",
+    "NativeWadCampaignTown1Review",
+    "NativeWadFreshCampaignTown0"
+  ],
+  "checkpoint_sources_unchanged": true,
+  "existing_evidence_files_unchanged": true,
+  "evidence": {
+    "native_log": {
+      "path": "Saved/Logs/Loop13-Fresh-20261210-08-Campaign.log",
+      "sha256": "4feebe4620510958851c1c2987a0d053a981ea10eb3419c8f8966a44ad7cd968"
+    },
+    "filtered_events": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-08/Events.log",
+      "sha256": "0630c8cb30d6f376436beae6746803ae6b37ef1dfc2c258a853f3254e4392292"
+    },
+    "filtered_event_lines": 2866,
+    "save_hashes": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-08/SaveHashes.json",
+      "sha256": "b33d77708b14c6430a45206b49a5999e963913d2714a8f74fb9945efaf9b5015"
+    },
+    "invocation": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-08/Invocation.json",
+      "sha256": "a0b6ee8a47e71a2ff44e610ebee47faddd46443b54931ec6e59fba9fe9fa6405"
+    },
+    "process": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-08/Campaign-process.json",
+      "sha256": "fee64fd29be473f0c0a4116ca8da5dc9a5eda2d57eed95c7a4d1cbcd7fec8c60"
+    }
+  },
+  "final_reload_performed": false,
+  "archived_utc": "2026-12-10T12:04:10.068376+00:00"
+}
