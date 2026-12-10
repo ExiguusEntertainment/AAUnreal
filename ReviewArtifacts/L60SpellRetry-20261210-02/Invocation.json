@@ -1,0 +1,84 @@
+﻿{
+    "name":  "L60SpellRetry-20261210-02",
+    "scope":  "Actual earned Fresh13 L60 low-mana failure checkpoint continuation through ordinary mana regeneration, source-cost Lavawalk and original Andrew Town return. Not a fresh campaign, Elmore journey, or independent reload proof; no supplied position or resources.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L60SpellRetry-20261210-02Profile",
+    "sourceProfile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-13Profile\\Saved\\SaveGames",
+    "sourceFiles":  [
+                        {
+                            "name":  "NativeWadCampaignFailureReview.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-13Profile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+                            "sha256":  "613AD79F6A64EA6819CC9CF8F38160E31FDCA4B16E9207B1AF5431CD07058229"
+                        },
+                        {
+                            "name":  "NativeWadCharacter0.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-13Profile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+                            "sha256":  "613AD79F6A64EA6819CC9CF8F38160E31FDCA4B16E9207B1AF5431CD07058229"
+                        },
+                        {
+                            "name":  "NativeWadCharacterRoster.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-13Profile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+                            "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                        }
+                    ],
+    "sourceProfileCopies":  1,
+    "actualSourcePlayerOptions":  {
+                                      "WadHealth":  1792,
+                                      "WadMana":  990,
+                                      "WadClass":  4,
+                                      "WadCharacterSlot":  0,
+                                      "WadXP":  42819
+                                  },
+    "sourceCommit":  "3f219a39816919c618ea896c624dd36151225abb",
+    "sourceDirtyAtLaunch":  true,
+    "candidateSourceFiles":  [
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                                     "exists":  true,
+                                     "sha256":  "AD560A34AB28F6C01149285F887892753E8AF3AB0118C162B46B0EE15F422D67"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadSpellRetryReview.h",
+                                     "exists":  true,
+                                     "sha256":  "680E0AE9263BA65D22443F0FE987BB5959407FA1BFA07E0B4CB9A273B519F508"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_SpellRetryReviewTests.cpp",
+                                     "exists":  true,
+                                     "sha256":  "63E18A385C681CD44C0DE189D3CB9096391E293E7EECE4F92F654C0F29CFE0AF"
+                                 }
+                             ],
+    "executable":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-LavaRetry-20261210\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "executableSha256":  "4D1FA56627BAA039E3F362940E98D0598114578E9A4A20152C4EF5A405C1A93D",
+    "archives":  [
+                     {
+                         "name":  "global.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-LavaRetry-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                         "sha256":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                     },
+                     {
+                         "name":  "global.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-LavaRetry-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                         "sha256":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.pak",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-LavaRetry-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                         "sha256":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-LavaRetry-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                         "sha256":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-LavaRetry-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                         "sha256":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                     }
+                 ],
+    "runnerSha256":  "03FF58D74712FED58D1877D4416E9A4AFB339FA8592B927669C58A934A21C0AD",
+    "maximumJourneyLaunches":  1,
+    "automaticRetries":  0,
+    "timeoutMinutes":  8,
+    "startedUtc":  "2026-12-10T15:32:45.4425989Z"
+}

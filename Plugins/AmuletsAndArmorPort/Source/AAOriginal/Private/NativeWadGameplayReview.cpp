@@ -44,6 +44,7 @@
 #include "NativeWadRecoveryDoorReview.h"
 #include "NativeWadRecoveryTrailReview.h"
 #include "NativeWadRestReview.h"
+#include "NativeWadSpellRetryReview.h"
 #include "NativeWadTownLedger.h"
 #include "Json.h"
 #include "Sound/SoundWave.h"
@@ -2456,6 +2457,10 @@ namespace
         int32 CombatWeapon = INDEX_NONE;
         double CampaignStepTime = -1.0;
         NativeWadRestReview::FWait CampaignManaWait;
+        NativeWadSpellRetryReview::FRetry L60LavaRetry;
+        TWeakObjectPtr<UWorld> L60LavaRetryWorld;
+        int32 L60LavaRetryPoint = INDEX_NONE;
+        double L60LavaRetryLogAt = 0.0;
         int32 L52PendingGateGuard = INDEX_NONE;
         int32 L52GateReplays = 0;
         int32 L12OrbApproachStage = 0;
@@ -8934,18 +8939,57 @@ namespace
             case ECampaignAction::LavaWalk:
             {
                 ClearCampaignCombatMovement(Player);Stop(Player);
-                if(Player.GetStatusPower(NativeWadRules::LavaWalkStatus)>0
-                    &&Player.GetOwnedEffectRemaining(TEXT("spell:92"))>15.0){return true;}
+                const bool EffectReady = Player.GetStatusPower(NativeWadRules::LavaWalkStatus)>0
+                    &&Player.GetOwnedEffectRemaining(TEXT("spell:92"))>15.0;
+                if(EffectReady){return true;}
                 if(NativeWadRules::SchoolForClass(Player.GetCharacterClass())!=NativeWadRules::ESpellSchool::Cleric
                     ||!Player.HasRune(1)||!Player.HasRune(2)||!Player.HasRune(5))
                 {return Finish(&Player,TEXT("the lava crossing needs the actual owned Cleric Lavawalk runes"));}
+                if (CampaignRoute->Map == 60)
+                {
+                    const double Now = Player.GetWorld()->GetTimeSeconds();
+                    if (L60LavaRetryWorld.Get() != Player.GetWorld() || L60LavaRetryPoint != NextPoint)
+                    {
+                        L60LavaRetry.Begin(Now);
+                        L60LavaRetryWorld = Player.GetWorld();
+                        L60LavaRetryPoint = NextPoint;
+                        L60LavaRetryLogAt = 0.0;
+                    }
+                    const auto Decision = L60LavaRetry.Observe(Now, Player.GetMana(), Player.GetMaxMana(),
+                        Player.GetManaRegeneration(), EffectReady);
+                    if (Decision == NativeWadSpellRetryReview::EDecision::Stop)
+                    {
+                        return Finish(&Player, *FString::Printf(TEXT("L60 Lavawalk preparation stopped after %d cast inputs: %s; mana %d/%d."),
+                            L60LavaRetry.Attempts, *L60LavaRetry.StopReason, Player.GetMana(), Player.GetMaxMana()));
+                    }
+                    if (Decision == NativeWadSpellRetryReview::EDecision::Rest)
+                    {
+                        if (Player.IsInventoryOpen()) { Press(Player, EKeys::I); }
+                        else if (!Player.GetRunes().IsEmpty()) { Press(Player, EKeys::BackSpace); }
+                        if (Now >= L60LavaRetryLogAt)
+                        {
+                            UE_LOG(LogTemp, Display, TEXT("L60 Lavawalk waits for normal mana regeneration after %d cast inputs: %d/%d; source spell costs and fizzle rolls unchanged."),
+                                L60LavaRetry.Attempts, Player.GetMana(), Player.GetMaxMana());
+                            L60LavaRetryLogAt = Now + 20.0;
+                        }
+                        return false;
+                    }
+                }
                 if(Player.GetMana()<=1575){return false;}
                 const FString Runes=Player.GetRunes();
                 if(Player.IsInventoryOpen()){Press(Player,EKeys::I);}
                 else if(Runes.IsEmpty()){Press(Player,EKeys::NumPadTwo);}
                 else if(Runes==TEXT("2")){Press(Player,EKeys::NumPadOne);}
                 else if(Runes==TEXT("21")){Press(Player,EKeys::NumPadFive);}
-                else if(Runes==TEXT("215")){Press(Player,EKeys::RightMouseButton);}
+                else if(Runes==TEXT("215"))
+                {
+                    if (CampaignRoute->Map == 60)
+                    {
+                        L60LavaRetry.RecordCast();
+                        UE_LOG(LogTemp, Display, TEXT("L60 ordinary Lavawalk cast input %d, mana %d."), L60LavaRetry.Attempts, Player.GetMana());
+                    }
+                    Press(Player,EKeys::RightMouseButton);
+                }
                 else{Press(Player,EKeys::BackSpace);}
                 return false;
             }
@@ -8981,6 +9025,7 @@ namespace
             case ECampaignAction::HealthAtLeast:
                 return Player.GetHealth() >= Step.Target.Z;
             case ECampaignAction::ManaAtLeast:
+                if (CampaignRoute->Map == 60) { ClearCampaignCombatMovement(Player); Stop(Player); }
                 // A zero target means a full normal rest. Existing positive
                 // thresholds retain their original exact minimum checks.
                 return Player.GetMana() >= (Step.Target.Z>0.0?Step.Target.Z:Player.GetMaxMana());
@@ -9443,7 +9488,14 @@ namespace
                 }
                 NextPoint = static_cast<int32>(Saved - CampaignRoute->Actions.GetData()) + 1;
             }
-            if ((CampaignRoute->Map == 60 || CampaignRoute->Map == 70 || CampaignRoute->Map == 61 || CampaignRoute->Map == 40)
+            const bool L60SpellPreparation = CampaignRoute->Map == 60
+                && CampaignRoute->Actions.IsValidIndex(NextPoint)
+                && (CampaignRoute->Actions[NextPoint].Action == ECampaignAction::LavaWalk
+                    || (CampaignRoute->Actions[NextPoint].Action == ECampaignAction::ManaAtLeast
+                        && CampaignRoute->Actions.IsValidIndex(NextPoint + 1)
+                        && CampaignRoute->Actions[NextPoint + 1].Action == ECampaignAction::LavaWalk));
+            if (!L60SpellPreparation
+                && (CampaignRoute->Map == 60 || CampaignRoute->Map == 70 || CampaignRoute->Map == 61 || CampaignRoute->Map == 40)
                 && (Player.GetStatusPower(NativeWadRules::LavaWalkStatus) == 0
                     ||(Player.GetOwnedEffectRemaining(TEXT("spell:92"))>0.0
                         &&Player.GetOwnedEffectRemaining(TEXT("spell:92"))<=5.0))
@@ -9535,6 +9587,22 @@ namespace
                 return true;
             }
             TConstArrayView<FCampaignAction> Actions = CampaignRoute->Actions;
+            if (bNamedCampaign && CampaignRoute->Map == 60 && NextPoint == 0 && !bCampaignArrivedInRun
+                && FParse::Param(FCommandLine::Get(), TEXT("WadReviewL60LavaRetry")))
+            {
+                FString UserDirectory; FParse::Value(FCommandLine::Get(), TEXT("UserDir="), UserDirectory);
+                FPaths::NormalizeDirectoryName(UserDirectory);
+                const auto* LavaAction = Algo::FindByPredicate(Actions,
+                    [](const FCampaignAction& Action) { return Action.Action == ECampaignAction::LavaWalk; });
+                if (!LavaAction || !FPaths::GetCleanFilename(UserDirectory).StartsWith(TEXT("Loop13-"))
+                    || FString(Current.URL.GetOption(TEXT("WadLoad="), TEXT(""))) != TEXT("NativeWadCampaignFailureReview")
+                    || !FVector2D(Player.GetActorLocation()).Equals({2652.867, -201.631}, 2.0)
+                    || Player.GetMana() >= 1576 || Player.GetCharacterClass() != NativeWadRules::PriestClass)
+                { return Finish(&Player, TEXT("L60 spell retry diagnostic requires its actual saved low-mana failure")); }
+                NextPoint = int32(LavaAction - Actions.GetData());
+                UE_LOG(LogTemp, Display, TEXT("Resumed the actual L60 Lavawalk failure checkpoint at action %d, mana %d, position %s."),
+                    NextPoint, Player.GetMana(), *Player.GetActorLocation().ToCompactString());
+            }
             if (bNamedCampaign && CampaignRoute->Map == 34 && NextPoint == 0 && !bCampaignArrivedInRun
                 && FParse::Param(FCommandLine::Get(), TEXT("WadReviewL34Corner")))
             {
@@ -10028,7 +10096,8 @@ namespace
                         CampaignManaWait.Deadline - CampaignManaWait.Started));
                 }
             }
-            else if (Now - CampaignStepTime > (Step.Action == ECampaignAction::Rejuvenate
+            else if (!(CampaignRoute->Map == 60 && Step.Action == ECampaignAction::LavaWalk)
+                && Now - CampaignStepTime > (Step.Action == ECampaignAction::Rejuvenate
                 || Step.Action == ECampaignAction::FlightEnded || Step.Action == ECampaignAction::DefeatCreature
                 || Step.Action == ECampaignAction::Defeat ? 240.0 : 30.0))
             {

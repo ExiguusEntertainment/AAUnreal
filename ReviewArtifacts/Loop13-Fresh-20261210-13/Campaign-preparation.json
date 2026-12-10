@@ -1,0 +1,81 @@
+{
+	"decisions": [
+		{
+			"target_quest": 1,
+			"completed_replays": 0,
+			"state": 1,
+			"reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+			"deficit_copper": 0,
+			"wallet": 705,
+			"bank": 0,
+			"preparation":
+			{
+				"target_quest": 1,
+				"completed_replays": 0,
+				"decision": "Ready",
+				"reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+				"state": 1,
+				"wallet_copper": 705,
+				"bank_copper": 0,
+				"missing_cost_copper": 0,
+				"deficit_copper": 0,
+				"paid_copper": 300,
+				"withdrawn_copper": 0,
+				"items_bought": 2,
+				"healing_minima": "quest 1: 2 basic-or-better; quest 2: 12 Greater, 7 mana scrolls, 1 electric attack scroll and 4 Armor scrolls; quest 3: 6 Greater; quest 4: 12 Greater and 4 mana scrolls; quest 5: 3 Greater; quest 6: 1 Greater",
+				"missing_items": []
+			}
+		},
+		{
+			"target_quest": 2,
+			"completed_replays": 0,
+			"state": 2,
+			"reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+			"deficit_copper": 2995,
+			"wallet": 2705,
+			"bank": 0,
+			"preparation":
+			{
+				"target_quest": 2,
+				"completed_replays": 0,
+				"decision": "ReplayEarlierQuest",
+				"reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+				"state": 2,
+				"wallet_copper": 2705,
+				"bank_copper": 0,
+				"missing_cost_copper": 5700,
+				"deficit_copper": 2995,
+				"paid_copper": 0,
+				"withdrawn_copper": 0,
+				"items_bought": 0,
+				"healing_minima": "quest 1: 2 basic-or-better; quest 2: 12 Greater, 7 mana scrolls, 1 electric attack scroll and 4 Armor scrolls; quest 3: 6 Greater; quest 4: 12 Greater and 4 mana scrolls; quest 5: 3 Greater; quest 6: 1 Greater",
+				"missing_items": [
+					{
+						"type": 801,
+						"missing": 10,
+						"unit_price": 300,
+						"stock_tier": 1
+					},
+					{
+						"type": 362,
+						"missing": 7,
+						"unit_price": 150,
+						"stock_tier": 0
+					},
+					{
+						"type": 370,
+						"missing": 1,
+						"unit_price": 450,
+						"stock_tier": 2
+					},
+					{
+						"type": 358,
+						"missing": 4,
+						"unit_price": 300,
+						"stock_tier": 0
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "reviewed_utc": "2026-12-10T15:14:07.835491+00:00",
+  "scope": "Independent read-only source and completed-build/test evidence audit. No game launch, source edits, or live profile reads.",
+  "conclusion": "No concrete defect found in the reviewed revision. This is not a fresh-campaign completion claim.",
+  "checks": [
+    "SDK 10.0.22621.0 enumerates FileRenameInfoEx at ABI value 22. Publication uses REPLACE_IF_EXISTS | POSIX_SEMANTICS. Unsupported-class errors select a bounded MoveFileExW fallback without deleting the target.",
+    "Absolute target paths are normalized to Windows backslashes. CREATE_NEW owns a unique pending file in the destination directory.",
+    "Pending bytes are completely written, flushed, closed and verified before publication. The publication handle is flushed and closed before opening the published pathname for readback.",
+    "Failed native operations capture their error before logging/cleanup. Opened handles have close paths. Unpublished owned pending files are cleaned up; failed CREATE_NEW does not delete an unowned path.",
+    "Default Windows slot fast path requires initialized config and no configured SaveGameSystemModule. Custom providers retain normal SaveDataToSlot routing. The save-game codec is unchanged; ordinary LoadDataFromSlot byte equality remains required.",
+    "Provenance uses UTF-8 and ordinary FileHelper readback. Observer callers create the output directory; the slot wrapper creates its save directory."
+  ],
+  "failure_semantics": [
+    "Pre-publication replacement denial preserves the original generation, as tested with an actual deny-delete reader. The eight-attempt/3175 ms requested-backoff cap remains finite.",
+    "Post-publication flush/close/readback failure can return false after a new generation was published. The implementation tracks publication and does not claim that the old target was rolled back.",
+    "The legacy unsupported-runtime/filesystem fallback was reviewed statically, not emulated by this modern Windows run. No universal power-loss transaction guarantee is asserted."
+  ],
+  "evidence": {
+    "game_build": "Succeeded",
+    "editor_build": "Succeeded",
+    "automation_completed": 279,
+    "automation_successes": 279,
+    "atomic_tests": [
+      "AAOriginal.WAD.AtomicFile.CreateGrowShrinkExactBytes",
+      "AAOriginal.WAD.AtomicFile.IndependentDenyDeleteReaderReleasedAfter600ms",
+      "AAOriginal.WAD.AtomicFile.OpenReaderRetainsOldGenerationDuringReplace",
+      "AAOriginal.WAD.AtomicFile.PersistentDenyDeletePreservesOldGeneration"
+    ],
+    "persistence_tests": [
+      "AAOriginal.WAD.PersistenceRetry.ExclusiveReaderThenActualWriteAndReadback",
+      "AAOriginal.WAD.PersistenceRetry.FirstWriteHasNoBackoff",
+      "AAOriginal.WAD.PersistenceRetry.PersistentFailurePreservesFailureAndCapturesErrors",
+      "AAOriginal.WAD.PersistenceRetry.ProductionSaveGameSlotRoundtrip",
+      "AAOriginal.WAD.PersistenceRetry.ProductionSlotGrowthAndShrinkExactReadback",
+      "AAOriginal.WAD.PersistenceRetry.ProductionSlotRecoversAfterIndependentLongReader",
+      "AAOriginal.WAD.PersistenceRetry.UnicodeProvenanceTextRoundtrip"
+    ],
+    "native_experiment": "ReviewArtifacts/AtomicRenameDiagnostic-20261210-01/Review.json",
+    "native_experiment_summary": "F: NTFS: MoveFileExW failed with error 5 under a permissive reader; FileRenameInfoEx POSIX publication succeeded while that reader retained old bytes. A deny-delete reader produced error 32 and preserved the original pathname generation."
+  },
+  "sha256": {
+    "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadAtomicFile.cpp": "e5062182b3c182558572214b5c2d8cf173aa7ea8d32e3be073507fe2f09fc8b9",
+    "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadAtomicFile.h": "4e81da19b30dd1c7864df4f94533916ebddc8c0133e7f44641911b0fed2be2cd",
+    "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadPersistenceRetry.h": "664818ffcccb0eb17eb0ec37fae3b336dc13592275d6a67a433c792dafa81b29",
+    "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadCampaignVerification.cpp": "2ae8afbc87059c604f441347aa50b9370034a204604f90cd18254db59ce2d677",
+    "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_AtomicFileTests.cpp": "a57909b45ad72e566c707c0f007db98e29458226cce2bafc22e97117bb3ab21b",
+    "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_PersistenceRetryTests.cpp": "8d16ad5a1c7a27d959a6ffae7b22a3227259edd723e9a6159b2db47b0f71d4e3",
+    "Saved/Logs/Loop13-AtomicPersistence2-Game-Build.log": "c8d20976e69602fdfc3150e36fdc8aea5e9e50dff6c6a20b04eb2eceb79a8246",
+    "Saved/Logs/Loop13-AtomicPersistence2-Editor-Build.log": "91b19eb7268cdd9d114fa570cb138c89aed92416a52fbba9529a7e27c6938144",
+    "Saved/Logs/Loop13-AtomicPersistence2-WAD.log": "1604ba61f140317279e4ec89953626c5fb9524abaaba4a5cedb3917a788ebb83",
+    "ReviewArtifacts/AtomicRenameDiagnostic-20261210-01/Review.json": "3843b5654224e5463d5cf8a5f853e66292edc6d3ba422a8eed6d86473e8ae295",
+    "Binaries/Win64/UnrealAA.exe": "916ad8a480cf4ffa473d5167f37dfe8e3729d8b376ccf5c088567838e4123053",
+    "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll": "7d9fe0ecc388356bfc673a14e9e65d4851f1d40200b39cf1e585fc153203a516",
+    "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll": "22ed94c7c66469ac0414571afe377c5ec3c3cf44677bf480f20924453528f6a7"
+  },
+  "hashed_inputs_unchanged_during_review": true
+}

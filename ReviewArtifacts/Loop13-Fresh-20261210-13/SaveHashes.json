@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "checkpoint_sources_unchanged": true,
+  "files": [
+    {
+      "alias": "NativeWadCampaignFailureReview",
+      "source": "Saved/Loop13-Fresh-20261210-13Profile/Saved/SaveGames/NativeWadCampaignFailureReview.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-13/Checkpoints/NativeWadCampaignFailureReview.sav",
+      "bytes": 235316,
+      "sha256": "613ad79f6a64ea6819cc9cf8f38160e31fdca4b16e9207b1af5431cd07058229",
+      "source_unchanged": true
+    },
+    {
+      "alias": "NativeWadCampaignL60Review",
+      "source": "Saved/Loop13-Fresh-20261210-13Profile/Saved/SaveGames/NativeWadCampaignL60Review.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-13/Checkpoints/NativeWadCampaignL60Review.sav",
+      "bytes": 235038,
+      "sha256": "a2b5a198b4e38326b271f88692c1eac31dc9f5bf5dd9d430de7a02e290d9658c",
+      "source_unchanged": true
+    },
+    {
+      "alias": "NativeWadCampaignL60ReadyReview",
+      "source": "Saved/Loop13-Fresh-20261210-13Profile/Saved/SaveGames/NativeWadCampaignL60ReadyReview.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-13/Checkpoints/NativeWadCampaignL60ReadyReview.sav",
+      "bytes": 235038,
+      "sha256": "6ee0a3edd6d61baced970837faa0f26a92323e9b455ddb600264f385a7b1d28a",
+      "source_unchanged": true
+    },
+    {
+      "alias": "NativeWadCampaignL20Review",
+      "source": "Saved/Loop13-Fresh-20261210-13Profile/Saved/SaveGames/NativeWadCampaignL20Review.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-13/Checkpoints/NativeWadCampaignL20Review.sav",
+      "bytes": 200652,
+      "sha256": "a6ef2ec4f7641dfa8bedbc2dce9d6c5cb71db88b05e74b71e385b27198be69bb",
+      "source_unchanged": true
+    },
+    {
+      "alias": "NativeWadCampaignL20ReturnReview",
+      "source": "Saved/Loop13-Fresh-20261210-13Profile/Saved/SaveGames/NativeWadCampaignL20ReturnReview.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-13/Checkpoints/NativeWadCampaignL20ReturnReview.sav",
+      "bytes": 200907,
+      "sha256": "7f860ee4332cff435e762648f2d18727f832fa2ae1d250937b7cb504c6b16e5d",
+      "source_unchanged": true
+    },
+    {
+      "alias": "NativeWadCampaignL25Review",
+      "source": "Saved/Loop13-Fresh-20261210-13Profile/Saved/SaveGames/NativeWadCampaignL25Review.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-13/Checkpoints/NativeWadCampaignL25Review.sav",
+      "bytes": 179149,
+      "sha256": "31cc8379af73cc3b0c3c3a692cc6113a1689932471ba8908d8eb52dab7d6bbd4",
+      "source_unchanged": true
+    },
+    {
+      "alias": "NativeWadCharacter0",
+      "source": "Saved/Loop13-Fresh-20261210-13Profile/Saved/SaveGames/NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-13/Checkpoints/NativeWadCharacter0.sav",
+      "bytes": 235316,
+      "sha256": "613ad79f6a64ea6819cc9cf8f38160e31fdca4b16e9207b1af5431cd07058229",
+      "source_unchanged": true
+    },
+    {
+      "alias": "NativeWadCharacterRoster",
+      "source": "Saved/Loop13-Fresh-20261210-13Profile/Saved/SaveGames/NativeWadCharacterRoster.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-13/Checkpoints/NativeWadCharacterRoster.sav",
+      "bytes": 2965,
+      "sha256": "ae25cf90008635733f232bbc8b8c557c8d23dd6b1533f6cf9b712f3354749dd1",
+      "source_unchanged": true
+    },
+    {
+      "alias": "NativeWadCampaignTown1Review",
+      "source": "Saved/Loop13-Fresh-20261210-13Profile/Saved/SaveGames/NativeWadCampaignTown1Review.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-13/Checkpoints/NativeWadCampaignTown1Review.sav",
+      "bytes": 236686,
+      "sha256": "a0dd092119999c2f4900b65a5bbc65ff042a631db1c07d7001c78459857b510d",
+      "source_unchanged": true
+    },
+    {
+      "alias": "NativeWadFreshCampaignTown0",
+      "source": "Saved/Loop13-Fresh-20261210-13Profile/Saved/SaveGames/NativeWadFreshCampaignTown0.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-13/Checkpoints/NativeWadFreshCampaignTown0.sav",
+      "bytes": 158634,
+      "sha256": "d3b818ec625dd3c7832085f8a2b51b807392c9be4977ea0784c284e0b776a512",
+      "source_unchanged": true
+    },
+    {
+      "alias": "NativeWadNamedL22JournalReview",
+      "source": "Saved/Loop13-Fresh-20261210-13Profile/Saved/SaveGames/NativeWadNamedL22JournalReview.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-13/Checkpoints/NativeWadNamedL22JournalReview.sav",
+      "bytes": 156163,
+      "sha256": "24c3179c53ac47706fb782c75247711cb90df5cf5b3789ed755ae9043c2f73e4",
+      "source_unchanged": true
+    }
+  ]
+}

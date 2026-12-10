@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "scope": "Incomplete continuous fresh campaign. Two distinct original quests succeeded; the first Andrew funding replay reached and saved its second L60 arrival, then timed out alive on action30 LavaWalk at point30. No completed funding replay, prepared Elmore entry, full campaign or final reload is claimed.",
+  "source_commit": "3f219a39816919c618ea896c624dd36151225abb",
+  "executable_sha256": "916AD8A480CF4FFA473D5167F37DFE8E3729D8B376CCF5C088567838E4123053",
+  "persisted_provenance": {
+    "file": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-13/Loop13-campaign-state.json",
+      "sha256": "43b56343e912aee7f70dab88bbee620bfe02ea2e0fa19c15b7bed270b622d27b"
+    },
+    "ordered_map_entries": [
+      30,
+      301,
+      531,
+      31,
+      22,
+      25,
+      20,
+      60,
+      25,
+      20,
+      60
+    ],
+    "map_entry_count": 11,
+    "unique_map_count": 8,
+    "successful_returns": [
+      {
+        "quest": 0,
+        "run": 0,
+        "last_map": 22,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          30,
+          301,
+          531,
+          31,
+          22
+        ],
+        "gold_reward": 10,
+        "xp_reward": 0,
+        "xp_before": 39382,
+        "wallet_before": 5,
+        "xp_after": 39382,
+        "wallet_after": 1005
+      },
+      {
+        "quest": 1,
+        "run": 1,
+        "last_map": 60,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          25,
+          20,
+          60
+        ],
+        "gold_reward": 20,
+        "xp_reward": 0,
+        "xp_before": 42819,
+        "wallet_before": 705,
+        "xp_after": 42819,
+        "wallet_after": 2705
+      }
+    ],
+    "distinct_successful_quest_ids": [
+      0,
+      1
+    ],
+    "observed_defeats": [
+      {
+        "quest": 0,
+        "run": 0,
+        "map": 22,
+        "revived": true,
+        "xp": 32111,
+        "wallet_after_defeat": 0,
+        "bank": 0,
+        "wallet_after_revival": 0
+      }
+    ],
+    "completed_same_world_recoveries": 1,
+    "persisted_error_field": ""
+  },
+  "L60_arrival": {
+    "visits": 2,
+    "verified_controller_arrival_log_count": 2,
+    "latest_verified_arrival_log": "[2026.12.10-15.22.24:174][836]LogTemp: Display: Verified campaign arrival at L60.",
+    "latest_authored_arrival_alias": "NativeWadCampaignL60Review",
+    "latest_saved_arrival_state": {
+      "package": "/Game/Maps/L60",
+      "health": 1105,
+      "mana": 2695,
+      "xp": 42819,
+      "level": 3,
+      "attributes": [
+        20,
+        26,
+        40,
+        21,
+        26,
+        33
+      ],
+      "owned_effects": "1",
+      "defeated": false
+    },
+    "scope": "Unlike Fresh12, the second L60 authored arrival is genuinely saved here. The alias has the replay XP42819 and its latest native arrival verification. It is not evidence of finishing the replay."
+  },
+  "failure": {
+    "map": 60,
+    "run": 2,
+    "stage": 0,
+    "point": 30,
+    "action": 30,
+    "action_name": "LavaWalk",
+    "actual_position": [
+      2652.867,
+      -201.631,
+      64.407
+    ],
+    "native_log": "[2026.12.10-15.22.48:408][356]LogTemp: Error: Native WAD walk review failed at stage 0, point 30 (X=2652.867 Y=-201.631 Z=64.407): L60 step 30 timed out waiting for action 30 toward V(0)",
+    "saved_failure_state": {
+      "package": "/Game/Maps/L60",
+      "health": 1792,
+      "mana": 990,
+      "xp": 42819,
+      "level": 3,
+      "attributes": [
+        20,
+        26,
+        40,
+        21,
+        26,
+        33
+      ],
+      "owned_effects": "1",
+      "defeated": false
+    },
+    "canonical_identical_to_failure_checkpoint": true,
+    "local_fizzle_feedback_events": [
+      "[2026.12.10-15.22.44:638][561]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.",
+      "[2026.12.10-15.22.44:638][562]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.",
+      "[2026.12.10-15.22.44:638][562]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.",
+      "[2026.12.10-15.22.44:640][563]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.",
+      "[2026.12.10-15.22.45:403][916]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.",
+      "[2026.12.10-15.22.48:374][355]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249."
+    ],
+    "scope": "Six source fizzle2013 feedback events are observed during the final LavaWalk attempt window. No RNG rolls or per-attempt mana snapshots were logged, so exact individual random draws and intermediate mana values are not reconstructed."
+  },
+  "source_spell_audit": {
+    "definition": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal/SPELDESC/SPL00092.TXT",
+    "casting_source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Source/SPELLS.C:596",
+    "recipe": "215",
+    "system": "Cleric",
+    "power": 1,
+    "cost": 1500,
+    "cost_modifier": 0,
+    "duration_ticks": 2100,
+    "hardness": -15,
+    "minimum_level": 0,
+    "source_mana_gate": "mana > cost + costmod*level; exact-cost mana is refused. God mode is a separate source exception.",
+    "threshold": "max(0, effectiveMagic + hardness + 2*level)",
+    "roll": "rand()%100, inclusive success when roll <= threshold",
+    "saved_magic": 40,
+    "saved_level": 3,
+    "threshold_for_saved_unbuffed_character": 31,
+    "success_probability_for_saved_character": 0.32,
+    "fizzle_probability_for_saved_character": 0.68,
+    "fizzle_cost": 750,
+    "success_cost": 1500,
+    "fizzle_applies_effect": false,
+    "source_feedback": "Your spell fizzled; ColorAddGlobal(10,10,-10); SOUND_SPELL_FIZZLE2013. Source unlocks the spell and breaks before applying its effect.",
+    "retry_semantics": "SPELLS.C669-675 keeps the entered recipe after a matching fizzle and sets clear-on-next-rune; another normal cast may roll again and pay another fizzle cost. No free automatic retry or guaranteed success.",
+    "controller_policy": "Native review LavaWalk requires mana>1575, keeps trying the actual215 recipe, and returns false below that threshold under the generic timed-action bound. The1575 margin and review timeout are controller policy, not source spell mechanics.",
+    "scope": "Native runtime formula and costs match these source rules; bounded ordinary mana regeneration/rest and normal retry belong in the review controller, without changing stats, roll chance or costs."
+  },
+  "archived_aliases": [
+    "NativeWadCampaignFailureReview",
+    "NativeWadCampaignL60Review",
+    "NativeWadCampaignL60ReadyReview",
+    "NativeWadCampaignL20Review",
+    "NativeWadCampaignL20ReturnReview",
+    "NativeWadCampaignL25Review",
+    "NativeWadCharacter0",
+    "NativeWadCharacterRoster",
+    "NativeWadCampaignTown1Review",
+    "NativeWadFreshCampaignTown0",
+    "NativeWadNamedL22JournalReview"
+  ],
+  "checkpoint_sources_unchanged": true,
+  "existing_evidence_files_unchanged": true,
+  "evidence": {
+    "native_log": {
+      "path": "Saved/Logs/Loop13-Fresh-20261210-13-Campaign.log",
+      "sha256": "974d9457a888fb942c87dd23c60becd98ca7639cff23e6ed083d838024478320"
+    },
+    "filtered_events": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-13/Events.log",
+      "sha256": "7e3ef0b6f8f05f3063c7a39a7196acd70196cf82330c5ab4c02b7c6a84052e60"
+    },
+    "filtered_event_lines": 1877,
+    "save_hashes": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-13/SaveHashes.json",
+      "sha256": "da6d6b042f50e155b76a82ee06d8ead3e53eedcd05ecd3cee53a2de03a9c7f95"
+    },
+    "invocation": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-13/Invocation.json",
+      "sha256": "217321d00a9f1a00cb87d7f9629402a3291c84ee902a1b4a2f0a7bdb96fe82bd"
+    },
+    "process": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-13/Campaign-process.json",
+      "sha256": "cb5f8a507728efab8847f8b5aa0ab5b8d99eec81563e19f85de6f5973d379c28"
+    }
+  },
+  "final_reload_performed": false,
+  "archived_utc": "2026-12-10T15:26:56.957320+00:00"
+}

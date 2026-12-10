@@ -1,0 +1,138 @@
+﻿{
+    "passed":  true,
+    "complete":  true,
+    "phase":  "Stopped after original Andrew Town return",
+    "error":  "",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L60SpellRetry-20261210-02Profile",
+    "scope":  "Actual earned Fresh13 L60 low-mana failure checkpoint continuation through ordinary mana regeneration, source-cost Lavawalk and original Andrew Town return. Not a fresh campaign, Elmore journey, or independent reload proof; no supplied position or resources.",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-10T15:32:44.2510545Z",
+    "actualSourcePlayerOptions":  {
+                                      "WadHealth":  1792,
+                                      "WadMana":  990,
+                                      "WadClass":  4,
+                                      "WadCharacterSlot":  0,
+                                      "WadXP":  42819
+                                  },
+    "sourceCheckpointFiles":  [
+                                  {
+                                      "name":  "NativeWadCampaignFailureReview.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L60SpellRetry-20261210-02\\Checkpoints\\Source\\NativeWadCampaignFailureReview.sav",
+                                      "sha256":  "613AD79F6A64EA6819CC9CF8F38160E31FDCA4B16E9207B1AF5431CD07058229"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacter0.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L60SpellRetry-20261210-02\\Checkpoints\\Source\\NativeWadCharacter0.sav",
+                                      "sha256":  "613AD79F6A64EA6819CC9CF8F38160E31FDCA4B16E9207B1AF5431CD07058229"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacterRoster.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L60SpellRetry-20261210-02\\Checkpoints\\Source\\NativeWadCharacterRoster.sav",
+                                      "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                                  }
+                              ],
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\L60SpellRetry-20261210-02-Journey.log",
+    "logSha256":  "53AAA540001E2214899F9EC5A6FC0E63F594B8099B5BB32A90DA08AD5BD003A0",
+    "restoredL60":  true,
+    "resumedActualLavaWalk":  true,
+    "resumedMana":  990,
+    "resumedXY":  [
+                      2652.87,
+                      -201.63
+                  ],
+    "normalManaWaitSamples":  [
+                                  {
+                                      "mana":  990,
+                                      "maximum":  4470
+                                  },
+                                  {
+                                      "mana":  1646,
+                                      "maximum":  4470
+                                  },
+                                  {
+                                      "mana":  2300,
+                                      "maximum":  4470
+                                  },
+                                  {
+                                      "mana":  3172,
+                                      "maximum":  4470
+                                  },
+                                  {
+                                      "mana":  3823,
+                                      "maximum":  4470
+                                  },
+                                  {
+                                      "mana":  1395,
+                                      "maximum":  4470
+                                  },
+                                  {
+                                      "mana":  2261,
+                                      "maximum":  4470
+                                  },
+                                  {
+                                      "mana":  2909,
+                                      "maximum":  4470
+                                  },
+                                  {
+                                      "mana":  3557,
+                                      "maximum":  4470
+                                  },
+                                  {
+                                      "mana":  4418,
+                                      "maximum":  4470
+                                  },
+                                  {
+                                      "mana":  1825,
+                                      "maximum":  4470
+                                  },
+                                  {
+                                      "mana":  2469,
+                                      "maximum":  4470
+                                  },
+                                  {
+                                      "mana":  3325,
+                                      "maximum":  4470
+                                  },
+                                  {
+                                      "mana":  3967,
+                                      "maximum":  4470
+                                  }
+                              ],
+    "actualSourceCostLavawalk":  true,
+    "ordinaryCastInputMana":  4395,
+    "normalRegenerationBeforeCast":  true,
+    "earnedAndrewReward":  true,
+    "nativeCompletion":  true,
+    "defeatLogCount":  0,
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L60SpellRetry-20261210-02\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCampaignFailureReview.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L60SpellRetry-20261210-02\\Checkpoints\\Final\\NativeWadCampaignFailureReview.sav",
+                                "sha256":  "613AD79F6A64EA6819CC9CF8F38160E31FDCA4B16E9207B1AF5431CD07058229"
+                            },
+                            {
+                                "name":  "NativeWadCampaignTown1Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L60SpellRetry-20261210-02\\Checkpoints\\Final\\NativeWadCampaignTown1Review.sav",
+                                "sha256":  "E48B078E7291E943D3187E310A384264C41078F04058C74F7CB659835CBBDF78"
+                            },
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L60SpellRetry-20261210-02\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "E48B078E7291E943D3187E310A384264C41078F04058C74F7CB659835CBBDF78"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L60SpellRetry-20261210-02\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "sameExecutableAndContent":  true,
+    "originalSourceSavesUnchanged":  true,
+    "finishedUtc":  "2026-12-10T15:33:42.5090331Z"
+}

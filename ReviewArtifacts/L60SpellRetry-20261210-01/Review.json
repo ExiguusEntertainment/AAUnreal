@@ -1,0 +1,16 @@
+﻿{
+    "passed":  false,
+    "complete":  false,
+    "phase":  "Setup",
+    "error":  "Cannot index into a null array.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L60SpellRetry-20261210-01Profile",
+    "scope":  "Actual earned Fresh13 L60 low-mana failure checkpoint continuation through ordinary mana regeneration, source-cost Lavawalk and original Andrew Town return. Not a fresh campaign, Elmore journey, or independent reload proof; no supplied position or resources.",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  0,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-10T15:32:27.7270901Z",
+    "failedPhase":  "Setup",
+    "finishedUtc":  "2026-12-10T15:32:27.8836640Z"
+}
