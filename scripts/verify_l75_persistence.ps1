@@ -1,7 +1,9 @@
 param(
     [Parameter(Mandatory)][string]$PackageRoot,
     [string]$Name = 'L75Persistence-20261210-01',
-    [string]$SourceProfile = 'Saved/Loop13-Fresh-20261210-07Profile'
+    [string]$SourceProfile = 'Saved/Loop13-Fresh-20261210-07Profile',
+    [ValidateSet('NativeWadCampaignL231Review','NativeWadCampaignL12Review')]
+    [string]$SourceSlot = 'NativeWadCampaignL231Review'
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -14,9 +16,18 @@ foreach ($path in @($profile, $evidence)) {
 New-Item -ItemType Directory -Path $evidence | Out-Null
 $reviewPath = Join-Path $evidence 'Review.json'
 $saveDirectory = $null
+$sourceMap = if ($SourceSlot -eq 'NativeWadCampaignL12Review') { 12 } else { 231 }
+$mode = if ($sourceMap -eq 12) { 'campaignl12chain' } else { 'campaignl231chain' }
+$requiredArrivals = @()
+if ($sourceMap -ne 12) { $requiredArrivals = @(75,10,12) }
 $review = [ordered]@{
     passed=$false;complete=$false;phase='Setup';error='';profile=$profile
-    scope='Actual earned L231 checkpoint continuation through saved L75/L10/L12 arrivals, Exiguus and the original quest 3 Town return. Not a fresh campaign, later quest, independent reload, injected I/O failure, or proof of the original transient I/O cause; separate real OS reader-lock unit tests cover retry behavior.'
+    scope=$(if($sourceMap -eq 12){
+        'Actual earned L12 entry checkpoint continuation through its saved/restored arrival, Exiguus and original quest 3 Town return. No L231/L75/L10 traversal claim; not a fresh campaign, later quest, independent reload, injected I/O failure, or proof of the original transient I/O cause.'
+    }else{
+        'Actual earned L231 checkpoint continuation through saved L75/L10/L12 arrivals, Exiguus and the original quest 3 Town return. Not a fresh campaign, later quest, independent reload, injected I/O failure, or proof of the original transient I/O cause; separate real OS reader-lock unit tests cover retry behavior.'
+    })
+    sourceSlot=$SourceSlot;sourceMap=$sourceMap;requiredSavedArrivals=@($requiredArrivals);requiredNewArrivals=@($requiredArrivals)
     maximumJourneyLaunches=1;journeyLaunches=0;automaticRetries=0;freshCampaignLaunches=0
     ioFaultInjected=$false;originalTransientIoCauseProved=$false
     independentReload=$false;startedUtc=[DateTime]::UtcNow.ToString('o')
@@ -53,8 +64,9 @@ function Archive-Checkpoints([bool]$RequireFinal) {
     if (!(Test-Path -LiteralPath $saveDirectory -PathType Container)) { return }
     $destination = Join-Path $evidence 'Checkpoints/Final'
     New-Item -ItemType Directory -Path $destination -Force | Out-Null
-    $required = @('NativeWadCampaignTown3Review.sav','NativeWadCharacter0.sav','NativeWadCharacterRoster.sav',
-        'NativeWadCampaignL75Review.sav','NativeWadCampaignL10Review.sav','NativeWadCampaignL12Review.sav')
+    $required = @('NativeWadCampaignTown3Review.sav','NativeWadCharacter0.sav','NativeWadCharacterRoster.sav') +
+        @($requiredArrivals | ForEach-Object { "NativeWadCampaignL$($_)Review.sav" })
+    if ($sourceMap -eq 12) { $required += 'NativeWadCampaignL12Review.sav' }
     foreach ($saveName in @($required) + @('NativeWadCampaignFailureReview.sav')) {
         $actual = Join-Path $saveDirectory $saveName
         if (Test-Path -LiteralPath $actual -PathType Leaf) { Copy-Item -LiteralPath $actual -Destination (Join-Path $destination $saveName) }
@@ -75,7 +87,7 @@ try {
     if (!(Test-Path -LiteralPath $exe -PathType Leaf)) { throw "Missing packaged executable: $exe" }
     $sourcePath = if ([IO.Path]::IsPathRooted($SourceProfile)) { $SourceProfile } else { Join-Path $root $SourceProfile }
     $sourceSaves = (Resolve-Path -LiteralPath (Join-Path $sourcePath 'Saved/SaveGames')).Path
-    $copiedNames = @('NativeWadCampaignL231Review.sav','NativeWadCharacter0.sav','NativeWadCharacterRoster.sav')
+    $copiedNames = @("$SourceSlot.sav",'NativeWadCharacter0.sav','NativeWadCharacterRoster.sav')
     $sourceFiles = @($copiedNames | ForEach-Object {
         $actual = Join-Path $sourceSaves $_
         if (!(Test-Path -LiteralPath $actual -PathType Leaf)) { throw "Missing actual earned source save: $_" }
@@ -95,7 +107,7 @@ try {
     $commit = ([string](& git -C $root rev-parse HEAD)).Trim()
     if ($LASTEXITCODE -ne 0) { throw 'Could not identify source commit.' }
     $manifest = [ordered]@{
-        name=$Name;scope=$review.scope;profile=$profile;sourceProfile=$sourceSaves;sourceSlot='NativeWadCampaignL231Review';sourceFiles=$sourceFiles;sourceProfileCopies=1
+        name=$Name;scope=$review.scope;profile=$profile;sourceProfile=$sourceSaves;sourceSlot=$SourceSlot;sourceMap=$sourceMap;mode=$mode;requiredSavedArrivals=@($requiredArrivals);requiredNewArrivals=@($requiredArrivals);sourceFiles=$sourceFiles;sourceProfileCopies=1
         sourceCommit=$commit;sourceDirtyAtLaunch=($candidate.Count -gt 0);candidateSourceFiles=$candidate
         executable=$exe;executableSha256=[string](Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash;archives=$archives
         runnerSha256=[string](Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash
@@ -115,7 +127,7 @@ try {
     $sourceHashes=@(Get-Hashes $sourceArchive)
     foreach ($file in $sourceHashes) {
         $expected=@($sourceFiles | Where-Object { $_.name -ceq $file.name })
-        if ($expected.Count -ne 1 -or $file.sha256 -ne $expected[0].sha256) { throw 'Archived original L231 source differs from its real checkpoint.' }
+        if ($expected.Count -ne 1 -or $file.sha256 -ne $expected[0].sha256) { throw 'Archived original entry source differs from its real checkpoint.' }
     }
     $sourceHashes | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $evidence 'SourceCheckpointHashes.json') -Encoding UTF8
     $review.sourceCheckpointArchive=$sourceArchive;$review.sourceCheckpointFiles=$sourceHashes
@@ -125,10 +137,10 @@ try {
     $log = Join-Path $root "Saved/Logs/$Name-Journey.log"
     $output = Join-Path $evidence 'Journey.png'
     $options = @(
-        '/Game/Maps/L231?WadLoad=NativeWadCampaignL231Review','-unattended','-nop4','-nosplash','-NoEOS','-nosound','-nullrhi',
+        "/Game/Maps/L$sourceMap`?WadLoad=$SourceSlot",'-unattended','-nop4','-nosplash','-NoEOS','-nosound','-nullrhi',
         '-FixedSeed','-benchmark','-UseFixedTimeStep','-FPS=60','-ResX=640','-ResY=400','-WadReviewNamedTactics',
         '-WadReviewLogicalTownViewport','-stdout','-FullStdOutLogOutput',"-UserDir=$($profile.Replace('\','/'))", "-abslog=$($log.Replace('\','/'))",
-        '-TestExit=Native WAD port review finished',"-ExecCmds=AA.ExportNativeWadPortReview campaignl231chain $($output.Replace('\','/')) 512"
+        '-TestExit=Native WAD port review finished',"-ExecCmds=AA.ExportNativeWadPortReview $mode $($output.Replace('\','/')) 512"
     )
     $arguments = ($options | ForEach-Object { '"'+$_.Replace('"','\"')+'"' }) -join ' '
     $game = Start-Process -FilePath $exe -ArgumentList $arguments -WorkingDirectory (Split-Path -Parent $exe) `
@@ -149,17 +161,32 @@ try {
         ForEach-Object {[string]$_.TrimEnd()} | Set-Content -LiteralPath (Join-Path $evidence 'Journey-events.log') -Encoding UTF8
     $review.log=$actualLog;$review.logSha256=[string](Get-FileHash -LiteralPath $actualLog -Algorithm SHA256).Hash
     $entries=@()
-    foreach ($mapNumber in @(75,10,12)) {
+    foreach ($mapNumber in $requiredArrivals) {
         if ($text -match "Verified campaign arrival at L$mapNumber\.") { $entries+=$mapNumber }
     }
     $review.verifiedSavedArrivals=$entries
+    $review.verifiedNewArrivals=@($entries)
+    $review.restoredSavedEntry12=$false
+    if ($sourceMap -eq 12) {
+        $restored=[bool]($text -match 'Restored WAD checkpoint in /Game/Maps/L12\.')
+        $sourceAlias=@($manifest.sourceFiles | Where-Object {$_.name -ceq 'NativeWadCampaignL12Review.sav'})
+        $loadedAlias=Join-Path $saveDirectory 'NativeWadCampaignL12Review.sav'
+        $unchanged=$sourceAlias.Count -eq 1 -and (Test-Path -LiteralPath $loadedAlias -PathType Leaf) -and
+            [string](Get-FileHash -LiteralPath $loadedAlias -Algorithm SHA256).Hash -eq $sourceAlias[0].sha256
+        $review.loadedEntryAliasUnchanged=[bool]$unchanged
+        $review.finalL12AliasNotMutated=[bool]$unchanged
+        $review.restoredSavedEntry12=$restored -and $unchanged
+        if (!$review.restoredSavedEntry12) {
+            throw 'Direct L12 continuation lacks its exact native restore marker or unchanged loaded/source alias.'
+        }
+    }
     $review.exiguusDefeated=[bool]($text -match 'Verified Exiguus drops the authored quest item 955 on defeat\.')
     $review.actualOrb955Collected=[bool]($text -match 'Collected WAD item type 955\. Count [1-9][0-9]*\.')
     $review.earnedQuest3Reward=[bool]($text -match 'Verified campaign quest 3 turn-in: 50 gold, 0 experience\.')
     $review.nativeCompletion=[bool]($text -match 'Native WAD port review finished')
     $review.defeatLogCount=[regex]::Matches($text,'WAD player defeated at').Count
     if ($exitCode -ne 0 -or $text -match 'LogTemp: Error:|Fatal error|WAD player defeated at' -or
-        !$review.nativeCompletion -or $entries.Count -ne 3 -or !$review.exiguusDefeated -or
+        !$review.nativeCompletion -or $entries.Count -ne @($requiredArrivals).Count -or !$review.exiguusDefeated -or
         !$review.actualOrb955Collected -or !$review.earnedQuest3Reward) {
         throw 'Saved Undead arrivals, Exiguus, actual Orb and original quest 3 Town reward did not complete cleanly.'
     }

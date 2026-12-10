@@ -2456,6 +2456,8 @@ namespace
         NativeWadRestReview::FWait CampaignManaWait;
         int32 L52PendingGateGuard = INDEX_NONE;
         int32 L52GateReplays = 0;
+        int32 L12OrbApproachStage = 0;
+        double L12OrbApproachLogAt = 0.0;
         double LastCampaignJumpTime = -1.0;
         double CampaignNextUseTime = 0.0;
         double CampaignJumpPeak = 0.0;
@@ -2662,6 +2664,8 @@ namespace
         {
             L52PendingGateGuard = INDEX_NONE;
             L52GateReplays = 0;
+            L12OrbApproachStage = 0;
+            L12OrbApproachLogAt = 0.0;
             Stop(Player);
             SetCombatStrafe(Player, 0);
             SetFlightThrust(Player, false);
@@ -7936,7 +7940,7 @@ namespace
                 || IsCloseL34WalkThreat(Player, *Enemy, 96.0)) ? Enemy : nullptr;
         }
 
-        ANativeWadGuardian* CloseL34AnchorMeleeBlocker(ANativeWadPlayer& Player, const FCampaignAction& Step) const
+        ANativeWadGuardian* CloseCampaignMeleePathBlocker(ANativeWadPlayer& Player, const FCampaignAction& Step) const
         {
             FHitResult Obstacle;
             if (!SweepCampaignWalkObstacle(Player, Step, Obstacle)) { return nullptr; }
@@ -7980,7 +7984,7 @@ namespace
                     // walk with generic pursuit/detour/retrace every few frames.
                     CampaignObstacleDetour.Reset(); CampaignObstacleAfter.Reset();
                     WalkBlockingEnemy.Reset(); ClearCampaignCombatMovement(Player);
-                    if (auto* Blocker = CloseL34AnchorMeleeBlocker(Player, Step))
+                    if (auto* Blocker = CloseCampaignMeleePathBlocker(Player, Step))
                     {
                         BeginL34WalkCombat(Player);
                         FightCampaignEncounter(Player, *Blocker, true);
@@ -8957,6 +8961,75 @@ namespace
                     return false;
                 }
                 ClearCampaignCombatMovement(Player);
+                if (bNamedCampaign && CampaignRoute->Map == 12 && Step.Index == NativeWadRules::OrbOfTheUndead)
+                {
+                    const FTransform Transform = Level.GetActorTransform();
+                    const FVector Position = Transform.InverseTransformPosition(Player.GetActorLocation());
+                    const FVector Objective = Transform.InverseTransformPosition(Drop->GetActorLocation());
+                    if (L12OrbApproachStage == 0 && Position.X > -3330 && Position.X < -3250
+                        && Position.Y > 3808 && Position.Y < 4048
+                        && Objective.X > -3230 && Objective.X < -2760 && Objective.Y > 3808)
+                    {
+                        const auto* Capsule = Player.GetCapsuleComponent();
+                        const FVector End(Drop->GetActorLocation().X, Drop->GetActorLocation().Y, Player.GetActorLocation().Z);
+                        FHitResult Wall;
+                        FCollisionQueryParams Query(SCENE_QUERY_STAT(L12OrbWall), false, &Player);
+                        Query.bFindInitialOverlaps = false;
+                        if (Player.GetWorld()->SweepSingleByChannel(Wall, Player.GetActorLocation(), End, FQuat::Identity,
+                            ECC_Pawn, FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(), Capsule->GetScaledCapsuleHalfHeight()),
+                            Query, FCollisionResponseParams(Capsule->GetCollisionResponseToChannels())) && Wall.GetActor() == &Level)
+                        {
+                            const FVector Contact = Transform.InverseTransformPosition(Wall.ImpactPoint);
+                            const FVector XY(Contact.X, Contact.Y, 0);
+                            // Exact solid source lines 127 and 42 separate the
+                            // west pocket from sector 23. Cross open line 137
+                            // below their tips instead of walking through them.
+                            if (FMath::PointDistToSegment(XY, FVector(-3314,4032,0), FVector(-3282,3808,0)) <= 2.0
+                                || FMath::PointDistToSegment(XY, FVector(-3282,3808,0), FVector(-3250,3808,0)) <= 2.0)
+                            {
+                                L12OrbApproachStage = 1; Stop(Player);
+                                UE_LOG(LogTemp, Display, TEXT("L12 Orb approach found the actual source wall; walking below its tips via (-3296,3776) and the real open portal toward %s."),
+                                    *Objective.ToCompactString());
+                                Player.SaveWadCheckpoint(TEXT("NativeWadL12OrbApproachReview"));
+                            }
+                        }
+                    }
+                    if (L12OrbApproachStage > 0)
+                    {
+                        const FVector Goal = L12OrbApproachStage == 1 ? Transform.TransformPosition(FVector(-3296,3776,0))
+                            : L12OrbApproachStage == 2 ? Transform.TransformPosition(FVector(Objective.X,3776,0)) : Drop->GetActorLocation();
+                        const FCampaignAction Leg{ECampaignAction::Walk, Goal, 2};
+                        if (auto* Blocker = CloseCampaignMeleePathBlocker(Player, Leg))
+                        {
+                            if (Player.GetWorld()->GetTimeSeconds() >= L12OrbApproachLogAt)
+                            {
+                                UE_LOG(LogTemp, Display, TEXT("L12 Orb bend %d clears actual melee-range path blocker %s with normal stationary attacks."),
+                                    L12OrbApproachStage, *Blocker->GetActorNameOrLabel());
+                                L12OrbApproachLogAt = Player.GetWorld()->GetTimeSeconds() + 5.0;
+                            }
+                            FightCampaignEncounter(Player, *Blocker, true);
+                            return false;
+                        }
+                        if (Player.GetWorld()->GetTimeSeconds() >= L12OrbApproachLogAt)
+                        {
+                            FHitResult Hit; SweepCampaignWalkObstacle(Player, Leg, Hit);
+                            UE_LOG(LogTemp, Display, TEXT("L12 Orb bend %d moves from %s toward %s; capsule hit %s on %s, distance %.2f, inventory %d."),
+                                L12OrbApproachStage, *Player.GetActorLocation().ToCompactString(), *Goal.ToCompactString(),
+                                *GetNameSafe(Hit.GetComponent()), *GetNameSafe(Hit.GetActor()), Hit.Distance, Player.IsInventoryOpen());
+                            L12OrbApproachLogAt = Player.GetWorld()->GetTimeSeconds() + 5.0;
+                        }
+                    }
+                    if (L12OrbApproachStage == 1 || L12OrbApproachStage == 2)
+                    {
+                        const FVector Local = L12OrbApproachStage == 1 ? FVector(-3296,3776,0) : FVector(Objective.X,3776,0);
+                        if (WalkTo(Player, FVector2D(Transform.TransformPosition(Local)), 2.0))
+                        {
+                            ++L12OrbApproachStage; Stop(Player);
+                            UE_LOG(LogTemp, Display, TEXT("L12 Orb approach reached physical bend %d; objective remains uncollected."), L12OrbApproachStage - 1);
+                        }
+                        return false;
+                    }
+                }
                 if (FVector::DistSquared2D(Player.GetActorLocation(), Drop->GetActorLocation()) > FMath::Square(42.0))
                 {
                     WalkTo(Player, FVector2D(Drop->GetActorLocation()));
@@ -9635,7 +9708,8 @@ namespace
                 && IsOptionalCampaignWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
             // Keep normal crowd control while travelling, but do not let its
             // readiness sequence interrupt an actual melee-range path blocker.
-            if (!bLiftWindow&&!bTimedGateWindow&&!(CornerAnchor&&CloseL34AnchorMeleeBlocker(Player,Step))
+            const bool OrbTransit = CampaignRoute->Map == 12 && Step.Action == ECampaignAction::Defeat && L12OrbApproachStage > 0;
+            if (!bLiftWindow&&!bTimedGateWindow&&!OrbTransit&&!(CornerAnchor&&CloseCampaignMeleePathBlocker(Player,Step))
                 &&ControlOptionalCampaignWalkEncounter(Player, Step)) { return true; }
             if(!bCampaignWalkAction){ClearCampaignWalkPath();}
             else if(ReturnCampaignWalkCombat(**Level,Player,Step)){return !bCampaignWalkPathFailed;}

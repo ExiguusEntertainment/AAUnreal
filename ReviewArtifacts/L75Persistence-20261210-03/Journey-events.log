@@ -1,0 +1,1140 @@
+﻿[2026.12.10-12.39.33:805][  0]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.10-12.39.33:847][  0]LogTemp: Display: Initialized cached source support for49 authored pickups from148 solid scenery records.
+[2026.12.10-12.39.33:848][  0]LogTemp: Display: Enabled named controller tactics for an isolated earned-checkpoint diagnostic only; this run does not prove campaign continuity.
+[2026.12.10-12.39.33:860][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L231.
+[2026.12.10-12.39.36:321][559]LogTemp: Display: L231 Walk 8 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 239 at 135.4 units; continuing the original route between casts, no kill claimed. HP 3556, MP 5550.
+[2026.12.10-12.39.36:321][559]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.36:321][559]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.36:331][567]LogTemp: Display: Bronze Evil Knight combat: boss health 2500, player health 3556, distance 116.2. Player V(X=-114.45, Y=3273.04, Z=141.11), boss V(X=-123.08, Y=3157.21, Z=156.00), ready item 0, weapon -1.
+[2026.12.10-12.39.36:331][567]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_19. Strafe 0.
+[2026.12.10-12.39.36:331][567]LogTemp: Display: Campaign combat resources: map 231, point 8, mana 5450, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-12.39.36:333][568]LogTemp: Display: L231 Walk 8 retraces 1 recorded grounded combat samples from V(X=-114.44, Y=3272.49, Z=141.11) toward V(X=-114.45, Y=3273.04, Z=141.11); pending goal V(X=-112.00, Y=3136.00).
+[2026.12.10-12.39.36:366][586]LogTemp: Display: WAD melee hit: raw damage 197, critical=0.
+[2026.12.10-12.39.36:439][639]LogTemp: Display: WAD melee hit: raw damage 238, critical=0.
+[2026.12.10-12.39.36:505][692]LogTemp: Display: WAD melee hit: raw damage 143, critical=0.
+[2026.12.10-12.39.36:575][745]LogTemp: Display: WAD melee hit: raw damage 142, critical=0.
+[2026.12.10-12.39.36:647][798]LogTemp: Display: WAD melee hit: raw damage 197, critical=0.
+[2026.12.10-12.39.36:732][851]LogTemp: Display: WAD melee hit: raw damage 191, critical=0.
+[2026.12.10-12.39.36:754][867]LogTemp: Display: Bronze Evil Knight combat: boss health 1392, player health 3575, distance 81.9. Player V(X=-116.96, Y=3238.85, Z=141.11), boss V(X=-123.08, Y=3157.21, Z=156.00), ready item 201, weapon 201.
+[2026.12.10-12.39.36:754][867]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_19. Strafe 0.
+[2026.12.10-12.39.36:754][867]LogTemp: Display: Campaign combat resources: map 231, point 8, mana 5600, runes [25], inventory open 0, blocking enemy NativeWadGuardian_19.
+[2026.12.10-12.39.36:814][904]LogTemp: Display: WAD melee hit: raw damage 244, critical=0.
+[2026.12.10-12.39.36:894][957]LogTemp: Display: WAD melee hit: raw damage 140, critical=0.
+[2026.12.10-12.39.36:978][ 10]LogTemp: Display: WAD melee hit: raw damage 179, critical=0.
+[2026.12.10-12.39.37:059][ 63]LogTemp: Display: WAD melee hit: raw damage 171, critical=0.
+[2026.12.10-12.39.37:143][117]LogTemp: Display: WAD melee hit: raw damage 244, critical=0.
+[2026.12.10-12.39.37:215][167]LogTemp: Display: Bronze Evil Knight combat: boss health 414, player health 3594, distance 81.9. Player V(X=-116.96, Y=3238.85, Z=141.11), boss V(X=-123.08, Y=3157.21, Z=156.00), ready item 201, weapon 201.
+[2026.12.10-12.39.37:215][167]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_19. Strafe 0.
+[2026.12.10-12.39.37:215][167]LogTemp: Display: Campaign combat resources: map 231, point 8, mana 5600, runes [25], inventory open 0, blocking enemy NativeWadGuardian_19.
+[2026.12.10-12.39.37:219][169]LogTemp: Display: WAD melee hit: raw damage 157, critical=0.
+[2026.12.10-12.39.37:298][222]LogTemp: Display: WAD melee hit: raw damage 169, critical=0.
+[2026.12.10-12.39.37:391][275]LogTemp: Display: Released source creature treasure: type 12999, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.10-12.39.37:391][275]LogTemp: Display: Defeated the authored Bronze Evil Knight.
+[2026.12.10-12.39.37:392][275]LogTemp: Display: WAD melee hit: raw damage 181, critical=0.
+[2026.12.10-12.39.37:392][276]LogTemp: Display: L231 Walk 8 safely rejoins the same pending goal from V(X=-116.96, Y=3238.85, Z=141.11); discarding 12 combat samples without advancing the objective.
+[2026.12.10-12.39.37:762][489]LogTemp: Display: L231 Walk 12 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 208 at 136.5 units; continuing the original route between casts, no kill claimed. HP 3594, MP 5600.
+[2026.12.10-12.39.37:762][489]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.37:762][489]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.37:762][489]LogTemp: Display: Bronze Evil Knight combat: boss health 2500, player health 3594, distance 44.2. Player V(X=-59.84, Y=2786.26, Z=233.15), boss V(X=-20.99, Y=2765.18, Z=251.85), ready item 201, weapon 201.
+[2026.12.10-12.39.37:762][489]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_18. Strafe 0.
+[2026.12.10-12.39.37:763][489]LogTemp: Display: Campaign combat resources: map 231, point 13, mana 5500, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-12.39.37:763][490]LogTemp: Display: L231 Walk 13 retraces 1 recorded grounded combat samples from V(X=-59.66, Y=2785.77, Z=233.15) toward V(X=-59.84, Y=2786.26, Z=233.15); pending goal V(X=381.00, Y=2236.00).
+[2026.12.10-12.39.37:774][496]LogTemp: Display: WAD melee hit: raw damage 149, critical=0.
+[2026.12.10-12.39.37:789][506]LogTemp: Display: L231 Walk 13 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 208 at 74.4 units; continuing the original route between casts, no kill claimed. HP 3594, MP 5500.
+[2026.12.10-12.39.37:790][506]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.37:790][506]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.37:791][507]LogTemp: Display: L231 Walk 13 retraces 12 recorded grounded combat samples from V(X=-89.42, Y=2801.66, Z=233.15) toward V(X=-88.93, Y=2801.40, Z=233.15); pending goal V(X=381.00, Y=2236.00).
+[2026.12.10-12.39.37:867][551]LogTemp: Display: L231 Walk 13 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 205 at 62.6 units; continuing the original route between casts, no kill claimed. HP 3613, MP 5600.
+[2026.12.10-12.39.37:867][551]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.37:867][551]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.37:894][567]LogTemp: Display: WAD melee hit: raw damage 234, critical=0.
+[2026.12.10-12.39.37:969][611]LogTemp: Display: L231 Walk 13 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 207 at 139.1 units; continuing the original route between casts, no kill claimed. HP 3613, MP 5500.
+[2026.12.10-12.39.37:969][611]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.37:969][611]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.37:988][620]LogTemp: Display: WAD melee hit: raw damage 137, critical=0.
+[2026.12.10-12.39.38:054][656]LogTemp: Display: L231 Walk 13 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 208 at 71.4 units; continuing the original route between casts, no kill claimed. HP 3613, MP 5400.
+[2026.12.10-12.39.38:054][656]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.38:054][656]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.38:056][657]LogTemp: Display: L231 Walk 13 retraces 19 recorded grounded combat samples from V(X=-111.73, Y=2813.51, Z=233.15) toward V(X=-111.24, Y=2813.25, Z=233.15); pending goal V(X=381.00, Y=2236.00).
+[2026.12.10-12.39.38:197][742]LogTemp: Display: The campaign replay walks around obstacle WAD Creature Thing 208 via V(X=-103.52, Y=2767.44, Z=233.15).
+[2026.12.10-12.39.38:309][810]LogTemp: Display: L231 Walk 13 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 208 at 56.0 units; continuing the original route between casts, no kill claimed. HP 3613, MP 5300.
+[2026.12.10-12.39.38:310][810]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.38:310][810]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.38:374][856]LogTemp: Display: Bronze Evil Knight combat: boss health 2500, player health 3613, distance 27.6. Player V(X=-53.17, Y=2705.53, Z=233.15), boss V(X=-54.36, Y=2677.90, Z=248.17), ready item 201, weapon 201.
+[2026.12.10-12.39.38:374][856]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_17. Strafe 0.
+[2026.12.10-12.39.38:375][856]LogTemp: Display: Campaign combat resources: map 231, point 13, mana 5200, runes [25], inventory open 0, blocking enemy NativeWadGuardian_17.
+[2026.12.10-12.39.38:388][864]LogTemp: Display: WAD melee hit: raw damage 252, critical=0.
+[2026.12.10-12.39.38:411][880]LogTemp: Display: L231 Walk 13 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 207 at 27.6 units; continuing the original route between casts, no kill claimed. HP 3632, MP 5519.
+[2026.12.10-12.39.38:411][880]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.38:411][880]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.38:413][881]LogTemp: Display: L231 Walk 13 retraces 1 recorded grounded combat samples from V(X=-53.17, Y=2705.53, Z=233.15) toward V(X=-53.17, Y=2705.53, Z=233.15); pending goal V(X=381.00, Y=2236.00).
+[2026.12.10-12.39.38:472][918]LogTemp: Display: WAD melee hit: raw damage 148, critical=0.
+[2026.12.10-12.39.38:547][970]LogTemp: Display: WAD melee hit: raw damage 205, critical=0.
+[2026.12.10-12.39.38:622][ 23]LogTemp: Display: WAD melee hit: raw damage 181, critical=0.
+[2026.12.10-12.39.38:697][ 76]LogTemp: Display: WAD melee hit: raw damage 270, critical=1.
+[2026.12.10-12.39.38:770][129]LogTemp: Display: WAD melee hit: raw damage 192, critical=0.
+[2026.12.10-12.39.38:808][156]LogTemp: Display: Bronze Evil Knight combat: boss health 1252, player health 3632, distance 73.4. Player V(X=-65.89, Y=2750.42, Z=233.15), boss V(X=-54.36, Y=2677.90, Z=248.17), ready item 201, weapon 201.
+[2026.12.10-12.39.38:808][156]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_17. Strafe 0.
+[2026.12.10-12.39.38:808][156]LogTemp: Display: Campaign combat resources: map 231, point 13, mana 5419, runes [25], inventory open 0, blocking enemy NativeWadGuardian_17.
+[2026.12.10-12.39.38:843][182]LogTemp: Display: WAD melee hit: raw damage 524, critical=1.
+[2026.12.10-12.39.38:915][235]LogTemp: Display: WAD melee hit: raw damage 169, critical=0.
+[2026.12.10-12.39.38:992][288]LogTemp: Display: WAD melee hit: raw damage 378, critical=1.
+[2026.12.10-12.39.39:075][341]LogTemp: Display: WAD melee hit: raw damage 162, critical=0.
+[2026.12.10-12.39.39:157][394]LogTemp: Display: Released source creature treasure: type 102, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.10-12.39.39:157][394]LogTemp: Display: Defeated the authored Bronze Evil Knight.
+[2026.12.10-12.39.39:157][394]LogTemp: Display: WAD melee hit: raw damage 266, critical=0.
+[2026.12.10-12.39.39:157][395]LogTemp: Display: L231 Walk 13 retraces 17 recorded grounded combat samples from V(X=-65.89, Y=2750.42, Z=233.15) toward V(X=-65.45, Y=2750.08, Z=233.15); pending goal V(X=381.00, Y=2236.00).
+[2026.12.10-12.39.40:729][331]LogTemp: Display: Ran imported WAD script activity 13.
+[2026.12.10-12.39.41:880][ 22]LogTemp: Display: Entered WAD level link sector 270 (thing 141), loading /Game/Maps/L75.
+[2026.12.10-12.39.41:880][ 22]LogTemp: Display: Archived WAD level /Game/Maps/L231 on departure.
+[2026.12.10-12.39.42:034][ 22]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.10-12.39.42:060][ 22]LogTemp: Display: Initialized cached source support for157 authored pickups from115 solid scenery records.
+[2026.12.10-12.39.42:097][ 23]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L75.
+[2026.12.10-12.39.42:097][ 23]LogTemp: Display: Verified campaign arrival at L75.
+[2026.12.10-12.39.42:579][242]LogTemp: Display: L75 Walk 5 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 145 at 134.7 units; continuing the original route between casts, no kill claimed. HP 3237, MP 5550.
+[2026.12.10-12.39.42:579][242]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.42:579][242]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.42:667][286]LogTemp: Display: L75 Walk 6 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 144 at 69.0 units; continuing the original route between casts, no kill claimed. HP 3237, MP 5450.
+[2026.12.10-12.39.42:667][286]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.42:667][286]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.42:761][331]LogTemp: Display: L75 Walk 6 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 144 at 134.3 units; continuing the original route between casts, no kill claimed. HP 3237, MP 5350.
+[2026.12.10-12.39.42:762][331]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.42:762][331]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.42:867][376]LogTemp: Display: L75 Walk 6 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 150 at 125.0 units; continuing the original route between casts, no kill claimed. HP 3237, MP 5250.
+[2026.12.10-12.39.42:867][376]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.42:867][376]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.42:883][382]LogTemp: Display: The campaign replay walks around obstacle WAD Creature Thing 150 via V(X=2146.18, Y=2155.68, Z=13.15).
+[2026.12.10-12.39.43:089][470]LogTemp: Display: L75 Walk 6 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 150 at 138.3 units; continuing the original route between casts, no kill claimed. HP 3256, MP 5468.
+[2026.12.10-12.39.43:089][470]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.43:089][470]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.43:190][515]LogTemp: Display: L75 Walk 6 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 150 at 98.3 units; continuing the original route between casts, no kill claimed. HP 3256, MP 5368.
+[2026.12.10-12.39.43:191][515]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.43:191][515]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.43:292][560]LogTemp: Display: L75 Walk 8 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 150 at 52.0 units; continuing the original route between casts, no kill claimed. HP 3256, MP 5268.
+[2026.12.10-12.39.43:293][560]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.43:293][560]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.43:396][605]LogTemp: Display: L75 Walk 9 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 150 at 48.1 units; continuing the original route between casts, no kill claimed. HP 3256, MP 5168.
+[2026.12.10-12.39.43:396][605]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.43:396][605]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.43:490][650]LogTemp: Display: L75 Walk 10 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 150 at 133.9 units; continuing the original route between casts, no kill claimed. HP 2766, MP 5068.
+[2026.12.10-12.39.43:490][650]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.43:490][650]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.44:587][156]LogTemp: Display: Ran imported WAD script activity 13.
+[2026.12.10-12.39.44:857][276]LogTemp: Display: Verified L75's pit trigger lowers the passage platform.
+[2026.12.10-12.39.44:861][278]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.10-12.39.44:862][278]LogTemp: Display: Used WAD flight item 805 for 57.14 seconds.
+[2026.12.10-12.39.44:899][296]LogTemp: Display: Ran imported WAD script activity 13.
+[2026.12.10-12.39.46:010][858]LogTemp: Display: Collected WAD item type 805. Count 1.
+[2026.12.10-12.39.46:012][859]LogTemp: Display: Verified L75's authored flight potion in the pit.
+[2026.12.10-12.39.46:043][875]LogTemp: Display: Collected WAD item type 805. Count 2.
+[2026.12.10-12.39.46:045][876]LogTemp: Display: Verified L75's second authored pit flight potion.
+[2026.12.10-12.39.49:542][623]LogTemp: Display: WAD generator 4 released item 805 (1/40).
+[2026.12.10-12.39.51:690][709]LogTemp: Display: Verified L75's two collected flight potions are carried out of the pit.
+[2026.12.10-12.39.54:888][161]LogTemp: Display: L75 Walk 51 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 139 at 138.9 units; continuing the original route between casts, no kill claimed. HP 3070, MP 5600.
+[2026.12.10-12.39.54:889][161]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.54:889][161]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.54:984][205]LogTemp: Display: L75 Walk 51 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 139 at 106.3 units; continuing the original route between casts, no kill claimed. HP 3070, MP 5500.
+[2026.12.10-12.39.54:984][205]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.54:984][205]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.55:170][279]LogTemp: Display: Ran imported WAD script activity 18.
+[2026.12.10-12.39.56:062][664]LogTemp: Display: L75 Walk 60 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 154 at 137.3 units; continuing the original route between casts, no kill claimed. HP 3089, MP 5600.
+[2026.12.10-12.39.56:063][664]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.56:063][664]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.56:148][697]LogTemp: Display: Evil Knight combat: boss health 3000, player health 3089, distance 39.4. Player V(X=36.63, Y=296.40, Z=29.15), boss V(X=1.50, Y=278.46, Z=43.85), ready item 0, weapon -1.
+[2026.12.10-12.39.56:148][697]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_12. Strafe 0.
+[2026.12.10-12.39.56:148][697]LogTemp: Display: Campaign combat resources: map 75, point 61, mana 5500, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-12.39.56:150][698]LogTemp: Display: L75 Walk 61 retraces 1 recorded grounded combat samples from V(X=36.09, Y=296.51, Z=29.15) toward V(X=36.63, Y=296.40, Z=29.15); pending goal V(X=-93.00, Y=322.00).
+[2026.12.10-12.39.56:176][707]LogTemp: Display: WAD melee hit: raw damage 136, critical=0.
+[2026.12.10-12.39.56:177][708]LogTemp: Display: L75 Walk 61 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 154 at 46.7 units; continuing the original route between casts, no kill claimed. HP 3089, MP 5500.
+[2026.12.10-12.39.56:178][708]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.56:178][708]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.56:180][709]LogTemp: Display: L75 Walk 61 safely rejoins the same pending goal from V(X=54.76, Y=306.28, Z=29.15); discarding 8 combat samples without advancing the objective.
+[2026.12.10-12.39.56:285][753]LogTemp: Display: L75 Walk 61 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 154 at 65.8 units; continuing the original route between casts, no kill claimed. HP 3089, MP 5400.
+[2026.12.10-12.39.56:285][753]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.56:285][753]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.56:825][978]LogTemp: Display: L75 Walk 67 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 127 at 137.4 units; continuing the original route between casts, no kill claimed. HP 3108, MP 5600.
+[2026.12.10-12.39.56:826][978]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.56:826][978]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.56:884][  6]LogTemp: Display: Evil Knight combat: boss health 3000, player health 3108, distance 56.8. Player V(X=-243.11, Y=745.59, Z=29.15), boss V(X=-293.29, Y=772.12, Z=43.85), ready item 201, weapon 201.
+[2026.12.10-12.39.56:884][  6]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_6. Strafe 0.
+[2026.12.10-12.39.56:885][  6]LogTemp: Display: Campaign combat resources: map 75, point 68, mana 5500, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-12.39.56:887][  7]LogTemp: Display: L75 Walk 68 retraces 1 recorded grounded combat samples from V(X=-243.66, Y=745.61, Z=29.15) toward V(X=-243.11, Y=745.59, Z=29.15); pending goal V(X=-379.00, Y=751.00).
+[2026.12.10-12.39.56:905][ 14]LogTemp: Display: WAD melee hit: raw damage 267, critical=0.
+[2026.12.10-12.39.56:922][ 22]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 127 at 69.6 units; continuing the original route between casts, no kill claimed. HP 3108, MP 5500.
+[2026.12.10-12.39.56:922][ 22]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.56:922][ 22]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.56:923][ 23]LogTemp: Display: L75 Walk 68 retraces 12 recorded grounded combat samples from V(X=-237.31, Y=713.12, Z=29.15) toward V(X=-237.29, Y=713.67, Z=29.15); pending goal V(X=-379.00, Y=751.00).
+[2026.12.10-12.39.56:948][ 34]LogTemp: Display: L75 Walk 68 safely rejoins the same pending goal from V(X=-237.75, Y=715.05, Z=29.15); discarding 9 combat samples without advancing the objective.
+[2026.12.10-12.39.57:030][ 67]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 127 at 28.8 units; continuing the original route between casts, no kill claimed. HP 2716, MP 5400.
+[2026.12.10-12.39.57:031][ 67]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.57:031][ 67]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.57:033][ 68]LogTemp: Display: L75 Walk 68 retraces 1 recorded grounded combat samples from V(X=-258.83, Y=727.73, Z=29.15) toward V(X=-260.38, Y=728.54, Z=29.15); pending goal V(X=-379.00, Y=751.00).
+[2026.12.10-12.39.57:137][112]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 136 at 44.5 units; continuing the original route between casts, no kill claimed. HP 2716, MP 5300.
+[2026.12.10-12.39.57:137][112]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.57:137][112]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.57:161][121]LogTemp: Display: WAD melee hit: raw damage 245, critical=0.
+[2026.12.10-12.39.57:230][157]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 136 at 29.0 units; continuing the original route between casts, no kill claimed. HP 2324, MP 5200.
+[2026.12.10-12.39.57:230][157]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.57:231][157]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.57:266][174]LogTemp: Display: WAD melee hit: raw damage 241, critical=0.
+[2026.12.10-12.39.57:321][202]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 127 at 28.8 units; continuing the original route between casts, no kill claimed. HP 2324, MP 5100.
+[2026.12.10-12.39.57:321][202]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.57:322][202]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.57:324][203]LogTemp: Display: L75 Walk 68 retraces 1 recorded grounded combat samples from V(X=-258.83, Y=727.73, Z=29.15) toward V(X=-258.83, Y=727.73, Z=29.15); pending goal V(X=-379.00, Y=751.00).
+[2026.12.10-12.39.57:371][223]LogTemp: Display: WAD generator 4 released item 805 (2/40).
+[2026.12.10-12.39.57:381][227]LogTemp: Display: WAD melee hit: raw damage 196, critical=0.
+[2026.12.10-12.39.57:383][229]LogTemp: Display: L75 Walk 68 retraces 17 recorded grounded combat samples from V(X=-238.73, Y=769.00, Z=29.15) toward V(X=-238.73, Y=769.00, Z=29.15); pending goal V(X=-379.00, Y=751.00).
+[2026.12.10-12.39.57:407][240]LogTemp: Display: L75 Walk 68 retrace interrupted by actual close attacker NativeWadGuardian_7; recording its walked branch.
+[2026.12.10-12.39.57:414][243]LogTemp: Display: L75 Walk 68 retraces 15 recorded grounded combat samples from V(X=-239.40, Y=767.25, Z=29.15) toward V(X=-239.18, Y=767.18, Z=29.15); pending goal V(X=-379.00, Y=751.00).
+[2026.12.10-12.39.57:425][248]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 136 at 58.4 units; continuing the original route between casts, no kill claimed. HP 2343, MP 5314.
+[2026.12.10-12.39.57:425][248]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.57:425][248]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.57:495][280]LogTemp: Display: L75 Walk 68 return collision: from V(X=-242.63, Y=749.55, Z=29.15) tail V(X=-246.60, Y=740.32, Z=29.15) distance 10.05; hit NativeWadGuardian_6 component CollisionCylinder at V(X=-253.15, Y=750.28, Z=31.13), hit distance 2.54, velocity V(X=-11.08, Y=-31.29), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.39.57:495][280]LogTemp: Display: Return movement support Sector_092_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-683.31, Y=-1930.65), capsule 10.00/27.00.
+[2026.12.10-12.39.57:495][280]LogTemp: Display: Return full tail to V(X=-246.60, Y=740.32, Z=29.15): hit NativeWadGuardian_6 component CollisionCylinder distance 2.538 penetrating 0 depth 0.000, point V(X=-253.15, Y=750.28, Z=31.13) normal V(X=0.95, Y=-0.31), center V(X=-267.43, Y=754.88, Z=33.00) extent V(X=20.72, Y=20.72, Z=31.00).
+[2026.12.10-12.39.57:495][280]LogTemp: Display: Return full ahead to V(X=-255.28, Y=720.16, Z=29.15): hit NativeWadGuardian_6 component CollisionCylinder distance 2.538 penetrating 0 depth 0.000, point V(X=-253.15, Y=750.28, Z=31.13) normal V(X=0.95, Y=-0.31), center V(X=-267.43, Y=754.88, Z=33.00) extent V(X=20.72, Y=20.72, Z=31.00).
+[2026.12.10-12.39.57:496][280]LogTemp: Display: Return full goal to V(X=-379.00, Y=751.00, Z=29.15): hit NativeWadGuardian_6 component CollisionCylinder distance 0.374 penetrating 0 depth 0.000, point V(X=-252.78, Y=751.68, Z=31.13) normal V(X=0.98, Y=-0.21), center V(X=-267.43, Y=754.88, Z=33.00) extent V(X=20.72, Y=20.72, Z=31.00).
+[2026.12.10-12.39.57:496][280]LogTemp: Display: L75 Walk 68 fights physically blocking return creature NativeWadGuardian_6, source type 4080, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.39.57:496][280]LogTemp: Display: L75 Walk 68 retrace interrupted by actual close attacker NativeWadGuardian_6; recording its walked branch.
+[2026.12.10-12.39.57:512][288]LogTemp: Display: WAD melee hit: raw damage 233, critical=0.
+[2026.12.10-12.39.57:516][291]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-12.39.57:517][291]LogTemp: Display: Used WAD item 801. Health 1951 -> 3970, food 799 -> 799.
+[2026.12.10-12.39.57:520][293]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 127 at 25.4 units; continuing the original route between casts, no kill claimed. HP 3970, MP 5214.
+[2026.12.10-12.39.57:520][293]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.57:521][293]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.57:523][294]LogTemp: Display: L75 Walk 68 retraces 8 recorded grounded combat samples from V(X=-242.63, Y=749.55, Z=29.15) toward V(X=-242.63, Y=749.55, Z=29.15); pending goal V(X=-379.00, Y=751.00).
+[2026.12.10-12.39.57:526][295]LogTemp: Display: L75 Walk 68 retrace interrupted by actual close attacker NativeWadGuardian_6; recording its walked branch.
+[2026.12.10-12.39.57:548][306]LogTemp: Display: Evil Knight combat: boss health 1852, player health 3970, distance 25.4. Player V(X=-242.63, Y=749.55, Z=29.15), boss V(X=-267.43, Y=754.88, Z=43.85), ready item 201, weapon 201.
+[2026.12.10-12.39.57:548][306]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_6. Strafe 0.
+[2026.12.10-12.39.57:548][306]LogTemp: Display: Campaign combat resources: map 75, point 68, mana 5114, runes [25], inventory open 0, blocking enemy NativeWadGuardian_6.
+[2026.12.10-12.39.57:611][338]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 127 at 25.4 units; continuing the original route between casts, no kill claimed. HP 3970, MP 5114.
+[2026.12.10-12.39.57:611][338]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.57:611][338]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.57:613][339]LogTemp: Display: L75 Walk 68 retraces 8 recorded grounded combat samples from V(X=-242.63, Y=749.55, Z=29.15) toward V(X=-242.63, Y=749.55, Z=29.15); pending goal V(X=-379.00, Y=751.00).
+[2026.12.10-12.39.57:615][340]LogTemp: Display: L75 Walk 68 retrace interrupted by actual close attacker NativeWadGuardian_6; recording its walked branch.
+[2026.12.10-12.39.57:619][341]LogTemp: Display: WAD melee hit: raw damage 284, critical=1.
+[2026.12.10-12.39.57:707][383]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 136 at 28.9 units; continuing the original route between casts, no kill claimed. HP 3970, MP 5014.
+[2026.12.10-12.39.57:707][383]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.57:708][383]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.57:736][394]LogTemp: Display: WAD melee hit: raw damage 186, critical=0.
+[2026.12.10-12.39.57:802][428]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 127 at 25.4 units; continuing the original route between casts, no kill claimed. HP 3970, MP 4914.
+[2026.12.10-12.39.57:802][428]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.57:802][428]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.57:804][429]LogTemp: Display: L75 Walk 68 retraces 8 recorded grounded combat samples from V(X=-242.63, Y=749.55, Z=29.15) toward V(X=-242.63, Y=749.55, Z=29.15); pending goal V(X=-379.00, Y=751.00).
+[2026.12.10-12.39.57:807][430]LogTemp: Display: L75 Walk 68 return collision: from V(X=-242.63, Y=749.55, Z=29.15) tail V(X=-246.60, Y=740.32, Z=29.15) distance 10.05; hit NativeWadGuardian_6 component CollisionCylinder at V(X=-253.15, Y=750.28, Z=31.13), hit distance 2.54, velocity V(0), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.39.57:807][430]LogTemp: Display: Return movement support Sector_092_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(0), capsule 10.00/27.00.
+[2026.12.10-12.39.57:808][430]LogTemp: Display: Return full tail to V(X=-246.60, Y=740.32, Z=29.15): hit NativeWadGuardian_6 component CollisionCylinder distance 2.538 penetrating 0 depth 0.000, point V(X=-253.15, Y=750.28, Z=31.13) normal V(X=0.95, Y=-0.31), center V(X=-267.43, Y=754.88, Z=33.00) extent V(X=21.21, Y=21.21, Z=31.00).
+[2026.12.10-12.39.57:808][430]LogTemp: Display: Return full ahead to V(X=-255.28, Y=720.16, Z=29.15): hit NativeWadGuardian_6 component CollisionCylinder distance 2.538 penetrating 0 depth 0.000, point V(X=-253.15, Y=750.28, Z=31.13) normal V(X=0.95, Y=-0.31), center V(X=-267.43, Y=754.88, Z=33.00) extent V(X=21.21, Y=21.21, Z=31.00).
+[2026.12.10-12.39.57:808][430]LogTemp: Display: Return full goal to V(X=-379.00, Y=751.00, Z=29.15): hit NativeWadGuardian_6 component CollisionCylinder distance 0.374 penetrating 0 depth 0.000, point V(X=-252.78, Y=751.68, Z=31.13) normal V(X=0.98, Y=-0.21), center V(X=-267.43, Y=754.88, Z=33.00) extent V(X=21.21, Y=21.21, Z=31.00).
+[2026.12.10-12.39.57:808][430]LogTemp: Display: L75 Walk 68 fights physically blocking return creature NativeWadGuardian_6, source type 4080, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.39.57:808][430]LogTemp: Display: L75 Walk 68 retrace interrupted by actual close attacker NativeWadGuardian_6; recording its walked branch.
+[2026.12.10-12.39.57:842][447]LogTemp: Display: WAD melee hit: raw damage 217, critical=0.
+[2026.12.10-12.39.57:889][473]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 136 at 28.9 units; continuing the original route between casts, no kill claimed. HP 3970, MP 4814.
+[2026.12.10-12.39.57:890][473]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.57:890][473]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.57:948][500]LogTemp: Display: WAD melee hit: raw damage 179, critical=0.
+[2026.12.10-12.39.57:983][518]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 127 at 25.4 units; continuing the original route between casts, no kill claimed. HP 3970, MP 4714.
+[2026.12.10-12.39.57:984][518]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.57:984][518]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.57:986][519]LogTemp: Display: L75 Walk 68 retraces 8 recorded grounded combat samples from V(X=-242.63, Y=749.55, Z=29.15) toward V(X=-242.63, Y=749.55, Z=29.15); pending goal V(X=-379.00, Y=751.00).
+[2026.12.10-12.39.57:988][520]LogTemp: Display: L75 Walk 68 retrace interrupted by actual close attacker NativeWadGuardian_6; recording its walked branch.
+[2026.12.10-12.39.58:066][553]LogTemp: Display: WAD melee hit: raw damage 183, critical=0.
+[2026.12.10-12.39.58:087][563]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 127 at 25.4 units; continuing the original route between casts, no kill claimed. HP 3970, MP 4614.
+[2026.12.10-12.39.58:087][563]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.58:088][563]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.58:090][564]LogTemp: Display: L75 Walk 68 retraces 8 recorded grounded combat samples from V(X=-242.63, Y=749.55, Z=29.15) toward V(X=-242.63, Y=749.55, Z=29.15); pending goal V(X=-379.00, Y=751.00).
+[2026.12.10-12.39.58:092][565]LogTemp: Display: L75 Walk 68 return collision: from V(X=-242.63, Y=749.55, Z=29.15) tail V(X=-246.60, Y=740.32, Z=29.15) distance 10.05; hit NativeWadGuardian_6 component CollisionCylinder at V(X=-253.15, Y=750.28, Z=31.13), hit distance 2.54, velocity V(0), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.39.58:092][565]LogTemp: Display: Return movement support Sector_092_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(0), capsule 10.00/27.00.
+[2026.12.10-12.39.58:093][565]LogTemp: Display: Return full tail to V(X=-246.60, Y=740.32, Z=29.15): hit NativeWadGuardian_6 component CollisionCylinder distance 2.538 penetrating 0 depth 0.000, point V(X=-253.15, Y=750.28, Z=31.13) normal V(X=0.95, Y=-0.31), center V(X=-267.43, Y=754.88, Z=33.00) extent V(X=20.33, Y=20.33, Z=31.00).
+[2026.12.10-12.39.58:093][565]LogTemp: Display: Return full ahead to V(X=-255.28, Y=720.16, Z=29.15): hit NativeWadGuardian_6 component CollisionCylinder distance 2.538 penetrating 0 depth 0.000, point V(X=-253.15, Y=750.28, Z=31.13) normal V(X=0.95, Y=-0.31), center V(X=-267.43, Y=754.88, Z=33.00) extent V(X=20.33, Y=20.33, Z=31.00).
+[2026.12.10-12.39.58:093][565]LogTemp: Display: Return full goal to V(X=-379.00, Y=751.00, Z=29.15): hit NativeWadGuardian_6 component CollisionCylinder distance 0.374 penetrating 0 depth 0.000, point V(X=-252.78, Y=751.68, Z=31.13) normal V(X=0.98, Y=-0.21), center V(X=-267.43, Y=754.88, Z=33.00) extent V(X=20.33, Y=20.33, Z=31.00).
+[2026.12.10-12.39.58:093][565]LogTemp: Display: L75 Walk 68 fights physically blocking return creature NativeWadGuardian_6, source type 4080, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.39.58:093][565]LogTemp: Display: L75 Walk 68 retrace interrupted by actual close attacker NativeWadGuardian_6; recording its walked branch.
+[2026.12.10-12.39.58:178][606]LogTemp: Display: Evil Knight combat: boss health 838, player health 3597, distance 25.4. Player V(X=-242.63, Y=749.55, Z=29.15), boss V(X=-267.43, Y=754.88, Z=43.85), ready item 201, weapon 201.
+[2026.12.10-12.39.58:178][606]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_6. Strafe 0.
+[2026.12.10-12.39.58:179][606]LogTemp: Display: Campaign combat resources: map 75, point 68, mana 4828, runes [25], inventory open 0, blocking enemy NativeWadGuardian_6.
+[2026.12.10-12.39.58:180][606]LogTemp: Display: WAD melee hit: raw damage 213, critical=0.
+[2026.12.10-12.39.58:183][608]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 127 at 25.4 units; continuing the original route between casts, no kill claimed. HP 3597, MP 4828.
+[2026.12.10-12.39.58:183][608]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.58:183][608]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.58:185][609]LogTemp: Display: L75 Walk 68 retraces 8 recorded grounded combat samples from V(X=-242.63, Y=749.55, Z=29.15) toward V(X=-242.63, Y=749.55, Z=29.15); pending goal V(X=-379.00, Y=751.00).
+[2026.12.10-12.39.58:187][610]LogTemp: Display: L75 Walk 68 retrace interrupted by actual close attacker NativeWadGuardian_6; recording its walked branch.
+[2026.12.10-12.39.58:276][653]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 136 at 28.9 units; continuing the original route between casts, no kill claimed. HP 3597, MP 4728.
+[2026.12.10-12.39.58:276][653]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.58:276][653]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.58:290][659]LogTemp: Display: WAD melee hit: raw damage 224, critical=0.
+[2026.12.10-12.39.58:370][698]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 127 at 25.4 units; continuing the original route between casts, no kill claimed. HP 3597, MP 4628.
+[2026.12.10-12.39.58:371][698]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.58:371][698]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.58:372][699]LogTemp: Display: L75 Walk 68 retraces 8 recorded grounded combat samples from V(X=-242.63, Y=749.55, Z=29.15) toward V(X=-242.63, Y=749.55, Z=29.15); pending goal V(X=-379.00, Y=751.00).
+[2026.12.10-12.39.58:374][699]LogTemp: Display: L75 Walk 68 return collision: from V(X=-242.63, Y=749.55, Z=29.15) tail V(X=-246.60, Y=740.32, Z=29.15) distance 10.05; hit NativeWadGuardian_6 component CollisionCylinder at V(X=-253.15, Y=750.28, Z=31.13), hit distance 2.54, velocity V(0), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.39.58:374][700]LogTemp: Display: Return movement support Sector_092_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(0), capsule 10.00/27.00.
+[2026.12.10-12.39.58:375][700]LogTemp: Display: Return full tail to V(X=-246.60, Y=740.32, Z=29.15): hit NativeWadGuardian_6 component CollisionCylinder distance 2.538 penetrating 0 depth 0.000, point V(X=-253.15, Y=750.28, Z=31.13) normal V(X=0.95, Y=-0.31), center V(X=-267.43, Y=754.88, Z=33.00) extent V(X=21.01, Y=21.01, Z=31.00).
+[2026.12.10-12.39.58:375][700]LogTemp: Display: Return full ahead to V(X=-255.28, Y=720.16, Z=29.15): hit NativeWadGuardian_6 component CollisionCylinder distance 2.538 penetrating 0 depth 0.000, point V(X=-253.15, Y=750.28, Z=31.13) normal V(X=0.95, Y=-0.31), center V(X=-267.43, Y=754.88, Z=33.00) extent V(X=21.01, Y=21.01, Z=31.00).
+[2026.12.10-12.39.58:375][700]LogTemp: Display: Return full goal to V(X=-379.00, Y=751.00, Z=29.15): hit NativeWadGuardian_6 component CollisionCylinder distance 0.374 penetrating 0 depth 0.000, point V(X=-252.78, Y=751.68, Z=31.13) normal V(X=0.98, Y=-0.21), center V(X=-267.43, Y=754.88, Z=33.00) extent V(X=21.01, Y=21.01, Z=31.00).
+[2026.12.10-12.39.58:375][700]LogTemp: Display: L75 Walk 68 fights physically blocking return creature NativeWadGuardian_6, source type 4080, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.39.58:375][700]LogTemp: Display: L75 Walk 68 retrace interrupted by actual close attacker NativeWadGuardian_6; recording its walked branch.
+[2026.12.10-12.39.58:402][712]LogTemp: Display: WAD melee hit: raw damage 252, critical=0.
+[2026.12.10-12.39.58:465][743]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 136 at 28.9 units; continuing the original route between casts, no kill claimed. HP 3597, MP 4528.
+[2026.12.10-12.39.58:465][743]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.58:465][743]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.58:512][765]LogTemp: Display: WAD melee hit: raw damage 146, critical=0.
+[2026.12.10-12.39.58:558][788]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 136 at 28.9 units; continuing the original route between casts, no kill claimed. HP 3597, MP 4428.
+[2026.12.10-12.39.58:559][788]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.58:559][788]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.58:621][818]LogTemp: Display: Released source creature treasure: type 204, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.10-12.39.58:622][818]LogTemp: Display: Defeated the authored Evil Knight.
+[2026.12.10-12.39.58:622][819]LogTemp: Display: WAD melee hit: raw damage 166, critical=0.
+[2026.12.10-12.39.58:622][819]LogTemp: Display: L75 Walk 68 retraces 8 recorded grounded combat samples from V(X=-242.63, Y=749.55, Z=29.15) toward V(X=-242.63, Y=749.55, Z=29.15); pending goal V(X=-379.00, Y=751.00).
+[2026.12.10-12.39.58:636][826]LogTemp: Display: L75 Walk 68 return collision: from V(X=-243.73, Y=747.01, Z=29.15) tail V(X=-248.35, Y=737.68, Z=29.15) distance 10.41; hit NativeWadGuardian_7 component CollisionCylinder at V(X=-250.25, Y=737.96, Z=31.21), hit distance 1.17, velocity V(X=-13.12, Y=-30.49), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.39.58:636][826]LogTemp: Display: Return movement support Sector_092_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-809.59, Y=-1881.19), capsule 10.00/27.00.
+[2026.12.10-12.39.58:636][826]LogTemp: Display: Return full tail to V(X=-248.35, Y=737.68, Z=29.15): hit NativeWadGuardian_7 component CollisionCylinder distance 1.170 penetrating 0 depth 0.000, point V(X=-250.25, Y=737.96, Z=31.21) normal V(X=0.60, Y=0.80), center V(X=-259.25, Y=725.96, Z=33.15) extent V(X=20.82, Y=20.82, Z=31.00).
+[2026.12.10-12.39.58:636][826]LogTemp: Display: Return full ahead to V(X=-257.95, Y=718.34, Z=29.15): hit NativeWadGuardian_7 component CollisionCylinder distance 1.170 penetrating 0 depth 0.000, point V(X=-250.25, Y=737.96, Z=31.21) normal V(X=0.60, Y=0.80), center V(X=-259.25, Y=725.96, Z=33.15) extent V(X=20.82, Y=20.82, Z=31.00).
+[2026.12.10-12.39.58:637][826]LogTemp: Display: Return full goal to V(X=-379.00, Y=751.00, Z=29.15): hit NativeWadGuardian_7 component CollisionCylinder distance 2.130 penetrating 0 depth 0.000, point V(X=-251.21, Y=738.63, Z=31.21) normal V(X=0.54, Y=0.84), center V(X=-259.25, Y=725.96, Z=33.15) extent V(X=20.82, Y=20.82, Z=31.00).
+[2026.12.10-12.39.58:637][826]LogTemp: Display: L75 Walk 68 fights physically blocking return creature NativeWadGuardian_7, source type 4080, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.39.58:637][826]LogTemp: Display: L75 Walk 68 retrace interrupted by actual close attacker NativeWadGuardian_7; recording its walked branch.
+[2026.12.10-12.39.58:651][833]LogTemp: Display: L75 Walk 68 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 136 at 32.6 units; continuing the original route between casts, no kill claimed. HP 3597, MP 4328.
+[2026.12.10-12.39.58:652][833]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.58:652][833]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.58:654][834]LogTemp: Display: L75 Walk 68 safely rejoins the same pending goal from V(X=-245.74, Y=757.99, Z=29.15); discarding 11 combat samples without advancing the objective.
+[2026.12.10-12.39.58:752][878]LogTemp: Display: L75 Walk 69 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 136 at 78.4 units; continuing the original route between casts, no kill claimed. HP 3597, MP 4228.
+[2026.12.10-12.39.58:752][878]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.58:752][878]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.58:851][923]LogTemp: Display: L75 Walk 71 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 136 at 54.8 units; continuing the original route between casts, no kill claimed. HP 3597, MP 4128.
+[2026.12.10-12.39.58:851][923]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.58:851][923]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.58:964][968]LogTemp: Display: L75 Walk 72 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 136 at 64.4 units; continuing the original route between casts, no kill claimed. HP 3616, MP 4342.
+[2026.12.10-12.39.58:965][968]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.39.58:965][968]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.39.59:566][218]LogTemp: Display: Ran imported WAD script activity 14.
+[2026.12.10-12.39.59:808][322]LogTemp: Display: Verified L75's exit switch lowers the first lift.
+[2026.12.10-12.40.00:327][560]LogTemp: Display: L75 Walk 80 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 137 at 139.3 units; continuing the original route between casts, no kill claimed. HP 2655, MP 4556.
+[2026.12.10-12.40.00:327][560]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.00:327][560]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.00:416][604]LogTemp: Display: L75 Walk 80 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 138 at 76.3 units; continuing the original route between casts, no kill claimed. HP 2655, MP 4456.
+[2026.12.10-12.40.00:416][604]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.00:416][604]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.00:991][848]LogTemp: Display: L75 Walk 83 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 91 at 139.1 units; continuing the original route between casts, no kill claimed. HP 2674, MP 4670.
+[2026.12.10-12.40.00:991][848]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.00:991][849]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.01:058][877]LogTemp: Display: L75 Walk 83 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 91 at 43.1 units; continuing the original route between casts, no kill claimed. HP 2674, MP 4570.
+[2026.12.10-12.40.01:058][877]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.01:058][877]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.01:164][922]LogTemp: Display: L75 Walk 85 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 91 at 58.3 units; continuing the original route between casts, no kill claimed. HP 2674, MP 4470.
+[2026.12.10-12.40.01:164][922]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.01:164][922]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.01:280][967]LogTemp: Display: L75 Walk 86 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 91 at 43.3 units; continuing the original route between casts, no kill claimed. HP 2674, MP 4370.
+[2026.12.10-12.40.01:280][967]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.01:281][967]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.01:400][ 12]LogTemp: Display: L75 Walk 87 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 91 at 108.9 units; continuing the original route between casts, no kill claimed. HP 2674, MP 4270.
+[2026.12.10-12.40.01:401][ 12]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.01:401][ 12]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.01:509][ 57]LogTemp: Display: L75 Walk 89 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 91 at 66.0 units; continuing the original route between casts, no kill claimed. HP 2693, MP 4483.
+[2026.12.10-12.40.01:509][ 57]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.01:509][ 57]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.01:619][102]LogTemp: Display: L75 Walk 90 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 91 at 92.6 units; continuing the original route between casts, no kill claimed. HP 2693, MP 4383.
+[2026.12.10-12.40.01:619][102]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.01:619][102]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.01:643][112]LogTemp: Display: Entered WAD level link sector 102 (thing 140), loading /Game/Maps/L10.
+[2026.12.10-12.40.01:643][112]LogTemp: Display: Archived WAD level /Game/Maps/L75 on departure.
+[2026.12.10-12.40.01:803][113]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.10-12.40.01:832][113]LogTemp: Display: Initialized cached source support for74 authored pickups from87 solid scenery records.
+[2026.12.10-12.40.01:868][114]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L10.
+[2026.12.10-12.40.01:868][114]LogTemp: Display: Verified campaign arrival at L10.
+[2026.12.10-12.40.01:877][117]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-12.40.01:877][117]LogTemp: Display: Cast Rejuvenate. Mana 4233 -> 3233, health 2693 -> 3193.
+[2026.12.10-12.40.02:237][260]LogTemp: Display: L10 Walk 6 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 176 at 132.3 units; continuing the original route between casts, no kill claimed. HP 2703, MP 3183.
+[2026.12.10-12.40.02:237][260]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-12.40.02:346][305]LogTemp: Display: L10 Walk 7 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 176 at 119.0 units; continuing the original route between casts, no kill claimed. HP 2703, MP 3133.
+[2026.12.10-12.40.02:346][305]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.02:346][305]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.02:529][380]LogTemp: Display: L10 Walk 8 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 178 at 136.7 units; continuing the original route between casts, no kill claimed. HP 2703, MP 3033.
+[2026.12.10-12.40.02:530][380]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.02:530][380]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.02:758][474]LogTemp: Display: L10 Walk 11 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 178 at 111.6 units; continuing the original route between casts, no kill claimed. HP 2722, MP 3246.
+[2026.12.10-12.40.02:759][474]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.02:759][474]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.03:096][621]LogTemp: Display: Ran imported WAD script activity 15.
+[2026.12.10-12.40.03:360][721]LogTemp: Display: Verified L10's first switch lowers the key platform to Z100.
+[2026.12.10-12.40.03:728][879]LogTemp: Display: L10 Walk 16 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 178 at 137.3 units; continuing the original route between casts, no kill claimed. HP 2741, MP 3459.
+[2026.12.10-12.40.03:729][879]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.03:729][879]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.04:058][ 28]LogTemp: Display: L10 Walk 18 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 177 at 139.9 units; continuing the original route between casts, no kill claimed. HP 2741, MP 3359.
+[2026.12.10-12.40.04:058][ 28]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.04:059][ 28]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.04:162][ 73]LogTemp: Display: L10 Walk 18 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 177 at 53.7 units; continuing the original route between casts, no kill claimed. HP 2741, MP 3259.
+[2026.12.10-12.40.04:162][ 73]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.04:163][ 73]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.05:398][593]LogTemp: Display: L10 Walk 23 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 189 at 104.8 units; continuing the original route between casts, no kill claimed. HP 2778, MP 3785.
+[2026.12.10-12.40.05:399][593]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.05:400][593]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.05:501][638]LogTemp: Display: L10 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 189 at 69.6 units; continuing the original route between casts, no kill claimed. HP 2778, MP 3685.
+[2026.12.10-12.40.05:502][638]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.05:502][638]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.06:165][913]LogTemp: Display: Ran imported WAD script activity 16.
+[2026.12.10-12.40.06:459][ 32]LogTemp: Display: Verified L10's second switch lowers the key platform to Z0.
+[2026.12.10-12.40.07:832][588]LogTemp: Display: Collected WAD item type 801. Count 6.
+[2026.12.10-12.40.07:832][588]LogTemp: Display: Verified L10's western platform healing potion.
+[2026.12.10-12.40.07:834][589]LogTemp: Display: Collected WAD item type 262. Count 1.
+[2026.12.10-12.40.07:837][590]LogTemp: Display: Verified the original L10 platform key.
+[2026.12.10-12.40.07:901][614]LogTemp: Display: Collected WAD item type 801. Count 7.
+[2026.12.10-12.40.07:903][615]LogTemp: Display: Verified L10's eastern platform healing potion.
+[2026.12.10-12.40.08:102][693]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-12.40.08:102][693]LogTemp: Display: Used WAD item 801. Health 872 -> 3372, food 787 -> 787.
+[2026.12.10-12.40.08:246][751]LogTemp: Display: L10 Walk 43 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 184 at 77.4 units; continuing the original route between casts, no kill claimed. HP 3127, MP 4522.
+[2026.12.10-12.40.08:247][751]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.08:247][751]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.08:353][796]LogTemp: Display: L10 Walk 44 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 183 at 83.9 units; continuing the original route between casts, no kill claimed. HP 3127, MP 4422.
+[2026.12.10-12.40.08:353][796]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.08:354][796]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.08:461][841]LogTemp: Display: L10 Walk 44 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 169 at 140.0 units; continuing the original route between casts, no kill claimed. HP 3127, MP 4322.
+[2026.12.10-12.40.08:461][841]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.08:461][841]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.09:405][232]LogTemp: Display: Entered WAD level link sector 138 (thing 234), loading /Game/Maps/L12.
+[2026.12.10-12.40.09:405][232]LogTemp: Display: Archived WAD level /Game/Maps/L10 on departure.
+[2026.12.10-12.40.09:630][233]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.10-12.40.09:673][233]LogTemp: Display: Initialized cached source support for117 authored pickups from263 solid scenery records.
+[2026.12.10-12.40.09:711][234]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L12.
+[2026.12.10-12.40.09:711][234]LogTemp: Display: Verified campaign arrival at L12.
+[2026.12.10-12.40.09:727][237]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-12.40.09:727][237]LogTemp: Display: Cast Rejuvenate. Mana 4484 -> 3484, health 3145 -> 3645.
+[2026.12.10-12.40.19:386][307]LogTemp: Display: L12 Walk 6 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 497 at 897.0 units; continuing the original route between casts, no kill claimed. HP 3735, MP 4991.
+[2026.12.10-12.40.19:387][307]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.19:387][307]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.20:215][471]LogTemp: Display: L12 Walk 6 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 499 at 140.8 units; continuing the original route between casts, no kill claimed. HP 3753, MP 5202.
+[2026.12.10-12.40.20:215][471]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.20:215][471]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.21:151][651]LogTemp: Display: L12 Walk 7 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 499 at 308.1 units; continuing the original route between casts, no kill claimed. HP 3655, MP 5102.
+[2026.12.10-12.40.21:151][651]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.21:151][651]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.25:177][484]LogTemp: Display: Collected WAD item type 317. Count 1.
+[2026.12.10-12.40.25:178][485]LogTemp: Display: Verified the original L12 Cleric Rune 9.
+[2026.12.10-12.40.26:256][720]LogTemp: Display: WAD activity changed mana from 5600 to 5300 (authored drain 300).
+[2026.12.10-12.40.26:586][799]LogTemp: Display: Collected WAD item type 257. Count 1.
+[2026.12.10-12.40.26:590][800]LogTemp: Display: Verified the original L12 key.
+[2026.12.10-12.40.29:378][398]LogTemp: Display: L12 Walk 36 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 499 at 608.1 units; continuing the original route between casts, no kill claimed. HP 3451, MP 5600.
+[2026.12.10-12.40.29:378][398]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.29:378][398]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.30:380][591]LogTemp: Display: L12 Walk 37 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 497 at 999.7 units; continuing the original route between casts, no kill claimed. HP 3469, MP 5600.
+[2026.12.10-12.40.30:381][591]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.30:381][591]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.30:812][673]LogTemp: Display: L12 Walk 37 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 498 at 190.1 units; continuing the original route between casts, no kill claimed. HP 3469, MP 5500.
+[2026.12.10-12.40.30:813][673]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.30:813][673]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.31:330][771]LogTemp: Display: L12 Walk 37 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 497 at 481.0 units; continuing the original route between casts, no kill claimed. HP 3469, MP 5400.
+[2026.12.10-12.40.31:330][771]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.31:330][771]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.32:265][951]LogTemp: Display: L12 Walk 38 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 497 at 301.1 units; continuing the original route between casts, no kill claimed. HP 3487, MP 5600.
+[2026.12.10-12.40.32:265][951]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.32:265][951]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.33:352][165]LogTemp: Display: L12 Walk 41 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 496 at 405.4 units; continuing the original route between casts, no kill claimed. HP 3487, MP 5500.
+[2026.12.10-12.40.33:352][165]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.33:353][165]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.33:861][266]LogTemp: Display: L12 Walk 43 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 495 at 204.8 units; continuing the original route between casts, no kill claimed. HP 3487, MP 5400.
+[2026.12.10-12.40.33:861][266]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.33:861][266]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.33:973][291]LogTemp: Display: Collected WAD item type 801. Count 7.
+[2026.12.10-12.40.33:977][292]LogTemp: Display: Verified L12's healing potion before the key door.
+[2026.12.10-12.40.34:762][446]LogTemp: Display: L12 Walk 49 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 495 at 108.9 units; continuing the original route between casts, no kill claimed. HP 2917, MP 5600.
+[2026.12.10-12.40.34:762][446]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.34:762][446]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.34:996][495]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.10-12.40.35:288][555]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.10-12.40.35:289][556]LogTemp: Display: Verified L12's timed plate raises the passage floor.
+[2026.12.10-12.40.35:635][626]LogTemp: Display: L12 Walk 53 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 495 at 211.3 units; continuing the original route between casts, no kill claimed. HP 2917, MP 5500.
+[2026.12.10-12.40.35:636][626]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.35:636][626]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.36:472][806]LogTemp: Display: L12 Walk 54 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 495 at 730.2 units; continuing the original route between casts, no kill claimed. HP 2837, MP 5600.
+[2026.12.10-12.40.36:473][806]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.36:473][806]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.36:592][833]LogTemp: Display: Ran imported WAD script activity 7.
+[2026.12.10-12.40.38:169][155]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.10-12.40.38:880][297]LogTemp: Display: Ran imported WAD script activity 5.
+[2026.12.10-12.40.39:786][477]LogTemp: Display: Verified L12's lower corridor opens the descent.
+[2026.12.10-12.40.43:969][402]LogTemp: Display: Ran imported WAD script activity 12.
+[2026.12.10-12.40.44:457][492]LogTemp: Display: Launched WAD script missile 4005 from X=-2727.000 Y=3606.000 Z=-550.000.
+[2026.12.10-12.40.46:566][903]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.10-12.40.46:566][903]LogTemp: Display: Cast Insulate for 1000 mana.
+[2026.12.10-12.40.47:310][ 52]LogTemp: Display: L12 Walk 97 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 990.6 units; continuing the original route between casts, no kill claimed. HP 2027, MP 4475.
+[2026.12.10-12.40.47:310][ 52]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.47:310][ 52]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.47:819][171]LogTemp: Display: Ran imported WAD script activity 11.
+[2026.12.10-12.40.47:819][171]LogTemp: Display: Launched WAD script missile 4016 from X=-3450.000 Y=3607.000 Z=-630.000.
+[2026.12.10-12.40.47:915][191]LogTemp: Display: L12 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 581 at 76.0 units; continuing the original route between casts, no kill claimed. HP 2045, MP 4683.
+[2026.12.10-12.40.47:916][191]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.47:916][191]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.48:229][262]LogTemp: Display: Launched WAD script missile 4005 from X=-2802.000 Y=3686.000 Z=-630.000.
+[2026.12.10-12.40.48:229][262]LogTemp: Display: Launched WAD script missile 4005 from X=-2802.000 Y=3523.000 Z=-630.000.
+[2026.12.10-12.40.48:499][332]LogTemp: Display: Exiguus combat: boss health 10000, player health 2045, distance 49.3. Player V(X=-3532.94, Y=3606.98, Z=-540.08), boss V(X=-3581.97, Y=3602.24, Z=-515.69), ready item 0, weapon -1.
+[2026.12.10-12.40.48:499][332]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.10-12.40.48:499][332]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 4583, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-12.40.48:503][333]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 49.2 units; continuing the original route between casts, no kill claimed. HP 2045, MP 4583.
+[2026.12.10-12.40.48:504][333]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.48:504][333]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.48:509][334]LogTemp: Display: L12 Walk 99 retraces 1 recorded grounded combat samples from V(X=-3533.12, Y=3607.04, Z=-540.08) toward V(X=-3532.94, Y=3606.98, Z=-540.08); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.40.48:560][343]LogTemp: Display: WAD melee hit: raw damage 230, critical=0.
+[2026.12.10-12.40.48:607][353]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-12.40.48:607][353]LogTemp: Display: Used WAD item 801. Health 1849 -> 3970, food 764 -> 764.
+[2026.12.10-12.40.48:739][378]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 581 at 342.0 units; continuing the original route between casts, no kill claimed. HP 3970, MP 4483.
+[2026.12.10-12.40.48:739][378]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.48:739][378]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.48:832][396]LogTemp: Display: WAD melee hit: raw damage 264, critical=0.
+[2026.12.10-12.40.48:963][423]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 580 at 314.0 units; continuing the original route between casts, no kill claimed. HP 3970, MP 4383.
+[2026.12.10-12.40.48:963][423]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.48:963][423]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.49:095][449]LogTemp: Display: WAD melee hit: raw damage 155, critical=0.
+[2026.12.10-12.40.49:183][468]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 80 at 380.6 units; continuing the original route between casts, no kill claimed. HP 3970, MP 4283.
+[2026.12.10-12.40.49:184][468]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.49:184][468]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.49:355][502]LogTemp: Display: WAD melee hit: raw damage 172, critical=0.
+[2026.12.10-12.40.49:406][513]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 74.8 units; continuing the original route between casts, no kill claimed. HP 3970, MP 4491.
+[2026.12.10-12.40.49:407][513]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.49:407][513]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.49:412][514]LogTemp: Display: L12 Walk 99 retraces 64 recorded grounded combat samples from V(X=-3365.35, Y=3626.00, Z=-570.85) toward V(X=-3365.90, Y=3625.94, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.40.49:572][547]LogTemp: Display: WAD generator 1000 released Electric Skeleton (1/50).
+[2026.12.10-12.40.49:624][558]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 79 at 420.5 units; continuing the original route between casts, no kill claimed. HP 3578, MP 4391.
+[2026.12.10-12.40.49:625][558]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.49:625][558]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.49:662][566]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3391.45, Y=3623.14, Z=-570.85) tail V(X=-3402.02, Y=3621.98, Z=-570.85) distance 10.64; hit NativeWadGuardian_0 component CollisionCylinder at V(X=-3404.32, Y=3621.73, Z=-567.03), hit distance 2.95, velocity V(X=-33.00, Y=-3.62), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.40.49:662][566]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-2035.79, Y=-223.31), capsule 10.00/27.00.
+[2026.12.10-12.40.49:662][566]LogTemp: Display: Return full tail to V(X=-3402.02, Y=3621.98, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 2.953 penetrating 0 depth 0.000, point V(X=-3404.32, Y=3621.73, Z=-567.03) normal V(X=0.99, Y=0.11), center V(X=-3429.18, Y=3619.00, Z=-565.35) extent V(X=34.92, Y=34.92, Z=32.50).
+[2026.12.10-12.40.49:662][566]LogTemp: Display: Return full ahead to V(X=-3423.26, Y=3619.65, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 2.953 penetrating 0 depth 0.000, point V(X=-3404.32, Y=3621.73, Z=-567.03) normal V(X=0.99, Y=0.11), center V(X=-3429.18, Y=3619.00, Z=-565.35) extent V(X=34.92, Y=34.92, Z=32.50).
+[2026.12.10-12.40.49:662][566]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 3.056 penetrating 0 depth 0.000, point V(X=-3404.39, Y=3622.26, Z=-567.03) normal V(X=0.99, Y=0.13), center V(X=-3429.18, Y=3619.00, Z=-565.35) extent V(X=34.92, Y=34.92, Z=32.50).
+[2026.12.10-12.40.49:662][566]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_0, source type 0, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.40.49:663][566]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.40.49:704][574]LogTemp: Display: WAD melee hit: raw damage 226, critical=0.
+[2026.12.10-12.40.49:850][604]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 0 at 32.2 units; continuing the original route between casts, no kill claimed. HP 3578, MP 4291.
+[2026.12.10-12.40.49:850][604]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.49:850][604]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.49:962][627]LogTemp: Display: WAD melee hit: raw damage 478, critical=1.
+[2026.12.10-12.40.49:962][628]LogTemp: Display: L12 Walk 99 retraces 81 recorded grounded combat samples from V(X=-3327.96, Y=3674.41, Z=-570.85) toward V(X=-3327.96, Y=3674.41, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.40.50:056][647]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_112; recording its walked branch.
+[2026.12.10-12.40.50:056][647]LogTemp: Display: Electric Skeleton combat: boss health 2524, player health 3578, distance 25.8. Player V(X=-3333.18, Y=3670.90, Z=-570.85), boss V(X=-3346.38, Y=3648.74, Z=-546.55), ready item 201, weapon 201.
+[2026.12.10-12.40.50:056][647]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_112. Strafe 0.
+[2026.12.10-12.40.50:056][647]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 4191, runes [25], inventory open 0, blocking enemy NativeWadGuardian_112.
+[2026.12.10-12.40.50:065][649]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 580 at 196.7 units; continuing the original route between casts, no kill claimed. HP 3578, MP 4191.
+[2026.12.10-12.40.50:066][649]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.50:066][649]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.50:233][680]LogTemp: Display: WAD melee hit: raw damage 243, critical=0.
+[2026.12.10-12.40.50:297][694]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 581 at 115.5 units; continuing the original route between casts, no kill claimed. HP 3578, MP 4091.
+[2026.12.10-12.40.50:298][694]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.50:298][694]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.50:486][733]LogTemp: Display: WAD melee hit: raw damage 237, critical=0.
+[2026.12.10-12.40.50:512][739]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 85.5 units; continuing the original route between casts, no kill claimed. HP 3578, MP 3991.
+[2026.12.10-12.40.50:513][739]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.50:513][739]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.50:738][784]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 0 at 70.8 units; continuing the original route between casts, no kill claimed. HP 3578, MP 3891.
+[2026.12.10-12.40.50:739][784]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.50:739][784]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.50:744][785]LogTemp: Display: L12 Walk 99 retraces 131 recorded grounded combat samples from V(X=-3238.65, Y=3790.60, Z=-570.85) toward V(X=-3239.74, Y=3790.40, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.40.50:973][830]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3258.07, Y=3781.52, Z=-570.85) tail V(X=-3267.43, Y=3778.66, Z=-570.85) distance 9.80; hit NativeWadGuardian_0 component CollisionCylinder at V(X=-3268.66, Y=3778.02, Z=-567.03), hit distance 1.15, velocity V(X=-31.69, Y=-9.88), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.40.50:973][830]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-1955.22, Y=-609.43), capsule 10.00/27.00.
+[2026.12.10-12.40.50:973][830]LogTemp: Display: Return full tail to V(X=-3267.43, Y=3778.66, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 1.155 penetrating 0 depth 0.000, point V(X=-3268.66, Y=3778.02, Z=-567.03) normal V(X=0.95, Y=0.32), center V(X=-3292.38, Y=3770.12, Z=-565.35) extent V(X=26.16, Y=26.16, Z=32.50).
+[2026.12.10-12.40.50:973][830]LogTemp: Display: Return full ahead to V(X=-3288.67, Y=3772.17, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 1.155 penetrating 0 depth 0.000, point V(X=-3268.66, Y=3778.02, Z=-567.03) normal V(X=0.95, Y=0.32), center V(X=-3292.38, Y=3770.12, Z=-565.35) extent V(X=26.16, Y=26.16, Z=32.50).
+[2026.12.10-12.40.50:973][830]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 1.159 penetrating 0 depth 0.000, point V(X=-3268.67, Y=3778.07, Z=-567.03) normal V(X=0.95, Y=0.32), center V(X=-3292.38, Y=3770.12, Z=-565.35) extent V(X=26.16, Y=26.16, Z=32.50).
+[2026.12.10-12.40.50:973][830]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_0, source type 0, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.40.50:974][830]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.40.51:022][839]LogTemp: Display: WAD melee hit: raw damage 210, critical=0.
+[2026.12.10-12.40.51:101][855]LogTemp: Display: L12 Walk 99 retraces 134 recorded grounded combat samples from V(X=-3220.62, Y=3794.10, Z=-570.85) toward V(X=-3221.15, Y=3793.93, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.40.51:145][864]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_112; recording its walked branch.
+[2026.12.10-12.40.51:250][884]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 79 at 615.6 units; continuing the original route between casts, no kill claimed. HP 3204, MP 4099.
+[2026.12.10-12.40.51:250][884]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.51:250][884]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.51:298][893]LogTemp: Display: WAD melee hit: raw damage 261, critical=0.
+[2026.12.10-12.40.51:474][929]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 581 at 112.7 units; continuing the original route between casts, no kill claimed. HP 3204, MP 3999.
+[2026.12.10-12.40.51:475][929]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.51:475][929]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.51:566][946]LogTemp: Display: WAD melee hit: raw damage 217, critical=0.
+[2026.12.10-12.40.51:567][947]LogTemp: Display: Electric Skeleton combat: boss health 1601, player health 3204, distance 69.5. Player V(X=-3110.94, Y=3804.02, Z=-570.85), boss V(X=-3179.77, Y=3794.07, Z=-546.55), ready item 201, weapon 201.
+[2026.12.10-12.40.51:567][947]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_112. Strafe 0.
+[2026.12.10-12.40.51:567][947]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 3899, runes [25], inventory open 0, blocking enemy NativeWadGuardian_112.
+[2026.12.10-12.40.51:690][974]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 0 at 73.7 units; continuing the original route between casts, no kill claimed. HP 3204, MP 3899.
+[2026.12.10-12.40.51:691][974]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.51:691][974]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.51:695][975]LogTemp: Display: L12 Walk 99 retraces 175 recorded grounded combat samples from V(X=-3094.94, Y=3805.12, Z=-570.85) toward V(X=-3095.49, Y=3805.05, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.40.51:901][ 19]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 580 at 109.6 units; continuing the original route between casts, no kill claimed. HP 3204, MP 3799.
+[2026.12.10-12.40.51:901][ 19]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.51:901][ 19]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.52:115][ 64]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 79 at 637.9 units; continuing the original route between casts, no kill claimed. HP 3204, MP 3699.
+[2026.12.10-12.40.52:115][ 64]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.52:115][ 64]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.52:120][ 64]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3139.88, Y=3802.50, Z=-570.85) tail V(X=-3150.74, Y=3801.52, Z=-570.85) distance 10.90; hit NativeWadGuardian_112 component CollisionCylinder at V(X=-3152.90, Y=3799.60, Z=-566.17), hit distance 3.38, velocity V(X=-31.24, Y=-3.08), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.40.52:120][ 65]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(0), capsule 10.00/27.00.
+[2026.12.10-12.40.52:120][ 65]LogTemp: Display: Return full tail to V(X=-3150.74, Y=3801.52, Z=-570.85): hit NativeWadGuardian_112 component CollisionCylinder distance 3.380 penetrating 0 depth 0.000, point V(X=-3152.90, Y=3799.60, Z=-566.17) normal V(X=0.97, Y=0.26), center V(X=-3167.38, Y=3795.70, Z=-559.85) extent V(X=15.57, Y=15.57, Z=38.00).
+[2026.12.10-12.40.52:120][ 65]LogTemp: Display: Return full ahead to V(X=-3171.75, Y=3799.62, Z=-570.85): hit NativeWadGuardian_112 component CollisionCylinder distance 3.380 penetrating 0 depth 0.000, point V(X=-3152.90, Y=3799.60, Z=-566.17) normal V(X=0.97, Y=0.26), center V(X=-3167.38, Y=3795.70, Z=-559.85) extent V(X=15.57, Y=15.57, Z=38.00).
+[2026.12.10-12.40.52:120][ 65]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_112 component CollisionCylinder distance 3.336 penetrating 0 depth 0.000, point V(X=-3152.83, Y=3799.34, Z=-566.17) normal V(X=0.97, Y=0.24), center V(X=-3167.38, Y=3795.70, Z=-559.85) extent V(X=15.57, Y=15.57, Z=38.00).
+[2026.12.10-12.40.52:121][ 65]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_112, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.40.52:121][ 65]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_112; recording its walked branch.
+[2026.12.10-12.40.52:164][ 73]LogTemp: Display: WAD melee hit: raw damage 160, critical=0.
+[2026.12.10-12.40.52:409][126]LogTemp: Display: WAD melee hit: raw damage 136, critical=0.
+[2026.12.10-12.40.52:648][179]LogTemp: Display: WAD melee hit: raw damage 254, critical=0.
+[2026.12.10-12.40.52:739][199]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 580 at 29.0 units; continuing the original route between casts, no kill claimed. HP 2910, MP 3599.
+[2026.12.10-12.40.52:740][199]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.52:740][199]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.52:897][232]LogTemp: Display: WAD melee hit: raw damage 161, critical=0.
+[2026.12.10-12.40.52:960][247]LogTemp: Display: Electric Skeleton combat: boss health 925, player health 2928, distance 72.6. Player V(X=-3095.30, Y=3804.09, Z=-570.85), boss V(X=-3167.38, Y=3795.70, Z=-546.55), ready item 201, weapon 201.
+[2026.12.10-12.40.52:960][247]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_112. Strafe 0.
+[2026.12.10-12.40.52:960][247]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 3806, runes [25], inventory open 0, blocking enemy NativeWadGuardian_112.
+[2026.12.10-12.40.53:152][285]LogTemp: Display: WAD melee hit: raw damage 241, critical=0.
+[2026.12.10-12.40.53:398][338]LogTemp: Display: WAD melee hit: raw damage 161, critical=0.
+[2026.12.10-12.40.53:586][379]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 580 at 29.0 units; continuing the original route between casts, no kill claimed. HP 2340, MP 3806.
+[2026.12.10-12.40.53:586][379]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.53:587][379]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.53:647][391]LogTemp: Display: WAD melee hit: raw damage 267, critical=0.
+[2026.12.10-12.40.53:798][424]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 0 at 86.1 units; continuing the original route between casts, no kill claimed. HP 2340, MP 3706.
+[2026.12.10-12.40.53:799][424]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.53:799][424]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.53:803][425]LogTemp: Display: L12 Walk 99 retraces 178 recorded grounded combat samples from V(X=-3084.30, Y=3803.92, Z=-570.85) toward V(X=-3083.75, Y=3803.97, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.40.53:931][451]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3097.61, Y=3803.67, Z=-570.85) tail V(X=-3109.28, Y=3803.57, Z=-570.85) distance 11.67; hit NativeWadGuardian_23 component CollisionCylinder at V(X=-3107.19, Y=3796.29, Z=-566.24), hit distance 2.81, velocity V(X=-33.19, Y=-0.48), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.40.53:931][451]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-2047.78, Y=-29.75), capsule 10.00/27.00.
+[2026.12.10-12.40.53:931][451]LogTemp: Display: Return full tail to V(X=-3109.28, Y=3803.57, Z=-570.85): hit NativeWadGuardian_23 component CollisionCylinder distance 2.806 penetrating 0 depth 0.000, point V(X=-3107.19, Y=3796.29, Z=-566.24) normal V(X=0.68, Y=0.74), center V(X=-3117.35, Y=3785.25, Z=-560.00) extent V(X=19.91, Y=19.91, Z=38.00).
+[2026.12.10-12.40.53:932][451]LogTemp: Display: Return full ahead to V(X=-3129.61, Y=3803.41, Z=-570.85): hit NativeWadGuardian_23 component CollisionCylinder distance 2.806 penetrating 0 depth 0.000, point V(X=-3107.19, Y=3796.29, Z=-566.24) normal V(X=0.68, Y=0.74), center V(X=-3117.35, Y=3785.25, Z=-560.00) extent V(X=19.91, Y=19.91, Z=38.00).
+[2026.12.10-12.40.53:932][451]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_23 component CollisionCylinder distance 2.361 penetrating 0 depth 0.000, point V(X=-3106.90, Y=3796.01, Z=-566.24) normal V(X=0.70, Y=0.72), center V(X=-3117.35, Y=3785.25, Z=-560.00) extent V(X=19.91, Y=19.91, Z=38.00).
+[2026.12.10-12.40.53:932][451]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_23, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.40.53:932][451]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_23; recording its walked branch.
+[2026.12.10-12.40.53:981][459]LogTemp: Display: WAD melee hit: raw damage 316, critical=1.
+[2026.12.10-12.40.54:257][512]LogTemp: Display: WAD melee hit: raw damage 222, critical=0.
+[2026.12.10-12.40.54:406][547]LogTemp: Display: Electric Skeleton combat: boss health 2377, player health 2340, distance 69.9. Player V(X=-3004.26, Y=3804.05, Z=-570.85), boss V(X=-3073.35, Y=3793.72, Z=-546.70), ready item 201, weapon 201.
+[2026.12.10-12.40.54:406][547]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_23. Strafe 0.
+[2026.12.10-12.40.54:406][547]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 3606, runes [25], inventory open 0, blocking enemy NativeWadGuardian_23.
+[2026.12.10-12.40.54:480][565]LogTemp: Display: WAD melee hit: raw damage 158, critical=0.
+[2026.12.10-12.40.54:680][618]LogTemp: Display: WAD melee hit: raw damage 170, critical=0.
+[2026.12.10-12.40.54:891][671]LogTemp: Display: WAD melee hit: raw damage 243, critical=0.
+[2026.12.10-12.40.55:046][713]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 580 at 69.9 units; continuing the original route between casts, no kill claimed. HP 2358, MP 3913.
+[2026.12.10-12.40.55:047][713]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.55:047][713]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.55:052][714]LogTemp: Display: L12 Walk 99 retraces 200 recorded grounded combat samples from V(X=-3004.26, Y=3804.05, Z=-570.85) toward V(X=-3004.26, Y=3804.05, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.40.55:484][799]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3048.00, Y=3802.00, Z=-570.85) tail V(X=-3058.31, Y=3800.66, Z=-570.85) distance 10.39; hit NativeWadGuardian_23 component CollisionCylinder at V(X=-3059.16, Y=3798.55, Z=-566.24), hit distance 1.70, velocity V(X=-33.02, Y=-3.40), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.40.55:484][799]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-2037.20, Y=-210.04), capsule 10.00/27.00.
+[2026.12.10-12.40.55:485][799]LogTemp: Display: Return full tail to V(X=-3058.31, Y=3800.66, Z=-570.85): hit NativeWadGuardian_23 component CollisionCylinder distance 1.703 penetrating 0 depth 0.000, point V(X=-3059.16, Y=3798.55, Z=-566.24) normal V(X=0.95, Y=0.32), center V(X=-3073.35, Y=3793.72, Z=-560.00) extent V(X=16.90, Y=16.90, Z=38.00).
+[2026.12.10-12.40.55:485][799]LogTemp: Display: Return full ahead to V(X=-3079.73, Y=3797.88, Z=-570.85): hit NativeWadGuardian_23 component CollisionCylinder distance 1.703 penetrating 0 depth 0.000, point V(X=-3059.16, Y=3798.55, Z=-566.24) normal V(X=0.95, Y=0.32), center V(X=-3073.35, Y=3793.72, Z=-560.00) extent V(X=16.90, Y=16.90, Z=38.00).
+[2026.12.10-12.40.55:485][799]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_23 component CollisionCylinder distance 1.685 penetrating 0 depth 0.000, point V(X=-3059.13, Y=3798.49, Z=-566.24) normal V(X=0.95, Y=0.32), center V(X=-3073.35, Y=3793.72, Z=-560.00) extent V(X=16.90, Y=16.90, Z=38.00).
+[2026.12.10-12.40.55:485][799]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_23, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.40.55:485][799]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_23; recording its walked branch.
+[2026.12.10-12.40.55:530][807]LogTemp: Display: WAD melee hit: raw damage 194, critical=0.
+[2026.12.10-12.40.55:720][847]LogTemp: Display: Electric Skeleton combat: boss health 1647, player health 2358, distance 73.0. Player V(X=-3001.08, Y=3803.97, Z=-570.85), boss V(X=-3073.35, Y=3793.72, Z=-546.70), ready item 201, weapon 201.
+[2026.12.10-12.40.55:721][847]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_23. Strafe 0.
+[2026.12.10-12.40.55:721][847]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 3813, runes [25], inventory open 0, blocking enemy NativeWadGuardian_23.
+[2026.12.10-12.40.55:787][860]LogTemp: Display: WAD melee hit: raw damage 225, critical=0.
+[2026.12.10-12.40.56:041][913]LogTemp: Display: WAD melee hit: raw damage 181, critical=0.
+[2026.12.10-12.40.56:323][973]LogTemp: Display: WAD melee hit: raw damage 146, critical=0.
+[2026.12.10-12.40.56:533][ 19]LogTemp: Display: WAD melee hit: raw damage 310, critical=1.
+[2026.12.10-12.40.56:780][ 72]LogTemp: Display: WAD melee hit: raw damage 212, critical=0.
+[2026.12.10-12.40.57:020][125]LogTemp: Display: WAD melee hit: raw damage 212, critical=0.
+[2026.12.10-12.40.57:120][147]LogTemp: Display: Electric Skeleton combat: boss health 397, player health 2376, distance 73.0. Player V(X=-3001.08, Y=3803.97, Z=-570.85), boss V(X=-3073.35, Y=3793.72, Z=-546.70), ready item 201, weapon 201.
+[2026.12.10-12.40.57:120][147]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_23. Strafe 0.
+[2026.12.10-12.40.57:121][147]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 4120, runes [25], inventory open 0, blocking enemy NativeWadGuardian_23.
+[2026.12.10-12.40.57:269][178]LogTemp: Display: WAD melee hit: raw damage 152, critical=0.
+[2026.12.10-12.40.57:513][231]LogTemp: Display: WAD melee hit: raw damage 218, critical=0.
+[2026.12.10-12.40.57:759][284]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.10-12.40.57:759][284]LogTemp: Display: WAD melee hit: raw damage 194, critical=0.
+[2026.12.10-12.40.57:760][285]LogTemp: Display: L12 Walk 99 retraces 197 recorded grounded combat samples from V(X=-3001.08, Y=3803.97, Z=-570.85) toward V(X=-3001.63, Y=3803.89, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.40.58:838][504]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 581 at 71.0 units; continuing the original route between casts, no kill claimed. HP 2394, MP 4427.
+[2026.12.10-12.40.58:838][504]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.58:839][504]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.58:970][531]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3133.29, Y=3802.32, Z=-570.85) tail V(X=-3150.74, Y=3801.52, Z=-570.85) distance 17.47; hit NativeWadGuardian_24 component CollisionCylinder at V(X=-3147.07, Y=3792.92, Z=-566.24), hit distance 9.38, velocity V(X=-31.37, Y=0.88), actual W 1 A 0 S 0 D 0, cached walking 1 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(X=-1.00, Y=-0.04).
+[2026.12.10-12.40.58:970][531]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(0), capsule 10.00/27.00.
+[2026.12.10-12.40.58:970][531]LogTemp: Display: Return full tail to V(X=-3150.74, Y=3801.52, Z=-570.85): hit NativeWadGuardian_24 component CollisionCylinder distance 9.385 penetrating 0 depth 0.000, point V(X=-3147.07, Y=3792.92, Z=-566.24) normal V(X=0.44, Y=0.90), center V(X=-3153.69, Y=3779.45, Z=-560.00) extent V(X=20.79, Y=20.79, Z=38.00).
+[2026.12.10-12.40.58:970][531]LogTemp: Display: Return full ahead to V(X=-3165.25, Y=3800.86, Z=-570.85): hit NativeWadGuardian_24 component CollisionCylinder distance 9.385 penetrating 0 depth 0.000, point V(X=-3147.07, Y=3792.92, Z=-566.24) normal V(X=0.44, Y=0.90), center V(X=-3153.69, Y=3779.45, Z=-560.00) extent V(X=20.79, Y=20.79, Z=38.00).
+[2026.12.10-12.40.58:971][531]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_24 component CollisionCylinder distance 7.405 penetrating 0 depth 0.000, point V(X=-3145.78, Y=3792.20, Z=-566.24) normal V(X=0.53, Y=0.85), center V(X=-3153.69, Y=3779.45, Z=-560.00) extent V(X=20.79, Y=20.79, Z=38.00).
+[2026.12.10-12.40.58:971][531]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_24, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.40.58:971][531]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_24; recording its walked branch.
+[2026.12.10-12.40.58:971][531]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 2394, distance 30.6. Player V(X=-3133.29, Y=3802.32, Z=-570.85), boss V(X=-3153.69, Y=3779.45, Z=-546.70), ready item 201, weapon 201.
+[2026.12.10-12.40.58:971][531]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_24. Strafe 0.
+[2026.12.10-12.40.58:971][531]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 4327, runes [25], inventory open 0, blocking enemy NativeWadGuardian_24.
+[2026.12.10-12.40.59:017][539]LogTemp: Display: WAD melee hit: raw damage 416, critical=1.
+[2026.12.10-12.40.59:295][592]LogTemp: Display: WAD melee hit: raw damage 203, critical=0.
+[2026.12.10-12.40.59:563][645]LogTemp: Display: WAD melee hit: raw damage 486, critical=1.
+[2026.12.10-12.40.59:750][684]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 581 at 71.1 units; continuing the original route between casts, no kill claimed. HP 2412, MP 4634.
+[2026.12.10-12.40.59:750][684]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.40.59:750][684]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.40.59:755][685]LogTemp: Display: L12 Walk 99 retraces 213 recorded grounded combat samples from V(X=-2971.54, Y=3805.91, Z=-570.85) toward V(X=-2972.09, Y=3805.87, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.40.59:907][718]LogTemp: Display: L12 Walk 99 return collision: from V(X=-2985.46, Y=3804.78, Z=-570.85) tail V(X=-2994.69, Y=3804.02, Z=-570.85) distance 9.26; hit NativeWadGuardian_24 component CollisionCylinder at V(X=-2995.78, Y=3803.93, Z=-566.24), hit distance 0.35, velocity V(X=-33.08, Y=-2.70), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.40.59:907][718]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-2041.21, Y=-166.69), capsule 10.00/27.00.
+[2026.12.10-12.40.59:907][718]LogTemp: Display: Return full tail to V(X=-2994.69, Y=3804.02, Z=-570.85): hit NativeWadGuardian_24 component CollisionCylinder distance 0.352 penetrating 0 depth 0.000, point V(X=-2995.78, Y=3803.93, Z=-566.24) normal V(X=1.00, Y=0.08), center V(X=-3010.73, Y=3802.71, Z=-560.00) extent V(X=20.69, Y=20.69, Z=38.00).
+[2026.12.10-12.40.59:907][718]LogTemp: Display: Return full ahead to V(X=-3017.36, Y=3802.17, Z=-570.85): hit NativeWadGuardian_24 component CollisionCylinder distance 0.352 penetrating 0 depth 0.000, point V(X=-2995.78, Y=3803.93, Z=-566.24) normal V(X=1.00, Y=0.08), center V(X=-3010.73, Y=3802.71, Z=-560.00) extent V(X=20.69, Y=20.69, Z=38.00).
+[2026.12.10-12.40.59:907][718]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_24 component CollisionCylinder distance 0.354 penetrating 0 depth 0.000, point V(X=-2995.78, Y=3803.91, Z=-566.24) normal V(X=1.00, Y=0.08), center V(X=-3010.73, Y=3802.71, Z=-560.00) extent V(X=20.69, Y=20.69, Z=38.00).
+[2026.12.10-12.40.59:907][718]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_24, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.40.59:908][718]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_24; recording its walked branch.
+[2026.12.10-12.40.59:949][726]LogTemp: Display: WAD melee hit: raw damage 190, critical=0.
+[2026.12.10-12.41.00:202][779]LogTemp: Display: WAD melee hit: raw damage 163, critical=0.
+[2026.12.10-12.41.00:491][838]LogTemp: Display: Electric Skeleton combat: boss health 1576, player health 2412, distance 69.6. Player V(X=-2857.28, Y=3805.64, Z=-570.85), boss V(X=-2926.90, Y=3804.44, Z=-546.70), ready item 201, weapon 201.
+[2026.12.10-12.41.00:491][838]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_24. Strafe 0.
+[2026.12.10-12.41.00:491][838]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 4534, runes [25], inventory open 0, blocking enemy NativeWadGuardian_24.
+[2026.12.10-12.41.00:491][838]LogTemp: Display: WAD melee hit: raw damage 209, critical=0.
+[2026.12.10-12.41.00:613][864]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 581 at 72.4 units; continuing the original route between casts, no kill claimed. HP 2412, MP 4534.
+[2026.12.10-12.41.00:613][864]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.00:613][864]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.00:618][865]LogTemp: Display: L12 Walk 99 retraces 257 recorded grounded combat samples from V(X=-2835.61, Y=3806.01, Z=-570.85) toward V(X=-2836.16, Y=3806.00, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.00:819][907]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.10-12.41.00:819][907]LogTemp: Display: Cast Insulate for 1000 mana.
+[2026.12.10-12.41.01:035][953]LogTemp: Display: L12 Walk 99 return collision: from V(X=-2879.15, Y=3805.26, Z=-570.85) tail V(X=-2889.65, Y=3805.08, Z=-570.85) distance 10.51; hit NativeWadGuardian_24 component CollisionCylinder at V(X=-2892.41, Y=3805.03, Z=-566.24), hit distance 3.26, velocity V(X=-33.19, Y=-0.57), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.41.01:035][953]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-2047.70, Y=-35.30), capsule 10.00/27.00.
+[2026.12.10-12.41.01:035][953]LogTemp: Display: Return full tail to V(X=-2889.65, Y=3805.08, Z=-570.85): hit NativeWadGuardian_24 component CollisionCylinder distance 3.263 penetrating 0 depth 0.000, point V(X=-2892.41, Y=3805.03, Z=-566.24) normal V(X=1.00, Y=0.02), center V(X=-2907.41, Y=3804.77, Z=-560.00) extent V(X=21.08, Y=21.08, Z=38.00).
+[2026.12.10-12.41.01:035][953]LogTemp: Display: Return full ahead to V(X=-2911.14, Y=3804.71, Z=-570.85): hit NativeWadGuardian_24 component CollisionCylinder distance 3.263 penetrating 0 depth 0.000, point V(X=-2892.41, Y=3805.03, Z=-566.24) normal V(X=1.00, Y=0.02), center V(X=-2907.41, Y=3804.77, Z=-560.00) extent V(X=21.08, Y=21.08, Z=38.00).
+[2026.12.10-12.41.01:036][953]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_24 component CollisionCylinder distance 3.300 penetrating 0 depth 0.000, point V(X=-2892.41, Y=3804.75, Z=-566.24) normal V(X=1.00, Y=-0.00), center V(X=-2907.41, Y=3804.77, Z=-560.00) extent V(X=21.08, Y=21.08, Z=38.00).
+[2026.12.10-12.41.01:036][953]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_24, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.01:036][953]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_24; recording its walked branch.
+[2026.12.10-12.41.01:079][961]LogTemp: Display: WAD melee hit: raw damage 258, critical=0.
+[2026.12.10-12.41.01:340][ 14]LogTemp: Display: WAD melee hit: raw damage 229, critical=0.
+[2026.12.10-12.41.01:583][ 67]LogTemp: Display: WAD melee hit: raw damage 244, critical=0.
+[2026.12.10-12.41.01:842][120]LogTemp: Display: WAD melee hit: raw damage 197, critical=0.
+[2026.12.10-12.41.01:891][131]LogTemp: Display: Electric Skeleton combat: boss health 474, player health 2430, distance 74.1. Player V(X=-2833.32, Y=3806.05, Z=-570.85), boss V(X=-2907.41, Y=3804.77, Z=-546.70), ready item 201, weapon 201.
+[2026.12.10-12.41.01:891][131]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_24. Strafe 0.
+[2026.12.10-12.41.01:892][131]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 3666, runes [589], inventory open 0, blocking enemy NativeWadGuardian_24.
+[2026.12.10-12.41.02:101][173]LogTemp: Display: WAD melee hit: raw damage 243, critical=0.
+[2026.12.10-12.41.02:362][226]LogTemp: Display: WAD melee hit: raw damage 206, critical=0.
+[2026.12.10-12.41.02:621][279]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.10-12.41.02:622][279]LogTemp: Display: WAD melee hit: raw damage 184, critical=0.
+[2026.12.10-12.41.02:636][283]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 0 at 376.5 units; continuing the original route between casts, no kill claimed. HP 2430, MP 3616.
+[2026.12.10-12.41.02:637][283]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.02:637][283]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.02:641][284]LogTemp: Display: L12 Walk 99 retraces 254 recorded grounded combat samples from V(X=-2833.32, Y=3806.05, Z=-570.85) toward V(X=-2833.88, Y=3806.04, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.04:070][584]LogTemp: Display: L12 Walk 99 retraces 201 recorded grounded combat samples from V(X=-2995.47, Y=3804.23, Z=-570.85) toward V(X=-3004.96, Y=3804.17, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.05:591][884]LogTemp: Display: L12 Walk 99 retraces 149 recorded grounded combat samples from V(X=-3160.07, Y=3801.37, Z=-570.85) toward V(X=-3169.69, Y=3801.02, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.05:812][931]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3185.70, Y=3798.87, Z=-570.85) tail V(X=-3195.71, Y=3797.69, Z=-570.85) distance 10.07; hit NativeWadGuardian_112 component CollisionCylinder at V(X=-3195.52, Y=3795.09, Z=-566.17), hit distance 0.54, velocity V(X=-32.79, Y=-5.15), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.41.05:813][931]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-2023.16, Y=-317.98), capsule 10.00/27.00.
+[2026.12.10-12.41.05:813][931]LogTemp: Display: Return full tail to V(X=-3195.71, Y=3797.69, Z=-570.85): hit NativeWadGuardian_112 component CollisionCylinder distance 0.540 penetrating 0 depth 0.000, point V(X=-3195.52, Y=3795.09, Z=-566.17) normal V(X=0.93, Y=0.37), center V(X=-3209.46, Y=3789.53, Z=-559.85) extent V(X=20.99, Y=20.99, Z=38.00).
+[2026.12.10-12.41.05:813][931]LogTemp: Display: Return full ahead to V(X=-3217.48, Y=3795.12, Z=-570.85): hit NativeWadGuardian_112 component CollisionCylinder distance 0.540 penetrating 0 depth 0.000, point V(X=-3195.52, Y=3795.09, Z=-566.17) normal V(X=0.93, Y=0.37), center V(X=-3209.46, Y=3789.53, Z=-559.85) extent V(X=20.99, Y=20.99, Z=38.00).
+[2026.12.10-12.41.05:813][931]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_112 component CollisionCylinder distance 0.527 penetrating 0 depth 0.000, point V(X=-3195.51, Y=3795.06, Z=-566.17) normal V(X=0.93, Y=0.37), center V(X=-3209.46, Y=3789.53, Z=-559.85) extent V(X=20.99, Y=20.99, Z=38.00).
+[2026.12.10-12.41.05:813][931]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_112, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.05:813][931]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_112; recording its walked branch.
+[2026.12.10-12.41.05:814][931]LogTemp: Display: Electric Skeleton combat: boss health 615, player health 2368, distance 25.5. Player V(X=-3185.70, Y=3798.87, Z=-570.85), boss V(X=-3209.46, Y=3789.53, Z=-546.55), ready item 201, weapon 201.
+[2026.12.10-12.41.05:814][931]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_112. Strafe 0.
+[2026.12.10-12.41.05:814][931]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 4128, runes [25], inventory open 0, blocking enemy NativeWadGuardian_112.
+[2026.12.10-12.41.05:858][939]LogTemp: Display: WAD melee hit: raw damage 202, critical=0.
+[2026.12.10-12.41.06:108][992]LogTemp: Display: WAD melee hit: raw damage 406, critical=1.
+[2026.12.10-12.41.06:355][ 45]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.10-12.41.06:355][ 45]LogTemp: Display: WAD melee hit: raw damage 251, critical=0.
+[2026.12.10-12.41.06:356][ 46]LogTemp: Display: L12 Walk 99 retraces 158 recorded grounded combat samples from V(X=-3136.68, Y=3803.54, Z=-570.85) toward V(X=-3137.22, Y=3803.43, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.06:361][ 47]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 159.2 units; continuing the original route between casts, no kill claimed. HP 2368, MP 4128.
+[2026.12.10-12.41.06:361][ 47]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.06:361][ 47]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.06:390][ 53]LogTemp: Display: WAD generator 1000 released Electric Skeleton (2/50).
+[2026.12.10-12.41.06:528][ 82]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3153.61, Y=3802.15, Z=-570.85) tail V(X=-3165.19, Y=3800.99, Z=-570.85) distance 11.64; hit NativeWadGuardian_113 component CollisionCylinder at V(X=-3167.42, Y=3798.83, Z=-566.17), hit distance 4.26, velocity V(X=-33.07, Y=-2.91), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.41.06:528][ 82]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-2040.11, Y=-179.63), capsule 10.00/27.00.
+[2026.12.10-12.41.06:528][ 82]LogTemp: Display: Return full tail to V(X=-3165.19, Y=3800.99, Z=-570.85): hit NativeWadGuardian_113 component CollisionCylinder distance 4.262 penetrating 0 depth 0.000, point V(X=-3167.42, Y=3798.83, Z=-566.17) normal V(X=0.96, Y=0.29), center V(X=-3181.78, Y=3794.49, Z=-559.85) extent V(X=15.00, Y=15.00, Z=38.00).
+[2026.12.10-12.41.06:528][ 82]LogTemp: Display: Return full ahead to V(X=-3185.45, Y=3798.97, Z=-570.85): hit NativeWadGuardian_113 component CollisionCylinder distance 4.262 penetrating 0 depth 0.000, point V(X=-3167.42, Y=3798.83, Z=-566.17) normal V(X=0.96, Y=0.29), center V(X=-3181.78, Y=3794.49, Z=-559.85) extent V(X=15.00, Y=15.00, Z=38.00).
+[2026.12.10-12.41.06:529][ 82]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_113 component CollisionCylinder distance 4.197 penetrating 0 depth 0.000, point V(X=-3167.33, Y=3798.51, Z=-566.17) normal V(X=0.96, Y=0.27), center V(X=-3181.78, Y=3794.49, Z=-559.85) extent V(X=15.00, Y=15.00, Z=38.00).
+[2026.12.10-12.41.06:529][ 82]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_113, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.06:529][ 82]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_113; recording its walked branch.
+[2026.12.10-12.41.06:578][ 92]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 1 at 39.1 units; continuing the original route between casts, no kill claimed. HP 2368, MP 4028.
+[2026.12.10-12.41.06:579][ 92]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.06:579][ 92]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.06:583][ 93]LogTemp: Display: L12 Walk 99 retraces 156 recorded grounded combat samples from V(X=-3136.30, Y=3803.25, Z=-570.85) toward V(X=-3136.84, Y=3803.15, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.06:611][ 98]LogTemp: Display: WAD melee hit: raw damage 169, critical=0.
+[2026.12.10-12.41.06:661][109]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_113; recording its walked branch.
+[2026.12.10-12.41.06:884][151]LogTemp: Display: WAD melee hit: raw damage 168, critical=0.
+[2026.12.10-12.41.07:155][204]LogTemp: Display: WAD melee hit: raw damage 136, critical=0.
+[2026.12.10-12.41.07:282][231]LogTemp: Display: Electric Skeleton combat: boss health 2542, player health 2386, distance 72.2. Player V(X=-3003.68, Y=3805.14, Z=-570.85), boss V(X=-3075.84, Y=3803.58, Z=-546.55), ready item 201, weapon 201.
+[2026.12.10-12.41.07:282][231]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_113. Strafe 0.
+[2026.12.10-12.41.07:282][231]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 4234, runes [25], inventory open 0, blocking enemy NativeWadGuardian_113.
+[2026.12.10-12.41.07:410][257]LogTemp: Display: WAD melee hit: raw damage 234, critical=0.
+[2026.12.10-12.41.07:477][272]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 1 at 73.8 units; continuing the original route between casts, no kill claimed. HP 2386, MP 4234.
+[2026.12.10-12.41.07:477][272]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.07:477][272]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.07:481][273]LogTemp: Display: L12 Walk 99 retraces 212 recorded grounded combat samples from V(X=-2969.15, Y=3805.88, Z=-570.85) toward V(X=-2969.15, Y=3805.88, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.07:895][363]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3015.68, Y=3804.93, Z=-570.85) tail V(X=-3027.29, Y=3805.41, Z=-570.85) distance 11.62; hit NativeWadGuardian_113 component CollisionCylinder at V(X=-3027.90, Y=3804.73, Z=-566.17), hit distance 2.22, velocity V(X=-33.19, Y=0.12), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.41.07:895][363]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-2047.99, Y=7.66), capsule 10.00/27.00.
+[2026.12.10-12.41.07:895][363]LogTemp: Display: Return full tail to V(X=-3027.29, Y=3805.41, Z=-570.85): hit NativeWadGuardian_113 component CollisionCylinder distance 2.224 penetrating 0 depth 0.000, point V(X=-3027.90, Y=3804.73, Z=-566.17) normal V(X=1.00, Y=0.03), center V(X=-3042.89, Y=3804.29, Z=-559.85) extent V(X=20.19, Y=20.19, Z=38.00).
+[2026.12.10-12.41.07:895][363]LogTemp: Display: Return full ahead to V(X=-3047.65, Y=3806.25, Z=-570.85): hit NativeWadGuardian_113 component CollisionCylinder distance 2.224 penetrating 0 depth 0.000, point V(X=-3027.90, Y=3804.73, Z=-566.17) normal V(X=1.00, Y=0.03), center V(X=-3042.89, Y=3804.29, Z=-559.85) extent V(X=20.19, Y=20.19, Z=38.00).
+[2026.12.10-12.41.07:895][363]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_113 component CollisionCylinder distance 2.252 penetrating 0 depth 0.000, point V(X=-3027.89, Y=3804.42, Z=-566.17) normal V(X=1.00, Y=0.01), center V(X=-3042.89, Y=3804.29, Z=-559.85) extent V(X=20.19, Y=20.19, Z=38.00).
+[2026.12.10-12.41.07:895][363]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_113, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.07:895][363]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_113; recording its walked branch.
+[2026.12.10-12.41.07:926][371]LogTemp: Display: WAD melee hit: raw damage 194, critical=0.
+[2026.12.10-12.41.08:136][424]LogTemp: Display: WAD melee hit: raw damage 143, critical=0.
+[2026.12.10-12.41.08:384][477]LogTemp: Display: WAD melee hit: raw damage 176, critical=0.
+[2026.12.10-12.41.08:626][530]LogTemp: Display: WAD melee hit: raw damage 160, critical=0.
+[2026.12.10-12.41.08:628][531]LogTemp: Display: Electric Skeleton combat: boss health 1670, player health 2404, distance 73.2. Player V(X=-2969.69, Y=3806.02, Z=-570.85), boss V(X=-3042.89, Y=3804.29, Z=-546.55), ready item 201, weapon 201.
+[2026.12.10-12.41.08:628][531]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_113. Strafe 0.
+[2026.12.10-12.41.08:628][531]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 4440, runes [25], inventory open 0, blocking enemy NativeWadGuardian_113.
+[2026.12.10-12.41.08:864][583]LogTemp: Display: WAD melee hit: raw damage 137, critical=0.
+[2026.12.10-12.41.09:113][636]LogTemp: Display: WAD melee hit: raw damage 442, critical=1.
+[2026.12.10-12.41.09:360][689]LogTemp: Display: WAD melee hit: raw damage 227, critical=0.
+[2026.12.10-12.41.09:643][752]LogTemp: Display: WAD melee hit: raw damage 221, critical=0.
+[2026.12.10-12.41.09:846][795]LogTemp: Display: WAD melee hit: raw damage 148, critical=0.
+[2026.12.10-12.41.10:009][831]LogTemp: Display: Electric Skeleton combat: boss health 530, player health 2404, distance 73.2. Player V(X=-2969.69, Y=3806.02, Z=-570.85), boss V(X=-3042.89, Y=3804.29, Z=-546.55), ready item 201, weapon 201.
+[2026.12.10-12.41.10:009][831]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_113. Strafe 0.
+[2026.12.10-12.41.10:009][831]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 4440, runes [25], inventory open 0, blocking enemy NativeWadGuardian_113.
+[2026.12.10-12.41.10:090][848]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.10-12.41.10:091][848]LogTemp: Display: WAD melee hit: raw damage 534, critical=1.
+[2026.12.10-12.41.10:091][849]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 316.6 units; continuing the original route between casts, no kill claimed. HP 2422, MP 4746.
+[2026.12.10-12.41.10:092][849]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.10:092][849]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.10:096][850]LogTemp: Display: L12 Walk 99 retraces 207 recorded grounded combat samples from V(X=-2969.69, Y=3806.02, Z=-570.85) toward V(X=-2970.24, Y=3806.01, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.10:097][850]LogTemp: Display: WAD generator 1000 released Electric Skeleton (3/50).
+[2026.12.10-12.41.10:294][894]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 2 at 170.9 units; continuing the original route between casts, no kill claimed. HP 2422, MP 4646.
+[2026.12.10-12.41.10:294][894]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.10:295][894]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.11:512][150]LogTemp: Display: L12 Walk 99 retraces 152 recorded grounded combat samples from V(X=-3131.65, Y=3803.11, Z=-570.85) toward V(X=-3140.94, Y=3802.65, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.11:529][154]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3133.86, Y=3803.00, Z=-570.85) tail V(X=-3151.66, Y=3801.48, Z=-570.85) distance 17.87; hit NativeWadGuardian_114 component CollisionCylinder at V(X=-3146.70, Y=3795.84, Z=-566.17), hit distance 5.43, velocity V(X=-33.15, Y=-1.65), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.41.11:529][154]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-2045.48, Y=-101.51), capsule 10.00/27.00.
+[2026.12.10-12.41.11:529][154]LogTemp: Display: Return full tail to V(X=-3151.66, Y=3801.48, Z=-570.85): hit NativeWadGuardian_114 component CollisionCylinder distance 5.430 penetrating 0 depth 0.000, point V(X=-3146.70, Y=3795.84, Z=-566.17) normal V(X=0.74, Y=0.67), center V(X=-3157.84, Y=3785.80, Z=-559.85) extent V(X=16.54, Y=16.54, Z=38.00).
+[2026.12.10-12.41.11:529][154]LogTemp: Display: Return full ahead to V(X=-3165.74, Y=3800.27, Z=-570.85): hit NativeWadGuardian_114 component CollisionCylinder distance 5.430 penetrating 0 depth 0.000, point V(X=-3146.70, Y=3795.84, Z=-566.17) normal V(X=0.74, Y=0.67), center V(X=-3157.84, Y=3785.80, Z=-559.85) extent V(X=16.54, Y=16.54, Z=38.00).
+[2026.12.10-12.41.11:530][154]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_114 component CollisionCylinder distance 4.982 penetrating 0 depth 0.000, point V(X=-3146.37, Y=3795.46, Z=-566.17) normal V(X=0.76, Y=0.64), center V(X=-3157.84, Y=3785.80, Z=-559.85) extent V(X=16.54, Y=16.54, Z=38.00).
+[2026.12.10-12.41.11:530][154]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_114, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.11:530][154]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_114; recording its walked branch.
+[2026.12.10-12.41.11:530][154]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 2422, distance 29.5. Player V(X=-3133.86, Y=3803.00, Z=-570.85), boss V(X=-3157.84, Y=3785.80, Z=-546.55), ready item 201, weapon 201.
+[2026.12.10-12.41.11:530][154]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_114. Strafe 0.
+[2026.12.10-12.41.11:530][154]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 4546, runes [25], inventory open 0, blocking enemy NativeWadGuardian_114.
+[2026.12.10-12.41.11:571][162]LogTemp: Display: WAD melee hit: raw damage 234, critical=0.
+[2026.12.10-12.41.11:818][215]LogTemp: Display: WAD melee hit: raw damage 170, critical=0.
+[2026.12.10-12.41.12:058][268]LogTemp: Display: WAD melee hit: raw damage 156, critical=0.
+[2026.12.10-12.41.12:301][321]LogTemp: Display: WAD melee hit: raw damage 179, critical=0.
+[2026.12.10-12.41.12:544][374]LogTemp: Display: WAD melee hit: raw damage 300, critical=1.
+[2026.12.10-12.41.12:793][427]LogTemp: Display: WAD melee hit: raw damage 251, critical=0.
+[2026.12.10-12.41.12:917][454]LogTemp: Display: Electric Skeleton combat: boss health 1744, player health 2440, distance 75.3. Player V(X=-3084.48, Y=3802.93, Z=-570.85), boss V(X=-3157.84, Y=3785.80, Z=-546.55), ready item 201, weapon 201.
+[2026.12.10-12.41.12:918][454]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_114. Strafe 0.
+[2026.12.10-12.41.12:918][454]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 4852, runes [25], inventory open 0, blocking enemy NativeWadGuardian_114.
+[2026.12.10-12.41.13:045][480]LogTemp: Display: WAD melee hit: raw damage 354, critical=1.
+[2026.12.10-12.41.13:305][533]LogTemp: Display: WAD melee hit: raw damage 192, critical=0.
+[2026.12.10-12.41.13:528][586]LogTemp: Display: WAD melee hit: raw damage 237, critical=0.
+[2026.12.10-12.41.13:721][639]LogTemp: Display: WAD melee hit: raw damage 194, critical=0.
+[2026.12.10-12.41.13:910][692]LogTemp: Display: WAD melee hit: raw damage 302, critical=1.
+[2026.12.10-12.41.14:119][745]LogTemp: Display: WAD melee hit: raw damage 173, critical=0.
+[2026.12.10-12.41.14:158][754]LogTemp: Display: Electric Skeleton combat: boss health 329, player health 2458, distance 75.3. Player V(X=-3084.48, Y=3802.93, Z=-570.85), boss V(X=-3157.84, Y=3785.80, Z=-546.55), ready item 201, weapon 201.
+[2026.12.10-12.41.14:158][754]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_114. Strafe 0.
+[2026.12.10-12.41.14:158][754]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 5157, runes [25], inventory open 0, blocking enemy NativeWadGuardian_114.
+[2026.12.10-12.41.14:422][809]LogTemp: Display: WAD melee hit: raw damage 261, critical=0.
+[2026.12.10-12.41.14:609][851]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.10-12.41.14:609][851]LogTemp: Display: WAD melee hit: raw damage 190, critical=0.
+[2026.12.10-12.41.14:610][852]LogTemp: Display: L12 Walk 99 retraces 168 recorded grounded combat samples from V(X=-3084.48, Y=3802.93, Z=-570.85) toward V(X=-3085.02, Y=3802.81, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.14:614][853]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 201.8 units; continuing the original route between casts, no kill claimed. HP 2458, MP 5157.
+[2026.12.10-12.41.14:614][853]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.14:614][853]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.14:884][911]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-12.41.14:889][912]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-12.41.14:894][913]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.10-12.41.14:894][913]LogTemp: Display: Cast Insulate for 1000 mana.
+[2026.12.10-12.41.15:179][971]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3146.35, Y=3801.68, Z=-570.85) tail V(X=-3165.19, Y=3800.99, Z=-570.85) distance 18.85; hit NativeWadGuardian_0 component CollisionCylinder at V(X=-3157.35, Y=3798.01, Z=-567.03), hit distance 1.68, velocity V(X=-33.13, Y=2.11), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.41.15:179][971]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-2043.86, Y=130.23), capsule 10.00/27.00.
+[2026.12.10-12.41.15:180][971]LogTemp: Display: Return full tail to V(X=-3165.19, Y=3800.99, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 1.675 penetrating 0 depth 0.000, point V(X=-3157.35, Y=3798.01, Z=-567.03) normal V(X=0.93, Y=0.36), center V(X=-3180.66, Y=3788.99, Z=-565.35) extent V(X=30.19, Y=30.19, Z=32.50).
+[2026.12.10-12.41.15:180][971]LogTemp: Display: Return full ahead to V(X=-3178.33, Y=3800.51, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 1.675 penetrating 0 depth 0.000, point V(X=-3157.35, Y=3798.01, Z=-567.03) normal V(X=0.93, Y=0.36), center V(X=-3180.66, Y=3788.99, Z=-565.35) extent V(X=30.19, Y=30.19, Z=32.50).
+[2026.12.10-12.41.15:180][971]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 1.602 penetrating 0 depth 0.000, point V(X=-3157.27, Y=3797.80, Z=-567.03) normal V(X=0.94, Y=0.35), center V(X=-3180.66, Y=3788.99, Z=-565.35) extent V(X=30.19, Y=30.19, Z=32.50).
+[2026.12.10-12.41.15:180][971]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_0, source type 0, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.15:180][971]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.15:221][979]LogTemp: Display: WAD melee hit: raw damage 187, critical=0.
+[2026.12.10-12.41.15:493][ 32]LogTemp: Display: WAD melee hit: raw damage 135, critical=0.
+[2026.12.10-12.41.15:510][ 36]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 68.7 units; continuing the original route between casts, no kill claimed. HP 2083, MP 3237.
+[2026.12.10-12.41.15:510][ 36]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.15:510][ 36]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.15:515][ 37]LogTemp: Display: L12 Walk 99 retraces 179 recorded grounded combat samples from V(X=-3062.71, Y=3804.06, Z=-570.85) toward V(X=-3062.71, Y=3804.06, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.15:800][ 96]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3091.15, Y=3802.88, Z=-570.85) tail V(X=-3101.43, Y=3803.09, Z=-570.85) distance 10.28; hit NativeWadGuardian_0 component CollisionCylinder at V(X=-3101.91, Y=3801.29, Z=-567.03), hit distance 0.89, velocity V(X=-33.15, Y=-1.78), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.41.15:800][ 96]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-2045.05, Y=-109.90), capsule 10.00/27.00.
+[2026.12.10-12.41.15:800][ 96]LogTemp: Display: Return full tail to V(X=-3101.43, Y=3803.09, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 0.889 penetrating 0 depth 0.000, point V(X=-3101.91, Y=3801.29, Z=-567.03) normal V(X=0.99, Y=0.16), center V(X=-3126.58, Y=3797.28, Z=-565.35) extent V(X=32.02, Y=32.02, Z=32.50).
+[2026.12.10-12.41.15:800][ 96]LogTemp: Display: Return full ahead to V(X=-3123.14, Y=3803.54, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 0.889 penetrating 0 depth 0.000, point V(X=-3101.91, Y=3801.29, Z=-567.03) normal V(X=0.99, Y=0.16), center V(X=-3126.58, Y=3797.28, Z=-565.35) extent V(X=32.02, Y=32.02, Z=32.50).
+[2026.12.10-12.41.15:801][ 96]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 0.876 penetrating 0 depth 0.000, point V(X=-3101.89, Y=3801.15, Z=-567.03) normal V(X=0.99, Y=0.15), center V(X=-3126.58, Y=3797.28, Z=-565.35) extent V(X=32.02, Y=32.02, Z=32.50).
+[2026.12.10-12.41.15:801][ 96]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_0, source type 0, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.15:801][ 96]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.15:801][ 96]LogTemp: Display: Exiguus combat: boss health 8421, player health 1691, distance 35.9. Player V(X=-3091.15, Y=3802.88, Z=-570.85), boss V(X=-3126.58, Y=3797.28, Z=-553.97), ready item 201, weapon 201.
+[2026.12.10-12.41.15:801][ 96]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.10-12.41.15:801][ 96]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 3137, runes [25], inventory open 0, blocking enemy NativeWadGuardian_0.
+[2026.12.10-12.41.15:807][ 97]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-12.41.15:808][ 97]LogTemp: Display: Used WAD item 801. Health 1691 -> 3970, food 748 -> 748.
+[2026.12.10-12.41.15:859][107]LogTemp: Display: WAD melee hit: raw damage 201, critical=0.
+[2026.12.10-12.41.16:124][160]LogTemp: Display: WAD melee hit: raw damage 486, critical=1.
+[2026.12.10-12.41.16:383][213]LogTemp: Display: WAD melee hit: raw damage 255, critical=0.
+[2026.12.10-12.41.16:394][216]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 69.6 units; continuing the original route between casts, no kill claimed. HP 3970, MP 3137.
+[2026.12.10-12.41.16:394][216]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.16:394][216]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.16:399][217]LogTemp: Display: L12 Walk 99 retraces 213 recorded grounded combat samples from V(X=-2957.12, Y=3805.11, Z=-570.85) toward V(X=-2957.67, Y=3805.10, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.16:595][257]LogTemp: Display: WAD generator 1000 released Electric Skeleton (4/50).
+[2026.12.10-12.41.16:688][277]LogTemp: Display: L12 Walk 99 return collision: from V(X=-2985.79, Y=3805.82, Z=-570.85) tail V(X=-2995.86, Y=3805.35, Z=-570.85) distance 10.08; hit NativeWadGuardian_0 component CollisionCylinder at V(X=-2997.35, Y=3805.21, Z=-567.03), hit distance 1.57, velocity V(X=-33.16, Y=-1.46), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.41.16:688][277]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-2046.01, Y=-90.26), capsule 10.00/27.00.
+[2026.12.10-12.41.16:688][277]LogTemp: Display: Return full tail to V(X=-2995.86, Y=3805.35, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 1.574 penetrating 0 depth 0.000, point V(X=-2997.35, Y=3805.21, Z=-567.03) normal V(X=1.00, Y=0.05), center V(X=-3022.32, Y=3803.87, Z=-565.35) extent V(X=35.25, Y=35.25, Z=32.50).
+[2026.12.10-12.41.16:688][277]LogTemp: Display: Return full ahead to V(X=-3017.76, Y=3804.34, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 1.574 penetrating 0 depth 0.000, point V(X=-2997.35, Y=3805.21, Z=-567.03) normal V(X=1.00, Y=0.05), center V(X=-3022.32, Y=3803.87, Z=-565.35) extent V(X=35.25, Y=35.25, Z=32.50).
+[2026.12.10-12.41.16:688][277]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 1.588 penetrating 0 depth 0.000, point V(X=-2997.34, Y=3805.06, Z=-567.03) normal V(X=1.00, Y=0.05), center V(X=-3022.32, Y=3803.87, Z=-565.35) extent V(X=35.25, Y=35.25, Z=32.50).
+[2026.12.10-12.41.16:688][277]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_0, source type 0, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.16:689][277]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.16:733][285]LogTemp: Display: WAD melee hit: raw damage 232, critical=0.
+[2026.12.10-12.41.16:860][312]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 3 at 29.8 units; continuing the original route between casts, no kill claimed. HP 3595, MP 3342.
+[2026.12.10-12.41.16:860][312]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.16:861][312]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.16:985][338]LogTemp: Display: WAD melee hit: raw damage 221, critical=0.
+[2026.12.10-12.41.17:262][391]LogTemp: Display: WAD melee hit: raw damage 504, critical=1.
+[2026.12.10-12.41.17:283][396]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 72.8 units; continuing the original route between casts, no kill claimed. HP 3595, MP 3242.
+[2026.12.10-12.41.17:284][396]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.17:284][396]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.17:289][397]LogTemp: Display: L12 Walk 99 retraces 247 recorded grounded combat samples from V(X=-2865.21, Y=3758.14, Z=-570.85) toward V(X=-2866.28, Y=3758.26, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.17:585][458]LogTemp: Display: L12 Walk 99 return collision: from V(X=-2894.38, Y=3761.81, Z=-570.85) tail V(X=-2903.63, Y=3763.36, Z=-570.85) distance 9.37; hit NativeWadGuardian_0 component CollisionCylinder at V(X=-2905.52, Y=3762.96, Z=-567.03), hit distance 1.20, velocity V(X=-32.78, Y=5.22), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.41.17:585][458]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-2022.52, Y=322.08), capsule 10.00/27.00.
+[2026.12.10-12.41.17:585][458]LogTemp: Display: Return full tail to V(X=-2903.63, Y=3763.36, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 1.201 penetrating 0 depth 0.000, point V(X=-2905.52, Y=3762.96, Z=-567.03) normal V(X=1.00, Y=-0.10), center V(X=-2930.41, Y=3765.36, Z=-565.35) extent V(X=25.05, Y=25.05, Z=32.50).
+[2026.12.10-12.41.17:586][458]LogTemp: Display: Return full ahead to V(X=-2925.94, Y=3767.10, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 1.201 penetrating 0 depth 0.000, point V(X=-2905.52, Y=3762.96, Z=-567.03) normal V(X=1.00, Y=-0.10), center V(X=-2930.41, Y=3765.36, Z=-565.35) extent V(X=25.05, Y=25.05, Z=32.50).
+[2026.12.10-12.41.17:586][458]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 1.226 penetrating 0 depth 0.000, point V(X=-2905.55, Y=3762.73, Z=-567.03) normal V(X=0.99, Y=-0.11), center V(X=-2930.41, Y=3765.36, Z=-565.35) extent V(X=25.05, Y=25.05, Z=32.50).
+[2026.12.10-12.41.17:586][458]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_0, source type 0, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.17:586][458]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.17:586][458]LogTemp: Display: Exiguus combat: boss health 6522, player health 3203, distance 36.2. Player V(X=-2894.38, Y=3761.81, Z=-570.85), boss V(X=-2930.41, Y=3765.36, Z=-553.97), ready item 201, weapon 201.
+[2026.12.10-12.41.17:587][458]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.10-12.41.17:587][459]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 3142, runes [25], inventory open 0, blocking enemy NativeWadGuardian_0.
+[2026.12.10-12.41.17:628][466]LogTemp: Display: WAD melee hit: raw damage 214, critical=0.
+[2026.12.10-12.41.17:713][484]LogTemp: Display: L12 Walk 99 retraces 247 recorded grounded combat samples from V(X=-2855.03, Y=3758.37, Z=-570.85) toward V(X=-2855.58, Y=3758.42, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.17:751][492]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 3 at 26.9 units; continuing the original route between casts, no kill claimed. HP 3203, MP 3142.
+[2026.12.10-12.41.17:752][492]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.17:752][492]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.17:761][494]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_115; recording its walked branch.
+[2026.12.10-12.41.17:889][519]LogTemp: Display: WAD melee hit: raw damage 151, critical=0.
+[2026.12.10-12.41.18:186][581]LogTemp: Display: WAD melee hit: raw damage 144, critical=0.
+[2026.12.10-12.41.18:186][581]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 59.4 units; continuing the original route between casts, no kill claimed. HP 2811, MP 3042.
+[2026.12.10-12.41.18:186][581]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.18:186][581]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.18:394][625]LogTemp: Display: WAD melee hit: raw damage 247, critical=0.
+[2026.12.10-12.41.18:643][678]LogTemp: Display: WAD melee hit: raw damage 244, critical=0.
+[2026.12.10-12.41.18:894][731]LogTemp: Display: WAD melee hit: raw damage 246, critical=0.
+[2026.12.10-12.41.19:004][756]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 59.4 units; continuing the original route between casts, no kill claimed. HP 2044, MP 3247.
+[2026.12.10-12.41.19:005][756]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.19:005][756]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.19:014][758]LogTemp: Display: Electric Skeleton combat: boss health 1996, player health 2044, distance 75.6. Player V(X=-2820.42, Y=3726.44, Z=-570.85), boss V(X=-2879.48, Y=3773.65, Z=-546.55), ready item 201, weapon 201.
+[2026.12.10-12.41.19:014][758]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_115. Strafe 0.
+[2026.12.10-12.41.19:014][758]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 3147, runes [25], inventory open 0, blocking enemy NativeWadGuardian_115.
+[2026.12.10-12.41.19:158][784]LogTemp: Display: WAD melee hit: raw damage 138, critical=0.
+[2026.12.10-12.41.19:237][801]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 3 at 72.7 units; continuing the original route between casts, no kill claimed. HP 2044, MP 3147.
+[2026.12.10-12.41.19:237][801]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.19:237][801]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.19:243][802]LogTemp: Display: L12 Walk 99 retraces 269 recorded grounded combat samples from V(X=-2804.26, Y=3710.05, Z=-570.85) toward V(X=-2804.26, Y=3710.05, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.19:375][828]LogTemp: Display: WAD generator 1000 released Electric Skeleton (5/50).
+[2026.12.10-12.41.19:501][854]LogTemp: Display: L12 Walk 99 return collision: from V(X=-2822.67, Y=3728.02, Z=-570.85) tail V(X=-2830.73, Y=3734.72, Z=-570.85) distance 10.48; hit NativeWadGuardian_0 component CollisionCylinder at V(X=-2834.44, Y=3729.20, Z=-567.03), hit distance 2.31, velocity V(X=-25.38, Y=21.40), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.41.19:501][854]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-1565.79, Y=1320.07), capsule 10.00/27.00.
+[2026.12.10-12.41.19:501][854]LogTemp: Display: Return full tail to V(X=-2830.73, Y=3734.72, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 2.308 penetrating 0 depth 0.000, point V(X=-2834.44, Y=3729.20, Z=-567.03) normal V(X=1.00, Y=0.03), center V(X=-2859.43, Y=3728.44, Z=-565.35) extent V(X=32.81, Y=32.81, Z=32.50).
+[2026.12.10-12.41.19:501][854]LogTemp: Display: Return full ahead to V(X=-2847.28, Y=3748.48, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 2.308 penetrating 0 depth 0.000, point V(X=-2834.44, Y=3729.20, Z=-567.03) normal V(X=1.00, Y=0.03), center V(X=-2859.43, Y=3728.44, Z=-565.35) extent V(X=32.81, Y=32.81, Z=32.50).
+[2026.12.10-12.41.19:502][854]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_0 component CollisionCylinder distance 1.767 penetrating 0 depth 0.000, point V(X=-2834.43, Y=3728.06, Z=-567.03) normal V(X=1.00, Y=-0.02), center V(X=-2859.43, Y=3728.44, Z=-565.35) extent V(X=32.81, Y=32.81, Z=32.50).
+[2026.12.10-12.41.19:502][854]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_0, source type 0, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.19:502][854]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.19:507][855]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-12.41.19:507][855]LogTemp: Display: Used WAD item 801. Health 1652 -> 3970, food 746 -> 746.
+[2026.12.10-12.41.19:561][865]LogTemp: Display: WAD melee hit: raw damage 428, critical=1.
+[2026.12.10-12.41.19:685][891]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 4 at 36.3 units; continuing the original route between casts, no kill claimed. HP 3970, MP 3047.
+[2026.12.10-12.41.19:685][891]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.19:685][891]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.19:818][918]LogTemp: Display: WAD melee hit: raw damage 260, critical=0.
+[2026.12.10-12.41.19:850][925]LogTemp: Display: L12 Walk 99 retraces 285 recorded grounded combat samples from V(X=-2768.52, Y=3781.84, Z=-570.85) toward V(X=-2768.52, Y=3781.84, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.19:903][936]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_116; recording its walked branch.
+[2026.12.10-12.41.20:085][971]LogTemp: Display: WAD melee hit: raw damage 251, critical=0.
+[2026.12.10-12.41.20:132][981]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 3 at 28.7 units; continuing the original route between casts, no kill claimed. HP 3970, MP 2947.
+[2026.12.10-12.41.20:133][981]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.20:133][981]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.20:346][ 24]LogTemp: Display: WAD melee hit: raw damage 173, critical=0.
+[2026.12.10-12.41.20:505][ 58]LogTemp: Display: Electric Skeleton combat: boss health 2586, player health 3970, distance 43.5. Player V(X=-2763.71, Y=3806.38, Z=-570.85), boss V(X=-2769.05, Y=3763.26, Z=-546.55), ready item 201, weapon 201.
+[2026.12.10-12.41.20:505][ 58]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_116. Strafe 0.
+[2026.12.10-12.41.20:505][ 58]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 3152, runes [25], inventory open 0, blocking enemy NativeWadGuardian_116.
+[2026.12.10-12.41.20:567][ 71]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 4 at 43.5 units; continuing the original route between casts, no kill claimed. HP 3676, MP 3152.
+[2026.12.10-12.41.20:568][ 71]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.20:568][ 71]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.20:572][ 72]LogTemp: Display: L12 Walk 99 retraces 291 recorded grounded combat samples from V(X=-2763.71, Y=3806.38, Z=-570.85) toward V(X=-2763.78, Y=3805.83, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.20:602][ 77]LogTemp: Display: WAD melee hit: raw damage 402, critical=1.
+[2026.12.10-12.41.20:626][ 82]LogTemp: Display: L12 Walk 99 return collision: from V(X=-2764.58, Y=3802.61, Z=-570.85) tail V(X=-2767.57, Y=3793.27, Z=-570.85) distance 9.81; hit NativeWadGuardian_115 component CollisionCylinder at V(X=-2773.29, Y=3796.28, Z=-566.18), hit distance 0.97, velocity V(X=-7.44, Y=-32.35), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-12.41.20:626][ 83]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-458.97, Y=-1995.91), capsule 10.00/27.00.
+[2026.12.10-12.41.20:627][ 83]LogTemp: Display: Return full tail to V(X=-2767.57, Y=3793.27, Z=-570.85): hit NativeWadGuardian_115 component CollisionCylinder distance 0.971 penetrating 0 depth 0.000, point V(X=-2773.29, Y=3796.28, Z=-566.18) normal V(X=0.84, Y=0.54), center V(X=-2785.91, Y=3788.17, Z=-559.85) extent V(X=18.31, Y=18.31, Z=38.00).
+[2026.12.10-12.41.20:627][ 83]LogTemp: Display: Return full ahead to V(X=-2774.33, Y=3772.13, Z=-570.85): hit NativeWadGuardian_115 component CollisionCylinder distance 0.971 penetrating 0 depth 0.000, point V(X=-2773.29, Y=3796.28, Z=-566.18) normal V(X=0.84, Y=0.54), center V(X=-2785.91, Y=3788.17, Z=-559.85) extent V(X=18.31, Y=18.31, Z=38.00).
+[2026.12.10-12.41.20:627][ 83]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadGuardian_115 component CollisionCylinder distance 0.846 penetrating 0 depth 0.000, point V(X=-2773.61, Y=3796.76, Z=-566.18) normal V(X=0.82, Y=0.57), center V(X=-2785.91, Y=3788.17, Z=-559.85) extent V(X=18.31, Y=18.31, Z=38.00).
+[2026.12.10-12.41.20:627][ 83]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_115, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.20:627][ 83]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_115; recording its walked branch.
+[2026.12.10-12.41.20:883][135]LogTemp: Display: WAD melee hit: raw damage 263, critical=0.
+[2026.12.10-12.41.21:123][183]LogTemp: Display: WAD melee hit: raw damage 144, critical=0.
+[2026.12.10-12.41.21:382][236]LogTemp: Display: WAD melee hit: raw damage 154, critical=0.
+[2026.12.10-12.41.21:451][251]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 4 at 47.4 units; continuing the original route between casts, no kill claimed. HP 3676, MP 3052.
+[2026.12.10-12.41.21:451][251]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.21:451][251]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.21:634][289]LogTemp: Display: WAD melee hit: raw damage 156, critical=0.
+[2026.12.10-12.41.21:885][342]LogTemp: Display: WAD melee hit: raw damage 237, critical=0.
+[2026.12.10-12.41.21:955][358]LogTemp: Display: Electric Skeleton combat: boss health 974, player health 3693, distance 40.8. Player V(X=-2749.37, Y=3806.44, Z=-570.85), boss V(X=-2785.91, Y=3788.17, Z=-546.55), ready item 201, weapon 201.
+[2026.12.10-12.41.21:956][358]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_115. Strafe 0.
+[2026.12.10-12.41.21:956][358]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 3256, runes [25], inventory open 0, blocking enemy NativeWadGuardian_115.
+[2026.12.10-12.41.22:138][395]LogTemp: Display: WAD melee hit: raw damage 219, critical=0.
+[2026.12.10-12.41.22:393][448]LogTemp: Display: WAD melee hit: raw damage 199, critical=0.
+[2026.12.10-12.41.22:650][501]LogTemp: Display: WAD melee hit: raw damage 243, critical=0.
+[2026.12.10-12.41.22:901][554]LogTemp: Display: WAD melee hit: raw damage 190, critical=0.
+[2026.12.10-12.41.23:159][607]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.10-12.41.23:159][607]LogTemp: Display: WAD melee hit: raw damage 220, critical=0.
+[2026.12.10-12.41.23:159][608]LogTemp: Display: L12 Walk 99 retraces 294 recorded grounded combat samples from V(X=-2749.37, Y=3806.44, Z=-570.85) toward V(X=-2749.37, Y=3806.44, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.23:206][618]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 101.7 units; continuing the original route between casts, no kill claimed. HP 3693, MP 3256.
+[2026.12.10-12.41.23:207][618]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.23:207][618]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.23:266][630]LogTemp: Display: L12 Walk 99 return collision: from V(X=-2758.32, Y=3803.99, Z=-570.85) tail V(X=-2767.57, Y=3793.27, Z=-570.85) distance 14.16; hit NativeWadGuardian_116 component CollisionCylinder at V(X=-2764.01, Y=3788.71, Z=-566.17), hit distance 7.05, velocity V(X=-30.65, Y=-6.76), actual W 1 A 0 S 0 D 0, cached walking 1 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(X=-0.67, Y=-0.74).
+[2026.12.10-12.41.23:266][630]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(0), capsule 10.00/27.00.
+[2026.12.10-12.41.23:266][630]LogTemp: Display: Return full tail to V(X=-2767.57, Y=3793.27, Z=-570.85): hit NativeWadGuardian_116 component CollisionCylinder distance 7.052 penetrating 0 depth 0.000, point V(X=-2764.01, Y=3788.71, Z=-566.17) normal V(X=0.11, Y=0.99), center V(X=-2765.63, Y=3773.80, Z=-559.85) extent V(X=16.52, Y=16.52, Z=38.00).
+[2026.12.10-12.41.23:266][630]LogTemp: Display: Return full ahead to V(X=-2779.22, Y=3779.76, Z=-570.85): hit NativeWadGuardian_116 component CollisionCylinder distance 7.052 penetrating 0 depth 0.000, point V(X=-2764.01, Y=3788.71, Z=-566.17) normal V(X=0.11, Y=0.99), center V(X=-2765.63, Y=3773.80, Z=-559.85) extent V(X=16.52, Y=16.52, Z=38.00).
+[2026.12.10-12.41.23:266][630]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadLevel_0 component BoxComponent_78 distance 703.203 penetrating 0 depth 0.000, point V(X=-3461.92, Y=3700.27, Z=-553.85) normal V(X=0.71, Y=0.71), center V(X=-3458.00, Y=3696.00, Z=-500.00) extent V(X=16.18, Y=16.18, Z=100.00).
+[2026.12.10-12.41.23:267][630]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_116, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.23:267][630]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_116; recording its walked branch.
+[2026.12.10-12.41.23:400][658]LogTemp: Display: Electric Skeleton combat: boss health 2254, player health 3693, distance 60.2. Player V(X=-2790.22, Y=3857.27, Z=-600.85), boss V(X=-2766.57, Y=3801.91, Z=-546.55), ready item 201, weapon 201.
+[2026.12.10-12.41.23:400][658]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_116. Strafe 0.
+[2026.12.10-12.41.23:400][658]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 3156, runes [25], inventory open 0, blocking enemy NativeWadGuardian_116.
+[2026.12.10-12.41.23:413][660]LogTemp: Display: WAD melee hit: raw damage 234, critical=0.
+[2026.12.10-12.41.23:423][663]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 4 at 67.3 units; continuing the original route between casts, no kill claimed. HP 3693, MP 3156.
+[2026.12.10-12.41.23:423][663]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.23:423][663]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.23:427][664]LogTemp: Display: L12 Walk 99 retraces 314 recorded grounded combat samples from V(X=-2796.61, Y=3868.53, Z=-600.85) toward V(X=-2795.61, Y=3868.12, Z=-600.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.23:614][705]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_116; recording its walked branch.
+[2026.12.10-12.41.23:659][713]LogTemp: Display: WAD melee hit: raw damage 142, critical=0.
+[2026.12.10-12.41.23:913][766]LogTemp: Display: WAD melee hit: raw damage 234, critical=0.
+[2026.12.10-12.41.24:064][798]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 51.6 units; continuing the original route between casts, no kill claimed. HP 3318, MP 3360.
+[2026.12.10-12.41.24:064][798]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.24:064][798]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.24:170][819]LogTemp: Display: WAD melee hit: raw damage 348, critical=1.
+[2026.12.10-12.41.24:418][872]LogTemp: Display: WAD melee hit: raw damage 240, critical=0.
+[2026.12.10-12.41.24:690][928]LogTemp: Display: WAD melee hit: raw damage 352, critical=1.
+[2026.12.10-12.41.24:839][958]LogTemp: Display: Electric Skeleton combat: boss health 739, player health 3318, distance 73.0. Player V(X=-2810.63, Y=3885.18, Z=-600.85), boss V(X=-2768.27, Y=3825.78, Z=-576.55), ready item 201, weapon 201.
+[2026.12.10-12.41.24:839][958]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_116. Strafe 0.
+[2026.12.10-12.41.24:839][958]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 3260, runes [25], inventory open 0, blocking enemy NativeWadGuardian_116.
+[2026.12.10-12.41.24:941][978]LogTemp: Display: WAD melee hit: raw damage 268, critical=0.
+[2026.12.10-12.41.25:217][ 31]LogTemp: Display: WAD melee hit: raw damage 253, critical=0.
+[2026.12.10-12.41.25:472][ 84]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.10-12.41.25:473][ 84]LogTemp: Display: WAD melee hit: raw damage 237, critical=0.
+[2026.12.10-12.41.25:473][ 85]LogTemp: Display: L12 Walk 99 retraces 324 recorded grounded combat samples from V(X=-2808.47, Y=3886.02, Z=-600.85) toward V(X=-2808.81, Y=3885.59, Z=-600.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.25:543][112]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 40.7 units; continuing the original route between casts, no kill claimed. HP 3335, MP 3564.
+[2026.12.10-12.41.25:543][112]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.25:543][112]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.25:553][116]LogTemp: Warning: WAD generator 1000 is missing creature 5 in L12.
+[2026.12.10-12.41.25:571][123]LogTemp: Display: L12 Walk 99 return collision: from V(X=-2789.16, Y=3862.42, Z=-600.85) tail V(X=-2785.22, Y=3853.87, Z=-600.85) distance 9.41; hit NativeWadGuardian_0 component CollisionCylinder at V(X=-2794.43, Y=3853.85, Z=-589.86), hit distance 0.10, velocity V(X=38.87, Y=-43.57), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(X=0.05).
+[2026.12.10-12.41.25:571][123]LogTemp: Display: Return movement support Sector_023_Floor on NativeWadLevel_0, friction 24, max speed 190.00, acceleration V(X=982.04, Y=-1797.19), capsule 10.00/27.00.
+[2026.12.10-12.41.25:571][123]LogTemp: Display: Return full tail to V(X=-2785.22, Y=3853.87, Z=-600.85): hit NativeWadGuardian_0 component CollisionCylinder distance 0.102 penetrating 0 depth 0.000, point V(X=-2794.43, Y=3853.85, Z=-589.86) normal V(X=0.53, Y=0.85), center V(X=-2807.71, Y=3832.67, Z=-585.01) extent V(X=35.02, Y=35.02, Z=32.50).
+[2026.12.10-12.41.25:571][123]LogTemp: Display: Return full ahead to V(X=-2775.76, Y=3833.35, Z=-600.85): hit NativeWadGuardian_0 component CollisionCylinder distance 0.102 penetrating 0 depth 0.000, point V(X=-2794.43, Y=3853.85, Z=-589.86) normal V(X=0.53, Y=0.85), center V(X=-2807.71, Y=3832.67, Z=-585.01) extent V(X=35.02, Y=35.02, Z=32.50).
+[2026.12.10-12.41.25:571][123]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-600.85): hit NativeWadGuardian_0 component CollisionCylinder distance 0.081 penetrating 0 depth 0.000, point V(X=-2794.51, Y=3853.91, Z=-589.86) normal V(X=0.53, Y=0.85), center V(X=-2807.71, Y=3832.67, Z=-585.01) extent V(X=35.02, Y=35.02, Z=32.50).
+[2026.12.10-12.41.25:572][123]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_0, source type 0, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.25:572][123]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.25:611][137]LogTemp: Display: WAD melee hit: raw damage 159, critical=0.
+[2026.12.10-12.41.25:751][190]LogTemp: Display: WAD melee hit: raw damage 203, critical=0.
+[2026.12.10-12.41.25:888][243]LogTemp: Display: WAD melee hit: raw damage 206, critical=0.
+[2026.12.10-12.41.25:927][258]LogTemp: Display: Exiguus combat: boss health 5052, player health 2943, distance 74.3. Player V(X=-2943.18, Y=3935.09, Z=-600.85), boss V(X=-2877.93, Y=3899.49, Z=-583.98), ready item 201, weapon 201.
+[2026.12.10-12.41.25:927][258]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.10-12.41.25:927][258]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 3464, runes [25], inventory open 0, blocking enemy NativeWadGuardian_0.
+[2026.12.10-12.41.26:015][292]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 70.2 units; continuing the original route between casts, no kill claimed. HP 2943, MP 3464.
+[2026.12.10-12.41.26:015][292]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.26:015][292]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.26:018][293]LogTemp: Display: L12 Walk 99 retraces 376 recorded grounded combat samples from V(X=-2979.97, Y=3944.88, Z=-600.85) toward V(X=-2978.96, Y=3945.25, Z=-600.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.26:101][325]LogTemp: Display: L12 Walk 99 return collision: from V(X=-2954.33, Y=3938.76, Z=-600.85) tail V(X=-2945.14, Y=3936.59, Z=-600.85) distance 9.44; hit NativeWadGuardian_0 component CollisionCylinder at V(X=-2945.93, Y=3932.95, Z=-597.03), hit distance 0.24, velocity V(X=62.83, Y=-14.57), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(X=0.05).
+[2026.12.10-12.41.26:101][325]LogTemp: Display: Return movement support Sector_023_Floor on NativeWadLevel_0, friction 24, max speed 190.00, acceleration V(X=1995.07, Y=-462.60), capsule 10.00/27.00.
+[2026.12.10-12.41.26:101][325]LogTemp: Display: Return full tail to V(X=-2945.14, Y=3936.59, Z=-600.85): hit NativeWadGuardian_0 component CollisionCylinder distance 0.235 penetrating 0 depth 0.000, point V(X=-2945.93, Y=3932.95, Z=-597.03) normal V(X=-0.82, Y=0.58), center V(X=-2925.49, Y=3918.54, Z=-595.35) extent V(X=34.20, Y=34.20, Z=32.50).
+[2026.12.10-12.41.26:101][325]LogTemp: Display: Return full ahead to V(X=-2923.19, Y=3931.39, Z=-600.85): hit NativeWadGuardian_0 component CollisionCylinder distance 0.235 penetrating 0 depth 0.000, point V(X=-2945.93, Y=3932.95, Z=-597.03) normal V(X=-0.82, Y=0.58), center V(X=-2925.49, Y=3918.54, Z=-595.35) extent V(X=34.20, Y=34.20, Z=32.50).
+[2026.12.10-12.41.26:101][325]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-600.85): hit NativeWadLevel_0 component BoxComponent_126 distance 161.078 penetrating 0 depth 0.000, point V(X=-3111.70, Y=3894.14, Z=-583.85) normal V(X=0.53, Y=-0.85), center V(X=-3122.00, Y=3888.00, Z=-515.00) extent V(X=128.13, Y=80.21, Z=115.00).
+[2026.12.10-12.41.26:101][325]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_0, source type 0, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.26:101][325]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.26:171][349]LogTemp: Display: WAD melee hit: raw damage 214, critical=0.
+[2026.12.10-12.41.26:235][373]LogTemp: Display: L12 Walk 99 retraces 388 recorded grounded combat samples from V(X=-3016.26, Y=3927.50, Z=-600.85) toward V(X=-3016.26, Y=3927.50, Z=-600.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.26:330][417]LogTemp: Warning: WAD generator 1000 is missing creature 6 in L12.
+[2026.12.10-12.41.26:338][421]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.26:340][422]LogTemp: Display: L12 Walk 99 retraces 371 recorded grounded combat samples from V(X=-2977.12, Y=3944.19, Z=-600.85) toward V(X=-2977.17, Y=3944.19, Z=-600.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.26:342][423]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.26:344][424]LogTemp: Display: L12 Walk 99 retraces 371 recorded grounded combat samples from V(X=-2977.68, Y=3943.35, Z=-600.85) toward V(X=-2977.70, Y=3943.32, Z=-600.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.26:347][425]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.26:349][426]LogTemp: Display: L12 Walk 99 retraces 371 recorded grounded combat samples from V(X=-2978.22, Y=3942.48, Z=-600.85) toward V(X=-2978.24, Y=3942.46, Z=-600.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.26:351][427]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.26:354][428]LogTemp: Display: L12 Walk 99 retraces 371 recorded grounded combat samples from V(X=-2978.77, Y=3941.62, Z=-600.85) toward V(X=-2978.79, Y=3941.60, Z=-600.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.26:356][429]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.26:358][429]LogTemp: Display: WAD melee hit: raw damage 138, critical=0.
+[2026.12.10-12.41.26:359][430]LogTemp: Display: L12 Walk 99 retraces 371 recorded grounded combat samples from V(X=-2979.28, Y=3940.73, Z=-600.85) toward V(X=-2979.29, Y=3940.71, Z=-600.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.26:361][431]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.26:363][432]LogTemp: Display: L12 Walk 99 retraces 371 recorded grounded combat samples from V(X=-2979.78, Y=3939.83, Z=-600.85) toward V(X=-2979.79, Y=3939.81, Z=-600.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.26:365][433]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.26:471][472]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 68.9 units; continuing the original route between casts, no kill claimed. HP 2568, MP 3668.
+[2026.12.10-12.41.26:471][472]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.26:472][472]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.26:474][473]LogTemp: Display: L12 Walk 99 retraces 396 recorded grounded combat samples from V(X=-3050.11, Y=3909.72, Z=-600.85) toward V(X=-3049.10, Y=3909.88, Z=-600.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.26:578][514]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3017.46, Y=3927.46, Z=-600.85) tail V(X=-3009.79, Y=3932.69, Z=-600.85) distance 9.28; hit NativeWadGuardian_0 component CollisionCylinder at V(X=-3007.07, Y=3925.97, Z=-597.03), hit distance 0.69, velocity V(X=53.26, Y=36.37), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(X=0.05).
+[2026.12.10-12.41.26:578][514]LogTemp: Display: Return movement support Sector_023_Floor on NativeWadLevel_0, friction 24, max speed 190.00, acceleration V(X=1691.26, Y=1154.97), capsule 10.00/27.00.
+[2026.12.10-12.41.26:578][514]LogTemp: Display: Return full tail to V(X=-3009.79, Y=3932.69, Z=-600.85): hit NativeWadGuardian_0 component CollisionCylinder distance 0.692 penetrating 0 depth 0.000, point V(X=-3007.07, Y=3925.97, Z=-597.03) normal V(X=-0.98, Y=0.19), center V(X=-2982.52, Y=3921.26, Z=-595.35) extent V(X=28.90, Y=28.90, Z=32.50).
+[2026.12.10-12.41.26:578][514]LogTemp: Display: Return full ahead to V(X=-2991.02, Y=3945.48, Z=-600.85): hit NativeWadGuardian_0 component CollisionCylinder distance 0.692 penetrating 0 depth 0.000, point V(X=-3007.07, Y=3925.97, Z=-597.03) normal V(X=-0.98, Y=0.19), center V(X=-2982.52, Y=3921.26, Z=-595.35) extent V(X=28.90, Y=28.90, Z=32.50).
+[2026.12.10-12.41.26:578][514]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-600.85): hit NativeWadLevel_0 component BoxComponent_126 distance 56.301 penetrating 0 depth 0.000, point V(X=-3075.66, Y=3916.67, Z=-583.85) normal V(X=0.53, Y=-0.85), center V(X=-3122.00, Y=3888.00, Z=-515.00) extent V(X=128.13, Y=80.21, Z=115.00).
+[2026.12.10-12.41.26:578][514]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_0, source type 0, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.26:578][514]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.26:598][522]LogTemp: Display: WAD melee hit: raw damage 204, critical=0.
+[2026.12.10-12.41.26:683][558]LogTemp: Display: Exiguus combat: boss health 4496, player health 2568, distance 73.2. Player V(X=-3054.20, Y=3906.41, Z=-600.85), boss V(X=-2982.52, Y=3921.26, Z=-583.97), ready item 201, weapon 201.
+[2026.12.10-12.41.26:683][558]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.10-12.41.26:683][558]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 3568, runes [25], inventory open 0, blocking enemy NativeWadGuardian_0.
+[2026.12.10-12.41.26:731][575]LogTemp: Display: WAD melee hit: raw damage 187, critical=0.
+[2026.12.10-12.41.26:865][628]LogTemp: Display: WAD melee hit: raw damage 208, critical=0.
+[2026.12.10-12.41.26:959][666]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 72.8 units; continuing the original route between casts, no kill claimed. HP 2568, MP 3568.
+[2026.12.10-12.41.26:960][666]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.26:960][666]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.26:962][667]LogTemp: Display: L12 Walk 99 retraces 399 recorded grounded combat samples from V(X=-3054.54, Y=3905.04, Z=-600.85) toward V(X=-3054.54, Y=3905.04, Z=-600.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.27:042][699]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3032.86, Y=3917.23, Z=-600.85) tail V(X=-3024.63, Y=3921.98, Z=-600.85) distance 9.50; hit NativeWadGuardian_0 component CollisionCylinder at V(X=-3021.13, Y=3918.25, Z=-597.03), hit distance 2.00, velocity V(X=58.95, Y=26.16), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(X=0.05).
+[2026.12.10-12.41.27:042][699]LogTemp: Display: Return movement support Sector_023_Floor on NativeWadLevel_0, friction 24, max speed 190.00, acceleration V(X=1871.94, Y=830.76), capsule 10.00/27.00.
+[2026.12.10-12.41.27:042][699]LogTemp: Display: Return full tail to V(X=-3024.63, Y=3921.98, Z=-600.85): hit NativeWadGuardian_0 component CollisionCylinder distance 1.996 penetrating 0 depth 0.000, point V(X=-3021.13, Y=3918.25, Z=-597.03) normal V(X=-1.00, Y=-0.00), center V(X=-2996.13, Y=3918.28, Z=-595.35) extent V(X=28.30, Y=28.30, Z=32.50).
+[2026.12.10-12.41.27:042][699]LogTemp: Display: Return full ahead to V(X=-3005.13, Y=3933.22, Z=-600.85): hit NativeWadGuardian_0 component CollisionCylinder distance 1.996 penetrating 0 depth 0.000, point V(X=-3021.13, Y=3918.25, Z=-597.03) normal V(X=-1.00, Y=-0.00), center V(X=-2996.13, Y=3918.28, Z=-595.35) extent V(X=28.30, Y=28.30, Z=32.50).
+[2026.12.10-12.41.27:042][699]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-600.85): hit NativeWadLevel_0 component BoxComponent_126 distance 57.197 penetrating 0 depth 0.000, point V(X=-3092.01, Y=3906.45, Z=-583.85) normal V(X=0.53, Y=-0.85), center V(X=-3122.00, Y=3888.00, Z=-515.00) extent V(X=128.13, Y=80.21, Z=115.00).
+[2026.12.10-12.41.27:042][699]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_0, source type 0, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.27:043][699]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.27:066][707]LogTemp: Display: WAD melee hit: raw damage 218, critical=0.
+[2026.12.10-12.41.27:208][760]LogTemp: Display: WAD melee hit: raw damage 460, critical=1.
+[2026.12.10-12.41.27:345][813]LogTemp: Display: WAD melee hit: raw damage 159, critical=0.
+[2026.12.10-12.41.27:431][846]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 72.5 units; continuing the original route between casts, no kill claimed. HP 2193, MP 3772.
+[2026.12.10-12.41.27:432][846]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.27:432][846]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.27:434][847]LogTemp: Display: L12 Walk 99 retraces 440 recorded grounded combat samples from V(X=-3170.43, Y=3841.14, Z=-600.85) toward V(X=-3169.49, Y=3841.57, Z=-600.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.27:538][889]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3137.87, Y=3859.93, Z=-600.85) tail V(X=-3130.38, Y=3866.34, Z=-600.85) distance 9.86; hit NativeWadGuardian_0 component CollisionCylinder at V(X=-3128.16, Y=3862.69, Z=-597.03), hit distance 0.11, velocity V(X=28.60, Y=34.07), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(X=0.05).
+[2026.12.10-12.41.27:538][889]LogTemp: Display: Return movement support Sector_023_Floor on NativeWadLevel_0, friction 24, max speed 190.00, acceleration V(X=1599.90, Y=1278.53), capsule 10.00/27.00.
+[2026.12.10-12.41.27:538][889]LogTemp: Display: Return full tail to V(X=-3130.38, Y=3866.34, Z=-600.85): hit NativeWadGuardian_0 component CollisionCylinder distance 0.111 penetrating 0 depth 0.000, point V(X=-3128.16, Y=3862.69, Z=-597.03) normal V(X=-0.96, Y=-0.27, Z=0.00), center V(X=-3104.08, Y=3869.42, Z=-595.35) extent V(X=34.08, Y=34.08, Z=32.50).
+[2026.12.10-12.41.27:539][889]LogTemp: Display: Return full ahead to V(X=-3113.55, Y=3880.73, Z=-600.85): hit NativeWadGuardian_0 component CollisionCylinder distance 0.111 penetrating 0 depth 0.000, point V(X=-3128.16, Y=3862.69, Z=-597.03) normal V(X=-0.96, Y=-0.27, Z=0.00), center V(X=-3104.08, Y=3869.42, Z=-595.35) extent V(X=34.08, Y=34.08, Z=32.50).
+[2026.12.10-12.41.27:539][889]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-600.85): hit NativeWadLevel_0 component BoxComponent_126 distance 21.154 penetrating 0 depth 0.000, point V(X=-3163.30, Y=3861.89, Z=-583.85) normal V(X=0.53, Y=-0.85), center V(X=-3122.00, Y=3888.00, Z=-515.00) extent V(X=128.13, Y=80.21, Z=115.00).
+[2026.12.10-12.41.27:539][889]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_0, source type 0, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-12.41.27:539][889]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_0; recording its walked branch.
+[2026.12.10-12.41.27:539][889]LogTemp: Display: Exiguus combat: boss health 3264, player health 2193, distance 35.1. Player V(X=-3137.87, Y=3859.93, Z=-600.85), boss V(X=-3104.08, Y=3869.42, Z=-583.97), ready item 201, weapon 201.
+[2026.12.10-12.41.27:539][889]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.10-12.41.27:539][889]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 3672, runes [25], inventory open 0, blocking enemy NativeWadGuardian_0.
+[2026.12.10-12.41.27:563][897]LogTemp: Display: WAD melee hit: raw damage 382, critical=1.
+[2026.12.10-12.41.27:610][917]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-12.41.27:613][918]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-12.41.27:615][919]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-12.41.27:617][920]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.10-12.41.27:617][920]LogTemp: Display: Cast Insulate for 1000 mana.
+[2026.12.10-12.41.27:694][950]LogTemp: Display: WAD melee hit: raw damage 175, critical=0.
+[2026.12.10-12.41.27:830][  3]LogTemp: Display: WAD melee hit: raw damage 182, critical=0.
+[2026.12.10-12.41.27:961][ 56]LogTemp: Display: WAD melee hit: raw damage 201, critical=0.
+[2026.12.10-12.41.28:086][109]LogTemp: Display: WAD melee hit: raw damage 162, critical=0.
+[2026.12.10-12.41.28:221][162]LogTemp: Display: WAD melee hit: raw damage 178, critical=0.
+[2026.12.10-12.41.28:279][189]LogTemp: Display: Exiguus combat: boss health 1984, player health 2210, distance 72.1. Player V(X=-3166.91, Y=3833.99, Z=-600.85), boss V(X=-3104.08, Y=3869.42, Z=-583.97), ready item 201, weapon 201.
+[2026.12.10-12.41.28:279][189]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.10-12.41.28:280][189]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 1401, runes [589], inventory open 0, blocking enemy NativeWadGuardian_0.
+[2026.12.10-12.41.28:345][215]LogTemp: Display: WAD melee hit: raw damage 190, critical=0.
+[2026.12.10-12.41.28:466][268]LogTemp: Display: WAD melee hit: raw damage 438, critical=1.
+[2026.12.10-12.41.28:599][321]LogTemp: Display: WAD melee hit: raw damage 218, critical=0.
+[2026.12.10-12.41.28:723][374]LogTemp: Display: WAD melee hit: raw damage 249, critical=0.
+[2026.12.10-12.41.28:846][427]LogTemp: Display: WAD melee hit: raw damage 344, critical=1.
+[2026.12.10-12.41.28:970][481]LogTemp: Display: WAD melee hit: raw damage 236, critical=0.
+[2026.12.10-12.41.28:988][489]LogTemp: Display: Exiguus combat: boss health 309, player health 2210, distance 71.9. Player V(X=-3164.76, Y=3830.88, Z=-600.85), boss V(X=-3104.08, Y=3869.42, Z=-583.97), ready item 201, weapon 201.
+[2026.12.10-12.41.28:988][489]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.10-12.41.28:988][489]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 1401, runes [589], inventory open 0, blocking enemy NativeWadGuardian_0.
+[2026.12.10-12.41.29:105][533]LogTemp: Display: Released source creature treasure: type 416, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.10-12.41.29:106][533]LogTemp: Display: Defeated the authored Exiguus.
+[2026.12.10-12.41.29:106][533]LogTemp: Display: WAD melee hit: raw damage 318, critical=1.
+[2026.12.10-12.41.29:107][534]LogTemp: Display: L12 Walk 99 retraces 451 recorded grounded combat samples from V(X=-3166.47, Y=3830.96, Z=-600.85) toward V(X=-3164.73, Y=3831.33, Z=-600.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.29:837][835]LogTemp: Display: L12 Walk 99 retraces 349 recorded grounded combat samples from V(X=-2909.67, Y=3922.10, Z=-600.85) toward V(X=-2903.29, Y=3918.77, Z=-600.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.30:553][135]LogTemp: Display: L12 Walk 99 retraces 272 recorded grounded combat samples from V(X=-2782.64, Y=3756.06, Z=-570.86) toward V(X=-2785.84, Y=3749.30, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.31:268][436]LogTemp: Display: L12 Walk 99 retraces 220 recorded grounded combat samples from V(X=-2929.13, Y=3771.54, Z=-570.86) toward V(X=-2936.78, Y=3774.16, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.31:969][734]LogTemp: Display: L12 Walk 99 retraces 165 recorded grounded combat samples from V(X=-3083.96, Y=3803.52, Z=-570.86) toward V(X=-3101.43, Y=3803.09, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.32:684][ 35]LogTemp: Display: L12 Walk 99 retraces 122 recorded grounded combat samples from V(X=-3248.10, Y=3784.86, Z=-570.86) toward V(X=-3255.33, Y=3782.47, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.32:895][136]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 80 at 205.2 units; continuing the original route between casts, no kill claimed. HP 2295, MP 2866.
+[2026.12.10-12.41.32:895][136]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.32:895][136]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.33:307][317]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 80 at 75.9 units; continuing the original route between casts, no kill claimed. HP 2312, MP 3068.
+[2026.12.10-12.41.33:307][317]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.33:307][317]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.33:348][334]LogTemp: Display: L12 Walk 99 retraces 69 recorded grounded combat samples from V(X=-3348.57, Y=3662.08, Z=-570.86) toward V(X=-3355.54, Y=3658.03, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.34:029][634]LogTemp: Display: L12 Walk 99 retraces 20 recorded grounded combat samples from V(X=-3478.34, Y=3613.61, Z=-555.09) toward V(X=-3486.27, Y=3612.74, Z=-554.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.34:653][925]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.10-12.41.34:653][925]LogTemp: Display: Cast Insulate for 1000 mana.
+[2026.12.10-12.41.34:671][934]LogTemp: Display: L12 Walk 99 retraces 10 recorded grounded combat samples from V(X=-3506.46, Y=3610.52, Z=-555.09) toward V(X=-3515.02, Y=3609.58, Z=-554.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.10-12.41.35:509][291]LogTemp: Display: Ran imported WAD script activity 13.
+[2026.12.10-12.41.35:975][471]LogTemp: Display: Verified L12's boss chamber plate opens the Town Hall exit.
+[2026.12.10-12.41.36:682][724]LogTemp: Display: L12 Walk 103 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 80 at 49.0 units; continuing the original route between casts, no kill claimed. HP 2363, MP 2749.
+[2026.12.10-12.41.36:682][724]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.36:682][724]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.36:751][750]LogTemp: Display: L12 Orb approach found the actual source wall; walking below its tips via (-3296,3776) and the real open portal toward V(X=-3104.08, Y=3869.42, Z=-615.85).
+[2026.12.10-12.41.37:217][907]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-12.41.37:217][907]LogTemp: Display: Cast Rejuvenate. Mana 2901 -> 1901, health 1792 -> 2292.
+[2026.12.10-12.41.37:225][910]LogTemp: Display: L12 Walk 103 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 80 at 25.1 units; continuing the original route between casts, no kill claimed. HP 2292, MP 1851.
+[2026.12.10-12.41.37:225][910]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-12.41.37:225][910]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-12.41.41:552][930]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-12.41.41:552][930]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-12.41.41:553][930]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.10-12.41.41:553][931]LogTemp: Display: Cast Insulate for 1000 mana.
+[2026.12.10-12.41.47:583][931]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.10-12.41.47:584][931]LogTemp: Display: Cast Insulate for 1000 mana.
+[2026.12.10-12.41.53:672][930]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-12.41.53:673][931]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.10-12.41.53:674][931]LogTemp: Display: Cast Insulate for 1000 mana.
+[2026.12.10-12.41.59:530][932]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.10-12.41.59:531][932]LogTemp: Display: Cast Insulate for 1000 mana.
+[2026.12.10-12.42.05:254][873]LogTemp: Error: Native WAD walk review failed at stage 0, point 103 (X=-3286.271 Y=3776.996 Z=-570.850): L12 step 103 timed out waiting for action 9 toward V(0)
+[2026.12.10-12.42.05:254][873]LogTemp: Display: Native WAD port review finished

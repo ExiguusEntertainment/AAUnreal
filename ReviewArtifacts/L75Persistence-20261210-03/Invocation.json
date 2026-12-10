@@ -1,0 +1,75 @@
+﻿{
+    "name":  "L75Persistence-20261210-03",
+    "scope":  "Actual earned L231 checkpoint continuation through saved L75/L10/L12 arrivals, Exiguus and the original quest 3 Town return. Not a fresh campaign, later quest, independent reload, injected I/O failure, or proof of the original transient I/O cause; separate real OS reader-lock unit tests cover retry behavior.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L75Persistence-20261210-03Profile",
+    "sourceProfile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-09Profile\\Saved\\SaveGames",
+    "sourceSlot":  "NativeWadCampaignL231Review",
+    "sourceMap":  231,
+    "mode":  "campaignl231chain",
+    "requiredSavedArrivals":  [
+                                  75,
+                                  10,
+                                  12
+                              ],
+    "sourceFiles":  [
+                        {
+                            "name":  "NativeWadCampaignL231Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-09Profile\\Saved\\SaveGames\\NativeWadCampaignL231Review.sav",
+                            "sha256":  "64E3980B52CC2E6CE4DF57E4F17CC95F22D4EEA11C8FCE1A18AF2CC31DFFE02C"
+                        },
+                        {
+                            "name":  "NativeWadCharacter0.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-09Profile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+                            "sha256":  "ED43E23952E2F6C6B51D1B39CEC021CB300C914B5EC0341FCB4F75936CE931D6"
+                        },
+                        {
+                            "name":  "NativeWadCharacterRoster.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-09Profile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+                            "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                        }
+                    ],
+    "sourceProfileCopies":  1,
+    "sourceCommit":  "7098351cd8d3cccd428a2886e4a0ea3f8cd610ab",
+    "sourceDirtyAtLaunch":  true,
+    "candidateSourceFiles":  [
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                                     "exists":  true,
+                                     "sha256":  "74C20E771D11C76DB43C6187FC25792A8AB91CC828D524B5C156F0F3D69B0A22"
+                                 }
+                             ],
+    "executable":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L12Orb-20261210\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "executableSha256":  "33451F3447118B3B3710C3C230ED16E0E3D71C81B162CE4F60BABF01DC3CA57C",
+    "archives":  [
+                     {
+                         "name":  "global.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L12Orb-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                         "sha256":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                     },
+                     {
+                         "name":  "global.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L12Orb-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                         "sha256":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.pak",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L12Orb-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                         "sha256":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L12Orb-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                         "sha256":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L12Orb-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                         "sha256":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                     }
+                 ],
+    "runnerSha256":  "2820332D9DC78301F653D3D39C49DE3C17FF17C2D660BA5397DD621028AA95E3",
+    "maximumJourneyLaunches":  1,
+    "automaticRetries":  0,
+    "timeoutMinutes":  8,
+    "startedUtc":  "2026-12-10T12:39:30.1908233Z"
+}

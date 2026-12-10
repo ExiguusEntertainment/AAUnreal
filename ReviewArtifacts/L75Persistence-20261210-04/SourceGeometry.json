@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "kind": "Original source geometry audit with separate focused-run references",
+  "scope": "L12 west-pocket approach to the already-defeated Exiguus objective. This is not a fresh whole-campaign continuity claim.",
+  "source": {
+    "full_path": "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L12.MAP",
+    "sha256_before": "a152ce3cdb04d06fe5d67cd33bee01a4554a6519046440f1711d0abe255f96d0",
+    "sha256_after": "a152ce3cdb04d06fe5d67cd33bee01a4554a6519046440f1711d0abe255f96d0",
+    "unchanged": true,
+    "format": "Original MAP directory/lumps decoded little-endian; line, sector and Thing indices are zero-based."
+  },
+  "solid_lines": [
+    {
+      "index": 127,
+      "start": [
+        -3314,
+        4032
+      ],
+      "end": [
+        -3282,
+        3808
+      ],
+      "flags": 1,
+      "special": 0,
+      "tag": 0,
+      "side_sectors": [
+        22
+      ],
+      "one_sided": true
+    },
+    {
+      "index": 42,
+      "start": [
+        -3282,
+        3808
+      ],
+      "end": [
+        -3250,
+        3808
+      ],
+      "flags": 1,
+      "special": 0,
+      "tag": 0,
+      "side_sectors": [
+        22
+      ],
+      "one_sided": true
+    },
+    {
+      "index": 139,
+      "start": [
+        -3250,
+        3808
+      ],
+      "end": [
+        -2994,
+        3968
+      ],
+      "flags": 1,
+      "special": 0,
+      "tag": 0,
+      "side_sectors": [
+        23
+      ],
+      "one_sided": true
+    }
+  ],
+  "open_portal": {
+    "index": 137,
+    "start": [
+      -3250,
+      3808
+    ],
+    "end": [
+      -2738,
+      3808
+    ],
+    "flags": 4,
+    "special": 0,
+    "tag": 0,
+    "side_sectors": [
+      22,
+      23
+    ],
+    "one_sided": false
+  },
+  "sectors": [
+    {
+      "index": 22,
+      "floor": -600,
+      "ceiling": -400,
+      "headroom": 200
+    },
+    {
+      "index": 23,
+      "floor": -630,
+      "ceiling": -400,
+      "headroom": 230
+    }
+  ],
+  "source_thing_80": {
+    "index": 80,
+    "x": -3352,
+    "y": 3996,
+    "angle": 6,
+    "type": 1025,
+    "flags": 7,
+    "family": "Electric Skeleton"
+  },
+  "observed_failure_context": {
+    "wall_blocked_pose": [
+      -3297.46,
+      3843.347,
+      -570.85
+    ],
+    "wall_blocked_pose_log": "Saved/Logs/L75Persistence-20261210-02-Journey.log",
+    "first_bend_body_stall_pose": [
+      -3286.271,
+      3776.996,
+      -570.85
+    ],
+    "first_bend_body_stall_log": "Saved/Logs/L75Persistence-20261210-03-Journey.log",
+    "objective_position_from_focused_log": [
+      -3104.08,
+      3869.42,
+      -615.85
+    ],
+    "note": "Runtime death/drop and pawn coordinates are logged observations, not authored Thing placements."
+  },
+  "checked_walking_route": {
+    "bends": [
+      [
+        -3296,
+        3776
+      ],
+      [
+        -3104.08,
+        3776
+      ]
+    ],
+    "final_goal": "The actual available objective actor position; no synthetic pickup or coordinate setter.",
+    "bend_acceptance": 2,
+    "capsule_radius": 10,
+    "measurement_method": "Minimum Euclidean XY distance from each nominal movement centerline to every one-sided source LINEDEF segment. Source wall centerlines have zero thickness in this calculation; imported collision thickness, live bodies and arrival error are not included.",
+    "legs": [
+      {
+        "from": [
+          -3297.46,
+          3843.347
+        ],
+        "to": [
+          -3296,
+          3776
+        ],
+        "minimum_centerline_distance_to_source_one_sided_wall": 10.305798,
+        "nearest_line": 127,
+        "nearest_line_start": [
+          -3314,
+          4032
+        ],
+        "nearest_line_end": [
+          -3282,
+          3808
+        ]
+      },
+      {
+        "from": [
+          -3296,
+          3776
+        ],
+        "to": [
+          -3104.08,
+          3776
+        ],
+        "minimum_centerline_distance_to_source_one_sided_wall": 32.0,
+        "nearest_line": 42,
+        "nearest_line_start": [
+          -3282,
+          3808
+        ],
+        "nearest_line_end": [
+          -3250,
+          3808
+        ]
+      },
+      {
+        "from": [
+          -3104.08,
+          3776
+        ],
+        "to": [
+          -3104.08,
+          3869.42
+        ],
+        "minimum_centerline_distance_to_source_one_sided_wall": 25.253389,
+        "nearest_line": 139,
+        "nearest_line_start": [
+          -3250,
+          3808
+        ],
+        "nearest_line_end": [
+          -2994,
+          3968
+        ]
+      }
+    ],
+    "notes": [
+      "The first leg minimum is at the existing failure pose beside line 127; moving south increases clearance. It is not an additional ten-unit margin.",
+      "The eastbound leg remains in sector 22; the final leg enters sector 23 across open line 137, with a 30-unit floor descent.",
+      "No authored Things occur in x (-3370,-3000), y (3700,3940); this does not exclude live creatures that moved into the route."
+    ]
+  },
+  "focused_runtime_references": {
+    "events_file": "ReviewArtifacts/L75Persistence-20261210-04/Journey-events.log",
+    "journey_log": "Saved/Logs/L75Persistence-20261210-04-Journey.log",
+    "events": [
+      {
+        "line": 1122,
+        "text": "[2026.12.10-12.48.29:588][749]LogTemp: Display: L12 Orb approach found the actual source wall; walking below its tips via (-3296,3776) and the real open portal toward V(X=-3104.08, Y=3869.42, Z=-615.85)."
+      },
+      {
+        "line": 1124,
+        "text": "[2026.12.10-12.48.29:631][750]LogTemp: Display: L12 Orb bend 1 clears actual melee-range path blocker WAD Creature Thing 80 with normal stationary attacks."
+      },
+      {
+        "line": 1151,
+        "text": "[2026.12.10-12.48.31:662][477]LogTemp: Display: L12 Orb approach reached physical bend 1; objective remains uncollected."
+      },
+      {
+        "line": 1152,
+        "text": "[2026.12.10-12.48.31:910][574]LogTemp: Display: L12 Orb approach reached physical bend 2; objective remains uncollected."
+      },
+      {
+        "line": 1153,
+        "text": "[2026.12.10-12.48.31:967][595]LogTemp: Display: Collected WAD item type 955. Count 1."
+      },
+      {
+        "line": 1175,
+        "text": "[2026.12.10-12.48.34:263][544]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience."
+      }
+    ],
+    "interpretation": "The focused continuation observed the wall guard, stationary normal combat against the actual Thing 80 path blocker, both physical bends, real objective 955 collection, and the 50-gold quest turn-in. This does not claim Thing 80 was killed; clearing the path is sufficient and later logs still reference that actor."
+  }
+}
