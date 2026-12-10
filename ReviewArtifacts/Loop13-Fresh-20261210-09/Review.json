@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "scope": "Incomplete continuous fresh campaign attempt. Three distinct original quests succeeded across 17 persisted unique ordered maps. Native L12 loaded, but provenance and canonical checkpoint writes exhausted bounded retries. No verified saved L12 arrival, fourth quest completion, full campaign completion or final reload is claimed.",
+  "source_commit": "a948151738dd989797b243130c4311621fe45a1f",
+  "executable_sha256": "B0CD418D70DFB2C1466B818434222142C42F2C127DBA09545CE48AAA3FCACA25",
+  "persisted_provenance": {
+    "file": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-09/Loop13-campaign-state.json",
+      "sha256": "924f9c8f532fed5420fd97ef3cab87459c359c81ccea715ad9584fc2e0ea0efd"
+    },
+    "bytes": 106393,
+    "stale_before_L12": true,
+    "ordered_map_entries": [
+      30,
+      301,
+      531,
+      31,
+      22,
+      25,
+      20,
+      60,
+      64,
+      65,
+      34,
+      151,
+      152,
+      153,
+      231,
+      75,
+      10
+    ],
+    "map_entry_count": 17,
+    "unique_map_count": 17,
+    "successful_returns": [
+      {
+        "quest": 0,
+        "run": 0,
+        "last_map": 22,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          30,
+          301,
+          531,
+          31,
+          22
+        ],
+        "gold_reward": 10,
+        "xp_reward": 0,
+        "xp_before": 44943,
+        "wallet_before": 5,
+        "xp_after": 44943,
+        "wallet_after": 1005
+      },
+      {
+        "quest": 1,
+        "run": 1,
+        "last_map": 60,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          25,
+          20,
+          60
+        ],
+        "gold_reward": 20,
+        "xp_reward": 0,
+        "xp_before": 51214,
+        "wallet_before": 705,
+        "xp_after": 51214,
+        "wallet_after": 2705
+      },
+      {
+        "quest": 2,
+        "run": 2,
+        "last_map": 153,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          64,
+          65,
+          34,
+          151,
+          152,
+          153
+        ],
+        "gold_reward": 0,
+        "xp_reward": 150000,
+        "xp_before": 106560,
+        "wallet_before": 905,
+        "xp_after": 256560,
+        "wallet_after": 905
+      }
+    ],
+    "distinct_successful_quest_ids": [
+      0,
+      1,
+      2
+    ],
+    "observed_defeats": [
+      {
+        "quest": 0,
+        "run": 0,
+        "map": 22,
+        "revived": true,
+        "xp": 32111,
+        "wallet_after_defeat": 0,
+        "bank": 0,
+        "wallet_after_revival": 0
+      }
+    ],
+    "completed_same_world_recoveries": 1,
+    "persisted_error_field": ""
+  },
+  "native_L12_transition": {
+    "native_world_entered": true,
+    "native_load_completed_log": "[2026.12.10-12.23.53:447][ 90]LogGlobalStatus: UEngine::LoadMap Load map complete /Game/Maps/L12",
+    "observer_provenance_saved": false,
+    "controller_arrival_save_succeeded": false,
+    "L12_alias_exists": false,
+    "failure_alias_exists": false
+  },
+  "failure": {
+    "observer_log": "[2026.12.10-12.23.53:871][ 90]LogTemp: Error: Loop 13 campaign verification failed: could not persist map provenance",
+    "controller_log": "[2026.12.10-12.23.54:259][ 90]LogTemp: Error: Native WAD walk review failed at stage 0, point 51 (X=4530.000 Y=1171.000 Z=29.000): could not save the authored arrival",
+    "provenance_retry_logs": [
+      "[2026.12.10-12.23.53:504][ 90]LogTemp: Warning: Persistence write failed for campaign provenance [F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/Loop13-Fresh-20261210-09/Loop13-campaign-state.json], 106494 characters on attempt 1 of 4; captured OS error 32; retrying the same write.",
+      "[2026.12.10-12.23.53:681][ 90]LogTemp: Error: Persistence failed for campaign provenance [F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/Loop13-Fresh-20261210-09/Loop13-campaign-state.json], 106494 characters after 4 attempts; final OS error 32.",
+      "[2026.12.10-12.23.53:694][ 90]LogTemp: Warning: Persistence write failed for campaign provenance [F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/Loop13-Fresh-20261210-09/Loop13-campaign-state.json], 106526 characters on attempt 1 of 4; captured OS error 32; retrying the same write.",
+      "[2026.12.10-12.23.53:871][ 90]LogTemp: Error: Persistence failed for campaign provenance [F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/Loop13-Fresh-20261210-09/Loop13-campaign-state.json], 106526 characters after 4 attempts; final OS error 32."
+    ],
+    "canonical_retry_logs": [
+      "[2026.12.10-12.23.53:888][ 90]LogTemp: Warning: Persistence write failed for F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Fresh-20261210-09Profile/Saved/SaveGames/NativeWadCharacter0.sav (608308 bytes) on attempt 1 of 4; captured OS error 0; retrying the same write.",
+      "[2026.12.10-12.23.54:066][ 90]LogTemp: Error: Persistence failed for F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Fresh-20261210-09Profile/Saved/SaveGames/NativeWadCharacter0.sav (608308 bytes) after 4 attempts; final OS error 0.",
+      "[2026.12.10-12.23.54:082][ 90]LogTemp: Warning: Persistence write failed for F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Fresh-20261210-09Profile/Saved/SaveGames/NativeWadCharacter0.sav (608308 bytes) on attempt 1 of 4; captured OS error 0; retrying the same write.",
+      "[2026.12.10-12.23.54:259][ 90]LogTemp: Error: Persistence failed for F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Fresh-20261210-09Profile/Saved/SaveGames/NativeWadCharacter0.sav (608308 bytes) after 4 attempts; final OS error 0."
+    ],
+    "attempts_per_write_operation": 4,
+    "scheduled_backoff_ms_per_exhausted_operation": 175,
+    "provenance_exhausted_operations": 2,
+    "canonical_exhausted_operations": 2,
+    "provenance_final_OS_error": 32,
+    "canonical_final_OS_error": 0,
+    "interpretation": "OS32 is ERROR_SHARING_VIOLATION captured on the provenance write path. The canonical save helper reported OS0; the same precise OS cause is not established for the save. Both exhausted retries and retained prior files. The process holding the original conflicting handle has not been identified.",
+    "character0_identical_to_prior_L10_checkpoint": true,
+    "retained_character0_bytes": 563546,
+    "retained_character0_health": 1435,
+    "retained_character0_mana": 5300,
+    "latest_retained_checkpoint_scope": "Actual earlier L10 arrival, not the unsaved L12 runtime state."
+  },
+  "post_run_handle_investigation": {
+    "scope": "Read-only current post-game-exit query, not attribution at original failure. No new game or service was launched or stopped.",
+    "handle_executables_on_PATH": [],
+    "restart_manager": {
+      "files": [
+        "ReviewArtifacts/Loop13-Fresh-20261210-09/Loop13-campaign-state.json",
+        "Saved/Loop13-Fresh-20261210-09Profile/Saved/SaveGames/NativeWadCharacter0.sav"
+      ],
+      "start_results": [
+        0,
+        0
+      ],
+      "register_results": [
+        0,
+        0
+      ],
+      "get_list_results": [
+        0,
+        0
+      ],
+      "reported_holders": [
+        [],
+        []
+      ]
+    },
+    "conclusion": "Restart Manager currently reports no holders for either file. This does not exclude an earlier transient reader or a handle not reported by Restart Manager. SearchIndexer, MsMpEng, OneDrive, Dropbox and Codex processes were present; presence alone provides no attribution."
+  },
+  "archived_aliases": [
+    "NativeWadCampaignL10Review",
+    "NativeWadCampaignL75Review",
+    "NativeWadCampaignL231Review",
+    "NativeWadCampaignL153Review",
+    "NativeWadCharacter0",
+    "NativeWadCharacterRoster",
+    "NativeWadCampaignTown2Review",
+    "NativeWadCampaignTown1Review",
+    "NativeWadFreshCampaignTown0"
+  ],
+  "checkpoint_sources_unchanged": true,
+  "existing_evidence_files_unchanged": true,
+  "evidence": {
+    "native_log": {
+      "path": "Saved/Logs/Loop13-Fresh-20261210-09-Campaign.log",
+      "sha256": "0490c4098c1b4d9911ffd10abb8a459236a51b62f4608ee68ee89e38decbaf9f"
+    },
+    "filtered_events": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-09/Events.log",
+      "sha256": "0b34d51e93d02070b78c351418a2d14f36aada1c9180f999d5aba8d109725743"
+    },
+    "filtered_event_lines": 4198,
+    "save_hashes": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-09/SaveHashes.json",
+      "sha256": "f45832af1d5c5e84716f8b8d3795c08580a2d6719212075bfdc9107887ab6f8e"
+    },
+    "invocation": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-09/Invocation.json",
+      "sha256": "26871e1f6759a4b800150dbe098248be11b71c66806db4bb91f832fea93cbe6a"
+    },
+    "process": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-09/Campaign-process.json",
+      "sha256": "4567b52855f533c7cffedd7ef8bceaf6a20f11878b87518a89a4742b0113de4b"
+    }
+  },
+  "final_reload_performed": false,
+  "archived_utc": "2026-12-10T12:26:40.138047+00:00"
+}

@@ -1,0 +1,36 @@
+﻿{
+    "name":  "Loop13-Fresh-20261210-09",
+    "phase":  "Campaign",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-09Profile",
+    "initiallyEmpty":  true,
+    "sourceCommit":  "a948151738dd989797b243130c4311621fe45a1f",
+    "runnerSha256":  "F77FF6C72E5ECFA4BDE36691A9F6C36AC2BAF744A1740C5D8C6AC1BEC0754BCF",
+    "executable":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-CornerTransit-20261210\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "executableSha256":  "B0CD418D70DFB2C1466B818434222142C42F2C127DBA09545CE48AAA3FCACA25",
+    "configuration":  "Development",
+    "startedUtc":  "2026-12-10T12:13:27.6125654Z",
+    "maximumCampaignAttempts":  1,
+    "timeoutMinutes":  45,
+    "archiveFiles":  [
+                         {
+                             "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-CornerTransit-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                             "Hash":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                         },
+                         {
+                             "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-CornerTransit-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                             "Hash":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                         },
+                         {
+                             "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-CornerTransit-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                             "Hash":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                         },
+                         {
+                             "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-CornerTransit-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                             "Hash":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                         },
+                         {
+                             "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-CornerTransit-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                             "Hash":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                         }
+                     ]
+}

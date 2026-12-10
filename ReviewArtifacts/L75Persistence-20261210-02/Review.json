@@ -1,0 +1,77 @@
+﻿{
+    "passed":  false,
+    "complete":  false,
+    "phase":  "Saved Undead arrivals and original quest 3 Town return",
+    "error":  "Saved Undead arrivals, Exiguus, actual Orb and original quest 3 Town reward did not complete cleanly.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L75Persistence-20261210-02Profile",
+    "scope":  "Actual earned L231 checkpoint continuation through saved L75/L10/L12 arrivals, Exiguus and the original quest 3 Town return. Not a fresh campaign, later quest, independent reload, injected I/O failure, or proof of the original transient I/O cause; separate real OS reader-lock unit tests cover retry behavior.",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "ioFaultInjected":  false,
+    "originalTransientIoCauseProved":  false,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-10T12:28:45.6271512Z",
+    "sourceCheckpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L75Persistence-20261210-02\\Checkpoints\\Source",
+    "sourceCheckpointFiles":  [
+                                  {
+                                      "name":  "NativeWadCampaignL231Review.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L75Persistence-20261210-02\\Checkpoints\\Source\\NativeWadCampaignL231Review.sav",
+                                      "sha256":  "64E3980B52CC2E6CE4DF57E4F17CC95F22D4EEA11C8FCE1A18AF2CC31DFFE02C"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacter0.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L75Persistence-20261210-02\\Checkpoints\\Source\\NativeWadCharacter0.sav",
+                                      "sha256":  "ED43E23952E2F6C6B51D1B39CEC021CB300C914B5EC0341FCB4F75936CE931D6"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacterRoster.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L75Persistence-20261210-02\\Checkpoints\\Source\\NativeWadCharacterRoster.sav",
+                                      "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                                  }
+                              ],
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\L75Persistence-20261210-02-Journey.log",
+    "logSha256":  "0D8E527F3E7E02672FC99F3E6D1559A8A633156BB87DBBBD15794F0FC58FDC32",
+    "verifiedSavedArrivals":  [
+                                  75,
+                                  10,
+                                  12
+                              ],
+    "exiguusDefeated":  false,
+    "actualOrb955Collected":  false,
+    "earnedQuest3Reward":  false,
+    "nativeCompletion":  true,
+    "defeatLogCount":  0,
+    "failedPhase":  "Saved Undead arrivals and original quest 3 Town return",
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L75Persistence-20261210-02\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCampaignL10Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L75Persistence-20261210-02\\Checkpoints\\Final\\NativeWadCampaignL10Review.sav",
+                                "sha256":  "9F7D537CECD5789B716D3F60392B30BA90B164560BEC06F767D9602848370B7E"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL12Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L75Persistence-20261210-02\\Checkpoints\\Final\\NativeWadCampaignL12Review.sav",
+                                "sha256":  "088E7333B1451F9026398277929B7517E6B8A10B3A5EB50C06ECF8D467D21E96"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL75Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L75Persistence-20261210-02\\Checkpoints\\Final\\NativeWadCampaignL75Review.sav",
+                                "sha256":  "F2EFB0ADE878A369D4A2DA4FA5EFF2F51DC83DF098AD94BD06F2AB0A2371FE81"
+                            },
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L75Persistence-20261210-02\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "088E7333B1451F9026398277929B7517E6B8A10B3A5EB50C06ECF8D467D21E96"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L75Persistence-20261210-02\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "finishedUtc":  "2026-12-10T12:31:27.7361268Z"
+}

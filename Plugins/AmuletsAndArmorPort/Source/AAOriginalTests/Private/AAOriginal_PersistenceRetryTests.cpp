@@ -6,6 +6,10 @@
 #include "GameFramework/SaveGame.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Async/Async.h"
+#include "HAL/Event.h"
+#include "HAL/PlatformTime.h"
+#include "Misc/ScopeExit.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 namespace AAOriginalPersistenceRetryTests
@@ -54,7 +58,8 @@ bool FAAWadPersistenceFailureBudget::RunTest(const FString& Parameters)
 {
     int32 Attempts = 0;
     uint32 SimulatedLastError = 0;
-    constexpr uint32 Errors[] = {32, 33, 0, 5};
+    constexpr uint32 Errors[] = {32, 33, 0, 5, 32, 0, 5, 33};
+    constexpr uint32 ExpectedDelays[] = {25, 50, 100, 200, 400, 800, 1600};
     TArray<uint32> Waits, Captured;
     TArray<FString> Order;
     TArray<NativeWadPersistenceRetry::FAttemptReport> Reports;
@@ -79,18 +84,19 @@ bool FAAWadPersistenceFailureBudget::RunTest(const FString& Parameters)
             Reports.Add(Result); Order.Add(TEXT("report")); SimulatedLastError = 777;
         });
     TestFalse(TEXT("Persistent I/O failure is never accepted as saved"), Saved);
-    TestEqual(TEXT("The persistence callback has a strict four-attempt limit"), Attempts, 4);
-    TestEqual(TEXT("There is no wait after final failure"), Waits.Num(), 3);
-    if (Waits.Num() == 3)
+    TestEqual(TEXT("The persistence callback has a strict eight-attempt limit"), Attempts, 8);
+    TestEqual(TEXT("There is no wait after final failure"), Waits.Num(), 7);
+    uint32 TotalDelay = 0;
+    for(int32 Index=0;Index<Waits.Num()&&Index<UE_ARRAY_COUNT(ExpectedDelays);++Index)
     {
-        TestEqual(TEXT("First backoff is 25 ms"), Waits[0], uint32(25));
-        TestEqual(TEXT("Second backoff is 50 ms"), Waits[1], uint32(50));
-        TestEqual(TEXT("Third backoff is 100 ms"), Waits[2], uint32(100));
-        TestEqual(TEXT("Maximum injected wait is 175 ms"), Waits[0] + Waits[1] + Waits[2], uint32(175));
+        TestEqual(TEXT("Every exponential backoff keeps its exact bounded order"),Waits[Index],ExpectedDelays[Index]);
+        TotalDelay+=Waits[Index];
     }
-    TestEqual(TEXT("Every failed write captures and reports its own OS error"), Reports.Num(), 4);
-    TestEqual(TEXT("Every failure captures before any reporting or backoff"), Captured.Num(), 4);
-    for (int32 Index = 0; Index < Reports.Num() && Index < 4 && Index < Captured.Num(); ++Index)
+    TestEqual(TEXT("Maximum total wait is 3175 ms"),TotalDelay,uint32(3175));
+    TestEqual(TEXT("Declared production backoff budget matches the actual waits"),NativeWadPersistenceRetry::MaximumBackoffMilliseconds,TotalDelay);
+    TestEqual(TEXT("Every failed write captures and reports its own OS error"), Reports.Num(), 8);
+    TestEqual(TEXT("Every failure captures before any reporting or backoff"), Captured.Num(), 8);
+    for (int32 Index = 0; Index < Reports.Num() && Index < 8 && Index < Captured.Num(); ++Index)
     {
         TestEqual(TEXT("Captured error survives later callback clobbering"), Captured[Index], Errors[Index]);
         TestEqual(TEXT("Report contains the immediately captured error"), Reports[Index].Error, Errors[Index]);
@@ -98,14 +104,15 @@ bool FAAWadPersistenceFailureBudget::RunTest(const FString& Parameters)
         TestFalse(TEXT("A failed write does not report recovery"), Reports[Index].bSucceeded);
     }
     int32 Position = 0;
-    for (int32 Index = 0; Index < 4; ++Index)
+    for (int32 Index = 0; Index < 8; ++Index)
     {
         if (Position + 2 >= Order.Num()) { AddError(TEXT("Missing failure/capture/report ordering evidence")); break; }
         TestEqual(TEXT("The failed write occurs first"), Order[Position++], FString::Printf(TEXT("attempt %d"), Index + 1));
         TestEqual(TEXT("Error capture is immediate"), Order[Position++], FString(TEXT("capture")));
         TestEqual(TEXT("Reporting follows error capture"), Order[Position++], FString(TEXT("report")));
-        if (Index < 3 && Position < Order.Num()) { TestEqual(TEXT("Backoff follows reporting"), Order[Position++], FString(TEXT("wait"))); }
+        if (Index < 7 && Position < Order.Num()) { TestEqual(TEXT("Backoff follows reporting"), Order[Position++], FString(TEXT("wait"))); }
     }
+    TestEqual(TEXT("No callbacks or waits follow the final failure report"),Position,Order.Num());
     return true;
 }
 
@@ -185,6 +192,64 @@ bool FAAWadPersistenceSaveGameRoundtrip::RunTest(const FString& Parameters)
             TestEqual(TEXT("The original class witness persists"), Loaded->Slots[0].Class, 4);
         }
     }
+    return true;
+}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAWadPersistenceLongPlatformReader,
+    "AAOriginal.WAD.PersistenceRetry.ProductionSlotRecoversAfterIndependentLongReader",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAAWadPersistenceLongPlatformReader::RunTest(const FString& Parameters)
+{
+#if PLATFORM_WINDOWS
+    AAOriginalPersistenceRetryTests::FSaveSlot Fixture;
+    auto* Save=NewObject<UNativeWadCharacterRoster>();
+    Save->Slots.SetNum(5);Save->Slots[0].bOccupied=true;Save->Slots[0].Class=4;
+    Save->Slots[0].Name=TEXT("Original held-reader slot");
+    if(!TestTrue(TEXT("Create actual production platform slot before locking"),NativeWadPersistenceRetry::SaveGame(Save,Fixture.Name))){return false;}
+    const FString SlotPath=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("SaveGames")/(Fixture.Name+TEXT(".sav")));
+    TUniquePtr<IFileHandle> Reader(FPlatformFileManager::Get().GetPlatformFile().OpenRead(*SlotPath));
+    if(!TestNotNull(TEXT("An actual Windows read handle denies replacing the real save slot"),Reader.Get())){return false;}
+    Save->Slots[0].Name=TEXT("Exact replacement after independent 600 ms reader");
+    Save->Slots[4].bOccupied=true;Save->Slots[4].Name=TEXT("Retained fifth slot");Save->Slots[4].Class=10;
+    TArray<uint8> Expected;
+    if(!TestTrue(TEXT("Serialize exact requested replacement before retry work"),UGameplayStatics::SaveGameToMemory(Save,Expected))){return false;}
+    FEvent* Started=FPlatformProcess::GetSynchEventFromPool(true);
+    ON_SCOPE_EXIT{FPlatformProcess::ReturnSynchEventToPool(Started);};
+    // The helper and its real sleeps run on the game thread. Only this separate
+    // OS thread owns/releases the reader; no injected wait callback unlocks it.
+    TFuture<double> Unlock=Async(EAsyncExecution::Thread,[Held=MoveTemp(Reader),Started]() mutable
+    {
+        const double Begin=FPlatformTime::Seconds();Started->Trigger();
+        FPlatformProcess::Sleep(0.6f);Held.Reset();
+        return FPlatformTime::Seconds()-Begin;
+    });
+    if(!TestTrue(TEXT("Independent reader thread started before the production write"),Started->Wait(5000)))
+    {Unlock.Wait();return false;}
+    AddExpectedError(TEXT("captured OS error 32; retrying the same write."),EAutomationExpectedErrorFlags::Contains,1);
+    const double WriteStarted=FPlatformTime::Seconds();
+    const bool Saved=NativeWadPersistenceRetry::SaveGame(Save,Fixture.Name);
+    const double WriteElapsed=FPlatformTime::Seconds()-WriteStarted;
+    const double HeldSeconds=Unlock.Get();
+    TestTrue(TEXT("Real reader outlives the previous 175 ms budget"),HeldSeconds>0.175);
+    TestTrue(TEXT("Independent thread actually retained the handle for approximately 600 ms"),HeldSeconds>=0.55);
+    TestTrue(TEXT("Production write really needed more than the old retry budget"),WriteElapsed>0.175);
+    TestTrue(TEXT("Unmodified production SaveGame helper recovers from the actual long sharing conflict"),Saved);
+    TArray<uint8> Actual;
+    TestTrue(TEXT("Actual recovered platform slot can be read back"),UGameplayStatics::LoadDataFromSlot(Actual,Fixture.Name,0));
+    TestTrue(TEXT("Actual platform bytes exactly match the once-requested replacement"),Actual==Expected);
+    auto* Loaded=Cast<UNativeWadCharacterRoster>(UGameplayStatics::LoadGameFromSlot(Fixture.Name,0));
+    if(TestNotNull(TEXT("Actual replacement remains a valid save-game object"),Loaded))
+    {
+        TestEqual(TEXT("Real slot retains all five roster entries"),Loaded->Slots.Num(),5);
+        if(Loaded->Slots.Num()==5)
+        {
+            TestEqual(TEXT("Recovered replacement name is exact"),Loaded->Slots[0].Name,Save->Slots[0].Name);
+            TestTrue(TEXT("Recovered fifth owner remains occupied"),Loaded->Slots[4].bOccupied);
+            TestEqual(TEXT("Recovered fifth owner class is exact"),Loaded->Slots[4].Class,10);
+        }
+    }
+#else
+    AddInfo(TEXT("Independent exclusive-reader recovery requires Windows sharing semantics; not exercised on this platform."));
+#endif
     return true;
 }
 #endif

@@ -1,0 +1,15 @@
+﻿{
+    "passed":  true,
+    "scope":  "Persistence budget regression only; no complete campaign claim",
+    "successes":  273,
+    "failures":  0,
+    "maximumAttempts":  8,
+    "requestedBackoffMilliseconds":  3175,
+    "actualReaderHoldMilliseconds":  600,
+    "productionRecoveryAttempt":  6,
+    "headerSha256":  "4FAE630E31D68A7577DB507F3BBFF69BA29326127521E3FDA07EF0E201D66C31",
+    "automationLogSha256":  "31DB5C445731CCF30FD4406EB4F0864E12589C0233A02A332AB533D5F59C8E86",
+    "gameBuildSha256":  "F8962F3C841725C60C83E80AAC492714B67F5756D6D50AAE11BD96048313CA8D",
+    "editorBuildSha256":  "A680714E086651C97EC94A832FF32F996DAD4335A28AF3EA22A4576C2E590F68",
+    "executableSha256":  "ACE68D360FBD77D2D2DEE8B8DC7AF07BC476188FBDE747F96B48C306091572ED"
+}

@@ -1,0 +1,27 @@
+﻿[
+    {
+        "name":  "NativeWadCampaignL10Review.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L75Persistence-20261210-02\\Checkpoints\\Final\\NativeWadCampaignL10Review.sav",
+        "sha256":  "9F7D537CECD5789B716D3F60392B30BA90B164560BEC06F767D9602848370B7E"
+    },
+    {
+        "name":  "NativeWadCampaignL12Review.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L75Persistence-20261210-02\\Checkpoints\\Final\\NativeWadCampaignL12Review.sav",
+        "sha256":  "088E7333B1451F9026398277929B7517E6B8A10B3A5EB50C06ECF8D467D21E96"
+    },
+    {
+        "name":  "NativeWadCampaignL75Review.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L75Persistence-20261210-02\\Checkpoints\\Final\\NativeWadCampaignL75Review.sav",
+        "sha256":  "F2EFB0ADE878A369D4A2DA4FA5EFF2F51DC83DF098AD94BD06F2AB0A2371FE81"
+    },
+    {
+        "name":  "NativeWadCharacter0.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L75Persistence-20261210-02\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+        "sha256":  "088E7333B1451F9026398277929B7517E6B8A10B3A5EB50C06ECF8D467D21E96"
+    },
+    {
+        "name":  "NativeWadCharacterRoster.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L75Persistence-20261210-02\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+        "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+    }
+]

@@ -8,7 +8,17 @@
 
 namespace NativeWadPersistenceRetry
 {
-    inline constexpr int32 MaximumAttempts = 4;
+    inline constexpr int32 MaximumAttempts = 8;
+    inline constexpr uint32 BackoffMilliseconds[] = {25, 50, 100, 200, 400, 800, 1600};
+    inline constexpr int32 DelayCount = UE_ARRAY_COUNT(BackoffMilliseconds);
+    inline constexpr uint32 MaximumBackoffMilliseconds = 3175;
+    static_assert(DelayCount == MaximumAttempts - 1, "Every retry has one delay; the final failure has none.");
+    static_assert([]() constexpr
+    {
+        uint32 Total = 0;
+        for (uint32 Delay : BackoffMilliseconds) { Total += Delay; }
+        return Total;
+    }() == MaximumBackoffMilliseconds, "The declared persistence backoff budget must match its delays.");
 
     struct FAttemptReport
     {
@@ -24,7 +34,6 @@ namespace NativeWadPersistenceRetry
     template <typename FAttempt, typename FWait, typename FCaptureError, typename FReport>
     bool RunCore(FAttempt&& Attempt, FWait&& WaitMilliseconds, FCaptureError&& CaptureError, FReport&& Report)
     {
-        constexpr uint32 Delays[] = {25, 50, 100};
         uint32 LastError = 0;
         for (int32 Index = 0; Index < MaximumAttempts; ++Index)
         {
@@ -35,13 +44,13 @@ namespace NativeWadPersistenceRetry
             }
             LastError = CaptureError();
             Report(FAttemptReport{Index + 1, LastError, false});
-            if (Index + 1 < MaximumAttempts) { WaitMilliseconds(Delays[Index]); }
+            if (Index + 1 < MaximumAttempts) { WaitMilliseconds(BackoffMilliseconds[Index]); }
         }
         return false;
     }
 
     // Successful first writes have no wait or log overhead. Failed writes get
-    // at most 175 ms of backoff, and exhaustion always remains a real failure.
+    // at most 3175 ms of requested backoff, and exhaustion remains a real failure.
     template <typename FAttempt>
     bool Run(FAttempt&& Attempt, const FString& Label)
     {

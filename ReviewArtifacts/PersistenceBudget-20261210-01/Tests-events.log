@@ -1,0 +1,27 @@
+﻿[2026.12.10-12.30.13:992][603]LogAutomationCommandLine: Display: 	AAOriginal.WAD.PersistenceRetry.ExclusiveReaderThenActualWriteAndReadback
+[2026.12.10-12.30.13:992][603]LogAutomationCommandLine: Display: 	AAOriginal.WAD.PersistenceRetry.FirstWriteHasNoBackoff
+[2026.12.10-12.30.13:992][603]LogAutomationCommandLine: Display: 	AAOriginal.WAD.PersistenceRetry.PersistentFailurePreservesFailureAndCapturesErrors
+[2026.12.10-12.30.13:992][603]LogAutomationCommandLine: Display: 	AAOriginal.WAD.PersistenceRetry.ProductionSaveGameSlotRoundtrip
+[2026.12.10-12.30.13:992][603]LogAutomationCommandLine: Display: 	AAOriginal.WAD.PersistenceRetry.ProductionSlotRecoversAfterIndependentLongReader
+[2026.12.10-12.30.31:396][287]LogAutomationController: Display: Test Started. Name={ExclusiveReaderThenActualWriteAndReadback} Path={AAOriginal.WAD.PersistenceRetry.ExclusiveReaderThenActualWriteAndReadback}
+[2026.12.10-12.30.31:419][290]LogAutomationController: Display: Test Completed. Result={Success} Name={ExclusiveReaderThenActualWriteAndReadback} Path={AAOriginal.WAD.PersistenceRetry.ExclusiveReaderThenActualWriteAndReadback}
+[2026.12.10-12.30.31:420][290]LogAutomationController: BeginEvents: AAOriginal.WAD.PersistenceRetry.ExclusiveReaderThenActualWriteAndReadback
+[2026.12.10-12.30.31:420][290]LogAutomationController: EndEvents: AAOriginal.WAD.PersistenceRetry.ExclusiveReaderThenActualWriteAndReadback
+[2026.12.10-12.30.31:421][290]LogAutomationController: Display: Test Started. Name={FirstWriteHasNoBackoff} Path={AAOriginal.WAD.PersistenceRetry.FirstWriteHasNoBackoff}
+[2026.12.10-12.30.31:444][293]LogAutomationController: Display: Test Completed. Result={Success} Name={FirstWriteHasNoBackoff} Path={AAOriginal.WAD.PersistenceRetry.FirstWriteHasNoBackoff}
+[2026.12.10-12.30.31:444][293]LogAutomationController: BeginEvents: AAOriginal.WAD.PersistenceRetry.FirstWriteHasNoBackoff
+[2026.12.10-12.30.31:444][293]LogAutomationController: EndEvents: AAOriginal.WAD.PersistenceRetry.FirstWriteHasNoBackoff
+[2026.12.10-12.30.31:445][293]LogAutomationController: Display: Test Started. Name={PersistentFailurePreservesFailureAndCapturesErrors} Path={AAOriginal.WAD.PersistenceRetry.PersistentFailurePreservesFailureAndCapturesErrors}
+[2026.12.10-12.30.31:469][296]LogAutomationController: Display: Test Completed. Result={Success} Name={PersistentFailurePreservesFailureAndCapturesErrors} Path={AAOriginal.WAD.PersistenceRetry.PersistentFailurePreservesFailureAndCapturesErrors}
+[2026.12.10-12.30.31:469][296]LogAutomationController: BeginEvents: AAOriginal.WAD.PersistenceRetry.PersistentFailurePreservesFailureAndCapturesErrors
+[2026.12.10-12.30.31:469][296]LogAutomationController: EndEvents: AAOriginal.WAD.PersistenceRetry.PersistentFailurePreservesFailureAndCapturesErrors
+[2026.12.10-12.30.31:470][296]LogAutomationController: Display: Test Started. Name={ProductionSaveGameSlotRoundtrip} Path={AAOriginal.WAD.PersistenceRetry.ProductionSaveGameSlotRoundtrip}
+[2026.12.10-12.30.31:495][299]LogAutomationController: Display: Test Completed. Result={Success} Name={ProductionSaveGameSlotRoundtrip} Path={AAOriginal.WAD.PersistenceRetry.ProductionSaveGameSlotRoundtrip}
+[2026.12.10-12.30.31:495][299]LogAutomationController: BeginEvents: AAOriginal.WAD.PersistenceRetry.ProductionSaveGameSlotRoundtrip
+[2026.12.10-12.30.31:495][299]LogAutomationController: EndEvents: AAOriginal.WAD.PersistenceRetry.ProductionSaveGameSlotRoundtrip
+[2026.12.10-12.30.31:497][299]LogAutomationController: Display: Test Started. Name={ProductionSlotRecoversAfterIndependentLongReader} Path={AAOriginal.WAD.PersistenceRetry.ProductionSlotRecoversAfterIndependentLongReader}
+[2026.12.10-12.30.31:515][300]LogTemp: Verbose: Persistence write failed for F:/lshields/UnrealAA/UnrealAA/Saved/PreparationRegressionProfile/Saved/SaveGames/AAOriginalPersistenceRetry-6E33DF87497DA428741315B88C9687F1.sav (3061 bytes) on attempt 1 of 8; captured OS error 32; retrying the same write.
+[2026.12.10-12.30.32:303][300]LogTemp: Display: Persistence recovered for F:/lshields/UnrealAA/UnrealAA/Saved/PreparationRegressionProfile/Saved/SaveGames/AAOriginalPersistenceRetry-6E33DF87497DA428741315B88C9687F1.sav (3061 bytes) on attempt 6 of 8; previous OS error 32.
+[2026.12.10-12.30.32:305][301]LogAutomationController: Display: Test Completed. Result={Success} Name={ProductionSlotRecoversAfterIndependentLongReader} Path={AAOriginal.WAD.PersistenceRetry.ProductionSlotRecoversAfterIndependentLongReader}
+[2026.12.10-12.30.32:305][301]LogAutomationController: BeginEvents: AAOriginal.WAD.PersistenceRetry.ProductionSlotRecoversAfterIndependentLongReader
+[2026.12.10-12.30.32:305][301]LogAutomationController: EndEvents: AAOriginal.WAD.PersistenceRetry.ProductionSlotRecoversAfterIndependentLongReader
