@@ -1,10 +1,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "NativeWadAtomicFile.h"
+#include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
 #include "HAL/PlatformProcess.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/Paths.h"
+#include "Misc/ConfigCacheIni.h"
+#include "Misc/FileHelper.h"
 
 namespace NativeWadPersistenceRetry
 {
@@ -77,8 +81,23 @@ namespace NativeWadPersistenceRetry
             });
     }
 
-    // Keep the production save-game codec and platform slot routing. Serialize
-    // once, then retry only identical bytes and require a real exact readback.
+    // Windows' default save system stores these exact serialized bytes at this
+    // local path. A configured platform provider keeps its own slot routing.
+    inline bool UsesLocalWindowsSlots()
+    {
+#if PLATFORM_WINDOWS
+        FString Provider;
+        return GConfig && !GEngineIni.IsEmpty()
+            && (!GConfig->GetString(TEXT("PlatformFeatures"), TEXT("SaveGameSystemModule"), Provider, GEngineIni)
+                || Provider.IsEmpty());
+#else
+        return false;
+#endif
+    }
+
+    // Keep the production save-game codec and ordinary platform readback.
+    // The default local Windows slot publishes a complete new generation;
+    // retries never truncate the last good save or repeat gameplay mutations.
     inline bool SaveGame(USaveGame* Save, const FString& Slot)
     {
         TArray<uint8> Data;
@@ -90,11 +109,56 @@ namespace NativeWadPersistenceRetry
         const FString Path = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("SaveGames") / (Slot + TEXT(".sav")));
         const FString Label = FString::Printf(TEXT("%s (%d bytes)"), *Path, Data.Num());
         TArray<uint8> Readback;
+        const bool bAtomicLocal = UsesLocalWindowsSlots();
+        if (bAtomicLocal && !IFileManager::Get().MakeDirectory(*FPaths::GetPath(Path), true))
+        {
+            UE_LOG(LogTemp, Error, TEXT("Could not create local save directory for %s; no save replaced."), *Slot);
+            return false;
+        }
+        if (bAtomicLocal && !NativeWadAtomicFile::Save(Path, Data)) { return false; }
         return Run([&]()
         {
             Readback.Reset();
-            if (!UGameplayStatics::SaveDataToSlot(Data, Slot, 0)) { return false; }
-            return UGameplayStatics::LoadDataFromSlot(Readback, Slot, 0) && Readback == Data;
+            if (!bAtomicLocal && !UGameplayStatics::SaveDataToSlot(Data, Slot, 0))
+            {
+                const uint32 Error = FPlatformMisc::GetLastError();
+                UE_LOG(LogTemp, Warning, TEXT("Save slot write stage failed for %s; OS error %u."), *Slot, Error);
+                FPlatformMisc::SetLastError(Error); return false;
+            }
+            if (!UGameplayStatics::LoadDataFromSlot(Readback, Slot, 0))
+            {
+                const uint32 Error = FPlatformMisc::GetLastError();
+                UE_LOG(LogTemp, Warning, TEXT("Save slot readback stage failed for %s; OS error %u, expected %d bytes, received %d."),
+                    *Slot, Error, Data.Num(), Readback.Num());
+                FPlatformMisc::SetLastError(Error); return false;
+            }
+            if (Readback != Data)
+            {
+                UE_LOG(LogTemp, Warning, TEXT("Save slot readback byte comparison failed for %s; expected %d bytes, received %d."),
+                    *Slot, Data.Num(), Readback.Num());
+                FPlatformMisc::SetLastError(13); return false;
+            }
+            return true;
         }, Label);
+    }
+
+    inline bool SaveText(const FString& Text, const FString& Path)
+    {
+#if PLATFORM_WINDOWS
+        const FTCHARToUTF8 Encoded(*Text);
+        TArray<uint8> Bytes;
+        Bytes.Append(reinterpret_cast<const uint8*>(Encoded.Get()), Encoded.Length());
+        if (!NativeWadAtomicFile::Save(FPaths::ConvertRelativePathToFull(Path), Bytes)) { return false; }
+#else
+        if (!Run([&]() { return FFileHelper::SaveStringToFile(Text, *Path); }, Path)) { return false; }
+#endif
+        FString Readback;
+        return Run([&]()
+        {
+            Readback.Reset();
+            if (!FFileHelper::LoadFileToString(Readback, *Path)) { return false; }
+            if (Readback != Text) { FPlatformMisc::SetLastError(13); return false; }
+            return true;
+        }, TEXT("text readback: ") + Path);
     }
 }

@@ -1,0 +1,8 @@
+﻿{
+    "schema":  1,
+    "scope":  "Initial diagnostic candidate, not accepted for fresh campaign",
+    "focusedJourneyPassed":  true,
+    "regressionSuccess":  275,
+    "regressionFailed":  4,
+    "failure":  "MoveFileEx replacement refuses held destination reader; three tests also expected error32 while native operation returned5. Permissive-reader contract did not pass. Corrected handle-based publication pending separate build/test."
+}

@@ -1,0 +1,14 @@
+﻿{
+    "schema":  1,
+    "path":  "C:\\Users\\lysle\\AppData\\Local\\Temp\\AAFileLock-79a878df383f4f369e22d870c5844fd0\\fixture.sav",
+    "queried_utc":  "2026-12-10T14:58:59.2107965Z",
+    "method":  "Windows Restart Manager resource query",
+    "read_only":  true,
+    "holders":  [
+                    {
+                        "pid":  28592,
+                        "process_name":  "powershell"
+                    }
+                ],
+    "note":  "A momentary snapshot of processes reported by Restart Manager; an empty list does not exclude transient or kernel-driver interference."
+}

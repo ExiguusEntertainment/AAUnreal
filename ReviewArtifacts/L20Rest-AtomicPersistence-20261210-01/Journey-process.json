@@ -1,0 +1,32 @@
+﻿{
+    "processId":  24276,
+    "startedUtc":  "2026-12-10T15:05:35.9351940Z",
+    "timeoutMinutes":  8,
+    "muted":  true,
+    "renderer":  "nullrhi",
+    "fixedSimulationHz":  60,
+    "benchmarkUncapped":  true,
+    "arguments":  [
+                      "/Game/Maps/L20?WadLoad=NativeWadCampaignL20ReturnReview",
+                      "-unattended",
+                      "-nop4",
+                      "-nosplash",
+                      "-NoEOS",
+                      "-nosound",
+                      "-nullrhi",
+                      "-FixedSeed",
+                      "-benchmark",
+                      "-UseFixedTimeStep",
+                      "-FPS=60",
+                      "-ResX=640",
+                      "-ResY=400",
+                      "-WadReviewNamedTactics",
+                      "-WadReviewLogicalTownViewport",
+                      "-stdout",
+                      "-FullStdOutLogOutput",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-L20Rest-AtomicPersistence-20261210-01Profile",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/L20Rest-AtomicPersistence-20261210-01-Journey.log",
+                      "-TestExit=Native WAD port review finished",
+                      "-ExecCmds=AA.ExportNativeWadPortReview campaignl20chain F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/L20Rest-AtomicPersistence-20261210-01/Journey.png 512"
+                  ]
+}

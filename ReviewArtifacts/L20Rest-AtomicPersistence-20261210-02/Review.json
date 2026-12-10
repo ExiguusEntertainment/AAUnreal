@@ -1,0 +1,47 @@
+﻿{
+    "passed":  true,
+    "complete":  true,
+    "phase":  "Stopped after original Andrew Town return",
+    "error":  "",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L20Rest-AtomicPersistence-20261210-02Profile",
+    "scope":  "Actual earned L20 return checkpoint continuation through normal rest, L60 and original Andrew Town return. Not a fresh campaign, Elmore journey, or independent reload proof.",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-10T15:11:07.2838213Z",
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\L20Rest-AtomicPersistence-20261210-02-Journey.log",
+    "logSha256":  "4789DEB73EA2C6B3354E2581276EF56639E923EAB569A86327D1989FB8009D42",
+    "arrivedL60":  true,
+    "earnedAndrewReward":  true,
+    "nativeCompletion":  true,
+    "defeatLogCount":  0,
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L20Rest-AtomicPersistence-20261210-02\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCampaignL20ReturnReview.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L20Rest-AtomicPersistence-20261210-02\\Checkpoints\\Final\\NativeWadCampaignL20ReturnReview.sav",
+                                "sha256":  "0F47B73F10B5CA0594DE7DE912D1A604BF62B6B1AE44FFC32BC9B5BAD056E51F"
+                            },
+                            {
+                                "name":  "NativeWadCampaignTown1Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L20Rest-AtomicPersistence-20261210-02\\Checkpoints\\Final\\NativeWadCampaignTown1Review.sav",
+                                "sha256":  "D6549754742CB79BB967A670D0D92271F154E80D33623EC3228640E9268DBCBF"
+                            },
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L20Rest-AtomicPersistence-20261210-02\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "D6549754742CB79BB967A670D0D92271F154E80D33623EC3228640E9268DBCBF"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L20Rest-AtomicPersistence-20261210-02\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "sameExecutableAndContent":  true,
+    "originalSourceSavesUnchanged":  true,
+    "finishedUtc":  "2026-12-10T15:12:03.2691309Z"
+}

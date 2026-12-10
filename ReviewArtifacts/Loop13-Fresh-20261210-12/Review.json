@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "scope": "Incomplete continuous fresh campaign. Two distinct original quests succeeded; the first automatic Andrew funding replay reached a second L60 visit but its authored-arrival canonical write exhausted retries. A subsequent failure-checkpoint save succeeded. No completed funding replay, verified second L60 authored arrival, full campaign or final reload is claimed.",
+  "source_commit": "94f8e12b7bcc2e6ce70e9f0527dc29b16138b20d",
+  "executable_sha256": "A3F0ADC41E003A1C8A271BB31D18A58F0EC782CBAC102C347002954FBFCFC621",
+  "persisted_provenance": {
+    "file": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-12/Loop13-campaign-state.json",
+      "sha256": "9044f908bdc658952d4bd5a95a4fdc3ed5806f9b9b7a16752cad4e2689657ac1"
+    },
+    "ordered_map_entries": [
+      30,
+      301,
+      531,
+      31,
+      22,
+      25,
+      20,
+      60,
+      25,
+      20,
+      60
+    ],
+    "map_entry_count": 11,
+    "unique_map_count": 8,
+    "successful_returns": [
+      {
+        "quest": 0,
+        "run": 0,
+        "last_map": 22,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          30,
+          301,
+          531,
+          31,
+          22
+        ],
+        "gold_reward": 10,
+        "xp_reward": 0,
+        "xp_before": 39586,
+        "wallet_before": 5,
+        "xp_after": 39586,
+        "wallet_after": 1005
+      },
+      {
+        "quest": 1,
+        "run": 1,
+        "last_map": 60,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          25,
+          20,
+          60
+        ],
+        "gold_reward": 20,
+        "xp_reward": 0,
+        "xp_before": 42726,
+        "wallet_before": 705,
+        "xp_after": 42726,
+        "wallet_after": 2705
+      }
+    ],
+    "distinct_successful_quest_ids": [
+      0,
+      1
+    ],
+    "observed_defeats": [
+      {
+        "quest": 0,
+        "run": 0,
+        "map": 22,
+        "revived": true,
+        "xp": 32111,
+        "wallet_after_defeat": 0,
+        "bank": 0,
+        "wallet_after_revival": 0
+      }
+    ],
+    "completed_same_world_recoveries": 1,
+    "persisted_error_field": ""
+  },
+  "preparation": {
+    "file": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-12/Campaign-preparation.json",
+      "sha256": "a973ebabd820186de4427a20985d44216e47dbb87a56eadbd70095b6cc1fd4ee"
+    },
+    "scope": "Quest2 preparation requested an earlier Andrew replay. That replay did not reach a successful Town return; no additional replay reward or prepared Elmore arrival is claimed.",
+    "decisions": [
+      {
+        "target": 1,
+        "completed_replays": 0,
+        "decision": "Ready",
+        "deficit_copper": 0
+      },
+      {
+        "target": 2,
+        "completed_replays": 0,
+        "decision": "ReplayEarlierQuest",
+        "deficit_copper": 2995
+      }
+    ]
+  },
+  "failure": {
+    "map": 60,
+    "run": 2,
+    "stage": 0,
+    "point": 115,
+    "actual_position": [
+      -3076,
+      -3,
+      109
+    ],
+    "native_log": "[2026.12.10-14.56.19:816][790]LogTemp: Error: Native WAD walk review failed at stage 0, point 115 (X=-3076.000 Y=-3.000 Z=109.000): could not save the authored arrival",
+    "canonical_retry_logs": [
+      "[2026.12.10-14.56.15:827][789]LogTemp: Warning: Persistence write failed for F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Fresh-20261210-12Profile/Saved/SaveGames/NativeWadCharacter0.sav (235140 bytes) on attempt 1 of 8; captured OS error 0; retrying the same write.",
+      "[2026.12.10-14.56.19:010][789]LogTemp: Error: Persistence failed for F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Fresh-20261210-12Profile/Saved/SaveGames/NativeWadCharacter0.sav (235140 bytes) after 8 attempts; final OS error 0.",
+      "[2026.12.10-14.56.19:014][789]LogTemp: Warning: Persistence write failed for F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Fresh-20261210-12Profile/Saved/SaveGames/NativeWadCharacter0.sav (235140 bytes) on attempt 1 of 8; captured OS error 0; retrying the same write.",
+      "[2026.12.10-14.56.19:805][789]LogTemp: Display: Persistence recovered for F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Fresh-20261210-12Profile/Saved/SaveGames/NativeWadCharacter0.sav (235140 bytes) on attempt 6 of 8; previous OS error 0."
+    ],
+    "authored_arrival_write_attempts": 8,
+    "authored_arrival_requested_backoff_ms": 3175,
+    "captured_final_OS_error": 0,
+    "failure_checkpoint_write_succeeded_attempt": 6,
+    "failure_checkpoint_requested_backoff_before_success_ms": 775,
+    "saved_failure_state": {
+      "level_package": "/Game/Maps/L60",
+      "health": 1098,
+      "mana": 2831,
+      "xp": 42726,
+      "defeated": false
+    },
+    "canonical_identical_to_failure_checkpoint": true,
+    "OS_cause_identified": false,
+    "scope": "OS0 does not identify a Windows sharing-error code. Normal identical-payload retry exhausted once, then the following normal failure-checkpoint save recovered on attempt6. The controller correctly retained its original failed-arrival result."
+  },
+  "earlier_recovered_persistence_events": {
+    "native_logs": [
+      "[2026.12.10-14.53.07:796][565]LogTemp: Warning: Persistence write failed for campaign provenance [F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/Loop13-Fresh-20261210-12/Loop13-campaign-state.json], 37238 characters on attempt 1 of 8; captured OS error 32; retrying the same write.",
+      "[2026.12.10-14.53.09:386][565]LogTemp: Display: Persistence recovered for campaign provenance [F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/Loop13-Fresh-20261210-12/Loop13-campaign-state.json], 37238 characters on attempt 7 of 8; previous OS error 32.",
+      "[2026.12.10-14.55.45:406][616]LogTemp: Warning: Persistence write failed for campaign provenance [F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/Loop13-Fresh-20261210-12/Loop13-campaign-state.json], 37907 characters on attempt 1 of 8; captured OS error 32; retrying the same write.",
+      "[2026.12.10-14.55.45:490][616]LogTemp: Display: Persistence recovered for campaign provenance [F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/Loop13-Fresh-20261210-12/Loop13-campaign-state.json], 37907 characters on attempt 3 of 8; previous OS error 32.",
+      "[2026.12.10-14.55.45:496][616]LogTemp: Warning: Persistence write failed for F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Fresh-20261210-12Profile/Saved/SaveGames/NativeWadCharacter0.sav (200739 bytes) on attempt 1 of 8; captured OS error 0; retrying the same write.",
+      "[2026.12.10-14.55.47:085][616]LogTemp: Display: Persistence recovered for F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Fresh-20261210-12Profile/Saved/SaveGames/NativeWadCharacter0.sav (200739 bytes) on attempt 7 of 8; previous OS error 0."
+    ],
+    "scope": "Separate earlier provenance writes captured OS32 and recovered on attempts7 and3. An earlier L20 canonical write captured OS0 and recovered on attempt7. These are distinct from the final exhausted L60 arrival operation."
+  },
+  "L60_alias_distinction": {
+    "visits_in_provenance": 2,
+    "verified_controller_arrival_log_count": 1,
+    "earlier_verified_arrival_log": "[2026.12.10-14.54.16:962][659]LogTemp: Display: Verified campaign arrival at L60.",
+    "existing_L60_arrival_state": {
+      "level_package": "/Game/Maps/L60",
+      "health": 1464,
+      "mana": 1766,
+      "xp": 39586,
+      "defeated": false
+    },
+    "new_failure_checkpoint_state": {
+      "level_package": "/Game/Maps/L60",
+      "health": 1098,
+      "mana": 2831,
+      "xp": 42726,
+      "defeated": false
+    },
+    "last_successful_Town1_state": {
+      "level_package": "/Game/Maps/WadTown",
+      "health": 1612,
+      "mana": 2879,
+      "xp": 42726,
+      "defeated": false
+    },
+    "scope": "NativeWadCampaignL60Review and L60ReadyReview are genuine earlier first-visit aliases. They were not overwritten as successful arrivals during the failed funding replay. FailureReview and Character0 hold the later second-visit L60 state."
+  },
+  "archived_aliases": [
+    "NativeWadCampaignFailureReview",
+    "NativeWadCampaignL60Review",
+    "NativeWadCampaignL60ReadyReview",
+    "NativeWadCampaignL20Review",
+    "NativeWadCampaignL20ReturnReview",
+    "NativeWadCampaignL25Review",
+    "NativeWadCharacter0",
+    "NativeWadCharacterRoster",
+    "NativeWadCampaignTown1Review",
+    "NativeWadFreshCampaignTown0",
+    "NativeWadNamedL22JournalReview"
+  ],
+  "checkpoint_sources_unchanged": true,
+  "existing_evidence_files_unchanged": true,
+  "evidence": {
+    "native_log": {
+      "path": "Saved/Logs/Loop13-Fresh-20261210-12-Campaign.log",
+      "sha256": "9b9c06d66ec6355866a336b57bcee26ac3b917cf99fcabae0808e47e47381cf9"
+    },
+    "filtered_events": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-12/Events.log",
+      "sha256": "52fdeec9df0cc7460a4dc357e4a7d83f7e58be09e305451871d607ae2ede16f9"
+    },
+    "filtered_event_lines": 1819,
+    "save_hashes": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-12/SaveHashes.json",
+      "sha256": "c28f702706ce8aeceddda1fb149b55c10b6ad51101306a28fa328c35fe439548"
+    },
+    "invocation": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-12/Invocation.json",
+      "sha256": "e823273b9fd04ab8afaaf85f7d6f81811c785b8eaa54b81add3613f475b8e410"
+    },
+    "process": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-12/Campaign-process.json",
+      "sha256": "a49cc4f7351f17ff4bf00685c3e09a15c6fa13a401621580fdec0d82f87b3db2"
+    }
+  },
+  "final_reload_performed": false,
+  "archived_utc": "2026-12-10T14:59:13.112173+00:00"
+}

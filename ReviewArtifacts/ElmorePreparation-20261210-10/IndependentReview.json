@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "passed": true,
+  "complete": true,
+  "scope": "Independent earned Andrew Town1 Priest continuation: automatic preparation requested and completed two normal Andrew replays, bought the reassessed source supplies, traversed all six Elmore maps and earned the original Orb954 quest2 reward. Not a fresh campaign, full campaign or independent reload claim.",
+  "original_report": {
+    "path": "ReviewArtifacts/ElmorePreparation-20261210-10/Review.json",
+    "sha256": "39494CB9EFEFE43F9DBD360D310E7FF7625BA33D35184D2BC39C34288FFD73E3"
+  },
+  "original_report_unchanged": true,
+  "native_report": {
+    "path": "ReviewArtifacts/ElmorePreparation-20261210-10/ElmorePreparation-journey.json",
+    "sha256": "E914A9C26691C71DF4C4A5E200A5B5F9BAA2049C0C0179D57EAE8E209530C4C8"
+  },
+  "invocation": {
+    "path": "ReviewArtifacts/ElmorePreparation-20261210-10/Invocation.json",
+    "sha256": "60B64D768A184507FBC9F8A1F0DDB6A338F3F9E08BC5B8E8F98D1AF8C62A4164"
+  },
+  "candidate_source_files_verified": [
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadCampaignPreparation.cpp",
+      "exists": true,
+      "sha256": "F132CF7F9F4314C0351794BDA19230D7EB743A62361E84062581C2161F159D9A"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+      "exists": true,
+      "sha256": "FD688FC791AC6DB745D5F002A3783DF0EAED51B5A0452D78D2B23AABB348A00B"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_CampaignPreparationTests.cpp",
+      "exists": true,
+      "sha256": "72DBB20563FCAF5B8FC7BA26EA9689C15FDF31DB90E0504FD254BFAE2DB61E5C"
+    }
+  ],
+  "original_source_files_verified_unchanged": [
+    {
+      "name": "NativeWadCampaignTown1Review.sav",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-11Profile\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+      "sha256": "F451057E0BA2FA1992F4F006B4BC168B64EEFAED1454948115165FEC28DB4426"
+    },
+    {
+      "name": "NativeWadCharacter0.sav",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-11Profile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "sha256": "4A40BE0CD3792470A70775383C2A1E308377C617357AE11A89140653FB986571"
+    },
+    {
+      "name": "NativeWadCharacterRoster.sav",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-11Profile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+      "sha256": "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+    }
+  ],
+  "executable_sha256_verified": "A3F0ADC41E003A1C8A271BB31D18A58F0EC782CBAC102C347002954FBFCFC621",
+  "exact_paks_filename_set_and_hashes_verified": true,
+  "archive_files": [
+    {
+      "name": "global.ucas",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-ElmoreTraining-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+      "sha256": "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+    },
+    {
+      "name": "global.utoc",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-ElmoreTraining-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+      "sha256": "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+    },
+    {
+      "name": "UnrealAA-Windows.pak",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-ElmoreTraining-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+      "sha256": "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+    },
+    {
+      "name": "UnrealAA-Windows.ucas",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-ElmoreTraining-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+      "sha256": "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+    },
+    {
+      "name": "UnrealAA-Windows.utoc",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-ElmoreTraining-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+      "sha256": "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+    }
+  ],
+  "native_log": {
+    "path": "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ElmorePreparation-20261210-10-Journey.log",
+    "sha256": "910F726EA39968148F32B7A047D115D8E15701E43053024C8E4EB93A01E7B5C6"
+  },
+  "identity": {
+    "name": "Loop9 Priest?",
+    "class": 4,
+    "slot": 0,
+    "all_six_arrivals_latest_replay_return_and_final_match": true
+  },
+  "funding": {
+    "initial_copper": 2705,
+    "initial_owned_greater801": 2,
+    "initial_deficit_copper": 2995,
+    "actual_replays": 2,
+    "replay_limit": 3,
+    "actual_map_order": [
+      25,
+      20,
+      60,
+      25,
+      20,
+      60,
+      64,
+      65,
+      34,
+      151,
+      152,
+      153
+    ],
+    "source_reward_checks": [
+      "[2026.12.10-14.40.41:037][718]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.",
+      "[2026.12.10-14.42.05:022][161]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience."
+    ],
+    "replay_reward_copper": 4000,
+    "reassessed_deficits_copper": [
+      2995,
+      995,
+      0
+    ],
+    "latest_return_wallet_copper": 6705,
+    "actual_purchases": {
+      "greater801": 10,
+      "mana362": 7,
+      "electric370": 1,
+      "armor358": 4
+    },
+    "actual_purchase_rows": 22,
+    "paid_copper": 5700,
+    "entry_wallet_copper": 1005,
+    "net_bank_change": 0,
+    "cash_equation": "2705 + 4000 - 5700 = 1005",
+    "every_accepted_row_source_price_exact_append_aux_cash_equipment_and_knowledge_delta_checked": true,
+    "latest_return_to_entry_exact_ordered_object_records_verified": true,
+    "latest_return_and_entry_xp_equal": true,
+    "actual_L64_owned_minima": {
+      "greater801": 12,
+      "mana362": 7,
+      "electric370": 1,
+      "armor358": 4
+    },
+    "preparation_decisions": {
+      "path": "ReviewArtifacts/ElmorePreparation-20261210-10/Campaign-preparation.json",
+      "sha256": "60DD73D67C3884A8B440AA9B2CD45AA77795105A304C77E3C126F0D8C6F02535"
+    }
+  },
+  "journey": {
+    "all_six_saved_arrivals": [
+      {
+        "map": 64,
+        "checkpoint": {
+          "path": "ReviewArtifacts/ElmorePreparation-20261210-10/Checkpoints/Final/NativeWadCampaignL64Review.sav",
+          "sha256": "91EEB1835AEA71EFCE090A0CFD8F2D359B5660B77A924DB1987DA3627FF57745"
+        },
+        "identity_matches": true
+      },
+      {
+        "map": 65,
+        "checkpoint": {
+          "path": "ReviewArtifacts/ElmorePreparation-20261210-10/Checkpoints/Final/NativeWadCampaignL65Review.sav",
+          "sha256": "9EA87D4EECF63674561FD96E1D34BAEF762342F75D237733A856A427FF6DFBB3"
+        },
+        "identity_matches": true
+      },
+      {
+        "map": 34,
+        "checkpoint": {
+          "path": "ReviewArtifacts/ElmorePreparation-20261210-10/Checkpoints/Final/NativeWadCampaignL34Review.sav",
+          "sha256": "CE6A11C950CBBD5978809EA281B3629BAB44035D32C4ECC55FE18F501C26FA8B"
+        },
+        "identity_matches": true
+      },
+      {
+        "map": 151,
+        "checkpoint": {
+          "path": "ReviewArtifacts/ElmorePreparation-20261210-10/Checkpoints/Final/NativeWadCampaignL151Review.sav",
+          "sha256": "662322D7C39E58327D0AF30CBC1EC3D329671D94C826D460AD0333E51E23CCBE"
+        },
+        "identity_matches": true
+      },
+      {
+        "map": 152,
+        "checkpoint": {
+          "path": "ReviewArtifacts/ElmorePreparation-20261210-10/Checkpoints/Final/NativeWadCampaignL152Review.sav",
+          "sha256": "4D8B115D709F79F104B090E3EE29FCF64D1A5C9D64A5D4D2E4ACE42BB1D628A7"
+        },
+        "identity_matches": true
+      },
+      {
+        "map": 153,
+        "checkpoint": {
+          "path": "ReviewArtifacts/ElmorePreparation-20261210-10/Checkpoints/Final/NativeWadCampaignL153Review.sav",
+          "sha256": "26DEB1F968DDA947FC1432320C4B44ED214A2C1C34D39DFAC7EC9241E40E90FF"
+        },
+        "identity_matches": true
+      }
+    ],
+    "actual954collected_then_consumed": true,
+    "source_reward_gold": 0,
+    "source_reward_xp": 150000,
+    "native_reward_check": "[2026.12.10-14.44.15:656][930]LogTemp: Display: Verified campaign quest 2 turn-in: 0 gold, 150000 experience.",
+    "canonical_equals_Town2": true,
+    "final_xp": 269768,
+    "player_defeats": 0,
+    "actual_consumption": {
+      "armor358": 4,
+      "mana362": 3,
+      "electric_scroll370_use_events": 1
+    },
+    "source_typed_counter_proof_events": 0,
+    "electric_counter_damage_proved": false,
+    "effect_scope": "Using the electric scroll is observed; this run does not prove effective typed counter damage. No such counter-success claim is made.",
+    "crusher_full_capsule_escape": "[2026.12.10-14.42.56:406][668]LogTemp: Display: L34 timed crusher retreat cleared the full capsule onto the source floor at V(X=-795.00, Y=-2379.48, Z=29.15); feet 2.15, floor 0.00."
+  },
+  "builds": [
+    {
+      "path": "Saved/Logs/Loop13-ElmoreTraining-Editor-Build.log",
+      "sha256": "8FF3631B29A98C34217E4B1772A4C47E673C9EB9DC00525BF7596F8F74F075AA"
+    },
+    {
+      "path": "Saved/Logs/Loop13-ElmoreTraining-Game-Build.log",
+      "sha256": "EC991E9BA98F2583FF7E878A3E351E0625C7A1F2614244FD721BA1F5F1A249A7"
+    }
+  ],
+  "regression": {
+    "file": {
+      "path": "Saved/Logs/Loop13-ElmoreTraining-WAD.log",
+      "sha256": "716B196EFB4F97D8C25FAF134261A5C9611846B70DDF95561CF524979DA1EE09"
+    },
+    "tests": 273,
+    "success": 273,
+    "failure": 0
+  },
+  "independent_reload": false,
+  "reviewed_utc": "2026-12-10T14:48:59.420717+00:00"
+}

@@ -1,0 +1,12 @@
+﻿{
+    "passed":  true,
+    "independent_holder_pid":  28592,
+    "holder_reported_by_restart_manager":  true,
+    "actual_write_sharing_conflict":  true,
+    "fixture_bytes_unchanged":  true,
+    "before_holder_count":  0,
+    "after_holder_count":  0,
+    "holder_exited_normally":  true,
+    "script_sha256":  "ACF2FEAD48578846E5B1052EFB30FC3B5264FD4A4E20ED53A8CA6FA1AE8C828A",
+    "live_profiles_touched":  false
+}

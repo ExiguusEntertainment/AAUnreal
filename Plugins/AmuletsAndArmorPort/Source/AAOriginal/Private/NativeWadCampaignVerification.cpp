@@ -152,13 +152,7 @@ namespace WadCampaignVerification
             {UE_LOG(LogTemp,Error,TEXT("Campaign provenance JSON serialization failed before any file write."));return false;}
             IFileManager::Get().MakeDirectory(*FPaths::GetPath(Output),true);
             const FString Path = bReload ? FPaths::ChangeExtension(Output,TEXT("json")) : StatePath();
-            FString Readback;
-            return NativeWadPersistenceRetry::Run([&]
-            {
-                if (!FFileHelper::SaveStringToFile(Text, *Path)) { return false; }
-                return FFileHelper::LoadFileToString(Readback, *Path) && Readback == Text;
-            }, FString::Printf(TEXT("campaign provenance [%s], %d characters"),
-                *FPaths::ConvertRelativePathToFull(Path), Text.Len()));
+            return NativeWadPersistenceRetry::SaveText(Text, Path);
         }
         bool Finish(const FString& Error)
         {Write(false,Error);UE_LOG(LogTemp,Error,TEXT("Loop 13 campaign verification failed: %s"),*Error);UE_LOG(LogTemp,Display,TEXT("Native WAD port review finished"));return false;}

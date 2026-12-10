@@ -194,6 +194,50 @@ bool FAAWadPersistenceSaveGameRoundtrip::RunTest(const FString& Parameters)
     }
     return true;
 }
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAWadPersistenceGrowingSlot,
+    "AAOriginal.WAD.PersistenceRetry.ProductionSlotGrowthAndShrinkExactReadback",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAAWadPersistenceGrowingSlot::RunTest(const FString& Parameters)
+{
+    AAOriginalPersistenceRetryTests::FSaveSlot Fixture;
+    auto* Save = NewObject<UNativeWadCharacterRoster>();
+    for (int32 Count : {5, 128, 3, 192, 5})
+    {
+        Save->Slots.SetNum(Count);
+        for (int32 Index = 0; Index < Count; ++Index)
+        {
+            Save->Slots[Index].bOccupied = true;
+            Save->Slots[Index].Class = Index % 11;
+            Save->Slots[Index].Name = FString::ChrN(1024, TCHAR('A' + Index % 26));
+        }
+        TArray<uint8> Expected, Actual;
+        if (!TestTrue(TEXT("Serialize the requested generation once"), UGameplayStatics::SaveGameToMemory(Save, Expected))
+            || !TestTrue(TEXT("Replace actual production slot as payload grows or shrinks"), NativeWadPersistenceRetry::SaveGame(Save, Fixture.Name))) { return false; }
+        TestTrue(TEXT("Ordinary platform API reads exact complete replacement without stale tail"),
+            UGameplayStatics::LoadDataFromSlot(Actual, Fixture.Name, 0) && Actual == Expected);
+        auto* Loaded = Cast<UNativeWadCharacterRoster>(UGameplayStatics::LoadGameFromSlot(Fixture.Name, 0));
+        if (TestNotNull(TEXT("Each actual replacement deserializes through the original codec"), Loaded))
+        { TestEqual(TEXT("The resized roster belongs entirely to the new generation"), Loaded->Slots.Num(), Count); }
+    }
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAWadPersistenceUnicodeText,
+    "AAOriginal.WAD.PersistenceRetry.UnicodeProvenanceTextRoundtrip",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAAWadPersistenceUnicodeText::RunTest(const FString& Parameters)
+{
+    AAOriginalPersistenceRetryTests::FLockedFile Fixture;
+    for (const FString& Text : {FString(TEXT("{\"name\":\"Pr\u00eatre \u03a9\",\"complete\":false}\n")),
+        FString(TEXT("{\"complete\":true}\n"))})
+    {
+        if (!TestTrue(TEXT("Persist Unicode provenance then a shorter complete generation"), NativeWadPersistenceRetry::SaveText(Text, Fixture.Path))) { return false; }
+        FString Actual;
+        TestTrue(TEXT("Ordinary text loader sees the exact logical text without an old tail"),
+            FFileHelper::LoadFileToString(Actual, *Fixture.Path) && Actual == Text);
+    }
+    return true;
+}
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAWadPersistenceLongPlatformReader,
     "AAOriginal.WAD.PersistenceRetry.ProductionSlotRecoversAfterIndependentLongReader",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
@@ -224,7 +268,9 @@ bool FAAWadPersistenceLongPlatformReader::RunTest(const FString& Parameters)
     });
     if(!TestTrue(TEXT("Independent reader thread started before the production write"),Started->Wait(5000)))
     {Unlock.Wait();return false;}
-    AddExpectedError(TEXT("captured OS error 32; retrying the same write."),EAutomationExpectedErrorFlags::Contains,1);
+    AddExpectedError(NativeWadPersistenceRetry::UsesLocalWindowsSlots()
+        ? TEXT("Atomic persistence stage replace failed with Win32 error 32 on attempt 1")
+        : TEXT("captured OS error 32; retrying the same write."),EAutomationExpectedErrorFlags::Contains,1);
     const double WriteStarted=FPlatformTime::Seconds();
     const bool Saved=NativeWadPersistenceRetry::SaveGame(Save,Fixture.Name);
     const double WriteElapsed=FPlatformTime::Seconds()-WriteStarted;

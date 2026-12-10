@@ -1,0 +1,92 @@
+﻿{
+    "name":  "L20Rest-AtomicPersistence-20261210-02",
+    "scope":  "Actual earned L20 return checkpoint continuation through normal rest, L60 and original Andrew Town return. Not a fresh campaign, Elmore journey, or independent reload proof.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L20Rest-AtomicPersistence-20261210-02Profile",
+    "sourceProfile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-12Profile\\Saved\\SaveGames",
+    "sourceFiles":  [
+                        {
+                            "name":  "NativeWadCampaignL20ReturnReview.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-12Profile\\Saved\\SaveGames\\NativeWadCampaignL20ReturnReview.sav",
+                            "sha256":  "0F47B73F10B5CA0594DE7DE912D1A604BF62B6B1AE44FFC32BC9B5BAD056E51F"
+                        },
+                        {
+                            "name":  "NativeWadCharacter0.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-12Profile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+                            "sha256":  "665D1A9892E0442E5EDC55B50B6C81B364CD493D961E2E361BBF33C58E3DE518"
+                        },
+                        {
+                            "name":  "NativeWadCharacterRoster.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-12Profile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+                            "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                        }
+                    ],
+    "sourceProfileCopies":  1,
+    "sourceCommit":  "94f8e12b7bcc2e6ce70e9f0527dc29b16138b20d",
+    "sourceDirtyAtLaunch":  true,
+    "candidateSourceFiles":  [
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadAtomicFile.cpp",
+                                     "exists":  true,
+                                     "sha256":  "E5062182B3C182558572214B5C2D8CF173AA7EA8D32E3BE073507FE2F09FC8B9"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadAtomicFile.h",
+                                     "exists":  true,
+                                     "sha256":  "4E81DA19B30DD1C7864DF4F94533916EBDDC8C0133E7F44641911B0FED2BE2CD"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadCampaignVerification.cpp",
+                                     "exists":  true,
+                                     "sha256":  "2AE8AFBC87059C604F441347AA50B9370034A204604F90CD18254DB59CE2D677"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadPersistenceRetry.h",
+                                     "exists":  true,
+                                     "sha256":  "664818FFCCCB0EB17EB0EC37FAE3B336DC13592275D6A67A433C792DAFA81B29"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_AtomicFileTests.cpp",
+                                     "exists":  true,
+                                     "sha256":  "A57909B45AD72E566C707C0F007DB98E29458226CCE2BAFC22E97117BB3AB21B"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_PersistenceRetryTests.cpp",
+                                     "exists":  true,
+                                     "sha256":  "8D16AD5A1C7A27D959A6FFAE7B22A3227259EDD723E9A6159B2DB47B0F71D4E3"
+                                 }
+                             ],
+    "executable":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-AtomicPersistence2-20261210\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "executableSha256":  "916AD8A480CF4FFA473D5167F37DFE8E3729D8B376CCF5C088567838E4123053",
+    "archives":  [
+                     {
+                         "name":  "global.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-AtomicPersistence2-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                         "sha256":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                     },
+                     {
+                         "name":  "global.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-AtomicPersistence2-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                         "sha256":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.pak",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-AtomicPersistence2-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                         "sha256":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-AtomicPersistence2-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                         "sha256":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-AtomicPersistence2-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                         "sha256":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                     }
+                 ],
+    "runnerSha256":  "9C41CA1B748D21B12F27BEE7BC52ABBB5CD6B12EBC31972B85C88E0342807D8E",
+    "maximumJourneyLaunches":  1,
+    "automaticRetries":  0,
+    "timeoutMinutes":  8,
+    "startedUtc":  "2026-12-10T15:11:08.3583719Z"
+}

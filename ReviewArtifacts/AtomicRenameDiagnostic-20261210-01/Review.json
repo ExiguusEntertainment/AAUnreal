@@ -1,0 +1,35 @@
+﻿{
+    "utc":  "2026-12-10T15:07:10.0372829Z",
+    "volume":  "F: NTFS",
+    "file_rename_info_ex_class":  22,
+    "flags_replace_posix":  3,
+    "results":  [
+                    {
+                        "reader_share":  7,
+                        "move_succeeded":  false,
+                        "move_error":  5,
+                        "posix_rename_succeeded":  true,
+                        "posix_rename_error":  0,
+                        "flush_before":  true,
+                        "flush_after":  true,
+                        "held_reader_read":  true,
+                        "held_reader_generation":  "OLD-GENERATION",
+                        "path_generation_while_reader_held":  "NEW-LONGER-GENERATION",
+                        "after_reader_close":  "not attempted"
+                    },
+                    {
+                        "reader_share":  3,
+                        "move_succeeded":  false,
+                        "move_error":  5,
+                        "posix_rename_succeeded":  false,
+                        "posix_rename_error":  32,
+                        "flush_before":  true,
+                        "flush_after":  true,
+                        "held_reader_read":  true,
+                        "held_reader_generation":  "OLD-GENERATION",
+                        "path_generation_while_reader_held":  "OLD-GENERATION",
+                        "after_reader_close":  "MoveFileEx succeeded after reader close"
+                    }
+                ],
+    "scope":  "Native PInvoke isolated files only; no game or live profile touched."
+}
