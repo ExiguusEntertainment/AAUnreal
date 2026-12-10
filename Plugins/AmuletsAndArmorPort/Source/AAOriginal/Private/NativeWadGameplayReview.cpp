@@ -6392,6 +6392,22 @@ namespace
                 ClearCampaignCombatMovement(Player);
                 return Boss.IsDefeated();
             }
+            if (bNamedCampaign && CampaignRoute && CampaignRoute->Quest == 2
+                && Boss.GetEncounterProfile().MeleeDamage > 0
+                && (Boss.GetEncounterProfile().MeleeDamageMask & NativeWadRules::NormalDamage) != 0
+                && Player.GetArmorRating() < 40 && Player.GetItemCount(358) > 0
+                && Player.GetHealth() >= Player.GetMaxHealth() / 2)
+            {
+                Stop(Player);
+                if (Player.GetReadyItem() != 358 || Player.IsInventoryOpen()) { ReadyCampaignItem(Player, 358); }
+                else
+                {
+                    Press(Player, EKeys::LeftControl);
+                    UE_LOG(LogTemp, Display, TEXT("Campaign ordinary Armor scroll input before %s: armor %d, magic shield %d, owned scrolls %d."),
+                        *Boss.GetEncounterName(), Player.GetArmorRating(), Player.GetMagicShieldPower(), Player.GetItemCount(358));
+                }
+                return false;
+            }
             const FVector Target = Boss.GetActorLocation() + FVector::UpVector
                 * Boss.GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 0.35;
             if (!bFightingForeground && CampaignRoute && (CampaignRoute->Map == 72 || CampaignRoute->Map == 73 || CampaignRoute->Map == 61))
@@ -7562,7 +7578,7 @@ namespace
                 const int32 Mana = OwnedReviewManaSupply(Player);
                 if (Player.GetItemCount(Potion) > 0)
                 {
-                    Stop(Player); ClearCampaignCombatMovement(Player);
+                    Stop(Player);
                     if (Player.GetReadyItem() != Potion || Player.IsInventoryOpen()) { ReadyCampaignItem(Player, Potion); }
                     else { Press(Player, EKeys::LeftControl); }
                     return true;
@@ -7572,7 +7588,7 @@ namespace
                 { CastCampaignRejuvenate(Player); return true; }
                 if (Mana)
                 {
-                    Stop(Player); ClearCampaignCombatMovement(Player);
+                    Stop(Player);
                     if (Player.GetReadyItem() != Mana || Player.IsInventoryOpen()) { ReadyCampaignItem(Player, Mana); }
                     else { Press(Player, EKeys::LeftControl); }
                     return true;

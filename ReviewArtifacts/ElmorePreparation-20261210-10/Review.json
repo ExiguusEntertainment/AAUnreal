@@ -1,0 +1,784 @@
+﻿{
+    "passed":  true,
+    "complete":  true,
+    "phase":  "Stopped after original Elmore Town return",
+    "error":  "",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ElmorePreparation-20261210-10Profile",
+    "scope":  "Actual earned Andrew Town return through ordinary target 2 preparation, L64/L65/L34/L151/L152/L153, original Orb and Elmore Town reward. Not a fresh campaign, quest 3 journey, full campaign, or independent reload proof.",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-10T14:39:03.7618898Z",
+    "actualSourcePreparation":  {
+                                    "types":  [
+                                                  309,
+                                                  310,
+                                                  311,
+                                                  312,
+                                                  313,
+                                                  314,
+                                                  200,
+                                                  201,
+                                                  701,
+                                                  19,
+                                                  19,
+                                                  246,
+                                                  703,
+                                                  248,
+                                                  249,
+                                                  702,
+                                                  702,
+                                                  245,
+                                                  315,
+                                                  316,
+                                                  801,
+                                                  801
+                                              ],
+                                    "objects":  [
+                                                    {
+                                                        "type":  309,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  310,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  311,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  312,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  313,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  314,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  200,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  201,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  701,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  19,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  19,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  246,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  703,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  248,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  249,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  702,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  702,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  245,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  315,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  316,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  801,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  801,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    }
+                                                ],
+                                    "characterClass":  4,
+                                    "characterSlot":  0,
+                                    "nameHex":  "4C6F6F7039205072696573743F",
+                                    "experience":  42726,
+                                    "ownedGreater801":  2,
+                                    "ownedMana362":  0,
+                                    "ownedElectric370":  0,
+                                    "ownedArmor358":  0,
+                                    "missingGreater801":  10,
+                                    "missingMana362":  7,
+                                    "missingElectric370":  1,
+                                    "missingArmor358":  4,
+                                    "expectedPaidCopper":  5700,
+                                    "walletCopper":  2705,
+                                    "bankCopper":  0
+                                },
+    "sourceCheckpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\Checkpoints\\Source",
+    "sourceCheckpointFiles":  [
+                                  {
+                                      "name":  "NativeWadCampaignTown1Review.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\Checkpoints\\Source\\NativeWadCampaignTown1Review.sav",
+                                      "sha256":  "F451057E0BA2FA1992F4F006B4BC168B64EEFAED1454948115165FEC28DB4426"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacter0.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\Checkpoints\\Source\\NativeWadCharacter0.sav",
+                                      "sha256":  "4A40BE0CD3792470A70775383C2A1E308377C617357AE11A89140653FB986571"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacterRoster.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\Checkpoints\\Source\\NativeWadCharacterRoster.sav",
+                                      "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                                  }
+                              ],
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\ElmorePreparation-20261210-10-Journey.log",
+    "logSha256":  "910F726EA39968148F32B7A047D115D8E15701E43053024C8E4EB93A01E7B5C6",
+    "nativeCompletion":  true,
+    "defeatLogCount":  0,
+    "observedElmoreMaps":  [
+                               64,
+                               65,
+                               34,
+                               151,
+                               152,
+                               153
+                           ],
+    "concaveApproachVerified":  true,
+    "originalOrbVerified":  true,
+    "actualOrb954Collected":  true,
+    "earnedElmoreReward":  true,
+    "nativeReport":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\ElmorePreparation-journey.json",
+    "nativeReportSha256":  "E914A9C26691C71DF4C4A5E200A5B5F9BAA2049C0C0179D57EAE8E209530C4C8",
+    "actualReplayFunding":  {
+                                "completedReplays":  2,
+                                "maximumReplays":  3,
+                                "initialDeficitCopper":  2995,
+                                "actualMapOrder":  [
+                                                       25,
+                                                       20,
+                                                       60,
+                                                       25,
+                                                       20,
+                                                       60,
+                                                       64,
+                                                       65,
+                                                       34,
+                                                       151,
+                                                       152,
+                                                       153
+                                                   ],
+                                "exactAndrewGoldRewards":  40,
+                                "latestReturn":  {
+                                                     "types":  [
+                                                                   309,
+                                                                   310,
+                                                                   311,
+                                                                   312,
+                                                                   313,
+                                                                   314,
+                                                                   200,
+                                                                   201,
+                                                                   701,
+                                                                   19,
+                                                                   19,
+                                                                   246,
+                                                                   703,
+                                                                   248,
+                                                                   249,
+                                                                   702,
+                                                                   702,
+                                                                   245,
+                                                                   315,
+                                                                   316,
+                                                                   315,
+                                                                   316,
+                                                                   315,
+                                                                   316,
+                                                                   801,
+                                                                   801
+                                                               ],
+                                                     "objects":  [
+                                                                     {
+                                                                         "type":  309,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  310,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  311,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  312,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  313,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  314,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  200,
+                                                                         "recorded":  true,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  201,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  701,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  19,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  19,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  246,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  703,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  248,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  249,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  702,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  702,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  245,
+                                                                         "recorded":  false,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  315,
+                                                                         "recorded":  true,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  316,
+                                                                         "recorded":  true,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  315,
+                                                                         "recorded":  true,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  316,
+                                                                         "recorded":  true,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  315,
+                                                                         "recorded":  true,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  316,
+                                                                         "recorded":  true,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  801,
+                                                                         "recorded":  true,
+                                                                         "accessory":  0
+                                                                     },
+                                                                     {
+                                                                         "type":  801,
+                                                                         "recorded":  true,
+                                                                         "accessory":  0
+                                                                     }
+                                                                 ],
+                                                     "characterClass":  4,
+                                                     "characterSlot":  0,
+                                                     "nameHex":  "4C6F6F7039205072696573743F",
+                                                     "experience":  48983,
+                                                     "ownedGreater801":  2,
+                                                     "ownedMana362":  0,
+                                                     "ownedElectric370":  0,
+                                                     "ownedArmor358":  0,
+                                                     "missingGreater801":  10,
+                                                     "missingMana362":  7,
+                                                     "missingElectric370":  1,
+                                                     "missingArmor358":  4,
+                                                     "expectedPaidCopper":  5700,
+                                                     "walletCopper":  6705,
+                                                     "bankCopper":  0
+                                                 },
+                                "latestReturnSha256":  "C3F3A8638B207137BDB73C0A6BA78D0BB758FDD0FBFEBB0668296ADA3285D539",
+                                "finalOwnedMinima":  {
+                                                         "types":  [
+                                                                       309,
+                                                                       310,
+                                                                       311,
+                                                                       312,
+                                                                       313,
+                                                                       314,
+                                                                       200,
+                                                                       201,
+                                                                       701,
+                                                                       19,
+                                                                       19,
+                                                                       246,
+                                                                       703,
+                                                                       248,
+                                                                       249,
+                                                                       702,
+                                                                       702,
+                                                                       245,
+                                                                       315,
+                                                                       316,
+                                                                       315,
+                                                                       316,
+                                                                       315,
+                                                                       316,
+                                                                       801,
+                                                                       801,
+                                                                       801,
+                                                                       801,
+                                                                       801,
+                                                                       801,
+                                                                       801,
+                                                                       801,
+                                                                       801,
+                                                                       801,
+                                                                       801,
+                                                                       801,
+                                                                       362,
+                                                                       362,
+                                                                       362,
+                                                                       362,
+                                                                       362,
+                                                                       362,
+                                                                       362,
+                                                                       370,
+                                                                       358,
+                                                                       358,
+                                                                       358,
+                                                                       358
+                                                                   ],
+                                                         "objects":  [
+                                                                         {
+                                                                             "type":  309,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  310,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  311,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  312,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  313,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  314,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  200,
+                                                                             "recorded":  true,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  201,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  701,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  19,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  19,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  246,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  703,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  248,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  249,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  702,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  702,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  245,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  315,
+                                                                             "recorded":  true,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  316,
+                                                                             "recorded":  true,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  315,
+                                                                             "recorded":  true,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  316,
+                                                                             "recorded":  true,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  315,
+                                                                             "recorded":  true,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  316,
+                                                                             "recorded":  true,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  801,
+                                                                             "recorded":  true,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  801,
+                                                                             "recorded":  true,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  801,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  801,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  801,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  801,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  801,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  801,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  801,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  801,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  801,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  801,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  362,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  362,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  362,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  362,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  362,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  362,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  362,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  370,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  358,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  358,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  358,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         },
+                                                                         {
+                                                                             "type":  358,
+                                                                             "recorded":  false,
+                                                                             "accessory":  0
+                                                                         }
+                                                                     ],
+                                                         "characterClass":  4,
+                                                         "characterSlot":  0,
+                                                         "nameHex":  "4C6F6F7039205072696573743F",
+                                                         "experience":  48983,
+                                                         "ownedGreater801":  12,
+                                                         "ownedMana362":  7,
+                                                         "ownedElectric370":  1,
+                                                         "ownedArmor358":  4,
+                                                         "missingGreater801":  0,
+                                                         "missingMana362":  0,
+                                                         "missingElectric370":  0,
+                                                         "missingArmor358":  0,
+                                                         "expectedPaidCopper":  0,
+                                                         "walletCopper":  1005,
+                                                         "bankCopper":  0
+                                                     },
+                                "entrySha256":  "91EEB1835AEA71EFCE090A0CFD8F2D359B5660B77A924DB1987DA3627FF57745",
+                                "postReturnPaidCopper":  5700,
+                                "postReturnPurchases":  22
+                            },
+    "actualStorePurchases":  {
+                                 "greaterHealing801":  10,
+                                 "mana362":  7,
+                                 "electricAttack370":  1,
+                                 "armor358":  4,
+                                 "andrewBasicHealing800":  0,
+                                 "paidCopper":  5700,
+                                 "walletBefore":  2705,
+                                 "replayRewardCopper":  4000,
+                                 "walletAtElmoreEntry":  1005
+                             },
+    "actualOwnedManaUses":  3,
+    "preparationAudit":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\Campaign-preparation.json",
+    "preparationAuditSha256":  "60DD73D67C3884A8B440AA9B2CD45AA77795105A304C77E3C126F0D8C6F02535",
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCampaignL151Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\Checkpoints\\Final\\NativeWadCampaignL151Review.sav",
+                                "sha256":  "662322D7C39E58327D0AF30CBC1EC3D329671D94C826D460AD0333E51E23CCBE"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL152Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\Checkpoints\\Final\\NativeWadCampaignL152Review.sav",
+                                "sha256":  "4D8B115D709F79F104B090E3EE29FCF64D1A5C9D64A5D4D2E4ACE42BB1D628A7"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL153Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\Checkpoints\\Final\\NativeWadCampaignL153Review.sav",
+                                "sha256":  "26DEB1F968DDA947FC1432320C4B44ED214A2C1C34D39DFAC7EC9241E40E90FF"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL34Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\Checkpoints\\Final\\NativeWadCampaignL34Review.sav",
+                                "sha256":  "CE6A11C950CBBD5978809EA281B3629BAB44035D32C4ECC55FE18F501C26FA8B"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL64Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\Checkpoints\\Final\\NativeWadCampaignL64Review.sav",
+                                "sha256":  "91EEB1835AEA71EFCE090A0CFD8F2D359B5660B77A924DB1987DA3627FF57745"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL65Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\Checkpoints\\Final\\NativeWadCampaignL65Review.sav",
+                                "sha256":  "9EA87D4EECF63674561FD96E1D34BAEF762342F75D237733A856A427FF6DFBB3"
+                            },
+                            {
+                                "name":  "NativeWadCampaignTown1Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\Checkpoints\\Final\\NativeWadCampaignTown1Review.sav",
+                                "sha256":  "C3F3A8638B207137BDB73C0A6BA78D0BB758FDD0FBFEBB0668296ADA3285D539"
+                            },
+                            {
+                                "name":  "NativeWadCampaignTown2Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\Checkpoints\\Final\\NativeWadCampaignTown2Review.sav",
+                                "sha256":  "E3C071933B05167740885A9F0EB8B4CA020DB0CD33C8EC16FC6CAE262FFEEAB1"
+                            },
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "E3C071933B05167740885A9F0EB8B4CA020DB0CD33C8EC16FC6CAE262FFEEAB1"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-10\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "sameExecutableAndContent":  true,
+    "originalSourceSavesUnchanged":  true,
+    "finishedUtc":  "2026-12-10T14:44:18.1297809Z"
+}

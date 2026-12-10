@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "scope": "Incomplete continuous fresh campaign attempt: two original quests succeeded across 11 maps, with real L22 revival and completed same-world recovery. Elmore preparation bought its actual source-priced supplies; all Greater Healing and mana scrolls were consumed by L34. Grounded defeat at L34 point 143 stopped the attempt. No campaign completion, final reload, or missing-inventory diagnosis is claimed.",
+  "source_commit": "6d92060248873428169bce75a316fe274ee3d46e",
+  "provenance": {
+    "native_state_file": "ReviewArtifacts/Loop13-Fresh-20261210-11/Loop13-campaign-state.json",
+    "native_state_sha256": "8106d468a5b3bbce9938858f5b12e70f1b8298385ae3480c320183ec7226c50f",
+    "original_log": "Saved/Logs/Loop13-Fresh-20261210-11-Campaign.log",
+    "original_log_sha256": "1e7dfa24ca5509d6cb90b1fe9b12ccb7cff3d40313bad25b987840bba71c2ee1",
+    "ordered_map_entries": [
+      30,
+      301,
+      531,
+      31,
+      22,
+      25,
+      20,
+      60,
+      64,
+      65,
+      34
+    ],
+    "successful_returns": [
+      {
+        "quest": 0,
+        "run": 0,
+        "last_map": 22,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          30,
+          301,
+          531,
+          31,
+          22
+        ],
+        "gold_reward": 10,
+        "xp_reward": 0,
+        "xp_before": 39586,
+        "wallet_before": 5,
+        "xp_after": 39586,
+        "wallet_after": 1005
+      },
+      {
+        "quest": 1,
+        "run": 1,
+        "last_map": 60,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          25,
+          20,
+          60
+        ],
+        "gold_reward": 20,
+        "xp_reward": 0,
+        "xp_before": 42726,
+        "wallet_before": 705,
+        "xp_after": 42726,
+        "wallet_after": 2705
+      }
+    ],
+    "observed_defeats": [
+      {
+        "quest": 0,
+        "run": 0,
+        "map": 22,
+        "revived": true,
+        "xp": 32111,
+        "wallet_after_defeat": 0,
+        "bank": 0,
+        "wallet_after_revival": 0
+      },
+      {
+        "quest": 2,
+        "run": 2,
+        "map": 34,
+        "revived": false,
+        "xp": 86274,
+        "wallet_after_defeat": 0,
+        "bank": 0
+      }
+    ],
+    "recovery_events": [
+      {
+        "world": "23CDB92A300",
+        "pawn": "23CE4803400",
+        "quest": 0,
+        "run": 0,
+        "map": 22,
+        "resume_map": 22,
+        "pending_point": 75,
+        "progress": 0,
+        "space_attempts": 1,
+        "defeated_at": 16877997.2682748,
+        "revived_at": 16877997.5305193,
+        "recovered_at": 16878018.4793316,
+        "revived": true,
+        "recovered": true,
+        "before": {
+          "objects": [
+            {
+              "type": 309,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 310,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 311,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 312,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 313,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 314,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 201,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 701,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 702,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 702,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 703,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 246,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 249,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 19,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 19,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 248,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 245,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 200,
+              "recorded": true,
+              "accessory": 0
+            }
+          ],
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wallet": 116,
+          "bank": 0,
+          "xp": 32111
+        },
+        "after_defeat": {
+          "objects": [
+            {
+              "type": 309,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 310,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 311,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 312,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 313,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 314,
+              "recorded": false,
+              "accessory": 0
+            }
+          ],
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wallet": 0,
+          "bank": 0,
+          "xp": 32111
+        },
+        "after_recovery": {
+          "objects": [
+            {
+              "type": 309,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 310,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 311,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 312,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 313,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 314,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 200,
+              "recorded": true,
+              "accessory": 0
+            },
+            {
+              "type": 201,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 701,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 19,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 19,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 246,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 703,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 248,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 249,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 702,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 702,
+              "recorded": false,
+              "accessory": 0
+            },
+            {
+              "type": 245,
+              "recorded": false,
+              "accessory": 0
+            }
+          ],
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wallet": 5,
+          "bank": 0,
+          "xp": 32111
+        }
+      }
+    ],
+    "preparation": {
+      "decisions": [
+        {
+          "target_quest": 1,
+          "completed_replays": 0,
+          "state": 1,
+          "reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+          "deficit_copper": 0,
+          "wallet": 705,
+          "bank": 0,
+          "preparation": {
+            "target_quest": 1,
+            "completed_replays": 0,
+            "decision": "Ready",
+            "reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+            "state": 1,
+            "wallet_copper": 705,
+            "bank_copper": 0,
+            "missing_cost_copper": 0,
+            "deficit_copper": 0,
+            "paid_copper": 300,
+            "withdrawn_copper": 0,
+            "items_bought": 2,
+            "healing_minima": "quest 1: 2 basic-or-better; quest 2: 6 Greater, 7 mana scrolls and 1 electric attack scroll; quest 3: 6 Greater; quest 4: 12 Greater and 4 mana scrolls; quest 5: 3 Greater; quest 6: 1 Greater",
+            "missing_items": []
+          }
+        },
+        {
+          "target_quest": 2,
+          "completed_replays": 0,
+          "state": 1,
+          "reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+          "deficit_copper": 0,
+          "wallet": 5,
+          "bank": 0,
+          "preparation": {
+            "target_quest": 2,
+            "completed_replays": 0,
+            "decision": "Ready",
+            "reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+            "state": 1,
+            "wallet_copper": 5,
+            "bank_copper": 0,
+            "missing_cost_copper": 0,
+            "deficit_copper": 0,
+            "paid_copper": 2700,
+            "withdrawn_copper": 0,
+            "items_bought": 12,
+            "healing_minima": "quest 1: 2 basic-or-better; quest 2: 6 Greater, 7 mana scrolls and 1 electric attack scroll; quest 3: 6 Greater; quest 4: 12 Greater and 4 mana scrolls; quest 5: 3 Greater; quest 6: 1 Greater",
+            "missing_items": []
+          }
+        }
+      ]
+    }
+  },
+  "actual_item_uses_by_map": {
+    "L30": {
+      "243": 1,
+      "800": 2,
+      "807": 1
+    },
+    "L301": {
+      "800": 1,
+      "362": 1
+    },
+    "L531": {
+      "362": 2
+    },
+    "L31": {
+      "807": 2
+    },
+    "L60": {
+      "800": 2
+    },
+    "L64": {
+      "801": 4
+    },
+    "L65": {
+      "801": 1
+    },
+    "L34": {
+      "801": 1,
+      "362": 7
+    }
+  },
+  "failure": {
+    "map": 34,
+    "pending_point": 143,
+    "position": [
+      -966.769,
+      -1751.768,
+      -70.85
+    ],
+    "source_attacker_thing": 65,
+    "raw_final_damage": 294,
+    "grounded_recovery_supported": false,
+    "native_error": "[2026.12.10-14.12.05:882][ 37]LogTemp: Error: Native WAD walk review failed at stage 0, point 143 (X=-966.769 Y=-1751.768 Z=-70.850): Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.",
+    "failure_review_exists": false
+  },
+  "checkpoints": {
+    "count": 21,
+    "archive": "Checkpoints",
+    "source_unchanged": true,
+    "exact_byte_hashes_checked": true,
+    "dead_state_save_created": false,
+    "note": "The actual L34 arrival alias and last pre-defeat canonical/checkpoint remain historical live states, not a saved defeated avatar."
+  },
+  "item_use_map_classification": "Most recent actual LogWorld Bringing World /Game/Maps marker; includes travel-time use in that live world.",
+  "invocation_sha256": "463d5405d523e1074cb733c49a4ed518968c72c04c6137c1854beb2049726d79"
+}

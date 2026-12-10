@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "native_state_sha256": "8106d468a5b3bbce9938858f5b12e70f1b8298385ae3480c320183ec7226c50f",
+  "original_log_sha256": "1e7dfa24ca5509d6cb90b1fe9b12ccb7cff3d40313bad25b987840bba71c2ee1",
+  "map_count": 11,
+  "successful_quest_count": 2,
+  "town_transaction_row_count": 18,
+  "town_transaction_net_wallet_delta": -3284,
+  "actual_item_uses_by_map": {
+    "L30": {
+      "243": 1,
+      "800": 2,
+      "807": 1
+    },
+    "L301": {
+      "800": 1,
+      "362": 1
+    },
+    "L531": {
+      "362": 2
+    },
+    "L31": {
+      "807": 2
+    },
+    "L60": {
+      "800": 2
+    },
+    "L64": {
+      "801": 4
+    },
+    "L65": {
+      "801": 1
+    },
+    "L34": {
+      "801": 1,
+      "362": 7
+    }
+  },
+  "checkpoints": [
+    {
+      "name": "NativeWadCampaignL20RestedReview.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadCampaignL20RestedReview.sav",
+      "bytes": 197303,
+      "sha256": "b029a8575e21197809a6f904dd2aae3e72c375e29439aa0cd78ab925c6766547"
+    },
+    {
+      "name": "NativeWadCampaignL20ReturnReview.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadCampaignL20ReturnReview.sav",
+      "bytes": 198479,
+      "sha256": "05e529c7d3864f2544dcce35b4afbc707740c5425ae21877b25c997f24557c2b"
+    },
+    {
+      "name": "NativeWadCampaignL20Review.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadCampaignL20Review.sav",
+      "bytes": 197262,
+      "sha256": "f1450b51f713aa5df7ff7bf1047736030482062cd8176375657d922f1b292e3a"
+    },
+    {
+      "name": "NativeWadCampaignL25Review.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadCampaignL25Review.sav",
+      "bytes": 174837,
+      "sha256": "e3e597adda3fad2f28a74466430fbdfa65251a1f47bad2ff7dd3c422909c95ae"
+    },
+    {
+      "name": "NativeWadCampaignL34Review.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadCampaignL34Review.sav",
+      "bytes": 358436,
+      "sha256": "cf0219829dd45bbdd1774bebcd347c12f433109b1bd247eb67e61f4349a3fab7"
+    },
+    {
+      "name": "NativeWadCampaignL60ReadyReview.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadCampaignL60ReadyReview.sav",
+      "bytes": 233018,
+      "sha256": "3fb4844381f77df368e926dc37bb633e8e78584197fda826866176ee38262d75"
+    },
+    {
+      "name": "NativeWadCampaignL60Review.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadCampaignL60Review.sav",
+      "bytes": 232985,
+      "sha256": "dce2b369abbdbac18a16063adce37bfdf9084e24fcd613618e1beef21796d999"
+    },
+    {
+      "name": "NativeWadCampaignL64RestedReview.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadCampaignL64RestedReview.sav",
+      "bytes": 275609,
+      "sha256": "f2a131c2f71cd1c383b0e6ab2924d4c838eb3148ac81f8c72c7d8548b7a3ecf5"
+    },
+    {
+      "name": "NativeWadCampaignL64Review.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadCampaignL64Review.sav",
+      "bytes": 275576,
+      "sha256": "bb7821c824ce6d0277273c2961e9885cdccc21892f5caae3738f874a3f11bdb4"
+    },
+    {
+      "name": "NativeWadCampaignL65Review.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadCampaignL65Review.sav",
+      "bytes": 315041,
+      "sha256": "623c8b1cfa0abba91b69370a279f20f33428e50b906aecd3912adbebb3ab797f"
+    },
+    {
+      "name": "NativeWadCampaignRecoveryReview.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadCampaignRecoveryReview.sav",
+      "bytes": 159595,
+      "sha256": "c3a66f4d718898e7ede5f7404dd9088a953dedf67e5f20905b63e7b0e1d0b24b"
+    },
+    {
+      "name": "NativeWadCampaignTown1Review.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadCampaignTown1Review.sav",
+      "bytes": 236776,
+      "sha256": "f451057e0ba2fa1992f4f006b4bc168b64eefaed1454948115165fec28db4426"
+    },
+    {
+      "name": "NativeWadCharacter0.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadCharacter0.sav",
+      "bytes": 360631,
+      "sha256": "4a40be0cd3792470a70775383c2a1e308377c617357ae11a89140653fb986571"
+    },
+    {
+      "name": "NativeWadCharacterRoster.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadCharacterRoster.sav",
+      "bytes": 2965,
+      "sha256": "ae25cf90008635733f232bbc8b8c557c8d23dd6b1533f6cf9b712f3354749dd1"
+    },
+    {
+      "name": "NativeWadCheckpointReview.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadCheckpointReview.sav",
+      "bytes": 35636,
+      "sha256": "be5c0ee117f7764ee010fca4b18b68eac94208572516e6cad81f6d359bf1c57b"
+    },
+    {
+      "name": "NativeWadDoorReview.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadDoorReview.sav",
+      "bytes": 121213,
+      "sha256": "b0d5651076cab2b08dc7e9890f93d9e168bfa70e742f9b35d058cdadaac01a8d"
+    },
+    {
+      "name": "NativeWadFreshCampaignTown0.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadFreshCampaignTown0.sav",
+      "bytes": 158638,
+      "sha256": "b5782b6999de9c591b73dd59d222383f6961e82589abdf277de6151833015aac"
+    },
+    {
+      "name": "NativeWadL34CornerApproachReview.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadL34CornerApproachReview.sav",
+      "bytes": 360631,
+      "sha256": "4a40be0cd3792470a70775383c2a1e308377c617357ae11a89140653fb986571"
+    },
+    {
+      "name": "NativeWadNamedL22JournalReview.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadNamedL22JournalReview.sav",
+      "bytes": 156125,
+      "sha256": "7324510d8732320c464a02d93e8932ce12ac0b5137e832d5377648d27c3c41b4"
+    },
+    {
+      "name": "NativeWadNamedL22Review.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadNamedL22Review.sav",
+      "bytes": 150758,
+      "sha256": "b74b1a4df0c97b57a980958f3b843af2fa42f1b99bd2578afe970dd8ff784d33"
+    },
+    {
+      "name": "NativeWadNamedL31Review.sav",
+      "path": "Saved/Loop13-Fresh-20261210-11Profile/Saved/SaveGames/NativeWadNamedL31Review.sav",
+      "bytes": 120825,
+      "sha256": "80c71dfccb83dddb830ac3d4b7bb5a132deb7e56aaf606ed781cf80de2044dd0"
+    }
+  ],
+  "failure": {
+    "map": 34,
+    "pending_point": 143,
+    "position": [
+      -966.769,
+      -1751.768,
+      -70.85
+    ],
+    "source_attacker_thing": 65,
+    "raw_final_damage": 294,
+    "grounded_recovery_supported": false,
+    "native_error": "[2026.12.10-14.12.05:882][ 37]LogTemp: Error: Native WAD walk review failed at stage 0, point 143 (X=-966.769 Y=-1751.768 Z=-70.850): Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.",
+    "failure_review_exists": false
+  },
+  "item_use_map_classification": "Most recent actual LogWorld Bringing World /Game/Maps marker; includes travel-time use in that live world."
+}
