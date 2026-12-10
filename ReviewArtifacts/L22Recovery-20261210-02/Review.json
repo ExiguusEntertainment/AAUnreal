@@ -1,0 +1,47 @@
+﻿{
+    "passed":  true,
+    "complete":  true,
+    "phase":  "Stopped at original first-quest Town return",
+    "error":  "",
+    "scope":  "Actual earned L22 entry through original first-quest Town return, permitting bounded same-world defeat/revival recovery only if actually observed. No Andrew, full campaign or independent reload claim.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L22Recovery-20261210-02Profile",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "independentReload":  false,
+    "freshCampaignLaunches":  0,
+    "earlierQuestLaunches":  0,
+    "RecoveryExercised":  false,
+    "RecoveryAttempted":  false,
+    "defeatLogCount":  0,
+    "recoveryEventCount":  0,
+    "completedRecoveryEvents":  0,
+    "startedUtc":  "2026-12-10T08:24:16.4389631Z",
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\L22Recovery-20261210-02-Journey.log",
+    "logSha256":  "1877BA912F84810D62AD14CE030B951B793468B300076283AD4DF7C4AE11C523",
+    "nativeReport":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L22Recovery-20261210-02\\L22-recovery.json",
+    "nativeReportSha256":  "C7039CBF359F5106282BC76AE0CEF3DDC6DFDD7BBA6A66219DC9C388CC4E3BD8",
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L22Recovery-20261210-02\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L22Recovery-20261210-02\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "FC3EE554E278A288A67EA08C64C9DB759AA98B629AE09370907A0EE301413981"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L22Recovery-20261210-02\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            },
+                            {
+                                "name":  "NativeWadFreshCampaignTown0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L22Recovery-20261210-02\\Checkpoints\\Final\\NativeWadFreshCampaignTown0.sav",
+                                "sha256":  "E93A434166F5957E06D8E715EB090AA7CF7EBFC250F4D7E86BB14C59F18FBE99"
+                            }
+                        ],
+    "sameExecutableAndContent":  true,
+    "originalSourceArchiveUnchanged":  true,
+    "recoveryClaim":  "No defeat occurred; recovery was not exercised.",
+    "finishedUtc":  "2026-12-10T08:28:15.1298930Z"
+}

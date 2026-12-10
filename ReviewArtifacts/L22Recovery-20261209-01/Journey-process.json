@@ -1,0 +1,32 @@
+﻿{
+    "processId":  104096,
+    "startedUtc":  "2026-12-09T09:48:26.5071162Z",
+    "timeoutMinutes":  8,
+    "muted":  true,
+    "renderer":  "nullrhi",
+    "fixedSimulationHz":  60,
+    "benchmarkUncapped":  true,
+    "arguments":  [
+                      "/Game/Maps/L22?WadLoad=NativeWadNamedL22Review",
+                      "-unattended",
+                      "-nop4",
+                      "-nosplash",
+                      "-NoEOS",
+                      "-nosound",
+                      "-nullrhi",
+                      "-FixedSeed",
+                      "-benchmark",
+                      "-UseFixedTimeStep",
+                      "-FPS=60",
+                      "-ResX=640",
+                      "-ResY=400",
+                      "-WadReviewL22Recovery",
+                      "-WadReviewLogicalTownViewport",
+                      "-stdout",
+                      "-FullStdOutLogOutput",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-L22Recovery-20261209-01Profile",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/L22Recovery-20261209-01-Journey.log",
+                      "-TestExit=Native WAD port review finished",
+                      "-ExecCmds=AA.ExportNativeWadPortReview namedquestl22 F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/L22Recovery-20261209-01/Journey.png 512"
+                  ]
+}

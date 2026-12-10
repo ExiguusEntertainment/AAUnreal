@@ -1,0 +1,38 @@
+﻿{
+    "passed":  false,
+    "complete":  false,
+    "phase":  "L22 journey",
+    "error":  "Missing native L22 recovery completion report.",
+    "scope":  "Actual earned L22 entry through original first-quest Town return, permitting bounded same-world defeat/revival recovery only if actually observed. No Andrew, full campaign or independent reload claim.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L22Recovery-20261209-02Profile",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "independentReload":  false,
+    "freshCampaignLaunches":  0,
+    "earlierQuestLaunches":  0,
+    "RecoveryExercised":  false,
+    "RecoveryAttempted":  false,
+    "defeatLogCount":  0,
+    "recoveryEventCount":  0,
+    "completedRecoveryEvents":  0,
+    "startedUtc":  "2026-12-09T10:00:04.7702706Z",
+    "exitCode":  -1073741205,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\L22Recovery-20261209-02-Journey.log.stdout",
+    "logSha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "failedPhase":  "L22 journey",
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L22Recovery-20261209-02\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L22Recovery-20261209-02\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "B74B1A4DF0C97B57A980958F3B843AF2FA42F1B99BD2578AFE970DD8FF784D33"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L22Recovery-20261209-02\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "finishedUtc":  "2026-12-09T10:00:08.0828705Z"
+}

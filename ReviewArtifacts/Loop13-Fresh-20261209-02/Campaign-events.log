@@ -1,0 +1,982 @@
+﻿[2026.12.09-09.29.56:697][  4]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/WadTown.
+[2026.12.09-09.29.56:700][  4]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/WadTown.
+[2026.12.09-09.29.56:705][  5]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/WadTown.
+[2026.12.09-09.29.56:746][  6]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/WadTown.
+[2026.12.09-09.29.56:747][  7]LogTemp: Display: Loop9 original roster/Create/name/class/preview/Begin complete: named slot0 Priest, level1 XP0.
+[2026.12.09-09.29.56:748][  8]LogTemp: Display: Named first-quest normal Store: sold unused351 for166 copper, bought three362 for450, wallet400 ->116; retained all three cures.
+[2026.12.09-09.29.56:756][ 10]LogTemp: Display: Starting WAD quest 0 at L30 from town.
+[2026.12.09-09.29.56:918][ 11]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.09-09.29.56:951][ 11]LogTemp: Display: Initialized cached source support for84 authored pickups from204 solid scenery records.
+[2026.12.09-09.29.56:955][ 12]LogTemp: Display: Fresh campaign entered L30 from Town Hall with 0 XP and 26 carried items.
+[2026.12.09-09.29.58:201][536]LogTemp: Display: Verified original Guardian bolt raw300, armor5, resolved294, health1906.
+[2026.12.09-09.29.59:309][ 57]LogTemp: Display: Verified no Guardian shots through closed door 144 over a full bolt cooldown.
+[2026.12.09-09.29.59:314][ 61]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.29.59:314][ 61]LogTemp: Display: Cast Rejuvenate. Mana 3450 -> 2450, health 1923 -> 2200.
+[2026.12.09-09.29.59:872][322]LogTemp: Display: Slice normal pickup200: playerX=1763.190 Y=1323.292 Z=36.981, targetX=1802.000 Y=1343.000 Z=54.000, eyeX=1763.190 Y=1323.292 Z=58.981, visibilityNativeWadPickup_1/PickupHitTarget atX=1799.523 Y=1333.317 Z=54.318, selectableNone, bag26, hand0.
+[2026.12.09-09.29.59:872][322]LogTemp: Display: Collected WAD item type 200. Count 1.
+[2026.12.09-09.29.59:873][323]LogTemp: Display: Readied permitted item 201 through the inventory slot and ready-hand box (route requested 200).
+[2026.12.09-09.29.59:918][341]LogTemp: Display: WAD melee hit: raw damage 136, critical=0.
+[2026.12.09-09.30.00:078][405]LogTemp: Display: WAD melee hit: raw damage 117, critical=0.
+[2026.12.09-09.30.00:235][472]LogTemp: Display: WAD melee hit: raw damage 112, critical=0.
+[2026.12.09-09.30.00:388][538]LogTemp: Display: WAD melee hit: raw damage 137, critical=0.
+[2026.12.09-09.30.00:528][601]LogTemp: Display: WAD melee hit: raw damage 116, critical=0.
+[2026.12.09-09.30.00:665][666]LogTemp: Display: WAD melee hit: raw damage 80, critical=0.
+[2026.12.09-09.30.00:793][732]LogTemp: Display: Released source creature treasure: type 100, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.09-09.30.00:793][732]LogTemp: Display: Defeated the authored Elf Archer.
+[2026.12.09-09.30.00:793][732]LogTemp: Display: WAD melee hit: raw damage 126, critical=0.
+[2026.12.09-09.30.00:794][733]LogTemp: Display: Verified Guardian melee and 774 XP from 700 starting health plus 74 recovered health.
+[2026.12.09-09.30.00:870][769]LogTemp: Display: Slice normal pickup243: playerX=1631.200 Y=1157.658 Z=36.981, targetX=1668.000 Y=1172.000 Z=51.000, eyeX=1631.200 Y=1157.658 Z=58.981, visibilityNativeWadPickup_0/PickupHitTarget atX=1658.867 Y=1168.441 Z=52.981, selectableNone, bag27, hand0.
+[2026.12.09-09.30.00:870][769]LogTemp: Display: Collected WAD item type 243. Count 1.
+[2026.12.09-09.30.00:894][782]LogTemp: Display: Readied permitted item 243 through the inventory slot and ready-hand box (route requested 243).
+[2026.12.09-09.30.00:896][783]LogTemp: Display: WAD spell feedback sound6013 volume255 area0 bytes19953.
+[2026.12.09-09.30.00:897][783]LogTemp: Display: Used WAD item 243. Health 1433 -> 1433, food 1996 -> 2000.
+[2026.12.09-09.30.00:907][788]LogTemp: Display: Readied permitted item 201 through the inventory slot and ready-hand box (route requested 200).
+[2026.12.09-09.30.02:406][520]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.02:406][521]LogTemp: Display: Used WAD item 800. Health 1174 -> 2174, food 1998 -> 1998.
+[2026.12.09-09.30.02:589][616]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 402 at 397.2 units; continuing the route without a kill claim. HP 2191 MP 3180.
+[2026.12.09-09.30.02:589][616]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.02:589][616]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.02:671][661]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 402 at 353.9 units; continuing the route without a kill claim. HP 2191 MP 3080.
+[2026.12.09-09.30.02:672][661]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.30.02:753][706]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 402 at 226.8 units; continuing the route without a kill claim. HP 2191 MP 3030.
+[2026.12.09-09.30.02:753][706]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.02:753][706]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.02:890][778]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 402 at 109.7 units; continuing the route without a kill claim. HP 2191 MP 2930.
+[2026.12.09-09.30.02:891][778]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.02:891][778]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.02:977][823]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 402 at 85.4 units; continuing the route without a kill claim. HP 2191 MP 2830.
+[2026.12.09-09.30.02:978][823]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.02:978][823]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.04:371][510]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 395 at 194.7 units; continuing the route without a kill claim. HP 2200 MP 3042.
+[2026.12.09-09.30.04:371][510]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.04:371][510]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.04:462][554]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 395 at 123.8 units; continuing the route without a kill claim. HP 2200 MP 2942.
+[2026.12.09-09.30.04:462][554]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.04:462][554]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.04:554][599]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 395 at 88.8 units; continuing the route without a kill claim. HP 2200 MP 2842.
+[2026.12.09-09.30.04:554][599]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.30.04:647][644]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 395 at 152.6 units; continuing the route without a kill claim. HP 2200 MP 2948.
+[2026.12.09-09.30.04:647][644]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.04:648][644]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.04:735][689]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 395 at 201.4 units; continuing the route without a kill claim. HP 2200 MP 2848.
+[2026.12.09-09.30.04:735][689]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.04:735][689]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.04:964][811]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 403 at 253.9 units; continuing the route without a kill claim. HP 2102 MP 2748.
+[2026.12.09-09.30.04:964][811]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.30.05:057][856]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 403 at 180.5 units; continuing the route without a kill claim. HP 2102 MP 2698.
+[2026.12.09-09.30.05:057][856]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.30.05:147][901]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 403 at 58.6 units; continuing the route without a kill claim. HP 2102 MP 2648.
+[2026.12.09-09.30.05:147][901]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.05:147][901]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.05:232][946]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 268 at 388.9 units; continuing the route without a kill claim. HP 2102 MP 2548.
+[2026.12.09-09.30.05:233][946]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.05:233][946]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.05:803][223]LogTemp: Display: Ran imported WAD script activity 15.
+[2026.12.09-09.30.06:091][346]LogTemp: Display: Ran imported WAD script activity 17.
+[2026.12.09-09.30.06:096][348]LogTemp: Display: Ran imported WAD script activity 17.
+[2026.12.09-09.30.06:731][667]LogTemp: Display: Verified activity 17 blocked a repeat and sector 166 opened on the source delay.
+[2026.12.09-09.30.06:910][758]LogTemp: Display: Ran imported WAD script activity 17.
+[2026.12.09-09.30.07:004][801]LogTemp: Display: Ran imported WAD script activity 16.
+[2026.12.09-09.30.07:112][855]LogTemp: Display: Ran imported WAD script activity 18.
+[2026.12.09-09.30.07:587][ 71]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 454 at 276.1 units; continuing the route without a kill claim. HP 2170 MP 3071.
+[2026.12.09-09.30.07:588][ 71]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.07:588][ 71]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.07:681][110]LogTemp: Display: Launched WAD script missile 4015 from X=39.000 Y=866.000 Z=45.000.
+[2026.12.09-09.30.07:681][110]LogTemp: Display: Launched WAD script missile 4015 from X=39.000 Y=986.000 Z=45.000.
+[2026.12.09-09.30.07:687][113]LogTemp: Display: Ran imported WAD script activity 19.
+[2026.12.09-09.30.07:690][115]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 453 at 201.1 units; continuing the route without a kill claim. HP 1925 MP 2971.
+[2026.12.09-09.30.07:691][115]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.07:691][115]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.07:792][160]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 453 at 141.3 units; continuing the route without a kill claim. HP 1925 MP 2871.
+[2026.12.09-09.30.07:793][160]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.07:793][160]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.07:803][164]LogTemp: Display: Launched WAD script missile 4015 from X=39.000 Y=866.000 Z=45.000.
+[2026.12.09-09.30.07:803][164]LogTemp: Display: Launched WAD script missile 4015 from X=39.000 Y=986.000 Z=45.000.
+[2026.12.09-09.30.07:878][205]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 453 at 88.8 units; continuing the route without a kill claim. HP 1680 MP 2771.
+[2026.12.09-09.30.07:878][205]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.30.07:956][250]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 453 at 59.3 units; continuing the route without a kill claim. HP 1386 MP 2721.
+[2026.12.09-09.30.07:956][250]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.07:956][250]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.07:962][252]LogTemp: Display: WAD spell feedback sound2001 volume255 area1 bytes17502.
+[2026.12.09-09.30.07:962][252]LogTemp: Display: Used WAD item 807. Health 1386 -> 1386, food 1990 -> 1990.
+[2026.12.09-09.30.08:360][444]LogTemp: Display: Verified the imported pressure plate holds all three doors open with clear collision.
+[2026.12.09-09.30.08:469][499]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 453 at 135.7 units; continuing the route without a kill claim. HP 1403 MP 2761.
+[2026.12.09-09.30.08:469][499]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.08:469][499]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.08:755][660]LogTemp: Display: Ran imported WAD script activity 40.
+[2026.12.09-09.30.09:177][862]LogTemp: Display: Verified imported activity motion at 1.467s and 2.900s. Gate 129 Z120, floor 176 Z0.
+[2026.12.09-09.30.09:911][244]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L30.
+[2026.12.09-09.30.10:348][441]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 454 at 31.5 units; continuing the route without a kill claim. HP 1437 MP 2941.
+[2026.12.09-09.30.10:348][441]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.10:348][441]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.10:370][452]LogTemp: Display: Ran imported WAD script activity 19.
+[2026.12.09-09.30.10:634][577]LogTemp: Display: Ran imported WAD script activity 15.
+[2026.12.09-09.30.11:537][ 41]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 403 at 100.9 units; continuing the route without a kill claim. HP 1471 MP 3119.
+[2026.12.09-09.30.11:537][ 41]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.11:537][ 41]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.11:622][ 85]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 403 at 91.7 units; continuing the route without a kill claim. HP 1471 MP 3019.
+[2026.12.09-09.30.11:622][ 85]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.11:622][ 85]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.12:020][288]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 395 at 41.4 units; continuing the route without a kill claim. HP 1488 MP 3058.
+[2026.12.09-09.30.12:021][288]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.12:021][288]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.12:111][333]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 395 at 88.9 units; continuing the route without a kill claim. HP 1488 MP 2958.
+[2026.12.09-09.30.12:111][333]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.12:111][333]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.12:212][378]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 395 at 160.7 units; continuing the route without a kill claim. HP 1488 MP 2858.
+[2026.12.09-09.30.12:212][378]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.12:212][378]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.12:297][423]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 395 at 153.7 units; continuing the route without a kill claim. HP 1488 MP 2758.
+[2026.12.09-09.30.12:297][423]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.12:298][423]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.12:383][468]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 395 at 199.8 units; continuing the route without a kill claim. HP 1488 MP 2658.
+[2026.12.09-09.30.12:383][468]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.12:384][468]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.13:487][999]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.13:487][999]LogTemp: Display: Used WAD item 800. Health 1228 -> 2200, food 1982 -> 1982.
+[2026.12.09-09.30.13:712][108]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 397 at 397.8 units; continuing the route without a kill claim. HP 2200 MP 2836.
+[2026.12.09-09.30.13:712][108]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.30.13:806][153]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 397 at 339.7 units; continuing the route without a kill claim. HP 2200 MP 2786.
+[2026.12.09-09.30.13:806][153]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.13:807][153]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.13:938][215]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 397 at 235.2 units; continuing the route without a kill claim. HP 2200 MP 2686.
+[2026.12.09-09.30.13:938][215]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.13:938][215]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.14:046][269]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 397 at 200.7 units; continuing the route without a kill claim. HP 2200 MP 2586.
+[2026.12.09-09.30.14:046][269]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.14:046][269]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.14:140][314]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 397 at 208.3 units; continuing the route without a kill claim. HP 2200 MP 2625.
+[2026.12.09-09.30.14:141][314]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.09-09.30.14:141][314]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.09-09.30.14:234][359]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 397 at 198.8 units; continuing the route without a kill claim. HP 2200 MP 2525.
+[2026.12.09-09.30.14:235][359]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.30.14:333][404]LogTemp: Display: Named L30 ordinary Confuse attempt against optional WAD Creature Thing 397 at 228.3 units; continuing the route without a kill claim. HP 2200 MP 2475.
+[2026.12.09-09.30.14:333][404]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.30.14:371][425]LogTemp: Display: Named recovery interrupted: visible NativeWadGuardian_13 type 1018 at 214 units; HP 2200/2200 MP 2425/3500. Continue the ordinary cover/combat approach and retry recovery.
+[2026.12.09-09.30.14:915][727]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2200/2200 MP2564/3500, no visible active shooter.
+[2026.12.09-09.30.17:142][927]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2200/2200 MP2981/3500, no visible active shooter.
+[2026.12.09-09.30.19:173][127]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2200/2200 MP3398/3500, no visible active shooter.
+[2026.12.09-09.30.19:274][186]LogTemp: Display: Entered WAD level link sector 157 (thing 394), loading /Game/Maps/L301.
+[2026.12.09-09.30.19:274][186]LogTemp: Display: Archived WAD level /Game/Maps/L30 on departure.
+[2026.12.09-09.30.19:364][187]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.09-09.30.19:374][187]LogTemp: Display: Initialized cached source support for36 authored pickups from207 solid scenery records.
+[2026.12.09-09.30.19:378][188]LogTemp: Display: Entered native L301 at source player start (3440, 2944).
+[2026.12.09-09.30.19:378][188]LogTemp: Display: Completed continuous L30 gameplay slice. L301 arrival: level 1, health 2200/2200, mana 3500/3500, food 1973, XP 774/2000, starter weapon ready.
+[2026.12.09-09.30.19:615][351]LogTemp: Display: Named quest combat Wolf/type1017: enemyHP700 playerHP2200 mana3500 poison0, playerV(X=3040.23, Y=3213.76, Z=101.00) targetV(X=2895.46, Y=3219.58, Z=94.00).
+[2026.12.09-09.30.19:615][351]LogTemp: Display: Named movement: velocityV(X=-188.42, Y=24.45) W1/A0/S0/D0, cached forward1/back0/strafe0, ready201 inventory0, returnpoints1.
+[2026.12.09-09.30.19:616][351]LogTemp: Display: Wolf combat: boss health 700, player health 2200, distance 144.9. Player V(X=3040.23, Y=3213.76, Z=101.00), boss V(X=2895.46, Y=3219.58, Z=101.00), ready item 201, weapon -1.
+[2026.12.09-09.30.19:616][351]LogTemp: Display: Combat aim is blocked by None on None. Strafe 0.
+[2026.12.09-09.30.19:616][351]LogTemp: Display: Campaign combat resources: map -1, point 1, mana 3500, runes [], inventory open 0, blocking enemy None.
+[2026.12.09-09.30.19:647][370]LogTemp: Display: WAD melee hit: raw damage 139, critical=0.
+[2026.12.09-09.30.19:746][433]LogTemp: Display: WAD melee hit: raw damage 143, critical=0.
+[2026.12.09-09.30.19:856][497]LogTemp: Display: WAD melee hit: raw damage 115, critical=0.
+[2026.12.09-09.30.19:952][559]LogTemp: Display: WAD melee hit: raw damage 110, critical=0.
+[2026.12.09-09.30.20:064][622]LogTemp: Display: WAD melee hit: raw damage 111, critical=0.
+[2026.12.09-09.30.20:111][651]LogTemp: Display: Named quest combat Wolf/type1017: enemyHP115 playerHP2200 mana3500 poison0, playerV(X=3423.65, Y=3188.84, Z=101.00) targetV(X=3365.31, Y=3201.57, Z=94.00).
+[2026.12.09-09.30.20:111][651]LogTemp: Display: Named movement: velocityV(X=79.94, Y=-37.37) W0/A0/S1/D0, cached forward0/back1/strafe0, ready201 inventory0, returnpoints155.
+[2026.12.09-09.30.20:111][651]LogTemp: Display: Wolf combat: boss health 115, player health 2200, distance 59.7. Player V(X=3423.65, Y=3188.84, Z=101.00), boss V(X=3365.31, Y=3201.57, Z=101.00), ready item 201, weapon 201.
+[2026.12.09-09.30.20:111][651]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_2. Strafe 0.
+[2026.12.09-09.30.20:111][651]LogTemp: Display: Campaign combat resources: map -1, point 1, mana 3500, runes [], inventory open 0, blocking enemy None.
+[2026.12.09-09.30.20:174][685]LogTemp: Display: WAD melee hit: raw damage 104, critical=0.
+[2026.12.09-09.30.20:267][748]LogTemp: Display: Defeated the authored Wolf.
+[2026.12.09-09.30.20:268][749]LogTemp: Display: WAD melee hit: raw damage 128, critical=0.
+[2026.12.09-09.30.20:693][953]LogTemp: Display: Named combat return point1 toX=3321.364 Y=3208.632 fromV(X=3338.78, Y=3207.97, Z=101.00), remaining120 HP1923 MP3500.
+[2026.12.09-09.30.21:519][412]LogTemp: Display: Elf Archer combat: boss health 700, player health 1352, distance 146.0. Player V(X=2877.01, Y=3226.42, Z=101.00), boss V(X=2731.35, Y=3216.96, Z=117.20), ready item 201, weapon 201.
+[2026.12.09-09.30.21:519][413]LogTemp: Display: Combat aim is blocked by None on None. Strafe 0.
+[2026.12.09-09.30.21:519][413]LogTemp: Display: Campaign combat resources: map -1, point 1, mana 3500, runes [], inventory open 0, blocking enemy None.
+[2026.12.09-09.30.21:559][433]LogTemp: Display: WAD melee hit: raw damage 129, critical=0.
+[2026.12.09-09.30.21:674][496]LogTemp: Display: WAD melee hit: raw damage 129, critical=0.
+[2026.12.09-09.30.21:768][551]LogTemp: Display: Named quest combat Elf Archer/type1018: enemyHP463 playerHP1352 mana3500 poison0, playerV(X=2855.47, Y=3228.00, Z=101.00) targetV(X=2771.45, Y=3220.37, Z=106.00).
+[2026.12.09-09.30.21:768][551]LogTemp: Display: Named movement: velocityV(X=-33.06, Y=-3.00) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints48.
+[2026.12.09-09.30.21:784][559]LogTemp: Display: WAD melee hit: raw damage 102, critical=0.
+[2026.12.09-09.30.21:913][622]LogTemp: Display: WAD spell feedback sound6014 volume255 area0 bytes31082.
+[2026.12.09-09.30.21:913][622]LogTemp: Display: WAD Priest reached level 2. XP 2010, next 36000, max health 2590, max mana 3970.
+[2026.12.09-09.30.21:913][623]LogTemp: Display: WAD melee hit: raw damage 132, critical=0.
+[2026.12.09-09.30.21:973][652]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.21:973][652]LogTemp: Display: Used WAD item 800. Health 1082 -> 2082, food 1969 -> 1969.
+[2026.12.09-09.30.22:053][685]LogTemp: Display: WAD melee hit: raw damage 165, critical=0.
+[2026.12.09-09.30.22:105][711]LogTemp: Display: Elf Archer combat: boss health 96, player health 2082, distance 84.2. Player V(X=2764.21, Y=3219.57, Z=101.00), boss V(X=2683.07, Y=3197.23, Z=117.35), ready item 201, weapon 201.
+[2026.12.09-09.30.22:106][711]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.09-09.30.22:106][711]LogTemp: Display: Campaign combat resources: map -1, point 1, mana 3671, runes [], inventory open 0, blocking enemy None.
+[2026.12.09-09.30.22:179][745]LogTemp: Display: Released source creature treasure: type 144, ammo 0, quantity 6, auxiliary -1, life 0.
+[2026.12.09-09.30.22:179][745]LogTemp: Display: Defeated the authored Elf Archer.
+[2026.12.09-09.30.22:179][745]LogTemp: Display: WAD melee hit: raw damage 103, critical=0.
+[2026.12.09-09.30.22:443][873]LogTemp: Display: Named combat return point1 toX=2826.245 Y=3225.345 fromV(X=2807.58, Y=3223.55, Z=101.00), remaining59 HP2082 MP3671.
+[2026.12.09-09.30.23:047][229]LogTemp: Display: Elf Archer combat: boss health 700, player health 1812, distance 148.4. Player V(X=2262.05, Y=3160.95, Z=41.15), boss V(X=2139.87, Y=3245.25, Z=117.20), ready item 201, weapon 201.
+[2026.12.09-09.30.23:047][229]LogTemp: Display: Combat aim is blocked by None on None. Strafe 0.
+[2026.12.09-09.30.23:047][229]LogTemp: Display: Campaign combat resources: map -1, point 0, mana 3842, runes [], inventory open 0, blocking enemy None.
+[2026.12.09-09.30.23:095][254]LogTemp: Display: WAD melee hit: raw damage 105, critical=0.
+[2026.12.09-09.30.23:200][314]LogTemp: Display: WAD melee hit: raw damage 144, critical=0.
+[2026.12.09-09.30.23:304][374]LogTemp: Display: WAD melee hit: raw damage 272, critical=1.
+[2026.12.09-09.30.23:426][434]LogTemp: Display: WAD melee hit: raw damage 90, critical=0.
+[2026.12.09-09.30.23:453][451]LogTemp: Display: Named quest combat Elf Archer/type1018: enemyHP126 playerHP1542 mana3970 poison0, playerV(X=2161.18, Y=3201.00, Z=41.15) targetV(X=2214.38, Y=3264.65, Z=46.15).
+[2026.12.09-09.30.23:453][451]LogTemp: Display: Named movement: velocityV(X=11.35, Y=17.07) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints88.
+[2026.12.09-09.30.23:533][494]LogTemp: Display: WAD melee hit: raw damage 125, critical=0.
+[2026.12.09-09.30.23:590][528]LogTemp: Display: Elf Archer combat: boss health 16, player health 1542, distance 85.9. Player V(X=2199.45, Y=3252.26, Z=41.15), boss V(X=2259.17, Y=3314.06, Z=65.21), ready item 201, weapon 201.
+[2026.12.09-09.30.23:591][528]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_26. Strafe 0.
+[2026.12.09-09.30.23:591][528]LogTemp: Display: Campaign combat resources: map -1, point 0, mana 3970, runes [], inventory open 0, blocking enemy None.
+[2026.12.09-09.30.23:636][554]LogTemp: Display: Released source creature treasure: type 100, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.09-09.30.23:636][554]LogTemp: Display: Defeated the authored Elf Archer.
+[2026.12.09-09.30.23:636][554]LogTemp: Display: WAD melee hit: raw damage 168, critical=0.
+[2026.12.09-09.30.23:640][557]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.23:640][557]LogTemp: Display: Cast Rejuvenate. Mana 3920 -> 2920, health 1542 -> 2042.
+[2026.12.09-09.30.23:954][752]LogTemp: Display: Named combat return point0 toX=2176.920 Y=3096.968 fromV(X=2161.86, Y=3091.53, Z=41.15), remaining45 HP2066 MP3091.
+[2026.12.09-09.30.24:449][ 47]LogTemp: Display: Verified L301 sector 37's water depth, southwest drift (X=-57.804 Y=-58.572 Z=0.000), and moving texture.
+[2026.12.09-09.30.24:748][215]LogTemp: Display: Wolf combat: boss health 700, player health 2090, distance 146.6. Player V(X=1700.88, Y=2900.75, Z=25.15), boss V(X=1561.46, Y=2946.06, Z=74.39), ready item 201, weapon 201.
+[2026.12.09-09.30.24:748][215]LogTemp: Display: Combat aim is blocked by None on None. Strafe 0.
+[2026.12.09-09.30.24:748][215]LogTemp: Display: Campaign combat resources: map -1, point 0, mana 3261, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.30.24:781][234]LogTemp: Display: WAD melee hit: raw damage 141, critical=0.
+[2026.12.09-09.30.24:894][294]LogTemp: Display: WAD melee hit: raw damage 99, critical=0.
+[2026.12.09-09.30.24:995][351]LogTemp: Display: Named quest combat Wolf/type1017: enemyHP474 playerHP2090 mana3261 poison0, playerV(X=1648.99, Y=2813.98, Z=25.15) targetV(X=1642.40, Y=2873.67, Z=18.15).
+[2026.12.09-09.30.24:995][351]LogTemp: Display: Named movement: velocityV(X=-20.10, Y=-8.66) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints51.
+[2026.12.09-09.30.25:003][354]LogTemp: Display: WAD melee hit: raw damage 127, critical=0.
+[2026.12.09-09.30.25:113][414]LogTemp: Display: WAD melee hit: raw damage 129, critical=0.
+[2026.12.09-09.30.25:226][474]LogTemp: Display: WAD melee hit: raw damage 179, critical=0.
+[2026.12.09-09.30.25:293][514]LogTemp: Display: Wolf combat: boss health 58, player health 1820, distance 65.5. Player V(X=1502.64, Y=2753.32, Z=25.15), boss V(X=1559.33, Y=2786.22, Z=25.15), ready item 201, weapon 201.
+[2026.12.09-09.30.25:293][514]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_6. Strafe 0.
+[2026.12.09-09.30.25:293][514]LogTemp: Display: Campaign combat resources: map -1, point 0, mana 3431, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.30.25:327][534]LogTemp: Display: Defeated the authored Wolf.
+[2026.12.09-09.30.25:327][534]LogTemp: Display: WAD melee hit: raw damage 151, critical=0.
+[2026.12.09-09.30.25:461][605]LogTemp: Display: WAD melee hit: raw damage 141, critical=0.
+[2026.12.09-09.30.25:549][651]LogTemp: Display: Named quest combat Elf Archer/type1018: enemyHP567 playerHP1526 mana3431 poison0, playerV(X=1469.07, Y=2738.84, Z=25.15) targetV(X=1524.19, Y=2784.62, Z=30.15).
+[2026.12.09-09.30.25:549][651]LogTemp: Display: Named movement: velocityV(X=-16.66, Y=-16.66) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints107.
+[2026.12.09-09.30.25:576][665]LogTemp: Display: WAD melee hit: raw damage 118, critical=0.
+[2026.12.09-09.30.25:628][688]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.25:629][688]LogTemp: Display: Cast Rejuvenate. Mana 3431 -> 2431, health 1232 -> 1732.
+[2026.12.09-09.30.25:699][725]LogTemp: Display: WAD melee hit: raw damage 111, critical=0.
+[2026.12.09-09.30.25:813][785]LogTemp: Display: WAD melee hit: raw damage 184, critical=1.
+[2026.12.09-09.30.25:871][814]LogTemp: Display: Elf Archer combat: boss health 185, player health 1756, distance 88.9. Player V(X=1529.24, Y=2783.22, Z=25.15), boss V(X=1592.90, Y=2845.26, Z=41.35), ready item 201, weapon 201.
+[2026.12.09-09.30.25:871][814]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_20. Strafe 0.
+[2026.12.09-09.30.25:872][814]LogTemp: Display: Campaign combat resources: map -1, point 0, mana 2601, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.30.25:933][845]LogTemp: Display: WAD melee hit: raw damage 108, critical=0.
+[2026.12.09-09.30.26:044][905]LogTemp: Display: Released source creature treasure: type 100, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.09-09.30.26:044][905]LogTemp: Display: Defeated the authored Elf Archer.
+[2026.12.09-09.30.26:045][906]LogTemp: Display: WAD melee hit: raw damage 134, critical=0.
+[2026.12.09-09.30.26:133][951]LogTemp: Display: Named combat return point0 toX=1518.121 Y=2762.111 fromV(X=1511.45, Y=2761.45, Z=25.15), remaining103 HP1756 MP2601.
+[2026.12.09-09.30.26:581][200]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.26:582][200]LogTemp: Display: Cast Rejuvenate. Mana 2771 -> 1771, health 1486 -> 1986.
+[2026.12.09-09.30.27:695][823]LogTemp: Display: Named quest combat Elf Archer/type1018: enemyHP700 playerHP2010 mana1941 poison0, playerV(X=952.61, Y=2187.36, Z=25.15) targetV(X=840.29, Y=2093.19, Z=106.00).
+[2026.12.09-09.30.27:695][823]LogTemp: Display: Named movement: velocityV(X=-30.97, Y=-187.46) W1/A0/S0/D0, cached forward1/back0/strafe0, ready201 inventory0, returnpoints1.
+[2026.12.09-09.30.27:695][823]LogTemp: Display: Elf Archer combat: boss health 700, player health 2010, distance 146.6. Player V(X=952.61, Y=2187.36, Z=25.15), boss V(X=840.29, Y=2093.19, Z=117.20), ready item 201, weapon 201.
+[2026.12.09-09.30.27:695][823]LogTemp: Display: Combat aim is blocked by None on None. Strafe 0.
+[2026.12.09-09.30.27:695][823]LogTemp: Display: Campaign combat resources: map -1, point 2, mana 1941, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.30.27:733][844]LogTemp: Display: WAD melee hit: raw damage 122, critical=0.
+[2026.12.09-09.30.27:855][904]LogTemp: Display: WAD melee hit: raw damage 142, critical=0.
+[2026.12.09-09.30.27:974][964]LogTemp: Display: WAD melee hit: raw damage 161, critical=0.
+[2026.12.09-09.30.28:089][ 24]LogTemp: Display: WAD melee hit: raw damage 100, critical=0.
+[2026.12.09-09.30.28:202][ 84]LogTemp: Display: WAD melee hit: raw damage 131, critical=0.
+[2026.12.09-09.30.28:267][121]LogTemp: Display: Named quest combat Elf Archer/type1018: enemyHP96 playerHP1446 mana2111 poison0, playerV(X=829.07, Y=2156.13, Z=25.15) targetV(X=804.55, Y=2237.08, Z=30.15).
+[2026.12.09-09.30.28:267][121]LogTemp: Display: Named movement: velocityV(X=-62.85, Y=105.80) W1/A0/S0/D0, cached forward1/back0/strafe0, ready201 inventory0, returnpoints116.
+[2026.12.09-09.30.28:267][121]LogTemp: Display: Elf Archer combat: boss health 96, player health 1446, distance 84.6. Player V(X=829.07, Y=2156.13, Z=25.15), boss V(X=804.55, Y=2237.08, Z=41.35), ready item 201, weapon 201.
+[2026.12.09-09.30.28:267][121]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_28. Strafe 0.
+[2026.12.09-09.30.28:267][121]LogTemp: Display: Campaign combat resources: map -1, point 2, mana 2111, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.30.28:308][144]LogTemp: Display: Released source creature treasure: type 144, ammo 0, quantity 6, auxiliary -1, life 0.
+[2026.12.09-09.30.28:308][144]LogTemp: Display: Defeated the authored Elf Archer.
+[2026.12.09-09.30.28:309][144]LogTemp: Display: WAD melee hit: raw damage 131, critical=0.
+[2026.12.09-09.30.28:309][145]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.28:309][145]LogTemp: Display: Cast Rejuvenate. Mana 2111 -> 1111, health 1446 -> 1946.
+[2026.12.09-09.30.28:798][422]LogTemp: Display: Named combat return point2 toX=956.401 Y=2126.650 fromV(X=964.83, Y=2112.76, Z=25.15), remaining31 HP1970 MP1281.
+[2026.12.09-09.30.30:030][109]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.30:031][109]LogTemp: Display: Cast Rejuvenate. Mana 1621 -> 621, health 1430 -> 1930.
+[2026.12.09-09.30.30:246][242]LogTemp: Display: Named quest combat Elf Archer/type1018: enemyHP700 playerHP1930 mana621 poison0, playerV(X=458.11, Y=131.93, Z=-70.85) targetV(X=346.76, Y=31.91, Z=-42.00).
+[2026.12.09-09.30.30:247][242]LogTemp: Display: Named movement: velocityV(X=-82.26, Y=-171.27) W1/A0/S0/D0, cached forward1/back0/strafe0, ready201 inventory0, returnpoints1.
+[2026.12.09-09.30.30:247][242]LogTemp: Display: Elf Archer combat: boss health 700, player health 1930, distance 149.7. Player V(X=458.11, Y=131.93, Z=-70.85), boss V(X=346.76, Y=31.91, Z=-30.80), ready item 201, weapon 201.
+[2026.12.09-09.30.30:247][242]LogTemp: Display: Combat aim is blocked by None on None. Strafe 0.
+[2026.12.09-09.30.30:247][242]LogTemp: Display: Campaign combat resources: map -1, point 6, mana 621, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.30.30:286][265]LogTemp: Display: WAD melee hit: raw damage 107, critical=0.
+[2026.12.09-09.30.30:401][325]LogTemp: Display: WAD melee hit: raw damage 169, critical=0.
+[2026.12.09-09.30.30:510][385]LogTemp: Display: WAD melee hit: raw damage 274, critical=1.
+[2026.12.09-09.30.30:775][542]LogTemp: Display: Named combat return point6 toX=491.814 Y=58.481 fromV(X=485.52, Y=42.60, Z=-70.85), remaining44 HP1660 MP791.
+[2026.12.09-09.30.30:957][648]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.30:958][648]LogTemp: Display: Used WAD item 362. Health 1366 -> 1366, food 1956 -> 1956.
+[2026.12.09-09.30.30:959][649]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.30:960][649]LogTemp: Display: Cast Rejuvenate. Mana 2791 -> 1791, health 1366 -> 1866.
+[2026.12.09-09.30.31:426][909]LogTemp: Display: Verified a jump from L301 sector 16 to the raised bank in sector 47.
+[2026.12.09-09.30.31:900][185]LogTemp: Display: Entered WAD level link sector 0 (thing 304), loading /Game/Maps/L531.
+[2026.12.09-09.30.31:900][185]LogTemp: Display: Archived WAD level /Game/Maps/L301 on departure.
+[2026.12.09-09.30.31:941][185]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.09-09.30.31:947][185]LogTemp: Display: Initialized cached source support for19 authored pickups from59 solid scenery records.
+[2026.12.09-09.30.31:951][186]LogTemp: Display: Verified L301 thing 304 travels to the original L531 spawn, with the same XP, health and ready starter weapon.
+[2026.12.09-09.30.31:952][187]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP640/2590 MP2129/3970, no visible active shooter.
+[2026.12.09-09.30.31:955][189]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.30.31:955][189]LogTemp: Display: Rejuvenate fizzled. Mana 2079 -> 1579.
+[2026.12.09-09.30.31:956][190]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.31:956][190]LogTemp: Display: Cast Rejuvenate. Mana 1579 -> 579, health 640 -> 1140.
+[2026.12.09-09.30.32:048][272]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.32:048][272]LogTemp: Display: Used WAD item 362. Health 1140 -> 1140, food 1954 -> 1954.
+[2026.12.09-09.30.32:049][273]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.32:049][273]LogTemp: Display: Cast Rejuvenate. Mana 2579 -> 1579, health 1140 -> 1640.
+[2026.12.09-09.30.32:354][545]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.32:354][545]LogTemp: Display: Cast Rejuvenate. Mana 1748 -> 748, health 1664 -> 2164.
+[2026.12.09-09.30.32:974][100]LogTemp: Display: Named quest combat Wolf/type1017: enemyHP700 playerHP2188 mana917 poison0, playerV(X=1725.32, Y=437.25, Z=-122.85) targetV(X=1820.89, Y=326.05, Z=-130.00).
+[2026.12.09-09.30.32:974][100]LogTemp: Display: Named movement: velocityV(X=185.36, Y=41.73) W1/A0/S0/D0, cached forward1/back0/strafe0, ready0 inventory0, returnpoints1.
+[2026.12.09-09.30.32:974][101]LogTemp: Display: Wolf combat: boss health 700, player health 2188, distance 146.6. Player V(X=1725.32, Y=437.25, Z=-122.85), boss V(X=1820.89, Y=326.05, Z=-123.00), ready item 0, weapon -1.
+[2026.12.09-09.30.32:975][101]LogTemp: Display: Combat aim is blocked by None on None. Strafe 0.
+[2026.12.09-09.30.32:975][101]LogTemp: Display: Campaign combat resources: map -1, point 2, mana 917, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.30.32:998][120]LogTemp: Display: WAD melee hit: raw damage 99, critical=0.
+[2026.12.09-09.30.33:071][180]LogTemp: Display: WAD melee hit: raw damage 159, critical=0.
+[2026.12.09-09.30.33:142][240]LogTemp: Display: WAD melee hit: raw damage 97, critical=0.
+[2026.12.09-09.30.33:210][300]LogTemp: Display: WAD melee hit: raw damage 116, critical=0.
+[2026.12.09-09.30.33:279][360]LogTemp: Display: WAD melee hit: raw damage 160, critical=0.
+[2026.12.09-09.30.33:313][387]LogTemp: Display: Named recovery interrupted: visible NativeWadGuardian_1 type 1017 at 50 units; HP 1330/2590 MP 1086/3970. Continue the ordinary cover/combat approach and retry recovery.
+[2026.12.09-09.30.33:326][398]LogTemp: Display: Named quest combat Wolf/type1017: enemyHP544 playerHP1330 mana1086 poison0, playerV(X=1570.78, Y=428.07, Z=-122.85) targetV(X=1527.55, Y=405.38, Z=-129.85).
+[2026.12.09-09.30.33:326][398]LogTemp: Display: Named movement: velocityV(X=-32.45, Y=6.43) W0/A0/S1/D0, cached forward0/back1/strafe0, ready201 inventory0, returnpoints128.
+[2026.12.09-09.30.33:327][398]LogTemp: Display: Wolf combat: boss health 544, player health 1330, distance 48.8. Player V(X=1570.78, Y=428.07, Z=-122.85), boss V(X=1527.55, Y=405.38, Z=-122.85), ready item 201, weapon 201.
+[2026.12.09-09.30.33:327][398]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_1. Strafe 0.
+[2026.12.09-09.30.33:327][398]LogTemp: Display: Campaign combat resources: map -1, point 2, mana 1086, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.30.33:356][420]LogTemp: Display: WAD melee hit: raw damage 167, critical=0.
+[2026.12.09-09.30.33:364][427]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.30.33:364][427]LogTemp: Display: Rejuvenate fizzled. Mana 1086 -> 586.
+[2026.12.09-09.30.33:367][429]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.33:367][429]LogTemp: Display: Used WAD item 362. Health 1036 -> 1036, food 1951 -> 1951.
+[2026.12.09-09.30.33:368][430]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.33:368][430]LogTemp: Display: Cast Rejuvenate. Mana 2586 -> 1586, health 1036 -> 1536.
+[2026.12.09-09.30.33:376][436]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.33:376][436]LogTemp: Display: Cast Rejuvenate. Mana 1586 -> 586, health 1242 -> 1742.
+[2026.12.09-09.30.33:429][480]LogTemp: Display: WAD melee hit: raw damage 113, critical=0.
+[2026.12.09-09.30.33:499][540]LogTemp: Display: WAD melee hit: raw damage 102, critical=0.
+[2026.12.09-09.30.33:578][600]LogTemp: Display: WAD melee hit: raw damage 152, critical=0.
+[2026.12.09-09.30.33:651][660]LogTemp: Display: WAD melee hit: raw damage 93, critical=0.
+[2026.12.09-09.30.33:682][687]LogTemp: Display: Named recovery interrupted: visible NativeWadGuardian_1 type 1017 at 53 units; HP 590/2590 MP 755/3970. Continue the ordinary cover/combat approach and retry recovery.
+[2026.12.09-09.30.33:695][698]LogTemp: Display: Named quest combat Wolf/type1017: enemyHP212 playerHP296 mana755 poison0, playerV(X=1579.18, Y=402.49, Z=-122.85) targetV(X=1527.55, Y=405.38, Z=-129.85).
+[2026.12.09-09.30.33:695][698]LogTemp: Display: Named movement: velocityV(X=50.59, Y=-73.00) W0/A0/S1/D0, cached forward0/back1/strafe0, ready201 inventory0, returnpoints205.
+[2026.12.09-09.30.33:696][698]LogTemp: Display: Wolf combat: boss health 212, player health 296, distance 51.7. Player V(X=1579.18, Y=402.49, Z=-122.85), boss V(X=1527.55, Y=405.38, Z=-122.85), ready item 201, weapon 201.
+[2026.12.09-09.30.33:696][698]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_1. Strafe 0.
+[2026.12.09-09.30.33:696][698]LogTemp: Display: Campaign combat resources: map -1, point 2, mana 755, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.30.33:725][720]LogTemp: Display: Defeated the authored Wolf.
+[2026.12.09-09.30.33:725][720]LogTemp: Display: WAD melee hit: raw damage 110, critical=0.
+[2026.12.09-09.30.33:795][780]LogTemp: Display: WAD melee hit: raw damage 142, critical=0.
+[2026.12.09-09.30.33:878][840]LogTemp: Display: Defeated the authored Wolf.
+[2026.12.09-09.30.33:878][840]LogTemp: Display: WAD melee hit: raw damage 101, critical=0.
+[2026.12.09-09.30.33:997][934]LogTemp: Display: WAD melee hit: raw damage 99, critical=0.
+[2026.12.09-09.30.34:056][987]LogTemp: Display: Named recovery interrupted: visible NativeWadGuardian_4 type 1017 at 69 units; HP 26/2590 MP 924/3970. Continue the ordinary cover/combat approach and retry recovery.
+[2026.12.09-09.30.34:068][995]LogTemp: Display: WAD melee hit: raw damage 350, critical=1.
+[2026.12.09-09.30.34:072][998]LogTemp: Display: Named quest combat Wolf/type1017: enemyHP258 playerHP26 mana924 poison0, playerV(X=1871.74, Y=198.16, Z=-122.85) targetV(X=1800.76, Y=214.51, Z=-129.85).
+[2026.12.09-09.30.34:072][998]LogTemp: Display: Named movement: velocityV(X=32.35, Y=-7.45) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints290.
+[2026.12.09-09.30.34:072][998]LogTemp: Display: Wolf combat: boss health 258, player health 26, distance 72.8. Player V(X=1871.74, Y=198.16, Z=-122.85), boss V(X=1800.76, Y=214.51, Z=-122.85), ready item 201, weapon 201.
+[2026.12.09-09.30.34:072][998]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_4. Strafe 0.
+[2026.12.09-09.30.34:072][999]LogTemp: Display: Campaign combat resources: map -1, point 2, mana 924, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.30.34:143][ 54]LogTemp: Display: WAD melee hit: raw damage 224, critical=1.
+[2026.12.09-09.30.34:210][114]LogTemp: Display: Defeated the authored Wolf.
+[2026.12.09-09.30.34:210][115]LogTemp: Display: WAD melee hit: raw damage 122, critical=0.
+[2026.12.09-09.30.34:401][287]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP26/2590 MP924/3970, no visible active shooter.
+[2026.12.09-09.30.34:460][345]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.34:460][345]LogTemp: Display: Cast Rejuvenate. Mana 1093 -> 93, health 50 -> 550.
+[2026.12.09-09.30.35:629][490]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP622/2590 MP599/3970, no visible active shooter.
+[2026.12.09-09.30.36:679][509]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.30.36:679][509]LogTemp: Display: Rejuvenate fizzled. Mana 1103 -> 603.
+[2026.12.09-09.30.36:867][687]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP694/2590 MP603/3970, no visible active shooter.
+[2026.12.09-09.30.37:721][588]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.37:721][588]LogTemp: Display: Cast Rejuvenate. Mana 1107 -> 107, health 766 -> 1266.
+[2026.12.09-09.30.38:021][896]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1266/2590 MP107/3970, no visible active shooter.
+[2026.12.09-09.30.39:185][ 90]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1362/2590 MP779/3970, no visible active shooter.
+[2026.12.09-09.30.39:783][748]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.39:783][748]LogTemp: Display: Cast Rejuvenate. Mana 1113 -> 113, health 1410 -> 1910.
+[2026.12.09-09.30.40:278][287]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1934/2590 MP280/3970, no visible active shooter.
+[2026.12.09-09.30.41:410][491]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2006/2590 MP781/3970, no visible active shooter.
+[2026.12.09-09.30.41:773][909]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.41:773][909]LogTemp: Display: Cast Rejuvenate. Mana 1115 -> 115, health 2054 -> 2554.
+[2026.12.09-09.30.42:469][690]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP449/3970, no visible active shooter.
+[2026.12.09-09.30.43:528][891]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP947/3970, no visible active shooter.
+[2026.12.09-09.30.44:494][ 91]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP1445/3970, no visible active shooter.
+[2026.12.09-09.30.45:507][290]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2109/3970, no visible active shooter.
+[2026.12.09-09.30.46:766][489]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2604/3970, no visible active shooter.
+[2026.12.09-09.30.48:244][689]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3099/3970, no visible active shooter.
+[2026.12.09-09.30.50:346][889]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3759/3970, no visible active shooter.
+[2026.12.09-09.30.50:991][545]LogTemp: Display: Named combat return point2 toX=1761.852 Y=225.896 fromV(X=2114.98, Y=142.15, Z=-122.85), remaining290 HP2590 MP3970.
+[2026.12.09-09.30.51:661][145]LogTemp: Display: Named combat return point2 toX=1582.364 Y=400.183 fromV(X=1588.83, Y=395.97, Z=-122.85), remaining206 HP2590 MP3970.
+[2026.12.09-09.30.52:307][747]LogTemp: Display: Named combat return point2 toX=1731.143 Y=433.808 fromV(X=1737.47, Y=427.72, Z=-122.85), remaining3 HP2590 MP3970.
+[2026.12.09-09.30.52:592][ 19]LogTemp: Display: Verified a player-input jump onto L531 sector 11.
+[2026.12.09-09.30.52:839][259]LogTemp: Display: Verified a player-input jump onto L531 sector 12.
+[2026.12.09-09.30.53:471][891]LogTemp: Display: Verified a player-input jump onto L531 sector 14.
+[2026.12.09-09.30.53:471][891]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.30.53:500][921]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.30.53:526][951]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.09-09.30.53:527][951]LogTemp: Display: Cast Blood Shield for 1000 mana.
+[2026.12.09-09.30.53:556][982]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.53:556][982]LogTemp: Display: Cast Rejuvenate. Mana 1870 -> 870, health 1904 -> 2404.
+[2026.12.09-09.30.53:836][253]LogTemp: Display: WAD activity changed mana from 1034 to 934 (authored drain 100).
+[2026.12.09-09.30.53:943][339]LogTemp: Display: WAD activity changed mana from 934 to 834 (authored drain 100).
+[2026.12.09-09.30.54:036][424]LogTemp: Display: WAD activity changed mana from 834 to 734 (authored drain 100).
+[2026.12.09-09.30.54:443][788]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.54:443][788]LogTemp: Display: Cast Rejuvenate. Mana 1062 -> 62, health 1856 -> 2356.
+[2026.12.09-09.30.54:561][883]LogTemp: Display: Verified E opens L531 door sector 24 to Z128.
+[2026.12.09-09.30.54:830][129]LogTemp: Display: Entered WAD level link sector 23 (thing 103), loading /Game/Maps/L31.
+[2026.12.09-09.30.54:830][129]LogTemp: Display: Archived WAD level /Game/Maps/L531 on departure.
+[2026.12.09-09.30.54:940][130]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.09-09.30.54:964][130]LogTemp: Display: Initialized cached source support for89 authored pickups from63 solid scenery records.
+[2026.12.09-09.30.54:968][131]LogTemp: Display: Fresh campaign continued into L31 with the same character.
+[2026.12.09-09.30.54:971][132]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1572/2590 MP62/3970, no visible active shooter.
+[2026.12.09-09.30.55:785][672]LogTemp: Display: Verified L31 startup lift 136 reached Z188 after 3s and returned to Z88 after 9s.
+[2026.12.09-09.30.56:775][334]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1641/2590 MP551/3970, no visible active shooter.
+[2026.12.09-09.30.58:699][534]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1710/2590 MP1040/3970, no visible active shooter.
+[2026.12.09-09.30.58:872][652]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.30.58:873][652]LogTemp: Display: Cast Rejuvenate. Mana 1153 -> 153, health 1733 -> 2233.
+[2026.12.09-09.31.00:444][734]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2302/2590 MP642/3970, no visible active shooter.
+[2026.12.09-09.31.02:198][934]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2371/2590 MP1128/3970, no visible active shooter.
+[2026.12.09-09.31.03:959][134]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2440/2590 MP1614/3970, no visible active shooter.
+[2026.12.09-09.31.05:673][334]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2532/2590 MP2262/3970, no visible active shooter.
+[2026.12.09-09.31.07:425][553]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2745/3970, no visible active shooter.
+[2026.12.09-09.31.09:155][733]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3228/3970, no visible active shooter.
+[2026.12.09-09.31.10:955][934]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3872/3970, no visible active shooter.
+[2026.12.09-09.31.11:464][291]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L31.
+[2026.12.09-09.31.11:464][291]LogTemp: Display: Saved actual named first-quest L31 recovery after observing original startup lift timing.
+[2026.12.09-09.31.11:559][346]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L31.
+[2026.12.09-09.31.11:709][427]LogTemp: Display: Verified E opens L31 door sector 59 to Z304.
+[2026.12.09-09.31.12:993][225]LogTemp: Display: Ran imported WAD script activity 3.
+[2026.12.09-09.31.13:253][380]LogTemp: Display: Verified stepping onto L31 sector 107 runs activity 3 and lowers floor 135 to Z88.
+[2026.12.09-09.31.13:815][767]LogTemp: Display: Verified L31's pressure-plate floor returned to Z192 after the source delay.
+[2026.12.09-09.31.13:815][767]LogTemp: Display: Named quest combat Druid/type1019: enemyHP1900 playerHP1754 mana3970 poison0, playerV(X=3087.73, Y=2039.66, Z=85.15) targetV(X=3122.43, Y=1991.94, Z=89.65).
+[2026.12.09-09.31.13:815][767]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints1.
+[2026.12.09-09.31.13:815][767]LogTemp: Display: Druid combat: boss health 1900, player health 1754, distance 59.0. Player V(X=3087.73, Y=2039.66, Z=85.15), boss V(X=3122.43, Y=1991.94, Z=100.67), ready item 201, weapon -1.
+[2026.12.09-09.31.13:815][767]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_10. Strafe 0.
+[2026.12.09-09.31.13:815][767]LogTemp: Display: Campaign combat resources: map -1, point 17, mana 3970, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.31.13:829][776]LogTemp: Display: WAD melee hit: raw damage 110, critical=0.
+[2026.12.09-09.31.13:935][836]LogTemp: Display: WAD melee hit: raw damage 117, critical=0.
+[2026.12.09-09.31.14:038][896]LogTemp: Display: WAD melee hit: raw damage 161, critical=0.
+[2026.12.09-09.31.14:132][956]LogTemp: Display: WAD melee hit: raw damage 178, critical=0.
+[2026.12.09-09.31.14:219][ 16]LogTemp: Display: WAD melee hit: raw damage 160, critical=0.
+[2026.12.09-09.31.14:294][ 66]LogTemp: Display: Named quest combat Druid/type1019: enemyHP1174 playerHP1460 mana3970 poison0, playerV(X=3009.07, Y=2134.96, Z=85.15) targetV(X=3048.62, Y=2090.84, Z=89.65).
+[2026.12.09-09.31.14:294][ 66]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints46.
+[2026.12.09-09.31.14:295][ 66]LogTemp: Display: Druid combat: boss health 1174, player health 1460, distance 59.3. Player V(X=3009.07, Y=2134.96, Z=85.15), boss V(X=3048.62, Y=2090.84, Z=100.67), ready item 201, weapon 201.
+[2026.12.09-09.31.14:295][ 66]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_10. Strafe 0.
+[2026.12.09-09.31.14:295][ 66]LogTemp: Display: Campaign combat resources: map -1, point 17, mana 3970, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.31.14:312][ 76]LogTemp: Display: WAD melee hit: raw damage 168, critical=0.
+[2026.12.09-09.31.14:411][137]LogTemp: Display: WAD melee hit: raw damage 91, critical=0.
+[2026.12.09-09.31.14:508][196]LogTemp: Display: WAD melee hit: raw damage 159, critical=0.
+[2026.12.09-09.31.14:515][201]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.31.14:516][201]LogTemp: Display: Cast Rejuvenate. Mana 3970 -> 2970, health 1189 -> 1689.
+[2026.12.09-09.31.14:599][256]LogTemp: Display: WAD melee hit: raw damage 176, critical=0.
+[2026.12.09-09.31.14:690][316]LogTemp: Display: WAD melee hit: raw damage 151, critical=0.
+[2026.12.09-09.31.14:767][366]LogTemp: Display: Named quest combat Druid/type1019: enemyHP429 playerHP1444 mana2970 poison0, playerV(X=3015.64, Y=2127.63, Z=85.15) targetV(X=3072.34, Y=2064.37, Z=89.65).
+[2026.12.09-09.31.14:767][366]LogTemp: Display: Named movement: velocityV(X=41.96, Y=-46.82) W1/A0/S0/D0, cached forward1/back0/strafe0, ready201 inventory0, returnpoints50.
+[2026.12.09-09.31.14:767][366]LogTemp: Display: Druid combat: boss health 429, player health 1444, distance 84.9. Player V(X=3015.64, Y=2127.63, Z=85.15), boss V(X=3072.34, Y=2064.37, Z=100.67), ready item 201, weapon 201.
+[2026.12.09-09.31.14:767][366]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_10. Strafe 0.
+[2026.12.09-09.31.14:768][366]LogTemp: Display: Campaign combat resources: map -1, point 17, mana 2970, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.31.14:783][376]LogTemp: Display: WAD melee hit: raw damage 126, critical=0.
+[2026.12.09-09.31.14:887][436]LogTemp: Display: WAD melee hit: raw damage 116, critical=0.
+[2026.12.09-09.31.14:978][496]LogTemp: Display: WAD melee hit: raw damage 93, critical=0.
+[2026.12.09-09.31.15:072][556]LogTemp: Display: Released source creature treasure: type 822, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.09-09.31.15:072][556]LogTemp: Display: Defeated the authored Druid.
+[2026.12.09-09.31.15:072][556]LogTemp: Display: WAD melee hit: raw damage 167, critical=0.
+[2026.12.09-09.31.15:072][557]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.31.15:072][557]LogTemp: Display: Cast Rejuvenate. Mana 3130 -> 2130, health 1369 -> 1869.
+[2026.12.09-09.31.15:248][666]LogTemp: Display: Named combat return point17 toX=3079.572 Y=2056.301 fromV(X=3086.06, Y=2049.06, Z=85.15), remaining84 HP1869 MP2130.
+[2026.12.09-09.31.17:774][274]LogTemp: Display: Named quest combat Druid/type1019: enemyHP2000 playerHP1690 mana2929 poison0, playerV(X=3566.92, Y=-498.03, Z=29.15) targetV(X=3706.94, Y=-549.95, Z=33.50).
+[2026.12.09-09.31.17:774][274]LogTemp: Display: Named movement: velocityV(X=189.90, Y=6.08) W1/A0/S0/D0, cached forward1/back0/strafe0, ready201 inventory0, returnpoints1.
+[2026.12.09-09.31.17:774][274]LogTemp: Display: Druid combat: boss health 2000, player health 1690, distance 149.3. Player V(X=3566.92, Y=-498.03, Z=29.15), boss V(X=3706.94, Y=-549.95, Z=44.52), ready item 201, weapon 201.
+[2026.12.09-09.31.17:774][274]LogTemp: Display: Combat aim is blocked by None on None. Strafe 0.
+[2026.12.09-09.31.17:775][274]LogTemp: Display: Campaign combat resources: map -1, point 21, mana 2929, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.31.17:815][296]LogTemp: Display: WAD melee hit: raw damage 167, critical=0.
+[2026.12.09-09.31.17:915][356]LogTemp: Display: WAD melee hit: raw damage 140, critical=0.
+[2026.12.09-09.31.18:018][416]LogTemp: Display: WAD melee hit: raw damage 166, critical=0.
+[2026.12.09-09.31.18:116][476]LogTemp: Display: WAD melee hit: raw damage 128, critical=0.
+[2026.12.09-09.31.18:211][536]LogTemp: Display: WAD melee hit: raw damage 104, critical=0.
+[2026.12.09-09.31.18:275][573]LogTemp: Display: Named quest combat Druid/type1019: enemyHP1295 playerHP1690 mana2929 poison0, playerV(X=3410.07, Y=-432.19, Z=29.15) targetV(X=3478.44, Y=-451.10, Z=33.50).
+[2026.12.09-09.31.18:275][573]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints96.
+[2026.12.09-09.31.18:275][573]LogTemp: Display: Druid combat: boss health 1295, player health 1690, distance 70.9. Player V(X=3410.07, Y=-432.19, Z=29.15), boss V(X=3478.44, Y=-451.10, Z=44.52), ready item 201, weapon 201.
+[2026.12.09-09.31.18:275][573]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_12. Strafe 0.
+[2026.12.09-09.31.18:275][573]LogTemp: Display: Campaign combat resources: map -1, point 21, mana 2929, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.31.18:318][596]LogTemp: Display: WAD melee hit: raw damage 173, critical=0.
+[2026.12.09-09.31.18:421][656]LogTemp: Display: WAD melee hit: raw damage 136, critical=0.
+[2026.12.09-09.31.18:523][716]LogTemp: Display: WAD melee hit: raw damage 165, critical=0.
+[2026.12.09-09.31.18:622][776]LogTemp: Display: WAD melee hit: raw damage 92, critical=0.
+[2026.12.09-09.31.18:718][836]LogTemp: Display: WAD melee hit: raw damage 158, critical=0.
+[2026.12.09-09.31.18:779][873]LogTemp: Display: Named quest combat Druid/type1019: enemyHP571 playerHP1713 mana3088 poison0, playerV(X=3161.43, Y=-429.83, Z=29.15) targetV(X=3230.82, Y=-436.25, Z=33.65).
+[2026.12.09-09.31.18:779][873]LogTemp: Display: Named movement: velocityV(X=-115.66, Y=-7.95) W0/A0/S1/D0, cached forward0/back1/strafe0, ready201 inventory0, returnpoints185.
+[2026.12.09-09.31.18:779][873]LogTemp: Display: Druid combat: boss health 571, player health 1713, distance 69.7. Player V(X=3161.43, Y=-429.83, Z=29.15), boss V(X=3230.82, Y=-436.25, Z=44.67), ready item 201, weapon 201.
+[2026.12.09-09.31.18:780][873]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_12. Strafe 0.
+[2026.12.09-09.31.18:780][873]LogTemp: Display: Campaign combat resources: map -1, point 21, mana 3088, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.31.18:823][896]LogTemp: Display: WAD melee hit: raw damage 137, critical=0.
+[2026.12.09-09.31.18:925][956]LogTemp: Display: WAD melee hit: raw damage 126, critical=0.
+[2026.12.09-09.31.19:024][ 16]LogTemp: Display: WAD melee hit: raw damage 100, critical=0.
+[2026.12.09-09.31.19:127][ 76]LogTemp: Display: WAD melee hit: raw damage 163, critical=0.
+[2026.12.09-09.31.19:218][136]LogTemp: Display: Released source creature treasure: type 822, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.09-09.31.19:218][136]LogTemp: Display: Defeated the authored Druid.
+[2026.12.09-09.31.19:218][137]LogTemp: Display: WAD melee hit: raw damage 177, critical=0.
+[2026.12.09-09.31.19:273][173]LogTemp: Display: Named combat return point21 toX=3289.236 Y=-444.146 fromV(X=3298.34, Y=-444.96, Z=29.15), remaining256 HP1638 MP3247.
+[2026.12.09-09.31.20:246][775]LogTemp: Display: Named combat return point21 toX=3302.782 Y=-429.829 fromV(X=3294.83, Y=-429.46, Z=29.15), remaining134 HP1684 MP3565.
+[2026.12.09-09.31.21:165][374]LogTemp: Display: Named combat return point21 toX=3615.880 Y=-509.511 fromV(X=3608.11, Y=-506.00, Z=29.15), remaining17 HP1707 MP3724.
+[2026.12.09-09.31.21:697][705]LogTemp: Display: Verified E opens L31 door sector 168 to Z104.
+[2026.12.09-09.31.21:900][819]LogTemp: Display: Ulfilas Druid combat: boss health 2500, player health 1753, distance 149.0. Player V(X=4226.88, Y=-555.78, Z=29.15), boss V(X=4279.46, Y=-695.23, Z=44.52), ready item 201, weapon 201.
+[2026.12.09-09.31.21:901][819]LogTemp: Display: Combat aim is blocked by None on None. Strafe 0.
+[2026.12.09-09.31.21:901][819]LogTemp: Display: Campaign combat resources: map -1, point 27, mana 3970, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.31.21:950][842]LogTemp: Display: WAD melee hit: raw damage 154, critical=0.
+[2026.12.09-09.31.22:069][902]LogTemp: Display: WAD melee hit: raw damage 128, critical=0.
+[2026.12.09-09.31.22:179][962]LogTemp: Display: WAD melee hit: raw damage 173, critical=0.
+[2026.12.09-09.31.22:197][973]LogTemp: Display: Named quest combat Ulfilas Druid/type33787: enemyHP2060 playerHP1753 mana3970 poison0, playerV(X=4203.31, Y=-507.47, Z=29.15) targetV(X=4231.02, Y=-575.55, Z=33.50).
+[2026.12.09-09.31.22:197][973]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints55.
+[2026.12.09-09.31.22:287][ 22]LogTemp: Display: WAD melee hit: raw damage 164, critical=0.
+[2026.12.09-09.31.22:392][ 82]LogTemp: Display: WAD melee hit: raw damage 147, critical=0.
+[2026.12.09-09.31.22:465][119]LogTemp: Display: Ulfilas Druid combat: boss health 1766, player health 1606, distance 59.0. Player V(X=4199.52, Y=-491.09, Z=29.15), boss V(X=4219.62, Y=-546.56, Z=44.52), ready item 201, weapon 201.
+[2026.12.09-09.31.22:465][119]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_18. Strafe 0.
+[2026.12.09-09.31.22:465][119]LogTemp: Display: Campaign combat resources: map -1, point 27, mana 3970, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.31.22:508][142]LogTemp: Display: WAD melee hit: raw damage 340, critical=1.
+[2026.12.09-09.31.22:614][202]LogTemp: Display: WAD melee hit: raw damage 144, critical=0.
+[2026.12.09-09.31.22:620][206]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.31.22:620][206]LogTemp: Display: Cast Rejuvenate. Mana 3970 -> 2970, health 1275 -> 1775.
+[2026.12.09-09.31.22:714][262]LogTemp: Display: WAD melee hit: raw damage 136, critical=0.
+[2026.12.09-09.31.22:731][273]LogTemp: Display: Named quest combat Ulfilas Druid/type33787: enemyHP1164 playerHP1775 mana2970 poison38, playerV(X=4199.52, Y=-491.09, Z=29.15) targetV(X=4219.62, Y=-546.56, Z=33.50).
+[2026.12.09-09.31.22:731][273]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints62.
+[2026.12.09-09.31.22:777][302]LogTemp: Display: WAD spell feedback sound2001 volume255 area1 bytes17502.
+[2026.12.09-09.31.22:777][302]LogTemp: Display: Used WAD item 807. Health 1628 -> 1628, food 1844 -> 1844.
+[2026.12.09-09.31.22:808][322]LogTemp: Display: WAD melee hit: raw damage 138, critical=0.
+[2026.12.09-09.31.22:918][383]LogTemp: Display: WAD melee hit: raw damage 118, critical=0.
+[2026.12.09-09.31.22:974][419]LogTemp: Display: Ulfilas Druid combat: boss health 925, player health 1481, distance 59.0. Player V(X=4199.52, Y=-491.09, Z=29.15), boss V(X=4219.62, Y=-546.56, Z=44.52), ready item 201, weapon 201.
+[2026.12.09-09.31.22:974][419]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_18. Strafe 0.
+[2026.12.09-09.31.22:974][419]LogTemp: Display: Campaign combat resources: map -1, point 27, mana 2970, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.31.23:011][442]LogTemp: Display: WAD melee hit: raw damage 104, critical=0.
+[2026.12.09-09.31.23:108][502]LogTemp: Display: WAD melee hit: raw damage 143, critical=0.
+[2026.12.09-09.31.23:207][562]LogTemp: Display: WAD melee hit: raw damage 120, critical=0.
+[2026.12.09-09.31.23:213][566]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.31.23:214][566]LogTemp: Display: Cast Rejuvenate. Mana 3109 -> 2109, health 1150 -> 1650.
+[2026.12.09-09.31.23:221][573]LogTemp: Display: Named quest combat Ulfilas Druid/type33787: enemyHP576 playerHP1650 mana2109 poison38, playerV(X=4199.52, Y=-491.09, Z=29.15) targetV(X=4219.62, Y=-546.56, Z=33.50).
+[2026.12.09-09.31.23:222][573]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints62.
+[2026.12.09-09.31.23:302][622]LogTemp: Display: WAD melee hit: raw damage 137, critical=0.
+[2026.12.09-09.31.23:343][648]LogTemp: Display: WAD spell feedback sound2001 volume255 area1 bytes17502.
+[2026.12.09-09.31.23:343][648]LogTemp: Display: Used WAD item 807. Health 1405 -> 1405, food 1843 -> 1843.
+[2026.12.09-09.31.23:403][682]LogTemp: Display: WAD melee hit: raw damage 124, critical=0.
+[2026.12.09-09.31.23:456][719]LogTemp: Display: Ulfilas Druid combat: boss health 335, player health 1405, distance 85.1. Player V(X=4214.56, Y=-532.58, Z=29.15), boss V(X=4243.54, Y=-612.56, Z=44.52), ready item 201, weapon 201.
+[2026.12.09-09.31.23:456][719]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_18. Strafe 0.
+[2026.12.09-09.31.23:456][719]LogTemp: Display: Campaign combat resources: map -1, point 27, mana 2109, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.31.23:495][742]LogTemp: Display: WAD melee hit: raw damage 92, critical=0.
+[2026.12.09-09.31.23:585][802]LogTemp: Display: Released source creature treasure: type 825, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.09-09.31.23:586][802]LogTemp: Display: Defeated the authored Ulfilas Druid.
+[2026.12.09-09.31.23:586][803]LogTemp: Display: WAD melee hit: raw damage 288, critical=1.
+[2026.12.09-09.31.23:586][803]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.31.23:586][803]LogTemp: Display: Cast Rejuvenate. Mana 2109 -> 1109, health 1405 -> 1905.
+[2026.12.09-09.31.23:697][873]LogTemp: Display: Named combat return point27 toX=4227.686 Y=-568.804 fromV(X=4230.23, Y=-575.84, Z=29.15), remaining92 HP1928 MP1229.
+[2026.12.09-09.31.24:492][396]LogTemp: Display: Entered WAD level link sector 26 (thing 235), loading /Game/Maps/L22.
+[2026.12.09-09.31.24:492][396]LogTemp: Display: Archived WAD level /Game/Maps/L31 on departure.
+[2026.12.09-09.31.24:626][396]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.09-09.31.24:647][396]LogTemp: Display: Initialized cached source support for32 authored pickups from43 solid scenery records.
+[2026.12.09-09.31.24:651][397]LogTemp: Display: Fresh campaign continued into L22 with the same character.
+[2026.12.09-09.31.24:654][398]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1951/2590 MP1349/3970, no visible active shooter.
+[2026.12.09-09.31.24:658][400]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.31.24:658][400]LogTemp: Display: Cast Rejuvenate. Mana 1299 -> 299, health 1951 -> 2451.
+[2026.12.09-09.31.26:225][600]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2519/2590 MP656/3970, no visible active shooter.
+[2026.12.09-09.31.27:755][801]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2585/2590 MP1013/3970, no visible active shooter.
+[2026.12.09-09.31.29:427][999]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP1489/3970, no visible active shooter.
+[2026.12.09-09.31.31:342][199]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP1844/3970, no visible active shooter.
+[2026.12.09-09.31.33:462][399]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2198/3970, no visible active shooter.
+[2026.12.09-09.31.35:649][600]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2670/3970, no visible active shooter.
+[2026.12.09-09.31.37:533][801]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3022/3970, no visible active shooter.
+[2026.12.09-09.31.38:991][  1]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3373/3970, no visible active shooter.
+[2026.12.09-09.31.40:411][201]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3841/3970, no visible active shooter.
+[2026.12.09-09.31.41:257][918]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L22.
+[2026.12.09-09.31.41:257][918]LogTemp: Display: Saved actual named first-quest L22 recovery checkpoint.
+[2026.12.09-09.31.41:837][399]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.09-09.31.41:838][400]LogTemp: Display: Cast Blood Shield for 1000 mana.
+[2026.12.09-09.31.41:918][458]LogTemp: Display: Named L22 reopens door 134 with ordinary E attempt 2 after interruption; ceiling 146.7 target 176.0.
+[2026.12.09-09.31.41:966][488]LogTemp: Display: Verified E opens L22 door 134 to Z176.
+[2026.12.09-09.31.42:421][825]LogTemp: Display: Named quest combat Druid/type1019: enemyHP2000 playerHP2443 mana3036 poison0, playerV(X=-2579.75, Y=566.27, Z=21.15) targetV(X=-2544.08, Y=561.76, Z=25.87).
+[2026.12.09-09.31.42:421][825]LogTemp: Display: Named movement: velocityV(X=30.16, Y=13.86) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints1.
+[2026.12.09-09.31.42:421][825]LogTemp: Display: Druid combat: boss health 2000, player health 2443, distance 36.0. Player V(X=-2579.75, Y=566.27, Z=21.15), boss V(X=-2544.08, Y=561.76, Z=36.90), ready item 201, weapon -1.
+[2026.12.09-09.31.42:422][825]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_11. Strafe 0.
+[2026.12.09-09.31.42:422][825]LogTemp: Display: Campaign combat resources: map -1, point 11, mana 3036, runes [52], inventory open 0, blocking enemy None.
+[2026.12.09-09.31.42:432][832]LogTemp: Display: WAD melee hit: raw damage 153, critical=0.
+[2026.12.09-09.31.42:513][892]LogTemp: Display: WAD melee hit: raw damage 123, critical=0.
+[2026.12.09-09.31.42:583][952]LogTemp: Display: WAD melee hit: raw damage 103, critical=0.
+[2026.12.09-09.31.42:653][ 13]LogTemp: Display: WAD melee hit: raw damage 144, critical=0.
+[2026.12.09-09.31.42:720][ 73]LogTemp: Display: WAD melee hit: raw damage 98, critical=0.
+[2026.12.09-09.31.42:780][122]LogTemp: Display: Named quest combat Druid/type1019: enemyHP1379 playerHP2024 mana3152 poison0, playerV(X=-2633.50, Y=577.66, Z=21.15) targetV(X=-2574.79, Y=567.05, Z=25.87).
+[2026.12.09-09.31.42:780][122]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints20.
+[2026.12.09-09.31.42:780][122]LogTemp: Display: Druid combat: boss health 1379, player health 2024, distance 59.7. Player V(X=-2633.50, Y=577.66, Z=21.15), boss V(X=-2574.79, Y=567.05, Z=36.90), ready item 201, weapon 201.
+[2026.12.09-09.31.42:780][122]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_11. Strafe 0.
+[2026.12.09-09.31.42:780][122]LogTemp: Display: Campaign combat resources: map -1, point 11, mana 3152, runes [52], inventory open 0, blocking enemy None.
+[2026.12.09-09.31.42:792][132]LogTemp: Display: WAD melee hit: raw damage 112, critical=0.
+[2026.12.09-09.31.42:860][192]LogTemp: Display: WAD melee hit: raw damage 154, critical=0.
+[2026.12.09-09.31.42:928][253]LogTemp: Display: WAD melee hit: raw damage 132, critical=0.
+[2026.12.09-09.31.42:999][312]LogTemp: Display: WAD melee hit: raw damage 228, critical=1.
+[2026.12.09-09.31.43:072][372]LogTemp: Display: WAD melee hit: raw damage 111, critical=0.
+[2026.12.09-09.31.43:130][422]LogTemp: Display: Named quest combat Druid/type1019: enemyHP642 playerHP1605 mana3268 poison0, playerV(X=-2633.50, Y=577.66, Z=21.15) targetV(X=-2574.79, Y=567.05, Z=25.87).
+[2026.12.09-09.31.43:130][422]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints20.
+[2026.12.09-09.31.43:131][422]LogTemp: Display: Druid combat: boss health 642, player health 1605, distance 59.7. Player V(X=-2633.50, Y=577.66, Z=21.15), boss V(X=-2574.79, Y=567.05, Z=36.90), ready item 201, weapon 201.
+[2026.12.09-09.31.43:131][422]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_11. Strafe 0.
+[2026.12.09-09.31.43:131][422]LogTemp: Display: Campaign combat resources: map -1, point 11, mana 3268, runes [52], inventory open 0, blocking enemy None.
+[2026.12.09-09.31.43:142][433]LogTemp: Display: WAD melee hit: raw damage 173, critical=0.
+[2026.12.09-09.31.43:218][492]LogTemp: Display: WAD melee hit: raw damage 173, critical=0.
+[2026.12.09-09.31.43:294][552]LogTemp: Display: WAD melee hit: raw damage 150, critical=0.
+[2026.12.09-09.31.43:322][576]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.31.43:322][576]LogTemp: Display: Cast Rejuvenate. Mana 3218 -> 2218, health 1360 -> 1860.
+[2026.12.09-09.31.43:495][722]LogTemp: Display: Named combat return point11 toX=-2612.135 Y=573.912 fromV(X=-2622.48, Y=575.65, Z=21.15), remaining12 HP1882 MP2334.
+[2026.12.09-09.31.43:563][789]LogTemp: Display: Named recovery interrupted: visible NativeWadGuardian_11 type 1019 at 293 units; HP 1882/2590 MP 2334/3970. Continue the ordinary cover/combat approach and retry recovery.
+[2026.12.09-09.31.43:973][ 79]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.31.43:973][ 79]LogTemp: Display: Cast Rejuvenate. Mana 2450 -> 1450, health 1806 -> 2306.
+[2026.12.09-09.31.43:973][ 79]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.31.43:973][ 79]LogTemp: Display: Cast Rejuvenate. Mana 1450 -> 450, health 2306 -> 2590.
+[2026.12.09-09.31.43:984][ 89]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP450/3970, no visible active shooter.
+[2026.12.09-09.31.44:043][137]LogTemp: Display: Druid combat: boss health 2000, player health 2590, distance 66.8. Player V(X=-2193.03, Y=254.25, Z=36.98), boss V(X=-2251.09, Y=287.22, Z=52.52), ready item 201, weapon 201.
+[2026.12.09-09.31.44:043][137]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.09-09.31.44:043][137]LogTemp: Display: Campaign combat resources: map -1, point 15, mana 450, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.31.44:058][148]LogTemp: Display: WAD melee hit: raw damage 92, critical=0.
+[2026.12.09-09.31.44:134][207]LogTemp: Display: WAD melee hit: raw damage 171, critical=0.
+[2026.12.09-09.31.44:205][268]LogTemp: Display: WAD melee hit: raw damage 128, critical=0.
+[2026.12.09-09.31.44:265][322]LogTemp: Display: Named quest combat Druid/type1019: enemyHP1609 playerHP2590 mana450 poison0, playerV(X=-2164.07, Y=90.84, Z=36.98) targetV(X=-2176.52, Y=158.91, Z=41.50).
+[2026.12.09-09.31.44:266][322]LogTemp: Display: Named movement: velocityV(X=-18.56, Y=-27.52) W0/A0/S1/D0, cached forward0/back1/strafe0, ready201 inventory0, returnpoints62.
+[2026.12.09-09.31.44:272][327]LogTemp: Display: WAD melee hit: raw damage 151, critical=0.
+[2026.12.09-09.31.44:346][388]LogTemp: Display: WAD melee hit: raw damage 115, critical=0.
+[2026.12.09-09.31.44:401][437]LogTemp: Display: Druid combat: boss health 1343, player health 2465, distance 58.7. Player V(X=-2167.50, Y=58.73, Z=36.98), boss V(X=-2171.16, Y=117.34, Z=52.52), ready item 201, weapon 201.
+[2026.12.09-09.31.44:402][437]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.09-09.31.44:402][437]LogTemp: Display: Campaign combat resources: map -1, point 15, mana 566, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.31.44:413][447]LogTemp: Display: WAD melee hit: raw damage 222, critical=1.
+[2026.12.09-09.31.44:482][507]LogTemp: Display: WAD melee hit: raw damage 163, critical=0.
+[2026.12.09-09.31.44:550][567]LogTemp: Display: WAD melee hit: raw damage 144, critical=0.
+[2026.12.09-09.31.44:613][622]LogTemp: Display: Named quest combat Druid/type1019: enemyHP814 playerHP2171 mana566 poison0, playerV(X=-2167.50, Y=58.73, Z=36.98) targetV(X=-2171.16, Y=117.34, Z=41.50).
+[2026.12.09-09.31.44:613][622]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints73.
+[2026.12.09-09.31.44:621][627]LogTemp: Display: WAD melee hit: raw damage 170, critical=0.
+[2026.12.09-09.31.44:693][687]LogTemp: Display: WAD melee hit: raw damage 179, critical=0.
+[2026.12.09-09.31.44:752][737]LogTemp: Display: Druid combat: boss health 465, player health 1926, distance 83.1. Player V(X=-2168.20, Y=69.88, Z=36.98), boss V(X=-2173.37, Y=152.81, Z=52.52), ready item 201, weapon 201.
+[2026.12.09-09.31.44:752][737]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.09-09.31.44:753][737]LogTemp: Display: Campaign combat resources: map -1, point 15, mana 566, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.31.44:765][747]LogTemp: Display: WAD melee hit: raw damage 156, critical=0.
+[2026.12.09-09.31.44:844][807]LogTemp: Display: WAD melee hit: raw damage 92, critical=0.
+[2026.12.09-09.31.44:921][867]LogTemp: Display: WAD melee hit: raw damage 129, critical=0.
+[2026.12.09-09.31.44:990][922]LogTemp: Display: Named quest combat Druid/type1019: enemyHP88 playerHP1948 mana682 poison0, playerV(X=-2177.89, Y=225.22, Z=36.98) targetV(X=-2183.05, Y=307.82, Z=41.50).
+[2026.12.09-09.31.44:991][922]LogTemp: Display: Named movement: velocityV(X=-9.18, Y=147.12) W1/A0/S0/D0, cached forward1/back0/strafe0, ready201 inventory0, returnpoints134.
+[2026.12.09-09.31.44:998][927]LogTemp: Display: Released source creature treasure: type 822, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.09-09.31.44:998][927]LogTemp: Display: Defeated the authored Druid.
+[2026.12.09-09.31.44:998][927]LogTemp: Display: WAD melee hit: raw damage 154, critical=0.
+[2026.12.09-09.31.45:396][245]LogTemp: Display: Named combat return point15 toX=-2167.827 Y=63.962 fromV(X=-2168.37, Y=72.59, Z=36.98), remaining75 HP1970 MP798.
+[2026.12.09-09.31.45:820][592]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1992/2590 MP914/3970, no visible active shooter.
+[2026.12.09-09.31.46:627][237]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.31.46:627][237]LogTemp: Display: Cast Rejuvenate. Mana 1144 -> 144, health 2036 -> 2536.
+[2026.12.09-09.31.47:317][793]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2558/2590 MP259/3970, no visible active shooter.
+[2026.12.09-09.31.48:767][992]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP604/3970, no visible active shooter.
+[2026.12.09-09.31.50:290][193]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP1064/3970, no visible active shooter.
+[2026.12.09-09.31.51:853][392]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP1406/3970, no visible active shooter.
+[2026.12.09-09.31.53:431][591]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP1748/3970, no visible active shooter.
+[2026.12.09-09.31.54:997][792]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2204/3970, no visible active shooter.
+[2026.12.09-09.31.56:535][992]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2543/3970, no visible active shooter.
+[2026.12.09-09.31.58:180][192]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2882/3970, no visible active shooter.
+[2026.12.09-09.31.59:775][393]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3334/3970, no visible active shooter.
+[2026.12.09-09.32.01:366][592]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3671/3970, no visible active shooter.
+[2026.12.09-09.32.02:535][481]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.09-09.32.02:535][481]LogTemp: Display: Cast Blood Shield for 1000 mana.
+[2026.12.09-09.32.02:625][540]LogTemp: Display: Named L22 reopens door 194 with ordinary E attempt 2 after interruption; ceiling 78.7 target 114.0.
+[2026.12.09-09.32.02:669][570]LogTemp: Display: Verified E opens L22 door 194 to Z114.
+[2026.12.09-09.32.04:075][527]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3144/3970, no visible active shooter.
+[2026.12.09-09.32.05:672][728]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3591/3970, no visible active shooter.
+[2026.12.09-09.32.07:227][928]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3924/3970, no visible active shooter.
+[2026.12.09-09.32.07:418][ 76]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.09-09.32.07:418][ 76]LogTemp: Display: Cast Blood Shield for 1000 mana.
+[2026.12.09-09.32.07:513][137]LogTemp: Display: Named L22 reopens door 63 with ordinary E attempt 2 after interruption; ceiling 61.3 target 88.0.
+[2026.12.09-09.32.07:558][167]LogTemp: Display: Verified E opens L22 door 63 to Z88.
+[2026.12.09-09.32.08:915][128]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3192/3970, no visible active shooter.
+[2026.12.09-09.32.10:473][329]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3635/3970, no visible active shooter.
+[2026.12.09-09.32.11:951][528]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3965/3970, no visible active shooter.
+[2026.12.09-09.32.12:138][676]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.09-09.32.12:138][676]LogTemp: Display: Cast Blood Shield for 1000 mana.
+[2026.12.09-09.32.12:234][737]LogTemp: Display: Named L22 reopens door 199 with ordinary E attempt 2 after interruption; ceiling 58.7 target 88.0.
+[2026.12.09-09.32.12:281][767]LogTemp: Display: Verified E opens L22 door 199 to Z88.
+[2026.12.09-09.32.12:427][863]LogTemp: Display: Named quest combat Druid/type1019: enemyHP2000 playerHP2443 mana2970 poison6, playerV(X=-508.65, Y=282.16, Z=29.14) targetV(X=-603.42, Y=395.20, Z=33.50).
+[2026.12.09-09.32.12:427][863]LogTemp: Display: Named movement: velocityV(X=-186.19, Y=-37.88) W1/A0/S0/D0, cached forward1/back0/strafe0, ready201 inventory0, returnpoints1.
+[2026.12.09-09.32.12:428][863]LogTemp: Display: Druid combat: boss health 2000, player health 2443, distance 147.5. Player V(X=-508.65, Y=282.16, Z=29.14), boss V(X=-603.42, Y=395.20, Z=44.52), ready item 201, weapon 201.
+[2026.12.09-09.32.12:428][863]LogTemp: Display: Combat aim is blocked by None on None. Strafe 0.
+[2026.12.09-09.32.12:428][863]LogTemp: Display: Campaign combat resources: map -1, point 33, mana 2970, runes [52], inventory open 0, blocking enemy None.
+[2026.12.09-09.32.12:464][887]LogTemp: Display: WAD melee hit: raw damage 126, critical=0.
+[2026.12.09-09.32.12:570][947]LogTemp: Display: WAD melee hit: raw damage 157, critical=0.
+[2026.12.09-09.32.12:673][  7]LogTemp: Display: WAD melee hit: raw damage 91, critical=0.
+[2026.12.09-09.32.12:765][ 67]LogTemp: Display: WAD melee hit: raw damage 340, critical=1.
+[2026.12.09-09.32.12:857][127]LogTemp: Display: WAD melee hit: raw damage 179, critical=0.
+[2026.12.09-09.32.12:908][163]LogTemp: Display: Named quest combat Druid/type1019: enemyHP1604 playerHP2244 mana3080 poison3, playerV(X=-388.72, Y=312.26, Z=29.14) targetV(X=-448.04, Y=306.90, Z=33.65).
+[2026.12.09-09.32.12:908][163]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints97.
+[2026.12.09-09.32.12:908][163]LogTemp: Display: Druid combat: boss health 1604, player health 2244, distance 59.6. Player V(X=-388.72, Y=312.26, Z=29.14), boss V(X=-448.04, Y=306.90, Z=44.68), ready item 201, weapon 201.
+[2026.12.09-09.32.12:908][163]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_2. Strafe 0.
+[2026.12.09-09.32.12:908][163]LogTemp: Display: Campaign combat resources: map -1, point 33, mana 3080, runes [52], inventory open 0, blocking enemy None.
+[2026.12.09-09.32.12:948][187]LogTemp: Display: WAD melee hit: raw damage 167, critical=0.
+[2026.12.09-09.32.13:034][247]LogTemp: Display: WAD melee hit: raw damage 158, critical=0.
+[2026.12.09-09.32.13:115][307]LogTemp: Display: WAD melee hit: raw damage 106, critical=0.
+[2026.12.09-09.32.13:202][367]LogTemp: Display: WAD melee hit: raw damage 93, critical=0.
+[2026.12.09-09.32.13:280][427]LogTemp: Display: WAD melee hit: raw damage 100, critical=0.
+[2026.12.09-09.32.13:328][463]LogTemp: Display: Named quest combat Druid/type1019: enemyHP980 playerHP1605 mana3190 poison5, playerV(X=-388.72, Y=312.26, Z=29.14) targetV(X=-448.04, Y=306.90, Z=33.65).
+[2026.12.09-09.32.13:329][463]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints97.
+[2026.12.09-09.32.13:329][463]LogTemp: Display: Druid combat: boss health 980, player health 1605, distance 59.6. Player V(X=-388.72, Y=312.26, Z=29.14), boss V(X=-448.04, Y=306.90, Z=44.68), ready item 201, weapon 201.
+[2026.12.09-09.32.13:329][463]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_2. Strafe 0.
+[2026.12.09-09.32.13:329][463]LogTemp: Display: Campaign combat resources: map -1, point 33, mana 3190, runes [52], inventory open 0, blocking enemy None.
+[2026.12.09-09.32.13:361][487]LogTemp: Display: WAD melee hit: raw damage 116, critical=0.
+[2026.12.09-09.32.13:442][547]LogTemp: Display: WAD melee hit: raw damage 93, critical=0.
+[2026.12.09-09.32.13:449][553]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.32.13:449][553]LogTemp: Display: Cast Rejuvenate. Mana 3140 -> 2140, health 1238 -> 1738.
+[2026.12.09-09.32.13:522][607]LogTemp: Display: WAD melee hit: raw damage 167, critical=0.
+[2026.12.09-09.32.13:597][667]LogTemp: Display: WAD melee hit: raw damage 131, critical=0.
+[2026.12.09-09.32.13:685][727]LogTemp: Display: WAD melee hit: raw damage 308, critical=1.
+[2026.12.09-09.32.13:734][763]LogTemp: Display: Named quest combat Ulfilas Druid/type33787: enemyHP1690 playerHP1368 mana2250 poison7, playerV(X=-392.05, Y=362.16, Z=29.14) targetV(X=-412.70, Y=306.58, Z=33.50).
+[2026.12.09-09.32.13:735][763]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints114.
+[2026.12.09-09.32.13:735][763]LogTemp: Display: Ulfilas Druid combat: boss health 1690, player health 1368, distance 59.3. Player V(X=-392.05, Y=362.16, Z=29.14), boss V(X=-412.70, Y=306.58, Z=44.52), ready item 201, weapon 201.
+[2026.12.09-09.32.13:735][763]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_19. Strafe 0.
+[2026.12.09-09.32.13:735][763]LogTemp: Display: Campaign combat resources: map -1, point 33, mana 2250, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.32.13:767][787]LogTemp: Display: WAD melee hit: raw damage 145, critical=0.
+[2026.12.09-09.32.13:851][847]LogTemp: Display: WAD melee hit: raw damage 126, critical=0.
+[2026.12.09-09.32.13:899][884]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.32.13:899][884]LogTemp: Display: Cast Rejuvenate. Mana 2250 -> 1250, health 1222 -> 1722.
+[2026.12.09-09.32.13:931][907]LogTemp: Display: WAD melee hit: raw damage 95, critical=0.
+[2026.12.09-09.32.14:010][967]LogTemp: Display: WAD melee hit: raw damage 168, critical=0.
+[2026.12.09-09.32.14:091][ 27]LogTemp: Display: WAD melee hit: raw damage 139, critical=0.
+[2026.12.09-09.32.14:136][ 63]LogTemp: Display: Named quest combat Ulfilas Druid/type33787: enemyHP952 playerHP1551 mana1250 poison16, playerV(X=-392.05, Y=362.16, Z=29.14) targetV(X=-412.70, Y=306.58, Z=33.50).
+[2026.12.09-09.32.14:137][ 63]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints114.
+[2026.12.09-09.32.14:137][ 63]LogTemp: Display: Ulfilas Druid combat: boss health 952, player health 1551, distance 59.3. Player V(X=-392.05, Y=362.16, Z=29.14), boss V(X=-412.70, Y=306.58, Z=44.52), ready item 201, weapon 201.
+[2026.12.09-09.32.14:137][ 63]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_19. Strafe 0.
+[2026.12.09-09.32.14:137][ 63]LogTemp: Display: Campaign combat resources: map -1, point 33, mana 1250, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.32.14:172][ 87]LogTemp: Display: WAD melee hit: raw damage 139, critical=0.
+[2026.12.09-09.32.14:257][147]LogTemp: Display: WAD melee hit: raw damage 170, critical=0.
+[2026.12.09-09.32.14:336][207]LogTemp: Display: WAD melee hit: raw damage 140, critical=0.
+[2026.12.09-09.32.14:419][267]LogTemp: Display: WAD melee hit: raw damage 148, critical=0.
+[2026.12.09-09.32.14:498][327]LogTemp: Display: WAD melee hit: raw damage 99, critical=0.
+[2026.12.09-09.32.14:543][363]LogTemp: Display: Named quest combat Ulfilas Druid/type33787: enemyHP294 playerHP1304 mana1360 poison24, playerV(X=-406.28, Y=325.60, Z=29.14) targetV(X=-442.36, Y=246.97, Z=33.50).
+[2026.12.09-09.32.14:544][363]LogTemp: Display: Named movement: velocityV(X=-39.21, Y=-85.72) W1/A0/S0/D0, cached forward1/back0/strafe0, ready201 inventory0, returnpoints128.
+[2026.12.09-09.32.14:544][363]LogTemp: Display: Ulfilas Druid combat: boss health 294, player health 1304, distance 86.5. Player V(X=-406.28, Y=325.60, Z=29.14), boss V(X=-442.36, Y=246.97, Z=44.52), ready item 201, weapon 201.
+[2026.12.09-09.32.14:544][363]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_19. Strafe 0.
+[2026.12.09-09.32.14:544][363]LogTemp: Display: Campaign combat resources: map -1, point 33, mana 1360, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.32.14:574][385]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.32.14:574][385]LogTemp: Display: Cast Rejuvenate. Mana 1360 -> 360, health 1206 -> 1706.
+[2026.12.09-09.32.14:578][387]LogTemp: Display: WAD melee hit: raw damage 151, critical=0.
+[2026.12.09-09.32.14:664][447]LogTemp: Display: Released source creature treasure: type 202, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.09-09.32.14:664][447]LogTemp: Display: Defeated the authored Ulfilas Druid.
+[2026.12.09-09.32.14:664][447]LogTemp: Display: WAD melee hit: raw damage 106, critical=0.
+[2026.12.09-09.32.14:945][663]LogTemp: Display: Named combat return point33 toX=-390.274 Y=343.424 fromV(X=-391.34, Y=351.57, Z=29.14), remaining108 HP1727 MP470.
+[2026.12.09-09.32.15:659][189]LogTemp: Display: Named recovery interrupted: visible NativeWadGuardian_2 type 1019 at 298 units; HP 1552/2590 MP 579/3970. Continue the ordinary cover/combat approach and retry recovery.
+[2026.12.09-09.32.15:729][243]LogTemp: Display: Druid combat: boss health 473, player health 1573, distance 149.2. Player V(X=-671.81, Y=249.01, Z=29.14), boss V(X=-781.65, Y=148.00, Z=52.43), ready item 201, weapon 201.
+[2026.12.09-09.32.15:729][243]LogTemp: Display: Combat aim is blocked by None on None. Strafe 0.
+[2026.12.09-09.32.15:729][243]LogTemp: Display: Campaign combat resources: map -1, point 33, mana 688, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.32.15:758][263]LogTemp: Display: Named quest combat Druid/type1019: enemyHP473 playerHP1573 mana688 poison3, playerV(X=-722.92, Y=213.26, Z=29.14) targetV(X=-781.65, Y=148.00, Z=41.41).
+[2026.12.09-09.32.15:758][263]LogTemp: Display: Named movement: velocityV(X=-132.85, Y=-135.84) W1/A0/S0/D0, cached forward1/back0/strafe0, ready201 inventory0, returnpoints21.
+[2026.12.09-09.32.15:771][271]LogTemp: Display: WAD melee hit: raw damage 92, critical=0.
+[2026.12.09-09.32.15:853][332]LogTemp: Display: WAD melee hit: raw damage 121, critical=0.
+[2026.12.09-09.32.15:941][391]LogTemp: Display: WAD melee hit: raw damage 147, critical=0.
+[2026.12.09-09.32.16:026][451]LogTemp: Display: Released source creature treasure: type 202, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.09-09.32.16:026][452]LogTemp: Display: Defeated the authored Druid.
+[2026.12.09-09.32.16:026][452]LogTemp: Display: WAD melee hit: raw damage 176, critical=0.
+[2026.12.09-09.32.16:190][563]LogTemp: Display: Named combat return point33 toX=-674.912 Y=248.374 fromV(X=-682.52, Y=245.14, Z=29.14), remaining2 HP1496 MP797.
+[2026.12.09-09.32.16:203][571]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1496/2590 MP797/3970, no visible active shooter.
+[2026.12.09-09.32.17:075][279]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.32.17:075][279]LogTemp: Display: Rejuvenate fizzled. Mana 1015 -> 515.
+[2026.12.09-09.32.17:668][773]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1559/2590 MP624/3970, no visible active shooter.
+[2026.12.09-09.32.19:016][973]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1622/2590 MP951/3970, no visible active shooter.
+[2026.12.09-09.32.19:139][ 76]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.32.19:139][ 76]LogTemp: Display: Cast Rejuvenate. Mana 1060 -> 60, health 1643 -> 2143.
+[2026.12.09-09.32.20:536][173]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2206/2590 MP385/3970, no visible active shooter.
+[2026.12.09-09.32.22:159][372]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2269/2590 MP709/3970, no visible active shooter.
+[2026.12.09-09.32.23:643][574]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2332/2590 MP1033/3970, no visible active shooter.
+[2026.12.09-09.32.25:071][774]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2416/2590 MP1463/3970, no visible active shooter.
+[2026.12.09-09.32.26:506][971]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2479/2590 MP1784/3970, no visible active shooter.
+[2026.12.09-09.32.27:934][173]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2542/2590 MP2105/3970, no visible active shooter.
+[2026.12.09-09.32.29:371][373]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2531/3970, no visible active shooter.
+[2026.12.09-09.32.30:863][574]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2849/3970, no visible active shooter.
+[2026.12.09-09.32.32:250][774]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3167/3970, no visible active shooter.
+[2026.12.09-09.32.33:620][973]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3590/3970, no visible active shooter.
+[2026.12.09-09.32.35:184][172]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3905/3970, no visible active shooter.
+[2026.12.09-09.32.35:495][457]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.32.35:533][487]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.32.35:568][517]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.32.35:861][756]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.09-09.32.35:861][756]LogTemp: Display: Cast Blood Shield for 1000 mana.
+[2026.12.09-09.32.35:957][817]LogTemp: Display: Named L22 reopens door 200 with ordinary E attempt 2 after interruption; ceiling 85.3 target 124.0.
+[2026.12.09-09.32.36:001][847]LogTemp: Display: Verified E opens L22 door 200 to Z124.
+[2026.12.09-09.32.36:476][195]LogTemp: Display: Named L22 reopens door 64 with ordinary E attempt 2 after interruption; ceiling 61.3 target 88.0.
+[2026.12.09-09.32.36:515][223]LogTemp: Display: Verified E opens L22 door 64 to Z88.
+[2026.12.09-09.32.37:842][279]LogTemp: Display: Named quest combat Druid/type1019: enemyHP2000 playerHP2478 mana1945 poison0, playerV(X=-314.32, Y=2192.79, Z=21.15) targetV(X=-283.72, Y=2336.89, Z=17.50).
+[2026.12.09-09.32.37:843][280]LogTemp: Display: Named movement: velocityV(X=-26.97, Y=188.08) W1/A0/S0/D0, cached forward1/back0/strafe0, ready201 inventory0, returnpoints1.
+[2026.12.09-09.32.37:843][280]LogTemp: Display: Druid combat: boss health 2000, player health 2478, distance 147.3. Player V(X=-314.32, Y=2192.79, Z=21.15), boss V(X=-283.72, Y=2336.89, Z=28.52), ready item 201, weapon 201.
+[2026.12.09-09.32.37:843][280]LogTemp: Display: Combat aim is blocked by None on None. Strafe 0.
+[2026.12.09-09.32.37:843][280]LogTemp: Display: Campaign combat resources: map -1, point 49, mana 1945, runes [52], inventory open 0, blocking enemy None.
+[2026.12.09-09.32.37:874][301]LogTemp: Display: WAD melee hit: raw damage 127, critical=0.
+[2026.12.09-09.32.37:954][361]LogTemp: Display: WAD melee hit: raw damage 123, critical=0.
+[2026.12.09-09.32.38:029][421]LogTemp: Display: WAD melee hit: raw damage 138, critical=0.
+[2026.12.09-09.32.38:113][482]LogTemp: Display: WAD melee hit: raw damage 156, critical=0.
+[2026.12.09-09.32.38:198][541]LogTemp: Display: WAD melee hit: raw damage 143, critical=0.
+[2026.12.09-09.32.38:256][578]LogTemp: Display: Named quest combat Druid/type1019: enemyHP1313 playerHP2205 mana2049 poison0, playerV(X=-322.92, Y=2199.00, Z=21.15) targetV(X=-305.92, Y=2255.09, Z=19.05).
+[2026.12.09-09.32.38:257][578]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints33.
+[2026.12.09-09.32.38:257][578]LogTemp: Display: Druid combat: boss health 1313, player health 2205, distance 58.6. Player V(X=-322.92, Y=2199.00, Z=21.15), boss V(X=-305.92, Y=2255.09, Z=30.08), ready item 201, weapon 201.
+[2026.12.09-09.32.38:257][578]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_10. Strafe 0.
+[2026.12.09-09.32.38:257][578]LogTemp: Display: Campaign combat resources: map -1, point 49, mana 2049, runes [52], inventory open 0, blocking enemy None.
+[2026.12.09-09.32.38:289][601]LogTemp: Display: WAD melee hit: raw damage 111, critical=0.
+[2026.12.09-09.32.38:378][661]LogTemp: Display: WAD melee hit: raw damage 101, critical=0.
+[2026.12.09-09.32.38:459][721]LogTemp: Display: WAD melee hit: raw damage 157, critical=0.
+[2026.12.09-09.32.38:535][782]LogTemp: Display: WAD melee hit: raw damage 112, critical=0.
+[2026.12.09-09.32.38:612][841]LogTemp: Display: WAD melee hit: raw damage 152, critical=0.
+[2026.12.09-09.32.38:657][878]LogTemp: Display: Named quest combat Druid/type1019: enemyHP680 playerHP1617 mana2049 poison0, playerV(X=-322.92, Y=2199.00, Z=21.15) targetV(X=-305.92, Y=2255.09, Z=19.05).
+[2026.12.09-09.32.38:657][878]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints33.
+[2026.12.09-09.32.38:657][878]LogTemp: Display: Druid combat: boss health 680, player health 1617, distance 58.6. Player V(X=-322.92, Y=2199.00, Z=21.15), boss V(X=-305.92, Y=2255.09, Z=30.08), ready item 201, weapon 201.
+[2026.12.09-09.32.38:657][878]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_10. Strafe 0.
+[2026.12.09-09.32.38:657][878]LogTemp: Display: Campaign combat resources: map -1, point 49, mana 2049, runes [52], inventory open 0, blocking enemy None.
+[2026.12.09-09.32.38:689][901]LogTemp: Display: WAD melee hit: raw damage 111, critical=0.
+[2026.12.09-09.32.38:767][962]LogTemp: Display: WAD melee hit: raw damage 129, critical=0.
+[2026.12.09-09.32.38:844][ 21]LogTemp: Display: WAD melee hit: raw damage 127, critical=0.
+[2026.12.09-09.32.38:921][ 81]LogTemp: Display: WAD melee hit: raw damage 96, critical=0.
+[2026.12.09-09.32.39:000][142]LogTemp: Display: WAD melee hit: raw damage 163, critical=0.
+[2026.12.09-09.32.39:045][178]LogTemp: Display: Named quest combat Druid/type1019: enemyHP54 playerHP1393 mana2153 poison0, playerV(X=-288.04, Y=2309.02, Z=13.15) targetV(X=-244.35, Y=2379.70, Z=17.65).
+[2026.12.09-09.32.39:045][178]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints76.
+[2026.12.09-09.32.39:046][178]LogTemp: Display: Druid combat: boss health 54, player health 1393, distance 83.1. Player V(X=-288.04, Y=2309.02, Z=13.15), boss V(X=-244.35, Y=2379.70, Z=28.68), ready item 201, weapon 201.
+[2026.12.09-09.32.39:046][178]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_10. Strafe 0.
+[2026.12.09-09.32.39:046][178]LogTemp: Display: Campaign combat resources: map -1, point 49, mana 2153, runes [52], inventory open 0, blocking enemy None.
+[2026.12.09-09.32.39:078][201]LogTemp: Display: Released source creature treasure: type 202, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.09-09.32.39:078][202]LogTemp: Display: Defeated the authored Druid.
+[2026.12.09-09.32.39:079][202]LogTemp: Display: WAD melee hit: raw damage 108, critical=0.
+[2026.12.09-09.32.39:082][205]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.32.39:083][205]LogTemp: Display: Cast Rejuvenate. Mana 2103 -> 1103, health 1393 -> 1893.
+[2026.12.09-09.32.39:439][478]LogTemp: Display: Named combat return point49 toX=-313.257 Y=2224.295 fromV(X=-311.76, Y=2233.51, Z=20.90), remaining11 HP1914 MP1207.
+[2026.12.09-09.32.39:517][540]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1914/2590 MP1207/3970, no visible active shooter.
+[2026.12.09-09.32.39:518][540]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.32.39:518][540]LogTemp: Display: Cast Rejuvenate. Mana 1207 -> 207, health 1914 -> 2414.
+[2026.12.09-09.32.40:974][743]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2498/2590 MP623/3970, no visible active shooter.
+[2026.12.09-09.32.42:316][943]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2558/2590 MP935/3970, no visible active shooter.
+[2026.12.09-09.32.43:573][143]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP1244/3970, no visible active shooter.
+[2026.12.09-09.32.44:779][343]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP1656/3970, no visible active shooter.
+[2026.12.09-09.32.46:048][542]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP1965/3970, no visible active shooter.
+[2026.12.09-09.32.47:354][743]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2272/3970, no visible active shooter.
+[2026.12.09-09.32.48:670][942]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2680/3970, no visible active shooter.
+[2026.12.09-09.32.50:312][142]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2986/3970, no visible active shooter.
+[2026.12.09-09.32.51:968][342]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3290/3970, no visible active shooter.
+[2026.12.09-09.32.53:704][542]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3694/3970, no visible active shooter.
+[2026.12.09-09.32.55:487][832]LogTemp: Display: Named quest combat Druid/type1019: enemyHP2000 playerHP2492 mana3970 poison0, playerV(X=-725.81, Y=2364.58, Z=5.15) targetV(X=-873.80, Y=2360.62, Z=9.50).
+[2026.12.09-09.32.55:487][832]LogTemp: Display: Named movement: velocityV(X=-189.99, Y=-2.10) W1/A0/S0/D0, cached forward1/back0/strafe0, ready201 inventory0, returnpoints1.
+[2026.12.09-09.32.55:488][832]LogTemp: Display: Druid combat: boss health 2000, player health 2492, distance 148.0. Player V(X=-725.81, Y=2364.58, Z=5.15), boss V(X=-873.80, Y=2360.62, Z=20.52), ready item 201, weapon 201.
+[2026.12.09-09.32.55:488][832]LogTemp: Display: Combat aim is blocked by None on None. Strafe 0.
+[2026.12.09-09.32.55:488][832]LogTemp: Display: Campaign combat resources: map -1, point 51, mana 3970, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.32.55:514][854]LogTemp: Display: WAD melee hit: raw damage 105, critical=0.
+[2026.12.09-09.32.55:593][913]LogTemp: Display: WAD melee hit: raw damage 145, critical=0.
+[2026.12.09-09.32.55:670][974]LogTemp: Display: WAD melee hit: raw damage 178, critical=0.
+[2026.12.09-09.32.55:743][ 33]LogTemp: Display: WAD melee hit: raw damage 112, critical=0.
+[2026.12.09-09.32.55:819][ 93]LogTemp: Display: WAD melee hit: raw damage 138, critical=0.
+[2026.12.09-09.32.55:861][130]LogTemp: Display: Named quest combat Druid/type1019: enemyHP1322 playerHP2218 mana3970 poison0, playerV(X=-727.92, Y=2370.66, Z=5.15) targetV(X=-786.80, Y=2364.20, Z=9.50).
+[2026.12.09-09.32.55:861][130]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints33.
+[2026.12.09-09.32.55:861][130]LogTemp: Display: Druid combat: boss health 1322, player health 2218, distance 59.2. Player V(X=-727.92, Y=2370.66, Z=5.15), boss V(X=-786.80, Y=2364.20, Z=20.52), ready item 201, weapon 201.
+[2026.12.09-09.32.55:861][130]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_7. Strafe 0.
+[2026.12.09-09.32.55:861][130]LogTemp: Display: Campaign combat resources: map -1, point 51, mana 3970, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.32.55:889][154]LogTemp: Display: WAD melee hit: raw damage 128, critical=0.
+[2026.12.09-09.32.55:960][213]LogTemp: Display: WAD melee hit: raw damage 132, critical=0.
+[2026.12.09-09.32.56:044][273]LogTemp: Display: WAD melee hit: raw damage 114, critical=0.
+[2026.12.09-09.32.56:123][334]LogTemp: Display: WAD melee hit: raw damage 163, critical=0.
+[2026.12.09-09.32.56:203][393]LogTemp: Display: WAD melee hit: raw damage 166, critical=0.
+[2026.12.09-09.32.56:256][430]LogTemp: Display: Named quest combat Druid/type1019: enemyHP619 playerHP1650 mana3970 poison0, playerV(X=-727.92, Y=2370.66, Z=5.15) targetV(X=-786.80, Y=2364.20, Z=9.50).
+[2026.12.09-09.32.56:256][430]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints33.
+[2026.12.09-09.32.56:257][430]LogTemp: Display: Druid combat: boss health 619, player health 1650, distance 59.2. Player V(X=-727.92, Y=2370.66, Z=5.15), boss V(X=-786.80, Y=2364.20, Z=20.52), ready item 201, weapon 201.
+[2026.12.09-09.32.56:257][430]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_7. Strafe 0.
+[2026.12.09-09.32.56:257][430]LogTemp: Display: Campaign combat resources: map -1, point 51, mana 3970, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.32.56:291][453]LogTemp: Display: WAD melee hit: raw damage 130, critical=0.
+[2026.12.09-09.32.56:385][513]LogTemp: Display: WAD melee hit: raw damage 150, critical=0.
+[2026.12.09-09.32.56:448][556]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.32.56:448][556]LogTemp: Display: Cast Rejuvenate. Mana 3970 -> 2970, health 1552 -> 2052.
+[2026.12.09-09.32.56:757][753]LogTemp: Display: Named combat return point51 toX=-751.143 Y=2364.128 fromV(X=-761.67, Y=2363.90, Z=5.15), remaining9 HP2072 MP3070.
+[2026.12.09-09.32.56:929][876]LogTemp: Display: Named pursuit deferred NativeWadGuardian_7 type 1019 for route 51: no 8-unit approach or damage for 6 seconds, distance 148.3 HP 339. Retracing the recorded 0-point walked curve.
+[2026.12.09-09.32.57:023][942]LogTemp: Display: Druid combat: boss health 339, player health 1974, distance 105.3. Player V(X=-1135.73, Y=2360.05, Z=21.12), boss V(X=-1240.72, Y=2352.11, Z=36.68), ready item 201, weapon 201.
+[2026.12.09-09.32.57:023][942]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_7. Strafe 0.
+[2026.12.09-09.32.57:024][942]LogTemp: Display: Campaign combat resources: map -1, point 52, mana 3070, runes [45], inventory open 0, blocking enemy None.
+[2026.12.09-09.32.57:052][961]LogTemp: Display: WAD melee hit: raw damage 145, critical=0.
+[2026.12.09-09.32.57:136][ 21]LogTemp: Display: WAD melee hit: raw damage 177, critical=0.
+[2026.12.09-09.32.57:223][ 81]LogTemp: Display: Released source creature treasure: type 822, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.09-09.32.57:223][ 82]LogTemp: Display: Defeated the authored Druid.
+[2026.12.09-09.32.57:223][ 82]LogTemp: Display: WAD melee hit: raw damage 154, critical=0.
+[2026.12.09-09.32.57:594][382]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1994/2590 MP3170/3970, no visible active shooter.
+[2026.12.09-09.32.57:594][382]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.32.57:594][382]LogTemp: Display: Cast Rejuvenate. Mana 3170 -> 2170, health 1994 -> 2494.
+[2026.12.09-09.32.59:117][582]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2574/2590 MP2570/3970, no visible active shooter.
+[2026.12.09-09.33.00:420][783]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2870/3970, no visible active shooter.
+[2026.12.09-09.33.01:758][980]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3168/3970, no visible active shooter.
+[2026.12.09-09.33.03:162][182]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3564/3970, no visible active shooter.
+[2026.12.09-09.33.04:547][382]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3861/3970, no visible active shooter.
+[2026.12.09-09.33.05:107][881]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.09-09.33.05:107][881]LogTemp: Display: Cast Blood Shield for 1000 mana.
+[2026.12.09-09.33.05:185][940]LogTemp: Display: Named L22 reopens door 21 with ordinary E attempt 2 after interruption; ceiling 58.7 target 88.0.
+[2026.12.09-09.33.05:224][970]LogTemp: Display: Verified E opens L22 door 21 to Z88.
+[2026.12.09-09.33.05:952][583]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3018/3970, no visible active shooter.
+[2026.12.09-09.33.07:302][782]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3410/3970, no visible active shooter.
+[2026.12.09-09.33.08:665][983]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3704/3970, no visible active shooter.
+[2026.12.09-09.33.09:601][839]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.09-09.33.09:601][839]LogTemp: Display: Cast Blood Shield for 1000 mana.
+[2026.12.09-09.33.09:673][897]LogTemp: Display: Named L22 reopens door 16 with ordinary E attempt 2 after interruption; ceiling 66.7 target 96.0.
+[2026.12.09-09.33.09:711][927]LogTemp: Display: Verified E opens L22 door 16 to Z96.
+[2026.12.09-09.33.10:465][506]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3067/3970, no visible active shooter.
+[2026.12.09-09.33.11:781][707]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3455/3970, no visible active shooter.
+[2026.12.09-09.33.13:096][907]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3746/3970, no visible active shooter.
+[2026.12.09-09.33.14:012][798]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.33.14:042][826]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.09-09.33.14:043][826]LogTemp: Display: Cast Blood Shield for 1000 mana.
+[2026.12.09-09.33.14:125][887]LogTemp: Display: Named L22 reopens door 101 with ordinary E attempt 2 after interruption; ceiling 354.7 target 384.0.
+[2026.12.09-09.33.14:129][890]LogTemp: Display: Named quest combat Druid/type1019: enemyHP2000 playerHP2590 mana2470 poison0, playerV(X=-1637.53, Y=2400.03, Z=324.98) targetV(X=-1569.72, Y=2533.21, Z=313.50).
+[2026.12.09-09.33.14:129][890]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints1.
+[2026.12.09-09.33.14:129][890]LogTemp: Display: Druid combat: boss health 2000, player health 2590, distance 149.5. Player V(X=-1637.53, Y=2400.03, Z=324.98), boss V(X=-1569.72, Y=2533.21, Z=324.52), ready item 201, weapon 201.
+[2026.12.09-09.33.14:129][890]LogTemp: Display: Combat aim is blocked by None on None. Strafe 0.
+[2026.12.09-09.33.14:129][890]LogTemp: Display: Campaign combat resources: map -1, point 70, mana 2470, runes [52], inventory open 0, blocking enemy None.
+[2026.12.09-09.33.14:168][916]LogTemp: Display: WAD melee hit: raw damage 149, critical=0.
+[2026.12.09-09.33.14:240][976]LogTemp: Display: WAD melee hit: raw damage 92, critical=0.
+[2026.12.09-09.33.14:312][ 36]LogTemp: Display: WAD melee hit: raw damage 90, critical=0.
+[2026.12.09-09.33.14:391][ 96]LogTemp: Display: WAD melee hit: raw damage 143, critical=0.
+[2026.12.09-09.33.14:471][156]LogTemp: Display: WAD melee hit: raw damage 135, critical=0.
+[2026.12.09-09.33.14:512][190]LogTemp: Display: Named quest combat Druid/type1019: enemyHP1540 playerHP1728 mana2566 poison0, playerV(X=-1616.66, Y=2441.02, Z=319.95) targetV(X=-1660.83, Y=2479.49, Z=313.50).
+[2026.12.09-09.33.14:512][190]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready201 inventory0, returnpoints16.
+[2026.12.09-09.33.14:512][190]LogTemp: Display: Druid combat: boss health 1540, player health 1728, distance 58.6. Player V(X=-1616.66, Y=2441.02, Z=319.95), boss V(X=-1660.83, Y=2479.49, Z=324.52), ready item 201, weapon 201.
+[2026.12.09-09.33.14:512][190]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_3. Strafe 0.
+[2026.12.09-09.33.14:512][190]LogTemp: Display: Campaign combat resources: map -1, point 70, mana 2566, runes [52], inventory open 0, blocking enemy None.
+[2026.12.09-09.33.14:541][217]LogTemp: Display: WAD melee hit: raw damage 117, critical=0.
+[2026.12.09-09.33.14:607][277]LogTemp: Display: WAD melee hit: raw damage 126, critical=0.
+[2026.12.09-09.33.14:651][313]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.33.14:652][313]LogTemp: Display: Cast Rejuvenate. Mana 2516 -> 1516, health 1287 -> 1787.
+[2026.12.09-09.33.14:686][336]LogTemp: Display: WAD melee hit: raw damage 133, critical=0.
+[2026.12.09-09.33.14:764][396]LogTemp: Display: WAD melee hit: raw damage 99, critical=0.
+[2026.12.09-09.33.14:838][456]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.09-09.33.14:838][456]LogTemp: Display: Rejuvenate fizzled. Mana 1516 -> 1016.
+[2026.12.09-09.33.14:839][456]LogTemp: Display: WAD melee hit: raw damage 135, critical=0.
+[2026.12.09-09.33.14:839][457]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.33.14:839][457]LogTemp: Display: Cast Rejuvenate. Mana 1016 -> 16, health 1346 -> 1846.
+[2026.12.09-09.33.14:870][490]LogTemp: Display: Named combat return point70 toX=-1628.405 Y=2417.957 fromV(X=-1623.63, Y=2427.33, Z=325.11), remaining8 HP1846 MP16.
+[2026.12.09-09.33.14:918][533]LogTemp: Display: Verified E opens L22 door 101 to Z384.
+[2026.12.09-09.33.14:918][534]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1866/2590 MP112/3970, no visible active shooter.
+[2026.12.09-09.33.16:220][736]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1923/2590 MP400/3970, no visible active shooter.
+[2026.12.09-09.33.17:511][937]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP1980/2590 MP688/3970, no visible active shooter.
+[2026.12.09-09.33.18:777][119]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.33.18:777][120]LogTemp: Display: Cast Rejuvenate. Mana 1068 -> 68, health 2056 -> 2556.
+[2026.12.09-09.33.18:793][134]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2556/2590 MP68/3970, no visible active shooter.
+[2026.12.09-09.33.20:066][336]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP353/3970, no visible active shooter.
+[2026.12.09-09.33.21:368][537]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP638/3970, no visible active shooter.
+[2026.12.09-09.33.22:769][736]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP1014/3970, no visible active shooter.
+[2026.12.09-09.33.24:070][937]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP1296/3970, no visible active shooter.
+[2026.12.09-09.33.25:403][137]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP1578/3970, no visible active shooter.
+[2026.12.09-09.33.26:730][337]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP1950/3970, no visible active shooter.
+[2026.12.09-09.33.28:070][536]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2229/3970, no visible active shooter.
+[2026.12.09-09.33.29:440][736]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2508/3970, no visible active shooter.
+[2026.12.09-09.33.30:830][937]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP2877/3970, no visible active shooter.
+[2026.12.09-09.33.32:213][137]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3153/3970, no visible active shooter.
+[2026.12.09-09.33.33:544][336]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3429/3970, no visible active shooter.
+[2026.12.09-09.33.34:961][537]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP2590/2590 MP3794/3970, no visible active shooter.
+[2026.12.09-09.33.35:745][237]LogTemp: Display: L22 crossing reopens timed door 101 with normal E attempt 1; ceiling 296.000, required 354.106, point 71 unchanged.
+[2026.12.09-09.33.35:776][260]LogTemp: Display: L22 crossing reopens timed door 101 with normal E attempt 2; ceiling 319.467, required 354.106, point 71 unchanged.
+[2026.12.09-09.33.35:814][284]LogTemp: Display: L22 crossing reopens timed door 101 with normal E attempt 3; ceiling 342.933, required 354.106, point 71 unchanged.
+[2026.12.09-09.33.36:213][580]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.33.36:214][581]LogTemp: Display: Cast Rejuvenate. Mana 3970 -> 2970, health 1414 -> 1914.
+[2026.12.09-09.33.36:399][732]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.33.36:399][732]LogTemp: Display: Cast Rejuvenate. Mana 3061 -> 2061, health 1492 -> 1992.
+[2026.12.09-09.33.36:427][750]LogTemp: Display: Named recovery interrupted: visible NativeWadGuardian_3 type 1019 at 30 units; HP 1845/2590 MP 2061/3970. Continue the ordinary cover/combat approach and retry recovery.
+[2026.12.09-09.33.36:536][835]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.33.36:536][835]LogTemp: Display: Cast Rejuvenate. Mana 2061 -> 1061, health 1551 -> 2051.
+[2026.12.09-09.33.36:747][  7]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.09-09.33.36:747][  7]LogTemp: Display: Cast Rejuvenate. Mana 1152 -> 152, health 1482 -> 1982.
+[2026.12.09-09.33.36:805][ 50]LogTemp: Display: Named recovery interrupted: visible NativeWadGuardian_3 type 1019 at 30 units; HP 1982/2590 MP 152/3970. Continue the ordinary cover/combat approach and retry recovery.
+[2026.12.09-09.33.37:146][353]LogTemp: Display: Named recovery interrupted: visible NativeWadGuardian_3 type 1019 at 30 units; HP 1413/2590 MP 243/3970. Continue the ordinary cover/combat approach and retry recovery.
+[2026.12.09-09.33.37:541][676]LogTemp: Display: Named recovery interrupted: visible NativeWadGuardian_3 type 1019 at 30 units; HP 531/2590 MP 243/3970. Continue the ordinary cover/combat approach and retry recovery.
+[2026.12.09-09.33.37:884][950]LogTemp: Display: Named recovery interrupted: visible NativeWadGuardian_3 type 1019 at 30 units; HP 256/2590 MP 334/3970. Continue the ordinary cover/combat approach and retry recovery.
+[2026.12.09-09.33.37:910][966]LogTemp: Warning: Missing original player voice9032; no substitute played.
+[2026.12.09-09.33.37:911][966]LogTemp: Display: WAD player defeated at V(X=-1630.80, Y=2436.16, Z=324.53) by 147 damage; poison 0, flight 0.00 seconds.
+[2026.12.09-09.33.37:916][966]LogTemp: Display: WAD Creature Thing 110 defeated the player with a melee hit.
+[2026.12.09-09.33.37:920][967]LogTemp: Display: Campaign defeat at L22 pending point 71: 13 actual new drops; grounded recovery supported=1.
+[2026.12.09-09.33.38:177][172]LogTemp: Display: Recovery walks breadcrumb 0/6475 toward V(X=-2432.00, Y=-228.00, Z=149.00) from V(X=-2432.00, Y=-228.00, Z=148.83); 9 actually crossed doors recorded, original route point 71 unchanged.
+[2026.12.09-09.33.40:339][784]LogTemp: Display: Recovery reopens previously crossed door 134 with ordinary E attempt 1; breadcrumb 344/6475 unchanged, ceiling 88.000 required 146.150, level hit 85.216 in sector 134.
+[2026.12.09-09.33.43:182][829]LogTemp: Display: Recovery walks breadcrumb 850/6475 toward V(X=-2484.85, Y=557.63, Z=21.15) from V(X=-2487.88, Y=557.92, Z=25.32); 9 actually crossed doors recorded, original route point 71 unchanged.
+[2026.12.09-09.33.45:739][966]LogTemp: Display: Recovery reopens previously crossed door 194 with ordinary E attempt 1; breadcrumb 1566/6475 unchanged, ceiling 8.000 required 66.143, level hit 17.680 in sector 194.
+[2026.12.09-09.33.48:225][854]LogTemp: Display: Recovery walks breadcrumb 1951/6475 toward V(X=-1885.03, Y=-567.08, Z=36.98) from V(X=-1886.60, Y=-567.09, Z=37.14); 9 actually crossed doors recorded, original route point 71 unchanged.
+[2026.12.09-09.33.51:003][199]LogTemp: Display: Recovery reopens previously crossed door 63 with ordinary E attempt 1; breadcrumb 2391/6475 unchanged, ceiling 8.000 required 66.143, level hit 42.278 in sector 63.
+[2026.12.09-09.33.53:182][922]LogTemp: Display: Recovery walks breadcrumb 2742/6475 toward V(X=-78.90, Y=130.63, Z=5.15) from V(X=-78.19, Y=126.87, Z=4.94); 9 actually crossed doors recorded, original route point 71 unchanged.
+[2026.12.09-09.33.53:790][422]LogTemp: Display: Recovery reopens previously crossed door 199 with ordinary E attempt 1; breadcrumb 2853/6475 unchanged, ceiling 0.000 required 58.091, level hit 92.454 in sector 199.
+[2026.12.09-09.33.57:303][269]LogTemp: Display: Recovery reopens previously crossed door 200 with ordinary E attempt 1; breadcrumb 3760/6475 unchanged, ceiling 8.000 required 64.295, level hit 12.803 in sector 200.
+[2026.12.09-09.33.58:183][938]LogTemp: Display: Recovery walks breadcrumb 3893/6475 toward V(X=-1056.42, Y=395.58, Z=37.08) from V(X=-1054.48, Y=395.06, Z=36.95); 9 actually crossed doors recorded, original route point 71 unchanged.
+[2026.12.09-09.33.58:481][162]LogTemp: Display: Recovery reopens previously crossed door 64 with ordinary E attempt 1; breadcrumb 3935/6475 unchanged, ceiling 8.000 required 65.948, level hit 44.655 in sector 64.
+[2026.12.09-09.34.03:185][969]LogTemp: Display: Recovery walks breadcrumb 4710/6475 toward V(X=-287.91, Y=1742.14, Z=125.07) from V(X=-287.91, Y=1738.22, Z=124.91); 9 actually crossed doors recorded, original route point 71 unchanged.
+[2026.12.09-09.34.08:184][ 95]LogTemp: Display: Recovery walks breadcrumb 5804/6475 toward V(X=-1181.99, Y=2340.49, Z=21.12) from V(X=-1180.70, Y=2342.37, Z=20.93); 9 actually crossed doors recorded, original route point 71 unchanged.
+[2026.12.09-09.34.08:388][244]LogTemp: Display: Recovery reopens previously crossed door 21 with ordinary E attempt 1; breadcrumb 5848/6475 unchanged, ceiling 0.000 required 49.932, level hit 15.287 in sector 21.
+[2026.12.09-09.34.08:819][565]LogTemp: Display: Recovery reopens previously crossed door 16 with ordinary E attempt 1; breadcrumb 5930/6475 unchanged, ceiling 8.000 required 57.917, level hit 87.381 in sector 16.
+[2026.12.09-09.34.11:094][400]LogTemp: Warning: Missing original player voice9032; no substitute played.
+[2026.12.09-09.34.11:094][400]LogTemp: Display: WAD player defeated at V(X=-1061.64, Y=2084.24, Z=36.94) by 150 damage; poison 0, flight 0.00 seconds.
+[2026.12.09-09.34.11:094][400]LogTemp: Display: WAD Creature Thing 60 defeated the player with a melee hit.
+[2026.12.09-09.34.11:095][401]LogTemp: Error: Native WAD walk review failed at stage 0, point 71 (X=-1061.643 Y=2084.243 Z=36.939): A second defeat occurred before normal recovery was verified.
+[2026.12.09-09.34.11:095][401]LogTemp: Display: Native WAD port review finished

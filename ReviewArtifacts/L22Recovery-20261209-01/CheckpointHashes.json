@@ -1,0 +1,22 @@
+﻿[
+    {
+        "name":  "NativeWadCampaignFailureReview.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L22Recovery-20261209-01\\Checkpoints\\Final\\NativeWadCampaignFailureReview.sav",
+        "sha256":  "016EE116A9493A215A157F336D1FAF25A6A81BE8E6033BA6B9516B89E6B08BCB"
+    },
+    {
+        "name":  "NativeWadCampaignRecoveryReview.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L22Recovery-20261209-01\\Checkpoints\\Final\\NativeWadCampaignRecoveryReview.sav",
+        "sha256":  "35EDE8567503E07E5944E4B1DD2F3228CC9F0061A3BF7368745B9F8ADCD9BCEA"
+    },
+    {
+        "name":  "NativeWadCharacter0.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L22Recovery-20261209-01\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+        "sha256":  "016EE116A9493A215A157F336D1FAF25A6A81BE8E6033BA6B9516B89E6B08BCB"
+    },
+    {
+        "name":  "NativeWadCharacterRoster.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L22Recovery-20261209-01\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+        "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+    }
+]

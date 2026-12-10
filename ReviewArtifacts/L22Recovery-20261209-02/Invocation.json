@@ -1,0 +1,87 @@
+﻿{
+    "name":  "L22Recovery-20261209-02",
+    "scope":  "Actual earned L22 entry through original first-quest Town return, permitting bounded same-world defeat/revival recovery only if actually observed. No Andrew, full campaign or independent reload claim.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L22Recovery-20261209-02Profile",
+    "sourceArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Fresh-20261209-01\\Checkpoints",
+    "sourceFiles":  [
+                        {
+                            "name":  "NativeWadCharacter0.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Fresh-20261209-01\\Checkpoints\\NativeWadCharacter0.sav",
+                            "sha256":  "B74B1A4DF0C97B57A980958F3B843AF2FA42F1B99BD2578AFE970DD8FF784D33"
+                        },
+                        {
+                            "name":  "NativeWadCharacterRoster.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Fresh-20261209-01\\Checkpoints\\NativeWadCharacterRoster.sav",
+                            "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                        },
+                        {
+                            "name":  "NativeWadNamedL22Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Fresh-20261209-01\\Checkpoints\\NativeWadNamedL22Review.sav",
+                            "sha256":  "B74B1A4DF0C97B57A980958F3B843AF2FA42F1B99BD2578AFE970DD8FF784D33"
+                        }
+                    ],
+    "copiedSourceFiles":  [
+                              "NativeWadNamedL22Review.sav",
+                              "NativeWadCharacter0.sav",
+                              "NativeWadCharacterRoster.sav"
+                          ],
+    "sourceProfileCopies":  1,
+    "sourceCommit":  "a4cbd299ce485f615a3271e24cd2846f35d180a0",
+    "sourceDirtyAtLaunch":  true,
+    "candidateSourceFiles":  [
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                                     "exists":  true,
+                                     "sha256":  "65D91FA0FAACF62C7034B2FFB24E91255D8FE63AB57B8598CABA097BF9434DC7"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadRecoveryTrailReview.cpp",
+                                     "exists":  true,
+                                     "sha256":  "8D2672708ECB9C2713AC64AA9CA57B50573FAA5C7D6009B5ABD5CC60949DFD16"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadRecoveryTrailReview.h",
+                                     "exists":  true,
+                                     "sha256":  "7A9ECEAF4F2B861C4ED54ADA067142E9F075FA1AAA19CE63300FB8D207134FBB"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_RecoveryTrailTests.cpp",
+                                     "exists":  true,
+                                     "sha256":  "CFF0C3A064D7D5B22E06877934E9013BCC1184414FEDEC13D225246FE3FB9F4A"
+                                 }
+                             ],
+    "executable":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-RecoveryBody-20261209\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "executableSha256":  "7461682F745C72FE278A71EA1C3ABE3412DA0CFDF4B7984E28C0B74873DECB10",
+    "archives":  [
+                     {
+                         "name":  "global.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-RecoveryBody-20261209\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                         "sha256":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                     },
+                     {
+                         "name":  "global.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-RecoveryBody-20261209\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                         "sha256":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.pak",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-RecoveryBody-20261209\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                         "sha256":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-RecoveryBody-20261209\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                         "sha256":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-RecoveryBody-20261209\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                         "sha256":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                     }
+                 ],
+    "runnerSha256":  "5A986746CD7482C18DCB40D35B95CB3E32224E8878408A2EEA64BF230D9F003B",
+    "maximumJourneyLaunches":  1,
+    "automaticRetries":  0,
+    "timeoutMinutes":  8,
+    "startedUtc":  "2026-12-09T10:00:06.5691630Z"
+}

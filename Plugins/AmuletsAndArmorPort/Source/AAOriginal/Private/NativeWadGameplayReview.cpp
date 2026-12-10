@@ -42,6 +42,7 @@
 #include "NativeWadCampaignRetry.h"
 #include "NativeWadDoorCrossingReview.h"
 #include "NativeWadRecoveryDoorReview.h"
+#include "NativeWadRecoveryTrailReview.h"
 #include "Json.h"
 #include "Sound/SoundWave.h"
 #if WITH_EDITOR
@@ -2211,6 +2212,7 @@ namespace
         bool bNamedL22PlateRimVerified=false;
         TWeakObjectPtr<UWorld> NamedPreviousWorld;
         bool bWholeCampaign = false;
+        bool bL22RecoveryDiagnostic = false;
         bool bIntegratedPreparationReview = false;
         bool bCampaignBoughtSupplies = false;
         NativeWadCampaignPreparation::FController CampaignPreparation;
@@ -2224,6 +2226,16 @@ namespace
         TArray<FVector> RetryGroundTrail;
         NativeWadRecoveryDoorReview::FCrossedDoors RetryCrossedDoors;
         NativeWadRecoveryDoorReview::FRetryState RetryDoorState;
+        NativeWadRecoveryTrailReview::FState RetryTrailState;
+        bool bRetryEntranceRested=false;
+        double RetryConfuseAt=0;
+        TWeakObjectPtr<ANativeWadGuardian> RetryPushThreat;
+        int32 RetryPushAttempts=0;
+        double RetryPushAt=0;
+        int32 RetryPushObserved=0,RetryPushNoMotion=0;
+        FVector RetryPushPosition=FVector::ZeroVector;
+        bool bRetryPushAwaiting=false,bRetryPushLaunched=false;
+        int32 RetryPushCastsBefore=0;
         double RetryProgressLogAt=0;
         TSet<TWeakObjectPtr<ANativeWadPickup>> RetryKnownDrops;
         TArray<TWeakObjectPtr<ANativeWadPickup>> RetryDrops;
@@ -2469,6 +2481,16 @@ namespace
 
         bool Finish(ANativeWadPlayer* Player, const TCHAR* Failure = nullptr)
         {
+            if(bL22RecoveryDiagnostic&&Player)
+            {
+                auto Report=NativeWadCampaignRetry::CaptureJson(*Player->GetWorld());
+                if(!Report.IsValid()){Report=MakeShared<FJsonObject>();}
+                Report->SetBoolField(TEXT("route_passed"),Failure==nullptr);
+                Report->SetStringField(TEXT("route_error"),Failure?Failure:TEXT(""));
+                Report->SetStringField(TEXT("scope"),TEXT("Actual earned L22 entry continuation with bounded same-world recovery; stops at first-quest Town return, not a fresh campaign."));
+                FString Text;FJsonSerializer::Serialize(Report.ToSharedRef(),TJsonWriterFactory<>::Create(&Text));
+                FFileHelper::SaveStringToFile(Text,*(FPaths::GetPath(Output)/TEXT("L22-recovery.json")));
+            }
             if (WalkFrameCount > 0)
             {
                 UE_LOG(LogTemp, Display, TEXT("L20 movement timing: %d sampled frames, %d over 100 ms, longest %.1f ms."),
@@ -2497,7 +2519,7 @@ namespace
             }
             if (Failure)
             {
-                if(bWholeCampaign&&Player&&!Player->IsDefeated())
+                if((bWholeCampaign||bL22RecoveryDiagnostic)&&Player&&!Player->IsDefeated())
                 {
                     const bool Saved=Player->SaveWadCheckpoint(TEXT("NativeWadCampaignFailureReview"));
                     UE_LOG(LogTemp,Display,TEXT("Campaign failure checkpoint %s under the normal settled-player save guard."),Saved?TEXT("saved"):TEXT("unavailable"));
@@ -10818,7 +10840,23 @@ namespace
                 // A long L30 chase exposes the entire return to other archers.
                 if (Distance>FMath::Square(150.0)) { return false; }
                 const auto* Deferred=NamedDeferredThreats.Find(&Enemy);
-                if (Deferred&&*Deferred==RouteToken) { return false; }
+                if(Deferred&&*Deferred==RouteToken)
+                {
+                    bool CloseInterceptor=false;
+                    if(CombatLevel&&Current.GetMapName().EndsWith(TEXT("L22"))&&Enemy.GetSourceType()==1019&&Distance<FMath::Square(84.0))
+                    {
+                        const FVector Start=Player.GetActorLocation(),View=Player.GetPawnViewLocation();
+                        const FVector Target=Enemy.GetActorLocation()+FVector::UpVector*Enemy.GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.65;
+                        const FVector Ahead=Start+(Enemy.GetActorLocation()-Start).GetSafeNormal2D()*24.0;
+                        FCollisionQueryParams Query(SCENE_QUERY_STAT(L22CloseInterceptor),false,&Player);Query.bFindInitialOverlaps=false;
+                        FHitResult Melee,Approach;const auto* Capsule=Player.GetCapsuleComponent();
+                        Current.LineTraceSingleByChannel(Melee,View,View+(Target-View).GetClampedToMaxSize(78.0),ECC_Visibility,Query);
+                        const bool Blocked=Current.SweepSingleByChannel(Approach,Start,Ahead,FQuat::Identity,ECC_Pawn,Capsule->GetCollisionShape(),Query,
+                            FCollisionResponseParams(Capsule->GetCollisionResponseToChannels()));
+                        CloseInterceptor=Melee.GetActor()==&Enemy||(SafeCombatGround(**CombatLevel,Player,Ahead)&&!Blocked);
+                    }
+                    if(!CloseInterceptor){return false;}
+                }
                 if (Distance>FMath::Square(84.0)&&CombatLevel)
                 {
                     // A visible shooter can be across a cliff or riverbank.
@@ -16688,6 +16726,99 @@ namespace
             return true;
         }
 
+        bool ControlRecoverySurvival(UWorld& Current,ANativeWadPlayer& Player,const FVector* Pending,FString& Failure)
+        {
+            if(!bNamedCampaign||NativeWadTown::MapNumber(Current.RemovePIEPrefix(Current.GetMapName()))!=22
+                ||NativeWadRules::SchoolForClass(Player.GetCharacterClass())!=NativeWadRules::ESpellSchool::Cleric){return false;}
+            if(bRetryPushAwaiting)
+            {
+                bRetryPushLaunched=Player.GetSuccessfulCasts()>RetryPushCastsBefore;bRetryPushAwaiting=false;
+                UE_LOG(LogTemp,Display,TEXT("Recovery Push request %d native cast confirmed %d; mana %d, feedback %s."),
+                    RetryPushAttempts,bRetryPushLaunched,Player.GetMana(),*Player.GetInteractionMessage());
+            }
+            const auto Heal=[&]()
+            {
+                const FString Runes=Player.GetRunes();const int32 Remaining=Runes==TEXT("45")?1000:Runes==TEXT("4")?1025:1050;
+                if(!Player.HasRune(4)||!Player.HasRune(5)||Player.GetMana()<=Remaining){return false;}
+                Stop(Player);CastCampaignRejuvenate(Player);return true;
+            };
+            if(Player.GetHealth()<Player.GetMaxHealth()/2&&Heal()){return true;}
+            if(Pending&&Player.HasRune(3)&&Player.HasRune(4))
+            {
+                FHitResult Body;
+                if(SweepCampaignWalkObstacle(Player,{ECampaignAction::Walk,*Pending},Body))
+                {
+                    auto* Blocker=Cast<ANativeWadGuardian>(Body.GetActor());
+                    if(Blocker&&!Blocker->IsDefeated()&&!Blocker->IsHidden()
+                        &&(Blocker->GetSourceType()==1019||Blocker->GetSourceType()==33787||Blocker->GetSourceType()==46075)
+                        &&Blocker->GetEncounterProfile().RailStart==Blocker->GetEncounterProfile().RailEnd)
+                    {
+                        if(RetryPushThreat.Get()!=Blocker){RetryPushThreat=Blocker;RetryPushAttempts=0;RetryPushAt=0;RetryPushObserved=0;RetryPushNoMotion=0;}
+                        if(Current.GetTimeSeconds()<RetryPushAt){return false;}
+                        if(RetryPushObserved!=RetryPushAttempts)
+                        {
+                            RetryPushObserved=RetryPushAttempts;
+                            if(bRetryPushLaunched)
+                            {RetryPushNoMotion=FVector::DistSquared(Blocker->GetActorLocation(),RetryPushPosition)<1.0?RetryPushNoMotion+1:0;}
+                            if(RetryPushNoMotion>=2){Failure=TEXT("two ordinary Push casts produced no actual blocker movement");return true;}
+                        }
+                        if(RetryPushAttempts>=12){Failure=TEXT("physical recovery blocker exhausted twelve ordinary owned Push casts");return true;}
+                        const auto* Spell=Algo::FindByPredicate(NativeWadRules::SupportedSpells,[](const NativeWadRules::FWadSpell& Row)
+                            {return Row.School==NativeWadRules::ESpellSchool::Cleric&&FCString::Strcmp(Row.Runes,TEXT("43"))==0;});
+                        if(!Spell){Failure=TEXT("source Cleric Push definition is unavailable");return true;}
+                        const FString PushRunes=Player.GetRunes();const int32 Remaining=Spell->Mana+(PushRunes==TEXT("43")?0:PushRunes==TEXT("4")?25:50);
+                        if(Player.GetMana()>1050+Remaining)
+                        {
+                            Stop(Player);
+                            if(Player.IsInventoryOpen()){Press(Player,EKeys::I);}
+                            else if(PushRunes.IsEmpty()){Press(Player,EKeys::NumPadFour);}
+                            else if(PushRunes==TEXT("4")){Press(Player,EKeys::NumPadThree);}
+                            else if(PushRunes==TEXT("43"))
+                            {
+                                Aim(Player,Blocker->GetActorLocation()+FVector::UpVector*Blocker->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.65);
+                                RetryPushPosition=Blocker->GetActorLocation();
+                                RetryPushCastsBefore=Player.GetSuccessfulCasts();bRetryPushAwaiting=true;bRetryPushLaunched=false;
+                                Press(Player,EKeys::RightMouseButton);RetryPushAt=Current.GetTimeSeconds()+0.75;++RetryPushAttempts;
+                                UE_LOG(LogTemp,Display,TEXT("Recovery requests owned Push 43 against actual capsule blocker %s, type %d, attempt %d/12; acquired %d, no damage or kill claimed."),
+                                    *Blocker->GetActorNameOrLabel(),Blocker->GetSourceType(),RetryPushAttempts,Blocker->HasAcquiredTarget());
+                            }
+                            else{Press(Player,EKeys::BackSpace);}
+                            return true;
+                        }
+                    }
+                }
+            }
+            const FString Runes=Player.GetRunes();const int32 RemainingConfuse=Runes==TEXT("25")?100:Runes==TEXT("2")?125:150;
+            if(Current.GetTimeSeconds()>=RetryConfuseAt&&Player.GetMana()>1050+RemainingConfuse&&Player.HasRune(2)&&Player.HasRune(5))
+            {
+                ANativeWadGuardian* Threat=nullptr;double Nearest=FMath::Square(140.0);
+                for(TActorIterator<ANativeWadGuardian> Enemy(&Current);Enemy;++Enemy)
+                {
+                    const int32 Type=Enemy->GetSourceType();const double Distance=FVector::DistSquared2D(Player.GetActorLocation(),Enemy->GetActorLocation());
+                    if((Type==1019||Type==33787||Type==46075)&&!Enemy->IsDefeated()&&!Enemy->IsHidden()
+                        &&Enemy->HasAcquiredTarget()&&Enemy->CanSeePlayer(Player)&&Distance<Nearest)
+                    {Threat=*Enemy;Nearest=Distance;}
+                }
+                if(Threat)
+                {
+                    Stop(Player);
+                    if(Player.IsInventoryOpen()){Press(Player,EKeys::I);}
+                    else if(Player.GetRunes().IsEmpty()){Press(Player,EKeys::NumPadTwo);}
+                    else if(Player.GetRunes()==TEXT("2")){Press(Player,EKeys::NumPadFive);}
+                    else if(Player.GetRunes()==TEXT("25"))
+                    {
+                        Aim(Player,Threat->GetActorLocation()+FVector::UpVector*Threat->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.65);
+                        Press(Player,EKeys::RightMouseButton);RetryConfuseAt=Current.GetTimeSeconds()+0.75;
+                        UE_LOG(LogTemp,Display,TEXT("Recovery uses owned Confuse 25 against actual nearby %s, type %d; continuing the path between attempts, retaining healing mana."),
+                            *Threat->GetEncounterName(),Threat->GetSourceType());
+                    }
+                    else{Press(Player,EKeys::BackSpace);}
+                    return true;
+                }
+            }
+            return Player.GetHealth()<Player.GetMaxHealth()*3/4&&Heal();
+        }
+
         bool TickCampaignRecovery(UWorld& Current,ANativeWadPlayer& Player,bool& Handled)
         {
             using namespace NativeWadCampaignRetry;
@@ -16700,6 +16831,9 @@ namespace
                 {return Finish(&Player,TEXT("world changed during declared same-map recovery"));}
                 RetryWorld=&Current;RetryGroundTrail.Reset();RetryKnownDrops.Reset();RetryDrops.Reset();
                 RetryCrossedDoors.Reset();RetryDoorState.Reset();RetryProgressLogAt=0;
+                RetryTrailState.Reset();bRetryEntranceRested=false;RetryConfuseAt=0;
+                RetryPushThreat.Reset();RetryPushAttempts=0;RetryPushAt=0;RetryPushObserved=0;RetryPushNoMotion=0;
+                bRetryPushAwaiting=false;bRetryPushLaunched=false;
                 bRetryGroundPath=true;bRetryDeathCaptured=false;
             }
             if(Map<=0){Publish(Current,CampaignRetry,false);return true;}
@@ -16719,7 +16853,9 @@ namespace
             if(Decision.Action==ERetryAction::Stop){return Finish(&Player,*Decision.Reason);}
             if(Decision.Action!=ERetryAction::Continue||bRetryRecovering)
             {
-                Handled=true;ClearCampaignCombatMovement(Player);Stop(Player);SetFlightThrust(Player,false);
+                Handled=true;
+                if(Decision.Action!=ERetryAction::Continue)
+                {ClearCampaignCombatMovement(Player);Stop(Player);SetFlightThrust(Player,false);}
                 if(HeldKey){SendKey(Player,HeldKey.GetValue(),IE_Released);SendKey(Player,EKeys::LeftAlt,IE_Released);HeldKey.Reset();}
             }
             if(Decision.Action==ERetryAction::PressSpace){Press(Player,EKeys::SpaceBar);return true;}
@@ -16730,14 +16866,26 @@ namespace
                 {return Finish(&Player,TEXT("normal revival did not reach the recorded ground-path entrance"));}
                 bRetryRecovering=true;RetryTrailIndex=0;RetryRecoveryStarted=Now;
                 RetryDoorState.Reset();RetryProgressLogAt=0;
+                RetryTrailState.Reset();bRetryEntranceRested=false;RetryConfuseAt=0;
+                RetryPushThreat.Reset();RetryPushAttempts=0;RetryPushAt=0;RetryPushObserved=0;RetryPushNoMotion=0;
+                bRetryPushAwaiting=false;bRetryPushLaunched=false;
                 NamedCombatTarget.Reset();NamedPursuitTarget.Reset();NamedCombatWalk.Reset();
                 CampaignObstacleDetour.Reset();CampaignObstacleAfter.Reset();WalkBlockingEnemy.Reset();
             }
             if(bRetryRecovering)
             {
                 if(Now-RetryRecoveryStarted>120){return Finish(&Player,TEXT("normal breadcrumb/drop recovery exceeded two minutes"));}
+                if(!bRetryEntranceRested)
+                {
+                    if(bNamedCampaign&&RestNamedCharacter(Current,Player)){return true;}
+                    bRetryEntranceRested=true;
+                    UE_LOG(LogTemp,Display,TEXT("Recovery entrance preparation ended through normal rest/safety checks: health %d mana %d; no gear or resources supplied."),Player.GetHealth(),Player.GetMana());
+                }
                 if(Player.IsInventoryOpen()&&(RetryTrailIndex<RetryGroundTrail.Num()||RetryDropIndex<RetryDrops.Num()))
                 {Press(Player,EKeys::I);return true;}
+                FString SurvivalFailure;
+                if(ControlRecoverySurvival(Current,Player,RetryTrailIndex<RetryGroundTrail.Num()?&RetryGroundTrail[RetryTrailIndex]:nullptr,SurvivalFailure))
+                {return SurvivalFailure.IsEmpty()?true:Finish(&Player,*SurvivalFailure);}
                 if(RetryTrailIndex<RetryGroundTrail.Num())
                 {
                     const TActorIterator<ANativeWadLevel> RecoveryLevel(&Current);
@@ -16759,11 +16907,18 @@ namespace
                     if(Now>=RetryProgressLogAt)
                     {
                         RetryProgressLogAt=Now+5.0;
+                        Player.SaveWadCheckpoint(TEXT("NativeWadCampaignRecoveryReview"));
                         UE_LOG(LogTemp,Display,TEXT("Recovery walks breadcrumb %d/%d toward %s from %s; %d actually crossed doors recorded, original route point %d unchanged."),
                             RetryTrailIndex,RetryGroundTrail.Num(),*RetryGroundTrail[RetryTrailIndex].ToCompactString(),*Player.GetActorLocation().ToCompactString(),
                             RetryCrossedDoors.GetKnownCrossed().Num(),NextPoint);
                     }
-                    if(WalkTo(Player,FVector2D(RetryGroundTrail[RetryTrailIndex]),2.0)){++RetryTrailIndex;}
+                    const auto TrailPlan=NativeWadRecoveryTrailReview::Plan(**RecoveryLevel,Player,RetryGroundTrail,RetryTrailState);
+                    RetryTrailIndex=TrailPlan.NextIndex;
+                    if(TrailPlan.bRejected){return Finish(&Player,*TrailPlan.Reason);}
+                    if(TrailPlan.bWait||TrailPlan.bComplete){Stop(Player);return true;}
+                    if(TrailPlan.bBrake){Stop(Player);}
+                    Player.GetController()->SetControlRotation((TrailPlan.SteeringTarget-Player.GetActorLocation()).GetSafeNormal2D().Rotation());
+                    Walk(Player);
                     return true;
                 }
                 if(RetryDropIndex<RetryDrops.Num())
@@ -16785,14 +16940,23 @@ namespace
                 for(int32 I=0;I<RetryBeforeAmmo.Num();++I)
                 {if(Player.GetAmmoReserve(I)!=RetryBeforeAmmo[I]){return Finish(&Player,TEXT("drop recovery did not restore the original loose ammunition"));}}
                 FString GearError;
+                const auto AvailableOwner=[&](const FWadCarriedObjectData& Wanted)->int32
+                {
+                    const int32 Hand=Player.GetMouseHandSlot();const auto* Held=Player.GetCarriedObjectData(Hand);
+                    if(Held&&*Held==Wanted){return Hand;}
+                    for(int32 I=0;I<Player.GetCarriedItems().Num();++I)
+                    {
+                        if(I==Player.GetReadySlot()||Player.IsWornInventorySlot(I)||Player.GetBagLayout().LeaderOf(I)==INDEX_NONE){continue;}
+                        const auto* Object=Player.GetCarriedObjectData(I);if(Object&&*Object==Wanted){return I;}
+                    }
+                    return INDEX_NONE;
+                };
                 const auto RestoreLocation=[&](const FWadCarriedObjectData& Wanted,int32 CurrentSlot,int32 Location,bool Jewelry)
                 {
                     if(Wanted.Type<=0){return CurrentSlot==INDEX_NONE;}
                     const auto* Actual=Player.GetCarriedObjectData(CurrentSlot);
                     if(Actual&&*Actual==Wanted){return true;}
-                    int32 Slot=INDEX_NONE;
-                    for(int32 I=0;I<Player.GetCarriedItems().Num();++I)
-                    {const auto* Object=Player.GetCarriedObjectData(I);if(Object&&*Object==Wanted){Slot=I;break;}}
+                    const int32 Slot=AvailableOwner(Wanted);
                     if(Slot==INDEX_NONE){return false;}
                     if(SelectReviewBagItem(Player,Slot))
                     {
@@ -16815,10 +16979,9 @@ namespace
                 {const auto* Object=Player.GetCarriedObjectData(Slot);return Wanted.Type>0?Object&&*Object==Wanted:Slot==INDEX_NONE;};
                 if(!MatchesOwner(RetryReady,Player.GetReadySlot()))
                 {
-                    if(Player.GetMouseHandItem()!=0){StowReviewMouseHand(Player);return true;}
+                    if(Player.GetMouseHandItem()!=0&&!MatchesOwner(RetryReady,Player.GetMouseHandSlot())){StowReviewMouseHand(Player);return true;}
                     if(RetryReady.Type==0){Player.SwapMouseAndReady();StowReviewMouseHand(Player);return true;}
-                    int32 Slot=INDEX_NONE;for(int32 I=0;I<Player.GetCarriedItems().Num();++I)
-                    {const auto* Object=Player.GetCarriedObjectData(I);if(Object&&*Object==RetryReady){Slot=I;break;}}
+                    const int32 Slot=AvailableOwner(RetryReady);
                     if(Slot==INDEX_NONE){return Finish(&Player,TEXT("normal drop recovery lost the previous ready object's accessory identity"));}
                     if(SelectReviewBagItem(Player,Slot))
                     {
@@ -16832,8 +16995,7 @@ namespace
                 if(!MatchesOwner(RetryHand,Player.GetMouseHandSlot()))
                 {
                     if(RetryHand.Type==0){StowReviewMouseHand(Player);return true;}
-                    int32 Slot=INDEX_NONE;for(int32 I=0;I<Player.GetCarriedItems().Num();++I)
-                    {const auto* Object=Player.GetCarriedObjectData(I);if(Object&&*Object==RetryHand){Slot=I;break;}}
+                    const int32 Slot=AvailableOwner(RetryHand);
                     if(Slot==INDEX_NONE){return Finish(&Player,TEXT("normal drop recovery lost the previous held object's accessory identity"));}
                     if(SelectReviewBagItem(Player,Slot)&&!MatchesOwner(RetryHand,Player.GetMouseHandSlot()))
                     {return Finish(&Player,TEXT("original bag stack cannot expose the required held accessory owner"));}
@@ -16888,7 +17050,7 @@ namespace
             }
             if(bIntegratedPreparationReview&&Current->URL.HasOption(TEXT("WadLoad"))&&!Player->HasRestoredWadCheckpoint())
             {return true;}
-            if(bWholeCampaign)
+            if(bWholeCampaign||bL22RecoveryDiagnostic)
             {
                 bool Handled=false;
                 if(!TickCampaignRecovery(*Current,*Player,Handled)){return false;}
@@ -17498,6 +17660,14 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     const bool bL22Crossing=Mode==TEXT("namedquestl22crossing");
     const bool bL22Finish=Mode==TEXT("namedquestl22finish");
     const bool bIntegratedPreparation=Mode==TEXT("integratedpreparation");
+    const bool bL22RecoveryDiagnostic=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL22Recovery"));
+    if(bL22RecoveryDiagnostic)
+    {
+        FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
+        if(Mode!=TEXT("namedquestl22")||!World||!World->GetMapName().EndsWith(TEXT("L22"))
+            ||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13-"))
+            ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadNamedL22Review")){return false;}
+    }
     const bool bWholeCampaign = bIntegratedPreparation || Mode == TEXT("freshcampaignchain") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume");
     const bool bNamedCampaign = bIntegratedPreparation || bL30Checkpoint || bL22Crossing || bL22Finish || Mode == TEXT("namedcampaign") || Mode == TEXT("namedcampaignchain") || Mode == TEXT("namedcampaignresume") || Mode == TEXT("namedfirstquestresume") || Mode == TEXT("namedcharacterui") || Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal");
     const bool bFreshCampaign = !bIntegratedPreparation&&!bL30Checkpoint&&(Mode == TEXT("freshcampaign") || bWholeCampaign || bNamedCampaign);
@@ -17760,6 +17930,7 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     Review->bCampaignMovementSample = bCampaignMovementSample;
     Review->bFreshCampaign = bFreshCampaign;
     Review->bWholeCampaign = bWholeCampaign;
+    Review->bL22RecoveryDiagnostic=bL22RecoveryDiagnostic;
     Review->bIntegratedPreparationReview=bIntegratedPreparation;
     Review->bNamedCampaign = bNamedCampaign;
     if(bIntegratedPreparation){Review->NamedStage=6;Review->bNamedSuppliesPrepared=true;}

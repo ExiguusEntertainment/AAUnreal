@@ -1,0 +1,146 @@
+#include "NativeWadRecoveryTrailReview.h"
+#include "NativeWadLevel.h"
+#include "NativeWadPlayer.h"
+#include "Components/CapsuleComponent.h"
+#include "Engine/HitResult.h"
+#include "Engine/World.h"
+#include "GameFramework/CharacterMovementComponent.h"
+
+namespace NativeWadRecoveryTrailReview
+{
+    namespace
+    {
+        constexpr double Reach = 2.0, MaximumMove = 24.0, MaximumArc = 32.0;
+        bool FinitePoint(const FVector& Point)
+        { return FMath::IsFinite(Point.X) && FMath::IsFinite(Point.Y) && FMath::IsFinite(Point.Z); }
+        bool ShortMovement(const FVector& Previous, const FVector& Current)
+        { return FinitePoint(Previous) && FinitePoint(Current) && FVector::Dist2D(Previous,Current) <= MaximumMove
+            && FMath::Abs(Current.Z-Previous.Z)<=44.0; }
+        struct FSupport { double Floor=0, Ceiling=0; };
+        bool ReadSupport(ANativeWadLevel& Level, const FVector& Point, FSupport& Out)
+        {
+            const int32 Sector = Level.FindWadSector(FVector2D(Point)); FVector2D Heights;
+            if (Sector == INDEX_NONE || !Level.GetSectorSurfaceHeights(Sector,Heights)) { return false; }
+            const FTransform Transform = Level.GetActorTransform();
+            const FVector Local = Transform.InverseTransformPosition(Point);
+            Out.Floor = Transform.TransformPosition(FVector(Local.X,Local.Y,Level.GetWalkingHeight(Sector))).Z;
+            Out.Ceiling = Transform.TransformPosition(FVector(Local.X,Local.Y,Heights.Y)).Z;
+            return FMath::IsFinite(Out.Floor) && FMath::IsFinite(Out.Ceiling);
+        }
+        bool SupportedPath(ANativeWadLevel& Level, const FVector& Start, const FVector& Target,
+            double HalfHeight, double MaxStep, FSupport& End)
+        {
+            FSupport Previous;
+            if (!ReadSupport(Level,Start,Previous) || !SupportAllows(Previous.Floor,Previous.Ceiling,Previous.Floor,HalfHeight,MaxStep)) { return false; }
+            const int32 Samples = FMath::Max(1,FMath::CeilToInt(FVector::Dist2D(Start,Target)/4.0));
+            for (int32 Index=1;Index<=Samples;++Index)
+            {
+                FSupport Current;
+                if (!ReadSupport(Level,FMath::Lerp(Start,Target,double(Index)/Samples),Current)
+                    || !SupportAllows(Current.Floor,Current.Ceiling,Previous.Floor,HalfHeight,MaxStep)) { return false; }
+                Previous = Current;
+            }
+            End = Previous; return true;
+        }
+    }
+    int32 AdvanceReached(TConstArrayView<FVector> Trail, int32 Pending,
+        const FVector& Previous, const FVector& Current, bool bHavePrevious)
+    {
+        if (Pending<0 || Pending>Trail.Num() || !FinitePoint(Current)
+            || (bHavePrevious && !ShortMovement(Previous,Current))) { return Pending; }
+        const FVector From = bHavePrevious ? Previous : Current;
+        const FVector Movement=Current-From; const double LengthSquared=Movement.SizeSquared(); double PreviousAlong=-1;
+        while (Pending<Trail.Num() && FinitePoint(Trail[Pending])
+            && FMath::PointDistToSegment(Trail[Pending],From,Current)<=Reach)
+        {
+            const double Along=LengthSquared>UE_SMALL_NUMBER
+                ? FMath::Clamp(FVector::DotProduct(Trail[Pending]-From,Movement)/LengthSquared,0.0,1.0) : 1.0;
+            if (Along<PreviousAlong && FVector::Dist(Trail[Pending],Current)>Reach) { break; }
+            PreviousAlong=FMath::Max(PreviousAlong,Along); ++Pending;
+        }
+        return Pending;
+    }
+    bool ChordFollowsTrail(TConstArrayView<FVector> Trail, int32 Pending,
+        int32 TargetIndex, const FVector& Current)
+    {
+        if (Pending<0 || TargetIndex<Pending || !Trail.IsValidIndex(TargetIndex)
+            || TargetIndex-Pending>=128 || !FinitePoint(Current) || !FinitePoint(Trail[TargetIndex])) { return false; }
+        double Arc = 0; FVector Previous = Current;
+        for (int32 Index=Pending;Index<=TargetIndex;++Index)
+        {
+            if (!FinitePoint(Trail[Index])) { return false; }
+            Arc += FVector::Dist(Previous,Trail[Index]); Previous = Trail[Index];
+            if (Arc>MaximumArc || FMath::PointDistToSegment(Trail[Index],Current,Trail[TargetIndex])>Reach) { return false; }
+        }
+        return true;
+    }
+    bool SupportAllows(double Floor, double Ceiling, double PreviousFloor,
+        double CapsuleHalfHeight, double MaxStepHeight)
+    {
+        return FMath::IsFinite(Floor) && FMath::IsFinite(Ceiling) && FMath::IsFinite(PreviousFloor)
+            && FMath::IsFinite(CapsuleHalfHeight) && CapsuleHalfHeight>0
+            && FMath::IsFinite(MaxStepHeight) && MaxStepHeight>=0
+            && FMath::Abs(Floor-PreviousFloor)<=MaxStepHeight
+            && Ceiling-Floor>=CapsuleHalfHeight*2.0+2.5;
+    }
+    FPlan Plan(ANativeWadLevel& Level, const ANativeWadPlayer& Player,
+        TConstArrayView<FVector> Trail, FState& State)
+    {
+        FPlan Result; const FVector Position = Player.GetActorLocation(); Result.SteeringTarget = Position;
+        const auto Reject = [&](const TCHAR* Reason) { Result.bRejected=true; Result.Reason=Reason; Result.NextIndex=State.NextIndex; return Result; };
+        if (Trail.IsEmpty() || State.NextIndex<0 || State.NextIndex>Trail.Num() || !FinitePoint(Position))
+        { return Reject(TEXT("Recovery trail or pending cursor is invalid.")); }
+        if (State.TrailCount==INDEX_NONE) { State.TrailCount=Trail.Num(); State.BoundLevel=&Level; }
+        if (State.TrailCount!=Trail.Num() || State.BoundLevel.Get()!=&Level || Player.GetWorld()!=Level.GetWorld())
+        { return Reject(TEXT("Recovery trail or original world changed during replay.")); }
+        const auto* Movement=Player.GetCharacterMovement(); const auto* Capsule=Player.GetCapsuleComponent();
+        if (Player.IsDefeated() || !Movement || !Capsule || Player.CanFly())
+        { return Reject(TEXT("Grounded recovery lost its actual living walking capsule.")); }
+        if (!Movement->IsMovingOnGround())
+        {
+            if (State.bHavePrevious) { return Reject(TEXT("Recovery left its supported grounded path.")); }
+            Result.bWait=true; Result.Reason=TEXT("Waiting for native entrance landing after Space revival."); return Result;
+        }
+        if (State.bHavePrevious && !ShortMovement(State.PreviousPosition,Position))
+        { return Reject(TEXT("A flight/teleport-sized movement cannot consume recorded breadcrumbs.")); }
+        State.NextIndex=AdvanceReached(Trail,State.NextIndex,State.PreviousPosition,Position,State.bHavePrevious);
+        State.PreviousPosition=Position; State.bHavePrevious=true; Result.NextIndex=State.NextIndex;
+        if (State.NextIndex==Trail.Num())
+        { Result.bComplete=true; Result.Reason=TEXT("Every recorded breadcrumb was physically reached."); return Result; }
+        if (!FinitePoint(Trail[State.NextIndex])) { return Reject(TEXT("Pending recovery breadcrumb is nonfinite.")); }
+        const double Half=Capsule->GetScaledCapsuleHalfHeight(), MaxStep=Movement->MaxStepHeight;
+        FSupport StartSupport;
+        if (!ReadSupport(Level,Position,StartSupport)) { return Reject(TEXT("Current recovery position has no native supporting sector.")); }
+        // A failed farther shortcut only falls back to the pending actual point.
+        // Missing floor/headroom on that immediate path waits instead of steering
+        // into a changed drop, low ceiling or nonexistent sector.
+        FSupport PendingSupport;
+        if (!SupportedPath(Level,Position,Trail[State.NextIndex],Half,MaxStep,PendingSupport))
+        { Result.bWait=true; Result.Reason=TEXT("Pending recorded path currently lacks safe walking support/headroom."); return Result; }
+        Result.TargetIndex=State.NextIndex; Result.SteeringTarget=Trail[State.NextIndex];
+        const auto Shape=FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(),Half);
+        FCollisionQueryParams Query(SCENE_QUERY_STAT(RecoveryRecordedTrail),false,&Player); Query.bFindInitialOverlaps=false;
+        const FCollisionResponseParams Response(Capsule->GetCollisionResponseToChannels());
+        double Arc=0; FVector Previous=Position; bool bClearTarget=false;
+        for (int32 Index=State.NextIndex;Index<Trail.Num() && Index-State.NextIndex<128;++Index)
+        {
+            if (!FinitePoint(Trail[Index])) { return Reject(TEXT("Recovery lookahead contains a nonfinite point.")); }
+            Arc+=FVector::Dist(Previous,Trail[Index]); Previous=Trail[Index]; if (Arc>MaximumArc) { break; }
+            if (!ChordFollowsTrail(Trail,State.NextIndex,Index,Position)) { continue; }
+            FSupport End;
+            if (!SupportedPath(Level,Position,Trail[Index],Half,MaxStep,End)) { continue; }
+            const FVector Target(Trail[Index].X,Trail[Index].Y,Position.Z+End.Floor-StartSupport.Floor);
+            FHitResult Hit;
+            if (Player.GetWorld()->SweepSingleByChannel(Hit,Position,Target,FQuat::Identity,ECC_Pawn,Shape,Query,Response)
+                || Player.GetWorld()->OverlapBlockingTestByChannel(Target,FQuat::Identity,ECC_Pawn,Shape,Query,Response)) { continue; }
+            Result.TargetIndex=Index; Result.SteeringTarget=Trail[Index]; bClearTarget=true;
+        }
+        const FVector Heading=(Result.SteeringTarget-Position).GetSafeNormal2D();
+        const FVector Velocity=Movement->Velocity.GetSafeNormal2D();
+        Result.bBrake=!bClearTarget || (Movement->Velocity.SizeSquared2D()>100
+            && FVector::DotProduct(Heading,Velocity)<0.85);
+        Result.Reason=bClearTarget ? TEXT("Follow a capsule-clear supported chord of the actually recorded path without resetting velocity.")
+            : TEXT("Brake and approach only the next recorded point; no safe farther chord is available.");
+        return Result;
+    }
+}

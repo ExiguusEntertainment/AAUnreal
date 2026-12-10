@@ -1,0 +1,49 @@
+﻿{
+    "doorGuardVerifiedInFreshRun":  true,
+    "actualEntryCheckpoint":  "NativeWadNamedL22Review",
+    "complete":  false,
+    "passed":  false,
+    "postRevivalWorldSaved":  false,
+    "completedQuestReturns":  0,
+    "freshCampaignLaunches":  1,
+    "checkpointHashes":  [
+                             {
+                                 "sha256":  "B74B1A4DF0C97B57A980958F3B843AF2FA42F1B99BD2578AFE970DD8FF784D33",
+                                 "name":  "NativeWadCharacter0.sav"
+                             },
+                             {
+                                 "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1",
+                                 "name":  "NativeWadCharacterRoster.sav"
+                             },
+                             {
+                                 "sha256":  "B74B1A4DF0C97B57A980958F3B843AF2FA42F1B99BD2578AFE970DD8FF784D33",
+                                 "name":  "NativeWadNamedL22Review.sav"
+                             }
+                         ],
+    "failurePosition":  [
+                            -1061.643,
+                            2084.243,
+                            36.939
+                        ],
+    "fullRecoveryCompleted":  false,
+    "defeats":  2,
+    "previouslyCrossedDoorsReopened":  [
+                                           134,
+                                           194,
+                                           63,
+                                           199,
+                                           200,
+                                           64,
+                                           21,
+                                           16
+                                       ],
+    "mapOrder":  [
+                     30,
+                     301,
+                     531,
+                     31,
+                     22
+                 ],
+    "failure":  "Second defeat during unfinished unarmed recovery; dense breadcrumb driver repeatedly stopped velocity and bypassed normal survival controls",
+    "normalRevivalObserved":  true
+}
