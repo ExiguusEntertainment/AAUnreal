@@ -228,6 +228,16 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAWadPersistenceUnicodeText,
 bool FAAWadPersistenceUnicodeText::RunTest(const FString& Parameters)
 {
     AAOriginalPersistenceRetryTests::FLockedFile Fixture;
+    const FString Directory = Fixture.Path + TEXT(".reports");
+    const FString Nested = Directory / TEXT("nested");
+    Fixture.Path = Nested / TEXT("Report.json");
+    ON_SCOPE_EXIT
+    {
+        IFileManager::Get().Delete(*Fixture.Path, false, true);
+        IFileManager::Get().DeleteDirectory(*Nested, false, false);
+        IFileManager::Get().DeleteDirectory(*Directory, false, false);
+    };
+    TestFalse(TEXT("Report parent directory does not already exist"), IFileManager::Get().DirectoryExists(*Nested));
     for (const FString& Text : {FString(TEXT("{\"name\":\"Pr\u00eatre \u03a9\",\"complete\":false}\n")),
         FString(TEXT("{\"complete\":true}\n"))})
     {

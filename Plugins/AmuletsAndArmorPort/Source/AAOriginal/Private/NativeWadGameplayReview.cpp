@@ -45,6 +45,7 @@
 #include "NativeWadRecoveryTrailReview.h"
 #include "NativeWadRestReview.h"
 #include "NativeWadSpellRetryReview.h"
+#include "NativeWadPersistenceRetry.h"
 #include "NativeWadTownLedger.h"
 #include "Json.h"
 #include "Sound/SoundWave.h"
@@ -2516,7 +2517,7 @@ namespace
                 Report->SetStringField(TEXT("route_error"),Failure?Failure:TEXT(""));
                 Report->SetStringField(TEXT("scope"),TEXT("Actual earned L22 entry continuation with bounded same-world recovery; stops at first-quest Town return, not a fresh campaign."));
                 FString Text;FJsonSerializer::Serialize(Report.ToSharedRef(),TJsonWriterFactory<>::Create(&Text));
-                FFileHelper::SaveStringToFile(Text,*(FPaths::GetPath(Output)/TEXT("L22-recovery.json")));
+                NativeWadPersistenceRetry::SaveText(Text,FPaths::GetPath(Output)/TEXT("L22-recovery.json"));
             }
             if (WalkFrameCount > 0)
             {
@@ -2892,7 +2893,7 @@ namespace
             Proof->SetNumberField(TEXT("sweep_distance"),Hit.Distance);Proof->SetNumberField(TEXT("normal_E_reopens"),L22CrossingReopens);
             Proof->SetNumberField(TEXT("controlled_pause_after_open_seconds"),bL22CrossingObserveOnly?4:0);
             FString Text;FJsonSerializer::Serialize(Proof,TJsonWriterFactory<>::Create(&Text));
-            if(!FFileHelper::SaveStringToFile(Text,*FPaths::ChangeExtension(Output,TEXT("json"))))
+            if(!NativeWadPersistenceRetry::SaveText(Text,FPaths::ChangeExtension(Output,TEXT("json"))))
             {return Finish(&Player,TEXT("could not write focused L22 crossing proof"));}
             TraceL22Crossing(Level,Player,Crossed?TEXT("crossed"):TEXT("reproduced"),true);
             UE_LOG(LogTemp,Display,TEXT("Focused L22 crossing %s; stopped with the actual source state saved."),Crossed?TEXT("passed"):TEXT("reproduced closed door"));
@@ -7562,6 +7563,13 @@ namespace
         bool ControlOptionalCampaignWalkEncounter(ANativeWadPlayer& Player, const FCampaignAction& Step)
         {
             if(Player.GetCharacterMovement()->IsFalling()&&!Player.CanFly()){return false;}
+            // L10's source Orange Wizard missile deals more than the old
+            // 1050-HP healing trigger. Yield to the ordinary Walk/combat supply
+            // input sequence before selecting another optional Confuse target.
+            if (CampaignRoute && CampaignRoute->Map == 10 && Step.Action == ECampaignAction::Walk
+                && Player.GetHealth() < FMath::Min(2300, Player.GetMaxHealth() * 3 / 4)
+                && (Player.GetItemCount(GreaterHealingPotion) > 0 || Player.GetItemCount(HealingPotion) > 0))
+            { return false; }
             const double Now = Player.GetWorld()->GetTimeSeconds();
             const bool ControlledAction=CampaignRoute&&CampaignRoute->Map==72
                 &&(Step.Action==ECampaignAction::Fly||Step.Action==ECampaignAction::Teleport)
@@ -8154,7 +8162,7 @@ namespace
                     }
                 }
                 const bool bElmore = CampaignRoute->Quest == 2;
-                const bool bRangedApproach = CampaignRoute->Map == 41 || CampaignRoute->Map == 70 || CampaignRoute->Map == 71
+                const bool bRangedApproach = CampaignRoute->Map == 10 || CampaignRoute->Map == 41 || CampaignRoute->Map == 70 || CampaignRoute->Map == 71
                     || CampaignRoute->Map == 61 || CampaignRoute->Map == 40;
                 const int32 Potion = Player.GetItemCount(GreaterHealingPotion) > 0 ? GreaterHealingPotion : HealingPotion;
                 const int32 HealBelow = CampaignRoute->Map == 73 || CampaignRoute->Map == 51 || CampaignRoute->Map == 44 || bRangedApproach
@@ -9285,7 +9293,7 @@ namespace
                     PreparationDecisions.Add(MakeShared<FJsonValueObject>(Row));
                     auto Audit=MakeShared<FJsonObject>();Audit->SetArrayField(TEXT("decisions"),PreparationDecisions);
                     FString Text;FJsonSerializer::Serialize(Audit,TJsonWriterFactory<>::Create(&Text));
-                    if(!FFileHelper::SaveStringToFile(Text,*(FPaths::GetPath(Output)/TEXT("Campaign-preparation.json"))))
+                    if(!NativeWadPersistenceRetry::SaveText(Text,FPaths::GetPath(Output)/TEXT("Campaign-preparation.json")))
                     {return Finish(&Player,TEXT("could not persist automatic preparation decision"));}
                     if(Prepared.State==EState::Stopped){return Finish(&Player,*Prepared.Reason);}
                     if(Prepared.State==EState::Ready){bCampaignBoughtSupplies=true;return true;}
@@ -9353,7 +9361,7 @@ namespace
                     }
                     UE_LOG(LogTemp, Display, TEXT("Verified campaign quest %d turn-in: %d gold, %d experience."),
                         Reward->Quest, Reward->Gold, Reward->Experience);
-                    if (bIntegratedPreparationReview && (IntegratedPreparationTarget == 2 || IntegratedPreparationTarget == 4)
+                    if (bIntegratedPreparationReview && (IntegratedPreparationTarget == 2 || IntegratedPreparationTarget == 3 || IntegratedPreparationTarget == 4)
                         && Reward->Quest == IntegratedPreparationTarget)
                     {
                         auto Proof = MakeShared<FJsonObject>();
@@ -9362,14 +9370,14 @@ namespace
                         Proof->SetBoolField(TEXT("passed"), true); Proof->SetBoolField(TEXT("complete"), true);
                         Proof->SetObjectField(TEXT("town_transactions"), Ledger);
                         FString Text; FJsonSerializer::Serialize(Proof, TJsonWriterFactory<>::Create(&Text));
-                        const TCHAR* ReportName = IntegratedPreparationTarget == 2
-                            ? TEXT("ElmorePreparation-journey.json") : TEXT("TemplePreparation-journey.json");
-                        if (!FFileHelper::SaveStringToFile(Text, *(FPaths::GetPath(Output) / ReportName)))
+                        const TCHAR* ReportName = IntegratedPreparationTarget == 2 ? TEXT("ElmorePreparation-journey.json")
+                            : IntegratedPreparationTarget == 3 ? TEXT("UndeadPreparation-journey.json") : TEXT("TemplePreparation-journey.json");
+                        if (!NativeWadPersistenceRetry::SaveText(Text, FPaths::GetPath(Output) / ReportName))
                         { return Finish(&Player, TEXT("could not persist the actual preparation transactions")); }
                         UE_LOG(LogTemp, Display, TEXT("Prepared %s journey completed through original Store purchases and all %s maps; stopping after %s Town return."),
-                            IntegratedPreparationTarget == 2 ? TEXT("Elmore") : TEXT("Temple"),
+                            IntegratedPreparationTarget == 2 ? TEXT("Elmore") : IntegratedPreparationTarget == 3 ? TEXT("Undead") : TEXT("Temple"),
                             IntegratedPreparationTarget == 2 ? TEXT("six") : TEXT("four"),
-                            IntegratedPreparationTarget == 2 ? TEXT("Elmore") : TEXT("Astarte"));
+                            IntegratedPreparationTarget == 2 ? TEXT("Elmore") : IntegratedPreparationTarget == 3 ? TEXT("Undead") : TEXT("Astarte"));
                         return Finish(&Player);
                     }
                     if (bWholeCampaign && Reward->Quest < UE_ARRAY_COUNT(CampaignQuests))
@@ -14942,7 +14950,7 @@ namespace
                 if(Image<0||!State()||!Page(1)){return Finish(&Player,TEXT("original shield image or spatial state invalid before travel"));}
                 InventoryGridExpected=Encode();
                 IFileManager::Get().MakeDirectory(*FPaths::GetPath(Manifest),true);
-                if(!FFileHelper::SaveStringToFile(InventoryGridExpected,*Manifest)
+                if(!NativeWadPersistenceRetry::SaveText(InventoryGridExpected,Manifest)
                     ||!Player.SaveWadCheckpoint(TEXT("NativeWadInventoryGridL30Review")))
                 {return Finish(&Player,TEXT("could not save exact inventory-grid fixture evidence"));}
                 ClickReviewPoint(Player,{310,9});
@@ -18226,8 +18234,10 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     const bool bL22Crossing=Mode==TEXT("namedquestl22crossing");
     const bool bL22Finish=Mode==TEXT("namedquestl22finish");
     const bool bTemplePreparation=Mode==TEXT("templepreparedchain");
-    const int32 PreparationReviewTarget = bTemplePreparation ? 4 : Mode == TEXT("elmorepreparedchain") ? 2 : 6;
-    const bool bIntegratedPreparation=bTemplePreparation||Mode==TEXT("elmorepreparedchain")||Mode==TEXT("integratedpreparation");
+    const int32 PreparationReviewTarget = bTemplePreparation ? 4 : Mode == TEXT("elmorepreparedchain") ? 2
+        : Mode == TEXT("undeadpreparedchain") ? 3 : 6;
+    const bool bIntegratedPreparation=bTemplePreparation||Mode==TEXT("elmorepreparedchain")
+        ||Mode==TEXT("undeadpreparedchain")||Mode==TEXT("integratedpreparation");
     const bool bL22RecoveryDiagnostic=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL22Recovery"));
     if(bL22RecoveryDiagnostic)
     {

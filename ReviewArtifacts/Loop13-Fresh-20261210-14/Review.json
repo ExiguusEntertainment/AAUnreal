@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "scope": "Incomplete continuous fresh campaign. Three distinct original quests succeeded, including the full six-map Elmore route and source Orb954 turn-in. Two additional earned Andrew funding replays succeeded. After the quest2 Town return, writing the next automatic preparation decision failed. No quest3 departure, full campaign or final reload is claimed.",
+  "source_commit": "320c3b5584167f4bc2b2494218cfd18d87a0898b",
+  "executable_sha256": "4D1FA56627BAA039E3F362940E98D0598114578E9A4A20152C4EF5A405C1A93D",
+  "persisted_provenance": {
+    "file": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-14/Loop13-campaign-state.json",
+      "sha256": "3a0dec2ac959f592a1f8f11af51fa297abc85521980136d77362909bebc5e87f"
+    },
+    "ordered_map_entries": [
+      30,
+      301,
+      531,
+      31,
+      22,
+      25,
+      20,
+      60,
+      25,
+      20,
+      60,
+      25,
+      20,
+      60,
+      64,
+      65,
+      34,
+      151,
+      152,
+      153
+    ],
+    "map_entry_count": 20,
+    "unique_map_count": 14,
+    "successful_return_runs": [
+      {
+        "quest": 0,
+        "run": 0,
+        "last_map": 22,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          30,
+          301,
+          531,
+          31,
+          22
+        ],
+        "gold_reward": 10,
+        "xp_reward": 0,
+        "xp_before": 41950,
+        "wallet_before": 5,
+        "xp_after": 41950,
+        "wallet_after": 1005
+      },
+      {
+        "quest": 1,
+        "run": 1,
+        "last_map": 60,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          25,
+          20,
+          60
+        ],
+        "gold_reward": 20,
+        "xp_reward": 0,
+        "xp_before": 42585,
+        "wallet_before": 705,
+        "xp_after": 42585,
+        "wallet_after": 2705
+      },
+      {
+        "quest": 1,
+        "run": 2,
+        "last_map": 60,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          25,
+          20,
+          60
+        ],
+        "gold_reward": 20,
+        "xp_reward": 0,
+        "xp_before": 46112,
+        "wallet_before": 2705,
+        "xp_after": 46112,
+        "wallet_after": 4705
+      },
+      {
+        "quest": 1,
+        "run": 3,
+        "last_map": 60,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          25,
+          20,
+          60
+        ],
+        "gold_reward": 20,
+        "xp_reward": 0,
+        "xp_before": 49245,
+        "wallet_before": 4705,
+        "xp_after": 49245,
+        "wallet_after": 6705
+      },
+      {
+        "quest": 2,
+        "run": 4,
+        "last_map": 153,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          64,
+          65,
+          34,
+          151,
+          152,
+          153
+        ],
+        "gold_reward": 0,
+        "xp_reward": 150000,
+        "xp_before": 122363,
+        "wallet_before": 1005,
+        "xp_after": 272363,
+        "wallet_after": 1005
+      }
+    ],
+    "successful_return_run_count": 5,
+    "distinct_successful_quest_ids": [
+      0,
+      1,
+      2
+    ],
+    "actual_additional_Andrew_funding_replays": 2,
+    "observed_defeats": [
+      {
+        "quest": 0,
+        "run": 0,
+        "map": 22,
+        "revived": true,
+        "xp": 32111,
+        "wallet_after_defeat": 0,
+        "bank": 0,
+        "wallet_after_revival": 0
+      }
+    ],
+    "completed_same_world_recoveries": 1,
+    "persisted_error_field": ""
+  },
+  "Elmore_completion": {
+    "maps": [
+      64,
+      65,
+      34,
+      151,
+      152,
+      153
+    ],
+    "actual954collected_and_consumed": true,
+    "native_reward_log": "[2026.12.10-15.48.20:481][ 81]LogTemp: Display: Verified campaign quest 2 turn-in: 0 gold, 150000 experience.",
+    "quest_xp_before": 122363,
+    "quest_xp_after": 272363,
+    "source_xp_reward": 150000,
+    "source_gold_reward": 0,
+    "wallet_before": 1005,
+    "wallet_after": 1005,
+    "saved_Town2_state": {
+      "package": "/Game/Maps/WadTown",
+      "health": 3399,
+      "mana": 5010,
+      "xp": 272363,
+      "level": 5,
+      "class": 4,
+      "slot": 0,
+      "name": "Loop9 Priest?",
+      "defeated": false,
+      "orb954_count": 0
+    }
+  },
+  "failure": {
+    "stage": 0,
+    "point": 0,
+    "location": "WadTown after successful quest2 return",
+    "native_log": "[2026.12.10-15.48.20:534][ 91]LogTemp: Error: Native WAD walk review failed at stage 0, point 0 (X=0.000 Y=0.000 Z=0.000): could not persist automatic preparation decision",
+    "operation": "Raw FFileHelper::SaveStringToFile of Campaign-preparation.json in the automatic preparation controller.",
+    "OS_error_captured": false,
+    "prior_preparation_JSON_preserved": true,
+    "last_persisted_preparation_decision": {
+      "target": 2,
+      "completed_replays": 2,
+      "decision": "Ready"
+    },
+    "canonical_and_failure_checkpoint_succeeded": true,
+    "canonical_identical_to_failure_checkpoint": true,
+    "canonical_identical_to_Town2": false,
+    "saved_failure_state": {
+      "package": "/Game/Maps/WadTown",
+      "health": 3399,
+      "mana": 5010,
+      "xp": 272363,
+      "level": 5,
+      "class": 4,
+      "slot": 0,
+      "name": "Loop9 Priest?",
+      "defeated": false,
+      "orb954_count": 0
+    },
+    "scope": "The earlier successful Town2 result alias and later normal failure alias are both genuine. They have equal earned XP and consumed objective but are not asserted byte-identical because normal result dismissal/timing may differ. The failure is in preparation-report persistence, not a lost quest reward or player defeat."
+  },
+  "archived_aliases": [
+    "NativeWadCampaignFailureReview",
+    "NativeWadCharacter0",
+    "NativeWadCharacterRoster",
+    "NativeWadCampaignTown2Review",
+    "NativeWadCampaignTown1Review",
+    "NativeWadFreshCampaignTown0",
+    "NativeWadCampaignL64Review",
+    "NativeWadCampaignL65Review",
+    "NativeWadCampaignL34Review",
+    "NativeWadCampaignL151Review",
+    "NativeWadCampaignL152Review",
+    "NativeWadCampaignL153Review",
+    "NativeWadCampaignL60Review",
+    "NativeWadCampaignL34ReturnReview"
+  ],
+  "checkpoint_sources_unchanged": true,
+  "existing_evidence_files_unchanged": true,
+  "evidence": {
+    "native_log": {
+      "path": "Saved/Logs/Loop13-Fresh-20261210-14-Campaign.log",
+      "sha256": "d8edd1fa633b98a1305164cca85f819468118e5bbe9377b6ffc4cde786c4782b"
+    },
+    "filtered_events": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-14/Events.log",
+      "sha256": "ae62f244b56145672da1a494a182a3c178454cd9f9efba0bb095152074f82fdf"
+    },
+    "filtered_event_lines": 4500,
+    "save_hashes": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-14/SaveHashes.json",
+      "sha256": "db3212e6fd56577740515fd17d5ef4dd00a32f98dd1bd299b4c703f64b3910bf"
+    },
+    "invocation": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-14/Invocation.json",
+      "sha256": "bca4a46a117940718e5f37f82ec8379076b034b52be106c93960fe4099c215cb"
+    },
+    "process": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-14/Campaign-process.json",
+      "sha256": "ac76eb42628f616b41fe396bc0563f6111f6b22178ee96537d9a64790fee3987"
+    },
+    "preparation": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-14/Campaign-preparation.json",
+      "sha256": "0dfc2ae7aec955ab5b4b9c294fc7917e9d57bd68f00189360802a07c3f178b5d"
+    }
+  },
+  "later_GameplayReview_SaveText_conversion_exercised": false,
+  "final_reload_performed": false,
+  "archived_utc": "2026-12-10T15:53:23.328050+00:00"
+}

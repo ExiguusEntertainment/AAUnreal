@@ -144,6 +144,11 @@ namespace NativeWadPersistenceRetry
 
     inline bool SaveText(const FString& Text, const FString& Path)
     {
+        if (!IFileManager::Get().MakeDirectory(*FPaths::GetPath(FPaths::ConvertRelativePathToFull(Path)), true))
+        {
+            UE_LOG(LogTemp, Error, TEXT("Could not create report directory for %s; no report replaced."), *Path);
+            return false;
+        }
 #if PLATFORM_WINDOWS
         const FTCHARToUTF8 Encoded(*Text);
         TArray<uint8> Bytes;

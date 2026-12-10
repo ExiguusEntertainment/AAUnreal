@@ -1,0 +1,37 @@
+﻿[
+    {
+        "name":  "NativeWadCampaignL10Review.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\UndeadPreparation-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL10Review.sav",
+        "sha256":  "B2FD7C03FACEE952ACFEAAC8F405DD4852AB7510E63AC8A68C15BD4D03CD9E37"
+    },
+    {
+        "name":  "NativeWadCampaignL231Review.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\UndeadPreparation-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL231Review.sav",
+        "sha256":  "1FA591FE4D2EB061F87F522318E2265B2834937C6903959EDA184B3CB1E81331"
+    },
+    {
+        "name":  "NativeWadCampaignL75Review.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\UndeadPreparation-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL75Review.sav",
+        "sha256":  "6D7C9C2980B1D9FB2BE9A904571516737D30638A7D3CC87F15140F7DD7B101E0"
+    },
+    {
+        "name":  "NativeWadCampaignTown1Review.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\UndeadPreparation-20261210-01\\Checkpoints\\Final\\NativeWadCampaignTown1Review.sav",
+        "sha256":  "16C311B6F38F4C9ABB57BF94A3B6CD5F6367BB443A6C651B3869034717FC715C"
+    },
+    {
+        "name":  "NativeWadCampaignTown2Review.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\UndeadPreparation-20261210-01\\Checkpoints\\Final\\NativeWadCampaignTown2Review.sav",
+        "sha256":  "E1E2901F59DC5163B2A6E2DF8726239CB80F592493C6075CCEC38AE821B8B4D8"
+    },
+    {
+        "name":  "NativeWadCharacter0.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\UndeadPreparation-20261210-01\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+        "sha256":  "068EC71A64B5B0E418977F0B94EA74B35F51FB0401C9E45B1699B7A358A2F6E8"
+    },
+    {
+        "name":  "NativeWadCharacterRoster.sav",
+        "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\UndeadPreparation-20261210-01\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+        "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+    }
+]

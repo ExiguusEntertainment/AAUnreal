@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "passed": true,
+  "complete": true,
+  "scope": "Independent earned Fresh13 L60 failure-checkpoint continuation: normal regeneration and repeated source-cost casts, successful Lavawalk, remaining actual L60 route and original Andrew Town return. Not a fresh campaign, Elmore continuation, full campaign or independent reload proof.",
+  "original_report": {
+    "path": "ReviewArtifacts/L60SpellRetry-20261210-02/Review.json",
+    "sha256": "54CEE65D0311480C2DC39EFA7D236FB5026B7225E7AECF0ED57AC703384F2765"
+  },
+  "original_report_unchanged": true,
+  "invocation": {
+    "path": "ReviewArtifacts/L60SpellRetry-20261210-02/Invocation.json",
+    "sha256": "9EDF56996C9CC0AD30190E651482CA14C69E09A9A447281E433EA34F06104541"
+  },
+  "source_commit": "3f219a39816919c618ea896c624dd36151225abb",
+  "source_profiles_unchanged": true,
+  "source_files_verified": [
+    {
+      "name": "NativeWadCampaignFailureReview.sav",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-13Profile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "sha256": "613AD79F6A64EA6819CC9CF8F38160E31FDCA4B16E9207B1AF5431CD07058229"
+    },
+    {
+      "name": "NativeWadCharacter0.sav",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-13Profile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "sha256": "613AD79F6A64EA6819CC9CF8F38160E31FDCA4B16E9207B1AF5431CD07058229"
+    },
+    {
+      "name": "NativeWadCharacterRoster.sav",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-13Profile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+      "sha256": "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+    }
+  ],
+  "candidate_source_hashes_verified": [
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+      "exists": true,
+      "sha256": "AD560A34AB28F6C01149285F887892753E8AF3AB0118C162B46B0EE15F422D67"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadSpellRetryReview.h",
+      "exists": true,
+      "sha256": "680E0AE9263BA65D22443F0FE987BB5959407FA1BFA07E0B4CB9A273B519F508"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_SpellRetryReviewTests.cpp",
+      "exists": true,
+      "sha256": "63E18A385C681CD44C0DE189D3CB9096391E293E7EECE4F92F654C0F29CFE0AF"
+    }
+  ],
+  "executable_sha256_verified": "4D1FA56627BAA039E3F362940E98D0598114578E9A4A20152C4EF5A405C1A93D",
+  "exact_paks_filename_set_and_hashes_verified": true,
+  "archive_files": [
+    {
+      "name": "global.ucas",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-LavaRetry-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+      "sha256": "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+    },
+    {
+      "name": "global.utoc",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-LavaRetry-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+      "sha256": "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+    },
+    {
+      "name": "UnrealAA-Windows.pak",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-LavaRetry-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+      "sha256": "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+    },
+    {
+      "name": "UnrealAA-Windows.ucas",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-LavaRetry-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+      "sha256": "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+    },
+    {
+      "name": "UnrealAA-Windows.utoc",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-LavaRetry-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+      "sha256": "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+    }
+  ],
+  "native_log": {
+    "path": "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/L60SpellRetry-20261210-02-Journey.log",
+    "sha256": "53AAA540001E2214899F9EC5A6FC0E63F594B8099B5BB32A90DA08AD5BD003A0"
+  },
+  "process": {
+    "pid": 23284,
+    "native_launches": 1,
+    "initial_map_and_alias": "/Game/Maps/L60?WadLoad=NativeWadCampaignFailureReview"
+  },
+  "initial_state": {
+    "health": 1792,
+    "mana": 990,
+    "xp": 42819,
+    "class": 4,
+    "slot": 0,
+    "name": "Loop9 Priest?",
+    "source_failure_hash": "613AD79F6A64EA6819CC9CF8F38160E31FDCA4B16E9207B1AF5431CD07058229",
+    "native_resume": "[2026.12.10-15.32.49:243][  2]LogTemp: Display: Resumed the actual L60 Lavawalk failure checkpoint at action 30, mana 990, position V(X=2652.87, Y=-201.63, Z=64.41)."
+  },
+  "ordinary_retry_proof": {
+    "normal_mana_wait_samples": [
+      {
+        "after_casts": 0,
+        "mana": 990,
+        "max_mana": 4470
+      },
+      {
+        "after_casts": 0,
+        "mana": 1646,
+        "max_mana": 4470
+      },
+      {
+        "after_casts": 0,
+        "mana": 2300,
+        "max_mana": 4470
+      },
+      {
+        "after_casts": 0,
+        "mana": 3172,
+        "max_mana": 4470
+      },
+      {
+        "after_casts": 0,
+        "mana": 3823,
+        "max_mana": 4470
+      },
+      {
+        "after_casts": 4,
+        "mana": 1395,
+        "max_mana": 4470
+      },
+      {
+        "after_casts": 4,
+        "mana": 2261,
+        "max_mana": 4470
+      },
+      {
+        "after_casts": 4,
+        "mana": 2909,
+        "max_mana": 4470
+      },
+      {
+        "after_casts": 4,
+        "mana": 3557,
+        "max_mana": 4470
+      },
+      {
+        "after_casts": 4,
+        "mana": 4418,
+        "max_mana": 4470
+      },
+      {
+        "after_casts": 8,
+        "mana": 1825,
+        "max_mana": 4470
+      },
+      {
+        "after_casts": 8,
+        "mana": 2469,
+        "max_mana": 4470
+      },
+      {
+        "after_casts": 8,
+        "mana": 3325,
+        "max_mana": 4470
+      },
+      {
+        "after_casts": 8,
+        "mana": 3967,
+        "max_mana": 4470
+      }
+    ],
+    "cast_input_mana": [
+      {
+        "cast": 1,
+        "mana": 4395
+      },
+      {
+        "cast": 2,
+        "mana": 3645
+      },
+      {
+        "cast": 3,
+        "mana": 2895
+      },
+      {
+        "cast": 4,
+        "mana": 2145
+      },
+      {
+        "cast": 5,
+        "mana": 4395
+      },
+      {
+        "cast": 6,
+        "mana": 3645
+      },
+      {
+        "cast": 7,
+        "mana": 2895
+      },
+      {
+        "cast": 8,
+        "mana": 2145
+      },
+      {
+        "cast": 9,
+        "mana": 4395
+      },
+      {
+        "cast": 10,
+        "mana": 3645
+      }
+    ],
+    "paid_fizzle_count_before_success": 9,
+    "observed_successful_input": 10,
+    "consecutive_fizzle_mana_debit": 750,
+    "successful_cast_cost": 1500,
+    "success_log": "[2026.12.10-15.33.17:856][564]LogTemp: Display: Cast Lavawalk for 1500 mana.",
+    "scope": "Input1/2/3/4 and5/6/7/8 show exact750-mana drops after each prior fizzle; normal regeneration resumes when depleted. Input9 fizzles at4395 then input10 starts at3645 and successfully casts for1500. The review policy uses normal rune/right-button input and observes regeneration; no stat/mana/position/RNG setter is introduced by the reviewed retry helper."
+  },
+  "earned_return": {
+    "necklace_events": [
+      "[2026.12.10-15.33.39:635][ 79]LogTemp: Display: Verified the original Necklace of Andrew pickup."
+    ],
+    "reward_log": "[2026.12.10-15.33.40:541][465]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.",
+    "source_gold_reward": 20,
+    "source_quest_xp_reward": 0,
+    "defeats": 0,
+    "final_xp": 45959,
+    "identity_matches_source": true,
+    "canonical_equals_actual_Town1": true,
+    "checkpoint_manifest": {
+      "path": "ReviewArtifacts/L60SpellRetry-20261210-02/CheckpointHashes.json",
+      "sha256": "D0546F461E3E6ADE5F6B25E1C4C23AA26B9570F6A65AB38232D101CF9B902DF8"
+    },
+    "scope": "Exact reward and consumed objective are validated by the normal Town return controller before its Town1 save; total final XP may include real route combat."
+  },
+  "earlier_setup_failure": {
+    "report": {
+      "path": "ReviewArtifacts/L60SpellRetry-20261210-01/Review.json",
+      "sha256": "0BCFC030BB018ACB4BEF0FBBFB929BAB6AE710C9E5A14137D2258EB12EBAFB54"
+    },
+    "passed": false,
+    "native_launches": 0,
+    "separate_from_successful_native_run": true,
+    "scope": "Attempt01 failed during PowerShell setup; its original failed report is retained. It is not a native gameplay failure or a passing native retry."
+  },
+  "builds": [
+    {
+      "path": "Saved/Logs/Loop13-LavaRetry-Editor-Build.log",
+      "sha256": "D72B3A1B2B882CA77078B873FC67FD3E1BD3E23783E65829EBA70CFA7B0E5EF4"
+    },
+    {
+      "path": "Saved/Logs/Loop13-LavaRetry-Game-Build.log",
+      "sha256": "F5866BF89B76D3D9D994F9DCB653A8714BFD877F4333136853919F3FA2281094"
+    }
+  ],
+  "regression": {
+    "file": {
+      "path": "Saved/Logs/Loop13-LavaRetry-WAD.log",
+      "sha256": "D192E7C5F94F8A65A19440C77D8EF68CE753F59918121CE6AC1E5BBAEEB98CF7"
+    },
+    "tests": 283,
+    "success": 283,
+    "failure": 0
+  },
+  "independent_reload": false,
+  "reviewed_utc": "2026-12-10T15:35:37.287956+00:00"
+}
