@@ -1,0 +1,34 @@
+﻿{
+    "routePoint":  75,
+    "completedQuestReturns":  0,
+    "actualFailedWorldSaved":  true,
+    "failure":  "Required exact death-site breadcrumb before normal nearby item pickup, then exhausted Push bound on solid body",
+    "passed":  false,
+    "defeats":  1,
+    "scope":  "Fresh campaign reached L22; actual same-world revival and nearly complete ground retrace; exact gear recovery not completed",
+    "breadcrumb":  6879,
+    "breadcrumbCount":  6924,
+    "checkpointHashes":  [
+                             {
+                                 "sha256":  "D68CE57D4197A95B2A7F67B98C6C403DCD9497BE1673D07BFC6AACDED022D44B",
+                                 "name":  "NativeWadCampaignFailureReview.sav"
+                             },
+                             {
+                                 "sha256":  "9D414FFDEF56A08B7E59894E0D4E0A05562164B8EDF3AF3D025870E35A30E53A",
+                                 "name":  "NativeWadCampaignRecoveryReview.sav"
+                             },
+                             {
+                                 "sha256":  "D68CE57D4197A95B2A7F67B98C6C403DCD9497BE1673D07BFC6AACDED022D44B",
+                                 "name":  "NativeWadCharacter0.sav"
+                             },
+                             {
+                                 "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1",
+                                 "name":  "NativeWadCharacterRoster.sav"
+                             },
+                             {
+                                 "sha256":  "B74B1A4DF0C97B57A980958F3B843AF2FA42F1B99BD2578AFE970DD8FF784D33",
+                                 "name":  "NativeWadNamedL22Review.sav"
+                             }
+                         ],
+    "complete":  false
+}

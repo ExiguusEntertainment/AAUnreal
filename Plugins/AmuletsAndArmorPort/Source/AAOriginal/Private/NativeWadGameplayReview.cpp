@@ -2239,6 +2239,7 @@ namespace
         double RetryProgressLogAt=0;
         TSet<TWeakObjectPtr<ANativeWadPickup>> RetryKnownDrops;
         TArray<TWeakObjectPtr<ANativeWadPickup>> RetryDrops;
+        TMap<TWeakObjectPtr<ANativeWadPickup>,double> RetryLootNextUse;
         TArray<FWadCarriedObjectData> RetryWorn,RetryJewelry;
         TArray<FWadCarriedObjectData> RetryBeforeObjects;
         TArray<int32> RetryBeforeAmmo;
@@ -16830,6 +16831,7 @@ namespace
                 if(bRetryRecovering||CampaignRetry.IsWaitingForRevival())
                 {return Finish(&Player,TEXT("world changed during declared same-map recovery"));}
                 RetryWorld=&Current;RetryGroundTrail.Reset();RetryKnownDrops.Reset();RetryDrops.Reset();
+                RetryLootNextUse.Reset();
                 RetryCrossedDoors.Reset();RetryDoorState.Reset();RetryProgressLogAt=0;
                 RetryTrailState.Reset();bRetryEntranceRested=false;RetryConfuseAt=0;
                 RetryPushThreat.Reset();RetryPushAttempts=0;RetryPushAt=0;RetryPushObserved=0;RetryPushNoMotion=0;
@@ -16841,6 +16843,7 @@ namespace
             if(Player.IsDefeated()&&!bRetryDeathCaptured)
             {
                 bRetryDeathCaptured=true;RetryPendingPoint=NextPoint;RetryDropIndex=0;RetryDrops.Reset();
+                RetryLootNextUse.Reset();
                 for(TActorIterator<ANativeWadPickup> Item(&Current);Item;++Item)
                 {if(Item->IsDropped()&&Item->IsAvailable()&&!RetryKnownDrops.Contains(*Item)){RetryDrops.Add(*Item);}}
                 UE_LOG(LogTemp,Display,TEXT("Campaign defeat at L%d pending point %d: %d actual new drops; grounded recovery supported=%d."),
@@ -16881,12 +16884,28 @@ namespace
                     bRetryEntranceRested=true;
                     UE_LOG(LogTemp,Display,TEXT("Recovery entrance preparation ended through normal rest/safety checks: health %d mana %d; no gear or resources supplied."),Player.GetHealth(),Player.GetMana());
                 }
-                if(Player.IsInventoryOpen()&&(RetryTrailIndex<RetryGroundTrail.Num()||RetryDropIndex<RetryDrops.Num()))
+                bool PendingLoot=false;ANativeWadPickup* NearbyDrop=nullptr;double NearestDrop=FMath::Square(42.0);
+                for(const auto& Weak:RetryDrops)
+                {
+                    auto* Drop=Weak.Get();if(!Drop||!Drop->IsAvailable()){continue;}
+                    PendingLoot=true;const double* NextUse=RetryLootNextUse.Find(Weak);
+                    const double Distance=FVector::DistSquared2D(Player.GetActorLocation(),Drop->GetActorLocation());
+                    if((!NextUse||Current.GetTimeSeconds()>=*NextUse)&&Distance<NearestDrop){NearbyDrop=Drop;NearestDrop=Distance;}
+                }
+                if(Player.IsInventoryOpen()&&PendingLoot)
                 {Press(Player,EKeys::I);return true;}
                 FString SurvivalFailure;
-                if(ControlRecoverySurvival(Current,Player,RetryTrailIndex<RetryGroundTrail.Num()?&RetryGroundTrail[RetryTrailIndex]:nullptr,SurvivalFailure))
+                if(PendingLoot&&ControlRecoverySurvival(Current,Player,!NearbyDrop&&RetryTrailIndex<RetryGroundTrail.Num()?&RetryGroundTrail[RetryTrailIndex]:nullptr,SurvivalFailure))
                 {return SurvivalFailure.IsEmpty()?true:Finish(&Player,*SurvivalFailure);}
-                if(RetryTrailIndex<RetryGroundTrail.Num())
+                if(NearbyDrop)
+                {
+                    Stop(Player);Aim(Player,NearbyDrop->GetActorLocation());Press(Player,EKeys::E);
+                    RetryLootNextUse.Add(NearbyDrop,Current.GetTimeSeconds()+0.75);
+                    UE_LOG(LogTemp,Display,TEXT("Recovery requests normal E for actual nearby drop %s at %.1f units; breadcrumb %d/%d and original route point %d unchanged."),
+                        *NearbyDrop->GetActorNameOrLabel(),FMath::Sqrt(NearestDrop),RetryTrailIndex,RetryGroundTrail.Num(),NextPoint);
+                    return true;
+                }
+                if(PendingLoot&&RetryTrailIndex<RetryGroundTrail.Num())
                 {
                     const TActorIterator<ANativeWadLevel> RecoveryLevel(&Current);
                     if(!RecoveryLevel){return Finish(&Player,TEXT("breadcrumb recovery lost its unchanged native level"));}
@@ -16921,7 +16940,7 @@ namespace
                     Walk(Player);
                     return true;
                 }
-                if(RetryDropIndex<RetryDrops.Num())
+                if(PendingLoot&&RetryDropIndex<RetryDrops.Num())
                 {
                     auto* Drop=RetryDrops[RetryDropIndex].Get();
                     if(!Drop||!Drop->IsAvailable()){++RetryDropIndex;return true;}
