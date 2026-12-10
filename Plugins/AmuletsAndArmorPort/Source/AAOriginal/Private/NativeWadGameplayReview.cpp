@@ -43,6 +43,7 @@
 #include "NativeWadDoorCrossingReview.h"
 #include "NativeWadRecoveryDoorReview.h"
 #include "NativeWadRecoveryTrailReview.h"
+#include "NativeWadRestReview.h"
 #include "Json.h"
 #include "Sound/SoundWave.h"
 #if WITH_EDITOR
@@ -2440,6 +2441,7 @@ namespace
         int32 BossPreparationPoint = 0;
         int32 CombatWeapon = INDEX_NONE;
         double CampaignStepTime = -1.0;
+        NativeWadRestReview::FWait CampaignManaWait;
         double LastCampaignJumpTime = -1.0;
         double CampaignNextUseTime = 0.0;
         double CampaignJumpPeak = 0.0;
@@ -9579,8 +9581,25 @@ namespace
             if (CampaignStepTime < 0.0)
             {
                 CampaignStepTime = Now;
+                if (Step.Action == ECampaignAction::ManaAtLeast)
+                {
+                    CampaignManaWait.Begin(Now, Player.GetMana(),
+                        Step.Target.Z > 0.0 ? int32(Step.Target.Z) : Player.GetMaxMana(),
+                        Player.GetMaxMana(), Player.GetManaRegeneration());
+                }
             }
-            else if (Now - CampaignStepTime > (Step.Action == ECampaignAction::Rejuvenate || Step.Action == ECampaignAction::ManaAtLeast
+            if (Step.Action == ECampaignAction::ManaAtLeast)
+            {
+                const auto Rest = CampaignManaWait.Observe(Now, Player.GetMana(), Player.GetMaxMana(), Player.GetManaRegeneration());
+                if (Rest != NativeWadRestReview::EResult::Waiting && Rest != NativeWadRestReview::EResult::Ready)
+                {
+                    return Finish(&Player, *FString::Printf(TEXT("L%d mana rest failed (%d): mana %d/%d, target %d, regeneration %d per six seconds, elapsed %.1f, budget %.1f."),
+                        CampaignRoute->Map, int32(Rest), Player.GetMana(), Player.GetMaxMana(), CampaignManaWait.Target,
+                        Player.GetManaRegeneration(), Now - CampaignManaWait.Started,
+                        CampaignManaWait.Deadline - CampaignManaWait.Started));
+                }
+            }
+            else if (Now - CampaignStepTime > (Step.Action == ECampaignAction::Rejuvenate
                 || Step.Action == ECampaignAction::FlightEnded || Step.Action == ECampaignAction::DefeatCreature
                 || Step.Action == ECampaignAction::Defeat ? 240.0 : 30.0))
             {

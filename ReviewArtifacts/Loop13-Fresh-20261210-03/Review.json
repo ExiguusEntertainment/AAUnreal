@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "scope": "Failed continuous fresh campaign attempt. Seven ordered maps reached; original first quest completed. One real L22 defeat and same-world revival/drop/equipment recovery were exercised. Stopped in L20; no full campaign completion or independent final reload claimed.",
+  "source_commit": "3ae79bcc566d54c37d894004df6755686c6102f3",
+  "executable_sha256": "9F9FEB5A9C7511749EDB71FA0022F585DF134B8DC5A969ED35BD28148938972B",
+  "ordered_maps": [
+    30,
+    301,
+    531,
+    31,
+    22,
+    25,
+    20
+  ],
+  "successful_quest_returns": [
+    {
+      "quest": 0,
+      "run": 0,
+      "last_map": 22,
+      "succeeded": true,
+      "objective_owned_before_return": true,
+      "objective_count_before": 1,
+      "objective_count_after": 0,
+      "maps": [
+        30,
+        301,
+        531,
+        31,
+        22
+      ],
+      "gold_reward": 10,
+      "xp_reward": 0,
+      "xp_before": 39601,
+      "wallet_before": 5,
+      "xp_after": 39601,
+      "wallet_after": 1005
+    }
+  ],
+  "recovery": {
+    "map": 22,
+    "pending_route_point": 75,
+    "real_defeats": 1,
+    "revived": true,
+    "recovered": true,
+    "same_world_and_pawn": true,
+    "owner_records_before": 18,
+    "owner_records_after": 18,
+    "full_type_and_accessory_multiset_equal": true,
+    "loose_ammunition_equal": true,
+    "equipment_records_match_L22_entry": true,
+    "equipment": {
+      "ready": [
+        201,
+        0,
+        0
+      ],
+      "mouse_hand": null,
+      "worn": [
+        null,
+        [
+          702,
+          0,
+          0
+        ],
+        [
+          702,
+          0,
+          0
+        ],
+        [
+          703,
+          0,
+          0
+        ],
+        [
+          701,
+          0,
+          0
+        ],
+        null
+      ],
+      "jewelry": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "wallet_before_defeat": 116,
+    "wallet_after_recovery": 5,
+    "cash_scope": "Recovery restored item/equipment ownership and ammunition; cash was not fully restored. Actual balances are recorded separately."
+  },
+  "failure": {
+    "map": 20,
+    "route_point": 86,
+    "action": "ManaAtLeast",
+    "required_mana": 3300,
+    "checkpoint_alias": "NativeWadCampaignFailureReview",
+    "health": 2828,
+    "mana": 2826,
+    "food": 1174,
+    "water": 570,
+    "xp": 39601,
+    "native_error": "Native WAD walk review failed at stage 0, point 86 (X=1.305 Y=2357.876 Z=37.150): L20 step 86 timed out waiting for action 12 toward V(Z=3300.00)"
+  },
+  "evidence": {
+    "native_state": "ReviewArtifacts/Loop13-Fresh-20261210-03/Loop13-campaign-state.json",
+    "native_state_sha256": "bd3ebb7f9255c21deb517f4dd68dcede473c997ed87a3d6dac00076402adcbdb",
+    "log": "Saved/Logs/Loop13-Fresh-20261210-03-Campaign.log",
+    "log_sha256": "3aee9d04c6e3cfd7d90d57bf963c9c18c47e265a73c353e344c81317fbbaea87",
+    "filtered_events": "Events.log",
+    "filtered_event_lines": 1503,
+    "initial_gear_comparison_alias": "NativeWadNamedL22Review",
+    "initial_gear_comparison_sha256": "b74b1a4df0c97b57a980958f3b843af2fa42f1b99bd2578afe970dd8ff784d33"
+  },
+  "checkpoints": [
+    {
+      "alias": "NativeWadCampaignL20ReturnReview",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-03/Checkpoints/NativeWadCampaignL20ReturnReview.sav",
+      "bytes": 198423,
+      "sha256": "c69b1765aefc5d0f04335f5c3b0f6dfec95ddec184ee9a9c820f457e176b8cd1"
+    },
+    {
+      "alias": "NativeWadCampaignFailureReview",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-03/Checkpoints/NativeWadCampaignFailureReview.sav",
+      "bytes": 198424,
+      "sha256": "08ec58bd6cd92ffbe96d995f0cd2a626e9066da856f5573355467549ce6bd821"
+    },
+    {
+      "alias": "NativeWadFreshCampaignTown0",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-03/Checkpoints/NativeWadFreshCampaignTown0.sav",
+      "bytes": 158591,
+      "sha256": "d9af6341961abec29a91f3e9f5ccb1a40884f73ef452c41ae69b76e4f60669d5"
+    },
+    {
+      "alias": "NativeWadCharacter0",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-03/Checkpoints/NativeWadCharacter0.sav",
+      "bytes": 198424,
+      "sha256": "08ec58bd6cd92ffbe96d995f0cd2a626e9066da856f5573355467549ce6bd821"
+    },
+    {
+      "alias": "NativeWadCharacterRoster",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-03/Checkpoints/NativeWadCharacterRoster.sav",
+      "bytes": 2965,
+      "sha256": "ae25cf90008635733f232bbc8b8c557c8d23dd6b1533f6cf9b712f3354749dd1"
+    }
+  ],
+  "checkpoint_sources_unchanged": true,
+  "archived_utc": "2026-12-10T09:14:29.633448+00:00"
+}

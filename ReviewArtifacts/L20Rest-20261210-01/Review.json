@@ -1,0 +1,47 @@
+﻿{
+    "passed":  true,
+    "complete":  true,
+    "phase":  "Stopped after original Andrew Town return",
+    "error":  "",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L20Rest-20261210-01Profile",
+    "scope":  "Actual earned L20 return checkpoint continuation through normal rest, L60 and original Andrew Town return. Not a fresh campaign, Elmore journey, or independent reload proof.",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-10T09:13:37.3180576Z",
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\L20Rest-20261210-01-Journey.log",
+    "logSha256":  "2250FAC791DBB14A5A5DF89984FA69F3B16910214317BE781285A2BBEAAB5CA2",
+    "arrivedL60":  true,
+    "earnedAndrewReward":  true,
+    "nativeCompletion":  true,
+    "defeatLogCount":  0,
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L20Rest-20261210-01\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCampaignL20ReturnReview.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L20Rest-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL20ReturnReview.sav",
+                                "sha256":  "C69B1765AEFC5D0F04335F5C3B0F6DFEC95DDEC184EE9A9C820F457E176B8CD1"
+                            },
+                            {
+                                "name":  "NativeWadCampaignTown1Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L20Rest-20261210-01\\Checkpoints\\Final\\NativeWadCampaignTown1Review.sav",
+                                "sha256":  "F05740A48B68ABBF57540B1ADD885FF155590EC0B077871B6DDDC977609BE7A0"
+                            },
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L20Rest-20261210-01\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "F05740A48B68ABBF57540B1ADD885FF155590EC0B077871B6DDDC977609BE7A0"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L20Rest-20261210-01\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "sameExecutableAndContent":  true,
+    "originalSourceSavesUnchanged":  true,
+    "finishedUtc":  "2026-12-10T09:15:12.5468379Z"
+}
