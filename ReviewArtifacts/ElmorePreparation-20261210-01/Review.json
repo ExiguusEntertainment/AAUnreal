@@ -1,0 +1,92 @@
+﻿{
+    "passed":  false,
+    "complete":  false,
+    "phase":  "Elmore preparation and Elmore journey",
+    "error":  "Elmore preparation, source map route, and original Town reward did not complete cleanly.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ElmorePreparation-20261210-01Profile",
+    "scope":  "Actual earned Andrew Town return through ordinary target 2 preparation, L64/L65/L34/L151/L152/L153, original Orb and Elmore Town reward. Not a fresh campaign, quest 3 journey, full campaign, or independent reload proof.",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-10T11:16:49.1967011Z",
+    "actualSourcePreparation":  {
+                                    "types":  [
+                                                  309,
+                                                  310,
+                                                  311,
+                                                  312,
+                                                  313,
+                                                  314,
+                                                  200,
+                                                  201,
+                                                  701,
+                                                  19,
+                                                  19,
+                                                  246,
+                                                  703,
+                                                  248,
+                                                  249,
+                                                  702,
+                                                  702,
+                                                  245,
+                                                  315,
+                                                  316,
+                                                  801,
+                                                  801
+                                              ],
+                                    "ownedGreater801":  2,
+                                    "ownedMana362":  0,
+                                    "missingGreater801":  4,
+                                    "missingMana362":  4,
+                                    "expectedPaidCopper":  1800,
+                                    "walletCopper":  2705,
+                                    "bankCopper":  0
+                                },
+    "sourceCheckpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-01\\Checkpoints\\Source",
+    "sourceCheckpointFiles":  [
+                                  {
+                                      "name":  "NativeWadCampaignTown1Review.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-01\\Checkpoints\\Source\\NativeWadCampaignTown1Review.sav",
+                                      "sha256":  "834A11CA54C3B5809D0C83C797491020BB4A442F83C8010FD5A54482F722EFB8"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacter0.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-01\\Checkpoints\\Source\\NativeWadCharacter0.sav",
+                                      "sha256":  "C5617D5E13F865BF80E8611CCB7DA8AB8AC6D8A8AEE5226996313CBD94566EA6"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacterRoster.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-01\\Checkpoints\\Source\\NativeWadCharacterRoster.sav",
+                                      "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                                  }
+                              ],
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\ElmorePreparation-20261210-01-Journey.log",
+    "logSha256":  "8F16B69E09A02AFC9C491B7446C8E95E2F1FE9CFC1EE32D03A30A053222BAF03",
+    "nativeCompletion":  true,
+    "defeatLogCount":  0,
+    "observedElmoreMaps":  [
+
+                           ],
+    "concaveApproachVerified":  false,
+    "originalOrbVerified":  false,
+    "actualOrb954Collected":  false,
+    "earnedElmoreReward":  false,
+    "failedPhase":  "Elmore preparation and Elmore journey",
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-01\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-01\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "C5617D5E13F865BF80E8611CCB7DA8AB8AC6D8A8AEE5226996313CBD94566EA6"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-01\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "finishedUtc":  "2026-12-10T11:16:54.4262001Z"
+}

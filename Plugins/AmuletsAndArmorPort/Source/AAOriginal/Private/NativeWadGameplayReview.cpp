@@ -1605,6 +1605,7 @@ namespace
         {ECampaignAction::Walk, {-610, -1609, 0}}, {ECampaignAction::Use, {-611, -1639, -54}},
         {ECampaignAction::OpenDoor, {0, 0, 60}, 172}, {ECampaignAction::Walk, {-611, -1708, 0}},
         {ECampaignAction::Walk, {-646, -1752, 0}},
+        {ECampaignAction::Checkpoint, {}, INDEX_NONE, TEXT("NativeWadL34CornerApproachReview")},
         {ECampaignAction::Walk, {-1008, -1752, 0}, 4, TEXT("L34 concave corridor approach")},
         {ECampaignAction::Walk, {-1086, -1791, 0}},
         {ECampaignAction::Walk, {-1180, -1824, 0}}, {ECampaignAction::Use, {-1220, -1824, -54}},
@@ -7948,11 +7949,23 @@ namespace
             case ECampaignAction::Walk:
             {
                 if (bNamedCampaign && CampaignRoute->Map == 34 && Step.Label
-                    && FCString::Strcmp(Step.Label, TEXT("L34 concave corridor approach")) == 0)
+                    && FCString::Strcmp(Step.Label, TEXT("L34 concave corridor approach")) == 0
+                    && Player.GetActorLocation().X > -992.0)
                 {
                     // Physically clear the concave wall before allowing a
                     // cached melee target to redirect the ordinary walk.
+                    // Keep using actual owned healing while moving under fire.
                     WalkBlockingEnemy.Reset(); ClearCampaignCombatMovement(Player);
+                    if (Player.GetHealth() < Player.GetMaxHealth() * 3 / 4)
+                    {
+                        const int32 Potion = Player.GetItemCount(GreaterHealingPotion) > 0 ? GreaterHealingPotion : HealingPotion;
+                        if (Player.GetItemCount(Potion) > 0)
+                        {
+                            if (Player.GetReadyItem() != Potion || Player.IsInventoryOpen()) { ReadyCampaignItem(Player, Potion); }
+                            else { Press(Player, EKeys::LeftControl); }
+                        }
+                        else if (Player.GetMana() > NativeWadRules::RejuvenateCost + 50) { CastCampaignRejuvenate(Player); }
+                    }
                     return WalkTo(Player, FVector2D(Step.Target), 4.0);
                 }
                 if(bNamedCampaign&&CampaignRoute->Map==52&&Step.Target.Equals(FVector(-1344,3000,0),0.01))
@@ -9082,7 +9095,8 @@ namespace
                     }
                     UE_LOG(LogTemp, Display, TEXT("Verified campaign quest %d turn-in: %d gold, %d experience."),
                         Reward->Quest, Reward->Gold, Reward->Experience);
-                    if (bIntegratedPreparationReview && IntegratedPreparationTarget == 4 && Reward->Quest == 4)
+                    if (bIntegratedPreparationReview && (IntegratedPreparationTarget == 2 || IntegratedPreparationTarget == 4)
+                        && Reward->Quest == IntegratedPreparationTarget)
                     {
                         auto Proof = MakeShared<FJsonObject>();
                         auto Ledger = NativeWadTownLedger::CaptureJson(Current); FString Error;
@@ -9090,9 +9104,14 @@ namespace
                         Proof->SetBoolField(TEXT("passed"), true); Proof->SetBoolField(TEXT("complete"), true);
                         Proof->SetObjectField(TEXT("town_transactions"), Ledger);
                         FString Text; FJsonSerializer::Serialize(Proof, TJsonWriterFactory<>::Create(&Text));
-                        if (!FFileHelper::SaveStringToFile(Text, *(FPaths::GetPath(Output) / TEXT("TemplePreparation-journey.json"))))
-                        { return Finish(&Player, TEXT("could not persist the actual Temple preparation transactions")); }
-                        UE_LOG(LogTemp, Display, TEXT("Prepared Temple journey completed through original Store purchases and all four maps; stopping after Astarte Town return."));
+                        const TCHAR* ReportName = IntegratedPreparationTarget == 2
+                            ? TEXT("ElmorePreparation-journey.json") : TEXT("TemplePreparation-journey.json");
+                        if (!FFileHelper::SaveStringToFile(Text, *(FPaths::GetPath(Output) / ReportName)))
+                        { return Finish(&Player, TEXT("could not persist the actual preparation transactions")); }
+                        UE_LOG(LogTemp, Display, TEXT("Prepared %s journey completed through original Store purchases and all %s maps; stopping after %s Town return."),
+                            IntegratedPreparationTarget == 2 ? TEXT("Elmore") : TEXT("Temple"),
+                            IntegratedPreparationTarget == 2 ? TEXT("six") : TEXT("four"),
+                            IntegratedPreparationTarget == 2 ? TEXT("Elmore") : TEXT("Astarte"));
                         return Finish(&Player);
                     }
                     if (bWholeCampaign && Reward->Quest < UE_ARRAY_COUNT(CampaignQuests))
@@ -9553,7 +9572,8 @@ namespace
             }
             const FCampaignAction& Step = Actions[NextPoint];
             const bool CornerAnchor = CampaignRoute->Map == 34 && Step.Label
-                && FCString::Strcmp(Step.Label, TEXT("L34 concave corridor approach")) == 0;
+                && FCString::Strcmp(Step.Label, TEXT("L34 concave corridor approach")) == 0
+                && Player.GetActorLocation().X > -992.0;
             bCampaignWalkAction=bNamedCampaign&&Step.Action==ECampaignAction::Walk&&!CornerAnchor;
             if (CornerAnchor) { ClearCampaignWalkPath(); WalkBlockingEnemy.Reset(); ClearCampaignCombatMovement(Player); }
             if(bNamedCampaign&&CampaignRoute->Map==73&&Current.GetTimeSeconds()>=CampaignBoulderTraceAt
@@ -9579,7 +9599,7 @@ namespace
             if(!bLiftWindow&&!bTimedGateWindow&&ProtectCampaignFromElements(Player)){return true;}
             if (Step.Action == ECampaignAction::Walk && LighthouseTarget.IsValid()
                 && IsOptionalCampaignWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
-            if (!CornerAnchor&&!bLiftWindow&&!bTimedGateWindow&&ControlOptionalCampaignWalkEncounter(Player, Step)) { return true; }
+            if (!bLiftWindow&&!bTimedGateWindow&&ControlOptionalCampaignWalkEncounter(Player, Step)) { return true; }
             if(!bCampaignWalkAction){ClearCampaignWalkPath();}
             else if(ReturnCampaignWalkCombat(**Level,Player,Step)){return !bCampaignWalkPathFailed;}
             if (CampaignRoute->Map == 34 && Step.Action == ECampaignAction::Walk && L34WalkCombatPoint == NextPoint
@@ -17917,7 +17937,8 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     const bool bL22Crossing=Mode==TEXT("namedquestl22crossing");
     const bool bL22Finish=Mode==TEXT("namedquestl22finish");
     const bool bTemplePreparation=Mode==TEXT("templepreparedchain");
-    const bool bIntegratedPreparation=bTemplePreparation||Mode==TEXT("integratedpreparation");
+    const int32 PreparationReviewTarget = bTemplePreparation ? 4 : Mode == TEXT("elmorepreparedchain") ? 2 : 6;
+    const bool bIntegratedPreparation=bTemplePreparation||Mode==TEXT("elmorepreparedchain")||Mode==TEXT("integratedpreparation");
     const bool bL22RecoveryDiagnostic=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL22Recovery"));
     if(bL22RecoveryDiagnostic)
     {
@@ -17933,7 +17954,7 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     {
         FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
         if(!World||!World->GetMapName().EndsWith(TEXT("WadTown"))||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13-"))
-            ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=(bTemplePreparation?TEXT("NativeWadCampaignTown3Review"):TEXT("NativeWadCampaignTown5Review"))){return false;}
+            ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=FString::Printf(TEXT("NativeWadCampaignTown%dReview"),PreparationReviewTarget-1)){return false;}
     }
     if(bL30Checkpoint)
     {
@@ -17962,7 +17983,7 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
             return !Route.Actions.IsEmpty() && CampaignMode == FString::Printf(TEXT("campaignl%d"), Route.Map);
         });
     const auto* CampaignLaunch = Algo::FindByPredicate(CampaignQuests,
-        [&CampaignMode,bIntegratedPreparation,bTemplePreparation](const FCampaignTurnIn& Quest) { return bIntegratedPreparation?Quest.Quest==(bTemplePreparation?4:6):CampaignMode == FString::Printf(TEXT("campaigntown%d"), Quest.Quest); });
+        [&CampaignMode,bIntegratedPreparation,PreparationReviewTarget](const FCampaignTurnIn& Quest) { return bIntegratedPreparation?Quest.Quest==PreparationReviewTarget:CampaignMode == FString::Printf(TEXT("campaigntown%d"), Quest.Quest); });
     const bool bNamedTacticsDiagnostic = FParse::Param(FCommandLine::Get(), TEXT("WadReviewNamedTactics"));
     if (bNamedTacticsDiagnostic)
     {
@@ -18190,8 +18211,8 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     Review->bWholeCampaign = bWholeCampaign;
     Review->bL22RecoveryDiagnostic=bL22RecoveryDiagnostic;
     Review->bIntegratedPreparationReview=bIntegratedPreparation;
-    Review->IntegratedPreparationTarget=bTemplePreparation?4:6;
-    if (bTemplePreparation) { NativeWadTownLedger::Begin(*World); }
+    Review->IntegratedPreparationTarget=PreparationReviewTarget;
+    if (bIntegratedPreparation && PreparationReviewTarget != 6) { NativeWadTownLedger::Begin(*World); }
     Review->bNamedCampaign = bNamedCampaign;
     if(bIntegratedPreparation){Review->NamedStage=6;Review->bNamedSuppliesPrepared=true;}
     if(bL30Checkpoint)

@@ -54,9 +54,9 @@ namespace NativeWadCampaignPreparation
             const int32 Missing=int32(FMath::Max<int64>(0,2-Healing));if(Missing){Need(800,Count(800)+Missing);}
         }
         else{Need(801,Quest==4?12:Quest==2||Quest==3?6:Quest==5?3:1);}
-        // Temple has four maps. Carry recovery through L51/L52 into L41's
-        // wizard corridors; buy only normal, class-permitted stock at real prices.
-        if(Quest==4){Need(362,4);}
+        // Elmore and Temple span several maps. Carry ordinary mana recovery
+        // alongside healing; only missing, class-permitted source stock is bought.
+        if(Quest==2||Quest==4){Need(362,4);}
         if(Quest==6){Need(361,9);Need(370,2);}
         if(B.Reason.IsEmpty()){B.Reason=B.Missing.IsEmpty()?TEXT("source minimum basket already owned"):TEXT("missing source minimum supplies");}
         return B;
@@ -275,7 +275,7 @@ namespace NativeWadCampaignPreparation
         J->SetStringField(TEXT("decision"),DecisionName(S.Result.Decision));J->SetStringField(TEXT("reason"),S.Result.Reason);J->SetNumberField(TEXT("state"),int32(S.Result.State));
         J->SetNumberField(TEXT("wallet_copper"),S.Wallet);J->SetNumberField(TEXT("bank_copper"),S.Bank);J->SetNumberField(TEXT("missing_cost_copper"),S.Result.MissingCostCopper);
         J->SetNumberField(TEXT("deficit_copper"),S.Result.DeficitCopper);J->SetNumberField(TEXT("paid_copper"),S.Paid);J->SetNumberField(TEXT("withdrawn_copper"),S.Withdrawn);J->SetNumberField(TEXT("items_bought"),S.Bought);
-        J->SetStringField(TEXT("healing_minima"),TEXT("quest 1: 2 basic-or-better; quests 2/3: 6 Greater; quest 4: 12 Greater and 4 mana scrolls; quest 5: 3 Greater; quest 6: 1 Greater"));
+        J->SetStringField(TEXT("healing_minima"),TEXT("quest 1: 2 basic-or-better; quest 2: 6 Greater and 4 mana scrolls; quest 3: 6 Greater; quest 4: 12 Greater and 4 mana scrolls; quest 5: 3 Greater; quest 6: 1 Greater"));
         TArray<TSharedPtr<FJsonValue>> Rows;for(const auto& N:S.Basket.Missing){auto R=MakeShared<FJsonObject>();R->SetNumberField(TEXT("type"),N.Type);R->SetNumberField(TEXT("missing"),N.Count);R->SetNumberField(TEXT("unit_price"),N.Price);R->SetNumberField(TEXT("stock_tier"),N.StockTier);Rows.Add(MakeShared<FJsonValueObject>(R));}
         J->SetArrayField(TEXT("missing_items"),Rows);FString Text;FJsonSerializer::Serialize(J,TJsonWriterFactory<>::Create(&Text));return Text;
     }

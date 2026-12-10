@@ -1,0 +1,31 @@
+﻿{
+    "processId":  48608,
+    "startedUtc":  "2026-12-10T11:19:42.4661207Z",
+    "timeoutMinutes":  12,
+    "muted":  true,
+    "renderer":  "nullrhi",
+    "fixedSimulationHz":  60,
+    "benchmarkUncapped":  true,
+    "arguments":  [
+                      "/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown1Review",
+                      "-unattended",
+                      "-nop4",
+                      "-nosplash",
+                      "-NoEOS",
+                      "-nosound",
+                      "-nullrhi",
+                      "-FixedSeed",
+                      "-benchmark",
+                      "-UseFixedTimeStep",
+                      "-FPS=60",
+                      "-ResX=640",
+                      "-ResY=400",
+                      "-WadReviewLogicalTownViewport",
+                      "-stdout",
+                      "-FullStdOutLogOutput",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ElmorePreparation-20261210-02Profile",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ElmorePreparation-20261210-02-Journey.log",
+                      "-TestExit=Native WAD port review finished",
+                      "-ExecCmds=AA.ExportNativeWadPortReview elmorepreparedchain F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/ElmorePreparation-20261210-02/Journey.png 512"
+                  ]
+}

@@ -51,8 +51,12 @@ bool FWadCampaignPreparationMinimumBaskets::RunTest(const FString& Parameters)
     for(int32 Quest:{2,3})
     {
         B=BuildBasket(Quest,NativeWadRules::PriestClass,6,true,Items);
-        TestEqual(FString::Printf(TEXT("quest %d missing two of six Greater Healing"),Quest),B.CostCopper,int64(600));
-        TestTrue(TEXT("no weapon upgrade or spare appears beside adequate owned melee"),B.Missing.Num()==1&&B.Missing[0].Type==801&&B.Missing[0].Count==2);
+        TestEqual(FString::Printf(TEXT("quest %d funds only missing healing and its own mana requirement"),Quest),B.CostCopper,int64(Quest==2?1200:600));
+        TestTrue(TEXT("two missing Greater Healing remain the healing requirement"),
+            B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==801&&N.Count==2;}));
+        TestEqual(TEXT("only Elmore adds four mana supplies beside healing"),B.Missing.Num(),Quest==2?2:1);
+        TestFalse(TEXT("no weapon upgrade or spare appears beside adequate owned melee"),
+            B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==201||N.Type==28873;}));
     }
     B=BuildBasket(5,NativeWadRules::PriestClass,6,true,Items);
     TestEqual(TEXT("Lost City does not spend on surplus healing"),B.Missing.Num(),0);
@@ -71,6 +75,53 @@ bool FWadCampaignPreparationMinimumBaskets::RunTest(const FString& Parameters)
     Item(Items,28873).Count=0;
     B=BuildBasket(5,NativeWadRules::PriestClass,6,true,Items);
     TestTrue(TEXT("missing melee buys one permitted modest weapon"),B.Missing.Num()==1&&B.Missing[0].Type==201&&B.Missing[0].Count==1);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FWadCampaignPreparationElmoreSupplies,
+    "AAOriginal.WAD.Campaign.PreparationElmoreSupplies",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FWadCampaignPreparationElmoreSupplies::RunTest(const FString& Parameters)
+{
+    using namespace WadCampaignPreparationBasketTests;
+    using namespace NativeWadCampaignPreparation;
+    using E=NativeWadPreparationPolicy::EDecision;
+    // Actual Fresh06 NativeWadCampaignTown1Review: Gold27+5 copper, two
+    // carried Greater Healing, no mana scrolls, Priest, original stock tier2.
+    auto Items=Catalog();Item(Items,801).Count=2;
+    auto B=BuildBasket(2,NativeWadRules::PriestClass,2,true,Items);
+    TestTrue(TEXT("Earned Elmore tier supports both class-permitted source supplies"),B.bValid&&B.bPrerequisitesReady&&B.bStockAvailable);
+    TestEqual(TEXT("Missing-only basket contains four Greater and four mana supplies"),B.Missing.Num(),2);
+    TestTrue(TEXT("Two owned Greater are retained rather than repurchased"),
+        B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==801&&N.Count==4&&N.Price==300;}));
+    TestTrue(TEXT("Four ordinary mana scrolls use actual 150-copper tier 0 stock"),
+        B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==362&&N.Count==4&&N.Price==150&&N.StockTier==0;}));
+    TestEqual(TEXT("Actual missing basket costs 1800 copper"),B.CostCopper,int64(1800));
+    TestTrue(TEXT("Actual earned 2705 purse needs neither replay nor withdrawal"),Decision(B,2705).Decision==E::Ready);
+    TestEqual(TEXT("Actual normal purchases leave 905 earned copper"),int64(2705)-B.CostCopper,int64(905));
+    TestTrue(TEXT("Real shortage requests normal earned replay funding"),Decision(B,1500).Decision==E::ReplayEarlierQuest);
+    TestEqual(TEXT("Real shortage is exactly 300 copper"),Decision(B,1500).DeficitCopper,int64(300));
+    TestTrue(TEXT("Existing real bank funds take priority over a replay"),Decision(B,1500,300).Decision==E::WithdrawBank);
+
+    Item(Items,801).Count=4;Item(Items,362).Count=2;
+    B=BuildBasket(2,NativeWadRules::PriestClass,2,true,Items);
+    TestEqual(TEXT("Partial purchases require only two Greater and two mana scrolls"),B.CostCopper,int64(900));
+    TestTrue(TEXT("Partial purchases preserve the eventual earned 905 remainder"),Decision(B,1805).Decision==E::Ready&&1805-B.CostCopper==905);
+    Item(Items,362).StockTier=3;
+    B=BuildBasket(2,NativeWadRules::PriestClass,2,true,Items);
+    TestTrue(TEXT("Unexpected locked mana stock cannot be bought or funded by grinding"),Decision(B,10000).Decision==E::StopStockLocked);
+    Item(Items,362).StockTier=0;Item(Items,362).bPermitted=false;
+    B=BuildBasket(2,NativeWadRules::PriestClass,2,true,Items);
+    TestTrue(TEXT("Class-refused missing mana stock is not granted"),Decision(B,10000).Decision==E::StopMissingPrerequisite);
+    Item(Items,362).bPermitted=true;Item(Items,801).Count=6;Item(Items,362).Count=4;
+    B=BuildBasket(2,NativeWadRules::PriestClass,2,true,Items);
+    TestTrue(TEXT("Fully owned Elmore basket spends nothing and requests no replay"),B.Missing.IsEmpty()&&B.CostCopper==0&&Decision(B,0).Decision==E::Ready);
+    Item(Items,801).Count=0;Item(Items,362).Count=0;
+    B=BuildBasket(2,NativeWadRules::PriestClass,2,true,Items);
+    TestEqual(TEXT("No-owned-supplies basket is six Greater plus four mana, 2400 copper"),B.CostCopper,int64(2400));
+    Item(Items,362).Price=149;
+    TestEqual(TEXT("Mana costs follow projected catalog metadata rather than a hardcoded 600"),
+        BuildBasket(2,NativeWadRules::PriestClass,2,true,Items).CostCopper,int64(2396));
     return true;
 }
 

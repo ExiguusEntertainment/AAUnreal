@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "scope": "Failed continuous fresh campaign: two successful original quests, 11 ordered maps, one completed L22 same-world recovery, then a second defeat at L34. No L34 revival/recovery or final campaign/reload success. No post-death checkpoint invented; archived L34/Character0 are the earlier actual living arrival state.",
+  "source_commit": "12e60bee9129bad7d37e9f9c7d55d4bf0453b5ae",
+  "executable_sha256": "D0C95F2037FA010A1A032226B5657720C6BFDFC201932A9A94B8CCC8AFB9A8B6",
+  "ordered_maps": [
+    30,
+    301,
+    531,
+    31,
+    22,
+    25,
+    20,
+    60,
+    64,
+    65,
+    34
+  ],
+  "map_count": 11,
+  "successful_quest_returns": [
+    {
+      "quest": 0,
+      "run": 0,
+      "last_map": 22,
+      "succeeded": true,
+      "objective_owned_before_return": true,
+      "objective_count_before": 1,
+      "objective_count_after": 0,
+      "maps": [
+        30,
+        301,
+        531,
+        31,
+        22
+      ],
+      "gold_reward": 10,
+      "xp_reward": 0,
+      "xp_before": 42035,
+      "wallet_before": 5,
+      "xp_after": 42035,
+      "wallet_after": 1005
+    },
+    {
+      "quest": 1,
+      "run": 1,
+      "last_map": 60,
+      "succeeded": true,
+      "objective_owned_before_return": true,
+      "objective_count_before": 1,
+      "objective_count_after": 0,
+      "maps": [
+        25,
+        20,
+        60
+      ],
+      "gold_reward": 20,
+      "xp_reward": 0,
+      "xp_before": 51400,
+      "wallet_before": 705,
+      "xp_after": 51400,
+      "wallet_after": 2705
+    }
+  ],
+  "successful_quest_count": 2,
+  "defeats_observed": [
+    {
+      "quest": 0,
+      "run": 0,
+      "map": 22,
+      "revived": true,
+      "xp": 32111,
+      "wallet_after_defeat": 0,
+      "bank": 0,
+      "wallet_after_revival": 0
+    },
+    {
+      "quest": 2,
+      "run": 2,
+      "map": 34,
+      "revived": false,
+      "xp": 84364,
+      "wallet_after_defeat": 0,
+      "bank": 0
+    }
+  ],
+  "L22_recovery": {
+    "map": 22,
+    "pending_route_point": 75,
+    "revived": true,
+    "recovered": true,
+    "same_world_and_pawn": true,
+    "full_type_and_accessory_multiset_equal": true,
+    "loose_ammunition_equal": true,
+    "first_Town_equipment_matches_L22_entry": true,
+    "restored_equipment": {
+      "ready": [
+        201,
+        0,
+        0
+      ],
+      "hand": null,
+      "worn": [
+        null,
+        [
+          702,
+          0,
+          0
+        ],
+        [
+          702,
+          0,
+          0
+        ],
+        [
+          703,
+          0,
+          0
+        ],
+        [
+          701,
+          0,
+          0
+        ],
+        null
+      ],
+      "jewelry": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "owner_records_before": 18,
+    "owner_records_after": 18
+  },
+  "L34_failure": {
+    "map": 34,
+    "route_point": 141,
+    "player_position": [
+      -998.405,
+      -1744.781,
+      -70.85
+    ],
+    "lethal_damage": 294,
+    "killer_Thing": 209,
+    "actual_new_drop_actors": 18,
+    "normal_grounded_recovery_supported": false,
+    "revival_observed": false,
+    "recovery_completed": false,
+    "death_log": "[2026.12.10-11.02.23:632][906]LogTemp: Display: WAD player defeated at V(X=-998.40, Y=-1744.78, Z=-70.85) by 294 damage; poison 0, flight 0.00 seconds.",
+    "killer_log": "[2026.12.10-11.02.23:637][906]LogTemp: Display: WAD Creature Thing 209 defeated the player with a melee hit.",
+    "drop_support_log": "[2026.12.10-11.02.23:646][906]LogTemp: Display: Campaign defeat at L34 pending point 141: 18 actual new drops; grounded recovery supported=0.",
+    "native_error": "Native WAD walk review failed at stage 0, point 141 (X=-998.405 Y=-1744.781 Z=-70.850): Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.",
+    "dead_state_checkpoint_available": false,
+    "new_alive_blocked_checkpoint_available": false,
+    "retry_state_scope": "The independent observer recorded both defeats; its last persisted retry-policy copy contains only the earlier completed L22 event. The second unsupported defeat/stop is evidenced by native logs, not represented as a completed retry."
+  },
+  "prior_isolated_corner_scope": {
+    "invocation": {
+      "path": "ReviewArtifacts/L34Corner-20261210-01/Invocation.json",
+      "sha256": "2594c31c789d9d59ea542301892367609c46f82338b70450cc70d1032443359f"
+    },
+    "existing_review": {
+      "path": "ReviewArtifacts/L34Corner-20261210-01/Review.json",
+      "sha256": "262f111bd60e20d48a8f9cf7fb807927087a5afeddfa61c6a3cec890d628e85f"
+    },
+    "source_checkpoint": {
+      "path": "Saved/Loop13-Fresh-20261210-05Profile/Saved/SaveGames/NativeWadCampaignFailureReview.sav",
+      "sha256": "7cb889150d03a98024f10851bca01309bd9657e0abb5035ad0f1894ac8eb1d39"
+    },
+    "isolated_source_saved_encounters": {
+      "saved_encounter_records": 36,
+      "alive_health_above_zero": 28,
+      "defeated_health_zero_or_less": 8
+    },
+    "fresh_L34_arrival_saved_encounters": {
+      "saved_encounter_records": 36,
+      "alive_health_above_zero": 36,
+      "defeated_health_zero_or_less": 0
+    },
+    "interpretation": "L34Corner01 started from a later saved pose with 8 defeated encounter records; fresh06 L34 entry had all 36 alive. Its isolated pass does not prove survival through the fuller fresh encounter history. These counts describe saved inputs, not an invented exact death-scene census."
+  },
+  "evidence": {
+    "native_state": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-06/Loop13-campaign-state.json",
+      "sha256": "7a7e41deceae479a08a7c63de8eb2b9d16ba6f178a6a3a4274aa1d94c3d82e7f"
+    },
+    "native_log": {
+      "path": "Saved/Logs/Loop13-Fresh-20261210-06-Campaign.log",
+      "sha256": "8bf949631110c841daa2b69e4204e130a546484f12b27936579454630c5453a6"
+    },
+    "filtered_events": "Events.log",
+    "filtered_event_lines": 2605
+  },
+  "checkpoints": [
+    {
+      "alias": "NativeWadCampaignL34Review",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-06/Checkpoints/NativeWadCampaignL34Review.sav",
+      "bytes": 358698,
+      "sha256": "c5617d5e13f865bf80e8611ccb7da8ab8ac6d8a8aee5226996313cbd94566ea6"
+    },
+    {
+      "alias": "NativeWadCampaignTown1Review",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-06/Checkpoints/NativeWadCampaignTown1Review.sav",
+      "bytes": 237875,
+      "sha256": "834a11ca54c3b5809d0c83c797491020bb4a442f83c8010fd5a54482f722efb8"
+    },
+    {
+      "alias": "NativeWadCharacter0",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-06/Checkpoints/NativeWadCharacter0.sav",
+      "bytes": 358698,
+      "sha256": "c5617d5e13f865bf80e8611ccb7da8ab8ac6d8a8aee5226996313cbd94566ea6"
+    },
+    {
+      "alias": "NativeWadCharacterRoster",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-06/Checkpoints/NativeWadCharacterRoster.sav",
+      "bytes": 2965,
+      "sha256": "ae25cf90008635733f232bbc8b8c557c8d23dd6b1533f6cf9b712f3354749dd1"
+    }
+  ],
+  "checkpoint_sources_unchanged": true,
+  "no_failure_checkpoint_archived": true,
+  "archived_utc": "2026-12-10T11:06:54.515521+00:00"
+}

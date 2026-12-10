@@ -1,7 +1,9 @@
 param(
     [Parameter(Mandatory)][string]$PackageRoot,
     [string]$Name = 'L34Corner-20261210-01',
-    [string]$SourceProfile = 'Saved/Loop13-Fresh-20261210-05Profile'
+    [string]$SourceProfile = 'Saved/Loop13-Fresh-20261210-05Profile',
+    [ValidateSet('NativeWadCampaignFailureReview','NativeWadCampaignL34Review')]
+    [string]$SourceSlot = 'NativeWadCampaignFailureReview'
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -16,7 +18,12 @@ $reviewPath = Join-Path $evidence 'Review.json'
 $saveDirectory = $null
 $review = [ordered]@{
     passed=$false;complete=$false;phase='Setup';error='';profile=$profile
-    scope='Actual earned L34 failure checkpoint continuation through the physical concave-corridor approach, L151/L152/L153, original Orb of Defense collection and source quest 2 Town return. Not a fresh campaign, later quest, full campaign, or independent reload proof.'
+    scope=$(if($SourceSlot -eq 'NativeWadCampaignL34Review'){
+        'Actual earned L34 entry checkpoint with its live encounters, normal route from point 0, physical concave-corridor approach, L151/L152/L153, original Orb and quest 2 Town return. Not a fresh campaign, later quest, full campaign, or independent reload proof.'
+    }else{
+        'Actual earned L34 failure checkpoint continuation through the physical concave-corridor approach, L151/L152/L153, original Orb of Defense collection and source quest 2 Town return. Not a fresh campaign, later quest, full campaign, or independent reload proof.'
+    })
+    sourceSlot=$SourceSlot;entryRouteFromStart=($SourceSlot -eq 'NativeWadCampaignL34Review')
     maximumJourneyLaunches=1;journeyLaunches=0;automaticRetries=0;freshCampaignLaunches=0
     independentReload=$false;startedUtc=[DateTime]::UtcNow.ToString('o')
 }
@@ -63,8 +70,8 @@ function Archive-Checkpoints([bool]$RequireFinal) {
     # the native controller genuinely replaced it with a new failure witness.
     $failure = Join-Path $saveDirectory 'NativeWadCampaignFailureReview.sav'
     $baseline = @($manifest.sourceFiles | Where-Object { $_.name -ceq 'NativeWadCampaignFailureReview.sav' })
-    if ((Test-Path -LiteralPath $failure -PathType Leaf) -and $baseline.Count -eq 1 -and
-        [string](Get-FileHash -LiteralPath $failure -Algorithm SHA256).Hash -ne $baseline[0].sha256) {
+    if ((Test-Path -LiteralPath $failure -PathType Leaf) -and
+        ($baseline.Count -eq 0 -or [string](Get-FileHash -LiteralPath $failure -Algorithm SHA256).Hash -ne $baseline[0].sha256)) {
         Copy-Item -LiteralPath $failure -Destination (Join-Path $destination 'NativeWadCampaignFailureReview.sav')
     }
     $hashes = @(Get-Hashes $destination)
@@ -82,7 +89,7 @@ try {
     if (!(Test-Path -LiteralPath $exe -PathType Leaf)) { throw "Missing packaged executable: $exe" }
     $sourcePath = if ([IO.Path]::IsPathRooted($SourceProfile)) { $SourceProfile } else { Join-Path $root $SourceProfile }
     $sourceSaves = (Resolve-Path -LiteralPath (Join-Path $sourcePath 'Saved/SaveGames')).Path
-    $copiedNames = @('NativeWadCampaignFailureReview.sav','NativeWadCharacter0.sav','NativeWadCharacterRoster.sav')
+    $copiedNames = @("$SourceSlot.sav",'NativeWadCharacter0.sav','NativeWadCharacterRoster.sav')
     $sourceFiles = @($copiedNames | ForEach-Object {
         $actual = Join-Path $sourceSaves $_
         if (!(Test-Path -LiteralPath $actual -PathType Leaf)) { throw "Missing actual earned source save: $_" }
@@ -102,7 +109,7 @@ try {
     $commit = ([string](& git -C $root rev-parse HEAD)).Trim()
     if ($LASTEXITCODE -ne 0) { throw 'Could not identify source commit.' }
     $manifest = [ordered]@{
-        name=$Name;scope=$review.scope;profile=$profile;sourceProfile=$sourceSaves;sourceFiles=$sourceFiles;sourceProfileCopies=1
+        name=$Name;scope=$review.scope;profile=$profile;sourceProfile=$sourceSaves;sourceSlot=$SourceSlot;sourceFiles=$sourceFiles;sourceProfileCopies=1
         sourceCommit=$commit;sourceDirtyAtLaunch=($candidate.Count -gt 0);candidateSourceFiles=$candidate
         executable=$exe;executableSha256=[string](Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash;archives=$archives
         runnerSha256=[string](Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash
@@ -127,15 +134,17 @@ try {
     $sourceHashes | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $evidence 'SourceCheckpointHashes.json') -Encoding UTF8
     $review.sourceCheckpointArchive=$sourceArchive;$review.sourceCheckpointFiles=$sourceHashes
     Assert-FrozenInputs
-    $review.phase='L34 corner and Orb of Defense journey';Write-Review
+    $review.phase=if($SourceSlot -eq 'NativeWadCampaignL34Review'){'L34 entry and Orb of Defense journey'}else{'L34 corner and Orb of Defense journey'}
+    Write-Review
     $log = Join-Path $root "Saved/Logs/$Name-Journey.log"
     $output = Join-Path $evidence 'Journey.png'
     $options = @(
-        '/Game/Maps/L34?WadLoad=NativeWadCampaignFailureReview','-unattended','-nop4','-nosplash','-NoEOS','-nosound','-nullrhi',
-        '-FixedSeed','-benchmark','-UseFixedTimeStep','-FPS=60','-ResX=640','-ResY=400','-WadReviewNamedTactics','-WadReviewL34Corner',
+        "/Game/Maps/L34?WadLoad=$SourceSlot",'-unattended','-nop4','-nosplash','-NoEOS','-nosound','-nullrhi',
+        '-FixedSeed','-benchmark','-UseFixedTimeStep','-FPS=60','-ResX=640','-ResY=400','-WadReviewNamedTactics',
         '-WadReviewLogicalTownViewport','-stdout','-FullStdOutLogOutput',"-UserDir=$($profile.Replace('\','/'))", "-abslog=$($log.Replace('\','/'))",
         '-TestExit=Native WAD port review finished',"-ExecCmds=AA.ExportNativeWadPortReview campaignl34chain $($output.Replace('\','/')) 512"
     )
+    if($SourceSlot -eq 'NativeWadCampaignFailureReview'){$options+='-WadReviewL34Corner'}
     $arguments = ($options | ForEach-Object { '"'+$_.Replace('"','\"')+'"' }) -join ' '
     $game = Start-Process -FilePath $exe -ArgumentList $arguments -WorkingDirectory (Split-Path -Parent $exe) `
         -WindowStyle Hidden -PassThru -RedirectStandardOutput ($log+'.stdout') -RedirectStandardError ($log+'.stderr')
