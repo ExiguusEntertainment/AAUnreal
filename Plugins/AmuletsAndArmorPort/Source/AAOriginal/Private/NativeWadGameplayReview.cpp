@@ -2228,6 +2228,7 @@ namespace
         NativeWadRecoveryDoorReview::FRetryState RetryDoorState;
         NativeWadRecoveryTrailReview::FState RetryTrailState;
         bool bRetryEntranceRested=false;
+        bool bRetryGearRestored=false;
         double RetryConfuseAt=0;
         TWeakObjectPtr<ANativeWadGuardian> RetryPushThreat;
         int32 RetryPushAttempts=0;
@@ -3000,6 +3001,22 @@ namespace
                                     DoorSector,NamedDoorAttempts,DoorHeights.Y,Required,NextPoint);
                             }
                             return true;
+                        }
+                    }
+                }
+                if(bNamedCampaign)
+                {
+                    FHitResult Body;const bool Blocked=SweepCampaignWalkObstacle(Player,{ECampaignAction::Walk,Step.Target},Body);
+                    auto* Enemy=Blocked?Cast<ANativeWadGuardian>(Body.GetActor()):nullptr;
+                    if(Enemy&&!Enemy->IsDefeated()&&!Enemy->IsHidden()&&(Enemy->GetSourceType()==1019||Enemy->GetSourceType()==33787))
+                    {
+                        FHitResult Sight;const FVector View=Player.GetPawnViewLocation();
+                        const FVector Target=Enemy->GetActorLocation()+FVector::UpVector*Enemy->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.65;
+                        Current.LineTraceSingleByChannel(Sight,View,View+(Target-View).GetClampedToMaxSize(110.0),ECC_Visibility,
+                            FCollisionQueryParams(SCENE_QUERY_STAT(L22PhysicalDruidBlocker),false,&Player));
+                        if(Sight.GetActor()==Enemy)
+                        {
+                            FightCampaignEncounter(Player,*Enemy);RiverProgressTime=FPlatformTime::Seconds();return true;
                         }
                     }
                 }
@@ -16834,6 +16851,7 @@ namespace
                 RetryLootNextUse.Reset();
                 RetryCrossedDoors.Reset();RetryDoorState.Reset();RetryProgressLogAt=0;
                 RetryTrailState.Reset();bRetryEntranceRested=false;RetryConfuseAt=0;
+                bRetryGearRestored=false;
                 RetryPushThreat.Reset();RetryPushAttempts=0;RetryPushAt=0;RetryPushObserved=0;RetryPushNoMotion=0;
                 bRetryPushAwaiting=false;bRetryPushLaunched=false;
                 bRetryGroundPath=true;bRetryDeathCaptured=false;
@@ -16870,6 +16888,7 @@ namespace
                 bRetryRecovering=true;RetryTrailIndex=0;RetryRecoveryStarted=Now;
                 RetryDoorState.Reset();RetryProgressLogAt=0;
                 RetryTrailState.Reset();bRetryEntranceRested=false;RetryConfuseAt=0;
+                bRetryGearRestored=false;
                 RetryPushThreat.Reset();RetryPushAttempts=0;RetryPushAt=0;RetryPushObserved=0;RetryPushNoMotion=0;
                 bRetryPushAwaiting=false;bRetryPushLaunched=false;
                 NamedCombatTarget.Reset();NamedPursuitTarget.Reset();NamedCombatWalk.Reset();
@@ -16958,6 +16977,14 @@ namespace
                 if(!Remaining.IsEmpty()){return Finish(&Player,TEXT("not all original object owners were recovered; no gear may be supplied"));}
                 for(int32 I=0;I<RetryBeforeAmmo.Num();++I)
                 {if(Player.GetAmmoReserve(I)!=RetryBeforeAmmo[I]){return Finish(&Player,TEXT("drop recovery did not restore the original loose ammunition"));}}
+                if(!bRetryGearRestored)
+                {
+                if(!Player.IsInventoryOpen())
+                {
+                    Press(Player,EKeys::I);
+                    UE_LOG(LogTemp,Display,TEXT("Recovery opens the original inventory with I to restore actual recovered equipment."));
+                    return true;
+                }
                 FString GearError;
                 const auto AvailableOwner=[&](const FWadCarriedObjectData& Wanted)->int32
                 {
@@ -17019,6 +17046,9 @@ namespace
                     if(SelectReviewBagItem(Player,Slot)&&!MatchesOwner(RetryHand,Player.GetMouseHandSlot()))
                     {return Finish(&Player,TEXT("original bag stack cannot expose the required held accessory owner"));}
                     return true;
+                }
+                bRetryGearRestored=true;
+                UE_LOG(LogTemp,Display,TEXT("Recovery confirmed all original worn, jewelry, ready and hand owners; closing the original bag."));
                 }
                 if(Player.IsInventoryOpen()){Press(Player,EKeys::I);return true;}
                 FString Error;

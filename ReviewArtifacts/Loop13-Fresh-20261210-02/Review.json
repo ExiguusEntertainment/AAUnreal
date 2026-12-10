@@ -1,0 +1,33 @@
+﻿{
+    "routePoint":  75,
+    "completedQuestReturns":  0,
+    "actualFailedWorldSaved":  true,
+    "failure":  "All original owners recovered, but headless equipment phase never opened the original inventory",
+    "passed":  false,
+    "defeats":  1,
+    "sourceWornRestored":  false,
+    "allOriginalObjectRecordsRecovered":  true,
+    "checkpointHashes":  [
+                             {
+                                 "sha256":  "54C3FDD6632A0D102470FB3AE95860CF77D99756E8FDF6FC6BD6BF1B03C27EC3",
+                                 "name":  "NativeWadCampaignFailureReview.sav"
+                             },
+                             {
+                                 "sha256":  "522A5492508DFA9A6EC712AF6644A97F836609DAB6C1FB10AE5AC6BD3F47CF3C",
+                                 "name":  "NativeWadCampaignRecoveryReview.sav"
+                             },
+                             {
+                                 "sha256":  "54C3FDD6632A0D102470FB3AE95860CF77D99756E8FDF6FC6BD6BF1B03C27EC3",
+                                 "name":  "NativeWadCharacter0.sav"
+                             },
+                             {
+                                 "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1",
+                                 "name":  "NativeWadCharacterRoster.sav"
+                             },
+                             {
+                                 "sha256":  "B74B1A4DF0C97B57A980958F3B843AF2FA42F1B99BD2578AFE970DD8FF784D33",
+                                 "name":  "NativeWadNamedL22Review.sav"
+                             }
+                         ],
+    "complete":  false
+}

@@ -1,0 +1,6 @@
+﻿{
+    "scope":  "Recovery opens inventory through normal I only until exact equipment is restored, then closes once before policy completion. Actual physical Druid blockers can be engaged through normal combat.",
+    "testsFailed":  0,
+    "normalGameRulesChanged":  false,
+    "testsPassed":  263
+}
