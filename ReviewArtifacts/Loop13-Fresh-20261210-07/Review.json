@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "scope": "Failed continuous fresh campaign attempt. Four successful Town return runs cover three distinct original quests, including one real Andrew funding replay. Persisted observer provenance stops at L231. Native L75 load completed, but its provenance/checkpoint writes failed; no verified saved L75 arrival, full campaign completion or final reload is claimed.",
+  "source_commit": "aae4a575e3aa815caca9005f62bb89feb779632e",
+  "executable_sha256": "720A005C492613E20558ACDE566AF58AD35DDD7AC0BF33028B897B0305C4AFC4",
+  "persisted_provenance": {
+    "file": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-07/Loop13-campaign-state.json",
+      "sha256": "e2b0e7ea9abf058ec9149d9d6e2890c2a5c360464d612a441eb12819d67cdf1a"
+    },
+    "bytes": 113617,
+    "stale_before_L75": true,
+    "ordered_map_entries": [
+      30,
+      301,
+      531,
+      31,
+      22,
+      25,
+      20,
+      60,
+      64,
+      65,
+      34,
+      151,
+      152,
+      153,
+      25,
+      20,
+      60,
+      231
+    ],
+    "map_entry_count": 18,
+    "unique_map_count": 15,
+    "successful_return_runs": [
+      {
+        "quest": 0,
+        "run": 0,
+        "last_map": 22,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          30,
+          301,
+          531,
+          31,
+          22
+        ],
+        "gold_reward": 10,
+        "xp_reward": 0,
+        "xp_before": 44412,
+        "wallet_before": 5,
+        "xp_after": 44412,
+        "wallet_after": 1005
+      },
+      {
+        "quest": 1,
+        "run": 1,
+        "last_map": 60,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          25,
+          20,
+          60
+        ],
+        "gold_reward": 20,
+        "xp_reward": 0,
+        "xp_before": 46265,
+        "wallet_before": 705,
+        "xp_after": 46265,
+        "wallet_after": 2705
+      },
+      {
+        "quest": 2,
+        "run": 2,
+        "last_map": 153,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          64,
+          65,
+          34,
+          151,
+          152,
+          153
+        ],
+        "gold_reward": 0,
+        "xp_reward": 150000,
+        "xp_before": 104478,
+        "wallet_before": 905,
+        "xp_after": 254478,
+        "wallet_after": 905
+      },
+      {
+        "quest": 1,
+        "run": 3,
+        "last_map": 60,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          25,
+          20,
+          60
+        ],
+        "gold_reward": 20,
+        "xp_reward": 0,
+        "xp_before": 257555,
+        "wallet_before": 905,
+        "xp_after": 257555,
+        "wallet_after": 2905
+      }
+    ],
+    "successful_return_run_count": 4,
+    "distinct_successful_quest_ids": [
+      0,
+      1,
+      2
+    ],
+    "distinct_successful_quest_count": 3,
+    "actual_Andrew_funding_replays": 1,
+    "persisted_error_field": ""
+  },
+  "native_L75_transition": {
+    "active_quest_id": 3,
+    "authored_link_log": "[2026.12.10-11.36.00:212][115]LogTemp: Display: Entered WAD level link sector 270 (thing 141), loading /Game/Maps/L75.",
+    "native_load_completed_log": "[2026.12.10-11.36.00:365][115]LogGlobalStatus: UEngine::LoadMap Load map complete /Game/Maps/L75",
+    "native_world_entered": true,
+    "observer_provenance_saved": false,
+    "controller_arrival_save_succeeded": false,
+    "L75_alias_exists": false,
+    "failure_alias_exists": false
+  },
+  "failure": {
+    "observer_log": "[2026.12.10-11.36.00:417][115]LogTemp: Error: Loop 13 campaign verification failed: could not persist map provenance",
+    "canonical_store_warning_logs": [
+      "[2026.12.10-11.36.00:431][115]LogTemp: Warning: Could not save the character checkpoint.",
+      "[2026.12.10-11.36.00:444][115]LogTemp: Warning: Could not save the character checkpoint."
+    ],
+    "controller_arrival_error": "[2026.12.10-11.36.00:444][115]LogTemp: Error: Native WAD walk review failed at stage 0, point 34 (X=2096.000 Y=3034.000 Z=109.000): could not save the authored arrival",
+    "checkpoint_failure_phase": "NativeWadCharacters::WriteCanonical reached Store(&Save, NativeWadCharacter0), whose SaveGameToSlot returned false, after normal metadata/bag/grounded/world/identity/prior-save validation.",
+    "observer_failure_phase": "Combined JSON Serialize/SaveStringToFile path returned false; no separate native phase or OS error was captured.",
+    "world_complexity_scope": "Observer map-provenance JSON contains map/run/XP/wallet/quest numbers and existing ledgers, not archived geometry/world serialization.",
+    "plausible_cause": "Transient Windows exclusive-writer/file-open contention is plausible, not proven; no OS error code is available.",
+    "disk_context": "Post-run diagnosis reported approximately 55 GB free on F and 38 GB on C; no exhausted-space evidence.",
+    "existing_payloads_intact": true,
+    "character0_identical_to_prior_L231_checkpoint": true,
+    "character0_bytes": 480241,
+    "latest_retained_living_checkpoint": "NativeWadCampaignL231Review is the actual earlier L231 arrival, not the unsaved L75 state."
+  },
+  "post_run_write_diagnostic": {
+    "probe": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-07/WriteProbe.txt",
+      "sha256": "3ba27946ea90e75f3c63e15d539886b00ec3c0f084a6f99631a133e870dfca21"
+    },
+    "probe_bytes": 32,
+    "scope": "Root post-run diagnostic successfully wrote the probe and copied the original payloads back to their existing paths unchanged. This establishes post-run writability, not the exact cause at 11:36:00."
+  },
+  "evidence": {
+    "native_log": {
+      "path": "Saved/Logs/Loop13-Fresh-20261210-07-Campaign.log",
+      "sha256": "6fd83c5bef336280b2bc91ec6e360297b50bc3340616051eca4ecf0b48ae7389"
+    },
+    "filtered_events": "Events.log",
+    "filtered_event_lines": 3548,
+    "save_hashes": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-07/SaveHashes.json",
+      "sha256": "02325603741429ac32685bd47ebf8b925ad3207b94adfcc02177484e7a22f237"
+    }
+  },
+  "archived_aliases": [
+    "NativeWadCampaignL231Review",
+    "NativeWadCharacter0",
+    "NativeWadCharacterRoster",
+    "NativeWadCampaignTown1Review",
+    "NativeWadCampaignTown2Review",
+    "NativeWadFreshCampaignTown0"
+  ],
+  "checkpoint_sources_unchanged": true,
+  "source_provenance_JSON_unchanged": true,
+  "later_bounded_write_retry_changes_exercised": false,
+  "archived_utc": "2026-12-10T11:50:12.732845+00:00"
+}

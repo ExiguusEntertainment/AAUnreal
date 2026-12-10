@@ -3,6 +3,7 @@
 #include "NativeWadPlayer.h"
 #include "NativeWadHudData.h"
 #include "NativeWadRules.h"
+#include "NativeWadPersistenceRetry.h"
 #include "Engine/World.h"
 #include "Engine/GameInstance.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -25,7 +26,7 @@ namespace
 
     bool Store(USaveGame* Save, const FString& Slot)
     {
-        if (!UGameplayStatics::SaveGameToSlot(Save, Slot, 0)) { return false; }
+        if (!NativeWadPersistenceRetry::SaveGame(Save, Slot)) { return false; }
         if (!StoragePrefix.IsEmpty()) { TestWrites.Add(Slot); }
         return true;
     }

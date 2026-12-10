@@ -5,6 +5,7 @@
 #include "NativeWadTown.h"
 #include "NativeWadTownLedger.h"
 #include "NativeWadCampaignRetry.h"
+#include "NativeWadPersistenceRetry.h"
 #include "Containers/Ticker.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
@@ -147,9 +148,17 @@ namespace WadCampaignVerification
             Report->SetStringField(TEXT("error"),Error);Report->SetNumberField(TEXT("bootstrap_named_begin_loads"),BootstrapLoads);
             TArray<TSharedPtr<FJsonValue>> MapValues;for(int32 Map:Seen){MapValues.Add(MakeShared<FJsonValueNumber>(Map));}
             Report->SetArrayField(TEXT("maps"),MapValues);Report->SetArrayField(TEXT("entries"),Entries);Report->SetArrayField(TEXT("returns"),Returns);
-            FString Text;if(!FJsonSerializer::Serialize(Report.ToSharedRef(),TJsonWriterFactory<>::Create(&Text))){return false;}
+            FString Text;if(!FJsonSerializer::Serialize(Report.ToSharedRef(),TJsonWriterFactory<>::Create(&Text)))
+            {UE_LOG(LogTemp,Error,TEXT("Campaign provenance JSON serialization failed before any file write."));return false;}
             IFileManager::Get().MakeDirectory(*FPaths::GetPath(Output),true);
-            return FFileHelper::SaveStringToFile(Text,*(bReload?FPaths::ChangeExtension(Output,TEXT("json")):StatePath()));
+            const FString Path = bReload ? FPaths::ChangeExtension(Output,TEXT("json")) : StatePath();
+            FString Readback;
+            return NativeWadPersistenceRetry::Run([&]
+            {
+                if (!FFileHelper::SaveStringToFile(Text, *Path)) { return false; }
+                return FFileHelper::LoadFileToString(Readback, *Path) && Readback == Text;
+            }, FString::Printf(TEXT("campaign provenance [%s], %d characters"),
+                *FPaths::ConvertRelativePathToFull(Path), Text.Len()));
         }
         bool Finish(const FString& Error)
         {Write(false,Error);UE_LOG(LogTemp,Error,TEXT("Loop 13 campaign verification failed: %s"),*Error);UE_LOG(LogTemp,Display,TEXT("Native WAD port review finished"));return false;}

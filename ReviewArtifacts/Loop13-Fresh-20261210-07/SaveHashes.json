@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "checkpoint_sources_unchanged": true,
+  "files": [
+    {
+      "alias": "NativeWadCampaignL231Review",
+      "source": "Saved/Loop13-Fresh-20261210-07Profile/Saved/SaveGames/NativeWadCampaignL231Review.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-07/Checkpoints/NativeWadCampaignL231Review.sav",
+      "bytes": 480241,
+      "sha256": "bd46e40dfaa42a942a633bb1f9d7f409c6f192aa8514be6b9385ebd2222e572a",
+      "source_unchanged": true
+    },
+    {
+      "alias": "NativeWadCharacter0",
+      "source": "Saved/Loop13-Fresh-20261210-07Profile/Saved/SaveGames/NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-07/Checkpoints/NativeWadCharacter0.sav",
+      "bytes": 480241,
+      "sha256": "bd46e40dfaa42a942a633bb1f9d7f409c6f192aa8514be6b9385ebd2222e572a",
+      "source_unchanged": true
+    },
+    {
+      "alias": "NativeWadCharacterRoster",
+      "source": "Saved/Loop13-Fresh-20261210-07Profile/Saved/SaveGames/NativeWadCharacterRoster.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-07/Checkpoints/NativeWadCharacterRoster.sav",
+      "bytes": 2965,
+      "sha256": "ae25cf90008635733f232bbc8b8c557c8d23dd6b1533f6cf9b712f3354749dd1",
+      "source_unchanged": true
+    },
+    {
+      "alias": "NativeWadCampaignTown1Review",
+      "source": "Saved/Loop13-Fresh-20261210-07Profile/Saved/SaveGames/NativeWadCampaignTown1Review.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-07/Checkpoints/NativeWadCampaignTown1Review.sav",
+      "bytes": 449699,
+      "sha256": "fd5d24616d1db3209ccdbececa22622c3e769319e14cd235c248ca957ffc9165",
+      "source_unchanged": true
+    },
+    {
+      "alias": "NativeWadCampaignTown2Review",
+      "source": "Saved/Loop13-Fresh-20261210-07Profile/Saved/SaveGames/NativeWadCampaignTown2Review.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-07/Checkpoints/NativeWadCampaignTown2Review.sav",
+      "bytes": 446766,
+      "sha256": "5694f10dd90596c022c18791d578173e7c99afb99d7653268c74738960ad6c68",
+      "source_unchanged": true
+    },
+    {
+      "alias": "NativeWadFreshCampaignTown0",
+      "source": "Saved/Loop13-Fresh-20261210-07Profile/Saved/SaveGames/NativeWadFreshCampaignTown0.sav",
+      "archive": "ReviewArtifacts/Loop13-Fresh-20261210-07/Checkpoints/NativeWadFreshCampaignTown0.sav",
+      "bytes": 159315,
+      "sha256": "d45ac5b4a6f3d6259be835eeb239d8a24db83c8dadf0554b789ba198744480e5",
+      "source_unchanged": true
+    }
+  ]
+}

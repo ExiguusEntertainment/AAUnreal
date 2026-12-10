@@ -1,5 +1,6 @@
 #include "NativeWadCheckpoint.h"
 #include "NativeWadCharacters.h"
+#include "NativeWadPersistenceRetry.h"
 
 #include "Components/AudioComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -548,7 +549,7 @@ bool ANativeWadPlayer::SaveWadCheckpoint(const FString& Slot) const
         if (!NativeWadCharacters::WriteCanonical(*this, *Save, Error))
         { UE_LOG(LogTemp,Warning,TEXT("%s"),*Error);return false; }
     }
-    if (Target != NativeWadCharacters::CanonicalSlot(CharacterSlot) && !UGameplayStatics::SaveGameToSlot(Save, Target, 0))
+    if (Target != NativeWadCharacters::CanonicalSlot(CharacterSlot) && !NativeWadPersistenceRetry::SaveGame(Save, Target))
     {
         return false;
     }
