@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "scope": "Three separate earned-checkpoint Temple diagnostics. Original Store preparation and all four Temple maps were exercised; both focused L44 branches defeated the three guards but failed to defeat Elymas. No fresh-campaign success, Temple completion or independent reload claim.",
+  "damage_typing": {
+    "electric_skeleton_guard_melee": {
+      "source_type": 1025,
+      "mask": "Normal | Electricity",
+      "numeric_mask": 17,
+      "authority": "NativeWadEncounter.cpp FWadEncounterProfile::ApplySourceRules case1025"
+    },
+    "Elymas_melee": {
+      "mask": "Normal",
+      "numeric_mask": 1,
+      "authority": "NativeWadImport.cpp InstallSpecialWizard uses default FWadEncounterProfile.MeleeDamageMask Normal; SourceType legacy0"
+    },
+    "Elymas_homing_projectile": {
+      "source_type": 4020,
+      "mask": "Fire",
+      "numeric_mask": 8,
+      "damage": 1000,
+      "authority": "NativeWadRules.h WandProjectiles source index5 HMISS6; InstallSpecialWizard HomingMissileType4020"
+    },
+    "interpretation": "Guard melee is a mixed physical/electric hit. Elymas has physical melee and a separate fire projectile; do not label his melee as electric or conflate the two boss attack masks."
+  },
+  "diagnostics": [
+    {
+      "name": "TemplePreparation-20261210-01",
+      "passed": false,
+      "complete": false,
+      "invocation": {
+        "path": "ReviewArtifacts/TemplePreparation-20261210-01/Invocation.json",
+        "sha256": "680ff55fec7eeb502943fb5dd9e84cf4150ec4515ad21af17ea6797ced063fac"
+      },
+      "existing_failed_review": {
+        "path": "ReviewArtifacts/TemplePreparation-20261210-01/Review.json",
+        "sha256": "79cc8c21d18a1a786c583805f125cce3feac5665b50cc53763f9c9979c4e16b8"
+      },
+      "log": {
+        "path": "Saved/Logs/TemplePreparation-20261210-01-Journey.log",
+        "sha256": "50e55040ca0dc6098f6ded9224d731aca1bff49737f2b8b297b6822572e65cef"
+      },
+      "filtered_events": {
+        "path": "ReviewArtifacts/TemplePreparation-20261210-01/Journey-events.log",
+        "sha256": "fd89c491980c0a2101e03e2c28c4bdcd2afc9adea7905001b99bf464c9068c84"
+      },
+      "checkpoint_hashes": {
+        "path": "ReviewArtifacts/TemplePreparation-20261210-01/CheckpointHashes.json",
+        "sha256": "17321eb8e9a6e81fcc3b291a01f244e39770212c45d90cf6ba400e7ce4ceb4f2"
+      },
+      "executable_sha256": "C5FC148A4A4767D7FEE4C27E4D048DE8D660319A8FD24D67A46EEE79B890A6B5",
+      "candidate_gameplay_review_sha256": "4741DD7963C8B2DBAA0048291DFEC71514E3D06B72D5D4B30991B73EFB8F1FE4",
+      "failure_map": 44,
+      "failure_route_point": 29,
+      "last_observed_boss_health_before_player_death": 6946,
+      "last_boss_sample": "[2026.12.10-09.47.34:672][792]LogTemp: Display: Elymas combat: boss health 6946, player health 123, distance 59.3. Player V(X=-311.41, Y=1348.77, Z=517.01), boss V(X=-292.66, Y=1292.55, Z=540.08), ready item 201, weapon 201.",
+      "player_death_log": "[2026.12.10-09.47.34:765][867]LogTemp: Display: WAD player defeated at V(X=-311.41, Y=1348.77, Z=517.01) by 392 damage; poison 0, flight 21.76 seconds.",
+      "killer_log": "[2026.12.10-09.47.34:772][867]LogTemp: Display: WAD Creature Elymas defeated the player with a melee hit.",
+      "native_error": "[2026.12.10-09.47.34:773][868]LogTemp: Error: Native WAD walk review failed at stage 0, point 29 (X=-311.407 Y=1348.773 Z=517.014): Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.",
+      "Elymas_defeat_observed": false,
+      "Temple_reward_earned": false,
+      "checkpoint_scope": "Archived final canonical saves are the live L44 arrival checkpoint, not invented post-death state.",
+      "ordered_temple_maps": [
+        51,
+        52,
+        41,
+        44
+      ],
+      "preparation": {
+        "path": "ReviewArtifacts/TemplePreparation-20261210-01/Campaign-preparation.json",
+        "sha256": "4df05c932532ffa5879d61b1a35d01deb2e38d1cef6204450e63afd062bb5a99"
+      },
+      "actual_original_Store_spend_copper": 2700,
+      "observed_failure": "Earned Town3 branch purchased its target4 preparation, traversed L51/L52/L41/L44, then died to Elymas melee before the quest objective/reward."
+    },
+    {
+      "name": "L44Ward-20261210-01",
+      "passed": false,
+      "complete": false,
+      "invocation": {
+        "path": "ReviewArtifacts/L44Ward-20261210-01/Invocation.json",
+        "sha256": "5ff92304064a0f33d89a6ed9e193d624b5ef09c830ff3016ec470b450144553b"
+      },
+      "existing_failed_review": {
+        "path": "ReviewArtifacts/L44Ward-20261210-01/Review.json",
+        "sha256": "3b183f37b4bacf444299f1abd272fc68fb8b25237e2a0d7d363e17c9cfd326f4"
+      },
+      "log": {
+        "path": "Saved/Logs/L44Ward-20261210-01-Journey.log",
+        "sha256": "5e08ea5b0da94fcb9f73e53563c937a62f69e5c2daecd488e781e0a77448b9a3"
+      },
+      "filtered_events": {
+        "path": "ReviewArtifacts/L44Ward-20261210-01/Journey-events.log",
+        "sha256": "f9169232a3998dd3b9fa7aaa8ac3bfe3fa8039b62e5d7b1f8df3d1cabb7d9c1f"
+      },
+      "checkpoint_hashes": {
+        "path": "ReviewArtifacts/L44Ward-20261210-01/CheckpointHashes.json",
+        "sha256": "651e7922bf5a650319588bade76a055e2c34671f6f67a9ff00911cc333f4be0f"
+      },
+      "executable_sha256": "FEE8402C0D67DFA8488EBC2645D71C1297D0423C478EBACACC2AB5F57ACDFB88",
+      "candidate_gameplay_review_sha256": "44BBD682B96F03AD1C1388693148453A470FB17B0A432EA65FCF770C66D4A5A2",
+      "failure_map": 44,
+      "failure_route_point": 29,
+      "last_observed_boss_health_before_player_death": 9012,
+      "last_boss_sample": "[2026.12.10-09.51.14:452][901]LogTemp: Display: Elymas combat: boss health 9012, player health 310, distance 105.7. Player V(X=-501.07, Y=735.84, Z=29.15), boss V(X=-401.85, Y=699.43, Z=546.08), ready item 201, weapon 201.",
+      "player_death_log": "[2026.12.10-09.51.14:642][  8]LogTemp: Display: WAD player defeated at V(X=-501.07, Y=735.84, Z=29.15) by 294 damage; poison 0, flight 0.00 seconds.",
+      "killer_log": "[2026.12.10-09.51.14:651][  8]LogTemp: Display: WAD Creature Thing 49 defeated the player with a melee hit.",
+      "native_error": "[2026.12.10-09.51.14:652][  9]LogTemp: Error: Native WAD walk review failed at stage 0, point 29 (X=-501.065 Y=735.840 Z=29.150): the campaign replay lost the player or travel state",
+      "Elymas_defeat_observed": false,
+      "Temple_reward_earned": false,
+      "checkpoint_scope": "Archived final canonical saves are the live L44 arrival checkpoint, not invented post-death state.",
+      "all_three_original_electric_skeleton_guards_defeated": true,
+      "observed_failure": "Combat kiting left the elevated platform; samples descend from player Z523.01 to Z27.86/29.15, flight is zero at death, and melee from Thing49 finishes the player. Elymas remains alive."
+    },
+    {
+      "name": "L44Ward-20261210-02",
+      "passed": false,
+      "complete": false,
+      "invocation": {
+        "path": "ReviewArtifacts/L44Ward-20261210-02/Invocation.json",
+        "sha256": "2e17252ca3637ba62f1891dfbc5f0982edd62d3f102ca1177bb2425d13812796"
+      },
+      "existing_failed_review": {
+        "path": "ReviewArtifacts/L44Ward-20261210-02/Review.json",
+        "sha256": "dac937f39b39d7bd972f75e65f7d2fe38c2a38d54c935ea6154ccac3a0275344"
+      },
+      "log": {
+        "path": "Saved/Logs/L44Ward-20261210-02-Journey.log",
+        "sha256": "7db743e02227beeacb59e6cbc99303bc718d855967df6a992cd9362ed19532ea"
+      },
+      "filtered_events": {
+        "path": "ReviewArtifacts/L44Ward-20261210-02/Journey-events.log",
+        "sha256": "bc856e2d1b844da15ce33f277d5498dcc4b94a6754627fd960af691fa0a2951a"
+      },
+      "checkpoint_hashes": {
+        "path": "ReviewArtifacts/L44Ward-20261210-02/CheckpointHashes.json",
+        "sha256": "5345c2d859940683d54afa7db0c512a548a51462b3e5621616994fd917bbcb91"
+      },
+      "executable_sha256": "2CE2B5BB9553ED5BBDAE062488F1708A5AC7C64F839C93F3EE49997745F06D1F",
+      "candidate_gameplay_review_sha256": "8C878EDBC12DD6EA0E279699CBB4D43C13707969AC35506C9570E8A08586BD76",
+      "failure_map": 44,
+      "failure_route_point": 29,
+      "last_observed_boss_health_before_player_death": 7699,
+      "last_boss_sample": "[2026.12.10-09.56.17:438][993]LogTemp: Display: Elymas combat: boss health 7699, player health 1144, distance 58.7. Player V(X=-437.93, Y=683.00, Z=523.01), boss V(X=-379.35, Y=686.42, Z=546.08), ready item 201, weapon 201.",
+      "player_death_log": "[2026.12.10-09.56.17:800][190]LogTemp: Display: WAD player defeated at V(X=-437.93, Y=683.00, Z=523.01) by 392 damage; poison 0, flight 9.73 seconds.",
+      "killer_log": "[2026.12.10-09.56.17:809][190]LogTemp: Display: WAD Creature Elymas defeated the player with a melee hit.",
+      "native_error": "[2026.12.10-09.56.17:812][191]LogTemp: Error: Native WAD walk review failed at stage 0, point 29 (X=-437.933 Y=683.002 Z=523.014): the campaign replay lost the player or travel state",
+      "Elymas_defeat_observed": false,
+      "Temple_reward_earned": false,
+      "checkpoint_scope": "Archived final canonical saves are the live L44 arrival checkpoint, not invented post-death state.",
+      "all_three_original_electric_skeleton_guards_defeated": true,
+      "observed_failure": "Footprint safety rejects unsupported movement and holds at the platform edge. Player remains at Z523.01, continues combat, and dies to Elymas melee while flight still has 9.73 seconds.",
+      "stationary_edge_hold_evidence": "[2026.12.10-09.56.17:311][914]LogTemp: Display: L44 combat holds at V(X=-437.93, Y=683.00, Z=523.01): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing."
+    }
+  ],
+  "TemplePreparation01_L44_source_inputs_verified_unchanged": true,
+  "shared_original_L44_source_files": [
+    {
+      "path": "Saved/Loop13-TemplePreparation-20261210-01Profile/Saved/SaveGames/NativeWadCampaignL44Review.sav",
+      "sha256": "3e8ae0691232bdc9da4d2208d6631bea29d71597dde07143982cecac0e0c8160"
+    },
+    {
+      "path": "Saved/Loop13-TemplePreparation-20261210-01Profile/Saved/SaveGames/NativeWadCharacter0.sav",
+      "sha256": "3e8ae0691232bdc9da4d2208d6631bea29d71597dde07143982cecac0e0c8160"
+    },
+    {
+      "path": "Saved/Loop13-TemplePreparation-20261210-01Profile/Saved/SaveGames/NativeWadCharacterRoster.sav",
+      "sha256": "ae25cf90008635733f232bbc8b8c557c8d23dd6b1533f6cf9b712f3354749dd1"
+    }
+  ],
+  "existing_failed_review_files_preserved": true,
+  "created_utc": "2026-12-10T10:00:40.538296+00:00"
+}

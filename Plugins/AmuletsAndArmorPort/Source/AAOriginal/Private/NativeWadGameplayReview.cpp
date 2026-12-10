@@ -44,6 +44,7 @@
 #include "NativeWadRecoveryDoorReview.h"
 #include "NativeWadRecoveryTrailReview.h"
 #include "NativeWadRestReview.h"
+#include "NativeWadTownLedger.h"
 #include "Json.h"
 #include "Sound/SoundWave.h"
 #if WITH_EDITOR
@@ -999,9 +1000,13 @@ namespace
         {ECampaignAction::DefeatCreature, {}, 50, TEXT("L44's Electric Skeleton at the high stairway")},
         {ECampaignAction::DefeatCreature, {}, 35, TEXT("L44's western Electric Skeleton guard")},
         {ECampaignAction::DefeatCreature, {}, 34, TEXT("L44's eastern Electric Skeleton guard")},
-        {ECampaignAction::Fly, {-268, 1046, 580}}, {ECampaignAction::Floor, {0, 0, 512}, 102},
+        // Elymas can occupy the plate approach while the guards are fought.
+        // Clear him from supported ground before approaching that live body.
         {ECampaignAction::Defeat, {}, NativeWadRules::ElymasNotes, TEXT("Elymas")},
+        // Spend the existing second dose before the plate route, since the
+        // first can naturally expire during the original boss encounter.
         {ECampaignAction::UseFlightItem, {}, NativeWadRules::FlyingPotion},
+        {ECampaignAction::Fly, {-268, 1046, 580}}, {ECampaignAction::Floor, {0, 0, 512}, 102},
         {ECampaignAction::Fly, {-650, -414, 575}}, {ECampaignAction::Floor, {0, 0, 320}, 108},
         {ECampaignAction::Fly, {-8, -416, 555}}, {ECampaignAction::Floor, {0, 0, 320}, 107},
         {ECampaignAction::Ceiling, {0, 0, 112}, 68, TEXT("L44 three pressure plates raise gate 68")},
@@ -1012,10 +1017,13 @@ namespace
         {ECampaignAction::Fly, {-368, 3016, 55}}, {ECampaignAction::Fly, {-416, 3040, 55}},
         {ECampaignAction::Fly, {-446, 3040, 56}}, {ECampaignAction::Use, {-488, 3040, 62}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 96}, {ECampaignAction::Fly, {-558, 3040, 55}},
-        {ECampaignAction::Fly, {-714, 3060, 64}},
+        // Skirt the low hanging brazier instead of steering through it.
+        // The key plinth rises 32, within the native 44-unit step limit.
+        {ECampaignAction::Walk, {-600, 3090, 0}}, {ECampaignAction::Walk, {-714, 3090, 0}},
         {ECampaignAction::Pickup, {-702, 3090, 44}, NativeWadRules::ElmoreKey3, TEXT("the original L44 Key 3")},
+        {ECampaignAction::Walk, {-600, 3090, 0}},
         {ECampaignAction::CrossDoor, {-440, 3040, 62}, 96, TEXT("L44's Key 3 vault door on the way back"), {-552, 3040}},
-        {ECampaignAction::Fly, {-376, 3024, 63}}, {ECampaignAction::Fly, {-352, 2930, 55}},
+        {ECampaignAction::Walk, {-352, 3040, 0}}, {ECampaignAction::Walk, {-352, 2930, 0}},
         {ECampaignAction::UseLockedDoor, {-352, 2896, 42}, 68},
         {ECampaignAction::Fly, {-328, 2808, 64}}, {ECampaignAction::Fly, {208, 2544, 64}},
         {ECampaignAction::Fly, {384, 2790, 69}}, {ECampaignAction::Fly, {384, 3088, 54}},
@@ -2215,6 +2223,7 @@ namespace
         bool bWholeCampaign = false;
         bool bL22RecoveryDiagnostic = false;
         bool bIntegratedPreparationReview = false;
+        int32 IntegratedPreparationTarget = 6;
         bool bCampaignBoughtSupplies = false;
         NativeWadCampaignPreparation::FController CampaignPreparation;
         int32 PreparationTarget=INDEX_NONE,PreparationReplays=0,PendingPreparationQuest=INDEX_NONE;
@@ -2442,6 +2451,8 @@ namespace
         int32 CombatWeapon = INDEX_NONE;
         double CampaignStepTime = -1.0;
         NativeWadRestReview::FWait CampaignManaWait;
+        int32 L52PendingGateGuard = INDEX_NONE;
+        int32 L52GateReplays = 0;
         double LastCampaignJumpTime = -1.0;
         double CampaignNextUseTime = 0.0;
         double CampaignJumpPeak = 0.0;
@@ -2554,7 +2565,8 @@ namespace
                 Player.GetCharacterMovement()->StopMovementImmediately();
                 bWalking = false;
             }
-            if (bBrakeFlight && Player.CanFly() && CampaignRoute && CampaignRoute->Map == 40)
+            if (bBrakeFlight && Player.CanFly() && CampaignRoute && (CampaignRoute->Map == 40
+                || (CampaignRoute->Map == 44 && NextPoint >= 31)))
             {
                 const FVector2D Velocity(Player.GetVelocity());
                 const double PerFrameAcceleration = Player.GetCharacterMovement()->GetMaxAcceleration()
@@ -2590,10 +2602,11 @@ namespace
                 && Limits.Y - Limits.X >= 56.0;
         }
 
-        bool SafeL34CombatMovement(ANativeWadPlayer& Player, const FVector& Target, bool bForward, bool bBack, int32 Strafe) const
+        bool SafeCampaignCombatMovement(ANativeWadPlayer& Player, const FVector& Target, bool bForward, bool bBack, int32 Strafe) const
         {
-            if (!CampaignRoute || CampaignRoute->Map != 34) { return true; }
-            if (!Player.GetCharacterMovement()->IsMovingOnGround()) { return false; }
+            const bool HighArena = CampaignRoute && CampaignRoute->Map == 44 && NextPoint >= 24 && NextPoint <= 29;
+            if (!CampaignRoute || (CampaignRoute->Map != 34 && !HighArena)) { return true; }
+            if (!Player.GetCharacterMovement()->IsMovingOnGround() && !(HighArena && Player.CanFly())) { return false; }
             const TActorIterator<ANativeWadLevel> Level(Player.GetWorld());
             if (!Level) { return false; }
             const FVector Start = Player.GetActorLocation();
@@ -2622,6 +2635,10 @@ namespace
                         FVector2D Heights;
                         if (!Level->GetSectorSurfaceHeights(Sector, Heights)) { return false; }
                         const double Floor = Level->GetWalkingHeight(Sector);
+                        // Flight expires during a real fight. Keep the whole
+                        // capsule over L44's source high platforms (490/496/
+                        // 512/542), rather than kite over their drop to Z0.
+                        if (HighArena && Floor < 480.0) { return false; }
                         // Each footprint track starts on its own actual support;
                         // a grounded capsule may already span several stair treads.
                         if ((Sample > 0 && FMath::Abs(Floor - PreviousFloors[FootprintIndex]) > 24.0)
@@ -2640,6 +2657,8 @@ namespace
 
         void BeginCampaignMap(UWorld& Current, ANativeWadPlayer& Player)
         {
+            L52PendingGateGuard = INDEX_NONE;
+            L52GateReplays = 0;
             Stop(Player);
             SetCombatStrafe(Player, 0);
             SetFlightThrust(Player, false);
@@ -2714,14 +2733,16 @@ namespace
                 // approach strides instead of orbiting the pending goal.
                 Stop(Player);
             }
-            if (Player.CanFly() && CampaignRoute && CampaignRoute->Map == 40)
+            if (Player.CanFly() && CampaignRoute && (CampaignRoute->Map == 40
+                || (CampaignRoute->Map == 44 && NextPoint >= 31)))
             {
                 // Flying has no ground friction. Full forward input while
                 // turning at a point can orbit it indefinitely. Steer toward
                 // a desired velocity and reduce that velocity near the target.
                 Stop(Player, false);
                 UCharacterMovementComponent* Movement = Player.GetCharacterMovement();
-                const FVector2D DesiredVelocity = Offset.GetClampedToMaxSize(Movement->GetMaxSpeed() / 3.0) * 3.0;
+                const double Gain = CampaignRoute->Map == 44 ? 8.0 : 3.0;
+                const FVector2D DesiredVelocity = Offset.GetClampedToMaxSize(Movement->GetMaxSpeed() / Gain) * Gain;
                 const FVector2D Error = DesiredVelocity - FVector2D(Player.GetVelocity());
                 const double PerFrameAcceleration = Movement->GetMaxAcceleration()
                     * FMath::Max(0.001f, Player.GetWorld()->GetDeltaSeconds());
@@ -6599,7 +6620,18 @@ namespace
                 }
             }
             TOptional<double> L34FallVelocity;
-            if (!SafeL34CombatMovement(Player, Target, bAdvance, bBack, Strafe))
+            if (CampaignRoute && CampaignRoute->Map == 44 && NextPoint >= 24 && NextPoint <= 29
+                && !SafeCampaignCombatMovement(Player, Target, bAdvance, bBack, Strafe))
+            {
+                // A checked tangent can remain open when retreat reaches
+                // the arena edge. Unsafe existing drift still forces a brake.
+                for (const int32 Sign : {-1, 1})
+                {
+                    if (SafeCampaignCombatMovement(Player, Target, false, false, Sign))
+                    { bAdvance = false; bBack = false; Strafe = Sign; break; }
+                }
+            }
+            if (!SafeCampaignCombatMovement(Player, Target, bAdvance, bBack, Strafe))
             {
                 const double VerticalVelocity = Player.GetVelocity().Z;
                 L34FallVelocity = VerticalVelocity;
@@ -6614,8 +6646,8 @@ namespace
                 Player.GetCharacterMovement()->Velocity.Z = VerticalVelocity;
                 if (Player.GetWorld()->GetTimeSeconds() >= L34UnsafeCombatLogAt)
                 {
-                    UE_LOG(LogTemp, Display, TEXT("L34 combat holds at %s: combined movement or drift lacks safe support/headroom; continuing normal attacks and healing."),
-                        *Player.GetActorLocation().ToCompactString());
+                    UE_LOG(LogTemp, Display, TEXT("L%d combat holds at %s: combined movement or drift lacks safe support/headroom; continuing normal attacks and healing."),
+                        CampaignRoute->Map, *Player.GetActorLocation().ToCompactString());
                     L34UnsafeCombatLogAt = Player.GetWorld()->GetTimeSeconds() + 5.0;
                 }
             }
@@ -7194,6 +7226,15 @@ namespace
 
         void CastCampaignRejuvenate(ANativeWadPlayer& Player)
         {
+            // In L41 keep the last affordable Frost renewal available while
+            // the coat is near expiry. Repeated healing without that source
+            // fire protection costs more than the incoming protected hits.
+            if (bNamedCampaign && CampaignRoute && (CampaignRoute->Map == 41 || CampaignRoute->Map == 44)
+                && Player.HasRune(1) && Player.HasRune(8) && Player.HasRune(9)
+                && Player.GetMana() <= 2075
+                && (Player.GetOwnedEffectRemaining(TEXT("spell:94")) <= 30.0
+                    || (CampaignRoute->Map == 44 && NextPoint >= 21 && NextPoint <= 26
+                        && Player.GetOwnedEffectRemaining(TEXT("spell:96")) <= 30.0))) { return; }
             // Keep the owned lava protection affordable while traversing L70.
             // Replacing terrain damage with repeated healing exhausts mana.
             if(bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==70
@@ -7410,6 +7451,16 @@ namespace
 
         bool IsOptionalCampaignWalkEncounter(ANativeWadPlayer& Player, ANativeWadGuardian& Enemy) const
         {
+            if (CampaignRoute && CampaignRoute->Map == 52
+                && (Enemy.ActorHasTag(TEXT("WAD Creature Thing 196")) || Enemy.ActorHasTag(TEXT("WAD Creature Thing 197"))))
+            {
+                const TActorIterator<ANativeWadLevel> Level(Player.GetWorld());
+                // These two required guards must first leave the timed gate.
+                // Confusing them south of it strands the melee target behind
+                // the source ceiling when the normal plate timer expires.
+                if (Level && (*Level)->GetActorTransform().InverseTransformPosition(Enemy.GetActorLocation()).Y
+                    < 2944.0 + Enemy.GetCapsuleComponent()->GetScaledCapsuleRadius()) { return false; }
+            }
             const int32 LookType=Enemy.GetLookSourceType();
             const bool ChurchKnight=CampaignRoute&&CampaignRoute->Map==25&&(LookType==1008||LookType==1009);
             const bool UndeadApproach=CampaignRoute&&CampaignRoute->Map==12&&(LookType==1032||LookType==1025);
@@ -7432,15 +7483,22 @@ namespace
                 ||NativeWadRules::SchoolForClass(Player.GetCharacterClass())!=NativeWadRules::ESpellSchool::Cleric
                 ||!Player.HasRune(8)||!Player.HasRune(9)){return false;}
             const FVector Position=Player.GetActorLocation();
-            const bool Electric=CampaignRoute->Map==12&&Position.X<-2500&&Position.Y>3400&&Position.Z<-450;
-            const bool Fire=CampaignRoute->Map==32||CampaignRoute->Map==41||CampaignRoute->Map==72
-                ||CampaignRoute->Map==70||CampaignRoute->Map==40;
+            const double RenewBefore = (CampaignRoute->Map == 41 || CampaignRoute->Map == 44) && Player.GetMana() <= 2075 ? 30.0 : 10.0;
+            const auto NeedsWard = [&](NativeWadRules::EItemStatus Status, const TCHAR* Owner)
+            {
+                const double Remaining = Player.GetOwnedEffectRemaining(Owner);
+                return Player.GetStatusPower(Status) <= 0 || (Remaining > 0.0 && Remaining <= RenewBefore);
+            };
+            const bool Electric=((CampaignRoute->Map==12&&Position.X<-2500&&Position.Y>3400&&Position.Z<-450)
+                    || (CampaignRoute->Map==44&&NextPoint>=21&&NextPoint<=26))
+                && NeedsWard(NativeWadRules::ElectricityResistStatus, TEXT("spell:96"));
+            const bool Fire=(CampaignRoute->Map==32||CampaignRoute->Map==41
+                ||(CampaignRoute->Map==44&&NextPoint<=27)||CampaignRoute->Map==72
+                ||CampaignRoute->Map==70||CampaignRoute->Map==40)
+                && NeedsWard(NativeWadRules::FireResistStatus, TEXT("spell:94"));
             if(!Electric&&!Fire){return false;}
             const FString Pattern=Electric?TEXT("589"):TEXT("189");
             if(!Player.HasRune(Electric?5:1)){return false;}
-            const auto Status=Electric?NativeWadRules::ElectricityResistStatus:NativeWadRules::FireResistStatus;
-            const double Remaining=Player.GetOwnedEffectRemaining(Electric?TEXT("spell:96"):TEXT("spell:94"));
-            if(Player.GetStatusPower(Status)>0&&(Remaining<=0.0||Remaining>10.0)){return false;}
             if(Fire&&(CampaignRoute->Map==70||CampaignRoute->Map==61||CampaignRoute->Map==40)
                 &&Player.GetMana()<=2700)
             {
@@ -7479,9 +7537,9 @@ namespace
             const FVector ControlPosition=Player.GetActorLocation();
             const bool ReserveWard=Player.HasRune(8)&&Player.HasRune(9)
                 &&((CampaignRoute->Map==12&&ControlPosition.X<-2500&&ControlPosition.Y>3400&&ControlPosition.Z<-450)
-                    ||CampaignRoute->Map==41);
+                    ||CampaignRoute->Map==41||CampaignRoute->Map==44);
             // Keep enough earned mana to renew the owned elemental ward.
-            if(ReserveWard&&Player.GetMana()<=1200){return false;}
+            if(ReserveWard&&Player.GetMana()<=((CampaignRoute->Map==41||CampaignRoute->Map==44)?2075:1200)){return false;}
             ANativeWadGuardian* Nearest = nullptr;
             const bool Church=CampaignRoute->Map==25;
             const bool Undead=CampaignRoute->Map==12;
@@ -8374,6 +8432,29 @@ namespace
                 return !Player.CanFly() && Player.GetCharacterMovement()->IsMovingOnGround();
             case ECampaignAction::Fly:
             {
+                if (CampaignRoute->Map == 44 && NextPoint >= 44 && NextPoint <= 58 && !Player.CanFly()
+                    && Player.GetCharacterMovement()->IsMovingOnGround())
+                {
+                    const FTransform Transform = Level.GetActorTransform();
+                    const FVector LocalGoal = Transform.InverseTransformPosition(Step.Target);
+                    const FVector LocalPosition = Transform.InverseTransformPosition(Player.GetActorLocation());
+                    const int32 GoalSector = Level.FindWadSector(FVector2D(LocalGoal));
+                    const int32 CurrentSector = Level.FindWadSector(FVector2D(LocalPosition));
+                    FVector2D GoalHeights, CurrentHeights;
+                    const double HalfHeight = Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+                    const double StepHeight = Player.GetCharacterMovement()->MaxStepHeight;
+                    if (Level.GetSectorSurfaceHeights(GoalSector, GoalHeights)
+                        && Level.GetSectorSurfaceHeights(CurrentSector, CurrentHeights)
+                        && FMath::Abs(LocalGoal.Z - GoalHeights.X - HalfHeight) <= StepHeight
+                        && FMath::Abs(GoalHeights.X - CurrentHeights.X) <= StepHeight)
+                    {
+                        // These later anchors describe low travel corridors.
+                        // Once the real potion expires, walk them normally;
+                        // collision and native step limits still apply.
+                        SetFlightThrust(Player, false);
+                        return WalkTo(Player, FVector2D(Step.Target), Step.Index > 0 ? Step.Index : 0.0);
+                    }
+                }
                 // Use the Priest's owned control spell while escaping a nearby
                 // dragon. Keep steering during rune entry instead of hovering
                 // in melee range to trade repeated healing casts for hits.
@@ -8991,6 +9072,19 @@ namespace
                     }
                     UE_LOG(LogTemp, Display, TEXT("Verified campaign quest %d turn-in: %d gold, %d experience."),
                         Reward->Quest, Reward->Gold, Reward->Experience);
+                    if (bIntegratedPreparationReview && IntegratedPreparationTarget == 4 && Reward->Quest == 4)
+                    {
+                        auto Proof = MakeShared<FJsonObject>();
+                        auto Ledger = NativeWadTownLedger::CaptureJson(Current); FString Error;
+                        if (!NativeWadTownLedger::ValidateJson(*Ledger, Error)) { return Finish(&Player, *Error); }
+                        Proof->SetBoolField(TEXT("passed"), true); Proof->SetBoolField(TEXT("complete"), true);
+                        Proof->SetObjectField(TEXT("town_transactions"), Ledger);
+                        FString Text; FJsonSerializer::Serialize(Proof, TJsonWriterFactory<>::Create(&Text));
+                        if (!FFileHelper::SaveStringToFile(Text, *(FPaths::GetPath(Output) / TEXT("TemplePreparation-journey.json"))))
+                        { return Finish(&Player, TEXT("could not persist the actual Temple preparation transactions")); }
+                        UE_LOG(LogTemp, Display, TEXT("Prepared Temple journey completed through original Store purchases and all four maps; stopping after Astarte Town return."));
+                        return Finish(&Player);
+                    }
                     if (bWholeCampaign && Reward->Quest < UE_ARRAY_COUNT(CampaignQuests))
                     {
                         if(PendingPreparationQuest!=INDEX_NONE)
@@ -9044,7 +9138,7 @@ namespace
                         return Finish(&Player, TEXT("could not save the authored arrival"));
                     }
                     UE_LOG(LogTemp, Display, TEXT("Verified campaign arrival at L%d."), Destination);
-                    if(bIntegratedPreparationReview&&Destination==32)
+                    if(bIntegratedPreparationReview&&IntegratedPreparationTarget==6&&Destination==32)
                     {
                         if(PreparationReplays!=1||PendingPreparationQuest!=INDEX_NONE||PreparationTarget!=6
                             ||!bCampaignBoughtSupplies||!CampaignLaunch||CampaignLaunch->Quest!=6)
@@ -9073,6 +9167,15 @@ namespace
                 || (!bCampaignArrivedInRun && !Player.HasRestoredWadCheckpoint()))
             {
                 return Finish(&Player, TEXT("the campaign route needs its native map and matching checkpoint"));
+            }
+            if (bNamedCampaign && (CampaignRoute->Map == 41 || CampaignRoute->Map == 44) && Player.GetMana() <= 2075 && Player.GetItemCount(362) > 0)
+            {
+                // These are carried, normally purchased source mana scrolls,
+                // consumed by the same ready/use inputs as any other item.
+                ClearCampaignCombatMovement(Player); Stop(Player);
+                if (Player.GetReadyItem() != 362 || Player.IsInventoryOpen()) { ReadyCampaignItem(Player, 362); }
+                else { Press(Player, EKeys::LeftControl); }
+                return true;
             }
             if (NextPoint == 0 && CampaignRoute->Map == 20 && !bCampaignArrivedInRun
                 && FCString::Stricmp(Current.URL.GetOption(TEXT("WadLoad="), TEXT("")), Campaign20ReturnSlot) == 0)
@@ -9364,6 +9467,66 @@ namespace
                 bCampaignExitRecorded = true;
                 CampaignGoldBeforeExit = Quest.Gold;
                 ExperienceBeforeTravel = Player.GetExperience();
+            }
+            if (bNamedCampaign && CampaignRoute->Map == 52)
+            {
+                if (NextPoint == 0 && !bCampaignArrivedInRun
+                    && FParse::Param(FCommandLine::Get(), TEXT("WadReviewL52GateRetry")))
+                {
+                    FVector2D Gate;
+                    FString UserDirectory; FParse::Value(FCommandLine::Get(), TEXT("UserDir="), UserDirectory);
+                    FPaths::NormalizeDirectoryName(UserDirectory);
+                    if (!FPaths::GetCleanFilename(UserDirectory).StartsWith(TEXT("Loop13"))
+                        || FString(Current.URL.GetOption(TEXT("WadLoad="), TEXT(""))) != TEXT("NativeWadCampaignFailureReview")
+                        || !Level->GetSectorSurfaceHeights(94, Gate) || Gate.Y > Gate.X + 0.1
+                        || !FVector2D(Player.GetActorLocation() - Level->GetActorLocation()).Equals({-1341.55, 2954.286}, 12.0))
+                    { return Finish(&Player, TEXT("the L52 gate diagnostic requires its actual closed-gate failure checkpoint")); }
+                    NextPoint = 13;
+                }
+                // The existing ordinary reset/rest/three-plate sequence ends
+                // at its north approach. Return to the unchanged guard goal
+                // before the subsequent crossing, never mark a kill by retry.
+                if (L52PendingGateGuard != INDEX_NONE && NextPoint == 24)
+                {
+                    NextPoint = L52PendingGateGuard; L52PendingGateGuard = INDEX_NONE;
+                    CampaignStepTime = -1.0;
+                }
+                if ((NextPoint == 12 || NextPoint == 13) && Actions[NextPoint].Action == ECampaignAction::DefeatCreature)
+                {
+                    const FName GuardTag(*FString::Printf(TEXT("WAD Creature Thing %d"), Actions[NextPoint].Index));
+                    for (TActorIterator<ANativeWadGuardian> Guard(&Current); Guard; ++Guard)
+                    {
+                        if (!Guard->ActorHasTag(GuardTag) || Guard->IsDefeated() || Guard->IsHidden()) { continue; }
+                        const FTransform Transform = Level->GetActorTransform();
+                        const FVector Position = Transform.InverseTransformPosition(Player.GetActorLocation());
+                        const FVector Target = Transform.InverseTransformPosition(Guard->GetActorLocation());
+                        FVector2D Gate; FHitResult Hit;
+                        FCollisionQueryParams Query(SCENE_QUERY_STAT(L52ClosedGateGuard), false, &Player);
+                        const auto* Capsule = Player.GetCapsuleComponent();
+                        if (Position.Y >= 2944.0 && Target.Y < 2944.0
+                            && Level->GetSectorSurfaceHeights(94, Gate)
+                            && Gate.Y - Gate.X < Capsule->GetScaledCapsuleHalfHeight() * 2.0
+                            && Current.SweepSingleByChannel(Hit, Player.GetActorLocation(), Guard->GetActorLocation(), FQuat::Identity,
+                                ECC_Pawn, FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(), Capsule->GetScaledCapsuleHalfHeight()), Query)
+                            && Hit.GetActor() == *Level)
+                        {
+                            const FVector Contact = Transform.InverseTransformPosition(Hit.ImpactPoint);
+                            // Exact authored north boundary of sector 94,
+                            // line 428; unrelated walls/bodies cannot qualify.
+                            if (FMath::Abs(Contact.Y - 2944.0) <= 1.0 && Contact.X >= -1792.0 && Contact.X <= -1280.0)
+                            {
+                                if (++L52GateReplays > 3)
+                                { return Finish(&Player, TEXT("L52 exhausted three ordinary plate replays for its blocked gate guards")); }
+                                UE_LOG(LogTemp, Display, TEXT("L52 repeats the original three-plate puzzle for blocked gate guard %d (attempt %d); pending fight retained."),
+                                    Actions[NextPoint].Index, L52GateReplays);
+                                L52PendingGateGuard = NextPoint; NextPoint = 14;
+                                ClearCampaignCombatMovement(Player); ClearCampaignWalkPath(); Stop(Player);
+                                CampaignStepTime = -1.0; bCampaignActionStarted = false;
+                            }
+                        }
+                        break;
+                    }
+                }
             }
             const FCampaignAction& Step = Actions[NextPoint];
             bCampaignWalkAction=bNamedCampaign&&Step.Action==ECampaignAction::Walk;
@@ -17727,7 +17890,8 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     const bool bL30Checkpoint=Mode==TEXT("namedl30checkpoint");
     const bool bL22Crossing=Mode==TEXT("namedquestl22crossing");
     const bool bL22Finish=Mode==TEXT("namedquestl22finish");
-    const bool bIntegratedPreparation=Mode==TEXT("integratedpreparation");
+    const bool bTemplePreparation=Mode==TEXT("templepreparedchain");
+    const bool bIntegratedPreparation=bTemplePreparation||Mode==TEXT("integratedpreparation");
     const bool bL22RecoveryDiagnostic=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL22Recovery"));
     if(bL22RecoveryDiagnostic)
     {
@@ -17743,7 +17907,7 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     {
         FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
         if(!World||!World->GetMapName().EndsWith(TEXT("WadTown"))||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13-"))
-            ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadCampaignTown5Review")){return false;}
+            ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=(bTemplePreparation?TEXT("NativeWadCampaignTown3Review"):TEXT("NativeWadCampaignTown5Review"))){return false;}
     }
     if(bL30Checkpoint)
     {
@@ -17772,7 +17936,7 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
             return !Route.Actions.IsEmpty() && CampaignMode == FString::Printf(TEXT("campaignl%d"), Route.Map);
         });
     const auto* CampaignLaunch = Algo::FindByPredicate(CampaignQuests,
-        [&CampaignMode,bIntegratedPreparation](const FCampaignTurnIn& Quest) { return bIntegratedPreparation?Quest.Quest==6:CampaignMode == FString::Printf(TEXT("campaigntown%d"), Quest.Quest); });
+        [&CampaignMode,bIntegratedPreparation,bTemplePreparation](const FCampaignTurnIn& Quest) { return bIntegratedPreparation?Quest.Quest==(bTemplePreparation?4:6):CampaignMode == FString::Printf(TEXT("campaigntown%d"), Quest.Quest); });
     const bool bNamedTacticsDiagnostic = FParse::Param(FCommandLine::Get(), TEXT("WadReviewNamedTactics"));
     if (bNamedTacticsDiagnostic)
     {
@@ -18000,6 +18164,8 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     Review->bWholeCampaign = bWholeCampaign;
     Review->bL22RecoveryDiagnostic=bL22RecoveryDiagnostic;
     Review->bIntegratedPreparationReview=bIntegratedPreparation;
+    Review->IntegratedPreparationTarget=bTemplePreparation?4:6;
+    if (bTemplePreparation) { NativeWadTownLedger::Begin(*World); }
     Review->bNamedCampaign = bNamedCampaign;
     if(bIntegratedPreparation){Review->NamedStage=6;Review->bNamedSuppliesPrepared=true;}
     if(bL30Checkpoint)

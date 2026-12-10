@@ -1,0 +1,77 @@
+﻿{
+    "name":  "L44Ward-20261210-02",
+    "scope":  "Actual earned L44 arrival checkpoint continuation through all three original Electric Skeleton guards, Elymas defeat, and original Temple Town reward. Not a fresh campaign, later adventure, or independent reload proof.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L44Ward-20261210-02Profile",
+    "sourceProfile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-TemplePreparation-20261210-01Profile\\Saved\\SaveGames",
+    "sourceFiles":  [
+                        {
+                            "name":  "NativeWadCampaignL44Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-TemplePreparation-20261210-01Profile\\Saved\\SaveGames\\NativeWadCampaignL44Review.sav",
+                            "sha256":  "3E8AE0691232BDC9DA4D2208D6631BEA29D71597DDE07143982CECAC0E0C8160"
+                        },
+                        {
+                            "name":  "NativeWadCharacter0.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-TemplePreparation-20261210-01Profile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+                            "sha256":  "3E8AE0691232BDC9DA4D2208D6631BEA29D71597DDE07143982CECAC0E0C8160"
+                        },
+                        {
+                            "name":  "NativeWadCharacterRoster.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-TemplePreparation-20261210-01Profile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+                            "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                        }
+                    ],
+    "sourceProfileCopies":  1,
+    "sourceCommit":  "b8b343c7d3fd390e07edece38d2073a88f6d783b",
+    "sourceDirtyAtLaunch":  true,
+    "candidateSourceFiles":  [
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadCampaignPreparation.cpp",
+                                     "exists":  true,
+                                     "sha256":  "F18C28D14C70672E5A9AE342FBD82D7F5F8D4802EE5D57F972E8C7C5FA5DF9BD"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                                     "exists":  true,
+                                     "sha256":  "8C878EDBC12DD6EA0E279699CBB4D43C13707969AC35506C9570E8A08586BD76"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_CampaignPreparationTests.cpp",
+                                     "exists":  true,
+                                     "sha256":  "F85B26874626E836209CBF18A5D9B9DB2A9FFA9F36D21AF3F7410C3331B13465"
+                                 }
+                             ],
+    "executable":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L44Support-20261210\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "executableSha256":  "2CE2B5BB9553ED5BBDAE062488F1708A5AC7C64F839C93F3EE49997745F06D1F",
+    "archives":  [
+                     {
+                         "name":  "global.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L44Support-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                         "sha256":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                     },
+                     {
+                         "name":  "global.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L44Support-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                         "sha256":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.pak",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L44Support-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                         "sha256":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L44Support-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                         "sha256":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L44Support-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                         "sha256":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                     }
+                 ],
+    "runnerSha256":  "7AC67641C8BD75EEAE10FC3DBE0BECE6ABF2297C1B21D60C2BD50F98EB2F4AC4",
+    "maximumJourneyLaunches":  1,
+    "automaticRetries":  0,
+    "timeoutMinutes":  8,
+    "startedUtc":  "2026-12-10T09:56:05.0649127Z"
+}

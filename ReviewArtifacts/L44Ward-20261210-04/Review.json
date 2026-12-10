@@ -1,0 +1,66 @@
+﻿{
+    "passed":  true,
+    "complete":  true,
+    "phase":  "Stopped after original Temple Town return",
+    "error":  "",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L44Ward-20261210-04Profile",
+    "scope":  "Actual earned L44 arrival checkpoint continuation through all three original Electric Skeleton guards, Elymas defeat, and original Temple Town reward. Not a fresh campaign, later adventure, or independent reload proof.",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-10T10:03:20.3292421Z",
+    "sourceCheckpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L44Ward-20261210-04\\Checkpoints\\Source",
+    "sourceCheckpointFiles":  [
+                                  {
+                                      "name":  "NativeWadCampaignL44Review.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L44Ward-20261210-04\\Checkpoints\\Source\\NativeWadCampaignL44Review.sav",
+                                      "sha256":  "3E8AE0691232BDC9DA4D2208D6631BEA29D71597DDE07143982CECAC0E0C8160"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacter0.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L44Ward-20261210-04\\Checkpoints\\Source\\NativeWadCharacter0.sav",
+                                      "sha256":  "3E8AE0691232BDC9DA4D2208D6631BEA29D71597DDE07143982CECAC0E0C8160"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacterRoster.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L44Ward-20261210-04\\Checkpoints\\Source\\NativeWadCharacterRoster.sav",
+                                      "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                                  }
+                              ],
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\L44Ward-20261210-04-Journey.log",
+    "logSha256":  "AE5AC58CA4CD8A743E29E55DF85C15357267AB0A75D9AA244EF05A58CCF04D93",
+    "verifiedOriginalGuardMarkers":  [
+                                         "Verified L44\u0027s Electric Skeleton at the high stairway.",
+                                         "Verified L44\u0027s western Electric Skeleton guard.",
+                                         "Verified L44\u0027s eastern Electric Skeleton guard."
+                                     ],
+    "originalGuardsVerified":  3,
+    "elymasDefeated":  true,
+    "earnedTempleReward":  true,
+    "nativeCompletion":  true,
+    "defeatLogCount":  0,
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L44Ward-20261210-04\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCampaignTown4Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L44Ward-20261210-04\\Checkpoints\\Final\\NativeWadCampaignTown4Review.sav",
+                                "sha256":  "6860C4A0859A2BC26774C31AF587EF39635D82BD7285FFE9EE60600EDFC72CD6"
+                            },
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L44Ward-20261210-04\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "6860C4A0859A2BC26774C31AF587EF39635D82BD7285FFE9EE60600EDFC72CD6"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L44Ward-20261210-04\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "sameExecutableAndContent":  true,
+    "originalSourceSavesUnchanged":  true,
+    "finishedUtc":  "2026-12-10T10:03:42.2629236Z"
+}

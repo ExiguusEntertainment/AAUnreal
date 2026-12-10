@@ -1,0 +1,170 @@
+﻿[2026.12.10-09.59.18:188][  0]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.10-09.59.18:229][  0]LogTemp: Display: Initialized cached source support for44 authored pickups from31 solid scenery records.
+[2026.12.10-09.59.18:230][  0]LogTemp: Display: Enabled named controller tactics for an isolated earned-checkpoint diagnostic only; this run does not prove campaign continuity.
+[2026.12.10-09.59.18:248][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L44.
+[2026.12.10-09.59.18:266][  4]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-09.59.18:266][  4]LogTemp: Display: Cast Rejuvenate. Mana 4271 -> 3271, health 2728 -> 3228.
+[2026.12.10-09.59.20:580][599]LogTemp: Display: L44 Walk 5 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 76 at 290.3 units; continuing the original route between casts, no kill claimed. HP 3292, MP 4453.
+[2026.12.10-09.59.20:580][599]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.20:580][599]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.20:656][644]LogTemp: Display: L44 Walk 5 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 75 at 317.3 units; continuing the original route between casts, no kill claimed. HP 3194, MP 4353.
+[2026.12.10-09.59.20:657][644]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.20:657][644]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.20:704][676]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-09.59.20:706][677]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.10-09.59.20:706][677]LogTemp: Display: Cast Frost Coat for 1000 mana.
+[2026.12.10-09.59.20:728][692]LogTemp: Display: L44 Walk 6 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 74 at 318.0 units; continuing the original route between casts, no kill claimed. HP 3194, MP 2628.
+[2026.12.10-09.59.20:729][692]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.20:729][692]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.20:964][861]LogTemp: Display: L44 Walk 7 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 76 at 434.0 units; continuing the original route between casts, no kill claimed. HP 3210, MP 2836.
+[2026.12.10-09.59.20:964][861]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.20:965][861]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.22:645][951]LogTemp: Display: L44 Walk 15 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 173 at 997.7 units; continuing the original route between casts, no kill claimed. HP 3258, MP 3657.
+[2026.12.10-09.59.22:645][951]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.22:645][951]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.22:707][996]LogTemp: Display: L44 Walk 15 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 47 at 899.9 units; continuing the original route between casts, no kill claimed. HP 3160, MP 3557.
+[2026.12.10-09.59.22:707][996]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.22:707][996]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.22:771][ 41]LogTemp: Display: L44 Walk 15 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 172 at 813.2 units; continuing the original route between casts, no kill claimed. HP 3160, MP 3457.
+[2026.12.10-09.59.22:771][ 41]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.22:771][ 41]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.22:804][ 62]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.10-09.59.22:804][ 62]LogTemp: Display: Used WAD flight item 805 for 57.14 seconds.
+[2026.12.10-09.59.23:095][257]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-09.59.23:096][258]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-09.59.23:097][259]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-09.59.23:099][260]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.10-09.59.23:099][260]LogTemp: Display: Cast Insulate for 1000 mana.
+[2026.12.10-09.59.23:102][262]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-09.59.23:103][262]LogTemp: Display: Used WAD item 362. Health 3176 -> 3176, food 574 -> 574.
+[2026.12.10-09.59.23:291][383]LogTemp: Display: Verified L44's first potion reaches the high stairway.
+[2026.12.10-09.59.23:435][474]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.10-09.59.23:501][516]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 50 at 46.4 units; continuing the original route between casts, no kill claimed. HP 2784, MP 3039.
+[2026.12.10-09.59.23:501][516]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.23:501][516]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.23:503][516]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 2784, distance 45.2. Player V(X=-272.65, Y=638.32, Z=574.33), boss V(X=-227.63, Y=634.20, Z=549.30), ready item 0, weapon -1.
+[2026.12.10-09.59.23:503][517]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_7. Strafe 0.
+[2026.12.10-09.59.23:503][517]LogTemp: Display: Campaign combat resources: map 44, point 24, mana 2939, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-09.59.23:520][526]LogTemp: Display: WAD melee hit: raw damage 329, critical=0.
+[2026.12.10-09.59.23:572][561]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 49 at 131.7 units; continuing the original route between casts, no kill claimed. HP 2784, MP 2939.
+[2026.12.10-09.59.23:573][561]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.23:573][561]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.23:600][577]LogTemp: Display: WAD melee hit: raw damage 180, critical=0.
+[2026.12.10-09.59.23:647][606]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 35 at 134.7 units; continuing the original route between casts, no kill claimed. HP 2800, MP 3146.
+[2026.12.10-09.59.23:647][606]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.23:648][606]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.23:683][629]LogTemp: Display: WAD melee hit: raw damage 300, critical=0.
+[2026.12.10-09.59.23:713][651]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 34 at 307.7 units; continuing the original route between casts, no kill claimed. HP 2800, MP 3046.
+[2026.12.10-09.59.23:713][651]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.23:714][651]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.23:762][679]LogTemp: Display: WAD melee hit: raw damage 229, critical=0.
+[2026.12.10-09.59.23:839][730]LogTemp: Display: WAD melee hit: raw damage 233, critical=0.
+[2026.12.10-09.59.23:917][781]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-09.59.23:917][781]LogTemp: Display: Used WAD item 800. Health 2212 -> 3212, food 573 -> 573.
+[2026.12.10-09.59.23:918][781]LogTemp: Display: WAD melee hit: raw damage 182, critical=0.
+[2026.12.10-09.59.23:924][786]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 35 at 29.1 units; continuing the original route between casts, no kill claimed. HP 3212, MP 2946.
+[2026.12.10-09.59.23:924][786]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.23:924][786]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.23:970][817]LogTemp: Display: Electric Skeleton combat: boss health 1581, player health 3212, distance 75.1. Player V(X=-302.42, Y=641.05, Z=523.03), boss V(X=-227.63, Y=634.20, Z=549.30), ready item 201, weapon 201.
+[2026.12.10-09.59.23:970][817]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_7. Strafe 0.
+[2026.12.10-09.59.23:970][817]LogTemp: Display: Campaign combat resources: map 44, point 24, mana 2846, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-09.59.23:990][831]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 34 at 315.9 units; continuing the original route between casts, no kill claimed. HP 3212, MP 2846.
+[2026.12.10-09.59.23:990][831]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.23:991][831]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.23:994][832]LogTemp: Display: WAD melee hit: raw damage 193, critical=0.
+[2026.12.10-09.59.24:072][883]LogTemp: Display: WAD melee hit: raw damage 268, critical=0.
+[2026.12.10-09.59.24:147][934]LogTemp: Display: WAD melee hit: raw damage 289, critical=0.
+[2026.12.10-09.59.24:194][966]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 35 at 29.1 units; continuing the original route between casts, no kill claimed. HP 2640, MP 3052.
+[2026.12.10-09.59.24:194][966]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.24:194][966]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.24:229][989]LogTemp: Display: WAD melee hit: raw damage 193, critical=0.
+[2026.12.10-09.59.24:267][ 11]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 49 at 57.0 units; continuing the original route between casts, no kill claimed. HP 2640, MP 2952.
+[2026.12.10-09.59.24:267][ 11]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.24:267][ 11]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.24:325][ 36]LogTemp: Display: WAD melee hit: raw damage 256, critical=0.
+[2026.12.10-09.59.24:360][ 56]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 50 at 73.7 units; continuing the original route between casts, no kill claimed. HP 2640, MP 2852.
+[2026.12.10-09.59.24:360][ 56]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.24:360][ 56]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.24:422][ 87]LogTemp: Display: WAD melee hit: raw damage 313, critical=0.
+[2026.12.10-09.59.24:477][117]LogTemp: Display: Electric Skeleton combat: boss health 106, player health 2346, distance 83.8. Player V(X=-290.42, Y=638.01, Z=523.02), boss V(X=-206.71, Y=633.50, Z=549.30), ready item 201, weapon 201.
+[2026.12.10-09.59.24:477][117]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_7. Strafe 0.
+[2026.12.10-09.59.24:477][117]LogTemp: Display: Campaign combat resources: map 44, point 24, mana 2752, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-09.59.24:528][138]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.10-09.59.24:528][139]LogTemp: Display: WAD melee hit: raw damage 203, critical=0.
+[2026.12.10-09.59.24:528][139]LogTemp: Display: Verified L44's Electric Skeleton at the high stairway.
+[2026.12.10-09.59.24:543][146]LogTemp: Display: L44 Walk 25 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 35 at 35.7 units; continuing the original route between casts, no kill claimed. HP 2346, MP 2752.
+[2026.12.10-09.59.24:544][146]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.24:544][146]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.24:577][161]LogTemp: Display: L44 combat holds at V(X=-208.98, Y=598.84, Z=523.02): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-09.59.24:633][189]LogTemp: Display: WAD melee hit: raw damage 204, critical=0.
+[2026.12.10-09.59.24:636][191]LogTemp: Display: L44 Walk 25 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 49 at 73.5 units; continuing the original route between casts, no kill claimed. HP 2346, MP 2652.
+[2026.12.10-09.59.24:636][191]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.24:636][191]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.24:709][240]LogTemp: Display: WAD melee hit: raw damage 232, critical=0.
+[2026.12.10-09.59.24:755][271]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-09.59.24:755][271]LogTemp: Display: Used WAD item 800. Health 2150 -> 3150, food 572 -> 572.
+[2026.12.10-09.59.24:799][291]LogTemp: Display: WAD melee hit: raw damage 275, critical=0.
+[2026.12.10-09.59.24:890][342]LogTemp: Display: WAD melee hit: raw damage 224, critical=0.
+[2026.12.10-09.59.24:943][371]LogTemp: Display: L44 Walk 25 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 49 at 25.1 units; continuing the original route between casts, no kill claimed. HP 3166, MP 2858.
+[2026.12.10-09.59.24:948][374]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.24:957][381]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.24:976][393]LogTemp: Display: WAD melee hit: raw damage 235, critical=0.
+[2026.12.10-09.59.25:010][417]LogTemp: Display: Electric Skeleton combat: boss health 831, player health 2970, distance 82.0. Player V(X=-187.81, Y=707.78, Z=523.02), boss V(X=-235.08, Y=640.84, Z=549.45), ready item 201, weapon 201.
+[2026.12.10-09.59.25:010][417]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_1. Strafe 0.
+[2026.12.10-09.59.25:011][417]LogTemp: Display: Campaign combat resources: map 44, point 25, mana 2758, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-09.59.25:052][444]LogTemp: Display: WAD melee hit: raw damage 454, critical=1.
+[2026.12.10-09.59.25:128][496]LogTemp: Display: WAD melee hit: raw damage 184, critical=0.
+[2026.12.10-09.59.25:208][546]LogTemp: Display: WAD melee hit: raw damage 169, critical=0.
+[2026.12.10-09.59.25:215][551]LogTemp: Display: L44 Walk 25 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 49 at 93.3 units; continuing the original route between casts, no kill claimed. HP 2382, MP 2758.
+[2026.12.10-09.59.25:215][551]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-09.59.25:215][551]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-09.59.25:260][578]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-09.59.25:260][578]LogTemp: Display: Used WAD item 800. Health 2186 -> 3186, food 571 -> 571.
+[2026.12.10-09.59.25:299][602]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.10-09.59.25:300][602]LogTemp: Display: WAD melee hit: raw damage 250, critical=0.
+[2026.12.10-09.59.25:300][602]LogTemp: Display: Verified L44's western Electric Skeleton guard.
+[2026.12.10-09.59.25:322][611]LogTemp: Display: L44 combat holds at V(X=-161.09, Y=732.10, Z=523.01): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-09.59.25:380][635]LogTemp: Display: Ran imported WAD script activity 4.
+[2026.12.10-09.59.25:451][662]LogTemp: Display: WAD melee hit: raw damage 230, critical=0.
+[2026.12.10-09.59.25:483][681]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-09.59.25:485][682]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.10-09.59.25:485][682]LogTemp: Display: Cast Frost Coat for 1000 mana.
+[2026.12.10-09.59.25:489][684]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-09.59.25:489][684]LogTemp: Display: Used WAD item 362. Health 3202 -> 3202, food 570 -> 570.
+[2026.12.10-09.59.25:548][713]LogTemp: Display: WAD melee hit: raw damage 315, critical=0.
+[2026.12.10-09.59.25:553][717]LogTemp: Display: Electric Skeleton combat: boss health 2462, player health 3202, distance 81.8. Player V(X=-169.30, Y=848.19, Z=539.02), boss V(X=-174.32, Y=929.85, Z=565.30), ready item 201, weapon 201.
+[2026.12.10-09.59.25:553][717]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.10-09.59.25:553][717]LogTemp: Display: Campaign combat resources: map 44, point 26, mana 3389, runes [189], inventory open 0, blocking enemy None.
+[2026.12.10-09.59.25:646][767]LogTemp: Display: WAD melee hit: raw damage 223, critical=0.
+[2026.12.10-09.59.25:731][815]LogTemp: Display: WAD melee hit: raw damage 196, critical=0.
+[2026.12.10-09.59.25:819][867]LogTemp: Display: WAD melee hit: raw damage 298, critical=0.
+[2026.12.10-09.59.25:902][917]LogTemp: Display: WAD melee hit: raw damage 212, critical=0.
+[2026.12.10-09.59.25:992][968]LogTemp: Display: WAD melee hit: raw damage 272, critical=0.
+[2026.12.10-09.59.26:078][ 17]LogTemp: Display: Electric Skeleton combat: boss health 1296, player health 2026, distance 81.8. Player V(X=-169.30, Y=848.19, Z=539.02), boss V(X=-174.32, Y=929.85, Z=565.30), ready item 201, weapon 201.
+[2026.12.10-09.59.26:078][ 17]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.10-09.59.26:079][ 17]LogTemp: Display: Campaign combat resources: map 44, point 26, mana 3389, runes [], inventory open 0, blocking enemy None.
+[2026.12.10-09.59.26:082][ 19]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-09.59.26:082][ 19]LogTemp: Display: Cast Rejuvenate. Mana 3339 -> 2339, health 2026 -> 2526.
+[2026.12.10-09.59.26:083][ 19]LogTemp: Display: WAD melee hit: raw damage 180, critical=0.
+[2026.12.10-09.59.26:174][ 70]LogTemp: Display: WAD melee hit: raw damage 285, critical=0.
+[2026.12.10-09.59.26:262][119]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-09.59.26:263][119]LogTemp: Display: Cast Rejuvenate. Mana 2645 -> 1645, health 2150 -> 2650.
+[2026.12.10-09.59.26:267][122]LogTemp: Display: WAD melee hit: raw damage 293, critical=0.
+[2026.12.10-09.59.26:270][124]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.10-09.59.26:271][124]LogTemp: Display: Cast Insulate for 1000 mana.
+[2026.12.10-09.59.26:360][176]LogTemp: Display: WAD melee hit: raw damage 287, critical=0.
+[2026.12.10-09.59.26:448][223]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.10-09.59.26:449][224]LogTemp: Display: WAD melee hit: raw damage 305, critical=0.
+[2026.12.10-09.59.26:449][224]LogTemp: Display: Verified L44's eastern Electric Skeleton guard.
+[2026.12.10-09.59.26:564][279]LogTemp: Display: Ran imported WAD script activity 12.
+[2026.12.10-09.59.26:599][296]LogTemp: Display: Ran imported WAD script activity 4.
+[2026.12.10-09.59.26:631][311]LogTemp: Display: Ran imported WAD script activity 12.
+[2026.12.10-09.59.26:671][332]LogTemp: Display: Ran imported WAD script activity 4.
+[2026.12.10-09.59.26:725][361]LogTemp: Display: Ran imported WAD script activity 12.
+[2026.12.10-09.59.26:817][412]LogTemp: Display: Ran imported WAD script activity 4.
+[2026.12.10-09.59.26:869][440]LogTemp: Display: Ran imported WAD script activity 12.
+[2026.12.10-09.59.28:188][ 75]LogTemp: Warning: Missing original player voice9032; no substitute played.
+[2026.12.10-09.59.28:188][ 75]LogTemp: Display: WAD player defeated at V(X=-229.79, Y=1048.85, Z=570.30) by 392 damage; poison 0, flight 6.91 seconds.
+[2026.12.10-09.59.28:199][ 75]LogTemp: Display: WAD Creature Elymas defeated the player with a melee hit.
+[2026.12.10-09.59.28:200][ 76]LogTemp: Error: Native WAD walk review failed at stage 0, point 27 (X=-229.793 Y=1048.845 Z=570.297): the campaign replay lost the player or travel state
+[2026.12.10-09.59.28:200][ 76]LogTemp: Display: Native WAD port review finished

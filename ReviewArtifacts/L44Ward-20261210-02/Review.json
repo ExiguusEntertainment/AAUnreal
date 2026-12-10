@@ -1,0 +1,60 @@
+﻿{
+    "passed":  false,
+    "complete":  false,
+    "phase":  "L44 guard and Elymas journey",
+    "error":  "L44 original guards, Elymas defeat and Temple Town reward did not complete cleanly.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L44Ward-20261210-02Profile",
+    "scope":  "Actual earned L44 arrival checkpoint continuation through all three original Electric Skeleton guards, Elymas defeat, and original Temple Town reward. Not a fresh campaign, later adventure, or independent reload proof.",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-10T09:56:03.7904972Z",
+    "sourceCheckpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L44Ward-20261210-02\\Checkpoints\\Source",
+    "sourceCheckpointFiles":  [
+                                  {
+                                      "name":  "NativeWadCampaignL44Review.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L44Ward-20261210-02\\Checkpoints\\Source\\NativeWadCampaignL44Review.sav",
+                                      "sha256":  "3E8AE0691232BDC9DA4D2208D6631BEA29D71597DDE07143982CECAC0E0C8160"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacter0.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L44Ward-20261210-02\\Checkpoints\\Source\\NativeWadCharacter0.sav",
+                                      "sha256":  "3E8AE0691232BDC9DA4D2208D6631BEA29D71597DDE07143982CECAC0E0C8160"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacterRoster.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L44Ward-20261210-02\\Checkpoints\\Source\\NativeWadCharacterRoster.sav",
+                                      "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                                  }
+                              ],
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\L44Ward-20261210-02-Journey.log",
+    "logSha256":  "7DB743E02227BEEACB59E6CBC99303BC718D855967DF6A992CD9362ED19532EA",
+    "verifiedOriginalGuardMarkers":  [
+                                         "Verified L44\u0027s Electric Skeleton at the high stairway.",
+                                         "Verified L44\u0027s western Electric Skeleton guard.",
+                                         "Verified L44\u0027s eastern Electric Skeleton guard."
+                                     ],
+    "originalGuardsVerified":  3,
+    "elymasDefeated":  false,
+    "earnedTempleReward":  false,
+    "nativeCompletion":  true,
+    "defeatLogCount":  1,
+    "failedPhase":  "L44 guard and Elymas journey",
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L44Ward-20261210-02\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L44Ward-20261210-02\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "3E8AE0691232BDC9DA4D2208D6631BEA29D71597DDE07143982CECAC0E0C8160"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L44Ward-20261210-02\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "finishedUtc":  "2026-12-10T09:56:18.0517366Z"
+}

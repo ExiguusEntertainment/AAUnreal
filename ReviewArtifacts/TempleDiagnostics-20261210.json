@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "scope": "Two separate earned-checkpoint Temple diagnostics from the unchanged Fresh04 L52 failure. Both solved the original timed gate retry and defeated guard 197. Neither completed L41/L44 or the Temple quest; no fresh-campaign success or independent reload claim.",
+  "diagnostics": [
+    {
+      "name": "L52Gate-20261210-01",
+      "passed": false,
+      "complete": false,
+      "invocation": {
+        "path": "ReviewArtifacts/L52Gate-20261210-01/Invocation.json",
+        "sha256": "c66458bc9ddfa9fad3c3a1977eef360563f7e766e09564d15ec57db78ba3a98e"
+      },
+      "existing_review": {
+        "path": "ReviewArtifacts/L52Gate-20261210-01/Review.json",
+        "sha256": "c4b3b972cd4c57b30ce14cb81e128b924de968605e6a565f0b430566b271b59a"
+      },
+      "checkpoint_hash_manifest": {
+        "path": "ReviewArtifacts/L52Gate-20261210-01/CheckpointHashes.json",
+        "sha256": "e0ec45b3d50fc0064c22d9f2016b0a1fea5515be48cca50b72e5b0c258650394"
+      },
+      "filtered_events": {
+        "path": "ReviewArtifacts/L52Gate-20261210-01/Journey-events.log",
+        "sha256": "5323f75c1bb7d5962a015b63969f03935902b99087594e65637d6a6522e1ac6c"
+      },
+      "log": {
+        "path": "Saved/Logs/L52Gate-20261210-01-Journey.log",
+        "sha256": "faf9ec5ef1b0d5e6813a957769c4184199481e54c737b6ede4390aa1f0e18781"
+      },
+      "executable_sha256": "980398A5FEE58AA3CE658FC4C57956E0EEC1DA7F612D0FE6A735DE13E8539B6B",
+      "candidate_gameplay_review_sha256": "480E0AE0E2F5568FCCB5C15A52DBDE5E244CFFCF54D465424033AA27D41D9D09",
+      "one_diagnostic_journey": true,
+      "original_three_plate_retry_observed": true,
+      "gate94_crossed": true,
+      "gate_guard_thing197_defeated": true,
+      "gate_evidence": [
+        "[2026.12.10-09.34.49:054][  2]LogTemp: Display: L52 repeats the original three-plate puzzle for blocked gate guard 197 (attempt 1); pending fight retained.",
+        "[2026.12.10-09.34.50:809][990]LogTemp: Display: Verified L52 timed gate crossing.",
+        "[2026.12.10-09.34.52:307][957]LogTemp: Display: Defeated the authored Bad Knight.",
+        "[2026.12.10-09.34.52:308][957]LogTemp: Display: Verified L52's eastern gate knight."
+      ],
+      "arrived_L41": true,
+      "arrived_L44": false,
+      "Astarte_reward_earned": false,
+      "frost_coat_casts": 2,
+      "initial_L41_healing_counts": {
+        "800": 3,
+        "801": 2,
+        "802": 0
+      },
+      "logged_healing_uses": {
+        "800": 3,
+        "801": 2,
+        "802": 0
+      },
+      "failure_native_log": "[2026.12.10-09.35.17:949][642]LogTemp: Error: Native WAD walk review failed at stage 0, point 57 (X=1296.077 Y=437.629 Z=29.000): the campaign replay lost the player or travel state",
+      "final_failure_alias_is_unchanged_L52_baseline": true,
+      "failure_map": 41,
+      "failure_route_point": 57,
+      "killer": "Orange Wizard (Thing 283)",
+      "killer_thing": 283,
+      "death_evidence": "[2026.12.10-09.35.17:947][641]LogTemp: Display: A missile from WAD Creature Thing 283 defeated the player for 1000 raw damage.",
+      "ward_resource_failure": {
+        "last_frost_cast": "[2026.12.10-09.35.04:924][805]LogTemp: Display: Cast Frost Coat for 1000 mana.",
+        "last_heal_mana_after": 143,
+        "last_heal_log": "[2026.12.10-09.35.11:076][155]LogTemp: Display: Cast Rejuvenate. Mana 1143 -> 143, health 2160 -> 2660.",
+        "renewal_after_last_heal": false,
+        "interpretation": "Frost coverage was not renewed after mana exhaustion before the lethal Orange Wizard hit. No dead-state checkpoint or direct expiry timestamp is claimed."
+      }
+    },
+    {
+      "name": "L52Gate-20261210-02",
+      "passed": false,
+      "complete": false,
+      "invocation": {
+        "path": "ReviewArtifacts/L52Gate-20261210-02/Invocation.json",
+        "sha256": "925c00a88f46bf1d0f63b0bd5e8bf237081955ce8722041254b6087f90008eda"
+      },
+      "existing_review": {
+        "path": "ReviewArtifacts/L52Gate-20261210-02/Review.json",
+        "sha256": "01a355bc3a5034ff1da8d76439f473da446e96c90e7e38f5954e55bffd838654"
+      },
+      "checkpoint_hash_manifest": {
+        "path": "ReviewArtifacts/L52Gate-20261210-02/CheckpointHashes.json",
+        "sha256": "af269990c4757143e9b6a21e62af123da774b5df1c4515f5021dd36747b36846"
+      },
+      "filtered_events": {
+        "path": "ReviewArtifacts/L52Gate-20261210-02/Journey-events.log",
+        "sha256": "4fce8ea2188ceb06df5437cd83a0b4239a2b8d495877f6dba8872f7c10a968ca"
+      },
+      "log": {
+        "path": "Saved/Logs/L52Gate-20261210-02-Journey.log",
+        "sha256": "2d7c7e46583a52ac3c071178a9a674ccfedc3a9abc12f68bfb0520b74f6a4b08"
+      },
+      "executable_sha256": "53321A5A2730F609589882ADBD0EA3D76E3D0602CBD2BF87C9F79AC85FFF3D33",
+      "candidate_gameplay_review_sha256": "138E80A6A0FE82978F63BC306E2692E2673D4D688574FF544C0BC81417839AC6",
+      "one_diagnostic_journey": true,
+      "original_three_plate_retry_observed": true,
+      "gate94_crossed": true,
+      "gate_guard_thing197_defeated": true,
+      "gate_evidence": [
+        "[2026.12.10-09.39.09:988][  2]LogTemp: Display: L52 repeats the original three-plate puzzle for blocked gate guard 197 (attempt 1); pending fight retained.",
+        "[2026.12.10-09.39.11:597][992]LogTemp: Display: Verified L52 timed gate crossing.",
+        "[2026.12.10-09.39.13:030][956]LogTemp: Display: Defeated the authored Bad Knight.",
+        "[2026.12.10-09.39.13:030][957]LogTemp: Display: Verified L52's eastern gate knight."
+      ],
+      "arrived_L41": true,
+      "arrived_L44": false,
+      "Astarte_reward_earned": false,
+      "frost_coat_casts": 4,
+      "initial_L41_healing_counts": {
+        "800": 3,
+        "801": 2,
+        "802": 0
+      },
+      "logged_healing_uses": {
+        "800": 3,
+        "801": 2,
+        "802": 0
+      },
+      "failure_native_log": "[2026.12.10-09.39.45:525][877]LogTemp: Error: Native WAD walk review failed at stage 0, point 87 (X=23.640 Y=2481.997 Z=29.150): the campaign replay lost the player or travel state",
+      "final_failure_alias_is_unchanged_L52_baseline": true,
+      "failure_map": 41,
+      "failure_route_point": 87,
+      "killer": "Lich (Thing 452)",
+      "killer_thing": 452,
+      "death_evidence": "[2026.12.10-09.39.45:524][876]LogTemp: Display: WAD Creature Thing 452 defeated the player with a melee hit.",
+      "later_frost_renewals_observed": true,
+      "maze_Key6_gate_opened": true,
+      "maze_evidence": "[2026.12.10-09.39.44:096][334]LogTemp: Display: Verified L41's four correct plates open the Key 6 gate.",
+      "all_initial_healing_potions_used": true,
+      "mana_reached_zero_before_death": true,
+      "mana_zero_evidence": "[2026.12.10-09.39.45:431][842]LogTemp: Display: WAD activity changed mana from 315 to 0 (authored drain 400)."
+    }
+  ],
+  "original_fresh04_sources_verified_unchanged": true,
+  "original_fresh04_source_files": [
+    {
+      "path": "Saved/Loop13-Fresh-20261210-04Profile/Saved/SaveGames/NativeWadCampaignFailureReview.sav",
+      "sha256": "75f66d2edd419d1724d24d2fe627577888f47e1832ede0c968e980f19c45ecc3"
+    },
+    {
+      "path": "Saved/Loop13-Fresh-20261210-04Profile/Saved/SaveGames/NativeWadCharacter0.sav",
+      "sha256": "75f66d2edd419d1724d24d2fe627577888f47e1832ede0c968e980f19c45ecc3"
+    },
+    {
+      "path": "Saved/Loop13-Fresh-20261210-04Profile/Saved/SaveGames/NativeWadCharacterRoster.sav",
+      "sha256": "ae25cf90008635733f232bbc8b8c557c8d23dd6b1533f6cf9b712f3354749dd1"
+    }
+  ],
+  "checkpoint_scope": "The archived Final FailureReview aliases still contain the original L52 baseline because defeated players cannot save; death location/cause/progress is proven by the actual native logs. Existing per-run failed Review.json files were preserved.",
+  "created_utc": "2026-12-10T09:47:23.954250+00:00"
+}

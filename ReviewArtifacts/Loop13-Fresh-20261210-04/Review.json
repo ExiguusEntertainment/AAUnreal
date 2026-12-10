@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "scope": "Failed continuous fresh campaign attempt: four successful original quests and 20 ordered map entries. One real L22 defeat and same-world ownership/equipment recovery succeeded. Authored Exiguus was defeated and its quest item turned in. Stopped during L52 combat; no full campaign completion or independent final reload claimed.",
+  "source_commit": "b8b343c7d3fd390e07edece38d2073a88f6d783b",
+  "executable_sha256": "D9D7F218117C08C59244020942F13E46F8EFE1B4BC49B3E6514F66C32785759B",
+  "ordered_maps": [
+    30,
+    301,
+    531,
+    31,
+    22,
+    25,
+    20,
+    60,
+    64,
+    65,
+    34,
+    151,
+    152,
+    153,
+    231,
+    75,
+    10,
+    12,
+    51,
+    52
+  ],
+  "map_count": 20,
+  "successful_quest_returns": [
+    {
+      "quest": 0,
+      "run": 0,
+      "last_map": 22,
+      "succeeded": true,
+      "objective_owned_before_return": true,
+      "objective_count_before": 1,
+      "objective_count_after": 0,
+      "maps": [
+        30,
+        301,
+        531,
+        31,
+        22
+      ],
+      "gold_reward": 10,
+      "xp_reward": 0,
+      "xp_before": 39382,
+      "wallet_before": 5,
+      "xp_after": 39382,
+      "wallet_after": 1005
+    },
+    {
+      "quest": 1,
+      "run": 1,
+      "last_map": 60,
+      "succeeded": true,
+      "objective_owned_before_return": true,
+      "objective_count_before": 1,
+      "objective_count_after": 0,
+      "maps": [
+        25,
+        20,
+        60
+      ],
+      "gold_reward": 20,
+      "xp_reward": 0,
+      "xp_before": 42819,
+      "wallet_before": 705,
+      "xp_after": 42819,
+      "wallet_after": 2705
+    },
+    {
+      "quest": 2,
+      "run": 2,
+      "last_map": 153,
+      "succeeded": true,
+      "objective_owned_before_return": true,
+      "objective_count_before": 1,
+      "objective_count_after": 0,
+      "maps": [
+        64,
+        65,
+        34,
+        151,
+        152,
+        153
+      ],
+      "gold_reward": 0,
+      "xp_reward": 150000,
+      "xp_before": 95569,
+      "wallet_before": 1505,
+      "xp_after": 245569,
+      "wallet_after": 1505
+    },
+    {
+      "quest": 3,
+      "run": 3,
+      "last_map": 12,
+      "succeeded": true,
+      "objective_owned_before_return": true,
+      "objective_count_before": 1,
+      "objective_count_after": 0,
+      "maps": [
+        231,
+        75,
+        10,
+        12
+      ],
+      "gold_reward": 50,
+      "xp_reward": 0,
+      "xp_before": 277462,
+      "wallet_before": 305,
+      "xp_after": 277462,
+      "wallet_after": 5305
+    }
+  ],
+  "successful_quest_count": 4,
+  "recovery": {
+    "real_defeats": 1,
+    "map": 22,
+    "pending_route_point": 75,
+    "revived": true,
+    "recovered": true,
+    "same_world_and_pawn": true,
+    "full_type_and_accessory_multiset_equal": true,
+    "loose_ammunition_equal": true,
+    "equipment_records_match_L22_entry": true,
+    "owner_records_before": 18,
+    "owner_records_after": 18,
+    "equipment": {
+      "ready": [
+        201,
+        0,
+        0
+      ],
+      "hand": null,
+      "worn": [
+        null,
+        [
+          702,
+          0,
+          0
+        ],
+        [
+          702,
+          0,
+          0
+        ],
+        [
+          703,
+          0,
+          0
+        ],
+        [
+          701,
+          0,
+          0
+        ],
+        null
+      ],
+      "jewelry": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "wallet_before_defeat": 116,
+    "wallet_after_recovery": 5,
+    "cash_scope": "Recorded separately; item/equipment recovery does not claim all original cash returned."
+  },
+  "exiguus": {
+    "authored_defeat_observed": true,
+    "defeat_log": "[2026.12.10-09.27.50:546][541]LogTemp: Display: Defeated the authored Exiguus.",
+    "quest_item_type": 955,
+    "authored_drop_verified": true,
+    "successful_quest3_turnin_observed": true
+  },
+  "failure": {
+    "map": 52,
+    "route_point": 13,
+    "action": "Bad Knight combat",
+    "boss_health_last_observed": 5000,
+    "combat_aim_blocker_actor": "NativeWadLevel_0",
+    "combat_aim_blocker_component": "BoxComponent_458",
+    "blocked_trace_log_rows": 48,
+    "last_combat_log": "[2026.12.10-09.29.04:073][919]LogTemp: Display: Bad Knight combat: boss health 5000, player health 3696, distance 84.6. Player V(X=-1341.55, Y=2954.29, Z=29.15), boss V(X=-1341.61, Y=2869.68, Z=41.83), ready item 201, weapon 201.",
+    "checkpoint_alias": "NativeWadCampaignFailureReview",
+    "health": 3712,
+    "mana": 5570,
+    "food": 639,
+    "water": 1585,
+    "xp": 290561,
+    "native_error": "Native WAD walk review failed at stage 0, point 13 (X=-1341.550 Y=2954.286 Z=29.150): L52 step 13 timed out waiting for action 18 toward V(0)"
+  },
+  "evidence": {
+    "native_state": "ReviewArtifacts/Loop13-Fresh-20261210-04/Loop13-campaign-state.json",
+    "native_state_sha256": "89ed01a7d2b852900c7df174db07b6e213cbbd6d09cc348748527c6b1d8962f4",
+    "log": "Saved/Logs/Loop13-Fresh-20261210-04-Campaign.log",
+    "log_sha256": "a2db7225bd8f458c31a28342e73c0f5f6fe68698076eb07ca480138106875bf8",
+    "filtered_events": "Events.log",
+    "filtered_event_lines": 4833,
+    "initial_gear_comparison_alias": "NativeWadNamedL22Review",
+    "initial_gear_comparison_sha256": "b74b1a4df0c97b57a980958f3b843af2fa42f1b99bd2578afe970dd8ff784d33"
+  },
+  "checkpoints": [
+    {
+      "alias": "NativeWadCampaignFailureReview",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-04/Checkpoints/NativeWadCampaignFailureReview.sav",
+      "bytes": 686473,
+      "sha256": "75f66d2edd419d1724d24d2fe627577888f47e1832ede0c968e980f19c45ecc3"
+    },
+    {
+      "alias": "NativeWadCampaignL52Review",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-04/Checkpoints/NativeWadCampaignL52Review.sav",
+      "bytes": 685576,
+      "sha256": "ba7260abdb20f8be6636ba253b9941a179d84ce7fa8fab2f88460218ebc2bf85"
+    },
+    {
+      "alias": "NativeWadCampaignTown3Review",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-04/Checkpoints/NativeWadCampaignTown3Review.sav",
+      "bytes": 615437,
+      "sha256": "08feb63ab83749976287ae5ec171a1bc9c8df6a7b3fa0fee2a852da7222a22c3"
+    },
+    {
+      "alias": "NativeWadCharacter0",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-04/Checkpoints/NativeWadCharacter0.sav",
+      "bytes": 686473,
+      "sha256": "75f66d2edd419d1724d24d2fe627577888f47e1832ede0c968e980f19c45ecc3"
+    },
+    {
+      "alias": "NativeWadCharacterRoster",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-04/Checkpoints/NativeWadCharacterRoster.sav",
+      "bytes": 2965,
+      "sha256": "ae25cf90008635733f232bbc8b8c557c8d23dd6b1533f6cf9b712f3354749dd1"
+    }
+  ],
+  "checkpoint_sources_unchanged": true,
+  "archived_utc": "2026-12-10T09:30:39.964614+00:00"
+}

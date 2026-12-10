@@ -1,0 +1,50 @@
+﻿{
+    "passed":  false,
+    "complete":  false,
+    "phase":  "L52 gate and Astarte journey",
+    "error":  "L52 gate/L41/L44/original Astarte return did not complete cleanly.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L52Gate-20261210-01Profile",
+    "scope":  "Actual Fresh20261210-04 L52 failure checkpoint at blocked gate guard 197: retry the original three plates, then continue through L41, L44, and quest 4 Astarte Town return. Not a fresh campaign or independent reload proof; source saves copied byte for byte without renaming or state injection.",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-10T09:34:43.1217111Z",
+    "sourceCheckpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L52Gate-20261210-01\\Checkpoints\\Source",
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\L52Gate-20261210-01-Journey.log",
+    "logSha256":  "FAF9EC5EF1B0D5E6813A957769C4184199481E54C737B6EDE4390AA1F0E18781",
+    "originalPuzzleRetry":  true,
+    "arrivedL41":  true,
+    "arrivedL44":  false,
+    "earnedAstarteReward":  false,
+    "unexpectedNextQuest":  false,
+    "nativeCompletion":  true,
+    "defeatLogCount":  1,
+    "failedPhase":  "L52 gate and Astarte journey",
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L52Gate-20261210-01\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCampaignFailureReview.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L52Gate-20261210-01\\Checkpoints\\Final\\NativeWadCampaignFailureReview.sav",
+                                "sha256":  "75F66D2EDD419D1724D24D2FE627577888F47E1832EDE0C968E980F19C45ECC3"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL41Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L52Gate-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL41Review.sav",
+                                "sha256":  "BEC58639C5359A3F5BFB500FDBEEE4E8863C25F80F9DB3AAFAE0FE780FED6B76"
+                            },
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L52Gate-20261210-01\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "BEC58639C5359A3F5BFB500FDBEEE4E8863C25F80F9DB3AAFAE0FE780FED6B76"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L52Gate-20261210-01\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "finishedUtc":  "2026-12-10T09:35:18.1779208Z"
+}
