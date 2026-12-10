@@ -1,0 +1,32 @@
+﻿{
+    "processId":  39940,
+    "startedUtc":  "2026-12-10T13:03:35.5431019Z",
+    "timeoutMinutes":  8,
+    "muted":  true,
+    "renderer":  "nullrhi",
+    "fixedSimulationHz":  60,
+    "benchmarkUncapped":  true,
+    "arguments":  [
+                      "/Game/Maps/L34?WadLoad=NativeWadCampaignL34Review",
+                      "-unattended",
+                      "-nop4",
+                      "-nosplash",
+                      "-NoEOS",
+                      "-nosound",
+                      "-nullrhi",
+                      "-FixedSeed",
+                      "-benchmark",
+                      "-UseFixedTimeStep",
+                      "-FPS=60",
+                      "-ResX=640",
+                      "-ResY=400",
+                      "-WadReviewNamedTactics",
+                      "-WadReviewLogicalTownViewport",
+                      "-stdout",
+                      "-FullStdOutLogOutput",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-L34Corner-20261210-05Profile",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/L34Corner-20261210-05-Journey.log",
+                      "-TestExit=Native WAD port review finished",
+                      "-ExecCmds=AA.ExportNativeWadPortReview campaignl34chain F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/L34Corner-20261210-05/Journey.png 512"
+                  ]
+}

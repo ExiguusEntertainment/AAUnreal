@@ -1597,7 +1597,9 @@ namespace
         {ECampaignAction::Use, {-793, -3152, 44}}, {ECampaignAction::OpenDoor, {0, 0, 60}, 143},
         {ECampaignAction::Walk, {-795, -2665, 0}}, {ECampaignAction::Use, {-795, -2621, 44}},
         {ECampaignAction::OpenDoor, {0, 0, 60}, 163}, {ECampaignAction::Walk, {-795, -2406, 0}},
-        {ECampaignAction::Walk, {-795, -2346, 0}}, {ECampaignAction::Walk, {-795, -2406, 0}},
+        {ECampaignAction::DefeatCreature, {}, 165, TEXT("L34 clear crusher approach")},
+        {ECampaignAction::Walk, {-795, -2346, 0}, 20, TEXT("L34 timed crusher probe")},
+        {ECampaignAction::Walk, {-795, -2392, 0}, 4, TEXT("L34 timed crusher retreat")},
         {ECampaignAction::CeilingAtMost, {0, 0, 90}, 160}, {ECampaignAction::OpenDoor, {0, 0, 64}, 160},
         {ECampaignAction::Walk, {-795, -2011, 0}}, {ECampaignAction::Use, {-795, -1964, 44}},
         {ECampaignAction::OpenDoor, {0, 0, 60}, 134}, {ECampaignAction::Walk, {-794, -1887, 0}},
@@ -6494,7 +6496,10 @@ namespace
             const int32 RangedWeapon = Player.GetItemCount(902) > 0 ? 902 : 0;
             const bool bRangedArcher = Boss.GetSourceType() == 1014 && RangedWeapon != 0
                 && Player.GetMana() > 500 && Distance > 96.0;
-            if (Boss.GetSourceType() == 1014 && Player.GetStatusPower(NativeWadRules::ElectricityAttackStatus) == 0
+            const uint8 TargetResistance = Boss.GetEncounterProfile().ResistanceMask;
+            const bool NeedsElectricMelee = (Player.GetMeleeDamageMask() & ~TargetResistance) == 0
+                && (TargetResistance & NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Electricity)) == 0;
+            if ((Boss.GetSourceType() == 1014 || NeedsElectricMelee) && Player.GetStatusPower(NativeWadRules::ElectricityAttackStatus) == 0
                 && Player.GetItemCount(370) > 0
                 && (!CampaignRoute || CampaignRoute->Map != 70 || Distance <= 150.0))
             {
@@ -7549,6 +7554,30 @@ namespace
             if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Quest != 3 && CampaignRoute->Quest != 4 && CampaignRoute->Map != 25 && CampaignRoute->Map != 61 && CampaignRoute->Map != 72)
                 || (Step.Action != ECampaignAction::Walk&&!ControlledAction)
                 || Now < CampaignWalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
+            if (CampaignRoute->Quest == 2 && Player.GetHealth() < Player.GetMaxHealth() / 2)
+            {
+                // Optional control must not overwrite the ordinary readiness
+                // sequence for a real owned emergency supply or healing spell.
+                const int32 Potion = Player.GetItemCount(GreaterHealingPotion) > 0 ? GreaterHealingPotion : HealingPotion;
+                const int32 Mana = OwnedReviewManaSupply(Player);
+                if (Player.GetItemCount(Potion) > 0)
+                {
+                    Stop(Player); ClearCampaignCombatMovement(Player);
+                    if (Player.GetReadyItem() != Potion || Player.IsInventoryOpen()) { ReadyCampaignItem(Player, Potion); }
+                    else { Press(Player, EKeys::LeftControl); }
+                    return true;
+                }
+                if (Player.HasRune(4) && NativeWadRules::SchoolForClass(Player.GetCharacterClass()) == NativeWadRules::ESpellSchool::Cleric
+                    && Player.GetMana() > NativeWadRules::RejuvenateCost)
+                { CastCampaignRejuvenate(Player); return true; }
+                if (Mana)
+                {
+                    Stop(Player); ClearCampaignCombatMovement(Player);
+                    if (Player.GetReadyItem() != Mana || Player.IsInventoryOpen()) { ReadyCampaignItem(Player, Mana); }
+                    else { Press(Player, EKeys::LeftControl); }
+                    return true;
+                }
+            }
             const FVector ControlPosition=Player.GetActorLocation();
             const bool ReserveWard=Player.HasRune(8)&&Player.HasRune(9)
                 &&((CampaignRoute->Map==12&&ControlPosition.X<-2500&&ControlPosition.Y>3400&&ControlPosition.Z<-450)
@@ -7730,9 +7759,23 @@ namespace
             const FVector SupportedGoal=Goal+FVector::UpVector*(PreviousFloor-StartFloor);
             return !World->OverlapBlockingTestByChannel(SupportedGoal,FQuat::Identity,ECC_Pawn,Shape,Query,Responses);
         }
+        void RetireL34WalkCombat(ANativeWadPlayer& Player)
+        {
+            if (CampaignRoute && CampaignRoute->Map == 34 && L34WalkCombatPoint == NextPoint)
+            {
+                UE_LOG(LogTemp, Display, TEXT("L34 Walk %d retires its completed combat/retrace timer after %.2f seconds; physical rejoin proved, pending goal unchanged."),
+                    NextPoint, Player.GetWorld()->GetTimeSeconds() - L34WalkCombatStarted);
+                L34WalkCombatPoint = INDEX_NONE; L34WalkCombatStarted = 0.0;
+            }
+        }
+
         bool ReturnCampaignWalkCombat(ANativeWadLevel& Level,ANativeWadPlayer& Player,const FCampaignAction& Step)
         {
-            if(CampaignWalkPath.IsEmpty()){return false;}
+            if(CampaignWalkPath.IsEmpty())
+            {
+                if (bCampaignWalkReturning) { RetireL34WalkCombat(Player); }
+                return false;
+            }
             const FVector ReturnTail=CampaignWalkPath.Last(),ReturnStart=Player.GetActorLocation();
             const double TailDistance=FVector::Dist2D(ReturnStart,ReturnTail);
             const auto* ReturnCapsule=Player.GetCapsuleComponent();
@@ -7879,6 +7922,7 @@ namespace
             {
                 UE_LOG(LogTemp,Display,TEXT("L%d Walk %d safely rejoins the same pending goal from %s; discarding %d combat samples without advancing the objective."),
                     CampaignRoute->Map,NextPoint,*Player.GetActorLocation().ToCompactString(),CampaignWalkPath.Num());
+                RetireL34WalkCombat(Player);
                 CampaignWalkPath.Reset();bCampaignWalkRejoining=true;WalkBlockingEnemy.Reset();return false;
             }
             const FVector Goal=CampaignWalkPath.Last();
@@ -7976,6 +8020,39 @@ namespace
                 return PlaceReviewPlayer(Level, Player, FVector2D(Step.Target));
             case ECampaignAction::Walk:
             {
+                if (bNamedCampaign && CampaignRoute->Map == 34 && Step.Label
+                    && (FCString::Strcmp(Step.Label, TEXT("L34 timed crusher retreat")) == 0
+                        || FCString::Strcmp(Step.Label, TEXT("L34 timed crusher probe")) == 0))
+                {
+                    // The preceding real plate starts the crusher. Finish the
+                    // short escape before admitting combat or optional spells;
+                    // a northern attacker must not reverse this southward walk.
+                    CampaignObstacleDetour.Reset(); CampaignObstacleAfter.Reset();
+                    WalkBlockingEnemy.Reset(); ClearCampaignCombatMovement(Player);
+                    if (Player.IsInventoryOpen()) { Press(Player, EKeys::I); }
+                    const bool Retreat = FCString::Strcmp(Step.Label, TEXT("L34 timed crusher retreat")) == 0;
+                    if (Retreat)
+                    {
+                        const FVector Local = Level.GetActorTransform().InverseTransformPosition(Player.GetActorLocation());
+                        const double Radius = Player.GetCapsuleComponent()->GetScaledCapsuleRadius();
+                        const double Feet = Player.GetActorLocation().Z - Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+                        const int32 Sector = Level.FindWadSector(FVector2D(Player.GetActorLocation()));
+                        const double Floor = Level.GetActorLocation().Z + Level.GetWalkingHeight(Sector);
+                        if (Local.Y <= -2368.0 - Radius - 1.0 && Local.Y > -2480.0
+                            && Local.X > -832.0 + Radius && Local.X < -768.0 - Radius
+                            && Player.GetCharacterMovement()->IsMovingOnGround() && FMath::Abs(Feet - Floor) <= 4.0)
+                        {
+                            Stop(Player);
+                            UE_LOG(LogTemp, Display, TEXT("L34 timed crusher retreat cleared the full capsule onto the source floor at %s; feet %.2f, floor %.2f."),
+                                *Player.GetActorLocation().ToCompactString(), Feet, Floor);
+                            return true;
+                        }
+                        if (WalkTo(Player, FVector2D(Step.Target), 4.0))
+                        { return Finish(&Player, TEXT("L34 crusher retreat did not finish on its actual source floor")); }
+                        return false;
+                    }
+                    return WalkTo(Player, FVector2D(Step.Target), double(Step.Index));
+                }
                 if (bNamedCampaign && CampaignRoute->Map == 34 && Step.Label
                     && FCString::Strcmp(Step.Label, TEXT("L34 concave corridor approach")) == 0)
                 {
@@ -9043,7 +9120,20 @@ namespace
                 const FName Tag(*FString::Printf(TEXT("WAD Creature Thing %d"), Step.Index));
                 for (TActorIterator<ANativeWadGuardian> It(Player.GetWorld()); It; ++It)
                 {
-                    if (It->ActorHasTag(Tag)) { return FightCampaignEncounter(Player, **It); }
+                    if (It->ActorHasTag(Tag))
+                    {
+                        const bool CrusherApproach = CampaignRoute->Map == 34 && Step.Label
+                            && FCString::Strcmp(Step.Label, TEXT("L34 clear crusher approach")) == 0;
+                        if (CrusherApproach && !It->IsDefeated() && It->GetEncounterProfile().RetreatHealth > 0
+                            && It->GetEncounterHealth() <= It->GetEncounterProfile().RetreatHealth
+                            && FVector::DistSquared2D(Player.GetActorLocation(), It->GetActorLocation()) > FMath::Square(96.0))
+                        {
+                            Stop(Player); ClearCampaignCombatMovement(Player);
+                            UE_LOG(LogTemp, Display, TEXT("L34 crusher approach drove the actual Shadow below its source retreat threshold and out of melee range; no kill claimed."));
+                            return true;
+                        }
+                        return FightCampaignEncounter(Player, **It, CrusherApproach);
+                    }
                 }
                 Stop(Player);
                 ClearCampaignCombatMovement(Player);
@@ -9681,8 +9771,11 @@ namespace
             const FCampaignAction& Step = Actions[NextPoint];
             const bool CornerAnchor = CampaignRoute->Map == 34 && Step.Label
                 && FCString::Strcmp(Step.Label, TEXT("L34 concave corridor approach")) == 0;
-            bCampaignWalkAction=bNamedCampaign&&Step.Action==ECampaignAction::Walk&&!CornerAnchor;
-            if (CornerAnchor) { ClearCampaignWalkPath(); WalkBlockingEnemy.Reset(); ClearCampaignCombatMovement(Player); }
+            const bool CrusherRetreat = CampaignRoute->Map == 34 && Step.Label
+                && (FCString::Strcmp(Step.Label, TEXT("L34 timed crusher retreat")) == 0
+                    || FCString::Strcmp(Step.Label, TEXT("L34 timed crusher probe")) == 0);
+            bCampaignWalkAction=bNamedCampaign&&Step.Action==ECampaignAction::Walk&&!CornerAnchor&&!CrusherRetreat;
+            if (CornerAnchor||CrusherRetreat) { ClearCampaignWalkPath(); WalkBlockingEnemy.Reset(); ClearCampaignCombatMovement(Player); }
             if(bNamedCampaign&&CampaignRoute->Map==73&&Current.GetTimeSeconds()>=CampaignBoulderTraceAt
                 &&Player.GetActorLocation().Y>650&&Player.GetActorLocation().Y<950)
             {
@@ -9702,7 +9795,7 @@ namespace
                     ||(Step.Action==ECampaignAction::Walk&&Step.Target.X==1856
                         &&(Step.Target.Y==5120||Step.Target.Y==5320)));
             const bool bTimedGateWindow=Step.Label&&(FCString::Strcmp(Step.Label,TEXT("L41 timed gate sprint"))==0
-                ||FCString::Strcmp(Step.Label,TEXT("L52 timed gate crossing"))==0);
+                ||FCString::Strcmp(Step.Label,TEXT("L52 timed gate crossing"))==0||CrusherRetreat);
             if(!bLiftWindow&&!bTimedGateWindow&&ProtectCampaignFromElements(Player)){return true;}
             if (Step.Action == ECampaignAction::Walk && LighthouseTarget.IsValid()
                 && IsOptionalCampaignWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }

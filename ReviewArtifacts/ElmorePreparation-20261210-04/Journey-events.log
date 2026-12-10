@@ -1,0 +1,824 @@
+﻿[2026.12.10-13.20.46:396][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/WadTown.
+[2026.12.10-13.20.46:506][153]LogTemp: Display: Starting WAD quest 2 at L64 from town.
+[2026.12.10-13.20.46:714][154]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.10-13.20.46:761][154]LogTemp: Display: Initialized cached source support for100 authored pickups from109 solid scenery records.
+[2026.12.10-13.20.46:791][155]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L64.
+[2026.12.10-13.20.46:792][155]LogTemp: Display: Verified campaign arrival at L64.
+[2026.12.10-13.20.46:801][158]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-13.20.46:801][158]LogTemp: Display: Cast Rejuvenate. Mana 2918 -> 1918, health 1329 -> 1829.
+[2026.12.10-13.20.46:804][159]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-13.20.46:804][159]LogTemp: Display: Cast Rejuvenate. Mana 1918 -> 918, health 1829 -> 2329.
+[2026.12.10-13.20.54:429][115]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L64.
+[2026.12.10-13.20.56:374][986]LogTemp: Display: L64 Walk 9 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 446 at 134.9 units; continuing the original route between casts, no kill claimed. HP 2550, MP 3908.
+[2026.12.10-13.20.56:374][986]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.20.56:375][986]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.20.56:490][ 30]LogTemp: Display: L64 Walk 10 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 447 at 90.8 units; continuing the original route between casts, no kill claimed. HP 2550, MP 3808.
+[2026.12.10-13.20.56:491][ 30]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.20.56:491][ 30]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.20.58:543][808]LogTemp: Display: L64 Walk 17 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 232 at 138.0 units; continuing the original route between casts, no kill claimed. HP 2584, MP 4174.
+[2026.12.10-13.20.58:543][808]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.20.58:543][808]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.20.58:663][853]LogTemp: Display: L64 Walk 17 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 290 at 120.6 units; continuing the original route between casts, no kill claimed. HP 2584, MP 4074.
+[2026.12.10-13.20.58:663][853]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.20.58:663][853]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.20.58:685][861]LogTemp: Display: The campaign replay walks around obstacle WAD Creature Thing 290 via V(X=746.43, Y=714.67, Z=29.15).
+[2026.12.10-13.20.58:780][898]LogTemp: Display: L64 Walk 17 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 453 at 53.7 units; continuing the original route between casts, no kill claimed. HP 2584, MP 3974.
+[2026.12.10-13.20.58:780][898]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.20.58:780][898]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.20.59:144][ 34]LogTemp: Display: L64 Walk 17 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 290 at 132.2 units; continuing the original route between casts, no kill claimed. HP 2601, MP 4107.
+[2026.12.10-13.20.59:145][ 34]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.20.59:145][ 34]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.20.59:908][295]LogTemp: Display: L64 Walk 19 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 401 at 137.5 units; continuing the original route between casts, no kill claimed. HP 2618, MP 4240.
+[2026.12.10-13.20.59:908][295]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.20.59:908][295]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.20.59:966][317]LogTemp: Display: Blue Barbarian combat: boss health 2500, player health 2618, distance 65.6. Player V(X=1279.91, Y=-17.02, Z=29.15), boss V(X=1246.93, Y=-73.78, Z=45.20), ready item 201, weapon -1.
+[2026.12.10-13.20.59:966][317]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_15. Strafe 0.
+[2026.12.10-13.20.59:966][317]LogTemp: Display: Campaign combat resources: map 64, point 19, mana 4140, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-13.20.59:968][318]LogTemp: Display: L64 Walk 19 retraces 1 recorded grounded combat samples from V(X=1279.88, Y=-17.58, Z=29.15) toward V(X=1279.91, Y=-17.02, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.20.59:995][326]LogTemp: Display: WAD melee hit: raw damage 124, critical=0.
+[2026.12.10-13.21.00:148][383]LogTemp: Display: WAD melee hit: raw damage 130, critical=0.
+[2026.12.10-13.21.00:316][440]LogTemp: Display: WAD melee hit: raw damage 136, critical=0.
+[2026.12.10-13.21.00:480][497]LogTemp: Display: WAD melee hit: raw damage 272, critical=1.
+[2026.12.10-13.21.00:547][524]LogTemp: Display: L64 Walk 19 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 403 at 88.0 units; continuing the original route between casts, no kill claimed. HP 2618, MP 4140.
+[2026.12.10-13.21.00:547][524]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.00:548][524]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.00:624][554]LogTemp: Display: WAD melee hit: raw damage 111, critical=0.
+[2026.12.10-13.21.00:758][611]LogTemp: Display: WAD melee hit: raw damage 191, critical=0.
+[2026.12.10-13.21.00:770][617]LogTemp: Display: Blue Barbarian combat: boss health 1570, player health 2275, distance 73.8. Player V(X=1348.47, Y=137.35, Z=29.15), boss V(X=1327.80, Y=66.48, Z=45.20), ready item 201, weapon 201.
+[2026.12.10-13.21.00:770][617]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_15. Strafe 0.
+[2026.12.10-13.21.00:770][617]LogTemp: Display: Campaign combat resources: map 64, point 19, mana 4040, runes [25], inventory open 0, blocking enemy NativeWadGuardian_15.
+[2026.12.10-13.21.00:884][668]LogTemp: Display: WAD melee hit: raw damage 147, critical=0.
+[2026.12.10-13.21.00:952][704]LogTemp: Display: L64 Walk 19 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 403 at 59.4 units; continuing the original route between casts, no kill claimed. HP 2291, MP 4273.
+[2026.12.10-13.21.00:952][704]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.00:952][704]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.01:003][725]LogTemp: Display: WAD melee hit: raw damage 146, critical=0.
+[2026.12.10-13.21.01:138][782]LogTemp: Display: WAD melee hit: raw damage 172, critical=0.
+[2026.12.10-13.21.01:271][839]LogTemp: Display: WAD melee hit: raw damage 134, critical=0.
+[2026.12.10-13.21.01:399][896]LogTemp: Display: WAD melee hit: raw damage 167, critical=0.
+[2026.12.10-13.21.01:439][917]LogTemp: Display: Blue Barbarian combat: boss health 839, player health 1948, distance 71.4. Player V(X=1348.89, Y=267.39, Z=29.15), boss V(X=1329.32, Y=198.71, Z=45.20), ready item 201, weapon 201.
+[2026.12.10-13.21.01:439][917]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_15. Strafe 0.
+[2026.12.10-13.21.01:439][917]LogTemp: Display: Campaign combat resources: map 64, point 19, mana 4173, runes [25], inventory open 0, blocking enemy NativeWadGuardian_15.
+[2026.12.10-13.21.01:471][934]LogTemp: Display: L64 Walk 19 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 403 at 64.1 units; continuing the original route between casts, no kill claimed. HP 1948, MP 4173.
+[2026.12.10-13.21.01:472][934]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.01:472][934]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.01:527][953]LogTemp: Display: WAD melee hit: raw damage 194, critical=0.
+[2026.12.10-13.21.01:656][ 10]LogTemp: Display: WAD melee hit: raw damage 144, critical=0.
+[2026.12.10-13.21.01:791][ 67]LogTemp: Display: WAD melee hit: raw damage 242, critical=1.
+[2026.12.10-13.21.01:916][124]LogTemp: Display: WAD melee hit: raw damage 126, critical=0.
+[2026.12.10-13.21.02:054][181]LogTemp: Display: WAD melee hit: raw damage 162, critical=0.
+[2026.12.10-13.21.02:135][217]LogTemp: Display: Blue Barbarian combat: boss health 13, player health 1964, distance 83.7. Player V(X=1289.77, Y=106.36, Z=29.15), boss V(X=1261.23, Y=27.65, Z=45.20), ready item 201, weapon 201.
+[2026.12.10-13.21.02:135][217]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_15. Strafe 0.
+[2026.12.10-13.21.02:135][217]LogTemp: Display: Campaign combat resources: map 64, point 19, mana 4305, runes [25], inventory open 0, blocking enemy NativeWadGuardian_15.
+[2026.12.10-13.21.02:177][238]LogTemp: Display: Released source creature treasure: type 101, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.10-13.21.02:178][238]LogTemp: Display: Defeated the authored Blue Barbarian.
+[2026.12.10-13.21.02:178][238]LogTemp: Display: WAD melee hit: raw damage 180, critical=0.
+[2026.12.10-13.21.02:178][239]LogTemp: Display: L64 Walk 19 retraces 199 recorded grounded combat samples from V(X=1281.51, Y=83.59, Z=29.15) toward V(X=1281.51, Y=83.59, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.02:942][552]LogTemp: Display: L64 Walk 19 retraces 137 recorded grounded combat samples from V(X=1336.03, Y=233.96, Z=29.15) toward V(X=1338.68, Y=241.27, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.03:404][745]LogTemp: Display: L64 Walk 19 return collision: from V(X=1343.45, Y=223.21, Z=29.15) tail V(X=1342.74, Y=213.53, Z=29.15) distance 9.71; hit NativeWadGuardian_4 component CollisionCylinder at V(X=1351.80, Y=217.23, Z=31.99), hit distance 0.55, velocity V(X=-2.45, Y=-33.10), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-13.21.03:404][745]LogTemp: Display: Return movement support Sector_230_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-151.01, Y=-2042.43), capsule 10.00/27.00.
+[2026.12.10-13.21.03:404][745]LogTemp: Display: Return full tail to V(X=1342.74, Y=213.53, Z=29.15): hit NativeWadGuardian_4 component CollisionCylinder distance 0.550 penetrating 0 depth 0.000, point V(X=1351.80, Y=217.23, Z=31.99) normal V(X=-0.84, Y=0.54), center V(X=1368.59, Y=206.37, Z=34.00) extent V(X=20.90, Y=20.90, Z=32.00).
+[2026.12.10-13.21.03:405][745]LogTemp: Display: Return full ahead to V(X=1341.10, Y=191.30, Z=29.15): hit NativeWadGuardian_4 component CollisionCylinder distance 0.550 penetrating 0 depth 0.000, point V(X=1351.80, Y=217.23, Z=31.99) normal V(X=-0.84, Y=0.54), center V(X=1368.59, Y=206.37, Z=34.00) extent V(X=20.90, Y=20.90, Z=32.00).
+[2026.12.10-13.21.03:405][745]LogTemp: Display: Return full goal to V(X=1267.00, Y=-247.00, Z=29.15): hit NativeWadGuardian_4 component CollisionCylinder distance 0.658 penetrating 0 depth 0.000, point V(X=1351.76, Y=217.17, Z=31.99) normal V(X=-0.84, Y=0.54), center V(X=1368.59, Y=206.37, Z=34.00) extent V(X=20.90, Y=20.90, Z=32.00).
+[2026.12.10-13.21.03:405][745]LogTemp: Display: L64 Walk 19 fights physically blocking return creature NativeWadGuardian_4, source type 0, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-13.21.03:405][746]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.03:406][746]LogTemp: Display: Bronze Barbarian combat: boss health 2500, player health 1996, distance 30.3. Player V(X=1343.45, Y=223.21, Z=29.15), boss V(X=1368.59, Y=206.37, Z=45.20), ready item 201, weapon 201.
+[2026.12.10-13.21.03:406][746]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_4. Strafe 0.
+[2026.12.10-13.21.03:406][746]LogTemp: Display: Campaign combat resources: map 64, point 19, mana 4470, runes [25], inventory open 0, blocking enemy NativeWadGuardian_4.
+[2026.12.10-13.21.03:427][753]LogTemp: Display: WAD melee hit: raw damage 122, critical=0.
+[2026.12.10-13.21.03:569][810]LogTemp: Display: WAD melee hit: raw damage 148, critical=0.
+[2026.12.10-13.21.03:695][867]LogTemp: Display: WAD melee hit: raw damage 111, critical=0.
+[2026.12.10-13.21.03:819][924]LogTemp: Display: WAD melee hit: raw damage 136, critical=0.
+[2026.12.10-13.21.03:941][981]LogTemp: Display: WAD melee hit: raw damage 155, critical=0.
+[2026.12.10-13.21.04:061][ 38]LogTemp: Display: WAD melee hit: raw damage 140, critical=0.
+[2026.12.10-13.21.04:070][ 44]LogTemp: Display: Bronze Barbarian combat: boss health 1704, player health 1996, distance 74.8. Player V(X=1302.86, Y=242.07, Z=29.15), boss V(X=1368.59, Y=206.37, Z=45.20), ready item 201, weapon 201.
+[2026.12.10-13.21.04:070][ 44]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_4. Strafe 0.
+[2026.12.10-13.21.04:070][ 44]LogTemp: Display: Campaign combat resources: map 64, point 19, mana 4470, runes [25], inventory open 0, blocking enemy NativeWadGuardian_4.
+[2026.12.10-13.21.04:175][ 96]LogTemp: Display: WAD melee hit: raw damage 193, critical=0.
+[2026.12.10-13.21.04:290][152]LogTemp: Display: WAD melee hit: raw damage 104, critical=0.
+[2026.12.10-13.21.04:405][209]LogTemp: Display: WAD melee hit: raw damage 116, critical=0.
+[2026.12.10-13.21.04:530][266]LogTemp: Display: WAD melee hit: raw damage 101, critical=0.
+[2026.12.10-13.21.04:646][323]LogTemp: Display: WAD melee hit: raw damage 151, critical=0.
+[2026.12.10-13.21.04:685][344]LogTemp: Display: Bronze Barbarian combat: boss health 1056, player health 2012, distance 74.8. Player V(X=1302.86, Y=242.07, Z=29.15), boss V(X=1368.59, Y=206.37, Z=45.20), ready item 201, weapon 201.
+[2026.12.10-13.21.04:685][344]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_4. Strafe 0.
+[2026.12.10-13.21.04:685][344]LogTemp: Display: Campaign combat resources: map 64, point 19, mana 4470, runes [25], inventory open 0, blocking enemy NativeWadGuardian_4.
+[2026.12.10-13.21.04:764][380]LogTemp: Display: WAD melee hit: raw damage 179, critical=0.
+[2026.12.10-13.21.04:883][437]LogTemp: Display: WAD melee hit: raw damage 292, critical=1.
+[2026.12.10-13.21.05:002][494]LogTemp: Display: L64 Walk 19 retraces 107 recorded grounded combat samples from V(X=1302.86, Y=242.07, Z=29.15) toward V(X=1303.35, Y=241.81, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:003][494]LogTemp: Display: WAD melee hit: raw damage 165, critical=0.
+[2026.12.10-13.21.05:171][578]LogTemp: Display: L64 Walk 19 return collision: from V(X=1339.60, Y=220.08, Z=29.15) tail V(X=1342.48, Y=209.93, Z=29.15) distance 10.55; hit NativeWadGuardian_4 component CollisionCylinder at V(X=1349.87, Y=213.38, Z=31.99), hit distance 3.31, velocity V(X=14.35, Y=-29.93), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-13.21.05:171][578]LogTemp: Display: Return movement support Sector_230_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=885.32, Y=-1846.76), capsule 10.00/27.00.
+[2026.12.10-13.21.05:171][578]LogTemp: Display: Return full tail to V(X=1342.48, Y=209.93, Z=29.15): hit NativeWadGuardian_4 component CollisionCylinder distance 3.310 penetrating 0 depth 0.000, point V(X=1349.87, Y=213.38, Z=31.99) normal V(X=-0.94, Y=0.35), center V(X=1368.59, Y=206.37, Z=34.00) extent V(X=20.90, Y=20.90, Z=32.00).
+[2026.12.10-13.21.05:171][578]LogTemp: Display: Return full ahead to V(X=1348.33, Y=189.29, Z=29.15): hit NativeWadGuardian_4 component CollisionCylinder distance 3.310 penetrating 0 depth 0.000, point V(X=1349.87, Y=213.38, Z=31.99) normal V(X=-0.94, Y=0.35), center V(X=1368.59, Y=206.37, Z=34.00) extent V(X=20.90, Y=20.90, Z=32.00).
+[2026.12.10-13.21.05:171][578]LogTemp: Display: Return full goal to V(X=1267.00, Y=-247.00, Z=29.15): hit NativeWadLevel_0 component BoxComponent_234 distance 427.100 penetrating 0 depth 0.000, point V(X=1274.00, Y=-207.76, Z=4.00) normal V(Y=1.00), center V(X=1296.00, Y=-208.00, Z=2.00) extent V(X=48.00, Y=0.25, Z=2.00).
+[2026.12.10-13.21.05:172][578]LogTemp: Display: L64 Walk 19 fights physically blocking return creature NativeWadGuardian_4, source type 0, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.10-13.21.05:172][578]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:173][579]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:174][580]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:176][581]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:178][582]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:180][583]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:182][584]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:184][585]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:186][586]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:187][587]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:188][587]LogTemp: Display: WAD melee hit: raw damage 160, critical=0.
+[2026.12.10-13.21.05:189][588]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:191][589]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:193][590]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:196][591]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:197][592]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:199][593]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:201][594]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:204][595]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:206][596]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:209][597]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:211][598]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:213][599]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:215][600]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:216][601]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:218][602]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:220][603]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:222][604]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:224][605]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:227][606]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:229][607]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:232][608]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:233][609]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:235][610]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:237][611]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:240][612]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:242][613]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:244][614]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:247][615]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:249][616]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:251][617]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:253][618]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:255][619]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:258][620]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:260][621]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:262][622]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:264][623]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:267][624]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:268][625]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:270][626]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:272][627]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:274][628]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:277][629]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:279][630]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:281][631]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:283][632]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:285][633]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:287][634]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:289][635]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:292][636]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:294][637]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:296][638]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:297][639]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:299][640]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:301][641]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:303][642]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:305][643]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:307][644]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:308][644]LogTemp: Display: Bronze Barbarian combat: boss health 279, player health 2028, distance 32.1. Player V(X=1339.60, Y=220.08, Z=29.15), boss V(X=1368.59, Y=206.37, Z=45.20), ready item 201, weapon 201.
+[2026.12.10-13.21.05:308][644]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_4. Strafe 0.
+[2026.12.10-13.21.05:309][644]LogTemp: Display: Campaign combat resources: map 64, point 19, mana 4470, runes [25], inventory open 0, blocking enemy NativeWadGuardian_4.
+[2026.12.10-13.21.05:309][645]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:311][645]LogTemp: Display: WAD melee hit: raw damage 175, critical=0.
+[2026.12.10-13.21.05:311][646]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:314][647]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:315][648]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:317][649]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:319][650]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:321][651]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:323][652]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:326][653]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:328][654]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:329][655]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:331][656]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:333][657]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:335][658]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:337][659]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:339][660]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:341][661]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:342][662]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:344][663]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:346][664]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:348][665]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:350][666]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:352][667]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:354][668]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:356][669]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:358][670]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:360][671]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:362][672]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:363][673]LogTemp: Display: L64 Walk 19 retraces 92 recorded grounded combat samples from V(X=1339.60, Y=220.08, Z=29.15) toward V(X=1339.60, Y=220.08, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.05:365][674]LogTemp: Display: L64 Walk 19 retrace interrupted by actual close attacker NativeWadGuardian_4; recording its walked branch.
+[2026.12.10-13.21.05:427][702]LogTemp: Display: Released source creature treasure: type 101, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.10-13.21.05:427][702]LogTemp: Display: Defeated the authored Bronze Barbarian.
+[2026.12.10-13.21.05:427][702]LogTemp: Display: WAD melee hit: raw damage 150, critical=0.
+[2026.12.10-13.21.05:428][703]LogTemp: Display: L64 Walk 19 retraces 106 recorded grounded combat samples from V(X=1300.87, Y=238.39, Z=29.15) toward V(X=1301.37, Y=238.15, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.06:152][  4]LogTemp: Display: L64 Walk 19 retraces 48 recorded grounded combat samples from V(X=1349.70, Y=102.19, Z=29.15) toward V(X=1345.53, Y=94.23, Z=29.15); pending goal V(X=1267.00, Y=-247.00).
+[2026.12.10-13.21.06:751][274]LogTemp: Display: L64 Walk 19 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 401 at 75.0 units; continuing the original route between casts, no kill claimed. HP 2060, MP 4470.
+[2026.12.10-13.21.06:752][274]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.06:752][274]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.07:996][851]LogTemp: Display: Blue Barbarian combat: boss health 2500, player health 2076, distance 240.4. Player V(X=31.97, Y=-339.95, Z=32.92), boss V(X=26.78, Y=-99.60, Z=49.20), ready item 201, weapon 201.
+[2026.12.10-13.21.07:996][851]LogTemp: Display: Combat aim is blocked by None on None. Strafe 1.
+[2026.12.10-13.21.07:997][851]LogTemp: Display: Campaign combat resources: map 64, point 24, mana 4470, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-13.21.08:116][904]LogTemp: Display: WAD melee hit: raw damage 144, critical=0.
+[2026.12.10-13.21.08:230][961]LogTemp: Display: WAD melee hit: raw damage 191, critical=0.
+[2026.12.10-13.21.08:353][ 18]LogTemp: Display: WAD melee hit: raw damage 113, critical=0.
+[2026.12.10-13.21.08:474][ 75]LogTemp: Display: WAD melee hit: raw damage 330, critical=1.
+[2026.12.10-13.21.08:595][132]LogTemp: Display: WAD melee hit: raw damage 183, critical=0.
+[2026.12.10-13.21.08:625][149]LogTemp: Display: Blue Barbarian combat: boss health 1568, player health 2092, distance 63.2. Player V(X=27.23, Y=-414.77, Z=32.92), boss V(X=24.50, Y=-351.66, Z=49.20), ready item 201, weapon 201.
+[2026.12.10-13.21.08:625][149]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_20. Strafe 0.
+[2026.12.10-13.21.08:625][149]LogTemp: Display: Campaign combat resources: map 64, point 24, mana 4470, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-13.21.08:707][190]LogTemp: Display: WAD melee hit: raw damage 105, critical=0.
+[2026.12.10-13.21.08:817][246]LogTemp: Display: WAD melee hit: raw damage 197, critical=0.
+[2026.12.10-13.21.08:931][303]LogTemp: Display: WAD melee hit: raw damage 120, critical=0.
+[2026.12.10-13.21.09:011][346]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-13.21.09:011][346]LogTemp: Display: Used WAD item 801. Health 1226 -> 3020, food 1019 -> 1019.
+[2026.12.10-13.21.09:039][360]LogTemp: Display: WAD melee hit: raw damage 172, critical=0.
+[2026.12.10-13.21.09:149][417]LogTemp: Display: WAD melee hit: raw damage 166, critical=0.
+[2026.12.10-13.21.09:211][449]LogTemp: Display: Blue Barbarian combat: boss health 843, player health 2726, distance 58.8. Player V(X=27.23, Y=-414.77, Z=32.92), boss V(X=24.69, Y=-355.98, Z=49.20), ready item 201, weapon 201.
+[2026.12.10-13.21.09:211][449]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_20. Strafe 0.
+[2026.12.10-13.21.09:211][449]LogTemp: Display: Campaign combat resources: map 64, point 24, mana 4470, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-13.21.09:260][474]LogTemp: Display: WAD melee hit: raw damage 189, critical=0.
+[2026.12.10-13.21.09:373][532]LogTemp: Display: WAD melee hit: raw damage 110, critical=0.
+[2026.12.10-13.21.09:480][588]LogTemp: Display: WAD melee hit: raw damage 164, critical=0.
+[2026.12.10-13.21.09:596][646]LogTemp: Display: WAD melee hit: raw damage 394, critical=1.
+[2026.12.10-13.21.09:708][702]LogTemp: Display: Released source creature treasure: type 101, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.10-13.21.09:708][702]LogTemp: Display: Defeated the authored Blue Barbarian.
+[2026.12.10-13.21.09:709][702]LogTemp: Display: WAD melee hit: raw damage 189, critical=0.
+[2026.12.10-13.21.09:709][703]LogTemp: Display: Verified the Blue Barbarian guarding L64's north passage.
+[2026.12.10-13.21.10:259][971]LogTemp: Display: L64 Walk 28 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 450 at 82.3 units; continuing the original route between casts, no kill claimed. HP 2758, MP 4470.
+[2026.12.10-13.21.10:260][971]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.10:260][971]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.10:260][971]LogTemp: Display: Blue Barbarian combat: boss health 2500, player health 2758, distance 81.1. Player V(X=18.99, Y=251.39, Z=32.92), boss V(X=-20.56, Y=322.18, Z=45.20), ready item 201, weapon 201.
+[2026.12.10-13.21.10:260][971]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_22. Strafe 0.
+[2026.12.10-13.21.10:260][971]LogTemp: Display: Campaign combat resources: map 64, point 28, mana 4370, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-13.21.10:262][972]LogTemp: Display: L64 Walk 28 retraces 1 recorded grounded combat samples from V(X=18.99, Y=251.39, Z=32.92) toward V(X=18.99, Y=251.39, Z=32.92); pending goal V(X=3.00, Y=305.00).
+[2026.12.10-13.21.10:283][980]LogTemp: Display: WAD melee hit: raw damage 252, critical=1.
+[2026.12.10-13.21.10:400][ 38]LogTemp: Display: WAD melee hit: raw damage 175, critical=0.
+[2026.12.10-13.21.10:524][ 94]LogTemp: Display: WAD melee hit: raw damage 178, critical=0.
+[2026.12.10-13.21.10:662][151]LogTemp: Display: L64 Walk 28 retraces 1 recorded grounded combat samples from V(X=18.99, Y=251.39, Z=32.92) toward V(X=18.99, Y=251.39, Z=32.92); pending goal V(X=3.00, Y=305.00).
+[2026.12.10-13.21.10:664][152]LogTemp: Display: L64 crossing retries timed door 38 with normal E (attempt 1, ceiling 48.89, required 61.92).
+[2026.12.10-13.21.10:721][176]LogTemp: Display: L64 crossing retries timed door 38 with normal E (attempt 2, ceiling 59.32, required 61.92).
+[2026.12.10-13.21.10:802][208]LogTemp: Display: WAD melee hit: raw damage 184, critical=0.
+[2026.12.10-13.21.10:934][265]LogTemp: Display: WAD melee hit: raw damage 154, critical=0.
+[2026.12.10-13.21.10:945][271]LogTemp: Display: Blue Barbarian combat: boss health 1590, player health 2758, distance 81.1. Player V(X=18.99, Y=251.39, Z=32.92), boss V(X=-20.56, Y=322.18, Z=45.20), ready item 201, weapon 201.
+[2026.12.10-13.21.10:945][271]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_22. Strafe 0.
+[2026.12.10-13.21.10:946][271]LogTemp: Display: Campaign combat resources: map 64, point 28, mana 4370, runes [25], inventory open 0, blocking enemy NativeWadGuardian_22.
+[2026.12.10-13.21.11:038][322]LogTemp: Display: WAD melee hit: raw damage 152, critical=0.
+[2026.12.10-13.21.11:150][379]LogTemp: Display: WAD melee hit: raw damage 198, critical=0.
+[2026.12.10-13.21.11:203][401]LogTemp: Display: L64 Walk 28 retraces 1 recorded grounded combat samples from V(X=18.99, Y=251.39, Z=32.92) toward V(X=18.99, Y=251.39, Z=32.92); pending goal V(X=3.00, Y=305.00).
+[2026.12.10-13.21.11:206][402]LogTemp: Display: L64 crossing retries timed door 38 with normal E (attempt 3, ceiling 48.89, required 61.92).
+[2026.12.10-13.21.11:265][426]LogTemp: Display: L64 crossing retries timed door 38 with normal E (attempt 4, ceiling 59.32, required 61.92).
+[2026.12.10-13.21.11:293][437]LogTemp: Display: WAD melee hit: raw damage 101, critical=0.
+[2026.12.10-13.21.11:430][494]LogTemp: Display: WAD melee hit: raw damage 126, critical=0.
+[2026.12.10-13.21.11:556][551]LogTemp: Display: WAD melee hit: raw damage 132, critical=0.
+[2026.12.10-13.21.11:595][571]LogTemp: Display: Blue Barbarian combat: boss health 916, player health 2774, distance 81.1. Player V(X=18.99, Y=251.39, Z=32.92), boss V(X=-20.56, Y=322.18, Z=45.20), ready item 201, weapon 201.
+[2026.12.10-13.21.11:596][571]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_22. Strafe 0.
+[2026.12.10-13.21.11:596][571]LogTemp: Display: Campaign combat resources: map 64, point 28, mana 4470, runes [25], inventory open 0, blocking enemy NativeWadGuardian_22.
+[2026.12.10-13.21.11:668][608]LogTemp: Display: WAD melee hit: raw damage 165, critical=0.
+[2026.12.10-13.21.11:771][651]LogTemp: Display: L64 Walk 28 retraces 1 recorded grounded combat samples from V(X=18.99, Y=251.39, Z=32.92) toward V(X=18.99, Y=251.39, Z=32.92); pending goal V(X=3.00, Y=305.00).
+[2026.12.10-13.21.11:774][652]LogTemp: Display: L64 crossing retries timed door 38 with normal E (attempt 5, ceiling 48.89, required 61.92).
+[2026.12.10-13.21.11:832][676]LogTemp: Display: L64 crossing retries timed door 38 with normal E (attempt 6, ceiling 59.32, required 61.92).
+[2026.12.10-13.21.11:861][687]LogTemp: Display: WAD melee hit: raw damage 126, critical=0.
+[2026.12.10-13.21.11:996][744]LogTemp: Display: WAD melee hit: raw damage 178, critical=0.
+[2026.12.10-13.21.12:102][801]LogTemp: Display: WAD melee hit: raw damage 129, critical=0.
+[2026.12.10-13.21.12:217][858]LogTemp: Display: WAD melee hit: raw damage 127, critical=0.
+[2026.12.10-13.21.12:243][871]LogTemp: Display: Blue Barbarian combat: boss health 232, player health 2790, distance 81.1. Player V(X=18.99, Y=251.39, Z=32.92), boss V(X=-20.56, Y=322.18, Z=45.20), ready item 201, weapon 201.
+[2026.12.10-13.21.12:244][871]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_22. Strafe 0.
+[2026.12.10-13.21.12:244][871]LogTemp: Display: Campaign combat resources: map 64, point 28, mana 4470, runes [25], inventory open 0, blocking enemy NativeWadGuardian_22.
+[2026.12.10-13.21.12:315][901]LogTemp: Display: L64 Walk 28 retraces 1 recorded grounded combat samples from V(X=18.99, Y=251.39, Z=32.92) toward V(X=18.99, Y=251.39, Z=32.92); pending goal V(X=3.00, Y=305.00).
+[2026.12.10-13.21.12:318][902]LogTemp: Display: L64 crossing retries timed door 38 with normal E (attempt 7, ceiling 48.89, required 61.92).
+[2026.12.10-13.21.12:378][926]LogTemp: Display: L64 crossing retries timed door 38 with normal E (attempt 8, ceiling 59.32, required 61.92).
+[2026.12.10-13.21.12:405][937]LogTemp: Display: WAD melee hit: raw damage 152, critical=0.
+[2026.12.10-13.21.12:545][994]LogTemp: Display: Released source creature treasure: type 101, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.10-13.21.12:545][994]LogTemp: Display: Defeated the authored Blue Barbarian.
+[2026.12.10-13.21.12:546][994]LogTemp: Display: WAD melee hit: raw damage 161, critical=0.
+[2026.12.10-13.21.12:546][995]LogTemp: Display: L64 Walk 28 safely rejoins the same pending goal from V(X=18.99, Y=251.39, Z=32.92); discarding 1 combat samples without advancing the objective.
+[2026.12.10-13.21.13:487][395]LogTemp: Display: L64 Walk 35 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 404 at 67.8 units; continuing the original route between casts, no kill claimed. HP 2822, MP 4470.
+[2026.12.10-13.21.13:487][395]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.13:487][395]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.13:936][576]LogTemp: Display: L64 Walk 38 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 404 at 125.4 units; continuing the original route between casts, no kill claimed. HP 2822, MP 4370.
+[2026.12.10-13.21.13:936][576]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.13:936][576]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.14:121][660]LogTemp: Display: Entered WAD level link sector 329 (thing 227), loading /Game/Maps/L65.
+[2026.12.10-13.21.14:121][660]LogTemp: Display: Archived WAD level /Game/Maps/L64 on departure.
+[2026.12.10-13.21.14:291][661]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.10-13.21.14:313][661]LogTemp: Display: Initialized cached source support for38 authored pickups from84 solid scenery records.
+[2026.12.10-13.21.14:339][662]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L65.
+[2026.12.10-13.21.14:339][662]LogTemp: Display: Verified campaign arrival at L65.
+[2026.12.10-13.21.15:165][152]LogTemp: Display: L65 Walk 10 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 244 at 104.2 units; continuing the original route between casts, no kill claimed. HP 2838, MP 4420.
+[2026.12.10-13.21.15:165][152]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.15:165][153]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.15:229][196]LogTemp: Display: L65 Walk 10 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 245 at 129.7 units; continuing the original route between casts, no kill claimed. HP 2838, MP 4320.
+[2026.12.10-13.21.15:230][196]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.15:230][196]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.15:844][564]LogTemp: Display: L65 Walk 11 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 259 at 138.9 units; continuing the original route between casts, no kill claimed. HP 2462, MP 4450.
+[2026.12.10-13.21.15:844][564]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.15:844][564]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.16:145][742]LogTemp: Display: L65 Walk 12 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 187 at 87.7 units; continuing the original route between casts, no kill claimed. HP 2021, MP 4350.
+[2026.12.10-13.21.16:145][743]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.16:145][743]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.16:417][900]LogTemp: Display: L65 Walk 15 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 187 at 92.1 units; continuing the original route between casts, no kill claimed. HP 1792, MP 4470.
+[2026.12.10-13.21.16:417][900]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.16:417][900]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.16:764][ 80]LogTemp: Display: L65 Walk 20 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 187 at 60.3 units; continuing the original route between casts, no kill claimed. HP 1792, MP 4370.
+[2026.12.10-13.21.16:764][ 80]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.16:764][ 80]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.16:867][133]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.10-13.21.16:991][196]LogTemp: Display: Ran imported WAD script activity 201.
+[2026.12.10-13.21.16:991][196]LogTemp: Display: WAD activity teleported the player into sector 116 at X=1628.000 Y=2370.000 Z=141.000.
+[2026.12.10-13.21.16:992][197]LogTemp: Display: Verified L65's first teleporter reaches its authored destination.
+[2026.12.10-13.21.16:994][197]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.10-13.21.17:132][264]LogTemp: Display: Ran imported WAD script activity 2.
+[2026.12.10-13.21.17:215][307]LogTemp: Display: Ran imported WAD script activity 202.
+[2026.12.10-13.21.17:216][307]LogTemp: Display: WAD activity teleported the player into sector 118 at X=2234.000 Y=1600.000 Z=221.000.
+[2026.12.10-13.21.17:216][308]LogTemp: Display: Verified L65's second teleporter reaches the exit lift area.
+[2026.12.10-13.21.17:313][357]LogTemp: Display: L65 Walk 27 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 175 at 138.8 units; continuing the original route between casts, no kill claimed. HP 1612, MP 4470.
+[2026.12.10-13.21.17:313][357]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-13.21.17:512][471]LogTemp: Display: L65 Walk 29 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 247 at 137.6 units; continuing the original route between casts, no kill claimed. HP 1628, MP 4470.
+[2026.12.10-13.21.17:512][471]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-13.21.17:741][597]LogTemp: Display: Ran imported WAD script activity 4.
+[2026.12.10-13.21.17:760][605]LogTemp: Display: Ran imported WAD script activity 5.
+[2026.12.10-13.21.17:833][643]LogTemp: Display: WAD landing impact: source ZV -39424, raw normal damage 302, health 1383 -> 1088.
+[2026.12.10-13.21.17:872][666]LogTemp: Display: Verified L65's original lift lowers to the exit floor.
+[2026.12.10-13.21.18:005][731]LogTemp: Display: Ran imported WAD script activity 6.
+[2026.12.10-13.21.18:036][746]LogTemp: Display: Entered WAD level link sector 155 (thing 239), loading /Game/Maps/L34.
+[2026.12.10-13.21.18:036][746]LogTemp: Display: Archived WAD level /Game/Maps/L65 on departure.
+[2026.12.10-13.21.18:175][747]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.10-13.21.18:198][747]LogTemp: Display: Initialized cached source support for44 authored pickups from90 solid scenery records.
+[2026.12.10-13.21.18:227][748]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L34.
+[2026.12.10-13.21.18:227][748]LogTemp: Display: Verified campaign arrival at L34.
+[2026.12.10-13.21.18:234][751]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-13.21.18:234][751]LogTemp: Display: Cast Rejuvenate. Mana 4370 -> 3370, health 1088 -> 1588.
+[2026.12.10-13.21.18:235][752]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-13.21.18:235][752]LogTemp: Display: Cast Rejuvenate. Mana 3370 -> 2370, health 1588 -> 2088.
+[2026.12.10-13.21.18:238][753]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-13.21.18:238][753]LogTemp: Display: Cast Rejuvenate. Mana 2370 -> 1370, health 2088 -> 2588.
+[2026.12.10-13.21.24:151][604]LogTemp: Display: L34 Walk 7 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 182 at 131.4 units; continuing the original route between casts, no kill claimed. HP 2748, MP 3614.
+[2026.12.10-13.21.24:151][604]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.24:151][604]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.24:194][628]LogTemp: Display: Skeleton Knight combat: boss health 2500, player health 2748, distance 46.8. Player V(X=287.48, Y=417.08, Z=29.15), boss V(X=292.95, Y=370.62, Z=69.97), ready item 201, weapon -1.
+[2026.12.10-13.21.24:194][628]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_14. Strafe 0.
+[2026.12.10-13.21.24:194][628]LogTemp: Display: Campaign combat resources: map 34, point 8, mana 3514, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-13.21.24:195][629]LogTemp: Display: L34 Walk 8 retraces 1 recorded grounded combat samples from V(X=287.48, Y=416.52, Z=29.15) toward V(X=287.48, Y=417.08, Z=29.15); pending goal V(X=288.00, Y=359.00).
+[2026.12.10-13.21.24:197][629]LogTemp: Display: L34 Walk 8 retires its completed combat/retrace timer after 0.03 seconds; physical rejoin proved, pending goal unchanged.
+[2026.12.10-13.21.24:213][637]LogTemp: Display: WAD melee hit: raw damage 111, critical=0.
+[2026.12.10-13.21.24:313][694]LogTemp: Display: WAD melee hit: raw damage 181, critical=0.
+[2026.12.10-13.21.24:408][751]LogTemp: Display: L34 combat holds at V(X=272.25, Y=544.00, Z=29.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.24:409][751]LogTemp: Display: WAD melee hit: raw damage 162, critical=0.
+[2026.12.10-13.21.24:517][808]LogTemp: Display: WAD melee hit: raw damage 170, critical=0.
+[2026.12.10-13.21.24:630][865]LogTemp: Display: WAD melee hit: raw damage 121, critical=0.
+[2026.12.10-13.21.24:730][923]LogTemp: Display: WAD melee hit: raw damage 127, critical=0.
+[2026.12.10-13.21.24:739][928]LogTemp: Display: Skeleton Knight combat: boss health 1662, player health 2470, distance 29.5. Player V(X=272.25, Y=544.00, Z=29.15), boss V(X=275.75, Y=514.70, Z=54.13), ready item 201, weapon 201.
+[2026.12.10-13.21.24:739][928]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_14. Strafe 0.
+[2026.12.10-13.21.24:739][928]LogTemp: Display: Campaign combat resources: map 34, point 8, mana 3743, runes [25], inventory open 0, blocking enemy NativeWadGuardian_14.
+[2026.12.10-13.21.24:824][979]LogTemp: Display: WAD melee hit: raw damage 126, critical=0.
+[2026.12.10-13.21.24:919][ 36]LogTemp: Display: WAD melee hit: raw damage 119, critical=0.
+[2026.12.10-13.21.24:941][ 51]LogTemp: Display: L34 combat holds at V(X=272.25, Y=544.00, Z=29.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.25:014][ 93]LogTemp: Display: WAD melee hit: raw damage 197, critical=0.
+[2026.12.10-13.21.25:113][150]LogTemp: Display: WAD melee hit: raw damage 179, critical=0.
+[2026.12.10-13.21.25:169][187]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-13.21.25:170][187]LogTemp: Display: Used WAD item 801. Health 1310 -> 3020, food 996 -> 996.
+[2026.12.10-13.21.25:203][207]LogTemp: Display: WAD melee hit: raw damage 105, critical=0.
+[2026.12.10-13.21.25:243][228]LogTemp: Display: Skeleton Knight combat: boss health 971, player health 3020, distance 29.5. Player V(X=272.25, Y=544.00, Z=29.15), boss V(X=275.75, Y=514.70, Z=54.13), ready item 201, weapon 201.
+[2026.12.10-13.21.25:243][228]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_14. Strafe 0.
+[2026.12.10-13.21.25:243][228]LogTemp: Display: Campaign combat resources: map 34, point 8, mana 3972, runes [25], inventory open 0, blocking enemy NativeWadGuardian_14.
+[2026.12.10-13.21.25:304][264]LogTemp: Display: WAD melee hit: raw damage 106, critical=0.
+[2026.12.10-13.21.25:402][321]LogTemp: Display: WAD melee hit: raw damage 114, critical=0.
+[2026.12.10-13.21.25:447][351]LogTemp: Display: L34 combat holds at V(X=272.25, Y=544.00, Z=29.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.25:501][378]LogTemp: Display: WAD melee hit: raw damage 125, critical=0.
+[2026.12.10-13.21.25:605][435]LogTemp: Display: WAD melee hit: raw damage 169, critical=0.
+[2026.12.10-13.21.25:699][492]LogTemp: Display: WAD melee hit: raw damage 117, critical=0.
+[2026.12.10-13.21.25:759][528]LogTemp: Display: Skeleton Knight combat: boss health 375, player health 2154, distance 29.5. Player V(X=272.25, Y=544.00, Z=29.15), boss V(X=275.75, Y=514.70, Z=54.13), ready item 201, weapon 201.
+[2026.12.10-13.21.25:760][528]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_14. Strafe 0.
+[2026.12.10-13.21.25:760][528]LogTemp: Display: Campaign combat resources: map 34, point 8, mana 4200, runes [25], inventory open 0, blocking enemy NativeWadGuardian_14.
+[2026.12.10-13.21.25:796][549]LogTemp: Display: WAD melee hit: raw damage 342, critical=1.
+[2026.12.10-13.21.25:890][606]LogTemp: Display: Defeated the authored Skeleton Knight.
+[2026.12.10-13.21.25:890][607]LogTemp: Display: WAD melee hit: raw damage 131, critical=0.
+[2026.12.10-13.21.25:890][607]LogTemp: Display: L34 Walk 8 retraces 46 recorded grounded combat samples from V(X=272.25, Y=544.00, Z=29.15) toward V(X=272.32, Y=543.45, Z=29.15); pending goal V(X=288.00, Y=359.00).
+[2026.12.10-13.21.26:249][831]LogTemp: Display: L34 Walk 8 retires its completed combat/retrace timer after 20.02 seconds; physical rejoin proved, pending goal unchanged.
+[2026.12.10-13.21.26:338][881]LogTemp: Display: L34 Walk 9 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 184 at 138.5 units; continuing the original route between casts, no kill claimed. HP 1876, MP 4428.
+[2026.12.10-13.21.26:338][881]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.26:338][881]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.26:944][219]LogTemp: Display: L34 Walk 17 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 181 at 56.4 units; continuing the original route between casts, no kill claimed. HP 1892, MP 4470.
+[2026.12.10-13.21.26:944][219]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.26:944][219]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.27:744][628]LogTemp: Display: L34 Walk 19 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 156 at 138.1 units; continuing the original route between casts, no kill claimed. HP 1908, MP 4470.
+[2026.12.10-13.21.27:744][628]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.27:745][629]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.27:768][639]LogTemp: Display: Shadow combat: boss health 4000, player health 1908, distance 126.3. Player V(X=-946.51, Y=1518.46, Z=85.15), boss V(X=-941.62, Y=1644.72, Z=116.27), ready item 201, weapon 201.
+[2026.12.10-13.21.27:768][639]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_31. Strafe 0.
+[2026.12.10-13.21.27:768][640]LogTemp: Display: Campaign combat resources: map 34, point 20, mana 4370, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-13.21.27:770][641]LogTemp: Display: L34 Walk 20 retraces 1 recorded grounded combat samples from V(X=-946.63, Y=1519.00, Z=85.15) toward V(X=-946.51, Y=1518.46, Z=85.15); pending goal V(X=-982.00, Y=1681.00).
+[2026.12.10-13.21.27:772][641]LogTemp: Display: L34 Walk 20 retires its completed combat/retrace timer after 0.03 seconds; physical rejoin proved, pending goal unchanged.
+[2026.12.10-13.21.27:833][663]LogTemp: Display: WAD melee hit: raw damage 181, critical=0.
+[2026.12.10-13.21.27:915][721]LogTemp: Display: WAD melee hit: raw damage 161, critical=0.
+[2026.12.10-13.21.27:996][777]LogTemp: Display: WAD melee hit: raw damage 102, critical=0.
+[2026.12.10-13.21.28:074][835]LogTemp: Display: WAD melee hit: raw damage 114, critical=0.
+[2026.12.10-13.21.28:165][888]LogTemp: Display: L34 Walk 20 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 155 at 139.8 units; continuing the original route between casts, no kill claimed. HP 1924, MP 4470.
+[2026.12.10-13.21.28:165][888]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.28:165][888]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.28:170][892]LogTemp: Display: WAD melee hit: raw damage 106, critical=0.
+[2026.12.10-13.21.28:256][940]LogTemp: Display: Shadow combat: boss health 3336, player health 1924, distance 82.6. Player V(X=-944.91, Y=1562.20, Z=85.15), boss V(X=-941.62, Y=1644.72, Z=116.27), ready item 201, weapon 201.
+[2026.12.10-13.21.28:256][940]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_31. Strafe 0.
+[2026.12.10-13.21.28:256][940]LogTemp: Display: Campaign combat resources: map 34, point 20, mana 4370, runes [25], inventory open 0, blocking enemy NativeWadGuardian_31.
+[2026.12.10-13.21.28:273][948]LogTemp: Display: WAD melee hit: raw damage 154, critical=0.
+[2026.12.10-13.21.28:373][  5]LogTemp: Display: WAD melee hit: raw damage 189, critical=0.
+[2026.12.10-13.21.28:478][ 62]LogTemp: Display: WAD melee hit: raw damage 177, critical=0.
+[2026.12.10-13.21.28:580][119]LogTemp: Display: WAD melee hit: raw damage 119, critical=0.
+[2026.12.10-13.21.28:679][177]LogTemp: Display: WAD melee hit: raw damage 126, critical=0.
+[2026.12.10-13.21.28:781][233]LogTemp: Display: WAD melee hit: raw damage 188, critical=0.
+[2026.12.10-13.21.28:790][240]LogTemp: Display: Shadow combat: boss health 2383, player health 1940, distance 82.6. Player V(X=-944.91, Y=1562.20, Z=85.15), boss V(X=-941.62, Y=1644.72, Z=116.27), ready item 201, weapon 201.
+[2026.12.10-13.21.28:790][240]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_31. Strafe 0.
+[2026.12.10-13.21.28:790][240]LogTemp: Display: Campaign combat resources: map 34, point 20, mana 4470, runes [25], inventory open 0, blocking enemy NativeWadGuardian_31.
+[2026.12.10-13.21.28:877][290]LogTemp: Display: WAD melee hit: raw damage 150, critical=0.
+[2026.12.10-13.21.28:977][347]LogTemp: Display: WAD melee hit: raw damage 183, critical=0.
+[2026.12.10-13.21.29:080][405]LogTemp: Display: WAD melee hit: raw damage 121, critical=0.
+[2026.12.10-13.21.29:209][461]LogTemp: Display: WAD melee hit: raw damage 193, critical=0.
+[2026.12.10-13.21.29:365][518]LogTemp: Display: WAD melee hit: raw damage 121, critical=0.
+[2026.12.10-13.21.29:423][540]LogTemp: Display: Shadow combat: boss health 1615, player health 1940, distance 82.6. Player V(X=-944.91, Y=1562.20, Z=85.15), boss V(X=-941.62, Y=1644.72, Z=116.27), ready item 201, weapon 201.
+[2026.12.10-13.21.29:423][540]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_31. Strafe 0.
+[2026.12.10-13.21.29:423][540]LogTemp: Display: Campaign combat resources: map 34, point 20, mana 4470, runes [25], inventory open 0, blocking enemy NativeWadGuardian_31.
+[2026.12.10-13.21.29:541][575]LogTemp: Display: WAD melee hit: raw damage 103, critical=0.
+[2026.12.10-13.21.29:731][632]LogTemp: Display: WAD melee hit: raw damage 216, critical=1.
+[2026.12.10-13.21.29:900][689]LogTemp: Display: WAD melee hit: raw damage 142, critical=0.
+[2026.12.10-13.21.30:070][746]LogTemp: Display: WAD melee hit: raw damage 193, critical=0.
+[2026.12.10-13.21.30:204][803]LogTemp: Display: WAD melee hit: raw damage 188, critical=0.
+[2026.12.10-13.21.30:291][840]LogTemp: Display: Shadow combat: boss health 773, player health 1956, distance 82.6. Player V(X=-944.91, Y=1562.20, Z=85.15), boss V(X=-941.62, Y=1644.72, Z=116.27), ready item 201, weapon 201.
+[2026.12.10-13.21.30:292][840]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_31. Strafe 0.
+[2026.12.10-13.21.30:292][840]LogTemp: Display: Campaign combat resources: map 34, point 20, mana 4470, runes [25], inventory open 0, blocking enemy NativeWadGuardian_31.
+[2026.12.10-13.21.30:337][860]LogTemp: Display: WAD melee hit: raw damage 166, critical=0.
+[2026.12.10-13.21.30:461][917]LogTemp: Display: WAD melee hit: raw damage 191, critical=0.
+[2026.12.10-13.21.30:598][967]LogTemp: Display: L34 Walk 20 safely rejoins the same pending goal from V(X=-941.71, Y=1642.43, Z=69.15); discarding 41 combat samples without advancing the objective.
+[2026.12.10-13.21.30:598][967]LogTemp: Display: L34 Walk 20 retires its completed combat/retrace timer after 22.08 seconds; physical rejoin proved, pending goal unchanged.
+[2026.12.10-13.21.30:625][979]LogTemp: Display: L34 Walk 20 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 162 at 139.2 units; continuing the original route between casts, no kill claimed. HP 1972, MP 4470.
+[2026.12.10-13.21.30:625][979]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.30:626][979]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.31:011][159]LogTemp: Display: L34 Walk 25 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 162 at 78.1 units; continuing the original route between casts, no kill claimed. HP 1825, MP 4370.
+[2026.12.10-13.21.31:012][159]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-13.21.31:424][346]LogTemp: Display: L34 Walk 31 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 162 at 131.0 units; continuing the original route between casts, no kill claimed. HP 1841, MP 4470.
+[2026.12.10-13.21.31:425][346]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.31:425][346]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.31:924][585]LogTemp: Display: L34 Walk 35 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 43 at 136.7 units; continuing the original route between casts, no kill claimed. HP 1841, MP 4370.
+[2026.12.10-13.21.31:924][585]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.31:924][585]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.31:993][622]LogTemp: Display: WAD activity changed mana from 4270 to 3870 (authored drain 400).
+[2026.12.10-13.21.31:999][626]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-13.21.32:000][626]LogTemp: Display: Cast Rejuvenate. Mana 3820 -> 2820, health 1449 -> 1949.
+[2026.12.10-13.21.32:017][636]LogTemp: Display: Collected WAD item type 258. Count 1.
+[2026.12.10-13.21.32:018][637]LogTemp: Display: Verified the lighthouse stairway key.
+[2026.12.10-13.21.32:526][897]LogTemp: Display: L34 Walk 39 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 162 at 73.6 units; continuing the original route between casts, no kill claimed. HP 1965, MP 2997.
+[2026.12.10-13.21.32:526][897]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.32:527][897]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.32:579][922]LogTemp: Display: Shadow combat: boss health 4000, player health 1965, distance 48.5. Player V(X=-755.11, Y=1783.57, Z=405.15), boss V(X=-766.27, Y=1830.77, Z=434.15), ready item 201, weapon 201.
+[2026.12.10-13.21.32:579][923]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_32. Strafe 0.
+[2026.12.10-13.21.32:580][923]LogTemp: Display: Campaign combat resources: map 34, point 41, mana 2897, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-13.21.32:580][923]LogTemp: Display: L34 combat holds at V(X=-755.11, Y=1783.57, Z=405.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.32:581][924]LogTemp: Display: L34 Walk 41 retraces 1 recorded grounded combat samples from V(X=-755.11, Y=1783.57, Z=405.15) toward V(X=-755.11, Y=1783.57, Z=405.15); pending goal V(X=-780.00, Y=1870.00).
+[2026.12.10-13.21.32:582][924]LogTemp: Display: L34 Walk 41 retires its completed combat/retrace timer after 0.03 seconds; physical rejoin proved, pending goal unchanged.
+[2026.12.10-13.21.32:599][932]LogTemp: Display: WAD melee hit: raw damage 120, critical=0.
+[2026.12.10-13.21.32:708][989]LogTemp: Display: WAD melee hit: raw damage 135, critical=0.
+[2026.12.10-13.21.32:816][ 46]LogTemp: Display: WAD melee hit: raw damage 143, critical=0.
+[2026.12.10-13.21.32:928][103]LogTemp: Display: WAD melee hit: raw damage 129, critical=0.
+[2026.12.10-13.21.33:036][160]LogTemp: Display: WAD melee hit: raw damage 153, critical=0.
+[2026.12.10-13.21.33:110][199]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-13.21.33:110][199]LogTemp: Display: Used WAD item 801. Health 1393 -> 3020, food 985 -> 985.
+[2026.12.10-13.21.33:146][217]LogTemp: Display: WAD melee hit: raw damage 199, critical=0.
+[2026.12.10-13.21.33:156][222]LogTemp: Display: Shadow combat: boss health 3121, player health 3020, distance 48.5. Player V(X=-755.11, Y=1783.57, Z=405.15), boss V(X=-766.27, Y=1830.77, Z=434.15), ready item 201, weapon 201.
+[2026.12.10-13.21.33:156][223]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_32. Strafe 0.
+[2026.12.10-13.21.33:157][223]LogTemp: Display: Campaign combat resources: map 34, point 41, mana 3124, runes [25], inventory open 0, blocking enemy NativeWadGuardian_32.
+[2026.12.10-13.21.33:157][223]LogTemp: Display: L34 combat holds at V(X=-755.11, Y=1783.57, Z=405.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.33:256][274]LogTemp: Display: WAD melee hit: raw damage 129, critical=0.
+[2026.12.10-13.21.33:362][331]LogTemp: Display: WAD melee hit: raw damage 111, critical=0.
+[2026.12.10-13.21.33:476][388]LogTemp: Display: WAD melee hit: raw damage 132, critical=0.
+[2026.12.10-13.21.33:589][445]LogTemp: Display: WAD melee hit: raw damage 187, critical=0.
+[2026.12.10-13.21.33:694][502]LogTemp: Display: WAD melee hit: raw damage 169, critical=0.
+[2026.12.10-13.21.33:733][523]LogTemp: Display: Shadow combat: boss health 2393, player health 2595, distance 48.5. Player V(X=-755.11, Y=1783.57, Z=405.15), boss V(X=-766.27, Y=1830.77, Z=434.15), ready item 201, weapon 201.
+[2026.12.10-13.21.33:734][523]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_32. Strafe 0.
+[2026.12.10-13.21.33:734][523]LogTemp: Display: Campaign combat resources: map 34, point 41, mana 3351, runes [25], inventory open 0, blocking enemy NativeWadGuardian_32.
+[2026.12.10-13.21.33:734][523]LogTemp: Display: L34 combat holds at V(X=-755.11, Y=1783.57, Z=405.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.33:807][559]LogTemp: Display: WAD melee hit: raw damage 105, critical=0.
+[2026.12.10-13.21.33:922][616]LogTemp: Display: WAD melee hit: raw damage 144, critical=0.
+[2026.12.10-13.21.34:031][673]LogTemp: Display: WAD melee hit: raw damage 188, critical=0.
+[2026.12.10-13.21.34:141][730]LogTemp: Display: WAD melee hit: raw damage 348, critical=1.
+[2026.12.10-13.21.34:246][787]LogTemp: Display: WAD melee hit: raw damage 129, critical=0.
+[2026.12.10-13.21.34:317][823]LogTemp: Display: Shadow combat: boss health 1479, player health 2023, distance 48.5. Player V(X=-755.11, Y=1783.57, Z=405.15), boss V(X=-766.27, Y=1830.77, Z=434.15), ready item 201, weapon 201.
+[2026.12.10-13.21.34:317][823]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_32. Strafe 0.
+[2026.12.10-13.21.34:317][823]LogTemp: Display: Campaign combat resources: map 34, point 41, mana 3578, runes [25], inventory open 0, blocking enemy NativeWadGuardian_32.
+[2026.12.10-13.21.34:317][823]LogTemp: Display: L34 combat holds at V(X=-755.11, Y=1783.57, Z=405.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.34:357][844]LogTemp: Display: WAD melee hit: raw damage 131, critical=0.
+[2026.12.10-13.21.34:467][901]LogTemp: Display: WAD melee hit: raw damage 362, critical=1.
+[2026.12.10-13.21.34:589][958]LogTemp: Display: WAD melee hit: raw damage 214, critical=1.
+[2026.12.10-13.21.34:700][ 15]LogTemp: Display: WAD melee hit: raw damage 113, critical=0.
+[2026.12.10-13.21.34:806][ 72]LogTemp: Display: WAD melee hit: raw damage 386, critical=1.
+[2026.12.10-13.21.34:907][123]LogTemp: Display: Shadow combat: boss health 273, player health 1598, distance 81.3. Player V(X=-763.28, Y=1819.14, Z=400.57), boss V(X=-778.22, Y=1899.10, Z=433.77), ready item 201, weapon 201.
+[2026.12.10-13.21.34:907][123]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_32. Strafe 0.
+[2026.12.10-13.21.34:908][123]LogTemp: Display: Campaign combat resources: map 34, point 41, mana 3805, runes [25], inventory open 0, blocking enemy NativeWadGuardian_32.
+[2026.12.10-13.21.34:919][130]LogTemp: Display: WAD melee hit: raw damage 168, critical=0.
+[2026.12.10-13.21.35:002][186]LogTemp: Display: Defeated the authored Shadow.
+[2026.12.10-13.21.35:003][187]LogTemp: Display: WAD melee hit: raw damage 190, critical=0.
+[2026.12.10-13.21.35:003][187]LogTemp: Display: L34 Walk 41 safely rejoins the same pending goal from V(X=-763.28, Y=1819.14, Z=400.57); discarding 13 combat samples without advancing the objective.
+[2026.12.10-13.21.35:003][187]LogTemp: Display: L34 Walk 41 retires its completed combat/retrace timer after 21.03 seconds; physical rejoin proved, pending goal unchanged.
+[2026.12.10-13.21.35:591][517]LogTemp: Display: L34 Walk 50 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 161 at 139.1 units; continuing the original route between casts, no kill claimed. HP 1614, MP 4032.
+[2026.12.10-13.21.35:592][517]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-13.21.35:635][543]LogTemp: Display: Shadow combat: boss health 416, player health 1614, distance 64.5. Player V(X=-988.56, Y=1689.09, Z=69.15), boss V(X=-941.72, Y=1644.70, Z=116.28), ready item 201, weapon 201.
+[2026.12.10-13.21.35:637][543]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_31. Strafe 0.
+[2026.12.10-13.21.35:637][543]LogTemp: Display: Campaign combat resources: map 34, point 51, mana 3982, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-13.21.35:639][545]LogTemp: Display: L34 Walk 51 retraces 1 recorded grounded combat samples from V(X=-988.23, Y=1688.68, Z=69.15) toward V(X=-988.56, Y=1689.09, Z=69.15); pending goal V(X=-950.00, Y=1654.00).
+[2026.12.10-13.21.35:641][545]LogTemp: Display: L34 Walk 51 retires its completed combat/retrace timer after 0.03 seconds; physical rejoin proved, pending goal unchanged.
+[2026.12.10-13.21.35:657][553]LogTemp: Display: WAD melee hit: raw damage 133, critical=0.
+[2026.12.10-13.21.35:756][610]LogTemp: Display: WAD melee hit: raw damage 155, critical=0.
+[2026.12.10-13.21.35:877][667]LogTemp: Display: Defeated the authored Shadow.
+[2026.12.10-13.21.35:877][667]LogTemp: Display: WAD melee hit: raw damage 128, critical=0.
+[2026.12.10-13.21.35:877][668]LogTemp: Display: L34 Walk 51 safely rejoins the same pending goal from V(X=-994.54, Y=1694.66, Z=69.15); discarding 4 combat samples without advancing the objective.
+[2026.12.10-13.21.35:877][668]LogTemp: Display: L34 Walk 51 retires its completed combat/retrace timer after 2.03 seconds; physical rejoin proved, pending goal unchanged.
+[2026.12.10-13.21.36:077][777]LogTemp: Display: L34 Walk 53 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 155 at 109.4 units; continuing the original route between casts, no kill claimed. HP 1614, MP 3982.
+[2026.12.10-13.21.36:077][777]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.36:077][777]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.37:029][294]LogTemp: Display: L34 Walk 59 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 208 at 136.8 units; continuing the original route between casts, no kill claimed. HP 1646, MP 4336.
+[2026.12.10-13.21.37:029][294]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.37:030][294]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.37:053][308]LogTemp: Display: Skeleton Knight combat: boss health 2500, player health 1646, distance 99.0. Player V(X=-197.91, Y=654.61, Z=35.39), boss V(X=-104.16, Y=686.55, Z=61.98), ready item 201, weapon 201.
+[2026.12.10-13.21.37:054][308]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_22. Strafe 0.
+[2026.12.10-13.21.37:054][308]LogTemp: Display: Campaign combat resources: map 34, point 60, mana 4236, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-13.21.37:055][309]LogTemp: Display: L34 Walk 60 retraces 1 recorded grounded combat samples from V(X=-197.37, Y=654.72, Z=35.74) toward V(X=-197.91, Y=654.61, Z=35.39); pending goal V(X=-96.00, Y=675.00).
+[2026.12.10-13.21.37:056][309]LogTemp: Display: L34 Walk 60 retires its completed combat/retrace timer after 0.03 seconds; physical rejoin proved, pending goal unchanged.
+[2026.12.10-13.21.37:076][319]LogTemp: Display: WAD melee hit: raw damage 338, critical=1.
+[2026.12.10-13.21.37:194][377]LogTemp: Display: WAD melee hit: raw damage 115, critical=0.
+[2026.12.10-13.21.37:273][415]LogTemp: Display: L34 Walk 60 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 181 at 138.9 units; continuing the original route between casts, no kill claimed. HP 1646, MP 4236.
+[2026.12.10-13.21.37:273][415]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.37:273][415]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.37:313][433]LogTemp: Display: WAD melee hit: raw damage 197, critical=0.
+[2026.12.10-13.21.37:406][485]LogTemp: Display: L34 combat holds at V(X=-310.52, Y=616.07, Z=29.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.37:417][490]LogTemp: Display: WAD melee hit: raw damage 127, critical=0.
+[2026.12.10-13.21.37:523][547]LogTemp: Display: WAD melee hit: raw damage 149, critical=0.
+[2026.12.10-13.21.37:541][556]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-13.21.37:541][556]LogTemp: Display: Used WAD item 801. Health 1368 -> 3020, food 978 -> 978.
+[2026.12.10-13.21.37:634][604]LogTemp: Display: WAD melee hit: raw damage 170, critical=0.
+[2026.12.10-13.21.37:639][608]LogTemp: Display: Skeleton Knight combat: boss health 1438, player health 3020, distance 29.5. Player V(X=-311.04, Y=615.89, Z=29.15), boss V(X=-283.10, Y=625.44, Z=54.12), ready item 201, weapon 201.
+[2026.12.10-13.21.37:639][608]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_22. Strafe 0.
+[2026.12.10-13.21.37:639][608]LogTemp: Display: Campaign combat resources: map 34, point 60, mana 4362, runes [25], inventory open 0, blocking enemy NativeWadGuardian_22.
+[2026.12.10-13.21.37:722][661]LogTemp: Display: WAD melee hit: raw damage 216, critical=1.
+[2026.12.10-13.21.37:817][719]LogTemp: Display: WAD melee hit: raw damage 161, critical=0.
+[2026.12.10-13.21.37:906][775]LogTemp: Display: WAD melee hit: raw damage 133, critical=0.
+[2026.12.10-13.21.37:922][785]LogTemp: Display: L34 combat holds at V(X=-311.04, Y=615.89, Z=29.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.38:000][832]LogTemp: Display: WAD melee hit: raw damage 148, critical=0.
+[2026.12.10-13.21.38:088][889]LogTemp: Display: WAD melee hit: raw damage 298, critical=1.
+[2026.12.10-13.21.38:117][908]LogTemp: Display: Skeleton Knight combat: boss health 517, player health 1860, distance 29.5. Player V(X=-311.04, Y=615.89, Z=29.15), boss V(X=-283.10, Y=625.44, Z=54.12), ready item 201, weapon 201.
+[2026.12.10-13.21.38:117][908]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_22. Strafe 0.
+[2026.12.10-13.21.38:117][908]LogTemp: Display: Campaign combat resources: map 34, point 60, mana 4470, runes [25], inventory open 0, blocking enemy NativeWadGuardian_22.
+[2026.12.10-13.21.38:175][946]LogTemp: Display: WAD melee hit: raw damage 172, critical=0.
+[2026.12.10-13.21.38:268][  3]LogTemp: Display: WAD melee hit: raw damage 110, critical=0.
+[2026.12.10-13.21.38:370][ 60]LogTemp: Display: WAD melee hit: raw damage 103, critical=0.
+[2026.12.10-13.21.38:386][ 70]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-13.21.38:386][ 70]LogTemp: Display: Used WAD item 801. Health 1272 -> 3020, food 977 -> 977.
+[2026.12.10-13.21.38:414][ 85]LogTemp: Display: L34 combat holds at V(X=-311.04, Y=615.89, Z=29.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.38:471][117]LogTemp: Display: Defeated the authored Skeleton Knight.
+[2026.12.10-13.21.38:472][118]LogTemp: Display: WAD melee hit: raw damage 162, critical=0.
+[2026.12.10-13.21.38:473][118]LogTemp: Display: L34 Walk 60 retraces 52 recorded grounded combat samples from V(X=-311.04, Y=615.89, Z=29.15) toward V(X=-310.52, Y=616.07, Z=29.15); pending goal V(X=-96.00, Y=675.00).
+[2026.12.10-13.21.38:867][340]LogTemp: Display: L34 Walk 60 safely rejoins the same pending goal from V(X=-198.19, Y=654.44, Z=35.19); discarding 4 combat samples without advancing the objective.
+[2026.12.10-13.21.38:867][340]LogTemp: Display: L34 Walk 60 retires its completed combat/retrace timer after 17.17 seconds; physical rejoin proved, pending goal unchanged.
+[2026.12.10-13.21.38:979][403]LogTemp: Display: L34 Walk 61 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 184 at 139.5 units; continuing the original route between casts, no kill claimed. HP 3020, MP 4470.
+[2026.12.10-13.21.38:979][403]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.38:979][403]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.39:033][436]LogTemp: Display: Skeleton Knight combat: boss health 2500, player health 3020, distance 59.6. Player V(X=-96.27, Y=496.49, Z=21.15), boss V(X=-36.97, Y=502.06, Z=46.12), ready item 201, weapon 201.
+[2026.12.10-13.21.39:034][436]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_16. Strafe 0.
+[2026.12.10-13.21.39:034][436]LogTemp: Display: Campaign combat resources: map 34, point 62, mana 4370, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-13.21.39:035][437]LogTemp: Display: L34 Walk 62 retraces 1 recorded grounded combat samples from V(X=-96.25, Y=495.97, Z=21.15) toward V(X=-96.27, Y=496.49, Z=21.15); pending goal V(X=78.00, Y=478.00).
+[2026.12.10-13.21.39:037][438]LogTemp: Display: L34 Walk 62 retires its completed combat/retrace timer after 0.03 seconds; physical rejoin proved, pending goal unchanged.
+[2026.12.10-13.21.39:053][445]LogTemp: Display: WAD melee hit: raw damage 158, critical=0.
+[2026.12.10-13.21.39:123][491]LogTemp: Display: L34 combat holds at V(X=-151.60, Y=490.21, Z=21.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.39:142][502]LogTemp: Display: WAD melee hit: raw damage 133, critical=0.
+[2026.12.10-13.21.39:222][559]LogTemp: Display: WAD melee hit: raw damage 143, critical=0.
+[2026.12.10-13.21.39:306][616]LogTemp: Display: WAD melee hit: raw damage 139, critical=0.
+[2026.12.10-13.21.39:390][674]LogTemp: Display: WAD melee hit: raw damage 133, critical=0.
+[2026.12.10-13.21.39:493][730]LogTemp: Display: WAD melee hit: raw damage 103, critical=0.
+[2026.12.10-13.21.39:503][736]LogTemp: Display: Skeleton Knight combat: boss health 1725, player health 3020, distance 28.7. Player V(X=-152.15, Y=490.16, Z=21.15), boss V(X=-123.62, Y=493.15, Z=46.12), ready item 201, weapon 201.
+[2026.12.10-13.21.39:503][736]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_16. Strafe 0.
+[2026.12.10-13.21.39:503][736]LogTemp: Display: Campaign combat resources: map 34, point 62, mana 4470, runes [25], inventory open 0, blocking enemy NativeWadGuardian_16.
+[2026.12.10-13.21.39:596][787]LogTemp: Display: WAD melee hit: raw damage 110, critical=0.
+[2026.12.10-13.21.39:602][791]LogTemp: Display: L34 combat holds at V(X=-152.15, Y=490.16, Z=21.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.39:693][844]LogTemp: Display: WAD melee hit: raw damage 133, critical=0.
+[2026.12.10-13.21.39:780][901]LogTemp: Display: WAD melee hit: raw damage 119, critical=0.
+[2026.12.10-13.21.39:854][958]LogTemp: Display: WAD melee hit: raw damage 118, critical=0.
+[2026.12.10-13.21.39:931][ 15]LogTemp: Display: WAD melee hit: raw damage 332, critical=1.
+[2026.12.10-13.21.39:957][ 36]LogTemp: Display: Skeleton Knight combat: boss health 948, player health 2448, distance 28.7. Player V(X=-152.15, Y=490.16, Z=21.15), boss V(X=-123.62, Y=493.15, Z=46.12), ready item 201, weapon 201.
+[2026.12.10-13.21.39:957][ 36]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_16. Strafe 0.
+[2026.12.10-13.21.39:957][ 36]LogTemp: Display: Campaign combat resources: map 34, point 62, mana 4470, runes [25], inventory open 0, blocking enemy NativeWadGuardian_16.
+[2026.12.10-13.21.40:016][ 72]LogTemp: Display: WAD melee hit: raw damage 193, critical=0.
+[2026.12.10-13.21.40:042][ 91]LogTemp: Display: L34 combat holds at V(X=-152.15, Y=490.16, Z=21.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.40:099][129]LogTemp: Display: WAD melee hit: raw damage 118, critical=0.
+[2026.12.10-13.21.40:187][186]LogTemp: Display: WAD melee hit: raw damage 149, critical=0.
+[2026.12.10-13.21.40:279][243]LogTemp: Display: WAD melee hit: raw damage 109, critical=0.
+[2026.12.10-13.21.40:372][300]LogTemp: Display: WAD melee hit: raw damage 147, critical=0.
+[2026.12.10-13.21.40:424][336]LogTemp: Display: Skeleton Knight combat: boss health 267, player health 1566, distance 28.7. Player V(X=-152.15, Y=490.16, Z=21.15), boss V(X=-123.62, Y=493.15, Z=46.12), ready item 201, weapon 201.
+[2026.12.10-13.21.40:425][336]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_16. Strafe 0.
+[2026.12.10-13.21.40:425][336]LogTemp: Display: Campaign combat resources: map 34, point 62, mana 4470, runes [25], inventory open 0, blocking enemy NativeWadGuardian_16.
+[2026.12.10-13.21.40:430][339]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-13.21.40:430][339]LogTemp: Display: Used WAD item 801. Health 1272 -> 3020, food 974 -> 974.
+[2026.12.10-13.21.40:464][357]LogTemp: Display: WAD melee hit: raw damage 242, critical=1.
+[2026.12.10-13.21.40:519][391]LogTemp: Display: L34 combat holds at V(X=-152.15, Y=490.16, Z=21.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.40:564][414]LogTemp: Display: Defeated the authored Skeleton Knight.
+[2026.12.10-13.21.40:564][415]LogTemp: Display: WAD melee hit: raw damage 146, critical=0.
+[2026.12.10-13.21.40:564][415]LogTemp: Display: L34 Walk 62 retraces 21 recorded grounded combat samples from V(X=-152.15, Y=490.16, Z=21.15) toward V(X=-152.15, Y=490.16, Z=21.15); pending goal V(X=78.00, Y=478.00).
+[2026.12.10-13.21.40:714][508]LogTemp: Display: L34 Walk 62 retires its completed combat/retrace timer after 17.83 seconds; physical rejoin proved, pending goal unchanged.
+[2026.12.10-13.21.40:977][657]LogTemp: Display: L34 crossing retries timed door 155 with normal E (attempt 1, ceiling 61.60, required 65.92).
+[2026.12.10-13.21.41:052][694]LogTemp: Display: Ran imported WAD script activity 200.
+[2026.12.10-13.21.41:053][694]LogTemp: Display: WAD activity teleported the player into sector 132 at X=-1012.000 Y=-1572.000 Z=29.000.
+[2026.12.10-13.21.41:053][695]LogTemp: Display: Verified L34's first teleporter reaches the mountain passage.
+[2026.12.10-13.21.41:570][949]LogTemp: Display: Verified the player jumps over L34's lowered passage.
+[2026.12.10-13.21.41:602][966]LogTemp: Display: L34 Walk 76 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 157 at 138.1 units; continuing the original route between casts, no kill claimed. HP 3020, MP 4470.
+[2026.12.10-13.21.41:602][966]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.41:602][966]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.41:790][ 66]LogTemp: Display: L34 Walk 77 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 211 at 136.2 units; continuing the original route between casts, no kill claimed. HP 3020, MP 4370.
+[2026.12.10-13.21.41:791][ 66]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.41:791][ 66]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.42:468][453]LogTemp: Display: Ran imported WAD script activity 2.
+[2026.12.10-13.21.42:746][593]LogTemp: Display: Verified L34's crusher is in its closing cycle.
+[2026.12.10-13.21.42:778][609]LogTemp: Display: Ran imported WAD script activity 2.
+[2026.12.10-13.21.43:602][ 25]LogTemp: Display: L34 Walk 93 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 159 at 136.0 units; continuing the original route between casts, no kill claimed. HP 3020, MP 4470.
+[2026.12.10-13.21.43:603][ 25]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.43:603][ 25]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.43:618][ 32]LogTemp: Display: Skeleton Knight combat: boss health 2500, player health 3020, distance 119.5. Player V(X=-793.00, Y=-3199.20, Z=29.15), boss V(X=-795.21, Y=-3318.63, Z=53.98), ready item 201, weapon 201.
+[2026.12.10-13.21.43:619][ 33]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_7. Strafe 0.
+[2026.12.10-13.21.43:619][ 33]LogTemp: Display: Campaign combat resources: map 34, point 93, mana 4370, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-13.21.43:621][ 34]LogTemp: Display: L34 Walk 93 retraces 1 recorded grounded combat samples from V(X=-793.00, Y=-3199.75, Z=29.15) toward V(X=-793.00, Y=-3199.20, Z=29.15); pending goal V(X=-793.00, Y=-3545.00).
+[2026.12.10-13.21.43:623][ 34]LogTemp: Display: L34 Walk 93 retires its completed combat/retrace timer after 0.03 seconds; physical rejoin proved, pending goal unchanged.
+[2026.12.10-13.21.43:673][ 54]LogTemp: Display: WAD melee hit: raw damage 172, critical=0.
+[2026.12.10-13.21.43:769][111]LogTemp: Display: WAD melee hit: raw damage 124, critical=0.
+[2026.12.10-13.21.43:865][168]LogTemp: Display: WAD melee hit: raw damage 188, critical=0.
+[2026.12.10-13.21.43:980][225]LogTemp: Display: WAD melee hit: raw damage 143, critical=0.
+[2026.12.10-13.21.44:082][282]LogTemp: Display: WAD melee hit: raw damage 102, critical=0.
+[2026.12.10-13.21.44:166][333]LogTemp: Display: Skeleton Knight combat: boss health 1803, player health 3020, distance 82.0. Player V(X=-793.68, Y=-3236.65, Z=29.15), boss V(X=-795.21, Y=-3318.63, Z=53.98), ready item 201, weapon 201.
+[2026.12.10-13.21.44:166][333]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_7. Strafe 0.
+[2026.12.10-13.21.44:166][333]LogTemp: Display: Campaign combat resources: map 34, point 93, mana 4470, runes [25], inventory open 0, blocking enemy NativeWadGuardian_7.
+[2026.12.10-13.21.44:180][339]LogTemp: Display: WAD melee hit: raw damage 139, critical=0.
+[2026.12.10-13.21.44:276][396]LogTemp: Display: WAD melee hit: raw damage 177, critical=0.
+[2026.12.10-13.21.44:367][453]LogTemp: Display: WAD melee hit: raw damage 156, critical=0.
+[2026.12.10-13.21.44:457][510]LogTemp: Display: WAD melee hit: raw damage 111, critical=0.
+[2026.12.10-13.21.44:556][567]LogTemp: Display: WAD melee hit: raw damage 252, critical=1.
+[2026.12.10-13.21.44:651][624]LogTemp: Display: WAD melee hit: raw damage 160, critical=0.
+[2026.12.10-13.21.44:662][633]LogTemp: Display: Skeleton Knight combat: boss health 843, player health 3020, distance 82.0. Player V(X=-793.68, Y=-3236.65, Z=29.15), boss V(X=-795.21, Y=-3318.63, Z=53.98), ready item 201, weapon 201.
+[2026.12.10-13.21.44:662][633]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_7. Strafe 0.
+[2026.12.10-13.21.44:663][633]LogTemp: Display: Campaign combat resources: map 34, point 93, mana 4470, runes [25], inventory open 0, blocking enemy NativeWadGuardian_7.
+[2026.12.10-13.21.44:738][681]LogTemp: Display: WAD melee hit: raw damage 173, critical=0.
+[2026.12.10-13.21.44:830][738]LogTemp: Display: WAD melee hit: raw damage 180, critical=0.
+[2026.12.10-13.21.44:918][796]LogTemp: Display: WAD melee hit: raw damage 158, critical=0.
+[2026.12.10-13.21.45:008][852]LogTemp: Display: WAD melee hit: raw damage 181, critical=0.
+[2026.12.10-13.21.45:100][909]LogTemp: Display: WAD melee hit: raw damage 127, critical=0.
+[2026.12.10-13.21.45:135][933]LogTemp: Display: Skeleton Knight combat: boss health 60, player health 3020, distance 82.0. Player V(X=-793.68, Y=-3236.65, Z=29.15), boss V(X=-795.21, Y=-3318.63, Z=53.98), ready item 201, weapon 201.
+[2026.12.10-13.21.45:135][933]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_7. Strafe 0.
+[2026.12.10-13.21.45:136][933]LogTemp: Display: Campaign combat resources: map 34, point 93, mana 4470, runes [25], inventory open 0, blocking enemy NativeWadGuardian_7.
+[2026.12.10-13.21.45:190][966]LogTemp: Display: Defeated the authored Skeleton Knight.
+[2026.12.10-13.21.45:190][966]LogTemp: Display: WAD melee hit: raw damage 174, critical=0.
+[2026.12.10-13.21.45:191][967]LogTemp: Display: L34 Walk 93 safely rejoins the same pending goal from V(X=-793.68, Y=-3236.65, Z=29.15); discarding 13 combat samples without advancing the objective.
+[2026.12.10-13.21.45:191][967]LogTemp: Display: L34 Walk 93 retires its completed combat/retrace timer after 15.53 seconds; physical rejoin proved, pending goal unchanged.
+[2026.12.10-13.21.45:527][147]LogTemp: Display: L34 Walk 97 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 165 at 137.3 units; continuing the original route between casts, no kill claimed. HP 3020, MP 4470.
+[2026.12.10-13.21.45:527][147]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.45:528][147]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.45:760][265]LogTemp: Display: L34 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 185 at 137.5 units; continuing the original route between casts, no kill claimed. HP 3020, MP 4470.
+[2026.12.10-13.21.45:760][265]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-13.21.45:881][326]LogTemp: Display: L34 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 165 at 133.6 units; continuing the original route between casts, no kill claimed. HP 3020, MP 4420.
+[2026.12.10-13.21.45:881][326]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.45:881][326]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.46:461][641]LogTemp: Display: L34 Walk 102 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 165 at 67.9 units; continuing the original route between casts, no kill claimed. HP 3020, MP 4470.
+[2026.12.10-13.21.46:462][641]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.46:462][641]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.46:930][878]LogTemp: Display: Ran imported WAD script activity 5.
+[2026.12.10-13.21.47:114][977]LogTemp: Display: Verified L34's original switch lowers the lighthouse exit floor.
+[2026.12.10-13.21.47:636][254]LogTemp: Display: The campaign replay walks around obstacle WAD Creature Thing 165 via V(X=544.94, Y=-3662.23, Z=29.15).
+[2026.12.10-13.21.47:658][265]LogTemp: Display: L34 Walk 115 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 165 at 61.9 units; continuing the original route between casts, no kill claimed. HP 3020, MP 4470.
+[2026.12.10-13.21.47:658][265]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.47:658][265]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.47:743][310]LogTemp: Display: L34 Walk 115 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 212 at 132.6 units; continuing the original route between casts, no kill claimed. HP 2888, MP 4470.
+[2026.12.10-13.21.47:743][310]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.47:744][310]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.47:756][316]LogTemp: Display: L34 Walk 115 invalidates a now-blocked grounded detour to V(X=402.19, Y=-3681.87, Z=29.15): actor NativeWadGuardian_33, component CollisionCylinder; rechecking the same pending goal.
+[2026.12.10-13.21.47:756][316]LogTemp: Display: The campaign replay walks around obstacle WAD Creature Thing 165 via V(X=549.56, Y=-3724.71, Z=29.15).
+[2026.12.10-13.21.47:859][374]LogTemp: Display: L34 Walk 115 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 166 at 139.0 units; continuing the original route between casts, no kill claimed. HP 2888, MP 4370.
+[2026.12.10-13.21.47:859][374]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.47:860][374]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.48:071][487]LogTemp: Display: L34 Walk 115 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 165 at 134.5 units; continuing the original route between casts, no kill claimed. HP 2888, MP 4270.
+[2026.12.10-13.21.48:071][487]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.48:071][487]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.48:266][607]LogTemp: Display: L34 Walk 115 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 186 at 46.5 units; continuing the original route between casts, no kill claimed. HP 2888, MP 4170.
+[2026.12.10-13.21.48:266][607]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.48:266][607]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.48:431][704]LogTemp: Display: L34 Walk 115 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 163 at 130.1 units; continuing the original route between casts, no kill claimed. HP 2903, MP 4294.
+[2026.12.10-13.21.48:432][704]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.10-13.21.48:508][749]LogTemp: Display: L34 Walk 115 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 185 at 94.4 units; continuing the original route between casts, no kill claimed. HP 2903, MP 4244.
+[2026.12.10-13.21.48:508][749]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.48:509][749]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.48:810][907]LogTemp: Display: L34 Walk 119 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 165 at 98.7 units; continuing the original route between casts, no kill claimed. HP 2903, MP 4144.
+[2026.12.10-13.21.48:811][908]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.48:811][908]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.49:162][100]LogTemp: Display: L34 Walk 122 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 165 at 42.7 units; continuing the original route between casts, no kill claimed. HP 2771, MP 4268.
+[2026.12.10-13.21.49:162][100]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.49:162][100]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.49:570][320]LogTemp: Display: L34 Walk 125 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 165 at 42.2 units; continuing the original route between casts, no kill claimed. HP 2624, MP 4168.
+[2026.12.10-13.21.49:571][320]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.49:571][320]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.49:747][422]LogTemp: Display: Ran imported WAD script activity 2.
+[2026.12.10-13.21.49:760][431]LogTemp: Display: Shadow combat: boss health 4000, player health 2639, distance 79.2. Player V(X=-795.00, Y=-2358.01, Z=29.15), boss V(X=-795.01, Y=-2437.25, Z=62.78), ready item 201, weapon 201.
+[2026.12.10-13.21.49:760][431]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_33. Strafe 0.
+[2026.12.10-13.21.49:760][431]LogTemp: Display: Campaign combat resources: map 34, point 127, mana 4292, runes [25], inventory open 0, blocking enemy None.
+[2026.12.10-13.21.49:761][432]LogTemp: Display: L34 Walk 127 retraces 1 recorded grounded combat samples from V(X=-795.00, Y=-2358.56, Z=29.15) toward V(X=-795.00, Y=-2358.01, Z=29.15); pending goal V(X=-795.00, Y=-2406.00).
+[2026.12.10-13.21.49:763][432]LogTemp: Display: L34 Walk 127 retires its completed combat/retrace timer after 0.03 seconds; physical rejoin proved, pending goal unchanged.
+[2026.12.10-13.21.49:767][435]LogTemp: Display: L34 Walk 127 retraces 1 recorded grounded combat samples from V(X=-795.00, Y=-2359.09, Z=29.15) toward V(X=-795.00, Y=-2359.09, Z=29.15); pending goal V(X=-795.00, Y=-2406.00).
+[2026.12.10-13.21.49:769][436]LogTemp: Display: L34 Walk 127 retires its completed combat/retrace timer after 0.05 seconds; physical rejoin proved, pending goal unchanged.
+[2026.12.10-13.21.49:982][550]LogTemp: Display: L34 Walk 127 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 165 at 43.4 units; continuing the original route between casts, no kill claimed. HP 2492, MP 4292.
+[2026.12.10-13.21.49:982][550]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.10-13.21.49:982][550]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.10-13.21.49:984][551]LogTemp: Display: L34 combat holds at V(X=-795.00, Y=-2358.24, Z=27.46): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.50:013][560]LogTemp: Display: WAD melee hit: raw damage 193, critical=0.
+[2026.12.10-13.21.50:184][617]LogTemp: Display: WAD melee hit: raw damage 111, critical=0.
+[2026.12.10-13.21.50:353][674]LogTemp: Display: WAD melee hit: raw damage 286, critical=1.
+[2026.12.10-13.21.50:503][730]LogTemp: Display: Shadow combat: boss health 3410, player health 2345, distance 42.0. Player V(X=-794.60, Y=-2004.76, Z=29.15), boss V(X=-794.65, Y=-2046.76, Z=62.78), ready item 201, weapon 201.
+[2026.12.10-13.21.50:504][731]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_33. Strafe 0.
+[2026.12.10-13.21.50:504][731]LogTemp: Display: Campaign combat resources: map 34, point 127, mana 4192, runes [25], inventory open 0, blocking enemy NativeWadGuardian_33.
+[2026.12.10-13.21.50:505][731]LogTemp: Display: WAD melee hit: raw damage 140, critical=0.
+[2026.12.10-13.21.50:649][788]LogTemp: Display: WAD melee hit: raw damage 153, critical=0.
+[2026.12.10-13.21.50:788][845]LogTemp: Display: WAD melee hit: raw damage 154, critical=0.
+[2026.12.10-13.21.50:801][851]LogTemp: Display: L34 combat holds at V(X=-794.60, Y=-2004.76, Z=29.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.50:918][902]LogTemp: Display: WAD melee hit: raw damage 174, critical=0.
+[2026.12.10-13.21.51:044][959]LogTemp: Display: WAD melee hit: raw damage 336, critical=1.
+[2026.12.10-13.21.51:174][ 16]LogTemp: Display: WAD melee hit: raw damage 102, critical=0.
+[2026.12.10-13.21.51:204][ 30]LogTemp: Display: Shadow combat: boss health 2351, player health 1919, distance 42.0. Player V(X=-794.60, Y=-2004.76, Z=29.15), boss V(X=-794.65, Y=-2046.76, Z=62.78), ready item 201, weapon 201.
+[2026.12.10-13.21.51:204][ 30]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_33. Strafe 0.
+[2026.12.10-13.21.51:204][ 30]LogTemp: Display: Campaign combat resources: map 34, point 127, mana 4416, runes [25], inventory open 0, blocking enemy NativeWadGuardian_33.
+[2026.12.10-13.21.51:296][ 73]LogTemp: Display: WAD melee hit: raw damage 140, critical=0.
+[2026.12.10-13.21.51:424][130]LogTemp: Display: WAD melee hit: raw damage 167, critical=0.
+[2026.12.10-13.21.51:471][151]LogTemp: Display: L34 combat holds at V(X=-794.60, Y=-2004.76, Z=29.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.51:561][187]LogTemp: Display: WAD melee hit: raw damage 166, critical=0.
+[2026.12.10-13.21.51:656][229]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-13.21.51:656][229]LogTemp: Display: Cast Rejuvenate. Mana 4420 -> 3420, health 1493 -> 1993.
+[2026.12.10-13.21.51:690][244]LogTemp: Display: WAD melee hit: raw damage 136, critical=0.
+[2026.12.10-13.21.51:818][301]LogTemp: Display: WAD melee hit: raw damage 110, critical=0.
+[2026.12.10-13.21.51:883][330]LogTemp: Display: Shadow combat: boss health 1632, player health 1846, distance 42.0. Player V(X=-794.60, Y=-2004.76, Z=29.15), boss V(X=-794.65, Y=-2046.76, Z=62.78), ready item 201, weapon 201.
+[2026.12.10-13.21.51:883][330]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_33. Strafe 0.
+[2026.12.10-13.21.51:883][330]LogTemp: Display: Campaign combat resources: map 34, point 127, mana 3420, runes [45], inventory open 0, blocking enemy NativeWadGuardian_33.
+[2026.12.10-13.21.51:945][358]LogTemp: Display: WAD melee hit: raw damage 288, critical=1.
+[2026.12.10-13.21.52:077][415]LogTemp: Display: WAD melee hit: raw damage 228, critical=1.
+[2026.12.10-13.21.52:152][451]LogTemp: Display: L34 combat holds at V(X=-794.60, Y=-2004.76, Z=29.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.52:200][472]LogTemp: Display: WAD melee hit: raw damage 180, critical=0.
+[2026.12.10-13.21.52:332][529]LogTemp: Display: WAD melee hit: raw damage 102, critical=0.
+[2026.12.10-13.21.52:420][569]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-13.21.52:420][569]LogTemp: Display: Cast Rejuvenate. Mana 3644 -> 2644, health 1420 -> 1920.
+[2026.12.10-13.21.52:457][586]LogTemp: Display: WAD melee hit: raw damage 168, critical=0.
+[2026.12.10-13.21.52:562][630]LogTemp: Display: Shadow combat: boss health 666, player health 1920, distance 42.0. Player V(X=-794.60, Y=-2004.76, Z=29.15), boss V(X=-794.65, Y=-2046.76, Z=62.78), ready item 201, weapon 201.
+[2026.12.10-13.21.52:562][630]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_33. Strafe 0.
+[2026.12.10-13.21.52:562][630]LogTemp: Display: Campaign combat resources: map 34, point 127, mana 2644, runes [45], inventory open 0, blocking enemy NativeWadGuardian_33.
+[2026.12.10-13.21.52:591][643]LogTemp: Display: WAD melee hit: raw damage 132, critical=0.
+[2026.12.10-13.21.52:722][700]LogTemp: Display: WAD melee hit: raw damage 114, critical=0.
+[2026.12.10-13.21.52:867][757]LogTemp: Display: WAD melee hit: raw damage 192, critical=0.
+[2026.12.10-13.21.53:031][811]LogTemp: Display: Ran imported WAD script activity 2.
+[2026.12.10-13.21.53:041][814]LogTemp: Display: WAD melee hit: raw damage 112, critical=0.
+[2026.12.10-13.21.53:065][824]LogTemp: Display: L34 Walk 127 retraces 188 recorded grounded combat samples from V(X=-794.86, Y=-2231.13, Z=29.15) toward V(X=-794.86, Y=-2230.58, Z=29.15); pending goal V(X=-795.00, Y=-2406.00).
+[2026.12.10-13.21.53:069][826]LogTemp: Display: L34 Walk 127 retrace interrupted by actual close attacker NativeWadGuardian_33; recording its walked branch.
+[2026.12.10-13.21.53:088][836]LogTemp: Display: L34 combat holds at V(X=-794.86, Y=-2231.13, Z=59.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.10-13.21.53:263][931]LogTemp: Display: Shadow combat: boss health 116, player health 1788, distance 104.7. Player V(X=-794.86, Y=-2231.13, Z=78.22), boss V(X=-799.75, Y=-2335.72, Z=93.80), ready item 201, weapon 201.
+[2026.12.10-13.21.53:263][931]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_33. Strafe 0.
+[2026.12.10-13.21.53:263][931]LogTemp: Display: Campaign combat resources: map 34, point 127, mana 2868, runes [45], inventory open 0, blocking enemy NativeWadGuardian_33.
+[2026.12.10-13.21.53:331][957]LogTemp: Display: Defeated the authored Shadow.
+[2026.12.10-13.21.53:332][958]LogTemp: Display: WAD melee hit: raw damage 117, critical=0.
+[2026.12.10-13.21.53:332][958]LogTemp: Display: L34 Walk 127 retraces 213 recorded grounded combat samples from V(X=-795.97, Y=-2254.94, Z=125.02) toward V(X=-795.97, Y=-2254.94, Z=125.02); pending goal V(X=-795.00, Y=-2406.00).
+[2026.12.10-13.21.53:434][ 18]LogTemp: Display: L34 Walk 127 return collision: from V(X=-795.33, Y=-2241.33, Z=163.15) tail V(X=-795.35, Y=-2241.74, Z=107.68) distance 0.41; hit None component None at V(0), hit distance 0.00, velocity V(X=-1.55, Y=-33.16), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-13.21.53:434][ 18]LogTemp: Display: Return movement support Sector_160_Ceiling on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-95.71, Y=-2045.76), capsule 10.00/27.00.
+[2026.12.10-13.21.53:434][ 18]LogTemp: Display: Return full tail to V(X=-795.35, Y=-2241.74, Z=163.15): hit None component None distance 0.000 penetrating 0 depth 0.000, point V(0) normal V(0), center V(0) extent V(0).
+[2026.12.10-13.21.53:434][ 18]LogTemp: Display: Return full ahead to V(X=-796.83, Y=-2273.30, Z=163.15): hit None component None distance 0.000 penetrating 0 depth 0.000, point V(0) normal V(0), center V(0) extent V(0).
+[2026.12.10-13.21.53:435][ 18]LogTemp: Display: Return full goal to V(X=-795.00, Y=-2406.00, Z=163.15): hit NativeWadLevel_0 component Sector_162_Ceiling distance 120.874 penetrating 0 depth 0.000, point V(X=-795.09, Y=-2368.00, Z=138.00) normal V(Y=1.00), center V(X=-643.50, Y=-2284.50, Z=133.00) extent V(X=198.50, Y=320.50, Z=5.00).
+[2026.12.10-13.21.53:652][138]LogTemp: Display: L34 Walk 127 return collision: from V(X=-795.33, Y=-2241.33, Z=163.15) tail V(X=-795.35, Y=-2241.74, Z=107.68) distance 0.41; hit None component None at V(0), hit distance 0.00, velocity V(X=-1.55, Y=-33.16), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-13.21.53:652][138]LogTemp: Display: Return movement support Sector_160_Ceiling on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-95.71, Y=-2045.76), capsule 10.00/27.00.
+[2026.12.10-13.21.53:652][138]LogTemp: Display: Return full tail to V(X=-795.35, Y=-2241.74, Z=163.15): hit None component None distance 0.000 penetrating 0 depth 0.000, point V(0) normal V(0), center V(0) extent V(0).
+[2026.12.10-13.21.53:652][138]LogTemp: Display: Return full ahead to V(X=-796.83, Y=-2273.30, Z=163.15): hit None component None distance 0.000 penetrating 0 depth 0.000, point V(0) normal V(0), center V(0) extent V(0).
+[2026.12.10-13.21.53:653][138]LogTemp: Display: Return full goal to V(X=-795.00, Y=-2406.00, Z=163.15): hit NativeWadLevel_0 component Sector_162_Ceiling distance 120.874 penetrating 0 depth 0.000, point V(X=-795.09, Y=-2368.00, Z=138.00) normal V(Y=1.00), center V(X=-643.50, Y=-2284.50, Z=133.00) extent V(X=198.50, Y=320.50, Z=5.00).
+[2026.12.10-13.21.53:840][258]LogTemp: Display: L34 Walk 127 retraces 206 recorded grounded combat samples from V(X=-795.33, Y=-2241.33, Z=163.15) toward V(X=-795.35, Y=-2241.74, Z=107.68); pending goal V(X=-795.00, Y=-2406.00).
+[2026.12.10-13.21.53:840][258]LogTemp: Display: L34 Walk 127 return collision: from V(X=-795.33, Y=-2241.33, Z=163.15) tail V(X=-795.35, Y=-2241.74, Z=107.68) distance 0.41; hit None component None at V(0), hit distance 0.00, velocity V(X=-1.55, Y=-33.16), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-13.21.53:841][258]LogTemp: Display: Return movement support Sector_160_Ceiling on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-95.71, Y=-2045.76), capsule 10.00/27.00.
+[2026.12.10-13.21.53:841][258]LogTemp: Display: Return full tail to V(X=-795.35, Y=-2241.74, Z=163.15): hit None component None distance 0.000 penetrating 0 depth 0.000, point V(0) normal V(0), center V(0) extent V(0).
+[2026.12.10-13.21.53:841][258]LogTemp: Display: Return full ahead to V(X=-796.83, Y=-2273.30, Z=163.15): hit None component None distance 0.000 penetrating 0 depth 0.000, point V(0) normal V(0), center V(0) extent V(0).
+[2026.12.10-13.21.53:841][258]LogTemp: Display: Return full goal to V(X=-795.00, Y=-2406.00, Z=163.15): hit NativeWadLevel_0 component Sector_162_Ceiling distance 120.874 penetrating 0 depth 0.000, point V(X=-795.09, Y=-2368.00, Z=138.00) normal V(Y=1.00), center V(X=-643.50, Y=-2284.50, Z=133.00) extent V(X=198.50, Y=320.50, Z=5.00).
+[2026.12.10-13.21.54:018][378]LogTemp: Display: L34 Walk 127 return collision: from V(X=-795.33, Y=-2241.33, Z=163.15) tail V(X=-795.35, Y=-2241.74, Z=107.68) distance 0.41; hit None component None at V(0), hit distance 0.00, velocity V(X=-1.55, Y=-33.16), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-13.21.54:018][378]LogTemp: Display: Return movement support Sector_160_Ceiling on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-95.71, Y=-2045.76), capsule 10.00/27.00.
+[2026.12.10-13.21.54:019][378]LogTemp: Display: Return full tail to V(X=-795.35, Y=-2241.74, Z=163.15): hit None component None distance 0.000 penetrating 0 depth 0.000, point V(0) normal V(0), center V(0) extent V(0).
+[2026.12.10-13.21.54:019][378]LogTemp: Display: Return full ahead to V(X=-796.83, Y=-2273.30, Z=163.15): hit None component None distance 0.000 penetrating 0 depth 0.000, point V(0) normal V(0), center V(0) extent V(0).
+[2026.12.10-13.21.54:019][378]LogTemp: Display: Return full goal to V(X=-795.00, Y=-2406.00, Z=163.15): hit NativeWadLevel_0 component Sector_162_Ceiling distance 120.874 penetrating 0 depth 0.000, point V(X=-795.09, Y=-2368.00, Z=138.00) normal V(Y=1.00), center V(X=-643.50, Y=-2284.50, Z=133.00) extent V(X=198.50, Y=320.50, Z=5.00).
+[2026.12.10-13.21.54:204][498]LogTemp: Display: L34 Walk 127 return collision: from V(X=-795.33, Y=-2241.33, Z=163.15) tail V(X=-795.35, Y=-2241.74, Z=107.68) distance 0.41; hit None component None at V(0), hit distance 0.00, velocity V(X=-1.55, Y=-33.16), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-13.21.54:204][498]LogTemp: Display: Return movement support Sector_160_Ceiling on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-95.71, Y=-2045.76), capsule 10.00/27.00.
+[2026.12.10-13.21.54:204][498]LogTemp: Display: Return full tail to V(X=-795.35, Y=-2241.74, Z=163.15): hit None component None distance 0.000 penetrating 0 depth 0.000, point V(0) normal V(0), center V(0) extent V(0).
+[2026.12.10-13.21.54:204][498]LogTemp: Display: Return full ahead to V(X=-796.83, Y=-2273.30, Z=163.15): hit None component None distance 0.000 penetrating 0 depth 0.000, point V(0) normal V(0), center V(0) extent V(0).
+[2026.12.10-13.21.54:205][498]LogTemp: Display: Return full goal to V(X=-795.00, Y=-2406.00, Z=163.15): hit NativeWadLevel_0 component Sector_162_Ceiling distance 120.874 penetrating 0 depth 0.000, point V(X=-795.09, Y=-2368.00, Z=138.00) normal V(Y=1.00), center V(X=-643.50, Y=-2284.50, Z=133.00) extent V(X=198.50, Y=320.50, Z=5.00).
+[2026.12.10-13.21.54:297][558]LogTemp: Display: L34 Walk 127 retraces 206 recorded grounded combat samples from V(X=-795.33, Y=-2241.33, Z=163.15) toward V(X=-795.35, Y=-2241.74, Z=107.68); pending goal V(X=-795.00, Y=-2406.00).
+[2026.12.10-13.21.54:341][587]LogTemp: Display: L34 Walk 127 return collision: from V(X=-795.37, Y=-2242.15, Z=163.15) tail V(X=-795.35, Y=-2241.74, Z=107.68) distance 0.41; hit None component None at V(0), hit distance 0.00, velocity V(X=1.55, Y=33.16), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.10-13.21.54:341][587]LogTemp: Display: Return movement support Sector_160_Ceiling on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=95.71, Y=2045.76), capsule 10.00/27.00.
+[2026.12.10-13.21.54:341][587]LogTemp: Display: Return full tail to V(X=-795.35, Y=-2241.74, Z=163.15): hit None component None distance 0.000 penetrating 0 depth 0.000, point V(0) normal V(0), center V(0) extent V(0).
+[2026.12.10-13.21.54:341][587]LogTemp: Display: Return full ahead to V(X=-793.88, Y=-2210.19, Z=163.15): hit NativeWadLevel_0 component Sector_162_Ceiling distance 28.389 penetrating 0 depth 0.000, point V(X=-794.04, Y=-2208.00, Z=138.00) normal V(Y=-1.00), center V(X=-643.50, Y=-2284.50, Z=133.00) extent V(X=198.50, Y=320.50, Z=5.00).
+[2026.12.10-13.21.54:341][587]LogTemp: Display: Return full goal to V(X=-795.00, Y=-2406.00, Z=163.15): hit NativeWadLevel_0 component Sector_162_Ceiling distance 120.053 penetrating 0 depth 0.000, point V(X=-795.10, Y=-2368.00, Z=138.00) normal V(Y=1.00), center V(X=-643.50, Y=-2284.50, Z=133.00) extent V(X=198.50, Y=320.50, Z=5.00).
+[2026.12.10-13.21.54:370][588]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L34.
+[2026.12.10-13.21.54:370][588]LogTemp: Display: Campaign failure checkpoint saved under the normal settled-player save guard.
+[2026.12.10-13.21.54:370][588]LogTemp: Error: Native WAD walk review failed at stage 0, point 127 (X=-795.371 Y=-2242.152 Z=163.150): campaign Walk retrace made no progress for ten seconds
+[2026.12.10-13.21.54:370][588]LogTemp: Display: Native WAD port review finished

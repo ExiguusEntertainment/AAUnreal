@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "scope": "Incomplete continuous fresh campaign attempt. Two original quests succeeded across 11 unique ordered maps, with one real L22 defeat and completed same-world recovery. A real L64 canonical write recovered on attempt5 of the extended8-attempt budget. Later stopped alive at L34 point20 after combat rejoin; no full campaign completion or final reload is claimed.",
+  "source_commit": "9d024ee2152bf92e41dff5d5de67699d24950dde",
+  "executable_sha256": "41656EFD05000544F7C9B07E870CBB2C9AFFC094A05C9C775557F71D239643B5",
+  "provenance": {
+    "file": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-10/Loop13-campaign-state.json",
+      "sha256": "dabe57e88d973a6ca86331617aa9cd4484426dae74245aeb9079ecad9c2266bb"
+    },
+    "ordered_map_entries": [
+      30,
+      301,
+      531,
+      31,
+      22,
+      25,
+      20,
+      60,
+      64,
+      65,
+      34
+    ],
+    "map_entry_count": 11,
+    "unique_map_count": 11,
+    "successful_returns": [
+      {
+        "quest": 0,
+        "run": 0,
+        "last_map": 22,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          30,
+          301,
+          531,
+          31,
+          22
+        ],
+        "gold_reward": 10,
+        "xp_reward": 0,
+        "xp_before": 39424,
+        "wallet_before": 5,
+        "xp_after": 39424,
+        "wallet_after": 1005
+      },
+      {
+        "quest": 1,
+        "run": 1,
+        "last_map": 60,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          25,
+          20,
+          60
+        ],
+        "gold_reward": 20,
+        "xp_reward": 0,
+        "xp_before": 45697,
+        "wallet_before": 705,
+        "xp_after": 45697,
+        "wallet_after": 2705
+      }
+    ],
+    "distinct_successful_quest_ids": [
+      0,
+      1
+    ],
+    "observed_defeats": [
+      {
+        "quest": 0,
+        "run": 0,
+        "map": 22,
+        "revived": true,
+        "xp": 32111,
+        "wallet_after_defeat": 0,
+        "bank": 0,
+        "wallet_after_revival": 0
+      }
+    ],
+    "completed_same_world_recoveries": 1,
+    "observer_error_field": ""
+  },
+  "recovery": {
+    "map": 22,
+    "pending_point": 75,
+    "native_log": "[2026.12.10-12.54.45:967][846]LogTemp: Display: Campaign normal recovery complete at L22: actual drops retrieved and original equipment restored; resuming pending point 75 without a reload or puzzle reset.",
+    "same_world": true,
+    "original_equipment_restored": true,
+    "reload_or_puzzle_reset": false
+  },
+  "actual_persistence_recovery": {
+    "map": 64,
+    "operation": "Canonical Character0 save,275979byte payload corresponding to L64 rested checkpoint.",
+    "attempt_succeeded": 5,
+    "maximum_attempts": 8,
+    "requested_backoff_before_success_ms": 375,
+    "native_logs": [
+      "[2026.12.10-12.58.58:763][221]LogTemp: Warning: Persistence write failed for F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Fresh-20261210-10Profile/Saved/SaveGames/NativeWadCharacter0.sav (275979 bytes) on attempt 1 of 8; captured OS error 0; retrying the same write.",
+      "[2026.12.10-12.58.59:148][221]LogTemp: Display: Persistence recovered for F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Fresh-20261210-10Profile/Saved/SaveGames/NativeWadCharacter0.sav (275979 bytes) on attempt 5 of 8; previous OS error 0."
+    ],
+    "captured_previous_OS_error": 0,
+    "scope": "Observed normal game persistence failure then successful retry; no injected fault. Original OS cause remains unidentified. The initial four-attempt budget would not have reached attempt5."
+  },
+  "failure": {
+    "map": 34,
+    "stage": 0,
+    "point": 20,
+    "pending_walk_goal": [
+      -982,
+      1681
+    ],
+    "actual_failure_pose": [
+      -979.948,
+      1608.539,
+      85.15
+    ],
+    "shadow_defeat_log": "[2026.12.10-12.59.27:915][879]LogTemp: Display: Defeated the authored Shadow.",
+    "safe_rejoin_log": "[2026.12.10-12.59.27:985][923]LogTemp: Display: L34 Walk 20 safely rejoins the same pending goal from V(X=-979.95, Y=1608.54, Z=85.15); discarding 8 combat samples without advancing the objective.",
+    "timeout_log": "[2026.12.10-12.59.28:013][924]LogTemp: Error: Native WAD walk review failed at stage 0, point 20 (X=-979.948 Y=1608.539 Z=85.150): L34 could not clear its close Walk attackers within ninety seconds",
+    "observed_sequence": "Shadow defeat at12:59:27.915 frame879; safe rejoin of unchanged goal at12:59:27.985 frame923; timeout logged at12:59:28.013 frame924 after normal failure-checkpoint save. No new objective advancement is claimed.",
+    "controller_diagnosis": "Existing ninety-second close-Walk-attacker guard elapsed immediately after the recorded safe rejoin; not a new player defeat.",
+    "alive": true,
+    "saved_health": 3020,
+    "saved_mana": 4470,
+    "saved_xp": 64286,
+    "saved_food": 997,
+    "saved_water": 1909,
+    "canonical_identical_to_failure_checkpoint": true
+  },
+  "archived_aliases": [
+    "NativeWadCampaignFailureReview",
+    "NativeWadCampaignL34Review",
+    "NativeWadCharacter0",
+    "NativeWadCharacterRoster",
+    "NativeWadCampaignTown1Review",
+    "NativeWadFreshCampaignTown0",
+    "NativeWadCampaignL64Review",
+    "NativeWadCampaignL64RestedReview",
+    "NativeWadCampaignL65Review"
+  ],
+  "checkpoint_sources_unchanged": true,
+  "existing_evidence_files_unchanged": true,
+  "evidence": {
+    "native_log": {
+      "path": "Saved/Logs/Loop13-Fresh-20261210-10-Campaign.log",
+      "sha256": "1c361e0d230c358ac0b53234ef502d3ffbfbe7f2120e6f02ced2e4a50ee8a328"
+    },
+    "filtered_events": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-10/Events.log",
+      "sha256": "387599a366a060c0cf1095f8a2be3cae475ec1263ecd964e8291193c722dc3ad"
+    },
+    "filtered_event_lines": 2287,
+    "save_hashes": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-10/SaveHashes.json",
+      "sha256": "fefdb5c2f5b3e2273a9e6fdd267afbe5abf7f58e3233adfa273931ddb0c47538"
+    },
+    "invocation": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-10/Invocation.json",
+      "sha256": "82b244efe5f30b6326319be9c87cc0718d94d3a01aa270810766c9677c681858"
+    },
+    "process": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-10/Campaign-process.json",
+      "sha256": "238feccf571b286824788ffe21c035eab46fab7026d85089866e57db95723d2d"
+    }
+  },
+  "final_reload_performed": false,
+  "archived_utc": "2026-12-10T13:02:17.797435+00:00"
+}

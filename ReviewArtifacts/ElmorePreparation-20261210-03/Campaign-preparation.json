@@ -1,0 +1,30 @@
+{
+	"decisions": [
+		{
+			"target_quest": 2,
+			"completed_replays": 0,
+			"state": 1,
+			"reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+			"deficit_copper": 0,
+			"wallet": 305,
+			"bank": 0,
+			"preparation":
+			{
+				"target_quest": 2,
+				"completed_replays": 0,
+				"decision": "Ready",
+				"reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+				"state": 1,
+				"wallet_copper": 305,
+				"bank_copper": 0,
+				"missing_cost_copper": 0,
+				"deficit_copper": 0,
+				"paid_copper": 2400,
+				"withdrawn_copper": 0,
+				"items_bought": 12,
+				"healing_minima": "quest 1: 2 basic-or-better; quest 2: 6 Greater and 4 mana scrolls; quest 3: 6 Greater; quest 4: 12 Greater and 4 mana scrolls; quest 5: 3 Greater; quest 6: 1 Greater",
+				"missing_items": []
+			}
+		}
+	]
+}

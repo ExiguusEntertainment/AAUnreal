@@ -1,0 +1,106 @@
+﻿{
+    "passed":  false,
+    "complete":  false,
+    "phase":  "Elmore preparation and Elmore journey",
+    "error":  "No actual owned mana supply was consumed during the Elmore route.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ElmorePreparation-20261210-08Profile",
+    "scope":  "Actual earned Andrew Town return through ordinary target 2 preparation, L64/L65/L34/L151/L152/L153, original Orb and Elmore Town reward. Not a fresh campaign, quest 3 journey, full campaign, or independent reload proof.",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-10T13:54:17.3817140Z",
+    "actualSourcePreparation":  {
+                                    "types":  [
+                                                  309,
+                                                  310,
+                                                  311,
+                                                  312,
+                                                  313,
+                                                  314,
+                                                  200,
+                                                  201,
+                                                  701,
+                                                  19,
+                                                  19,
+                                                  246,
+                                                  703,
+                                                  248,
+                                                  249,
+                                                  702,
+                                                  702,
+                                                  245,
+                                                  315,
+                                                  316,
+                                                  801,
+                                                  801
+                                              ],
+                                    "ownedGreater801":  2,
+                                    "ownedMana362":  0,
+                                    "ownedElectric370":  0,
+                                    "missingGreater801":  4,
+                                    "missingMana362":  7,
+                                    "missingElectric370":  1,
+                                    "expectedPaidCopper":  2700,
+                                    "walletCopper":  2705,
+                                    "bankCopper":  0
+                                },
+    "sourceCheckpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-08\\Checkpoints\\Source",
+    "sourceCheckpointFiles":  [
+                                  {
+                                      "name":  "NativeWadCampaignTown1Review.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-08\\Checkpoints\\Source\\NativeWadCampaignTown1Review.sav",
+                                      "sha256":  "A2F84AC67A9238473AB12DF39614786AE63A5564E25F8E752BA2D31BF756A194"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacter0.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-08\\Checkpoints\\Source\\NativeWadCharacter0.sav",
+                                      "sha256":  "6AFFD2583E8B470CC67ABD188DD5CE84DE326C5954B80A694D2D2B618580AE33"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacterRoster.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-08\\Checkpoints\\Source\\NativeWadCharacterRoster.sav",
+                                      "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                                  }
+                              ],
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\ElmorePreparation-20261210-08-Journey.log",
+    "logSha256":  "ED89ED56F11793B170543034456B2F5AF5452BB2BC820517D01B77E3DEDDA30B",
+    "nativeCompletion":  true,
+    "defeatLogCount":  0,
+    "observedElmoreMaps":  [
+                               64,
+                               65,
+                               34,
+                               151,
+                               152,
+                               153
+                           ],
+    "concaveApproachVerified":  true,
+    "originalOrbVerified":  true,
+    "actualOrb954Collected":  true,
+    "earnedElmoreReward":  true,
+    "nativeReport":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-08\\ElmorePreparation-journey.json",
+    "nativeReportSha256":  "440F507932C101A193096486C86477956AE3E93D2DDF1FFDFB7B59738BD9BD41",
+    "failedPhase":  "Elmore preparation and Elmore journey",
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-08\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCampaignTown2Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-08\\Checkpoints\\Final\\NativeWadCampaignTown2Review.sav",
+                                "sha256":  "68F42302F86332D9B81C6D0890D2E5F411E01F67784579602854A0A26530B6C6"
+                            },
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-08\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "68F42302F86332D9B81C6D0890D2E5F411E01F67784579602854A0A26530B6C6"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\ElmorePreparation-20261210-08\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "finishedUtc":  "2026-12-10T13:56:19.5489986Z"
+}

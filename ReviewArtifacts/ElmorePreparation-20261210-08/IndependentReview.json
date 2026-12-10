@@ -1,0 +1,419 @@
+{
+  "schema": 1,
+  "passed": true,
+  "complete": true,
+  "scope": "Independent verification of the actual earned Andrew Town1 Priest through normal target2 Store preparation, all six Elmore maps, original Orb954 and source quest2 Town reward. Not a fresh campaign, later quest, full campaign or independent reload proof.",
+  "original_runner_report": {
+    "file": {
+      "path": "ReviewArtifacts/ElmorePreparation-20261210-08/Review.json",
+      "sha256": "CE19526F668B12888D235692B8A33494C946375B5FF09A1DF35BA798562A1ED2"
+    },
+    "passed": false,
+    "complete": false,
+    "error": "No actual owned mana supply was consumed during the Elmore route.",
+    "preserved_unmodified": true,
+    "interpretation": "The native journey passed. The original runner rejected the successful run solely because it unnecessarily required consuming at least one owned mana supply. All seven purchased mana scrolls remain owned; reserve consumption is not a source quest-completion requirement."
+  },
+  "native_report": {
+    "path": "ReviewArtifacts/ElmorePreparation-20261210-08/ElmorePreparation-journey.json",
+    "sha256": "440F507932C101A193096486C86477956AE3E93D2DDF1FFDFB7B59738BD9BD41"
+  },
+  "source_commit": "9d024ee2152bf92e41dff5d5de67699d24950dde",
+  "candidate_source_files_verified": [
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadCampaignPreparation.cpp",
+      "exists": true,
+      "sha256": "56657C0E92D6383A05874D0E3137DB7C3360D3614E071A0B24FB54036D69129F"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+      "exists": true,
+      "sha256": "194ADB5D0A365E0BF6C5D6D61A2021972C56AB2F9A4907251F807011C0E83A08"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_CampaignPreparationTests.cpp",
+      "exists": true,
+      "sha256": "3392EDACE8DA3875CCAB63C5DEF5561712D6C237A51F1849DC5BDFB6682B174A"
+    }
+  ],
+  "executable": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-ElmoreHealing-20261210\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+  "executable_sha256": "DACF68A93807D5F919957EEFCB03F4A450B76F5A55380B109FF139A910135CBF",
+  "exact_paks_set_and_hashes_verified": true,
+  "archive_files": [
+    {
+      "name": "global.ucas",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-ElmoreHealing-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+      "sha256": "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+    },
+    {
+      "name": "global.utoc",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-ElmoreHealing-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+      "sha256": "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+    },
+    {
+      "name": "UnrealAA-Windows.pak",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-ElmoreHealing-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+      "sha256": "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+    },
+    {
+      "name": "UnrealAA-Windows.ucas",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-ElmoreHealing-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+      "sha256": "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+    },
+    {
+      "name": "UnrealAA-Windows.utoc",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-ElmoreHealing-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+      "sha256": "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+    }
+  ],
+  "native_log": {
+    "path": "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ElmorePreparation-20261210-08-Journey.log",
+    "sha256": "ED89ED56F11793B170543034456B2F5AF5452BB2BC820517D01B77E3DEDDA30B"
+  },
+  "source_files_unchanged": true,
+  "source_files": [
+    {
+      "name": "NativeWadCampaignTown1Review.sav",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-10Profile\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+      "sha256": "A2F84AC67A9238473AB12DF39614786AE63A5564E25F8E752BA2D31BF756A194"
+    },
+    {
+      "name": "NativeWadCharacter0.sav",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-10Profile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "sha256": "6AFFD2583E8B470CC67ABD188DD5CE84DE326C5954B80A694D2D2B618580AE33"
+    },
+    {
+      "name": "NativeWadCharacterRoster.sav",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-10Profile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+      "sha256": "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+    }
+  ],
+  "identity": {
+    "name": "Loop9 Priest?",
+    "class": 4,
+    "slot": 0,
+    "matches_final_and_all_six_arrivals": true
+  },
+  "normal_preparation": {
+    "source_owned_greater801": 2,
+    "source_owned_mana362": 0,
+    "source_owned_electric370": 0,
+    "source_wallet_copper": 2705,
+    "source_bank_copper": 0,
+    "purchased_greater801": 4,
+    "purchased_mana362": 7,
+    "purchased_electric370": 1,
+    "paid_copper": 2700,
+    "wallet_after_purchases": 5,
+    "ledger_net_wallet_delta": -2700,
+    "ledger_net_bank_delta": 0,
+    "rows": [
+      {
+        "ordinal": 0,
+        "type": 801,
+        "accepted": true,
+        "source_unit_price": 300,
+        "wallet_before": 2705,
+        "wallet_after": 2405,
+        "type_count_before": 2,
+        "type_count_after": 3,
+        "exact_object_append_and_prior_auxiliary_preservation": true,
+        "ready_worn_jewelry_preserved": true
+      },
+      {
+        "ordinal": 1,
+        "type": 801,
+        "accepted": true,
+        "source_unit_price": 300,
+        "wallet_before": 2405,
+        "wallet_after": 2105,
+        "type_count_before": 3,
+        "type_count_after": 4,
+        "exact_object_append_and_prior_auxiliary_preservation": true,
+        "ready_worn_jewelry_preserved": true
+      },
+      {
+        "ordinal": 2,
+        "type": 801,
+        "accepted": true,
+        "source_unit_price": 300,
+        "wallet_before": 2105,
+        "wallet_after": 1805,
+        "type_count_before": 4,
+        "type_count_after": 5,
+        "exact_object_append_and_prior_auxiliary_preservation": true,
+        "ready_worn_jewelry_preserved": true
+      },
+      {
+        "ordinal": 3,
+        "type": 801,
+        "accepted": true,
+        "source_unit_price": 300,
+        "wallet_before": 1805,
+        "wallet_after": 1505,
+        "type_count_before": 5,
+        "type_count_after": 6,
+        "exact_object_append_and_prior_auxiliary_preservation": true,
+        "ready_worn_jewelry_preserved": true
+      },
+      {
+        "ordinal": 4,
+        "type": 362,
+        "accepted": true,
+        "source_unit_price": 150,
+        "wallet_before": 1505,
+        "wallet_after": 1355,
+        "type_count_before": 0,
+        "type_count_after": 1,
+        "exact_object_append_and_prior_auxiliary_preservation": true,
+        "ready_worn_jewelry_preserved": true
+      },
+      {
+        "ordinal": 5,
+        "type": 362,
+        "accepted": true,
+        "source_unit_price": 150,
+        "wallet_before": 1355,
+        "wallet_after": 1205,
+        "type_count_before": 1,
+        "type_count_after": 2,
+        "exact_object_append_and_prior_auxiliary_preservation": true,
+        "ready_worn_jewelry_preserved": true
+      },
+      {
+        "ordinal": 6,
+        "type": 362,
+        "accepted": true,
+        "source_unit_price": 150,
+        "wallet_before": 1205,
+        "wallet_after": 1055,
+        "type_count_before": 2,
+        "type_count_after": 3,
+        "exact_object_append_and_prior_auxiliary_preservation": true,
+        "ready_worn_jewelry_preserved": true
+      },
+      {
+        "ordinal": 7,
+        "type": 362,
+        "accepted": true,
+        "source_unit_price": 150,
+        "wallet_before": 1055,
+        "wallet_after": 905,
+        "type_count_before": 3,
+        "type_count_after": 4,
+        "exact_object_append_and_prior_auxiliary_preservation": true,
+        "ready_worn_jewelry_preserved": true
+      },
+      {
+        "ordinal": 8,
+        "type": 362,
+        "accepted": true,
+        "source_unit_price": 150,
+        "wallet_before": 905,
+        "wallet_after": 755,
+        "type_count_before": 4,
+        "type_count_after": 5,
+        "exact_object_append_and_prior_auxiliary_preservation": true,
+        "ready_worn_jewelry_preserved": true
+      },
+      {
+        "ordinal": 9,
+        "type": 362,
+        "accepted": true,
+        "source_unit_price": 150,
+        "wallet_before": 755,
+        "wallet_after": 605,
+        "type_count_before": 5,
+        "type_count_after": 6,
+        "exact_object_append_and_prior_auxiliary_preservation": true,
+        "ready_worn_jewelry_preserved": true
+      },
+      {
+        "ordinal": 10,
+        "type": 362,
+        "accepted": true,
+        "source_unit_price": 150,
+        "wallet_before": 605,
+        "wallet_after": 455,
+        "type_count_before": 6,
+        "type_count_after": 7,
+        "exact_object_append_and_prior_auxiliary_preservation": true,
+        "ready_worn_jewelry_preserved": true
+      },
+      {
+        "ordinal": 11,
+        "type": 370,
+        "accepted": true,
+        "source_unit_price": 450,
+        "wallet_before": 455,
+        "wallet_after": 5,
+        "type_count_before": 0,
+        "type_count_after": 1,
+        "exact_object_append_and_prior_auxiliary_preservation": true,
+        "ready_worn_jewelry_preserved": true
+      }
+    ],
+    "preparation_report": {
+      "path": "ReviewArtifacts/ElmorePreparation-20261210-08/Campaign-preparation.json",
+      "sha256": "903BF350A04465EAAFC767EC28B57909E29091457F302DB5FE6E0F99F47BC49F"
+    },
+    "decision": "Ready",
+    "completed_replays": 0,
+    "missing_items": []
+  },
+  "journey": {
+    "saved_arrivals": [
+      {
+        "map": 64,
+        "checkpoint": {
+          "path": "ReviewArtifacts/ElmorePreparation-20261210-08/Checkpoints/Final/NativeWadCampaignL64Review.sav",
+          "sha256": "697C29EFB8E64C9850CD29FE7DF2AD1157612C86D664DFC46727A174F4521883"
+        },
+        "identity_matches_source": true,
+        "xp": 45697
+      },
+      {
+        "map": 65,
+        "checkpoint": {
+          "path": "ReviewArtifacts/ElmorePreparation-20261210-08/Checkpoints/Final/NativeWadCampaignL65Review.sav",
+          "sha256": "1DE7797E60F59CB58CB62C6BCBBBC2C6110CB981843FBE2066D6B1B4E1FB8D4F"
+        },
+        "identity_matches_source": true,
+        "xp": 53533
+      },
+      {
+        "map": 34,
+        "checkpoint": {
+          "path": "ReviewArtifacts/ElmorePreparation-20261210-08/Checkpoints/Final/NativeWadCampaignL34Review.sav",
+          "sha256": "C9DAEBD192F13F43FEF0E985245A679631AF94D66A1ED5A2184DE0DEE3EEA697"
+        },
+        "identity_matches_source": true,
+        "xp": 53533
+      },
+      {
+        "map": 151,
+        "checkpoint": {
+          "path": "ReviewArtifacts/ElmorePreparation-20261210-08/Checkpoints/Final/NativeWadCampaignL151Review.sav",
+          "sha256": "1185B7560B6FF226AF0CEA1B5B13462E56C7303D9D7A61A4BF5120274C8217C3"
+        },
+        "identity_matches_source": true,
+        "xp": 79702
+      },
+      {
+        "map": 152,
+        "checkpoint": {
+          "path": "ReviewArtifacts/ElmorePreparation-20261210-08/Checkpoints/Final/NativeWadCampaignL152Review.sav",
+          "sha256": "C7C9F4CB9335CEFD39F8818572238B91B554CFCDCBDA60BA5573B8D6FAD65698"
+        },
+        "identity_matches_source": true,
+        "xp": 79702
+      },
+      {
+        "map": 153,
+        "checkpoint": {
+          "path": "ReviewArtifacts/ElmorePreparation-20261210-08/Checkpoints/Final/NativeWadCampaignL153Review.sav",
+          "sha256": "628CA200D2C39EFF43B555C5A03B9807972D9FE15913CC2C1A039516F41C0BC8"
+        },
+        "identity_matches_source": true,
+        "xp": 84364
+      }
+    ],
+    "actual_orb954_collected": true,
+    "source_reward_gold": 0,
+    "source_reward_xp": 150000,
+    "native_reward_check": "[2026.12.10-13.56.19:159][157]LogTemp: Display: Verified campaign quest 2 turn-in: 0 gold, 150000 experience.",
+    "reward_check_scope": "Production controller compared pre-exit Gold/XP against post-arrival values, required successful result and consumed objective, then saved the exact Town2 alias. No fixed starting XP assumption.",
+    "final_xp": 240604,
+    "final_orb954_count": 0,
+    "player_defeats": 0,
+    "canonical_identical_to_Town2": true,
+    "final_mana362_count": 7,
+    "final_electric370_count": 1,
+    "exact_final_362_records": [
+      [
+        362,
+        0,
+        0
+      ],
+      [
+        362,
+        0,
+        0
+      ],
+      [
+        362,
+        0,
+        0
+      ],
+      [
+        362,
+        0,
+        0
+      ],
+      [
+        362,
+        0,
+        0
+      ],
+      [
+        362,
+        0,
+        0
+      ],
+      [
+        362,
+        0,
+        0
+      ]
+    ],
+    "exact_final_370_records": [
+      [
+        370,
+        0,
+        0
+      ]
+    ],
+    "full_type_witness_and_alignment_checked": true
+  },
+  "route_behavior": {
+    "crusher_full_capsule_escape_log": "[2026.12.10-13.55.16:504][716]LogTemp: Display: L34 timed crusher retreat cleared the full capsule onto the source floor at V(X=-795.00, Y=-2379.48, Z=29.15); feet 2.15, floor 0.00.",
+    "shadow_defeat_log": "[2026.12.10-13.54.56:095][887]LogTemp: Display: Defeated the authored Shadow.",
+    "shadow_safe_rejoin_log": "[2026.12.10-13.54.56:095][888]LogTemp: Display: L34 Walk 20 safely rejoins the same pending goal from V(X=-944.24, Y=1562.39, Z=85.15); discarding 11 combat samples without advancing the objective.",
+    "combat_timer_retirement_log": "[2026.12.10-13.54.56:096][888]LogTemp: Display: L34 Walk 20 retires its completed combat/retrace timer after 20.28 seconds; physical rejoin proved, pending goal unchanged.",
+    "scope": "The actual Walk20 Shadow was defeated before safe rejoin and timer retirement. A blanket retreat-without-kill claim would contradict this run. Rejoin and retirement themselves do not claim a kill or objective advancement."
+  },
+  "builds": [
+    {
+      "path": "Saved/Logs/Loop13-ElmoreHealing-Editor-Build.log",
+      "sha256": "0904FDD3CCFC130284F7C18EADF60AFE29DCDD9E246BE245B499EFEBC31F7962"
+    },
+    {
+      "path": "Saved/Logs/Loop13-ElmoreHealing-Game-Build.log",
+      "sha256": "F8F10DB4AA916B48AC98D88895B104C151F07EB6CEA59C3C865E15377BCC7619"
+    }
+  ],
+  "regression": {
+    "file": {
+      "path": "Saved/Logs/Loop13-ElmoreHealing-WAD.log",
+      "sha256": "64D7103A8AF52749CF2945F1F19814666509890081CC64B6FCA39AA7F9A15B0E"
+    },
+    "completed": 273,
+    "successes": 273,
+    "failures": 0
+  },
+  "checkpoint_manifest": {
+    "path": "ReviewArtifacts/ElmorePreparation-20261210-08/CheckpointHashes.json",
+    "sha256": "F8A72AD2642F54197F1BB3677A1C56E8052214F273F0DC4C81A346276DE91D6C"
+  },
+  "newly_archived_saved_arrivals": [
+    "NativeWadCampaignL64Review.sav",
+    "NativeWadCampaignL65Review.sav",
+    "NativeWadCampaignL34Review.sav",
+    "NativeWadCampaignL151Review.sav",
+    "NativeWadCampaignL152Review.sav",
+    "NativeWadCampaignL153Review.sav"
+  ],
+  "original_review_unchanged": true,
+  "independent_reload": false,
+  "reviewed_utc": "2026-12-10T14:02:26.200335+00:00"
+}

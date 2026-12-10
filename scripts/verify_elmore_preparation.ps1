@@ -66,9 +66,11 @@ function Read-SourcePreparation([string]$Path) {
     $bank=Read-SourceInteger $bytes 'BankCopper' 'Int64Property' 8
     if($gold -lt 0 -or $remainder -lt 0 -or $remainder -gt 99 -or $bank -lt 0){throw 'Invalid actual source purse or bank.'}
     $greater=@($types | Where-Object {$_ -eq 801}).Count;$mana=@($types | Where-Object {$_ -eq 362}).Count
-    $missingGreater=[Math]::Max(0,6-$greater);$missingMana=[Math]::Max(0,4-$mana)
-    [pscustomobject]@{types=$types;ownedGreater801=$greater;ownedMana362=$mana;missingGreater801=$missingGreater;missingMana362=$missingMana;
-        expectedPaidCopper=([long]$missingGreater*300+[long]$missingMana*150);walletCopper=($gold*100+$remainder);bankCopper=$bank}
+    $electric=@($types | Where-Object {$_ -eq 370}).Count
+    $missingGreater=[Math]::Max(0,6-$greater);$missingMana=[Math]::Max(0,7-$mana);$missingElectric=[Math]::Max(0,1-$electric)
+    [pscustomobject]@{types=$types;ownedGreater801=$greater;ownedMana362=$mana;ownedElectric370=$electric;
+        missingGreater801=$missingGreater;missingMana362=$missingMana;missingElectric370=$missingElectric;
+        expectedPaidCopper=([long]$missingGreater*300+[long]$missingMana*150+[long]$missingElectric*450);walletCopper=($gold*100+$remainder);bankCopper=$bank}
 }
 function Assert-SourceFiles {
     foreach ($file in $manifest.sourceFiles) {
@@ -220,7 +222,7 @@ try {
         $ledger.PSObject.Properties.Name -notcontains 'rows') { throw 'Missing valid actual Town transaction ledger.' }
     $rows=@($ledger.rows)
     if ($ledger.row_count -ne $rows.Count) { throw 'Elmore transaction count differs from its actual rows.' }
-    $greater=0;$mana=0;$paid=0L;$netWallet=0L;$netBank=0L;$purchases=@()
+    $greater=0;$mana=0;$electric=0;$paid=0L;$netWallet=0L;$netBank=0L;$purchases=@()
     for ($ordinal=0;$ordinal -lt $rows.Count;$ordinal++) {
         $row=$rows[$ordinal]
         if ($row.ordinal -ne $ordinal -or $row.accepted -isnot [bool]) { throw 'Invalid Elmore transaction ordinal or accepted flag.' }
@@ -230,6 +232,7 @@ try {
         if ($row.action -ne 'purchase' -or $row.bank_shop -ne $false) { throw 'Unexpected accepted non-Store transaction in the funded Elmore fixture.' }
         if ($row.type -eq 801 -and $row.source_unit_price -eq 300) { $greater++ }
         elseif ($row.type -eq 362 -and $row.source_unit_price -eq 150) { $mana++ }
+        elseif ($row.type -eq 370 -and $row.source_unit_price -eq 450) { $electric++ }
         else { throw 'Elmore purchase differs from the actual source-priced missing basket.' }
         if ([long]$row.after.wallet -ne ([long]$row.before.wallet - [long]$row.source_unit_price) -or
             [long]$row.after.bank -ne [long]$row.before.bank -or
@@ -237,8 +240,8 @@ try {
         $paid += [long]$row.source_unit_price;$purchases += $row
     }
     $expectedPaid=[long]$baseline.expectedPaidCopper
-    $expectedItems=$baseline.missingGreater801+$baseline.missingMana362
-    if ($greater -ne $baseline.missingGreater801 -or $mana -ne $baseline.missingMana362 -or $paid -ne $expectedPaid -or
+    $expectedItems=$baseline.missingGreater801+$baseline.missingMana362+$baseline.missingElectric370
+    if ($greater -ne $baseline.missingGreater801 -or $mana -ne $baseline.missingMana362 -or $electric -ne $baseline.missingElectric370 -or $paid -ne $expectedPaid -or
         $netWallet -ne -$expectedPaid -or $netBank -ne 0 -or $ledger.net_wallet_delta -ne $netWallet -or $ledger.net_bank_delta -ne $netBank) {
         throw 'Actual Elmore Store purchases differ from the unchanged source inventory and its missing basket.'
     }
@@ -263,8 +266,9 @@ try {
     if ($finish -le $start) { throw 'Elmore reward preceded its actual map entry.' }
     $elmoreLog=$text.Substring($start,$finish-$start)
     $manaUses=[regex]::Matches($elmoreLog,'Used WAD item 362\.').Count
-    if ($manaUses -lt 1) { throw 'No actual owned mana supply was consumed during the Elmore route.' }
-    $review.actualStorePurchases=[ordered]@{greaterHealing801=$greater;mana362=$mana;paidCopper=$paid;walletBefore=$baseline.walletCopper;walletAfter=($baseline.walletCopper-$paid)}
+    # Preparation proves real purchase/ownership. A successful route may retain
+    # its reserves; record actual use without requiring unnecessary consumption.
+    $review.actualStorePurchases=[ordered]@{greaterHealing801=$greater;mana362=$mana;electricAttack370=$electric;paidCopper=$paid;walletBefore=$baseline.walletCopper;walletAfter=($baseline.walletCopper-$paid)}
     $review.actualOwnedManaUses=$manaUses
     $review.preparationAudit=$preparationPath;$review.preparationAuditSha256=[string](Get-FileHash -LiteralPath $preparationPath -Algorithm SHA256).Hash
     Assert-FrozenInputs

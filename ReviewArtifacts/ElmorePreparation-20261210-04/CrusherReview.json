@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "kind": "Original source crusher audit and failed focused-continuation evidence",
+  "scope": "L34 return-route Walk 127. This documents a controller retreat proposal and an unresolved native ceiling-support defect; it makes no successful fresh-campaign claim.",
+  "original_sources": [
+    {
+      "full_path": "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L34.MAP",
+      "sha256_before": "f2189f7ebd3ebcf2865bac155a8f3155e9c248972ccb2b8401d6b6d2faceb084",
+      "sha256_after": "f2189f7ebd3ebcf2865bac155a8f3155e9c248972ccb2b8401d6b6d2faceb084",
+      "unchanged": true
+    },
+    {
+      "full_path": "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\S34.SRP",
+      "sha256_before": "04c684b99d593c1b94f7687bd9cc6cb784b98d6401ed819b621955274f35ca32",
+      "sha256_after": "04c684b99d593c1b94f7687bd9cc6cb784b98d6401ed819b621955274f35ca32",
+      "unchanged": true
+    }
+  ],
+  "source_geometry": {
+    "sector_160": {
+      "floor": 0,
+      "initial_ceiling": 124,
+      "activity": 2,
+      "bounds": [
+        {
+          "line": 778,
+          "start": [
+            -832,
+            -2208
+          ],
+          "end": [
+            -768,
+            -2208
+          ],
+          "flags": 132,
+          "sectors": [
+            160,
+            162
+          ]
+        },
+        {
+          "line": 779,
+          "start": [
+            -768,
+            -2208
+          ],
+          "end": [
+            -768,
+            -2368
+          ],
+          "flags": 132,
+          "sectors": [
+            160,
+            162
+          ]
+        },
+        {
+          "line": 780,
+          "start": [
+            -768,
+            -2368
+          ],
+          "end": [
+            -832,
+            -2368
+          ],
+          "flags": 132,
+          "sectors": [
+            160,
+            162
+          ]
+        },
+        {
+          "line": 781,
+          "start": [
+            -832,
+            -2368
+          ],
+          "end": [
+            -832,
+            -2208
+          ],
+          "flags": 132,
+          "sectors": [
+            160,
+            162
+          ]
+        }
+      ]
+    },
+    "sector_162": {
+      "floor": 0,
+      "ceiling": 128
+    },
+    "index_convention": "Zero-based original MAP line and sector indices."
+  },
+  "original_script": {
+    "activity": 2,
+    "decoded_instructions": [
+      {
+        "opcode": 60,
+        "arguments": [
+          {
+            "variable": 2
+          }
+        ]
+      },
+      {
+        "opcode": 19,
+        "arguments": [
+          5003,
+          -801,
+          -2279,
+          2000,
+          255
+        ]
+      },
+      {
+        "opcode": 23,
+        "arguments": [
+          160,
+          0,
+          20,
+          20,
+          -1
+        ]
+      },
+      {
+        "opcode": 21,
+        "arguments": [
+          125
+        ]
+      },
+      {
+        "opcode": 19,
+        "arguments": [
+          5003,
+          -801,
+          -2279,
+          1000,
+          255
+        ]
+      },
+      {
+        "opcode": 23,
+        "arguments": [
+          160,
+          0,
+          124,
+          70,
+          -1
+        ]
+      },
+      {
+        "opcode": 21,
+        "arguments": [
+          70
+        ]
+      },
+      {
+        "opcode": 61,
+        "arguments": [
+          {
+            "variable": 2
+          }
+        ]
+      }
+    ],
+    "interpretation": [
+      "Block variable 2 prevents a second active invocation.",
+      "Opcode 23 starts lowering ceiling 160 to 20 over 20 ticks; this is the ordinary non-pausing ceiling slide.",
+      "Wait 125 runs while the first slide proceeds; the ceiling then raises to 124 over 70 ticks.",
+      "Wait 70 is followed by unblocking variable 2. Times use the existing native 70-tick convention."
+    ]
+  },
+  "actual_failure": {
+    "step": 127,
+    "pending_target": [
+      -795,
+      -2406,
+      0
+    ],
+    "initial_logged_player_pose": [
+      -795.0,
+      -2358.01,
+      29.15
+    ],
+    "initial_enemy": "NativeWadGuardian_33, authored Shadow",
+    "final_logged_player_pose": [
+      -795.371,
+      -2242.152,
+      163.15
+    ],
+    "reported_floor_component": "Sector_160_Ceiling",
+    "same_xy_return_breadcrumb_z": 107.68,
+    "vertical_difference_exceeds_native_max_step_44": true,
+    "journey_log": "Saved/Logs/ElmorePreparation-20261210-04-Journey.log",
+    "events_file": "ReviewArtifacts/ElmorePreparation-20261210-04/Journey-events.log",
+    "event_references": [
+      {
+        "line": 725,
+        "text": "[2026.12.10-13.21.49:747][422]LogTemp: Display: Ran imported WAD script activity 2."
+      },
+      {
+        "line": 726,
+        "text": "[2026.12.10-13.21.49:760][431]LogTemp: Display: Shadow combat: boss health 4000, player health 2639, distance 79.2. Player V(X=-795.00, Y=-2358.01, Z=29.15), boss V(X=-795.01, Y=-2437.25, Z=62.78), ready item 201, weapon 201."
+      },
+      {
+        "line": 729,
+        "text": "[2026.12.10-13.21.49:761][432]LogTemp: Display: L34 Walk 127 retraces 1 recorded grounded combat samples from V(X=-795.00, Y=-2358.56, Z=29.15) toward V(X=-795.00, Y=-2358.01, Z=29.15); pending goal V(X=-795.00, Y=-2406.00)."
+      },
+      {
+        "line": 817,
+        "text": "[2026.12.10-13.21.54:341][587]LogTemp: Display: Return movement support Sector_160_Ceiling on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=95.71, Y=2045.76), capsule 10.00/27.00."
+      },
+      {
+        "line": 823,
+        "text": "[2026.12.10-13.21.54:370][588]LogTemp: Error: Native WAD walk review failed at stage 0, point 127 (X=-795.371 Y=-2242.152 Z=163.150): campaign Walk retrace made no progress for ten seconds"
+      }
+    ],
+    "engine_penetration_event": {
+      "line": 1428,
+      "text": "[2026.12.10-13.21.49:972][545]LogCharacterMovement: NativeWadPlayer_2147478047 is stuck and failed to move! Velocity: X=-0.00 Y=-173.94 Z=0.00 Location: X=-795.00 Y=-2357.69 Z=27.85 Normal: X=0.00 Y=0.00 Z=-1.00 PenetrationDepth:8.854 Actor:NativeWadLevel_0 Component:Sector_160_Ceiling BoneName:None (10 other events since notify)"
+    },
+    "final_failure_event": {
+      "line": 823,
+      "text": "[2026.12.10-13.21.54:370][588]LogTemp: Error: Native WAD walk review failed at stage 0, point 127 (X=-795.371 Y=-2242.152 Z=163.150): campaign Walk retrace made no progress for ten seconds"
+    }
+  },
+  "native_collision_evidence": {
+    "importer_file": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadImport.cpp",
+    "importer_details": [
+      "SlabThickness is 10.0 at line 115.",
+      "AddPlane builds ceiling convex collision from local Z 0 to +10, with upward extension; floor slabs extend downward.",
+      "The inspected AddPlane/AddMesh implementation does not set CanCharacterStepUpOn or an unwalkable slope override."
+    ],
+    "engine_default": {
+      "file": "M:/Games/UE_5.6/Engine/Source/Runtime/Engine/Private/Components/PrimitiveComponent.cpp",
+      "line": 358,
+      "statement": "CanCharacterStepUpOn = ECB_Yes;"
+    },
+    "runtime_slide": {
+      "file": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadLevel.cpp",
+      "function": "ANativeWadLevel::SetSectorHeight",
+      "statement": "Mesh->SetRelativeLocation(Location, false, nullptr, ETeleportType::TeleportPhysics);",
+      "meaning": "Ceiling component relocation is unswept. Ordinary script slides do not pause for occupants."
+    },
+    "roof_support_height_check": {
+      "ceiling": 124,
+      "upward_slab": 10,
+      "capsule_half_height": 27,
+      "normal_floor_hover": 2.15,
+      "sum": 163.15,
+      "matches_logged_final_z": true
+    }
+  },
+  "original_vertical_bound_evidence": {
+    "file": "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Source\\OBJMOVE.C",
+    "lines": "1754-1770",
+    "behavior": "If the object top exceeds lowCeiling minus 10, positive vertical velocity is damped/reversed and object feet are clamped to lowCeiling minus 10 minus object height, bounded below by highFloor. This never promotes the sector ceiling into a supporting floor."
+  },
+  "proposed_review_retreat": {
+    "status": "Candidate controller tactic; runtime result not asserted here.",
+    "action": "During return-side trigger/retreat, continue ordinary southbound walking toward (-795,-2406) instead of pursuing or retracing toward the north-side Shadow. Bypass optional control/combat/retrace during the short timed retreat, retaining real collision and owned healing.",
+    "trigger_timing_caveat": "The preceding goal (-795,-2346) with default acceptance 12 was accepted near Y -2358, about 10 units inside the crusher boundary Y -2368. Optional casts after entry can consume its short closing interval.",
+    "constraints": [
+      "Do not teleport, change source heights, weaken fall/step rules, ignore real blockers, or accept the old low-Z breadcrumb while physically supported on the ceiling.",
+      "Do not label the native ceiling-support bug fixed by a successful controller retreat."
+    ]
+  },
+  "unfixed_native_physics_followup": {
+    "status": "Open and separate from the review-only retreat.",
+    "candidate_components": "Mark authored ceiling components non-step-up and unwalkable, then evaluate moving-ceiling penetration handling against source vertical bounds. ECB_No alone does not prevent landing on a top face.",
+    "meaningful_regression": "Use real native CharacterMovement and an active 124 -> 20 -> 124 moving ceiling over floor 0; verify it never becomes the character walking base, and verify ordinary floors/real raised platforms remain walkable. Occupied-crusher resolution needs explicit source-correct treatment because a full capsule cannot fit in 20 units of headroom."
+  }
+}
