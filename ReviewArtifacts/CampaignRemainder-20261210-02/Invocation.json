@@ -1,0 +1,85 @@
+﻿{
+    "name":  "CampaignRemainder-20261210-02",
+    "sourceStage":  "L73",
+    "scope":  "Actual earned L73 post-combat failure continuation through the rest of Lost City and Destruction. No earlier quest completion is claimed. Controller continuation only, not a fresh campaign, final reload, or passed campaign-observer proof; unchanged saved bytes and no supplied resources.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-CampaignRemainder-20261210-02Profile",
+    "sourceProfile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-CampaignRemainder-20261210-01Profile\\Saved\\SaveGames",
+    "sourceFiles":  [
+                        {
+                            "name":  "NativeWadCampaignFailureReview.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-CampaignRemainder-20261210-01Profile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+                            "sha256":  "9B462067446D69BE3287E63B19EC329A0EEF1D9081DF399F996D79734A207204"
+                        },
+                        {
+                            "name":  "NativeWadCharacter0.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-CampaignRemainder-20261210-01Profile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+                            "sha256":  "9B462067446D69BE3287E63B19EC329A0EEF1D9081DF399F996D79734A207204"
+                        },
+                        {
+                            "name":  "NativeWadCharacterRoster.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-CampaignRemainder-20261210-01Profile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+                            "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                        }
+                    ],
+    "sourceProfileCopies":  1,
+    "actualSourcePlayerOptions":  {
+                                      "WadHealth":  2613,
+                                      "WadMana":  3461,
+                                      "WadClass":  4,
+                                      "WadCharacterSlot":  0,
+                                      "WadXP":  615178
+                                  },
+    "sourceCommit":  "7a930394f46348171c2dc825eacf4219464688da",
+    "sourceDirtyAtLaunch":  true,
+    "candidateSourceFiles":  [
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadDoorTraversalReview.h",
+                                     "exists":  true,
+                                     "sha256":  "C1DCA8BDFB9EAF411CD931293D81673F58915FED9522A5E7BC845C94546D802C"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                                     "exists":  true,
+                                     "sha256":  "9EA3601C105BC829BA2C8B2299AA720533D664BA03B3C3C431218B364C964EE6"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_DoorTraversalReviewTests.cpp",
+                                     "exists":  true,
+                                     "sha256":  "0BF916D3918E47ACD29F5AE31F54DF34656E3344EEC6DD68A532D9D614541B38"
+                                 }
+                             ],
+    "executable":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L73Rejoin-20261210\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "executableSha256":  "B76D27DB5D061E0454E5C1B0E8CC857B370566252E821ED35B6CE52464386839",
+    "archives":  [
+                     {
+                         "name":  "global.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L73Rejoin-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                         "sha256":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                     },
+                     {
+                         "name":  "global.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L73Rejoin-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                         "sha256":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.pak",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L73Rejoin-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                         "sha256":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L73Rejoin-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                         "sha256":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L73Rejoin-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                         "sha256":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                     }
+                 ],
+    "runnerSha256":  "FB36FD27ACA6FCF3EF4942600FD6B6D3C9A0C54324243D31E2D72B75178B167A",
+    "maximumJourneyLaunches":  1,
+    "automaticRetries":  0,
+    "timeoutMinutes":  25,
+    "startedUtc":  "2026-12-10T16:54:16.4766713Z"
+}

@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "verified_partial_evidence": true,
+  "scope": "Independent audit of a failed earned Fresh15 L153 checkpoint continuation. The remainder of Elmore, all Undead and all Temple quests earned exact source rewards without player defeat. Lost City reached L73 and stopped alive on CrossDoor88. Not a fresh campaign, full campaign, final Lost City/Destruction completion or independent reload proof.",
+  "original_report": {
+    "path": "ReviewArtifacts/CampaignRemainder-20261210-01/Review.json",
+    "sha256": "D1D0BBC42D5269E52495999429C7D0D1D3D809336DC7BF297539CB6E8BD9580C"
+  },
+  "original_report_preserved_failed": true,
+  "runner_error": "Missing, duplicate or out-of-order original quest reward in the continuation.",
+  "actual_native_error": "[2026.12.10-16.46.37:787][726]LogTemp: Error: Native WAD walk review failed at stage 0, point 88 (X=-1525.656 Y=1135.986 Z=77.150): L73 step 88 timed out waiting for action 25 toward V(X=-1944.00, Y=1136.00, Z=123.00)",
+  "error_scope": "The runner checks its expected later quest rewards before checking the native failure marker. Its generic missing-reward error remains correctly failed overall; the immediate native cause is the L73 timed-door action timeout, not invalidating already-earned earlier rewards.",
+  "invocation": {
+    "path": "ReviewArtifacts/CampaignRemainder-20261210-01/Invocation.json",
+    "sha256": "01AFCB39A37B46D67867534DB3E6911E2E0FA60ADA4FD6FA06E69C1273F56BD9"
+  },
+  "source_commit": "7a930394f46348171c2dc825eacf4219464688da",
+  "source_profiles_verified_unchanged": [
+    {
+      "name": "NativeWadCampaignFailureReview.sav",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-15Profile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "sha256": "742177A7FCE96B7BDEA72CFB83E80A7284D4020827F978AF1C30CDC7081AA42D"
+    },
+    {
+      "name": "NativeWadCharacter0.sav",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-15Profile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "sha256": "742177A7FCE96B7BDEA72CFB83E80A7284D4020827F978AF1C30CDC7081AA42D"
+    },
+    {
+      "name": "NativeWadCharacterRoster.sav",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-15Profile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+      "sha256": "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+    }
+  ],
+  "candidate_source_hashes_verified": [
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+      "exists": true,
+      "sha256": "B4B07EEBD161B775C5BC34679B627A1AEF66CE573F0A457AFDD3CE0531DB5335"
+    }
+  ],
+  "executable_sha256_verified": "8B0097BB1D72057D1CF056E29663730559E9118FC0DD71F4909942345EF62801",
+  "exact_paks_filename_set_and_hashes_verified": true,
+  "archive_files": [
+    {
+      "name": "global.ucas",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L153Door-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+      "sha256": "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+    },
+    {
+      "name": "global.utoc",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L153Door-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+      "sha256": "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+    },
+    {
+      "name": "UnrealAA-Windows.pak",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L153Door-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+      "sha256": "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+    },
+    {
+      "name": "UnrealAA-Windows.ucas",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L153Door-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+      "sha256": "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+    },
+    {
+      "name": "UnrealAA-Windows.utoc",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L153Door-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+      "sha256": "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+    }
+  ],
+  "native_log": {
+    "path": "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/CampaignRemainder-20261210-01-Journey.log",
+    "sha256": "2DA3A2569E41C215B49C00379B35A216CF0C69AB92F04C5D09FD4AAE21CFE1E7"
+  },
+  "source_state": {
+    "map": "L153",
+    "HP": 3470,
+    "MP": 5010,
+    "XP": 124461,
+    "name": "Loop9 Priest?",
+    "class": 4,
+    "slot": 0
+  },
+  "verified_milestones": [
+    {
+      "quest": 2,
+      "passed": true,
+      "source_gold_reward": 0,
+      "source_quest_xp_reward": 150000,
+      "objective_type": 954,
+      "objective_absent_after_turn_in": true,
+      "exact_native_reward_check": "[2026.12.10-16.40.51:672][100]LogTemp: Display: Verified campaign quest 2 turn-in: 0 gold, 150000 experience.",
+      "actual_Town_save": {
+        "path": "ReviewArtifacts/CampaignRemainder-20261210-01/Checkpoints/Final/NativeWadCampaignTown2Review.sav",
+        "sha256": "C5BE17DBFC116A43A99E3D271E388473B82FFF209D579487DEA8A25002B1FFAA"
+      },
+      "saved_total_xp": 280471
+    },
+    {
+      "quest": 3,
+      "passed": true,
+      "source_gold_reward": 50,
+      "source_quest_xp_reward": 0,
+      "objective_type": 955,
+      "objective_absent_after_turn_in": true,
+      "exact_native_reward_check": "[2026.12.10-16.44.10:706][126]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.",
+      "actual_Town_save": {
+        "path": "ReviewArtifacts/CampaignRemainder-20261210-01/Checkpoints/Final/NativeWadCampaignTown3Review.sav",
+        "sha256": "9A357CFE57B0A9159F05E5D90220D07F062EE4E102FB54AFA69976FFD0E7756C"
+      },
+      "saved_total_xp": 329333
+    },
+    {
+      "quest": 4,
+      "passed": true,
+      "source_gold_reward": 35,
+      "source_quest_xp_reward": 200000,
+      "objective_type": 380,
+      "objective_absent_after_turn_in": true,
+      "exact_native_reward_check": "[2026.12.10-16.45.52:690][771]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.",
+      "actual_Town_save": {
+        "path": "ReviewArtifacts/CampaignRemainder-20261210-01/Checkpoints/Final/NativeWadCampaignTown4Review.sav",
+        "sha256": "16D4246C63AD8C47B3AF221F5D8425C7E665538A45B395256C89F86D60480E4E"
+      },
+      "saved_total_xp": 573472
+    }
+  ],
+  "actual_additional_funding_replays": 1,
+  "funding_source_reward": {
+    "quest": 1,
+    "gold": 20,
+    "quest_xp": 0
+  },
+  "ordered_new_map_arrivals": [
+    25,
+    20,
+    60,
+    231,
+    75,
+    10,
+    12,
+    51,
+    52,
+    41,
+    44,
+    74,
+    73
+  ],
+  "starting_map_restored_not_newly_entered": 153,
+  "player_defeats": 0,
+  "unfinished_Lost_City": {
+    "last_saved_arrival": {
+      "path": "ReviewArtifacts/CampaignRemainder-20261210-01/Checkpoints/Final/NativeWadCampaignL73Review.sav",
+      "sha256": "AF7F53380195D12E1D78F1E566FB614E46CD684E142DD0BEB9C685D0BC4ED6E2"
+    },
+    "actual_failure_save": {
+      "path": "ReviewArtifacts/CampaignRemainder-20261210-01/Checkpoints/Final/NativeWadCampaignFailureReview.sav",
+      "sha256": "9B462067446D69BE3287E63B19EC329A0EEF1D9081DF399F996D79734A207204"
+    },
+    "canonical_equals_failure_save": true,
+    "saved_HP": 2613,
+    "saved_MP": 3461,
+    "saved_XP": 615178,
+    "level": 7,
+    "alive": true,
+    "point": 88,
+    "action": "CrossDoor",
+    "action_enum": 25,
+    "failed_target": [
+      -1944,
+      1136,
+      123
+    ],
+    "actual_failure_position": [
+      -1525.656,
+      1135.986,
+      77.15
+    ],
+    "last_Legionary_defeat": "[2026.12.10-16.46.34:100][672]LogTemp: Display: Defeated the authored Legionary.",
+    "normal_rejoin_log": "[2026.12.10-16.46.34:663][926]LogTemp: Display: L73 Walk 89 safely rejoins the same pending goal from V(X=-1407.87, Y=1113.98, Z=76.98); discarding 622 combat samples without advancing the objective.",
+    "scope": "The nearby Legionary was killed and the normal controller rejoined then rewound to its last timed doorway. CrossDoor88 still timed out. No L72 wand damage, Lost City reward, Destruction entry or final completion is claimed."
+  },
+  "checkpoint_manifest": {
+    "path": "ReviewArtifacts/CampaignRemainder-20261210-01/CheckpointHashes.json",
+    "sha256": "9F3A7A48A611AE1A3C0F7DB6EB0A669377C674EBC8741E7890A1E1BFACA1DA1E"
+  },
+  "builds": [
+    {
+      "path": "Saved/Logs/Loop13-L153Door-Editor-Build.log",
+      "sha256": "EC556CB8D20732F46B394AD463D3F6BD4B714C039D050FEC4F1CC2C412BBA2C1"
+    },
+    {
+      "path": "Saved/Logs/Loop13-L153Door-Game-Build.log",
+      "sha256": "5E0D43F1E53ED48741CCCD50D1A04FB6652ECBE7B6DF67255D57D0EB0D27ACB0"
+    }
+  ],
+  "regression": {
+    "file": {
+      "path": "Saved/Logs/Loop13-L153Door-WAD.log",
+      "sha256": "6919867F606C890BB549D8F1B941CDEA377CE01467E1B6CB6B9DA2F8D1CC097E"
+    },
+    "tests": 283,
+    "success": 283,
+    "failure": 0
+  },
+  "independent_reload": false,
+  "reviewed_utc": "2026-12-10T16:50:02.126488+00:00"
+}

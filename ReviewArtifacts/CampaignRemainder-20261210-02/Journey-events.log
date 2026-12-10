@@ -1,0 +1,95 @@
+﻿[2026.12.10-16.54.20:264][  0]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.10-16.54.20:308][  0]LogTemp: Display: Initialized cached source support for69 authored pickups from83 solid scenery records.
+[2026.12.10-16.54.20:309][  0]LogTemp: Display: Enabled named controller tactics for an isolated earned-checkpoint diagnostic only; this run does not prove campaign continuity.
+[2026.12.10-16.54.20:310][  0]LogTemp: Display: Continuing the earned campaign remainder from a guarded failure; final fresh campaign proof remains separate.
+[2026.12.10-16.54.20:331][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L73.
+[2026.12.10-16.54.20:357][  2]LogTemp: Display: Resumed the actual L73 post-combat failure at V(X=-1525.66, Y=1135.99, Z=77.15); completed doorway 88 remains behind the player, original Walk 89 retained.
+[2026.12.10-16.54.20:715][192]LogTemp: Display: Ran imported WAD script activity 201.
+[2026.12.10-16.54.20:715][192]LogTemp: Display: WAD activity teleported the player into sector 53 at X=-619.000 Y=1147.000 Z=45.000.
+[2026.12.10-16.54.20:715][193]LogTemp: Display: Verified L73's source teleporter reaches the recovery wing.
+[2026.12.10-16.54.20:777][195]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L73.
+[2026.12.10-16.54.21:146][421]LogTemp: Display: Ran imported WAD script activity 204.
+[2026.12.10-16.54.21:146][421]LogTemp: Display: WAD activity changed mana from 3883 to 0 (authored drain 4000).
+[2026.12.10-16.54.21:216][463]LogTemp: Display: Verified L73's source recovery sector restores health.
+[2026.12.10-16.54.21:586][673]LogTemp: Display: Verified L73's recovery-room exit.
+[2026.12.10-16.54.22:534][239]LogTemp: Display: Verified L73's outer return door.
+[2026.12.10-16.54.22:615][287]LogTemp: Display: Legionary combat: boss health 6000, player health 4227, distance 99.7. Player V(X=-1859.60, Y=1713.74, Z=133.12), boss V(X=-1902.89, Y=1623.91, Z=149.20), ready item 201, weapon -1.
+[2026.12.10-16.54.22:615][287]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_28. Strafe -1.
+[2026.12.10-16.54.22:615][287]LogTemp: Display: Campaign combat resources: map 73, point 104, mana 1025, runes [], inventory open 0, blocking enemy None.
+[2026.12.10-16.54.22:639][299]LogTemp: Display: WAD melee hit: raw damage 347, critical=0.
+[2026.12.10-16.54.22:734][349]LogTemp: Display: WAD melee hit: raw damage 197, critical=0.
+[2026.12.10-16.54.22:836][399]LogTemp: Display: WAD melee hit: raw damage 193, critical=0.
+[2026.12.10-16.54.22:928][449]LogTemp: Display: WAD melee hit: raw damage 247, critical=0.
+[2026.12.10-16.54.23:025][499]LogTemp: Display: WAD melee hit: raw damage 332, critical=0.
+[2026.12.10-16.54.23:122][549]LogTemp: Display: WAD melee hit: raw damage 198, critical=0.
+[2026.12.10-16.54.23:192][587]LogTemp: Display: Legionary combat: boss health 4654, player health 4229, distance 70.1. Player V(X=-1960.93, Y=1785.33, Z=133.12), boss V(X=-1897.89, Y=1754.64, Z=149.20), ready item 201, weapon 201.
+[2026.12.10-16.54.23:192][587]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_28. Strafe 1.
+[2026.12.10-16.54.23:192][587]LogTemp: Display: Campaign combat resources: map 73, point 104, mana 1537, runes [], inventory open 0, blocking enemy None.
+[2026.12.10-16.54.23:219][599]LogTemp: Display: WAD melee hit: raw damage 244, critical=0.
+[2026.12.10-16.54.23:319][649]LogTemp: Display: WAD melee hit: raw damage 268, critical=0.
+[2026.12.10-16.54.23:416][699]LogTemp: Display: WAD melee hit: raw damage 336, critical=0.
+[2026.12.10-16.54.23:507][749]LogTemp: Display: WAD melee hit: raw damage 334, critical=0.
+[2026.12.10-16.54.23:602][799]LogTemp: Display: WAD melee hit: raw damage 202, critical=0.
+[2026.12.10-16.54.23:698][849]LogTemp: Display: WAD melee hit: raw damage 304, critical=0.
+[2026.12.10-16.54.23:770][887]LogTemp: Display: Legionary combat: boss health 5849, player health 4231, distance 70.8. Player V(X=-2158.37, Y=1719.17, Z=133.12), boss V(X=-2119.79, Y=1778.53, Z=149.35), ready item 201, weapon 201.
+[2026.12.10-16.54.23:771][887]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_19. Strafe -1.
+[2026.12.10-16.54.23:771][887]LogTemp: Display: Campaign combat resources: map 73, point 104, mana 2049, runes [], inventory open 0, blocking enemy None.
+[2026.12.10-16.54.23:795][899]LogTemp: Display: WAD melee hit: raw damage 198, critical=0.
+[2026.12.10-16.54.23:889][949]LogTemp: Display: WAD melee hit: raw damage 253, critical=0.
+[2026.12.10-16.54.23:987][999]LogTemp: Display: WAD melee hit: raw damage 282, critical=0.
+[2026.12.10-16.54.24:085][ 49]LogTemp: Display: WAD melee hit: raw damage 502, critical=1.
+[2026.12.10-16.54.24:199][ 99]LogTemp: Display: WAD melee hit: raw damage 544, critical=1.
+[2026.12.10-16.54.24:310][150]LogTemp: Display: WAD melee hit: raw damage 284, critical=0.
+[2026.12.10-16.54.24:385][187]LogTemp: Display: Legionary combat: boss health 2438, player health 3633, distance 73.3. Player V(X=-1990.26, Y=1805.13, Z=133.12), boss V(X=-2056.80, Y=1774.39, Z=149.20), ready item 201, weapon 201.
+[2026.12.10-16.54.24:385][187]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_28. Strafe -1.
+[2026.12.10-16.54.24:385][187]LogTemp: Display: Campaign combat resources: map 73, point 104, mana 2560, runes [], inventory open 0, blocking enemy None.
+[2026.12.10-16.54.24:412][199]LogTemp: Display: WAD melee hit: raw damage 284, critical=0.
+[2026.12.10-16.54.24:501][249]LogTemp: Display: WAD melee hit: raw damage 255, critical=0.
+[2026.12.10-16.54.24:592][299]LogTemp: Display: WAD melee hit: raw damage 180, critical=0.
+[2026.12.10-16.54.24:690][349]LogTemp: Display: WAD melee hit: raw damage 562, critical=1.
+[2026.12.10-16.54.24:795][399]LogTemp: Display: WAD melee hit: raw damage 209, critical=0.
+[2026.12.10-16.54.24:891][449]LogTemp: Display: WAD melee hit: raw damage 227, critical=0.
+[2026.12.10-16.54.24:963][487]LogTemp: Display: Legionary combat: boss health 895, player health 3633, distance 77.2. Player V(X=-1838.90, Y=1781.54, Z=133.12), boss V(X=-1911.41, Y=1754.91, Z=149.20), ready item 201, weapon 201.
+[2026.12.10-16.54.24:963][487]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_28. Strafe -1.
+[2026.12.10-16.54.24:963][487]LogTemp: Display: Campaign combat resources: map 73, point 104, mana 2560, runes [], inventory open 0, blocking enemy None.
+[2026.12.10-16.54.24:986][499]LogTemp: Display: WAD melee hit: raw damage 472, critical=1.
+[2026.12.10-16.54.25:078][549]LogTemp: Display: WAD melee hit: raw damage 280, critical=0.
+[2026.12.10-16.54.25:167][599]LogTemp: Display: Released source creature treasure: type 104, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.10-16.54.25:168][599]LogTemp: Display: Defeated the authored Legionary.
+[2026.12.10-16.54.25:168][599]LogTemp: Display: WAD melee hit: raw damage 548, critical=1.
+[2026.12.10-16.54.25:168][600]LogTemp: Display: L73 Walk 104 safely rejoins the same pending goal from V(X=-1886.96, Y=1682.24, Z=133.12); discarding 1002 combat samples without advancing the objective.
+[2026.12.10-16.54.25:168][600]LogTemp: Display: L73 keeps completed doorway 103 behind the player after combat; original Walk 104 retained at V(X=-1886.96, Y=1682.24, Z=133.12).
+[2026.12.10-16.54.25:263][649]LogTemp: Display: WAD melee hit: raw damage 337, critical=0.
+[2026.12.10-16.54.25:365][700]LogTemp: Display: WAD melee hit: raw damage 238, critical=0.
+[2026.12.10-16.54.25:456][749]LogTemp: Display: WAD melee hit: raw damage 250, critical=0.
+[2026.12.10-16.54.25:525][787]LogTemp: Display: Legionary combat: boss health 4567, player health 3635, distance 60.4. Player V(X=-1817.11, Y=1589.16, Z=133.12), boss V(X=-1858.31, Y=1633.30, Z=149.35), ready item 201, weapon 201.
+[2026.12.10-16.54.25:525][787]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_19. Strafe 0.
+[2026.12.10-16.54.25:525][787]LogTemp: Display: Campaign combat resources: map 73, point 104, mana 3071, runes [], inventory open 0, blocking enemy None.
+[2026.12.10-16.54.25:548][799]LogTemp: Display: WAD melee hit: raw damage 255, critical=0.
+[2026.12.10-16.54.25:640][849]LogTemp: Display: WAD melee hit: raw damage 282, critical=0.
+[2026.12.10-16.54.25:731][899]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-16.54.25:731][899]LogTemp: Display: Cast Rejuvenate. Mana 3532 -> 2532, health 2437 -> 2937.
+[2026.12.10-16.54.25:732][899]LogTemp: Display: WAD melee hit: raw damage 214, critical=0.
+[2026.12.10-16.54.25:816][949]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-16.54.25:816][949]LogTemp: Display: Cast Rejuvenate. Mana 2532 -> 1532, health 2337 -> 2837.
+[2026.12.10-16.54.25:817][949]LogTemp: Display: WAD melee hit: raw damage 682, critical=1.
+[2026.12.10-16.54.25:901][999]LogTemp: Display: WAD melee hit: raw damage 223, critical=0.
+[2026.12.10-16.54.25:902][  0]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-16.54.25:902][  0]LogTemp: Display: Cast Rejuvenate. Mana 1532 -> 532, health 2237 -> 2737.
+[2026.12.10-16.54.25:984][ 49]LogTemp: Display: WAD melee hit: raw damage 227, critical=0.
+[2026.12.10-16.54.26:047][ 87]LogTemp: Display: Legionary combat: boss health 2861, player health 2137, distance 53.8. Player V(X=-1800.35, Y=1574.01, Z=133.15), boss V(X=-1838.35, Y=1612.11, Z=149.35), ready item 201, weapon 201.
+[2026.12.10-16.54.26:048][ 87]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_19. Strafe 0.
+[2026.12.10-16.54.26:048][ 87]LogTemp: Display: Campaign combat resources: map 73, point 104, mana 532, runes [45], inventory open 0, blocking enemy None.
+[2026.12.10-16.54.26:068][ 99]LogTemp: Display: WAD melee hit: raw damage 208, critical=0.
+[2026.12.10-16.54.26:154][149]LogTemp: Display: WAD melee hit: raw damage 199, critical=0.
+[2026.12.10-16.54.26:238][199]LogTemp: Display: WAD melee hit: raw damage 341, critical=0.
+[2026.12.10-16.54.26:258][211]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.10-16.54.26:258][211]LogTemp: Display: Cast Rejuvenate. Mana 1043 -> 43, health 339 -> 839.
+[2026.12.10-16.54.26:332][249]LogTemp: Display: WAD melee hit: raw damage 354, critical=0.
+[2026.12.10-16.54.26:418][299]LogTemp: Display: WAD melee hit: raw damage 428, critical=1.
+[2026.12.10-16.54.26:434][308]LogTemp: Warning: Missing original player voice9032; no substitute played.
+[2026.12.10-16.54.26:434][308]LogTemp: Display: WAD player defeated at V(X=-1800.35, Y=1574.01, Z=133.15) by 600 damage; poison 0, flight 0.00 seconds.
+[2026.12.10-16.54.26:440][308]LogTemp: Display: WAD Creature Thing 23 defeated the player with a melee hit.
+[2026.12.10-16.54.26:441][309]LogTemp: Display: Campaign defeat at L73 pending point 104: 18 actual new drops; grounded recovery supported=0.
+[2026.12.10-16.54.26:442][309]LogTemp: Error: Native WAD walk review failed at stage 0, point 104 (X=-1800.350 Y=1574.008 Z=133.150): Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.
+[2026.12.10-16.54.26:442][309]LogTemp: Display: Native WAD port review finished

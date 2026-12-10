@@ -87,10 +87,13 @@ if ($Phase -eq 'Campaign') { $options += '-WadReviewFireWand' }
 # Windows GUI executables need an explicit process wait. Each argument is quoted
 # because Start-Process joins ArgumentList into the native command line.
 $nativeArguments = ($options | ForEach-Object { '"' + $_.Replace('"','\"') + '"' }) -join ' '
-$game = Start-Process -FilePath $executable -ArgumentList $nativeArguments -WorkingDirectory (Split-Path -Parent $executable) `
+$reviewRuntime = & (Join-Path $PSScriptRoot 'get_native_review_launch.ps1') -Executable $executable -LogPath $log
+$nativeArguments += ' ' + (($reviewRuntime.Arguments | ForEach-Object { '"' + $_.Replace('"','\"') + '"' }) -join ' ')
+$game = Start-Process -FilePath $reviewRuntime.Executable -ArgumentList $nativeArguments -WorkingDirectory (Split-Path -Parent $reviewRuntime.Executable) `
     -WindowStyle Hidden -PassThru -RedirectStandardOutput ($log + '.stdout') -RedirectStandardError ($log + '.stderr')
 $null = $game.Handle
-$processRecord = [ordered]@{phase=$Phase; processId=$game.Id; startedUtc=[DateTime]::UtcNow.ToString('o'); fixedSimulationHz=60; benchmarkUncapped=$true}
+$processRecord = [ordered]@{phase=$Phase; processId=$game.Id; startedUtc=[DateTime]::UtcNow.ToString('o'); fixedSimulationHz=60; benchmarkUncapped=$true
+    launchExecutable=$reviewRuntime.Executable;launchExecutableSha256=$reviewRuntime.ExecutableSha256;launchRecord=$reviewRuntime.RecordPath}
 if ($Phase -eq 'Reload') {
     # The campaign manifest remains immutable. Record both runner revisions
     # because acceptance can be hardened after the campaign was launched.

@@ -1,0 +1,12 @@
+﻿{
+    "passed":  true,
+    "processId":  34320,
+    "executable":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "exeSha256":  "B76D27DB5D061E0454E5C1B0E8CC857B370566252E821ED35B6CE52464386839",
+    "exitCode":  0,
+    "messagingTransportStartups":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\StableRuntime-NetworkSmoke.log",
+    "launchRecord":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\StableRuntime-NetworkSmoke-ea1c0e23c5b9480dab0e04ad45596e44.json",
+    "profile":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewProfiles\\NetworkSmoke-a90100e21f634df79154453183b4b891",
+    "firewallSettingsChanged":  false
+}

@@ -1,0 +1,22 @@
+﻿{
+    "passed":  true,
+    "firstExecutable":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "secondExecutable":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "executableSha256":  "B76D27DB5D061E0454E5C1B0E8CC857B370566252E821ED35B6CE52464386839",
+    "archiveCount":  5,
+    "immutableSourceVerified":  true,
+    "sourceHardlinkNames":  [
+                                "\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L73Rejoin-20261210\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe"
+                            ],
+    "runtimeHardlinkNames":  [
+                                 "\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe"
+                             ],
+    "sourceAndRuntimeOnSeparateVolumes":  true,
+    "stagingCalls":  3,
+    "gameLaunched":  false,
+    "firewallChanged":  false,
+    "oldProjectStagingDeleted":  false,
+    "callerLastExitCodePreserved":  true,
+    "callerExitCodeBefore":  37,
+    "callerExitCodeAfter":  37
+}

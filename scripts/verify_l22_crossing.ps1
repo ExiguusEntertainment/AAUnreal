@@ -32,7 +32,9 @@ function Run-Case([string]$Label,[string]$Profile,[string]$Slot,[bool]$Observe) 
     $options=@("/Game/Maps/L22`?WadLoad=$Slot",'-unattended','-nop4','-nosplash','-NoEOS','-nosound','-nullrhi','-FixedSeed','-benchmark','-UseFixedTimeStep','-FPS=60','-stdout','-FullStdOutLogOutput',"-UserDir=$($Profile.Replace('\','/'))","-abslog=$($log.Replace('\','/'))",'-TestExit=Native WAD port review finished',"-ExecCmds=AA.ExportNativeWadPortReview namedquestl22crossing $($output.Replace('\','/')) 512")
     if($Observe){$options+='-WadL22CrossingObserveOnly'}
     $arguments=($options | ForEach-Object {'"'+$_+'"'}) -join ' '
-    $game=Start-Process -FilePath $exe -ArgumentList $arguments -WorkingDirectory (Split-Path -Parent $exe) -WindowStyle Hidden -PassThru -RedirectStandardOutput ($log+'.stdout') -RedirectStandardError ($log+'.stderr')
+    $reviewRuntime = & (Join-Path $PSScriptRoot 'get_native_review_launch.ps1') -Executable $exe -LogPath $log
+    $arguments += ' ' + (($reviewRuntime.Arguments | ForEach-Object { '"' + $_.Replace('"','\"') + '"' }) -join ' ')
+    $game = Start-Process -FilePath $reviewRuntime.Executable -ArgumentList $arguments -WorkingDirectory (Split-Path -Parent $reviewRuntime.Executable) -WindowStyle Hidden -PassThru -RedirectStandardOutput ($log+'.stdout') -RedirectStandardError ($log+'.stderr')
     $null=$game.Handle;$deadline=[DateTime]::UtcNow.AddMinutes($(if($Observe){6}else{2}))
     @{processId=$game.Id;profile=$Profile;slot=$Slot;observeOnly=$Observe;startedUtc=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json | Set-Content "$evidence/$Label-process.json" -Encoding UTF8
     try{while(!$game.WaitForExit(1000)){if([DateTime]::UtcNow -gt $deadline){throw 'Focused crossing phase deadline exceeded'}};$exitCode=$game.ExitCode}

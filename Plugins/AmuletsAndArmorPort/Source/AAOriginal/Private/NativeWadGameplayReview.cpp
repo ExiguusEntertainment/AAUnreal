@@ -46,6 +46,7 @@
 #include "NativeWadRestReview.h"
 #include "NativeWadSpellRetryReview.h"
 #include "NativeWadPersistenceRetry.h"
+#include "NativeWadDoorTraversalReview.h"
 #include "NativeWadTownLedger.h"
 #include "Json.h"
 #include "Sound/SoundWave.h"
@@ -1715,12 +1716,12 @@ namespace
         {ECampaignAction::Walk, {1088, 254, 0}}, {ECampaignAction::Use, {1088, 224, 72}},
         {ECampaignAction::OpenDoor, {0, 0, 70}, 96}, {ECampaignAction::Walk, {1088, -202, 0}},
         {ECampaignAction::Walk, {1026, -272, 0}}, {ECampaignAction::Walk, {1010, -392, 0}},
-        {ECampaignAction::Walk, {890, -423, 0}}, {ECampaignAction::Use, {864, -448, 72}},
+        {ECampaignAction::Walk, {864, -416, 0}}, {ECampaignAction::Use, {864, -448, 72}},
         {ECampaignAction::OpenDoor, {0, 0, 70}, 107}, {ECampaignAction::Walk, {864, -528, 0}},
         {ECampaignAction::Use, {864, -560, 64}},
         {ECampaignAction::Ceiling, {0, 0, 108}, 102, TEXT("L153's first switch opens the passage to the key doors")},
         {ECampaignAction::Walk, {864, -490, 0}}, {ECampaignAction::Use, {864, -464, 72}},
-        {ECampaignAction::OpenDoor, {0, 0, 70}, 107}, {ECampaignAction::Walk, {906, -416, 0}},
+        {ECampaignAction::OpenDoor, {0, 0, 70}, 107}, {ECampaignAction::Walk, {864, -416, 0}},
         {ECampaignAction::Walk, {1002, -400, 0}}, {ECampaignAction::Walk, {1042, -240, 0}},
         {ECampaignAction::Walk, {1088, -176, 0}}, {ECampaignAction::Walk, {1088, 173, 0}},
         {ECampaignAction::Use, {1088, 208, 72}}, {ECampaignAction::OpenDoor, {0, 0, 70}, 96},
@@ -8041,6 +8042,41 @@ namespace
             }
         }
 
+        enum class ERecentDoorRecovery { Clear, Waiting, Failed };
+        ERecentDoorRecovery RecoverRecentCampaignDoor(ANativeWadLevel& Level, ANativeWadPlayer& Player, const FCampaignAction& Step)
+        {
+            if (Step.Action != ECampaignAction::Walk || CampaignRecentDoor == INDEX_NONE
+                || CampaignRecentDoorWorld.Get() != Player.GetWorld() || CampaignRecentDoorWalkPoint != NextPoint)
+            { return ERecentDoorRecovery::Clear; }
+            FHitResult Blocked;
+            const FVector View = Player.GetPawnViewLocation();
+            const FVector Direction = (FVector(Step.Target.X, Step.Target.Y, View.Z) - View).GetSafeNormal();
+            const double RequiredCeiling = Level.GetActorTransform().InverseTransformPosition(Player.GetActorLocation()
+                + FVector::UpVector * Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight()).Z + 2.0;
+            FVector2D Heights;
+            if (!SweepCampaignWalkObstacle(Player, Step, Blocked) || Blocked.GetActor() != &Level
+                || !Level.GetDoors().ContainsByPredicate([this](const FAAWadNativeDoor& Entry) { return Entry.Sector == CampaignRecentDoor; })
+                || !Level.GetSectorSurfaceHeights(CampaignRecentDoor, Heights) || Heights.Y >= RequiredCeiling
+                || Level.FindDoorFromView(View, Direction, 112.0, &Player) != CampaignRecentDoor)
+            { return ERecentDoorRecovery::Clear; }
+            ClearCampaignCombatMovement(Player); Stop(Player);
+            const double Now = Player.GetWorld()->GetTimeSeconds();
+            if (Now >= CampaignRecentDoorNextUse)
+            {
+                if (CampaignRecentDoorRetries >= 12)
+                {
+                    Finish(&Player, *FString::Printf(TEXT("the crossing exhausted twelve normal E retries for timed door %d"), CampaignRecentDoor));
+                    return ERecentDoorRecovery::Failed;
+                }
+                Aim(Player, View + Direction * 112.0); Press(Player, EKeys::E);
+                ++CampaignRecentDoorRetries; CampaignRecentDoorNextUse = Now + 0.4;
+                UE_LOG(LogTemp, Display, TEXT("L%d crossing retries timed door %d with normal E (attempt %d, ceiling %.2f, required %.2f); actual component %s contact %s."),
+                    CampaignRoute->Map, CampaignRecentDoor, CampaignRecentDoorRetries, Heights.Y, RequiredCeiling,
+                    *GetNameSafe(Blocked.GetComponent()), *Blocked.ImpactPoint.ToCompactString());
+            }
+            return ERecentDoorRecovery::Waiting;
+        }
+
         bool TickCampaignAction(ANativeWadLevel& Level, ANativeWadPlayer& Player, const FCampaignAction& Step)
         {
             switch (Step.Action)
@@ -8359,39 +8395,9 @@ namespace
                         }
                     }
                 }
-                // Combat can outlast a door's holding time. Associate only the
-                // immediately preceding completed OpenDoor with this Walk, and
-                // require both physical blockage and the normal E ray to agree.
-                if (CampaignRecentDoor != INDEX_NONE && CampaignRecentDoorWorld.Get() == Player.GetWorld()
-                    && CampaignRecentDoorWalkPoint == NextPoint)
-                {
-                    FHitResult Blocked;
-                    const FVector View = Player.GetPawnViewLocation();
-                    const FVector Direction = (FVector(Step.Target.X, Step.Target.Y, View.Z) - View).GetSafeNormal();
-                    const double RequiredCeiling = Level.GetActorTransform().InverseTransformPosition(Player.GetActorLocation()
-                        + FVector::UpVector * Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight()).Z + 2.0;
-                    FVector2D Heights;
-                    if (SweepCampaignWalkObstacle(Player, Step, Blocked) && Blocked.GetActor() == &Level
-                        && Level.GetDoors().ContainsByPredicate([this](const FAAWadNativeDoor& Entry) { return Entry.Sector == CampaignRecentDoor; })
-                        && Level.GetSectorSurfaceHeights(CampaignRecentDoor, Heights) && Heights.Y < RequiredCeiling
-                        && Level.FindDoorFromView(View, Direction, 112.0, &Player) == CampaignRecentDoor)
-                    {
-                        Stop(Player);
-                        const double Now = Player.GetWorld()->GetTimeSeconds();
-                        if (Now >= CampaignRecentDoorNextUse)
-                        {
-                            if (CampaignRecentDoorRetries >= 12)
-                            { return Finish(&Player, *FString::Printf(TEXT("the crossing exhausted twelve normal E retries for timed door %d"), CampaignRecentDoor)); }
-                            Aim(Player, View + Direction * 112.0);
-                            Press(Player, EKeys::E);
-                            ++CampaignRecentDoorRetries;
-                            CampaignRecentDoorNextUse = Now + 0.4;
-                            UE_LOG(LogTemp, Display, TEXT("L%d crossing retries timed door %d with normal E (attempt %d, ceiling %.2f, required %.2f)."),
-                                CampaignRoute->Map, CampaignRecentDoor, CampaignRecentDoorRetries, Heights.Y, RequiredCeiling);
-                        }
-                        return false;
-                    }
-                }
+                // Reuse the same physically checked, capped ordinary-E recovery
+                // for every crossing; L153 also invokes it before proximity combat.
+                if (RecoverRecentCampaignDoor(Level, Player, Step) != ERecentDoorRecovery::Clear) { return false; }
                 // Walk uses a positive Index only for an authored arrival
                 // tolerance; all ordinary routes keep the default tolerance.
                 return WalkTo(Player, FVector2D(Step.Target), Step.Index > 0 ? Step.Index : 0.0);
@@ -8886,7 +8892,7 @@ namespace
                 const FVector2D DoorCenter = (FarSide + Step.Destination) * 0.5;
                 const FVector2D Across = (FarSide - Step.Destination).GetSafeNormal();
                 const FVector2D Location(Player.GetActorLocation());
-                if (FVector2D::DotProduct(Location - DoorCenter, Across) >= 8.0)
+                if (NativeWadDoorTraversalReview::HasClearedExit(Step.Destination, FarSide, Location))
                 {
                     return WalkTo(Player, FarSide);
                 }
@@ -8917,10 +8923,21 @@ namespace
             case ECampaignAction::OpenDoor:
             {
                 FVector2D Heights;
-                return Level.GetSectorSurfaceHeights(Step.Index, Heights)
+                bool Ready = Level.GetSectorSurfaceHeights(Step.Index, Heights)
                     && (Step.Action == ECampaignAction::OpenDoor ? Heights.Y - Heights.X >= Step.Target.Z
                         : Step.Action == ECampaignAction::CeilingAtMost ? Heights.Y <= Step.Target.Z
                         : FMath::IsNearlyEqual(Step.Action == ECampaignAction::Floor ? Heights.X : Heights.Y, Step.Target.Z, 0.01));
+                if (Ready && CampaignRoute->Map == 153 && Step.Action == ECampaignAction::OpenDoor && Step.Index == 107)
+                {
+                    const auto* DoorData = Level.GetDoors().FindByPredicate([](const FAAWadNativeDoor& Entry) { return Entry.Sector == 107; });
+                    Ready = DoorData && Heights.Y >= DoorData->OpenZ - 0.01;
+                    if (Ready)
+                    {
+                        UE_LOG(LogTemp, Display, TEXT("Verified L153 door 107 fully opened: floor %.2f ceiling %.2f; source gap %.2f, imported open ceiling %.2f."),
+                            Heights.X, Heights.Y, Heights.Y - Heights.X, DoorData->OpenZ);
+                    }
+                }
+                return Ready;
             }
             case ECampaignAction::VariableEquals:
             {
@@ -9595,6 +9612,34 @@ namespace
                 return true;
             }
             TConstArrayView<FCampaignAction> Actions = CampaignRoute->Actions;
+            if (bNamedCampaign && CampaignRoute->Map == 73 && NextPoint == 0 && !bCampaignArrivedInRun
+                && FParse::Param(FCommandLine::Get(), TEXT("WadReviewL73DoorResume")))
+            {
+                if (FString(Current.URL.GetOption(TEXT("WadLoad="), TEXT(""))) != TEXT("NativeWadCampaignFailureReview")
+                    || !FVector2D(Player.GetActorLocation()).Equals({-1525.656, 1135.986}, 2.0)
+                    || Player.IsDefeated() || Player.GetCharacterClass() != NativeWadRules::PriestClass
+                    || Actions.Num() <= 89 || Actions[88].Action != ECampaignAction::CrossDoor
+                    || !NativeWadDoorTraversalReview::HasClearedExit(Actions[88].Destination,
+                        FVector2D(Actions[88].Target), FVector2D(Player.GetActorLocation())))
+                { return Finish(&Player, TEXT("L73 continuation requires its actual post-combat exit-side failure checkpoint")); }
+                NextPoint = 89;
+                UE_LOG(LogTemp, Display, TEXT("Resumed the actual L73 post-combat failure at %s; completed doorway 88 remains behind the player, original Walk 89 retained."),
+                    *Player.GetActorLocation().ToCompactString());
+            }
+            if (bNamedCampaign && CampaignRoute->Map == 153 && NextPoint == 0 && !bCampaignArrivedInRun
+                && FParse::Param(FCommandLine::Get(), TEXT("WadReviewL153DoorResume")))
+            {
+                FVector2D L153DoorHeights = FVector2D::ZeroVector;
+                if (FString(Current.URL.GetOption(TEXT("WadLoad="), TEXT(""))) != TEXT("NativeWadCampaignFailureReview")
+                    || !FVector2D(Player.GetActorLocation()).Equals({891.798, -422.983}, 2.0)
+                    || !Level->GetSectorSurfaceHeights(107, L153DoorHeights) || !FMath::IsNearlyEqual(L153DoorHeights.X, 32.0, 0.1)
+                    || !FMath::IsNearlyEqual(L153DoorHeights.Y, 32.0, 0.1) || Player.IsDefeated()
+                    || Player.GetCharacterClass() != NativeWadRules::PriestClass || Actions.Num() <= 42)
+                { return Finish(&Player, TEXT("L153 door continuation requires its actual closed-door failure checkpoint")); }
+                NextPoint = 39;
+                UE_LOG(LogTemp, Display, TEXT("Resumed the actual L153 closed-door failure at %s, door 107 floor %.2f ceiling %.2f; walking to the checked centerline."),
+                    *Player.GetActorLocation().ToCompactString(), L153DoorHeights.X, L153DoorHeights.Y);
+            }
             if (bNamedCampaign && CampaignRoute->Map == 60 && NextPoint == 0 && !bCampaignArrivedInRun
                 && FParse::Param(FCommandLine::Get(), TEXT("WadReviewL60LavaRetry")))
             {
@@ -9888,6 +9933,12 @@ namespace
                         &&(Step.Target.Y==5120||Step.Target.Y==5320)));
             const bool bTimedGateWindow=Step.Label&&(FCString::Strcmp(Step.Label,TEXT("L41 timed gate sprint"))==0
                 ||FCString::Strcmp(Step.Label,TEXT("L52 timed gate crossing"))==0||CrusherRetreat);
+            if (CampaignRoute->Map == 153)
+            {
+                const auto DoorRecovery = RecoverRecentCampaignDoor(**Level, Player, Step);
+                if (DoorRecovery == ERecentDoorRecovery::Failed) { return false; }
+                if (DoorRecovery == ERecentDoorRecovery::Waiting) { RouteCombatTarget.Reset(); return true; }
+            }
             if(!bLiftWindow&&!bTimedGateWindow&&ProtectCampaignFromElements(Player)){return true;}
             if (Step.Action == ECampaignAction::Walk && LighthouseTarget.IsValid()
                 && IsOptionalCampaignWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
@@ -10002,6 +10053,15 @@ namespace
                         if (bCombatBacking) { SendKey(Player, EKeys::S, IE_Released); bCombatBacking = false; }
                         SetCombatStrafe(Player, 0);
                         Player.GetCharacterMovement()->StopMovementImmediately();
+                        const auto& CompletedDoor = Actions[NextPoint - 1];
+                        if (NativeWadDoorTraversalReview::HasClearedExit(CompletedDoor.Destination,
+                            FVector2D(CompletedDoor.Target), FVector2D(Player.GetActorLocation())))
+                        {
+                            bCampaignActionStarted = false; CampaignStepTime = -1.0;
+                            UE_LOG(LogTemp, Display, TEXT("L73 keeps completed doorway %d behind the player after combat; original Walk %d retained at %s."),
+                                NextPoint - 1, NextPoint, *Player.GetActorLocation().ToCompactString());
+                            return true;
+                        }
                         --NextPoint;
                         bCampaignActionStarted = false;
                         CampaignStepTime = -1.0;
@@ -10019,7 +10079,9 @@ namespace
                     || (CampaignRoute->Map == 61 && Step.Action == ECampaignAction::Jump)))
             {
                 const FVector Location = Player.GetActorLocation();
-                ANativeWadGuardian* Nearby = RouteCombatTarget.Get();
+                ANativeWadGuardian* const ActualGargoyleBlocker = CampaignRoute->Map == 153
+                    ? CloseCampaignMeleePathBlocker(Player, Step) : nullptr;
+                ANativeWadGuardian* Nearby = CampaignRoute->Map == 153 ? ActualGargoyleBlocker : RouteCombatTarget.Get();
                 const double CombatSelectionRadius = CampaignRoute->Map == 70 ? 120.0
                     : CampaignRoute->Map == 61 ? 250.0 : 100.0;
                 const double CombatRetentionRadius = CampaignRoute->Map == 70 ? 160.0
@@ -10035,6 +10097,7 @@ namespace
                     {
                         const FVector Offset = Target->GetActorLocation() - Location;
                         if (Target->GetSourceType() == ThreatType && !Target->IsDefeated() && !Target->IsHidden()
+                            && (CampaignRoute->Map != 153 || *Target == ActualGargoyleBlocker)
                             && Offset.SizeSquared2D() < Closest && FMath::Abs(Offset.Z) < (CampaignRoute->Map == 61 ? 120.0 : 45.0) && Target->CanSeePlayer(Player))
                         {
                             Nearby = *Target;
@@ -18521,6 +18584,18 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
         Review->bNamedCampaign = true;
         Review->NamedStage = 6;
         UE_LOG(LogTemp, Display, TEXT("Enabled named controller tactics for an isolated earned-checkpoint diagnostic only; this run does not prove campaign continuity."));
+    }
+    if (FParse::Param(FCommandLine::Get(), TEXT("WadReviewContinueCampaign")))
+    {
+        const bool L153Resume = Mode == TEXT("campaignl153chain") && FParse::Param(FCommandLine::Get(), TEXT("WadReviewL153DoorResume"));
+        const bool L73Resume = Mode == TEXT("campaignl73chain") && FParse::Param(FCommandLine::Get(), TEXT("WadReviewL73DoorResume"));
+        if (!bNamedTacticsDiagnostic || (!L153Resume && !L73Resume)
+            || !World || !World->GetMapName().EndsWith(L153Resume ? TEXT("L153") : TEXT("L73"))
+            || FString(World->URL.GetOption(TEXT("WadLoad="), TEXT(""))) != TEXT("NativeWadCampaignFailureReview")) { return false; }
+        Review->bWholeCampaign = true; Review->bFreshCampaign = false;
+        Review->bCampaignChain = true; Review->bNamedSuppliesPrepared = true;
+        NativeWadTownLedger::Begin(*World);
+        UE_LOG(LogTemp, Display, TEXT("Continuing the earned campaign remainder from a guarded failure; final fresh campaign proof remains separate."));
     }
     if (Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal") || bL22Crossing || bL22Finish)
     { Review->NamedStage=6;Review->bNamedSuppliesPrepared=true;Review->bNamedRavineRested=true;Review->bNamedRavineResume=true; }

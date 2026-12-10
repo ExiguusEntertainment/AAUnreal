@@ -1,0 +1,140 @@
+﻿{
+    "passed":  false,
+    "complete":  false,
+    "phase":  "campaign remainder and Andrew journey",
+    "error":  "Missing, duplicate or out-of-order original quest reward in the continuation.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-CampaignRemainder-20261210-01Profile",
+    "scope":  "Actual earned Fresh15 L153 closed-door failure continuation through the rest of Elmore and quests 3 through 6. Controller continuation only: not a fresh campaign, independent reload, or passed campaign-observer proof. Original checkpoint bytes are copied unchanged; no supplied position or resources.",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-10T16:40:22.0390256Z",
+    "actualSourcePlayerOptions":  {
+                                      "WadHealth":  3470,
+                                      "WadMana":  5010,
+                                      "WadClass":  4,
+                                      "WadCharacterSlot":  0,
+                                      "WadXP":  124461
+                                  },
+    "sourceCheckpointFiles":  [
+                                  {
+                                      "name":  "NativeWadCampaignFailureReview.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Source\\NativeWadCampaignFailureReview.sav",
+                                      "sha256":  "742177A7FCE96B7BDEA72CFB83E80A7284D4020827F978AF1C30CDC7081AA42D"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacter0.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Source\\NativeWadCharacter0.sav",
+                                      "sha256":  "742177A7FCE96B7BDEA72CFB83E80A7284D4020827F978AF1C30CDC7081AA42D"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacterRoster.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Source\\NativeWadCharacterRoster.sav",
+                                      "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                                  }
+                              ],
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\CampaignRemainder-20261210-01-Journey.log",
+    "logSha256":  "2DA3A2569E41C215B49C00379B35A216CF0C69AB92F04C5D09FD4AAE21CFE1E7",
+    "restoredL153":  true,
+    "resumedActualDoorFailure":  true,
+    "door107Evidence":  true,
+    "normalDoor107RetryObserved":  true,
+    "exiguusDefeated":  true,
+    "actualOrb955Collected":  true,
+    "actualL72WandDamage":  false,
+    "nativeCompletion":  true,
+    "defeatLogCount":  0,
+    "failedPhase":  "campaign remainder and Andrew journey",
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCampaignFailureReview.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCampaignFailureReview.sav",
+                                "sha256":  "9B462067446D69BE3287E63B19EC329A0EEF1D9081DF399F996D79734A207204"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL10Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL10Review.sav",
+                                "sha256":  "7CA6BC876B3A6A89F579F33E09AEE73EDDEF598BFFADA20C6DCCEBAE19D37507"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL12Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL12Review.sav",
+                                "sha256":  "AA46597645B49F67AA981373EE17E74FF801C0199C50D00640C5E648B1541C10"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL231Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL231Review.sav",
+                                "sha256":  "35B1CE2FB084D6C23068FE734FA5A55487E015638FE954AA2E9AE0D43F5ACEC6"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL41Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL41Review.sav",
+                                "sha256":  "779EF96082AF5075800EBBAAEDA668848D2169C527AD0D5F811A4FE5D4EB22E4"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL44Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL44Review.sav",
+                                "sha256":  "6CD3958E2B94358289DEA804649F9F8094456A82670F20D1CC4E6DAEB5078B8B"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL51Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL51Review.sav",
+                                "sha256":  "B2C391879854068001ABF2E0A4AB7AE4BB35A82E7DC4FFC59A7237E78C4EFE01"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL52Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL52Review.sav",
+                                "sha256":  "D846CCDDA1F766B42F0AC6BA23E2C509ABAEE72D23DC95889749597445EE01A2"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL73Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL73Review.sav",
+                                "sha256":  "AF7F53380195D12E1D78F1E566FB614E46CD684E142DD0BEB9C685D0BC4ED6E2"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL74Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL74Review.sav",
+                                "sha256":  "C2628F2E183B48D369EB224F1E450AE1E8EA1DB4F2A429586CB56551208027AB"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL75Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL75Review.sav",
+                                "sha256":  "572F291FA0E22C97A5E427E9291A9BD418351B1B16410AD5AB4C4A1CFF4F315B"
+                            },
+                            {
+                                "name":  "NativeWadCampaignTown1Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCampaignTown1Review.sav",
+                                "sha256":  "25A4C08667E7658891E470FFDF25DFC325B9ADBA46D679DE5B12A00E08C6B653"
+                            },
+                            {
+                                "name":  "NativeWadCampaignTown2Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCampaignTown2Review.sav",
+                                "sha256":  "C5BE17DBFC116A43A99E3D271E388473B82FFF209D579487DEA8A25002B1FFAA"
+                            },
+                            {
+                                "name":  "NativeWadCampaignTown3Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCampaignTown3Review.sav",
+                                "sha256":  "9A357CFE57B0A9159F05E5D90220D07F062EE4E102FB54AFA69976FFD0E7756C"
+                            },
+                            {
+                                "name":  "NativeWadCampaignTown4Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCampaignTown4Review.sav",
+                                "sha256":  "16D4246C63AD8C47B3AF221F5D8425C7E665538A45B395256C89F86D60480E4E"
+                            },
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "9B462067446D69BE3287E63B19EC329A0EEF1D9081DF399F996D79734A207204"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-01\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "finishedUtc":  "2026-12-10T16:46:38.3827092Z"
+}

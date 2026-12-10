@@ -45,7 +45,9 @@ function Run-Phase([string]$Label,[string]$Map,[string]$Slot,[string]$Mode,[stri
     $options=@("$Map`?WadLoad=$Slot",'-unattended','-nop4','-nosplash','-NoEOS','-nosound',$renderer,'-FixedSeed','-benchmark','-UseFixedTimeStep','-FPS=60','-ResX=640','-ResY=400','-stdout','-FullStdOutLogOutput',"-UserDir=$($profile.Replace('\','/'))","-abslog=$($log.Replace('\','/'))",'-TestExit=Native WAD port review finished',"-ExecCmds=AA.ExportNativeWadPortReview $Mode $($output.Replace('\','/')) 512")
     if($Ordinal -gt 0){$options+=@('-WadReviewNamedTactics',"-WadPreparationRepeat=$Ordinal")}
     $native=($options | ForEach-Object {'"'+$_.Replace('"','\"')+'"'}) -join ' '
-    $game=Start-Process -FilePath $exe -ArgumentList $native -WorkingDirectory (Split-Path -Parent $exe) -WindowStyle Hidden -PassThru -RedirectStandardOutput ($log+'.stdout') -RedirectStandardError ($log+'.stderr')
+    $reviewRuntime = & (Join-Path $PSScriptRoot 'get_native_review_launch.ps1') -Executable $exe -LogPath $log
+    $native += ' ' + (($reviewRuntime.Arguments | ForEach-Object { '"' + $_.Replace('"','\"') + '"' }) -join ' ')
+    $game = Start-Process -FilePath $reviewRuntime.Executable -ArgumentList $native -WorkingDirectory (Split-Path -Parent $reviewRuntime.Executable) -WindowStyle Hidden -PassThru -RedirectStandardOutput ($log+'.stdout') -RedirectStandardError ($log+'.stderr')
     $null=$game.Handle
     @{phase=$Label;processId=$game.Id;startedUtc=[DateTime]::UtcNow.ToString('o');renderer=$renderer;replayOrdinal=$Ordinal} | ConvertTo-Json | Set-Content (Join-Path $evidence "$Label-process.json") -Encoding UTF8
     $deadline=[DateTime]::UtcNow.AddMinutes($(if($Ordinal -gt 0){8}else{5}))

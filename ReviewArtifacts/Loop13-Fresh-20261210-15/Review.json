@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "scope": "Incomplete continuous fresh campaign. Two distinct original quests and two additional Andrew funding replays succeeded; all six Elmore map arrivals were saved through L153. Elmore was not completed: the alive player stalled on an acquired Gargoyle behind a reclosed door. No Orb954 turn-in, full campaign or final reload is claimed.",
+  "source_commit": "7a930394f46348171c2dc825eacf4219464688da",
+  "executable_sha256": "0292A7A9E517D35D3851E6FC57C357A4A63205A4FFF5475F01B2ACBB9FFE000E",
+  "persisted_provenance": {
+    "file": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-15/Loop13-campaign-state.json",
+      "sha256": "1b8ca012f91f85ff9e6a2f25d7e64f0540aed5204fbddf15be458484fbbf7454"
+    },
+    "ordered_map_entries": [
+      30,
+      301,
+      531,
+      31,
+      22,
+      25,
+      20,
+      60,
+      25,
+      20,
+      60,
+      25,
+      20,
+      60,
+      64,
+      65,
+      34,
+      151,
+      152,
+      153
+    ],
+    "map_entry_count": 20,
+    "unique_map_count": 14,
+    "successful_return_runs": [
+      {
+        "quest": 0,
+        "run": 0,
+        "last_map": 22,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          30,
+          301,
+          531,
+          31,
+          22
+        ],
+        "gold_reward": 10,
+        "xp_reward": 0,
+        "xp_before": 42035,
+        "wallet_before": 5,
+        "xp_after": 42035,
+        "wallet_after": 1005
+      },
+      {
+        "quest": 1,
+        "run": 1,
+        "last_map": 60,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          25,
+          20,
+          60
+        ],
+        "gold_reward": 20,
+        "xp_reward": 0,
+        "xp_before": 51400,
+        "wallet_before": 705,
+        "xp_after": 51400,
+        "wallet_after": 2705
+      },
+      {
+        "quest": 1,
+        "run": 2,
+        "last_map": 60,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          25,
+          20,
+          60
+        ],
+        "gold_reward": 20,
+        "xp_reward": 0,
+        "xp_before": 54525,
+        "wallet_before": 2705,
+        "xp_after": 54525,
+        "wallet_after": 4705
+      },
+      {
+        "quest": 1,
+        "run": 3,
+        "last_map": 60,
+        "succeeded": true,
+        "objective_owned_before_return": true,
+        "objective_count_before": 1,
+        "objective_count_after": 0,
+        "maps": [
+          25,
+          20,
+          60
+        ],
+        "gold_reward": 20,
+        "xp_reward": 0,
+        "xp_before": 60119,
+        "wallet_before": 4705,
+        "xp_after": 60119,
+        "wallet_after": 6705
+      }
+    ],
+    "successful_return_run_count": 4,
+    "distinct_successful_quest_ids": [
+      0,
+      1
+    ],
+    "actual_additional_Andrew_funding_replays": 2,
+    "Elmore_saved_map_arrivals": [
+      64,
+      65,
+      34,
+      151,
+      152,
+      153
+    ],
+    "Elmore_quest_completed": false,
+    "observed_defeats": [
+      {
+        "quest": 0,
+        "run": 0,
+        "map": 22,
+        "revived": true,
+        "xp": 32111,
+        "wallet_after_defeat": 0,
+        "bank": 0,
+        "wallet_after_revival": 0
+      }
+    ],
+    "completed_same_world_recoveries": 1,
+    "persisted_error_field": ""
+  },
+  "failure": {
+    "map": 153,
+    "stage": 0,
+    "point": 42,
+    "pending_action": "Walk",
+    "pending_target": [
+      864,
+      -528
+    ],
+    "actual_position": [
+      891.798,
+      -422.983,
+      61.15
+    ],
+    "native_log": "[2026.12.10-16.21.22:125][ 73]LogTemp: Error: Native WAD walk review failed at stage 0, point 42 (X=891.798 Y=-422.983 Z=61.150): L153 could not clear WAD Creature Thing 425. Creature health 5000, player health 3470.",
+    "saved_player_health": 3470,
+    "saved_player_mana": 5010,
+    "saved_player_xp": 124461,
+    "alive": true,
+    "creature_thing": 425,
+    "creature_full_source_type": 1007,
+    "last_creature_health": 5000,
+    "last_creature_position": [
+      870.53,
+      -496.25,
+      102.85
+    ],
+    "reported_aim_blocker": "NativeWadLevel BoxComponent_515",
+    "reported_close_blocking_enemy": "None",
+    "normal_failure_save_succeeded": true,
+    "canonical_identical_to_failure_checkpoint": true,
+    "scope": "Native stop was the ninety-second retained-fight limit, not an authored save refusal or exhausted health/mana."
+  },
+  "read_only_route_assessment": {
+    "preceding_actions": [
+      {
+        "point": 40,
+        "action": "Use",
+        "target": [
+          864,
+          -448,
+          72
+        ]
+      },
+      {
+        "point": 41,
+        "action": "OpenDoor",
+        "sector": 107
+      },
+      {
+        "point": 42,
+        "action": "Walk",
+        "target": [
+          864,
+          -528
+        ]
+      }
+    ],
+    "saved_current_sector_heights": {
+      "102": [
+        32.0,
+        32.0
+      ],
+      "103": [
+        32.0,
+        200.0
+      ],
+      "106": [
+        32.0,
+        200.0
+      ],
+      "107": [
+        32.0,
+        32.0
+      ]
+    },
+    "source_portal_edges": [
+      {
+        "line": 574,
+        "a": [
+          896,
+          -448
+        ],
+        "b": [
+          832,
+          -448
+        ],
+        "sectors": [
+          103,
+          107
+        ]
+      },
+      {
+        "line": 578,
+        "a": [
+          832,
+          -464
+        ],
+        "b": [
+          896,
+          -464
+        ],
+        "sectors": [
+          106,
+          107
+        ]
+      }
+    ],
+    "source_authored_Thing425": {
+      "XY": [
+        864,
+        -518
+      ],
+      "type": 1007
+    },
+    "diagnosis": "Sector107 is closed at32/32 in the actual failure save. The player-to-creature segment crosses its original portal edges. Initial threat selection requires CanSeePlayer, but cached retention checks type/alive/radius200/Zdelta45 without rechecking visibility. A previously acquired creature is therefore retained behind the reclosed gate.",
+    "limitation": "The Gargoyle lies near the eventual passage and pending goal; this audit does not claim it can be ignored once the door is open. Normal timed-door reopening/traversal should be allowed to run before recommitting an occluded fight. BoxComponent515 is a runtime component name, not asserted to equal source line515."
+  },
+  "archived_aliases": [
+    "NativeWadCampaignFailureReview",
+    "NativeWadCharacter0",
+    "NativeWadCharacterRoster",
+    "NativeWadCampaignTown1Review",
+    "NativeWadFreshCampaignTown0",
+    "NativeWadCampaignL64Review",
+    "NativeWadCampaignL65Review",
+    "NativeWadCampaignL34Review",
+    "NativeWadCampaignL151Review",
+    "NativeWadCampaignL152Review",
+    "NativeWadCampaignL153Review",
+    "NativeWadCampaignL60Review",
+    "NativeWadCampaignL34ReturnReview"
+  ],
+  "checkpoint_sources_unchanged": true,
+  "existing_evidence_files_unchanged": true,
+  "evidence": {
+    "native_log": {
+      "path": "Saved/Logs/Loop13-Fresh-20261210-15-Campaign.log",
+      "sha256": "ec0a9a76364dbcaf834fe5f668e20e1e3bbffc51f4802c3008fef7304a21b1fc"
+    },
+    "filtered_events": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-15/Events.log",
+      "sha256": "38ea36653f255028ae31bb78e248d8c001132ddd8d60a0918ba4d9d0f7cf0998"
+    },
+    "filtered_event_lines": 4270,
+    "save_hashes": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-15/SaveHashes.json",
+      "sha256": "aa931c580abd993c4538523fc1fe69bcd7405f702e3de550a8c6c85ed7dc1d8a"
+    },
+    "invocation": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-15/Invocation.json",
+      "sha256": "be42bd49c61bf57860e09e839d332fcb2a011ffb45f9e7d7e90926ea3a5f34c7"
+    },
+    "process": {
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-15/Campaign-process.json",
+      "sha256": "c7cd31e71be6134bd2689ff00684c15fe4f299ac3964af30a38bedd9e2e4ba40"
+    }
+  },
+  "final_reload_performed": false,
+  "archived_utc": "2026-12-10T16:25:09.931876+00:00"
+}

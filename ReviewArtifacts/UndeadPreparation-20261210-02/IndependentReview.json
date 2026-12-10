@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "passed": true,
+  "complete": true,
+  "scope": "Independent earned Fresh14 Town2 Priest continuation through normal automatic preparation, one actual Andrew funding replay, four source Undead maps, Exiguus and original quest3 Town reward. Not a fresh campaign, later campaign continuation or independent reload proof.",
+  "original_report": {
+    "path": "ReviewArtifacts/UndeadPreparation-20261210-02/Review.json",
+    "sha256": "ABDF7ABE1A7AFE5702BA00D5228710478298A74B73C5FCF7856C8403A296752C"
+  },
+  "original_report_unchanged": true,
+  "native_report": {
+    "path": "ReviewArtifacts/UndeadPreparation-20261210-02/UndeadPreparation-journey.json",
+    "sha256": "C9F688B43EFB62B9B0B4F90653F2F6E0BBAB4CF1BB7D6F940D42C69F620DC202"
+  },
+  "invocation": {
+    "path": "ReviewArtifacts/UndeadPreparation-20261210-02/Invocation.json",
+    "sha256": "EDB5CDAFE708112458471556047A43CEB05FA94A474501D8C5FC81D7F8488A8E"
+  },
+  "source_commit": "320c3b5584167f4bc2b2494218cfd18d87a0898b",
+  "original_source_files_verified_unchanged": [
+    {
+      "name": "NativeWadCampaignTown2Review.sav",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-14Profile\\Saved\\SaveGames\\NativeWadCampaignTown2Review.sav",
+      "sha256": "E1E2901F59DC5163B2A6E2DF8726239CB80F592493C6075CCEC38AE821B8B4D8"
+    },
+    {
+      "name": "NativeWadCharacter0.sav",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-14Profile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "sha256": "9A8AAEB0D8CB0CB9449397CA97C07A02E7CC84FB7BFDF130D9F3A4BAAAB3F3D1"
+    },
+    {
+      "name": "NativeWadCharacterRoster.sav",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261210-14Profile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+      "sha256": "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+    }
+  ],
+  "candidate_source_hashes_verified": [
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+      "exists": true,
+      "sha256": "36986E70DE7663AFDFF3C670ED3C9BF559CB5CAF7B906643220F82EAF8B3288E"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadPersistenceRetry.h",
+      "exists": true,
+      "sha256": "74BB9767F9AF869165B045588EED8C20D494D7DE68CF10A3C87B13632362B5C0"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_PersistenceRetryTests.cpp",
+      "exists": true,
+      "sha256": "60BDA1F3DBEFE6DC6DE7B73BA7B037546B2F011A90775B937EEED4C52AE9A788"
+    }
+  ],
+  "executable_sha256_verified": "0292A7A9E517D35D3851E6FC57C357A4A63205A4FFF5475F01B2ACBB9FFE000E",
+  "exact_paks_filename_set_and_hashes_verified": true,
+  "archive_files": [
+    {
+      "name": "global.ucas",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-UndeadHealing-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+      "sha256": "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+    },
+    {
+      "name": "global.utoc",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-UndeadHealing-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+      "sha256": "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+    },
+    {
+      "name": "UnrealAA-Windows.pak",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-UndeadHealing-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+      "sha256": "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+    },
+    {
+      "name": "UnrealAA-Windows.ucas",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-UndeadHealing-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+      "sha256": "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+    },
+    {
+      "name": "UnrealAA-Windows.utoc",
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-UndeadHealing-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+      "sha256": "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+    }
+  ],
+  "native_log": {
+    "path": "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/UndeadPreparation-20261210-02-Journey.log",
+    "sha256": "FFB1C3DAC42BF1E2E7FA08C14EFA83C4B43F27ED889F4C7FE7731DD5337B81ED"
+  },
+  "identity": {
+    "name": "Loop9 Priest?",
+    "class": 4,
+    "slot": 0,
+    "all_four_arrivals_and_final_match": true
+  },
+  "funding": {
+    "source_cash_copper": 1005,
+    "actual_Andrew_replays": 1,
+    "actual_reward_check": "[2026.12.10-16.03.40:534][482]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.",
+    "source_reward_copper": 2000,
+    "latest_return_owned_greater801": 2,
+    "purchased_greater801": 4,
+    "unit_price": 300,
+    "paid_copper": 1200,
+    "wallet_at_L231": 1805,
+    "cash_equation": "1005 + 2000 - 1200 = 1805",
+    "actual_L231_owned_greater801": 6,
+    "every_row_exact_object_aux_cash_equipment_and_knowledge_delta_checked": true,
+    "latest_return_to_L231_exact_ordered_metadata_checked": true,
+    "no_shop_XP_change": true,
+    "decision_audit": {
+      "path": "ReviewArtifacts/UndeadPreparation-20261210-02/Campaign-preparation.json",
+      "sha256": "170443CF799EF35C8FF9B7A27DDF6910AA0A2E12529822AC694FD2179E0EEE08"
+    }
+  },
+  "journey": {
+    "ordered_map_entries": [
+      25,
+      20,
+      60,
+      231,
+      75,
+      10,
+      12
+    ],
+    "four_saved_arrivals": [
+      {
+        "map": 231,
+        "save": {
+          "path": "ReviewArtifacts/UndeadPreparation-20261210-02/Checkpoints/Final/NativeWadCampaignL231Review.sav",
+          "sha256": "1FA591FE4D2EB061F87F522318E2265B2834937C6903959EDA184B3CB1E81331"
+        },
+        "HP": 1548,
+        "MP": 3661,
+        "greater801": 6
+      },
+      {
+        "map": 75,
+        "save": {
+          "path": "ReviewArtifacts/UndeadPreparation-20261210-02/Checkpoints/Final/NativeWadCampaignL75Review.sav",
+          "sha256": "6D7C9C2980B1D9FB2BE9A904571516737D30638A7D3CC87F15140F7DD7B101E0"
+        },
+        "HP": 2886,
+        "MP": 5590,
+        "greater801": 6
+      },
+      {
+        "map": 10,
+        "save": {
+          "path": "ReviewArtifacts/UndeadPreparation-20261210-02/Checkpoints/Final/NativeWadCampaignL10Review.sav",
+          "sha256": "B2FD7C03FACEE952ACFEAAC8F405DD4852AB7510E63AC8A68C15BD4D03CD9E37"
+        },
+        "HP": 3024,
+        "MP": 5339,
+        "greater801": 5
+      },
+      {
+        "map": 12,
+        "save": {
+          "path": "ReviewArtifacts/UndeadPreparation-20261210-02/Checkpoints/Final/NativeWadCampaignL12Review.sav",
+          "sha256": "34D293AD5348F31B7A66C981A5D0A10D965FED4167C54CB6997A86EAAE513303"
+        },
+        "HP": 3990,
+        "MP": 5590,
+        "greater801": 5
+      }
+    ],
+    "actual_L10_heal_before_previous_fatal_route_section": "[2026.12.10-16.04.22:025][521]LogTemp: Display: Used WAD item 801. Health 1792 -> 3990, food 281 -> 281.",
+    "actual_Exiguus_defeat": "[2026.12.10-16.05.14:346][865]LogTemp: Display: Defeated the authored Exiguus.",
+    "actual_955_collection": "[2026.12.10-16.05.14:459][887]LogTemp: Display: Collected WAD item type 955. Count 1.",
+    "objective_consumed_on_return": true,
+    "source_Town_reward": "[2026.12.10-16.05.18:118][595]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.",
+    "gold_reward": 50,
+    "quest_xp_reward": 0,
+    "final_total_xp": 296813,
+    "defeats": 0,
+    "canonical_identical_to_Town3": true,
+    "checkpoint_manifest": {
+      "path": "ReviewArtifacts/UndeadPreparation-20261210-02/CheckpointHashes.json",
+      "sha256": "DB5FC14493781C46B101DDE07946FAA14DD5083267D97A6DCD2A456D57A8DF77"
+    }
+  },
+  "builds": [
+    {
+      "path": "Saved/Logs/Loop13-UndeadHealing-Editor-Build.log",
+      "sha256": "EA57D5CDFC8C39F1371A6B901E522DD0D9C3A46311123B80141A86F2BC9BCD5A"
+    },
+    {
+      "path": "Saved/Logs/Loop13-UndeadHealing-Game-Build.log",
+      "sha256": "6B1E4E39E25D1D860A64EB0789AE64B1FC8E28897D0E6B47D980931A1EB7E309"
+    }
+  ],
+  "regression": {
+    "file": {
+      "path": "Saved/Logs/Loop13-UndeadHealing-WAD.log",
+      "sha256": "889855C87320525FDC9779E58381BF485D802B776936E297EB8DED5F2A3B930F"
+    },
+    "tests": 283,
+    "success": 283,
+    "failure": 0
+  },
+  "independent_reload": false,
+  "live_Fresh15_profile_accessed": false,
+  "reviewed_utc": "2026-12-10T16:10:36.237795+00:00"
+}

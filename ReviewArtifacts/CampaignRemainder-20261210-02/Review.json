@@ -1,0 +1,68 @@
+﻿{
+    "passed":  false,
+    "complete":  false,
+    "phase":  "campaign remainder and Andrew journey",
+    "error":  "Native continuation stopped: [2026.12.10-16.54.26:442][309]LogTemp: Error: Native WAD walk review failed at stage 0, point 104 (X=-1800.350 Y=1574.008 Z=133.150): Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-CampaignRemainder-20261210-02Profile",
+    "sourceStage":  "L73",
+    "scope":  "Actual earned L73 post-combat failure continuation through the rest of Lost City and Destruction. No earlier quest completion is claimed. Controller continuation only, not a fresh campaign, final reload, or passed campaign-observer proof; unchanged saved bytes and no supplied resources.",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-10T16:54:15.3093358Z",
+    "actualSourcePlayerOptions":  {
+                                      "WadHealth":  2613,
+                                      "WadMana":  3461,
+                                      "WadClass":  4,
+                                      "WadCharacterSlot":  0,
+                                      "WadXP":  615178
+                                  },
+    "sourceCheckpointFiles":  [
+                                  {
+                                      "name":  "NativeWadCampaignFailureReview.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-02\\Checkpoints\\Source\\NativeWadCampaignFailureReview.sav",
+                                      "sha256":  "9B462067446D69BE3287E63B19EC329A0EEF1D9081DF399F996D79734A207204"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacter0.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-02\\Checkpoints\\Source\\NativeWadCharacter0.sav",
+                                      "sha256":  "9B462067446D69BE3287E63B19EC329A0EEF1D9081DF399F996D79734A207204"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacterRoster.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-02\\Checkpoints\\Source\\NativeWadCharacterRoster.sav",
+                                      "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                                  }
+                              ],
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\CampaignRemainder-20261210-02-Journey.log",
+    "logSha256":  "B4997A904003B95446A03AC092C4E45E48B97129DC7AEA8F91757203A7A978BB",
+    "defeatLogCount":  1,
+    "nativeCompletion":  true,
+    "nativeErrors":  [
+                         "[2026.12.10-16.54.26:434][308]LogTemp: Display: WAD player defeated at V(X=-1800.35, Y=1574.01, Z=133.15) by 600 damage; poison 0, flight 0.00 seconds.",
+                         "[2026.12.10-16.54.26:442][309]LogTemp: Error: Native WAD walk review failed at stage 0, point 104 (X=-1800.350 Y=1574.008 Z=133.150): Defeat recorded; this changed map has no supported normal entrance/drop-recovery route."
+                     ],
+    "failedPhase":  "campaign remainder and Andrew journey",
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-02\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCampaignFailureReview.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-02\\Checkpoints\\Final\\NativeWadCampaignFailureReview.sav",
+                                "sha256":  "9B462067446D69BE3287E63B19EC329A0EEF1D9081DF399F996D79734A207204"
+                            },
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-02\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "B8A15E4B4957FAC55FEEA7DB91B5122F996396EEA05BFE03E671748865491CC7"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261210-02\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "finishedUtc":  "2026-12-10T16:54:26.6764398Z"
+}

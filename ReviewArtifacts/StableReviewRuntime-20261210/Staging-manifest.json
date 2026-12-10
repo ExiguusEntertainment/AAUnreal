@@ -1,0 +1,85 @@
+﻿{
+    "Schema":  1,
+    "StagedUtc":  "2026-12-10T17:07:35.1284442Z",
+    "SourcePackageRoot":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L73Rejoin-20261210\\Windows",
+    "PackageRoot":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows",
+    "SourceExecutable":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L73Rejoin-20261210\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "Executable":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "SourceExecutableSha256":  "B76D27DB5D061E0454E5C1B0E8CC857B370566252E821ED35B6CE52464386839",
+    "ExecutableSha256":  "B76D27DB5D061E0454E5C1B0E8CC857B370566252E821ED35B6CE52464386839",
+    "SourceArchiveFiles":  [
+                               {
+                                   "Name":  "global.ucas",
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L73Rejoin-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                                   "Bytes":  2557648,
+                                   "Sha256":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                               },
+                               {
+                                   "Name":  "global.utoc",
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L73Rejoin-20261210\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                                   "Bytes":  674,
+                                   "Sha256":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                               },
+                               {
+                                   "Name":  "UnrealAA-Windows.pak",
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L73Rejoin-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                                   "Bytes":  11488744,
+                                   "Sha256":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                               },
+                               {
+                                   "Name":  "UnrealAA-Windows.ucas",
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L73Rejoin-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                                   "Bytes":  343008752,
+                                   "Sha256":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                               },
+                               {
+                                   "Name":  "UnrealAA-Windows.utoc",
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L73Rejoin-20261210\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                                   "Bytes":  2486315,
+                                   "Sha256":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                               }
+                           ],
+    "ArchiveFiles":  [
+                         {
+                             "Name":  "global.ucas",
+                             "Path":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                             "Bytes":  2557648,
+                             "Sha256":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                         },
+                         {
+                             "Name":  "global.utoc",
+                             "Path":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                             "Bytes":  674,
+                             "Sha256":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                         },
+                         {
+                             "Name":  "UnrealAA-Windows.pak",
+                             "Path":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                             "Bytes":  11488744,
+                             "Sha256":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                         },
+                         {
+                             "Name":  "UnrealAA-Windows.ucas",
+                             "Path":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                             "Bytes":  343008752,
+                             "Sha256":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                         },
+                         {
+                             "Name":  "UnrealAA-Windows.utoc",
+                             "Path":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                             "Bytes":  2486315,
+                             "Sha256":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                         }
+                     ],
+    "Bootstrap":  {
+                      "Source":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-L73Rejoin-20261210\\Windows\\UnrealAA.exe",
+                      "Runtime":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA.exe",
+                      "Sha256":  "5EA5E1935D280A3E32C65C0180B0F913818663FEF5816166F0A7921EE1417BF5"
+                  },
+    "SourceHashesUnchanged":  true,
+    "NormalCopiesOnly":  true,
+    "FirewallChanged":  false,
+    "GameLaunched":  false,
+    "RobocopyExitCode":  0,
+    "ScriptSha256":  "17091FD91367C967055D5A92927E570352EE917483C44DBA9B92D692F662C2B2"
+}

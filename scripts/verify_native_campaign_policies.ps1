@@ -28,7 +28,9 @@ foreach($case in @('Bank','Buy')){
     $mode=if($case -eq 'Bank'){'campaignpolicybank'}else{'campaignpolicybuy'}
     $options=@("/Game/Maps/WadTown`?WadLoad=$slot",'-unattended','-nop4','-nosplash','-NoEOS','-nosound','-nullrhi','-WadReviewLogicalTownViewport','-FixedSeed','-benchmark','-UseFixedTimeStep','-FPS=60','-stdout','-FullStdOutLogOutput',"-UserDir=$($profile.Replace('\','/'))","-abslog=$($log.Replace('\','/'))",'-TestExit=Native WAD port review finished',"-ExecCmds=AA.ExportNativeWadPortReview $mode $($output.Replace('\','/')) 512")
     $arguments=($options | ForEach-Object {'"'+$_+'"'}) -join ' '
-    $game=Start-Process -FilePath $exe -ArgumentList $arguments -WorkingDirectory (Split-Path -Parent $exe) -WindowStyle Hidden -PassThru -RedirectStandardOutput ($log+'.stdout') -RedirectStandardError ($log+'.stderr')
+    $reviewRuntime = & (Join-Path $PSScriptRoot 'get_native_review_launch.ps1') -Executable $exe -LogPath $log
+    $arguments += ' ' + (($reviewRuntime.Arguments | ForEach-Object { '"' + $_.Replace('"','\"') + '"' }) -join ' ')
+    $game = Start-Process -FilePath $reviewRuntime.Executable -ArgumentList $arguments -WorkingDirectory (Split-Path -Parent $reviewRuntime.Executable) -WindowStyle Hidden -PassThru -RedirectStandardOutput ($log+'.stdout') -RedirectStandardError ($log+'.stderr')
     $null=$game.Handle;$deadline=[DateTime]::UtcNow.AddMinutes(3)
     try{while(!$game.WaitForExit(1000)){if([DateTime]::UtcNow -gt $deadline){throw 'Focused policy process deadline exceeded'}};$exitCode=$game.ExitCode}
     finally{if(!$game.HasExited){Stop-Process -Id $game.Id -Force}}
