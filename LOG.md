@@ -1106,3 +1106,9 @@ Loop 11 in progress: source descriptor feedback import/runtime consumers, origin
 - Independent focused L44 arrival proof L44Ward-20261210-04 also passed with the original owned resources. Failures are preserved under their own false/incomplete reports, including post-boss flight orbit and expired-dose geometry diagnostics. Both current Development builds pass; all four protected Loop12 original-profile files remain byte-identical. Final regression and fresh all-seven-quest campaign remain required before closing Loop13.
 
 - Current controlled-flight candidate passes all 267 WAD regression tests (zero failures), both Development builds and the paid four-map Temple journey. Committing this verified milestone before one new empty-profile full campaign attempt.
+
+- Paid Temple/controller milestone committed and pushed as 3d4e3faa. Starting one empty-profile full run Loop13-Fresh-20261210-05 from the frozen TempleRoute package, same native/content files, no copied character or later continuation and a 45-minute bound. The independent final rendered restart is still mandatory.
+
+### L34 concave combat approach verified
+- Fresh05 completed two quests and eleven maps, including the real L22 recovery, then stopped alive/full health/full mana at L34 point 141. Combat redirection toward the live Knight clipped source corner (-960,-1792) with only 7.99 units clearance; the original goal chord itself was safe. The fall/capsule veto was correct.
+- Added the source-checked normal walk anchor (-1008,-1752), acceptance four, before resuming the goal/combat; cached combat cannot redirect that short approach. L34Corner-20261210-01 resumed the actual unchanged failure save, passed the corner and L151/L152/L153, collected Orb 954 and returned for zero gold and 150000 XP without defeat. Both Development builds and all 267 WAD tests pass. Original source saves remain preserved, Fresh05 stays marked incomplete. Committing before the next fresh attempt.

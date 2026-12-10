@@ -1,0 +1,82 @@
+﻿{
+    "passed":  true,
+    "complete":  true,
+    "phase":  "Stopped after original quest 2 Town return",
+    "error":  "",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L34Corner-20261210-01Profile",
+    "scope":  "Actual earned L34 failure checkpoint continuation through the physical concave-corridor approach, L151/L152/L153, original Orb of Defense collection and source quest 2 Town return. Not a fresh campaign, later quest, full campaign, or independent reload proof.",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-10T10:50:48.9900318Z",
+    "sourceCheckpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-20261210-01\\Checkpoints\\Source",
+    "sourceCheckpointFiles":  [
+                                  {
+                                      "name":  "NativeWadCampaignFailureReview.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-20261210-01\\Checkpoints\\Source\\NativeWadCampaignFailureReview.sav",
+                                      "sha256":  "7CB889150D03A98024F10851BCA01309BD9657E0ABB5035AD0F1894AC8EB1D39"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacter0.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-20261210-01\\Checkpoints\\Source\\NativeWadCharacter0.sav",
+                                      "sha256":  "7CB889150D03A98024F10851BCA01309BD9657E0ABB5035AD0F1894AC8EB1D39"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacterRoster.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-20261210-01\\Checkpoints\\Source\\NativeWadCharacterRoster.sav",
+                                      "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                                  }
+                              ],
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\L34Corner-20261210-01-Journey.log",
+    "logSha256":  "BC8D73CAEE81E000B575B4785F2CEEA31DFBDC4DD5F3476AAFE6EF43510EDC8A",
+    "concaveApproachVerified":  true,
+    "observedQuestMaps":  [
+                              151,
+                              152,
+                              153
+                          ],
+    "originalOrbVerified":  true,
+    "actualOrb954Collected":  true,
+    "earnedQuest2Reward":  true,
+    "nativeCompletion":  true,
+    "defeatLogCount":  0,
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-20261210-01\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCampaignL151Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL151Review.sav",
+                                "sha256":  "8A3ABB569920CB42D4E800479A59AD3F8507C2EC03CD52E7AE6A16469BA6538A"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL152Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL152Review.sav",
+                                "sha256":  "1AA070983C134C5D0ECEA83289C85BBEFF2C0270A44878E8F511719829C38DE2"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL153Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-20261210-01\\Checkpoints\\Final\\NativeWadCampaignL153Review.sav",
+                                "sha256":  "D487AA13386192C6497CCCDBD2487BF1F20564B7C2141D7434FE1ACDFA2902B6"
+                            },
+                            {
+                                "name":  "NativeWadCampaignTown2Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-20261210-01\\Checkpoints\\Final\\NativeWadCampaignTown2Review.sav",
+                                "sha256":  "A539FAFB561E975016186212BDBFF757705661671BAEBBE3920F5A63723409A1"
+                            },
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-20261210-01\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "A539FAFB561E975016186212BDBFF757705661671BAEBBE3920F5A63723409A1"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-20261210-01\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "sameExecutableAndContent":  true,
+    "originalSourceSavesUnchanged":  true,
+    "finishedUtc":  "2026-12-10T10:52:12.9547441Z"
+}

@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "scope": "Failed continuous fresh campaign attempt: two successful original quest returns and 11 ordered map entries. One real L22 defeat and same-world ownership/equipment recovery succeeded. Stopped in L34; later Temple preparation/ward changes were not reached in this fresh run. No full campaign completion or independent final reload claimed.",
+  "source_commit": "3d4e3faa3484c9623f571455e399b0a6f53d931d",
+  "executable_sha256": "B7E7587A1BB1DEF75F7EA2CBA2D59C9B806618648D7CEBAF14CC5182FCB66AE3",
+  "ordered_maps": [
+    30,
+    301,
+    531,
+    31,
+    22,
+    25,
+    20,
+    60,
+    64,
+    65,
+    34
+  ],
+  "map_count": 11,
+  "successful_quest_returns": [
+    {
+      "quest": 0,
+      "run": 0,
+      "last_map": 22,
+      "succeeded": true,
+      "objective_owned_before_return": true,
+      "objective_count_before": 1,
+      "objective_count_after": 0,
+      "maps": [
+        30,
+        301,
+        531,
+        31,
+        22
+      ],
+      "gold_reward": 10,
+      "xp_reward": 0,
+      "xp_before": 42029,
+      "wallet_before": 5,
+      "xp_after": 42029,
+      "wallet_after": 1005
+    },
+    {
+      "quest": 1,
+      "run": 1,
+      "last_map": 60,
+      "succeeded": true,
+      "objective_owned_before_return": true,
+      "objective_count_before": 1,
+      "objective_count_after": 0,
+      "maps": [
+        25,
+        20,
+        60
+      ],
+      "gold_reward": 20,
+      "xp_reward": 0,
+      "xp_before": 45156,
+      "wallet_before": 705,
+      "xp_after": 45156,
+      "wallet_after": 2705
+    }
+  ],
+  "successful_quest_count": 2,
+  "recovery": {
+    "real_defeats": 1,
+    "map": 22,
+    "pending_route_point": 75,
+    "revived": true,
+    "recovered": true,
+    "same_world_and_pawn": true,
+    "owner_records_before": 18,
+    "owner_records_after": 18,
+    "full_type_and_accessory_multiset_equal": true,
+    "loose_ammunition_equal": true,
+    "first_Town_equipment_matches_L22_entry": true,
+    "restored_equipment": {
+      "ready": [
+        201,
+        0,
+        0
+      ],
+      "hand": null,
+      "worn": [
+        null,
+        [
+          702,
+          0,
+          0
+        ],
+        [
+          702,
+          0,
+          0
+        ],
+        [
+          703,
+          0,
+          0
+        ],
+        [
+          701,
+          0,
+          0
+        ],
+        null
+      ],
+      "jewelry": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "wallet_before_defeat": 116,
+    "wallet_after_recovery": 5,
+    "cash_scope": "Cash is recorded separately; full cash restoration is not claimed."
+  },
+  "failure": {
+    "map": 34,
+    "route_point": 141,
+    "action": "Walk combat and retrace",
+    "simulation_timeout_seconds": 300,
+    "target": "Skeleton Knight",
+    "target_actor": "NativeWadGuardian_8",
+    "target_source_Thing_number": "not inferred from runtime actor suffix",
+    "last_observed_target_health": 2500,
+    "last_observed_distance": 111.2,
+    "movement_veto": "Controller combined movement/full-footprint support/headroom safety holds prevent approach; no movement inputs at the final trace.",
+    "last_combat_log": "[2026.12.10-10.43.27:448][367]LogTemp: Display: Skeleton Knight combat: boss health 2500, player health 3020, distance 111.2. Player V(X=-937.18, Y=-1777.13, Z=-70.85), boss V(X=-1044.03, Y=-1807.81, Z=-46.02), ready item 201, weapon 201.",
+    "last_safety_hold_log": "[2026.12.10-10.43.27:910][598]LogTemp: Display: L34 combat holds at V(X=-937.18, Y=-1777.13, Z=-70.85): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.",
+    "last_goal_capsule_trace": "[2026.12.10-10.43.28:047][667]LogTemp: Display: Return full goal to V(X=-1086.00, Y=-1791.00, Z=-70.85): hit NativeWadGuardian_8 component CollisionCylinder distance 95.116 penetrating 0 depth 0.000, point V(X=-1036.74, Y=-1794.70, Z=-66.09) normal V(X=0.49, Y=0.87, Z=0.00), center V(X=-1044.03, Y=-1807.81, Z=-59.50) extent V(X=21.07, Y=21.07, Z=38.50).",
+    "checkpoint_alias": "NativeWadCampaignFailureReview",
+    "health": 3020,
+    "mana": 4470,
+    "food": 908,
+    "water": 1840,
+    "xp": 77603,
+    "native_error": "Native WAD walk review failed at stage 0, point 141 (X=-937.184 Y=-1777.133 Z=-70.850): campaign Walk combat and retrace exceeded five minutes"
+  },
+  "later_Temple_fixes_exercised": false,
+  "evidence": {
+    "native_state": "ReviewArtifacts/Loop13-Fresh-20261210-05/Loop13-campaign-state.json",
+    "native_state_sha256": "23578da1eb27b15229563b99aa496ea005d48f7872119d498cf67ca77701514c",
+    "log": "Saved/Logs/Loop13-Fresh-20261210-05-Campaign.log",
+    "log_sha256": "2c825a98952b21adc9de78d4eefaa6d27d1facef7f5614a23836bcf551ddba34",
+    "filtered_events": "Events.log",
+    "filtered_event_lines": 2987,
+    "initial_gear_comparison_alias": "NativeWadNamedL22Review",
+    "initial_gear_comparison_sha256": "b74b1a4df0c97b57a980958f3b843af2fa42f1b99bd2578afe970dd8ff784d33",
+    "post_recovery_Town_gear_alias": "NativeWadFreshCampaignTown0",
+    "post_recovery_Town_gear_sha256": "35dac0941f3ed4a176f18c92dc9c6e300690c84041c968c0b954a424bc97c032"
+  },
+  "checkpoints": [
+    {
+      "alias": "NativeWadCampaignFailureReview",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-05/Checkpoints/NativeWadCampaignFailureReview.sav",
+      "bytes": 360010,
+      "sha256": "7cb889150d03a98024f10851bca01309bd9657e0abb5035ad0f1894ac8eb1d39"
+    },
+    {
+      "alias": "NativeWadCampaignL34Review",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-05/Checkpoints/NativeWadCampaignL34Review.sav",
+      "bytes": 358024,
+      "sha256": "81c178b9086923f3e737d06692cbd3d95c4178310352044ca7d7d292531d5db4"
+    },
+    {
+      "alias": "NativeWadCampaignTown1Review",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-05/Checkpoints/NativeWadCampaignTown1Review.sav",
+      "bytes": 237102,
+      "sha256": "9e254c59aae2e279ed32c7c5797fe2dd04fdec0eeeb9b71f4772c90c91a291ff"
+    },
+    {
+      "alias": "NativeWadCharacter0",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-05/Checkpoints/NativeWadCharacter0.sav",
+      "bytes": 360010,
+      "sha256": "7cb889150d03a98024f10851bca01309bd9657e0abb5035ad0f1894ac8eb1d39"
+    },
+    {
+      "alias": "NativeWadCharacterRoster",
+      "path": "ReviewArtifacts/Loop13-Fresh-20261210-05/Checkpoints/NativeWadCharacterRoster.sav",
+      "bytes": 2965,
+      "sha256": "ae25cf90008635733f232bbc8b8c557c8d23dd6b1533f6cf9b712f3354749dd1"
+    }
+  ],
+  "checkpoint_sources_unchanged": true,
+  "archived_utc": "2026-12-10T10:46:18.901644+00:00"
+}

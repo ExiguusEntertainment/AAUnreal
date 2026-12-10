@@ -1604,7 +1604,9 @@ namespace
         {ECampaignAction::Walk, {-304, -1882, 0}}, {ECampaignAction::Walk, {-306, -1620, 0}},
         {ECampaignAction::Walk, {-610, -1609, 0}}, {ECampaignAction::Use, {-611, -1639, -54}},
         {ECampaignAction::OpenDoor, {0, 0, 60}, 172}, {ECampaignAction::Walk, {-611, -1708, 0}},
-        {ECampaignAction::Walk, {-646, -1752, 0}}, {ECampaignAction::Walk, {-1086, -1791, 0}},
+        {ECampaignAction::Walk, {-646, -1752, 0}},
+        {ECampaignAction::Walk, {-1008, -1752, 0}, 4, TEXT("L34 concave corridor approach")},
+        {ECampaignAction::Walk, {-1086, -1791, 0}},
         {ECampaignAction::Walk, {-1180, -1824, 0}}, {ECampaignAction::Use, {-1220, -1824, -54}},
         {ECampaignAction::Floor, {0, 0, -96}, 175, TEXT("L34's hidden switch opens the return passage")},
         {ECampaignAction::Walk, {-878, -1765, 0}}, {ECampaignAction::Walk, {-641, -1754, 0}},
@@ -7945,6 +7947,14 @@ namespace
                 return PlaceReviewPlayer(Level, Player, FVector2D(Step.Target));
             case ECampaignAction::Walk:
             {
+                if (bNamedCampaign && CampaignRoute->Map == 34 && Step.Label
+                    && FCString::Strcmp(Step.Label, TEXT("L34 concave corridor approach")) == 0)
+                {
+                    // Physically clear the concave wall before allowing a
+                    // cached melee target to redirect the ordinary walk.
+                    WalkBlockingEnemy.Reset(); ClearCampaignCombatMovement(Player);
+                    return WalkTo(Player, FVector2D(Step.Target), 4.0);
+                }
                 if(bNamedCampaign&&CampaignRoute->Map==52&&Step.Target.Equals(FVector(-1344,3000,0),0.01))
                 {
                     const FVector Position=Player.GetActorLocation();
@@ -9293,6 +9303,19 @@ namespace
                 return true;
             }
             TConstArrayView<FCampaignAction> Actions = CampaignRoute->Actions;
+            if (bNamedCampaign && CampaignRoute->Map == 34 && NextPoint == 0 && !bCampaignArrivedInRun
+                && FParse::Param(FCommandLine::Get(), TEXT("WadReviewL34Corner")))
+            {
+                FString UserDirectory; FParse::Value(FCommandLine::Get(), TEXT("UserDir="), UserDirectory);
+                FPaths::NormalizeDirectoryName(UserDirectory);
+                const auto* Anchor = Algo::FindByPredicate(Actions, [](const FCampaignAction& Action)
+                { return Action.Label && FCString::Strcmp(Action.Label, TEXT("L34 concave corridor approach")) == 0; });
+                if (!Anchor || !FPaths::GetCleanFilename(UserDirectory).StartsWith(TEXT("Loop13-"))
+                    || FString(Current.URL.GetOption(TEXT("WadLoad="), TEXT(""))) != TEXT("NativeWadCampaignFailureReview")
+                    || !FVector2D(Player.GetActorLocation()).Equals({-937.184, -1777.133}, 12.0))
+                { return Finish(&Player, TEXT("the L34 corner diagnostic requires its actual blocked-walk checkpoint")); }
+                NextPoint = int32(Anchor - Actions.GetData());
+            }
             if (CampaignRoute->Map == 32 && !bL32InvisibilityUsed)
             {
                 if (L32InvisibilityBefore == INDEX_NONE)
@@ -9529,7 +9552,10 @@ namespace
                 }
             }
             const FCampaignAction& Step = Actions[NextPoint];
-            bCampaignWalkAction=bNamedCampaign&&Step.Action==ECampaignAction::Walk;
+            const bool CornerAnchor = CampaignRoute->Map == 34 && Step.Label
+                && FCString::Strcmp(Step.Label, TEXT("L34 concave corridor approach")) == 0;
+            bCampaignWalkAction=bNamedCampaign&&Step.Action==ECampaignAction::Walk&&!CornerAnchor;
+            if (CornerAnchor) { ClearCampaignWalkPath(); WalkBlockingEnemy.Reset(); ClearCampaignCombatMovement(Player); }
             if(bNamedCampaign&&CampaignRoute->Map==73&&Current.GetTimeSeconds()>=CampaignBoulderTraceAt
                 &&Player.GetActorLocation().Y>650&&Player.GetActorLocation().Y<950)
             {
@@ -9553,7 +9579,7 @@ namespace
             if(!bLiftWindow&&!bTimedGateWindow&&ProtectCampaignFromElements(Player)){return true;}
             if (Step.Action == ECampaignAction::Walk && LighthouseTarget.IsValid()
                 && IsOptionalCampaignWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
-            if (!bLiftWindow&&!bTimedGateWindow&&ControlOptionalCampaignWalkEncounter(Player, Step)) { return true; }
+            if (!CornerAnchor&&!bLiftWindow&&!bTimedGateWindow&&ControlOptionalCampaignWalkEncounter(Player, Step)) { return true; }
             if(!bCampaignWalkAction){ClearCampaignWalkPath();}
             else if(ReturnCampaignWalkCombat(**Level,Player,Step)){return !bCampaignWalkPathFailed;}
             if (CampaignRoute->Map == 34 && Step.Action == ECampaignAction::Walk && L34WalkCombatPoint == NextPoint
