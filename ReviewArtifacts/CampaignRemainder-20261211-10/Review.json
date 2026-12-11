@@ -1,0 +1,413 @@
+﻿{
+    "passed":  true,
+    "complete":  true,
+    "phase":  "Stopped after original final Town6 return",
+    "error":  "",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-CampaignRemainder-20261211-10Profile",
+    "sourceStage":  "Town4",
+    "scope":  "Actual earned Town4 checkpoint through paid missing-only Lost City preparation, Lost City and Destruction. No earlier completion, fresh campaign, final reload or campaign-observer pass is claimed; all incoming save bytes remain unchanged.",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-11T06:45:54.5788667Z",
+    "actualSourcePlayerOptions":  {
+                                      "WadHealth":  2452,
+                                      "WadMana":  6230,
+                                      "WadClass":  4,
+                                      "WadCharacterSlot":  0,
+                                      "WadXP":  573472
+                                  },
+    "actualSourcePreparation":  {
+                                    "types":  [
+                                                  309,
+                                                  310,
+                                                  311,
+                                                  312,
+                                                  313,
+                                                  314,
+                                                  200,
+                                                  201,
+                                                  701,
+                                                  19,
+                                                  19,
+                                                  246,
+                                                  703,
+                                                  248,
+                                                  249,
+                                                  702,
+                                                  702,
+                                                  245,
+                                                  315,
+                                                  316,
+                                                  315,
+                                                  316,
+                                                  315,
+                                                  316,
+                                                  362,
+                                                  362,
+                                                  362,
+                                                  362,
+                                                  370,
+                                                  800,
+                                                  800,
+                                                  800,
+                                                  315,
+                                                  316,
+                                                  317,
+                                                  800,
+                                                  800
+                                              ],
+                                    "objects":  [
+                                                    {
+                                                        "type":  309,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  310,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  311,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  312,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  313,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  314,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  200,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  201,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  701,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  19,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  19,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  246,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  703,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  248,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  249,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  702,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  702,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  245,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  315,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  316,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  315,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  316,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  315,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  316,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  362,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  362,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  362,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  362,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  370,
+                                                        "recorded":  false,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  800,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  800,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  800,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  315,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  316,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  317,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  800,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    },
+                                                    {
+                                                        "type":  800,
+                                                        "recorded":  true,
+                                                        "accessory":  0
+                                                    }
+                                                ],
+                                    "characterClass":  4,
+                                    "characterSlot":  0,
+                                    "nameHex":  "4C6F6F7039205072696573743F",
+                                    "experience":  573472,
+                                    "ownedGreater801":  0,
+                                    "ownedMana362":  4,
+                                    "ownedElectric370":  1,
+                                    "ownedArmor358":  0,
+                                    "missingGreater801":  6,
+                                    "missingMana362":  0,
+                                    "missingElectric370":  0,
+                                    "missingArmor358":  0,
+                                    "expectedPaidCopper":  1800,
+                                    "walletCopper":  6705,
+                                    "bankCopper":  0
+                                },
+    "sourceCheckpointFiles":  [
+                                  {
+                                      "name":  "NativeWadCampaignTown4Review.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\Checkpoints\\Source\\NativeWadCampaignTown4Review.sav",
+                                      "sha256":  "16D4246C63AD8C47B3AF221F5D8425C7E665538A45B395256C89F86D60480E4E"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacter0.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\Checkpoints\\Source\\NativeWadCharacter0.sav",
+                                      "sha256":  "9B462067446D69BE3287E63B19EC329A0EEF1D9081DF399F996D79734A207204"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacterRoster.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\Checkpoints\\Source\\NativeWadCharacterRoster.sav",
+                                      "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                                  }
+                              ],
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\CampaignRemainder-20261211-10-Journey.log",
+    "logSha256":  "61BB79AEBF860B29F2832E714FBA0B7C474F729287D216AC793B8F3C02A21F8F",
+    "defeatLogCount":  0,
+    "nativeCompletion":  true,
+    "restoredSourceMap":  true,
+    "resumedActualFailure":  false,
+    "actualPreparedTownStart":  true,
+    "actualL72WandDamage":  true,
+    "actualPaidLostCityPreparation":  {
+                                          "incomingGreater":  0,
+                                          "incomingMana":  4,
+                                          "walletBefore":  6705,
+                                          "boughtGreater":  12,
+                                          "boughtMana":  2,
+                                          "paidCopper":  3900,
+                                          "walletAtL74":  2805,
+                                          "ledgerPrefixRows":  14,
+                                          "entrySha256":  "D14012C34DB42AF0BAD23720037AF17AFD54A47EA99250312E764065F7054C69"
+                                      },
+    "nativePreparationWitness":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\LostCityPreparation-journey.json",
+    "nativePreparationWitnessSha256":  "CA86FA684A843103C318D956291329979C485DA90384710C5521F886DE085197",
+    "spiritShieldCastObserved":  true,
+    "originalRewards":  [
+                            {
+                                "quest":  5,
+                                "gold":  75,
+                                "experience":  0,
+                                "objective_consumed":  true,
+                                "checkpoint_sha256":  "3215FE58BC09D967974A473D80253149B4E1A3B3B41C1460CC51E5B2059EBDE0"
+                            },
+                            {
+                                "quest":  6,
+                                "gold":  100,
+                                "experience":  350000,
+                                "objective_consumed":  true,
+                                "checkpoint_sha256":  "C6B29359516A60F59D84F8B4181F6177C9DF589211DAF28EF64BF31D88A5F62B"
+                            }
+                        ],
+    "actualMapOrder":  [
+                           74,
+                           73,
+                           72,
+                           32,
+                           71,
+                           70,
+                           61,
+                           40
+                       ],
+    "actualFundingReplays":  [
+                                 {
+                                     "target_quest":  5,
+                                     "completedAndrewReplays":  0,
+                                     "maximum":  3
+                                 },
+                                 {
+                                     "target_quest":  6,
+                                     "completedAndrewReplays":  0,
+                                     "maximum":  3
+                                 }
+                             ],
+    "continuationOnly":  true,
+    "freshCampaignProved":  false,
+    "campaignObserverPassedClaimed":  false,
+    "independentReloadProved":  false,
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCampaignL32Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\Checkpoints\\Final\\NativeWadCampaignL32Review.sav",
+                                "sha256":  "7C2492A8A2C38A3FAE0A782ACA3A8E4AE1BBBC33139ABC3807F9C0E30F82302C"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL40Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\Checkpoints\\Final\\NativeWadCampaignL40Review.sav",
+                                "sha256":  "29978E02BBA23B9633D83AD2D35D789C7C251896E849D5009F0980A675537E71"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL61Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\Checkpoints\\Final\\NativeWadCampaignL61Review.sav",
+                                "sha256":  "6ACA4A3B9FA65C66635AEFECD768D815EC9CA294BF44A1E2CFD1BC2E3DB0C4CA"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL70Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\Checkpoints\\Final\\NativeWadCampaignL70Review.sav",
+                                "sha256":  "04A9FF044D169F10CD0BB70699E105E13722ADDEF70C3616911247A1127DCB3F"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL71Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\Checkpoints\\Final\\NativeWadCampaignL71Review.sav",
+                                "sha256":  "A10F80A933172A3DE6C3B9DB7105B916E4B62308DAE65002EA64C997CFA305A9"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL72Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\Checkpoints\\Final\\NativeWadCampaignL72Review.sav",
+                                "sha256":  "999999DC027BC04A6697D86A513266BDF2E66FBA6ECD2E97F599F163E313CD40"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL73Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\Checkpoints\\Final\\NativeWadCampaignL73Review.sav",
+                                "sha256":  "4E324209859F0ADA0FDD6FC03A983059FC81EAF467DD71D7A7FCC720D173EB99"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL74Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\Checkpoints\\Final\\NativeWadCampaignL74Review.sav",
+                                "sha256":  "D14012C34DB42AF0BAD23720037AF17AFD54A47EA99250312E764065F7054C69"
+                            },
+                            {
+                                "name":  "NativeWadCampaignTown5Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\Checkpoints\\Final\\NativeWadCampaignTown5Review.sav",
+                                "sha256":  "3215FE58BC09D967974A473D80253149B4E1A3B3B41C1460CC51E5B2059EBDE0"
+                            },
+                            {
+                                "name":  "NativeWadCampaignTown6Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\Checkpoints\\Final\\NativeWadCampaignTown6Review.sav",
+                                "sha256":  "C6B29359516A60F59D84F8B4181F6177C9DF589211DAF28EF64BF31D88A5F62B"
+                            },
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "C6B29359516A60F59D84F8B4181F6177C9DF589211DAF28EF64BF31D88A5F62B"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\CampaignRemainder-20261211-10\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "sameExecutableAndContent":  true,
+    "originalSourceSavesUnchanged":  true,
+    "finishedUtc":  "2026-12-11T06:50:39.2210482Z"
+}
