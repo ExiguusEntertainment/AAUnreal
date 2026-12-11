@@ -1,0 +1,89 @@
+﻿{
+    "passed":  true,
+    "complete":  true,
+    "phase":  "Stopped after original quest 2 Town return",
+    "error":  "",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-L34Corner-Loop4-20261211-01Profile",
+    "scope":  "Actual earned L34 entry checkpoint with its live encounters, normal route from point 0, physical concave-corridor approach, L151/L152/L153, original Orb and quest 2 Town return. Not a fresh campaign, later quest, full campaign, or independent reload proof.",
+    "sourceSlot":  "NativeWadCampaignL34Review",
+    "entryRouteFromStart":  true,
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-11T18:15:46.2245855Z",
+    "sourceCheckpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-Loop4-20261211-01\\Checkpoints\\Source",
+    "sourceCheckpointFiles":  [
+                                  {
+                                      "name":  "NativeWadCampaignL34Review.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-Loop4-20261211-01\\Checkpoints\\Source\\NativeWadCampaignL34Review.sav",
+                                      "sha256":  "A78D11269048FA845EE0D7221FE7E6F3227EA85C133D78F9C08E4132A9F44B27"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacter0.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-Loop4-20261211-01\\Checkpoints\\Source\\NativeWadCharacter0.sav",
+                                      "sha256":  "8633FB52A2F7A0F0613DB58F8395505C378C1E7741E3DAD4E64448486D4AF1AB"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacterRoster.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-Loop4-20261211-01\\Checkpoints\\Source\\NativeWadCharacterRoster.sav",
+                                      "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                                  }
+                              ],
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\L34Corner-Loop4-20261211-01-Journey.log",
+    "logSha256":  "6CD67717A75878907B6515628508F88CE76509F72A4C9A4C5134050D0458AB7B",
+    "concaveApproachVerified":  true,
+    "observedQuestMaps":  [
+                              151,
+                              152,
+                              153
+                          ],
+    "originalOrbVerified":  true,
+    "actualOrb954Collected":  true,
+    "earnedQuest2Reward":  true,
+    "nativeCompletion":  true,
+    "defeatLogCount":  0,
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-Loop4-20261211-01\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCampaignL151Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-Loop4-20261211-01\\Checkpoints\\Final\\NativeWadCampaignL151Review.sav",
+                                "sha256":  "0F4ACF38DFEFE2797D45B680FDE1CEB6735043921BF1EFA7A3F8180EF60E3C65"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL152Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-Loop4-20261211-01\\Checkpoints\\Final\\NativeWadCampaignL152Review.sav",
+                                "sha256":  "F52C8C3463B04E8FA2E62EBE299D66AF1780233946D79D66B7145EE24960549F"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL153Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-Loop4-20261211-01\\Checkpoints\\Final\\NativeWadCampaignL153Review.sav",
+                                "sha256":  "67531223FC377ABE272B64A8DCAF8D02A550CF94D73F112AE310376A05460BAD"
+                            },
+                            {
+                                "name":  "NativeWadCampaignL34Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-Loop4-20261211-01\\Checkpoints\\Final\\NativeWadCampaignL34Review.sav",
+                                "sha256":  "A78D11269048FA845EE0D7221FE7E6F3227EA85C133D78F9C08E4132A9F44B27"
+                            },
+                            {
+                                "name":  "NativeWadCampaignTown2Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-Loop4-20261211-01\\Checkpoints\\Final\\NativeWadCampaignTown2Review.sav",
+                                "sha256":  "7550CA6025297CACB0158DF9FDE2FFC47BCE965FBFACD5402FB7E10E927E74CB"
+                            },
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-Loop4-20261211-01\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "7550CA6025297CACB0158DF9FDE2FFC47BCE965FBFACD5402FB7E10E927E74CB"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\L34Corner-Loop4-20261211-01\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "sameExecutableAndContent":  true,
+    "originalSourceSavesUnchanged":  true,
+    "finishedUtc":  "2026-12-11T18:18:07.3321745Z"
+}
