@@ -1,0 +1,36 @@
+﻿{
+    "name":  "Loop13-Fresh-20261211-18",
+    "phase":  "Campaign",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261211-18Profile",
+    "initiallyEmpty":  true,
+    "sourceCommit":  "05408eb6c7d42bc53b5d18830dc164e5fda617f3",
+    "runnerSha256":  "CC04CF9568E04064BC6CCE6B16522941060FDB22BE6F0F35EB20FB6B00A8D361",
+    "executable":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleLichReserve-20261211\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "executableSha256":  "C58CBE2C58700A0B608FBBA4AC9683AB6D4C7E7077C5A93DCD3BBC8720AC3B40",
+    "configuration":  "Development",
+    "startedUtc":  "2026-12-11T07:46:50.3768729Z",
+    "maximumCampaignAttempts":  1,
+    "timeoutMinutes":  45,
+    "archiveFiles":  [
+                         {
+                             "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleLichReserve-20261211\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                             "Hash":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                         },
+                         {
+                             "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleLichReserve-20261211\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                             "Hash":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                         },
+                         {
+                             "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleLichReserve-20261211\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                             "Hash":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                         },
+                         {
+                             "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleLichReserve-20261211\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                             "Hash":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                         },
+                         {
+                             "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleLichReserve-20261211\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                             "Hash":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                         }
+                     ]
+}

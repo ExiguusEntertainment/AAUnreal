@@ -1,0 +1,12 @@
+﻿{
+    "phase":  "Reload",
+    "processId":  10544,
+    "startedUtc":  "2026-12-11T08:18:03.2163974Z",
+    "fixedSimulationHz":  60,
+    "benchmarkUncapped":  true,
+    "launchExecutable":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "launchExecutableSha256":  "C58CBE2C58700A0B608FBBA4AC9683AB6D4C7E7077C5A93DCD3BBC8720AC3B40",
+    "launchRecord":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\Loop13-Fresh-20261211-18-Reload-545df69b375f4a83916d66072ae97008.json",
+    "runnerSha256":  "CC04CF9568E04064BC6CCE6B16522941060FDB22BE6F0F35EB20FB6B00A8D361",
+    "campaignRunnerSha256":  "CC04CF9568E04064BC6CCE6B16522941060FDB22BE6F0F35EB20FB6B00A8D361"
+}

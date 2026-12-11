@@ -1,0 +1,15 @@
+﻿{
+    "passed":  true,
+    "uniqueMaps":  30,
+    "mapVisits":  42,
+    "distinctQuestReturns":  7,
+    "questReturns":  11,
+    "recordedTownTransactions":  81,
+    "defeats":  1,
+    "archivedSaves":  51,
+    "protectedOriginalSaves":  4,
+    "sameExecutableAndContent":  true,
+    "differentProcess":  true,
+    "originalWitnessSavesUnchanged":  true,
+    "renderedTownHallInspected":  true
+}
