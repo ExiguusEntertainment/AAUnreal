@@ -38,16 +38,16 @@ bool FWadCampaignPreparationMinimumBaskets::RunTest(const FString& Parameters)
     auto Items=Catalog();
     auto B=BuildBasket(6,NativeWadRules::PriestClass,6,true,Items);
     TestTrue(TEXT("Lost City stock supports the source Destruction basket"),B.bValid&&B.bPrerequisitesReady&&B.bStockAvailable);
-    TestEqual(TEXT("only nine invisibility and two electric scrolls are missing"),B.Missing.Num(),2);
-    TestEqual(TEXT("actual remaining source prices total 8100"),B.CostCopper,int64(8100));
-    TestEqual(TEXT("earned 7716 cash leaves an actual 384 shortage"),Decision(B,7716).DeficitCopper,int64(384));
+    TestEqual(TEXT("only invisibility and electric scrolls are missing"),B.Missing.Num(),2);
+    TestEqual(TEXT("ten invisibility and six electric scrolls cost 10700"),B.CostCopper,int64(10700));
+    TestEqual(TEXT("earned 7716 cash leaves a 2984 shortage"),Decision(B,7716).DeficitCopper,int64(2984));
     TestTrue(TEXT("shortage selects a real earlier quest"),Decision(B,7716).Decision==NativeWadPreparationPolicy::EDecision::ReplayEarlierQuest);
     Item(Items,361).Count=9;Item(Items,370).Count=1;
     B=BuildBasket(6,NativeWadRules::PriestClass,6,true,Items);
-    TestEqual(TEXT("partial purchases are not repurchased"),B.Missing.Num(),1);
-    TestEqual(TEXT("one remaining electric scroll costs 450"),B.CostCopper,int64(450));
-    TestEqual(TEXT("partial buying preserves the same funding deficit"),Decision(B,66).DeficitCopper,int64(384));
-    TestTrue(TEXT("real earlier reward can fund the last supply"),Decision(B,2066).Decision==NativeWadPreparationPolicy::EDecision::Ready);
+    TestEqual(TEXT("partial purchases leave two supply types"),B.Missing.Num(),2);
+    TestEqual(TEXT("one invisibility and five remaining electric scrolls cost 3050"),B.CostCopper,int64(3050));
+    TestEqual(TEXT("partial buying preserves the same funding deficit"),Decision(B,66).DeficitCopper,int64(2984));
+    TestTrue(TEXT("two earlier rewards can fund the last supplies"),Decision(B,4066).Decision==NativeWadPreparationPolicy::EDecision::Ready);
 
     for(int32 Quest:{2,3})
     {
@@ -60,7 +60,8 @@ bool FWadCampaignPreparationMinimumBaskets::RunTest(const FString& Parameters)
             B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==201||N.Type==28873;}));
     }
     B=BuildBasket(5,NativeWadRules::PriestClass,6,true,Items);
-    TestEqual(TEXT("Lost City does not spend on surplus healing"),B.Missing.Num(),0);
+    TestEqual(TEXT("Lost City supplements four owned Greater with eight Greater and six mana"),B.CostCopper,int64(3300));
+    TestEqual(TEXT("Lost City needs only its two source reserve types"),B.Missing.Num(),2);
     Item(Items,801).Count=1;Item(Items,800).Count=1;
     B=BuildBasket(1,NativeWadRules::PriestClass,6,true,Items);
     TestEqual(TEXT("Andrew accepts two existing basic-or-better heals"),B.CostCopper,int64(0));
@@ -72,10 +73,68 @@ bool FWadCampaignPreparationMinimumBaskets::RunTest(const FString& Parameters)
     TestEqual(TEXT("basket uses actual catalog prices rather than hardcoded money"),B.CostCopper,int64(2992));
     Item(Items,201).Count=0;Item(Items,28873).Count=1;
     B=BuildBasket(5,NativeWadRules::PriestClass,6,true,Items);
-    TestEqual(TEXT("owned Steel prevents unnecessary modest melee purchase"),B.Missing.Num(),0);
+    TestFalse(TEXT("owned Steel prevents unnecessary modest melee purchase"),
+        B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==201||N.Type==28873;}));
     Item(Items,28873).Count=0;
     B=BuildBasket(5,NativeWadRules::PriestClass,6,true,Items);
-    TestTrue(TEXT("missing melee buys one permitted modest weapon"),B.Missing.Num()==1&&B.Missing[0].Type==201&&B.Missing[0].Count==1);
+    TestTrue(TEXT("missing melee buys one permitted modest weapon"),
+        B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==201&&N.Count==1;}));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FWadCampaignPreparationLostCitySupplies,
+    "AAOriginal.WAD.Campaign.PreparationLostCitySupplies",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FWadCampaignPreparationLostCitySupplies::RunTest(const FString& Parameters)
+{
+    using namespace WadCampaignPreparationBasketTests;
+    using namespace NativeWadCampaignPreparation;
+    using E=NativeWadPreparationPolicy::EDecision;
+    // Actual earned Town 4: 6705 copper, no Greater Healing and four mana
+    // scrolls. Purchase only the missing permitted source reserves.
+    auto Items=Catalog();Item(Items,801).Count=0;Item(Items,362).Count=4;
+    auto B=BuildBasket(5,NativeWadRules::PriestClass,5,true,Items);
+    TestTrue(TEXT("Lost City tier supports the actual healing and mana stock"),B.bValid&&B.bPrerequisitesReady&&B.bStockAvailable);
+    TestEqual(TEXT("Only Greater Healing and mana scrolls are needed"),B.Missing.Num(),2);
+    TestTrue(TEXT("Twelve Greater use actual source price 300 and tier 1"),
+        B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==801&&N.Count==12&&N.Price==300&&N.StockTier==1;}));
+    TestTrue(TEXT("Four owned mana scrolls leave only two at price 150 and tier 0"),
+        B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==362&&N.Count==2&&N.Price==150&&N.StockTier==0;}));
+    TestFalse(TEXT("Armor scrolls are not purchased as a piercing counter"),
+        B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==358;}));
+    TestEqual(TEXT("The actual missing basket costs 3900 earned copper"),B.CostCopper,int64(3900));
+    TestTrue(TEXT("The actual Town 4 purse funds normal purchases without replay"),Decision(B,6705).Decision==E::Ready);
+    TestEqual(TEXT("Paid purchases preserve the remaining 2805 earned copper"),int64(6705)-B.CostCopper,int64(2805));
+    TestTrue(TEXT("An actual shortage still withdraws existing bank funds first"),Decision(B,1000,2900).Decision==E::WithdrawBank);
+    TestEqual(TEXT("No invented funding changes the actual shortfall"),Decision(B,1000).DeficitCopper,int64(2900));
+
+    Item(Items,801).Count=6;Item(Items,362).Count=5;
+    B=BuildBasket(5,NativeWadRules::PriestClass,5,true,Items);
+    TestEqual(TEXT("Partial purchases require only six Greater and one mana"),B.CostCopper,int64(1950));
+    Item(Items,362).Price=149;
+    TestEqual(TEXT("Mana cost follows the supplied source catalog projection"),
+        BuildBasket(5,NativeWadRules::PriestClass,5,true,Items).CostCopper,int64(1949));
+    Item(Items,362).Price=150;Item(Items,362).StockTier=6;
+    TestTrue(TEXT("Locked missing mana stock stops despite sufficient money"),
+        Decision(BuildBasket(5,NativeWadRules::PriestClass,5,true,Items),6705).Decision==E::StopStockLocked);
+    Item(Items,362).StockTier=0;Item(Items,362).bPermitted=false;
+    TestTrue(TEXT("Class-refused mana stock is never granted"),
+        Decision(BuildBasket(5,NativeWadRules::PriestClass,5,true,Items),6705).Decision==E::StopMissingPrerequisite);
+    Item(Items,362).bPermitted=true;Item(Items,801).StockTier=6;
+    TestTrue(TEXT("Locked missing healing stock also stops"),
+        Decision(BuildBasket(5,NativeWadRules::PriestClass,5,true,Items),6705).Decision==E::StopStockLocked);
+    Item(Items,801).StockTier=1;Item(Items,801).bPermitted=false;
+    TestTrue(TEXT("Class-refused healing stock is never granted"),
+        Decision(BuildBasket(5,NativeWadRules::PriestClass,5,true,Items),6705).Decision==E::StopMissingPrerequisite);
+    Item(Items,801).bPermitted=true;Item(Items,801).Count=12;Item(Items,362).Count=6;
+    B=BuildBasket(5,NativeWadRules::PriestClass,5,true,Items);
+    TestTrue(TEXT("Already-owned Lost City reserves spend nothing or request funding"),
+        B.Missing.IsEmpty()&&B.CostCopper==0&&Decision(B,0).Decision==E::Ready);
+    Item(Items,801).Count=13;Item(Items,362).Count=7;
+    Item(Items,801).StockTier=INDEX_NONE;Item(Items,362).StockTier=INDEX_NONE;
+    B=BuildBasket(5,NativeWadRules::PriestClass,0,true,Items);
+    TestTrue(TEXT("Surplus reserves need neither unlocked stock nor repurchase"),
+        B.Missing.IsEmpty()&&B.CostCopper==0&&Decision(B,0).Decision==E::Ready);
     return true;
 }
 
@@ -219,7 +278,7 @@ bool FWadCampaignPreparationSourcePrerequisites::RunTest(const FString& Paramete
     TestTrue(TEXT("unimplemented other-class route stops explicitly"),Decision(B,100000).Decision==E::StopMissingPrerequisite);
     B=BuildBasket(6,NativeWadRules::PriestClass,6,false,Items);
     TestTrue(TEXT("cash does not substitute for Lavawalk runes"),Decision(B,100000).Decision==E::StopMissingPrerequisite);
-    Item(Items,361).Count=9;Item(Items,370).Count=2;
+    Item(Items,361).Count=10;Item(Items,370).Count=6;
     B=BuildBasket(6,NativeWadRules::PriestClass,0,true,Items);
     TestTrue(TEXT("already owned supplies do not require unlocked stock"),B.Missing.IsEmpty()&&Decision(B,0).Decision==E::Ready);
     Item(Items,370).Count=0;Item(Items,370).bPermitted=false;

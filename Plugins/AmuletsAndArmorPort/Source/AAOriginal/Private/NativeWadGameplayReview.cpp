@@ -7266,8 +7266,26 @@ namespace
             return false;
         }
 
+        bool NeedsL73SpiritShield(ANativeWadPlayer& Player) const
+        {
+            if (!bNamedCampaign || !CampaignRoute || CampaignRoute->Map != 73 || Player.CanFly()
+                || !Player.GetCharacterMovement()->IsMovingOnGround()
+                || NativeWadRules::SchoolForClass(Player.GetCharacterClass()) != NativeWadRules::ESpellSchool::Cleric
+                || !Player.HasRune(7) || !Player.HasRune(8) || !Player.HasRune(9)
+                || (Player.GetStatusPower(NativeWadRules::PiercingResistStatus) > 0
+                    && Player.GetOwnedEffectRemaining(TEXT("spell:97")) > 10.0)) { return false; }
+            for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld()); Enemy; ++Enemy)
+            {
+                if (Enemy->GetLookSourceType() == 1011 && !Enemy->IsDefeated() && !Enemy->IsHidden()
+                    && FVector::DistSquared2D(Enemy->GetActorLocation(), Player.GetActorLocation()) < FMath::Square(600.0)
+                    && Enemy->CanSeePlayer(Player)) { return true; }
+            }
+            return false;
+        }
+
         void CastCampaignRejuvenate(ANativeWadPlayer& Player)
         {
+            if (NeedsL73SpiritShield(Player) && Player.GetMana() <= 2075) { return; }
             // In L41 keep the last affordable Frost renewal available while
             // the coat is near expiry. Repeated healing without that source
             // fire protection costs more than the incoming protected hits.
@@ -7539,9 +7557,23 @@ namespace
                 ||(CampaignRoute->Map==44&&NextPoint<=27)||CampaignRoute->Map==72
                 ||CampaignRoute->Map==70||CampaignRoute->Map==40)
                 && NeedsWard(NativeWadRules::FireResistStatus, TEXT("spell:94"));
-            if(!Electric&&!Fire){return false;}
-            const FString Pattern=Electric?TEXT("589"):TEXT("189");
-            if(!Player.HasRune(Electric?5:1)){return false;}
+            const bool Piercing = NeedsL73SpiritShield(Player);
+            if(!Electric&&!Fire&&!Piercing){return false;}
+            if (Piercing && Player.GetHealth() < FMath::Min(2300, Player.GetMaxHealth() * 3 / 4)
+                && (Player.GetItemCount(GreaterHealingPotion) > 0 || Player.GetItemCount(HealingPotion) > 0)) { return false; }
+            const FString Pattern=Piercing?TEXT("789"):Electric?TEXT("589"):TEXT("189");
+            if(!Player.HasRune(Piercing?7:Electric?5:1)){return false;}
+            if (Piercing && Player.GetMana() <= 1575)
+            {
+                const int32 Supply = OwnedReviewManaSupply(Player);
+                if (Supply)
+                {
+                    ClearCampaignCombatMovement(Player); Stop(Player);
+                    if (Player.GetReadyItem() != Supply || Player.IsInventoryOpen()) { ReadyCampaignItem(Player, Supply); }
+                    else { Press(Player, EKeys::LeftControl); }
+                    return true;
+                }
+            }
             if(Fire&&(CampaignRoute->Map==70||CampaignRoute->Map==61||CampaignRoute->Map==40)
                 &&Player.GetMana()<=2700)
             {
@@ -8894,7 +8926,10 @@ namespace
                 const FVector2D Location(Player.GetActorLocation());
                 if (NativeWadDoorTraversalReview::HasClearedExit(Step.Destination, FarSide, Location))
                 {
-                    return WalkTo(Player, FarSide);
+                    // The potion-room passage is already behind the player here.
+                    // Leave room for the next leg to steer around its jamb.
+                    const double ExitTolerance = CampaignRoute->Map == 73 && Step.Index == 246 ? 12.0 : 0.0;
+                    return WalkTo(Player, FarSide, ExitTolerance);
                 }
 
                 FVector2D Heights;
@@ -9378,6 +9413,20 @@ namespace
                     }
                     UE_LOG(LogTemp, Display, TEXT("Verified campaign quest %d turn-in: %d gold, %d experience."),
                         Reward->Quest, Reward->Gold, Reward->Experience);
+                    if (bIntegratedPreparationReview && IntegratedPreparationTarget == 5 && Reward->Quest == 6)
+                    {
+                        auto Ledger = NativeWadTownLedger::CaptureJson(Current); FString Error;
+                        if (!NativeWadTownLedger::ValidateJson(*Ledger, Error)) { return Finish(&Player, *Error); }
+                        auto Proof = MakeShared<FJsonObject>();
+                        Proof->SetBoolField(TEXT("passed"), true); Proof->SetBoolField(TEXT("complete"), true);
+                        Proof->SetStringField(TEXT("scope"), TEXT("Earned Town 4 preparation through Lost City and Destruction; separate from fresh campaign proof."));
+                        Proof->SetObjectField(TEXT("town_transactions"), Ledger);
+                        FString Text; FJsonSerializer::Serialize(Proof, TJsonWriterFactory<>::Create(&Text));
+                        if (!NativeWadPersistenceRetry::SaveText(Text, FPaths::GetPath(Output) / TEXT("LostCityPreparation-journey.json")))
+                        { return Finish(&Player, TEXT("could not persist the final paid Lost City journey transactions")); }
+                        UE_LOG(LogTemp, Display, TEXT("Prepared Lost City and Destruction journey completed through original Store purchases and exact Town returns; stopping after final Town return."));
+                        return Finish(&Player);
+                    }
                     if (bIntegratedPreparationReview && (IntegratedPreparationTarget == 2 || IntegratedPreparationTarget == 3 || IntegratedPreparationTarget == 4)
                         && Reward->Quest == IntegratedPreparationTarget)
                     {
@@ -9562,14 +9611,19 @@ namespace
                 // Let an active source invisibility effect survive a map
                 // transition. Refresh only after it expires so the carried
                 // scroll budget also covers L32's guarded return passage.
-                const int32 ReservedInvisibility = CampaignRoute->Map == 71 ? 4 : CampaignRoute->Map == 70 ? 3 : 1;
+                // Keep a separate dose for the L61 descent into the griffon
+                // chamber and preserve the final dose for L40.
+                const bool bL61Descent = bNamedCampaign && CampaignRoute->Map == 61 && NextPoint == 12;
+                const int32 ReservedInvisibility = CampaignRoute->Map == 71 ? 4 : CampaignRoute->Map == 70 ? (bNamedCampaign ? 4 : 3)
+                    : bNamedCampaign && NextPoint < 12 ? 2 : 1;
                 if (NextPoint == 0 && Player.GetStatusPower(NativeWadRules::InvisibleStatus) > 0)
                 {
                     bL71ArrivalConcealmentUsed |= CampaignRoute->Map == 71;
                     bL70ArrivalConcealmentUsed |= CampaignRoute->Map == 70;
                     bL61ArrivalConcealmentUsed |= CampaignRoute->Map == 61;
                 }
-                if (Player.GetStatusPower(NativeWadRules::InvisibleStatus) == 0
+                if ((Player.GetStatusPower(NativeWadRules::InvisibleStatus) == 0
+                        || (bL61Descent && Player.GetOwnedEffectRemaining(TEXT("item:361")) <= 8.0))
                     && Player.GetItemCount(361) > ReservedInvisibility)
                 {
                     Stop(Player);
@@ -9933,6 +9987,19 @@ namespace
                         &&(Step.Target.Y==5120||Step.Target.Y==5320)));
             const bool bTimedGateWindow=Step.Label&&(FCString::Strcmp(Step.Label,TEXT("L41 timed gate sprint"))==0
                 ||FCString::Strcmp(Step.Label,TEXT("L52 timed gate crossing"))==0||CrusherRetreat);
+            if (bNamedCampaign && CampaignRoute->Map == 73 && !Player.CanFly()
+                && Player.GetCharacterMovement()->IsMovingOnGround()
+                && Player.GetHealth() < FMath::Min(2300, Player.GetMaxHealth() * 3 / 4))
+            {
+                const int32 Supply = Player.GetItemCount(GreaterHealingPotion) > 0 ? GreaterHealingPotion : HealingPotion;
+                if (Player.GetItemCount(Supply) > 0)
+                {
+                    ClearCampaignCombatMovement(Player); Stop(Player);
+                    if (Player.GetReadyItem() != Supply || Player.IsInventoryOpen()) { ReadyCampaignItem(Player, Supply); }
+                    else { Press(Player, EKeys::LeftControl); }
+                    return true;
+                }
+            }
             if (CampaignRoute->Map == 153)
             {
                 const auto DoorRecovery = RecoverRecentCampaignDoor(**Level, Player, Step);
@@ -18298,9 +18365,9 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     const bool bL22Finish=Mode==TEXT("namedquestl22finish");
     const bool bTemplePreparation=Mode==TEXT("templepreparedchain");
     const int32 PreparationReviewTarget = bTemplePreparation ? 4 : Mode == TEXT("elmorepreparedchain") ? 2
-        : Mode == TEXT("undeadpreparedchain") ? 3 : 6;
+        : Mode == TEXT("undeadpreparedchain") ? 3 : Mode == TEXT("lostcitypreparedchain") ? 5 : 6;
     const bool bIntegratedPreparation=bTemplePreparation||Mode==TEXT("elmorepreparedchain")
-        ||Mode==TEXT("undeadpreparedchain")||Mode==TEXT("integratedpreparation");
+        ||Mode==TEXT("undeadpreparedchain")||Mode==TEXT("lostcitypreparedchain")||Mode==TEXT("integratedpreparation");
     const bool bL22RecoveryDiagnostic=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL22Recovery"));
     if(bL22RecoveryDiagnostic)
     {

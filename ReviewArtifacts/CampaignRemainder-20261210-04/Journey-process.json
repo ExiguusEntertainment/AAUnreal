@@ -1,0 +1,33 @@
+﻿{
+    "processId":  56140,
+    "startedUtc":  "2026-12-10T17:23:09.8947429Z",
+    "timeoutMinutes":  25,
+    "muted":  true,
+    "renderer":  "nullrhi",
+    "fixedSimulationHz":  60,
+    "benchmarkUncapped":  true,
+    "arguments":  [
+                      "/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown4Review",
+                      "-unattended",
+                      "-nop4",
+                      "-nosplash",
+                      "-NoEOS",
+                      "-nosound",
+                      "-nullrhi",
+                      "-FixedSeed",
+                      "-benchmark",
+                      "-UseFixedTimeStep",
+                      "-FPS=60",
+                      "-ResX=640",
+                      "-ResY=400",
+                      "-WadReviewNamedTactics",
+                      "-WadReviewLogicalTownViewport",
+                      "-WadReviewFireWand",
+                      "-stdout",
+                      "-FullStdOutLogOutput",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-CampaignRemainder-20261210-04Profile",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/CampaignRemainder-20261210-04-Journey.log",
+                      "-TestExit=Native WAD port review finished",
+                      "-ExecCmds=AA.ExportNativeWadPortReview lostcitypreparedchain F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/CampaignRemainder-20261210-04/Journey.png 512"
+                  ]
+}

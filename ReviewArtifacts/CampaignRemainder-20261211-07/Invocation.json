@@ -1,0 +1,90 @@
+﻿{
+    "name":  "CampaignRemainder-20261211-07",
+    "sourceStage":  "Town4",
+    "scope":  "Actual earned Town4 checkpoint through paid missing-only Lost City preparation, Lost City and Destruction. No earlier completion, fresh campaign, final reload or campaign-observer pass is claimed; all incoming save bytes remain unchanged.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-CampaignRemainder-20261211-07Profile",
+    "sourceProfile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-CampaignRemainder-20261210-01Profile\\Saved\\SaveGames",
+    "sourceFiles":  [
+                        {
+                            "name":  "NativeWadCampaignTown4Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-CampaignRemainder-20261210-01Profile\\Saved\\SaveGames\\NativeWadCampaignTown4Review.sav",
+                            "sha256":  "16D4246C63AD8C47B3AF221F5D8425C7E665538A45B395256C89F86D60480E4E"
+                        },
+                        {
+                            "name":  "NativeWadCharacter0.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-CampaignRemainder-20261210-01Profile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+                            "sha256":  "9B462067446D69BE3287E63B19EC329A0EEF1D9081DF399F996D79734A207204"
+                        },
+                        {
+                            "name":  "NativeWadCharacterRoster.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-CampaignRemainder-20261210-01Profile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+                            "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                        }
+                    ],
+    "sourceProfileCopies":  1,
+    "actualSourcePlayerOptions":  {
+                                      "WadHealth":  2452,
+                                      "WadMana":  6230,
+                                      "WadClass":  4,
+                                      "WadCharacterSlot":  0,
+                                      "WadXP":  573472
+                                  },
+    "sourceCommit":  "f325e108a67dbcbd058f09dc796b5721808888d0",
+    "sourceDirtyAtLaunch":  true,
+    "candidateSourceFiles":  [
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/AAOriginalModule.cpp",
+                                     "exists":  true,
+                                     "sha256":  "843DACF134C229EE389FDD6B3907ECDC707FF81F84237BDDE4E21E753892EFE9"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadCampaignPreparation.cpp",
+                                     "exists":  true,
+                                     "sha256":  "90709C1DB2FF47CF6D2ABE9F8B412AE0F0B34045D5133EC3C18F3E3772EF31C0"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                                     "exists":  true,
+                                     "sha256":  "814C2FA34FB274984E90979A67335753106C50231EF6FE4C52FD03937B1C35E5"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_CampaignPreparationTests.cpp",
+                                     "exists":  true,
+                                     "sha256":  "BCF94C7EBFA8F3E3A98E486590C12B2A3B381A90380FCF9A7D393EF875B33B48"
+                                 }
+                             ],
+    "executable":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-DestructionElectric-20261211\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "executableSha256":  "83B016FEB44ABF5A153AC1ED7AC40851B8770BA930CFE2BD64B03AE2E60D185E",
+    "archives":  [
+                     {
+                         "name":  "global.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-DestructionElectric-20261211\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                         "sha256":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                     },
+                     {
+                         "name":  "global.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-DestructionElectric-20261211\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                         "sha256":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.pak",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-DestructionElectric-20261211\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                         "sha256":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-DestructionElectric-20261211\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                         "sha256":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-DestructionElectric-20261211\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                         "sha256":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                     }
+                 ],
+    "runnerSha256":  "4D3FAFD11E44AF23109B801CED774BE24A3A0D6E4693648797CC632443897A6A",
+    "maximumJourneyLaunches":  1,
+    "automaticRetries":  0,
+    "timeoutMinutes":  25,
+    "startedUtc":  "2026-12-11T06:31:59.8211162Z"
+}

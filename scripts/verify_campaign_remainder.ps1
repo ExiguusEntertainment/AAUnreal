@@ -1,20 +1,22 @@
 param(
     [Parameter(Mandatory)][string]$PackageRoot,
     [string]$Name = 'CampaignRemainder-20261210-01',
-    [ValidateSet('L153','L73')][string]$SourceStage = 'L153',
+    [ValidateSet('L153','L73','Town4')][string]$SourceStage = 'L153',
     [string]$SourceProfile = 'Saved/Loop13-Fresh-20261210-15Profile'
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-if ($SourceStage -eq 'L73' -and !$PSBoundParameters.ContainsKey('SourceProfile')) {
+if ($SourceStage -in @('L73','Town4') -and !$PSBoundParameters.ContainsKey('SourceProfile')) {
     $SourceProfile = 'Saved/Loop13-CampaignRemainder-20261210-01Profile'
 }
-$startMap = if($SourceStage -eq 'L73'){'L73'}else{'L153'}
-$controllerMode = if($SourceStage -eq 'L73'){'campaignl73chain'}else{'campaignl153chain'}
-$resumeFlag = if($SourceStage -eq 'L73'){'-WadReviewL73DoorResume'}else{'-WadReviewL153DoorResume'}
+$startMap = if($SourceStage -eq 'Town4'){'WadTown'}elseif($SourceStage -eq 'L73'){'L73'}else{'L153'}
+$controllerMode = if($SourceStage -eq 'Town4'){'lostcitypreparedchain'}elseif($SourceStage -eq 'L73'){'campaignl73chain'}else{'campaignl153chain'}
+$resumeFlag = if($SourceStage -eq 'Town4'){$null}elseif($SourceStage -eq 'L73'){'-WadReviewL73DoorResume'}else{'-WadReviewL153DoorResume'}
+$sourceAlias = if($SourceStage -eq 'Town4'){'NativeWadCampaignTown4Review'}else{'NativeWadCampaignFailureReview'}
 $requiredQuestIds = @(2,3,4,5,6)
 $requiredMapIds = @(231,75,10,12,51,52,41,44,74,73,72,32,71,70,61,40)
-if($SourceStage -eq 'L73'){$requiredQuestIds=@(5,6);$requiredMapIds=@(72,32,71,70,61,40)}
+if($SourceStage -in @('L73','Town4')){$requiredQuestIds=@(5,6);$requiredMapIds=@(72,32,71,70,61,40)}
+if($SourceStage -eq 'Town4'){$requiredMapIds=@(74,73,72,32,71,70,61,40)}
 if ($Name -notmatch '^CampaignRemainder-[A-Za-z0-9-]+$') { throw 'Use a unique CampaignRemainder- name.' }
 $profile = Join-Path $root "Saved/Loop13-${Name}Profile"
 $evidence = Join-Path $root "ReviewArtifacts/$Name"
@@ -26,7 +28,7 @@ $reviewPath = Join-Path $evidence 'Review.json'
 $saveDirectory = $null
 $review = [ordered]@{
     passed=$false;complete=$false;phase='Setup';error='';profile=$profile;sourceStage=$SourceStage
-    scope=if($SourceStage -eq 'L73'){'Actual earned L73 post-combat failure continuation through the rest of Lost City and Destruction. No earlier quest completion is claimed. Controller continuation only, not a fresh campaign, final reload, or passed campaign-observer proof; unchanged saved bytes and no supplied resources.'}else{'Actual earned Fresh15 L153 closed-door failure continuation through the rest of Elmore and quests 3 through 6. Controller continuation only: not a fresh campaign, independent reload, or passed campaign-observer proof. Original checkpoint bytes are copied unchanged; no supplied position or resources.'}
+    scope=if($SourceStage -eq 'Town4'){'Actual earned Town4 checkpoint through paid missing-only Lost City preparation, Lost City and Destruction. No earlier completion, fresh campaign, final reload or campaign-observer pass is claimed; all incoming save bytes remain unchanged.'}elseif($SourceStage -eq 'L73'){'Actual earned L73 post-combat failure continuation through the rest of Lost City and Destruction. No earlier quest completion is claimed. Controller continuation only, not a fresh campaign, final reload, or passed campaign-observer proof; unchanged saved bytes and no supplied resources.'}else{'Actual earned Fresh15 L153 closed-door failure continuation through the rest of Elmore and quests 3 through 6. Controller continuation only: not a fresh campaign, independent reload, or passed campaign-observer proof. Original checkpoint bytes are copied unchanged; no supplied position or resources.'}
     maximumJourneyLaunches=1;journeyLaunches=0;automaticRetries=0;freshCampaignLaunches=0
     independentReload=$false;startedUtc=[DateTime]::UtcNow.ToString('o')
 }
@@ -37,6 +39,66 @@ function Get-Hashes([string]$Directory) {
     @(Get-ChildItem -LiteralPath $Directory -File | Sort-Object Name | ForEach-Object {
         [pscustomobject]@{name=[string]$_.Name;path=[string]$_.FullName;sha256=[string](Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}
     })
+}
+function Read-SourceInteger([byte[]]$Bytes,[string]$Field,[string]$PropertyType,[int]$Size) {
+    $raw=[Text.Encoding]::ASCII.GetString($Bytes)
+    $tag=[Text.Encoding]::ASCII.GetString([BitConverter]::GetBytes([int]($PropertyType.Length+1)))+$PropertyType+[char]0+
+        [Text.Encoding]::ASCII.GetString([byte[]]@(0,0,0,0,$Size,0,0,0,0))
+    $needle=$Field+[char]0+$tag
+    $index=$raw.IndexOf($needle,[StringComparison]::Ordinal)
+    if($index -lt 0){return 0L}
+    if($index -lt 4 -or [BitConverter]::ToInt32($Bytes,$index-4) -ne $Field.Length+1 -or
+        $raw.IndexOf($needle,$index+1,[StringComparison]::Ordinal) -ge 0){throw "Ambiguous native source property: $Field"}
+    $offset=$index+$needle.Length
+    if($Bytes.Length-$offset -lt $Size){throw "Truncated native source property: $Field"}
+    if($Size -eq 4){return [long][BitConverter]::ToInt32($Bytes,$offset)}
+    return [BitConverter]::ToInt64($Bytes,$offset)
+}
+function Read-SourcePreparation([string]$Path) {
+    $bytes=[IO.File]::ReadAllBytes($Path);$raw=[Text.Encoding]::ASCII.GetString($bytes)
+    $objects=[regex]::Matches($raw,'WadObjectData=([^?\x00]*)')
+    $legacy=[regex]::Matches($raw,'WadItems=([^?\x00]*)')
+    if($objects.Count -ne 1 -or $legacy.Count -ne 1){throw 'Source lacks one unambiguous actual player inventory payload.'}
+    $payload=[regex]::Match($objects[0].Groups[1].Value,'^1;(?<count>[0-9]+);(?<records>.*)$')
+    if(!$payload.Success){throw 'Unsupported actual carried-object payload version.'}
+    $records=@();if($payload.Groups['records'].Value.Length){$records=@($payload.Groups['records'].Value.Split(','))}
+    if($records.Count -ne [int]$payload.Groups['count'].Value){throw 'Actual carried-object count is inconsistent.'}
+    $types=@();$objectRecords=@()
+    foreach($record in $records){
+        $item=[regex]::Match($record,'^(?<type>[0-9]+):[01]:(?<aux>[0-9]+)$')
+        if(!$item.Success -or [long]$item.Groups['type'].Value -lt 1 -or [long]$item.Groups['type'].Value -gt 65535 -or
+            [long]$item.Groups['aux'].Value -gt 65535){throw 'Malformed actual carried-object metadata.'}
+        $types+=[int]$item.Groups['type'].Value
+        $objectRecords += [pscustomobject]@{type=[int]$item.Groups['type'].Value;recorded=($record.Split(':')[1] -eq '1');accessory=[int]$item.Groups['aux'].Value}
+    }
+    if(($types -join ',') -cne $legacy[0].Groups[1].Value){throw 'Actual saved inventory and per-object metadata disagree.'}
+    $gold=Read-SourceInteger $bytes 'Gold' 'IntProperty' 4
+    $remainder=Read-SourceInteger $bytes 'CopperRemainder' 'IntProperty' 4
+    $bank=Read-SourceInteger $bytes 'BankCopper' 'Int64Property' 8
+    if($gold -lt 0 -or $remainder -lt 0 -or $remainder -gt 99 -or $bank -lt 0){throw 'Invalid actual source purse or bank.'}
+    $greater=@($types | Where-Object {$_ -eq 801}).Count;$mana=@($types | Where-Object {$_ -eq 362}).Count
+    $electric=@($types | Where-Object {$_ -eq 370}).Count;$armor=@($types | Where-Object {$_ -eq 358}).Count
+    $missingGreater=[Math]::Max(0,6-$greater);$missingMana=0;$missingElectric=0;$missingArmor=0
+    $identity=@{}
+    foreach($key in @('WadClass','WadNameHex','WadCharacterSlot','WadXP')) {
+        $matches=[regex]::Matches($raw,([regex]::Escape($key)+'=([^?\x00]*)'))
+        if($matches.Count -ne 1){throw "Missing or ambiguous saved character identity: $key"}
+        $identity[$key]=$matches[0].Groups[1].Value
+    }
+    if($identity.WadClass -notmatch '^[0-9]+$' -or $identity.WadCharacterSlot -notmatch '^[0-9]+$' -or
+        $identity.WadNameHex -notmatch '^(?:[0-9A-Fa-f]{2})+$' -or $identity.WadXP -notmatch '^[0-9]+$') {throw 'Malformed saved character identity.'}
+    [pscustomobject]@{types=$types;objects=$objectRecords;characterClass=[int]$identity.WadClass;characterSlot=[int]$identity.WadCharacterSlot;nameHex=$identity.WadNameHex;experience=[long]$identity.WadXP;
+        ownedGreater801=$greater;ownedMana362=$mana;ownedElectric370=$electric;ownedArmor358=$armor;
+        missingGreater801=$missingGreater;missingMana362=$missingMana;missingElectric370=$missingElectric;missingArmor358=$missingArmor;
+        expectedPaidCopper=([long]$missingGreater*300+[long]$missingMana*150+[long]$missingElectric*450+[long]$missingArmor*300);walletCopper=($gold*100+$remainder);bankCopper=$bank}
+}
+function Get-ObjectWitness($Objects) {
+    $records=@(foreach($item in @($Objects)) {
+        if($item.recorded -isnot [bool] -or [long]$item.type -lt 1 -or [long]$item.type -gt 65535 -or
+            [long]$item.accessory -lt 0 -or [long]$item.accessory -gt 65535){throw 'Malformed ledger object metadata.'}
+        '{0}:{1}:{2}' -f [int]$item.type,[int][bool]$item.recorded,[int]$item.accessory
+    })
+    $records -join ','
 }
 function Assert-SourceFiles {
     foreach ($file in $manifest.sourceFiles) {
@@ -93,13 +155,13 @@ try {
     if (!(Test-Path -LiteralPath $exe -PathType Leaf)) { throw "Missing packaged executable: $exe" }
     $sourcePath = if ([IO.Path]::IsPathRooted($SourceProfile)) { $SourceProfile } else { Join-Path $root $SourceProfile }
     $sourceSaves = (Resolve-Path -LiteralPath (Join-Path $sourcePath 'Saved/SaveGames')).Path
-    $copiedNames = @('NativeWadCampaignFailureReview.sav','NativeWadCharacter0.sav','NativeWadCharacterRoster.sav')
+    $copiedNames = @(($sourceAlias+'.sav'),'NativeWadCharacter0.sav','NativeWadCharacterRoster.sav')
     $sourceFiles = @($copiedNames | ForEach-Object {
         $actual = Join-Path $sourceSaves $_
         if (!(Test-Path -LiteralPath $actual -PathType Leaf)) { throw "Missing actual earned source save: $_" }
         [pscustomobject]@{name=[string]$_;path=[string]$actual;sha256=[string](Get-FileHash -LiteralPath $actual -Algorithm SHA256).Hash}
     })
-    $sourceFailure = @($sourceFiles | Where-Object { $_.name -ceq 'NativeWadCampaignFailureReview.sav' })
+    $sourceFailure = @($sourceFiles | Where-Object { $_.name -ceq ($sourceAlias+'.sav') })
     $rawSource = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($sourceFailure[0].path))
     $sourceOptions = [ordered]@{}
     foreach ($key in @('WadHealth','WadMana','WadClass','WadCharacterSlot','WadXP')) {
@@ -114,6 +176,7 @@ try {
     if ($sourceName.Count -ne 1 -or $sourceName[0].Groups[1].Value -notmatch '^(?:[0-9A-Fa-f]{2})+$') { throw 'The actual source has no unambiguous encoded character name.' }
     $sourceNameHex = $sourceName[0].Groups[1].Value
     $review.actualSourcePlayerOptions = $sourceOptions
+    if($SourceStage -eq 'Town4'){$baselinePreparation=Read-SourcePreparation $sourceFailure[0].path;$review.actualSourcePreparation=$baselinePreparation}
     $archives = @(Get-Hashes $pakDirectory)
     if ($archives.Count -eq 0) { throw 'Packaged archive directory is empty.' }
     $tracked = @(& git -c core.safecrlf=false -C $root diff --name-only -- Plugins/AmuletsAndArmorPort/Source)
@@ -155,11 +218,12 @@ try {
     $log = Join-Path $root "Saved/Logs/$Name-Journey.log"
     $output = Join-Path $evidence 'Journey.png'
     $options = @(
-        "/Game/Maps/${startMap}?WadLoad=NativeWadCampaignFailureReview",'-unattended','-nop4','-nosplash','-NoEOS','-nosound','-nullrhi',
+        "/Game/Maps/${startMap}?WadLoad=$sourceAlias",'-unattended','-nop4','-nosplash','-NoEOS','-nosound','-nullrhi',
         '-FixedSeed','-benchmark','-UseFixedTimeStep','-FPS=60','-ResX=640','-ResY=400','-WadReviewNamedTactics',
-        '-WadReviewLogicalTownViewport',$resumeFlag,'-WadReviewContinueCampaign','-WadReviewFireWand','-stdout','-FullStdOutLogOutput',"-UserDir=$($profile.Replace('\','/'))", "-abslog=$($log.Replace('\','/'))",
+        '-WadReviewLogicalTownViewport','-WadReviewFireWand','-stdout','-FullStdOutLogOutput',"-UserDir=$($profile.Replace('\','/'))", "-abslog=$($log.Replace('\','/'))",
         '-TestExit=Native WAD port review finished',"-ExecCmds=AA.ExportNativeWadPortReview $controllerMode $($output.Replace('\','/')) 512"
     )
+    if($SourceStage -ne 'Town4'){$options+=@($resumeFlag,'-WadReviewContinueCampaign')}
     $arguments = ($options | ForEach-Object { '"'+$_.Replace('"','\"')+'"' }) -join ' '
     $reviewRuntime = & (Join-Path $PSScriptRoot 'get_native_review_launch.ps1') -Executable $exe -LogPath $log
     $arguments += ' ' + (($reviewRuntime.Arguments | ForEach-Object { '"' + $_.Replace('"','\"') + '"' }) -join ' ')
@@ -192,6 +256,7 @@ try {
         throw "Native continuation stopped: $reason"
     }
     $review.restoredSourceMap=[bool]($text -match ('Restored WAD checkpoint in /Game/Maps/'+$startMap+'\.'))
+    if($SourceStage -ne 'Town4') {
     $resumePrefix=if($SourceStage -eq 'L73'){'Resumed the actual L73 post-combat failure'}else{'Resumed the actual L153 closed-door failure'}
     $resume=[regex]::Match($text,([regex]::Escape($resumePrefix)+'[^\r\n]*'))
     $review.resumedActualFailure=$resume.Success
@@ -211,6 +276,7 @@ try {
         $review.actualOrb955Collected=[bool]($text -match 'Collected WAD item type 955\. Count [1-9][0-9]*\.')
         if(!$review.door107Evidence -or !$review.exiguusDefeated -or !$review.actualOrb955Collected){throw 'Missing actual L153 crossing or later Undead objective proof.'}
     }
+    } else { $review.resumedActualFailure=$false;$review.actualPreparedTownStart=$true }
     $review.actualL72WandDamage = [bool]($text -match 'Verified the L72 wand dealt 1000 damage to the fire-resistant Apollo\.')
     $review.nativeCompletion = [bool]($text -match 'LogTemp: Display: Native WAD port review finished')
     $review.defeatLogCount = [regex]::Matches($text,'WAD player defeated at').Count
@@ -248,6 +314,7 @@ try {
     if($SourceStage -eq 'L73') {
         $groups=@([pscustomobject]@{quest=5;maps=@(72)},[pscustomobject]@{quest=6;maps=@(32,71,70,61,40)})
     }
+    if($SourceStage -eq 'Town4'){$groups=@([pscustomobject]@{quest=5;maps=@(74,73,72)},[pscustomobject]@{quest=6;maps=@(32,71,70,61,40)})}
     $cursor=0;$replays=@();$replayTotal=0
     foreach($group in $groups) {
         $count=0
@@ -266,10 +333,96 @@ try {
     $andrewRewards=[regex]::Matches($text,'Verified campaign quest 1 turn-in: 20 gold, 0 experience\.')
     $allRewards=[regex]::Matches($text,'Verified campaign quest [0-9]+ turn-in:')
     if($andrewRewards.Count -ne $replayTotal -or $allRewards.Count -ne $requiredQuestIds.Count+$replayTotal){throw 'Earlier-quest replay arrivals do not reconcile with their exact source rewards.'}
+    if($SourceStage -eq 'Town4') {
+        $entryPath=Join-Path $saveDirectory 'NativeWadCampaignL74Review.sav'
+        $entry=Read-SourcePreparation $entryPath
+        if($entry.ownedGreater801 -lt 12 -or $entry.ownedMana362 -lt 6 -or
+            $entry.characterClass -ne $baselinePreparation.characterClass -or $entry.characterSlot -ne $baselinePreparation.characterSlot -or
+            $entry.nameHex -cne $baselinePreparation.nameHex){throw 'Actual L74 arrival lacks the owned Lost City minimum or original hero identity.'}
+        $missingGreater=[Math]::Max(0,12-$baselinePreparation.ownedGreater801)
+        $missingMana=[Math]::Max(0,6-$baselinePreparation.ownedMana362)
+        $expectedPaid=[long]$missingGreater*300+[long]$missingMana*150
+        # This focused source already funds its complete missing-only basket.
+        # Later quest 6 may legitimately sell/prepare/replay; those remain in the
+        # native final ledger, separately from this precise initial prefix.
+        if($baselinePreparation.walletCopper -lt $expectedPaid -or
+            @($replays | Where-Object {$_.target_quest -eq 5 -and $_.completedAndrewReplays -ne 0}).Count -ne 0) {
+            throw 'The focused Town4 source must fund its first Lost City basket without an unnecessary replay or injected cash.'
+        }
+        $preparationPath=Join-Path $evidence 'Campaign-preparation.json'
+        if(!(Test-Path -LiteralPath $preparationPath -PathType Leaf)){throw 'Missing actual preparation decision audit.'}
+        $preparation=Get-Content -LiteralPath $preparationPath -Raw | ConvertFrom-Json
+        $ready=@($preparation.decisions | Where-Object {$_.target_quest -eq 5 -and $_.preparation.decision -eq 'Ready'})
+        if($ready.Count -ne 1 -or $ready[0].completed_replays -ne 0 -or
+            $ready[0].preparation.paid_copper -ne $expectedPaid -or $ready[0].preparation.items_bought -ne $missingGreater+$missingMana -or
+            @($ready[0].preparation.missing_items).Count -ne 0 -or $ready[0].wallet -ne $baselinePreparation.walletCopper-$expectedPaid) {
+            throw 'Lost City Ready audit differs from its actual incoming ownership and missing-only paid basket.'
+        }
+        $proofPath=Join-Path $evidence 'LostCityPreparation-journey.json'
+        if(!(Test-Path -LiteralPath $proofPath -PathType Leaf)){throw 'Missing final native Lost City and Destruction ledger witness.'}
+        $proof=Get-Content -LiteralPath $proofPath -Raw | ConvertFrom-Json
+        if($proof.passed -isnot [bool] -or !$proof.passed -or $proof.complete -isnot [bool] -or !$proof.complete){throw 'Native Lost City and Destruction witness did not pass and complete.'}
+        $ledger=$proof.town_transactions
+        if(!$ledger -or $ledger.schema -ne 1 -or $ledger.enabled -ne $true -or $ledger.overflowed -ne $false){throw 'Invalid final native Town ledger.'}
+        $rows=@($ledger.rows)
+        if($rows.Count -ne $ledger.row_count){throw 'Final ledger count differs from its actual rows.'}
+        $netWallet=0L;$netBank=0L
+        for($ordinal=0;$ordinal -lt $rows.Count;$ordinal++) {
+            $row=$rows[$ordinal]
+            if($row.ordinal -ne $ordinal -or $row.accepted -isnot [bool]){throw 'Town ledger ordinal or acceptance flag is malformed.'}
+            if(!$row.accepted) {
+                if(($row.before | ConvertTo-Json -Depth 9 -Compress) -cne ($row.after | ConvertTo-Json -Depth 9 -Compress)){throw 'Refused transaction mutated the owner.'}
+                continue
+            }
+            $walletDelta=[long]$row.after.wallet-[long]$row.before.wallet
+            $bankDelta=[long]$row.after.bank-[long]$row.before.bank
+            $netWallet+=$walletDelta;$netBank+=$bankDelta
+            if($row.action -in @('purchase','sale')) {
+                $sign=if($row.action -eq 'purchase'){-1}else{1}
+                if($row.bank_shop -ne $false -or $row.source_unit_price -lt 0 -or $walletDelta -ne $sign*[long]$row.source_unit_price -or
+                    $bankDelta -ne 0 -or $row.item_count_after-$row.item_count_before -ne -$sign){throw 'Actual source-priced trade lacks its exact ownership and cash delta.'}
+                if($row.action -eq 'purchase' -and (($row.type -eq 801 -and $row.source_unit_price -ne 300) -or
+                    ($row.type -eq 362 -and $row.source_unit_price -ne 150))){throw 'Healing or mana purchase differs from original Store pricing.'}
+            } elseif($row.action -in @('deposit','withdraw')) {
+                if($row.bank_shop -ne $true -or $walletDelta+$bankDelta -ne 0 -or
+                    (Get-ObjectWitness $row.before.objects) -cne (Get-ObjectWitness $row.after.objects)){throw 'Bank transfer changed combined money or item ownership.'}
+            } else {throw 'Unexpected accepted Town ledger action.'}
+        }
+        if($netWallet -ne $ledger.net_wallet_delta -or $netBank -ne $ledger.net_bank_delta){throw 'Final ledger aggregates differ from its actual transaction deltas.'}
+        $expectedObjects=@($baselinePreparation.objects);$wallet=[long]$baselinePreparation.walletCopper
+        $paid=0L;$boughtGreater=0;$boughtMana=0;$prefixRows=0
+        foreach($row in $rows) {
+            if($paid -eq $expectedPaid){break}
+            $prefixRows++
+            if(!$row.accepted){continue}
+            if($row.action -ne 'purchase' -or $row.bank_shop -ne $false -or
+                (Get-ObjectWitness $row.before.objects) -cne (Get-ObjectWitness $expectedObjects) -or
+                $row.before.wallet -ne $wallet -or $row.before.bank -ne $baselinePreparation.bankCopper){throw 'Initial paid preparation prefix differs from the actual source owner or wallet.'}
+            if($row.type -eq 801 -and $row.source_unit_price -eq 300){$boughtGreater++}
+            elseif($row.type -eq 362 -and $row.source_unit_price -eq 150){$boughtMana++}
+            else{throw 'Unexpected extra purchase in the missing-only Lost City basket.'}
+            $afterObjects=@($row.after.objects)
+            if($afterObjects.Count -ne $expectedObjects.Count+1 -or
+                (Get-ObjectWitness @($afterObjects | Select-Object -First $expectedObjects.Count)) -cne (Get-ObjectWitness $expectedObjects) -or
+                $afterObjects[-1].type -ne $row.type -or $afterObjects[-1].recorded -ne $false -or $afterObjects[-1].accessory -ne 0){throw 'Paid preparation duplicated, altered or granted item metadata.'}
+            $paid+=[long]$row.source_unit_price;$wallet-=[long]$row.source_unit_price;$expectedObjects=$afterObjects
+        }
+        if($paid -ne $expectedPaid -or $boughtGreater -ne $missingGreater -or $boughtMana -ne $missingMana -or
+            (Get-ObjectWitness $entry.objects) -cne (Get-ObjectWitness $expectedObjects) -or
+            $entry.walletCopper -ne $wallet -or $entry.bankCopper -ne $baselinePreparation.bankCopper -or
+            $entry.experience -ne $baselinePreparation.experience){throw 'Actual L74 checkpoint does not exactly reconcile with the earned Town4 source and paid purchase prefix.'}
+        if($text -notmatch 'Prepared Lost City and Destruction journey completed through original Store purchases and exact Town returns; stopping after final Town return\.') {
+            throw 'Missing bounded prepared Lost City and Destruction completion marker.'
+        }
+        $review.actualPaidLostCityPreparation=[ordered]@{incomingGreater=$baselinePreparation.ownedGreater801;incomingMana=$baselinePreparation.ownedMana362;walletBefore=$baselinePreparation.walletCopper;
+            boughtGreater=$boughtGreater;boughtMana=$boughtMana;paidCopper=$paid;walletAtL74=$entry.walletCopper;ledgerPrefixRows=$prefixRows;entrySha256=[string](Get-FileHash -LiteralPath $entryPath -Algorithm SHA256).Hash}
+        $review.nativePreparationWitness=$proofPath;$review.nativePreparationWitnessSha256=[string](Get-FileHash -LiteralPath $proofPath -Algorithm SHA256).Hash
+        $review.spiritShieldCastObserved=[bool]($text -match 'Cast Spirit Shield for 1000 mana\.')
+    }
     $review.originalRewards=$rewardEvidence;$review.actualMapOrder=$mapOrder;$review.actualFundingReplays=$replays
     $review.continuationOnly=$true;$review.freshCampaignProved=$false;$review.campaignObserverPassedClaimed=$false
     $review.independentReloadProved=$false
-    if(!$review.restoredSourceMap -or !$review.resumedActualFailure -or !$review.actualL72WandDamage) {
+    if(!$review.restoredSourceMap -or ($SourceStage -ne 'Town4' -and !$review.resumedActualFailure) -or !$review.actualL72WandDamage) {
         throw 'Actual stage restoration, continuation or L72 wand proof did not complete.'
     }
     if([string](Get-FileHash -LiteralPath (Join-Path $saveDirectory 'NativeWadCampaignTown6Review.sav') -Algorithm SHA256).Hash -ne
