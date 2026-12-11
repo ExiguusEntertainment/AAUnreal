@@ -1,7 +1,8 @@
 param(
     [Parameter(Mandatory)][string]$PackageRoot,
     [string]$Name = 'TemplePreparation-20261210-01',
-    [string]$SourceProfile = 'Saved/Loop13-Fresh-20261210-04Profile'
+    [string]$SourceProfile = 'Saved/Loop13-Fresh-20261210-04Profile',
+    [long]$ExpectedWallet = 5305
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -79,6 +80,16 @@ try {
         if (!(Test-Path -LiteralPath $actual -PathType Leaf)) { throw "Missing actual earned source save: $_" }
         [pscustomobject]@{name=[string]$_;path=[string]$actual;sha256=[string](Get-FileHash -LiteralPath $actual -Algorithm SHA256).Hash}
     })
+    $sourceBytes = [IO.File]::ReadAllBytes((Join-Path $sourceSaves $copiedNames[0]))
+    $sourceText = [Text.Encoding]::ASCII.GetString($sourceBytes)
+    $inventory = [regex]::Matches($sourceText, 'WadItems=([^?\x00]*)')
+    if ($inventory.Count -ne 1) { throw 'Missing unambiguous earned Town inventory.' }
+    $owned = @($inventory[0].Groups[1].Value.Split(','))
+    $expectedGreater = [Math]::Max(0, 20 - @($owned | Where-Object { $_ -eq '801' }).Count)
+    $expectedMana = [Math]::Max(0, 4 - @($owned | Where-Object { $_ -eq '362' }).Count)
+    $expectedPaid = 300L * $expectedGreater + 150L * $expectedMana
+    $expectedRemaining = $ExpectedWallet - $expectedPaid
+    if ($expectedPaid -le 0 -or $expectedRemaining -lt 0) { throw 'This focused fixture requires missing supplies and enough earned cash.' }
     $archives = @(Get-Hashes $pakDirectory)
     if ($archives.Count -eq 0) { throw 'Packaged archive directory is empty.' }
     $tracked = @(& git -c core.safecrlf=false -C $root diff --name-only -- Plugins/AmuletsAndArmorPort/Source)
@@ -190,17 +201,17 @@ try {
             $row.item_count_after -ne $row.item_count_before+1) { throw 'Temple purchase lacks its exact cash and ownership delta.' }
         $paid += [long]$row.source_unit_price;$purchases += $row
     }
-    if ($greater -ne 7 -or $mana -ne 4 -or $paid -ne 2700 -or $netWallet -ne -2700 -or $netBank -ne 0 -or
+    if ($greater -ne $expectedGreater -or $mana -ne $expectedMana -or $paid -ne $expectedPaid -or $netWallet -ne -$expectedPaid -or $netBank -ne 0 -or
         $ledger.net_wallet_delta -ne $netWallet -or $ledger.net_bank_delta -ne $netBank -or
-        $purchases[0].before.wallet -ne 5305 -or $purchases[-1].after.wallet -ne 2605) {
-        throw 'Actual Temple preparation did not buy seven Greater Healing and four mana supplies for 2700 copper from the earned 5305 balance.'
+        $purchases[0].before.wallet -ne $ExpectedWallet -or $purchases[-1].after.wallet -ne $expectedRemaining) {
+        throw 'Actual Temple preparation differs from the missing supplies and expected earned purse.'
     }
     $preparationPath=Join-Path $evidence 'Campaign-preparation.json'
     if (!(Test-Path -LiteralPath $preparationPath -PathType Leaf)) { throw 'Missing ordinary preparation decision audit.' }
     $preparation=Get-Content -LiteralPath $preparationPath -Raw | ConvertFrom-Json
     $readyDecisions=@($preparation.decisions | Where-Object {
-        $_.target_quest -eq 4 -and $_.preparation.paid_copper -eq 2700 -and $_.preparation.items_bought -eq 11 -and
-        $_.wallet -eq 2605 -and $_.preparation.decision -eq 'Ready'
+        $_.target_quest -eq 4 -and $_.preparation.paid_copper -eq $expectedPaid -and $_.preparation.items_bought -eq ($expectedGreater + $expectedMana) -and
+        $_.wallet -eq $expectedRemaining -and $_.preparation.decision -eq 'Ready'
     })
     if ($readyDecisions.Count -ne 1) { throw 'Preparation audit does not agree with actual paid Store transactions.' }
     $start=[regex]::Match($text,'Verified campaign arrival at L51\.').Index
@@ -209,7 +220,7 @@ try {
     $templeLog=$text.Substring($start,$finish-$start)
     $manaUses=[regex]::Matches($templeLog,'Used WAD item 362\.').Count
     if ($manaUses -lt 1) { throw 'No actual owned mana supply was consumed during the Temple route.' }
-    $review.actualStorePurchases=[ordered]@{greaterHealing801=$greater;mana362=$mana;paidCopper=$paid;walletBefore=5305;walletAfter=2605}
+    $review.actualStorePurchases=[ordered]@{greaterHealing801=$greater;mana362=$mana;paidCopper=$paid;walletBefore=$ExpectedWallet;walletAfter=$expectedRemaining}
     $review.actualOwnedManaUses=$manaUses
     $review.preparationAudit=$preparationPath;$review.preparationAuditSha256=[string](Get-FileHash -LiteralPath $preparationPath -Algorithm SHA256).Hash
     Assert-FrozenInputs

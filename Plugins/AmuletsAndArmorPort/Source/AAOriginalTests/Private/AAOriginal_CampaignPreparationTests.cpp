@@ -70,7 +70,7 @@ bool FWadCampaignPreparationMinimumBaskets::RunTest(const FString& Parameters)
     TestTrue(TEXT("Andrew buys just one basic potion rather than Greater stock"),B.Missing.Num()==1&&B.Missing[0].Type==800&&B.CostCopper==150);
     Item(Items,801).Count=4;Item(Items,801).Price=299;
     B=BuildBasket(4,NativeWadRules::PriestClass,6,true,Items);
-    TestEqual(TEXT("basket uses actual catalog prices rather than hardcoded money"),B.CostCopper,int64(2992));
+    TestEqual(TEXT("sixteen potions at 299 copper plus four mana scrolls at 150 cost 5384 copper"),B.CostCopper,int64(5384));
     Item(Items,201).Count=0;Item(Items,28873).Count=1;
     B=BuildBasket(5,NativeWadRules::PriestClass,6,true,Items);
     TestFalse(TEXT("owned Steel prevents unnecessary modest melee purchase"),
@@ -233,22 +233,22 @@ bool FWadCampaignPreparationTempleSupplies::RunTest(const FString& Parameters)
     auto B=BuildBasket(4,NativeWadRules::PriestClass,4,true,Items);
     TestTrue(TEXT("Actual Temple tier supports healing and ordinary mana scrolls"),
         B.bValid&&B.bPrerequisitesReady&&B.bStockAvailable);
-    TestEqual(TEXT("Earned Town 3 ownership needs seven Greater and four mana scrolls"),B.Missing.Num(),2);
-    TestTrue(TEXT("Healing purchase reaches twelve without repurchasing five owned potions"),
-        B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==801&&N.Count==7;}));
+    TestEqual(TEXT("Earned Town 3 ownership needs fifteen Greater and four mana scrolls"),B.Missing.Num(),2);
+    TestTrue(TEXT("Healing purchase reaches twenty without repurchasing five owned potions"),
+        B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==801&&N.Count==15;}));
     TestTrue(TEXT("Mana purchase reaches four source 2000-mana scrolls"),
         B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==362&&N.Count==4;}));
     TestFalse(TEXT("Tier-six invisibility is not required for Temple"),
         B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==361;}));
-    TestEqual(TEXT("Actual 300/150 prices total 2700 copper"),B.CostCopper,int64(2700));
+    TestEqual(TEXT("Actual 300/150 prices total 5100 copper"),B.CostCopper,int64(5100));
     TestTrue(TEXT("Earned 5305 copper funds the basket without a replay or withdrawal"),
         Decision(B,5305).Decision==E::Ready);
-    TestEqual(TEXT("Normal purchases leave 2605 earned copper"),int64(5305)-B.CostCopper,int64(2605));
+    TestEqual(TEXT("Normal purchases leave 205 earned copper"),int64(5305)-B.CostCopper,int64(205));
     TestEqual(TEXT("A genuinely smaller purse reports its exact shortage"),
-        Decision(B,2000).DeficitCopper,int64(700));
+        Decision(B,2000).DeficitCopper,int64(3100));
     Item(Items,801).Count=8;Item(Items,362).Count=2;
     B=BuildBasket(4,NativeWadRules::PriestClass,4,true,Items);
-    TestEqual(TEXT("Partial purchases charge only remaining four heals and two mana"),B.CostCopper,int64(1500));
+    TestEqual(TEXT("Partial purchases charge only remaining twelve heals and two mana"),B.CostCopper,int64(3900));
     Item(Items,362).StockTier=5;
     B=BuildBasket(4,NativeWadRules::PriestClass,4,true,Items);
     TestTrue(TEXT("Unexpected locked mana stock stops before spending despite enough money"),
@@ -257,7 +257,7 @@ bool FWadCampaignPreparationTempleSupplies::RunTest(const FString& Parameters)
     B=BuildBasket(4,NativeWadRules::PriestClass,4,true,Items);
     TestTrue(TEXT("A class-refused missing mana supply cannot be granted"),
         Decision(B,5305).Decision==E::StopMissingPrerequisite);
-    Item(Items,801).Count=12;Item(Items,362).Count=4;
+    Item(Items,801).Count=20;Item(Items,362).Count=4;
     B=BuildBasket(4,NativeWadRules::PriestClass,4,true,Items);
     TestTrue(TEXT("A fully owned basket performs no purchase or repeat funding"),
         B.Missing.IsEmpty()&&Decision(B,0).Decision==E::Ready);

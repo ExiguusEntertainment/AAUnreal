@@ -1,0 +1,72 @@
+﻿{
+    "name":  "TemplePreparation-20261211-17",
+    "scope":  "Actual earned quest 3 Town return through ordinary target 4 preparation, legitimate earlier-quest funding if needed, L51/L52/L41/L44 and original Temple Town reward. Not a fresh campaign, later adventure, or independent reload proof.",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-TemplePreparation-20261211-17Profile",
+    "sourceProfile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261211-17Profile\\Saved\\SaveGames",
+    "sourceFiles":  [
+                        {
+                            "name":  "NativeWadCampaignTown3Review.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261211-17Profile\\Saved\\SaveGames\\NativeWadCampaignTown3Review.sav",
+                            "sha256":  "8C3BAAD47A80E4F8F5EB21836A4264A58673B60D024FCD7FD6119AF8B53BD9B0"
+                        },
+                        {
+                            "name":  "NativeWadCharacter0.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261211-17Profile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+                            "sha256":  "FC046508E0F981CAA3DD435B17A946607E3BAFB8E0B6184F4144642AB3D6B1E7"
+                        },
+                        {
+                            "name":  "NativeWadCharacterRoster.sav",
+                            "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261211-17Profile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+                            "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                        }
+                    ],
+    "sourceProfileCopies":  1,
+    "sourceCommit":  "1aca7583d303819e0f6b5ce88c2f57ef1c7cf133",
+    "sourceDirtyAtLaunch":  true,
+    "candidateSourceFiles":  [
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadCampaignPreparation.cpp",
+                                     "exists":  true,
+                                     "sha256":  "C7E35F369A8B22BBCFEB9BD0A86C5063F8E41E7CC7BD2CA1020D9095D03A5002"
+                                 },
+                                 {
+                                     "path":  "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_CampaignPreparationTests.cpp",
+                                     "exists":  true,
+                                     "sha256":  "6822A80BAA041CFA7E9CB5A915F5C139D6AC47926B011809ADCF5801BFA72C22"
+                                 }
+                             ],
+    "executable":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleReserve-20261211\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "executableSha256":  "E5852126A2A5E97DB34EB3EBFF09CFC6788AAECC9609E31345E20198843BA325",
+    "archives":  [
+                     {
+                         "name":  "global.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleReserve-20261211\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                         "sha256":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                     },
+                     {
+                         "name":  "global.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleReserve-20261211\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                         "sha256":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.pak",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleReserve-20261211\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                         "sha256":  "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.ucas",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleReserve-20261211\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                         "sha256":  "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577"
+                     },
+                     {
+                         "name":  "UnrealAA-Windows.utoc",
+                         "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleReserve-20261211\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                         "sha256":  "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488"
+                     }
+                 ],
+    "runnerSha256":  "6BF9CE4ACCDBEF16AE4DE1A13B79EC7B7CD0A4CEEB07DA60979FBBBC0818C002",
+    "maximumJourneyLaunches":  1,
+    "automaticRetries":  0,
+    "timeoutMinutes":  12,
+    "startedUtc":  "2026-12-11T07:39:46.7067308Z"
+}

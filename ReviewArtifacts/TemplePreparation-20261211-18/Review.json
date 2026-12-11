@@ -1,0 +1,77 @@
+﻿{
+    "passed":  true,
+    "complete":  true,
+    "phase":  "Stopped after original Temple Town return",
+    "error":  "",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-TemplePreparation-20261211-18Profile",
+    "scope":  "Actual earned quest 3 Town return through ordinary target 4 preparation, legitimate earlier-quest funding if needed, L51/L52/L41/L44 and original Temple Town reward. Not a fresh campaign, later adventure, or independent reload proof.",
+    "maximumJourneyLaunches":  1,
+    "journeyLaunches":  1,
+    "automaticRetries":  0,
+    "freshCampaignLaunches":  0,
+    "independentReload":  false,
+    "startedUtc":  "2026-12-11T07:43:07.2583674Z",
+    "sourceCheckpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\TemplePreparation-20261211-18\\Checkpoints\\Source",
+    "sourceCheckpointFiles":  [
+                                  {
+                                      "name":  "NativeWadCampaignTown3Review.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\TemplePreparation-20261211-18\\Checkpoints\\Source\\NativeWadCampaignTown3Review.sav",
+                                      "sha256":  "8C3BAAD47A80E4F8F5EB21836A4264A58673B60D024FCD7FD6119AF8B53BD9B0"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacter0.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\TemplePreparation-20261211-18\\Checkpoints\\Source\\NativeWadCharacter0.sav",
+                                      "sha256":  "FC046508E0F981CAA3DD435B17A946607E3BAFB8E0B6184F4144642AB3D6B1E7"
+                                  },
+                                  {
+                                      "name":  "NativeWadCharacterRoster.sav",
+                                      "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\TemplePreparation-20261211-18\\Checkpoints\\Source\\NativeWadCharacterRoster.sav",
+                                      "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                                  }
+                              ],
+    "exitCode":  0,
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\TemplePreparation-20261211-18-Journey.log",
+    "logSha256":  "4A2CD9E73367054F58C663C6CFBCB681C159BEC641DF1A353B85D90AAAC586EE",
+    "nativeCompletion":  true,
+    "defeatLogCount":  0,
+    "observedTempleMaps":  [
+                               51,
+                               52,
+                               41,
+                               44
+                           ],
+    "earnedTempleReward":  true,
+    "nativeReport":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\TemplePreparation-20261211-18\\TemplePreparation-journey.json",
+    "nativeReportSha256":  "5CDC774D22CC3036C4BDB1A65E51AD5E062F92F6FC15DC1EFF2321DAB155DF73",
+    "actualStorePurchases":  {
+                                 "greaterHealing801":  15,
+                                 "mana362":  0,
+                                 "paidCopper":  4500,
+                                 "walletBefore":  5705,
+                                 "walletAfter":  1205
+                             },
+    "actualOwnedManaUses":  6,
+    "preparationAudit":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\TemplePreparation-20261211-18\\Campaign-preparation.json",
+    "preparationAuditSha256":  "16CEBB9DD90062997CB7C2B90109FF2EECBE941D8EBF8FDEB8EC1C626EC9D152",
+    "checkpointArchive":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\TemplePreparation-20261211-18\\Checkpoints\\Final",
+    "checkpointFiles":  [
+                            {
+                                "name":  "NativeWadCampaignTown4Review.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\TemplePreparation-20261211-18\\Checkpoints\\Final\\NativeWadCampaignTown4Review.sav",
+                                "sha256":  "2B4F926FBA8794B34FF1C6B499BE6C89794B480D34317D561D8EFE3858DDCA0A"
+                            },
+                            {
+                                "name":  "NativeWadCharacter0.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\TemplePreparation-20261211-18\\Checkpoints\\Final\\NativeWadCharacter0.sav",
+                                "sha256":  "2B4F926FBA8794B34FF1C6B499BE6C89794B480D34317D561D8EFE3858DDCA0A"
+                            },
+                            {
+                                "name":  "NativeWadCharacterRoster.sav",
+                                "path":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\TemplePreparation-20261211-18\\Checkpoints\\Final\\NativeWadCharacterRoster.sav",
+                                "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                            }
+                        ],
+    "sameExecutableAndContent":  true,
+    "originalSourceSavesUnchanged":  true,
+    "finishedUtc":  "2026-12-11T07:46:17.4223567Z"
+}
