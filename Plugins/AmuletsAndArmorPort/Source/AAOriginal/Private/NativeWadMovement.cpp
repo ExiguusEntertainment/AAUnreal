@@ -2,6 +2,7 @@
 
 #include "Components/PrimitiveComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "NativeWadLevel.h"
 #include "NativeWadPlayer.h"
@@ -172,6 +173,35 @@ void UNativeWadMovement::ProcessLanded(const FHitResult& Hit, float RemainingTim
 
 bool UNativeWadMovement::ResolvePenetrationImpl(const FVector& Adjustment, const FHitResult& Hit, const FQuat& NewRotation)
 {
+    // A descending slab can overlap the capsule before the next movement tick.
+    // Chaos can choose the slab's top as the shortest way out. A sector ceiling
+    // can only be escaped underneath, or by stepping out when the cycle opens.
+    if (Hit.bStartPenetrating && Adjustment.Z > 0.0 && UpdatedPrimitive)
+    {
+        if (const ANativeWadLevel* Level = Cast<ANativeWadLevel>(Hit.GetActor()))
+        {
+            const UPrimitiveComponent* Blocker = Hit.GetComponent();
+            for (const FAAWadNativeSector& Sector : Level->GetSectors())
+            {
+                if (Blocker && Blocker == Sector.Ceiling.Get())
+                {
+                    const FVector Start = UpdatedPrimitive->GetComponentLocation();
+                    const FCollisionShape Shape = UpdatedPrimitive->GetCollisionShape(0.1f);
+                    FVector Below = Start;
+                    Below.Z = Blocker->GetComponentLocation().Z - Shape.GetCapsuleHalfHeight() - 0.1;
+                    const FVector Down = ConstrainDirectionToPlane(Below - Start);
+                    if (Down.Z >= 0.0 || -Down.Z > Shape.GetCapsuleHalfHeight()
+                        || OverlapTest(Start + Down, NewRotation, UpdatedPrimitive->GetCollisionObjectType(), Shape, GetOwner()))
+                    {
+                        return false;
+                    }
+                    const bool bMoved = MoveUpdatedComponent(Down, NewRotation, false, nullptr, ETeleportType::TeleportPhysics);
+                    bJustTeleported |= bMoved;
+                    return bMoved;
+                }
+            }
+        }
+    }
     if (Super::ResolvePenetrationImpl(Adjustment, Hit, NewRotation))
     {
         return true;

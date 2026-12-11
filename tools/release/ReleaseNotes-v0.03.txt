@@ -1,0 +1,16 @@
+Amulets & Armor - Unreal Port v0.03
+Windows preview - Unreal Engine 5.6
+
+This package includes all 30 campaign maps and Town Hall. The source
+milestone includes a continuous Priest campaign and a separate restart
+that verified all 30 saved worlds in the Development build.
+
+Controls
+- Tab toggles mouse-look mode.
+- In mouse-look mode, left mouse attacks and right mouse or Enter casts.
+- In cursor mode, Ctrl attacks or uses the ready item.
+- Use the numeric keypad to enter owned runes. Backspace clears them.
+- F5 saves and F9 loads the active character. Alt+N opens the Town roster.
+
+The installer uses the same per-user application identity as v0.02.
+Character saves are stored separately from the installation.

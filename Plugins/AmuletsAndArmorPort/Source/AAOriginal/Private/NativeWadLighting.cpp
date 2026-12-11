@@ -40,6 +40,14 @@ void ANativeWadLevel::BeginPlay()
 {
     Super::BeginPlay();
     InitializeWaterSurfaces();
+    for (const FAAWadNativeSector& Sector : Sectors)
+    {
+        if (UStaticMeshComponent* Ceiling = Sector.Ceiling.Get())
+        {
+            Ceiling->CanCharacterStepUpOn = ECB_No;
+            Ceiling->SetWalkableSlopeOverride(FWalkableSlopeOverride(WalkableSlope_Unwalkable, 0.0f));
+        }
+    }
     for (const auto& Entry : PickupGenerators)
     {
         if (IsValid(Entry.Value.Pickup))
