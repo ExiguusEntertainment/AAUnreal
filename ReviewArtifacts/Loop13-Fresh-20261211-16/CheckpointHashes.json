@@ -1,0 +1,86 @@
+﻿[
+    {
+        "file":  "NativeWadCampaignFailureReview.sav",
+        "sha256":  "195A3FF1E77EBF086642020D2FB00D3B4DC794E4ED600CEFAEA063C5C2D812E4"
+    },
+    {
+        "file":  "NativeWadCampaignL20RestedReview.sav",
+        "sha256":  "A99FB315E84E4B2628C2AB073C6577378929AC4B81694D026833F1E165267A31"
+    },
+    {
+        "file":  "NativeWadCampaignL20ReturnReview.sav",
+        "sha256":  "F8657BEEC3155B7A0539765D10DB8C33E3DC4FAE4DD2A85DF7ABD91C70108BAE"
+    },
+    {
+        "file":  "NativeWadCampaignL20Review.sav",
+        "sha256":  "43A49583FDC89A72569FC56A8F2E9D1345227843A3BCACA762BCB21515B7B962"
+    },
+    {
+        "file":  "NativeWadCampaignL25Review.sav",
+        "sha256":  "6227A8C208EB154F4BA2C523EBD30B263797002F7810123C75CEAA1D4DA6CB80"
+    },
+    {
+        "file":  "NativeWadCampaignL34Review.sav",
+        "sha256":  "E260082CF2208FF3CF597F01988E00D0F51EB50539FDED66D7D107FC934EA79B"
+    },
+    {
+        "file":  "NativeWadCampaignL60ReadyReview.sav",
+        "sha256":  "B5DFC69DF3038754D3329031526861A60626FBB469D3BC978AD09D25154C9AA0"
+    },
+    {
+        "file":  "NativeWadCampaignL60Review.sav",
+        "sha256":  "D6D88892950A76D4E4D9D55A5AC66677E83183187830A84C3988F5C3B3C35EAF"
+    },
+    {
+        "file":  "NativeWadCampaignL64RestedReview.sav",
+        "sha256":  "C3AA1BB6FDA5B3F367D8F39250AC00486641D2EEFB58B61E42517D9D03A97552"
+    },
+    {
+        "file":  "NativeWadCampaignL64Review.sav",
+        "sha256":  "4997A923514B7772F92B04CC4077C0F585EDC5A1D90DC1F6854C2D0AA589C995"
+    },
+    {
+        "file":  "NativeWadCampaignL65Review.sav",
+        "sha256":  "D572FA9CECA78AA33600047B0EB7AC863BD9DB3CAB3FD667AA6DB9792E049CC2"
+    },
+    {
+        "file":  "NativeWadCampaignRecoveryReview.sav",
+        "sha256":  "731907ED2F58DE29001CF802E073238D38AFECCA1A599AC754C06C63756D86FB"
+    },
+    {
+        "file":  "NativeWadCampaignTown1Review.sav",
+        "sha256":  "E907D0D8B7B8A7B6B4381E3B65037C7B3FEDCC43E2D48780F13D4ACF1E349160"
+    },
+    {
+        "file":  "NativeWadCharacter0.sav",
+        "sha256":  "195A3FF1E77EBF086642020D2FB00D3B4DC794E4ED600CEFAEA063C5C2D812E4"
+    },
+    {
+        "file":  "NativeWadCharacterRoster.sav",
+        "sha256":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+    },
+    {
+        "file":  "NativeWadCheckpointReview.sav",
+        "sha256":  "BE5C0EE117F7764EE010FCA4B18B68EAC94208572516E6CAD81F6D359BF1C57B"
+    },
+    {
+        "file":  "NativeWadDoorReview.sav",
+        "sha256":  "B0D5651076CAB2B08DC7E9890F93D9E168BFA70E742F9B35D058CDADAAC01A8D"
+    },
+    {
+        "file":  "NativeWadFreshCampaignTown0.sav",
+        "sha256":  "A7FE41C2D216B6E0A16B154864370BE2890B791CB03849B2FA4247E7B5039FF8"
+    },
+    {
+        "file":  "NativeWadNamedL22JournalReview.sav",
+        "sha256":  "3CAD4330F7074DF00B431041629CB9E9F3564FD90BF793950C18D901CD75A036"
+    },
+    {
+        "file":  "NativeWadNamedL22Review.sav",
+        "sha256":  "B74B1A4DF0C97B57A980958F3B843AF2FA42F1B99BD2578AFE970DD8FF784D33"
+    },
+    {
+        "file":  "NativeWadNamedL31Review.sav",
+        "sha256":  "80C71DFCCB83DDDB830AC3D4B7BB5A132DEB7E56AAF606ED781CF80DE2044DD0"
+    }
+]

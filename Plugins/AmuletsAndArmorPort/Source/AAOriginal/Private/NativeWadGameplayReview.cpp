@@ -9245,6 +9245,15 @@ namespace
                     {
                         const bool CrusherApproach = CampaignRoute->Map == 34 && Step.Label
                             && FCString::Strcmp(Step.Label, TEXT("L34 clear crusher approach")) == 0;
+                        if (CrusherApproach && !It->IsDefeated()
+                            && FVector::DistSquared2D(Player.GetActorLocation(), It->GetActorLocation()) > FMath::Square(512.0)
+                            && !It->CanSeePlayer(Player))
+                        {
+                            Stop(Player); ClearCampaignCombatMovement(Player);
+                            UE_LOG(LogTemp, Display, TEXT("L34 crusher approach is clear of its Shadow: %.1f units away with no sight of the player; no kill claimed."),
+                                FVector::Dist2D(Player.GetActorLocation(), It->GetActorLocation()));
+                            return true;
+                        }
                         if (CrusherApproach && !It->IsDefeated() && It->GetEncounterProfile().RetreatHealth > 0
                             && It->GetEncounterHealth() <= It->GetEncounterProfile().RetreatHealth
                             && FVector::DistSquared2D(Player.GetActorLocation(), It->GetActorLocation()) > FMath::Square(96.0))

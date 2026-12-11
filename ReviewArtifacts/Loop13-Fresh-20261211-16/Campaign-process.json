@@ -1,0 +1,10 @@
+﻿{
+    "phase":  "Campaign",
+    "processId":  58356,
+    "startedUtc":  "2026-12-11T06:51:29.3343095Z",
+    "fixedSimulationHz":  60,
+    "benchmarkUncapped":  true,
+    "launchExecutable":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "launchExecutableSha256":  "437B714FFE5F051B329D0D29E71F9D9EC8A3C09DAA15E479E604F2EB229BA098",
+    "launchRecord":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\Loop13-Fresh-20261211-16-Campaign-af288291962d40989c4ea3e36530a3ff.json"
+}
