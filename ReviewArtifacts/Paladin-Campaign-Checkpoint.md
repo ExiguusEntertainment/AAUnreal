@@ -14,3 +14,16 @@ The Paladin starts with four Cleric runes and an Iron Long Sword. It bought thre
 The remaining blocker is a survivable L301 route with the Paladin's available gear and supplies. L20 Thing 113 is an original source for Cleric Rune 5. Its pickup route has yet to be tested with the Paladin. The existing Priest campaign and its archive are the completed continuous campaign proof.
 
 The Editor Development checkpoint builds and passes all 287 WAD automation tests.
+
+Further river checks used new empty profiles with the same Paladin starting equipment and paid potion basket.
+
+| Review | Outcome |
+| --- | --- |
+| Rest08 | Safe regeneration was refused where acquired shooters still had sightlines. The original Thing 300 defeat repeated. |
+| Direct09 | Engaging only enemies within melee reach still ended in defeat. This tactic was removed. |
+| Smite10 | Normal rune input cast Earth Smite, dealing with early river enemies before continuing to route waypoint 6 at (643, 512). A missile killed the character there. |
+| Smite11 | Reserving Earth Smite for archers reached the raised exit bank. The character died at (9, -565) on the final approach. |
+| Conserve12 | Natural regeneration behind L30's closed Guardian door preserved the potion previously spent on a roughly 273-point demonstration hit. The character reached the exit bank and died at (66, -430). |
+| West13 | Turning west earlier after the jump also ended in missile defeat at (-196, -446). This waypoint change was removed. |
+
+The retained controller changes conserve early healing and cast the owned Earth Smite spell against archers through normal input. The repeated failures identify incoming missiles on the final bank approach as the remaining L301 blocker. The current checkpoint does not complete the second-class campaign.

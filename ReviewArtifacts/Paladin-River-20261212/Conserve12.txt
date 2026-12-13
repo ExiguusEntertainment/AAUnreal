@@ -1,0 +1,11 @@
+﻿[2026.12.13-05.28.21:756][ 55]LogTemp: Display: Verified no Guardian shots through closed door 144 over a full bolt cooldown.
+[2026.12.13-05.29.24:008][868]LogTemp: Display: Completed continuous L30 gameplay slice. L301 arrival: level 2, health 2930/2930, mana 2880/2880, food 1947, XP 7791/36000, starter weapon ready.
+[2026.12.13-05.29.25:589][589]LogTemp: Display: River combat casts owned Earth Smite at Elf Archer with 2830 mana.
+[2026.12.13-05.29.25:589][589]LogTemp: Display: Cast Earth Smite for 1000 mana.
+[2026.12.13-05.29.26:470][919]LogTemp: Display: River combat casts owned Earth Smite at Elf Archer with 1830 mana.
+[2026.12.13-05.29.26:471][920]LogTemp: Display: Cast Earth Smite for 1000 mana.
+[2026.12.13-05.29.30:430][548]LogTemp: Display: River combat casts owned Earth Smite at Elf Archer with 1065 mana.
+[2026.12.13-05.29.30:430][549]LogTemp: Display: Cast Earth Smite for 1000 mana.
+[2026.12.13-05.29.33:948][993]LogTemp: Display: Verified a jump from L301 sector 16 to the raised bank in sector 47.
+[2026.12.13-05.29.34:079][ 47]LogTemp: Display: WAD player defeated at V(X=66.25, Y=-429.67, Z=29.15) by 294 damage; poison 0, flight 0.00 seconds.
+[2026.12.13-05.29.34:107][ 47]LogTemp: Error: Native WAD walk review failed at stage 0, point 0 (X=66.247 Y=-429.666 Z=29.150): Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.

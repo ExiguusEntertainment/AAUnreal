@@ -6418,6 +6418,28 @@ namespace
             }
             const FVector Target = Boss.GetActorLocation() + FVector::UpVector
                 * Boss.GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 0.35;
+            if (bNamedCampaign && bRiverReview && Boss.GetSourceType() == 1018
+                && !Player.HasRune(5) && Player.HasRune(1) && Player.HasRune(2)
+                && Boss.GetEncounterHealth() > 400 && Player.GetMana() > 1050
+                && Player.GetWorld()->GetTimeSeconds() >= NamedConfuseCastAt)
+            {
+                Stop(Player);
+                SetCombatStrafe(Player, 0);
+                if (bCombatBacking) { SendKey(Player, EKeys::S, IE_Released); bCombatBacking = false; }
+                if (Player.IsInventoryOpen()) { Press(Player, EKeys::I); }
+                else if (Player.GetRunes().IsEmpty()) { Press(Player, EKeys::NumPadOne); }
+                else if (Player.GetRunes() == TEXT("1")) { Press(Player, EKeys::NumPadTwo); }
+                else if (Player.GetRunes() == TEXT("12"))
+                {
+                    Aim(Player, Target);
+                    Press(Player, EKeys::RightMouseButton);
+                    NamedConfuseCastAt = Player.GetWorld()->GetTimeSeconds() + 1.0;
+                    UE_LOG(LogTemp, Display, TEXT("River combat casts owned Earth Smite at %s with %d mana."),
+                        *Boss.GetEncounterName(), Player.GetMana());
+                }
+                else { Press(Player, EKeys::BackSpace); }
+                return false;
+            }
             if (!bFightingForeground && CampaignRoute && (CampaignRoute->Map == 72 || CampaignRoute->Map == 73 || CampaignRoute->Map == 61))
             {
                 ANativeWadGuardian* Attacker = nullptr;
@@ -11364,7 +11386,8 @@ namespace
                     Player.GetHealth(),Player.GetMaxHealth(),Player.GetMana(),Player.GetMaxMana());
                 NamedRestLogTime=Current.GetTimeSeconds()+20.0;
             }
-            if (Player.GetHealth()<Player.GetMaxHealth()-250&&Player.GetMana()>NativeWadRules::RejuvenateCost+50)
+            if (Player.HasRune(4) && Player.HasRune(5)
+                && Player.GetHealth()<Player.GetMaxHealth()-250&&Player.GetMana()>NativeWadRules::RejuvenateCost+50)
             { CastCampaignRejuvenate(Player); }
             return true;
         }
@@ -11889,30 +11912,11 @@ namespace
             case EAction::Rejuvenate:
                 if (bNamedCampaign && (!Player.HasRune(4) || !Player.HasRune(5)))
                 {
-                    // The Paladin starts with four runes and two basic healing potions.
-                    // Use owned supplies to recover from the same Guardian hit.
-                    const int32 Count = Player.GetItemCount(HealingPotion);
-                    if (CampaignActionItemCountBefore == INDEX_NONE) { CampaignActionItemCountBefore = Count; }
-                    if (Count < CampaignActionItemCountBefore)
-                    {
-                        if (Count != CampaignActionItemCountBefore - 1
-                            || Player.GetHealth() != FMath::Min(Player.GetMaxHealth(), HealthBeforeCast + 1000))
-                        {
-                            return Finish(&Player, TEXT("the early healing potion did not apply its source recovery"));
-                        }
-                        CampaignActionItemCountBefore = INDEX_NONE;
-                        UE_LOG(LogTemp, Display, TEXT("Recovered from L30 Guardian damage with an owned healing potion."));
-                        bDone = true;
-                    }
-                    else if (Count == 0)
-                    {
-                        return Finish(&Player, TEXT("the class lacks the Rejuvenate runes and an owned healing potion"));
-                    }
-                    else if (ReadyInventoryItem(Player, HealingPotion, bReleasedKey) && !bReleasedKey)
-                    {
-                        HealthBeforeCast = Player.GetHealth();
-                        Press(Player, EKeys::LeftControl);
-                    }
+                    // Recover the small demonstration hit behind the closed
+                    // Guardian door before spending scarce field supplies.
+                    bDone = NamedRestComplete(Player);
+                    if (!bDone) { RestNamedCharacter(Current, Player); }
+                    SliceProgressTime = Current.GetTimeSeconds();
                     break;
                 }
                 if (Player.GetSuccessfulCasts() == 1)

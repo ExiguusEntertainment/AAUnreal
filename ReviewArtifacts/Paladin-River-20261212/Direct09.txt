@@ -1,0 +1,5 @@
+﻿[2026.12.13-05.17.42:661][ 55]LogTemp: Display: Verified no Guardian shots through closed door 144 over a full bolt cooldown.
+[2026.12.13-05.18.23:084][428]LogTemp: Display: Completed continuous L30 gameplay slice. L301 arrival: level 2, health 2930/2930, mana 2890/2890, food 1964, XP 7714/36000, starter weapon ready.
+[2026.12.13-05.18.27:254][984]LogTemp: Display: WAD player defeated at V(X=1514.18, Y=2758.70, Z=25.15) by 294 damage; poison 0, flight 0.00 seconds.
+[2026.12.13-05.19.01:141][798]LogTemp: Display: WAD player defeated at V(X=1671.94, Y=2899.67, Z=25.15) by 100 damage; poison 0, flight 0.00 seconds.
+[2026.12.13-05.19.01:161][798]LogTemp: Error: Native WAD walk review failed at stage 0, point 0 (X=1671.939 Y=2899.667 Z=25.150): A second defeat occurred before normal recovery was verified.
