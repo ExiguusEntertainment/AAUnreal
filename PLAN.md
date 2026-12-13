@@ -920,7 +920,8 @@ Issues recorded during the April review. The current checkout now creates separa
 ## 2026-12-11 - v0.03 Windows preview build
 
 - [x] Build Win64 Shipping and package all 30 campaign maps plus Town. The local installer and checksum are in `Saved/Releases/v0.03/Installer`. Verify all 33 extracted files against the package manifest. See [verification](ReviewArtifacts/Release-v0.03-verification.json).
-- [ ] Exercise character creation, entering L30, F5/F9, and a real install/upgrade interactively. Shipping opened a native window, but the automated smoke run stopped when it could not gain foreground access.
+- [x] Verify a real installer upgrade. The interactive installer upgraded the registered v0.01 copy in place to v0.03, all 33 installed files matched the manifest, and setup launched the game from the upgraded directory. See [installed verification](ReviewArtifacts/Release-v0.03-installed-verification.json).
+- [ ] Exercise Shipping character creation, entering L30, and F5/F9. The extracted smoke run stopped before sending input when it could not gain foreground access.
 
 
 ## Loop 11 presentation review commands

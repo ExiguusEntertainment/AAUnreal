@@ -1,0 +1,14 @@
+﻿{
+    "previousVersion":  "0.01",
+    "installedVersion":  "0.03",
+    "previousInstallDirectory":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Releases\\v0.01\\InstallVerification\\",
+    "installedDirectory":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Releases\\v0.01\\InstallVerification\\",
+    "verifiedFileCount":  33,
+    "previousDefaultSaveCount":  0,
+    "restartRequired":  false,
+    "installerLog":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\Release-v0.03-Install-20261212-210922.log",
+    "installedGameOpened":  true,
+    "gameExecutable":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Releases\\v0.01\\InstallVerification\\UnrealAA\\Binaries\\Win64\\UnrealAA-Win64-Shipping.exe",
+    "installUpgradeFlowTested":  true,
+    "interactiveSaveLoadVerified":  false
+}
