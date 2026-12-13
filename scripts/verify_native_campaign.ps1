@@ -3,6 +3,7 @@ param(
     [string]$Name = ('Loop13-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss')),
     [ValidateSet('Campaign','Reload')][string]$Phase = 'Campaign',
     [switch]$Render,
+    [ValidateSet('Priest','Paladin')][string]$CharacterClass = 'Priest',
     [ValidateRange(1,75)][int]$TimeoutMinutes=30
 )
 
@@ -23,7 +24,7 @@ if ($Phase -eq 'Campaign') {
         sourceCommit = (& git -C $taskRoot rev-parse HEAD).Trim()
         runnerSha256 = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash
         executable = $executable; executableSha256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash
-        configuration = 'Development'; startedUtc = [DateTime]::UtcNow.ToString('o')
+        configuration = 'Development'; startedUtc = [DateTime]::UtcNow.ToString('o'); characterClass = $CharacterClass
         maximumCampaignAttempts=1; timeoutMinutes=$TimeoutMinutes
         archiveFiles = @(Get-ChildItem -LiteralPath (Join-Path $packagePath 'UnrealAA/Content/Paks') -File |
             Get-FileHash -Algorithm SHA256 | Select-Object Path,Hash)
@@ -32,6 +33,8 @@ if ($Phase -eq 'Campaign') {
 } else {
     if (!(Test-Path -LiteralPath $manifestPath -PathType Leaf)) { throw 'Missing original campaign invocation.' }
     $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+    $campaignClass = if ($manifest.characterClass) { $manifest.characterClass } else { 'Priest' }
+    if ($campaignClass -ne $CharacterClass) { throw 'Reload must use the same character class as the campaign run.' }
     if ((Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash -ne $manifest.executableSha256) {
         throw 'Final restart must use the same packaged executable.'
     }
@@ -84,6 +87,7 @@ $options = @($map, '-unattended', '-nop4', '-nosplash', '-NoEOS', '-nosound', $r
     "-UserDir=$($profile.Replace('\','/'))", "-abslog=$($log.Replace('\','/'))", '-TestExit=Native WAD port review finished',
     "-ExecCmds=AA.ExportNativeWadPortReview $mode $output 512")
 if ($Phase -eq 'Campaign') { $options += '-WadReviewFireWand' }
+if ($CharacterClass -eq 'Paladin') { $options += '-WadReviewPaladin' }
 # Windows GUI executables need an explicit process wait. Each argument is quoted
 # because Start-Process joins ArgumentList into the native command line.
 $nativeArguments = ($options | ForEach-Object { '"' + $_.Replace('"','\"') + '"' }) -join ' '
@@ -121,6 +125,7 @@ if ($Phase -eq 'Campaign') {
     # The in-game observer permits that bootstrap only, before the first L30.
     $state = Get-Content -LiteralPath (Join-Path $evidence 'Loop13-campaign-state.json') -Raw | ConvertFrom-Json
     if (!$state.passed -or !$state.complete) { throw "Continuous observer did not pass: $($state.error)" }
+    if ($CharacterClass -eq 'Paladin' -and $state.character_class -ne 8) { throw 'The observer did not verify a Paladin.' }
     if ($state.schema -ne 3) { throw 'Missing transaction/retry campaign provenance schema 3.' }
     if (!$state.town_transactions -or $state.town_transactions.row_count -ne @($state.town_transactions.rows).Count) {
         throw 'Missing complete Town transaction ledger.'

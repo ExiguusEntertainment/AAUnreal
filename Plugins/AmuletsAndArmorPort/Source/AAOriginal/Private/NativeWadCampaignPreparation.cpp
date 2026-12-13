@@ -37,8 +37,8 @@ namespace NativeWadCampaignPreparation
             const auto& I=**Found;B.Missing.Add({Type,Missing,I.Price,I.StockTier});B.CostCopper+=int64(Missing)*I.Price;
             if(I.StockTier==INDEX_NONE||I.StockTier>Tier){B.bStockAvailable=false;B.Reason=FString::Printf(TEXT("required source item %d is locked at stock tier %d"),Type,I.StockTier);}
         };
-        if(Quest==6&&(Class!=NativeWadRules::PriestClass||!LavaRunes))
-        {B.bPrerequisitesReady=false;B.Reason=TEXT("Destruction controller requires the actual Priest and Cleric Lavawalk runes 4/7/5");return B;}
+        if(Quest==6&&(NativeWadRules::SchoolForClass(Class)!=NativeWadRules::ESpellSchool::Cleric||!LavaRunes))
+        {B.bPrerequisitesReady=false;B.Reason=TEXT("Destruction controller requires an actual Cleric character with Lavawalk runes 4/7/5");return B;}
         bool OwnedMelee=false;
         for(const auto& I:Items){if(I.Count>0&&I.bPermitted&&I.bMelee&&I.WeaponDamage>0){OwnedMelee=true;break;}}
         if(!OwnedMelee)

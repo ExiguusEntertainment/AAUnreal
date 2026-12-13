@@ -93,11 +93,12 @@ namespace WadCampaignVerification
         // earlier-map returns. Preserve it exactly; coverage is proved by runs.
         return true;
     }
-    bool LivePlayer(const ANativeWadPlayer& P,const UNativeWadTravelState& T,const UNativeWadCheckpoint& Save,FString& Error)
+    bool LivePlayer(const ANativeWadPlayer& P,const UNativeWadTravelState& T,const UNativeWadCheckpoint& Save,int32 ExpectedClass,FString& Error)
     {
         const auto Values=Tokens(Save.PlayerOptions);const auto Int=[&](const TCHAR* Key,int32 Default=0){const auto* Value=Values.Find(Key);return Value?FCString::Atoi(**Value):Default;};
         FString Hex;for(TCHAR Ch:P.GetCharacterName()){Hex+=FString::Printf(TEXT("%02X"),int32(Ch));}
-        if(P.GetCharacterSlot()!=0||P.GetCharacterClass()!=4||Hex!=Values.FindRef(TEXT("WadNameHex"))||P.GetExperience()!=Int(TEXT("WadXP"))
+        if(P.GetCharacterSlot()!=0||P.GetCharacterClass()!=ExpectedClass||P.GetCharacterClass()!=Int(TEXT("WadClass"),INDEX_NONE)
+            ||Hex!=Values.FindRef(TEXT("WadNameHex"))||P.GetExperience()!=Int(TEXT("WadXP"))
             ||P.GetCharacterLevel()!=Int(TEXT("WadLevel"))||P.GetExperienceNeeded()!=Int(TEXT("WadNextXP"))||P.GetMaxHealth()!=Int(TEXT("WadMaxHealth"))
             ||P.GetMaxMana()!=Int(TEXT("WadMaxMana"))||P.GetReadySlot()!=Int(TEXT("WadReady"),INDEX_NONE)||P.GetMouseHandSlot()!=Int(TEXT("WadMouseHand"),INDEX_NONE))
         {Error=TEXT("live named identity, advancement or hand ownership differs from final save");return false;}
@@ -120,6 +121,7 @@ namespace WadCampaignVerification
     {
         FName Context;FString Output;bool bReload=false,bNamed=false,bEnterDown=false,bEntryPending=false;
         int32 Stage=0,BootstrapLoads=0,Frames=0;double Started=FPlatformTime::Seconds(),ActionAt=0,ReloadSimulationStarted=0;
+        int32 ExpectedClass = NativeWadRules::PriestClass;
         TWeakObjectPtr<UWorld> LastWorld;FString Name;
         TArray<int32> Seen,RunMaps;TArray<TSharedPtr<FJsonValue>> Entries,Returns;
         TArray<FWadTownQuest> QuestRules;TMap<int32,int32> ExpectedStarts;
@@ -195,12 +197,13 @@ namespace WadCampaignVerification
             if(P.GetCharacterName().IsEmpty()){return Seen.IsEmpty()?true:Finish(TEXT("named identity disappeared"));}
             if(!bNamed)
             {
-                if(!Town||P.GetCharacterSlot()!=0||P.GetCharacterClass()!=4||P.GetExperience()!=0||P.GetCharacterLevel()!=1)
-                {return Finish(TEXT("initial created hero is not a fresh slot0 level1 Priest"));}
+                if(!Town||P.GetCharacterSlot()!=0||P.GetCharacterClass()!=ExpectedClass||P.GetExperience()!=0||P.GetCharacterLevel()!=1)
+                {return Finish(TEXT("initial hero is not a fresh slot 0 level 1 character of the expected class"));}
                 Name=P.GetCharacterName();bNamed=true;Report->SetStringField(TEXT("character_name"),Name);
+                Report->SetNumberField(TEXT("character_class"),ExpectedClass);
                 Report->SetNumberField(TEXT("initial_xp"),0);Report->SetNumberField(TEXT("initial_level"),1);Write(false);
             }
-            if(P.GetCharacterName()!=Name||P.GetCharacterSlot()!=0||P.GetCharacterClass()!=4){return Finish(TEXT("campaign character identity changed"));}
+            if(P.GetCharacterName()!=Name||P.GetCharacterSlot()!=0||P.GetCharacterClass()!=ExpectedClass){return Finish(TEXT("campaign character identity changed"));}
             if(Town)
             {
                 const auto* Data=NativeWadTown::FindContent(W);
@@ -287,7 +290,7 @@ namespace WadCampaignVerification
                     Report->SetStringField(TEXT("observed_final_slot"),ObservedAlias);Report->SetBoolField(TEXT("observer_performed_one_checkpoint_witness"),true);
                     FString Error;if(!WorldState(*Witness,*Witness,false,Error)){return Finish(Error);}
                     if(!Write(true)){return Finish(TEXT("could not persist final provenance"));}
-                    UE_LOG(LogTemp,Display,TEXT("Loop 13 campaign observation complete: same named Priest, all 30 maps covered with source-valid quest runs and exact earned returns, final checkpoint witness."));return false;
+                    UE_LOG(LogTemp,Display,TEXT("Loop 13 campaign observation complete: same named character, all 30 maps covered with source-valid quest runs and exact earned returns, final checkpoint witness."));return false;
                 }
                 if(!Write(false)){return Finish(TEXT("could not persist Town return provenance"));}
             }
@@ -343,7 +346,7 @@ namespace WadCampaignVerification
                 Final.Reset(Cast<UNativeWadCheckpoint>(UGameplayStatics::LoadGameFromSlot(FinalAlias,0)));
                 FString Error;
                 if(!Witness.IsValid()||!Final.IsValid()||!Final->bTown||!WorldState(*Witness,*Final,false,Error)
-                    ||!PlayerOptions(Witness->PlayerOptions,Final->PlayerOptions,WitnessFrame,Error)||!LivePlayer(P,T,*Final,Error))
+                    ||!PlayerOptions(Witness->PlayerOptions,Final->PlayerOptions,WitnessFrame,Error)||!LivePlayer(P,T,*Final,ExpectedClass,Error))
                 {return Finish(TEXT("final alias/restart mismatch: ")+Error);}
                 Report->SetStringField(TEXT("scope"),TEXT("Actual final alias and live named player compared to continuous observer checkpoint: all stable player-option tokens, inventory/auxiliary/bag/equipment/effects, ledger, journal/notes/knowledge and every field of all archived worlds; only bounded elapsed durations may differ."));
                 Report->SetBoolField(TEXT("final_alias_matches_continuous_witness"),true);Report->SetBoolField(TEXT("all_30_worlds_deep_equal"),true);
@@ -494,6 +497,7 @@ bool StartNativeWadCampaignVerification(UWorld* World,const FString& Output,cons
     {UE_LOG(LogTemp,Error,TEXT("Loop 13 verification needs explicit isolated Loop 13 UserDir and the declared fresh/final checkpoint startup."));return false;}
     const auto* Context=GEngine?GEngine->GetWorldContextFromWorld(World):nullptr;if(!Context){return false;}
     auto Review=MakeShared<WadCampaignVerification::FVerification>();Review->Context=Context->ContextHandle;Review->Output=Output;Review->bReload=Reload;
+    if (FParse::Param(FCommandLine::Get(), TEXT("WadReviewPaladin"))) { Review->ExpectedClass=NativeWadRules::PaladinClass; }
     NativeWadTownLedger::Begin(*World);
     FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Review](float){return Review->Tick();}));return true;
 }

@@ -2210,6 +2210,7 @@ namespace
         int32 NamedDoorAttempts=0;
         double NamedDoorRetryAt=0;
         int32 NamedCastsBeforeTravel=0;
+        int32 NamedWeaponBeforeTravel=0;
         double NamedRestLogTime=0;
         bool bNamedSuppliesPrepared=false;
         bool bNamedRavineRested=false;
@@ -7285,6 +7286,16 @@ namespace
 
         void CastCampaignRejuvenate(ANativeWadPlayer& Player)
         {
+            if (bNamedCampaign && (!Player.HasRune(4) || !Player.HasRune(5)))
+            {
+                const int32 Supply = Player.GetItemCount(GreaterHealingPotion) > 0 ? GreaterHealingPotion : HealingPotion;
+                if (Player.GetItemCount(Supply) > 0)
+                {
+                    if (Player.GetReadyItem() != Supply || Player.IsInventoryOpen()) { ReadyCampaignItem(Player, Supply); }
+                    else { Press(Player, EKeys::LeftControl); }
+                }
+                return;
+            }
             if (NeedsL73SpiritShield(Player) && Player.GetMana() <= 2075) { return; }
             // In L41 keep the last affordable Frost renewal available while
             // the coat is near expiry. Repeated healing without that source
@@ -9086,9 +9097,10 @@ namespace
                 return Player.GetHealth() >= Step.Target.Z;
             case ECampaignAction::ManaAtLeast:
                 if (CampaignRoute->Map == 60) { ClearCampaignCombatMovement(Player); Stop(Player); }
-                // A zero target means a full normal rest. Existing positive
-                // thresholds retain their original exact minimum checks.
-                return Player.GetMana() >= (Step.Target.Z>0.0?Step.Target.Z:Player.GetMaxMana());
+                // When a route requests more than this character can hold,
+                // wait for a full naturally replenished pool.
+                return Player.GetMana() >= (Step.Target.Z > 0.0
+                    ? FMath::Min<double>(Step.Target.Z, Player.GetMaxMana()) : Player.GetMaxMana());
             case ECampaignAction::Checkpoint:
                 return Player.SaveWadCheckpoint(Step.Label);
             case ECampaignAction::StatueAngle:
@@ -10964,6 +10976,9 @@ namespace
 
         bool TickNamedCharacter(UWorld& Current, ANativeWadPlayer& Player)
         {
+            const bool bPaladin = FParse::Param(FCommandLine::Get(), TEXT("WadReviewPaladin"));
+            const int32 Class = bPaladin ? NativeWadRules::PaladinClass : NativeWadRules::PriestClass;
+            const FString Name = bPaladin ? TEXT("Campaign Paladin") : TEXT("Loop9 Priest?");
             auto* Controller=Player.GetController<APlayerController>();
             auto* HUD=Controller?Controller->GetHUD<ANativeWadTownHUD>():nullptr;
             if (!HUD) { return Finish(&Player,TEXT("named creation lost the original town HUD")); }
@@ -10980,30 +10995,31 @@ namespace
                 ++NamedStage; return true;
             case 2:
                 if (HUD->GetCharacterFrontendPage()!=TEXT("Create")) { return Finish(&Player,TEXT("original Create button failed")); }
-                for (int32 I=0;I<4;++I) { HUD->CharacterKey(EKeys::Right); }
-                for (TCHAR Ch:FString(TEXT("Loop9 Priest?"))) { HUD->CharacterChar(Ch); }
+                for (int32 I=0;I<Class;++I) { HUD->CharacterKey(EKeys::Right); }
+                for (TCHAR Ch:Name) { HUD->CharacterChar(Ch); }
                 ++NamedStage; return true;
             case 3:
                 if (!CaptureTownFrame(TEXT("character-created"),Saved)) { return true; }
-                if (!Saved || HUD->GetCharacterDraftName()!=TEXT("Loop9 Priest?")) { return Finish(&Player,TEXT("original creation name entry failed")); }
+                if (!Saved || HUD->GetCharacterDraftName()!=Name) { return Finish(&Player,TEXT("original creation name entry failed")); }
                 if (FParse::Param(FCommandLine::Get(),TEXT("nullrhi"))) { HUD->CharacterKey(EKeys::Enter); }
                 else { ClickReviewPoint(Player,{150,186}); }
                 ++NamedStage; return true;
             case 4:
                 if (!CaptureTownFrame(TEXT("character-preview"),Saved)) { return true; }
-                if (!Saved || HUD->GetCharacterFrontendPage()!=TEXT("Preview") || Player.GetCharacterName()!=TEXT("Loop9 Priest?")
-                    ||Player.GetCharacterSlot()!=0||Player.GetCharacterClass()!=4||Player.GetExperience()!=0||Player.GetCharacterLevel()!=1)
-                { return Finish(&Player,TEXT("fresh named source Priest was not created in slot zero")); }
+                if (!Saved || HUD->GetCharacterFrontendPage()!=TEXT("Preview") || Player.GetCharacterName()!=Name
+                    ||Player.GetCharacterSlot()!=0||Player.GetCharacterClass()!=Class||Player.GetExperience()!=0||Player.GetCharacterLevel()!=1)
+                { return Finish(&Player,TEXT("fresh named character was not created in slot zero")); }
                 NamedPreviousWorld=&Current;
                 if (FParse::Param(FCommandLine::Get(),TEXT("nullrhi"))) { HUD->CharacterKey(EKeys::B,true); }
                 else { ClickReviewPoint(Player,{60,172}); }
                 ++NamedStage; return true;
             case 5:
                 if (NamedPreviousWorld.Get()==&Current || !Player.HasRestoredWadCheckpoint()) { return true; }
-                if (Player.GetCharacterName()!=TEXT("Loop9 Priest?")||Player.GetCharacterSlot()!=0||Player.GetCharacterClass()!=4
+                if (Player.GetCharacterName()!=Name||Player.GetCharacterSlot()!=0||Player.GetCharacterClass()!=Class
                     ||Player.GetExperience()!=0||Player.GetCharacterLevel()!=1||Player.CanChooseWadClass())
                 { return Finish(&Player,TEXT("normal Begin failed to restore the new named character without regranting its kit")); }
-                UE_LOG(LogTemp,Display,TEXT("Loop9 original roster/Create/name/class/preview/Begin complete: named slot0 Priest, level1 XP0."));
+                UE_LOG(LogTemp,Display,TEXT("Original roster/Create/name/class/preview/Begin complete: named slot 0 %s, level 1 XP 0."),
+                    NativeWadRules::CharacterClasses[Class].Name);
                 ++NamedStage;
                 return true;
             case 6:
@@ -11057,24 +11073,26 @@ namespace
                 // an inventory/wealth fixture or a repeated starter grant.
                 auto* TravelState=Player.GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
                 const auto* Catalog=UNativeWadHudData::LoadCatalog();
-                const auto* Mana=Catalog?Catalog->ItemDetails.Find(362):nullptr;
+                const int32 SupplyType = Player.HasRune(5) ? 362 : HealingPotion;
+                const auto* Supply=Catalog?Catalog->ItemDetails.Find(SupplyType):nullptr;
                 const auto* Identify=Catalog?Catalog->ItemDetails.Find(351):nullptr;
-                if (!TravelState||!Mana||!Identify||Mana->ValueCopper!=150||Identify->ValueCopper!=500) { return Finish(&Player,TEXT("named first-quest Store supply definition changed")); }
-                const int64 Before=TravelState->Quest.GetWalletCopper();const int32 Count=Player.GetItemCount(362);
+                if (!TravelState||!Supply||!Identify||Supply->ValueCopper!=150||Identify->ValueCopper!=500) { return Finish(&Player,TEXT("named first-quest Store supply definition changed")); }
+                const int64 Before=TravelState->Quest.GetWalletCopper();const int32 Count=Player.GetItemCount(SupplyType);
                 const int32 SellSlot=Player.GetCarriedItems().Find(351);
                 if (SellSlot==INDEX_NONE||!Player.TakeInventoryItem(SellSlot)||!Player.TradeWadTownItem(SellSlot,true,false)
                     ||TravelState->Quest.GetWalletCopper()!=Before+Identify->ValueCopper/3)
                 { return Finish(&Player,TEXT("normal Store sale of the unused starter Identify All scroll failed")); }
                 for (int32 I=0;I<3;++I)
                 {
-                    if (!Player.TradeWadTownItem(362,false,false))
-                    { return Finish(&Player,TEXT("normal first-quest mana-scroll purchase/stow failed")); }
+                    if (!Player.TradeWadTownItem(SupplyType,false,false))
+                    { return Finish(&Player,TEXT("normal first-quest supply purchase/stow failed")); }
                     if (Player.GetMouseHandItem()) { Player.StoreMouseHandInInventory(); }
-                    if (Player.GetMouseHandItem()) { return Finish(&Player,TEXT("purchased mana scroll did not fit the character's real bags")); }
+                    if (Player.GetMouseHandItem()) { return Finish(&Player,TEXT("purchased supply did not fit the character's real bags")); }
                 }
-                if (TravelState->Quest.GetWalletCopper()!=Before+Identify->ValueCopper/3-3*Mana->ValueCopper||Player.GetItemCount(362)!=Count+3)
+                if (TravelState->Quest.GetWalletCopper()!=Before+Identify->ValueCopper/3-3*Supply->ValueCopper||Player.GetItemCount(SupplyType)!=Count+3)
                 { return Finish(&Player,TEXT("first-quest Store supply cost or inventory quantity differs")); }
-                UE_LOG(LogTemp,Display,TEXT("Named first-quest normal Store: sold unused351 for166 copper, bought three362 for450, wallet%lld ->%lld; retained all three cures."),Before,TravelState->Quest.GetWalletCopper());
+                UE_LOG(LogTemp,Display,TEXT("Named first-quest Store sold item 351 and bought three of item %d. Wallet %lld to %lld copper."),
+                    SupplyType, Before, TravelState->Quest.GetWalletCopper());
                 bNamedSuppliesPrepared=true;return true;
             }
             if (TownReview == ETownReview::Scroll)
@@ -11371,7 +11389,7 @@ namespace
                 return true;
             }
             if(Player.GetHealth()<Player.GetMaxHealth()*3/4
-                &&Player.GetMana()>NativeWadRules::RejuvenateCost+50)
+                &&Player.HasRune(4)&&Player.HasRune(5)&&Player.GetMana()>NativeWadRules::RejuvenateCost+50)
             {
                 if(Player.IsInventoryOpen()){Press(Player,EKeys::I);}
                 else{CastCampaignRejuvenate(Player);}
@@ -11698,7 +11716,7 @@ namespace
                     else { Press(Player,EKeys::LeftControl); }
                     return true;
                 }
-                if (Player.GetMana()>RejuvenateCost)
+                if (Player.HasRune(4) && Player.HasRune(5) && Player.GetMana()>RejuvenateCost)
                 {
                     Stop(Player);
                     if (Player.IsInventoryOpen()) { Press(Player,EKeys::I); }
@@ -11869,6 +11887,34 @@ namespace
                 break;
             }
             case EAction::Rejuvenate:
+                if (bNamedCampaign && (!Player.HasRune(4) || !Player.HasRune(5)))
+                {
+                    // The Paladin starts with four runes and two basic healing potions.
+                    // Use owned supplies to recover from the same Guardian hit.
+                    const int32 Count = Player.GetItemCount(HealingPotion);
+                    if (CampaignActionItemCountBefore == INDEX_NONE) { CampaignActionItemCountBefore = Count; }
+                    if (Count < CampaignActionItemCountBefore)
+                    {
+                        if (Count != CampaignActionItemCountBefore - 1
+                            || Player.GetHealth() != FMath::Min(Player.GetMaxHealth(), HealthBeforeCast + 1000))
+                        {
+                            return Finish(&Player, TEXT("the early healing potion did not apply its source recovery"));
+                        }
+                        CampaignActionItemCountBefore = INDEX_NONE;
+                        UE_LOG(LogTemp, Display, TEXT("Recovered from L30 Guardian damage with an owned healing potion."));
+                        bDone = true;
+                    }
+                    else if (Count == 0)
+                    {
+                        return Finish(&Player, TEXT("the class lacks the Rejuvenate runes and an owned healing potion"));
+                    }
+                    else if (ReadyInventoryItem(Player, HealingPotion, bReleasedKey) && !bReleasedKey)
+                    {
+                        HealthBeforeCast = Player.GetHealth();
+                        Press(Player, EKeys::LeftControl);
+                    }
+                    break;
+                }
                 if (Player.GetSuccessfulCasts() == 1)
                 {
                     const int32 Restored = FMath::Min(MaxHealth, HealthBeforeCast + RejuvenatePower);
@@ -12197,6 +12243,7 @@ namespace
                 if (RestNamedCharacter(Current,Player)) { SliceProgressTime=Current.GetTimeSeconds();return true; }
                 ExperienceBeforeTravel = Player.GetExperience();
                 NamedCastsBeforeTravel=Player.GetSuccessfulCasts();
+                NamedWeaponBeforeTravel=Player.GetEquippedWeapon();
                 HealthBeforeTravel = Player.GetHealth();
                 ManaBeforeTravel = Player.GetMana();
                 FoodBeforeTravel = Player.GetFood();
@@ -12318,6 +12365,15 @@ namespace
                 || Finish(&Player, bSaved ? nullptr : TEXT("could not save the restored checkpoint frame"));
         }
 
+        int32 ExpectedTravelWeapon(const ANativeWadPlayer& Player) const
+        {
+            if (bNamedCampaign)
+            {
+                return NamedWeaponBeforeTravel > 0 ? NamedWeaponBeforeTravel : BestReviewMeleeWeapon(Player);
+            }
+            return Player.CanUseWadItem(NativeWadRules::IronDagger) ? NativeWadRules::IronDagger : NativeWadRules::IronMace;
+        }
+
         bool TickRiver(UWorld& Current, ANativeWadPlayer& Player)
         {
             constexpr int32 RiverSector = 37;
@@ -12354,7 +12410,7 @@ namespace
             if (&Current != SourceWorld.Get() && RiverStage == ERiverStage::Exit)
             {
                 if (!bIsL531 || !XY.Equals(FVector2D(-144, -232), 3.0) || Player.GetExperience() != ExperienceBeforeTravel
-                    || Player.GetHealth() != HealthBeforeTravel || Player.GetEquippedWeapon() != (Player.CanUseWadItem(NativeWadRules::IronDagger) ? NativeWadRules::IronDagger : NativeWadRules::IronMace))
+                    || Player.GetHealth() != HealthBeforeTravel || Player.GetEquippedWeapon() != ExpectedTravelWeapon(Player))
                 {
                     UE_LOG(LogTemp,Error,TEXT("River travel actual/expected HP%d/%d XP%d/%d weapon%d, ready%d, location%s, map%s."),
                         Player.GetHealth(),HealthBeforeTravel,Player.GetExperience(),ExperienceBeforeTravel,
@@ -12395,7 +12451,7 @@ namespace
                     Player.TravelToWadLevel(TSoftObjectPtr<UWorld>(FSoftObjectPath(TEXT("/Game/Maps/L301.L301"))));
                     break;
                 }
-                if (!XY.Equals(FVector2D(3440, 2944), 3.0) || Player.GetEquippedWeapon() != (Player.CanUseWadItem(NativeWadRules::IronDagger) ? NativeWadRules::IronDagger : NativeWadRules::IronMace))
+                if (!XY.Equals(FVector2D(3440, 2944), 3.0) || Player.GetEquippedWeapon() != ExpectedTravelWeapon(Player))
                 {
                     return Finish(&Player, TEXT("the river run requires the original L301 spawn with a ready starter weapon"));
                 }
@@ -12570,6 +12626,7 @@ namespace
                 }
                 ExperienceBeforeTravel = Player.GetExperience();
                 HealthBeforeTravel = Player.GetHealth();
+                NamedWeaponBeforeTravel = Player.GetEquippedWeapon();
                 if (WalkTo(Player, {-184,-1058}))
                 {
                     return Finish(&Player, TEXT("the L301 exit marker did not travel"));
@@ -12624,7 +12681,7 @@ namespace
                 {
                     const TActorIterator<ANativeWadGuardian> Encounter(&Current);
                     if (!Encounter || !Encounter->IsDefeated() || Player.GetExperience() != ExperienceBeforeTravel
-                        || Player.GetHealth() != HealthBeforeTravel || Player.GetEquippedWeapon() != (Player.CanUseWadItem(NativeWadRules::IronDagger) ? NativeWadRules::IronDagger : NativeWadRules::IronMace))
+                        || Player.GetHealth() != HealthBeforeTravel || Player.GetEquippedWeapon() != ExpectedTravelWeapon(Player))
                     {
                         return Finish(&Player, TEXT("revisiting L301 did not recover its defeated Guardian and carried character"));
                     }
@@ -12653,7 +12710,7 @@ namespace
             if (!bRavineStarted)
             {
                 const FVector2D Start = bL22Journey ? FVector2D(2544, 2775) : FVector2D(-144, -232);
-                if (!Position.Equals(Start, 3.0) || Player.GetEquippedWeapon() != (Player.CanUseWadItem(NativeWadRules::IronDagger) ? NativeWadRules::IronDagger : NativeWadRules::IronMace))
+                if (!Position.Equals(Start, 3.0) || Player.GetEquippedWeapon() != ExpectedTravelWeapon(Player))
                 {
                     return Finish(&Player, TEXT("the route requires the original player spawn with a ready starter weapon"));
                 }
@@ -12683,7 +12740,7 @@ namespace
                 if (!Current.GetMapName().EndsWith(Destination) || !Position.Equals(Spawn, 3.0)
                     || Player.GetExperience() != ExperienceBeforeTravel || Player.GetHealth() != HealthBeforeTravel
                     || Player.GetFood() != FoodBeforeTravel || Player.GetMana() != ManaBeforeTravel
-                    || Player.GetEquippedWeapon() != (Player.CanUseWadItem(NativeWadRules::IronDagger) ? NativeWadRules::IronDagger : NativeWadRules::IronMace))
+                    || Player.GetEquippedWeapon() != ExpectedTravelWeapon(Player))
                 {
                     return Finish(&Player, TEXT("the exit did not preserve the character at the original destination spawn"));
                 }
@@ -12889,6 +12946,7 @@ namespace
                 HealthBeforeTravel = Player.GetHealth();
                 FoodBeforeTravel = Player.GetFood();
                 ManaBeforeTravel = Player.GetMana();
+                NamedWeaponBeforeTravel = Player.GetEquippedWeapon();
                 if (WalkTo(Player, FVector2D(Step.Target)))
                 {
                     return Finish(&Player, TEXT("the authored link failed to travel"));
@@ -18077,7 +18135,7 @@ namespace
                     }
                     if (bSlice && (Player->GetItemCount(NativeWadRules::Berry) != SliceStartingBerries
                         || Player->GetItemCount(NativeWadRules::IronDagger) != 1
-                        || Player->GetEquippedWeapon() != (Player->CanUseWadItem(NativeWadRules::IronDagger) ? NativeWadRules::IronDagger : NativeWadRules::IronMace)
+                        || Player->GetEquippedWeapon() != ExpectedTravelWeapon(*Player)
                         || Player->GetSuccessfulCasts() != (bNamedCampaign?NamedCastsBeforeTravel:1)
                         || Player->GetExperience() != ExperienceBeforeTravel || Player->GetMana() != ManaBeforeTravel
                         || Player->GetFood() != FoodBeforeTravel || Player->GetHealth() != HealthBeforeTravel
