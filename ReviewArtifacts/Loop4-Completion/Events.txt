@@ -1,0 +1,64 @@
+Loop4Check-edit
+[2026.12.13-03.40.59:292][  1]LogPython: Loop 4 wall edited Side_0000_1 in 112.66 ms
+[2026.12.13-03.40.59:669][  3]LogPython: Loop 4 wall edited Side_0000_1 in 1.37 ms
+[2026.12.13-03.40.59:710][  5]LogPython: Loop 4 wall edited Side_0000_1 in 1.47 ms
+[2026.12.13-03.40.59:948][  7]LogPython: Loop 4 wall edited Side_0000_1 in 3.97 ms
+[2026.12.13-03.40.59:971][  9]LogPython: Loop 4 wall edited Side_0000_1 in 1.30 ms
+[2026.12.13-03.40.59:996][ 11]LogPython: Loop 4 wall edited Side_0000_1 in 2.64 ms
+[2026.12.13-03.41.00:026][ 13]LogPython: Loop 4 floor edited Sector_000_Floor in 13.92 ms
+[2026.12.13-03.41.00:042][ 15]LogPython: Loop 4 floor edited Sector_000_Floor in 1.34 ms
+[2026.12.13-03.41.00:058][ 17]LogPython: Loop 4 floor edited Sector_000_Floor in 1.29 ms
+[2026.12.13-03.41.00:077][ 19]LogPython: Loop 4 floor edited Sector_000_Floor in 1.33 ms
+[2026.12.13-03.41.00:097][ 21]LogPython: Loop 4 floor edited Sector_000_Floor in 1.36 ms
+[2026.12.13-03.41.00:112][ 23]LogPython: Loop 4 floor edited Sector_000_Floor in 1.30 ms
+[2026.12.13-03.41.00:128][ 25]LogPython: Loop 4 wall edit: first 112.66 ms, repeat median 1.47 ms; next Slate tick first 407.08 ms, repeat median 12.19 ms
+[2026.12.13-03.41.00:128][ 25]LogPython: Loop 4 floor edit: first 13.92 ms, repeat median 1.33 ms; next Slate tick first 21.70 ms, repeat median 9.19 ms
+[2026.12.13-03.41.00:128][ 25]LogPython: Loop 4 surface edits complete
+
+Loop4Finish-pie-1
+[2026.12.13-03.35.24:141][  2]LogPython: Loop 4 pie hitch 498.7 ms at <Struct 'Vector' (0x000002496F533D00) {x: 1651.447914, y: 487.406056, z: 29.000000}>; camera <Struct 'Vector' (0x000002496F4CFDF0) {x: 1651.447914, y: 487.406056, z: 51.000000}>
+[2026.12.13-03.35.24:328][  5]LogPython: Loop 4 pie hitch 108.4 ms at <Struct 'Vector' (0x000002496F51B2B0) {x: 1680.608083, y: 510.543485, z: 29.149998}>; camera <Struct 'Vector' (0x000002496F4CFDF0) {x: 1680.608083, y: 510.543485, z: 51.149998}>
+[2026.12.13-03.35.56:561][395]LogPython: Loop 4 walk complete (pie): 3393 moving frames, max 498.7 ms, 2 over 100 ms
+
+Loop4Finish-standalone-1
+[2026.12.13-03.36.49:085][883]LogPython: Loop 4 walk complete (standalone): 4880 moving frames, max 43.7 ms, 0 over 100 ms
+
+Loop4Followup-pie
+[2026.12.13-03.39.32:780][  2]LogPython: Loop 4 pie hitch 255.7 ms at <Struct 'Vector' (0x00000209AE083DF0) {x: 1651.447914, y: 487.406056, z: 29.000000}>; camera <Struct 'Vector' (0x00000209AE01FEE0) {x: 1651.447914, y: 487.406056, z: 51.000000}>
+[2026.12.13-03.40.05:236][514]LogPython: Loop 4 walk complete (pie): 3512 moving frames, max 255.7 ms, 1 over 100 ms
+
+Loop4Followup-standalone
+[2026.12.13-03.40.49:921][ 78]LogPython: Loop 4 walk complete (standalone): 5075 moving frames, max 63.7 ms, 0 over 100 ms
+
+Loop4Church-l25-pie
+[2026.12.13-03.44.06:892][153]LogPython: Loop 4 L25 walked up west corner to <Struct 'Vector' (0x0000027F52A97C60) {x: -132.000000, y: -510.719409, z: -14.892100}>
+[2026.12.13-03.44.08:729][335]LogPython: Loop 4 L25 walked up east corner to <Struct 'Vector' (0x0000027F52A97C60) {x: 4.000000, y: -511.567790, z: -15.042832}>
+[2026.12.13-03.44.10:387][501]LogPython: Loop 4 L25 walked up west-side-low corner to <Struct 'Vector' (0x0000027F52A97C60) {x: -649.584640, y: -652.000000, z: -14.854237}>
+[2026.12.13-03.44.12:039][666]LogPython: Loop 4 L25 walked up west-side-high corner to <Struct 'Vector' (0x0000027F52A97C60) {x: -649.900889, y: -768.000000, z: -14.872367}>
+[2026.12.13-03.44.13:699][829]LogPython: Loop 4 L25 walked up east-side-low corner to <Struct 'Vector' (0x0000027F52A97C60) {x: 564.014567, y: -652.000000, z: -14.988453}>
+[2026.12.13-03.44.15:367][994]LogPython: Loop 4 L25 walked up east-side-high corner to <Struct 'Vector' (0x0000027F52A97C60) {x: 563.659973, y: -768.000000, z: -15.075917}>
+[2026.12.13-03.44.15:368][994]LogPython: Loop 4 L25 stair walk complete
+
+Loop4Church-l25-walk
+[2026.12.13-03.43.43:010][229]LogPython: Loop 4 L25 walked up west corner to <Struct 'Vector' (0x000002A1126AE360) {x: -132.000000, y: -510.822768, z: -15.016497}>
+[2026.12.13-03.43.44:857][481]LogPython: Loop 4 L25 walked up east corner to <Struct 'Vector' (0x000002A1126AE360) {x: 4.000000, y: -510.645000, z: -14.952500}>
+[2026.12.13-03.43.46:511][703]LogPython: Loop 4 L25 walked up west-side-low corner to <Struct 'Vector' (0x000002A1126AE360) {x: -649.851590, y: -652.000000, z: -14.952074}>
+[2026.12.13-03.43.48:174][949]LogPython: Loop 4 L25 walked up west-side-high corner to <Struct 'Vector' (0x000002A1126AE360) {x: -648.822866, y: -768.000000, z: -14.850329}>
+[2026.12.13-03.43.49:835][184]LogPython: Loop 4 L25 walked up east-side-low corner to <Struct 'Vector' (0x000002A1126AE360) {x: 564.497173, y: -652.000000, z: -14.947723}>
+[2026.12.13-03.43.51:505][412]LogPython: Loop 4 L25 walked up east-side-high corner to <Struct 'Vector' (0x000002A1126AE360) {x: 563.964748, y: -768.000000, z: -15.012968}>
+[2026.12.13-03.43.51:505][412]LogPython: Loop 4 L25 stair walk complete
+
+Loop4Church-l25-tight-final
+[2026.12.13-03.47.04:807][ 67]LogPython: Loop 4 L25 west camera at <Struct 'Vector' (0x0000029C4114E310) {x: -132.000000, y: -355.000000, z: -41.000000}> with <Struct 'Rotator' (0x0000029C4114E310) {pitch: -66.000000, yaw: -118.000000, roll: -0.000000}>, FOV 90.0
+[2026.12.13-03.47.06:167][206]LogPython: Loop 4 L25 walked up west corner to <Struct 'Vector' (0x0000029C4114E310) {x: -132.000000, y: -511.277283, z: -14.886495}>
+[2026.12.13-03.47.06:924][313]LogPython: Loop 4 L25 east camera at <Struct 'Vector' (0x0000029C4114E310) {x: 4.000000, y: -355.000000, z: -41.000000}> with <Struct 'Rotator' (0x0000029C4114E310) {pitch: -66.000000, yaw: -62.000000, roll: 0.000000}>, FOV 90.0
+[2026.12.13-03.47.07:898][445]LogPython: Loop 4 L25 walked up east corner to <Struct 'Vector' (0x0000029C4114E310) {x: 4.000000, y: -510.603265, z: -14.972536}>
+[2026.12.13-03.47.08:654][552]LogPython: Loop 4 L25 west-side-low camera at <Struct 'Vector' (0x0000029C4114E310) {x: -770.000000, y: -652.000000, z: -41.000000}> with <Struct 'Rotator' (0x0000029C4114E310) {pitch: -66.000000, yaw: 28.000000, roll: -0.000000}>, FOV 90.0
+[2026.12.13-03.47.09:456][657]LogPython: Loop 4 L25 walked up west-side-low corner to <Struct 'Vector' (0x0000029C4114E310) {x: -649.197108, y: -652.000000, z: -14.850000}>
+[2026.12.13-03.47.10:216][764]LogPython: Loop 4 L25 west-side-high camera at <Struct 'Vector' (0x0000029C4114E310) {x: -770.000000, y: -768.000000, z: -41.000000}> with <Struct 'Rotator' (0x0000029C4114E310) {pitch: -66.000000, yaw: -28.000000, roll: 0.000000}>, FOV 90.0
+[2026.12.13-03.47.11:010][880]LogPython: Loop 4 L25 walked up west-side-high corner to <Struct 'Vector' (0x0000029C4114E310) {x: -649.619346, y: -768.000000, z: -14.850000}>
+[2026.12.13-03.47.11:768][  2]LogPython: Loop 4 L25 east-side-low camera at <Struct 'Vector' (0x0000029C4114E310) {x: 686.000000, y: -652.000000, z: -41.000000}> with <Struct 'Rotator' (0x0000029C4114E310) {pitch: -66.000000, yaw: 152.000000, roll: 0.000000}>, FOV 90.0
+[2026.12.13-03.47.12:566][104]LogPython: Loop 4 L25 walked up east-side-low corner to <Struct 'Vector' (0x0000029C4114E310) {x: 564.223616, y: -652.000000, z: -15.019299}>
+[2026.12.13-03.47.13:326][216]LogPython: Loop 4 L25 east-side-high camera at <Struct 'Vector' (0x0000029C4114E310) {x: 686.000000, y: -768.000000, z: -41.000000}> with <Struct 'Rotator' (0x0000029C4114E310) {pitch: -66.000000, yaw: -152.000000, roll: -0.000000}>, FOV 90.0
+[2026.12.13-03.47.14:134][322]LogPython: Loop 4 L25 walked up east-side-high corner to <Struct 'Vector' (0x0000029C4114E310) {x: 563.989309, y: -768.000000, z: -14.986509}>
+[2026.12.13-03.47.14:134][322]LogPython: Loop 4 L25 stair walk complete
