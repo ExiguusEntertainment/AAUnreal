@@ -1,5 +1,7 @@
 # Paladin campaign verification checkpoint
 
+The completed Priest baseline is preserved in `ReviewArtifacts/Loop13-Fresh-20261211-18/`. Its invocation records source commit `05408eb6c7d42bc53b5d18830dc164e5fda617f3` and the packaged executable used for that campaign. Paladin experiments use new `Saved/Loop13-Paladin*/` profiles and separate logs. The two classes share a review controller. The packaged campaign script defaults to Priest and selects Paladin explicitly with `-CharacterClass Paladin`. Its reload phase checks that the class matches the original invocation.
+
 The current campaign runner can create and verify a named Paladin from an empty profile. The tested runs used Unreal Editor's standalone Development executable, muted, with fixed 60 Hz simulation and no renderer. All combat, travel, Store, inventory, and recovery rules were active.
 
 The Paladin starts with four Cleric runes and an Iron Long Sword. It bought three basic healing potions with its starter purse and the proceeds of selling its original Identify All scroll. It used real potions for L30 recovery and cleared its Guardian and Druids. Successful L301 arrivals preserved level 2, 7,714 XP, 2,930 health, 2,890 mana, and the equipped longsword. That proved the first map and handoff.
@@ -27,3 +29,5 @@ Further river checks used new empty profiles with the same Paladin starting equi
 | West13 | Turning west earlier after the jump also ended in missile defeat at (-196, -446). This waypoint change was removed. |
 
 The retained controller changes conserve early healing and cast the owned Earth Smite spell against archers through normal input. The repeated failures identify incoming missiles on the final bank approach as the remaining L301 blocker. The current checkpoint does not complete the second-class campaign.
+
+On December 13, three more isolated runs tested short lateral dodges, wider dodges, and a jump on the final bank. They ended in missile defeat at (-99, -773), (-144, -847), and (-72, -723), respectively. Those movement experiments were removed. The retained controller source is identical to checkpoint `36ca3c88`. The original Priest executable is present and its SHA-256 still matches its campaign invocation. The Priest campaign archive has no working-tree changes.
