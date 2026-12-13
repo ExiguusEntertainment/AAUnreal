@@ -82,7 +82,7 @@ void ANativeWadPlayer::BeginPlay()
     // The player's timed effects and initial concealment roll must be ready
     // before live WAD encounters receive their first Tick after level travel.
     TickItemStatuses(0.0f);
-    bRestoreCheckpointOnTick = GetWorld()->URL.HasOption(TEXT("WadLoad"));
+    bRestoreCheckpointOnTick = GetWorld()->URL.HasOption(TEXT("WadLoad")) || GetWorld()->URL.HasOption(TEXT("WadAbortQuest"));
     if (!bRestoreCheckpointOnTick && !GetWorld()->URL.HasOption(TEXT("WadPhysicalCoins")))
     {
         MoveLegacyCoinsToPurse();
@@ -363,7 +363,8 @@ void ANativeWadPlayer::SetupPlayerInputComponent(UInputComponent* Input)
     Input->BindKey(EKeys::E, IE_Pressed, this, &ANativeWadPlayer::UsePressed);
     Input->BindKey(EKeys::F5, IE_Pressed, this, &ANativeWadPlayer::WadSave);
     Input->BindKey(EKeys::F9, IE_Pressed, this, &ANativeWadPlayer::WadLoad);
-    Input->BindKey(EKeys::LeftMouseButton, IE_Pressed, this, &ANativeWadPlayer::ClickPressed);
+    Input->BindKey(EKeys::Escape, IE_Pressed, this, &ANativeWadPlayer::EscapePressed).bExecuteWhenPaused = true;
+    Input->BindKey(EKeys::LeftMouseButton, IE_Pressed, this, &ANativeWadPlayer::ClickPressed).bExecuteWhenPaused = true;
     Input->BindKey(EKeys::LeftControl, IE_Pressed, this, &ANativeWadPlayer::UseReadyHand);
     Input->BindKey(FInputChord(EKeys::NumPadSeven, EModifierKey::Alt), IE_Pressed, this, &ANativeWadPlayer::ToggleInventory);
     Input->BindKey(FInputChord(EKeys::NumPadSix, EModifierKey::Alt), IE_Pressed, this, &ANativeWadPlayer::ToggleFinances);

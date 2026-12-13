@@ -280,6 +280,9 @@ public:
     FWadQuestProgress Quest;
 
     UPROPERTY()
+    TArray<uint8> QuestStartCheckpoint;
+
+    UPROPERTY()
     TMap<int32, TSoftObjectPtr<UTexture2D>> JournalPages;
 
     UPROPERTY()
@@ -307,6 +310,7 @@ public:
     TMap<FString, FWadLevelCheckpoint> VisitedLevels;
     TSet<FString> CompletedLevels;
     FWadQuestProgress Quest;
+    TArray<uint8> QuestStartCheckpoint;
     TMap<int32, TSoftObjectPtr<UTexture2D>> JournalPages;
     FString PlayerNotes;
     bool bItemIdentificationRecorded = false;

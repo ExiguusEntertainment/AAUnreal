@@ -276,6 +276,10 @@ private:
     void TickAcidTerrain(const ANativeWadLevel& Level, float DeltaSeconds);
     FString MakeTravelOptions() const;
     void RestoreWadCheckpoint();
+    class UNativeWadCheckpoint* CaptureWadCheckpoint() const;
+    bool RememberQuestStart();
+    bool AbortWadQuest();
+    void EscapePressed();
     bool ArchiveDeparture();
     void RestoreVisitedLevel();
 
@@ -421,6 +425,9 @@ private:
     void ReleaseNotesInput(bool bRestoreInput);
     void StoreNotes();
     void DrawFallbackHUD(const ANativeWadPlayer& Player);
+    void EscapePressed();
+    void CloseEscapeMenu();
+    void ClickEscapeMenu(const FVector2D& Point);
     void ClickFallbackInventory(const FVector2D& Position);
     FVector2D FallbackInventorySlotCenter(int32 Slot) const;
 
@@ -446,6 +453,9 @@ private:
     int32 DraggedOptionSlider = INDEX_NONE;
     TSharedPtr<FNativeWadNotesEditor> NotesEditor;
     TSharedPtr<SWidget> NotesInputWidget;
+    enum class EEscapePage : uint8 { Closed, Options, ConfirmAbort };
+    EEscapePage EscapePage = EEscapePage::Closed;
+    bool bResumeMouseLook = false;
 };
 
 UCLASS()

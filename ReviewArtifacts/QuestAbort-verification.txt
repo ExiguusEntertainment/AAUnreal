@@ -1,0 +1,10 @@
+﻿Rendered standalone Developer Editor run. Town fixture is the existing Loop 13 earned Town 0 save copied to an isolated profile. The review injects only disposable field progress to check rollback. It verifies the pause clock, cancellation, resume, F9 after a field save, rollback of field item/XP/wallet changes with no reward and preserved bank/stock, and a new L30 launch.
+
+[2026.12.13-04.43.47:339][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/WadTown.
+[2026.12.13-04.43.47:350][  1]LogTemp: Display: Starting WAD quest 0 at L30 from town.
+[2026.12.13-04.43.48:839][  2]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L30.
+[2026.12.13-04.43.50:718][  7]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L30.
+[2026.12.13-04.43.51:776][  9]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/WadTown.
+[2026.12.13-04.43.51:776][  9]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/WadTown.
+[2026.12.13-04.43.51:797][  9]LogTemp: Display: Starting WAD quest 0 at L30 from town.
+[2026.12.13-04.43.52:965][ 10]LogTemp: Display: Quest abort review passed

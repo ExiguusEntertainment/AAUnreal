@@ -57,6 +57,10 @@ namespace
     const FBox2D NextPage({277, 129}, {287, 137});
     const FBox2D BagEquipmentButton({214, 140}, {315, 149});
     const FBox2D FinancesPanel({214, 18}, {315, 147});
+    const FBox2D EscapeResume({14, 25}, {306, 35});
+    const FBox2D EscapeAbort({14, 58}, {306, 68});
+    const FBox2D EscapeCancel({14, 136}, {52, 146});
+    const FBox2D EscapeConfirm({268, 136}, {306, 146});
     const TCHAR* const CoinButtons[][2] = {
         {TEXT("PGET1"), TEXT("PGET5")}, {TEXT("GGET1"), TEXT("GGET5")},
         {TEXT("SGET1"), TEXT("SGET5")}, {TEXT("CGET1"), TEXT("CGET5")},
@@ -611,15 +615,88 @@ void ANativeWadHUD::ToggleForm(EForm Requested)
     }
 }
 
+void ANativeWadPlayer::EscapePressed()
+{
+    if (auto* LocalPlayer = GetController<APlayerController>())
+    {
+        if (auto* HUD = LocalPlayer->GetHUD<ANativeWadHUD>()) { HUD->EscapePressed(); }
+    }
+}
+
+void ANativeWadHUD::EscapePressed()
+{
+    auto* Player = Cast<ANativeWadPlayer>(GetOwningPawn());
+    auto* Controller = GetOwningPlayerController();
+    if (!Player || !Controller) { return; }
+    if (EscapePage == EEscapePage::ConfirmAbort)
+    {
+        EscapePage = EEscapePage::Options;
+    }
+    else if (EscapePage == EEscapePage::Options)
+    {
+        CloseEscapeMenu();
+    }
+    else if (Player->IsInventoryOpen())
+    {
+        ToggleForm(Form);
+    }
+    else if (GetNetMode() == NM_Standalone && !GetWorld()->IsPaused() && Controller->SetPause(true))
+    {
+        EscapePage = EEscapePage::Options;
+        bResumeMouseLook = Player->IsMouseLook();
+        Player->SetMouseLook(false);
+    }
+}
+
+void ANativeWadHUD::CloseEscapeMenu()
+{
+    auto* Controller = GetOwningPlayerController();
+    if (!Controller || !Controller->SetPause(false)) { return; }
+    EscapePage = EEscapePage::Closed;
+    if (auto* Player = Cast<ANativeWadPlayer>(GetOwningPawn()))
+    {
+        Player->SetMouseLook(bResumeMouseLook);
+    }
+}
+
+void ANativeWadHUD::ClickEscapeMenu(const FVector2D& Point)
+{
+    if (EscapePage == EEscapePage::Options)
+    {
+        if (EscapeResume.IsInside(Point)) { CloseEscapeMenu(); }
+        else if (EscapeAbort.IsInside(Point)) { EscapePage = EEscapePage::ConfirmAbort; }
+    }
+    else if (EscapeCancel.IsInside(Point))
+    {
+        EscapePage = EEscapePage::Options;
+    }
+    else if (EscapeConfirm.IsInside(Point))
+    {
+        if (auto* Player = Cast<ANativeWadPlayer>(GetOwningPawn()); Player && Player->AbortWadQuest())
+        {
+            CloseEscapeMenu();
+        }
+        else
+        {
+            EscapePage = EEscapePage::Options;
+        }
+    }
+}
+
 void ANativeWadHUD::ClickHUD(const FVector2D& Position)
 {
+    const FHudLayout Layout = InputLayout(GetOwningPlayerController());
+    if (EscapePage != EEscapePage::Closed && Layout.Scale > 0.0)
+    {
+        ClickEscapeMenu((Position - Layout.Origin) / Layout.Scale);
+        return;
+    }
     if (!ClassicData)
     {
         ClickFallbackInventory(Position);
         return;
     }
     ANativeWadPlayer* Player = Cast<ANativeWadPlayer>(GetOwningPawn());
-    const FHudLayout Layout = InputLayout(GetOwningPlayerController());
     if (!Player || Layout.Scale <= 0.0)
     {
         return;
@@ -826,7 +903,29 @@ void ANativeWadHUD::DrawHUD()
         NativeWadTextPalette::ForView(*this,ClassicData->Palette,GetWorld()->GetTimeSeconds())};
     ON_SCOPE_EXIT
     {
-        if (auto* Controller = GetOwningPlayerController())
+        if (EscapePage != EEscapePage::Closed)
+        {
+            Screen.Rect(ViewOpening, FLinearColor(0.04f, 0.02f, 0.01f, 0.90f));
+            const auto Button = [&Screen](FBox2D Bounds, const FString& Text)
+            {
+                Screen.Rect(Bounds, Screen.Color(76));
+                Screen.Text(Text, Bounds.Min.X, Bounds.Min.Y + 1, Bounds.GetSize().X, 1, true);
+            };
+            if (EscapePage == EEscapePage::Options)
+            {
+                Screen.Text(TEXT("Options"), 14, 11, 292, 1, true);
+                Button(EscapeResume, TEXT("Resume Game"));
+                Button(EscapeAbort, TEXT("Abort This Level and Go Back to Town!"));
+                Screen.Text(Player->GetInteractionMessage(), 14, 75, 292, 2, true);
+            }
+            else
+            {
+                Screen.Text(TEXT("^007Abort Level and ^005LOSE ALL PROGRESS^007?"), 14, 60, 292, 1, true);
+                Button(EscapeCancel, TEXT("CANCEL"));
+                Button(EscapeConfirm, TEXT("ABORT"));
+            }
+        }
+        else if (auto* Controller = GetOwningPlayerController())
         { NativeWadInventoryView::DrawMouseHand(*Canvas, *Player, *Controller, *ClassicData, Screen.Layout.Origin, Screen.Layout.Scale); }
     };
     if (Screen.Layout.Origin.X > 0.0)

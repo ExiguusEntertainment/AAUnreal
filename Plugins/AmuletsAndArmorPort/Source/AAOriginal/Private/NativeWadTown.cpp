@@ -424,6 +424,7 @@ void ANativeWadPlayer::CompleteTownArrival()
     }
     const int32 From = Travel->ArrivingFromMap;
     Travel->ArrivingFromMap = 0;
+    Travel->QuestStartCheckpoint.Reset();
     FWadQuestProgress& Progress = Travel->Quest;
     int32 Index = Progress.Active;
     Progress.Active = INDEX_NONE;
@@ -713,16 +714,21 @@ void ANativeWadTownHUD::StartQuest()
         Player->ShowInteractionMessage(FString::Printf(TEXT("L%d still needs a native map."), Map));
         return;
     }
+    if (Player->CanChooseWadClass() && !Player->ChooseWadClass(Player->GetCharacterClass()))
+    {
+        return;
+    }
+    if (!Player->RememberQuestStart())
+    {
+        Player->ShowInteractionMessage(TEXT("Could not record your pre-quest character."));
+        return;
+    }
     if (Map == Quest.Maps[0])
     {
         for (const int32 QuestMap : Quest.Maps)
         {
             Travel->VisitedLevels.Remove(NativeWadTown::MapPackage(QuestMap));
         }
-    }
-    if (Player->CanChooseWadClass() && !Player->ChooseWadClass(Player->GetCharacterClass()))
-    {
-        return;
     }
     Travel->Quest.Active = Travel->Quest.Selected;
     bDialogue = false;

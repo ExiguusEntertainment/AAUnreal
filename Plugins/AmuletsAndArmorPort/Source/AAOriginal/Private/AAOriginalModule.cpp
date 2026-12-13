@@ -1392,6 +1392,11 @@ public:
                     extern bool StartNativeWadQuestRecoveryReview(UWorld*,const FString&,const FString&);
                     bStarted=StartNativeWadQuestRecoveryReview(InWorld,Output,Review);
                 }
+                else if (Review==TEXT("questabort"))
+                {
+                    extern bool StartNativeWadQuestAbortReview(UWorld*);
+                    bStarted=StartNativeWadQuestAbortReview(InWorld);
+                }
                 else if (Review==TEXT("loop13campaign")||Review==TEXT("loop13reload"))
                 {
                     extern bool StartNativeWadCampaignVerification(UWorld*,const FString&,const FString&);
