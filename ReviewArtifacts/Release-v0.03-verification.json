@@ -44,6 +44,10 @@
     "shippingSmokeStop":  "Game foreground check failed before any global keys were sent.",
     "installUpgradeFlowTested":  false,
     "fullShippingCampaignTested":  false,
-    "githubReleasePublished":  false,
-    "developmentRegressionTestsPassed":  287
+    "githubReleasePublished":  true,
+    "developmentRegressionTestsPassed":  287,
+    "githubAssetDigestsVerified":  true,
+    "userConfirmedInstalledGameWorks":  true,
+    "releaseUrl":  "https://github.com/ExiguusEntertainment/AAUnreal/releases/tag/v0.03",
+    "releaseTagCommit":  "35c413451b0017a1df5123d619e6a5902d222f7b"
 }

@@ -922,6 +922,7 @@ Issues recorded during the April review. The current checkout now creates separa
 - [x] Build Win64 Shipping and package all 30 campaign maps plus Town. The local installer and checksum are in `Saved/Releases/v0.03/Installer`. Verify all 33 extracted files against the package manifest. See [verification](ReviewArtifacts/Release-v0.03-verification.json).
 - [x] Verify a real installer upgrade. The interactive installer upgraded the registered v0.01 copy in place to v0.03, all 33 installed files matched the manifest, and setup launched the game from the upgraded directory. See [installed verification](ReviewArtifacts/Release-v0.03-installed-verification.json).
 - [ ] Exercise Shipping character creation, entering L30, and F5/F9. The extracted smoke run stopped before sending input when it could not gain foreground access.
+- [x] Publish the [v0.03 Windows preview](https://github.com/ExiguusEntertainment/AAUnreal/releases/tag/v0.03). The release tag points to the compiled source commit and GitHub's installer and checksum digests match the local files.
 
 
 ## Loop 11 presentation review commands
