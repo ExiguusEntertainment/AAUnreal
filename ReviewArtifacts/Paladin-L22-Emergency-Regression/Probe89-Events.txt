@@ -1,0 +1,23 @@
+﻿[2026.12.14-14.37.37:355][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L22.
+[2026.12.14-14.37.39:577][277]LogTemp: Display: Paladin collected original L22 Thing 93 full poison cure through ordinary E before the Journal.
+[2026.12.14-14.37.39:844][453]LogTemp: Display: Named quest combat Jugurtha/type46075: enemyHP4500 playerHP1856 mana3260 poison54, playerV(X=-1775.99, Y=2109.19, Z=228.82) targetV(X=-1743.52, Y=2059.16, Z=229.50).
+[2026.12.14-14.37.40:336][753]LogTemp: Display: Named quest combat Jugurtha/type46075: enemyHP2908 playerHP1773 mana3260 poison45, playerV(X=-1838.65, Y=2325.47, Z=229.08) targetV(X=-1844.10, Y=2266.08, Z=233.49).
+[2026.12.14-14.37.40:683][949]LogTemp: Display: Used WAD item 801. Health 1087 -> 3410, food 1352 -> 1352.
+[2026.12.14-14.37.40:862][ 53]LogTemp: Display: Named quest combat Jugurtha/type46075: enemyHP1252 playerHP3294 mana3260 poison49, playerV(X=-1837.11, Y=2330.04, Z=229.08) targetV(X=-1843.65, Y=2270.61, Z=233.49).
+[2026.12.14-14.37.41:329][317]LogTemp: Display: Defeated the authored Jugurtha.
+[2026.12.14-14.38.10:029][446]LogTemp: Display: Collected WAD item type 957. Count 1.
+[2026.12.14-14.38.10:075][447]LogTemp: Display: Saved actual named L22 Journal pickup and earned encounter state for restart verification.
+[2026.12.14-14.38.13:660][653]LogTemp: Display: Paladin casts owned Wolf Speed in closed-door cover before the L22 exit, attempt 1, mana 3185.
+[2026.12.14-14.38.23:369][130]LogTemp: Display: Paladin casts owned Wolf Speed in closed-door cover before the L22 exit, attempt 2, mana 3191.
+[2026.12.14-14.38.33:617][610]LogTemp: Display: Paladin casts owned Wolf Speed in closed-door cover before the L22 exit, attempt 3, mana 3188.
+[2026.12.14-14.38.44:643][451]LogTemp: Display: Paladin casts owned Wolf Speed in closed-door cover before the L22 exit, attempt 4, mana 3217.
+[2026.12.14-14.38.55:717][931]LogTemp: Display: Paladin casts owned Wolf Speed in closed-door cover before the L22 exit, attempt 5, mana 3194.
+[2026.12.14-14.39.07:314][771]LogTemp: Display: Paladin casts owned Wolf Speed in closed-door cover before the L22 exit, attempt 6, mana 3204.
+[2026.12.14-14.39.18:554][611]LogTemp: Display: Paladin casts owned Wolf Speed in closed-door cover before the L22 exit, attempt 7, mana 3199.
+[2026.12.14-14.39.30:087][451]LogTemp: Display: Paladin casts owned Wolf Speed in closed-door cover before the L22 exit, attempt 8, mana 3190.
+[2026.12.14-14.39.41:004][651]LogTemp: Display: Paladin casts owned Wolf Speed in closed-door cover before the L22 exit, attempt 9, mana 3201.
+[2026.12.14-14.39.52:104][850]LogTemp: Display: Paladin casts owned Wolf Speed in closed-door cover before the L22 exit, attempt 10, mana 3206.
+[2026.12.14-14.40.03:319][ 50]LogTemp: Display: Paladin casts owned Wolf Speed in closed-door cover before the L22 exit, attempt 11, mana 3196.
+[2026.12.14-14.40.15:076][611]LogTemp: Display: Paladin casts owned Wolf Speed in closed-door cover before the L22 exit, attempt 12, mana 3212.
+[2026.12.14-14.40.15:078][611]LogTemp: Error: Native WAD walk review failed at stage 0, point 119 (X=-1059.765 Y=2076.850 Z=37.150): Paladin exhausted twelve owned Wolf Speed attempts before the exit route
+[2026.12.14-14.40.15:079][613]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

@@ -1,0 +1,16 @@
+{
+    "pid":  32008,
+    "name":  "L22Emergency89",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL22Emergency89",
+    "map":  "/Game/Maps/L22?WadLoad=NativeWadPaladinL22JugurthaApproach",
+    "mode":  "namedquestl22",
+    "copiedFrom":  "Loop13-Paladin-Full-20261214-04Profile",
+    "startedUtc":  "2026-12-14T14:37:28.2978106Z",
+    "source":  "d7a218344ba86811e95d7d177a1d48b45165f29e",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "FA2EE7803DF1388D14CFC869AC5968ED4F9B66DFEF5927AB8C7C771D129906CD"
+}

@@ -1,0 +1,5 @@
+﻿********** ARCHIVE COMMAND COMPLETED **********
+BuildCookRun time: 96.09 s
+BUILD SUCCESSFUL
+AutomationTool executed for 0h 1m 36s
+AutomationTool exiting with ExitCode=0 (Success)

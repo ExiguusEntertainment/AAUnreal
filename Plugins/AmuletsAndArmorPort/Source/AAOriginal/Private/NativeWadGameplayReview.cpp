@@ -3192,6 +3192,18 @@ namespace
                     else { Press(Player,EKeys::LeftControl); }
                     RiverProgressTime=FPlatformTime::Seconds();PaladinJournalSupplyTime=Current.GetTimeSeconds();return true;
                 }
+                if (NeedsJugurthaGreater(Player))
+                {
+                    Stop(Player);ClearCampaignCombatMovement(Player);
+                    if (Player.GetReadyItem()!=GreaterHealingPotion||Player.IsInventoryOpen())
+                    { ReadyCampaignItem(Player,GreaterHealingPotion); }
+                    else
+                    {
+                        UE_LOG(LogTemp,Display,TEXT("Paladin uses its earned Greater Healing during an actual close Jugurtha emergency before continuing the original cure detour."));
+                        Press(Player,EKeys::LeftControl);
+                    }
+                    RiverProgressTime=FPlatformTime::Seconds();PaladinJournalSupplyTime=Current.GetTimeSeconds();return true;
+                }
                 if (PaladinJournalSupplyStep==4)
                 {
                     Stop(Player);
@@ -6749,6 +6761,21 @@ namespace
             return true;
         }
 
+        bool NeedsJugurthaGreater(const ANativeWadPlayer& Player,const ANativeWadGuardian* Threat=nullptr) const
+        {
+            if (!bNamedCampaign||Player.GetCharacterClass()!=NativeWadRules::PaladinClass||Player.HasRune(5)
+                ||!Player.GetWorld()->GetMapName().EndsWith(TEXT("L22"))
+                ||Player.GetItemCount(GreaterHealingPotion)==0
+                ||Player.GetHealth()>=Player.GetMaxHealth()*3/5||Player.GetMaxHealth()-Player.GetHealth()<2000) { return false; }
+            const auto CloseJugurtha=[&](const ANativeWadGuardian& Enemy)
+            { return Enemy.GetSourceType()==46075&&!Enemy.IsDefeated()&&!Enemy.IsHidden()
+                &&FVector::Dist2D(Player.GetActorLocation(),Enemy.GetActorLocation())<=96.0; };
+            if (Threat) { return CloseJugurtha(*Threat); }
+            for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld());Enemy;++Enemy)
+            { if (CloseJugurtha(**Enemy)) { return true; } }
+            return false;
+        }
+
         bool FightCampaignEncounter(ANativeWadPlayer& Player, ANativeWadGuardian& Boss, bool bHoldPosition = false)
         {
 
@@ -7145,7 +7172,8 @@ namespace
             const bool bReserveJugurthaHealing=bNamedCampaign && Player.GetCharacterClass()==NativeWadRules::PaladinClass
                 && !Player.HasRune(5) && Player.GetWorld()->GetMapName().EndsWith(TEXT("L22"))
                 && Player.GetItemCount(NativeWadRules::JugurthaJournal)==0
-                && (Boss.GetSourceType()!=46075||Player.GetItemCount(GreaterHealingPotion)==1) && Player.GetHealth()>=200;
+                && (Boss.GetSourceType()!=46075||Player.GetItemCount(GreaterHealingPotion)==1) && Player.GetHealth()>=200
+                && !NeedsJugurthaGreater(Player,&Boss);
             const int32 Potion = Player.GetItemCount(GreaterHealingPotion) > 0 && !bReserveJugurthaHealing ? GreaterHealingPotion : HealingPotion;
             const int32 HealingThreshold = CampaignRoute && CampaignRoute->Map == 70
                 ? (Player.GetMaxHealth() * 3) / 4 : Player.GetMaxHealth() / 2;

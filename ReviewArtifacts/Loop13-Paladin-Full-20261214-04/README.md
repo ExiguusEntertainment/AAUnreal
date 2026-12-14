@@ -1,0 +1,11 @@
+# Fresh packaged Paladin attempt 04: failed during L22 Jugurtha approach
+
+This single empty-profile attempt used source d7a21834 and the packaged hashes in its unchanged Invocation.json. It passed L31's original startup-lift timing, normal thirteen-drop inventory recovery and subsequent combat retrace, then reached L22. It did not complete the Journal turn-in, full campaign or final-save reload.
+
+The character legitimately collected original L22 Thing 91 Greater Healing at 14:29:07.409 UTC and retained it for the exit fight. Before the Journal, it collected Thing 93's full poison cure at 14:30:04.255. The ensuing Jugurtha fight began with player HP 1439 and poison 85 against boss HP 4500. A weaker cure 806 was used during combat; later boss HP 2607 coincided with player HP 1001 and poison 51. The first L22 death followed at 14:30:05.273 with poison 156 and fifteen actual drops. The typed pre-defeat inventory confirms that Greater Healing 801 and full cure 807 were still owned, so reservation prevented timely use of already-earned recovery resources; no missing-pickup or insufficient-wallet explanation is needed.
+
+Normal revival/recovery then prepared at the entrance through ordinary rest, reaching HP 3410 and MP 3260 without supplied resources. Equipment retrieval had not completed. On the recovery path the actual Jugurtha capsule blocked progress; eight owned Push 43 requests were confirmed at the original 300-mana cost, without claiming damage or a kill. Jugurtha killed the player again at 14:30:58.434 with a 350-damage melee hit and poison 227. The bounded recovery stopped at L22 action 85 because a second defeat occurred before normal recovery was verified.
+
+Events.txt preserves the actual pickups, reserved-supply fight, original-cost Push requests and two L22 deaths. Verification.json summarizes those observations and hashes the untouched invocation, process and schema 3 campaign-state files. The typed state remains passed=false and complete=false, records no quest returns, and has an empty error field; the terminal failure is therefore recorded separately from the log. The planned active-combat recovery helper and replay 89 are not claimed to have passed here.
+
+This is failed fresh-campaign evidence. Staged earned quest successes remain separate, and no completion or final-save reload is claimed.

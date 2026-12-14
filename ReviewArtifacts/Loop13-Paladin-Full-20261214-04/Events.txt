@@ -1,0 +1,40 @@
+﻿[2026.12.14-14.26.00:521][775]LogTemp: Display: Verified L31 startup lift 136 reached Z188 after 3s and returned to Z88 after 9s.
+[2026.12.14-14.26.00:849][952]LogTemp: Display: WAD player defeated at V(X=2544.00, Y=2775.00, Z=213.00) by 132 damage; poison 66, flight 0.00 seconds.
+[2026.12.14-14.26.23:469][706]LogTemp: Display: Recovery entrance preparation ended through normal rest/safety checks: health 2930 mana 2870; no gear or resources supplied.
+[2026.12.14-14.26.23:547][729]LogTemp: Display: Campaign normal recovery complete at L31: actual drops retrieved and original equipment restored; resuming pending point 0 without a reload or puzzle reset.
+[2026.12.14-14.27.10:133][496]LogTemp: Display: Used WAD item 801. Health 1379 -> 2930, food 1706 -> 1706.
+[2026.12.14-14.27.53:821][588]LogTemp: Display: Used WAD item 806. Health 849 -> 849, food 1625 -> 1625.
+[2026.12.14-14.29.07:409][222]LogTemp: Display: Paladin collected original L22 Thing 91 Greater Healing, retaining an exit-fight reserve.
+[2026.12.14-14.30.04:145][172]LogTemp: Display: Used WAD item 806. Health 1945 -> 1945, food 1354 -> 1354.
+[2026.12.14-14.30.04:255][260]LogTemp: Display: Paladin collected original L22 Thing 93 full poison cure through ordinary E before the Journal.
+[2026.12.14-14.30.04:482][431]LogTemp: Display: Named quest combat Jugurtha/type46075: enemyHP4500 playerHP1439 mana3260 poison85, playerV(X=-1775.99, Y=2109.19, Z=228.82) targetV(X=-1743.17, Y=2059.39, Z=229.50).
+[2026.12.14-14.30.04:482][431]LogTemp: Display: Jugurtha combat: boss health 4500, player health 1439, distance 59.6. Player V(X=-1775.99, Y=2109.19, Z=228.82), boss V(X=-1743.17, Y=2059.39, Z=240.53), ready item 0, weapon 204.
+[2026.12.14-14.30.04:904][720]LogTemp: Display: Used WAD item 806. Health 1096 -> 1096, food 1353 -> 1353.
+[2026.12.14-14.30.04:921][731]LogTemp: Display: Named quest combat Jugurtha/type46075: enemyHP2607 playerHP1001 mana3260 poison51, playerV(X=-1837.68, Y=2325.69, Z=229.08) targetV(X=-1844.02, Y=2266.54, Z=233.64).
+[2026.12.14-14.30.04:921][731]LogTemp: Display: Jugurtha combat: boss health 2607, player health 1001, distance 59.5. Player V(X=-1837.68, Y=2325.69, Z=229.08), boss V(X=-1844.02, Y=2266.54, Z=244.67), ready item 204, weapon 204.
+[2026.12.14-14.30.05:273][975]LogTemp: Display: WAD player defeated at V(X=-1839.00, Y=2329.73, Z=229.08) by 343 damage; poison 156, flight 0.00 seconds.
+[2026.12.14-14.30.05:279][975]LogTemp: Display: WAD Creature Thing 64 defeated the player with a melee hit.
+[2026.12.14-14.30.05:295][975]LogTemp: Display: Campaign defeat at L22 pending point 85: 15 actual new drops; grounded recovery supported=1.
+[2026.12.14-14.30.44:042][821]LogTemp: Display: Recovery entrance preparation ended through normal rest/safety checks: health 3410 mana 3260; no gear or resources supplied.
+[2026.12.14-14.30.49:218][360]LogTemp: Display: Recovery requests owned Push 43 against actual capsule blocker WAD Creature Thing 116, type 33787, attempt 1/12; acquired 1, no damage or kill claimed.
+[2026.12.14-14.30.49:219][360]LogTemp: Display: Recovery Push request 1 native cast confirmed 0; mana 3060, feedback Your spell fizzled.
+[2026.12.14-14.30.57:597][248]LogTemp: Display: Recovery requests owned Push 43 against actual capsule blocker WAD Creature Thing 64, type 46075, attempt 1/12; acquired 1, no damage or kill claimed.
+[2026.12.14-14.30.57:599][248]LogTemp: Display: Recovery Push request 1 native cast confirmed 0; mana 3090, feedback Your spell fizzled.
+[2026.12.14-14.30.57:708][293]LogTemp: Display: Recovery requests owned Push 43 against actual capsule blocker WAD Creature Thing 64, type 46075, attempt 2/12; acquired 1, no damage or kill claimed.
+[2026.12.14-14.30.57:709][293]LogTemp: Display: Recovery Push request 2 native cast confirmed 0; mana 2940, feedback Your spell fizzled.
+[2026.12.14-14.30.57:815][338]LogTemp: Display: Recovery requests owned Push 43 against actual capsule blocker WAD Creature Thing 64, type 46075, attempt 3/12; acquired 1, no damage or kill claimed.
+[2026.12.14-14.30.57:816][338]LogTemp: Display: Recovery Push request 3 native cast confirmed 1; mana 2658, feedback Your spell fizzled.
+[2026.12.14-14.30.57:914][383]LogTemp: Display: Recovery requests owned Push 43 against actual capsule blocker WAD Creature Thing 64, type 46075, attempt 4/12; acquired 1, no damage or kill claimed.
+[2026.12.14-14.30.57:915][383]LogTemp: Display: Recovery Push request 4 native cast confirmed 0; mana 2508, feedback Your spell fizzled.
+[2026.12.14-14.30.58:001][428]LogTemp: Display: Recovery requests owned Push 43 against actual capsule blocker WAD Creature Thing 64, type 46075, attempt 5/12; acquired 1, no damage or kill claimed.
+[2026.12.14-14.30.58:003][428]LogTemp: Display: Recovery Push request 5 native cast confirmed 1; mana 2208, feedback Your spell fizzled.
+[2026.12.14-14.30.58:087][473]LogTemp: Display: Recovery requests owned Push 43 against actual capsule blocker WAD Creature Thing 64, type 46075, attempt 6/12; acquired 1, no damage or kill claimed.
+[2026.12.14-14.30.58:089][473]LogTemp: Display: Recovery Push request 6 native cast confirmed 1; mana 1908, feedback Poisoned.
+[2026.12.14-14.30.58:174][518]LogTemp: Display: Recovery requests owned Push 43 against actual capsule blocker WAD Creature Thing 64, type 46075, attempt 7/12; acquired 1, no damage or kill claimed.
+[2026.12.14-14.30.58:176][518]LogTemp: Display: Recovery Push request 7 native cast confirmed 1; mana 1608, feedback Poisoned.
+[2026.12.14-14.30.58:253][563]LogTemp: Display: Recovery requests owned Push 43 against actual capsule blocker WAD Creature Thing 64, type 46075, attempt 8/12; acquired 1, no damage or kill claimed.
+[2026.12.14-14.30.58:255][564]LogTemp: Display: Recovery Push request 8 native cast confirmed 1; mana 1308, feedback Poisoned.
+[2026.12.14-14.30.58:434][686]LogTemp: Display: WAD player defeated at V(X=-1777.05, Y=2100.87, Z=225.15) by 350 damage; poison 227, flight 0.00 seconds.
+[2026.12.14-14.30.58:434][686]LogTemp: Display: WAD Creature Thing 64 defeated the player with a melee hit.
+[2026.12.14-14.30.58:447][687]LogTemp: Error: Native WAD walk review failed at stage 0, point 85 (X=-1777.047 Y=2100.867 Z=225.150): A second defeat occurred before normal recovery was verified.
+[2026.12.14-14.30.58:449][688]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)
