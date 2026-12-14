@@ -1,0 +1,77 @@
+=== Campaign native events ===
+LogConfig: No local boot hotfix file found at: [F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Paladin-Full-20261214-12Profile/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogInit: Command Line:  /Game/Maps/WadTown?WadCampaignVerification -unattended -nop4 -nosplash -NoEOS -nosound -nullrhi -ddc=InstalledNoZenLocalFallback -WadReviewLogicalTownViewport -FixedSeed -benchmark -UseFixedTimeStep -FPS=60 -ResX=640 -ResY=400 -stdout -FullStdOutLogOutput -UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Paladin-Full-20261214-12Profile -abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/Loop13-Paladin-Full-20261214-12-Campaign.log -TestExit="Native WAD port review finished" -ExecCmds="AA.ExportNativeWadPortReview loop13campaign F:\lshields\UnrealAA\UnrealAA\ReviewArtifacts\Loop13-Paladin-Full-20261214-12\Campaign.png 512" -WadReviewFireWand -WadReviewPaladin -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+[2026.12.14-20.42.47:411][ 12]LogTemp: Display: Fresh campaign entered L30 from Town Hall with 0 XP and 20 carried items.
+[2026.12.14-20.50.25:708][604]LogTemp: Display: WAD quest 0 concluded at L22. Success=1, gold=10.
+[2026.12.14-20.50.25:802][609]LogTemp: Display: Loop9 named first quest complete: class8 level3 XP63479 next95000, wallet1005, all five original maps and journal turn-in.
+[2026.12.14-20.50.26:064][656]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-20.50.31:390][ 59]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-20.52.21:081][848]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-20.55.19:583][192]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-20.55.19:591][199]LogTemp: Display: Automatic preparation: quest 2 needs 3615 more copper; replaying Andrew, attempt 1 of 3.
+[2026.12.14-20.55.19:762][204]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-20.55.56:297][ 89]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-20.57.34:288][898]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-20.58.50:527][  2]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-20.58.50:536][  9]LogTemp: Display: Automatic preparation: quest 2 needs 1615 more copper; replaying Andrew, attempt 2 of 3.
+[2026.12.14-20.58.50:716][ 14]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-20.59.23:669][458]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-21.00.53:142][ 67]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-21.03.47:987][531]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-21.03.49:207][824]LogTemp: Display: Verified campaign arrival at L64.
+[2026.12.14-21.04.35:183][779]LogTemp: Display: Verified campaign arrival at L65.
+[2026.12.14-21.04.48:208][164]LogTemp: Display: Verified campaign arrival at L34.
+[2026.12.14-21.05.49:326][465]LogTemp: Display: Verified campaign arrival at L151.
+[2026.12.14-21.05.55:854][478]LogTemp: Display: Verified campaign arrival at L152.
+[2026.12.14-21.06.24:170][157]LogTemp: Display: Verified campaign arrival at L153.
+[2026.12.14-21.07.28:025][722]LogTemp: Display: Verified campaign quest 2 turn-in: 0 gold, 150000 experience.
+[2026.12.14-21.07.28:305][743]LogTemp: Display: Verified campaign arrival at L231.
+[2026.12.14-21.07.35:016][397]LogTemp: Display: Verified campaign arrival at L75.
+[2026.12.14-21.07.37:641][626]LogTemp: Display: L75 Paladin waits on the rim for an actual generated flight reserve before spending the descent dose; source generator unchanged.
+[2026.12.14-21.07.43:168][601]LogTemp: Display: Verified L75 flight reserve check.
+[2026.12.14-21.07.58:483][785]LogTemp: Display: Verified campaign arrival at L10.
+[2026.12.14-21.08.05:139][885]LogTemp: Display: Verified campaign arrival at L12.
+[2026.12.14-21.09.02:665][112]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.
+[2026.12.14-21.09.04:448][420]LogTemp: Display: Verified campaign arrival at L51.
+[2026.12.14-21.09.44:844][539]LogTemp: Display: Verified campaign arrival at L52.
+[2026.12.14-21.10.11:667][439]LogTemp: Display: Verified campaign arrival at L41.
+[2026.12.14-21.11.47:551][928]LogTemp: Display: Verified L41 mandatory lift readiness: actual Frost Coat 59.95 seconds, HP 4930/4930 MP 2075/4650, 4 ordinary preparation casts; ready checkpoint saved 1. Continuing original ambush/lift without optional spell pauses.
+[2026.12.14-21.11.56:756][136]LogTemp: Display: L41 original lift exit reached with actual Frost 0.00 seconds, HP 4930/4930, MP 2746/4650.
+[2026.12.14-21.11.58:957][972]LogTemp: Display: Verified campaign arrival at L44.
+[2026.12.14-21.12.28:393][153]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.
+[2026.12.14-21.12.31:985][798]LogTemp: Display: Verified campaign arrival at L74.
+[2026.12.14-21.13.01:413][986]LogTemp: Display: Verified campaign arrival at L73.
+[2026.12.14-21.14.00:630][286]LogTemp: Display: Verified campaign arrival at L72.
+[2026.12.14-21.14.20:167][132]LogTemp: Display: Verified the L72 wand dealt 1000 damage to the fire-resistant Apollo.
+[2026.12.14-21.14.20:677][292]LogTemp: Display: Verified campaign quest 5 turn-in: 75 gold, 0 experience.
+[2026.12.14-21.14.20:692][299]LogTemp: Display: Automatic preparation: quest 6 needs 5225 more copper; replaying Andrew, attempt 1 of 3.
+[2026.12.14-21.14.21:115][379]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-21.14.34:830][678]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-21.15.09:569][967]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-21.15.56:353][560]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-21.15.56:367][567]LogTemp: Display: Automatic preparation: quest 6 needs 3225 more copper; replaying Andrew, attempt 2 of 3.
+[2026.12.14-21.15.56:658][572]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-21.16.19:259][908]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-21.17.01:277][677]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-21.17.59:493][833]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-21.17.59:509][840]LogTemp: Display: Automatic preparation: quest 6 needs 1225 more copper; replaying Andrew, attempt 3 of 3.
+[2026.12.14-21.17.59:806][845]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-21.18.20:710][660]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-21.19.06:096][669]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-21.20.21:566][894]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-21.20.25:441][431]LogTemp: Display: Verified campaign arrival at L32.
+[2026.12.14-21.20.39:743][630]LogTemp: Display: Verified campaign arrival at L71.
+[2026.12.14-21.20.45:622][177]LogTemp: Display: Verified campaign arrival at L70.
+[2026.12.14-21.21.07:419][189]LogTemp: Display: L70 mandatory Lavawalk uses an actually owned potion through normal input: count 2, mana 1325.
+[2026.12.14-21.21.07:419][189]LogTemp: Display: Used WAD item 813. Health 3590 -> 3590, food 0 -> 0.
+[2026.12.14-21.21.13:033][735]LogTemp: Display: Used WAD item 813. Health 4344 -> 4344, food 0 -> 0.
+[2026.12.14-21.21.16:350][227]LogTemp: Display: Verified campaign arrival at L61.
+[2026.12.14-21.21.57:112][941]LogTemp: Display: Verified campaign arrival at L40.
+[2026.12.14-21.22.09:814][692]LogTemp: Display: Verified the Paladin consumed exactly one second paid invisibility scroll after L40's final switch; returning with the earned Orb and Key 4.
+[2026.12.14-21.22.10:981][396]LogTemp: Display: Verified campaign quest 6 turn-in: 100 gold, 350000 experience.
+[2026.12.14-21.22.10:987][397]LogExit: Display: **** TestExit: Native WAD port review finished ****
+=== Reload native events ===
+LogConfig: No local boot hotfix file found at: [F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Paladin-Full-20261214-12Profile/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogInit: Command Line:  /Game/Maps/WadTown?WadLoad=NativeWadCampaignTown6Review?WadCampaignVerification -unattended -nop4 -nosplash -NoEOS -nosound -nullrhi -ddc=InstalledNoZenLocalFallback -WadReviewLogicalTownViewport -FixedSeed -benchmark -UseFixedTimeStep -FPS=60 -ResX=640 -ResY=400 -stdout -FullStdOutLogOutput -UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Paladin-Full-20261214-12Profile -abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/Loop13-Paladin-Full-20261214-12-Reload.log -TestExit="Native WAD port review finished" -ExecCmds="AA.ExportNativeWadPortReview loop13reload F:\lshields\UnrealAA\UnrealAA\ReviewArtifacts\Loop13-Paladin-Full-20261214-12\Reload.png 512" -WadReviewPaladin -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+[2026.12.14-21.22.19:070][552]LogTemp: Display: Loop 13 final restart verified exact named advancement, ownership, all 30 archived worlds and no duplicate rewards.
+[2026.12.14-21.22.19:077][553]LogExit: Display: **** TestExit: Native WAD port review finished ****

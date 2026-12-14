@@ -1,0 +1,3 @@
+# Keep native evidence byte-identical, including Windows line endings.
+* -text whitespace=cr-at-eol
+*.log -diff -whitespace

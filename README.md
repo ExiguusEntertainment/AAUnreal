@@ -2,14 +2,14 @@
 
 This repository is an in-progress port of the 1997 role-playing game **Amulets & Armor** to Unreal Engine 5.6. It brings the original campaign, game rules, and assets into a native Unreal project while rebuilding the player experience and runtime systems for Windows.
 
-The port is playable in development builds, but it is not yet a complete campaign release. The current work focuses on finishing and verifying original gameplay routes, closing map and presentation gaps, and replaying the full campaign in the latest build.
+The port is playable in development builds. Complete campaign verification now covers Priest and Paladin routes; broader class coverage, map and presentation gaps, and release validation remain ongoing work.
 
 ## Project status
 
 - All 30 campaign maps have imported native level geometry. The current audit also records 1,942 authored inventory placements bound to game objects.
 - Working and verified slices cover movement, combat, spells, creatures, equipment, inventory and item use, authored doors and lifts, quest rewards, banking, and saved checkpoints. Coverage varies by feature and map; see the plan for the exact checks and open issues.
 - Music is available across all 30 maps, with source audio playing on verified routes. HUD, ambient and scripted audio, lighting, and visual parity still need review along the full campaign.
-- The seven-quest single-player campaign has not yet passed as one fresh-profile playthrough in the current Windows build. Some earlier route completions predate recently restored encounters and rules.
+- All seven quests across all 30 maps have passed fresh-profile automated playthroughs for [Priest](ReviewArtifacts/Loop13-Fresh-20261211-18/ArchiveVerification.json) and [Paladin](ReviewArtifacts/Loop13-Paladin-Full-20261214-12/README.md), each followed by an independent same-build final-save reload. The archives identify their exact source/build versions. These Development-package checks do not replace visual review or Shipping-installer validation.
 - Multiplayer is part of the overall goal. It is planned, and player-specific progression and shared world state should be considered as systems evolve.
 
 The roadmap and current completion evidence live in [`PLAN.md`](PLAN.md) and [`LOG.md`](LOG.md). The plan is organized around playable loops, with remaining feature gaps and outside reviews listed there.

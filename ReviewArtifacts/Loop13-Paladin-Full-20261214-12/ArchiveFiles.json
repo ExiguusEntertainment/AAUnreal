@@ -1,0 +1,35 @@
+{
+  "scope": "Verbatim native logs and final checkpoints; canonical character copy is after the successful independent reload. The observed-final save is byte-identical to the continuous witness.",
+  "files": [
+    {
+      "archive": "Campaign.log",
+      "source": "Saved\\Logs\\Loop13-Paladin-Full-20261214-12-Campaign.log",
+      "bytes": 4800695,
+      "sha256": "4E9F2B756A8027E74437B6C61E3B1568F0E2F549195C08F4EBDC00215C8D9519"
+    },
+    {
+      "archive": "Reload.log",
+      "source": "Saved\\Logs\\Loop13-Paladin-Full-20261214-12-Reload.log",
+      "bytes": 53351,
+      "sha256": "0CD58BC85369685E38A8C0CFE9D05EEDE53973C86625A9E4B63CCABDFAF70C92"
+    },
+    {
+      "archive": "NativeWadLoop13ObservedFinal.sav",
+      "source": "Saved\\Loop13-Paladin-Full-20261214-12Profile\\Saved\\SaveGames\\NativeWadLoop13ObservedFinal.sav",
+      "bytes": 1082254,
+      "sha256": "D082F2FD553EA410DBBFDBC48DE6E9B800A27F7DFD05B169436152249CACA765"
+    },
+    {
+      "archive": "NativeWadCampaignTown6Review.sav",
+      "source": "Saved\\Loop13-Paladin-Full-20261214-12Profile\\Saved\\SaveGames\\NativeWadCampaignTown6Review.sav",
+      "bytes": 1082254,
+      "sha256": "D082F2FD553EA410DBBFDBC48DE6E9B800A27F7DFD05B169436152249CACA765"
+    },
+    {
+      "archive": "NativeWadCharacter0-AfterReload.sav",
+      "source": "Saved\\Loop13-Paladin-Full-20261214-12Profile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "bytes": 1082212,
+      "sha256": "22441C7EC03DF545927FB9ACEFD7AD0FE15A209C82A67E034727969BA68E5CE1"
+    }
+  ]
+}
