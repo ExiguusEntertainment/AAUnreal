@@ -1,0 +1,64 @@
+﻿{
+    "passed":  true,
+    "scope":  "Staged earned Destruction verification:80 actual two funding replays;82 unchanged funded Town1 checkpoint plus original paid supplies and L32/L71/L70/L61 route;83 exact L40 entrance continuation through final Town6 turn-in. Neither80 nor82 whole run is claimed successful.",
+    "character_class":  8,
+    "maps":  [
+                 "L32",
+                 "L71",
+                 "L70",
+                 "L61",
+                 "L40"
+             ],
+    "source_commit_at_launch":  "b8f549aadeede79507f1ab87c2f7541459398db3",
+    "tested_working_tree":  true,
+    "funding80_module_sha256":  "BFCE841FC70B923AF3FDF68A3C8ABE9D3B8AE70CCE967615652E9C2A3635341E",
+    "route82_module_sha256":  "5AAC4B206C4C907493DBC56AAAC34C1345ED880C739F7E6A906A5DDFEDE0F7A1",
+    "finale83_module_sha256":  "40423488E94955609545C3B0B963B485C84319DE5783D0D1951644CB759FD1B8",
+    "funded_town1_save":  "Saved/Loop13-PaladinDestruction80/Saved/SaveGames/NativeWadCampaignTown1Review.sav",
+    "funded_town1_sha256":  "BE8F629BE2A6BE75F7878977F9D7426A944D1B3929FD7C5CF1B5C4D1DBBC173B",
+    "copied_town1_sha256":  "BE8F629BE2A6BE75F7878977F9D7426A944D1B3929FD7C5CF1B5C4D1DBBC173B",
+    "l40_bridge_save":  "Saved/Loop13-PaladinDestruction82/Saved/SaveGames/NativeWadCampaignL40Review.sav",
+    "l40_bridge_sha256":  "8316DD12724CAFF098696A0C156831601D398CEF8B51E77884E1BB64B9434F1B",
+    "copied_l40_sha256":  "8316DD12724CAFF098696A0C156831601D398CEF8B51E77884E1BB64B9434F1B",
+    "final_town6_save":  "Saved/Loop13-PaladinFinale83/Saved/SaveGames/NativeWadCampaignTown6Review.sav",
+    "final_town6_sha256":  "928835157E400E4626021B4FDC6C17CA6DDCD05A8D97134D300881DFF21B8C3F",
+    "funding_replays":  2,
+    "funding_reward_gold_each":  20,
+    "funding_wallet_before":  10396,
+    "funding_wallet_after":  14396,
+    "actual82_paid_copper":  14250,
+    "actual82_purchases":  21,
+    "actual82_wallet_after":  146,
+    "bank_withdrawn":  0,
+    "purchased_items":  [
+                            {
+                                "type":  361,
+                                "quantity":  14,
+                                "unit_price":  800
+                            },
+                            {
+                                "type":  813,
+                                "quantity":  2,
+                                "unit_price":  400
+                            },
+                            {
+                                "type":  370,
+                                "quantity":  5,
+                                "unit_price":  450
+                            }
+                        ],
+    "l40_entry_invisibility":  3,
+    "l40_paid_doses":  2,
+    "second_dose_verified_utc":  "2026-12-14T13:05:53.615Z",
+    "live_l40_dragons_and_hydras":  11,
+    "completed_quest":  6,
+    "town_return_utc":  "2026-12-14T13:05:54.975Z",
+    "reward_gold":  100,
+    "reward_experience":  350000,
+    "automation_tests":  294,
+    "automation_failures":  0,
+    "finale_process_exited_normally":  true,
+    "renderer":  "NullRHI",
+    "empty_profile_continuous_claim":  false,
+    "final_save_separate_process_reload_verified":  false
+}

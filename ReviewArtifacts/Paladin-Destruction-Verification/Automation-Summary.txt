@@ -1,0 +1,5 @@
+﻿LogInit: Command Line: /Game/Maps/WadTown -unattended -nop4 -nosplash -NoEOS -nosound -nullrhi -ddc=InstalledNoZenLocalFallback -UserDir=F:\lshields\UnrealAA\UnrealAA/Saved/Paladin-FinalDose-Automation -abslog=F:\lshields\UnrealAA\UnrealAA/Saved/Logs/Paladin-FinalDose-Automation.log -TestExit="Automation Test Queue Empty" -ExecCmds="Automation RunTests AAOriginal.WAD" -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+[2026.12.14-13.05.34:366][  0]LogFab: Error: EOS is not initialized.
+[2026.12.14-13.06.05:424][446]LogAutomationCommandLine: Display: ...Automation Test Queue Empty 294 tests performed.
+[2026.12.14-13.06.05:424][447]LogExit: Display: **** TestExit: Automation Test Queue Empty ****
+[2026.12.14-13.06.05:424][447]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

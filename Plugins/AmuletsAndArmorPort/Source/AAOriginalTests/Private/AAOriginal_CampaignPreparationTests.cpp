@@ -13,7 +13,8 @@ namespace WadCampaignPreparationBasketTests
             {800,0,150,0,0,true,false},{801,4,300,1,0,true,false},
             {802,0,500,2,0,true,false},{361,0,800,6,0,true,false},
             {370,0,450,2,0,true,false},{362,0,150,0,0,true,false},
-            {358,0,300,0,0,true,false},{246,0,10,0,0,true,false}};
+            {358,0,300,0,0,true,false},{246,0,10,0,0,true,false},
+            {813,0,400,5,0,true,false}};
     }
     NativeWadCampaignPreparation::FItem& Item(TArray<NativeWadCampaignPreparation::FItem>& Items,int32 Type)
     {
@@ -48,6 +49,73 @@ bool FWadCampaignPreparationMinimumBaskets::RunTest(const FString& Parameters)
     TestEqual(TEXT("one invisibility and five remaining electric scrolls cost 3050"),B.CostCopper,int64(3050));
     TestEqual(TEXT("partial buying preserves the same funding deficit"),Decision(B,66).DeficitCopper,int64(2984));
     TestTrue(TEXT("two earlier rewards can fund the last supplies"),Decision(B,4066).Decision==NativeWadPreparationPolicy::EDecision::Ready);
+
+    auto PaladinItems=Catalog();Item(PaladinItems,246).Count=1;Item(PaladinItems,370).Count=1;
+    auto PaladinBasket=BuildBasket(6,NativeWadRules::PaladinClass,6,true,PaladinItems);
+    TestTrue(TEXT("Earned final-quest stock supports the Paladin's extra source concealment dose"),
+        PaladinBasket.bValid&&PaladinBasket.bPrerequisitesReady&&PaladinBasket.bStockAvailable);
+    TestTrue(TEXT("Paladin purchases fourteen original invisibility scrolls at 800 copper and tier 6"),
+        PaladinBasket.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==361&&N.Count==14&&N.Price==800&&N.StockTier==6;}));
+    TestTrue(TEXT("Paladin buys two source Lava Walking potions at 400 copper and tier 5"),
+        PaladinBasket.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==813&&N.Count==2&&N.Price==400&&N.StockTier==5;}));
+    TestEqual(TEXT("Fourteen invisibility, five missing electric scrolls and two lava potions cost 14250 copper"),PaladinBasket.CostCopper,int64(14250));
+    TestEqual(TEXT("The unchanged Priest ten-dose minimum costs 10250 for the same owned reserves"),
+        BuildBasket(6,NativeWadRules::PriestClass,6,true,PaladinItems).CostCopper,int64(10250));
+    TestFalse(TEXT("Priest retains its existing spell preparation without a lava potion purchase"),
+        BuildBasket(6,NativeWadRules::PriestClass,6,true,PaladinItems).Missing.ContainsByPredicate(
+            [](const FNeed& N){return N.Type==813;}));
+    TestEqual(TEXT("Actual Town 5 purse of 10396 leaves an honest 3854 copper deficit"),
+        Decision(PaladinBasket,10396).DeficitCopper,int64(3854));
+    TestTrue(TEXT("The additional concealment dose requires real earlier quest funding"),
+        Decision(PaladinBasket,10396).Decision==NativeWadPreparationPolicy::EDecision::ReplayEarlierQuest);
+    NativeWadPreparationPolicy::FAssessment Funding;
+    Funding.WalletCopper=12396;Funding.MissingItemCostCopper=PaladinBasket.CostCopper;
+    Funding.bRequiredStockAvailable=true;Funding.bPrerequisitesReady=true;
+    Funding.CompletedReplays=1;Funding.bPreviousReplaySucceeded=true;Funding.PreviousDeficitCopper=3854;
+    auto Funded=NativeWadPreparationPolicy::Evaluate(Funding);
+    TestEqual(TEXT("One actual 2000-copper Andrew reward reduces the deficit to 1854"),Funded.DeficitCopper,int64(1854));
+    TestTrue(TEXT("A successful replay with strictly smaller deficit permits one more bounded replay"),
+        Funded.Decision==NativeWadPreparationPolicy::EDecision::ReplayEarlierQuest);
+    Funding.PreviousDeficitCopper=1854;
+    TestTrue(TEXT("Repeating an unchanged deficit cannot authorize endless funding"),
+        NativeWadPreparationPolicy::Evaluate(Funding).Decision==NativeWadPreparationPolicy::EDecision::StopNoProgress);
+    Funding.WalletCopper=14396;Funding.CompletedReplays=2;
+    TestTrue(TEXT("Two actual rewards fund the larger basket within the three-replay bound"),
+        NativeWadPreparationPolicy::Evaluate(Funding).Decision==NativeWadPreparationPolicy::EDecision::Ready);
+    TestEqual(TEXT("Normal purchases leave only the actual earned 146 copper"),
+        Funding.WalletCopper-PaladinBasket.CostCopper,int64(146));
+    Item(PaladinItems,361).Count=10;
+    PaladinBasket=BuildBasket(6,NativeWadRules::PaladinClass,6,true,PaladinItems);
+    TestTrue(TEXT("Ten actually owned concealment scrolls leave only four additional doses to purchase"),
+        PaladinBasket.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==361&&N.Count==4;}));
+    TestEqual(TEXT("Partial purchases preserve the same real funding deficit"),
+        Decision(PaladinBasket,2396).DeficitCopper,int64(3854));
+    Item(PaladinItems,361).Count=14;Item(PaladinItems,370).Count=6;Item(PaladinItems,813).Count=2;
+    PaladinBasket=BuildBasket(6,NativeWadRules::PaladinClass,6,true,PaladinItems);
+    TestTrue(TEXT("An already owned fourteen-dose Paladin basket requires no purchase or replay"),
+        PaladinBasket.Missing.IsEmpty()&&PaladinBasket.CostCopper==0
+        &&Decision(PaladinBasket,0).Decision==NativeWadPreparationPolicy::EDecision::Ready);
+    Item(PaladinItems,361).Count=10;Item(PaladinItems,361).StockTier=7;
+    TestTrue(TEXT("A genuinely locked missing concealment doses still stops before funding or purchase"),
+        Decision(BuildBasket(6,NativeWadRules::PaladinClass,6,true,PaladinItems),10396).Decision
+            ==NativeWadPreparationPolicy::EDecision::StopStockLocked);
+    Item(PaladinItems,361).Count=14;Item(PaladinItems,361).StockTier=6;
+    Item(PaladinItems,813).Count=1;
+    PaladinBasket=BuildBasket(6,NativeWadRules::PaladinClass,6,true,PaladinItems);
+    TestTrue(TEXT("An owned lava potion leaves only one missing permitted source dose"),
+        PaladinBasket.Missing.Num()==1&&PaladinBasket.Missing[0].Type==813&&PaladinBasket.Missing[0].Count==1);
+    TestEqual(TEXT("Only the missing potion is charged at its source price"),PaladinBasket.CostCopper,int64(400));
+    Item(PaladinItems,813).Price=399;
+    TestEqual(TEXT("Lava potion purchases follow catalog metadata rather than a fixed subtotal"),
+        BuildBasket(6,NativeWadRules::PaladinClass,6,true,PaladinItems).CostCopper,int64(399));
+    Item(PaladinItems,813).Price=400;Item(PaladinItems,813).StockTier=7;
+    TestTrue(TEXT("Locked lava potion stock cannot be supplied by the review"),
+        Decision(BuildBasket(6,NativeWadRules::PaladinClass,6,true,PaladinItems),20000).Decision
+            ==NativeWadPreparationPolicy::EDecision::StopStockLocked);
+    Item(PaladinItems,813).StockTier=5;Item(PaladinItems,813).bPermitted=false;
+    TestTrue(TEXT("Class-refused lava potions cannot be supplied by the review"),
+        Decision(BuildBasket(6,NativeWadRules::PaladinClass,6,true,PaladinItems),20000).Decision
+            ==NativeWadPreparationPolicy::EDecision::StopMissingPrerequisite);
 
     for(int32 Quest:{2,3})
     {

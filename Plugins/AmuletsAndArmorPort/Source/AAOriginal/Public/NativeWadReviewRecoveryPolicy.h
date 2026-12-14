@@ -4,6 +4,17 @@
 
 namespace NativeWadReviewRecoveryPolicy
 {
+    constexpr int32 FinalConcealmentDoses(bool bPaladin)
+    { return bPaladin ? 2 : 1; }
+
+    // Review supply choice only: keep the extra Paladin return dose and do not
+    // refresh concealment while an actually covered rest can finish unaided.
+    constexpr bool CanSpendConcealmentReserve(int32 Owned, int32 BaseReserve, bool bPaladin, bool bCoveredRest)
+    {
+        return !bCoveredRest && Owned > 0 && BaseReserve >= 0
+            && int64(Owned) > int64(BaseReserve) + FinalConcealmentDoses(bPaladin) - 1;
+    }
+
     // Observe only actual owned supplies. The caller still readies and consumes
     // the chosen object through ordinary input; this policy changes no state.
     template <typename FCountOwned>

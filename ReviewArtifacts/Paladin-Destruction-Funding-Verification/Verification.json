@@ -1,0 +1,47 @@
+﻿{
+    "funding_passed":  true,
+    "quest6_complete":  false,
+    "scope":  "Actual LostCityFinal78 earned Town4 continuation repeated Q5, made one native Andrew funding replay for Q6 and purchased source supplies before entering L32. Later L70 Jump action38 failed alive.",
+    "source_commit":  "b8f549aadeede79507f1ab87c2f7541459398db3",
+    "tested_working_tree":  true,
+    "native_module_sha256":  "4121716FAC768A99EFF3A21B6A6B5B426EAF4166F401025EB8B4A41FE46ECF74",
+    "original_town4_file":  "Saved/Loop13-PaladinTempleReserve71/Saved/SaveGames/NativeWadCampaignTown4Review.sav",
+    "original_town4_sha256":  "93E01FF4A7312AAB136A792090C4E87E802349B8AC0F6779DD52561939612C3B",
+    "copied_town4_sha256":  "93E01FF4A7312AAB136A792090C4E87E802349B8AC0F6779DD52561939612C3B",
+    "funded_l32_checkpoint":  "Saved/Loop13-PaladinLostCityFinal78/Saved/SaveGames/NativeWadCampaignL32Review.sav",
+    "funded_l32_sha256":  "E560D4F582CB5A92EA417DFA432142D9E5B19AF48CF8DE392BDBFEA5B987E4AD",
+    "quest6_initial_wallet":  10396,
+    "missing_cost":  11050,
+    "deficit":  654,
+    "funding_replays":  1,
+    "replay_maps":  [
+                        "L25",
+                        "L20",
+                        "L60"
+                    ],
+    "replay_reward_gold":  20,
+    "replay_return_utc":  "2026-12-14T12:24:38.655Z",
+    "wallet_after_replay":  12396,
+    "purchased_count":  16,
+    "paid_copper":  11050,
+    "bank_withdrawn":  0,
+    "wallet_after_purchases":  1346,
+    "purchased_items":  [
+                            {
+                                "type":  361,
+                                "quantity":  11,
+                                "unit_price":  800,
+                                "total":  8800
+                            },
+                            {
+                                "type":  370,
+                                "quantity":  5,
+                                "unit_price":  450,
+                                "total":  2250
+                            }
+                        ],
+    "funded_l32_arrival_utc":  "2026-12-14T12:24:39.911Z",
+    "stopped_at":  "L70 action38 Jump(1190,496), physically blocked by NativeWadGuardian_55 capsule",
+    "ordinary_fixture77_funding_occurred":  false,
+    "fresh_continuous_campaign_claim":  false
+}

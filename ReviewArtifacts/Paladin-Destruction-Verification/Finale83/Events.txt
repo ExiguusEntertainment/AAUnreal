@@ -1,0 +1,14 @@
+﻿LogInit: Command Line: /Game/Maps/L40?WadLoad=NativeWadCampaignL40Review -game -unattended -nosound -NoEOS -NoZenAutoLaunch=127.0.0.1:8558 -nullrhi -ddc=InstalledNoZenLocalFallback -WadReviewLogicalTownViewport -FixedSeed -benchmark -UseFixedTimeStep -FPS=60 -WadReviewFireWand -TestExit="Native WAD port review finished" -UserDir=F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinFinale83 -abslog=F:\lshields\UnrealAA\UnrealAA\Saved\Logs\Paladin-Finale83.log -ExecCmds="AA.ExportNativeWadPortReview campaignl40chain F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinFinale83/Proof/Final.png 512" -WadReviewPaladin -WadReviewNamedTactics -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+[2026.12.14-13.05.19:118][  2]LogTemp: Display: Verified L40 retains four live Orange Dragons, six live Hydras, and one live Momma Dragon before using earned concealment.
+[2026.12.14-13.05.19:340][179]LogTemp: Display: Verified the original invisibility effect conceals the moving L40 character from all eleven live dragon/Hydra encounters; creatures remain active.
+[2026.12.14-13.05.46:673][608]LogTemp: Display: Used WAD item 361. Health 5716 -> 5716, food 945 -> 945.
+[2026.12.14-13.05.50:156][ 46]LogTemp: Display: Verified L40 Key 4 beside the Orb of Destruction.
+[2026.12.14-13.05.51:319][855]LogTemp: Display: Verified L40 returns around the north corner with the Orb and Key 4.
+[2026.12.14-13.05.52:696][925]LogTemp: Display: Verified L40 Key 4 opens door 123.
+[2026.12.14-13.05.53:609][512]LogTemp: Display: Verified L40's last switch lowers the platforms and opens the exit route.
+[2026.12.14-13.05.53:613][515]LogTemp: Display: Used WAD item 361. Health 5945 -> 5945, food 932 -> 932.
+[2026.12.14-13.05.53:615][515]LogTemp: Display: Verified the Paladin consumed exactly one second paid invisibility scroll after L40's final switch; returning with the earned Orb and Key 4.
+[2026.12.14-13.05.53:941][762]LogTemp: Display: Verified L40 reopens its unlocked Key 4 door from the return side.
+[2026.12.14-13.05.54:830][216]LogTemp: Display: WAD quest 6 concluded at L40. Success=1, gold=101.
+[2026.12.14-13.05.54:975][217]LogTemp: Display: Verified campaign quest 6 turn-in: 100 gold, 350000 experience.
+[2026.12.14-13.05.54:976][218]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

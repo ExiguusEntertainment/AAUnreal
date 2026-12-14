@@ -2,6 +2,56 @@
 #include "NativeWadReviewRecoveryPolicy.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FWadConcealmentReserveSelection,
+    "AAOriginal.WAD.Campaign.ConcealmentReserveSelection",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FWadConcealmentReserveSelection::RunTest(const FString& Parameters)
+{
+    using namespace NativeWadReviewRecoveryPolicy;
+    int32 Owned=4;
+    TestFalse(TEXT("Observed L61 four-dose Paladin stock is preserved during covered mana rest"),
+        CanSpendConcealmentReserve(Owned,2,true,true));
+    TestEqual(TEXT("A covered rest cannot consume or manufacture owned stock"),Owned,4);
+    TestTrue(TEXT("Ordinary early L61 travel may use one of four earned doses"),
+        CanSpendConcealmentReserve(Owned,2,true,false));
+    --Owned;
+    TestFalse(TEXT("Early travel cannot consume its three-dose Paladin reserve"),
+        CanSpendConcealmentReserve(Owned,2,true,false));
+    TestTrue(TEXT("The later descent may consume one dose after its base reserve decreases"),
+        CanSpendConcealmentReserve(Owned,1,true,false));
+    --Owned;
+    TestEqual(TEXT("Two actual doses remain for the final Orb approach and return"),Owned,2);
+    TestFalse(TEXT("Further expiration cannot spend either final Paladin dose"),
+        CanSpendConcealmentReserve(Owned,1,true,false));
+    TestEqual(TEXT("Paladin's final approach and return require two actual doses"),FinalConcealmentDoses(true),2);
+    const int32 PaladinBefore=Owned;
+    const int32 PaladinAfterApproach=PaladinBefore-1;
+    const int32 PaladinAfterReturn=PaladinAfterApproach-1;
+    TestEqual(TEXT("The same reserved two Paladin doses are legitimate final consumption, not missing inventory"),
+        PaladinAfterReturn,PaladinBefore-FinalConcealmentDoses(true));
+    TestEqual(TEXT("Both actually reserved Paladin doses can be consumed by the exit verification"),PaladinAfterReturn,0);
+    TestTrue(TEXT("The unchanged Priest policy may use two doses down to its original one-dose reserve"),
+        CanSpendConcealmentReserve(2,1,false,false));
+    TestFalse(TEXT("The Priest also preserves its final original dose"),
+        CanSpendConcealmentReserve(1,1,false,false));
+    TestEqual(TEXT("Priest retains its original single final concealment use"),FinalConcealmentDoses(false),1);
+    const int32 PriestBefore=1;
+    TestEqual(TEXT("Priest final inventory still verifies one actual consumed dose"),
+        PriestBefore-1,PriestBefore-FinalConcealmentDoses(false));
+    TestFalse(TEXT("Even plentiful stock is retained during covered rest"),
+        CanSpendConcealmentReserve(20,4,true,true));
+    TestFalse(TEXT("Earlier Paladin tower travel keeps the existing base four plus its return dose"),
+        CanSpendConcealmentReserve(5,4,true,false));
+    TestTrue(TEXT("A sixth dose can still be used during exposed earlier tower travel"),
+        CanSpendConcealmentReserve(6,4,true,false));
+    TestFalse(TEXT("Missing stock cannot be spent"),CanSpendConcealmentReserve(0,0,false,false));
+    TestFalse(TEXT("Invalid negative ownership is refused"),CanSpendConcealmentReserve(-1,0,true,false));
+    TestFalse(TEXT("Invalid negative base reserve is refused"),CanSpendConcealmentReserve(4,-1,true,false));
+    TestFalse(TEXT("Large base reserves cannot overflow into permission to spend"),
+        CanSpendConcealmentReserve(MAX_int32,MAX_int32,true,false));
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FWadOwnedNourishmentSelection,
     "AAOriginal.WAD.Campaign.OwnedNourishmentSelection",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)

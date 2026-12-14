@@ -1,0 +1,23 @@
+{
+    "pid":  45664,
+    "name":  "Finale83",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinFinale83",
+    "map":  "/Game/Maps/L40?WadLoad=NativeWadCampaignL40Review",
+    "mode":  "campaignl40chain",
+    "copiedFrom":  "Loop13-PaladinDestruction82",
+    "startedUtc":  "2026-12-14T13:05:10.9643697Z",
+    "source":  "b8f549aadeede79507f1ab87c2f7541459398db3",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+                           "-WadReviewNamedTactics"
+                       ],
+    "sourceDiff":  [
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/AAOriginalModule.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadCampaignPreparation.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Public/NativeWadReviewRecoveryPolicy.h",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_CampaignPreparationTests.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_ReviewRecoveryPolicyTests.cpp"
+                   ],
+    "nativeModuleSha256":  "40423488E94955609545C3B0B963B485C84319DE5783D0D1951644CB759FD1B8"
+}

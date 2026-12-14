@@ -1,0 +1,18 @@
+﻿[2026.12.14-12.21.15:790][  6]LogTemp: Display: Town preparation: quest 5 phase 0, wallet 5896, held 4, stock page 0, required type 0 page -1.
+[2026.12.14-12.21.19:017][765]LogTemp: Display: Verified campaign arrival at L74.
+[2026.12.14-12.21.45:684][895]LogTemp: Display: Verified campaign arrival at L73.
+[2026.12.14-12.22.32:718][673]LogTemp: Display: Verified campaign arrival at L72.
+[2026.12.14-12.22.47:628][828]LogTemp: Display: Verified campaign quest 5 turn-in: 75 gold, 0 experience.
+[2026.12.14-12.22.47:632][832]LogTemp: Display: Town preparation: quest 6 phase 0, wallet 10396, held -1, stock page 0, required type 0 page -1.
+[2026.12.14-12.22.49:285][444]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-12.22.58:048][756]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-12.23.44:704][769]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-12.24.38:655][112]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-12.24.38:658][116]LogTemp: Display: Town preparation: quest 6 phase 0, wallet 12396, held 4, stock page 0, required type 0 page -1.
+[2026.12.14-12.24.39:911][470]LogTemp: Display: Verified campaign arrival at L32.
+[2026.12.14-12.24.59:375][382]LogTemp: Display: Verified campaign arrival at L71.
+[2026.12.14-12.25.10:433][277]LogTemp: Display: Verified campaign arrival at L70.
+[2026.12.14-12.25.26:437][204]LogTemp: Display: Campaign movement at Z76.84 hit CollisionCylinder on NativeWadGuardian_55 at V(X=1176.64, Y=496.95, Z=94.09) (center V(X=1206.56, Y=494.82, Z=121.82), extent V(X=30.00, Y=30.00, Z=57.00), normal V(X=-1.00, Y=0.07, Z=-0.02)). Jump peak Z119.17.
+[2026.12.14-12.25.26:648][204]LogTemp: Display: Campaign failure checkpoint saved under the normal settled-player save guard.
+[2026.12.14-12.25.26:648][204]LogTemp: Error: Native WAD walk review failed at stage 0, point 38 (X=1166.662 Y=497.660 Z=76.841): L70 step 38 timed out waiting for action 2 toward V(X=1190.00, Y=496.00)
+[2026.12.14-12.25.26:648][205]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

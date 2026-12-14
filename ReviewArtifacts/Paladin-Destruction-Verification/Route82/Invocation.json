@@ -1,0 +1,23 @@
+{
+    "pid":  39136,
+    "name":  "Destruction82",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinDestruction82",
+    "map":  "/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown1Review",
+    "mode":  "destructionpreparedchain",
+    "copiedFrom":  "Loop13-PaladinDestruction80",
+    "startedUtc":  "2026-12-14T12:59:30.7528362Z",
+    "source":  "b8f549aadeede79507f1ab87c2f7541459398db3",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+
+                       ],
+    "sourceDiff":  [
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/AAOriginalModule.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadCampaignPreparation.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Public/NativeWadReviewRecoveryPolicy.h",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_CampaignPreparationTests.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_ReviewRecoveryPolicyTests.cpp"
+                   ],
+    "nativeModuleSha256":  "5AAC4B206C4C907493DBC56AAAC34C1345ED880C739F7E6A906A5DDFEDE0F7A1"
+}

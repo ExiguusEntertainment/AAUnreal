@@ -84,7 +84,7 @@ $map = if ($Phase -eq 'Campaign') { '/Game/Maps/WadTown?WadCampaignVerification'
     else { '/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown6Review?WadCampaignVerification' }
 $mode = if ($Phase -eq 'Campaign') { 'loop13campaign' } else { 'loop13reload' }
 $renderer = if ($Render) { '-RenderOffscreen' } else { '-nullrhi' }
-$options = @($map, '-unattended', '-nop4', '-nosplash', '-NoEOS', '-nosound', $renderer, '-WadReviewLogicalTownViewport',
+$options = @($map, '-unattended', '-nop4', '-nosplash', '-NoEOS', '-nosound', $renderer, '-ddc=InstalledNoZenLocalFallback', '-WadReviewLogicalTownViewport',
     '-FixedSeed', '-benchmark', '-UseFixedTimeStep', '-FPS=60', '-ResX=640', '-ResY=400',
     '-stdout', '-FullStdOutLogOutput',
     "-UserDir=$($profile.Replace('\','/'))", "-abslog=$($log.Replace('\','/'))", '-TestExit=Native WAD port review finished',

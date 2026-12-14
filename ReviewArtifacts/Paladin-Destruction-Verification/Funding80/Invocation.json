@@ -1,0 +1,21 @@
+{
+    "pid":  65208,
+    "name":  "Destruction80",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinDestruction80",
+    "map":  "/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown5Review",
+    "mode":  "destructionpreparedchain",
+    "copiedFrom":  "Loop13-PaladinLostCityFinal78",
+    "startedUtc":  "2026-12-14T12:37:41.1977580Z",
+    "source":  "b8f549aadeede79507f1ab87c2f7541459398db3",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+
+                       ],
+    "sourceDiff":  [
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/AAOriginalModule.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadCampaignPreparation.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_CampaignPreparationTests.cpp"
+                   ],
+    "nativeModuleSha256":  "BFCE841FC70B923AF3FDF68A3C8ABE9D3B8AE70CCE967615652E9C2A3635341E"
+}

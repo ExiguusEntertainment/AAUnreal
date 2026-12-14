@@ -1,0 +1,27 @@
+﻿LogInit: Command Line: /Game/Maps/WadTown?WadLoad=NativeWadCampaignTown5Review -game -unattended -nosound -NoEOS -NoZenAutoLaunch=127.0.0.1:8558 -nullrhi -ddc=InstalledNoZenLocalFallback -WadReviewLogicalTownViewport -FixedSeed -benchmark -UseFixedTimeStep -FPS=60 -WadReviewFireWand -TestExit="Native WAD port review finished" -UserDir=F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinDestruction80 -abslog=F:\lshields\UnrealAA\UnrealAA\Saved\Logs\Paladin-Destruction80.log -ExecCmds="AA.ExportNativeWadPortReview destructionpreparedchain F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinDestruction80/Proof/Final.png 512" -WadReviewPaladin -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+[2026.12.14-12.37.48:863][  5]LogTemp: Display: Town preparation: quest 6 phase 0, wallet 10396, held -1, stock page 0, required type 0 page -1.
+[2026.12.14-12.37.50:541][617]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-12.37.58:336][653]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-12.38.48:412][306]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-12.39.38:318][312]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-12.39.38:321][316]LogTemp: Display: Town preparation: quest 6 phase 0, wallet 12396, held 4, stock page 0, required type 0 page -1.
+[2026.12.14-12.39.39:099][327]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-12.40.01:692][326]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-12.40.45:299][459]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-12.41.37:181][826]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-12.41.37:185][830]LogTemp: Display: Town preparation: quest 6 phase 0, wallet 14396, held 4, stock page 0, required type 0 page -1.
+[2026.12.14-12.41.38:504][234]LogTemp: Display: Verified campaign arrival at L32.
+[2026.12.14-12.41.38:518][236]LogTemp: Display: Used WAD item 361. Health 3242 -> 3242, food 1178 -> 1178.
+[2026.12.14-12.41.43:848][424]LogTemp: Display: Used WAD item 361. Health 3512 -> 3512, food 1172 -> 1172.
+[2026.12.14-12.41.46:763][619]LogTemp: Display: Used WAD item 361. Health 1937 -> 1937, food 1169 -> 1169.
+[2026.12.14-12.41.51:572][706]LogTemp: Display: Used WAD item 361. Health 4707 -> 4707, food 1163 -> 1163.
+[2026.12.14-12.41.57:630][858]LogTemp: Display: Verified campaign arrival at L71.
+[2026.12.14-12.42.01:300][705]LogTemp: Display: Used WAD item 361. Health 4172 -> 4172, food 1152 -> 1152.
+[2026.12.14-12.42.06:635][ 24]LogTemp: Display: Verified campaign arrival at L70.
+[2026.12.14-12.42.09:441][992]LogTemp: Display: Used WAD item 361. Health 3921 -> 3921, food 1141 -> 1141.
+[2026.12.14-12.42.15:522][279]LogTemp: Display: Used WAD item 361. Health 4449 -> 4449, food 1129 -> 1129.
+[2026.12.14-12.42.19:798][399]LogTemp: Display: Used WAD item 361. Health 4837 -> 4837, food 1120 -> 1120.
+[2026.12.14-12.42.26:718][686]LogTemp: Display: Used WAD item 361. Health 5016 -> 5016, food 1109 -> 1109.
+[2026.12.14-12.42.29:287][384]LogTemp: Display: Used WAD item 361. Health 4692 -> 4692, food 1104 -> 1104.
+[2026.12.14-12.42.32:384][394]LogTemp: Error: Native WAD walk review failed at stage 0, point 62 (X=341.657 Y=679.977 Z=-214.850): L70 step 62 timed out waiting for action 1 toward V(X=432.00, Y=680.00)
+[2026.12.14-12.42.32:384][395]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

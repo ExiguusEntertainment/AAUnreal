@@ -2257,6 +2257,7 @@ namespace
         double WholeCampaignTimeout=3600.0;
         bool bL22RecoveryDiagnostic = false;
         bool bIntegratedPreparationReview = false;
+        bool bFundingPreparationOnlyReview = false;
         int32 IntegratedPreparationTarget = 6;
         bool bCampaignBoughtSupplies = false;
         NativeWadCampaignPreparation::FController CampaignPreparation;
@@ -2444,6 +2445,9 @@ namespace
         int32 L40InvisibilityBefore = INDEX_NONE;
         double L40InvisibilityUseAt = -1.0;
         bool bL40InvisibilityUsed = false;
+        int32 L40ReturnInvisibilityBefore = INDEX_NONE;
+        double L40ReturnInvisibilityUseAt = -1.0;
+        bool bL40ReturnInvisibilityUsed = false;
         bool bFightingForeground = false;
         int32 CombatStrafe = 0;
         bool bFireballWandReview = false;
@@ -2757,6 +2761,9 @@ namespace
             L40InvisibilityBefore = INDEX_NONE;
             L40InvisibilityUseAt = -1.0;
             bL40InvisibilityUsed = false;
+            L40ReturnInvisibilityBefore = INDEX_NONE;
+            L40ReturnInvisibilityUseAt = -1.0;
+            bL40ReturnInvisibilityUsed = false;
             bCampaignArrivalVerified = false;
             if (HeldKey)
             {
@@ -7892,17 +7899,48 @@ namespace
         bool IsSafePaladinCampaignRest(ANativeWadLevel& Level, ANativeWadPlayer& Player, const FCampaignAction& Step)
         {
             if (!bNamedCampaign || Player.GetCharacterClass()!=NativeWadRules::PaladinClass
-                || (Step.Action!=ECampaignAction::ManaAtLeast && Step.Action!=ECampaignAction::Rejuvenate)
-                || !Player.GetCharacterMovement()->IsMovingOnGround() || Player.CanFly()
-                || Player.GetPoisonLevel()>0
-                || Level.FindLavaSurfaceZ(Player.GetActorLocation()).IsSet()
-                || Level.FindAcidSurfaceZ(Player.GetActorLocation()).IsSet()) { return false; }
+                || (Step.Action!=ECampaignAction::ManaAtLeast && Step.Action!=ECampaignAction::Rejuvenate)) { return false; }
+            const auto Unsafe=[&](const FString& Reason)
+            {
+                if (CampaignRoute->Map==40 && Player.GetWorld()->GetTimeSeconds()>=NamedRestLogTime)
+                {
+                    UE_LOG(LogTemp,Display,TEXT("L40 rest retains protection: %s; HP %d MP %d at %s."),
+                        *Reason,Player.GetHealth(),Player.GetMana(),*Player.GetActorLocation().ToCompactString());
+                    NamedRestLogTime=Player.GetWorld()->GetTimeSeconds()+5.0;
+                }
+                return false;
+            };
+            if (Player.GetPoisonLevel()>0 || Level.FindLavaSurfaceZ(Player.GetActorLocation()).IsSet()
+                || Level.FindAcidSurfaceZ(Player.GetActorLocation()).IsSet()) { return Unsafe(TEXT("poison or liquid hazard")); }
+
+            auto* Movement=Player.GetCharacterMovement();
+            bool bSupported=Movement->IsMovingOnGround();
+            FFindFloorResult Floor;
+            if (!bSupported && Movement->IsFlying())
+            {
+                // The Flying Amulet keeps MOVE_Flying even while the capsule
+                // rests on L40's supply platform. Measure actual support rather
+                // than treating that ready-hand effect as an exposed flight.
+                Movement->FindFloor(Player.GetActorLocation(),Floor,false);
+                bSupported=Floor.IsWalkableFloor() && FMath::Abs(Floor.GetDistanceToFloor())<=2.5;
+            }
+            if (!bSupported) { return Unsafe(FString::Printf(TEXT("no measured support, mode %d, hit %d, walkable %d, distance %.3f"),
+                int32(Movement->MovementMode),Floor.bBlockingHit,Floor.IsWalkableFloor(),Floor.GetDistanceToFloor())); }
 
             FCollisionQueryParams Query(SCENE_QUERY_STAT(SafePaladinRestBolt), true, &Player);
             for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld()); Enemy; ++Enemy)
             {
+                const auto& Profile=Enemy->GetEncounterProfile();
+                // A healthy dipper pursues in its liquid but only fires while
+                // retreating. Its dormant long missile range is not a current
+                // threat to a supported player far beyond melee reach.
+                const bool bCanFire=Profile.BoltDamage>0
+                    && (!Profile.bDipper || Enemy->GetEncounterHealth()<=Profile.RetreatHealth);
+                const double ThreatRange=FMath::Max(500.0,double(bCanFire?Profile.BoltRange:Profile.MeleeRange));
                 if (!Enemy->IsDefeated() && !Enemy->IsHidden() && Enemy->HasAcquiredTarget()
-                    && Enemy->CanSeePlayer(Player)) { return false; }
+                    && FVector::DistSquared2D(Player.GetActorLocation(),Enemy->GetActorLocation())
+                        <FMath::Square(ThreatRange)
+                    && Enemy->CanSeePlayer(Player)) { return Unsafe(TEXT("visible acquired enemy in attack range: ")+Enemy->GetActorNameOrLabel()); }
                 // A creature passing in front of a missile is not reliable
                 // shelter. Keep the visibility test focused on level cover.
                 Query.AddIgnoredActor(*Enemy);
@@ -7912,7 +7950,13 @@ namespace
             for (TActorIterator<ANativeWadBolt> Bolt(Player.GetWorld()); Bolt; ++Bolt)
             {
                 if (!Player.GetWorld()->LineTraceTestByChannel(Bolt->GetActorLocation(), Player.GetPawnViewLocation(),
-                    ECC_Visibility, Query)) { return false; }
+                    ECC_Visibility, Query)) { return Unsafe(TEXT("exposed missile at ")+Bolt->GetActorLocation().ToCompactString()); }
+            }
+            if (CampaignRoute->Map==40 && Player.GetWorld()->GetTimeSeconds()>=NamedRestLogTime)
+            {
+                UE_LOG(LogTemp,Display,TEXT("L40 rest defers optional ward renewal on measured dry support; no eligible nearby attack or exposed missile. HP %d MP %d."),
+                    Player.GetHealth(),Player.GetMana());
+                NamedRestLogTime=Player.GetWorld()->GetTimeSeconds()+5.0;
             }
             return true;
         }
@@ -7960,6 +8004,13 @@ namespace
             if(Fire&&(CampaignRoute->Map==70||CampaignRoute->Map==61||CampaignRoute->Map==40)
                 &&Player.GetMana()<=2700)
             {
+                // Keep the next terrain cast affordable on L70's dry banks,
+                // before a depleted character steps back into the deep lava.
+                // Owned lava potions provide the independent source fallback.
+                if (CampaignRoute->Map==70 && Player.GetItemCount(813)==0
+                    && (Player.GetStatusPower(NativeWadRules::LavaWalkStatus)==0
+                        || (Player.GetOwnedEffectRemaining(TEXT("spell:92"))>0.0
+                            && Player.GetOwnedEffectRemaining(TEXT("spell:92"))<=10.0))) { return false; }
                 const TActorIterator<ANativeWadLevel> Terrain(Player.GetWorld());
                 if(Terrain&&Terrain->FindLavaSurfaceZ(Player.GetActorLocation()).IsSet()){return false;}
             }
@@ -9192,6 +9243,28 @@ namespace
             }
             case ECampaignAction::Jump:
             {
+                if (CampaignRoute->Map==70)
+                {
+                    // Concealment changes acquisition, not capsule solidity.
+                    // Clear an actually swept, melee-visible landing blocker
+                    // before retrying the same jump; never skip its endpoint.
+                    if (auto* Blocker=CloseCampaignMeleePathBlocker(Player,Step))
+                    {
+                        const double Now=Level.GetWorld()->GetTimeSeconds();
+                        if (RouteCombatTarget.Get()!=Blocker)
+                        {
+                            RouteCombatTarget=Blocker;RouteCombatStarted=Now;
+                            UE_LOG(LogTemp,Display,TEXT("L70 jump %d clears actual landing blocker %s through normal melee before retrying the authored jump."),
+                                NextPoint,*Blocker->GetActorNameOrLabel());
+                        }
+                        if (Now-RouteCombatStarted>90.0)
+                        { return Finish(&Player,TEXT("L70 could not clear its actual jump landing blocker within ninety seconds")); }
+                        ClearCampaignCombatMovement(Player);Stop(Player);
+                        FightCampaignEncounter(Player,*Blocker,true);
+                        bCampaignActionStarted=false;CampaignStepTime=-1.0;
+                        return false;
+                    }
+                }
                 if ((CampaignRoute->Map == 73 || CampaignRoute->Map == 51) && Player.GetItemCount(GreaterHealingPotion) > 0
                     && (Player.GetHealth() < 2300 || Player.IsInventoryOpen()))
                 {
@@ -9761,6 +9834,9 @@ namespace
             const bool bTown = Current.GetAuthGameMode<ANativeWadTownGameMode>() != nullptr;
             if (bTown && CampaignLaunch)
             {
+                if (bIntegratedPreparationReview && IntegratedPreparationTarget==6 && !bFundingPreparationOnlyReview
+                    && Player.HasRestoredWadCheckpoint() && !Player.HasCompletedWadLevel(TEXT("L72")))
+                { return Finish(&Player,TEXT("Destruction preparation requires the earned Lost City completion")); }
                 // StartQuest sets Active before the old Town world unloads.
                 // Keep waiting for its already accepted normal travel request.
                 if(NextPoint>=3&&Quest.Active==CampaignLaunch->Quest){return true;}
@@ -9859,18 +9935,23 @@ namespace
                     }
                     UE_LOG(LogTemp, Display, TEXT("Verified campaign quest %d turn-in: %d gold, %d experience."),
                         Reward->Quest, Reward->Gold, Reward->Experience);
-                    if (bIntegratedPreparationReview && IntegratedPreparationTarget == 5 && Reward->Quest == 6)
+                    if (bIntegratedPreparationReview && Reward->Quest==6
+                        && (IntegratedPreparationTarget==5 || (IntegratedPreparationTarget==6 && !bFundingPreparationOnlyReview)))
                     {
                         auto Ledger = NativeWadTownLedger::CaptureJson(Current); FString Error;
                         if (!NativeWadTownLedger::ValidateJson(*Ledger, Error)) { return Finish(&Player, *Error); }
                         auto Proof = MakeShared<FJsonObject>();
                         Proof->SetBoolField(TEXT("passed"), true); Proof->SetBoolField(TEXT("complete"), true);
-                        Proof->SetStringField(TEXT("scope"), TEXT("Earned Town 4 preparation through Lost City and Destruction; separate from fresh campaign proof."));
+                        Proof->SetStringField(TEXT("scope"), IntegratedPreparationTarget==6
+                            ?TEXT("Earned Town Hall preparation after Lost City through Destruction; separate from fresh campaign proof.")
+                            :TEXT("Earned Town 4 preparation through Lost City and Destruction; separate from fresh campaign proof."));
                         Proof->SetObjectField(TEXT("town_transactions"), Ledger);
                         FString Text; FJsonSerializer::Serialize(Proof, TJsonWriterFactory<>::Create(&Text));
-                        if (!NativeWadPersistenceRetry::SaveText(Text, FPaths::GetPath(Output) / TEXT("LostCityPreparation-journey.json")))
-                        { return Finish(&Player, TEXT("could not persist the final paid Lost City journey transactions")); }
-                        UE_LOG(LogTemp, Display, TEXT("Prepared Lost City and Destruction journey completed through original Store purchases and exact Town returns; stopping after final Town return."));
+                        const TCHAR* ReportName=IntegratedPreparationTarget==6?TEXT("DestructionPreparation-journey.json"):TEXT("LostCityPreparation-journey.json");
+                        if (!NativeWadPersistenceRetry::SaveText(Text, FPaths::GetPath(Output) / ReportName))
+                        { return Finish(&Player, TEXT("could not persist the final paid campaign journey transactions")); }
+                        UE_LOG(LogTemp, Display, TEXT("Prepared %s journey completed through original Store purchases and exact Town returns; stopping after final Town return."),
+                            IntegratedPreparationTarget==6?TEXT("Destruction"):TEXT("Lost City and Destruction"));
                         return Finish(&Player);
                     }
                     if (bIntegratedPreparationReview && (IntegratedPreparationTarget == 2 || IntegratedPreparationTarget == 3 || IntegratedPreparationTarget == 4)
@@ -9945,7 +10026,7 @@ namespace
                         return Finish(&Player, TEXT("could not save the authored arrival"));
                     }
                     UE_LOG(LogTemp, Display, TEXT("Verified campaign arrival at L%d."), Destination);
-                    if(bIntegratedPreparationReview&&IntegratedPreparationTarget==6&&Destination==32)
+                    if(bFundingPreparationOnlyReview&&Destination==32)
                     {
                         if(PreparationReplays!=1||PendingPreparationQuest!=INDEX_NONE||PreparationTarget!=6
                             ||!bCampaignBoughtSupplies||!CampaignLaunch||CampaignLaunch->Quest!=6)
@@ -10062,6 +10143,13 @@ namespace
                 const bool bL61Descent = bNamedCampaign && CampaignRoute->Map == 61 && NextPoint == 12;
                 const int32 ReservedInvisibility = CampaignRoute->Map == 71 ? 4 : CampaignRoute->Map == 70 ? (bNamedCampaign ? 4 : 3)
                     : bNamedCampaign && NextPoint < 12 ? 2 : 1;
+                // Keep both Paladin final-flight doses throughout the earlier
+                // phases. A cleared supported rest need not spend concealment.
+                const bool CoveredRest=CampaignRoute->Actions.IsValidIndex(NextPoint)
+                    && IsSafePaladinCampaignRest(**Level,Player,CampaignRoute->Actions[NextPoint]);
+                const bool CanSpendConcealment=NativeWadReviewRecoveryPolicy::CanSpendConcealmentReserve(
+                    Player.GetItemCount(361),ReservedInvisibility,
+                    Player.GetCharacterClass()==NativeWadRules::PaladinClass,CoveredRest);
                 if (NextPoint == 0 && Player.GetStatusPower(NativeWadRules::InvisibleStatus) > 0)
                 {
                     bL71ArrivalConcealmentUsed |= CampaignRoute->Map == 71;
@@ -10070,7 +10158,7 @@ namespace
                 }
                 if ((Player.GetStatusPower(NativeWadRules::InvisibleStatus) == 0
                         || (bL61Descent && Player.GetOwnedEffectRemaining(TEXT("item:361")) <= 8.0))
-                    && Player.GetItemCount(361) > ReservedInvisibility)
+                    && CanSpendConcealment)
                 {
                     Stop(Player);
                     if (Player.GetReadyItem() != 361 || Player.IsInventoryOpen()) { ReadyCampaignItem(Player, 361); }
@@ -10285,10 +10373,11 @@ namespace
                     bL40InvisibilityUsed = true;
                     UE_LOG(LogTemp, Display, TEXT("Carried the refreshed L61 invisibility effect into L40 before its creatures could acquire the player."));
                 }
-                else if (Player.GetItemCount(361) == 1)
+                else if (Player.GetItemCount(361)>0 && (Player.GetCharacterClass()==NativeWadRules::PaladinClass
+                    || Player.GetItemCount(361)==1))
                 {
                     bL40InvisibilityUsed = true;
-                    UE_LOG(LogTemp, Display, TEXT("Preserved the final earned invisibility scroll for L40's Orb approach; early puzzle travel uses cover and healing."));
+                    UE_LOG(LogTemp, Display, TEXT("Preserved %d earned invisibility scrolls for L40's Orb and return approach; early puzzle travel uses cover and healing."),Player.GetItemCount(361));
                 }
                 else if (L40InvisibilityUseAt >= 0.0)
                 {
@@ -10359,9 +10448,12 @@ namespace
             }
             if (NextPoint == Actions.Num() - 1 && !bCampaignExitRecorded)
             {
+                const bool PaladinFinal=Player.GetCharacterClass()==NativeWadRules::PaladinClass;
+                const int32 FinalDoses=NativeWadReviewRecoveryPolicy::FinalConcealmentDoses(PaladinFinal);
                 if (CampaignRoute->Map == 40 && (!bL40InvisibilityUsed || !bCampaignConcealmentVerified
-                    || Player.GetItemCount(361) != L40InvisibilityBefore - 1))
-                { return Finish(&Player, TEXT("the L40 route did not retain its verified single-scroll earned concealment tactic")); }
+                    || (PaladinFinal && !bL40ReturnInvisibilityUsed)
+                    || Player.GetItemCount(361) != L40InvisibilityBefore - FinalDoses))
+                { return Finish(&Player, TEXT("the L40 route did not retain its verified class-specific earned concealment uses")); }
                 const FAAWadNativeLevelLink* Link = Level->GetLevelLinks().FindByPredicate([&](const auto& Entry)
                 {
                     return Entry.SourceThing == CampaignRoute->ExitThing;
@@ -10509,6 +10601,36 @@ namespace
                         Player.GetCharacterMovement()->MaxWalkSpeed,Player.CanFly(),*Hazard->GetName(),*Hazard->GetActorLocation().ToCompactString(),
                         RailProfile.WalkSpeed,*RailProfile.RailStart.ToString(),*RailProfile.RailEnd.ToString());
                 }
+            }
+            if (bNamedCampaign && CampaignRoute->Map==40
+                && Player.GetCharacterClass()==NativeWadRules::PaladinClass && !bL40ReturnInvisibilityUsed
+                && Step.Action==ECampaignAction::Fly && Step.Target.Equals(FVector(680,2630,443),0.1))
+            {
+                // After the final switch, one original dose no longer covers
+                // this slower character's entire Orb round trip. Consume the
+                // second paid reserve before entering the dragon return lane.
+                ClearCampaignCombatMovement(Player);Stop(Player);SetFlightThrust(Player,false);
+                if (L40ReturnInvisibilityBefore==INDEX_NONE)
+                {
+                    L40ReturnInvisibilityBefore=Player.GetItemCount(361);
+                    if (L40ReturnInvisibilityBefore<=0)
+                    { return Finish(&Player,TEXT("the Paladin's L40 return has no second earned concealment reserve")); }
+                }
+                if (L40ReturnInvisibilityUseAt>=0.0)
+                {
+                    if (Player.GetItemCount(361)==L40ReturnInvisibilityBefore-1
+                        && Player.GetStatusPower(NativeWadRules::InvisibleStatus)>0)
+                    {
+                        bL40ReturnInvisibilityUsed=true;
+                        UE_LOG(LogTemp,Display,TEXT("Verified the Paladin consumed exactly one second paid invisibility scroll after L40's final switch; returning with the earned Orb and Key 4."));
+                    }
+                    else if (Player.GetItemCount(361)!=L40ReturnInvisibilityBefore
+                        || Current.GetTimeSeconds()-L40ReturnInvisibilityUseAt>2.0)
+                    { return Finish(&Player,TEXT("the Paladin's L40 return concealment failed its ordinary-use ownership check")); }
+                }
+                else if (Player.GetReadyItem()!=361 || Player.IsInventoryOpen()) { ReadyCampaignItem(Player,361); }
+                else { Press(Player,EKeys::LeftControl);L40ReturnInvisibilityUseAt=Current.GetTimeSeconds(); }
+                return true;
             }
             const bool bLiftWindow=CampaignRoute->Map==41
                 &&((Step.Action==ECampaignAction::Floor&&Step.Index==271)
@@ -19141,10 +19263,11 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     const bool bL22Finish=Mode==TEXT("namedquestl22finish");
     const bool bAndrewPreparationReview=Mode==TEXT("andrewpreparedchain");
     const bool bTemplePreparation=Mode==TEXT("templepreparedchain");
+    const bool bDestructionPreparation=Mode==TEXT("destructionpreparedchain");
     const int32 PreparationReviewTarget = bAndrewPreparationReview ? 1 : bTemplePreparation ? 4 : Mode == TEXT("elmorepreparedchain") ? 2
         : Mode == TEXT("undeadpreparedchain") ? 3 : Mode == TEXT("lostcitypreparedchain") ? 5 : 6;
     const bool bIntegratedPreparation=bAndrewPreparationReview||bTemplePreparation||Mode==TEXT("elmorepreparedchain")
-        ||Mode==TEXT("undeadpreparedchain")||Mode==TEXT("lostcitypreparedchain")||Mode==TEXT("integratedpreparation");
+        ||Mode==TEXT("undeadpreparedchain")||Mode==TEXT("lostcitypreparedchain")||bDestructionPreparation||Mode==TEXT("integratedpreparation");
     const bool bL22RecoveryDiagnostic=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL22Recovery"));
     if(bL22RecoveryDiagnostic)
     {
@@ -19159,8 +19282,13 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     if(bIntegratedPreparation)
     {
         FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
+        const FString Slot=World?FString(World->URL.GetOption(TEXT("WadLoad="),TEXT(""))):FString();
+        // A funded earlier-quest return is another real Town Hall checkpoint.
+        // The live completion check still requires Lost City before Goal 6.
+        const bool ValidSlot=Slot==FString::Printf(TEXT("NativeWadCampaignTown%dReview"),PreparationReviewTarget-1)
+            || (bDestructionPreparation && Slot==TEXT("NativeWadCampaignTown1Review"));
         if(!World||!World->GetMapName().EndsWith(TEXT("WadTown"))||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13-"))
-            ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=FString::Printf(TEXT("NativeWadCampaignTown%dReview"),PreparationReviewTarget-1)){return false;}
+            ||!ValidSlot){return false;}
     }
     if(bL30Checkpoint)
     {
@@ -19420,8 +19548,9 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     Review->WholeCampaignTimeout=FParse::Param(FCommandLine::Get(),TEXT("WadReviewPaladin"))?10800.0:3600.0;
     Review->bL22RecoveryDiagnostic=bL22RecoveryDiagnostic;
     Review->bIntegratedPreparationReview=bIntegratedPreparation;
+    Review->bFundingPreparationOnlyReview=Mode==TEXT("integratedpreparation");
     Review->IntegratedPreparationTarget=PreparationReviewTarget;
-    if (bIntegratedPreparation && PreparationReviewTarget != 6) { NativeWadTownLedger::Begin(*World); }
+    if (bIntegratedPreparation && (PreparationReviewTarget!=6 || bDestructionPreparation)) { NativeWadTownLedger::Begin(*World); }
     Review->bNamedCampaign = bNamedCampaign;
     if(bIntegratedPreparation){Review->NamedStage=6;Review->bNamedSuppliesPrepared=true;}
     if(bL30Checkpoint)
