@@ -1,0 +1,10 @@
+﻿{
+    "phase":  "Campaign",
+    "processId":  43876,
+    "startedUtc":  "2026-12-14T14:47:19.3366519Z",
+    "fixedSimulationHz":  60,
+    "benchmarkUncapped":  true,
+    "launchExecutable":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "launchExecutableSha256":  "5528B1B56B4407A7C4B80EA459D9E3E818B73196B8F3B1D6B360AF9E94F9340B",
+    "launchRecord":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\Loop13-Paladin-Full-20261214-05-Campaign-95257e70395e466fbacc2a80b265d293.json"
+}

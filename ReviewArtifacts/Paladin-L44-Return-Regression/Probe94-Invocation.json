@@ -1,0 +1,17 @@
+{
+    "pid":  73832,
+    "name":  "L44ClosedGate94",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL44ClosedGate94",
+    "map":  "/Game/Maps/L44?WadLoad=NativeWadCampaignL44Review",
+    "mode":  "campaignl44chain",
+    "copiedFrom":  "Loop13-Paladin-Full-20261214-05Profile",
+    "startedUtc":  "2026-12-14T15:34:15.7457531Z",
+    "source":  "dbf5f1e84b67f699fd8679e55464ece045ee33ef",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+                           "-WadReviewNamedTactics",
+                           "-WadReviewL44ClosedGate"
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "414DEA5640AA8288F29A7C56D32DBBA15FFD3278394A0BFBC486D7070ED41860"
+}

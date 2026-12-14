@@ -1,0 +1,15 @@
+﻿[2026.12.14-15.34.25:781][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L44.
+[2026.12.14-15.35.03:736][445]LogTemp: Display: Verified L44's first potion reaches the high stairway.
+[2026.12.14-15.35.05:947][382]LogTemp: Display: Verified L44's Electric Skeleton at the high stairway.
+[2026.12.14-15.35.06:094][435]LogTemp: Display: Verified L44's western Electric Skeleton guard.
+[2026.12.14-15.35.06:096][436]LogTemp: Display: Verified L44's eastern Electric Skeleton guard.
+[2026.12.14-15.35.08:280][371]LogTemp: Display: Defeated the authored Elymas.
+[2026.12.14-15.35.08:302][382]LogTemp: Display: Collected WAD item type 380. Count 1.
+[2026.12.14-15.35.09:344][923]LogTemp: Display: Verified L44 three pressure plates raise gate 68.
+[2026.12.14-15.35.10:792][694]LogTemp: Display: Verified the original L44 Key 3.
+[2026.12.14-15.35.11:236][907]LogTemp: Display: Verified L44's Key 3 vault door on the way back.
+[2026.12.14-15.35.11:597][ 61]LogTemp: Display: Verified L44 timed gate crossing.
+[2026.12.14-15.35.12:075][293]LogTemp: Display: Verified L44 Key 3 opens the Town Hall passage.
+[2026.12.14-15.35.12:454][381]LogTemp: Display: WAD quest 4 concluded at L44. Success=1, gold=40.
+[2026.12.14-15.35.12:582][382]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.
+[2026.12.14-15.35.12:583][383]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

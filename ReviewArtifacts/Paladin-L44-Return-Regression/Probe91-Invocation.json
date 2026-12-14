@@ -1,0 +1,16 @@
+{
+    "pid":  46856,
+    "name":  "L44Gate91",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL44Gate91",
+    "map":  "/Game/Maps/L44?WadLoad=NativeWadCampaignL44Review",
+    "mode":  "campaignl44chain",
+    "copiedFrom":  "Loop13-Paladin-Full-20261214-05Profile",
+    "startedUtc":  "2026-12-14T15:29:25.3441437Z",
+    "source":  "dbf5f1e84b67f699fd8679e55464ece045ee33ef",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+                           "-WadReviewNamedTactics"
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "F05CEF16DD5A47C68B880E1E89ED880E7B6095AB422067B5B75F8125A37438E4"
+}

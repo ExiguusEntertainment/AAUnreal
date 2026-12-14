@@ -1029,7 +1029,7 @@ namespace
         {ECampaignAction::Walk, {-600, 3090, 0}},
         {ECampaignAction::CrossDoor, {-440, 3040, 62}, 96, TEXT("L44's Key 3 vault door on the way back"), {-552, 3040}},
         {ECampaignAction::Walk, {-352, 3040, 0}}, {ECampaignAction::Walk, {-352, 2930, 0}},
-        {ECampaignAction::UseLockedDoor, {-352, 2896, 42}, 68},
+        {ECampaignAction::CrossDoor, {-352, 2808, 62}, 68, TEXT("L44 timed gate crossing"), {-352,2930}},
         {ECampaignAction::Fly, {-328, 2808, 64}}, {ECampaignAction::Fly, {208, 2544, 64}},
         {ECampaignAction::Fly, {384, 2790, 69}}, {ECampaignAction::Fly, {384, 3088, 54}},
         {ECampaignAction::UseLockedDoor, {384, 3104, 66}, 42, TEXT("L44 Key 3 opens the Town Hall passage")},
@@ -2528,6 +2528,8 @@ namespace
         bool bL31ReturnProbe = false;
         bool bL12ReturnProbe = false;
         bool bL12OrbFinishResume = false;
+        bool bL44ClosedGateObserved = false;
+        double L44ClosedGateWaitAt = -1.0;
         double L31ReturnProbeStarted = -1.0;
         bool bL31ReturnProbeTraceLogged = false;
         bool bObservedStartupLiftTop = false;
@@ -2627,7 +2629,7 @@ namespace
                 bWalking = false;
             }
             if (bBrakeFlight && Player.CanFly() && CampaignRoute && (CampaignRoute->Map == 40
-                || (CampaignRoute->Map == 44 && NextPoint >= 31)))
+                || CampaignRoute->Map == 44))
             {
                 const FVector2D Velocity(Player.GetVelocity());
                 const double PerFrameAcceleration = Player.GetCharacterMovement()->GetMaxAcceleration()
@@ -2860,7 +2862,7 @@ namespace
                 return false;
             }
             if (Player.CanFly() && CampaignRoute && (CampaignRoute->Map == 40
-                || (CampaignRoute->Map == 44 && NextPoint >= 31)))
+                || CampaignRoute->Map == 44))
             {
                 // Flying has no ground friction. Full forward input while
                 // turning at a point can orbit it indefinitely. Steer toward
@@ -9155,7 +9157,7 @@ namespace
                 return !Player.CanFly() && Player.GetCharacterMovement()->IsMovingOnGround();
             case ECampaignAction::Fly:
             {
-                if (CampaignRoute->Map == 44 && NextPoint >= 44 && NextPoint <= 58 && !Player.CanFly()
+                if (CampaignRoute->Map == 44 && NextPoint >= 44 && NextPoint <= 61 && !Player.CanFly()
                     && Player.GetCharacterMovement()->IsMovingOnGround())
                 {
                     const FTransform Transform = Level.GetActorTransform();
@@ -10737,12 +10739,26 @@ namespace
                 else { Press(Player,EKeys::LeftControl);L40ReturnInvisibilityUseAt=Current.GetTimeSeconds(); }
                 return true;
             }
+            if (FParse::Param(FCommandLine::Get(),TEXT("WadReviewL44ClosedGate"))&&CampaignRoute->Map==44
+                &&Step.Action==ECampaignAction::CrossDoor&&Step.Index==68&&!bL44ClosedGateObserved)
+            {
+                const double GateNow=Current.GetTimeSeconds();
+                if (L44ClosedGateWaitAt<0.0) { L44ClosedGateWaitAt=GateNow; }
+                if (GateNow-L44ClosedGateWaitAt>30.0)
+                { return Finish(&Player,TEXT("L44 controlled gate observation did not see its normal closure within thirty seconds")); }
+                Stop(Player);ClearCampaignCombatMovement(Player);SetFlightThrust(Player,false);
+                FVector2D Gate;
+                if (!Level->GetSectorSurfaceHeights(68,Gate)||Gate.Y-Gate.X>0.01) { return true; }
+                bL44ClosedGateObserved=true;
+                UE_LOG(LogTemp,Display,TEXT("Observed L44 return gate 68 fully closed after ordinary waiting; original notes and Key 3 retained. Testing normal E/open/cross, no sector or player state supplied."));
+            }
             const bool bLiftWindow=CampaignRoute->Map==41
                 &&((Step.Action==ECampaignAction::Floor&&Step.Index==271)
                     ||(Step.Action==ECampaignAction::Walk&&Step.Target.X==1856
                         &&(Step.Target.Y==5120||Step.Target.Y==5320)));
             const bool bTimedGateWindow=Step.Label&&(FCString::Strcmp(Step.Label,TEXT("L41 timed gate sprint"))==0
-                ||FCString::Strcmp(Step.Label,TEXT("L52 timed gate crossing"))==0||CrusherRetreat);
+                ||FCString::Strcmp(Step.Label,TEXT("L52 timed gate crossing"))==0
+                ||FCString::Strcmp(Step.Label,TEXT("L44 timed gate crossing"))==0||CrusherRetreat);
             if (bNamedCampaign && CampaignRoute->Map == 73 && !Player.CanFly()
                 && Player.GetCharacterMovement()->IsMovingOnGround()
                 && Player.GetHealth() < FMath::Min(2300, Player.GetMaxHealth() * 3 / 4))
@@ -19492,6 +19508,14 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
         : Mode == TEXT("undeadpreparedchain") ? 3 : Mode == TEXT("lostcitypreparedchain") ? 5 : 6;
     const bool bIntegratedPreparation=bAndrewPreparationReview||bTemplePreparation||Mode==TEXT("elmorepreparedchain")
         ||Mode==TEXT("undeadpreparedchain")||Mode==TEXT("lostcitypreparedchain")||bDestructionPreparation||Mode==TEXT("integratedpreparation");
+    if (FParse::Param(FCommandLine::Get(),TEXT("WadReviewL44ClosedGate")))
+    {
+        FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
+        if (Mode!=TEXT("campaignl44chain")||!FParse::Param(FCommandLine::Get(),TEXT("WadReviewNamedTactics"))
+            ||!World||!World->GetMapName().EndsWith(TEXT("L44"))
+            ||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13"))
+            ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadCampaignL44Review")) { return false; }
+    }
     const bool bL31ReturnProbe=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL31ReturnProbe"));
     const bool bL12ReturnProbe=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL12ReturnProbe"));
     const bool bL12OrbFinish=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL12OrbFinish"));

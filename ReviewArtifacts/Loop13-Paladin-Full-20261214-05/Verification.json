@@ -1,0 +1,184 @@
+﻿{
+    "passed":  false,
+    "complete":  false,
+    "fresh_campaign_complete":  false,
+    "final_reload_verified":  false,
+    "scope":  "Single empty-profile packaged attempt 05 completed four distinct quests (0-3), plus two additional Andrew funding returns. Temple reached Elymas defeat, Notes380 and Key3 but no Temple Town Hall turn-in; return Fly step58 stalled alive.",
+    "source_commit":  "dbf5f1e84b67f699fd8679e55464ece045ee33ef",
+    "executable_sha256":  "5528B1B56B4407A7C4B80EA459D9E3E818B73196B8F3B1D6B360AF9E94F9340B",
+    "original_records":  [
+                             {
+                                 "file":  "Invocation.json",
+                                 "sha256":  "D54E995108F609E9204F6DAE1074F428E5E8A6B103756B359D3B730F6C28C99B"
+                             },
+                             {
+                                 "file":  "Campaign-process.json",
+                                 "sha256":  "B3840FAB500F65C7E59C21463A8AF7532C7DC4792DF0D1E0678EB9E0DF5AE0E6"
+                             },
+                             {
+                                 "file":  "Loop13-campaign-state.json",
+                                 "sha256":  "B170AC4658E75ADDD13D0B7B9DA746F2B375B25EEA0EB1DA0FD7686B69558683"
+                             },
+                             {
+                                 "file":  "Campaign-preparation.json",
+                                 "sha256":  "7981FBF80D47680812F70787E757825AD668B4FCA40442BAF098765CF1F81D23"
+                             }
+                         ],
+    "typed_state_schema":  3,
+    "typed_state_passed":  false,
+    "typed_state_complete":  false,
+    "typed_state_error":  "",
+    "character_class":  8,
+    "observed_maps":  [
+                          30,
+                          301,
+                          531,
+                          31,
+                          22,
+                          25,
+                          20,
+                          60,
+                          25,
+                          20,
+                          60,
+                          25,
+                          20,
+                          60,
+                          64,
+                          65,
+                          34,
+                          151,
+                          152,
+                          153,
+                          231,
+                          75,
+                          10,
+                          12,
+                          51,
+                          52,
+                          41,
+                          44
+                      ],
+    "distinct_completed_quest_count":  4,
+    "distinct_completed_quests":  [
+                                      0,
+                                      1,
+                                      2,
+                                      3
+                                  ],
+    "total_successful_returns":  6,
+    "additional_andrew_funding_replays":  2,
+    "returns":  [
+                    {
+                        "quest":  0,
+                        "run":  0,
+                        "succeeded":  true,
+                        "gold_reward":  10,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  1,
+                        "run":  1,
+                        "succeeded":  true,
+                        "gold_reward":  20,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  1,
+                        "run":  2,
+                        "succeeded":  true,
+                        "gold_reward":  20,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  1,
+                        "run":  3,
+                        "succeeded":  true,
+                        "gold_reward":  20,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  2,
+                        "run":  4,
+                        "succeeded":  true,
+                        "gold_reward":  0,
+                        "xp_reward":  150000,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  3,
+                        "run":  5,
+                        "succeeded":  true,
+                        "gold_reward":  50,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    }
+                ],
+    "l31_lift_recovery_retrace_passed":  true,
+    "l12_orb_return_initial_samples":  242,
+    "l12_checked_rejoin_remaining_samples":  157,
+    "l12_checked_rejoin_utc":  "2026-12-14T15:17:27.394Z",
+    "l12_town_return_utc":  "2026-12-14T15:17:30.533Z",
+    "temple_completed_field_maps":  [
+                                        "L51",
+                                        "L52",
+                                        "L41"
+                                    ],
+    "elymas_defeated_utc":  "2026-12-14T15:21:04.084Z",
+    "notes380_collected_utc":  "2026-12-14T15:21:04.100Z",
+    "key3_verified_utc":  "2026-12-14T15:21:06.184Z",
+    "temple_town_turnin_passed":  false,
+    "terminal_map":  44,
+    "terminal_step":  58,
+    "terminal_action":  "Fly",
+    "terminal_position":  [
+                              -330.251,
+                              2906.291,
+                              53.8
+                          ],
+    "terminal_target":  [
+                            -328,
+                            2808,
+                            64
+                        ],
+    "movement_mode":  5,
+    "player_alive_at_stop":  true,
+    "blocking_actor":  "NativeWadLevel_0",
+    "blocking_component":  "BoxComponent_2147444149",
+    "blocking_impact":  [
+                            -330.25,
+                            2896.25,
+                            65.35
+                        ],
+    "blocking_bounds_center":  [
+                                   -352,
+                                   2896,
+                                   64
+                               ],
+    "blocking_bounds_extent":  [
+                                   32,
+                                   0.25,
+                                   64
+                               ],
+    "blocking_normal":  [
+                            0,
+                            1,
+                            0
+                        ],
+    "exact_source_door_identity_proven_here":  false,
+    "failure_checkpoint_saved":  false,
+    "failure_checkpoint_note":  "Normal settled-player save guard refused a new checkpoint while the player was flying; no bypass occurred.",
+    "terminal_error":  "L44 step 58 timed out waiting for action 20 toward V(X=-328.00, Y=2808.00, Z=64.00)",
+    "terminal_utc":  "2026-12-14T15:21:09.479Z",
+    "process_exited_normally":  true
+}

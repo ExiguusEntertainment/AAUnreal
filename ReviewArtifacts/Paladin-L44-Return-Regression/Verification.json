@@ -1,0 +1,129 @@
+﻿{
+    "scope":  "Four focused replays of the exact fresh05 L44 arrival:91/92 failed flight approach before gate,93/94 completed original L44 Town4 return. Not empty-profile continuous proof.",
+    "fresh_campaign_complete":  false,
+    "final_reload_verified":  false,
+    "tests_or_package_build_result_claimed_here":  false,
+    "cases":  [
+                  {
+                      "probe":  "Probe91",
+                      "passed":  false,
+                      "source_commit":  "dbf5f1e84b67f699fd8679e55464ece045ee33ef",
+                      "tested_working_tree":  true,
+                      "source_diff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                      "native_module_sha256":  "F05CEF16DD5A47C68B880E1E89ED880E7B6095AB422067B5B75F8125A37438E4",
+                      "invocation_sha256":  "99CA88EBCCC195FE577AAB32169A8F10271226AD0FE8359B5B1BAE1DEA0ADFEC",
+                      "original_l44_arrival_checkpoint":  "Saved/Loop13-Paladin-Full-20261214-05Profile/Saved/SaveGames/NativeWadCampaignL44Review.sav",
+                      "original_checkpoint_sha256":  "1F664B337DF30EB818B97337F2C501106B25FAB4B92B78C6DFBB5F67737D3C11",
+                      "copied_checkpoint_sha256":  "1F664B337DF30EB818B97337F2C501106B25FAB4B92B78C6DFBB5F67737D3C11",
+                      "whole_fresh_campaign_passed":  false,
+                      "selected_event_count":  12,
+                      "failure_step":  29,
+                      "failure_goal":  [
+                                           -268,
+                                           1046,
+                                           580
+                                       ],
+                      "failure_position":  [
+                                               -377.043,
+                                               1068.576,
+                                               566.712
+                                           ],
+                      "capsule_sweep_hit":  false,
+                      "velocity_xy":  [
+                                          101.33,
+                                          405.51
+                                      ],
+                      "gate68_fix_exercised":  false,
+                      "failure_scope":  "Fly approach orbit before gate; no collision hit and greater than400 horizontal speed, tiny5-unit goal, old controlled steering only applied at L44 step31 onward."
+                  },
+                  {
+                      "probe":  "Probe92",
+                      "passed":  false,
+                      "source_commit":  "dbf5f1e84b67f699fd8679e55464ece045ee33ef",
+                      "tested_working_tree":  true,
+                      "source_diff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                      "native_module_sha256":  "F05CEF16DD5A47C68B880E1E89ED880E7B6095AB422067B5B75F8125A37438E4",
+                      "invocation_sha256":  "51F46EE2E149874B08B99B0E8F3ACEE58A2FC7218D41DED729EF44B8FB23A082",
+                      "original_l44_arrival_checkpoint":  "Saved/Loop13-Paladin-Full-20261214-05Profile/Saved/SaveGames/NativeWadCampaignL44Review.sav",
+                      "original_checkpoint_sha256":  "1F664B337DF30EB818B97337F2C501106B25FAB4B92B78C6DFBB5F67737D3C11",
+                      "copied_checkpoint_sha256":  "1F664B337DF30EB818B97337F2C501106B25FAB4B92B78C6DFBB5F67737D3C11",
+                      "whole_fresh_campaign_passed":  false,
+                      "selected_event_count":  12,
+                      "failure_step":  29,
+                      "failure_goal":  [
+                                           -268,
+                                           1046,
+                                           580
+                                       ],
+                      "failure_position":  [
+                                               -377.043,
+                                               1068.576,
+                                               566.712
+                                           ],
+                      "capsule_sweep_hit":  false,
+                      "velocity_xy":  [
+                                          101.33,
+                                          405.51
+                                      ],
+                      "gate68_fix_exercised":  false,
+                      "failure_scope":  "Fly approach orbit before gate; no collision hit and greater than400 horizontal speed, tiny5-unit goal, old controlled steering only applied at L44 step31 onward."
+                  },
+                  {
+                      "probe":  "Probe93",
+                      "passed":  true,
+                      "source_commit":  "dbf5f1e84b67f699fd8679e55464ece045ee33ef",
+                      "tested_working_tree":  true,
+                      "source_diff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                      "native_module_sha256":  "414DEA5640AA8288F29A7C56D32DBBA15FFD3278394A0BFBC486D7070ED41860",
+                      "invocation_sha256":  "6C9CE60814828531D66A30192FDC9E3D78EAFBC69ACA2E832A7DDF45A3909468",
+                      "original_l44_arrival_checkpoint":  "Saved/Loop13-Paladin-Full-20261214-05Profile/Saved/SaveGames/NativeWadCampaignL44Review.sav",
+                      "original_checkpoint_sha256":  "1F664B337DF30EB818B97337F2C501106B25FAB4B92B78C6DFBB5F67737D3C11",
+                      "copied_checkpoint_sha256":  "1F664B337DF30EB818B97337F2C501106B25FAB4B92B78C6DFBB5F67737D3C11",
+                      "whole_fresh_campaign_passed":  false,
+                      "selected_event_count":  15,
+                      "final_town4_save":  "Saved\\Loop13-PaladinL44Gate93\\Saved\\SaveGames\\NativeWadCampaignTown4Review.sav",
+                      "final_town4_sha256":  "A8D19909A4BD50FDBC4646B71E9F10192A1401CC860868B9AD7FA0FF1FC43C64",
+                      "reward_gold":  35,
+                      "reward_experience":  200000,
+                      "town_return_utc":  "2026-12-14T15:35:12.582Z",
+                      "forced_closed_gate_observed":  false
+                  },
+                  {
+                      "probe":  "Probe94",
+                      "passed":  true,
+                      "source_commit":  "dbf5f1e84b67f699fd8679e55464ece045ee33ef",
+                      "tested_working_tree":  true,
+                      "source_diff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                      "native_module_sha256":  "414DEA5640AA8288F29A7C56D32DBBA15FFD3278394A0BFBC486D7070ED41860",
+                      "invocation_sha256":  "9C31B8B97B56E45882CAA4D7FAB2ADADEACB0491EC3C6BC6EFE4BD77A16E13D6",
+                      "original_l44_arrival_checkpoint":  "Saved/Loop13-Paladin-Full-20261214-05Profile/Saved/SaveGames/NativeWadCampaignL44Review.sav",
+                      "original_checkpoint_sha256":  "1F664B337DF30EB818B97337F2C501106B25FAB4B92B78C6DFBB5F67737D3C11",
+                      "copied_checkpoint_sha256":  "1F664B337DF30EB818B97337F2C501106B25FAB4B92B78C6DFBB5F67737D3C11",
+                      "whole_fresh_campaign_passed":  false,
+                      "selected_event_count":  16,
+                      "final_town4_save":  "Saved\\Loop13-PaladinL44ClosedGate94\\Saved\\SaveGames\\NativeWadCampaignTown4Review.sav",
+                      "final_town4_sha256":  "B03BA505AD36D987F19295C4A47590C49A33736857B9395F46E95EF7C86B3F80",
+                      "reward_gold":  35,
+                      "reward_experience":  200000,
+                      "town_return_utc":  "2026-12-14T15:35:12.512Z",
+                      "forced_closed_gate_observed":  true,
+                      "closed_gate68_observed_utc":  "2026-12-14T15:35:11.288Z"
+                  }
+              ],
+    "script_activity15_controls_sector":  68,
+    "script_open_seconds":  1,
+    "script_hold_seconds":  5,
+    "script_close_seconds":  1,
+    "sector68_bounds":  [
+                            -384,
+                            -320,
+                            2880,
+                            2896
+                        ],
+    "sector68_source_floor":  0,
+    "sector68_source_ceiling":  128,
+    "activity15_open_target_ceiling":  112,
+    "activity15_close_target_ceiling":  0,
+    "movement_environment_current_is":  "water-current input vector from GetCurrentInput, not floor/ceiling height",
+    "sector71_closure_proven":  false
+}

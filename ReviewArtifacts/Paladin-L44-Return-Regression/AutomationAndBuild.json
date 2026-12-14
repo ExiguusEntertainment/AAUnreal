@@ -1,0 +1,12 @@
+{
+    "suite":  "AAOriginal.WAD",
+    "successes":  294,
+    "failures":  0,
+    "exitCode":  0,
+    "log":  "Saved/Logs/Paladin-L44Gate-Automation.log",
+    "logSha256":  "52FC7BB989F0F94993D1C74714EA616099D2B60DEE16DC08FBF4AE4F450CF09A",
+    "sourceSha256":  "A6C3399797D30F82AB6D85732103CF0A4A3343449682E45E53A6502970525529",
+    "packageBuild":  "Saved/Logs/Paladin-L44Gate-StageUAT.log",
+    "packageSucceeded":  true,
+    "scope":  "L44 focused normal and observed-closed-gate returns passed; fresh whole campaign and reload remain unverified."
+}
