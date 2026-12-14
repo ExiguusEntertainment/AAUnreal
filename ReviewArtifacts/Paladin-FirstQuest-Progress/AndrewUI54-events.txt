@@ -1,0 +1,20 @@
+[2026.12.14-10.02.51:901][ 39]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-10.03.00:130][452]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-10.05.32:370][476]LogTemp: Display: Paladin collected original L20 Thing 113 Cleric Rune 5 and walked back to the campaign route.
+[2026.12.14-10.05.35:338][611]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-10.06.44:004][695]LogTemp: Display: L60 ordinary Lavawalk cast input 1, mana 3225.
+[2026.12.14-10.06.44:006][696]LogTemp: Display: L60 ordinary Lavawalk cast input 2, mana 2475.
+[2026.12.14-10.06.44:008][697]LogTemp: Display: L60 ordinary Lavawalk cast input 3, mana 1725.
+[2026.12.14-10.07.35:340][453]LogTemp: Display: L60 ordinary Lavawalk cast input 4, mana 3225.
+[2026.12.14-10.07.35:343][454]LogTemp: Display: L60 ordinary Lavawalk cast input 5, mana 2475.
+[2026.12.14-10.07.35:345][454]LogTemp: Display: L60 ordinary Lavawalk cast input 6, mana 1725.
+[2026.12.14-10.08.30:051][652]LogTemp: Display: L60 ordinary Lavawalk cast input 7, mana 3225.
+[2026.12.14-10.08.30:053][653]LogTemp: Display: L60 ordinary Lavawalk cast input 8, mana 2475.
+[2026.12.14-10.08.30:053][654]LogTemp: Display: Cast Lavawalk for 1500 mana.
+[2026.12.14-10.08.32:745][730]LogTemp: Display: Verified the original L60 Cleric Rune 7.
+[2026.12.14-10.10.09:509][362]LogTemp: Display: Verified the original L60 Cleric Rune 8 beside Andrew's relic.
+[2026.12.14-10.10.09:526][368]LogTemp: Display: Verified the original Necklace of Andrew pickup.
+[2026.12.14-10.10.10:667][754]LogTemp: Display: WAD quest 1 concluded at L60. Success=1, gold=25.
+[2026.12.14-10.10.10:737][761]LogTemp: Display: Automatic preparation: quest 2 needs 3204 more copper; replaying Andrew, attempt 1 of 3.
+[2026.12.14-10.10.11:422][767]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-10.10.45:916][906]LogTemp: Display: Verified campaign arrival at L20.
