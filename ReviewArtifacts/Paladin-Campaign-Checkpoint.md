@@ -2,7 +2,17 @@
 
 The completed Priest baseline is preserved in `ReviewArtifacts/Loop13-Fresh-20261211-18/`. Its invocation records source commit `05408eb6c7d42bc53b5d18830dc164e5fda617f3` and the packaged executable used for that campaign. Paladin experiments use new `Saved/Loop13-Paladin*/` profiles and separate logs. The two classes share a review controller. The packaged campaign script defaults to Priest and selects Paladin explicitly with `-CharacterClass Paladin`. Its reload phase checks that the class matches the original invocation.
 
-On December 14, Speed17 cleared L301 using the actually owned Wolf Speed spell. The first cast fizzled and the second succeeded with source mana costs. The same character entered L531 and passed its arrival-state comparison. It arrived with 601 health, then died early in the ravine. The next investigation covers held movement during the entrance recovery. This advances the Paladin checkpoint to L531.
+On December 14, fresh Full22 crossed L30, L301, L531 and L31 and saved a fully recovered L22 entrance checkpoint. It exposed an unavailable-spell loop at L22's first door; the corrected ownership checks are now being tested from that actual earned checkpoint. The full campaign remains open.
+
+The key combat fix was to stop treating an unavailable Rejuvenate attempt as a completed combat action. Previously a low-health Paladin with mana but without Rune 5 kept skipping its melee attacks. With the ownership check, the character defeated both L531 wolves and recovered in cleared cover. The input-release change alone did not fix that failure. Waiting at the initial L531 spawn was also unsafe and that experiment was removed.
+
+L22's door preparation and poison recovery also tried unavailable Blood Shield/Rejuvenate. Those paths now check owned runes. All 287 WAD automation tests passed after those fixes and the selected-class Town identity checks. Later route additions have passed the Editor Development build and focused gameplay checks.
+
+L31AllCures31 verified an authentic supply detour: E opened original door 50, the character defeated the room's original Druids, and E collected Greater Healing 801 at (2848,160) plus all three Reduce Poison 806 potions at (2888,152), (3042,-241), and (3004,-240). It uses natural recovery behind the closed door. That run reached level 3 and collected the Journal, then died at return waypoint 94 with poison 251. The controller had wasted all three weaker cures on mild L31 poison; the new recovery policy projects remaining source poison injury before consuming one. A regression test covers that waste and dangerous poisoning.
+
+JournalCure32 collected original full cure 807 at (-1604,2064) before the Journal, but Jugurtha killed the character with melee afterward. The Paladin without Rune 5 now fights that poison group instead of inheriting the Priest's control-and-pass tactic. Jugurtha33 is testing that change. Town return and the remaining six quests remain unverified. Earlier Push experiments were discarded because they did not provide sufficient separation.
+
+Speed17 first cleared L301 using the actually owned Wolf Speed spell. Its first cast fizzled and the second succeeded with source mana costs. The same character entered L531 and passed its arrival-state comparison. This earlier checkpoint arrived with 601 health and died early in the ravine. RavineCombat21 later crossed L531 after the combat fix but died from carried poison at L31; Full22 survived that poison and continued into L22. The source audit identifies L531's Banshee as a poison threat; its ordinary Druids are not poison attackers.
 
 The current campaign runner can create and verify a named Paladin from an empty profile. The tested runs used Unreal Editor's standalone Development executable, muted, with fixed 60 Hz simulation and no renderer. All combat, travel, Store, inventory, and recovery rules were active.
 
@@ -15,7 +25,7 @@ The Paladin starts with four Cleric runes and an Iron Long Sword. It bought thre
 | Editor06 | The attempted supply detour reached a one-sided wall. The three Greater Healing pickups are on the other side in sector 96 at Z144. This route was discarded. |
 | Editor07 | A route that deferred farther archers reached the river approach, where the Paladin died. The subsequent gear-recovery run was also defeated. This combat-controller change was discarded. |
 
-The remaining blocker is a survivable L301 route with the Paladin's available gear and supplies. L20 Thing 113 is an original source for Cleric Rune 5. Its pickup route has yet to be tested with the Paladin. The existing Priest campaign and its archive are the completed continuous campaign proof.
+At the earlier Editor07 checkpoint, a survivable L301 route was still open; Full22 has since passed it. L20 Thing 113 is an original source for Cleric Rune 5. Its new conditional pickup route has yet to be tested with the Paladin. The existing Priest campaign and its archive remain the completed continuous campaign proof.
 
 The Editor Development checkpoint builds and passes all 287 WAD automation tests.
 

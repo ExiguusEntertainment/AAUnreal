@@ -1,0 +1,9 @@
+﻿[2026.12.14-06.39.12:272][  7]LogTemp: Display: Named first-quest Store sold item 351 and bought three of item 800. Wallet 400 to 116 copper.
+[2026.12.14-06.39.13:131][ 11]LogTemp: Display: Fresh campaign entered L30 from Town Hall with 0 XP and 20 carried items.
+[2026.12.14-06.39.33:555][335]LogTemp: Display: WAD Paladin reached level 2. XP 2098, next 36000, max health 2930, max mana 2880.
+[2026.12.14-06.40.17:837][871]LogTemp: Display: Paladin casts owned Wolf Speed before the river, attempt 1, mana 2805.
+[2026.12.14-06.40.17:838][872]LogTemp: Display: Paladin casts owned Wolf Speed before the river, attempt 2, mana 2055.
+[2026.12.14-06.41.23:933][246]LogTemp: Display: Fresh campaign continued into L31 with the same character.
+[2026.12.14-06.42.43:914][325]LogTemp: Display: Saved actual named first-quest L31 recovery after observing original startup lift timing.
+[2026.12.14-06.42.55:405][656]LogTemp: Display: Fresh campaign continued into L22 with the same character.
+[2026.12.14-06.43.51:903][655]LogTemp: Display: Saved actual named first-quest L22 recovery checkpoint.

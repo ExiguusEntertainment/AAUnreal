@@ -1,5 +1,6 @@
 #include "CoreMinimal.h"
 #include "NativeWadReview.h"
+#include "NativeWadReviewRecoveryPolicy.h"
 
 #include "Algo/Find.h"
 #include "Components/CapsuleComponent.h"
@@ -444,7 +445,7 @@ namespace
         {EAction::Complete},
     };
 
-    enum class ETrailAction { Walk, Leap, Door, Capture, Link, Plate, FloorReset };
+    enum class ETrailAction { Walk, Leap, Door, Capture, Link, Plate, FloorReset, Pickup, UseDoor };
     struct FTrailStep
     {
         ETrailAction Action;
@@ -452,6 +453,7 @@ namespace
         int32 Sector = INDEX_NONE;
         FVector2D Edge = FVector2D::ZeroVector;
         const TCHAR* Frame = nullptr;
+        double AcceptanceRadius = 0.0;
     };
 
     const FTrailStep L531Trail[] = {
@@ -2212,6 +2214,14 @@ namespace
         int32 NamedCastsBeforeTravel=0;
         int32 NamedWeaponBeforeTravel=0;
         int32 PaladinRiverSpeedAttempts=0;
+        bool bPaladinRavineArrivalSaved=false;
+        int32 PaladinRune5Step=INDEX_NONE;
+        double PaladinRune5StepTime=0.0;
+        int32 PaladinJournalSupplyStep=INDEX_NONE;
+        int32 PaladinJournalCuresBefore=INDEX_NONE;
+        double PaladinJournalSupplyTime=0.0;
+        bool bPaladinJournalSupplyDone=false;
+        bool bPaladinJournalApproachSaved=false;
         double NamedRestLogTime=0;
         bool bNamedSuppliesPrepared=false;
         bool bNamedRavineRested=false;
@@ -2575,7 +2585,8 @@ namespace
 
         void Stop(ANativeWadPlayer& Player, bool bBrakeFlight = true)
         {
-            if (bWalking)
+            const auto* LocalController = Player.GetController<APlayerController>();
+            if (bWalking || (LocalController && LocalController->IsInputKeyDown(EKeys::W)))
             {
                 SendKey(Player, EKeys::W, IE_Released);
                 Player.GetCharacterMovement()->StopMovementImmediately();
@@ -2673,6 +2684,9 @@ namespace
 
         void BeginCampaignMap(UWorld& Current, ANativeWadPlayer& Player)
         {
+            PaladinRune5Step=INDEX_NONE;PaladinRune5StepTime=0.0;
+            PaladinJournalSupplyStep=INDEX_NONE;PaladinJournalCuresBefore=INDEX_NONE;
+            bPaladinJournalSupplyDone=false;
             L52PendingGateGuard = INDEX_NONE;
             L52GateReplays = 0;
             L12OrbApproachStage = 0;
@@ -2927,6 +2941,46 @@ namespace
                 { UE_LOG(LogTemp,Display,TEXT("Saved actual named first-quest L22 recovery checkpoint.")); }
             }
             int32 PlatePoint=INDEX_NONE;
+            if (PaladinJournalSupplyStep!=INDEX_NONE)
+            {
+                static const FVector2D Detour[]={{-1776,2064},{-1776,2008},{-1604,2008},{-1604,2032},
+                    {-1604,2032},{-1604,2008},{-1776,2008},{-1776,2064},{-1776,2112}};
+                if (Current.GetTimeSeconds()-PaladinJournalSupplyTime>30.0)
+                { return Finish(&Player,TEXT("the Paladin's original L22 full-cure pickup detour stalled")); }
+                if (PaladinJournalSupplyStep==4)
+                {
+                    if (PaladinJournalCuresBefore==INDEX_NONE) { PaladinJournalCuresBefore=Player.GetItemCount(807); }
+                    if (Player.GetItemCount(807)>PaladinJournalCuresBefore)
+                    {
+                        ++PaladinJournalSupplyStep;PaladinJournalSupplyTime=Current.GetTimeSeconds();
+                        UE_LOG(LogTemp,Display,TEXT("Paladin collected original L22 Thing 93 full poison cure through ordinary E before the Journal."));
+                    }
+                }
+                const int32 Cure=Player.GetItemCount(807)>0?807:Player.GetItemCount(806)>0&&Player.GetPoisonLevel()>1?806:0;
+                if (Cure&&NeedsPoisonRecovery(Player))
+                {
+                    Stop(Player);
+                    if (Player.GetReadyItem()!=Cure||Player.IsInventoryOpen()) { ReadyCampaignItem(Player,Cure); }
+                    else { Press(Player,EKeys::LeftControl); }
+                    RiverProgressTime=FPlatformTime::Seconds();PaladinJournalSupplyTime=Current.GetTimeSeconds();return true;
+                }
+                if (PaladinJournalSupplyStep==4)
+                {
+                    Stop(Player);
+                    for (TActorIterator<ANativeWadPickup> Item(&Current);Item;++Item)
+                    {
+                        if (Item->GetItemType()==807 && FVector2D(Item->GetActorLocation()).Equals({-1604,2064},1.0))
+                        { Aim(Player,Item->GetActorLocation());Press(Player,EKeys::E);break; }
+                    }
+                }
+                else if (WalkTo(Player,Detour[PaladinJournalSupplyStep],3.0))
+                {
+                    ++PaladinJournalSupplyStep;PaladinJournalSupplyTime=Current.GetTimeSeconds();
+                    if (PaladinJournalSupplyStep==UE_ARRAY_COUNT(Detour))
+                    { PaladinJournalSupplyStep=INDEX_NONE;bPaladinJournalSupplyDone=true; }
+                }
+                RiverProgressTime=FPlatformTime::Seconds();return true;
+            }
             for(int32 I=0;I<UE_ARRAY_COUNT(L22TownRoute);++I)
             {if(L22TownRoute[I].Action==EL22Action::Plate){PlatePoint=I;break;}}
             FVector2D PhysicalExitGate, JournalPassage;
@@ -2973,10 +3027,16 @@ namespace
                     if (RestNamedCharacter(Current,Player)) { RiverProgressTime=FPlatformTime::Seconds();return true; }
                     bNamedL22MidRested=NamedRestComplete(Player);
                 }
-                if (Player.GetOwnedEffectRemaining(TEXT("spell:81"))<40.0)
+                if (Player.HasRune(5) && Player.HasRune(2) && Player.GetOwnedEffectRemaining(TEXT("spell:81"))<40.0)
                 {
                     CastNamedBloodShield(Player,2500);
                     RiverProgressTime=FPlatformTime::Seconds();return true;
+                }
+                if (Player.GetCharacterClass()==NativeWadRules::PaladinClass&&!Player.HasRune(5)
+                    &&!bPaladinJournalApproachSaved&&L22TownRoute[NextPoint].Sector==107&&NamedRestComplete(Player))
+                {
+                    bPaladinJournalApproachSaved=Player.SaveWadCheckpoint(TEXT("NativeWadPaladinL22JugurthaApproach"));
+                    if (!bPaladinJournalApproachSaved) { return Finish(&Player,TEXT("could not save actual Paladin Jugurtha approach")); }
                 }
             }
             // This is a survival walkthrough, not a speed run. Recover only
@@ -3168,6 +3228,13 @@ namespace
             }
             if (bDone)
             {
+                if (bNamedCampaign&&Player.GetCharacterClass()==NativeWadRules::PaladinClass&&!Player.HasRune(5)
+                    &&!bPaladinJournalSupplyDone&&Step.Action==EL22Action::Walk&&FVector2D(Step.Target).Equals({-1776,2112},1.0)
+                    &&Player.GetItemCount(NativeWadRules::JugurthaJournal)==0)
+                {
+                    PaladinJournalSupplyStep=0;PaladinJournalCuresBefore=INDEX_NONE;
+                    PaladinJournalSupplyTime=Current.GetTimeSeconds();Stop(Player);
+                }
                 if(bL22FinishReview)
                 {
                     FVector2D Passage(0,0),Gate(0,0);Level->GetSectorSurfaceHeights(15,Passage);Level->GetSectorSurfaceHeights(193,Gate);
@@ -3865,8 +3932,9 @@ namespace
                 }
                 if (bNamedCampaign)
                 {
-                    if (Player.GetCharacterName()!=TEXT("Loop9 Priest?") || Player.GetCharacterSlot()!=0
-                        || Player.GetCharacterClass()!=4 || Player.GetCharacterLevel()<2 || Player.GetExperience()<NativeWadRules::FirstLevelThreshold
+                    const bool bPaladin=FParse::Param(FCommandLine::Get(),TEXT("WadReviewPaladin"));
+                    if (Player.GetCharacterName()!=(bPaladin?TEXT("Campaign Paladin"):TEXT("Loop9 Priest?")) || Player.GetCharacterSlot()!=0
+                        || Player.GetCharacterClass()!=(bPaladin?NativeWadRules::PaladinClass:NativeWadRules::PriestClass) || Player.GetCharacterLevel()<2 || Player.GetExperience()<NativeWadRules::FirstLevelThreshold
                         || !SavedNamedFirstQuestMaps(Travel)
                         || !Player.SaveWadCheckpoint()) { return Finish(&Player,TEXT("new named character did not earn and save advancement through the real first quest")); }
                     UE_LOG(LogTemp,Display,TEXT("Loop9 named first quest complete: class%d level%d XP%d next%d, wallet%lld, all five original maps and journal turn-in."),
@@ -6787,7 +6855,8 @@ namespace
                 }
                 return false;
             }
-            if (Player.GetHealth() < (bGriffon ? 1000 : Player.GetMaxHealth() / 2) && Player.GetMana() >= NativeWadRules::RejuvenateCost)
+            if (Player.GetHealth() < (bGriffon ? 1000 : Player.GetMaxHealth() / 2) && Player.GetMana() >= NativeWadRules::RejuvenateCost
+                && (!bNamedCampaign || (Player.HasRune(4) && Player.HasRune(5))))
             {
                 CastCampaignRejuvenate(Player);
                 return false;
@@ -8694,10 +8763,10 @@ namespace
                         return WalkTo(Player, FVector2D(Step.Target), Step.Index > 0 ? Step.Index : 0.0);
                     }
                 }
-                // Use the Priest's owned control spell while escaping a nearby
+                // Use the Cleric's owned control spell while escaping a nearby
                 // dragon. Keep steering during rune entry instead of hovering
                 // in melee range to trade repeated healing casts for hits.
-                if (CampaignRoute->Map == 40 && Player.GetCharacterClass() == 4
+                if (CampaignRoute->Map == 40 && NativeWadRules::SchoolForClass(Player.GetCharacterClass()) == NativeWadRules::ESpellSchool::Cleric
                     && Player.CanFly() && Player.GetMana() >= 100
                     && Player.HasRune(2) && Player.HasRune(5))
                 {
@@ -10003,6 +10072,39 @@ namespace
                     }
                 }
             }
+            if (PaladinRune5Step != INDEX_NONE && CampaignRoute->Map == 20)
+            {
+                // Keep the established campaign indices unchanged. This
+                // optional pickup follows the source stairs off the return
+                // corridor, then physically rejoins the same route anchor.
+                static const FVector2D Detour[]={{180,1620},{224,1452},{240,1368},{240,1340},
+                    {240,1368},{224,1452},{180,1620},{-64,1640}};
+                if (Current.GetTimeSeconds()-PaladinRune5StepTime>60.0)
+                { return Finish(&Player,TEXT("the Paladin's original L20 Rune 5 pickup detour stalled")); }
+                if (HandleNamedQuestCombat(Current,Player))
+                { CampaignStepTime=-1.0;PaladinRune5StepTime=Current.GetTimeSeconds();return true; }
+                if (PaladinRune5Step==4 && !Player.HasRune(5))
+                {
+                    Stop(Player);
+                    for (TActorIterator<ANativeWadPickup> Item(&Current);Item;++Item)
+                    {
+                        if (Item->GetItemType()==313 && FVector2D(Item->GetActorLocation()).Equals({240,1328},1.0))
+                        { Aim(Player,Item->GetActorLocation());Press(Player,EKeys::E);break; }
+                    }
+                    return true;
+                }
+                if (WalkTo(Player,Detour[PaladinRune5Step],3.0))
+                {
+                    ++PaladinRune5Step;PaladinRune5StepTime=Current.GetTimeSeconds();
+                    if (PaladinRune5Step==UE_ARRAY_COUNT(Detour))
+                    {
+                        if (!Player.HasRune(5)) { return Finish(&Player,TEXT("L20's original pickup did not grant Cleric Rune 5")); }
+                        PaladinRune5Step=INDEX_NONE;
+                        UE_LOG(LogTemp,Display,TEXT("Paladin collected original L20 Thing 113 Cleric Rune 5 and walked back to the campaign route."));
+                    }
+                }
+                CampaignStepTime=-1.0;return true;
+            }
             const FCampaignAction& Step = Actions[NextPoint];
             const bool CornerAnchor = CampaignRoute->Map == 34 && Step.Label
                 && FCString::Strcmp(Step.Label, TEXT("L34 concave corridor approach")) == 0;
@@ -10355,6 +10457,13 @@ namespace
             }
             if (bEnteredNextPortal || TickCampaignAction(**Level, Player, Step))
             {
+                if (bNamedCampaign && Player.GetCharacterClass()==NativeWadRules::PaladinClass
+                    && CampaignRoute->Map==20 && !Player.HasRune(5) && Step.Action==ECampaignAction::Walk
+                    && FVector2D(Step.Target).Equals({-64,1640},1.0))
+                {
+                    Stop(Player);ClearCampaignWalkPath();ClearCampaignCombatMovement(Player);
+                    PaladinRune5Step=0;PaladinRune5StepTime=Current.GetTimeSeconds();
+                }
                 if(Step.Action==ECampaignAction::Walk){ClearCampaignWalkPath();bCampaignWalkAction=false;}
                 if (bCombatAction) { ClearCampaignCombatMovement(Player); }
                 if (CampaignRoute->Map == 40 && Step.Action == ECampaignAction::Fly)
@@ -11338,6 +11447,13 @@ namespace
             else { Press(Player,EKeys::BackSpace); }
         }
 
+        bool NeedsPoisonRecovery(const ANativeWadPlayer& Player) const
+        {
+            return NativeWadReviewRecoveryPolicy::NeedsPoisonRecovery(Player.GetHealth(),Player.GetPoisonLevel(),
+                Player.GetEffectiveAttribute(NativeWadRules::ConstitutionAttribute),
+                (Player.GetResistanceMask()&NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Poison))!=0);
+        }
+
         bool NamedRestComplete(const ANativeWadPlayer& Player) const
         {
             return Player.GetHealth()==Player.GetMaxHealth()&&Player.GetMana()==Player.GetMaxMana()
@@ -11371,15 +11487,19 @@ namespace
             }
             Stop(Player);SetCombatStrafe(Player,0);
             if (bCombatBacking) { SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false; }
-            const bool bReserveLastCure=Current.GetMapName().EndsWith(TEXT("L22"))&&Player.GetItemCount(807)==1&&Player.GetPoisonLevel()<100;
-            if (Player.GetPoisonLevel()>0&&Player.GetItemCount(807)>0&&!bReserveLastCure)
+            const bool bPoisonDanger=NeedsPoisonRecovery(Player);
+            const bool bReserveLastCure=Current.GetMapName().EndsWith(TEXT("L22"))&&Player.GetItemCount(807)==1
+                &&Player.GetPoisonLevel()<100&&!bPoisonDanger;
+            const int32 Cure=Player.GetItemCount(807)>0&&!bReserveLastCure?807:
+                Player.GetItemCount(806)>0&&Player.GetPoisonLevel()>1&&bPoisonDanger?806:0;
+            if (Player.GetPoisonLevel()>0&&Cure)
             {
-                if (Player.GetReadyItem()!=807||Player.IsInventoryOpen()) { ReadyCampaignItem(Player,807); }
+                if (Player.GetReadyItem()!=Cure||Player.IsInventoryOpen()) { ReadyCampaignItem(Player,Cure); }
                 else { Press(Player,EKeys::LeftControl); }
                 return true;
             }
             if (Current.GetMapName().EndsWith(TEXT("L22"))&&Player.GetPoisonLevel()>0&&Player.GetMana()>1100
-                &&Player.GetOwnedEffectRemaining(TEXT("spell:81"))<15.0)
+                &&Player.HasRune(5)&&Player.HasRune(2)&&Player.GetOwnedEffectRemaining(TEXT("spell:81"))<15.0)
             { CastNamedBloodShield(Player,1050);return true; }
             if (Current.GetTimeSeconds()>=NamedRestLogTime)
             {
@@ -11465,12 +11585,12 @@ namespace
                 else{Press(Player,EKeys::LeftControl);}
                 return true;
             }
-            if(Player.GetHealth()<Player.GetMaxHealth()/2&&Player.GetMana()>NativeWadRules::RejuvenateCost)
+            if(Player.HasRune(4)&&Player.HasRune(5)&&Player.GetHealth()<Player.GetMaxHealth()/2&&Player.GetMana()>NativeWadRules::RejuvenateCost)
             {CastCampaignRejuvenate(Player);return true;}
             if(Player.HasRune(2)&&Player.HasRune(5)&&Player.GetMana()>1100
                 &&Player.GetOwnedEffectRemaining(TEXT("spell:81"))<15.0)
             {CastNamedBloodShield(Player,1050);return true;}
-            if(Player.GetHealth()<Player.GetMaxHealth()*3/4&&Player.GetMana()>NativeWadRules::RejuvenateCost)
+            if(Player.HasRune(4)&&Player.HasRune(5)&&Player.GetHealth()<Player.GetMaxHealth()*3/4&&Player.GetMana()>NativeWadRules::RejuvenateCost)
             {CastCampaignRejuvenate(Player);return true;}
             return false;
         }
@@ -11552,7 +11672,8 @@ namespace
             const auto Eligible=[&](ANativeWadGuardian& Enemy)
             {
                 if (Enemy.IsDefeated()||Enemy.IsHidden()||!Enemy.HasAcquiredTarget()||!Enemy.CanSeePlayer(Player)) { return false; }
-                if(NamedL22BookApproach(Current)&&(Enemy.GetSourceType()==46075||Enemy.GetSourceType()==33787))
+                if(NamedL22BookApproach(Current)&&(Enemy.GetSourceType()==46075||Enemy.GetSourceType()==33787)
+                    &&(Player.GetCharacterClass()!=NativeWadRules::PaladinClass||Player.HasRune(5)))
                 {return false;} // Control/pass this optional group; source book objective has no kill gate.
                 const double Distance=FVector::DistSquared2D(Player.GetActorLocation(),Enemy.GetActorLocation());
                 // Once retracing an actual walked curve, distant reacquisition
@@ -11658,11 +11779,16 @@ namespace
                 return true;
             }
             const int32 CureThreshold=Current.GetMapName().EndsWith(TEXT("L22"))&&Player.GetItemCount(807)==1?100:50;
-            if (Player.GetPoisonLevel()>=CureThreshold&&Player.GetItemCount(807)>0)
+            const bool bPoisonDanger=NeedsPoisonRecovery(Player);
+            const bool bReserveFullCure=Player.GetItemCount(807)==1&&CureThreshold==100
+                &&Player.GetPoisonLevel()<100&&!bPoisonDanger;
+            const int32 Cure=Player.GetItemCount(807)>0&&!bReserveFullCure?807:
+                Player.GetItemCount(806)>0&&Player.GetPoisonLevel()>1&&bPoisonDanger?806:0;
+            if ((Player.GetPoisonLevel()>=CureThreshold||bPoisonDanger)&&Cure)
             {
                 Stop(Player);SetCombatStrafe(Player,0);
                 if (bCombatBacking) { SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false; }
-                if (Player.GetReadyItem()!=807||Player.IsInventoryOpen()) { ReadyCampaignItem(Player,807); }
+                if (Player.GetReadyItem()!=Cure||Player.IsInventoryOpen()) { ReadyCampaignItem(Player,Cure); }
                 else { Press(Player,EKeys::LeftControl); }
                 return true;
             }
@@ -12423,7 +12549,7 @@ namespace
                     return Finish(&Player, TEXT("the authored L301 link did not bring the same player to the L531 spawn"));
                 }
                 Camera.Reset();
-                bWalking = false;
+                Stop(Player);
                 Advance(ERiverStage::Arrival);
                 UE_LOG(LogTemp, Display, TEXT("Verified L301 thing 304 travels to the original L531 spawn, with the same XP, health and ready starter weapon."));
             }
@@ -12742,7 +12868,11 @@ namespace
             if (!bRavineStarted)
             {
                 const FVector2D Start = bL22Journey ? FVector2D(2544, 2775) : FVector2D(-144, -232);
-                if (!Position.Equals(Start, 3.0) || Player.GetEquippedWeapon() != ExpectedTravelWeapon(Player))
+                const bool bSupplyResume=bNamedCampaign && bL22Journey && Current.GetMapName().EndsWith(TEXT("L31"))
+                    && Player.GetCharacterClass()==NativeWadRules::PaladinClass
+                    && FString(Current.URL.GetOption(TEXT("WadLoad="),TEXT("")))==TEXT("NativeWadPaladinL31SupplyEntrance");
+                if ((!Position.Equals(Start, 3.0) && !(bSupplyResume&&Position.Equals({3312,-244},16.0)))
+                    || Player.GetEquippedWeapon() != ExpectedTravelWeapon(Player))
                 {
                     return Finish(&Player, TEXT("the route requires the original player spawn with a ready starter weapon"));
                 }
@@ -12750,6 +12880,28 @@ namespace
                 {
                     Trail.Append(L31Trail, UE_ARRAY_COUNT(L31Trail));
                     Trail.Append(L31ExitTrail, UE_ARRAY_COUNT(L31ExitTrail));
+                    if (bNamedCampaign && Player.GetCharacterClass()==NativeWadRules::PaladinClass && !Player.HasRune(5))
+                    {
+                        // Original room 21 is accessible from the eastern
+                        // corridor, not through its one-sided western wall.
+                        // Insert after (3880,-488), beyond the timed plate.
+                        const FTrailStep Supplies[]={
+                            {ETrailAction::Walk,{3880,-244,0}}, {ETrailAction::Walk,{3312,-244,0},INDEX_NONE,{},nullptr,4.0},
+                            {ETrailAction::UseDoor,{3260,-244,65},50}, {ETrailAction::Walk,{3200,-244,0}},
+                            {ETrailAction::Walk,{3200,-96,0}}, {ETrailAction::Walk,{2848,-96,0}},
+                            {ETrailAction::Walk,{2848,104,0}}, {ETrailAction::Pickup,{2848,160,0},801},
+                            {ETrailAction::Walk,{2888,104,0}}, {ETrailAction::Pickup,{2888,152,0},806},
+                            {ETrailAction::Walk,{3042,-181,0},INDEX_NONE,{},nullptr,1.0},
+                            {ETrailAction::Pickup,{3042,-241,0},806},
+                            {ETrailAction::Walk,{3004,-181,0},INDEX_NONE,{},nullptr,1.0},
+                            {ETrailAction::Pickup,{3004,-240,0},806},
+                            {ETrailAction::Walk,{2848,104,0}}, {ETrailAction::Walk,{2848,-96,0}},
+                            {ETrailAction::Walk,{3200,-96,0}}, {ETrailAction::Walk,{3208,-244,0},INDEX_NONE,{},nullptr,4.0},
+                            {ETrailAction::UseDoor,{3260,-244,65},50},
+                            {ETrailAction::Walk,{3880,-244,0}}, {ETrailAction::Walk,{3880,-488,0}}};
+                        Trail.Insert(Supplies,UE_ARRAY_COUNT(Supplies),22);
+                        if (bSupplyResume) { NextPoint=24; }
+                    }
                 }
                 else
                 {
@@ -12760,6 +12912,11 @@ namespace
             }
             if (bNamedCampaign&&!bL22Journey&&!bNamedRavineRested&&NextPoint==0&&Current.GetMapName().EndsWith(TEXT("L531")))
             {
+                if (Player.GetCharacterClass() == NativeWadRules::PaladinClass && !bPaladinRavineArrivalSaved
+                    && Player.GetCharacterMovement()->IsMovingOnGround())
+                {
+                    bPaladinRavineArrivalSaved = Player.SaveWadCheckpoint(TEXT("NativeWadPaladinL531Arrival"));
+                }
                 if (RestNamedCharacter(Current,Player)) { RiverProgressTime=FPlatformTime::Seconds();return true; }
                 bNamedRavineRested=NamedRestComplete(Player);
                 if (bNamedRavineRested&&Player.SaveWadCheckpoint(TEXT("NativeWadNamedL531Review")))
@@ -12901,8 +13058,26 @@ namespace
             switch (Step.Action)
             {
             case ETrailAction::Walk:
-                bDone = WalkTo(Player, FVector2D(Step.Target));
+                bDone = WalkTo(Player, FVector2D(Step.Target),Step.AcceptanceRadius);
                 break;
+            case ETrailAction::Pickup:
+            {
+                Stop(Player);
+                if (!bTrailActionPressed)
+                { CampaignPickupCount=Player.GetItemCount(Step.Sector);bTrailActionPressed=true;CampaignNextUseTime=0.0; }
+                bDone=Player.GetItemCount(Step.Sector)==CampaignPickupCount+1;
+                if (!bDone && Current.GetTimeSeconds()>=CampaignNextUseTime)
+                {
+                    for (TActorIterator<ANativeWadPickup> Item(&Current);Item;++Item)
+                    {
+                        if (Item->GetItemType()==Step.Sector && FVector2D(Item->GetActorLocation()).Equals(FVector2D(Step.Target),1.0))
+                        { Aim(Player,Item->GetActorLocation());Press(Player,EKeys::E);break; }
+                    }
+                    CampaignNextUseTime=Current.GetTimeSeconds()+0.4;
+                }
+                if (bDone) { UE_LOG(LogTemp,Display,TEXT("Paladin collected original L31 supply %d at %s through ordinary E."),Step.Sector,*Step.Target.ToCompactString()); }
+                break;
+            }
             case ETrailAction::Leap:
             {
                 const FVector2D Direction = (FVector2D(Step.Target) - Step.Edge).GetSafeNormal();
@@ -12925,6 +13100,7 @@ namespace
                 }
                 break;
             }
+            case ETrailAction::UseDoor:
             case ETrailAction::Door:
             {
                 FVector2D Heights;
@@ -12936,13 +13112,24 @@ namespace
                 }
                 if (!bTrailActionPressed)
                 {
+                    if (Step.Action==ETrailAction::UseDoor && Step.Sector==50 && Heights.X==Heights.Y)
+                    {
+                        if (RestNamedCharacter(Current,Player)) { RiverProgressTime=FPlatformTime::Seconds();return true; }
+                        if (NextPoint==24 && NamedRestComplete(Player)
+                            && !Player.SaveWadCheckpoint(TEXT("NativeWadPaladinL31SupplyEntrance")))
+                        { return Finish(&Player,TEXT("could not save the actual recovered L31 supply-door approach")); }
+                    }
                     if (Heights.X != Heights.Y)
                     {
-                        return Finish(&Player, TEXT("the authored door was supposed to start closed"));
+                        if (Step.Action==ETrailAction::Door)
+                        { return Finish(&Player, TEXT("the authored door was supposed to start closed")); }
                     }
-                    Aim(Player, Step.Target);
-                    Press(Player, EKeys::E);
-                    bTrailActionPressed = true;
+                    else
+                    {
+                        Aim(Player, Step.Target);
+                        Press(Player, EKeys::E);
+                        bTrailActionPressed = true;
+                    }
                 }
                 if (bL22Journey && !bTrailArrived && Step.Sector == 59 && !bSavedOpeningDoor
                     && Heights.Y > Heights.X + 12.0 && Heights.Y < TrailDoor->OpenZ - 12.0)
@@ -17881,9 +18068,23 @@ namespace
             if (bNamedRavineResume)
             {
                 if (!Player->HasRestoredWadCheckpoint()) { return true; }
-                if (Player->GetCharacterName()!=TEXT("Loop9 Priest?")||Player->GetCharacterSlot()!=0)
+                const bool bPaladin = FParse::Param(FCommandLine::Get(), TEXT("WadReviewPaladin"));
+                if (Player->GetCharacterName()!=(bPaladin ? TEXT("Campaign Paladin") : TEXT("Loop9 Priest?"))
+                    ||Player->GetCharacterClass()!=(bPaladin ? NativeWadRules::PaladinClass : NativeWadRules::PriestClass)
+                    ||Player->GetCharacterSlot()!=0)
                 { return Finish(Player,TEXT("named ravine continuation lost its actual saved character")); }
                 RecordTownCharacter(*Player);bNamedRavineResume=false;
+                if (FString(Current->URL.GetOption(TEXT("WadLoad="),TEXT("")))==TEXT("NativeWadPaladinL22JugurthaApproach"))
+                {
+                    if (!bPaladin||!Current->GetMapName().EndsWith(TEXT("L22"))||Player->GetItemCount(NativeWadRules::JugurthaJournal)!=0)
+                    { return Finish(Player,TEXT("Paladin Jugurtha continuation lost its original pre-Journal state")); }
+                    int32 ApproachDoorPoint=INDEX_NONE;
+                    for (int32 I=0;I<UE_ARRAY_COUNT(L22TownRoute);++I)
+                    { if (L22TownRoute[I].Action==EL22Action::Door&&L22TownRoute[I].Sector==107) { ApproachDoorPoint=I;break; } }
+                    if (ApproachDoorPoint==INDEX_NONE||FVector2D::Distance(FVector2D(Player->GetActorLocation()),FVector2D(L22TownRoute[ApproachDoorPoint].Target))>64.0)
+                    { return Finish(Player,TEXT("Paladin Jugurtha continuation is not at its actual saved door approach")); }
+                    NextPoint=ApproachDoorPoint;RiverProgressTime=FPlatformTime::Seconds();bPaladinJournalApproachSaved=true;
+                }
                 if(bL22FinishResume)
                 {
                     const TActorIterator<ANativeWadLevel> Level(Current);FVector2D Passage(0,0),Gate(0,0);
@@ -17932,8 +18133,8 @@ namespace
                     { return Finish(Player,TEXT("saved L31 continuation lost its completed startup lift")); }
                     bObservedStartupLiftTop=bObservedStartupLiftReturn=true;
                 }
-                UE_LOG(LogTemp,Display,TEXT("Resumed the actual earned named L531 checkpoint: XP%d, HP%d, MP%d, wallet%lld; no supplied state."),
-                    Player->GetExperience(),Player->GetHealth(),Player->GetMana(),WalletBeforeTravel);
+                UE_LOG(LogTemp,Display,TEXT("Resumed the actual earned named %s checkpoint: XP%d, HP%d, MP%d, wallet%lld; no supplied state."),
+                    *Current->GetMapName(),Player->GetExperience(),Player->GetHealth(),Player->GetMana(),WalletBeforeTravel);
             }
             if (bJournalPickupReview) { return TickJournalPickup(*Current, *Player); }
             if (bWardZeroReview) { return TickWardZero(*Current, *Player); }
@@ -18040,8 +18241,9 @@ namespace
                 if (!Saved) { return Finish(Player,TEXT("named canonical checkpoint is missing")); }
                 const FURL URL(nullptr,*(Saved->LevelPackage+TEXT("?")+Saved->PlayerOptions),TRAVEL_Absolute);
                 const auto* Travel=Player->GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
-                if (!Travel || Player->GetCharacterName()!=TEXT("Loop9 Priest?") || Player->GetCharacterSlot()!=0
-                    ||Player->GetCharacterClass()!=4 ||Player->GetCharacterLevel()<2 ||Player->GetExperience()!=FCString::Atoi(URL.GetOption(TEXT("WadXP="),TEXT("-1")))
+                const bool bPaladin=FParse::Param(FCommandLine::Get(),TEXT("WadReviewPaladin"));
+                if (!Travel || Player->GetCharacterName()!=(bPaladin?TEXT("Campaign Paladin"):TEXT("Loop9 Priest?")) || Player->GetCharacterSlot()!=0
+                    ||Player->GetCharacterClass()!=(bPaladin?NativeWadRules::PaladinClass:NativeWadRules::PriestClass) ||Player->GetCharacterLevel()<2 ||Player->GetExperience()!=FCString::Atoi(URL.GetOption(TEXT("WadXP="),TEXT("-1")))
                     ||Player->GetCharacterLevel()!=FCString::Atoi(URL.GetOption(TEXT("WadLevel="),TEXT("-1")))
                     ||Player->GetMaxHealth()!=FCString::Atoi(URL.GetOption(TEXT("WadMaxHealth="),TEXT("-1")))
                     ||Player->GetMaxMana()!=FCString::Atoi(URL.GetOption(TEXT("WadMaxMana="),TEXT("-1")))
@@ -18765,6 +18967,8 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     }
     if (Mode == TEXT("namedquestl531") || Mode == TEXT("namedquestl31") || Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal") || bL22Crossing || bL22Finish)
     { Review->NamedStage=6;Review->bNamedSuppliesPrepared=true;Review->bNamedRavineRested=true;Review->bNamedRavineResume=true; }
+    if (Mode == TEXT("namedquestl531") && FParse::Param(FCommandLine::Get(), TEXT("WadReviewPaladin")))
+    { Review->bNamedRavineRested = false; }
     if (Mode == TEXT("namedquestl31")) { Review->bNamedL31Rested=true; }
     if (Mode == TEXT("namedquestl22") || Mode == TEXT("namedquestl22journal") || bL22Crossing || bL22Finish) { Review->bNamedL22Rested=true;Review->bL22Journey=false; }
     Review->bL22FinishReview=bL22Finish;Review->bL22FinishResume=bL22Finish;

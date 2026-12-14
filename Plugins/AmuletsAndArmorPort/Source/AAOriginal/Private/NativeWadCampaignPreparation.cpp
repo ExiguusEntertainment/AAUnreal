@@ -38,7 +38,7 @@ namespace NativeWadCampaignPreparation
             if(I.StockTier==INDEX_NONE||I.StockTier>Tier){B.bStockAvailable=false;B.Reason=FString::Printf(TEXT("required source item %d is locked at stock tier %d"),Type,I.StockTier);}
         };
         if(Quest==6&&(NativeWadRules::SchoolForClass(Class)!=NativeWadRules::ESpellSchool::Cleric||!LavaRunes))
-        {B.bPrerequisitesReady=false;B.Reason=TEXT("Destruction controller requires an actual Cleric character with Lavawalk runes 4/7/5");return B;}
+        {B.bPrerequisitesReady=false;B.Reason=TEXT("Destruction controller requires an actual Cleric character with Lavawalk runes 2/1/5");return B;}
         bool OwnedMelee=false;
         for(const auto& I:Items){if(I.Count>0&&I.bPermitted&&I.bMelee&&I.WeaponDamage>0){OwnedMelee=true;break;}}
         if(!OwnedMelee)
@@ -151,7 +151,7 @@ namespace NativeWadCampaignPreparation
             TArray<FItem> Items;if(const auto* C=UNativeWadHudData::LoadCatalog())
             {for(const auto& Row:C->ItemDetails){const auto* Tier=Town.StoreStock.Find(Row.Key);const auto& D=Row.Value;
                 Items.Add({Row.Key,P.GetItemCount(Row.Key),D.ValueCopper,Tier?*Tier:INDEX_NONE,D.WeaponDamage,P.CanUseWadItem(Row.Key),D.HitFrame>0&&D.WeaponDamage>0});}}
-            Basket=BuildBasket(Target,P.GetCharacterClass(),T.Quest.ShopTier,P.HasRune(4)&&P.HasRune(7)&&P.HasRune(5),Items);
+            Basket=BuildBasket(Target,P.GetCharacterClass(),T.Quest.ShopTier,P.HasRune(2)&&P.HasRune(1)&&P.HasRune(5),Items);
             NativeWadPreparationPolicy::FAssessment A;A.WalletCopper=Wallet;A.BankCopper=Bank;A.MissingItemCostCopper=Basket.CostCopper;
             A.bRequiredStockAvailable=Basket.bStockAvailable;A.bPrerequisitesReady=Basket.bValid&&Basket.bPrerequisitesReady;
             A.CompletedReplays=Replays;A.bPreviousReplaySucceeded=PreviousSucceeded;A.PreviousDeficitCopper=PreviousDeficit;

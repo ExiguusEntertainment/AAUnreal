@@ -1,0 +1,5 @@
+﻿[2026.12.14-07.40.37:673][  1]LogTemp: Display: Resumed the actual earned named L31 checkpoint: XP18111, HP2930, MP2880, wallet116; no supplied state.
+[2026.12.14-07.45.56:705][ 16]LogTemp: Display: Paladin collected original L22 Thing 93 full poison cure through ordinary E before the Journal.
+[2026.12.14-07.45.57:168][252]LogTemp: Display: Used WAD item 807. Health 1749 -> 1749, food 1182 -> 1182.
+[2026.12.14-07.45.57:934][610]LogTemp: Display: WAD player defeated at V(X=-1716.21, Y=2052.58, Z=225.15) by 343 damage; poison 77, flight 0.00 seconds.
+[2026.12.14-07.45.57:949][610]LogTemp: Error: Native WAD walk review failed at stage 0, point 90 (X=-1716.215 Y=2052.584 Z=225.150): L22 lost its native level or living player
