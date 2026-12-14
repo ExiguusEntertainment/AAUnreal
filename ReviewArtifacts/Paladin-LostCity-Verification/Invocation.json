@@ -1,0 +1,16 @@
+{
+    "pid":  49616,
+    "name":  "LostCityDoor73",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinLostCityDoor73",
+    "map":  "/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown4Review",
+    "mode":  "lostcitypreparedchain",
+    "copiedFrom":  "Loop13-PaladinTempleReserve71",
+    "startedUtc":  "2026-12-14T11:58:43.7773606Z",
+    "source":  "feabb6ccb665775c4c3f3b4ffecf1cc38ae7b720",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "1D2E1CCEA1F83AB0794177074D6319B06A0F2755A02B82CB3F24E1EFDE88452E"
+}

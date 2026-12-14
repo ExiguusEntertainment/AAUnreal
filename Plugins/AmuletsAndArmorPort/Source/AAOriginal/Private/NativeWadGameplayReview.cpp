@@ -10690,6 +10690,10 @@ namespace
                     : CampaignRoute->Map == 61 ? 400.0 : 200.0;
                 if (!Nearby || Nearby->GetWorld() != &Current || Nearby->GetSourceType() != ThreatType
                     || Nearby->IsDefeated() || Nearby->IsHidden()
+                    // L73 timed doors can close during a fight. Release a
+                    // screened target so the pending Walk/CrossDoor can open
+                    // the ordinary door before trying melee again.
+                    || (CampaignRoute->Map==73 && !Nearby->CanSeePlayer(Player))
                     || FVector::DistSquared2D(Nearby->GetActorLocation(), Location) > FMath::Square(CombatRetentionRadius)
                     || FMath::Abs(Nearby->GetActorLocation().Z - Location.Z) >= (CampaignRoute->Map == 61 ? 120.0 : 45.0))
                 {

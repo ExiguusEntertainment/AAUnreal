@@ -1,0 +1,7 @@
+﻿[2026.12.14-12.00.39:834][775]LogTemp: Display: Verified campaign arrival at L32.
+[2026.12.14-12.01.04:855][660]LogTemp: Display: Verified campaign arrival at L71.
+[2026.12.14-12.01.17:212][826]LogTemp: Display: Verified campaign arrival at L70.
+[2026.12.14-12.01.49:165][436]LogTemp: Display: Verified campaign arrival at L61.
+[2026.12.14-12.02.34:188][645]LogTemp: Display: Verified campaign arrival at L40.
+[2026.12.14-12.03.06:979][125]LogTemp: Error: Native WAD walk review failed at stage 0, point 49 (X=-40.727 Y=333.980 Z=727.100): L40 mana rest failed (4): mana 525/5200, target 5000, regeneration 107 per six seconds, elapsed 42.0, budget 270.0.
+[2026.12.14-12.03.06:980][126]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)
