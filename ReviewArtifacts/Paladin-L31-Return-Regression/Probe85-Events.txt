@@ -1,0 +1,23 @@
+﻿LogInit: Command Line: /Game/Maps/L31?WadLoad=NativeWadCampaignFailureReview -game -unattended -nosound -NoEOS -NoZenAutoLaunch=127.0.0.1:8558 -nullrhi -ddc=InstalledNoZenLocalFallback -WadReviewLogicalTownViewport -FixedSeed -benchmark -UseFixedTimeStep -FPS=60 -WadReviewFireWand -TestExit="Native WAD port review finished" -UserDir=F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinL31ReturnCombat85 -abslog=F:\lshields\UnrealAA\UnrealAA\Saved\Logs\Paladin-L31ReturnCombat85.log -ExecCmds="AA.ExportNativeWadPortReview namedquestl31 F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinL31ReturnCombat85/Proof/Final.png 512" -WadReviewPaladin -WadReviewL31ReturnProbe -WadReviewL31ReturnCombat -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+[2026.12.14-13.40.02:830][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L31.
+[2026.12.14-13.40.02:849][  1]LogTemp: Display: L31 return probe: normal WalkTo to the actual recorded anchor only; no actor placement, resources, or puzzle changes.
+[2026.12.14-13.40.02:849][  1]LogTemp: Display: L31 return probe sweep: blocked 1 actor NativeWadGuardian_2 component CollisionCylinder impact V(X=2927.26, Y=-97.38, Z=31.83) normal V(X=-0.81, Y=0.58) distance 0.1001 initial 0; player V(X=2919.03, Y=-91.52, Z=29.15) velocity V(0) W0 A0 S0 D0.
+[2026.12.14-13.40.02:849][  1]LogTemp: Display: L31 return probe creature: Druid type 1019 HP 2000 defeated 0 hidden 0 acquired 0 sight 1 position V(X=2943.56, Y=-108.97, Z=33.65).
+[2026.12.14-13.40.02:849][  1]LogTemp: Display: Named quest combat Druid/type1019: enemyHP2000 playerHP935 mana2870 poison0, playerV(X=2919.03, Y=-91.52, Z=29.15) targetV(X=2943.56, Y=-108.97, Z=33.65).
+[2026.12.14-13.40.02:849][  1]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready204 inventory0, returnpoints1.
+[2026.12.14-13.40.02:923][ 38]LogTemp: Display: WAD melee hit: raw damage 335, critical=0.
+[2026.12.14-13.40.03:018][ 97]LogTemp: Display: WAD melee hit: raw damage 204, critical=0.
+[2026.12.14-13.40.03:117][156]LogTemp: Display: WAD melee hit: raw damage 272, critical=0.
+[2026.12.14-13.40.03:214][215]LogTemp: Display: WAD melee hit: raw damage 270, critical=0.
+[2026.12.14-13.40.03:312][274]LogTemp: Display: WAD melee hit: raw damage 244, critical=0.
+[2026.12.14-13.40.03:355][301]LogTemp: Display: Named quest combat Druid/type1019: enemyHP675 playerHP935 mana2870 poison0, playerV(X=2884.13, Y=-66.69, Z=29.15) targetV(X=2943.56, Y=-108.97, Z=33.65).
+[2026.12.14-13.40.03:355][302]LogTemp: Display: Named movement: velocityV(0) W0/A0/S0/D0, cached forward0/back0/strafe0, ready204 inventory0, returnpoints1.
+[2026.12.14-13.40.03:404][333]LogTemp: Display: WAD melee hit: raw damage 252, critical=0.
+[2026.12.14-13.40.03:500][392]LogTemp: Display: WAD melee hit: raw damage 289, critical=0.
+[2026.12.14-13.40.03:597][451]LogTemp: Display: Released source creature treasure: type 822, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.14-13.40.03:597][451]LogTemp: Display: Defeated the authored Druid.
+[2026.12.14-13.40.03:597][451]LogTemp: Display: WAD melee hit: raw damage 326, critical=0.
+[2026.12.14-13.40.03:641][476]LogTemp: Display: Verified L31 return probe reached actual recorded anchor within 8 units after 7.917 simulated seconds at V(X=2920.26, Y=-92.39, Z=29.15).
+[2026.12.14-13.40.03:641][477]LogTemp: Display: Native WAD port review finished
+[2026.12.14-13.40.03:642][478]LogExit: Display: **** TestExit: Native WAD port review finished ****
+[2026.12.14-13.40.03:643][478]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

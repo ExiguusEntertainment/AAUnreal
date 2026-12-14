@@ -1,0 +1,64 @@
+﻿{
+    "passed":  false,
+    "complete":  false,
+    "fresh_campaign_complete":  false,
+    "reload_verified":  false,
+    "source_commit":  "446368e13df80ebc55fafd16ff4f364233dae167",
+    "scope":  "Failed single empty-profile packaged Paladin campaign02. Correctly observes L31 startup lift during normal defeat recovery; later fails final named-combat retrace waypoint at L31point27.",
+    "original_invocation_sha256":  "57DC1FF2E0883D4313C012AFEF80AADEF10D48349A0650CD0F9D6D53A088E5B3",
+    "original_process_record_sha256":  "7EB3F9A548189C18B36B5C0A38E312D4E51E46BFFD2C2208EE1EBB475C8195A2",
+    "original_typed_state_sha256":  "25BA0E53EBF2CA0E24EBAD5E94D9EAA807D47393BA1865CB64D708440024EE75",
+    "typed_state_schema":  3,
+    "typed_state_passed":  false,
+    "typed_state_complete":  false,
+    "typed_state_error":  "",
+    "typed_state_observed_maps":  [
+                                      30,
+                                      301,
+                                      531,
+                                      31
+                                  ],
+    "typed_state_quest_returns":  0,
+    "typed_state_observed_defeats":  [
+                                         {
+                                             "quest":  0,
+                                             "run":  0,
+                                             "map":  31,
+                                             "revived":  true,
+                                             "xp":  13855,
+                                             "wallet_after_defeat":  0,
+                                             "bank":  0,
+                                             "wallet_after_revival":  0
+                                         }
+                                     ],
+    "startup_lift_timing_passed":  true,
+    "startup_lift_verified_utc":  "2026-12-14T13:20:27.578Z",
+    "startup_lift_original_top_time_seconds":  3,
+    "startup_lift_original_return_time_seconds":  9,
+    "normal_recovery_completed_utc":  "2026-12-14T13:20:44.090Z",
+    "actual_drops_recovered":  13,
+    "reload_or_puzzle_reset_used":  false,
+    "actual_recovery_checkpoint_saved_utc":  "2026-12-14T13:20:44.122Z",
+    "terminal_map":  31,
+    "terminal_action":  27,
+    "terminal_player_position":  [
+                                     2919.032,
+                                     -91.523,
+                                     29.15
+                                 ],
+    "last_recorded_retrace_target":  [
+                                         2926.757,
+                                         -97.012
+                                     ],
+    "remaining_retrace_samples":  1,
+    "last_target_distance":  9.4764564,
+    "terminal_error":  "normal combat-path return stopped moving; inspect its last logged target",
+    "first_terminal_error_utc":  "2026-12-14T13:21:25.714Z",
+    "last_retrace_health":  1767,
+    "last_retrace_mana":  2870,
+    "no_progress_bound_seconds":  10,
+    "native_obstruction_cause_proven":  false,
+    "no_progress_observer_note":  "Final logs do not identify the obstructing component. Do not claim a specific wall, capsule or input cause from this evidence alone.",
+    "process_exited_normally":  true,
+    "selected_event_count":  20
+}

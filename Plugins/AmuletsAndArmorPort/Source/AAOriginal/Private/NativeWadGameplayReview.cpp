@@ -2524,6 +2524,9 @@ namespace
         bool bRavineStarted = false;
         bool bTrailArrived = false;
         bool bL22Journey = false;
+        bool bL31ReturnProbe = false;
+        double L31ReturnProbeStarted = -1.0;
+        bool bL31ReturnProbeTraceLogged = false;
         bool bObservedStartupLiftTop = false;
         bool bObservedStartupLiftReturn = false;
         bool bTrailActionPressed = false;
@@ -2794,16 +2797,27 @@ namespace
             if (Offset.SizeSquared() < FMath::Square(AcceptanceRadius))
             {
                 Stop(Player);
+                if (AcceptanceRadius<=8.0 && !Player.CanFly() && Player.GetCharacterMovement()->IsMovingOnGround())
+                { Player.GetCharacterMovement()->StopMovementImmediately(); }
                 return true;
             }
             if (AcceptanceRadius <= 8.0
                 && !Player.CanFly() && Player.GetCharacterMovement()->IsMovingOnGround()
                 && Offset.SizeSquared() < FMath::Square(24.0))
             {
-                // Tight arrival radii can be smaller than the running
-                // turning radius. Release and re-press W for short grounded
-                // approach strides instead of orbiting the pending goal.
-                Stop(Player);
+                // Releasing and pressing W every frame also resets velocity
+                // every frame. Use ordinary physics input with a short desired
+                // velocity instead of stalling just outside a tiny arrival.
+                Stop(Player,false);
+                if (Player.IsInventoryOpen() || Player.IsParalyzed()) { return false; }
+                auto* Movement=Player.GetCharacterMovement();
+                const FVector2D Desired=Offset.GetClampedToMaxSize(Movement->GetMaxSpeed()/6.0)*6.0;
+                const FVector2D Error=Desired-FVector2D(Player.GetVelocity());
+                const double Acceleration=FMath::Max(1.0,double(Movement->GetMaxAcceleration())
+                    *FMath::Max(0.001f,Player.GetWorld()->GetDeltaSeconds()));
+                Player.GetController()->SetControlRotation(FVector(Offset,0).Rotation());
+                Player.AddMovementInput(FVector(Error.GetSafeNormal(),0),FMath::Min(1.0,Error.Size()/Acceleration));
+                return false;
             }
             if (Player.CanFly() && CampaignRoute && (CampaignRoute->Map == 40
                 || (CampaignRoute->Map == 44 && NextPoint >= 31)))
@@ -12258,9 +12272,40 @@ namespace
             const TActorIterator<ANativeWadLevel> CombatLevel(&Current);
             const int32 RouteToken=NextPoint+(bRiverReview?10000*int32(RiverStage):0);
             if(NamedCombatWalk.IsEmpty()){bNamedCombatReturning=false;}
+            ANativeWadGuardian* ReturnBlocker=nullptr;
+            if (bNamedCombatReturning&&!NamedCombatWalk.IsEmpty())
+            {
+                const FVector Start=Player.GetActorLocation();
+                const FVector Goal(NamedCombatWalk.Last(),Start.Z);
+                const auto* Capsule=Player.GetCapsuleComponent();
+                FCollisionQueryParams Query(SCENE_QUERY_STAT(NamedReturnInterceptor),false,&Player);
+                FHitResult Hit;
+                if (Current.SweepSingleByChannel(Hit,Start,Start+(Goal-Start).GetClampedToMaxSize(64.0),
+                    FQuat::Identity,ECC_Pawn,Capsule->GetCollisionShape(),Query,
+                    FCollisionResponseParams(Capsule->GetCollisionResponseToChannels())))
+                {
+                    auto* Blocker=Cast<ANativeWadGuardian>(Hit.GetActor());
+                    if (Blocker&&!Blocker->IsDefeated()&&!Blocker->IsHidden()
+                        &&FVector::Dist2D(Start,Blocker->GetActorLocation())<84.0)
+                    {
+                        const FVector View=Player.GetPawnViewLocation();
+                        const FVector Target=Blocker->GetActorLocation()+FVector::UpVector
+                            *Blocker->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.65;
+                        FHitResult Melee;
+                        Current.LineTraceSingleByChannel(Melee,View,View+(Target-View).GetClampedToMaxSize(78.0),ECC_Visibility,Query);
+                        if (Melee.GetActor()==Blocker) { ReturnBlocker=Blocker; }
+                    }
+                }
+            }
             const auto Eligible=[&](ANativeWadGuardian& Enemy)
             {
-                if (Enemy.IsDefeated()||Enemy.IsHidden()||!Enemy.HasAcquiredTarget()||!Enemy.CanSeePlayer(Player)) { return false; }
+                if (Enemy.IsDefeated()||Enemy.IsHidden()) { return false; }
+                // A living body may block the recorded return even after it
+                // loses acquisition or was deferred during a distant chase.
+                // Only an actual capsule obstruction in normal melee reach
+                // overrides those pursuit filters; fight it without moving it.
+                if (&Enemy==ReturnBlocker) { return true; }
+                if (!Enemy.HasAcquiredTarget()||!Enemy.CanSeePlayer(Player)) { return false; }
                 if (Player.GetCharacterClass()==PaladinClass&&!Player.HasRune(5)&&Enemy.GetSourceType()==46075
                     &&!bPaladinJournalSupplyDone) { return false; } // Collect the original room cure before fighting Jugurtha.
                 if(NamedL22BookApproach(Current)&&(Enemy.GetSourceType()==46075||Enemy.GetSourceType()==33787)
@@ -12335,7 +12380,7 @@ namespace
                         &&Enemy->CanSeePlayer(Player)) { Threat=*Enemy;NamedCombatTarget=Threat;break; }
                 }
             }
-            if (Threat&&ControlInsteadOfChase(*Threat)&&CanConfuse)
+            if (Threat&&Threat!=ReturnBlocker&&ControlInsteadOfChase(*Threat)&&CanConfuse)
             {
                 if(InitialMap)
                 {
@@ -18643,6 +18688,58 @@ namespace
             }
             if(bIntegratedPreparationReview&&Current->URL.HasOption(TEXT("WadLoad"))&&!Player->HasRestoredWadCheckpoint())
             {return true;}
+            if (bL31ReturnProbe)
+            {
+                if (!Player->HasRestoredWadCheckpoint()) { return true; }
+                if (!Current->GetMapName().EndsWith(TEXT("L31")) || Player->IsDefeated()
+                    || Player->IsInventoryOpen() || Player->IsParalyzed())
+                { return Finish(Player,TEXT("L31 return probe lost its living, unpaused original movement state")); }
+                const double ProbeNow=Current->GetTimeSeconds();
+                const FVector2D Goal(2926.757,-97.012);
+                if (L31ReturnProbeStarted<0.0)
+                {
+                    if (FVector2D::Distance(FVector2D(Player->GetActorLocation()),FVector2D(2919.032,-91.523))>2.0)
+                    { return Finish(Player,TEXT("L31 return probe requires the actual saved failure position")); }
+                    L31ReturnProbeStarted=ProbeNow;
+                    UE_LOG(LogTemp,Display,TEXT("L31 return probe: normal WalkTo to the actual recorded anchor only; no actor placement, resources, or puzzle changes."));
+                }
+                if (!bL31ReturnProbeTraceLogged)
+                {
+                    const auto* Capsule=Player->GetCapsuleComponent();
+                    FHitResult Hit;
+                    FCollisionQueryParams Query(SCENE_QUERY_STAT(L31ReturnProbe),false,Player);
+                    Query.bFindInitialOverlaps=true;
+                    const FCollisionResponseParams Responses(Capsule->GetCollisionResponseToChannels());
+                    const FVector Start=Player->GetActorLocation();
+                    const bool Blocked=Current->SweepSingleByChannel(Hit,Start,FVector(Goal,Start.Z),FQuat::Identity,
+                        ECC_Pawn,FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(),Capsule->GetScaledCapsuleHalfHeight()),Query,Responses);
+                    UE_LOG(LogTemp,Display,TEXT("L31 return probe sweep: blocked %d actor %s component %s impact %s normal %s distance %.4f initial %d; player %s velocity %s W%d A%d S%d D%d."),
+                        Blocked,*GetNameSafe(Hit.GetActor()),*GetNameSafe(Hit.GetComponent()),*Hit.ImpactPoint.ToCompactString(),
+                        *Hit.ImpactNormal.ToCompactString(),Hit.Distance,Hit.bStartPenetrating,*Start.ToCompactString(),*Player->GetVelocity().ToCompactString(),
+                        Controller->IsInputKeyDown(EKeys::W),Controller->IsInputKeyDown(EKeys::A),Controller->IsInputKeyDown(EKeys::S),Controller->IsInputKeyDown(EKeys::D));
+                    if (const auto* Blocker=Cast<ANativeWadGuardian>(Hit.GetActor()))
+                    {
+                        UE_LOG(LogTemp,Display,TEXT("L31 return probe creature: %s type %d HP %d defeated %d hidden %d acquired %d sight %d position %s."),
+                            *Blocker->GetEncounterName(),Blocker->GetSourceType(),Blocker->GetEncounterHealth(),Blocker->IsDefeated(),
+                            Blocker->IsHidden(),Blocker->HasAcquiredTarget(),Blocker->CanSeePlayer(*Player),*Blocker->GetActorLocation().ToCompactString());
+                    }
+                    bL31ReturnProbeTraceLogged=true;
+                    if (FParse::Param(FCommandLine::Get(),TEXT("WadReviewL31ReturnCombat")))
+                    { NamedCombatWalk.Add(Goal);bNamedCombatReturning=true;NextPoint=27; }
+                }
+                const bool bCombatProbe=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL31ReturnCombat"));
+                if (bCombatProbe) { HandleNamedQuestCombat(*Current,*Player); }
+                if (bCombatProbe ? NamedCombatWalk.IsEmpty() : WalkTo(*Player,Goal,8.0))
+                {
+                    Stop(*Player);
+                    UE_LOG(LogTemp,Display,TEXT("Verified L31 return probe reached actual recorded anchor within 8 units after %.3f simulated seconds at %s."),
+                        ProbeNow-L31ReturnProbeStarted,*Player->GetActorLocation().ToCompactString());
+                    return Finish(Player);
+                }
+                if (ProbeNow-L31ReturnProbeStarted>=(bCombatProbe?90.0:10.0))
+                { Stop(*Player);return Finish(Player,TEXT("L31 return probe did not reach the original anchor within its bounded movement/combat interval")); }
+                return true;
+            }
             // Sector animation continues during death and normal recovery.
             // Keep its strict startup observations running on that same clock.
             if (!ObserveL31StartupLift(*Current,*Player)) { return false; }
@@ -19279,6 +19376,14 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
         : Mode == TEXT("undeadpreparedchain") ? 3 : Mode == TEXT("lostcitypreparedchain") ? 5 : 6;
     const bool bIntegratedPreparation=bAndrewPreparationReview||bTemplePreparation||Mode==TEXT("elmorepreparedchain")
         ||Mode==TEXT("undeadpreparedchain")||Mode==TEXT("lostcitypreparedchain")||bDestructionPreparation||Mode==TEXT("integratedpreparation");
+    const bool bL31ReturnProbe=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL31ReturnProbe"));
+    if (bL31ReturnProbe)
+    {
+        FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
+        if (Mode!=TEXT("namedquestl31") || !World || !World->GetMapName().EndsWith(TEXT("L31"))
+            || !FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13"))
+            || FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadCampaignFailureReview")) { return false; }
+    }
     const bool bL22RecoveryDiagnostic=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL22Recovery"));
     if(bL22RecoveryDiagnostic)
     {
@@ -19558,6 +19663,7 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     // Priest baseline. Individual movement, recovery and retry guards remain.
     Review->WholeCampaignTimeout=FParse::Param(FCommandLine::Get(),TEXT("WadReviewPaladin"))?10800.0:3600.0;
     Review->bL22RecoveryDiagnostic=bL22RecoveryDiagnostic;
+    Review->bL31ReturnProbe=bL31ReturnProbe;
     Review->bIntegratedPreparationReview=bIntegratedPreparation;
     Review->bFundingPreparationOnlyReview=Mode==TEXT("integratedpreparation");
     Review->IntegratedPreparationTarget=PreparationReviewTarget;

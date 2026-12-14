@@ -1,0 +1,17 @@
+{
+    "pid":  70240,
+    "name":  "L31ReturnCombat85",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL31ReturnCombat85",
+    "map":  "/Game/Maps/L31?WadLoad=NativeWadCampaignFailureReview",
+    "mode":  "namedquestl31",
+    "copiedFrom":  "Loop13-Paladin-Full-20261214-02Profile",
+    "startedUtc":  "2026-12-14T13:39:54.2410263Z",
+    "source":  "446368e13df80ebc55fafd16ff4f364233dae167",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+                           "-WadReviewL31ReturnProbe",
+                           "-WadReviewL31ReturnCombat"
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "077311DCA7C9AACF01FCDE9F9A6A35DA372369E2A4FB2178CE1286D4E91938A8"
+}

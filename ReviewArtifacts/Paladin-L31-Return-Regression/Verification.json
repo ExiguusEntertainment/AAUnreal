@@ -1,0 +1,47 @@
+﻿{
+    "passed":  false,
+    "scope":  "Focused diagnostic probe84 from the actual fresh02 failure checkpoint. Tiny grounded WalkTo steering alone did not reach the previously recorded anchor.",
+    "invocation_source_commit":  "446368e13df80ebc55fafd16ff4f364233dae167",
+    "tested_working_tree":  true,
+    "native_module_sha256":  "E22E6F4D65FC7BA8AA6F5FCF0171695419B42076AB66E9F6AA5F9F2ABE24D764",
+    "invocation_sha256":  "CE33B0C7A5E89D77D53D96EB5D87D483ED662961B35BFBEC56E70A0C2F16830B",
+    "source_failure_checkpoint":  "Saved/Loop13-Paladin-Full-20261214-02Profile/Saved/SaveGames/NativeWadCampaignFailureReview.sav",
+    "source_failure_checkpoint_sha256":  "1BDD283671B848F4F17D32A759E27E6882DDC54CEAEAD5106801F9691FAC3F71",
+    "copied_failure_checkpoint_sha256":  "1BDD283671B848F4F17D32A759E27E6882DDC54CEAEAD5106801F9691FAC3F71",
+    "player_position":  [
+                            2919.032,
+                            -91.523,
+                            29.15
+                        ],
+    "original_anchor":  [
+                            2926.757,
+                            -97.012
+                        ],
+    "sweep_blocked":  true,
+    "sweep_actor":  "NativeWadGuardian_2",
+    "sweep_component":  "CollisionCylinder",
+    "sweep_distance":  0.1001,
+    "sweep_initial_overlap":  false,
+    "sweep_impact":  [
+                         2927.26,
+                         -97.38,
+                         31.83
+                     ],
+    "player_velocity_zero":  true,
+    "held_keys_at_diagnostic":  [
+                                    "W0",
+                                    "A0",
+                                    "S0",
+                                    "D0"
+                                ],
+    "actor_health_known":  false,
+    "actor_source_type_known":  false,
+    "failure_bound_simulated_seconds":  10,
+    "failure_utc":  "2026-12-14T13:36:03.100Z",
+    "terminal_error":  "L31 return probe did not reach the original anchor within ten simulated seconds",
+    "actor_placement_or_resource_grants_used":  false,
+    "process_exited_normally":  true,
+    "campaign_complete":  false,
+    "reload_verified":  false,
+    "next_probe_success_claim":  false
+}

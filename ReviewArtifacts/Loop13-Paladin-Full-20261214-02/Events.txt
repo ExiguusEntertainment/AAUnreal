@@ -1,0 +1,20 @@
+﻿[2026.12.14-13.19.37:009][117]LogTemp: Display: Defeated the authored Druid.
+[2026.12.14-13.19.40:854][996]LogTemp: Display: Defeated the authored Druid.
+[2026.12.14-13.20.26:788][481]LogTemp: Display: Fresh campaign continued into L31 with the same character.
+[2026.12.14-13.20.27:289][839]LogTemp: Display: WAD player defeated at V(X=2544.00, Y=2775.00, Z=213.00) by 148 damage; poison 74, flight 0.00 seconds.
+[2026.12.14-13.20.27:303][840]LogTemp: Display: Campaign defeat at L31 pending point 0: 13 actual new drops; grounded recovery supported=1.
+[2026.12.14-13.20.27:578][ 21]LogTemp: Display: Verified L31 startup lift 136 reached Z188 after 3s and returned to Z88 after 9s.
+[2026.12.14-13.20.44:090][278]LogTemp: Display: Campaign normal recovery complete at L31: actual drops retrieved and original equipment restored; resuming pending point 0 without a reload or puzzle reset.
+[2026.12.14-13.20.44:122][279]LogTemp: Display: Saved actual named first-quest L31 recovery after observing original startup lift timing.
+[2026.12.14-13.20.47:210][204]LogTemp: Display: Defeated the authored Druid.
+[2026.12.14-13.20.50:297][198]LogTemp: Display: Defeated the authored Druid.
+[2026.12.14-13.21.22:564][718]LogTemp: Display: Defeated the authored Druid.
+[2026.12.14-13.21.22:826][895]LogTemp: Display: Defeated the authored Druid.
+[2026.12.14-13.21.22:961][979]LogTemp: Display: Named combat return point27 toX=3174.227 Y=-270.349 fromV(X=3167.27, Y=-264.37, Z=29.15), remaining227 HP2574 MP2870.
+[2026.12.14-13.21.23:888][581]LogTemp: Display: Named combat return point27 toX=3077.947 Y=-152.521 fromV(X=3079.74, Y=-161.07, Z=29.15), remaining99 HP2452 MP2870.
+[2026.12.14-13.21.24:861][181]LogTemp: Display: Named combat return point27 toX=2926.757 Y=-97.012 fromV(X=2919.01, Y=-91.55, Z=29.15), remaining1 HP1767 MP2870.
+[2026.12.14-13.21.25:714][723]LogTemp: Display: Campaign failure checkpoint saved under the normal settled-player save guard.
+[2026.12.14-13.21.25:714][723]LogTemp: Error: Native WAD walk review failed at stage 0, point 27 (X=2919.032 Y=-91.523 Z=29.150): normal combat-path return stopped moving; inspect its last logged target
+[2026.12.14-13.21.25:746][724]LogTemp: Display: Campaign failure checkpoint saved under the normal settled-player save guard.
+[2026.12.14-13.21.25:747][724]LogTemp: Error: Native WAD walk review failed at stage 0, point 27 (X=2919.032 Y=-91.523 Z=29.150): normal combat-path return stopped moving; inspect its last logged target
+[2026.12.14-13.21.25:747][724]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)
