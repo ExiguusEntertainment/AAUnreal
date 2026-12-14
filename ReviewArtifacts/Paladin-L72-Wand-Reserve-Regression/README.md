@@ -9,3 +9,5 @@ Probe 105 picked up the original Wand, fired with MP 2120 falling to 620, and ve
 This is a successful earned-checkpoint regression, not an empty-profile campaign or independent final-save reload proof. Destruction run 106 is separate and has no result claimed here. No source, PLAN or LOG files or processes were changed during evidence collection.
 
 The exact candidate's automation log is incomplete: it records 292 successes and begins SourceMissingPictureFallback without a queue-empty completion line. A shell exit of 0 alone does not establish all 294 tests passed. That claim is withheld. The package build succeeded separately; probe 105's actual gameplay pass remains valid.
+
+A second automation attempt later completed all 294 tests: 293 succeeded and ClassicAudioOptions failed. This is separate from the earlier incomplete 292-success attempt above. No all-294-pass claim is made; the original gameplay result remains a separate observation. The subsequent audio-test correction is not verified by either run.

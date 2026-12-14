@@ -5,6 +5,7 @@
 #include "HAL/FileManager.h"
 #include "HAL/PlatformFileManager.h"
 #include "HAL/PlatformFile.h"
+#include "Async/Async.h"
 #include "../../AAOriginal/Private/NativeWadHudData.h"
 #include "../../AAOriginal/Private/NativeWadOptions.h"
 
@@ -114,6 +115,21 @@ bool FAAOriginalAudioOptionsWriteRetry::RunTest(const FString& Parameters)
     Saved = -1.0f;
     AfterRetry.GetFloat(TEXT("AmuletsAndArmor.Audio"), TEXT("MusicVolume"), Saved);
     TestTrue(TEXT("An identical request retries and saves after the conflict ends"), FMath::IsNearlyEqual(Saved, 0.8f));
+    Reading.Reset(FPlatformFileManager::Get().GetPlatformFile().OpenRead(*Path, false));
+    if (!TestNotNull(TEXT("Hold settings during a transient conflict within one user request"), Reading.Get())) { return false; }
+    TFuture<void> Unlock=Async(EAsyncExecution::Thread,[Handle=MoveTemp(Reading)]() mutable
+    {
+        FPlatformProcess::Sleep(0.08f);
+        Handle.Reset();
+    });
+    Value.MusicVolume=0.6f;
+    SetAudioPreferences(Value);
+    Unlock.Get();
+    FConfigFile AfterTransient;
+    AfterTransient.Read(Path);
+    Saved=-1.0f;
+    AfterTransient.GetFloat(TEXT("AmuletsAndArmor.Audio"),TEXT("MusicVolume"),Saved);
+    TestTrue(TEXT("A short sharing conflict saves within the original request without another UI action"),FMath::IsNearlyEqual(Saved,0.6f));
     return true;
 }
 #endif

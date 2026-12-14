@@ -1,0 +1,78 @@
+﻿{
+    "passed":  true,
+    "scope":  "Earned Destruction continuation from probe105 actual Town5 save through three real Andrew funding replays, paid source Store preparation, all five Q6 maps and final Town6 return. Not fresh campaign or independent reload proof.",
+    "invocation_source_commit":  "013b501b44c3100ddb7945674baba8eb1cc4176d",
+    "tested_working_tree_at_launch":  true,
+    "source_diff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "native_module_sha256":  "FC1FC9DA05594347EFAEB412C94FFB620FAD1786107B2CDF8666FBDF9A4CD5C1",
+    "tested_gameplay_controller_committed_as":  "f3d23fd6",
+    "before_later_audio_test_fix":  true,
+    "original_probe105_town5":  "Saved/Loop13-PaladinL72WandReserve105/Saved/SaveGames/NativeWadCampaignTown5Review.sav",
+    "original_town5_sha256":  "A5CF00B09FE888BAE8072BD5479A675AA73B6F8C9584D5EDA3BB2588F1DBB550",
+    "copied_town5_sha256":  "A5CF00B09FE888BAE8072BD5479A675AA73B6F8C9584D5EDA3BB2588F1DBB550",
+    "final_town6_save":  "Saved\\Loop13-PaladinDestruction106\\Saved\\SaveGames\\NativeWadCampaignTown6Review.sav",
+    "final_town6_sha256":  "ABD258F15E83930E618DA312D94AF9A455AED2CDA4C08AB68A61F81A06795053",
+    "original_journey_sha256":  "C99B64292D3188B797641B3B4A457EE23304BF67F6317B60AD5C4CDA8B115110",
+    "copied_journey_sha256":  "C99B64292D3188B797641B3B4A457EE23304BF67F6317B60AD5C4CDA8B115110",
+    "journey_passed":  true,
+    "journey_complete":  true,
+    "initial_wallet":  9485,
+    "basket_cost":  14250,
+    "deficit_sequence":  [
+                             4765,
+                             2765,
+                             765,
+                             0
+                         ],
+    "actual_funding_replays":  3,
+    "each_original_reward_gold":  20,
+    "total_funding_copper":  6000,
+    "wallet_before_purchases":  15485,
+    "purchase_count":  21,
+    "paid_copper":  14250,
+    "wallet_after_purchases":  1235,
+    "ledger_rows":  21,
+    "ledger_overflowed":  false,
+    "ledger_net_wallet_delta":  -14250,
+    "ledger_net_bank_delta":  0,
+    "observed_purchases":  [
+                               {
+                                   "type":  361,
+                                   "quantity":  14,
+                                   "source_unit_price":  800
+                               },
+                               {
+                                   "type":  370,
+                                   "quantity":  5,
+                                   "source_unit_price":  450
+                               },
+                               {
+                                   "type":  813,
+                                   "quantity":  2,
+                                   "source_unit_price":  400
+                               }
+                           ],
+    "q6_maps":  [
+                    "L32",
+                    "L71",
+                    "L70",
+                    "L61",
+                    "L40"
+                ],
+    "second_l40_paid_dose_verified_utc":  "2026-12-14T17:12:51.918Z",
+    "town6_turnin_utc":  "2026-12-14T17:12:53.216Z",
+    "reward_gold":  100,
+    "reward_experience":  350000,
+    "final_level":  9,
+    "final_experience":  1068666,
+    "final_max_health":  6520,
+    "final_max_mana":  6350,
+    "process_exited_normally":  true,
+    "latest_candidate_automation_completed":  294,
+    "latest_candidate_automation_successes":  293,
+    "latest_candidate_automation_failures":  1,
+    "failed_test":  "AAOriginal.WAD.Interface.ClassicAudioOptions",
+    "all294passed_claim":  false,
+    "fresh_campaign_complete":  false,
+    "final_reload_verified":  false
+}

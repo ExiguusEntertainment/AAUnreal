@@ -1,0 +1,7 @@
+[2026.12.14-17.14.52:194][ 54]LogTemp: Display: Audio settings persistence attempt 1 of 8 for F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-PaladinAudioPersistenceAutomation/Saved/Config/NativeWadOptions.ini: success 0, captured OS error 32.
+[2026.12.14-17.14.55:357][ 54]LogTemp: Display: Audio settings persistence attempt 8 of 8 for F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-PaladinAudioPersistenceAutomation/Saved/Config/NativeWadOptions.ini: success 0, captured OS error 32.
+[2026.12.14-17.14.55:407][ 54]LogTemp: Display: Audio settings persistence attempt 1 of 8 for F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-PaladinAudioPersistenceAutomation/Saved/Config/NativeWadOptions.ini: success 0, captured OS error 32.
+[2026.12.14-17.14.55:538][ 54]LogTemp: Display: Audio settings persistence attempt 4 of 8 for F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-PaladinAudioPersistenceAutomation/Saved/Config/NativeWadOptions.ini: success 1, captured OS error 32.
+[2026.12.14-17.14.55:610][ 55]LogAutomationController: Display: Test Completed. Result={Success} Name={AudioOptionsWriteRetry} Path={AAOriginal.WAD.Interface.AudioOptionsWriteRetry}
+[2026.12.14-17.14.55:835][ 57]LogAutomationController: Display: Test Completed. Result={Success} Name={ClassicAudioOptions} Path={AAOriginal.WAD.Interface.ClassicAudioOptions}
+[2026.12.14-17.15.09:581][274]LogAutomationCommandLine: Display: ...Automation Test Queue Empty 294 tests performed.

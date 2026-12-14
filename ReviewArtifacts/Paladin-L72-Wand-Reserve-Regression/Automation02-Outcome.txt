@@ -1,0 +1,3 @@
+﻿[2026.12.14-17.09.08:153][ 70]LogAutomationController: Error: Test Completed. Result={Fail} Name={ClassicAudioOptions} Path={AAOriginal.WAD.Interface.ClassicAudioOptions}
+[2026.12.14-17.09.21:653][290]LogAutomationCommandLine: Display: ...Automation Test Queue Empty 294 tests performed.
+[2026.12.14-17.09.21:701][291]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

@@ -5,6 +5,7 @@
 #include "Misc/Paths.h"
 #include "HAL/FileManager.h"
 #include "NativeWadHudData.h"
+#include "NativeWadPersistenceRetry.h"
 
 namespace NativeWadOptions
 {
@@ -28,7 +29,16 @@ namespace NativeWadOptions
             File.SetBool(Section, TEXT("EffectsEnabled"), Preferences.bEffects);
             File.SetFloat(Section, TEXT("MusicVolume"), Preferences.MusicVolume);
             File.SetFloat(Section, TEXT("EffectsVolume"), Preferences.EffectsVolume);
-            const bool bSaved = IFileManager::Get().MakeDirectory(*FPaths::GetPath(Path), true) && File.Write(Path, false);
+            const bool bSaved = IFileManager::Get().MakeDirectory(*FPaths::GetPath(Path), true)
+                && NativeWadPersistenceRetry::RunCore([&]() { return File.Write(Path, false); },
+                    [](uint32 Milliseconds) { FPlatformProcess::Sleep(float(Milliseconds)/1000.0f); },
+                    []() { return FPlatformMisc::GetLastError(); },
+                    [&Path](const NativeWadPersistenceRetry::FAttemptReport& Result)
+                    {
+                        if (Result.Attempt==1||Result.bSucceeded||Result.Attempt==NativeWadPersistenceRetry::MaximumAttempts)
+                        { UE_LOG(LogTemp,Display,TEXT("Audio settings persistence attempt %d of %d for %s: success %d, captured OS error %u."),
+                            Result.Attempt,NativeWadPersistenceRetry::MaximumAttempts,*Path,Result.bSucceeded,Result.Error); }
+                    });
             bPreferencesNeedWrite = !bSaved;
             UE_LOG(LogTemp, Display, TEXT("WAD audio preferences write: %s, success=%d."), *Path, bSaved);
             return bSaved;

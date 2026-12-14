@@ -1,0 +1,16 @@
+{
+    "pid":  50700,
+    "name":  "Destruction106",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinDestruction106",
+    "map":  "/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown5Review",
+    "mode":  "destructionpreparedchain",
+    "copiedFrom":  "Loop13-PaladinL72WandReserve105",
+    "startedUtc":  "2026-12-14T17:05:53.4510474Z",
+    "source":  "013b501b44c3100ddb7945674baba8eb1cc4176d",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "FC1FC9DA05594347EFAEB412C94FFB620FAD1786107B2CDF8666FBDF9A4CD5C1"
+}
