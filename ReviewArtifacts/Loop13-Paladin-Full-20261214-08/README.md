@@ -1,0 +1,9 @@
+﻿# Fresh packaged Paladin attempt 08: four quests complete, L41 preparation defeat
+
+This single empty-profile attempt used source a3eb23f5 and the packaged hashes in the unchanged Invocation.json. It completed four distinct quests (Journal, Andrew, Elmore and Undead), with two additional Andrew funding returns: six successful returns total. The typed state records 21 unique visited maps and exactly one named-character bootstrap. No Temple completion, full campaign or final-save reload occurred.
+
+At L41 approach point 162, mandatory preparation began with HP 4646/4910, MP 574 and no Frost effect. Ordinary walking returned to the prior landing near (5296.97, -385.27, 29.00). The instantaneous safe-rest check logged true, but that did not establish permanent cover or immunity: native Creature Thing 277's missile later hit and killed the player for 500 raw / 490 resolved damage at 17:46:11.350 UTC. No Frost readiness success or mandatory Frost attempt was logged before this defeat.
+
+Fourteen actual new drops were recorded. The existing changed-map guard refused unsupported entrance/drop recovery and stopped the attempt at 17:46:11.416. The process exited normally. This evidence identifies a failed exposed preparation sequence, not a native spell/balance-rule bug. Moving preparation before the earlier door/wave is new unverified work, not a result claimed here.
+
+Events.txt preserves actual returns, preparation state, landing measurement and exact death/stop. Verification.json records hashes of the untouched invocation, process, preparation and schema 3 state files. The typed error field remains empty; the engine log supplies the authoritative terminal error separately. The actual L41 entrance save intended for probe 107 is preserved unchanged in the original profile, with its path/hash recorded. No later probe result is claimed.

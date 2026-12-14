@@ -1,0 +1,2 @@
+﻿[2026.12.14-17.58.14:666][282]LogAutomationCommandLine: Display: ...Automation Test Queue Empty 294 tests performed.
+[2026.12.14-17.58.14:716][283]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

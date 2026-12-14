@@ -1,0 +1,35 @@
+﻿[2026.12.14-17.17.54:993][952]LogTemp: Display: WAD player defeated at V(X=2544.00, Y=2775.00, Z=213.00) by 132 damage; poison 66, flight 0.00 seconds.
+[2026.12.14-17.24.05:213][675]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-17.24.10:512][ 78]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-17.26.02:033][867]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-17.29.01:874][211]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-17.29.02:069][223]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-17.29.38:660][108]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-17.31.15:962][917]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-17.32.33:440][ 21]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-17.32.33:633][ 33]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-17.33.06:360][477]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-17.34.35:032][ 86]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-17.37.28:976][550]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-17.37.30:255][843]LogTemp: Display: Verified campaign arrival at L64.
+[2026.12.14-17.38.15:106][798]LogTemp: Display: Verified campaign arrival at L65.
+[2026.12.14-17.38.27:892][183]LogTemp: Display: Verified campaign arrival at L34.
+[2026.12.14-17.39.28:629][484]LogTemp: Display: Verified campaign arrival at L151.
+[2026.12.14-17.39.35:058][497]LogTemp: Display: Verified campaign arrival at L152.
+[2026.12.14-17.40.03:552][176]LogTemp: Display: Verified campaign arrival at L153.
+[2026.12.14-17.41.09:560][741]LogTemp: Display: Verified campaign quest 2 turn-in: 0 gold, 150000 experience.
+[2026.12.14-17.41.09:840][762]LogTemp: Display: Verified campaign arrival at L231.
+[2026.12.14-17.41.16:497][416]LogTemp: Display: Verified campaign arrival at L75.
+[2026.12.14-17.41.35:380][375]LogTemp: Display: Verified campaign arrival at L10.
+[2026.12.14-17.41.42:307][550]LogTemp: Display: Verified campaign arrival at L12.
+[2026.12.14-17.42.57:107][316]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.
+[2026.12.14-17.42.58:975][628]LogTemp: Display: Verified campaign arrival at L51.
+[2026.12.14-17.43.38:668][896]LogTemp: Display: Verified campaign arrival at L52.
+[2026.12.14-17.44.08:341][608]LogTemp: Display: Verified campaign arrival at L41.
+[2026.12.14-17.45.29:637][745]LogTemp: Display: L41 mandatory lift preparation begins before its ambush teleporter: HP 4646/4910 MP 574/4660 Frost 0.00; actual approach checkpoint saved 1.
+[2026.12.14-17.45.30:301][ 77]LogTemp: Display: L41 lift preparation retraced its original landing through normal walking: V(X=5296.97, Y=-385.27, Z=29.00), HP 4156 MP 574, measured safe rest 1.
+[2026.12.14-17.46.11:350][457]LogTemp: Display: WAD player defeated at V(X=5296.97, Y=-385.27, Z=29.00) by 490 damage; poison 0, flight 0.00 seconds.
+[2026.12.14-17.46.11:353][457]LogTemp: Display: A missile from WAD Creature Thing 277 defeated the player for 500 raw damage.
+[2026.12.14-17.46.11:416][457]LogTemp: Display: Campaign defeat at L41 pending point 162: 14 actual new drops; grounded recovery supported=0.
+[2026.12.14-17.46.11:416][458]LogTemp: Error: Native WAD walk review failed at stage 0, point 162 (X=5296.966 Y=-385.267 Z=29.000): Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.
+[2026.12.14-17.46.11:419][459]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

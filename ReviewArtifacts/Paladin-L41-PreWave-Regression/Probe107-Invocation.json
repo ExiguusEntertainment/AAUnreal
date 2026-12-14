@@ -1,0 +1,16 @@
+{
+    "pid":  59684,
+    "name":  "L41PreWave107",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL41PreWave107",
+    "map":  "/Game/Maps/L41?WadLoad=NativeWadCampaignL41Review",
+    "mode":  "campaignl41chain",
+    "copiedFrom":  "Loop13-Paladin-Full-20261214-08Profile",
+    "startedUtc":  "2026-12-14T17:52:07.4167592Z",
+    "source":  "a3eb23f57159f5e1a0e74b94b6731b8b369f11c3",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+                           "-WadReviewNamedTactics"
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "209058141AF343CEF0E9A3A69EFD5177EF963AB73854410450446CEC7FF30024"
+}

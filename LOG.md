@@ -1392,3 +1392,28 @@ The forced-flush rerun completed all 294 WAD tests, with 293 passing and Classic
 
 
 Earned Destruction 106 completed all five maps and the original final Town return at 17:12:53 UTC: 100 gold and 350000 XP, final level 9 / XP 1068666. Three actual Andrew repeats earned 6000 copper; the Store charged 14250 for 21 purchases, leaving 1235 before field gains/reward. Its profile is separate from the future fresh proof. The bounded audio write correction then passed all 294 WAD tests, exact queue-empty completion and exit zero. The held-file release case captured OS error 32 and succeeded on attempt 4 within the same request. Editor and final packaged builds passed. Fresh attempt 08 will now run on the frozen committed candidate, followed automatically by separate-process final-save reload only after complete campaign success.
+
+
+Fresh packaged attempt 08 completed the Journal spawn-to-Town route at 17:24:04 UTC on frozen source a3eb23f5. The observer recorded all five first-quest maps, actual Journal consumption and the original ten-gold reward, with exactly one normal initial character bootstrap. The same Paladin is class 8 / level 3 / XP 63479 / wallet 1005 and continued through L25 into L20. One L31 defeat used supported ordinary revival and actual item recovery; the strict 3/9-second lift observer remained active and passed. No source, executable or Pak changes have occurred during the run.
+
+
+Fresh attempt 08 completed Andrew at 17:29:01 UTC for the original 20 gold and zero quest XP, after L25/L20/L60. Native Lavawalk succeeded on the eighth ordinary cast after bounded regeneration through the earlier fizzles. The same character has begun an earned Andrew funding replay before Elmore preparation. Two distinct quests now pass continuously on unchanged executable/content; later quests and final reload remain pending.
+
+
+Fresh attempt 08 completed two actual Andrew funding replays at 17:32:33 and 17:37:28 UTC, each for 20 gold and zero quest XP. The second native Lavawalk sequence succeeded on cast 12 within the unchanged 16-attempt bound. Normal Store preparation then launched the same Paladin into Elmore L64 at 17:37:30. Two distinct quests and both funding rewards remain continuous on the frozen candidate.
+
+
+Fresh attempt 08 completed all six Elmore maps and the original Orb of Defense turn-in at 17:41:09 UTC for 150000 XP. Three distinct quests now pass continuously, plus two actual Andrew funding returns. The same character continued through Undead L231/L75/L10 into L12 by 17:41:42. Executable and content remain unchanged; Temple/Lost City/Destruction and final independent reload remain pending.
+
+
+Fresh attempt 08 completed Undead at 17:42:57 UTC for the original 50 gold, after actual Exiguus/Orb play. The L12 return used the checked flat-approach capsule corridor with 157 pickup samples remaining and reached Town normally. Four distinct quests now pass continuously. Temple L51 was entered at 17:42:58 and L52 at 17:43:38; the new L41 preparation and L44 guard-height handling are next on this unchanged candidate.
+
+
+Fresh attempt 08 stopped at L41 point 162 at 17:46:11 UTC after four distinct quests and 21 maps. Actual preflight arrived with MP 574 and no Frost. The foyer landing initially measured safe at the edge of missile range, but Thing 277 approached and kept firing during full-mana recovery, exhausting owned healing and defeating the player with 500 raw / 490 resolved damage. No independent reload launched. That retreat is not reliable long-term cover; the previous staged pass only covered a stronger-mana approach.
+
+The source geometry audit found generated Blue Wizards near the earlier foyer approach too. Moved mandatory preparation before door 158, before its actual activity 43 releases corridor generators 7-14. Preparation now checks measured safe support/threat cover each tick and requires actual Frost >=55 seconds. Optional spell pauses remain suppressed through the full corridor/foyer/ambush/lift window; owned healing remains available. Added an observation of actual Frost/HP/MP at the original lift exit. The earned L41 entrance replay 107 will measure this full window; no success or ward-duration assumption is claimed yet.
+
+
+Pre-wave probe 107 passed from fresh 08's exact L41 arrival. Before door 158, HP 4398/4910 and MP 2508 survived three Frost fizzles and a full natural mana recovery behind geometry cover. Cast four succeeded; readiness recorded Frost 59.95 seconds, full 4910 HP and MP 3660. The live corridor wave, foyer, ambush and lift passed, then L44 and the original Temple Town return completed at 17:54:44 for 35 gold and 200000 XP. Lift exit was Frost 0, HP 4910 and MP 4342. A logged-frame lower bound of 70.15 simulated seconds confirms natural ward expiry; Blue Wizard 1002's projectile 4004 is Acid 500, while Dispel is 4007. No claim of ward coverage throughout. Owned healing and movement completed the passage.
+
+All 294 WAD tests now pass on the pre-wave candidate, with exact queue-empty completion and exit 0; Editor and packaged builds succeeded. Earned remainder 108 has completed Lost City and begun legitimate Destruction funding. No full fresh proof or final reload success is claimed yet.

@@ -1,0 +1,163 @@
+﻿{
+    "passed":  false,
+    "complete":  false,
+    "fresh_campaign_complete":  false,
+    "final_reload_verified":  false,
+    "scope":  "Failed single empty-profile packaged attempt08, four distinct quests and21 unique maps; death during exposed L41 preparation before verified Frost readiness.",
+    "source_commit":  "a3eb23f57159f5e1a0e74b94b6731b8b369f11c3",
+    "executable_sha256":  "E0308852B70CD86F0277A3162B50D8C212C1E69E4EC7CBF056C45A2668AA38C6",
+    "original_records":  [
+                             {
+                                 "file":  "Invocation.json",
+                                 "sha256":  "A8E9585E4331A1899BE459BA48C3AC65ED20C5DB1C1BEDB3692435A65FFDBF70"
+                             },
+                             {
+                                 "file":  "Campaign-process.json",
+                                 "sha256":  "197FAD232A8CFAC5E3D9E799EB4BC1F9BFE1CF7DE50CEAF44A239B9CD9B48F87"
+                             },
+                             {
+                                 "file":  "Campaign-preparation.json",
+                                 "sha256":  "7981FBF80D47680812F70787E757825AD668B4FCA40442BAF098765CF1F81D23"
+                             },
+                             {
+                                 "file":  "Loop13-campaign-state.json",
+                                 "sha256":  "98530DC5CD324103FDA03AFFE104D314A5D2413B20E524CAF24ED1F25DEA4A7D"
+                             }
+                         ],
+    "typed_state_schema":  3,
+    "typed_state_passed":  false,
+    "typed_state_complete":  false,
+    "typed_state_error":  "",
+    "engine_log_terminal_error_is_authoritative":  true,
+    "character_class":  8,
+    "bootstrap_named_begin_loads":  1,
+    "observed_maps":  [
+                          30,
+                          301,
+                          531,
+                          31,
+                          22,
+                          25,
+                          20,
+                          60,
+                          25,
+                          20,
+                          60,
+                          25,
+                          20,
+                          60,
+                          64,
+                          65,
+                          34,
+                          151,
+                          152,
+                          153,
+                          231,
+                          75,
+                          10,
+                          12,
+                          51,
+                          52,
+                          41
+                      ],
+    "unique_map_count":  21,
+    "distinct_completed_quests":  [
+                                      0,
+                                      1,
+                                      2,
+                                      3
+                                  ],
+    "distinct_completed_quest_count":  4,
+    "total_successful_returns":  6,
+    "additional_andrew_funding_replays":  2,
+    "returns":  [
+                    {
+                        "quest":  0,
+                        "run":  0,
+                        "succeeded":  true,
+                        "gold_reward":  10,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  1,
+                        "run":  1,
+                        "succeeded":  true,
+                        "gold_reward":  20,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  1,
+                        "run":  2,
+                        "succeeded":  true,
+                        "gold_reward":  20,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  1,
+                        "run":  3,
+                        "succeeded":  true,
+                        "gold_reward":  20,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  2,
+                        "run":  4,
+                        "succeeded":  true,
+                        "gold_reward":  0,
+                        "xp_reward":  150000,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  3,
+                        "run":  5,
+                        "succeeded":  true,
+                        "gold_reward":  50,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    }
+                ],
+    "initial_approach_health":  4646,
+    "initial_approach_max_health":  4910,
+    "initial_approach_mana":  574,
+    "initial_frost_seconds":  0,
+    "landing_retreat_position":  [
+                                     5296.97,
+                                     -385.27,
+                                     29
+                                 ],
+    "landing_measured_safe_rest_flag":  true,
+    "measured_flag_did_not_establish_immunity_or_permanent_cover":  true,
+    "frost_readiness_verified":  false,
+    "logged_mandatory_frost_attempts":  0,
+    "terminal_map":  41,
+    "terminal_point":  162,
+    "terminal_position":  [
+                              5296.966,
+                              -385.267,
+                              29
+                          ],
+    "death_attacker":  "WAD Creature Thing277 missile",
+    "death_raw_damage":  500,
+    "death_resolved_damage":  490,
+    "death_poison":  0,
+    "death_utc":  "2026-12-14T17:46:11.350Z",
+    "actual_new_drops":  14,
+    "normal_recovery_supported":  false,
+    "terminal_error":  "Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.",
+    "terminal_error_utc":  "2026-12-14T17:46:11.416Z",
+    "l41_arrival_for_probe107":  "Saved/Loop13-Paladin-Full-20261214-08Profile/Saved/SaveGames/NativeWadCampaignL41Review.sav",
+    "l41_arrival_sha256":  "B3AD61CCBFF3857489D7C444FCDBDFE5C6EA34887623402C104B26A031F160B8",
+    "l41_arrival_bytes_modified_by_evidence_collection":  false,
+    "probe107_result_claimed":  false,
+    "process_exited_normally":  true
+}

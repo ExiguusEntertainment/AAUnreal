@@ -1,0 +1,4 @@
+﻿Total time in Parallel executor: 65.86 seconds
+
+Result: Succeeded
+Total execution time: 66.55 seconds

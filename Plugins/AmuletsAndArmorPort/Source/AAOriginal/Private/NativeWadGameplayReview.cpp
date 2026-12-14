@@ -2531,7 +2531,6 @@ namespace
         NativeWadSpellRetryReview::FRetry L41LiftWardPreparation;
         double L41LiftPreparationStarted = -1.0;
         bool bL41LiftPrepared = false;
-        bool bL41LiftRecoveryReached = false;
         bool bL72WandVerified = false;
         int32 L41LiftEntryPoint = INDEX_NONE;
         int32 L41LiftExitPoint = INDEX_NONE;
@@ -2775,7 +2774,7 @@ namespace
             PaladinExitCacheStep=INDEX_NONE;PaladinExitCacheBefore=INDEX_NONE;bPaladinExitCacheDone=false;bPaladinExitCacheRested=false;
             L52PendingGateGuard = INDEX_NONE;
             L52GateReplays = 0;
-            L41LiftWardPreparation={};L41LiftPreparationStarted=-1.0;bL41LiftPrepared=false;bL41LiftRecoveryReached=false;
+            L41LiftWardPreparation={};L41LiftPreparationStarted=-1.0;bL41LiftPrepared=false;
             L41LiftEntryPoint=L41LiftExitPoint=INDEX_NONE;
             bL72WandVerified=false;
             L12OrbApproachStage = 0;
@@ -8060,7 +8059,7 @@ namespace
         {
             Handled=false;
             if (!bNamedCampaign||Player.GetCharacterClass()!=NativeWadRules::PaladinClass||CampaignRoute->Map!=41
-                ||Step.Action!=ECampaignAction::Teleport||!Step.Destination.Equals({1344,3746},1.0)||bL41LiftPrepared) { return true; }
+                ||Step.Action!=ECampaignAction::Use||!FVector2D(Step.Target).Equals({3872,4064},1.0)||bL41LiftPrepared) { return true; }
             Handled=true;const double Now=Current.GetTimeSeconds();
             if (L41LiftPreparationStarted<0.0)
             {
@@ -8071,25 +8070,19 @@ namespace
                     { L41LiftExitPoint=I;break; } }
                 if (L41LiftExitPoint==INDEX_NONE) { return Finish(&Player,TEXT("L41 original lift exit was not found")); }
                 const bool Saved=Player.SaveWadCheckpoint(TEXT("NativeWadPaladinL41LiftApproachReview"));
-                UE_LOG(LogTemp,Display,TEXT("L41 mandatory lift preparation begins before its ambush teleporter: HP %d/%d MP %d/%d Frost %.2f; actual approach checkpoint saved %d."),
+                UE_LOG(LogTemp,Display,TEXT("L41 mandatory lift preparation begins BEFORE releasing the corridor wizard wave at door 158: HP %d/%d MP %d/%d Frost %.2f; actual approach checkpoint saved %d."),
                     Player.GetHealth(),Player.GetMaxHealth(),Player.GetMana(),Player.GetMaxMana(),Player.GetOwnedEffectRemaining(TEXT("spell:94")),Saved);
             }
             if (Now-L41LiftPreparationStarted>=NativeWadSpellRetryReview::FRetry::MaximumDuration)
             { return Finish(&Player,TEXT("L41 required lift preparation exceeded its bounded source recovery interval")); }
             if (!Player.HasRune(1)||!Player.HasRune(8)||!Player.HasRune(9))
             { return Finish(&Player,TEXT("L41 lift preparation requires the actually owned Frost Coat runes")); }
-            // Retrace the actual straight approach instead of chasing the
-            // retreating caster onto the ambush teleporter. Fizzles can require
-            // a long native mana recovery, so do not wait beside that caster.
-            if (!bL41LiftRecoveryReached)
-            {
-                ClearCampaignCombatMovement(Player);
-                if (!WalkTo(Player,{5297,-393},8.0)) { return true; }
-                bL41LiftRecoveryReached=true;
-                const FCampaignAction Rest{ECampaignAction::ManaAtLeast,{0,0,double(Player.GetMaxMana())}};
-                UE_LOG(LogTemp,Display,TEXT("L41 lift preparation retraced its original landing through normal walking: %s, HP %d MP %d, measured safe rest %d."),
-                    *Player.GetActorLocation().ToCompactString(),Player.GetHealth(),Player.GetMana(),IsSafePaladinCampaignRest(Level,Player,Rest));
-            }
+            // The foyer landing is only initially beyond its wizard's range;
+            // it is not cover for a long mana recovery. Prepare in the previous
+            // region, while retaining a measured threat/support check each tick.
+            const FCampaignAction Rest{ECampaignAction::ManaAtLeast,{0,0,double(Player.GetMaxMana())}};
+            if (!IsSafePaladinCampaignRest(Level,Player,Rest))
+            { return Finish(&Player,TEXT("L41 pre-foyer preparation lost measured safe support or cover")); }
             if (!Player.GetCharacterMovement()->IsMovingOnGround())
             { return Finish(&Player,TEXT("L41 lift preparation lost its measured grounded approach")); }
             Stop(Player);ClearCampaignCombatMovement(Player);SetFlightThrust(Player,false);
@@ -8110,7 +8103,7 @@ namespace
                 return true;
             }
             const bool Ready=Player.GetStatusPower(NativeWadRules::FireResistStatus)>0
-                &&Player.GetOwnedEffectRemaining(TEXT("spell:94"))>=50.0;
+                &&Player.GetOwnedEffectRemaining(TEXT("spell:94"))>=55.0;
             const int32 ManaSupply=!Ready&&Player.GetMana()<=1050?OwnedReviewManaSupply(Player):0;
             if (ManaSupply)
             { if (Player.GetReadyItem()!=ManaSupply||Player.IsInventoryOpen()) { ReadyCampaignItem(Player,ManaSupply); }
@@ -10305,13 +10298,13 @@ namespace
                 if (!Player.HasRestoredWadCheckpoint()||Player.GetCharacterClass()!=NativeWadRules::PaladinClass
                     ||Player.GetCharacterSlot()!=0||Player.GetCharacterName()!=TEXT("Campaign Paladin"))
                 { return Finish(&Player,TEXT("L41 lift continuation lost its actual Paladin identity")); }
-                if (!FVector2D(Player.GetActorLocation()).Equals({5296,624},12.0)||!Level->WriteCheckpoint(State,true)
+                if (!FVector2D(Player.GetActorLocation()).Equals({3872,4022},12.0)||!Level->WriteCheckpoint(State,true)
                     ||!State.Variables.IsValidIndex(21)||State.Variables[21]!=1)
                 { return Finish(&Player,TEXT("L41 lift continuation lacks its actual approach and consumed source fountain")); }
                 BeginCampaignMap(Current,Player);RecordTownCharacter(Player);
                 for (int32 I=0;I<CampaignRoute->Actions.Num();++I)
                 { const auto& Action=CampaignRoute->Actions[I];
-                    if (Action.Action==ECampaignAction::Teleport&&Action.Destination.Equals({1344,3746},1.0)) { NextPoint=I;break; } }
+                    if (Action.Action==ECampaignAction::Use&&FVector2D(Action.Target).Equals({3872,4064},1.0)) { NextPoint=I;break; } }
                 if (NextPoint==0) { return Finish(&Player,TEXT("L41 original lift teleporter action was not found")); }
                 bCampaignArrivedInRun=true;CampaignStepTime=-1.0;
                 UE_LOG(LogTemp,Display,TEXT("Resumed actual saved L41 lift approach, stage %d: no supplies, vital, position or script changes. Earned continuation only; not fresh campaign proof."),NextPoint);
@@ -11317,6 +11310,9 @@ namespace
             }
             if (bEnteredNextPortal || TickCampaignAction(**Level, Player, Step))
             {
+                if (CampaignRoute->Map==41&&bL41LiftPrepared&&NextPoint==L41LiftExitPoint)
+                { UE_LOG(LogTemp,Display,TEXT("L41 original lift exit reached with actual Frost %.2f seconds, HP %d/%d, MP %d/%d."),
+                    Player.GetOwnedEffectRemaining(TEXT("spell:94")),Player.GetHealth(),Player.GetMaxHealth(),Player.GetMana(),Player.GetMaxMana()); }
                 if (bNamedCampaign && Player.GetCharacterClass()==NativeWadRules::PaladinClass
                     && CampaignRoute->Map==20 && !Player.HasRune(5) && Step.Action==ECampaignAction::Walk
                     && FVector2D(Step.Target).Equals({-64,1640},1.0))

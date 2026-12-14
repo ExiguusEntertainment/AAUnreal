@@ -1,0 +1,20 @@
+﻿[2026.12.14-17.52.16:737][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L41.
+[2026.12.14-17.53.21:263][921]LogTemp: Display: L41 mandatory lift preparation begins BEFORE releasing the corridor wizard wave at door 158: HP 4398/4910 MP 2508/4660 Frost 43.60; actual approach checkpoint saved 1.
+[2026.12.14-17.53.21:274][925]LogTemp: Display: L41 mandatory lift Frost attempt 1 through ordinary owned rune input; MP 2433, actual ward 43.53.
+[2026.12.14-17.53.21:276][926]LogTemp: Display: L41 mandatory lift Frost attempt 2 through ordinary owned rune input; MP 1933, actual ward 43.52.
+[2026.12.14-17.53.21:280][927]LogTemp: Display: L41 mandatory lift Frost attempt 3 through ordinary owned rune input; MP 1433, actual ward 43.50.
+[2026.12.14-17.54.04:713][960]LogTemp: Display: L41 mandatory lift Frost attempt 4 through ordinary owned rune input; MP 4660, actual ward 0.00.
+[2026.12.14-17.54.04:883][962]LogTemp: Display: Verified L41 mandatory lift readiness: actual Frost Coat 59.95 seconds, HP 4910/4910 MP 3660/4660, 4 ordinary preparation casts; ready checkpoint saved 1. Continuing original ambush/lift without optional spell pauses.
+[2026.12.14-17.54.11:000][549]LogTemp: Display: WAD generator 0 released Evil Orange Wizard (1/1).
+[2026.12.14-17.54.11:000][549]LogTemp: Display: WAD generator 1 released Evil Orange Wizard (1/1).
+[2026.12.14-17.54.11:000][549]LogTemp: Display: WAD generator 2 released Evil Orange Wizard (1/1).
+[2026.12.14-17.54.11:000][549]LogTemp: Display: WAD generator 3 released Evil Orange Wizard (1/1).
+[2026.12.14-17.54.11:000][549]LogTemp: Display: WAD generator 4 released Evil Orange Wizard (1/1).
+[2026.12.14-17.54.11:000][549]LogTemp: Display: WAD generator 5 released Evil Orange Wizard (1/1).
+[2026.12.14-17.54.11:000][549]LogTemp: Display: WAD generator 6 released Evil Orange Wizard (1/1).
+[2026.12.14-17.54.15:455][171]LogTemp: Display: L41 original lift exit reached with actual Frost 0.00 seconds, HP 4910/4910, MP 4342/4660.
+[2026.12.14-17.54.18:627][ 94]LogTemp: Display: Verified campaign arrival at L44.
+[2026.12.14-17.54.39:740][833]LogTemp: Display: Defeated the authored Elymas.
+[2026.12.14-17.54.39:754][844]LogTemp: Display: Collected WAD item type 380. Count 1.
+[2026.12.14-17.54.44:319][315]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.
+[2026.12.14-17.54.44:319][315]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)
