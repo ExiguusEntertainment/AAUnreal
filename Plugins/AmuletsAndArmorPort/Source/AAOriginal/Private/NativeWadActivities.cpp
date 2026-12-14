@@ -427,6 +427,18 @@ bool ANativeWadLevel::HasPendingCreatureGenerators() const
     return false;
 }
 
+bool ANativeWadLevel::HasIntactWadSummonPool(int32 Id,int32 ExpectedOwners,int32& Released) const
+{
+    const auto* Pool=CreatureGenerators.Find(Id);
+    const auto* State=CreatureGeneratorStates.Find(Id);
+    Released=State?State->Released:0;
+    if (!Pool || ExpectedOwners<=0 || Pool->Creatures.Num()!=ExpectedOwners || !IsValid(Pool->Summoner)
+        || Released<0 || Released>ExpectedOwners) { return false; }
+    for (int32 Index=Released;Index<Pool->Creatures.Num();++Index)
+    { if (!IsValid(Pool->Creatures[Index])) { return false; } }
+    return true;
+}
+
 void ANativeWadLevel::TickCreatureGenerators(float DeltaSeconds)
 {
     for (auto& [Id, State] : CreatureGeneratorStates)

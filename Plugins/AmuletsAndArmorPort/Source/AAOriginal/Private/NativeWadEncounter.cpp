@@ -352,6 +352,9 @@ void ANativeWadGuardian::BeginPlay()
         GetCharacterMovement()->DisableMovement();
         GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     }
+    // A level can park generator members before their own BeginPlay. Super
+    // registers ticks again, so reassert dormancy after component startup.
+    if (IsHidden()) { SetSpawned(false); }
 }
 
 void ANativeWadGuardian::ConfigureFrom(const ANativeWadGuardian& Example)
@@ -427,6 +430,7 @@ bool ANativeWadGuardian::CanSeeTarget(const AActor& Target) const
 
 void ANativeWadGuardian::Tick(float DeltaSeconds)
 {
+    if (IsHidden()) { SetSpawned(false);return; }
     Super::Tick(DeltaSeconds);
     FacePlayer(*Sprite);
     if (Profile.RailStart != Profile.RailEnd)

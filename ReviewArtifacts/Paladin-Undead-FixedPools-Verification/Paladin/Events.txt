@@ -1,0 +1,17 @@
+﻿LogWindows: Failed to load 'WinPixGpuCapturer.dll' (GetLastError=126)
+PixWinPlugin: PIX capture plugin failed to initialize! Check that the process is launched from PIX.
+LogInit: Command Line: /Game/Maps/L12?WadLoad=NativeWadCampaignL12Review -game -unattended -nosound -NoEOS -NoZenAutoLaunch=127.0.0.1:8558 -nullrhi -WadReviewLogicalTownViewport -FixedSeed -benchmark -UseFixedTimeStep -FPS=60 -WadReviewFireWand -TestExit="Native WAD port review finished" -UserDir=F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinExiguus66 -abslog=F:\lshields\UnrealAA\UnrealAA\Saved\Logs\Paladin-Exiguus66.log -ExecCmds="AA.ExportNativeWadPortReview campaignl12chain F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinExiguus66/Proof/Final.png 512" -WadReviewPaladin -WadReviewNamedTactics -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+[2026.12.14-11.25.34:156][  0]LogShaderCompilers: Display: Failed to delete old shader autogen file: F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-PaladinExiguus66/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+[2026.12.14-11.26.49:954][695]LogTemp: Display: Exiguus combat: boss health 10000, player health 2774, distance 128.9. Player V(X=-3318.24, Y=3600.00, Z=-570.85), boss V(X=-3447.08, Y=3601.49, Z=-553.97), ready item 0, weapon -1.
+[2026.12.14-11.26.50:746][922]LogTemp: Display: WAD generator 1000 released Electric Skeleton (1/50).
+[2026.12.14-11.26.52:840][595]LogTemp: Display: Exiguus combat: boss health 6399, player health 4280, distance 71.3. Player V(X=-3308.85, Y=3892.46, Z=-570.85), boss V(X=-3309.40, Y=3821.20, Z=-553.97), ready item 204, weapon 204.
+[2026.12.14-11.26.53:840][895]LogTemp: Display: Exiguus combat: boss health 3694, player health 3155, distance 58.4. Player V(X=-3322.75, Y=3997.28, Z=-570.85), boss V(X=-3326.22, Y=3938.96, Z=-553.97), ready item 204, weapon 204.
+[2026.12.14-11.26.54:773][195]LogTemp: Display: Exiguus combat: boss health 1603, player health 2814, distance 35.8. Player V(X=-3321.15, Y=3974.42, Z=-570.85), boss V(X=-3326.22, Y=3938.96, Z=-553.97), ready item 204, weapon 204.
+[2026.12.14-11.26.55:289][362]LogTemp: Display: Defeated the authored Exiguus.
+[2026.12.14-11.27.04:619][263]LogTemp: Display: L12 Orb collected; retracing 121 actual pickup samples to the original portal approach.
+[2026.12.14-11.27.09:811][ 12]LogTemp: Display: Verified Exiguus drops the authored quest item 955 on defeat.
+[2026.12.14-11.27.12:032][704]LogTemp: Display: WAD quest 3 concluded at L12. Success=1, gold=68.
+[2026.12.14-11.27.12:105][705]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.
+[2026.12.14-11.27.12:105][705]LogTemp: Display: Native WAD port review finished
+[2026.12.14-11.27.12:105][705]LogExit: Display: **** TestExit: Native WAD port review finished ****
+[2026.12.14-11.27.12:105][705]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

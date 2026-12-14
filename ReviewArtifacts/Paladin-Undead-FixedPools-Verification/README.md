@@ -1,0 +1,9 @@
+﻿# Fixed generator pools: Paladin completion and Priest regression
+
+Both focused L12 continuations defeated Exiguus with functioning original skeleton summons, collected Orb 955, walked back through the actual chamber approach, used the original portal, and turned the Orb in at Town Hall for exactly 50 gold and zero experience. Paladin Exiguus66 released one Electric Skeleton; Priest PoolRegression02 released six. Neither complete log contains a missing-creature warning. Both exited normally.
+
+These runs resolve the missing-summon and post-pickup return blockers documented in the preserved `../Paladin-Undead-Verification` folder. That earlier folder remains unchanged: its four-map earned Undead62 objective result had weakened boss combat and must be read with its warning. The new runs resume original L12 arrival checkpoints; they do not repeat all four maps or constitute an empty-profile continuous campaign proof.
+
+Both invocations identify HEAD 13cccbf5 plus four listed working-tree source files and the same tested native-module SHA256, E2D470BAA83E9D28A79092DF2D6DCDD87285F67D83FB50F5F76EFE34BF1F6D2D. Invocation files are copied verbatim. Verification records original and copied checkpoint hashes (matching within each class), final Town 3 save hashes, completion times and selected events. The original Priest archive was read and copied; it was not modified.
+
+The lifecycle correction preserves Exiguus's original 50-creature pool, five-second release interval and maximum 50 active creatures. The observed release counts are the releases that occurred during these actual fights, not a claim that all 50 were spawned. The focused return uses ordinary movement and combat; no teleport placement or resource grants are asserted by this evidence. Rendering was NullRHI, so this is gameplay evidence rather than a visual review.

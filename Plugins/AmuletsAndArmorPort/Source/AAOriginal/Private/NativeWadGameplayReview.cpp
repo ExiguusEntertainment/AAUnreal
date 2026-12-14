@@ -2495,6 +2495,13 @@ namespace
         int32 L52PendingGateGuard = INDEX_NONE;
         int32 L52GateReplays = 0;
         int32 L12OrbApproachStage = 0;
+        TArray<FVector2D> L12OrbPickupWalk;
+        int32 L12OrbExitBend=0;
+        bool bL12OrbPickupReturning=false;
+        bool bL12OrbPickupStarted=false;
+        int32 L12OrbReturnBend=0;
+        FVector2D L12OrbReturnAnchor=FVector2D::ZeroVector;
+        bool bL12SummonPoolVerified=false;
         double L12OrbApproachLogAt = 0.0;
         double LastCampaignJumpTime = -1.0;
         double CampaignNextUseTime = 0.0;
@@ -2713,6 +2720,9 @@ namespace
             L52PendingGateGuard = INDEX_NONE;
             L52GateReplays = 0;
             L12OrbApproachStage = 0;
+            L12OrbPickupWalk.Reset();L12OrbExitBend=0;bL12OrbPickupReturning=false;
+            bL12OrbPickupStarted=false;L12OrbReturnBend=0;L12OrbReturnAnchor=FVector2D::ZeroVector;
+            bL12SummonPoolVerified=false;
             L12OrbApproachLogAt = 0.0;
             Stop(Player);
             SetCombatStrafe(Player, 0);
@@ -9454,9 +9464,61 @@ namespace
                 return false;
             case ECampaignAction::Defeat:
             {
+                const bool bReturnOrb=bNamedCampaign && CampaignRoute->Map==12 && Step.Index==NativeWadRules::OrbOfTheUndead;
                 if (CampaignPickupCount != INDEX_NONE && Player.GetItemCount(Step.Index) == CampaignPickupCount + 1)
                 {
+                    if (bReturnOrb && !L12OrbPickupWalk.IsEmpty())
+                    {
+                        if (!bL12OrbPickupReturning)
+                        {
+                            bL12OrbPickupReturning=true;Stop(Player);ClearCampaignCombatMovement(Player);
+                            UE_LOG(LogTemp,Display,TEXT("L12 Orb collected; retracing %d actual pickup samples to the original portal approach."),L12OrbPickupWalk.Num());
+                        }
+                        const FVector2D Goal=L12OrbPickupWalk.Last();
+                        const FCampaignAction Leg{ECampaignAction::Walk,FVector(Goal,0.0),2};
+                        if (auto* Blocker=CloseCampaignMeleePathBlocker(Player,Leg))
+                        { FightCampaignEncounter(Player,*Blocker,true);return false; }
+                        ClearCampaignCombatMovement(Player);
+                        if (WalkTo(Player,Goal,2.0)) { L12OrbPickupWalk.Pop(); }
+                        return false;
+                    }
+                    if (bReturnOrb && L12OrbReturnBend<3)
+                    {
+                        const FVector2D Goal=L12OrbReturnBend==0?FVector2D(-3724,3670):L12OrbReturnBend==1
+                            ? FVector2D(-3806,3671):L12OrbReturnAnchor;
+                        const FCampaignAction Leg{ECampaignAction::Walk,FVector(Goal,0.0),2};
+                        if (TickCampaignAction(Level,Player,Leg)) { ++L12OrbReturnBend;ClearCampaignWalkPath(); }
+                        return false;
+                    }
                     return true;
+                }
+                if (bReturnOrb)
+                {
+                    const FVector2D Here(Player.GetActorLocation());
+                    if (!bL12OrbPickupStarted)
+                    { bL12OrbPickupStarted=true;L12OrbReturnAnchor=Here; }
+                    // Keep the flat drop chase separate from the authored
+                    // stair approach. Tiny reverse samples can stop inside a
+                    // stair riser; the original full Walk anchors handle it.
+                    if (L12OrbExitBend==3 && (L12OrbPickupWalk.IsEmpty() || FVector2D::Distance(Here,L12OrbPickupWalk.Last())>=2.0))
+                    {
+                        if (L12OrbPickupWalk.Num()>=4096) { return Finish(&Player,TEXT("L12 Orb pickup exceeded its bounded actual walking curve")); }
+                        L12OrbPickupWalk.Add(Here);
+                    }
+                    // Reverse the authored approach before chasing a moving
+                    // drop. A direct diagonal can descend the 64-unit ledge at
+                    // line 120, which cannot be stepped back up on the return.
+                    static const FVector2D ExitBends[]={{-3806,3671},{-3724,3670},{-3520,3600}};
+                    if (L12OrbExitBend<UE_ARRAY_COUNT(ExitBends))
+                    {
+                        const FVector2D Goal=ExitBends[L12OrbExitBend];
+                        const FCampaignAction Leg{ECampaignAction::Walk,FVector(Goal,0.0),2};
+                        if (auto* Blocker=CloseCampaignMeleePathBlocker(Player,Leg))
+                        { FightCampaignEncounter(Player,*Blocker,true);return false; }
+                        ClearCampaignCombatMovement(Player);
+                        if (WalkTo(Player,Goal,2.0)) { ++L12OrbExitBend; }
+                        return false;
+                    }
                 }
                 ANativeWadPickup* Drop = nullptr;
                 for (TActorIterator<ANativeWadPickup> It(Player.GetWorld()); It; ++It)
@@ -10019,6 +10081,17 @@ namespace
                 return true;
             }
             TConstArrayView<FCampaignAction> Actions = CampaignRoute->Actions;
+            if (bNamedCampaign && CampaignRoute->Map==12)
+            {
+                int32 Released=0;
+                if (!Level->HasIntactWadSummonPool(1000,50,Released))
+                { return Finish(&Player,TEXT("L12 lost an unreleased original summon owner or summoner; encounter verification is blocked")); }
+                if (!bL12SummonPoolVerified)
+                {
+                    bL12SummonPoolVerified=true;
+                    UE_LOG(LogTemp,Display,TEXT("Verified L12's original fifty summon owners; %d released and all remaining owners valid."),Released);
+                }
+            }
             if (bNamedCampaign && NextPoint==0 && !bCampaignArrivedInRun
                 && ((CampaignRoute->Map==20 && FParse::Param(FCommandLine::Get(),TEXT("WadReviewL20HealingResume")))
                     || (CampaignRoute->Map==60 && FParse::Param(FCommandLine::Get(),TEXT("WadReviewL60HealingResume")))))
@@ -10436,7 +10509,8 @@ namespace
                 && IsOptionalCampaignWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
             // Keep normal crowd control while travelling, but do not let its
             // readiness sequence interrupt an actual melee-range path blocker.
-            const bool OrbTransit = CampaignRoute->Map == 12 && Step.Action == ECampaignAction::Defeat && L12OrbApproachStage > 0;
+            const bool OrbTransit = CampaignRoute->Map == 12 && Step.Action == ECampaignAction::Defeat
+                && (L12OrbApproachStage>0 || !L12OrbPickupWalk.IsEmpty());
             if (!bLiftWindow&&!bTimedGateWindow&&!OrbTransit&&!(CornerAnchor&&CloseCampaignMeleePathBlocker(Player,Step))
                 &&ControlOptionalCampaignWalkEncounter(Player, Step)) { return true; }
             if(!bCampaignWalkAction){ClearCampaignWalkPath();}

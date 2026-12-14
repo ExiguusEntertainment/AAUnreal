@@ -1,0 +1,36 @@
+﻿LogInit: Command Line: /Game/Maps/WadTown?WadLoad=NativeWadCampaignTown2Review -game -unattended -nosound -NoEOS -NoZenAutoLaunch=127.0.0.1:8558 -nullrhi -WadReviewLogicalTownViewport -FixedSeed -benchmark -UseFixedTimeStep -FPS=60 -WadReviewPaladin -WadReviewFireWand -TestExit="Native WAD port review finished" -UserDir=F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinUndead62 -abslog=F:\lshields\UnrealAA\UnrealAA\Saved\Logs\Paladin-Undead62.log -ExecCmds="AA.ExportNativeWadPortReview undeadpreparedchain F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinUndead62/Proof/Final.png 512" -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+[2026.12.14-10.47.40:391][ 17]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-10.48.05:703][250]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-10.49.23:615][214]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-10.50.36:192][560]LogTemp: Warning: WAD generator 3 is missing creature 0 in L60.
+[2026.12.14-10.50.36:499][681]LogTemp: Warning: WAD generator 3 is missing creature 1 in L60.
+[2026.12.14-10.50.36:778][802]LogTemp: Warning: WAD generator 3 is missing creature 2 in L60.
+[2026.12.14-10.50.37:185][841]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-10.50.38:315][888]LogTemp: Display: Verified campaign arrival at L231.
+[2026.12.14-10.50.49:819][539]LogTemp: Display: Verified campaign arrival at L75.
+[2026.12.14-10.51.16:534][490]LogTemp: Display: Verified campaign arrival at L10.
+[2026.12.14-10.51.31:587][ 48]LogTemp: Display: Verified campaign arrival at L12.
+[2026.12.14-10.53.07:832][978]LogTemp: Display: Verified the original L12 Cleric Rune 9.
+[2026.12.14-10.53.22:988][724]LogTemp: Display: Exiguus combat: boss health 10000, player health 3166, distance 126.9. Player V(X=-3327.85, Y=3600.00, Z=-570.85), boss V(X=-3454.70, Y=3601.51, Z=-546.79), ready item 0, weapon -1.
+[2026.12.14-10.53.23:193][788]LogTemp: Warning: WAD generator 1000 is missing creature 0 in L12.
+[2026.12.14-10.53.23:523][892]LogTemp: Display: L12 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 73.1 units; continuing the original route between casts, no kill claimed. HP 2578, MP 1862.
+[2026.12.14-10.53.23:933][ 24]LogTemp: Display: Exiguus combat: boss health 8602, player health 2728, distance 70.6. Player V(X=-3166.58, Y=3643.47, Z=-570.85), boss V(X=-3235.53, Y=3658.48, Z=-553.79), ready item 204, weapon 204.
+[2026.12.14-10.53.24:143][ 90]LogTemp: Warning: WAD generator 1000 is missing creature 1 in L12.
+[2026.12.14-10.53.25:050][390]LogTemp: Warning: WAD generator 1000 is missing creature 2 in L12.
+[2026.12.14-10.53.25:880][690]LogTemp: Warning: WAD generator 1000 is missing creature 3 in L12.
+[2026.12.14-10.53.26:294][819]LogTemp: Display: Exiguus combat: boss health 8087, player health 2322, distance 35.6. Player V(X=-3105.05, Y=3634.16, Z=-570.85), boss V(X=-3140.51, Y=3630.81, Z=-553.97), ready item 204, weapon 204.
+[2026.12.14-10.53.26:717][956]LogTemp: Display: WAD Paladin reached level 6. XP 312119, next 482000, max health 4970, max mana 4690.
+[2026.12.14-10.53.26:809][990]LogTemp: Warning: WAD generator 1000 is missing creature 4 in L12.
+[2026.12.14-10.53.27:197][119]LogTemp: Display: Exiguus combat: boss health 5943, player health 4872, distance 73.7. Player V(X=-2837.13, Y=3737.97, Z=-570.85), boss V(X=-2903.95, Y=3706.78, Z=-553.98), ready item 204, weapon 204.
+[2026.12.14-10.53.27:680][290]LogTemp: Warning: WAD generator 1000 is missing creature 5 in L12.
+[2026.12.14-10.53.28:056][419]LogTemp: Display: Exiguus combat: boss health 3000, player health 4088, distance 58.4. Player V(X=-2767.67, Y=3791.45, Z=-570.85), boss V(X=-2813.22, Y=3754.92, Z=-553.98), ready item 204, weapon 204.
+[2026.12.14-10.53.28:570][590]LogTemp: Warning: WAD generator 1000 is missing creature 6 in L12.
+[2026.12.14-10.53.28:919][719]LogTemp: Display: Exiguus combat: boss health 740, player health 2962, distance 58.4. Player V(X=-2767.67, Y=3791.45, Z=-570.85), boss V(X=-2813.22, Y=3754.92, Z=-553.98), ready item 204, weapon 204.
+[2026.12.14-10.53.28:977][741]LogTemp: Display: Defeated the authored Exiguus.
+[2026.12.14-10.53.37:989][759]LogTemp: Display: Verified Exiguus drops the authored quest item 955 on defeat.
+[2026.12.14-10.53.42:716][308]LogTemp: Display: WAD quest 3 concluded at L12. Success=1, gold=68.
+[2026.12.14-10.53.42:806][308]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.
+[2026.12.14-10.53.42:820][308]LogTemp: Display: Prepared Undead journey completed through original Store purchases and all four maps; stopping after Undead Town return.
+[2026.12.14-10.53.42:820][309]LogExit: Display: **** TestExit: Native WAD port review finished ****
+[2026.12.14-10.53.42:820][309]LogWindows: FPlatformMisc::RequestExit(1, FEngineLoop::Tick.GScopedTestExit)
+[2026.12.14-10.53.42:820][309]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

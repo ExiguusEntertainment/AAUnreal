@@ -1,0 +1,21 @@
+{
+    "pid":  50984,
+    "name":  "Exiguus66",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinExiguus66",
+    "map":  "/Game/Maps/L12?WadLoad=NativeWadCampaignL12Review",
+    "mode":  "campaignl12chain",
+    "copiedFrom":  "Loop13-PaladinUndead62",
+    "startedUtc":  "2026-12-14T11:25:32.0780608Z",
+    "source":  "13cccbf5672da3676752e5244868ff2f1de744c1",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+                           "-WadReviewNamedTactics"
+                       ],
+    "sourceDiff":  [
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadActivities.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadEncounter.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Public/NativeWadLevel.h"
+                   ],
+    "nativeModuleSha256":  "E2D470BAA83E9D28A79092DF2D6DCDD87285F67D83FB50F5F76EFE34BF1F6D2D"
+}
