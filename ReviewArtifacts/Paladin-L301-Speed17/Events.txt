@@ -1,0 +1,7 @@
+﻿[2026.12.14-06.22.21:392][871]LogTemp: Display: Paladin casts owned Wolf Speed before the river, attempt 1, mana 2805.
+[2026.12.14-06.22.21:396][872]LogTemp: Display: Paladin casts owned Wolf Speed before the river, attempt 2, mana 2055.
+[2026.12.14-06.22.21:397][873]LogTemp: Display: Cast Wolf Speed for 1500 mana.
+[2026.12.14-06.22.31:026][755]LogTemp: Display: Verified a jump from L301 sector 16 to the raised bank in sector 47.
+[2026.12.14-06.22.31:956][  5]LogTemp: Display: Verified L301 thing 304 travels to the original L531 spawn, with the same XP, health and ready starter weapon.
+[2026.12.14-06.22.33:849][ 75]LogTemp: Display: WAD player defeated at V(X=1649.18, Y=453.89, Z=-122.85) by 294 damage; poison 0, flight 0.00 seconds.
+[2026.12.14-06.22.33:883][ 75]LogTemp: Error: Native WAD walk review failed at stage 0, point 2 (X=1649.177 Y=453.891 Z=-122.850): Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.

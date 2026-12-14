@@ -2,6 +2,8 @@
 
 The completed Priest baseline is preserved in `ReviewArtifacts/Loop13-Fresh-20261211-18/`. Its invocation records source commit `05408eb6c7d42bc53b5d18830dc164e5fda617f3` and the packaged executable used for that campaign. Paladin experiments use new `Saved/Loop13-Paladin*/` profiles and separate logs. The two classes share a review controller. The packaged campaign script defaults to Priest and selects Paladin explicitly with `-CharacterClass Paladin`. Its reload phase checks that the class matches the original invocation.
 
+On December 14, Speed17 cleared L301 using the actually owned Wolf Speed spell. The first cast fizzled and the second succeeded with source mana costs. The same character entered L531 and passed its arrival-state comparison. It arrived with 601 health, then died early in the ravine. The next investigation covers held movement during the entrance recovery. This advances the Paladin checkpoint to L531.
+
 The current campaign runner can create and verify a named Paladin from an empty profile. The tested runs used Unreal Editor's standalone Development executable, muted, with fixed 60 Hz simulation and no renderer. All combat, travel, Store, inventory, and recovery rules were active.
 
 The Paladin starts with four Cleric runes and an Iron Long Sword. It bought three basic healing potions with its starter purse and the proceeds of selling its original Identify All scroll. It used real potions for L30 recovery and cleared its Guardian and Druids. Successful L301 arrivals preserved level 2, 7,714 XP, 2,930 health, 2,890 mana, and the equipped longsword. That proved the first map and handoff.

@@ -2211,6 +2211,7 @@ namespace
         double NamedDoorRetryAt=0;
         int32 NamedCastsBeforeTravel=0;
         int32 NamedWeaponBeforeTravel=0;
+        int32 PaladinRiverSpeedAttempts=0;
         double NamedRestLogTime=0;
         bool bNamedSuppliesPrepared=false;
         bool bNamedRavineRested=false;
@@ -12458,6 +12459,33 @@ namespace
                 if (!XY.Equals(FVector2D(3440, 2944), 3.0) || Player.GetEquippedWeapon() != ExpectedTravelWeapon(Player))
                 {
                     return Finish(&Player, TEXT("the river run requires the original L301 spawn with a ready starter weapon"));
+                }
+                if (bNamedCampaign && Player.GetCharacterClass() == NativeWadRules::PaladinClass
+                    && Player.GetOwnedEffectRemaining(TEXT("spell:88")) < 90.0)
+                {
+                    Stop(Player);
+                    RiverProgressTime = FPlatformTime::Seconds();
+                    if (!Player.HasRune(4) || !Player.HasRune(3) || !Player.HasRune(2))
+                    { return Finish(&Player, TEXT("the Paladin river approach requires its owned Wolf Speed runes")); }
+                    if (PaladinRiverSpeedAttempts >= 12)
+                    { return Finish(&Player, TEXT("the Paladin exhausted twelve ordinary Wolf Speed cast attempts")); }
+                    if (Player.GetMana() <= 1575)
+                    {
+                        if (!Player.GetRunes().IsEmpty()) { Press(Player, EKeys::BackSpace); }
+                        break;
+                    }
+                    if (Player.GetRunes().IsEmpty()) { Press(Player, EKeys::NumPadFour); }
+                    else if (Player.GetRunes() == TEXT("4")) { Press(Player, EKeys::NumPadThree); }
+                    else if (Player.GetRunes() == TEXT("43")) { Press(Player, EKeys::NumPadTwo); }
+                    else if (Player.GetRunes() == TEXT("432"))
+                    {
+                        Press(Player, EKeys::RightMouseButton);
+                        ++PaladinRiverSpeedAttempts;
+                        UE_LOG(LogTemp, Display, TEXT("Paladin casts owned Wolf Speed before the river, attempt %d, mana %d."),
+                            PaladinRiverSpeedAttempts, Player.GetMana());
+                    }
+                    else { Press(Player, EKeys::BackSpace); }
+                    break;
                 }
                 Advance(ERiverStage::Encounter);
                 break;

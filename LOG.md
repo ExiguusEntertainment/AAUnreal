@@ -1211,3 +1211,7 @@ Loop 11 in progress: source descriptor feedback import/runtime consumers, origin
 2026-12-12: The retained Paladin river controller checkpoint compiled successfully and passed all 287 WAD tests. All campaign test processes have exited.
 
 2026-12-13: Confirmed separate Paladin profiles/reports and preserved Priest baseline. The original Priest executable exists and matches the SHA256 in its invocation at source 05408eb6. Paladin Dodge14/Dodge15/Jump16 all reached the L301 exit bank but died to missiles. Removed those movement experiments; the controller file matches 36ca3c88. The continuous Paladin campaign remains open. All test processes exited.
+
+2026-12-14: Continuing the Paladin campaign in separate profile Loop13-PaladinSpeed17. Testing its actually owned Cleric Wolf Speed 432 before L301, with ordinary cast/fizzle costs and natural mana recovery. This run cleared the L30 Guardian and puzzle route and is approaching the L301 handoff. The original Priest executable and archive remain preserved.
+
+2026-12-14: Speed17 cleared L301 with the Paladin's actual Wolf Speed 432 spell after one fizzle. The same character reached L531 and passed its original spawn and carried-state comparison, arriving with 601 HP. It then died early in the ravine. Investigating a held-W handoff in the review controller. Evidence: ReviewArtifacts/Paladin-L301-Speed17/Events.txt. All Priest baseline files are preserved.
