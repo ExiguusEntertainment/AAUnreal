@@ -1,0 +1,101 @@
+﻿{
+    "passed":  true,
+    "scope":  "Earned continuation from probe93 actual Town4 save through Lost City, three real Andrew funding replays and Destruction. Same earned character lineage as fresh05, but not one process or one build for all seven quests.",
+    "fresh_campaign_complete":  false,
+    "final_save_separate_process_reload_verified":  false,
+    "original_invocation_source_commit":  "dbf5f1e84b67f699fd8679e55464ece045ee33ef",
+    "tested_working_tree_at_launch":  true,
+    "tested_controller_changes_committed_later_as":  "6f3089f6",
+    "native_module_sha256":  "414DEA5640AA8288F29A7C56D32DBBA15FFD3278394A0BFBC486D7070ED41860",
+    "original_town4_checkpoint":  "Saved/Loop13-PaladinL44Gate93/Saved/SaveGames/NativeWadCampaignTown4Review.sav",
+    "original_town4_sha256":  "A8D19909A4BD50FDBC4646B71E9F10192A1401CC860868B9AD7FA0FF1FC43C64",
+    "copied_town4_sha256":  "A8D19909A4BD50FDBC4646B71E9F10192A1401CC860868B9AD7FA0FF1FC43C64",
+    "final_town6_save":  "Saved\\Loop13-PaladinFinalRemainder95\\Saved\\SaveGames\\NativeWadCampaignTown6Review.sav",
+    "final_town6_sha256":  "C364A978F25C009EC5C2B66530AA5B3B38354618CC60CA43400CC0E32CBC6189",
+    "original_journey_sha256":  "273853B27F223B8264E861584054225EF029516A6F76657373D7359E409ECADF",
+    "copied_journey_sha256":  "273853B27F223B8264E861584054225EF029516A6F76657373D7359E409ECADF",
+    "journey_passed":  true,
+    "journey_complete":  true,
+    "ledger_schema":  1,
+    "ledger_enabled":  true,
+    "ledger_overflowed":  false,
+    "ledger_row_count":  34,
+    "ledger_net_wallet_delta":  -17250,
+    "ledger_net_bank_delta":  0,
+    "observed_purchase_receipt":  [
+                                      {
+                                          "action":  "purchase",
+                                          "type":  801,
+                                          "quantity":  7,
+                                          "source_unit_price":  300,
+                                          "paid_copper":  2100
+                                      },
+                                      {
+                                          "action":  "purchase",
+                                          "type":  362,
+                                          "quantity":  6,
+                                          "source_unit_price":  150,
+                                          "paid_copper":  900
+                                      },
+                                      {
+                                          "action":  "purchase",
+                                          "type":  361,
+                                          "quantity":  14,
+                                          "source_unit_price":  800,
+                                          "paid_copper":  11200
+                                      },
+                                      {
+                                          "action":  "purchase",
+                                          "type":  370,
+                                          "quantity":  5,
+                                          "source_unit_price":  450,
+                                          "paid_copper":  2250
+                                      },
+                                      {
+                                          "action":  "purchase",
+                                          "type":  813,
+                                          "quantity":  2,
+                                          "source_unit_price":  400,
+                                          "paid_copper":  800
+                                      }
+                                  ],
+    "q5_purchase_rows":  13,
+    "q5_paid_copper":  3000,
+    "q5_wallet_before":  4085,
+    "q5_wallet_after":  1085,
+    "q5_turnin_utc":  "2026-12-14T15:39:00.133Z",
+    "q5_reward_gold":  75,
+    "q5_reward_experience":  0,
+    "q6_initial_wallet":  8585,
+    "q6_basket_cost":  14250,
+    "q6_deficit_sequence":  [
+                                5665,
+                                3665,
+                                1665,
+                                0
+                            ],
+    "q6_funding_replays":  3,
+    "q6_each_funding_reward_gold":  20,
+    "q6_wallet_after_three_funding_rewards":  14585,
+    "q6_purchase_rows":  21,
+    "q6_paid_copper":  14250,
+    "q6_wallet_after_purchases":  335,
+    "q6_observed_purchase361_count":  14,
+    "q6_observed_purchase813_count":  2,
+    "q6_observed_purchase370_count":  5,
+    "q6_maps":  [
+                    "L32",
+                    "L71",
+                    "L70",
+                    "L61",
+                    "L40"
+                ],
+    "q6_l40_second_paid_dose_verified_utc":  "2026-12-14T15:47:55.623Z",
+    "q6_turnin_utc":  "2026-12-14T15:47:57.258Z",
+    "q6_reward_gold":  100,
+    "q6_reward_experience":  350000,
+    "final_class":  8,
+    "final_level":  9,
+    "final_experience":  1079446,
+    "process_exited_normally":  true
+}
