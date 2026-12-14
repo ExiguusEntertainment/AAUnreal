@@ -9747,8 +9747,22 @@ namespace
             {
                 ClearCampaignCombatMovement(Player);Stop(Player);
                 const bool EffectReady = Player.GetStatusPower(NativeWadRules::LavaWalkStatus)>0
-                    &&Player.GetOwnedEffectRemaining(TEXT("spell:92"))>15.0;
+                    &&FMath::Max(Player.GetOwnedEffectRemaining(TEXT("spell:92")),Player.GetOwnedEffectRemaining(TEXT("item:813")))>15.0;
                 if(EffectReady){return true;}
+                if (bNamedCampaign&&CampaignRoute->Map==70&&Player.GetCharacterClass()==NativeWadRules::PaladinClass
+                    &&Player.GetMana()<=1575&&Player.GetItemCount(813)>0)
+                {
+                    // The paid terrain reserve works on a dry entrance bank
+                    // too. Apply it normally before entering the lava, rather
+                    // than waiting for a spell while holding its actual fallback.
+                    if (Player.GetReadyItem()!=813||Player.IsInventoryOpen()) { ReadyCampaignItem(Player,813); }
+                    else
+                    {
+                        UE_LOG(LogTemp,Display,TEXT("L70 mandatory Lavawalk uses an actually owned potion through normal input: count %d, mana %d."),Player.GetItemCount(813),Player.GetMana());
+                        Press(Player,EKeys::LeftControl);
+                    }
+                    return false;
+                }
                 if(NativeWadRules::SchoolForClass(Player.GetCharacterClass())!=NativeWadRules::ESpellSchool::Cleric
                     ||!Player.HasRune(1)||!Player.HasRune(2)||!Player.HasRune(5))
                 {return Finish(&Player,TEXT("the lava crossing needs the actual owned Cleric Lavawalk runes"));}
@@ -10613,6 +10627,24 @@ namespace
                 UE_LOG(LogTemp, Display, TEXT("Resumed the actual L60 Lavawalk failure checkpoint at action %d, mana %d, position %s."),
                     NextPoint, Player.GetMana(), *Player.GetActorLocation().ToCompactString());
             }
+            if (bNamedCampaign&&CampaignRoute->Map==70&&NextPoint==0&&!bCampaignArrivedInRun
+                &&FParse::Param(FCommandLine::Get(),TEXT("WadReviewL70LavaResume")))
+            {
+                FString UserDirectory;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDirectory);
+                FPaths::NormalizeDirectoryName(UserDirectory);
+                const auto* LavaAction=Algo::FindByPredicate(Actions,
+                    [](const FCampaignAction& Action){return Action.Action==ECampaignAction::LavaWalk;});
+                const auto* LavaTravel=Player.GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
+                if(!LavaAction||!FPaths::GetCleanFilename(UserDirectory).StartsWith(TEXT("Loop13-"))
+                    ||FString(Current.URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadCampaignFailureReview")
+                    ||Player.GetCharacterClass()!=NativeWadRules::PaladinClass||Player.GetCharacterSlot()!=0
+                    ||Player.GetCharacterName()!=TEXT("Campaign Paladin")||!LavaTravel||LavaTravel->Quest.Active!=6
+                    ||!Player.GetActorLocation().Equals(FVector(-2320,492,29),2.0)
+                    ||Player.GetMana()>1575||Player.GetItemCount(813)<1||Player.GetStatusPower(NativeWadRules::LavaWalkStatus)>0)
+                {return Finish(&Player,TEXT("L70 terrain fallback diagnostic requires its actual earned low-mana entrance failure"));}
+                NextPoint=int32(LavaAction-Actions.GetData());
+                UE_LOG(LogTemp,Display,TEXT("Resumed actual L70 Lavawalk failure at action %d: MP %d, owned potions %d; no supplied state."),NextPoint,Player.GetMana(),Player.GetItemCount(813));
+            }
             if (bNamedCampaign && CampaignRoute->Map == 34 && NextPoint == 0 && !bCampaignArrivedInRun
                 && FParse::Param(FCommandLine::Get(), TEXT("WadReviewL34Corner")))
             {
@@ -11082,7 +11114,9 @@ namespace
                 }
             }
             const bool bBelowPlatformGuard=IsL44GuardBelowPlatform(Player,Step);
-            if(!bBelowPlatformGuard&&!bLiftWindow&&!bTimedGateWindow&&!IsSafePaladinCampaignRest(**Level,Player,Step)
+            const bool bPaladinTerrainPreparation=bNamedCampaign&&Player.GetCharacterClass()==NativeWadRules::PaladinClass
+                &&Step.Action==ECampaignAction::LavaWalk;
+            if(!bPaladinTerrainPreparation&&!bBelowPlatformGuard&&!bLiftWindow&&!bTimedGateWindow&&!IsSafePaladinCampaignRest(**Level,Player,Step)
                 &&ProtectCampaignFromElements(Player)){return true;}
             if (Step.Action == ECampaignAction::Walk && LighthouseTarget.IsValid()
                 && IsOptionalCampaignWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }

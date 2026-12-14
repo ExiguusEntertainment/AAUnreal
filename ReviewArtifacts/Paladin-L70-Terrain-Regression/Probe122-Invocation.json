@@ -1,0 +1,16 @@
+{
+    "pid":  75432,
+    "name":  "L70Arrival122",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL70Arrival122",
+    "map":  "/Game/Maps/L70?WadLoad=NativeWadCampaignL70Arrival",
+    "mode":  "campaignl70chain",
+    "copiedFrom":  "Loop13-Paladin-Full-20261214-11Profile",
+    "startedUtc":  "2026-12-14T20:37:45.7308279Z",
+    "source":  "632b809046a8699281962a7de223293a3b7198bc",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+                           "-WadReviewNamedTactics"
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "657AF30B6CAED8724B535C6B8D5AE2AC1B06059F9372EDF2BC36E2544C890D3E"
+}

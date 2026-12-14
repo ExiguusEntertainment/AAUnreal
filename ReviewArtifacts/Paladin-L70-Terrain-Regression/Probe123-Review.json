@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "passed": true,
+  "complete": true,
+  "status": "Native L70 arrival through L61/L40 to actual Town6 passed",
+  "scope": "Isolated earned-checkpoint chain, no action-skip resume flag; not fresh campaign or independent final reload.",
+  "invocation_sha256": "8AC4D77DB165711062701461C173101DC2728290356BA48E4FFBB860CB583AF9",
+  "invocation": {
+    "pid": 54916,
+    "name": "L70Arrival123",
+    "profile": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL70Arrival123",
+    "map": "/Game/Maps/L70?WadLoad=NativeWadCampaignL70Review",
+    "mode": "campaignl70chain",
+    "copiedFrom": "Loop13-Paladin-Full-20261214-11Profile",
+    "startedUtc": "2026-12-14T20:38:28.9043071Z",
+    "source": "632b809046a8699281962a7de223293a3b7198bc",
+    "characterClass": "Paladin",
+    "extraArguments": [
+      "-WadReviewNamedTactics"
+    ],
+    "sourceDiff": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256": "657AF30B6CAED8724B535C6B8D5AE2AC1B06059F9372EDF2BC36E2544C890D3E"
+  },
+  "seed": {
+    "path": "Saved\\Loop13-PaladinL70Arrival123\\Saved\\SaveGames\\NativeWadCampaignL70Review.sav",
+    "sha256": "D336AD2AE26E2F5F82BEFAC51F286E5CF9BB7F7B44AAD32BF4E524B236EE180F",
+    "original_failed11_arrival_sha256": "D336AD2AE26E2F5F82BEFAC51F286E5CF9BB7F7B44AAD32BF4E524B236EE180F",
+    "same_seed": true
+  },
+  "log": {
+    "path": "Saved\\Logs\\Paladin-L70Arrival123.log",
+    "sha256": "CED4B27BC616433534760BFA33A4C73297883AE44EB28B57E1CAFBD6B6D8C618",
+    "excerpt": "Probe123-events.txt"
+  },
+  "observations": {
+    "real813_use_count": 2,
+    "initial_owned813": 2,
+    "no_native_failure": true,
+    "native_success": true,
+    "quest": 6,
+    "verified_gold_reward": 100,
+    "verified_xp_reward": 350000,
+    "form_gold_including_bonus": 107,
+    "class": 8,
+    "level": 9,
+    "xp": 1070973,
+    "completed_utc": "2026-12-14T20:40:36.948Z",
+    "native_exit_status": 0,
+    "second_paid_l40_dose_verified": true
+  },
+  "final_checkpoint": {
+    "source": "Saved\\Loop13-PaladinL70Arrival123\\Saved\\SaveGames\\NativeWadCampaignTown6Review.sav",
+    "copy": "Probe123-Town6.sav",
+    "sha256": "F357F49441A574B29EBB40312B64AF36C8EF4CF516D0C151D0FB58B18AFC665C",
+    "copy_sha256": "F357F49441A574B29EBB40312B64AF36C8EF4CF516D0C151D0FB58B18AFC665C"
+  },
+  "proof_limits": "Fresh12 or later continuous empty-profile campaign and independent same-build reload remain required. Earlier122 wrong-alias launch error remains separately preserved.",
+  "evidence_format": "Logs-only native review mode; no Final.json is emitted. Native completion log and serialized Town checkpoint are the witness."
+}

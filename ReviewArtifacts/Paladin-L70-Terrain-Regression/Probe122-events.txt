@@ -1,0 +1,5 @@
+[2026.12.14-20.37.55:084][  1]LogStreaming: Warning: Failed to read file 'F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-PaladinL70Arrival122/Saved/SaveGames/NativeWadCampaignL70Arrival.sav' error.
+[2026.12.14-20.37.55:084][  1]LogTemp: Error: No compatible WAD checkpoint for this map.
+[2026.12.14-20.37.55:097][  1]LogTemp: Error: Native WAD walk review failed at stage 0, point 0 (X=-2320.000 Y=492.000 Z=29.000): the campaign route needs its native map and matching checkpoint
+[2026.12.14-20.37.55:097][  2]LogExit: Display: **** TestExit: Native WAD port review finished ****
+[2026.12.14-20.37.55:097][  2]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

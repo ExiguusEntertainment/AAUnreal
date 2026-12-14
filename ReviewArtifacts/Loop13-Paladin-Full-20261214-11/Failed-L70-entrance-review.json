@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "status": "native review action timeout at L70 entrance; no crash or defeat",
+  "independent_reload_run": false,
+  "candidate_source": "632b809046a8699281962a7de223293a3b7198bc",
+  "invocation_sha256": "79AF2F7122FE9F409A0F6E1EF6B5186BAF6AD0510F95EA8A55AA63DA0BB1B3E6",
+  "unchanged_typed_witness_sha256": "D8086A5BD4EEDCC1C29408D8DC9350F186AE55CE321C1F8D1DDE1FCB2B878CE3",
+  "native_log": {
+    "path": "Saved\\Logs\\Loop13-Paladin-Full-20261214-11-Campaign.log",
+    "sha256": "305AC4DB2DF342E019B941562DBBAAB03F9C2D1C51DF17A99B87C3A56A663B87",
+    "excerpt": "Failed-L70-entrance-events.txt"
+  },
+  "last_map": 70,
+  "pending_point": 3,
+  "pending_action": "LavaWalk",
+  "unique_maps": 28,
+  "distinct_successful_quests": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "successful_return_count": 11,
+  "andrew_successful_runs": 6,
+  "normal_bootstrap_count": 1,
+  "character_class": 8,
+  "initial_xp": 0,
+  "initial_level": 1,
+  "arrival": {
+    "source": "Saved\\Loop13-Paladin-Full-20261214-11Profile\\Saved\\SaveGames\\NativeWadCampaignL70Review.sav",
+    "sha256": "D336AD2AE26E2F5F82BEFAC51F286E5CF9BB7F7B44AAD32BF4E524B236EE180F",
+    "stats": {
+      "WadHealth": "2590",
+      "WadMana": "1644",
+      "WadMaxHealth": "5520",
+      "WadMaxMana": "5150",
+      "WadFood": "0",
+      "WadWater": "1921"
+    },
+    "effects": {
+      "WadEffect0": "40.928570",
+      "WadEffectPower0": "1"
+    },
+    "owned": {
+      "813": 2,
+      "362": 3,
+      "246": 1,
+      "800": 6,
+      "801": 7,
+      "361": 9,
+      "19": 0,
+      "243": 0,
+      "244": 0,
+      "245": 0,
+      "247": 0,
+      "248": 0,
+      "249": 0,
+      "251": 0
+    }
+  },
+  "failure": {
+    "source": "Saved\\Loop13-Paladin-Full-20261214-11Profile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+    "sha256": "D6A7DC1680E045C60D9E48BEAE984221171E5DD38CDC8E09EAEFC1D43E9A8979",
+    "stats": {
+      "WadHealth": "3590",
+      "WadMana": "1560",
+      "WadMaxHealth": "5520",
+      "WadMaxMana": "5150",
+      "WadFood": "0",
+      "WadWater": "1866"
+    },
+    "effects": {
+      "WadEffect0": "41.228570",
+      "WadEffectPower0": "1",
+      "WadEffect11": "29.983332",
+      "WadEffectPower11": "1"
+    },
+    "owned": {
+      "813": 2,
+      "362": 3,
+      "246": 1,
+      "800": 6,
+      "801": 7,
+      "361": 8,
+      "19": 0,
+      "243": 0,
+      "244": 0,
+      "245": 0,
+      "247": 0,
+      "248": 0,
+      "249": 0,
+      "251": 0
+    }
+  },
+  "q6_preparation": [
+    {
+      "target_quest": 6,
+      "completed_replays": 0,
+      "state": 2,
+      "reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+      "deficit_copper": 5225,
+      "wallet": 9035,
+      "bank": 0,
+      "preparation": {
+        "target_quest": 6,
+        "completed_replays": 0,
+        "decision": "ReplayEarlierQuest",
+        "reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+        "state": 2,
+        "wallet_copper": 9035,
+        "bank_copper": 0,
+        "missing_cost_copper": 14260,
+        "deficit_copper": 5225,
+        "paid_copper": 0,
+        "withdrawn_copper": 0,
+        "items_bought": 0,
+        "healing_minima": "quest 1: 2 basic-or-better; quest 2: 12 Greater, 7 mana scrolls, 1 electric attack scroll and 4 Armor scrolls; quest 3: 6 Greater; quest 4: 20 Greater and 8 mana scrolls for Paladin, 4 for other classes; quest 5: 12 Greater and 6 mana scrolls; quest 6: 1 Greater, 14 invisibility scrolls and 2 Lava Walking potions for Paladin, 10 invisibility scrolls for other classes, and 6 electric attack scrolls",
+        "missing_items": [
+          {
+            "type": 246,
+            "missing": 1,
+            "unit_price": 10,
+            "stock_tier": 0
+          },
+          {
+            "type": 361,
+            "missing": 14,
+            "unit_price": 800,
+            "stock_tier": 6
+          },
+          {
+            "type": 370,
+            "missing": 5,
+            "unit_price": 450,
+            "stock_tier": 2
+          },
+          {
+            "type": 813,
+            "missing": 2,
+            "unit_price": 400,
+            "stock_tier": 5
+          }
+        ]
+      }
+    },
+    {
+      "target_quest": 6,
+      "completed_replays": 1,
+      "state": 2,
+      "reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+      "deficit_copper": 3225,
+      "wallet": 11035,
+      "bank": 0,
+      "preparation": {
+        "target_quest": 6,
+        "completed_replays": 1,
+        "decision": "ReplayEarlierQuest",
+        "reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+        "state": 2,
+        "wallet_copper": 11035,
+        "bank_copper": 0,
+        "missing_cost_copper": 14260,
+        "deficit_copper": 3225,
+        "paid_copper": 0,
+        "withdrawn_copper": 0,
+        "items_bought": 0,
+        "healing_minima": "quest 1: 2 basic-or-better; quest 2: 12 Greater, 7 mana scrolls, 1 electric attack scroll and 4 Armor scrolls; quest 3: 6 Greater; quest 4: 20 Greater and 8 mana scrolls for Paladin, 4 for other classes; quest 5: 12 Greater and 6 mana scrolls; quest 6: 1 Greater, 14 invisibility scrolls and 2 Lava Walking potions for Paladin, 10 invisibility scrolls for other classes, and 6 electric attack scrolls",
+        "missing_items": [
+          {
+            "type": 246,
+            "missing": 1,
+            "unit_price": 10,
+            "stock_tier": 0
+          },
+          {
+            "type": 361,
+            "missing": 14,
+            "unit_price": 800,
+            "stock_tier": 6
+          },
+          {
+            "type": 370,
+            "missing": 5,
+            "unit_price": 450,
+            "stock_tier": 2
+          },
+          {
+            "type": 813,
+            "missing": 2,
+            "unit_price": 400,
+            "stock_tier": 5
+          }
+        ]
+      }
+    },
+    {
+      "target_quest": 6,
+      "completed_replays": 2,
+      "state": 2,
+      "reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+      "deficit_copper": 1225,
+      "wallet": 13035,
+      "bank": 0,
+      "preparation": {
+        "target_quest": 6,
+        "completed_replays": 2,
+        "decision": "ReplayEarlierQuest",
+        "reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+        "state": 2,
+        "wallet_copper": 13035,
+        "bank_copper": 0,
+        "missing_cost_copper": 14260,
+        "deficit_copper": 1225,
+        "paid_copper": 0,
+        "withdrawn_copper": 0,
+        "items_bought": 0,
+        "healing_minima": "quest 1: 2 basic-or-better; quest 2: 12 Greater, 7 mana scrolls, 1 electric attack scroll and 4 Armor scrolls; quest 3: 6 Greater; quest 4: 20 Greater and 8 mana scrolls for Paladin, 4 for other classes; quest 5: 12 Greater and 6 mana scrolls; quest 6: 1 Greater, 14 invisibility scrolls and 2 Lava Walking potions for Paladin, 10 invisibility scrolls for other classes, and 6 electric attack scrolls",
+        "missing_items": [
+          {
+            "type": 246,
+            "missing": 1,
+            "unit_price": 10,
+            "stock_tier": 0
+          },
+          {
+            "type": 361,
+            "missing": 14,
+            "unit_price": 800,
+            "stock_tier": 6
+          },
+          {
+            "type": 370,
+            "missing": 5,
+            "unit_price": 450,
+            "stock_tier": 2
+          },
+          {
+            "type": 813,
+            "missing": 2,
+            "unit_price": 400,
+            "stock_tier": 5
+          }
+        ]
+      }
+    },
+    {
+      "target_quest": 6,
+      "completed_replays": 3,
+      "state": 1,
+      "reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+      "deficit_copper": 0,
+      "wallet": 775,
+      "bank": 0,
+      "preparation": {
+        "target_quest": 6,
+        "completed_replays": 3,
+        "decision": "Ready",
+        "reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+        "state": 1,
+        "wallet_copper": 775,
+        "bank_copper": 0,
+        "missing_cost_copper": 0,
+        "deficit_copper": 0,
+        "paid_copper": 14260,
+        "withdrawn_copper": 0,
+        "items_bought": 22,
+        "healing_minima": "quest 1: 2 basic-or-better; quest 2: 12 Greater, 7 mana scrolls, 1 electric attack scroll and 4 Armor scrolls; quest 3: 6 Greater; quest 4: 20 Greater and 8 mana scrolls for Paladin, 4 for other classes; quest 5: 12 Greater and 6 mana scrolls; quest 6: 1 Greater, 14 invisibility scrolls and 2 Lava Walking potions for Paladin, 10 invisibility scrolls for other classes, and 6 electric attack scrolls",
+        "missing_items": []
+      }
+    }
+  ],
+  "paid_lava_potions": [
+    {
+      "type": 813,
+      "source_unit_price": 400,
+      "wallet_before": 1575,
+      "wallet_after": 1175
+    },
+    {
+      "type": 813,
+      "source_unit_price": 400,
+      "wallet_before": 1175,
+      "wallet_after": 775
+    }
+  ],
+  "diagnosis": "Optional Frost spent six fizzle costs followed by one successful 1000-mana cast immediately before mandatory LavaWalk. No Lavawalk cast attempt was logged. The action waited below its 1575-mana guard and timed out under its 30-simulated-second generic limit with 1560 mana. Both paid 813 potions and three owned 362 mana scrolls remained unused. Food 0 prevents health regeneration but does not prevent mana regeneration, which scales by water.",
+  "proof_limits": "Six distinct quests and 28 maps reached; final quest, complete 30-map route and same-build independent reload remain unverified. Original invocation and typed witness are unchanged."
+}

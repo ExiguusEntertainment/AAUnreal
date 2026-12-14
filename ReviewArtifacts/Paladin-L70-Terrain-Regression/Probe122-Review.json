@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "status": "launch error",
+  "scope": "Isolated earned-checkpoint diagnostic; not a fresh campaign or independent final reload.",
+  "invocation_sha256": "41733F3098D7C2A3396F5B5ABBDD27C90E5CD6315D925AC4311C0F70AFC12446",
+  "invocation": {
+    "pid": 75432,
+    "name": "L70Arrival122",
+    "profile": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL70Arrival122",
+    "map": "/Game/Maps/L70?WadLoad=NativeWadCampaignL70Arrival",
+    "mode": "campaignl70chain",
+    "copiedFrom": "Loop13-Paladin-Full-20261214-11Profile",
+    "startedUtc": "2026-12-14T20:37:45.7308279Z",
+    "source": "632b809046a8699281962a7de223293a3b7198bc",
+    "characterClass": "Paladin",
+    "extraArguments": [
+      "-WadReviewNamedTactics"
+    ],
+    "sourceDiff": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256": "657AF30B6CAED8724B535C6B8D5AE2AC1B06059F9372EDF2BC36E2544C890D3E"
+  },
+  "log": {
+    "path": "Saved\\Logs\\Paladin-L70Arrival122.log",
+    "sha256": "97DD1A913E391455B7A95260B8B331FF6E2D40E796A664B77CAA6897986E28FF",
+    "excerpt": "Probe122-events.txt"
+  },
+  "reason": "Wrong nonexistent NativeWadCampaignL70Arrival alias; native load validation rejected before gameplay. Correct123 rerun is separate; no fixture or fix pass claimed."
+}

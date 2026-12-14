@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "passed": true,
+  "complete": true,
+  "status": "passed",
+  "scope": "Isolated earned-checkpoint diagnostic; not a fresh campaign or independent final reload.",
+  "invocation_sha256": "4CF023DEE7B488BF48B04C25E4D8627AE7970850F651A6FBDA1E36B751E694DD",
+  "invocation": {
+    "pid": 44768,
+    "name": "L70Failure121",
+    "profile": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL70Failure121",
+    "map": "/Game/Maps/L70?WadLoad=NativeWadCampaignFailureReview",
+    "mode": "campaignl70chain",
+    "copiedFrom": "Loop13-Paladin-Full-20261214-11Profile",
+    "startedUtc": "2026-12-14T20:37:45.3347747Z",
+    "source": "632b809046a8699281962a7de223293a3b7198bc",
+    "characterClass": "Paladin",
+    "extraArguments": [
+      "-WadReviewNamedTactics",
+      "-WadReviewL70LavaResume"
+    ],
+    "sourceDiff": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256": "657AF30B6CAED8724B535C6B8D5AE2AC1B06059F9372EDF2BC36E2544C890D3E"
+  },
+  "log": {
+    "path": "Saved\\Logs\\Paladin-L70Failure121.log",
+    "sha256": "24C0E14F700F85E496D64E465937B7A7823EEA03972EAE8494AB4E35F086FBB9",
+    "excerpt": "Probe121-events.txt"
+  },
+  "seed": {
+    "path": "Saved\\Loop13-PaladinL70Failure121\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+    "sha256": "D6A7DC1680E045C60D9E48BEAE984221171E5DD38CDC8E09EAEFC1D43E9A8979",
+    "original_failed11_sha256": "D6A7DC1680E045C60D9E48BEAE984221171E5DD38CDC8E09EAEFC1D43E9A8979",
+    "same_original_seed": true
+  },
+  "ordinary_terrain_use": {
+    "initial_owned_813": 2,
+    "initial_mana": 1560,
+    "first_use_utc": "2026-12-14T20:37:55.166Z",
+    "second_use_utc": "2026-12-14T20:38:01.989Z",
+    "source_duration_ticks": 5000,
+    "source_tick_rate": 70,
+    "source_duration_seconds": 71.42857142857143
+  },
+  "final": {
+    "quest": 6,
+    "native_success": true,
+    "verified_gold_reward": 100,
+    "verified_xp_reward": 350000,
+    "actual_form_gold_including_bonus": 107,
+    "class": 8,
+    "level": 9,
+    "xp": 1065827,
+    "completed_utc": "2026-12-14T20:39:12.289Z",
+    "checkpoint_path": "Saved\\Loop13-PaladinL70Failure121\\Saved\\SaveGames\\NativeWadCampaignTown6Review.sav",
+    "checkpoint_copy": "Probe121-Town6.sav",
+    "sha256": "4D461261F4C5EE75AC6FC1090ED386EE27930828BB9976D050D2108F043ED49D",
+    "copy_sha256": "4D461261F4C5EE75AC6FC1090ED386EE27930828BB9976D050D2108F043ED49D"
+  }
+}

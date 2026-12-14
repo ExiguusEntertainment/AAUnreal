@@ -1,0 +1,10 @@
+[2026.12.14-20.37.55:163][  1]LogTemp: Display: Resumed actual L70 Lavawalk failure at action 3: MP 1560, owned potions 2; no supplied state.
+[2026.12.14-20.37.55:165][  2]LogTemp: Display: L70 mandatory Lavawalk uses an actually owned potion through normal input: count 2, mana 1560.
+[2026.12.14-20.37.55:166][  3]LogTemp: Display: Used WAD item 813. Health 3590 -> 3590, food 0 -> 0.
+[2026.12.14-20.38.01:989][444]LogTemp: Display: Used WAD item 813. Health 4638 -> 4638, food 0 -> 0.
+[2026.12.14-20.38.06:603][988]LogTemp: Display: Verified campaign arrival at L61.
+[2026.12.14-20.38.59:299][232]LogTemp: Display: Verified campaign arrival at L40.
+[2026.12.14-20.39.12:151][852]LogTemp: Display: WAD quest 6 concluded at L40. Success=1, gold=107.
+[2026.12.14-20.39.12:289][853]LogTemp: Display: Verified campaign quest 6 turn-in: 100 gold, 350000 experience.
+[2026.12.14-20.39.12:290][854]LogExit: Display: **** TestExit: Native WAD port review finished ****
+[2026.12.14-20.39.12:290][854]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)
