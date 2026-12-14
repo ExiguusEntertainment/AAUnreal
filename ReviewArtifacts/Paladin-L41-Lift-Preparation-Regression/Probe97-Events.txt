@@ -1,0 +1,6 @@
+﻿[2026.12.14-16.31.18:018][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L41.
+[2026.12.14-16.31.18:208][  1]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L41.
+[2026.12.14-16.31.18:208][  1]LogTemp: Display: L41 mandatory lift preparation begins before its ambush teleporter: HP 2973/4850 MP 1377/4660 Frost 47.13; actual approach checkpoint saved 1.
+[2026.12.14-16.31.18:213][  2]LogTemp: Display: L41 lift preparation rest check: visible acquired enemy in attack range: WAD Creature Thing 277; HP 2973 MP 1377 position V(X=5296.00, Y=619.31, Z=29.00) mode 1.
+[2026.12.14-16.31.18:213][  2]LogTemp: Error: Native WAD walk review failed at stage 0, point 162 (X=5295.997 Y=619.314 Z=29.000): L41 mandatory lift preparation has no measured safe support/cover; inspect its actual approach
+[2026.12.14-16.31.18:213][  3]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

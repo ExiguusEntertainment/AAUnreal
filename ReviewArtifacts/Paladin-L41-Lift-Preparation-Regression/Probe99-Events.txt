@@ -1,0 +1,17 @@
+﻿[2026.12.14-16.42.30:338][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L41.
+[2026.12.14-16.42.30:530][  1]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L41.
+[2026.12.14-16.42.30:530][  1]LogTemp: Display: L41 mandatory lift preparation begins before its ambush teleporter: HP 2973/4850 MP 1377/4660 Frost 47.12; actual approach checkpoint saved 1.
+[2026.12.14-16.42.30:535][  3]LogTemp: Display: Used WAD item 801. Health 2973 -> 4850, food 1130 -> 1130.
+[2026.12.14-16.42.32:972][907]LogTemp: Display: Used WAD item 801. Health 3442 -> 4850, food 1128 -> 1128.
+[2026.12.14-16.42.36:234][193]LogTemp: Display: Used WAD item 801. Health 3473 -> 4850, food 1124 -> 1124.
+[2026.12.14-16.42.39:411][479]LogTemp: Display: Used WAD item 801. Health 3442 -> 4850, food 1121 -> 1121.
+[2026.12.14-16.42.42:654][765]LogTemp: Display: Used WAD item 801. Health 3442 -> 4850, food 1117 -> 1117.
+[2026.12.14-16.42.45:725][ 50]LogTemp: Display: Used WAD item 801. Health 3442 -> 4850, food 1114 -> 1114.
+[2026.12.14-16.42.48:942][336]LogTemp: Display: Used WAD item 801. Health 3442 -> 4850, food 1110 -> 1110.
+[2026.12.14-16.42.52:244][622]LogTemp: Display: Used WAD item 801. Health 3472 -> 4850, food 1106 -> 1106.
+[2026.12.14-16.42.55:732][ 87]LogTemp: Display: Used WAD item 801. Health 3470 -> 4850, food 1102 -> 1102.
+[2026.12.14-16.42.58:869][373]LogTemp: Display: Used WAD item 801. Health 3440 -> 4850, food 1099 -> 1099.
+[2026.12.14-16.43.01:976][659]LogTemp: Display: Used WAD item 801. Health 3470 -> 4850, food 1095 -> 1095.
+[2026.12.14-16.43.05:140][945]LogTemp: Display: Used WAD item 800. Health 3440 -> 4440, food 1092 -> 1092.
+[2026.12.14-16.43.07:191][802]LogTemp: Display: Used WAD item 800. Health 3550 -> 4550, food 1089 -> 1089.
+[2026.12.14-16.43.09:354][659]LogTemp: Display: Used WAD item 800. Health 3630 -> 4630, food 1087 -> 1087.

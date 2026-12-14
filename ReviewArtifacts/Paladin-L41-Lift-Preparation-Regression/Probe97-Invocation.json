@@ -1,0 +1,17 @@
+{
+    "pid":  67452,
+    "name":  "L41Approach97",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL41Approach97",
+    "map":  "/Game/Maps/L41?WadLoad=NativeWadPaladinL41LiftApproachReview",
+    "mode":  "campaignl41chain",
+    "copiedFrom":  "Loop13-PaladinL41LiftReadiness96",
+    "startedUtc":  "2026-12-14T16:31:07.5971586Z",
+    "source":  "d991c18d7511d4cbb700b0e350612b971b130ccf",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+                           "-WadReviewNamedTactics",
+                           "-WadReviewL41LiftResume"
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "64A7553A1AD4844ED67C39A128BE45A6C19D0DF862A4232654666B9D65F2E2B3"
+}

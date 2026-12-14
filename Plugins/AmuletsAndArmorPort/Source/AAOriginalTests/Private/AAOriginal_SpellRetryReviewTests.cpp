@@ -122,6 +122,22 @@ bool FWadSpellRetryInvalidInputs::RunTest(const FString& Parameters)
     Capacity.Begin(0.0);
     TestTrue(TEXT("A full maximum that cannot exceed the input reserve is not an endless rest"),
         Capacity.Observe(0.0, FRetry::ManaThreshold, FRetry::ManaThreshold, 50, false) == EDecision::Stop);
+    FRetry Frost;
+    Frost.Begin(0.0, 1050);
+    TestTrue(TEXT("An owned 1000-mana ward can be attempted without waiting for Lavawalk's larger reserve"),
+        Frost.Observe(0.0, 1377, 4660, 24, false) == EDecision::Prepare);
+    Frost.RecordCast();
+    TestTrue(TEXT("A failed ward with insufficient actual remaining mana still enters bounded recovery"),
+        Frost.Observe(1.0, 377, 4660, 24, false) == EDecision::Rest);
+    TestTrue(TEXT("A caller-specific mana reserve cannot bypass the progress watchdog"),
+        Frost.Observe(31.0, 377, 4660, 24, false) == EDecision::Stop);
+    Frost.Begin(40.0);
+    TestTrue(TEXT("Beginning again without an override restores the original Lavawalk reserve"),
+        Frost.Observe(40.0, 1377, 4660, 24, false) == EDecision::Rest);
+    FRetry InvalidReserve;
+    InvalidReserve.Begin(0.0, 0);
+    TestTrue(TEXT("A nonpositive spell reserve is rejected"),
+        InvalidReserve.Observe(0.0, 6000, 6000, 24, false) == EDecision::Stop);
     FRetry Clock;
     Clock.Begin(10.0);
     TestTrue(TEXT("Backwards clock samples are rejected"), Clock.Observe(9.0, 6000, 6000, 50, false) == EDecision::Stop);

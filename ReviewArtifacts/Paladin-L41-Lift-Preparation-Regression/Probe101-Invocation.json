@@ -1,0 +1,21 @@
+{
+    "pid":  74124,
+    "name":  "L41Retreat101",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL41Retreat101",
+    "map":  "/Game/Maps/L41?WadLoad=NativeWadPaladinL41LiftApproachReview",
+    "mode":  "campaignl41chain",
+    "copiedFrom":  "Loop13-PaladinL41Approach97",
+    "startedUtc":  "2026-12-14T16:48:52.3816270Z",
+    "source":  "d991c18d7511d4cbb700b0e350612b971b130ccf",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+                           "-WadReviewNamedTactics",
+                           "-WadReviewL41LiftResume"
+                       ],
+    "sourceDiff":  [
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadSpellRetryReview.h",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_SpellRetryReviewTests.cpp"
+                   ],
+    "nativeModuleSha256":  "1742F6AD305C3A1DBB6311ED5292C538B3A36547FCEA71C4FFE8F93286823DE0"
+}

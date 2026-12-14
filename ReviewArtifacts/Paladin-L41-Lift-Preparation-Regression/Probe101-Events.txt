@@ -1,0 +1,69 @@
+﻿[2026.12.14-16.49.01:222][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L41.
+[2026.12.14-16.49.01:410][  1]LogTemp: Display: L41 mandatory lift preparation begins before its ambush teleporter: HP 2973/4850 MP 1377/4660 Frost 47.12; actual approach checkpoint saved 1.
+[2026.12.14-16.49.02:219][330]LogTemp: Display: L41 lift preparation retraced its original landing through normal walking: V(X=5296.99, Y=-385.59, Z=29.00), HP 2514 MP 1449, measured safe rest 1.
+[2026.12.14-16.49.02:223][332]LogTemp: Display: Used WAD item 801. Health 2514 -> 4850, food 1129 -> 1129.
+[2026.12.14-16.49.02:234][336]LogTemp: Display: L41 mandatory lift Frost attempt 1 through ordinary owned rune input; MP 1374, actual ward 41.55.
+[2026.12.14-16.49.02:235][336]LogTemp: Display: Cast Frost Coat for 1000 mana.
+[2026.12.14-16.49.02:398][338]LogTemp: Display: Verified L41 mandatory lift readiness: actual Frost Coat 59.95 seconds, HP 4850/4850 MP 374/4660, 1 ordinary preparation casts; ready checkpoint saved 1. Continuing original ambush/lift without optional spell pauses.
+[2026.12.14-16.49.03:413][750]LogTemp: Display: WAD generator 0 released Evil Orange Wizard (1/1).
+[2026.12.14-16.49.03:413][750]LogTemp: Display: WAD generator 1 released Evil Orange Wizard (1/1).
+[2026.12.14-16.49.03:413][750]LogTemp: Display: WAD generator 2 released Evil Orange Wizard (1/1).
+[2026.12.14-16.49.03:413][750]LogTemp: Display: WAD generator 3 released Evil Orange Wizard (1/1).
+[2026.12.14-16.49.03:413][750]LogTemp: Display: WAD generator 4 released Evil Orange Wizard (1/1).
+[2026.12.14-16.49.03:413][750]LogTemp: Display: WAD generator 5 released Evil Orange Wizard (1/1).
+[2026.12.14-16.49.03:413][750]LogTemp: Display: WAD generator 6 released Evil Orange Wizard (1/1).
+[2026.12.14-16.49.07:577][260]LogTemp: Display: Used WAD item 801. Health 3485 -> 4850, food 1124 -> 1124.
+[2026.12.14-16.49.10:844][207]LogTemp: Display: Verified campaign arrival at L44.
+[2026.12.14-16.49.37:567][490]LogTemp: Display: Cast Frost Coat for 1000 mana.
+[2026.12.14-16.49.40:753][368]LogTemp: Display: Cast Frost Coat for 1000 mana.
+[2026.12.14-16.49.41:295][666]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 4242, distance 203.5. Player V(X=-272.04, Y=640.41, Z=574.20), boss V(X=-280.42, Y=437.05, Z=549.30), ready item 0, weapon -1.
+[2026.12.14-16.49.41:893][966]LogTemp: Display: Electric Skeleton combat: boss health 604, player health 3654, distance 47.0. Player V(X=-299.71, Y=661.02, Z=523.02), boss V(X=-319.13, Y=618.20, Z=549.30), ready item 204, weapon 204.
+[2026.12.14-16.49.42:528][266]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 3487, distance 80.5. Player V(X=-424.41, Y=627.55, Z=523.01), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.42:528][266]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.43:119][566]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 2928, distance 80.5. Player V(X=-424.41, Y=627.55, Z=523.01), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.43:119][566]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.43:657][841]LogTemp: Display: Used WAD item 801. Health 2369 -> 4850, food 1064 -> 1064.
+[2026.12.14-16.49.43:707][866]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 4850, distance 80.5. Player V(X=-424.41, Y=627.55, Z=523.01), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.43:707][866]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.44:303][167]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 4291, distance 80.5. Player V(X=-424.41, Y=627.55, Z=523.01), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.44:303][168]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.44:822][467]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 3732, distance 80.5. Player V(X=-424.41, Y=627.55, Z=523.01), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.44:822][468]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.45:324][767]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 3340, distance 80.5. Player V(X=-424.41, Y=627.55, Z=523.01), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.45:324][768]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.45:844][ 67]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 2977, distance 80.5. Player V(X=-424.41, Y=627.55, Z=523.01), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.45:844][ 68]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.46:336][353]LogTemp: Display: Used WAD item 801. Health 2418 -> 4850, food 1060 -> 1060.
+[2026.12.14-16.49.46:361][367]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 4850, distance 80.5. Player V(X=-424.41, Y=627.55, Z=523.01), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.46:361][368]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.46:860][667]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 4291, distance 80.5. Player V(X=-424.41, Y=627.55, Z=525.15), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.46:860][668]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.47:412][967]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 3928, distance 80.5. Player V(X=-424.41, Y=627.55, Z=525.15), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.47:412][968]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.47:596][ 73]LogTemp: Display: Used WAD item 801. Health 1478 -> 3978, food 1058 -> 1058.
+[2026.12.14-16.49.47:910][267]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 2782, distance 80.5. Player V(X=-424.41, Y=627.55, Z=525.15), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.47:910][268]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.47:929][279]LogTemp: Display: Used WAD item 801. Health 1557 -> 4057, food 1057 -> 1057.
+[2026.12.14-16.49.48:285][485]LogTemp: Display: Used WAD item 801. Health 1607 -> 4107, food 1057 -> 1057.
+[2026.12.14-16.49.48:420][567]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 4107, distance 80.5. Player V(X=-424.41, Y=627.55, Z=525.15), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.48:420][568]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.48:854][845]LogTemp: Display: Used WAD item 801. Health 1686 -> 4186, food 1056 -> 1056.
+[2026.12.14-16.49.48:894][867]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 4186, distance 80.5. Player V(X=-424.41, Y=627.55, Z=525.15), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.48:894][868]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.49:276][ 50]LogTemp: Display: Used WAD item 801. Health 1765 -> 4265, food 1055 -> 1055.
+[2026.12.14-16.49.49:499][167]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 4265, distance 80.5. Player V(X=-424.41, Y=627.55, Z=525.15), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.49:499][168]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.49:883][390]LogTemp: Display: Used WAD item 801. Health 1844 -> 4344, food 1054 -> 1054.
+[2026.12.14-16.49.50:062][467]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 4344, distance 80.5. Player V(X=-424.41, Y=627.55, Z=525.15), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.50:062][468]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.50:317][596]LogTemp: Display: Used WAD item 801. Health 1894 -> 4394, food 1054 -> 1054.
+[2026.12.14-16.49.50:641][767]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 3198, distance 80.5. Player V(X=-424.41, Y=627.55, Z=525.15), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.50:642][768]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.51:139][ 67]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 2777, distance 80.5. Player V(X=-424.41, Y=627.55, Z=525.15), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.51:139][ 68]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.51:693][367]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 3102, distance 80.5. Player V(X=-424.41, Y=627.55, Z=525.15), boss V(X=-504.94, Y=626.20, Z=53.45), ready item 204, weapon 204.
+[2026.12.14-16.49.51:693][368]LogTemp: Display: Combat aim is blocked by Sector_002_Floor on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.49.52:129][622]LogTemp: Display: WAD player defeated at V(X=-424.41, Y=627.55, Z=525.15) by 1225 damage; poison 0, flight 0.00 seconds.
+[2026.12.14-16.49.52:142][622]LogTemp: Display: A missile from WAD Creature Elymas defeated the player for 1000 raw damage.
+[2026.12.14-16.49.52:143][622]LogTemp: Error: Native WAD walk review failed at stage 0, point 25 (X=-424.406 Y=627.550 Z=525.150): the campaign replay lost the player or travel state
+[2026.12.14-16.49.52:145][624]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

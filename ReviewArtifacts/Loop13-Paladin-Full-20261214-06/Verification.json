@@ -1,0 +1,169 @@
+﻿{
+    "passed":  false,
+    "complete":  false,
+    "fresh_campaign_complete":  false,
+    "final_reload_verified":  false,
+    "scope":  "Single empty-profile packaged attempt 06 completed four distinct quests 0-3 plus two additional Andrew funding returns, then died at L41 lift point170 before Temple completion.",
+    "source_commit":  "6f3089f65f41400d42195138ec817eabbc64a30a",
+    "executable_sha256":  "7B617AC6A5EAAB1A932789D745D59629BE53F61F956A7362CC4C68639261FBC7",
+    "original_records":  [
+                             {
+                                 "file":  "Invocation.json",
+                                 "sha256":  "D2C13BE304C545C10D89C474DFF40A16E5F6713D7B7EE28878BE6D25D407458E"
+                             },
+                             {
+                                 "file":  "Campaign-process.json",
+                                 "sha256":  "7ED8B085246D44BA8293488DD2BF303444074176E6535449FFB5100F2FBEB3E4"
+                             },
+                             {
+                                 "file":  "Campaign-preparation.json",
+                                 "sha256":  "35F5F1115B6229D24284927CBB15E4B9ADA2E09ADE72DD0B7584664424C72A8E"
+                             },
+                             {
+                                 "file":  "Loop13-campaign-state.json",
+                                 "sha256":  "8EA0DD2A99069A2AE78131CB1296F358DF6F532768DE186C4985551145CE060D"
+                             }
+                         ],
+    "typed_state_schema":  3,
+    "typed_state_passed":  false,
+    "typed_state_complete":  false,
+    "typed_state_error":  "",
+    "character_class":  8,
+    "observed_maps":  [
+                          30,
+                          301,
+                          531,
+                          31,
+                          22,
+                          25,
+                          20,
+                          60,
+                          25,
+                          20,
+                          60,
+                          25,
+                          20,
+                          60,
+                          64,
+                          65,
+                          34,
+                          151,
+                          152,
+                          153,
+                          231,
+                          75,
+                          10,
+                          12,
+                          51,
+                          52,
+                          41
+                      ],
+    "distinct_completed_quests":  [
+                                      0,
+                                      1,
+                                      2,
+                                      3
+                                  ],
+    "distinct_completed_quest_count":  4,
+    "total_successful_returns":  6,
+    "additional_andrew_funding_replays":  2,
+    "returns":  [
+                    {
+                        "quest":  0,
+                        "run":  0,
+                        "succeeded":  true,
+                        "gold_reward":  10,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  1,
+                        "run":  1,
+                        "succeeded":  true,
+                        "gold_reward":  20,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  1,
+                        "run":  2,
+                        "succeeded":  true,
+                        "gold_reward":  20,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  1,
+                        "run":  3,
+                        "succeeded":  true,
+                        "gold_reward":  20,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  2,
+                        "run":  4,
+                        "succeeded":  true,
+                        "gold_reward":  0,
+                        "xp_reward":  150000,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  3,
+                        "run":  5,
+                        "succeeded":  true,
+                        "gold_reward":  50,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    }
+                ],
+    "original_l12_pool_owner_validation_passed":  true,
+    "temple_completed_field_maps":  [
+                                        "L51",
+                                        "L52"
+                                    ],
+    "temple_town_turnin_passed":  false,
+    "last_logged_pre_lift_mana":  3182,
+    "last_logged_pre_lift_mana_utc":  "2026-12-14T16:09:09.900Z",
+    "frost_retry_failure_feedback_events":  5,
+    "frost_retry_feedback_utc_range":  [
+                                           "2026-12-14T16:09:10.149Z",
+                                           "2026-12-14T16:09:10.158Z"
+                                       ],
+    "optional_ward_preparation_did_not_block_forward_progress":  true,
+    "native_spell_balance_bug_proven":  false,
+    "live_wizard_generator_releases":  7,
+    "generator_ids":  [
+                          0,
+                          1,
+                          2,
+                          3,
+                          4,
+                          5,
+                          6
+                      ],
+    "terminal_map":  41,
+    "terminal_point":  170,
+    "terminal_position":  [
+                              1851.302,
+                              5120.073,
+                              12.083
+                          ],
+    "death_attacker":  "WAD Generator 2 Creature 0 missile",
+    "death_raw_damage":  1000,
+    "death_resolved_damage":  1225,
+    "death_poison":  0,
+    "death_utc":  "2026-12-14T16:09:15.410Z",
+    "actual_new_drops":  31,
+    "normal_recovery_supported":  false,
+    "unsupported_recovery_guard_retained":  true,
+    "terminal_error":  "Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.",
+    "terminal_error_utc":  "2026-12-14T16:09:15.479Z",
+    "process_exited_normally":  true
+}

@@ -3,7 +3,7 @@
 #include "CoreMinimal.h"
 #include "NativeWadRestReview.h"
 
-// Review input policy for the source 1500-mana Lavawalk action. Observes only;
+// Review input policy for owned rune spells (1500-mana Lavawalk by default). Observes only;
 // callers perform ordinary rune inputs, casts and gameplay regeneration.
 namespace NativeWadSpellRetryReview
 {
@@ -20,12 +20,13 @@ namespace NativeWadSpellRetryReview
         FString StopReason;
         NativeWadRestReview::FWait ManaWait;
 
-        void Begin(double Now)
+        void Begin(double Now, int32 RequiredMana = ManaThreshold)
         {
             Attempts = 0; bResting = false; StopReason.Reset();
             ManaWait = {}; Started = LastObserved = Now;
-            bBegun = FMath::IsFinite(Now) && Now >= 0.0;
-            if (!bBegun) { StopReason = TEXT("Spell preparation began with an invalid clock."); }
+            RequiredManaThreshold = RequiredMana;
+            bBegun = FMath::IsFinite(Now) && Now >= 0.0 && RequiredMana > 0;
+            if (!bBegun) { StopReason = TEXT("Spell preparation began with an invalid clock or mana reserve."); }
         }
 
         EDecision Observe(double Now, int32 Mana, int32 MaxMana, int32 Regeneration, bool bEffectReady)
@@ -41,9 +42,9 @@ namespace NativeWadSpellRetryReview
             { return Stop(TEXT("Spell preparation exceeded its whole-action 1800-second budget.")); }
             if (Attempts >= MaximumAttempts)
             { return Stop(TEXT("Spell preparation exhausted sixteen ordinary cast attempts.")); }
-            if (MaxMana <= ManaThreshold || Mana < 0 || Mana > MaxMana)
+            if (MaxMana <= RequiredManaThreshold || Mana < 0 || Mana > MaxMana)
             { return Stop(TEXT("Spell preparation has invalid mana or insufficient maximum capacity.")); }
-            if (!bResting && Mana > ManaThreshold) { return EDecision::Prepare; }
+            if (!bResting && Mana > RequiredManaThreshold) { return EDecision::Prepare; }
 
             const auto Result = bResting ? ManaWait.Observe(Now, Mana, MaxMana, Regeneration)
                 : ManaWait.Begin(Now, Mana, MaxMana, MaxMana, Regeneration);
@@ -68,6 +69,7 @@ namespace NativeWadSpellRetryReview
         }
 
     private:
+        int32 RequiredManaThreshold = ManaThreshold;
         double Started = 0.0, LastObserved = 0.0;
         bool bBegun = false;
         EDecision Stop(const TCHAR* Reason)

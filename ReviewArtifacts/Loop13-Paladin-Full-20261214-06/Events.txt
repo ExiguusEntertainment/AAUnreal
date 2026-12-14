@@ -1,0 +1,48 @@
+﻿[2026.12.14-15.42.06:284][952]LogTemp: Display: WAD player defeated at V(X=2544.00, Y=2775.00, Z=213.00) by 132 damage; poison 66, flight 0.00 seconds.
+[2026.12.14-15.50.00:786][454]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-15.50.06:901][857]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-15.52.28:973][330]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-15.55.00:239][194]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-15.55.00:431][206]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-15.55.39:823][588]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-15.56.58:654][157]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-15.58.50:577][581]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-15.58.50:766][593]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-15.59.25:273][316]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-16.00.49:357][805]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-16.02.02:325][ 51]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-16.02.03:674][388]LogTemp: Display: Verified campaign arrival at L64.
+[2026.12.14-16.02.12:911][602]LogTemp: Display: Verified campaign arrival at L65.
+[2026.12.14-16.02.33:637][386]LogTemp: Display: Verified campaign arrival at L34.
+[2026.12.14-16.03.34:320][221]LogTemp: Display: Verified campaign arrival at L151.
+[2026.12.14-16.03.40:202][761]LogTemp: Display: Verified campaign arrival at L152.
+[2026.12.14-16.04.04:804][742]LogTemp: Display: Verified campaign arrival at L153.
+[2026.12.14-16.04.59:275][431]LogTemp: Display: Verified campaign quest 2 turn-in: 0 gold, 150000 experience.
+[2026.12.14-16.04.59:551][447]LogTemp: Display: Verified campaign arrival at L231.
+[2026.12.14-16.05.07:306][715]LogTemp: Display: Verified campaign arrival at L75.
+[2026.12.14-16.05.26:373][328]LogTemp: Display: Verified campaign arrival at L10.
+[2026.12.14-16.05.33:495][443]LogTemp: Display: Verified campaign arrival at L12.
+[2026.12.14-16.05.33:498][444]LogTemp: Display: Verified L12's original fifty summon owners; 0 released and all remaining owners valid.
+[2026.12.14-16.06.39:818][711]LogTemp: Display: L12 Orb return rejoins the original flat approach through a checked capsule corridor and step-height ground samples; 162 pickup samples remain until normal arrival, no objective advanced.
+[2026.12.14-16.06.43:355][846]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.
+[2026.12.14-16.06.45:176][100]LogTemp: Display: Verified campaign arrival at L51.
+[2026.12.14-16.07.30:798][992]LogTemp: Display: Verified campaign arrival at L52.
+[2026.12.14-16.08.01:585][398]LogTemp: Display: Verified campaign arrival at L41.
+[2026.12.14-16.09.09:900][414]LogTemp: Display: L41 Walk 158 uses ordinary Cleric Confuse 25 against optional WAD Generator 11 Creature 0 at 455.3 units; continuing the original route between casts, no kill claimed. HP 3731, MP 3182.
+[2026.12.14-16.09.10:149][533]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.14-16.09.10:151][534]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.14-16.09.10:153][535]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.14-16.09.10:154][536]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.14-16.09.10:158][537]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.14-16.09.11:860][325]LogTemp: Display: WAD generator 0 released Evil Orange Wizard (1/1).
+[2026.12.14-16.09.11:860][325]LogTemp: Display: WAD generator 1 released Evil Orange Wizard (1/1).
+[2026.12.14-16.09.11:860][325]LogTemp: Display: WAD generator 2 released Evil Orange Wizard (1/1).
+[2026.12.14-16.09.11:862][325]LogTemp: Display: WAD generator 3 released Evil Orange Wizard (1/1).
+[2026.12.14-16.09.11:862][325]LogTemp: Display: WAD generator 4 released Evil Orange Wizard (1/1).
+[2026.12.14-16.09.11:862][325]LogTemp: Display: WAD generator 5 released Evil Orange Wizard (1/1).
+[2026.12.14-16.09.11:862][325]LogTemp: Display: WAD generator 6 released Evil Orange Wizard (1/1).
+[2026.12.14-16.09.15:410][831]LogTemp: Display: WAD player defeated at V(X=1851.30, Y=5120.07, Z=12.08) by 1225 damage; poison 0, flight 0.00 seconds.
+[2026.12.14-16.09.15:417][831]LogTemp: Display: A missile from WAD Generator 2 Creature 0 defeated the player for 1000 raw damage.
+[2026.12.14-16.09.15:479][831]LogTemp: Display: Campaign defeat at L41 pending point 170: 31 actual new drops; grounded recovery supported=0.
+[2026.12.14-16.09.15:479][832]LogTemp: Error: Native WAD walk review failed at stage 0, point 170 (X=1851.302 Y=5120.073 Z=12.083): Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.
+[2026.12.14-16.09.15:482][833]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

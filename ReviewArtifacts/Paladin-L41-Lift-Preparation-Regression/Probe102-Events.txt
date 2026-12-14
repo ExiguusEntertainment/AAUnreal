@@ -1,0 +1,27 @@
+﻿[2026.12.14-16.50.03:595][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L41.
+[2026.12.14-16.51.25:892][549]LogTemp: Display: L41 mandatory lift preparation begins before its ambush teleporter: HP 2973/4850 MP 1377/4660 Frost 47.15; actual approach checkpoint saved 1.
+[2026.12.14-16.51.26:800][877]LogTemp: Display: L41 lift preparation retraced its original landing through normal walking: V(X=5296.99, Y=-385.59, Z=29.00), HP 2514 MP 1449, measured safe rest 1.
+[2026.12.14-16.51.26:805][880]LogTemp: Display: L41 mandatory lift Frost attempt 1 through ordinary owned rune input; MP 1449, actual ward 41.63.
+[2026.12.14-16.51.26:972][883]LogTemp: Display: Verified L41 mandatory lift readiness: actual Frost Coat 59.95 seconds, HP 4850/4850 MP 449/4660, 1 ordinary preparation casts; ready checkpoint saved 1. Continuing original ambush/lift without optional spell pauses.
+[2026.12.14-16.51.28:076][294]LogTemp: Display: WAD generator 0 released Evil Orange Wizard (1/1).
+[2026.12.14-16.51.28:077][294]LogTemp: Display: WAD generator 1 released Evil Orange Wizard (1/1).
+[2026.12.14-16.51.28:077][294]LogTemp: Display: WAD generator 2 released Evil Orange Wizard (1/1).
+[2026.12.14-16.51.28:077][294]LogTemp: Display: WAD generator 3 released Evil Orange Wizard (1/1).
+[2026.12.14-16.51.28:077][294]LogTemp: Display: WAD generator 4 released Evil Orange Wizard (1/1).
+[2026.12.14-16.51.28:077][294]LogTemp: Display: WAD generator 5 released Evil Orange Wizard (1/1).
+[2026.12.14-16.51.28:077][294]LogTemp: Display: WAD generator 6 released Evil Orange Wizard (1/1).
+[2026.12.14-16.51.36:737][751]LogTemp: Display: Verified campaign arrival at L44.
+[2026.12.14-16.52.08:430][676]LogTemp: Display: Verified L44's first potion reaches the high stairway.
+[2026.12.14-16.52.09:264][ 83]LogTemp: Display: Verified L44's Electric Skeleton at the high stairway.
+[2026.12.14-16.52.09:820][352]LogTemp: Display: Verified L44's western Electric Skeleton guard.
+[2026.12.14-16.52.09:927][406]LogTemp: Display: Verified L44's eastern Electric Skeleton guard.
+[2026.12.14-16.52.11:868][363]LogTemp: Display: Defeated the authored Elymas.
+[2026.12.14-16.52.11:893][374]LogTemp: Display: Collected WAD item type 380. Count 1.
+[2026.12.14-16.52.12:940][965]LogTemp: Display: Verified L44 three pressure plates raise gate 68.
+[2026.12.14-16.52.14:713][926]LogTemp: Display: Verified L44's Key 3 vault door on the way back.
+[2026.12.14-16.52.15:029][ 82]LogTemp: Display: Verified L44 timed gate crossing.
+[2026.12.14-16.52.15:439][315]LogTemp: Display: Verified L44 Key 3 opens the Town Hall passage.
+[2026.12.14-16.52.16:658][904]LogTemp: Display: WAD Paladin reached level 7. XP 575929, next 701000, max health 5380, max mana 5190.
+[2026.12.14-16.52.16:658][904]LogTemp: Display: WAD quest 4 concluded at L44. Success=1, gold=43.
+[2026.12.14-16.52.16:803][905]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.
+[2026.12.14-16.52.16:804][906]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

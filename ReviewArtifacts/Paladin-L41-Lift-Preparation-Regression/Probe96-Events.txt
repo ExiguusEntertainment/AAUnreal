@@ -1,0 +1,12 @@
+﻿[2026.12.14-16.25.06:207][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L41.
+[2026.12.14-16.25.22:055][518]LogTemp: Display: WAD activity teleported the player into sector 342 at X=1634.000 Y=379.000 Z=29.000.
+[2026.12.14-16.25.22:440][708]LogTemp: Display: WAD activity teleported the player into sector 62 at X=1124.000 Y=379.000 Z=29.000.
+[2026.12.14-16.25.23:043][956]LogTemp: Display: WAD activity teleported the player into sector 64 at X=852.000 Y=379.000 Z=29.000.
+[2026.12.14-16.26.01:935][675]LogTemp: Display: WAD activity teleported the player into sector 342 at X=1634.000 Y=379.000 Z=29.000.
+[2026.12.14-16.26.02:502][924]LogTemp: Display: WAD activity teleported the player into sector 340 at X=2144.000 Y=379.000 Z=29.000.
+[2026.12.14-16.26.16:578][825]LogTemp: Display: WAD activity teleported the player into sector 162 at X=3872.000 Y=3747.000 Z=-31.000.
+[2026.12.14-16.26.22:568][212]LogTemp: Display: WAD activity teleported the player into sector 310 at X=5297.000 Y=-393.000 Z=29.000.
+[2026.12.14-16.26.23:602][548]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L41.
+[2026.12.14-16.26.23:602][548]LogTemp: Display: L41 mandatory lift preparation begins before its ambush teleporter: HP 2973/4850 MP 1377/4660 Frost 47.15; actual approach checkpoint saved 1.
+[2026.12.14-16.26.23:603][548]LogTemp: Error: Native WAD walk review failed at stage 0, point 162 (X=5295.997 Y=619.314 Z=29.000): L41 mandatory lift preparation has no measured safe support/cover; inspect its actual approach
+[2026.12.14-16.26.23:603][549]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

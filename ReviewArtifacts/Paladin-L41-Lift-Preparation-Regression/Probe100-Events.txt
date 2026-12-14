@@ -1,0 +1,22 @@
+﻿[2026.12.14-16.45.36:620][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L41.
+[2026.12.14-16.45.36:818][  1]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L41.
+[2026.12.14-16.45.36:818][  1]LogTemp: Display: L41 mandatory lift preparation begins before its ambush teleporter: HP 2973/4850 MP 1377/4660 Frost 47.12; actual approach checkpoint saved 1.
+[2026.12.14-16.45.36:825][  3]LogTemp: Display: Used WAD item 801. Health 2973 -> 4850, food 1130 -> 1130.
+[2026.12.14-16.45.36:837][  6]LogTemp: Display: L41 mandatory lift Frost attempt 1 through ordinary owned rune input; MP 1302, actual ward 47.03.
+[2026.12.14-16.45.36:837][  7]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.14-16.45.39:369][907]LogTemp: Display: Used WAD item 801. Health 3442 -> 4850, food 1128 -> 1128.
+[2026.12.14-16.45.42:613][193]LogTemp: Display: Used WAD item 801. Health 3473 -> 4850, food 1124 -> 1124.
+[2026.12.14-16.45.46:287][479]LogTemp: Display: Used WAD item 801. Health 3442 -> 4850, food 1121 -> 1121.
+[2026.12.14-16.45.50:005][765]LogTemp: Display: Used WAD item 801. Health 3442 -> 4850, food 1117 -> 1117.
+[2026.12.14-16.45.55:169][ 50]LogTemp: Display: Used WAD item 801. Health 3442 -> 4850, food 1114 -> 1114.
+[2026.12.14-16.46.00:730][336]LogTemp: Display: Used WAD item 801. Health 3442 -> 4850, food 1110 -> 1110.
+[2026.12.14-16.46.06:025][622]LogTemp: Display: Used WAD item 801. Health 3472 -> 4850, food 1106 -> 1106.
+[2026.12.14-16.46.10:849][907]LogTemp: Display: Used WAD item 801. Health 3440 -> 4850, food 1103 -> 1103.
+[2026.12.14-16.46.14:984][193]LogTemp: Display: Used WAD item 801. Health 3470 -> 4850, food 1099 -> 1099.
+[2026.12.14-16.46.19:136][479]LogTemp: Display: Used WAD item 801. Health 3440 -> 4850, food 1096 -> 1096.
+[2026.12.14-16.46.23:157][765]LogTemp: Display: Used WAD item 800. Health 3440 -> 4440, food 1092 -> 1092.
+[2026.12.14-16.46.26:361][622]LogTemp: Display: Used WAD item 800. Health 3520 -> 4520, food 1090 -> 1090.
+[2026.12.14-16.46.29:651][479]LogTemp: Display: Used WAD item 800. Health 3630 -> 4630, food 1087 -> 1087.
+[2026.12.14-16.46.36:257][816]LogTemp: Display: Used WAD item 800. Health 3250 -> 4250, food 1084 -> 1084.
+[2026.12.14-16.46.41:103][673]LogTemp: Display: Used WAD item 800. Health 3360 -> 4360, food 1081 -> 1081.
+[2026.12.14-16.46.45:601][530]LogTemp: Display: Used WAD item 800. Health 3440 -> 4440, food 1079 -> 1079.

@@ -1,0 +1,14 @@
+﻿[2026.12.14-16.40.22:108][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L41.
+[2026.12.14-16.40.22:142][  1]LogTemp: Display: Blue Wizard combat: boss health 3000, player health 2973, distance 123.1. Player V(X=5296.00, Y=619.31, Z=29.00), boss V(X=5331.81, Y=737.06, Z=45.20), ready item 0, weapon -1.
+[2026.12.14-16.40.22:201][ 22]LogTemp: Display: WAD activity teleported the player into sector 263 at X=1344.000 Y=3746.000 Z=139.000.
+[2026.12.14-16.40.22:931][301]LogTemp: Display: Blue Wizard combat: boss health 3000, player health 3004, distance 4954.3. Player V(X=1365.71, Y=3722.35, Z=139.15), boss V(X=5340.18, Y=764.58, Z=45.20), ready item 204, weapon 204.
+[2026.12.14-16.40.22:931][302]LogTemp: Display: Combat aim is blocked by BoxComponent_1019 on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.40.23:756][601]LogTemp: Display: Blue Wizard combat: boss health 3000, player health 3004, distance 4954.3. Player V(X=1365.71, Y=3722.35, Z=139.15), boss V(X=5340.18, Y=764.58, Z=45.20), ready item 204, weapon 204.
+[2026.12.14-16.40.23:756][602]LogTemp: Display: Combat aim is blocked by BoxComponent_1019 on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.40.24:534][901]LogTemp: Display: Blue Wizard combat: boss health 3000, player health 3035, distance 4954.3. Player V(X=1365.71, Y=3722.35, Z=139.15), boss V(X=5340.18, Y=764.58, Z=45.20), ready item 204, weapon 204.
+[2026.12.14-16.40.51:928][401]LogTemp: Display: Blue Wizard combat: boss health 3000, player health 3926, distance 4954.3. Player V(X=1365.71, Y=3722.35, Z=139.15), boss V(X=5340.18, Y=764.58, Z=45.20), ready item 204, weapon 204.
+[2026.12.14-16.40.51:928][402]LogTemp: Display: Combat aim is blocked by BoxComponent_1019 on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.40.52:704][701]LogTemp: Display: Blue Wizard combat: boss health 3000, player health 3956, distance 4954.3. Player V(X=1365.71, Y=3722.35, Z=139.15), boss V(X=5340.18, Y=764.58, Z=45.20), ready item 204, weapon 204.
+[2026.12.14-16.40.52:704][702]LogTemp: Display: Combat aim is blocked by BoxComponent_1019 on NativeWadLevel_0. Strafe 0.
+[2026.12.14-16.40.53:472][  1]LogTemp: Display: Blue Wizard combat: boss health 3000, player health 3986, distance 4954.3. Player V(X=1365.71, Y=3722.35, Z=139.15), boss V(X=5340.18, Y=764.58, Z=45.20), ready item 204, weapon 204.
+[2026.12.14-16.40.53:472][  2]LogTemp: Display: Combat aim is blocked by BoxComponent_1019 on NativeWadLevel_0. Strafe 0.
