@@ -8,6 +8,12 @@ bool FAAOriginalRestIntegerRecovery::RunTest(const FString& Parameters)
 {
     using namespace NativeWadRestReview;
     FWait Wait;
+    TestEqual(TEXT("L20 requests the Paladin's full pool rather than an impossible Priest target"),
+        ManaTarget(3450,3300),3300);
+    TestTrue(TEXT("A full Paladin pool passes the same wait monitor used by the route action"),
+        Wait.Begin(0.0,3300,ManaTarget(3450,3300),3300,10)==EResult::Ready);
+    TestEqual(TEXT("Priest retains the authored target when its pool supports it"),ManaTarget(3450,4470),3450);
+    TestEqual(TEXT("A zero request means a full pool"),ManaTarget(0,3300),3300);
     int32 Mana = 11, Water = 610;
     const auto Recovery = [&]() { return 240 * Water / 2000; };
     TestTrue(TEXT("Earned Priest begins an ordinary rest"),

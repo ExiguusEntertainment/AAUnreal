@@ -6,6 +6,11 @@
 // changes a player vital, clock, food, water, or gameplay regeneration rate.
 namespace NativeWadRestReview
 {
+    inline int32 ManaTarget(int32 Requested, int32 Maximum)
+    {
+        return Requested > 0 ? FMath::Min(Requested, Maximum) : Maximum;
+    }
+
     enum class EResult : uint8
     {
         Waiting, Ready, InvalidTarget, NoRegeneration, NoProgress, BudgetExpired

@@ -7611,7 +7611,10 @@ namespace
         {
             if (bNamedCampaign && (!Player.HasRune(4) || !Player.HasRune(5)))
             {
-                const int32 Supply = Player.GetItemCount(GreaterHealingPotion) > 0 ? GreaterHealingPotion : HealingPotion;
+                if (RestNamedCharacter(*Player.GetWorld(),Player)) { return; }
+                const int32 Missing=Player.GetMaxHealth()-Player.GetHealth();
+                const int32 Supply = Player.GetItemCount(HealingPotion)>0 ? HealingPotion
+                    : Missing>=2000||Player.GetHealth()<200 ? GreaterHealingPotion : 0;
                 if (Player.GetItemCount(Supply) > 0)
                 {
                     if (Player.GetReadyItem() != Supply || Player.IsInventoryOpen()) { ReadyCampaignItem(Player, Supply); }
@@ -7963,7 +7966,7 @@ namespace
                     else { Press(Player, EKeys::LeftControl); }
                     return true;
                 }
-                if (Player.HasRune(4) && NativeWadRules::SchoolForClass(Player.GetCharacterClass()) == NativeWadRules::ESpellSchool::Cleric
+                if (Player.HasRune(4) && Player.HasRune(5) && NativeWadRules::SchoolForClass(Player.GetCharacterClass()) == NativeWadRules::ESpellSchool::Cleric
                     && Player.GetMana() > NativeWadRules::RejuvenateCost)
                 { CastCampaignRejuvenate(Player); return true; }
                 if (Mana)
@@ -7991,6 +7994,8 @@ namespace
             const bool UseEarthbind=GroundFliers&&Player.HasRune(3)&&Player.HasRune(6)&&Player.HasRune(7)
                 &&(Player.GetMana()>600||(PreparingEarthbind&&Player.GetMana()>500));
             const FString Pattern=UseEarthbind?TEXT("637"):TEXT("25");
+            for (const TCHAR Rune:Pattern)
+            { if (!Player.HasRune(Rune-TEXT('0'))) { return false; } }
             bool ExiguusEngaged=false;
             if(Undead)
             {
@@ -8045,7 +8050,7 @@ namespace
                 { Nearest = *Enemy; Closest = Priority; }
             }
             if (!Nearest) { return false; }
-            if((Church||Undead||Temple)&&Player.HasRune(4)&&Player.GetHealth()<Player.GetMaxHealth()/2
+            if((Church||Undead||Temple)&&Player.HasRune(4)&&Player.HasRune(5)&&Player.GetHealth()<Player.GetMaxHealth()/2
                 &&Player.GetMana()>NativeWadRules::RejuvenateCost)
             {CastCampaignRejuvenate(Player);return true;}
             Stop(Player);
@@ -9422,8 +9427,7 @@ namespace
                 if (CampaignRoute->Map == 60) { ClearCampaignCombatMovement(Player); Stop(Player); }
                 // When a route requests more than this character can hold,
                 // wait for a full naturally replenished pool.
-                return Player.GetMana() >= (Step.Target.Z > 0.0
-                    ? FMath::Min<double>(Step.Target.Z, Player.GetMaxMana()) : Player.GetMaxMana());
+                return Player.GetMana() >= NativeWadRestReview::ManaTarget(int32(Step.Target.Z),Player.GetMaxMana());
             case ECampaignAction::Checkpoint:
                 return Player.SaveWadCheckpoint(Step.Label);
             case ECampaignAction::StatueAngle:
@@ -10303,6 +10307,10 @@ namespace
                     }
                 }
             }
+            if (bNamedCampaign && CampaignRoute->Map==20 && NextPoint==0
+                && Player.GetCharacterClass()==NativeWadRules::PaladinClass && !Player.HasRune(5)
+                && RestNamedCharacter(Current,Player))
+            { CampaignStepTime=-1.0;return true; }
             if (PaladinRune5Step != INDEX_NONE && CampaignRoute->Map == 20)
             {
                 // Keep the established campaign indices unchanged. This
@@ -10337,6 +10345,23 @@ namespace
                 CampaignStepTime=-1.0;return true;
             }
             const FCampaignAction& Step = Actions[NextPoint];
+            if (bNamedCampaign && CampaignRoute->Map==20 && !Player.HasRune(5)
+                && Player.GetCharacterClass()==NativeWadRules::PaladinClass && Step.Action==ECampaignAction::Walk)
+            {
+                if (NextPoint==2 && Player.GetMagicShieldPower()<40 && Player.GetItemCount(358)>0)
+                {
+                    Stop(Player);
+                    if (Player.GetReadyItem()!=358 || Player.IsInventoryOpen()) { ReadyCampaignItem(Player,358); }
+                    else { Press(Player,EKeys::LeftControl); }
+                    CampaignStepTime=-1.0;return true;
+                }
+                // Until the original fifth rune is collected, clear a close
+                // interceptor with the owned weapon instead of walking past
+                // its firing lane and assuming Rejuvenate is available.
+                if (HandleNamedQuestCombat(Current,Player)) { CampaignStepTime=-1.0;return true; }
+                if (Player.GetHealth()<Player.GetMaxHealth()*3/4 && RestNamedCharacter(Current,Player))
+                { CampaignStepTime=-1.0;return true; }
+            }
             const bool CornerAnchor = CampaignRoute->Map == 34 && Step.Label
                 && FCString::Strcmp(Step.Label, TEXT("L34 concave corridor approach")) == 0;
             const bool CrusherRetreat = CampaignRoute->Map == 34 && Step.Label
@@ -10596,7 +10621,7 @@ namespace
                 if (Step.Action == ECampaignAction::ManaAtLeast)
                 {
                     CampaignManaWait.Begin(Now, Player.GetMana(),
-                        Step.Target.Z > 0.0 ? int32(Step.Target.Z) : Player.GetMaxMana(),
+                        NativeWadRestReview::ManaTarget(int32(Step.Target.Z),Player.GetMaxMana()),
                         Player.GetMaxMana(), Player.GetManaRegeneration());
                 }
             }

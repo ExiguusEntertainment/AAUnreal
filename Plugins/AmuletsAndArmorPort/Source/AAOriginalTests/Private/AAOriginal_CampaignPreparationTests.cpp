@@ -13,7 +13,7 @@ namespace WadCampaignPreparationBasketTests
             {800,0,150,0,0,true,false},{801,4,300,1,0,true,false},
             {802,0,500,2,0,true,false},{361,0,800,6,0,true,false},
             {370,0,450,2,0,true,false},{362,0,150,0,0,true,false},
-            {358,0,300,0,0,true,false}};
+            {358,0,300,0,0,true,false},{246,0,10,0,0,true,false}};
     }
     NativeWadCampaignPreparation::FItem& Item(TArray<NativeWadCampaignPreparation::FItem>& Items,int32 Type)
     {
@@ -68,6 +68,17 @@ bool FWadCampaignPreparationMinimumBaskets::RunTest(const FString& Parameters)
     Item(Items,800).Count=0;
     B=BuildBasket(1,NativeWadRules::PriestClass,6,true,Items);
     TestTrue(TEXT("Andrew buys just one basic potion rather than Greater stock"),B.Missing.Num()==1&&B.Missing[0].Type==800&&B.CostCopper==150);
+    B=BuildBasket(1,NativeWadRules::PaladinClass,1,false,Items);
+    TestEqual(TEXT("Pre-Rune-5 Paladin supplements one earned Greater with one Greater, Armor and water"),B.CostCopper,int64(610));
+    TestTrue(TEXT("Original first-quest reward funds the Paladin basket"),Decision(B,1116).Decision==NativeWadPreparationPolicy::EDecision::Ready);
+    Item(Items,801).Count=0;
+    TestEqual(TEXT("Even with no remaining Greater the source basket costs only 910 copper"),
+        BuildBasket(1,NativeWadRules::PaladinClass,1,false,Items).CostCopper,int64(910));
+    B=BuildBasket(1,NativeWadRules::PaladinClass,1,true,Items);
+    TestEqual(TEXT("After obtaining Rune 5 the Paladin uses two heals and a water reserve"),B.CostCopper,int64(310));
+    Item(Items,246).Count=1;
+    TestEqual(TEXT("An owned gourd is kept without buying another"),
+        BuildBasket(1,NativeWadRules::PaladinClass,1,true,Items).CostCopper,int64(300));
     Item(Items,801).Count=4;Item(Items,801).Price=299;
     B=BuildBasket(4,NativeWadRules::PriestClass,6,true,Items);
     TestEqual(TEXT("sixteen potions at 299 copper plus four mana scrolls at 150 cost 5384 copper"),B.CostCopper,int64(5384));

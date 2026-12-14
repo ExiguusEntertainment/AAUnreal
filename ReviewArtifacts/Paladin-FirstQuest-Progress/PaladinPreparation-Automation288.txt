@@ -1,0 +1,24 @@
+LogInit: Command Line: /Game/Maps/WadTown -unattended -nop4 -nosplash -NoEOS -nosound -nullrhi -NoZenAutoLaunch=127.0.0.1:8558 -UserDir=F:\lshields\UnrealAA\UnrealAA/Saved/Paladin-HeadlessStore-Automation -abslog=F:\lshields\UnrealAA\UnrealAA/Saved/Logs/Paladin-HeadlessStore-Automation.log -TestExit="Automation Test Queue Empty" -ExecCmds="Automation RunTests AAOriginal.WAD" -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+[2026.12.14-10.03.41:248][600]LogAutomationCommandLine: Display: 	AAOriginal.WAD.Campaign.PoisonRecoveryConservation
+[2026.12.14-10.03.41:248][600]LogAutomationCommandLine: Display: 	AAOriginal.WAD.Campaign.PreparationMinimumBaskets
+[2026.12.14-10.03.41:251][600]LogAutomationCommandLine: Display: 	AAOriginal.WAD.Review.RestIntegerRecovery
+[2026.12.14-10.03.45:989][667]LogAutomationController: Sending RunTest PoisonRecoveryConservation to 30058A4F49165427C04127BB977F8FF2
+[2026.12.14-10.03.45:989][667]LogAutomationController: Display: Test Started. Name={PoisonRecoveryConservation} Path={AAOriginal.WAD.Campaign.PoisonRecoveryConservation}
+[2026.12.14-10.03.45:997][668]LogAutomationWorker: Received RunTests PoisonRecoveryConservation from 32A8958E4715884BB0D8729D60D907EC
+[2026.12.14-10.03.46:013][670]LogAutomationController: Display: Test Completed. Result={Success} Name={PoisonRecoveryConservation} Path={AAOriginal.WAD.Campaign.PoisonRecoveryConservation}
+[2026.12.14-10.03.46:013][670]LogAutomationController: BeginEvents: AAOriginal.WAD.Campaign.PoisonRecoveryConservation
+[2026.12.14-10.03.46:013][670]LogAutomationController: EndEvents: AAOriginal.WAD.Campaign.PoisonRecoveryConservation
+[2026.12.14-10.03.46:089][679]LogAutomationController: Sending RunTest PreparationMinimumBaskets to 30058A4F49165427C04127BB977F8FF2
+[2026.12.14-10.03.46:089][679]LogAutomationController: Display: Test Started. Name={PreparationMinimumBaskets} Path={AAOriginal.WAD.Campaign.PreparationMinimumBaskets}
+[2026.12.14-10.03.46:097][680]LogAutomationWorker: Received RunTests PreparationMinimumBaskets from 32A8958E4715884BB0D8729D60D907EC
+[2026.12.14-10.03.46:114][682]LogAutomationController: Display: Test Completed. Result={Success} Name={PreparationMinimumBaskets} Path={AAOriginal.WAD.Campaign.PreparationMinimumBaskets}
+[2026.12.14-10.03.46:114][682]LogAutomationController: BeginEvents: AAOriginal.WAD.Campaign.PreparationMinimumBaskets
+[2026.12.14-10.03.46:114][682]LogAutomationController: EndEvents: AAOriginal.WAD.Campaign.PreparationMinimumBaskets
+[2026.12.14-10.04.04:102][349]LogAutomationController: Sending RunTest RestIntegerRecovery to 30058A4F49165427C04127BB977F8FF2
+[2026.12.14-10.04.04:102][349]LogAutomationController: Display: Test Started. Name={RestIntegerRecovery} Path={AAOriginal.WAD.Review.RestIntegerRecovery}
+[2026.12.14-10.04.04:110][350]LogAutomationWorker: Received RunTests RestIntegerRecovery from 32A8958E4715884BB0D8729D60D907EC
+[2026.12.14-10.04.04:119][351]LogAutomationController: Display: Test Completed. Result={Success} Name={RestIntegerRecovery} Path={AAOriginal.WAD.Review.RestIntegerRecovery}
+[2026.12.14-10.04.04:119][351]LogAutomationController: BeginEvents: AAOriginal.WAD.Review.RestIntegerRecovery
+[2026.12.14-10.04.04:119][351]LogAutomationController: EndEvents: AAOriginal.WAD.Review.RestIntegerRecovery
+[2026.12.14-10.04.04:651][392]LogAutomationCommandLine: Display: ...Automation Test Queue Empty 288 tests performed.
+[2026.12.14-10.04.04:651][392]LogExit: Display: **** TestExit: Automation Test Queue Empty ****

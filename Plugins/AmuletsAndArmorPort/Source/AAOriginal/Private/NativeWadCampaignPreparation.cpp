@@ -5,6 +5,7 @@
 #include "NativeWadHudData.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
+#include "Engine/Texture2D.h"
 #include "GameFramework/PlayerController.h"
 #include "GenericPlatform/GenericPlatformInputDeviceMapper.h"
 #include "InputCoreTypes.h"
@@ -48,7 +49,14 @@ namespace NativeWadCampaignPreparation
             {const auto* I=ByType.Find(Type);if(I&&(*I)->bPermitted&&(*I)->bMelee&&(*I)->WeaponDamage>0){Melee=Type;break;}}
             if(Melee){Need(Melee,1);}else{B.bPrerequisitesReady=false;B.Reason=TEXT("no supported class-permitted source melee weapon");}
         }
-        if(Quest==1)
+        if(Class==NativeWadRules::PaladinClass){Need(246,1);}
+        if(Quest==1 && Class==NativeWadRules::PaladinClass && !LavaRunes)
+        {
+            // Before L20's original fifth rune, the Paladin cannot replace
+            // these supplies with the Priest's Rejuvenate/Confuse tactics.
+            Need(801,2);Need(358,1);
+        }
+        else if(Quest==1)
         {
             const int64 Healing=int64(Count(800))+Count(801)+Count(802);
             const int32 Missing=int32(FMath::Max<int64>(0,2-Healing));if(Missing){Need(800,Count(800)+Missing);}
@@ -93,6 +101,7 @@ namespace NativeWadCampaignPreparation
         EPhase Phase=EPhase::Initialize;FResult Result;FBasket Basket;
         int32 Target=INDEX_NONE,Replays=0;TOptional<int64> PreviousDeficit;bool PreviousSucceeded=false;
         double Started=FPlatformTime::Seconds();TWeakObjectPtr<UWorld> BoundWorld;
+        double NextProgressLog=0;
         TWeakObjectPtr<APlayerController> PulsedController;TOptional<FKey> Pulsed;
         TStrongObjectPtr<UNativeWadCheckpoint> Frozen;
         FString Name;int32 Class=0,Slot=INDEX_NONE,XP=0,Level=0,MaxHP=0,MaxMP=0,Ready=INDEX_NONE,Mouse=INDEX_NONE;
@@ -188,6 +197,19 @@ namespace NativeWadCampaignPreparation
             auto* PC=P.GetController<APlayerController>();auto* HUD=PC?PC->GetHUD<ANativeWadTownHUD>():nullptr;
             auto* T=W.GetGameInstance()?W.GetGameInstance()->GetSubsystem<UNativeWadTravelState>():nullptr;const auto* Town=NativeWadTown::FindContent(W);
             if(P.GetWorld()!=&W||!Town||!PC||!HUD||!T||P.IsDefeated()){return Stop(TEXT("preparation requires its actual living Town owner"));}
+            if(FPlatformTime::Seconds()>=NextProgressLog)
+            {
+                const int32 Type=Basket.Missing.IsEmpty()?0:Basket.Missing[0].Type;
+                UE_LOG(LogTemp,Display,TEXT("Town preparation: quest %d phase %d, wallet %lld, held %d, stock page %d, required type %d page %d."),
+                    Target,int32(Phase),T->Quest.GetWalletCopper(),P.GetMouseHandSlot(),HUD->GetServiceStockPage(),Type,
+                    Type?HUD->ServiceStockItemPage(Type):INDEX_NONE);
+                NextProgressLog=FPlatformTime::Seconds()+10.0;
+                const UTexture2D* StorePicture=Town->Pictures.FindRef(TEXT("STORE"));
+                const UTexture2D* ArrowPicture=Town->Pictures.FindRef(TEXT("RTARROW"));
+                UE_LOG(LogTemp,Display,TEXT("Town input geometry: frontend %s, Store %d x %d, arrow %d x %d, medium widths %d."),
+                    *HUD->GetCharacterFrontendPage(),StorePicture?StorePicture->GetSizeX():0,StorePicture?StorePicture->GetSizeY():0,
+                    ArrowPicture?ArrowPicture->GetSizeX():0,ArrowPicture?ArrowPicture->GetSizeY():0,Town->Medium.Widths.Num());
+            }
             if(Phase==EPhase::Initialize)
             {
                 if(T->ArrivingFromMap!=0){Result.Reason=TEXT("waiting for the real Town result");return Result;}

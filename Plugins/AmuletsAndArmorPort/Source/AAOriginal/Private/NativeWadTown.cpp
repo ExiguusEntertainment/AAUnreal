@@ -339,7 +339,14 @@ namespace
     {
         const UTexture2D* Texture = Data.Pictures.FindRef(Button.Picture);
         const FVector2D Corner(Button.X, Button.Y);
-        return Texture && FBox2D(Corner, Corner + FVector2D(Texture->GetSizeX(), Texture->GetSizeY())).IsInside(Point);
+        if (!Texture) { return false; }
+        FIntPoint Size(Texture->GetSizeX(),Texture->GetSizeY());
+#if WITH_EDITORONLY_DATA
+        // Editor command-line reviews can have source art without initialized
+        // render platform data. Preserve the original bitmap hit bounds there.
+        if (Size.X<=0 || Size.Y<=0) { Size={int32(Texture->Source.GetSizeX()),int32(Texture->Source.GetSizeY())}; }
+#endif
+        return Size.X>0 && Size.Y>0 && FBox2D(Corner, Corner+FVector2D(Size)).IsInside(Point);
     }
 
     FString ResultText(const FWadTownQuest& Quest, bool bSucceeded, int32 Page)
