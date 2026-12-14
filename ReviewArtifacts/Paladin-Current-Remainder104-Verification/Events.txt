@@ -1,0 +1,17 @@
+﻿[2026.12.14-16.57.23:904][  6]LogTemp: Display: Town preparation: quest 5 phase 0, wallet 4385, held 5, stock page 0, required type 0 page -1.
+[2026.12.14-16.57.28:236][588]LogTemp: Display: Verified campaign arrival at L74.
+[2026.12.14-16.57.51:409][156]LogTemp: Display: Used WAD item 801. Health 2234 -> 4734, food 1013 -> 1013.
+[2026.12.14-16.57.54:522][981]LogTemp: Display: Used WAD item 801. Health 2150 -> 4650, food 1008 -> 1008.
+[2026.12.14-16.57.58:717][307]LogTemp: Display: Verified campaign arrival at L73.
+[2026.12.14-16.58.30:661][990]LogTemp: Display: Used WAD item 801. Health 2093 -> 4593, food 966 -> 966.
+[2026.12.14-16.58.54:554][657]LogTemp: Display: Verified campaign arrival at L72.
+[2026.12.14-16.59.17:611][154]LogTemp: Display: Used WAD item 801. Health 3759 -> 5380, food 919 -> 919.
+[2026.12.14-16.59.22:141][782]LogTemp: Display: Used WAD item 801. Health 1759 -> 4259, food 915 -> 915.
+[2026.12.14-16.59.22:282][839]LogTemp: Display: L72 Walk 32 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 29 at 249.3 units; continuing the original route between casts, no kill claimed. HP 4288, MP 842.
+[2026.12.14-16.59.22:401][890]LogTemp: Display: Collected WAD item type 918. Count 1.
+[2026.12.14-16.59.22:403][890]LogTemp: Display: Verified the original L72 Wand of Disintegration pickup.
+[2026.12.14-16.59.24:249][645]LogTemp: Display: WAD player defeated at V(X=-3392.13, Y=394.72, Z=27.10) by 2450 damage; poison 0, flight 7.53 seconds.
+[2026.12.14-16.59.24:268][645]LogTemp: Display: A missile from WAD Creature Thing 29 defeated the player for 2000 raw damage.
+[2026.12.14-16.59.24:271][645]LogTemp: Display: Campaign defeat at L72 pending point 35: 31 actual new drops; grounded recovery supported=0.
+[2026.12.14-16.59.24:271][645]LogTemp: Error: Native WAD walk review failed at stage 0, point 35 (X=-3392.130 Y=394.721 Z=27.100): Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.
+[2026.12.14-16.59.24:271][646]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

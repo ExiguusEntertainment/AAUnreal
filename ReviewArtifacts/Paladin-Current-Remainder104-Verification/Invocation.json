@@ -1,0 +1,16 @@
+{
+    "pid":  7268,
+    "name":  "FinalRemainder104",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinFinalRemainder104",
+    "map":  "/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown4Review",
+    "mode":  "lostcitypreparedchain",
+    "copiedFrom":  "Loop13-PaladinL44Guard103",
+    "startedUtc":  "2026-12-14T16:57:15.5500512Z",
+    "source":  "abc306595660fdf987499b73e2b800c7d75dd8ff",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "EF617DC285CD4214C2C21D5A6CB762EF334A5824CFF00BF59643A3218DC163F0"
+}

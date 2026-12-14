@@ -1,0 +1,17 @@
+﻿[2026.12.14-17.05.04:949][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L72.
+[2026.12.14-17.05.04:986][  3]LogTemp: Display: Used WAD item 801. Health 3597 -> 5380, food 945 -> 945.
+[2026.12.14-17.05.27:334][484]LogTemp: Display: Used WAD item 801. Health 3667 -> 5380, food 916 -> 916.
+[2026.12.14-17.05.28:542][998]LogTemp: Display: Used WAD item 801. Health 2980 -> 5380, food 915 -> 915.
+[2026.12.14-17.05.28:935][163]LogTemp: Display: Used WAD item 801. Health 3009 -> 5380, food 914 -> 914.
+[2026.12.14-17.05.29:160][266]LogTemp: Display: Used WAD item 801. Health 2980 -> 5380, food 914 -> 914.
+[2026.12.14-17.05.29:440][369]LogTemp: Display: Used WAD item 801. Health 3580 -> 5380, food 914 -> 914.
+[2026.12.14-17.05.30:399][801]LogTemp: Display: Used WAD item 801. Health 3609 -> 5380, food 913 -> 913.
+[2026.12.14-17.05.31:386][202]LogTemp: Display: Verified L72's portal reaches the Wand chamber.
+[2026.12.14-17.05.31:513][258]LogTemp: Display: Used WAD item 801. Health 3858 -> 5380, food 911 -> 911.
+[2026.12.14-17.05.31:739][368]LogTemp: Display: Verified the original L72 Wand of Disintegration pickup.
+[2026.12.14-17.05.31:898][439]LogTemp: Display: The Disintegration review fires from 713.7 horizontal units away from Apollo.
+[2026.12.14-17.05.31:899][440]LogTemp: Display: Fired WAD missile 4017 with multi colored wand. Mana 2120 -> 620.
+[2026.12.14-17.05.31:925][452]LogTemp: Display: Verified the L72 wand dealt 1000 damage to the fire-resistant Apollo.
+[2026.12.14-17.05.32:627][619]LogTemp: Display: WAD quest 5 concluded at L72. Success=1, gold=94.
+[2026.12.14-17.05.32:758][619]LogTemp: Display: Verified campaign quest 5 turn-in: 75 gold, 0 experience.
+[2026.12.14-17.05.32:758][620]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

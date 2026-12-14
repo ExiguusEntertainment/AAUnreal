@@ -2532,6 +2532,7 @@ namespace
         double L41LiftPreparationStarted = -1.0;
         bool bL41LiftPrepared = false;
         bool bL41LiftRecoveryReached = false;
+        bool bL72WandVerified = false;
         int32 L41LiftEntryPoint = INDEX_NONE;
         int32 L41LiftExitPoint = INDEX_NONE;
         bool bL44ClosedGateObserved = false;
@@ -2776,6 +2777,7 @@ namespace
             L52GateReplays = 0;
             L41LiftWardPreparation={};L41LiftPreparationStarted=-1.0;bL41LiftPrepared=false;bL41LiftRecoveryReached=false;
             L41LiftEntryPoint=L41LiftExitPoint=INDEX_NONE;
+            bL72WandVerified=false;
             L12OrbApproachStage = 0;
             L12OrbPickupWalk.Reset();L12OrbExitBend=0;bL12OrbPickupReturning=false;bL12OrbFlatReturn=false;
             bL12OrbPickupStarted=false;L12OrbReturnBend=0;L12OrbReturnAnchor=FVector2D::ZeroVector;
@@ -8186,6 +8188,11 @@ namespace
                 && NeedsWard(NativeWadRules::FireResistStatus, TEXT("spell:94"));
             const bool Piercing = NeedsL73SpiritShield(Player);
             if(!Electric&&!Fire&&!Piercing){return false;}
+            // The Wand chamber has a live 2000-damage shooter. Do not spend
+            // the Wand's actual ammunition on optional Frost attempts en route.
+            if (Fire&&bNamedCampaign&&CampaignRoute->Map==72&&!bL72WandVerified
+                &&Player.GetCharacterClass()==NativeWadRules::PaladinClass
+                &&Player.GetMana()<=NativeWadRules::DisintegrationManaCost+1075) { return false; }
             if (Piercing && Player.GetHealth() < FMath::Min(2300, Player.GetMaxHealth() * 3 / 4)
                 && (Player.GetItemCount(GreaterHealingPotion) > 0 || Player.GetItemCount(HealingPotion) > 0)) { return false; }
             const FString Pattern=Piercing?TEXT("789"):Electric?TEXT("589"):TEXT("189");
@@ -8250,6 +8257,9 @@ namespace
             if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Quest != 3 && CampaignRoute->Quest != 4 && CampaignRoute->Map != 25 && CampaignRoute->Map != 61 && CampaignRoute->Map != 72)
                 || (Step.Action != ECampaignAction::Walk&&!ControlledAction)
                 || Now < CampaignWalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
+            if (bNamedCampaign&&CampaignRoute->Map==72&&!bL72WandVerified
+                &&Player.GetCharacterClass()==NativeWadRules::PaladinClass
+                &&Player.GetMana()<=NativeWadRules::DisintegrationManaCost+575) { return false; }
             if (CampaignRoute->Quest == 2 && Player.GetHealth() < Player.GetMaxHealth() / 2)
             {
                 // Optional control must not overwrite the ordinary readiness
@@ -9140,6 +9150,7 @@ namespace
                     }
                     UE_LOG(LogTemp, Display, TEXT("Verified the L72 wand dealt %d damage to the fire-resistant Apollo."),
                         PlasmaDamage / 2);
+                    bL72WandVerified=true;
                     return true;
                 }
                 if (Player.GetReadyItem() != Step.Index || Player.IsInventoryOpen())
@@ -9358,7 +9369,10 @@ namespace
                         }
                         return false;
                     }
-                    if(CampaignRoute->Map==72&&Player.GetHealth()<2800&&Player.GetMana()>2200)
+                    const int32 HealingManaThreshold=bNamedCampaign&&!bL72WandVerified
+                        &&Player.GetCharacterClass()==NativeWadRules::PaladinClass
+                        ?NativeWadRules::DisintegrationManaCost+NativeWadRules::RejuvenateCost+75:2200;
+                    if(CampaignRoute->Map==72&&Player.GetHealth()<2800&&Player.GetMana()>HealingManaThreshold)
                     {
                         // Use earned Priest healing after the carried doses
                         // run out, retaining the wand and ward mana reserve.
@@ -10939,6 +10953,19 @@ namespace
             // during a sheltered rest. Keep existing effects, but defer their
             // optional refresh only while this actual rest is free of threats
             // and terrain injury. Travel, flight and hazardous rests keep wards.
+            if (bNamedCampaign&&CampaignRoute->Map==72&&Player.GetCharacterClass()==NativeWadRules::PaladinClass
+                &&Player.GetHealth()<Player.GetMaxHealth()*3/4)
+            {
+                const int32 Heal=Player.GetItemCount(GreaterHealingPotion)>0?GreaterHealingPotion:
+                    Player.GetItemCount(HealingPotion)>0?HealingPotion:0;
+                if (Heal)
+                {
+                    ClearCampaignCombatMovement(Player);Stop(Player);
+                    if (Player.GetReadyItem()!=Heal||Player.IsInventoryOpen()) { ReadyCampaignItem(Player,Heal); }
+                    else { Press(Player,EKeys::LeftControl); }
+                    return true;
+                }
+            }
             const bool bBelowPlatformGuard=IsL44GuardBelowPlatform(Player,Step);
             if(!bBelowPlatformGuard&&!bLiftWindow&&!bTimedGateWindow&&!IsSafePaladinCampaignRest(**Level,Player,Step)
                 &&ProtectCampaignFromElements(Player)){return true;}

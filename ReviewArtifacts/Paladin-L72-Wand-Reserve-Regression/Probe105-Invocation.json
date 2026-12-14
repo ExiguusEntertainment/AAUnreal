@@ -1,0 +1,16 @@
+{
+    "pid":  10804,
+    "name":  "L72WandReserve105",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL72WandReserve105",
+    "map":  "/Game/Maps/L72?WadLoad=NativeWadCampaignL72Review",
+    "mode":  "campaignl72chain",
+    "copiedFrom":  "Loop13-PaladinFinalRemainder104",
+    "startedUtc":  "2026-12-14T17:04:56.0644290Z",
+    "source":  "013b501b44c3100ddb7945674baba8eb1cc4176d",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+                           "-WadReviewNamedTactics"
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "FC1FC9DA05594347EFAEB412C94FFB620FAD1786107B2CDF8666FBDF9A4CD5C1"
+}
