@@ -1,0 +1,16 @@
+{
+    "pid":  48720,
+    "name":  "JournalClearance120",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinJournalClearance120",
+    "map":  "/Game/Maps/L22?WadLoad=NativeWadNamedL22JournalReview?WadQuestRecovery",
+    "mode":  "namedquestl22journal",
+    "copiedFrom":  "Loop13-Paladin-Full-20261214-10Profile",
+    "startedUtc":  "2026-12-14T19:42:06.5211985Z",
+    "source":  "669556b0c1429b4af2f5b165f7cfb25c8bac015a",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "CAA35CEA0446341D093EFFC3DE653C07E2394D06549F6780C23F09CB20092177"
+}

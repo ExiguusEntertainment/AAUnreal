@@ -1,0 +1,26 @@
+[2026.12.14-19.33.56:356][412]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 1894/3390 MP 3260/3260, food 1306 water 1490, no visible active shooter.
+[2026.12.14-19.33.58:324][612]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 1986/3390 MP 3260/3260, food 1302 water 1486, no visible active shooter.
+[2026.12.14-19.34.00:306][812]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 2055/3390 MP 3260/3260, food 1299 water 1483, no visible active shooter.
+[2026.12.14-19.34.02:345][ 12]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 2124/3390 MP 3260/3260, food 1296 water 1480, no visible active shooter.
+[2026.12.14-19.34.04:314][224]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 2216/3390 MP 3260/3260, food 1292 water 1476, no visible active shooter.
+[2026.12.14-19.34.06:168][412]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 2285/3390 MP 3260/3260, food 1289 water 1473, no visible active shooter.
+[2026.12.14-19.34.08:331][612]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 2354/3390 MP 3260/3260, food 1286 water 1470, no visible active shooter.
+[2026.12.14-19.34.10:520][812]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 2446/3390 MP 3260/3260, food 1282 water 1466, no visible active shooter.
+[2026.12.14-19.34.12:481][ 14]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 2515/3390 MP 3260/3260, food 1279 water 1463, no visible active shooter.
+[2026.12.14-19.34.14:783][228]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 2583/3390 MP 3260/3260, food 1276 water 1460, no visible active shooter.
+[2026.12.14-19.34.16:753][412]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 2671/3390 MP 3260/3260, food 1272 water 1456, no visible active shooter.
+[2026.12.14-19.34.18:919][612]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 2737/3390 MP 3260/3260, food 1269 water 1453, no visible active shooter.
+[2026.12.14-19.34.20:757][814]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 2803/3390 MP 3260/3260, food 1266 water 1450, no visible active shooter.
+[2026.12.14-19.34.22:557][ 12]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 2891/3390 MP 3260/3260, food 1262 water 1446, no visible active shooter.
+[2026.12.14-19.34.24:588][212]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 2957/3390 MP 3260/3260, food 1259 water 1443, no visible active shooter.
+[2026.12.14-19.34.26:733][412]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 3023/3390 MP 3260/3260, food 1256 water 1440, no visible active shooter.
+[2026.12.14-19.34.28:483][612]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 3111/3390 MP 3260/3260, food 1252 water 1436, no visible active shooter.
+[2026.12.14-19.34.30:286][812]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 3177/3390 MP 3260/3260, food 1249 water 1433, no visible active shooter.
+[2026.12.14-19.34.32:370][ 12]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 3243/3390 MP 3260/3260, food 1246 water 1430, no visible active shooter.
+[2026.12.14-19.34.34:468][214]LogTemp: Display: Named character rests in cleared cover using normal regeneration: HP 3331/3390 MP 3260/3260, food 1242 water 1426, no visible active shooter.
+[2026.12.14-19.34.36:475][334]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.14-19.34.36:878][559]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.14-19.34.36:878][559]LogTemp: Display: Verified L22 activity 1 raised ceiling 15 to Z100 and blocked retriggering.
+[2026.12.14-19.34.36:933][596]LogTemp: Display: Collected WAD item type 957. Count 1.
+[2026.12.14-19.34.36:968][597]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/L22.
+[2026.12.14-19.34.36:969][597]LogTemp: Display: Saved actual named L22 Journal pickup and earned encounter state for restart verification.

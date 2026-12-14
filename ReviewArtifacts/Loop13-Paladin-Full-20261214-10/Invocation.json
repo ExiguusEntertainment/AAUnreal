@@ -1,0 +1,37 @@
+﻿{
+    "name":  "Loop13-Paladin-Full-20261214-10",
+    "phase":  "Campaign",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Paladin-Full-20261214-10Profile",
+    "initiallyEmpty":  true,
+    "sourceCommit":  "669556b0c1429b4af2f5b165f7cfb25c8bac015a",
+    "runnerSha256":  "DAED1997772861E01725A5F88591AC8EB66963D2AA31F1BA3B7FF200EAC89FB7",
+    "executable":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\PaladinCampaign-Win64\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "executableSha256":  "AFFD195F1B8EA4AA12FEBE443954F132A868F2FD3F9759D2AFF5BFA640FC231B",
+    "configuration":  "Development",
+    "startedUtc":  "2026-12-14T19:26:25.1619465Z",
+    "characterClass":  "Paladin",
+    "maximumCampaignAttempts":  1,
+    "timeoutMinutes":  180,
+    "archiveFiles":  [
+                         {
+                             "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\PaladinCampaign-Win64\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                             "Hash":  "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+                         },
+                         {
+                             "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\PaladinCampaign-Win64\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                             "Hash":  "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+                         },
+                         {
+                             "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\PaladinCampaign-Win64\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                             "Hash":  "442C360921880CDAAAD8C832073F3D60E5AF2714A4C13884A40A359F4B06085B"
+                         },
+                         {
+                             "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\PaladinCampaign-Win64\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                             "Hash":  "6F844EF02BAB6DB181D29965C7190DB6777757B8239616F082691E15CBD8BCE4"
+                         },
+                         {
+                             "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\PaladinCampaign-Win64\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                             "Hash":  "A379988BE70A4254D430EA5C0E2EA9C0DF9CFD28221A63E91B64614FAC1EFDEE"
+                         }
+                     ]
+}

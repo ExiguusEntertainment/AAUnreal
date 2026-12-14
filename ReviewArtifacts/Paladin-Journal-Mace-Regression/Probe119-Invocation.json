@@ -1,0 +1,18 @@
+{
+    "pid":  28180,
+    "name":  "JournalStall119",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinJournalStall119",
+    "map":  "/Game/Maps/L22?WadLoad=NativeWadNamedL22JournalReview?WadQuestRecovery",
+    "mode":  "namedquestl22journal",
+    "copiedFrom":  "Loop13-Paladin-Full-20261214-10Profile",
+    "startedUtc":  "2026-12-14T19:38:06.7905187Z",
+    "source":  "669556b0c1429b4af2f5b165f7cfb25c8bac015a",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+
+                       ],
+    "sourceDiff":  {
+
+                   },
+    "nativeModuleSha256":  "DEB5F1D3F717E611CCE8F8B6055ED04C18952F10F5D0E7D4ADCD3BEBE1E2D3A8"
+}

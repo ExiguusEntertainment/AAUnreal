@@ -1,0 +1,35 @@
+{
+    "reason":  "Externally stopped after no post-Journal progress for over five minutes; independent exact-Journal replay also stopped producing progress. Suspected optional dropped-mace approach lacks collision eligibility and resets route timer indefinitely. Native witness is preserved unchanged; no native failure or completion is asserted.",
+    "stoppedUtc":  "2026-12-14T19:39:27.7820661Z",
+    "pid":  71784,
+    "lastNativeLine":  {
+                           "value":  "[2026.12.14-19.34.36:969][597]LogTemp: Display: Saved actual named L22 Journal pickup and earned encounter state for restart verification.",
+                           "PSPath":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\Loop13-Paladin-Full-20261214-10-Campaign.log",
+                           "PSParentPath":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs",
+                           "PSChildName":  "Loop13-Paladin-Full-20261214-10-Campaign.log",
+                           "PSDrive":  {
+                                           "CurrentLocation":  "lshields\\UnrealAA\\UnrealAA",
+                                           "Name":  "F",
+                                           "Provider":  "Microsoft.PowerShell.Core\\FileSystem",
+                                           "Root":  "F:\\",
+                                           "Description":  "Pickle",
+                                           "MaximumSize":  null,
+                                           "Credential":  "System.Management.Automation.PSCredential",
+                                           "DisplayRoot":  null
+                                       },
+                           "PSProvider":  {
+                                              "ImplementingType":  "Microsoft.PowerShell.Commands.FileSystemProvider",
+                                              "HelpFile":  "System.Management.Automation.dll-Help.xml",
+                                              "Name":  "FileSystem",
+                                              "PSSnapIn":  "Microsoft.PowerShell.Core",
+                                              "ModuleName":  "Microsoft.PowerShell.Core",
+                                              "Module":  null,
+                                              "Description":  "",
+                                              "Capabilities":  52,
+                                              "Home":  "C:\\Users\\lysle",
+                                              "Drives":  "A C D E F G H M"
+                                          },
+                           "ReadCount":  1
+                       },
+    "source":  "669556b0c1429b4af2f5b165f7cfb25c8bac015a"
+}

@@ -1,0 +1,114 @@
+﻿{
+    "passed":  true,
+    "scope":  "Single earned run118 after actual116 Town4 seed, through Q5 and Q6 with actual paid funding; not fresh all-quest continuity or independent reload proof.",
+    "invocation_source_commit":  "28e21b992224ed7493d93b5cc4d99865a5cc02e3",
+    "tested_working_tree_at_launch":  true,
+    "source_diff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "native_module_sha256":  "DEB5F1D3F717E611CCE8F8B6055ED04C18952F10F5D0E7D4ADCD3BEBE1E2D3A8",
+    "verbatim_json_copies":  [
+                                 {
+                                     "file":  "Invocation.json",
+                                     "original_sha256":  "06DC74826F0A423CE6ABA70619A8B4336A230426967825DA4623093024DDB401",
+                                     "copied_sha256":  "06DC74826F0A423CE6ABA70619A8B4336A230426967825DA4623093024DDB401"
+                                 },
+                                 {
+                                     "file":  "Campaign-preparation.json",
+                                     "original_sha256":  "00E76C73BCF5AE69C8A27D133D96C5B62EDD7BC0959C5FAFA3658B1470BE45C8",
+                                     "copied_sha256":  "00E76C73BCF5AE69C8A27D133D96C5B62EDD7BC0959C5FAFA3658B1470BE45C8"
+                                 },
+                                 {
+                                     "file":  "LostCityPreparation-journey.json",
+                                     "original_sha256":  "95DFFCBAB9F5BB91F7C3B29A06BBF08C47565DB2F45CF32FFB29109E902370B8",
+                                     "copied_sha256":  "95DFFCBAB9F5BB91F7C3B29A06BBF08C47565DB2F45CF32FFB29109E902370B8"
+                                 }
+                             ],
+    "original116_town4":  "Saved/Loop13-PaladinTempleReserve116/Saved/SaveGames/NativeWadCampaignTown4Review.sav",
+    "original_town4_sha256":  "CD3651261C58E34F0DF3B652C1B85FCA6F189DD8C5CFE1F811C31512A4068985",
+    "copied_town4_sha256":  "CD3651261C58E34F0DF3B652C1B85FCA6F189DD8C5CFE1F811C31512A4068985",
+    "final_town6_save":  "Saved\\Loop13-PaladinFinalRemainder118\\Saved\\SaveGames\\NativeWadCampaignTown6Review.sav",
+    "final_town6_sha256":  "50CB13B70FA0C2806E01EBCAF2551D6E3F2B11740A342F741F7D58EDFDE83B9C",
+    "journey_passed":  true,
+    "journey_complete":  true,
+    "ledger_rows":  38,
+    "ledger_overflowed":  false,
+    "ledger_net_wallet_delta":  -18160,
+    "ledger_net_bank_delta":  0,
+    "q5_initial_wallet":  3785,
+    "q5_initial_missing_cost":  4500,
+    "q5_initial_deficit":  715,
+    "q5_actual_funding_replays":  1,
+    "q5_wallet_before_purchases":  5785,
+    "q5_actual_purchase_count":  17,
+    "q5_actual_paid_copper":  3910,
+    "q5_wallet_after_purchases":  1875,
+    "q5_actual_purchases":  [
+                                {
+                                    "type":  246,
+                                    "quantity":  1,
+                                    "price":  10
+                                },
+                                {
+                                    "type":  801,
+                                    "quantity":  10,
+                                    "price":  300
+                                },
+                                {
+                                    "type":  362,
+                                    "quantity":  6,
+                                    "price":  150
+                                }
+                            ],
+    "q5_turnin_utc":  "2026-12-14T19:25:27.071Z",
+    "q5_reward_gold":  75,
+    "q6_initial_wallet":  9375,
+    "q6_deficit_sequence":  [
+                                4875,
+                                2875,
+                                875,
+                                0
+                            ],
+    "q6_actual_funding_replays":  3,
+    "q6_wallet_before_purchases":  15375,
+    "q6_actual_purchase_count":  21,
+    "q6_actual_paid_copper":  14250,
+    "q6_wallet_after_purchases":  1125,
+    "q6_actual_purchases":  [
+                                {
+                                    "type":  361,
+                                    "quantity":  14,
+                                    "price":  800
+                                },
+                                {
+                                    "type":  370,
+                                    "quantity":  5,
+                                    "price":  450
+                                },
+                                {
+                                    "type":  813,
+                                    "quantity":  2,
+                                    "price":  400
+                                }
+                            ],
+    "total_actual_funding_replays":  4,
+    "each_andrew_reward_gold":  20,
+    "total_actual_funding_copper":  8000,
+    "q6_maps":  [
+                    "L32",
+                    "L71",
+                    "L70",
+                    "L61",
+                    "L40"
+                ],
+    "second_l40_paid_dose_utc":  "2026-12-14T19:36:31.816Z",
+    "q6_turnin_utc":  "2026-12-14T19:36:33.418Z",
+    "q6_reward_gold":  100,
+    "q6_reward_experience":  350000,
+    "final_level":  9,
+    "final_experience":  1088778,
+    "final_max_health":  6950,
+    "final_max_mana":  6140,
+    "process_exited_normally":  true,
+    "fresh_campaign_complete":  false,
+    "final_reload_verified":  false,
+    "q5_reward_experience":  0
+}

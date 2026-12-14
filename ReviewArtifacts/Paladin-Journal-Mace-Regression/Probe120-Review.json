@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "passed": true,
+  "complete": true,
+  "scope": "Isolated exact-earned-save regression from fresh attempt 10 Journal checkpoint to actual Town 0; not a fresh campaign or final campaign reload.",
+  "mode": "namedquestl22journal",
+  "native_json_expected": false,
+  "evidence_format": "Native log completion and serialized Town checkpoint; this diagnostic mode emits no Final.json.",
+  "invocation_sha256": "9D6FFF727BAF34EF28A5925EC379E4F2682204D966991213739B2BA0E03A95B8",
+  "native_module_sha256": "CAA35CEA0446341D093EFFC3DE653C07E2394D06549F6780C23F09CB20092177",
+  "seed_sha256": "06FB0EB47AC772ACFFC5F15F28531F5A597E3D1CF947FFEFCEBE9A243BB1253E",
+  "original119_seed_sha256": "06FB0EB47AC772ACFFC5F15F28531F5A597E3D1CF947FFEFCEBE9A243BB1253E",
+  "same_seed": true,
+  "log": {
+    "path": "Saved\\Logs\\Paladin-JournalClearance120.log",
+    "sha256": "6896415E255F1F6806DD68A33F0D167695716EF136CAEBC40ABAF7160ECD78B6",
+    "excerpt": "Probe120-events.txt"
+  },
+  "observations": {
+    "blocked_jamb_rejected": "19:42:15.449, pending route92, screened1",
+    "earned_mace_pickup": "19:42:15.540, ordinary E attempt1, item234 count1",
+    "native_quest_success": true,
+    "journal_turned_in": true,
+    "reward_gold": 10,
+    "reward_copper": 1000,
+    "wallet_before": 5,
+    "wallet_after": 1005,
+    "final_class": 8,
+    "final_level": 3,
+    "final_xp": 62581,
+    "next_xp": 95000,
+    "completion_utc": "2026-12-14T19:44:41.163Z",
+    "native_testexit": "Native WAD port review finished",
+    "requested_exit_status": 0
+  },
+  "final_checkpoint": {
+    "source": "Saved\\Loop13-PaladinJournalClearance120\\Saved\\SaveGames\\NativeWadCampaignTown0Review.sav",
+    "copy": "Probe120-Town0.sav",
+    "sha256": "DA761E2B2DDD46F0871849B3D8548C52E710A150BF4DE0C175280152EE5FD9B9",
+    "copy_sha256": "DA761E2B2DDD46F0871849B3D8548C52E710A150BF4DE0C175280152EE5FD9B9"
+  },
+  "proof_limits": "Original119 stalled evidence remains unchanged. No resource, position, puzzle or pickup mutation was supplied. Campaign-wide continuity and independent final reload remain unverified by this focused regression."
+}

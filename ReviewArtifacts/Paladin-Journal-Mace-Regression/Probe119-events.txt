@@ -1,0 +1,12 @@
+[2026.12.14-19.38.15:497][  0]LogTemp: Display: Initialized cached source support for32 authored pickups from43 solid scenery records.
+[2026.12.14-19.38.15:558][  0]LogAutomationController: Ignoring very large delta of 17243498.96 seconds in calls to FAutomationControllerManager::Tick() and not penalizing unresponsive tests
+[2026.12.14-19.38.15:558][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.14-19.38.15:559][  0]LogPython: Display: Running start-up script M:/Games/UE_5.6/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.12.14-19.38.15:598][  0]LogPython: registering <class 'ControlRigWorkflows.workflow_deformation_rig_preset.provider'>
+
+[2026.12.14-19.38.15:604][  0]LogPython: Display: Running start-up script M:/Games/UE_5.6/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 46.081 ms
+[2026.12.14-19.38.15:608][  1]LogWindows: WindowsPlatformFeatures enabled
+[2026.12.14-19.38.15:617][  1]LogStreaming: Display: FlushAsyncLoading(175): 1 QueuedPackages, 0 AsyncPackages
+[2026.12.14-19.38.15:627][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L22.
+[2026.12.14-19.38.15:646][  1]LogTemp: Display: Resumed the actual earned named L22 checkpoint: XP55892, HP3390, MP3260, wallet5; no supplied state.
+[2026.12.14-19.38.15:646][  1]LogTemp: Display: Earned recovery inventory: Healing 0, Greater Healing 1, Reduce Poison 0, Cure Poison 0.

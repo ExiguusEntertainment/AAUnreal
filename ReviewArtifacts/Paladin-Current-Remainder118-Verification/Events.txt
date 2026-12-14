@@ -1,0 +1,38 @@
+﻿[2026.12.14-19.21.02:132][  6]LogTemp: Display: Town preparation: quest 5 phase 0, wallet 3785, held 5, stock page 0, required type 0 page -1.
+[2026.12.14-19.21.04:693][478]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-19.21.43:456][ 23]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-19.22.56:305][552]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-19.23.45:099][536]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-19.23.45:103][540]LogTemp: Display: Town preparation: quest 5 phase 0, wallet 5785, held 5, stock page 0, required type 0 page -1.
+[2026.12.14-19.23.46:237][842]LogTemp: Display: Verified campaign arrival at L74.
+[2026.12.14-19.24.08:281][672]LogTemp: Display: Verified campaign arrival at L73.
+[2026.12.14-19.25.06:522][968]LogTemp: Display: Verified campaign arrival at L72.
+[2026.12.14-19.25.27:071][314]LogTemp: Display: Verified campaign quest 5 turn-in: 75 gold, 0 experience.
+[2026.12.14-19.25.27:074][318]LogTemp: Display: Town preparation: quest 6 phase 0, wallet 9375, held -1, stock page 0, required type 0 page -1.
+[2026.12.14-19.25.28:178][622]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-19.25.49:368][733]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-19.26.54:512][321]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-19.28.00:324][614]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-19.28.00:328][618]LogTemp: Display: Town preparation: quest 6 phase 0, wallet 11375, held -1, stock page 0, required type 0 page -1.
+[2026.12.14-19.28.01:118][626]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-19.28.51:421][ 74]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-19.30.01:471][123]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-19.31.38:151][907]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-19.31.38:155][911]LogTemp: Display: Town preparation: quest 6 phase 0, wallet 13375, held 5, stock page 0, required type 0 page -1.
+[2026.12.14-19.31.38:933][921]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-19.31.59:557][198]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-19.33.15:882][  1]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-19.34.04:455][910]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-19.34.04:460][914]LogTemp: Display: Town preparation: quest 6 phase 0, wallet 15375, held 5, stock page 0, required type 0 page -1.
+[2026.12.14-19.34.06:097][414]LogTemp: Display: Verified campaign arrival at L32.
+[2026.12.14-19.34.31:502][915]LogTemp: Display: Verified campaign arrival at L71.
+[2026.12.14-19.34.41:495][460]LogTemp: Display: Verified campaign arrival at L70.
+[2026.12.14-19.35.03:778][224]LogTemp: Display: Used WAD item 813. Health 6290 -> 6290, food 0 -> 0.
+[2026.12.14-19.35.13:303][604]LogTemp: Display: Verified campaign arrival at L61.
+[2026.12.14-19.36.06:858][932]LogTemp: Display: Verified campaign arrival at L40.
+[2026.12.14-19.36.24:659][450]LogTemp: Display: Used WAD item 813. Health 4745 -> 4745, food 0 -> 0.
+[2026.12.14-19.36.31:816][569]LogTemp: Display: Verified the Paladin consumed exactly one second paid invisibility scroll after L40's final switch; returning with the earned Orb and Key 4.
+[2026.12.14-19.36.33:281][282]LogTemp: Display: WAD Paladin reached level 9. XP 1088778, next 1310000, max health 6950, max mana 6140.
+[2026.12.14-19.36.33:418][282]LogTemp: Display: Verified campaign quest 6 turn-in: 100 gold, 350000 experience.
+[2026.12.14-19.36.33:471][282]LogTemp: Display: Prepared Lost City and Destruction journey completed through original Store purchases and exact Town returns; stopping after final Town return.
+[2026.12.14-19.36.33:473][283]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

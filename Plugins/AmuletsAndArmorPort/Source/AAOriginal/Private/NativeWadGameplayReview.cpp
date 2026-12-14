@@ -2228,6 +2228,8 @@ namespace
         bool bPaladinJournalSupplyDone=false;
         bool bPaladinJournalApproachSaved=false;
         int32 PaladinMacePickupAttempts=0;
+        double PaladinMaceApproachStarted=0.0;
+        bool bPaladinMaceBlockedLogged=false;
         int32 PaladinRoutePushAttempts=0;
         double PaladinRoutePushAt=0.0;
         int32 PaladinExitSpeedAttempts=0;
@@ -2778,6 +2780,7 @@ namespace
             PaladinJournalSupplyStep=INDEX_NONE;PaladinJournalCuresBefore=INDEX_NONE;
             bPaladinJournalSupplyDone=false;
             PaladinMacePickupAttempts=0;
+            PaladinMaceApproachStarted=0.0;bPaladinMaceBlockedLogged=false;
             PaladinRoutePushAttempts=0;PaladinRoutePushAt=0.0;
             PaladinExitSpeedAttempts=0;
             PaladinExitHealStep=INDEX_NONE;PaladinExitHealBefore=INDEX_NONE;bPaladinExitHealCollected=false;
@@ -3051,6 +3054,23 @@ namespace
                 {
                     if (Item->GetItemType()!=234||!Item->IsDropped()||!Item->IsAvailable()
                         ||FVector::DistSquared2D(Player.GetActorLocation(),Item->GetActorLocation())>FMath::Square(128.0)) { continue; }
+                    FHitResult Sight;
+                    const bool bScreened=Current.LineTraceSingleByChannel(Sight,Player.GetPawnViewLocation(),Item->GetActorLocation(),ECC_Visibility,
+                        FCollisionQueryParams(SCENE_QUERY_STAT(PaladinMacePickup),false,&Player))&&Sight.GetActor()!=*Item;
+                    // Optional boss loot must not pull the Journal carrier into
+                    // a wall, a different floor, or an unsupported direct leg.
+                    // Keep following the authored return route; it may expose
+                    // a genuinely accessible approach later.
+                    if (bScreened||!ClearCampaignWalkRejoin(**Level,Player,Item->GetActorLocation()))
+                    {
+                        if (!bPaladinMaceBlockedLogged)
+                        { UE_LOG(LogTemp,Display,TEXT("Optional Jugurtha mace approach is physically blocked; keep the pending Journal route point %d at %s, drop %s, screened %d."),
+                            NextPoint,*Player.GetActorLocation().ToCompactString(),*Item->GetActorLocation().ToCompactString(),bScreened);bPaladinMaceBlockedLogged=true; }
+                        PaladinMaceApproachStarted=0.0;continue;
+                    }
+                    if (PaladinMaceApproachStarted==0.0) { PaladinMaceApproachStarted=Current.GetTimeSeconds(); }
+                    if (Current.GetTimeSeconds()-PaladinMaceApproachStarted>10.0)
+                    { return Finish(&Player,TEXT("the physically accessible optional Jugurtha mace approach stalled")); }
                     if (FVector::DistSquared(Player.GetPawnViewLocation(),Item->GetActorLocation())<FMath::Square(60.0))
                     {
                         if (++PaladinMacePickupAttempts>12) { return Finish(&Player,TEXT("could not collect Jugurtha's actual dropped electrical mace through E")); }

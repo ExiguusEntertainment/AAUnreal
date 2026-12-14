@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "status": "externally interrupted after reproduced review-controller stall",
+  "campaign_passed": false,
+  "campaign_complete": false,
+  "native_failure": false,
+  "independent_reload_run": false,
+  "scope": "The controller stopped logging after the earned Journal checkpoint; its optional mace approach was reproduced from that exact save. External interruption is not a native crash or defeat.",
+  "last_observed_log_utc": "2026-12-14T19:34:36.969Z",
+  "frozen_source": "669556b0c1429b4af2f5b165f7cfb25c8bac015a",
+  "executable_sha256": "AFFD195F1B8EA4AA12FEBE443954F132A868F2FD3F9759D2AFF5BFA640FC231B",
+  "log": {
+    "path": "Saved\\Logs\\Loop13-Paladin-Full-20261214-10-Campaign.log",
+    "sha256": "6C2076932DEEA3F95E637C820E6565E8572CA588D460B97C6221F73D613F1C0D",
+    "excerpt": "ReviewArtifacts\\Loop13-Paladin-Full-20261214-10\\Interrupted-controller-stall-events.txt"
+  },
+  "unchanged_witness": {
+    "path": "Loop13-campaign-state.json",
+    "sha256": "3B277081250101FDFEEEE32EEF1A2D607627930F34D63CEDBE500DC00A5BA522"
+  },
+  "unchanged_invocation_sha256": "F2D176209D59F58C280BF3835559C0C6EF0B924C702D23AB40AD111B73B583D9"
+}

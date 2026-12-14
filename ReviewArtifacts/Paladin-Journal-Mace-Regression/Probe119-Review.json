@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "status": "reproduced optional-loot controller stall; externally stopped",
+  "passed": false,
+  "complete": false,
+  "native_failure": false,
+  "candidate": "fresh packaged attempt 10",
+  "reproduction": "isolated earned-save namedquestl22journal, not a fresh campaign",
+  "probe_pid": 28180,
+  "probe_stopped": true,
+  "seed": {
+    "source": "Saved\\Loop13-Paladin-Full-20261214-10Profile\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+    "copy": "NativeWadNamedL22JournalReview.sav",
+    "sha256": "06FB0EB47AC772ACFFC5F15F28531F5A597E3D1CF947FFEFCEBE9A243BB1253E",
+    "copied_seed_sha256": "06FB0EB47AC772ACFFC5F15F28531F5A597E3D1CF947FFEFCEBE9A243BB1253E"
+  },
+  "invocation_sha256": "5F066DDA3DF9BC5223BF9BD5630993DC795773D1C0632F8CC3AA6051D1830D3D",
+  "log": {
+    "path": "Saved\\Logs\\Paladin-JournalStall119.log",
+    "sha256": "2779259A8E131B239FFE314165C83698F52C9B014441944CE80DE59BF453FFE6",
+    "excerpt": "ReviewArtifacts\\Paladin-Journal-Mace-Regression\\Probe119-events.txt"
+  },
+  "saved_player": [
+    -1710.597871476304,
+    2064.1472018255317,
+    225.14999923376183
+  ],
+  "dropped_mace_234": [
+    -1851.746120878806,
+    2169.489101788077,
+    214.15000102350086
+  ],
+  "owned_mace_count": 0,
+  "first_return_anchor": [
+    -1816,
+    2048
+  ],
+  "cause": "The optional XY128 loot branch intercepts the first return leg, directs a straight approach through two solid jamb walls and repeatedly resets RiverProgressTime without an approach timeout. The authored route instead turns through the doorway at (-1776,2112).",
+  "source_map_sha256": "65A56989ED22AAB3A642E9E6A23B8FD18AC5F630A12D37CD8CB7FD67623D02E5",
+  "blocking_lines": [
+    {
+      "line": 82,
+      "start": [
+        -1872,
+        2096
+      ],
+      "end": [
+        -1824,
+        2096
+      ],
+      "one_sided_sector": 156
+    },
+    {
+      "line": 74,
+      "start": [
+        -1824,
+        2112
+      ],
+      "end": [
+        -1872,
+        2112
+      ],
+      "one_sided_sector": 138
+    }
+  ],
+  "saved_dynamic_heights": {
+    "156": [
+      196,
+      344
+    ],
+    "13": [
+      196,
+      344
+    ],
+    "138": [
+      200,
+      344
+    ]
+  },
+  "proof_limits": "The saved geometry and isolated replay establish a controller routing stall. No native crash, artificial resource change, completed Journal return, or final campaign pass is claimed.",
+  "fresh10_stalled_witness": {
+    "path": "Fresh10-stalled-campaign-state.json",
+    "sha256": "3B277081250101FDFEEEE32EEF1A2D607627930F34D63CEDBE500DC00A5BA522"
+  }
+}
