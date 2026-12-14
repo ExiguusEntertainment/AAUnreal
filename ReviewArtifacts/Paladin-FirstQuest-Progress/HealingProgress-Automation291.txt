@@ -1,0 +1,22 @@
+[2026.12.14-10.28.07:030][599]LogAutomationCommandLine: Display: 	AAOriginal.WAD.Review.HealingRestBounds
+[2026.12.14-10.28.07:030][599]LogAutomationCommandLine: Display: 	AAOriginal.WAD.Review.HealingRestProgress
+[2026.12.14-10.28.07:030][599]LogAutomationCommandLine: Display: 	AAOriginal.WAD.Review.HealingRestValidation
+[2026.12.14-10.28.31:442][360]LogAutomationController: Sending RunTest HealingRestBounds to E1DB63DA4AF4F1BBF770858F3183E340
+[2026.12.14-10.28.31:442][360]LogAutomationController: Display: Test Started. Name={HealingRestBounds} Path={AAOriginal.WAD.Review.HealingRestBounds}
+[2026.12.14-10.28.31:453][361]LogAutomationWorker: Received RunTests HealingRestBounds from E08F27674D75E9F7F928D2A4ED53FC56
+[2026.12.14-10.28.31:472][363]LogAutomationController: Display: Test Completed. Result={Success} Name={HealingRestBounds} Path={AAOriginal.WAD.Review.HealingRestBounds}
+[2026.12.14-10.28.31:472][363]LogAutomationController: BeginEvents: AAOriginal.WAD.Review.HealingRestBounds
+[2026.12.14-10.28.31:472][363]LogAutomationController: EndEvents: AAOriginal.WAD.Review.HealingRestBounds
+[2026.12.14-10.28.31:472][363]LogAutomationController: Sending RunTest HealingRestProgress to E1DB63DA4AF4F1BBF770858F3183E340
+[2026.12.14-10.28.31:473][363]LogAutomationController: Display: Test Started. Name={HealingRestProgress} Path={AAOriginal.WAD.Review.HealingRestProgress}
+[2026.12.14-10.28.31:481][364]LogAutomationWorker: Received RunTests HealingRestProgress from E08F27674D75E9F7F928D2A4ED53FC56
+[2026.12.14-10.28.31:498][366]LogAutomationController: Display: Test Completed. Result={Success} Name={HealingRestProgress} Path={AAOriginal.WAD.Review.HealingRestProgress}
+[2026.12.14-10.28.31:498][366]LogAutomationController: BeginEvents: AAOriginal.WAD.Review.HealingRestProgress
+[2026.12.14-10.28.31:498][366]LogAutomationController: EndEvents: AAOriginal.WAD.Review.HealingRestProgress
+[2026.12.14-10.28.31:499][366]LogAutomationController: Sending RunTest HealingRestValidation to E1DB63DA4AF4F1BBF770858F3183E340
+[2026.12.14-10.28.31:499][366]LogAutomationController: Display: Test Started. Name={HealingRestValidation} Path={AAOriginal.WAD.Review.HealingRestValidation}
+[2026.12.14-10.28.31:507][367]LogAutomationWorker: Received RunTests HealingRestValidation from E08F27674D75E9F7F928D2A4ED53FC56
+[2026.12.14-10.28.31:523][369]LogAutomationController: Display: Test Completed. Result={Success} Name={HealingRestValidation} Path={AAOriginal.WAD.Review.HealingRestValidation}
+[2026.12.14-10.28.31:523][369]LogAutomationController: BeginEvents: AAOriginal.WAD.Review.HealingRestValidation
+[2026.12.14-10.28.31:523][369]LogAutomationController: EndEvents: AAOriginal.WAD.Review.HealingRestValidation
+[2026.12.14-10.28.32:138][412]LogAutomationCommandLine: Display: ...Automation Test Queue Empty 291 tests performed.

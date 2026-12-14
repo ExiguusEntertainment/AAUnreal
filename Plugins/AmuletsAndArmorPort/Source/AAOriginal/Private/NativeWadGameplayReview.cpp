@@ -2484,6 +2484,7 @@ namespace
         int32 CombatWeapon = INDEX_NONE;
         double CampaignStepTime = -1.0;
         NativeWadRestReview::FWait CampaignManaWait;
+        NativeWadRestReview::FHealingWait CampaignHealingWait;
         NativeWadSpellRetryReview::FRetry L60LavaRetry;
         TWeakObjectPtr<UWorld> L60LavaRetryWorld;
         int32 L60LavaRetryPoint = INDEX_NONE;
@@ -10014,6 +10015,24 @@ namespace
                 return true;
             }
             TConstArrayView<FCampaignAction> Actions = CampaignRoute->Actions;
+            if (bNamedCampaign && NextPoint==0 && !bCampaignArrivedInRun
+                && ((CampaignRoute->Map==20 && FParse::Param(FCommandLine::Get(),TEXT("WadReviewL20HealingResume")))
+                    || (CampaignRoute->Map==60 && FParse::Param(FCommandLine::Get(),TEXT("WadReviewL60HealingResume")))))
+            {
+                const int32 SavedPoint=CampaignRoute->Map==20?85:126;
+                const auto* Healing=Actions.Num()>SavedPoint?&Actions[SavedPoint]:nullptr;
+                if (!Healing || Healing->Action!=ECampaignAction::Rejuvenate || Healing->Target.Z!=2050
+                    || !Player.HasRestoredWadCheckpoint() || Player.IsDefeated()
+                    || Player.GetCharacterClass()!=NativeWadRules::PaladinClass || !Player.HasRune(5)
+                    || FString(Current.URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadCampaignFailureReview")
+                    || (CampaignRoute->Map==60 && !Player.HasRune(7))
+                    || !FVector2D(Player.GetActorLocation()).Equals(CampaignRoute->Map==20
+                        ? FVector2D(1.305,2357.876) : FVector2D(2630.536,1849.895),4.0))
+                { return Finish(&Player,TEXT("healing continuation requires its actual earned Paladin timeout checkpoint")); }
+                NextPoint=int32(Healing-Actions.GetData());
+                UE_LOG(LogTemp,Display,TEXT("Resumed actual L%d Paladin healing action %d at HP %d MP %d; no state or resources supplied."),
+                    CampaignRoute->Map,NextPoint,Player.GetHealth(),Player.GetMana());
+            }
             if (bNamedCampaign && CampaignRoute->Map == 73 && NextPoint == 0 && !bCampaignArrivedInRun
                 && FParse::Param(FCommandLine::Get(), TEXT("WadReviewL73DoorResume")))
             {
@@ -10615,9 +10634,16 @@ namespace
                 }
             }
             const double Now = Current.GetTimeSeconds();
+            const bool bPaladinHealing=Step.Action==ECampaignAction::Rejuvenate && bNamedCampaign
+                && Player.GetCharacterClass()==NativeWadRules::PaladinClass;
             if (CampaignStepTime < 0.0)
             {
                 CampaignStepTime = Now;
+                if (bPaladinHealing)
+                {
+                    CampaignHealingWait.Begin(Now,Player.GetHealth(),Player.GetMana(),
+                        FMath::Min(int32(Step.Target.Z),Player.GetMaxHealth()));
+                }
                 if (Step.Action == ECampaignAction::ManaAtLeast)
                 {
                     CampaignManaWait.Begin(Now, Player.GetMana(),
@@ -10634,6 +10660,15 @@ namespace
                         CampaignRoute->Map, int32(Rest), Player.GetMana(), Player.GetMaxMana(), CampaignManaWait.Target,
                         Player.GetManaRegeneration(), Now - CampaignManaWait.Started,
                         CampaignManaWait.Deadline - CampaignManaWait.Started));
+                }
+            }
+            else if (bPaladinHealing)
+            {
+                const auto Healing=CampaignHealingWait.Observe(Now,Player.GetHealth(),Player.GetMana());
+                if (Healing!=NativeWadRestReview::EResult::Waiting && Healing!=NativeWadRestReview::EResult::Ready)
+                {
+                    return Finish(&Player,*FString::Printf(TEXT("L%d Paladin recovery stopped (%d): HP %d, MP %d, target %d; no healing or resources supplied."),
+                        CampaignRoute->Map,int32(Healing),Player.GetHealth(),Player.GetMana(),int32(Step.Target.Z)));
                 }
             }
             else if (!(CampaignRoute->Map == 60 && Step.Action == ECampaignAction::LavaWalk)

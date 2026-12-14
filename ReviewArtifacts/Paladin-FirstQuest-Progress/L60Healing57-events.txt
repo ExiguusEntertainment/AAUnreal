@@ -1,0 +1,9 @@
+[2026.12.14-10.24.25:427][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L60.
+[2026.12.14-10.24.25:456][  1]LogTemp: Display: Resumed actual L60 Paladin healing action 126 at HP 1876 MP 989; no state or resources supplied.
+[2026.12.14-10.24.33:344][569]LogTemp: Display: Cast Rejuvenate. Mana 1039 -> 39, health 2026 -> 2526.
+[2026.12.14-10.25.23:233][ 36]LogTemp: Display: Cast Rejuvenate. Mana 2790 -> 1790, health 1338 -> 1838.
+[2026.12.14-10.25.23:234][ 37]LogTemp: Display: Cast Rejuvenate. Mana 1790 -> 790, health 1838 -> 2338.
+[2026.12.14-10.25.42:871][882]LogTemp: Display: Verified the original L60 Cleric Rune 8 beside Andrew's relic.
+[2026.12.14-10.25.42:889][887]LogTemp: Display: Verified the original Necklace of Andrew pickup.
+[2026.12.14-10.25.44:103][273]LogTemp: Display: WAD quest 1 concluded at L60. Success=1, gold=22.
+[2026.12.14-10.25.44:204][274]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.

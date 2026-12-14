@@ -1,6 +1,6 @@
 # Paladin campaign verification checkpoint
 
-Latest result: SouthCacheRecover45 completed the first quest on December 14. The actual level 3 Paladin returned Jugurtha's Journal to Town Hall with 60,545 XP and 1,116 copper; all five earned map archives were present. This was an earned Journal-checkpoint continuation, not the final continuous empty-profile campaign proof. AndrewChain47 now continues from its saved Town result toward the remaining six quests.
+Latest result: SouthCacheRecover45 completed the first quest on December 14. The actual level 3 Paladin returned Jugurtha's Journal to Town Hall with 60,545 XP and 1,116 copper; all five earned map archives were present. This was an earned Journal-checkpoint continuation, not the final continuous empty-profile campaign proof. AndrewUI54 has since completed Andrew through L25, L20 and L60, including original Runes 5, 7 and 8, the Necklace and successful Town Hall return. It is performing bounded earlier-quest replays for Elmore funding. Continuous55 separately starts from an empty profile on the same source build.
 
 The successful lower return collected original Cure Poison 807 and Healing 800 from the southern L22 cache through E, recovered naturally there, and defeated two physical Ulfilas blockers with the owned longsword. It activated the original exit plate, reopened door 16, and completed the original Journal reward. No enemy stats or player resources were granted or changed. The earlier failed experiments below remain diagnostic history.
 

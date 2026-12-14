@@ -16,6 +16,59 @@ namespace NativeWadRestReview
         Waiting, Ready, InvalidTarget, NoRegeneration, NoProgress, BudgetExpired
     };
 
+    // Healing may spend mana before its health objective is complete. Count a
+    // newly attained health high as progress, then allow honest mana recovery
+    // toward the next cast. Recharging an old pool without higher health cannot
+    // refresh the watchdog indefinitely.
+    struct FHealingWait
+    {
+        static constexpr double ProgressGrace = 30.0;
+        static constexpr double MaximumDuration = 1800.0;
+
+        double Started = 0.0;
+        double LastProgress = 0.0;
+        double LastObserved = 0.0;
+        int32 HighestHealth = 0;
+        int32 HighestManaSinceHealthProgress = 0;
+        int32 Target = 0;
+        bool bStarted = false;
+
+        EResult Begin(double Now, int32 Health, int32 Mana, int32 Desired)
+        {
+            bStarted = false;
+            if (!FMath::IsFinite(Now) || Now < 0.0 || Health < 0 || Mana < 0 || Desired <= 0)
+            { return EResult::InvalidTarget; }
+            Started = LastProgress = LastObserved = Now;
+            HighestHealth = Health;
+            HighestManaSinceHealthProgress = Mana;
+            Target = Desired;
+            bStarted = true;
+            return Observe(Now, Health, Mana);
+        }
+
+        EResult Observe(double Now, int32 Health, int32 Mana)
+        {
+            if (!bStarted || !FMath::IsFinite(Now) || Now < LastObserved
+                || Health < 0 || Mana < 0 || Target <= 0)
+            { return EResult::InvalidTarget; }
+            LastObserved = Now;
+            if (Health >= Target) { return EResult::Ready; }
+            if (Now - Started >= MaximumDuration) { return EResult::BudgetExpired; }
+            if (Health > HighestHealth)
+            {
+                HighestHealth = Health;
+                HighestManaSinceHealthProgress = Mana;
+                LastProgress = Now;
+            }
+            else if (Mana > HighestManaSinceHealthProgress)
+            {
+                HighestManaSinceHealthProgress = Mana;
+                LastProgress = Now;
+            }
+            return Now - LastProgress >= ProgressGrace ? EResult::NoProgress : EResult::Waiting;
+        }
+    };
+
     struct FWait
     {
         static constexpr double NeedsPeriod = 6.0;

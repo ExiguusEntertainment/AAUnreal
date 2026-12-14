@@ -1,5 +1,95 @@
 #include "Misc/AutomationTest.h"
 #include "../../AAOriginal/Private/NativeWadRestReview.h"
+#include <limits>
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalHealingRestProgress,
+    "AAOriginal.WAD.Review.HealingRestProgress",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAAOriginalHealingRestProgress::RunTest(const FString& Parameters)
+{
+    using namespace NativeWadRestReview;
+    FHealingWait Wait;
+    int32 Health = 522, Mana = 12, Casts = 0;
+    TestTrue(TEXT("Earned low Paladin vitals begin an observed healing wait"),
+        Wait.Begin(0.0, Health, Mana, 2050) == EResult::Waiting);
+    // Six-second needs ticks, modest natural healing and a depleted-water mana
+    // rate. Rejuvenate spends 1000 mana for 500 health; no vitals are supplied.
+    for (int32 Tick = 1; Tick <= 43; ++Tick)
+    {
+        Health += 20;
+        Mana += 47;
+        if (Mana >= 1000 && Health < 2050)
+        { Mana -= 1000; Health += 500; ++Casts; }
+        const EResult Result = Wait.Observe(Tick * 6.0, Health, Mana);
+        TestTrue(FString::Printf(TEXT("Ordinary healing tick %d keeps its correct readiness"), Tick),
+            Result == (Tick == 43 ? EResult::Ready : EResult::Waiting));
+        if (Tick == 40)
+        {
+            TestEqual(TEXT("A fixed 240-second cutoff interrupts real unfinished healing"), Health, 1822);
+            TestTrue(TEXT("Progress remains valid after 240 seconds"), Result == EResult::Waiting);
+        }
+    }
+    TestEqual(TEXT("The target is reached after two paid Rejuvenate casts"), Casts, 2);
+    TestEqual(TEXT("Recovery reaches the health target after 258 seconds"), Health, 2382);
+    TestEqual(TEXT("Mana accounting retains only the genuinely regenerated remainder"), Mana, 33);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalHealingRestBounds,
+    "AAOriginal.WAD.Review.HealingRestBounds",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAAOriginalHealingRestBounds::RunTest(const FString& Parameters)
+{
+    using namespace NativeWadRestReview;
+    FHealingWait Wait;
+    Wait.Begin(0.0, 500, 1000, 2050);
+    TestTrue(TEXT("A successful heal resets the mana high to its spent pool"),
+        Wait.Observe(6.0, 1000, 0) == EResult::Waiting);
+    TestEqual(TEXT("Mana high follows actual post-heal remainder"), Wait.HighestManaSinceHealthProgress, 0);
+    for (int32 Tick = 2; Tick <= 7; ++Tick)
+    {
+        TestTrue(TEXT("New mana toward the next cast counts after a real heal"),
+            Wait.Observe(Tick * 6.0, 1000, (Tick - 1) * 50) == EResult::Waiting);
+    }
+    Wait.Observe(48.0, 900, 0);
+    Wait.Observe(54.0, 1000, 100);
+    Wait.Observe(60.0, 1000, 200);
+    TestTrue(TEXT("Recovering lost health or old mana cannot prolong a stalled objective"),
+        Wait.Observe(72.0, 1000, 300) == EResult::NoProgress);
+    Wait.Begin(0.0, 1, 0, 10000);
+    for (int32 Tick = 1; Tick < 300; ++Tick)
+    {
+        if (Wait.Observe(Tick * 6.0, Tick + 1, 0) != EResult::Waiting)
+        { AddError(TEXT("Genuine health progress stopped before its finite total bound")); return false; }
+    }
+    TestTrue(TEXT("Even continuous health progress stops at 1800 seconds"),
+        Wait.Observe(1800.0, 301, 0) == EResult::BudgetExpired);
+    TestTrue(TEXT("An achieved target is ready before timeout checks"),
+        Wait.Observe(1800.0, 10000, 0) == EResult::Ready);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalHealingRestValidation,
+    "AAOriginal.WAD.Review.HealingRestValidation",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAAOriginalHealingRestValidation::RunTest(const FString& Parameters)
+{
+    using namespace NativeWadRestReview;
+    FHealingWait Wait;
+    const double NaN = std::numeric_limits<double>::quiet_NaN();
+    const double Infinity = std::numeric_limits<double>::infinity();
+    TestTrue(TEXT("Observation requires a valid beginning"), Wait.Observe(0, 100, 0) == EResult::InvalidTarget);
+    TestTrue(TEXT("A positive health target is required"), Wait.Begin(0, 100, 0, 0) == EResult::InvalidTarget);
+    TestTrue(TEXT("A nonfinite beginning is refused"), Wait.Begin(NaN, 100, 0, 200) == EResult::InvalidTarget);
+    TestTrue(TEXT("Negative health is refused"), Wait.Begin(0, -1, 0, 200) == EResult::InvalidTarget);
+    TestTrue(TEXT("Negative mana is refused"), Wait.Begin(0, 100, -1, 200) == EResult::InvalidTarget);
+    Wait.Begin(10, 100, 0, 200);
+    TestTrue(TEXT("A nonfinite observation is refused"), Wait.Observe(Infinity, 100, 0) == EResult::InvalidTarget);
+    TestTrue(TEXT("The observation clock cannot run backward"), Wait.Observe(9, 100, 0) == EResult::InvalidTarget);
+    TestTrue(TEXT("Invalid observations do not corrupt the clock"), Wait.Observe(10, 100, 0) == EResult::Waiting);
+    TestTrue(TEXT("An already achieved valid target passes immediately"), Wait.Begin(0, 200, 0, 200) == EResult::Ready);
+    return true;
+}
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalRestIntegerRecovery,
     "AAOriginal.WAD.Review.RestIntegerRecovery",
