@@ -1,0 +1,20 @@
+{
+    "pid":  54472,
+    "name":  "TempleReserve71",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinTempleReserve71",
+    "map":  "/Game/Maps/L41?WadLoad=NativeWadCampaignL41Review",
+    "mode":  "campaignl41chain",
+    "copiedFrom":  "Loop13-PaladinTemple70",
+    "startedUtc":  "2026-12-14T11:50:41.6463232Z",
+    "source":  "54c565fe59eb4ca2aee56ba2bbd152e4c84b5e72",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+                           "-WadReviewNamedTactics"
+                       ],
+    "sourceDiff":  [
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadCampaignPreparation.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                       "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_CampaignPreparationTests.cpp"
+                   ],
+    "nativeModuleSha256":  "877706087F322131F528D22A64E23484CF68DE0062C9B19190F7BC0986936EE6"
+}

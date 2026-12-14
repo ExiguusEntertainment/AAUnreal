@@ -272,6 +272,26 @@ bool FWadCampaignPreparationTempleSupplies::RunTest(const FString& Parameters)
     B=BuildBasket(4,NativeWadRules::PriestClass,4,true,Items);
     TestTrue(TEXT("A fully owned basket performs no purchase or repeat funding"),
         B.Missing.IsEmpty()&&Decision(B,0).Decision==E::Ready);
+
+    Item(Items,362).bPermitted=true;
+    Item(Items,246).Count=1; // An actually owned water reserve needs no repurchase.
+    B=BuildBasket(4,NativeWadRules::PaladinClass,4,true,Items);
+    TestEqual(TEXT("Four owned Paladin mana scrolls leave only four additional purchases"),B.Missing.Num(),1);
+    TestTrue(TEXT("Paladin Temple reserve is eight while the Priest remains at four"),
+        B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==362&&N.Count==4&&N.Price==150&&N.StockTier==0;}));
+    TestEqual(TEXT("Only the four missing source scrolls cost 600 copper"),B.CostCopper,int64(600));
+    Item(Items,801).Count=5;Item(Items,362).Count=0;
+    B=BuildBasket(4,NativeWadRules::PaladinClass,4,true,Items);
+    TestEqual(TEXT("Fifteen missing Greater and eight mana scrolls cost 5700 copper"),B.CostCopper,int64(5700));
+    TestTrue(TEXT("The earned Paladin Town 3 purse can pay the expanded reserve"),
+        Decision(B,6896).Decision==E::Ready);
+    TestFalse(TEXT("Expanded Paladin reserves do not request locked invisibility"),
+        B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==361;}));
+    Item(Items,801).Count=20;Item(Items,362).Count=8;
+    Item(Items,362).StockTier=INDEX_NONE;
+    B=BuildBasket(4,NativeWadRules::PaladinClass,4,true,Items);
+    TestTrue(TEXT("Eight already owned Paladin mana scrolls require no purchase or stock unlock"),
+        B.Missing.IsEmpty()&&B.CostCopper==0&&Decision(B,0).Decision==E::Ready);
     return true;
 }
 

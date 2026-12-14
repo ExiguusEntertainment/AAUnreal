@@ -7889,6 +7889,34 @@ namespace
                 && Player.HasRune(2) && Player.HasRune(5);
         }
 
+        bool IsSafePaladinCampaignRest(ANativeWadLevel& Level, ANativeWadPlayer& Player, const FCampaignAction& Step)
+        {
+            if (!bNamedCampaign || Player.GetCharacterClass()!=NativeWadRules::PaladinClass
+                || (Step.Action!=ECampaignAction::ManaAtLeast && Step.Action!=ECampaignAction::Rejuvenate)
+                || !Player.GetCharacterMovement()->IsMovingOnGround() || Player.CanFly()
+                || Player.GetPoisonLevel()>0
+                || Level.FindLavaSurfaceZ(Player.GetActorLocation()).IsSet()
+                || Level.FindAcidSurfaceZ(Player.GetActorLocation()).IsSet()) { return false; }
+
+            FCollisionQueryParams Query(SCENE_QUERY_STAT(SafePaladinRestBolt), true, &Player);
+            for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld()); Enemy; ++Enemy)
+            {
+                if (!Enemy->IsDefeated() && !Enemy->IsHidden() && Enemy->HasAcquiredTarget()
+                    && Enemy->CanSeePlayer(Player)) { return false; }
+                // A creature passing in front of a missile is not reliable
+                // shelter. Keep the visibility test focused on level cover.
+                Query.AddIgnoredActor(*Enemy);
+            }
+            for (TActorIterator<ANativeWadBolt> Bolt(Player.GetWorld()); Bolt; ++Bolt)
+            { Query.AddIgnoredActor(*Bolt); }
+            for (TActorIterator<ANativeWadBolt> Bolt(Player.GetWorld()); Bolt; ++Bolt)
+            {
+                if (!Player.GetWorld()->LineTraceTestByChannel(Bolt->GetActorLocation(), Player.GetPawnViewLocation(),
+                    ECC_Visibility, Query)) { return false; }
+            }
+            return true;
+        }
+
         bool ProtectCampaignFromElements(ANativeWadPlayer& Player)
         {
             if(Player.GetCharacterMovement()->IsFalling()&&!Player.CanFly()){return false;}
@@ -7896,7 +7924,10 @@ namespace
                 ||NativeWadRules::SchoolForClass(Player.GetCharacterClass())!=NativeWadRules::ESpellSchool::Cleric
                 ||!Player.HasRune(8)||!Player.HasRune(9)){return false;}
             const FVector Position=Player.GetActorLocation();
-            const double RenewBefore = (CampaignRoute->Map == 41 || CampaignRoute->Map == 44) && Player.GetMana() <= 2075 ? 30.0 : 10.0;
+            // L41 lift waits must run without pausing for spell input. Renew in
+            // cover early enough to keep the ward through that whole window.
+            const double RenewBefore = CampaignRoute->Map == 41
+                || (CampaignRoute->Map == 44 && Player.GetMana() <= 2075) ? 30.0 : 10.0;
             const auto NeedsWard = [&](NativeWadRules::EItemStatus Status, const TCHAR* Owner)
             {
                 const double Remaining = Player.GetOwnedEffectRemaining(Owner);
@@ -9944,7 +9975,7 @@ namespace
             {
                 return Finish(&Player, TEXT("the campaign route needs its native map and matching checkpoint"));
             }
-            if (bNamedCampaign && (CampaignRoute->Map == 41 || CampaignRoute->Map == 44) && Player.GetMana() <= 2075 && Player.GetItemCount(362) > 0)
+            if (bNamedCampaign && !KeepTempleManaReserve(Player) && (CampaignRoute->Map == 41 || CampaignRoute->Map == 44) && Player.GetMana() <= 2075 && Player.GetItemCount(362) > 0)
             {
                 // These are carried, normally purchased source mana scrolls,
                 // consumed by the same ready/use inputs as any other item.
@@ -10504,7 +10535,12 @@ namespace
                 if (DoorRecovery == ERecentDoorRecovery::Failed) { return false; }
                 if (DoorRecovery == ERecentDoorRecovery::Waiting) { RouteCombatTarget.Reset(); return true; }
             }
-            if(!bLiftWindow&&!bTimedGateWindow&&ProtectCampaignFromElements(Player)){return true;}
+            // Paladin regeneration cannot repay repeated resistance renewals
+            // during a sheltered rest. Keep existing effects, but defer their
+            // optional refresh only while this actual rest is free of threats
+            // and terrain injury. Travel, flight and hazardous rests keep wards.
+            if(!bLiftWindow&&!bTimedGateWindow&&!IsSafePaladinCampaignRest(**Level,Player,Step)
+                &&ProtectCampaignFromElements(Player)){return true;}
             if (Step.Action == ECampaignAction::Walk && LighthouseTarget.IsValid()
                 && IsOptionalCampaignWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
             // Keep normal crowd control while travelling, but do not let its
@@ -11809,11 +11845,25 @@ namespace
                 FCollisionShape::MakeCapsule(ANativeWadPlayer::CapsuleRadius, ANativeWadPlayer::CapsuleHalfHeight), Query);
         }
 
+        bool KeepTempleManaReserve(const ANativeWadPlayer& Player) const
+        {
+            // The key wing drains refilled mana repeatedly before its one-use
+            // fountain. Keep four paid doses for the late waves and Elymas;
+            // the earlier approach can still use the original four-dose budget.
+            if (!bNamedCampaign || !CampaignRoute || CampaignRoute->Map!=41
+                || Player.GetCharacterClass()!=NativeWadRules::PaladinClass
+                || Player.GetItemCount(362)>4) { return false; }
+            const auto* Fountain=Algo::FindByPredicate(CampaignRoute->Actions,
+                [](const FCampaignAction& Action)
+                { return Action.Action==ECampaignAction::TouchSector && Action.Index==350; });
+            return Fountain && NextPoint<=Fountain-CampaignRoute->Actions.GetData();
+        }
+
         int32 OwnedReviewManaSupply(const ANativeWadPlayer& Player) const
         {
             // L30 already has a cleared, covered recovery point before travel.
             // Keep the purchased reserves for the following river encounters.
-            if (Player.GetWorld()->GetMapName().EndsWith(TEXT("L30"))) { return 0; }
+            if (Player.GetWorld()->GetMapName().EndsWith(TEXT("L30")) || KeepTempleManaReserve(Player)) { return 0; }
             const auto* Catalog=UNativeWadHudData::LoadCatalog();
             if (!Catalog) { return 0; }
             for (const int32 Type:Player.GetCarriedItems())

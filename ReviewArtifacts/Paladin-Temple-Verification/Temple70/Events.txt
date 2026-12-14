@@ -1,0 +1,36 @@
+﻿LogInit: Command Line: /Game/Maps/WadTown?WadLoad=NativeWadCampaignTown3Review -game -unattended -nosound -NoEOS -NoZenAutoLaunch=127.0.0.1:8558 -nullrhi -ddc=InstalledNoZenLocalFallback -WadReviewLogicalTownViewport -FixedSeed -benchmark -UseFixedTimeStep -FPS=60 -WadReviewFireWand -TestExit="Native WAD port review finished" -UserDir=F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinTemple70 -abslog=F:\lshields\UnrealAA\UnrealAA\Saved\Logs\Paladin-Temple70.log -ExecCmds="AA.ExportNativeWadPortReview templepreparedchain F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinTemple70/Proof/Final.png 512" -WadReviewPaladin -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+[2026.12.14-11.45.06:694][  5]LogTemp: Display: Town preparation: quest 4 phase 0, wallet 6896, held -1, stock page 0, required type 0 page -1.
+[2026.12.14-11.45.08:668][284]LogTemp: Display: Verified campaign arrival at L51.
+[2026.12.14-11.46.12:583][716]LogTemp: Display: Used WAD item 362. Health 2528 -> 2528, food 1522 -> 1522.
+[2026.12.14-11.46.18:349][848]LogTemp: Display: Verified campaign arrival at L52.
+[2026.12.14-11.46.58:751][852]LogTemp: Display: Verified campaign arrival at L41.
+[2026.12.14-11.46.58:839][865]LogTemp: Display: Used WAD item 362. Health 4935 -> 4935, food 1475 -> 1475.
+[2026.12.14-11.47.04:663][672]LogTemp: Display: Used WAD item 362. Health 4337 -> 4337, food 1470 -> 1470.
+[2026.12.14-11.47.06:646][316]LogTemp: Display: Used WAD item 362. Health 2826 -> 2826, food 1469 -> 1469.
+[2026.12.14-11.47.08:550][942]LogTemp: Display: Used WAD item 362. Health 2733 -> 2733, food 1467 -> 1467.
+[2026.12.14-11.47.09:803][324]LogTemp: Display: Used WAD item 362. Health 2897 -> 2897, food 1466 -> 1466.
+[2026.12.14-11.47.10:250][476]LogTemp: Display: Used WAD item 362. Health 2953 -> 2953, food 1465 -> 1465.
+[2026.12.14-11.47.10:266][481]LogTemp: Display: Used WAD item 362. Health 2953 -> 2953, food 1465 -> 1465.
+[2026.12.14-11.47.38:087][485]LogTemp: Display: Verified L41's original one-use fountain restores health.
+[2026.12.14-11.48.10:487][771]LogTemp: Display: Verified L41's original one-use fountain restores mana.
+[2026.12.14-11.48.56:445][817]LogTemp: Display: WAD generator 7 released Evil Orange Wizard (1/1).
+[2026.12.14-11.48.56:446][817]LogTemp: Display: WAD generator 8 released Evil Orange Wizard (1/1).
+[2026.12.14-11.48.56:446][817]LogTemp: Display: WAD generator 9 released Evil Orange Wizard (1/1).
+[2026.12.14-11.48.56:446][817]LogTemp: Display: WAD generator 10 released Evil Orange Wizard (1/1).
+[2026.12.14-11.48.56:446][817]LogTemp: Display: WAD generator 11 released Evil Orange Wizard (1/1).
+[2026.12.14-11.48.56:446][817]LogTemp: Display: WAD generator 12 released Evil Orange Wizard (1/1).
+[2026.12.14-11.48.56:446][817]LogTemp: Display: WAD generator 13 released Blue Wizard (1/1).
+[2026.12.14-11.48.56:446][817]LogTemp: Display: WAD generator 14 released Blue Wizard (1/1).
+[2026.12.14-11.49.01:895][893]LogTemp: Display: WAD generator 0 released Evil Orange Wizard (1/1).
+[2026.12.14-11.49.01:895][893]LogTemp: Display: WAD generator 1 released Evil Orange Wizard (1/1).
+[2026.12.14-11.49.01:895][893]LogTemp: Display: WAD generator 2 released Evil Orange Wizard (1/1).
+[2026.12.14-11.49.01:895][893]LogTemp: Display: WAD generator 3 released Evil Orange Wizard (1/1).
+[2026.12.14-11.49.01:895][893]LogTemp: Display: WAD generator 4 released Evil Orange Wizard (1/1).
+[2026.12.14-11.49.01:895][893]LogTemp: Display: WAD generator 5 released Evil Orange Wizard (1/1).
+[2026.12.14-11.49.01:895][893]LogTemp: Display: WAD generator 6 released Evil Orange Wizard (1/1).
+[2026.12.14-11.49.06:396][446]LogTemp: Display: WAD player defeated at V(X=1725.93, Y=5122.62, Z=-226.85) by 1225 damage; poison 0, flight 0.00 seconds.
+[2026.12.14-11.49.06:413][446]LogTemp: Display: A missile from WAD Generator 4 Creature 0 defeated the player for 1000 raw damage.
+[2026.12.14-11.49.06:416][446]LogTemp: Error: Native WAD walk review failed at stage 0, point 167 (X=1725.930 Y=5122.619 Z=-226.850): Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.
+[2026.12.14-11.49.06:416][446]LogTemp: Display: Native WAD port review finished
+[2026.12.14-11.49.06:416][447]LogExit: Display: **** TestExit: Native WAD port review finished ****
+[2026.12.14-11.49.06:416][447]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

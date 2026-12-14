@@ -1,0 +1,7 @@
+﻿# Paladin Temple: staged earned route complete
+
+Temple70 passed L51 and L52 after ordinary Store preparation from the earned Exiguus66 Town 3 save. Its saved L41 arrival, with seven carried mana scrolls, was copied unchanged into TempleReserve71. The latter passed L41's fountain and lift, faced all seven valid generated Evil Orange Wizards, entered L44, defeated Elymas, and completed Town Hall's original 35-gold / 200,000-XP turn-in. It exited normally at 11:52:47.315 UTC on December 14, 2026.
+
+This is a staged earned continuation. Temple70 later died at the L41 lift; its full run is not presented as successful. TempleReserve71 began at the earlier saved L41 entrance and completed the remaining route using the corrected review supply policy. It spent three mana scrolls before the actual fountain and preserved four for afterward. No missing-creature warnings were present in the successful continuation. Final empty-profile continuous campaign proof remains separate and open.
+
+Each run's Invocation.json is copied verbatim, including HEAD 54c565fe, working-tree source paths and distinct tested module hash. Verification.json records matching original/copied Town 3 and L41 checkpoint hashes and the final Town 4 hash. Temple70's preparation JSON and selected events preserve actual shopping and its L51/L52 progress, alongside its later failure; TempleReserve71's selected events preserve the successful L41/L44 combat and turn-in. NullRHI gameplay verification provides no rendered visual-review claim.

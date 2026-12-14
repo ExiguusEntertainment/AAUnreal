@@ -64,7 +64,13 @@ namespace NativeWadCampaignPreparation
         else{Need(801,Quest==4?20:Quest==2||Quest==5?12:Quest==3?6:1);}
         // Elmore spans six maps and its Normal-immune namesake needs the
         // original electric attack counter. Buy only missing permitted stock.
-        if(Quest==2||Quest==4||Quest==5){Need(362,Quest==2?7:Quest==5?6:4);}
+        if(Quest==2||Quest==4||Quest==5)
+        {
+            // The Paladin's lower natural mana recovery needs a larger paid
+            // Temple reserve for the restored wizard waves and timed lift.
+            const int32 ManaScrollMinimum=Quest==2?7:Quest==5?6:Class==NativeWadRules::PaladinClass?8:4;
+            Need(362,ManaScrollMinimum);
+        }
         if(Quest==2){Need(370,1);Need(358,4);}
         // The two short Electric Attack effects can expire before the
         // lower L70 archer hall, whose guards resist ordinary melee.
@@ -300,7 +306,7 @@ namespace NativeWadCampaignPreparation
         J->SetStringField(TEXT("decision"),DecisionName(S.Result.Decision));J->SetStringField(TEXT("reason"),S.Result.Reason);J->SetNumberField(TEXT("state"),int32(S.Result.State));
         J->SetNumberField(TEXT("wallet_copper"),S.Wallet);J->SetNumberField(TEXT("bank_copper"),S.Bank);J->SetNumberField(TEXT("missing_cost_copper"),S.Result.MissingCostCopper);
         J->SetNumberField(TEXT("deficit_copper"),S.Result.DeficitCopper);J->SetNumberField(TEXT("paid_copper"),S.Paid);J->SetNumberField(TEXT("withdrawn_copper"),S.Withdrawn);J->SetNumberField(TEXT("items_bought"),S.Bought);
-        J->SetStringField(TEXT("healing_minima"),TEXT("quest 1: 2 basic-or-better; quest 2: 12 Greater, 7 mana scrolls, 1 electric attack scroll and 4 Armor scrolls; quest 3: 6 Greater; quest 4: 20 Greater and 4 mana scrolls; quest 5: 12 Greater and 6 mana scrolls; quest 6: 1 Greater, 10 invisibility and 6 electric attack scrolls"));
+        J->SetStringField(TEXT("healing_minima"),TEXT("quest 1: 2 basic-or-better; quest 2: 12 Greater, 7 mana scrolls, 1 electric attack scroll and 4 Armor scrolls; quest 3: 6 Greater; quest 4: 20 Greater and 8 mana scrolls for Paladin, 4 for other classes; quest 5: 12 Greater and 6 mana scrolls; quest 6: 1 Greater, 10 invisibility and 6 electric attack scrolls"));
         TArray<TSharedPtr<FJsonValue>> Rows;for(const auto& N:S.Basket.Missing){auto R=MakeShared<FJsonObject>();R->SetNumberField(TEXT("type"),N.Type);R->SetNumberField(TEXT("missing"),N.Count);R->SetNumberField(TEXT("unit_price"),N.Price);R->SetNumberField(TEXT("stock_tier"),N.StockTier);Rows.Add(MakeShared<FJsonValueObject>(R));}
         J->SetArrayField(TEXT("missing_items"),Rows);FString Text;FJsonSerializer::Serialize(J,TJsonWriterFactory<>::Create(&Text));return Text;
     }

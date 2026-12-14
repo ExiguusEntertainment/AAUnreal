@@ -1,0 +1,35 @@
+﻿LogInit: Command Line: /Game/Maps/L41?WadLoad=NativeWadCampaignL41Review -game -unattended -nosound -NoEOS -NoZenAutoLaunch=127.0.0.1:8558 -nullrhi -ddc=InstalledNoZenLocalFallback -WadReviewLogicalTownViewport -FixedSeed -benchmark -UseFixedTimeStep -FPS=60 -WadReviewFireWand -TestExit="Native WAD port review finished" -UserDir=F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinTempleReserve71 -abslog=F:\lshields\UnrealAA\UnrealAA\Saved\Logs\Paladin-TempleReserve71.log -ExecCmds="AA.ExportNativeWadPortReview campaignl41chain F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinTempleReserve71/Proof/Final.png 512" -WadReviewPaladin -WadReviewNamedTactics -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+[2026.12.14-11.50.50:666][ 13]LogTemp: Display: Used WAD item 362. Health 4935 -> 4935, food 1475 -> 1475.
+[2026.12.14-11.50.55:282][818]LogTemp: Display: Used WAD item 362. Health 4533 -> 4533, food 1470 -> 1470.
+[2026.12.14-11.50.58:395][  9]LogTemp: Display: Used WAD item 362. Health 2919 -> 2919, food 1467 -> 1467.
+[2026.12.14-11.51.23:558][665]LogTemp: Display: Verified L41's original one-use fountain restores health.
+[2026.12.14-11.51.31:082][840]LogTemp: Display: Verified L41's original one-use fountain restores mana.
+[2026.12.14-11.51.35:834][645]LogTemp: Display: Used WAD item 362. Health 4980 -> 4980, food 1426 -> 1426.
+[2026.12.14-11.51.46:544][607]LogTemp: Display: Used WAD item 362. Health 4980 -> 4980, food 1415 -> 1415.
+[2026.12.14-11.51.53:191][ 97]LogTemp: Display: WAD generator 7 released Evil Orange Wizard (1/1).
+[2026.12.14-11.51.53:191][ 97]LogTemp: Display: WAD generator 8 released Evil Orange Wizard (1/1).
+[2026.12.14-11.51.53:191][ 97]LogTemp: Display: WAD generator 9 released Evil Orange Wizard (1/1).
+[2026.12.14-11.51.53:191][ 97]LogTemp: Display: WAD generator 10 released Evil Orange Wizard (1/1).
+[2026.12.14-11.51.53:191][ 97]LogTemp: Display: WAD generator 11 released Evil Orange Wizard (1/1).
+[2026.12.14-11.51.53:191][ 97]LogTemp: Display: WAD generator 12 released Evil Orange Wizard (1/1).
+[2026.12.14-11.51.53:191][ 97]LogTemp: Display: WAD generator 13 released Blue Wizard (1/1).
+[2026.12.14-11.51.53:191][ 97]LogTemp: Display: WAD generator 14 released Blue Wizard (1/1).
+[2026.12.14-11.51.55:734][ 31]LogTemp: Display: Used WAD item 362. Health 3931 -> 3931, food 1406 -> 1406.
+[2026.12.14-11.51.59:127][235]LogTemp: Display: WAD generator 0 released Evil Orange Wizard (1/1).
+[2026.12.14-11.51.59:127][235]LogTemp: Display: WAD generator 1 released Evil Orange Wizard (1/1).
+[2026.12.14-11.51.59:127][235]LogTemp: Display: WAD generator 2 released Evil Orange Wizard (1/1).
+[2026.12.14-11.51.59:127][235]LogTemp: Display: WAD generator 3 released Evil Orange Wizard (1/1).
+[2026.12.14-11.51.59:127][235]LogTemp: Display: WAD generator 4 released Evil Orange Wizard (1/1).
+[2026.12.14-11.51.59:127][235]LogTemp: Display: WAD generator 5 released Evil Orange Wizard (1/1).
+[2026.12.14-11.51.59:127][235]LogTemp: Display: WAD generator 6 released Evil Orange Wizard (1/1).
+[2026.12.14-11.52.01:402][ 15]LogTemp: Display: Used WAD item 362. Health 2773 -> 2773, food 1400 -> 1400.
+[2026.12.14-11.52.10:352][827]LogTemp: Display: Verified campaign arrival at L44.
+[2026.12.14-11.52.41:716][201]LogTemp: Display: Elymas combat: boss health 7867, player health 4731, distance 75.4. Player V(X=-230.46, Y=427.39, Z=523.02), boss V(X=-226.60, Y=502.67, Z=546.08), ready item 204, weapon 204.
+[2026.12.14-11.52.42:365][501]LogTemp: Display: Elymas combat: boss health 5148, player health 4731, distance 59.4. Player V(X=-293.13, Y=265.06, Z=523.02), boss V(X=-262.45, Y=315.93, Z=546.08), ready item 204, weapon 204.
+[2026.12.14-11.52.43:039][801]LogTemp: Display: Elymas combat: boss health 1635, player health 3499, distance 60.0. Player V(X=-292.05, Y=261.81, Z=522.83), boss V(X=-263.29, Y=314.44, Z=546.08), ready item 204, weapon 204.
+[2026.12.14-11.52.43:412][973]LogTemp: Display: Defeated the authored Elymas.
+[2026.12.14-11.52.47:213][894]LogTemp: Display: WAD quest 4 concluded at L44. Success=1, gold=58.
+[2026.12.14-11.52.47:315][895]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.
+[2026.12.14-11.52.47:315][895]LogTemp: Display: Native WAD port review finished
+[2026.12.14-11.52.47:315][895]LogExit: Display: **** TestExit: Native WAD port review finished ****
+[2026.12.14-11.52.47:315][895]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)
