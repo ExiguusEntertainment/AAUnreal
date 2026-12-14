@@ -2502,6 +2502,7 @@ namespace
         TArray<FVector2D> L12OrbPickupWalk;
         int32 L12OrbExitBend=0;
         bool bL12OrbPickupReturning=false;
+        bool bL12OrbFlatReturn=false;
         bool bL12OrbPickupStarted=false;
         int32 L12OrbReturnBend=0;
         FVector2D L12OrbReturnAnchor=FVector2D::ZeroVector;
@@ -2525,6 +2526,8 @@ namespace
         bool bTrailArrived = false;
         bool bL22Journey = false;
         bool bL31ReturnProbe = false;
+        bool bL12ReturnProbe = false;
+        bool bL12OrbFinishResume = false;
         double L31ReturnProbeStarted = -1.0;
         bool bL31ReturnProbeTraceLogged = false;
         bool bObservedStartupLiftTop = false;
@@ -2660,6 +2663,43 @@ namespace
                 && Limits.Y - Limits.X >= 56.0;
         }
 
+        bool ClearL12OrbFlatReturn(ANativeWadLevel& Level,ANativeWadPlayer& Player,const FVector2D& Target)
+        {
+            const auto* Movement=Player.GetCharacterMovement();
+            if (!Movement->IsMovingOnGround()||Player.CanFly()) { return false; }
+            const FVector Start=Player.GetActorLocation(),Goal(Target,Start.Z);
+            const FTransform Transform=Level.GetActorTransform();
+            const FVector LocalStart=Transform.InverseTransformPosition(Start);
+            const int32 StartSector=Level.FindWadSector(FVector2D(LocalStart));
+            FVector2D Limits;
+            if (!Level.GetSectorSurfaceHeights(StartSector,Limits)) { return false; }
+            const double Ground=Level.GetWalkingHeight(StartSector);
+            double Highest=Ground;
+            const int32 Samples=FMath::Max(1,FMath::CeilToInt(FVector::Dist2D(Start,Goal)/8.0));
+            for (int32 I=0;I<=Samples;++I)
+            {
+                const FVector Local=Transform.InverseTransformPosition(FMath::Lerp(Start,Goal,double(I)/Samples));
+                const int32 Sector=Level.FindWadSector(FVector2D(Local));
+                if (!Level.GetSectorSurfaceHeights(Sector,Limits)) { return false; }
+                const double Height=Level.GetWalkingHeight(Sector);
+                if (FMath::Abs(Height-Ground)>Movement->MaxStepHeight
+                    ||Limits.Y-Height<Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*2.0+2.2) { return false; }
+                Highest=FMath::Max(Highest,Height);
+            }
+            // Check the complete capsule corridor above the highest permitted
+            // walking step. Ordinary movement still performs the actual step;
+            // tiny reverse samples can stop against its riser before StepUp.
+            const FVector Raise=Transform.TransformVector(FVector(0,0,Highest-Ground));
+            const auto* Capsule=Player.GetCapsuleComponent();
+            FCollisionQueryParams Query(SCENE_QUERY_STAT(L12OrbFlatReturn),false,&Player);
+            const FCollisionResponseParams Response(Capsule->GetCollisionResponseToChannels());
+            FHitResult Hit;
+            return !Player.GetWorld()->SweepSingleByChannel(Hit,Start+Raise,Goal+Raise,FQuat::Identity,ECC_Pawn,
+                Capsule->GetCollisionShape(),Query,Response)
+                &&!Player.GetWorld()->OverlapBlockingTestByChannel(Goal+Raise,FQuat::Identity,ECC_Pawn,
+                    Capsule->GetCollisionShape(),Query,Response);
+        }
+
         bool SafeCampaignCombatMovement(ANativeWadPlayer& Player, const FVector& Target, bool bForward, bool bBack, int32 Strafe) const
         {
             const bool HighArena = CampaignRoute && CampaignRoute->Map == 44 && NextPoint >= 24 && NextPoint <= 29;
@@ -2727,7 +2767,7 @@ namespace
             L52PendingGateGuard = INDEX_NONE;
             L52GateReplays = 0;
             L12OrbApproachStage = 0;
-            L12OrbPickupWalk.Reset();L12OrbExitBend=0;bL12OrbPickupReturning=false;
+            L12OrbPickupWalk.Reset();L12OrbExitBend=0;bL12OrbPickupReturning=false;bL12OrbFlatReturn=false;
             bL12OrbPickupStarted=false;L12OrbReturnBend=0;L12OrbReturnAnchor=FVector2D::ZeroVector;
             bL12SummonPoolVerified=false;
             L12OrbApproachLogAt = 0.0;
@@ -9592,12 +9632,35 @@ namespace
                             bL12OrbPickupReturning=true;Stop(Player);ClearCampaignCombatMovement(Player);
                             UE_LOG(LogTemp,Display,TEXT("L12 Orb collected; retracing %d actual pickup samples to the original portal approach."),L12OrbPickupWalk.Num());
                         }
-                        const FVector2D Goal=L12OrbPickupWalk.Last();
+                        const FVector2D FlatAnchor(-3520,3600);
+                        if (!bL12OrbFlatReturn&&ClearL12OrbFlatReturn(Level,Player,FlatAnchor))
+                        {
+                            bL12OrbFlatReturn=true;
+                            UE_LOG(LogTemp,Display,TEXT("L12 Orb return rejoins the original flat approach through a checked capsule corridor and step-height ground samples; %d pickup samples remain until normal arrival, no objective advanced."),L12OrbPickupWalk.Num());
+                        }
+                        const FVector2D Goal=bL12OrbFlatReturn?FlatAnchor:L12OrbPickupWalk.Last();
+                        if (Player.GetWorld()->GetTimeSeconds()>=L12OrbApproachLogAt)
+                        {
+                            const auto* Capsule=Player.GetCapsuleComponent();
+                            FCollisionQueryParams Query(SCENE_QUERY_STAT(L12OrbPickupReturn),false,&Player);
+                            FHitResult Hit;const FVector Start=Player.GetActorLocation();
+                            Player.GetWorld()->SweepSingleByChannel(Hit,Start,FVector(Goal,Start.Z),FQuat::Identity,ECC_Pawn,
+                                Capsule->GetCollisionShape(),Query,FCollisionResponseParams(Capsule->GetCollisionResponseToChannels()));
+                            UE_LOG(LogTemp,Display,TEXT("L12 Orb return: %d samples, player %s goal %s distance %.4f velocity %s, capsule hit %s on %s distance %.4f, grounded %d inventory %d paralysis %d."),
+                                L12OrbPickupWalk.Num(),*Start.ToCompactString(),*Goal.ToString(),FVector2D::Distance(FVector2D(Start),Goal),
+                                *Player.GetVelocity().ToCompactString(),*GetNameSafe(Hit.GetComponent()),*GetNameSafe(Hit.GetActor()),Hit.Distance,
+                                Player.GetCharacterMovement()->IsMovingOnGround(),Player.IsInventoryOpen(),Player.IsParalyzed());
+                            L12OrbApproachLogAt=Player.GetWorld()->GetTimeSeconds()+5.0;
+                        }
                         const FCampaignAction Leg{ECampaignAction::Walk,FVector(Goal,0.0),2};
                         if (auto* Blocker=CloseCampaignMeleePathBlocker(Player,Leg))
                         { FightCampaignEncounter(Player,*Blocker,true);return false; }
                         ClearCampaignCombatMovement(Player);
-                        if (WalkTo(Player,Goal,2.0)) { L12OrbPickupWalk.Pop(); }
+                        if (WalkTo(Player,Goal,2.0))
+                        {
+                            if (bL12OrbFlatReturn) { L12OrbPickupWalk.Reset();bL12OrbFlatReturn=false; }
+                            else { L12OrbPickupWalk.Pop(); }
+                        }
                         return false;
                     }
                     if (bReturnOrb && L12OrbReturnBend<3)
@@ -10682,7 +10745,7 @@ namespace
             // Keep normal crowd control while travelling, but do not let its
             // readiness sequence interrupt an actual melee-range path blocker.
             const bool OrbTransit = CampaignRoute->Map == 12 && Step.Action == ECampaignAction::Defeat
-                && (L12OrbApproachStage>0 || !L12OrbPickupWalk.IsEmpty());
+                && (L12OrbApproachStage>0 || !L12OrbPickupWalk.IsEmpty() || bL12OrbPickupReturning);
             if (!bLiftWindow&&!bTimedGateWindow&&!OrbTransit&&!(CornerAnchor&&CloseCampaignMeleePathBlocker(Player,Step))
                 &&ControlOptionalCampaignWalkEncounter(Player, Step)) { return true; }
             if(!bCampaignWalkAction){ClearCampaignWalkPath();}
@@ -18688,20 +18751,21 @@ namespace
             }
             if(bIntegratedPreparationReview&&Current->URL.HasOption(TEXT("WadLoad"))&&!Player->HasRestoredWadCheckpoint())
             {return true;}
-            if (bL31ReturnProbe)
+            if (bL31ReturnProbe||bL12ReturnProbe)
             {
                 if (!Player->HasRestoredWadCheckpoint()) { return true; }
-                if (!Current->GetMapName().EndsWith(TEXT("L31")) || Player->IsDefeated()
+                if (!Current->GetMapName().EndsWith(bL12ReturnProbe?TEXT("L12"):TEXT("L31")) || Player->IsDefeated()
                     || Player->IsInventoryOpen() || Player->IsParalyzed())
-                { return Finish(Player,TEXT("L31 return probe lost its living, unpaused original movement state")); }
+                { return Finish(Player,TEXT("Ground return probe lost its living, unpaused original movement state")); }
                 const double ProbeNow=Current->GetTimeSeconds();
-                const FVector2D Goal(2926.757,-97.012);
+                const FVector2D Goal=bL12ReturnProbe?FVector2D(-3520,3600):FVector2D(2926.757,-97.012);
                 if (L31ReturnProbeStarted<0.0)
                 {
-                    if (FVector2D::Distance(FVector2D(Player->GetActorLocation()),FVector2D(2919.032,-91.523))>2.0)
-                    { return Finish(Player,TEXT("L31 return probe requires the actual saved failure position")); }
+                    if (FVector2D::Distance(FVector2D(Player->GetActorLocation()),(bL12ReturnProbe?FVector2D(-3463.675,3612.375):FVector2D(2919.032,-91.523)))>2.0
+                        ||(bL12ReturnProbe&&Player->GetItemCount(NativeWadRules::OrbOfTheUndead)!=1))
+                    { return Finish(Player,TEXT("Ground return probe requires the actual saved failure position")); }
                     L31ReturnProbeStarted=ProbeNow;
-                    UE_LOG(LogTemp,Display,TEXT("L31 return probe: normal WalkTo to the actual recorded anchor only; no actor placement, resources, or puzzle changes."));
+                    UE_LOG(LogTemp,Display,TEXT("Ground return probe: normal WalkTo to the recorded or authored return anchor only; no actor placement, resources, or puzzle changes."));
                 }
                 if (!bL31ReturnProbeTraceLogged)
                 {
@@ -18713,32 +18777,56 @@ namespace
                     const FVector Start=Player->GetActorLocation();
                     const bool Blocked=Current->SweepSingleByChannel(Hit,Start,FVector(Goal,Start.Z),FQuat::Identity,
                         ECC_Pawn,FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(),Capsule->GetScaledCapsuleHalfHeight()),Query,Responses);
-                    UE_LOG(LogTemp,Display,TEXT("L31 return probe sweep: blocked %d actor %s component %s impact %s normal %s distance %.4f initial %d; player %s velocity %s W%d A%d S%d D%d."),
+                    UE_LOG(LogTemp,Display,TEXT("Ground return probe sweep: blocked %d actor %s component %s impact %s normal %s distance %.4f initial %d; player %s velocity %s W%d A%d S%d D%d."),
                         Blocked,*GetNameSafe(Hit.GetActor()),*GetNameSafe(Hit.GetComponent()),*Hit.ImpactPoint.ToCompactString(),
                         *Hit.ImpactNormal.ToCompactString(),Hit.Distance,Hit.bStartPenetrating,*Start.ToCompactString(),*Player->GetVelocity().ToCompactString(),
                         Controller->IsInputKeyDown(EKeys::W),Controller->IsInputKeyDown(EKeys::A),Controller->IsInputKeyDown(EKeys::S),Controller->IsInputKeyDown(EKeys::D));
                     if (const auto* Blocker=Cast<ANativeWadGuardian>(Hit.GetActor()))
                     {
-                        UE_LOG(LogTemp,Display,TEXT("L31 return probe creature: %s type %d HP %d defeated %d hidden %d acquired %d sight %d position %s."),
+                        UE_LOG(LogTemp,Display,TEXT("Ground return probe creature: %s type %d HP %d defeated %d hidden %d acquired %d sight %d position %s."),
                             *Blocker->GetEncounterName(),Blocker->GetSourceType(),Blocker->GetEncounterHealth(),Blocker->IsDefeated(),
                             Blocker->IsHidden(),Blocker->HasAcquiredTarget(),Blocker->CanSeePlayer(*Player),*Blocker->GetActorLocation().ToCompactString());
                     }
                     bL31ReturnProbeTraceLogged=true;
-                    if (FParse::Param(FCommandLine::Get(),TEXT("WadReviewL31ReturnCombat")))
+                    if (bL31ReturnProbe&&FParse::Param(FCommandLine::Get(),TEXT("WadReviewL31ReturnCombat")))
                     { NamedCombatWalk.Add(Goal);bNamedCombatReturning=true;NextPoint=27; }
                 }
-                const bool bCombatProbe=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL31ReturnCombat"));
+                const bool bCombatProbe=bL31ReturnProbe&&FParse::Param(FCommandLine::Get(),TEXT("WadReviewL31ReturnCombat"));
                 if (bCombatProbe) { HandleNamedQuestCombat(*Current,*Player); }
-                if (bCombatProbe ? NamedCombatWalk.IsEmpty() : WalkTo(*Player,Goal,8.0))
+                if (bCombatProbe ? NamedCombatWalk.IsEmpty() : WalkTo(*Player,Goal,bL12ReturnProbe?2.0:8.0))
                 {
                     Stop(*Player);
-                    UE_LOG(LogTemp,Display,TEXT("Verified L31 return probe reached actual recorded anchor within 8 units after %.3f simulated seconds at %s."),
+                    UE_LOG(LogTemp,Display,TEXT("Verified ground return probe reached return anchor within its unchanged acceptance radius after %.3f simulated seconds at %s."),
                         ProbeNow-L31ReturnProbeStarted,*Player->GetActorLocation().ToCompactString());
                     return Finish(Player);
                 }
                 if (ProbeNow-L31ReturnProbeStarted>=(bCombatProbe?90.0:10.0))
-                { Stop(*Player);return Finish(Player,TEXT("L31 return probe did not reach the original anchor within its bounded movement/combat interval")); }
+                { Stop(*Player);return Finish(Player,TEXT("Ground return probe did not reach the original anchor within its bounded movement/combat interval")); }
                 return true;
+            }
+            if (bL12OrbFinishResume)
+            {
+                if (!Player->HasRestoredWadCheckpoint()) { return true; }
+                const auto* Travel=Player->GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
+                if (!Current->GetMapName().EndsWith(TEXT("L12"))||!Travel||Travel->Quest.Active!=3
+                    ||Player->IsDefeated()||Player->GetCharacterClass()!=NativeWadRules::PaladinClass
+                    ||Player->GetCharacterSlot()!=0||Player->GetCharacterName()!=TEXT("Campaign Paladin")
+                    ||Player->GetItemCount(NativeWadRules::OrbOfTheUndead)!=1
+                    ||FVector2D::Distance(FVector2D(Player->GetActorLocation()),FVector2D(-3463.675,3612.375))>2.0)
+                { return Finish(Player,TEXT("L12 Orb continuation requires its actual owned-Orb failure checkpoint")); }
+                BeginCampaignMap(*Current,*Player);
+                const auto* Objective=Algo::FindByPredicate(CampaignRoute->Actions,[](const FCampaignAction& Action)
+                    { return Action.Action==ECampaignAction::Defeat&&Action.Index==NativeWadRules::OrbOfTheUndead; });
+                if (!Objective) { return Finish(Player,TEXT("L12 original Orb action was not found")); }
+                NextPoint=int32(Objective-CampaignRoute->Actions.GetData());
+                RecordTownCharacter(*Player);
+                CampaignPickupCount=0;bCampaignActionStarted=true;bL12OrbPickupStarted=true;
+                L12OrbExitBend=3;bL12OrbPickupReturning=true;L12OrbReturnBend=0;
+                L12OrbReturnAnchor=FVector2D(-3895,3671);
+                L12OrbPickupWalk.Add(FVector2D(-3520,3600));
+                CampaignStepTime=-1.0;CampaignNextUseTime=0.0;L12OrbApproachLogAt=0.0;
+                bCampaignExitRecorded=false;bCampaignArrivedInRun=true;bL12OrbFinishResume=false;
+                UE_LOG(LogTemp,Display,TEXT("Staged actual failed-checkpoint L12 Orb return continuation: owned Orb and world unchanged; ordinary movement through authored return anchors, stop at Town 3. Not fresh campaign proof."));
             }
             // Sector animation continues during death and normal recovery.
             // Keep its strict startup observations running on that same clock.
@@ -19377,10 +19465,22 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     const bool bIntegratedPreparation=bAndrewPreparationReview||bTemplePreparation||Mode==TEXT("elmorepreparedchain")
         ||Mode==TEXT("undeadpreparedchain")||Mode==TEXT("lostcitypreparedchain")||bDestructionPreparation||Mode==TEXT("integratedpreparation");
     const bool bL31ReturnProbe=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL31ReturnProbe"));
-    if (bL31ReturnProbe)
+    const bool bL12ReturnProbe=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL12ReturnProbe"));
+    const bool bL12OrbFinish=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL12OrbFinish"));
+    if (bL12OrbFinish)
     {
         FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
-        if (Mode!=TEXT("namedquestl31") || !World || !World->GetMapName().EndsWith(TEXT("L31"))
+        if (bL31ReturnProbe||bL12ReturnProbe||Mode!=TEXT("campaignl12chain")
+            ||!FParse::Param(FCommandLine::Get(),TEXT("WadReviewNamedTactics"))
+            ||!World||!World->GetMapName().EndsWith(TEXT("L12"))
+            ||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13"))
+            ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadCampaignFailureReview")) { return false; }
+    }
+    if (bL31ReturnProbe||bL12ReturnProbe)
+    {
+        FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
+        if ((bL31ReturnProbe&&bL12ReturnProbe)||Mode!=(bL12ReturnProbe?TEXT("campaignl12chain"):TEXT("namedquestl31"))
+            || !World || !World->GetMapName().EndsWith(bL12ReturnProbe?TEXT("L12"):TEXT("L31"))
             || !FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13"))
             || FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadCampaignFailureReview")) { return false; }
     }
@@ -19664,6 +19764,8 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     Review->WholeCampaignTimeout=FParse::Param(FCommandLine::Get(),TEXT("WadReviewPaladin"))?10800.0:3600.0;
     Review->bL22RecoveryDiagnostic=bL22RecoveryDiagnostic;
     Review->bL31ReturnProbe=bL31ReturnProbe;
+    Review->bL12ReturnProbe=bL12ReturnProbe;
+    Review->bL12OrbFinishResume=bL12OrbFinish;
     Review->bIntegratedPreparationReview=bIntegratedPreparation;
     Review->bFundingPreparationOnlyReview=Mode==TEXT("integratedpreparation");
     Review->IntegratedPreparationTarget=PreparationReviewTarget;

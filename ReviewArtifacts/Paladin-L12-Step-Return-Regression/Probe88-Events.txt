@@ -1,0 +1,13 @@
+﻿LogInit: Command Line: /Game/Maps/L12?WadLoad=NativeWadCampaignFailureReview -game -unattended -nosound -NoEOS -NoZenAutoLaunch=127.0.0.1:8558 -nullrhi -ddc=InstalledNoZenLocalFallback -WadReviewLogicalTownViewport -FixedSeed -benchmark -UseFixedTimeStep -FPS=60 -WadReviewFireWand -TestExit="Native WAD port review finished" -UserDir=F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinL12StepReturn88 -abslog=F:\lshields\UnrealAA\UnrealAA\Saved\Logs\Paladin-L12StepReturn88.log -ExecCmds="AA.ExportNativeWadPortReview campaignl12chain F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinL12StepReturn88/Proof/Final.png 512" -WadReviewPaladin -WadReviewNamedTactics -WadReviewL12OrbFinish -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+[2026.12.14-14.20.54:635][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L12.
+[2026.12.14-14.20.54:666][  1]LogTemp: Display: Staged actual failed-checkpoint L12 Orb return continuation: owned Orb and world unchanged; ordinary movement through authored return anchors, stop at Town 3. Not fresh campaign proof.
+[2026.12.14-14.20.54:666][  1]LogTemp: Display: Verified L12's original fifty summon owners; 1 released and all remaining owners valid.
+[2026.12.14-14.20.54:666][  1]LogTemp: Display: L12 Orb return rejoins the original flat approach through a checked capsule corridor and step-height ground samples; 1 pickup samples remain until normal arrival, no objective advanced.
+[2026.12.14-14.20.54:667][  1]LogTemp: Display: L12 Orb return: 1 samples, player V(X=-3463.67, Y=3612.37, Z=-570.85) goal X=-3520.000 Y=3600.000 distance 57.6685 velocity V(0), capsule hit BoxComponent_100 on NativeWadLevel_0 distance 0.0769, grounded 1 inventory 0 paralysis 0.
+[2026.12.14-14.20.55:686][299]LogTemp: Display: Verified L12's chamber portal returns to the entrance tunnels.
+[2026.12.14-14.20.58:259][972]LogTemp: Display: WAD quest 3 concluded at L12. Success=1, gold=56.
+[2026.12.14-14.20.58:357][972]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/WadTown.
+[2026.12.14-14.20.58:357][973]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.
+[2026.12.14-14.20.58:357][973]LogTemp: Display: Native WAD port review finished
+[2026.12.14-14.20.58:357][973]LogExit: Display: **** TestExit: Native WAD port review finished ****
+[2026.12.14-14.20.58:358][973]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

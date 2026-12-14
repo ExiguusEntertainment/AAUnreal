@@ -1,0 +1,22 @@
+﻿LogInit: Command Line: /Game/Maps/L12?WadLoad=NativeWadCampaignL12Review -game -unattended -nosound -NoEOS -NoZenAutoLaunch=127.0.0.1:8558 -nullrhi -ddc=InstalledNoZenLocalFallback -WadReviewLogicalTownViewport -FixedSeed -benchmark -UseFixedTimeStep -FPS=60 -WadReviewFireWand -TestExit="Native WAD port review finished" -UserDir=F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinL12ReturnTrace86 -abslog=F:\lshields\UnrealAA\UnrealAA\Saved\Logs\Paladin-L12ReturnTrace86.log -ExecCmds="AA.ExportNativeWadPortReview campaignl12chain F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinL12ReturnTrace86/Proof/Final.png 512" -WadReviewPaladin -WadReviewNamedTactics -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+[2026.12.14-14.12.01:506][  0]LogTemp: Display: Enabled named controller tactics for an isolated earned-checkpoint diagnostic only; this run does not prove campaign continuity.
+[2026.12.14-14.12.01:559][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L12.
+[2026.12.14-14.12.56:133][ 18]LogTemp: Display: WAD generator 1000 released Electric Skeleton (1/50).
+[2026.12.14-14.12.58:780][925]LogTemp: Display: WAD generator 1000 released Electric Skeleton (2/50).
+[2026.12.14-14.12.59:892][274]LogTemp: Display: WAD generator 1000 released Electric Skeleton (3/50).
+[2026.12.14-14.13.00:699][574]LogTemp: Display: WAD generator 1000 released Electric Skeleton (4/50).
+[2026.12.14-14.13.01:717][888]LogTemp: Display: WAD generator 1000 released Electric Skeleton (5/50).
+[2026.12.14-14.13.03:185][286]LogTemp: Display: WAD generator 1000 released Electric Skeleton (6/50).
+[2026.12.14-14.13.04:243][586]LogTemp: Display: WAD generator 1000 released Electric Skeleton (7/50).
+[2026.12.14-14.13.05:203][907]LogTemp: Display: WAD generator 1000 released Electric Skeleton (8/50).
+[2026.12.14-14.13.07:017][501]LogTemp: Display: WAD generator 1000 released Electric Skeleton (9/50).
+[2026.12.14-14.13.09:575][242]LogTemp: Display: WAD generator 1000 released Electric Skeleton (10/50).
+[2026.12.14-14.13.18:067][805]LogTemp: Display: WAD generator 1000 released Electric Skeleton (11/50).
+[2026.12.14-14.13.20:258][497]LogTemp: Display: WAD generator 1000 released Electric Skeleton (12/50).
+[2026.12.14-14.13.24:071][704]LogTemp: Display: Defeated the authored Exiguus.
+[2026.12.14-14.13.25:447][205]LogTemp: Display: WAD player defeated at V(X=-3523.45, Y=3570.23, Z=-554.85) by 294 damage; poison 0, flight 0.00 seconds.
+[2026.12.14-14.13.25:463][205]LogTemp: Display: WAD Exiguus Summon 7 defeated the player with a melee hit.
+[2026.12.14-14.13.25:466][205]LogTemp: Error: Native WAD walk review failed at stage 0, point 103 (X=-3523.452 Y=3570.233 Z=-554.850): the campaign replay lost the player or travel state
+[2026.12.14-14.13.25:466][206]LogTemp: Display: Native WAD port review finished
+[2026.12.14-14.13.25:468][207]LogExit: Display: **** TestExit: Native WAD port review finished ****
+[2026.12.14-14.13.25:468][207]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

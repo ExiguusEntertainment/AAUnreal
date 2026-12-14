@@ -1,0 +1,17 @@
+{
+    "pid":  15580,
+    "name":  "L12DirectReturn87",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL12DirectReturn87",
+    "map":  "/Game/Maps/L12?WadLoad=NativeWadCampaignFailureReview",
+    "mode":  "campaignl12chain",
+    "copiedFrom":  "Loop13-Paladin-Full-20261214-03Profile",
+    "startedUtc":  "2026-12-14T14:16:03.3155458Z",
+    "source":  "a2eebd3f742a36185e4ae80a39bbe517113c032c",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+                           "-WadReviewNamedTactics",
+                           "-WadReviewL12ReturnProbe"
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "0FEE15517DD1DBC6E52246C6AA6F5D2A9AE59ABAD3BB23BFD4E1059738D0A7D9"
+}

@@ -1,0 +1,39 @@
+﻿[2026.12.14-13.44.19:815][234]LogTemp: Display: Fresh campaign continued into L31 with the same character.
+[2026.12.14-13.44.20:674][775]LogTemp: Display: Verified L31 startup lift 136 reached Z188 after 3s and returned to Z88 after 9s.
+[2026.12.14-13.44.37:807][787]LogTemp: Display: Campaign normal recovery complete at L31: actual drops retrieved and original equipment restored; resuming pending point 0 without a reload or puzzle reset.
+[2026.12.14-13.45.45:498][679]LogTemp: Display: Fresh campaign continued into L22 with the same character.
+[2026.12.14-13.51.35:023][931]LogTemp: Display: Town preparation: quest 1 phase 0, wallet 1005, held -1, stock page 0, required type 0 page -1.
+[2026.12.14-13.51.35:273][968]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-13.51.41:073][731]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-13.53.40:862][ 88]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-13.56.51:586][272]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-13.56.51:590][277]LogTemp: Display: Town preparation: quest 2 phase 0, wallet 2395, held -1, stock page 0, required type 0 page -1.
+[2026.12.14-13.56.51:778][284]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-13.57.25:589][585]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-13.58.42:592][954]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-13.59.54:255][578]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-13.59.54:260][583]LogTemp: Display: Town preparation: quest 2 phase 0, wallet 4395, held -1, stock page 0, required type 0 page -1.
+[2026.12.14-13.59.54:449][590]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-14.00.23:735][521]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-14.01.55:805][650]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-14.03.19:083][114]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-14.03.19:086][119]LogTemp: Display: Town preparation: quest 2 phase 0, wallet 6395, held -1, stock page 0, required type 0 page -1.
+[2026.12.14-14.03.20:409][426]LogTemp: Display: Verified campaign arrival at L64.
+[2026.12.14-14.04.03:894][518]LogTemp: Display: Verified campaign arrival at L65.
+[2026.12.14-14.04.13:214][382]LogTemp: Display: Verified campaign arrival at L34.
+[2026.12.14-14.05.26:548][893]LogTemp: Display: Verified campaign arrival at L151.
+[2026.12.14-14.05.33:074][ 75]LogTemp: Display: Verified campaign arrival at L152.
+[2026.12.14-14.05.48:543][607]LogTemp: Display: Verified campaign arrival at L153.
+[2026.12.14-14.06.54:999][409]LogTemp: Display: Verified campaign quest 2 turn-in: 0 gold, 150000 experience.
+[2026.12.14-14.06.55:001][414]LogTemp: Display: Town preparation: quest 3 phase 0, wallet 685, held 5, stock page 0, required type 0 page -1.
+[2026.12.14-14.06.55:285][430]LogTemp: Display: Verified campaign arrival at L231.
+[2026.12.14-14.07.03:410][976]LogTemp: Display: Verified campaign arrival at L75.
+[2026.12.14-14.07.20:825][198]LogTemp: Display: Verified campaign arrival at L10.
+[2026.12.14-14.07.40:615][580]LogTemp: Display: Verified campaign arrival at L12.
+[2026.12.14-14.08.27:343][897]LogTemp: Display: WAD generator 1000 released Electric Skeleton (1/50).
+[2026.12.14-14.08.31:809][729]LogTemp: Display: Defeated the authored Exiguus.
+[2026.12.14-14.08.34:914][868]LogTemp: Display: Collected WAD item type 955. Count 1.
+[2026.12.14-14.08.34:914][868]LogTemp: Display: L12 Orb collected; retracing 99 actual pickup samples to the original portal approach.
+[2026.12.14-14.09.07:352][942]LogTemp: Display: Campaign failure checkpoint saved under the normal settled-player save guard.
+[2026.12.14-14.09.07:352][942]LogTemp: Error: Native WAD walk review failed at stage 0, point 103 (X=-3463.675 Y=3612.375 Z=-570.850): L12 step 103 timed out waiting for action 9 toward V(0)
+[2026.12.14-14.09.07:355][943]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

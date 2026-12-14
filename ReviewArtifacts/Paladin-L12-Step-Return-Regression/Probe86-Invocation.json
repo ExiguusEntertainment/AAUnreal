@@ -1,0 +1,16 @@
+{
+    "pid":  64080,
+    "name":  "L12ReturnTrace86",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL12ReturnTrace86",
+    "map":  "/Game/Maps/L12?WadLoad=NativeWadCampaignL12Review",
+    "mode":  "campaignl12chain",
+    "copiedFrom":  "Loop13-Paladin-Full-20261214-03Profile",
+    "startedUtc":  "2026-12-14T14:11:40.6984430Z",
+    "source":  "a2eebd3f742a36185e4ae80a39bbe517113c032c",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+                           "-WadReviewNamedTactics"
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "6E264F2262BDCAD3B8792C580CDE0D700E84D9D21B030ABB1E629313545CC1C5"
+}

@@ -1,0 +1,135 @@
+{
+    "passed":  false,
+    "complete":  false,
+    "fresh_campaign_complete":  false,
+    "final_save_reload_verified":  false,
+    "scope":  "Single empty-profile packaged Paladin attempt03 completed Journal, Andrew and Elmore, with two additional Andrew funding returns, then defeated Exiguus and collected Orb955 before pickup-return traversal stalled in L12.",
+    "source_commit":  "a2eebd3f742a36185e4ae80a39bbe517113c032c",
+    "executable_sha256":  "BBC51F8F1B638026F52522C82D57C8F4E2675B314FFB8B01D612CC8321C3AA04",
+    "original_records":  [
+                             {
+                                 "file":  "Invocation.json",
+                                 "sha256":  "8EDE109B5A37ED40248763B5798B6C19D36AEACC99DCCB6B9E26A9D25CDD9BCF"
+                             },
+                             {
+                                 "file":  "Campaign-process.json",
+                                 "sha256":  "57DB3BFFB84234BAA2DD668359E6F5EA44DC0C6723A37C7A38DD21F6F4E0DB03"
+                             },
+                             {
+                                 "file":  "Loop13-campaign-state.json",
+                                 "sha256":  "86EECB28392392C56B0607B2F82686C84D253527D6A0ECA7102BC5E155FDB02A"
+                             },
+                             {
+                                 "file":  "Campaign-preparation.json",
+                                 "sha256":  "0FEAD52B6BD72308816799BD39C15389A0D4523D00CC12BB185B050F4D151A0E"
+                             }
+                         ],
+    "typed_state_schema":  3,
+    "typed_state_passed":  false,
+    "typed_state_complete":  false,
+    "typed_state_error":  "",
+    "character_class":  8,
+    "observed_maps":  [
+                          30,
+                          301,
+                          531,
+                          31,
+                          22,
+                          25,
+                          20,
+                          60,
+                          25,
+                          20,
+                          60,
+                          25,
+                          20,
+                          60,
+                          64,
+                          65,
+                          34,
+                          151,
+                          152,
+                          153,
+                          231,
+                          75,
+                          10,
+                          12
+                      ],
+    "distinct_completed_quests":  [
+                                      0,
+                                      1,
+                                      2
+                                  ],
+    "total_successful_returns":  5,
+    "additional_andrew_funding_replays":  2,
+    "returns":  [
+                    {
+                        "quest":  0,
+                        "run":  0,
+                        "succeeded":  true,
+                        "gold_reward":  10,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  1,
+                        "run":  1,
+                        "succeeded":  true,
+                        "gold_reward":  20,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  1,
+                        "run":  2,
+                        "succeeded":  true,
+                        "gold_reward":  20,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  1,
+                        "run":  3,
+                        "succeeded":  true,
+                        "gold_reward":  20,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  2,
+                        "run":  4,
+                        "succeeded":  true,
+                        "gold_reward":  0,
+                        "xp_reward":  150000,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    }
+                ],
+    "l31_startup_timing_passed":  true,
+    "l31_normal_inventory_recovery_passed":  true,
+    "valid_exiguus_summons":  1,
+    "missing_creature_warning_count":  0,
+    "exiguus_defeated_utc":  "2026-12-14T14:08:31.809Z",
+    "orb955_collected":  true,
+    "orb955_collected_utc":  "2026-12-14T14:08:34.914Z",
+    "pickup_return_samples_at_start":  99,
+    "terminal_map":  12,
+    "terminal_action":  103,
+    "terminal_position":  [
+                              -3463.675,
+                              3612.375,
+                              -570.85
+                          ],
+    "terminal_error":  "L12 step 103 timed out waiting for action 9 toward V(0)",
+    "terminal_error_utc":  "2026-12-14T14:09:07.352Z",
+    "actual_stalled_return_target_logged":  false,
+    "obstruction_cause_proven":  false,
+    "important_limitation":  "Orb pickup itself succeeded. The stalled post-pickup return target and collision cause were not logged; V(0) is the generic Defeat action target, not a diagnosed travel waypoint.",
+    "normal_failure_checkpoint_saved":  true,
+    "process_exited_normally":  true,
+    "selected_event_count":  39
+}

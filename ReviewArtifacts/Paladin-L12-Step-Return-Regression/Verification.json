@@ -1,0 +1,75 @@
+﻿{
+    "scope":  "Two isolated original fresh03 checkpoint diagnostics;86 combat replay died,87 direct full-anchor walking leg passed. Neither proves fresh campaign completion or the cause of historical03 tiny-target stall.",
+    "campaign_complete":  false,
+    "reload_verified":  false,
+    "cases":  [
+                  {
+                      "probe":  "Probe86",
+                      "passed":  false,
+                      "source_commit":  "a2eebd3f742a36185e4ae80a39bbe517113c032c",
+                      "tested_working_tree":  true,
+                      "native_module_sha256":  "6E264F2262BDCAD3B8792C580CDE0D700E84D9D21B030ABB1E629313545CC1C5",
+                      "invocation_sha256":  "38BA710707D232EBE4FFA6CD626169B2D07DB23CC26058CFEEE045F295438157",
+                      "original_checkpoint_file":  "Saved/Loop13-Paladin-Full-20261214-03Profile/Saved/SaveGames/NativeWadCampaignL12Review.sav",
+                      "original_checkpoint_sha256":  "CC114A097DEE0059ACA6ABE0EADB05B00429AEB1936DE0FA0298A3A3C22DBCE1",
+                      "copied_checkpoint_sha256":  "CC114A097DEE0059ACA6ABE0EADB05B00429AEB1936DE0FA0298A3A3C22DBCE1",
+                      "selected_event_count":  22
+                  },
+                  {
+                      "probe":  "Probe87",
+                      "passed":  true,
+                      "source_commit":  "a2eebd3f742a36185e4ae80a39bbe517113c032c",
+                      "tested_working_tree":  true,
+                      "native_module_sha256":  "0FEE15517DD1DBC6E52246C6AA6F5D2A9AE59ABAD3BB23BFD4E1059738D0A7D9",
+                      "invocation_sha256":  "8FCA356C6C60F1FF6BF874033433EBDBDD764834DF2A48CE0E48F9A2251BFDA5",
+                      "original_checkpoint_file":  "Saved/Loop13-Paladin-Full-20261214-03Profile/Saved/SaveGames/NativeWadCampaignFailureReview.sav",
+                      "original_checkpoint_sha256":  "5BA16548C4F32CE509C5576D6A8EB2F8CFA6834DB6AEFC839AD6901CFD51916E",
+                      "copied_checkpoint_sha256":  "5BA16548C4F32CE509C5576D6A8EB2F8CFA6834DB6AEFC839AD6901CFD51916E",
+                      "selected_event_count":  7
+                  }
+              ],
+    "probe86_result":  "Defeated Exiguus then died to actual Exiguus Summon7 melee before successful Orb return; not a reproduction of the historical return timeout.",
+    "probe86_death_utc":  "2026-12-14T14:13:25.447Z",
+    "probe86_final_damage":  294,
+    "probe86_death_position":  [
+                                   -3523.452,
+                                   3570.233,
+                                   -554.85
+                               ],
+    "probe87_result":  "Ordinary WalkTo from original post-Orb failure snapshot reached full stair approach anchor, stepping up16 units.",
+    "probe87_initial_position":  [
+                                     -3463.675,
+                                     3612.375,
+                                     -570.85
+                                 ],
+    "probe87_goal":  [
+                         -3520,
+                         3600
+                     ],
+    "probe87_final_position":  [
+                                   -3518.18,
+                                   3600.4,
+                                   -554.85
+                               ],
+    "probe87_final_distance_approx":  1.86,
+    "probe87_elapsed_simulated_seconds":  0.683,
+    "probe87_strict_source_arrival_tolerance":  2,
+    "probe87_log_label_tolerance":  8,
+    "probe87_tolerance_note":  "The shared log label says within8; the actual L12 WalkTo call uses2.0, and logged final distance is approximately1.86. The original log is preserved unchanged.",
+    "probe87_initial_sweep_actor":  "NativeWadLevel_0",
+    "probe87_initial_sweep_component":  "BoxComponent_100",
+    "probe87_initial_sweep_impact":  [
+                                         -3473.75,
+                                         3612.36,
+                                         -584
+                                     ],
+    "probe87_initial_sweep_distance":  0.0769,
+    "probe87_initial_overlap":  false,
+    "probe87_support_floor_before":  -600,
+    "probe87_support_floor_after":  -584,
+    "probe87_step_rise":  16,
+    "historical03_stalled_tiny_target_known":  false,
+    "historical03_obstruction_cause_proven":  false,
+    "actor_placement_or_resource_grants_used":  false,
+    "new_full_return_helper_verified_here":  false
+}
