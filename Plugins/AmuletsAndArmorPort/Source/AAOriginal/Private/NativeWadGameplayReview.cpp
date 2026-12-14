@@ -1002,9 +1002,9 @@ namespace
         {ECampaignAction::Fly, {-956, -1040, 282}}, {ECampaignAction::Fly, {-956, -1040, 376}},
         {ECampaignAction::Fly, {-272, -184, 376}, INDEX_NONE, TEXT("L44's first potion reaches the high stairway")},
         {ECampaignAction::Fly, {-272, -184, 586}}, {ECampaignAction::Fly, {-272, 640, 586}},
-        {ECampaignAction::DefeatCreature, {}, 50, TEXT("L44's Electric Skeleton at the high stairway")},
-        {ECampaignAction::DefeatCreature, {}, 35, TEXT("L44's western Electric Skeleton guard")},
-        {ECampaignAction::DefeatCreature, {}, 34, TEXT("L44's eastern Electric Skeleton guard")},
+        {ECampaignAction::DefeatCreature, {}, 50, TEXT("L44's high stairway guard approach")},
+        {ECampaignAction::DefeatCreature, {}, 35, TEXT("L44's western guard approach")},
+        {ECampaignAction::DefeatCreature, {}, 34, TEXT("L44's eastern guard approach")},
         // Elymas can occupy the plate approach while the guards are fought.
         // Clear him from supported ground before approaching that live body.
         {ECampaignAction::Defeat, {}, NativeWadRules::ElymasNotes, TEXT("Elymas")},
@@ -8141,6 +8141,26 @@ namespace
             return true;
         }
 
+        bool IsL44GuardBelowPlatform(ANativeWadPlayer& Player,const FCampaignAction& Step) const
+        {
+            if (!bNamedCampaign||Player.GetCharacterClass()!=NativeWadRules::PaladinClass||CampaignRoute->Map!=44
+                ||Step.Action!=ECampaignAction::DefeatCreature||(Step.Index!=50&&Step.Index!=35&&Step.Index!=34)) { return false; }
+            FFindFloorResult Floor;
+            Player.GetCharacterMovement()->FindFloor(Player.GetActorLocation(),Floor,false);
+            if (!Floor.IsWalkableFloor()||FMath::Abs(Floor.GetDistanceToFloor())>8.0) { return false; }
+            const FName Tag(*FString::Printf(TEXT("WAD Creature Thing %d"),Step.Index));
+            for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld());Enemy;++Enemy)
+            {
+                if (!Enemy->ActorHasTag(Tag)||Enemy->IsDefeated()||Enemy->IsHidden()) { continue; }
+                const double EnemyTop=Enemy->GetActorLocation().Z+Enemy->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+                // These optional guards can fall off the high route. Retain
+                // them alive rather than pursue through a floor from above.
+                // Elymas, his notes and all source plate/gate checks remain.
+                return Floor.HitResult.ImpactPoint.Z>EnemyTop+Player.GetCharacterMovement()->MaxStepHeight;
+            }
+            return false;
+        }
+
         bool ProtectCampaignFromElements(ANativeWadPlayer& Player)
         {
             if(Player.GetCharacterMovement()->IsFalling()&&!Player.CanFly()){return false;}
@@ -9951,6 +9971,12 @@ namespace
             }
             case ECampaignAction::DefeatCreature:
             {
+                if (IsL44GuardBelowPlatform(Player,Step))
+                {
+                    Stop(Player);ClearCampaignCombatMovement(Player);
+                    UE_LOG(LogTemp,Display,TEXT("L44 optional guard Thing %d is below the measured high platform; bypassed alive, no kill claimed. Original Elymas/notes and three-plate puzzle remain required."),Step.Index);
+                    return true;
+                }
                 const FName Tag(*FString::Printf(TEXT("WAD Creature Thing %d"), Step.Index));
                 for (TActorIterator<ANativeWadGuardian> It(Player.GetWorld()); It; ++It)
                 {
@@ -10913,7 +10939,8 @@ namespace
             // during a sheltered rest. Keep existing effects, but defer their
             // optional refresh only while this actual rest is free of threats
             // and terrain injury. Travel, flight and hazardous rests keep wards.
-            if(!bLiftWindow&&!bTimedGateWindow&&!IsSafePaladinCampaignRest(**Level,Player,Step)
+            const bool bBelowPlatformGuard=IsL44GuardBelowPlatform(Player,Step);
+            if(!bBelowPlatformGuard&&!bLiftWindow&&!bTimedGateWindow&&!IsSafePaladinCampaignRest(**Level,Player,Step)
                 &&ProtectCampaignFromElements(Player)){return true;}
             if (Step.Action == ECampaignAction::Walk && LighthouseTarget.IsValid()
                 && IsOptionalCampaignWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
@@ -10921,7 +10948,7 @@ namespace
             // readiness sequence interrupt an actual melee-range path blocker.
             const bool OrbTransit = CampaignRoute->Map == 12 && Step.Action == ECampaignAction::Defeat
                 && (L12OrbApproachStage>0 || !L12OrbPickupWalk.IsEmpty() || bL12OrbPickupReturning);
-            if (!bLiftWindow&&!bTimedGateWindow&&!OrbTransit&&!(CornerAnchor&&CloseCampaignMeleePathBlocker(Player,Step))
+            if (!bBelowPlatformGuard&&!bLiftWindow&&!bTimedGateWindow&&!OrbTransit&&!(CornerAnchor&&CloseCampaignMeleePathBlocker(Player,Step))
                 &&ControlOptionalCampaignWalkEncounter(Player, Step)) { return true; }
             if(!bCampaignWalkAction){ClearCampaignWalkPath();}
             else if(ReturnCampaignWalkCombat(**Level,Player,Step)){return !bCampaignWalkPathFailed;}
