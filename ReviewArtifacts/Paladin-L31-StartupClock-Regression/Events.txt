@@ -1,0 +1,16 @@
+﻿[2026.12.14-13.10.41:393][839]LogTemp: Display: WAD player defeated at V(X=2544.00, Y=2775.00, Z=213.00) by 148 damage; poison 74, flight 0.00 seconds.
+[2026.12.14-13.10.41:409][840]LogTemp: Display: Campaign defeat at L31 pending point 0: 13 actual new drops; grounded recovery supported=1.
+[2026.12.14-13.10.58:475][275]LogTemp: Display: Recovery requests normal E for actual nearby drop NativeWadPickup_2147478191 at 0.0 units; breadcrumb 0/1 and original route point 0 unchanged.
+[2026.12.14-13.10.58:477][275]LogTemp: Display: Recovery requests normal E for actual nearby drop NativeWadPickup_2147478189 at 0.0 units; breadcrumb 0/1 and original route point 0 unchanged.
+[2026.12.14-13.10.58:477][276]LogTemp: Display: Recovery requests normal E for actual nearby drop NativeWadPickup_2147478187 at 0.0 units; breadcrumb 0/1 and original route point 0 unchanged.
+[2026.12.14-13.10.58:477][276]LogTemp: Display: Recovery requests normal E for actual nearby drop NativeWadPickup_2147478185 at 0.0 units; breadcrumb 0/1 and original route point 0 unchanged.
+[2026.12.14-13.10.58:478][277]LogTemp: Display: Recovery requests normal E for actual nearby drop NativeWadPickup_2147478183 at 0.0 units; breadcrumb 0/1 and original route point 0 unchanged.
+[2026.12.14-13.10.58:480][278]LogTemp: Display: Recovery requests normal E for actual nearby drop NativeWadPickup_2147478181 at 0.0 units; breadcrumb 0/1 and original route point 0 unchanged.
+[2026.12.14-13.10.58:481][279]LogTemp: Display: Recovery requests normal E for actual nearby drop NativeWadPickup_2147478179 at 0.0 units; breadcrumb 0/1 and original route point 0 unchanged.
+[2026.12.14-13.10.58:483][280]LogTemp: Display: Recovery requests normal E for actual nearby drop NativeWadPickup_2147478173 at 0.0 units; breadcrumb 0/1 and original route point 0 unchanged.
+[2026.12.14-13.10.58:484][281]LogTemp: Display: Recovery requests normal E for actual nearby drop NativeWadPickup_2147478171 at 0.0 units; breadcrumb 0/1 and original route point 0 unchanged.
+[2026.12.14-13.10.58:514][282]LogTemp: Display: Recovery walks breadcrumb 0/1 toward V(X=2544.00, Y=2775.00, Z=213.00) from V(X=2544.00, Y=2775.00, Z=213.15); 0 actually crossed doors recorded, original route point 0 unchanged.
+[2026.12.14-13.10.58:525][289]LogTemp: Display: Recovery opens the original inventory with I to restore actual recovered equipment.
+[2026.12.14-13.10.58:535][296]LogTemp: Display: Campaign normal recovery complete at L31: actual drops retrieved and original equipment restored; resuming pending point 0 without a reload or puzzle reset.
+[2026.12.14-13.10.58:566][297]LogTemp: Error: Native WAD walk review failed at stage 0, point 0 (X=2544.000 Y=2775.000 Z=213.150): the L31 startup lift returned at the wrong time
+[2026.12.14-13.10.58:568][298]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

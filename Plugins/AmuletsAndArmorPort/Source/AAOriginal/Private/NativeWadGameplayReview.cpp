@@ -13447,6 +13447,38 @@ namespace
             return true;
         }
 
+        bool ObserveL31StartupLift(UWorld& Current,ANativeWadPlayer& Player)
+        {
+            if (!bRavineReview || !bL22Journey || bTrailArrived || bObservedStartupLiftReturn
+                || bNamedRavineResume || !Current.GetMapName().EndsWith(TEXT("L31"))) { return true; }
+            const TActorIterator<ANativeWadLevel> Level(&Current);
+            if (!Level) { return Finish(&Player,TEXT("the original startup lift level is missing")); }
+            FVector2D Heights;
+            if (!Level->GetSectorSurfaceHeights(136, Heights))
+            {
+                return Finish(&Player, TEXT("the original startup lift is missing"));
+            }
+            if (!bObservedStartupLiftTop && Heights.X == 188.0)
+            {
+                if (!FMath::IsNearlyEqual(Current.GetTimeSeconds(), 3.0, 0.15))
+                {
+                    return Finish(&Player, TEXT("the L31 startup lift reached its top at the wrong time"));
+                }
+                bObservedStartupLiftTop = true;
+            }
+            else if (bObservedStartupLiftTop && Heights.X == 88.0)
+            {
+                if (!FMath::IsNearlyEqual(Current.GetTimeSeconds(), 9.0, 0.15))
+                {
+                    return Finish(&Player, TEXT("the L31 startup lift returned at the wrong time"));
+                }
+                bObservedStartupLiftReturn = true;
+                UE_LOG(LogTemp, Display, TEXT("Verified L31 startup lift 136 reached Z188 after 3s and returned to Z88 after 9s."));
+            }
+
+            return true;
+        }
+
         bool TickRavine(UWorld& Current, ANativeWadPlayer& Player)
         {
             const TActorIterator<ANativeWadLevel> Level(&Current);
@@ -13561,31 +13593,7 @@ namespace
                 RiverProgressTime = FPlatformTime::Seconds();
                 UE_LOG(LogTemp, Display, TEXT("Verified the authored exit travels to the original %s spawn with character state intact."), Destination);
             }
-            if (bL22Journey && !bTrailArrived && !bObservedStartupLiftReturn)
-            {
-                FVector2D Heights;
-                if (!Level->GetSectorSurfaceHeights(136, Heights))
-                {
-                    return Finish(&Player, TEXT("the original startup lift is missing"));
-                }
-                if (!bObservedStartupLiftTop && Heights.X == 188.0)
-                {
-                    if (!FMath::IsNearlyEqual(Current.GetTimeSeconds(), 3.0, 0.15))
-                    {
-                        return Finish(&Player, TEXT("the L31 startup lift reached its top at the wrong time"));
-                    }
-                    bObservedStartupLiftTop = true;
-                }
-                else if (bObservedStartupLiftTop && Heights.X == 88.0)
-                {
-                    if (!FMath::IsNearlyEqual(Current.GetTimeSeconds(), 9.0, 0.15))
-                    {
-                        return Finish(&Player, TEXT("the L31 startup lift returned at the wrong time"));
-                    }
-                    bObservedStartupLiftReturn = true;
-                    UE_LOG(LogTemp, Display, TEXT("Verified L31 startup lift 136 reached Z188 after 3s and returned to Z88 after 9s."));
-                }
-            }
+            if (!ObserveL31StartupLift(Current,Player)) { return false; }
             if (!Trail.IsValidIndex(NextPoint))
             {
                 UE_LOG(LogTemp, Display, TEXT("%s"), bL22Journey
@@ -18635,6 +18643,9 @@ namespace
             }
             if(bIntegratedPreparationReview&&Current->URL.HasOption(TEXT("WadLoad"))&&!Player->HasRestoredWadCheckpoint())
             {return true;}
+            // Sector animation continues during death and normal recovery.
+            // Keep its strict startup observations running on that same clock.
+            if (!ObserveL31StartupLift(*Current,*Player)) { return false; }
             if(bWholeCampaign||bL22RecoveryDiagnostic)
             {
                 bool Handled=false;

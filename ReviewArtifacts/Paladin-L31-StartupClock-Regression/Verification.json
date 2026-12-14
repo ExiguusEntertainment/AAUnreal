@@ -1,0 +1,69 @@
+﻿{
+    "passed":  false,
+    "fresh_campaign_complete":  false,
+    "final_reload_verified":  false,
+    "scope":  "Failed empty-profile packaged campaign attempt01; regression evidence for startup lift observation paused during legitimate defeat recovery. Original full artifact folder remains untouched.",
+    "source_commit":  "5f89d486350c86fce03e3f670c9440e2ec60a710",
+    "character_class":  8,
+    "typed_state_schema":  3,
+    "typed_state_passed":  false,
+    "typed_state_complete":  false,
+    "typed_state_error":  "",
+    "observed_maps":  [
+                          30,
+                          301,
+                          531,
+                          31
+                      ],
+    "quest_returns":  0,
+    "observed_defeats":  [
+                             {
+                                 "quest":  0,
+                                 "run":  0,
+                                 "map":  31,
+                                 "revived":  true,
+                                 "xp":  13855,
+                                 "wallet_after_defeat":  0,
+                                 "bank":  0,
+                                 "wallet_after_revival":  0
+                             }
+                         ],
+    "death_utc":  "2026-12-14T13:10:41.393Z",
+    "death_map":  31,
+    "death_action":  0,
+    "death_damage":  148,
+    "poison_at_death":  74,
+    "actual_dropped_items":  13,
+    "normal_recovery_supported":  true,
+    "recovery_completed_utc":  "2026-12-14T13:10:58.535Z",
+    "original_inventory_and_equipment_restored":  true,
+    "reload_or_puzzle_reset_used":  false,
+    "terminal_error":  "the L31 startup lift returned at the wrong time",
+    "terminal_error_utc":  "2026-12-14T13:10:58.566Z",
+    "terminal_position":  [
+                              2544,
+                              2775,
+                              213.15
+                          ],
+    "diagnosis":  "The strict lift observer was skipped during recovery, then compared its late first observation of an already-returned lift against world time9 +/-0.15. This does not demonstrate that the native lift itself ran at the wrong time.",
+    "fix_under_test":  "Call unchanged3s/9s lift observation at top of Tick before recovery. No post-fix success is asserted in this artifact.",
+    "process_exited_normally":  true,
+    "selected_events":  16,
+    "copies":  [
+                   {
+                       "file":  "Invocation.json",
+                       "original_sha256":  "CE81FE81D2F8794EDA81862F103DBA93BF8B9621768C05DEC6024B8725DED811",
+                       "copied_sha256":  "CE81FE81D2F8794EDA81862F103DBA93BF8B9621768C05DEC6024B8725DED811"
+                   },
+                   {
+                       "file":  "Campaign-process.json",
+                       "original_sha256":  "BD9702B2531DAAD846590EC9F711D956206C7999543A403C42496C1B69E6ACF9",
+                       "copied_sha256":  "BD9702B2531DAAD846590EC9F711D956206C7999543A403C42496C1B69E6ACF9"
+                   },
+                   {
+                       "file":  "Loop13-campaign-state.json",
+                       "original_sha256":  "45E538378DAF7D3D06297C76DC84CF913FB6E970D07642F20471116B6417198A",
+                       "copied_sha256":  "45E538378DAF7D3D06297C76DC84CF913FB6E970D07642F20471116B6417198A"
+                   }
+               ]
+}
