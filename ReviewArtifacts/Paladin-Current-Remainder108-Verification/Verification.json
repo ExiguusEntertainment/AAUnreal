@@ -1,0 +1,83 @@
+﻿{
+    "passed":  true,
+    "scope":  "Single earned run108 from probe107 actual Town4 checkpoint through Lost City, three Andrew funding replays and Destruction. Continuous within108 after its saved seed; not empty-profile campaign or final reload proof.",
+    "original_invocation_source_commit":  "a3eb23f57159f5e1a0e74b94b6731b8b369f11c3",
+    "tested_working_tree_at_launch":  true,
+    "source_diff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "native_module_sha256":  "209058141AF343CEF0E9A3A69EFD5177EF963AB73854410450446CEC7FF30024",
+    "tested_gameplay_committed_as":  "28e21b99",
+    "verbatim_json_copies":  [
+                                 {
+                                     "file":  "Invocation.json",
+                                     "original_sha256":  "5B59D95B2F94B5D58B03FBF4C2CB15621254D1F2D338B2182EDECA75FE2CB145",
+                                     "copied_sha256":  "5B59D95B2F94B5D58B03FBF4C2CB15621254D1F2D338B2182EDECA75FE2CB145"
+                                 },
+                                 {
+                                     "file":  "Campaign-preparation.json",
+                                     "original_sha256":  "18417D6775AF3A02932CBB187112A0AF6C8A88A00D3939EA094A309AE022DEE0",
+                                     "copied_sha256":  "18417D6775AF3A02932CBB187112A0AF6C8A88A00D3939EA094A309AE022DEE0"
+                                 },
+                                 {
+                                     "file":  "LostCityPreparation-journey.json",
+                                     "original_sha256":  "5DD08E171918A8976A25A65DA43CC2F6B6933D6A9B875FEE0D73B953329592BC",
+                                     "copied_sha256":  "5DD08E171918A8976A25A65DA43CC2F6B6933D6A9B875FEE0D73B953329592BC"
+                                 }
+                             ],
+    "original_probe107_town4":  "Saved/Loop13-PaladinL41PreWave107/Saved/SaveGames/NativeWadCampaignTown4Review.sav",
+    "original_town4_sha256":  "0D0C7DB16DFDFC9579A4EDD97AB6656D4E763E7EBDA72DBDDC74CA453E9C9F36",
+    "copied_town4_sha256":  "0D0C7DB16DFDFC9579A4EDD97AB6656D4E763E7EBDA72DBDDC74CA453E9C9F36",
+    "final_town6_save":  "Saved\\Loop13-PaladinFinalRemainder108\\Saved\\SaveGames\\NativeWadCampaignTown6Review.sav",
+    "final_town6_sha256":  "5E2517CFFEDD247BEF8B5E1D4D321AED53873F6BF52DD08F12DA10F844116AAF",
+    "journey_passed":  true,
+    "journey_complete":  true,
+    "ledger_schema":  1,
+    "ledger_rows":  34,
+    "ledger_overflowed":  false,
+    "ledger_net_wallet_delta":  -17250,
+    "ledger_net_bank_delta":  0,
+    "q5_purchase_count":  13,
+    "q5_paid_copper":  3000,
+    "q5_wallet_before":  4085,
+    "q5_wallet_after":  1085,
+    "q5_observed_purchase801_count":  7,
+    "q5_observed_purchase362_count":  6,
+    "q5_turnin_utc":  "2026-12-14T17:58:24.637Z",
+    "q5_reward_gold":  75,
+    "q5_reward_experience":  0,
+    "q6_initial_wallet":  8585,
+    "q6_basket_cost":  14250,
+    "q6_deficit_sequence":  [
+                                5665,
+                                3665,
+                                1665,
+                                0
+                            ],
+    "actual_funding_replays":  3,
+    "each_original_andrew_reward_gold":  20,
+    "total_funding_copper":  6000,
+    "q6_wallet_before_purchases":  14585,
+    "q6_purchase_count":  21,
+    "q6_paid_copper":  14250,
+    "q6_wallet_after_purchases":  335,
+    "q6_observed_purchase361_count":  14,
+    "q6_observed_purchase370_count":  5,
+    "q6_observed_purchase813_count":  2,
+    "q6_maps":  [
+                    "L32",
+                    "L71",
+                    "L70",
+                    "L61",
+                    "L40"
+                ],
+    "q6_second_l40_paid_dose_verified_utc":  "2026-12-14T18:06:38.454Z",
+    "q6_turnin_utc":  "2026-12-14T18:06:39.888Z",
+    "q6_reward_gold":  100,
+    "q6_reward_experience":  350000,
+    "final_level":  9,
+    "final_experience":  1113291,
+    "final_max_health":  6670,
+    "final_max_mana":  6290,
+    "process_exited_normally":  true,
+    "fresh_campaign_complete":  false,
+    "final_reload_verified":  false
+}
