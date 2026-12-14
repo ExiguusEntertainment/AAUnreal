@@ -1,0 +1,15 @@
+[2026.12.14-10.28.01:576][  1]LogTemp: Display: Resumed actual L20 Paladin healing action 85 at HP 1602 MP 149; no state or resources supplied.
+[2026.12.14-10.28.11:000][471]LogTemp: Display: Cast Rejuvenate. Mana 1017 -> 17, health 1620 -> 2120.
+[2026.12.14-10.28.48:325][ 83]LogTemp: Display: Cast Rejuvenate. Mana 3300 -> 2300, health 980 -> 1480.
+[2026.12.14-10.28.48:860][435]LogTemp: Display: Cast Rejuvenate. Mana 2349 -> 1349, health 892 -> 1392.
+[2026.12.14-10.28.49:596][921]LogTemp: Display: Cast Rejuvenate. Mana 1398 -> 398, health 804 -> 1304.
+[2026.12.14-10.28.51:653][524]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-10.29.02:154][843]LogTemp: Display: Cast Rejuvenate. Mana 1023 -> 23, health 1010 -> 1510.
+[2026.12.14-10.29.20:620][403]LogTemp: Display: Cast Rejuvenate. Mana 1031 -> 31, health 1510 -> 2010.
+[2026.12.14-10.30.12:124][514]LogTemp: Display: Cast Rejuvenate. Mana 3094 -> 2094, health 834 -> 1334.
+[2026.12.14-10.30.12:131][515]LogTemp: Display: Cast Rejuvenate. Mana 2094 -> 1094, health 1040 -> 1540.
+[2026.12.14-10.32.15:621][488]LogTemp: Display: Cast Lavawalk for 1500 mana.
+[2026.12.14-10.32.28:067][662]LogTemp: Display: Cast Rejuvenate. Mana 1897 -> 897, health 766 -> 1266.
+[2026.12.14-10.33.00:928][  2]LogTemp: Display: Cast Rejuvenate. Mana 3300 -> 2300, health 1626 -> 2126.
+[2026.12.14-10.33.02:327][467]LogTemp: Display: WAD quest 1 concluded at L60. Success=1, gold=65.
+[2026.12.14-10.33.02:385][468]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.

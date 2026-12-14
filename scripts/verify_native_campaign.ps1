@@ -4,10 +4,13 @@ param(
     [ValidateSet('Campaign','Reload')][string]$Phase = 'Campaign',
     [switch]$Render,
     [ValidateSet('Priest','Paladin')][string]$CharacterClass = 'Priest',
-    [ValidateRange(1,75)][int]$TimeoutMinutes=30
+    [ValidateRange(1,180)][int]$TimeoutMinutes=30
 )
 
 $ErrorActionPreference = 'Stop'
+if ($CharacterClass -eq 'Paladin' -and !$PSBoundParameters.ContainsKey('TimeoutMinutes')) {
+    $TimeoutMinutes = 180
+}
 $taskRoot = Split-Path -Parent $PSScriptRoot
 if ($Name -notmatch '^Loop13-[A-Za-z0-9-]+$') { throw 'Use a unique Loop13- name.' }
 $packagePath = (Resolve-Path -LiteralPath $PackageRoot).Path

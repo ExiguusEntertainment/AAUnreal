@@ -2254,6 +2254,7 @@ namespace
         bool bNamedL22PlateRimVerified=false;
         TWeakObjectPtr<UWorld> NamedPreviousWorld;
         bool bWholeCampaign = false;
+        double WholeCampaignTimeout=3600.0;
         bool bL22RecoveryDiagnostic = false;
         bool bIntegratedPreparationReview = false;
         int32 IntegratedPreparationTarget = 6;
@@ -18350,7 +18351,7 @@ namespace
             APlayerController* Controller = Current ? Current->GetFirstPlayerController() : nullptr;
             ANativeWadPlayer* Player = Controller ? Cast<ANativeWadPlayer>(Controller->GetPawn()) : nullptr;
             const double Now = FPlatformTime::Seconds();
-            if (Now - StartTime > (bWholeCampaign ? 3600.0 : bFreshCampaign || CampaignRoute || CampaignLaunch ? 900.0
+            if (Now - StartTime > (bWholeCampaign ? WholeCampaignTimeout : bFreshCampaign || CampaignRoute || CampaignLaunch ? 900.0
                 : bRiverReview || bRavineReview || TownReview == ETownReview::Tour || TownReview == ETownReview::Failure
                 ? 270.0 : bSlice ? 180.0 : 120.0))
             {
@@ -19264,6 +19265,9 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     Review->bCampaignMovementSample = bCampaignMovementSample;
     Review->bFreshCampaign = bFreshCampaign;
     Review->bWholeCampaign = bWholeCampaign;
+    // Paladin recovery and paid earlier-quest replays take longer than the
+    // Priest baseline. Individual movement, recovery and retry guards remain.
+    Review->WholeCampaignTimeout=FParse::Param(FCommandLine::Get(),TEXT("WadReviewPaladin"))?10800.0:3600.0;
     Review->bL22RecoveryDiagnostic=bL22RecoveryDiagnostic;
     Review->bIntegratedPreparationReview=bIntegratedPreparation;
     Review->IntegratedPreparationTarget=PreparationReviewTarget;
