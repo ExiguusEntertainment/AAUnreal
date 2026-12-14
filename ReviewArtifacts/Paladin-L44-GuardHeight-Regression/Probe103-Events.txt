@@ -1,0 +1,19 @@
+﻿[2026.12.14-16.55.46:763][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L44.
+[2026.12.14-16.56.21:078][283]LogTemp: Display: Verified L44's first potion reaches the high stairway.
+[2026.12.14-16.56.23:110][121]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.14-16.56.23:373][229]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.14-16.56.23:499][282]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.14-16.56.23:501][282]LogTemp: Display: Verified L44's high stairway guard approach.
+[2026.12.14-16.56.23:503][283]LogTemp: Display: Verified L44's western guard approach.
+[2026.12.14-16.56.23:506][285]LogTemp: Display: Verified L44's eastern guard approach.
+[2026.12.14-16.56.26:076][258]LogTemp: Display: Defeated the authored Elymas.
+[2026.12.14-16.56.26:098][269]LogTemp: Display: Collected WAD item type 380. Count 1.
+[2026.12.14-16.56.27:389][838]LogTemp: Display: Verified L44 three pressure plates raise gate 68.
+[2026.12.14-16.56.29:082][635]LogTemp: Display: Verified the original L44 Key 3.
+[2026.12.14-16.56.29:581][843]LogTemp: Display: Verified L44's Key 3 vault door on the way back.
+[2026.12.14-16.56.29:939][998]LogTemp: Display: Verified L44 timed gate crossing.
+[2026.12.14-16.56.30:402][230]LogTemp: Display: Verified L44 Key 3 opens the Town Hall passage.
+[2026.12.14-16.56.30:761][318]LogTemp: Display: WAD Paladin reached level 7. XP 579190, next 701000, max health 5380, max mana 5190.
+[2026.12.14-16.56.30:761][318]LogTemp: Display: WAD quest 4 concluded at L44. Success=1, gold=43.
+[2026.12.14-16.56.30:879][319]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.
+[2026.12.14-16.56.30:879][319]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

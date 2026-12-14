@@ -1,0 +1,9 @@
+﻿# L44 guard-height candidate: Temple passed, bypass branch not exercised
+
+Probe 101's original failure remains documented in ../Paladin-L41-Lift-Preparation-Regression: the player stood on the high L44 platform while attempting combat against an Electric Skeleton roughly 472 units below; aim hit the floor, and Elymas killed the player. That failed probe is not rewritten here.
+
+The candidate adds a review-controller predicate only for the named Paladin's L44 optional guard actions (Things 50, 35 and 34). It requires an actual walkable support floor within eight units and a floor impact above the enemy capsule top plus MaxStepHeight. When true, the controller can leave the guard alive with an explicit no-kill bypass; Elymas, Notes and all original plates/gates remain required. The separate source audit established that these optional guard deaths are not a condition of the original S44 progression. Native enemy stats, attacks and death rewards are unchanged.
+
+Probe 103 restored probe 101's exact original L44 arrival checkpoint and completed L44 through the actual Temple Town Hall return at 16:56:30.879 UTC, for 35 gold and 200,000 XP. The final Paladin is level 7 with 579,190 XP. However, its log contains zero alive-bypass events. Therefore the whole Temple regression passed, but the specific new branch was not exercised and the historical low-guard failure was not reproduced. This run does not prove that branch's correction.
+
+The verbatim invocation, selected events, matching original/copied L44 arrival hashes and final Town 4 save hash are preserved. All 294 WAD tests passed with exit status 0; Editor and staged package builds succeeded. These checks do not imply branch coverage. This remains an earned-checkpoint regression, not fresh full-campaign or independent reload proof. Remainder run 104 is separate and unclaimed here.

@@ -1,0 +1,5 @@
+﻿[4/4] WriteMetadata UnrealAAEditor.target
+Total time in Parallel executor: 65.50 seconds
+
+Result: Succeeded
+Total execution time: 66.22 seconds
