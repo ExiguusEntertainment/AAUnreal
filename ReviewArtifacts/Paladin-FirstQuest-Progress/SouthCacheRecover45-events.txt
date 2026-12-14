@@ -1,0 +1,15 @@
+LogInit: Command Line: /Game/Maps/L22?WadLoad=NativeWadNamedL22JournalReview -game -unattended -nosound -NoEOS -NoZenAutoLaunch=127.0.0.1:8558 -nullrhi -WadReviewLogicalTownViewport -FixedSeed -benchmark -UseFixedTimeStep -FPS=60 -WadReviewPaladin -WadReviewFireWand -TestExit="Native WAD port review finished" -UserDir=F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinSouthCacheRecover45 -abslog=F:\lshields\UnrealAA\UnrealAA\Saved\Logs\Paladin-SouthCacheRecover45.log -ExecCmds="AA.ExportNativeWadPortReview namedquestl22journal F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinSouthCacheRecover45/Proof/Final.png 512" -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+[2026.12.14-09.35.10:767][  1]LogTemp: Display: Resumed the actual earned named L22 checkpoint: XP53366, HP3390, MP3300, wallet116; no supplied state.
+[2026.12.14-09.35.10:767][  1]LogTemp: Display: Earned recovery inventory: Healing 0, Greater Healing 1, Reduce Poison 0, Cure Poison 0.
+[2026.12.14-09.35.10:948][ 94]LogTemp: Display: Paladin ordinary E pickup attempt for Jugurtha's earned Mace of Electricity, attempt 1.
+[2026.12.14-09.35.10:948][ 95]LogTemp: Display: Collected WAD item type 234. Count 1.
+[2026.12.14-09.35.17:605][402]LogTemp: Display: Paladin collected original southern L22 cache supply 807 through E.
+[2026.12.14-09.35.17:659][444]LogTemp: Display: Paladin collected original southern L22 cache supply 800 through E.
+[2026.12.14-09.36.36:287][855]LogTemp: Display: Defeated the authored Ulfilas Druid.
+[2026.12.14-09.36.37:072][408]LogTemp: Display: Defeated the authored Ulfilas Druid.
+[2026.12.14-09.37.15:187][276]LogTemp: Display: Named first quest entered the rim of source plate 163 at V(X=-1406.27, Y=1492.55, Z=36.95); book/story complete and exit 193 at 280/380. Taking the return route.
+[2026.12.14-09.37.36:221][893]LogTemp: Display: WAD quest 0 concluded at L22. Success=1, gold=11.
+[2026.12.14-09.37.36:324][898]LogTemp: Display: Loop9 named first quest complete: class8 level3 XP60545 next95000, wallet1116, all five original maps and journal turn-in.
+[2026.12.14-09.37.36:324][898]LogTemp: Display: Completed the original L22 spawn-to-town route, turned in the journal for ten gold, and saved the original town result.
+[2026.12.14-09.37.36:324][898]LogTemp: Display: Native WAD port review finished
+[2026.12.14-09.37.36:325][899]LogExit: Display: **** TestExit: Native WAD port review finished ****

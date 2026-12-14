@@ -2222,6 +2222,19 @@ namespace
         double PaladinJournalSupplyTime=0.0;
         bool bPaladinJournalSupplyDone=false;
         bool bPaladinJournalApproachSaved=false;
+        int32 PaladinMacePickupAttempts=0;
+        int32 PaladinRoutePushAttempts=0;
+        double PaladinRoutePushAt=0.0;
+        int32 PaladinExitSpeedAttempts=0;
+        int32 PaladinExitHealStep=INDEX_NONE;
+        int32 PaladinExitHealBefore=INDEX_NONE;
+        double PaladinExitHealTime=0.0;
+        bool bPaladinExitHealCollected=false;
+        int32 PaladinExitCacheStep=INDEX_NONE;
+        int32 PaladinExitCacheBefore=INDEX_NONE;
+        double PaladinExitCacheTime=0.0;
+        bool bPaladinExitCacheDone=false;
+        bool bPaladinExitCacheRested=false;
         double NamedRestLogTime=0;
         bool bNamedSuppliesPrepared=false;
         bool bNamedRavineRested=false;
@@ -2687,6 +2700,11 @@ namespace
             PaladinRune5Step=INDEX_NONE;PaladinRune5StepTime=0.0;
             PaladinJournalSupplyStep=INDEX_NONE;PaladinJournalCuresBefore=INDEX_NONE;
             bPaladinJournalSupplyDone=false;
+            PaladinMacePickupAttempts=0;
+            PaladinRoutePushAttempts=0;PaladinRoutePushAt=0.0;
+            PaladinExitSpeedAttempts=0;
+            PaladinExitHealStep=INDEX_NONE;PaladinExitHealBefore=INDEX_NONE;bPaladinExitHealCollected=false;
+            PaladinExitCacheStep=INDEX_NONE;PaladinExitCacheBefore=INDEX_NONE;bPaladinExitCacheDone=false;bPaladinExitCacheRested=false;
             L52PendingGateGuard = INDEX_NONE;
             L52GateReplays = 0;
             L12OrbApproachStage = 0;
@@ -2925,6 +2943,24 @@ namespace
                 return Finish(&Player, TEXT("L22 lost its native level or living player"));
             }
             if(bL22CrossingReview&&NextPoint>=72){return FinishL22Crossing(**Level,Player,true);}
+            if (bNamedCampaign&&Player.GetCharacterClass()==NativeWadRules::PaladinClass
+                &&Player.GetItemCount(NativeWadRules::JugurthaJournal)==1&&Player.GetItemCount(234)==0
+                &&Player.CanUseWadItem(234)&&!NeedsPoisonRecovery(Player))
+            {
+                for (TActorIterator<ANativeWadPickup> Item(&Current);Item;++Item)
+                {
+                    if (Item->GetItemType()!=234||!Item->IsDropped()||!Item->IsAvailable()
+                        ||FVector::DistSquared2D(Player.GetActorLocation(),Item->GetActorLocation())>FMath::Square(128.0)) { continue; }
+                    if (FVector::DistSquared(Player.GetPawnViewLocation(),Item->GetActorLocation())<FMath::Square(60.0))
+                    {
+                        if (++PaladinMacePickupAttempts>12) { return Finish(&Player,TEXT("could not collect Jugurtha's actual dropped electrical mace through E")); }
+                        Stop(Player);Aim(Player,Item->GetActorLocation());Press(Player,EKeys::E);
+                        UE_LOG(LogTemp,Display,TEXT("Paladin ordinary E pickup attempt for Jugurtha's earned Mace of Electricity, attempt %d."),PaladinMacePickupAttempts);
+                    }
+                    else { WalkTo(Player,FVector2D(Item->GetActorLocation()),24.0); }
+                    RiverProgressTime=FPlatformTime::Seconds();return true;
+                }
+            }
             if (RiverProgressTime == 0.0)
             {
                 if (!Position.Equals({-2432, -228}, 3.0))
@@ -2941,6 +2977,121 @@ namespace
                 { UE_LOG(LogTemp,Display,TEXT("Saved actual named first-quest L22 recovery checkpoint.")); }
             }
             int32 PlatePoint=INDEX_NONE;
+            if (PaladinExitCacheStep!=INDEX_NONE)
+            {
+                static const FVector2D Cache[]={{-1380,1624},{-1460,1608},{-1528,1640},{-1560,1672},{-1620,1720},
+                    {-1700,1744},{-2000,1744},{-2000,2208},{-1904,2208},{-1904,2242},{-1904,2232},{-1904,2268},
+                    {-1904,2232},{-1904,2208},{-2000,2208},{-2000,1744},{-1700,1744},{-1620,1720},
+                    {-1560,1672},{-1528,1640},{-1460,1608},{-1380,1624},{-1336,1680}};
+                if (Current.GetTimeSeconds()-PaladinExitCacheTime>45.0)
+                { return Finish(&Player,TEXT("the Paladin's original southern L22 cache route stalled")); }
+                if (PaladinExitCacheStep>12)
+                {
+                    const int32 Cure=NeedsPoisonRecovery(Player)?(Player.GetItemCount(807)>0?807:
+                        Player.GetItemCount(806)>0&&Player.GetPoisonLevel()>1?806:0):0;
+                    const int32 Heal=Player.GetHealth()<Player.GetMaxHealth()/2?(Player.GetItemCount(800)>0?800:
+                        Player.GetItemCount(801)>0?801:0):0;
+                    const int32 Recovery=Cure?Cure:Heal;
+                    if (Recovery)
+                    {
+                        Stop(Player);ClearCampaignCombatMovement(Player);
+                        if (Player.GetReadyItem()!=Recovery||Player.IsInventoryOpen()) { ReadyCampaignItem(Player,Recovery); }
+                        else { Press(Player,EKeys::LeftControl); }
+                        PaladinExitCacheTime=Current.GetTimeSeconds();RiverProgressTime=FPlatformTime::Seconds();return true;
+                    }
+                }
+                bool bCacheDone=false;
+                if (PaladinExitCacheStep==9||PaladinExitCacheStep==11)
+                {
+                    Stop(Player);const int32 Supply=PaladinExitCacheStep==9?807:800;
+                    if (PaladinExitCacheBefore==INDEX_NONE) { PaladinExitCacheBefore=Player.GetItemCount(Supply);CampaignNextUseTime=0.0; }
+                    bCacheDone=Player.GetItemCount(Supply)>PaladinExitCacheBefore;
+                    if (!bCacheDone&&Current.GetTimeSeconds()>=CampaignNextUseTime)
+                    {
+                        for (TActorIterator<ANativeWadPickup> Item(&Current);Item;++Item)
+                        {
+                            if (Item->GetItemType()==Supply&&FVector2D(Item->GetActorLocation()).Equals(Cache[PaladinExitCacheStep],1.0))
+                            { Aim(Player,Item->GetActorLocation());Press(Player,EKeys::E);break; }
+                        }
+                        CampaignNextUseTime=Current.GetTimeSeconds()+0.4;
+                    }
+                    if (bCacheDone) { UE_LOG(LogTemp,Display,TEXT("Paladin collected original southern L22 cache supply %d through E."),Supply); }
+                }
+                else if (PaladinExitCacheStep==12)
+                {
+                    if (!bPaladinExitCacheRested)
+                    {
+                        if (RestNamedCharacter(Current,Player))
+                        { PaladinExitCacheTime=Current.GetTimeSeconds();RiverProgressTime=FPlatformTime::Seconds();return true; }
+                        bPaladinExitCacheRested=true;
+                    }
+                    bCacheDone=Player.GetOwnedEffectRemaining(TEXT("spell:88"))>=90.0;
+                    if (!bCacheDone)
+                    {
+                        Stop(Player);
+                        if (PaladinExitSpeedAttempts>=12) { return Finish(&Player,TEXT("Paladin exhausted owned Wolf Speed attempts at the original exit cache")); }
+                        if (Player.IsInventoryOpen()) { Press(Player,EKeys::I); }
+                        else if (Player.GetRunes().IsEmpty())
+                        { if (Player.GetMana()==Player.GetMaxMana()) { Press(Player,EKeys::NumPadFour); } }
+                        else if (Player.GetRunes()==TEXT("4")) { Press(Player,EKeys::NumPadThree); }
+                        else if (Player.GetRunes()==TEXT("43")) { Press(Player,EKeys::NumPadTwo); }
+                        else if (Player.GetRunes()==TEXT("432"))
+                        {
+                            if (Player.GetMana()>=Player.GetMaxMana()-75)
+                            { ++PaladinExitSpeedAttempts;Press(Player,EKeys::RightMouseButton); }
+                        }
+                        else { Press(Player,EKeys::BackSpace); }
+                        PaladinExitCacheTime=Current.GetTimeSeconds();RiverProgressTime=FPlatformTime::Seconds();return true;
+                    }
+                }
+                else
+                {
+                    const FVector Goal(Cache[PaladinExitCacheStep],0.0);FHitResult Body;
+                    bCacheDone=FVector2D(Player.GetActorLocation()).Equals(Cache[PaladinExitCacheStep],3.0);
+                    auto* Enemy=!bCacheDone&&SweepCampaignWalkObstacle(Player,{ECampaignAction::Walk,Goal},Body)?Cast<ANativeWadGuardian>(Body.GetActor()):nullptr;
+                    if (Enemy&&!Enemy->IsDefeated()&&!Enemy->IsHidden()
+                        &&FVector::DistSquared2D(Player.GetActorLocation(),Enemy->GetActorLocation())<FMath::Square(110.0))
+                    { FightCampaignEncounter(Player,*Enemy);RiverProgressTime=FPlatformTime::Seconds();return true; }
+                    ClearCampaignCombatMovement(Player);bCacheDone=WalkTo(Player,Cache[PaladinExitCacheStep],3.0);
+                }
+                if (bCacheDone)
+                {
+                    ++PaladinExitCacheStep;PaladinExitCacheBefore=INDEX_NONE;PaladinExitCacheTime=Current.GetTimeSeconds();
+                    if (PaladinExitCacheStep==UE_ARRAY_COUNT(Cache))
+                    { PaladinExitCacheStep=INDEX_NONE;bPaladinExitCacheDone=true;bNamedL22Recovering=false; }
+                }
+                RiverProgressTime=FPlatformTime::Seconds();return true;
+            }
+            if (PaladinExitHealStep!=INDEX_NONE)
+            {
+                static const FVector2D Approach[]={{-1176,1972},{-1176,1972},{-1128,2016},{-1152,2008}};
+                if (Current.GetTimeSeconds()-PaladinExitHealTime>30.0)
+                { return Finish(&Player,TEXT("the Paladin's original L22 Greater Healing pickup approach stalled")); }
+                bool bSupplyDone=false;
+                if (PaladinExitHealStep==1)
+                {
+                    Stop(Player);
+                    if (PaladinExitHealBefore==INDEX_NONE) { PaladinExitHealBefore=Player.GetItemCount(801);CampaignNextUseTime=0.0; }
+                    bSupplyDone=Player.GetItemCount(801)>PaladinExitHealBefore;
+                    if (!bSupplyDone&&Current.GetTimeSeconds()>=CampaignNextUseTime)
+                    {
+                        for (TActorIterator<ANativeWadPickup> Item(&Current);Item;++Item)
+                        {
+                            if (Item->GetItemType()==801&&FVector2D(Item->GetActorLocation()).Equals({-1212,1970},1.0))
+                            { Aim(Player,Item->GetActorLocation());Press(Player,EKeys::E);break; }
+                        }
+                        CampaignNextUseTime=Current.GetTimeSeconds()+0.4;
+                    }
+                    if (bSupplyDone) { UE_LOG(LogTemp,Display,TEXT("Paladin collected original L22 Thing 91 Greater Healing, retaining an exit-fight reserve.")); }
+                }
+                else { bSupplyDone=WalkTo(Player,Approach[PaladinExitHealStep],3.0); }
+                if (bSupplyDone)
+                {
+                    ++PaladinExitHealStep;PaladinExitHealTime=Current.GetTimeSeconds();
+                    if (PaladinExitHealStep==UE_ARRAY_COUNT(Approach)) { PaladinExitHealStep=INDEX_NONE;bPaladinExitHealCollected=true; }
+                }
+                RiverProgressTime=FPlatformTime::Seconds();return true;
+            }
             if (PaladinJournalSupplyStep!=INDEX_NONE)
             {
                 static const FVector2D Detour[]={{-1776,2064},{-1776,2008},{-1604,2008},{-1604,2032},
@@ -2956,7 +3107,8 @@ namespace
                         UE_LOG(LogTemp,Display,TEXT("Paladin collected original L22 Thing 93 full poison cure through ordinary E before the Journal."));
                     }
                 }
-                const int32 Cure=Player.GetItemCount(807)>0?807:Player.GetItemCount(806)>0&&Player.GetPoisonLevel()>1?806:0;
+                const int32 Cure=Player.GetItemCount(807)>0&&CanSpendFullPoisonCure(Player)?807:
+                    Player.GetItemCount(806)>0&&Player.GetPoisonLevel()>1?806:0;
                 if (Cure&&NeedsPoisonRecovery(Player))
                 {
                     Stop(Player);
@@ -3026,6 +3178,29 @@ namespace
                 {
                     if (RestNamedCharacter(Current,Player)) { RiverProgressTime=FPlatformTime::Seconds();return true; }
                     bNamedL22MidRested=NamedRestComplete(Player);
+                }
+                if (Player.GetCharacterClass()==NativeWadRules::PaladinClass&&!Player.HasRune(5)
+                    &&Player.GetItemCount(NativeWadRules::JugurthaJournal)==1&&!bNamedL22PlateRimVerified
+                    &&L22TownRoute[NextPoint].Sector==16&&Player.GetOwnedEffectRemaining(TEXT("spell:88"))<30.0)
+                {
+                    Stop(Player);
+                    if (PaladinExitSpeedAttempts>=12) { return Finish(&Player,TEXT("Paladin exhausted twelve owned Wolf Speed attempts before the exit route")); }
+                    if (Player.IsInventoryOpen()) { Press(Player,EKeys::I); }
+                    else if (Player.GetRunes().IsEmpty())
+                    { if (Player.GetMana()==Player.GetMaxMana()) { Press(Player,EKeys::NumPadFour); } }
+                    else if (Player.GetRunes()==TEXT("4")) { Press(Player,EKeys::NumPadThree); }
+                    else if (Player.GetRunes()==TEXT("43")) { Press(Player,EKeys::NumPadTwo); }
+                    else if (Player.GetRunes()==TEXT("432"))
+                    {
+                        if (Player.GetMana()>=Player.GetMaxMana()-75)
+                        {
+                            ++PaladinExitSpeedAttempts;Press(Player,EKeys::RightMouseButton);
+                            UE_LOG(LogTemp,Display,TEXT("Paladin casts owned Wolf Speed in closed-door cover before the L22 exit, attempt %d, mana %d."),
+                                PaladinExitSpeedAttempts,Player.GetMana());
+                        }
+                    }
+                    else { Press(Player,EKeys::BackSpace); }
+                    RiverProgressTime=FPlatformTime::Seconds();return true;
                 }
                 if (Player.HasRune(5) && Player.HasRune(2) && Player.GetOwnedEffectRemaining(TEXT("spell:81"))<40.0)
                 {
@@ -3117,6 +3292,30 @@ namespace
                             FCollisionQueryParams(SCENE_QUERY_STAT(L22PhysicalDruidBlocker),false,&Player));
                         if(Sight.GetActor()==Enemy)
                         {
+                            if (Player.GetCharacterClass()==NativeWadRules::PaladinClass&&!Player.HasRune(5)
+                                &&Player.GetItemCount(NativeWadRules::JugurthaJournal)==1&&Enemy->GetSourceType()==33787
+                                &&Player.HasRune(4)&&Player.HasRune(3)&&Player.GetMana()>375)
+                            {
+                                if (Current.GetTimeSeconds()>=PaladinRoutePushAt)
+                                {
+                                    Stop(Player);Aim(Player,Target);
+                                    if (Player.IsInventoryOpen()) { Press(Player,EKeys::I); }
+                                    else if (Player.GetRunes().IsEmpty()) { Press(Player,EKeys::NumPadFour); }
+                                    else if (Player.GetRunes()==TEXT("4")) { Press(Player,EKeys::NumPadThree); }
+                                    else if (Player.GetRunes()==TEXT("43"))
+                                    {
+                                        if (++PaladinRoutePushAttempts>8)
+                                        { return Finish(&Player,TEXT("Paladin exhausted eight owned Push attempts against physical return-route blockers")); }
+                                        Press(Player,EKeys::RightMouseButton);PaladinRoutePushAt=Current.GetTimeSeconds()+0.75;
+                                        UE_LOG(LogTemp,Display,TEXT("Paladin uses owned Push on actual route blocker %s at point %d, attempt %d; preserving target %s."),
+                                            *Enemy->GetName(),NextPoint,PaladinRoutePushAttempts,*Step.Target.ToCompactString());
+                                    }
+                                    else { Press(Player,EKeys::BackSpace); }
+                                    RiverProgressTime=FPlatformTime::Seconds();return true;
+                                }
+                                bDone=WalkTo(Player,FVector2D(Step.Target),NextPoint>=PlatePoint-3&&NextPoint<PlatePoint?2.0:0.0);
+                                break;
+                            }
                             FightCampaignEncounter(Player,*Enemy);RiverProgressTime=FPlatformTime::Seconds();return true;
                         }
                     }
@@ -3228,6 +3427,20 @@ namespace
             }
             if (bDone)
             {
+                if (bNamedCampaign&&Player.GetCharacterClass()==NativeWadRules::PaladinClass&&!Player.HasRune(5)
+                    &&!bPaladinExitCacheDone&&Step.Action==EL22Action::Walk&&FVector2D(Step.Target).Equals({-1336,1680},1.0)
+                    &&Player.GetItemCount(NativeWadRules::JugurthaJournal)==1)
+                {
+                    PaladinExitCacheStep=0;PaladinExitCacheBefore=INDEX_NONE;bPaladinExitCacheRested=false;
+                    PaladinExitCacheTime=Current.GetTimeSeconds();Stop(Player);
+                }
+                if (bNamedCampaign&&Player.GetCharacterClass()==NativeWadRules::PaladinClass&&!Player.HasRune(5)
+                    &&!bPaladinExitHealCollected&&Step.Action==EL22Action::Walk&&FVector2D(Step.Target).Equals({-1152,2008},1.0)
+                    &&Player.GetItemCount(NativeWadRules::JugurthaJournal)==0)
+                {
+                    PaladinExitHealStep=0;PaladinExitHealBefore=INDEX_NONE;
+                    PaladinExitHealTime=Current.GetTimeSeconds();Stop(Player);
+                }
                 if (bNamedCampaign&&Player.GetCharacterClass()==NativeWadRules::PaladinClass&&!Player.HasRune(5)
                     &&!bPaladinJournalSupplyDone&&Step.Action==EL22Action::Walk&&FVector2D(Step.Target).Equals({-1776,2112},1.0)
                     &&Player.GetItemCount(NativeWadRules::JugurthaJournal)==0)
@@ -3937,6 +4150,8 @@ namespace
                         || Player.GetCharacterClass()!=(bPaladin?NativeWadRules::PaladinClass:NativeWadRules::PriestClass) || Player.GetCharacterLevel()<2 || Player.GetExperience()<NativeWadRules::FirstLevelThreshold
                         || !SavedNamedFirstQuestMaps(Travel)
                         || !Player.SaveWadCheckpoint()) { return Finish(&Player,TEXT("new named character did not earn and save advancement through the real first quest")); }
+                    if (!Player.SaveWadCheckpoint(TEXT("NativeWadCampaignTown0Review")))
+                    { return Finish(&Player,TEXT("could not save the actual first-quest Town return for campaign continuation")); }
                     UE_LOG(LogTemp,Display,TEXT("Loop9 named first quest complete: class%d level%d XP%d next%d, wallet%lld, all five original maps and journal turn-in."),
                         Player.GetCharacterClass(),Player.GetCharacterLevel(),Player.GetExperience(),Player.GetExperienceNeeded(),Travel.Quest.GetWalletCopper());
                 }
@@ -6503,7 +6718,7 @@ namespace
                     Aim(Player, Target);
                     Press(Player, EKeys::RightMouseButton);
                     NamedConfuseCastAt = Player.GetWorld()->GetTimeSeconds() + 1.0;
-                    UE_LOG(LogTemp, Display, TEXT("River combat casts owned Earth Smite at %s with %d mana."),
+                    UE_LOG(LogTemp, Display, TEXT("Campaign combat casts owned Earth Smite at %s with %d mana."),
                         *Boss.GetEncounterName(), Player.GetMana());
                 }
                 else { Press(Player, EKeys::BackSpace); }
@@ -6609,12 +6824,15 @@ namespace
             const bool bGriffon = Boss.GetSourceType() == 1023;
             const bool bNamedMeleeKite=bNamedCampaign&&Boss.GetEncounterProfile().MeleeRange<=70.0f;
             const int32 RangedWeapon = Player.GetItemCount(902) > 0 ? 902 : 0;
-            const bool bRangedArcher = Boss.GetSourceType() == 1014 && RangedWeapon != 0
-                && Player.GetMana() > 500 && Distance > 96.0;
             const uint8 TargetResistance = Boss.GetEncounterProfile().ResistanceMask;
+            const bool bUseElectricMace=Player.GetItemCount(234)>0&&Player.CanUseWadItem(234)
+                &&(TargetResistance&NativeWadRules::NormalDamage)!=0
+                &&(TargetResistance&NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Electricity))==0;
+            const bool bRangedArcher = Boss.GetSourceType() == 1014 && RangedWeapon != 0 && !bUseElectricMace
+                && Player.GetMana() > 500 && Distance > 96.0;
             const bool NeedsElectricMelee = (Player.GetMeleeDamageMask() & ~TargetResistance) == 0
                 && (TargetResistance & NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Electricity)) == 0;
-            if ((Boss.GetSourceType() == 1014 || NeedsElectricMelee) && Player.GetStatusPower(NativeWadRules::ElectricityAttackStatus) == 0
+            if ((Boss.GetSourceType() == 1014 || NeedsElectricMelee) && !bUseElectricMace && Player.GetStatusPower(NativeWadRules::ElectricityAttackStatus) == 0
                 && Player.GetItemCount(370) > 0
                 && (!CampaignRoute || CampaignRoute->Map != 70 || Distance <= 150.0))
             {
@@ -6675,6 +6893,7 @@ namespace
                 && SafeCombatGround(**CombatLevel, Player, FVector(Retreat, Player.GetActorLocation().Z));
             bool bNamedCasterRetreat=false;
             bool bBossSideStep=false;
+            bool bBossDodgeAdvance=false;
             if (bNamedMeleeKite&&Distance<72.0&&CombatLevel)
             {
                 const auto ClearStep=[&](const FVector& Candidate)
@@ -6697,12 +6916,20 @@ namespace
                     }
                     // When the arena edge blocks every backward step, use
                     // a checked lateral step rather than stand in melee range.
-                    if(!bNamedCasterRetreat&&(bExiguus||bElymas))
+                    if(!bNamedCasterRetreat&&(bExiguus||bElymas||Boss.GetSourceType()==46075))
                     {
                         for(const int32 Sign:{-1,1})
                         {
                             if(ClearStep(Player.GetActorLocation()+Right*Sign*24.0))
                             {Strafe=Sign;bBossSideStep=true;break;}
+                        }
+                        if (!bBossSideStep&&Boss.GetSourceType()==46075)
+                        {
+                            for (const int32 Sign:{-1,1})
+                            {
+                                if (SafeCampaignCombatMovement(Player,Target,true,false,Sign))
+                                { Strafe=Sign;bBossSideStep=true;bBossDodgeAdvance=true;break; }
+                            }
                         }
                     }
                 }
@@ -6711,13 +6938,13 @@ namespace
                 || ((bLegionaryOrArcher || bShadow) && Distance < 61.0) || (bGargoyle && Distance < 72.0));
             const bool bL70ArcherDodgeAdvance = CampaignRoute && CampaignRoute->Map == 70
                 && bLegionaryOrArcher && Distance > 50.0 && Strafe != 0;
-            const bool bNamedDodgeAdvance = bNamedCampaign && Strafe != 0 && Distance > 84.0;
-            CombatWeapon = BestReviewMeleeWeapon(Player);
+            const bool bNamedDodgeAdvance = bNamedCampaign && Strafe != 0 && (Distance > 84.0||bBossDodgeAdvance);
+            CombatWeapon = bUseElectricMace?234:BestReviewMeleeWeapon(Player);
             const bool bL70MeleeArcher = CampaignRoute && CampaignRoute->Map == 70 && Boss.GetSourceType() == 1014;
             const double Reach = bRangedArcher ? 300.0 : bGargoyle || bGriffon ? 86.0 : bExiguus || bElymas ? 77.0
                 : bNamedMeleeKite ? 84.0 : bL70MeleeArcher ? 54.0 : bLegionaryOrArcher || bShadow ? 74.0 : bSkeleton ? 64.0 : 54.0;
-            bool bAdvance = !bBossSideStep && !(Strafe != 0 && !bL70ArcherDodgeAdvance && !bNamedDodgeAdvance)
-                && !bBack && (Distance > Reach || bL70ArcherDodgeAdvance || bNamedDodgeAdvance);
+            bool bAdvance = bBossDodgeAdvance || (!bBossSideStep && !(Strafe != 0 && !bL70ArcherDodgeAdvance && !bNamedDodgeAdvance)
+                && !bBack && (Distance > Reach || bL70ArcherDodgeAdvance || bNamedDodgeAdvance));
             if(bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==73)
             {
                 const FVector2D Forward=(FVector2D(Target)-FVector2D(Player.GetActorLocation())).GetSafeNormal();
@@ -6839,7 +7066,11 @@ namespace
                 else { Press(Player,EKeys::LeftControl); }
                 return false;
             }
-            const int32 Potion = Player.GetItemCount(GreaterHealingPotion) > 0 ? GreaterHealingPotion : HealingPotion;
+            const bool bReserveJugurthaHealing=bNamedCampaign && Player.GetCharacterClass()==NativeWadRules::PaladinClass
+                && !Player.HasRune(5) && Player.GetWorld()->GetMapName().EndsWith(TEXT("L22"))
+                && Player.GetItemCount(NativeWadRules::JugurthaJournal)==0
+                && (Boss.GetSourceType()!=46075||Player.GetItemCount(GreaterHealingPotion)==1) && Player.GetHealth()>=200;
+            const int32 Potion = Player.GetItemCount(GreaterHealingPotion) > 0 && !bReserveJugurthaHealing ? GreaterHealingPotion : HealingPotion;
             const int32 HealingThreshold = CampaignRoute && CampaignRoute->Map == 70
                 ? (Player.GetMaxHealth() * 3) / 4 : Player.GetMaxHealth() / 2;
             if (Player.GetHealth() < HealingThreshold
@@ -11447,6 +11678,18 @@ namespace
             else { Press(Player,EKeys::BackSpace); }
         }
 
+        bool CanSpendFullPoisonCure(const ANativeWadPlayer& Player) const
+        {
+            if (Player.GetCharacterClass()==NativeWadRules::PaladinClass&&!Player.HasRune(5)
+                &&Player.GetItemCount(807)==1&&Player.GetWorld()->GetMapName().EndsWith(TEXT("L22"))
+                &&Player.GetHealth()>Player.GetPoisonLevel()*2)
+            {
+                for (TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld());Enemy;++Enemy)
+                { if (Enemy->GetSourceType()==46075&&!Enemy->IsDefeated()) { return false; } }
+            }
+            return true;
+        }
+
         bool NeedsPoisonRecovery(const ANativeWadPlayer& Player) const
         {
             return NativeWadReviewRecoveryPolicy::NeedsPoisonRecovery(Player.GetHealth(),Player.GetPoisonLevel(),
@@ -11487,10 +11730,23 @@ namespace
             }
             Stop(Player);SetCombatStrafe(Player,0);
             if (bCombatBacking) { SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false; }
+            int32 Nourishment=0;
+            if (Player.GetWater()<NativeWadRules::MaxFood/2&&Player.GetItemCount(246)>0) { Nourishment=246; }
+            else if (Player.GetFood()<NativeWadRules::MaxFood/2)
+            {
+                for (const int32 FoodType:{249,247,251,244})
+                { if (Player.GetItemCount(FoodType)>0) { Nourishment=FoodType;break; } }
+            }
+            if (Nourishment)
+            {
+                if (Player.GetReadyItem()!=Nourishment||Player.IsInventoryOpen()) { ReadyCampaignItem(Player,Nourishment); }
+                else { Press(Player,EKeys::LeftControl); }
+                return true;
+            }
             const bool bPoisonDanger=NeedsPoisonRecovery(Player);
             const bool bReserveLastCure=Current.GetMapName().EndsWith(TEXT("L22"))&&Player.GetItemCount(807)==1
                 &&Player.GetPoisonLevel()<100&&!bPoisonDanger;
-            const int32 Cure=Player.GetItemCount(807)>0&&!bReserveLastCure?807:
+            const int32 Cure=Player.GetItemCount(807)>0&&!bReserveLastCure&&CanSpendFullPoisonCure(Player)?807:
                 Player.GetItemCount(806)>0&&Player.GetPoisonLevel()>1&&bPoisonDanger?806:0;
             if (Player.GetPoisonLevel()>0&&Cure)
             {
@@ -11503,8 +11759,8 @@ namespace
             { CastNamedBloodShield(Player,1050);return true; }
             if (Current.GetTimeSeconds()>=NamedRestLogTime)
             {
-                UE_LOG(LogTemp,Display,TEXT("Named character rests in cleared cover using normal regeneration: HP%d/%d MP%d/%d, no visible active shooter."),
-                    Player.GetHealth(),Player.GetMaxHealth(),Player.GetMana(),Player.GetMaxMana());
+                UE_LOG(LogTemp,Display,TEXT("Named character rests in cleared cover using normal regeneration: HP %d/%d MP %d/%d, food %d water %d, no visible active shooter."),
+                    Player.GetHealth(),Player.GetMaxHealth(),Player.GetMana(),Player.GetMaxMana(),Player.GetFood(),Player.GetWater());
                 NamedRestLogTime=Current.GetTimeSeconds()+20.0;
             }
             if (Player.HasRune(4) && Player.HasRune(5)
@@ -11578,7 +11834,7 @@ namespace
             if(!ActivePoisonThreat&&Player.GetPoisonLevel()==0){return false;}
             // Emergency owned supplies and spells must precede optional Confuse.
             // A long safe mana rest may have expired the paid poison ward.
-            if(Player.GetPoisonLevel()>=50&&Player.GetItemCount(807)>0)
+            if(Player.GetPoisonLevel()>=50&&Player.GetItemCount(807)>0&&CanSpendFullPoisonCure(Player))
             {
                 Stop(Player);SetCombatStrafe(Player,0);
                 if(Player.GetReadyItem()!=807||Player.IsInventoryOpen()){ReadyCampaignItem(Player,807);}
@@ -11672,8 +11928,11 @@ namespace
             const auto Eligible=[&](ANativeWadGuardian& Enemy)
             {
                 if (Enemy.IsDefeated()||Enemy.IsHidden()||!Enemy.HasAcquiredTarget()||!Enemy.CanSeePlayer(Player)) { return false; }
+                if (Player.GetCharacterClass()==PaladinClass&&!Player.HasRune(5)&&Enemy.GetSourceType()==46075
+                    &&!bPaladinJournalSupplyDone) { return false; } // Collect the original room cure before fighting Jugurtha.
                 if(NamedL22BookApproach(Current)&&(Enemy.GetSourceType()==46075||Enemy.GetSourceType()==33787)
-                    &&(Player.GetCharacterClass()!=NativeWadRules::PaladinClass||Player.HasRune(5)))
+                    &&(Player.GetCharacterClass()!=NativeWadRules::PaladinClass||Player.HasRune(5)
+                        ||(Enemy.GetSourceType()==33787&&Player.GetItemCount(NativeWadRules::JugurthaJournal)==1)))
                 {return false;} // Control/pass this optional group; source book objective has no kill gate.
                 const double Distance=FVector::DistSquared2D(Player.GetActorLocation(),Enemy.GetActorLocation());
                 // Once retracing an actual walked curve, distant reacquisition
@@ -11782,7 +12041,7 @@ namespace
             const bool bPoisonDanger=NeedsPoisonRecovery(Player);
             const bool bReserveFullCure=Player.GetItemCount(807)==1&&CureThreshold==100
                 &&Player.GetPoisonLevel()<100&&!bPoisonDanger;
-            const int32 Cure=Player.GetItemCount(807)>0&&!bReserveFullCure?807:
+            const int32 Cure=Player.GetItemCount(807)>0&&!bReserveFullCure&&CanSpendFullPoisonCure(Player)?807:
                 Player.GetItemCount(806)>0&&Player.GetPoisonLevel()>1&&bPoisonDanger?806:0;
             if ((Player.GetPoisonLevel()>=CureThreshold||bPoisonDanger)&&Cure)
             {
@@ -11857,7 +12116,10 @@ namespace
             }
             if (Player.GetHealth()<Player.GetMaxHealth()*3/5)
             {
-                const int32 Supply=Player.GetItemCount(HealingPotion)>0?HealingPotion:
+                const bool bExitGreater=bNamedCampaign&&Player.GetCharacterClass()==PaladinClass
+                    &&Player.GetItemCount(JugurthaJournal)==1&&Player.GetItemCount(GreaterHealingPotion)>0
+                    &&Player.GetMaxHealth()-Player.GetHealth()>=2000;
+                const int32 Supply=bExitGreater?GreaterHealingPotion:Player.GetItemCount(HealingPotion)>0?HealingPotion:
                     Player.GetMana()<RejuvenateCost+100?OwnedReviewManaSupply(Player):0;
                 if (Supply)
                 {
@@ -18105,7 +18367,7 @@ namespace
                 }
                 if(bL22CrossingResume)
                 {
-                    const TActorIterator<ANativeWadLevel> Level(Current);FVector2D Heights;
+                    const TActorIterator<ANativeWadLevel> Level(Current);FVector2D Heights=FVector2D::ZeroVector;
                     const auto* Travel=Player->GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
                     if(!Level||!Current->GetMapName().EndsWith(TEXT("L22"))||!Travel||Travel->Quest.Active!=0
                         ||Player->GetItemCount(NativeWadRules::JugurthaJournal)!=0||!Level->GetSectorSurfaceHeights(101,Heights)
@@ -18135,6 +18397,8 @@ namespace
                 }
                 UE_LOG(LogTemp,Display,TEXT("Resumed the actual earned named %s checkpoint: XP%d, HP%d, MP%d, wallet%lld; no supplied state."),
                     *Current->GetMapName(),Player->GetExperience(),Player->GetHealth(),Player->GetMana(),WalletBeforeTravel);
+                UE_LOG(LogTemp,Display,TEXT("Earned recovery inventory: Healing %d, Greater Healing %d, Reduce Poison %d, Cure Poison %d."),
+                    Player->GetItemCount(800),Player->GetItemCount(801),Player->GetItemCount(806),Player->GetItemCount(807));
             }
             if (bJournalPickupReview) { return TickJournalPickup(*Current, *Player); }
             if (bWardZeroReview) { return TickWardZero(*Current, *Player); }
@@ -18664,10 +18928,11 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     const bool bL30Checkpoint=Mode==TEXT("namedl30checkpoint");
     const bool bL22Crossing=Mode==TEXT("namedquestl22crossing");
     const bool bL22Finish=Mode==TEXT("namedquestl22finish");
+    const bool bAndrewPreparationReview=Mode==TEXT("andrewpreparedchain");
     const bool bTemplePreparation=Mode==TEXT("templepreparedchain");
-    const int32 PreparationReviewTarget = bTemplePreparation ? 4 : Mode == TEXT("elmorepreparedchain") ? 2
+    const int32 PreparationReviewTarget = bAndrewPreparationReview ? 1 : bTemplePreparation ? 4 : Mode == TEXT("elmorepreparedchain") ? 2
         : Mode == TEXT("undeadpreparedchain") ? 3 : Mode == TEXT("lostcitypreparedchain") ? 5 : 6;
-    const bool bIntegratedPreparation=bTemplePreparation||Mode==TEXT("elmorepreparedchain")
+    const bool bIntegratedPreparation=bAndrewPreparationReview||bTemplePreparation||Mode==TEXT("elmorepreparedchain")
         ||Mode==TEXT("undeadpreparedchain")||Mode==TEXT("lostcitypreparedchain")||Mode==TEXT("integratedpreparation");
     const bool bL22RecoveryDiagnostic=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL22Recovery"));
     if(bL22RecoveryDiagnostic)

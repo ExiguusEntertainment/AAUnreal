@@ -13,6 +13,22 @@ The authoritative imported maps are under `Plugins/AmuletsAndArmorPort/External/
 
 Use separate conditional detour phases rather than changing existing static action indices. Paladin starts with Cleric runes 1 through 4. Existing L60 actions collect Rune 7 at (1292, -1234) and Rune 8 at (4048, 3540), but do not collect Rune 6. Later Earthbind `637` requires 6; the controller otherwise falls back to Confuse. Rune 5 enables Rejuvenate `45`, Confuse `25`, Blood Shield `52`, and Lavawalk `215`.
 
+### L60 Rune 6 detour candidate, untested
+
+Start at the existing campaign anchor (-6, -432), before opening southern door 250. Walk to (0, 400), use ordinary E toward (0, 476, 170) to open northern door 248, and wait for its ceiling to reach 240. Then walk these anchors in order:
+
+`(0,560) → (-96,656) → (-224,704) → (-480,832) → (-464,880) → (-496,944) → (-584,944) → (-600,1200) → (-560,1472) → (-480,1600) → (-256,1600) → (-64,1560) → (-32,1510)`
+
+At (-32, 1510), aim at the actual type 314 pickup actor at (0, 1510) and press E. The proposed standing floor is 248; the rune shelf is 264. Horizontal pickup distance is 32 units, within the ordinary 64-unit E reach with room for the height difference. Reverse the same anchors, reopen door 248 from (0, 560), then return through (0, 400) to (-6, -432). Preserve the original pending campaign action and static route indices.
+
+Door 248 spans x-64 through 64 and y464 through 488. Its original floor is 120. Thing 283 is its type 1500 marker, with no nonzero lock or required-item marker. `NativeWadImport.cpp::BuildDoors` closes the marker sector on import and computes its open ceiling from the neighboring 256 ceilings minus the source 16-unit lip, giving 240. Normal travel and hold times are 1.5 and 2 seconds, so the return must use E again.
+
+Expanded source-footprint checks at player radius 10 found no blocked headroom along the proposed legs. The west stairs rise through floors 128, 152, 176, 200, 224 and 248; the route also crosses shallow source details at 232 and the rune shelf approach at 264. The north loop via (-480, 1600) avoids the solid square pillar around (-384, 1536). Use precise arrivals through the stair bends and around pillars; static sampling does not replace live movement checks.
+
+Wizard Thing 268, type 1009, starts at (-536, 872), roughly 70 units from the adjusted stair exit. The route avoids its capsule center, but legitimate combat is expected. Trophy scenery type 38 at (0, 1604) stays more than 77 units away. Ambient markers and wall-scroll markers in this area do not create additional doors.
+
+Source references: original `Exe/L60.MAP` THINGS, LINEDEFS, SIDEDEFS and SECTORS; `NativeWadImport.cpp::BuildDoors`; `NativeWadPlayer.cpp::Use` for E reach; `NativeWadScenerySource.cpp` and original object `.INF` definitions for scenery classification. No runtime success is claimed for this detour. Buying the missing rune is a separate alternative: original Store tier 2, catalog value 5,000 copper from `OBJS/rune14/rune14.INF`.
+
 No Cleric rune pickup exists in the original L30, L301, L531, L31 or L22 maps. In particular, L531 has no Rune 7 pickup. Its Thing 118, type 378 at (1064, 108), adds a journal page on collection and destroys itself; it is not a spell scroll.
 
 ## Store stock and prices

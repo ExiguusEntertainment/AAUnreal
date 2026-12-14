@@ -1,0 +1,10 @@
+LogInit: Command Line: /Game/Maps/WadTown -unattended -nop4 -nosplash -NoEOS -nosound -nullrhi -NoZenAutoLaunch=127.0.0.1:8558 -UserDir=F:\lshields\UnrealAA\UnrealAA/Saved/Paladin-FirstQuest-Automation -abslog=F:\lshields\UnrealAA\UnrealAA/Saved/Logs/Paladin-FirstQuest-Automation.log -TestExit="Automation Test Queue Empty" -ExecCmds="Automation RunTests AAOriginal.WAD" -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+[2026.12.14-09.38.20:460][603]LogAutomationCommandLine: Display: 	AAOriginal.WAD.Campaign.PoisonRecoveryConservation
+[2026.12.14-09.38.25:144][669]LogAutomationController: Sending RunTest PoisonRecoveryConservation to C3630AF34AD475D03F6C62AB0065BED1
+[2026.12.14-09.38.25:144][669]LogAutomationController: Display: Test Started. Name={PoisonRecoveryConservation} Path={AAOriginal.WAD.Campaign.PoisonRecoveryConservation}
+[2026.12.14-09.38.25:153][670]LogAutomationWorker: Received RunTests PoisonRecoveryConservation from 30555831403C3820E90D6DAC26E6F545
+[2026.12.14-09.38.25:161][671]LogAutomationController: Display: Test Completed. Result={Success} Name={PoisonRecoveryConservation} Path={AAOriginal.WAD.Campaign.PoisonRecoveryConservation}
+[2026.12.14-09.38.25:162][671]LogAutomationController: BeginEvents: AAOriginal.WAD.Campaign.PoisonRecoveryConservation
+[2026.12.14-09.38.25:162][671]LogAutomationController: EndEvents: AAOriginal.WAD.Campaign.PoisonRecoveryConservation
+[2026.12.14-09.38.44:872][353]LogAutomationCommandLine: Display: ...Automation Test Queue Empty 288 tests performed.
+[2026.12.14-09.38.44:872][354]LogExit: Display: **** TestExit: Automation Test Queue Empty ****

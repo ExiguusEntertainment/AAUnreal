@@ -1,5 +1,9 @@
 # Paladin campaign verification checkpoint
 
+Latest result: SouthCacheRecover45 completed the first quest on December 14. The actual level 3 Paladin returned Jugurtha's Journal to Town Hall with 60,545 XP and 1,116 copper; all five earned map archives were present. This was an earned Journal-checkpoint continuation, not the final continuous empty-profile campaign proof. AndrewChain47 now continues from its saved Town result toward the remaining six quests.
+
+The successful lower return collected original Cure Poison 807 and Healing 800 from the southern L22 cache through E, recovered naturally there, and defeated two physical Ulfilas blockers with the owned longsword. It activated the original exit plate, reopened door 16, and completed the original Journal reward. No enemy stats or player resources were granted or changed. The earlier failed experiments below remain diagnostic history.
+
 The completed Priest baseline is preserved in `ReviewArtifacts/Loop13-Fresh-20261211-18/`. Its invocation records source commit `05408eb6c7d42bc53b5d18830dc164e5fda617f3` and the packaged executable used for that campaign. Paladin experiments use new `Saved/Loop13-Paladin*/` profiles and separate logs. The two classes share a review controller. The packaged campaign script defaults to Priest and selects Paladin explicitly with `-CharacterClass Paladin`. Its reload phase checks that the class matches the original invocation.
 
 On December 14, fresh Full22 crossed L30, L301, L531 and L31 and saved a fully recovered L22 entrance checkpoint. It exposed an unavailable-spell loop at L22's first door; the corrected ownership checks are now being tested from that actual earned checkpoint. The full campaign remains open.
