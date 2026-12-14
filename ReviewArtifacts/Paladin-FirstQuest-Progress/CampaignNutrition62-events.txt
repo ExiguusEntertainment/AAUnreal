@@ -1,0 +1,4 @@
+[2026.12.14-10.47.40:396][ 17]LogTemp: Display: L25 recovery uses owned nourishment 247 through normal ready/use input: food 0 water 1556.
+[2026.12.14-10.47.40:401][ 19]LogTemp: Display: Used WAD item 247. Health 3039 -> 3039, food 0 -> 1000.
+[2026.12.14-10.47.40:852][375]LogTemp: Display: L25 recovery uses owned nourishment 251 through normal ready/use input: food 999 water 1555.
+[2026.12.14-10.47.40:855][377]LogTemp: Display: Used WAD item 251. Health 4410 -> 4410, food 999 -> 1999.

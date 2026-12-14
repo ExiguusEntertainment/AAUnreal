@@ -2,6 +2,55 @@
 #include "NativeWadReviewRecoveryPolicy.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FWadOwnedNourishmentSelection,
+    "AAOriginal.WAD.Campaign.OwnedNourishmentSelection",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FWadOwnedNourishmentSelection::RunTest(const FString& Parameters)
+{
+    using namespace NativeWadReviewRecoveryPolicy;
+    TMap<int32, int32> Owned;
+    const auto Count = [&Owned](int32 Type) { return Owned.FindRef(Type); };
+    Owned.Add(247, 1); Owned.Add(251, 1); Owned.Add(244, 1);
+    TestEqual(TEXT("Observed Elmore food zero uses already owned meat before buying supplies"),
+        SelectOwnedNourishment(0, 1699, 1000, Count), 247);
+    TestEqual(TEXT("Selection retains the original meat owner"), Owned.FindRef(247), 1);
+    TestEqual(TEXT("Selection neither creates nor removes inventory entries"), Owned.Num(), 3);
+    constexpr int32 Foods[] = {249, 247, 251, 244, 19, 243, 245, 248};
+    for (const int32 Type : Foods)
+    {
+        Owned.Reset(); Owned.Add(Type, 1);
+        TestEqual(FString::Printf(TEXT("Owned safe food %d is recognized"), Type),
+            SelectOwnedNourishment(999, 1500, 1000, Count), Type);
+    }
+    Owned.Reset();
+    for (const int32 Type : Foods) { Owned.Add(Type, 1); }
+    for (const int32 Type : Foods)
+    {
+        TestEqual(FString::Printf(TEXT("Source recovery preference selects %d before later foods"), Type),
+            SelectOwnedNourishment(0, 1500, 1000, Count), Type);
+        Owned.Remove(Type);
+    }
+    Owned.Add(246, 1); Owned.Add(249, 1);
+    TestEqual(TEXT("Owned water takes priority when both reserves are low"),
+        SelectOwnedNourishment(0, 999, 1000, Count), 246);
+    TestEqual(TEXT("Only water deficit does not spend food instead"),
+        SelectOwnedNourishment(1500, 999, 1000, Count), 246);
+    TestEqual(TEXT("Exactly healthy threshold consumes nothing"),
+        SelectOwnedNourishment(1000, 1000, 1000, Count), 0);
+    TestEqual(TEXT("Healthy reserves consume nothing despite owned supplies"),
+        SelectOwnedNourishment(2000, 2000, 1000, Count), 0);
+    Owned.Remove(246);
+    TestEqual(TEXT("Absent water permits useful owned food when both are low"),
+        SelectOwnedNourishment(0, 0, 1000, Count), 249);
+    TestEqual(TEXT("Food cannot hydrate an otherwise nourished character"),
+        SelectOwnedNourishment(1500, 0, 1000, Count), 0);
+    Owned.Reset(); Owned.Add(249, 0); Owned.Add(825, 1);
+    TestEqual(TEXT("Unavailable food and unrelated harmful potion are never selected"),
+        SelectOwnedNourishment(0, 0, 1000, Count), 0);
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FWadPoisonRecoveryConservation,
     "AAOriginal.WAD.Campaign.PoisonRecoveryConservation",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)

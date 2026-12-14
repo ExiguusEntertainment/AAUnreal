@@ -4,6 +4,23 @@
 
 namespace NativeWadReviewRecoveryPolicy
 {
+    // Observe only actual owned supplies. The caller still readies and consumes
+    // the chosen object through ordinary input; this policy changes no state.
+    template <typename FCountOwned>
+    int32 SelectOwnedNourishment(int32 Food, int32 Water, int32 Threshold, const FCountOwned& CountOwned)
+    {
+        if (Water < Threshold && CountOwned(246) > 0) { return 246; }
+        if (Food < Threshold)
+        {
+            // Preserve the existing recovery order before considering the other
+            // source starter foods, whose USE effects only restore food.
+            constexpr int32 Foods[] = {249, 247, 251, 244, 19, 243, 245, 248};
+            for (const int32 Type : Foods)
+            { if (CountOwned(Type) > 0) { return Type; } }
+        }
+        return 0;
+    }
+
     // TickNeeds injures before reducing poison on each six-second needs tick.
     // Project that remaining injury without assuming food regeneration or a
     // future ward. This is a review decision only; it changes no player state.

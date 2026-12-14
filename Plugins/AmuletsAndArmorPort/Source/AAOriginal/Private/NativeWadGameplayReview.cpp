@@ -2486,6 +2486,8 @@ namespace
         double CampaignStepTime = -1.0;
         NativeWadRestReview::FWait CampaignManaWait;
         NativeWadRestReview::FHealingWait CampaignHealingWait;
+        int32 CampaignNourishmentType=0;
+        double CampaignNourishmentStarted=0.0;
         NativeWadSpellRetryReview::FRetry L60LavaRetry;
         TWeakObjectPtr<UWorld> L60LavaRetryWorld;
         int32 L60LavaRetryPoint = INDEX_NONE;
@@ -2700,6 +2702,7 @@ namespace
         void BeginCampaignMap(UWorld& Current, ANativeWadPlayer& Player)
         {
             PaladinRune5Step=INDEX_NONE;PaladinRune5StepTime=0.0;
+            CampaignNourishmentType=0;CampaignNourishmentStarted=0.0;
             PaladinJournalSupplyStep=INDEX_NONE;PaladinJournalCuresBefore=INDEX_NONE;
             bPaladinJournalSupplyDone=false;
             PaladinMacePickupAttempts=0;
@@ -10637,6 +10640,29 @@ namespace
             const double Now = Current.GetTimeSeconds();
             const bool bPaladinHealing=Step.Action==ECampaignAction::Rejuvenate && bNamedCampaign
                 && Player.GetCharacterClass()==NativeWadRules::PaladinClass;
+            if (bNamedCampaign && Player.GetCharacterClass()==NativeWadRules::PaladinClass
+                && (bPaladinHealing || Step.Action==ECampaignAction::ManaAtLeast))
+            {
+                const int32 Nourishment=NativeWadReviewRecoveryPolicy::SelectOwnedNourishment(
+                    Player.GetFood(),Player.GetWater(),NativeWadRules::MaxFood/2,
+                    [&](int32 Type){return Player.GetItemCount(Type);});
+                if (Nourishment)
+                {
+                    if (CampaignNourishmentType!=Nourishment)
+                    {
+                        CampaignNourishmentType=Nourishment;CampaignNourishmentStarted=Now;
+                        UE_LOG(LogTemp,Display,TEXT("L%d recovery uses owned nourishment %d through normal ready/use input: food %d water %d."),
+                            CampaignRoute->Map,Nourishment,Player.GetFood(),Player.GetWater());
+                    }
+                    if (Now-CampaignNourishmentStarted>15.0)
+                    { return Finish(&Player,TEXT("ordinary owned campaign food/drink input did not complete within fifteen seconds")); }
+                    ClearCampaignCombatMovement(Player);Stop(Player);
+                    if (Player.GetReadyItem()!=Nourishment || Player.IsInventoryOpen()) { ReadyCampaignItem(Player,Nourishment); }
+                    else { Press(Player,EKeys::LeftControl); }
+                    return true;
+                }
+                CampaignNourishmentType=0;
+            }
             if (CampaignStepTime < 0.0)
             {
                 CampaignStepTime = Now;
@@ -11791,13 +11817,9 @@ namespace
             }
             Stop(Player);SetCombatStrafe(Player,0);
             if (bCombatBacking) { SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false; }
-            int32 Nourishment=0;
-            if (Player.GetWater()<NativeWadRules::MaxFood/2&&Player.GetItemCount(246)>0) { Nourishment=246; }
-            else if (Player.GetFood()<NativeWadRules::MaxFood/2)
-            {
-                for (const int32 FoodType:{249,247,251,244})
-                { if (Player.GetItemCount(FoodType)>0) { Nourishment=FoodType;break; } }
-            }
+            const int32 Nourishment=NativeWadReviewRecoveryPolicy::SelectOwnedNourishment(
+                Player.GetFood(),Player.GetWater(),NativeWadRules::MaxFood/2,
+                [&](int32 Type){return Player.GetItemCount(Type);});
             if (Nourishment)
             {
                 if (Player.GetReadyItem()!=Nourishment||Player.IsInventoryOpen()) { ReadyCampaignItem(Player,Nourishment); }

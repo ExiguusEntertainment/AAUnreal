@@ -1,0 +1,8 @@
+[2026.12.14-10.47.45:795][603]LogAutomationCommandLine: Display: 	AAOriginal.WAD.Campaign.OwnedNourishmentSelection
+[2026.12.14-10.47.50:483][670]LogAutomationController: Sending RunTest OwnedNourishmentSelection to 6C3AEA4046AF47CA704F73ACE1A33E3A
+[2026.12.14-10.47.50:483][670]LogAutomationController: Display: Test Started. Name={OwnedNourishmentSelection} Path={AAOriginal.WAD.Campaign.OwnedNourishmentSelection}
+[2026.12.14-10.47.50:491][671]LogAutomationWorker: Received RunTests OwnedNourishmentSelection from EE05831346740807554BBEA4A8130C1D
+[2026.12.14-10.47.50:507][673]LogAutomationController: Display: Test Completed. Result={Success} Name={OwnedNourishmentSelection} Path={AAOriginal.WAD.Campaign.OwnedNourishmentSelection}
+[2026.12.14-10.47.50:507][673]LogAutomationController: BeginEvents: AAOriginal.WAD.Campaign.OwnedNourishmentSelection
+[2026.12.14-10.47.50:507][673]LogAutomationController: EndEvents: AAOriginal.WAD.Campaign.OwnedNourishmentSelection
+[2026.12.14-10.48.09:833][405]LogAutomationCommandLine: Display: ...Automation Test Queue Empty 292 tests performed.
