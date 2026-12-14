@@ -1,0 +1,51 @@
+LogInit: Command Line: /Game/Maps/WadTown?WadLoad=NativeWadCampaignTown1Review -game -unattended -nosound -NoEOS -NoZenAutoLaunch=127.0.0.1:8558 -nullrhi -WadReviewLogicalTownViewport -FixedSeed -benchmark -UseFixedTimeStep -FPS=60 -WadReviewPaladin -WadReviewFireWand -TestExit="Native WAD port review finished" -UserDir=F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinElmore60 -abslog=F:\lshields\UnrealAA\UnrealAA\Saved\Logs\Paladin-Elmore60.log -ExecCmds="AA.ExportNativeWadPortReview elmorepreparedchain F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-PaladinElmore60/Proof/Final.png 512" -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+[2026.12.14-10.36.47:489][  5]LogTemp: Display: Town preparation: quest 2 phase 0, wallet 6506, held -1, stock page 0, required type 0 page -1.
+[2026.12.14-10.36.49:425][315]LogTemp: Display: Verified campaign arrival at L64.
+[2026.12.14-10.37.28:505][974]LogTemp: Display: Verified the Blue Barbarian guarding L64's north passage.
+[2026.12.14-10.37.33:539][431]LogTemp: Display: Verified campaign arrival at L65.
+[2026.12.14-10.37.56:958][ 32]LogTemp: Display: Verified L65's first teleporter reaches its authored destination.
+[2026.12.14-10.37.57:197][143]LogTemp: Display: Verified L65's second teleporter reaches the exit lift area.
+[2026.12.14-10.37.58:005][503]LogTemp: Display: Verified L65's original lift lowers to the exit floor.
+[2026.12.14-10.37.59:189][586]LogTemp: Display: Verified campaign arrival at L34.
+[2026.12.14-10.38.15:059][578]LogTemp: Display: Verified the lighthouse stairway key.
+[2026.12.14-10.38.20:213][658]LogTemp: Display: Verified L34's first teleporter reaches the mountain passage.
+[2026.12.14-10.38.50:981][314]LogTemp: Display: Verified the player jumps over L34's lowered passage.
+[2026.12.14-10.38.52:653][ 51]LogTemp: Display: Verified L34's crusher is in its closing cycle.
+[2026.12.14-10.38.54:206][673]LogTemp: Display: WAD Paladin reached level 4. XP 95200, next 185000, max health 3880, max mana 3740.
+[2026.12.14-10.38.57:326][958]LogTemp: Display: Verified L34's original switch lowers the lighthouse exit floor.
+[2026.12.14-10.39.00:647][390]LogTemp: Display: Verified L34 clear crusher approach.
+[2026.12.14-10.39.00:693][409]LogTemp: Display: Verified L34 timed crusher probe.
+[2026.12.14-10.39.00:731][424]LogTemp: Display: Verified L34 timed crusher retreat.
+[2026.12.14-10.39.04:155][757]LogTemp: Display: Verified L34 concave corridor approach.
+[2026.12.14-10.39.05:343][254]LogTemp: Display: Verified L34's hidden switch opens the return passage.
+[2026.12.14-10.39.06:747][763]LogTemp: Display: Verified an authored lighthouse healing potion.
+[2026.12.14-10.39.07:113][892]LogTemp: Display: Verified L34's return teleporter reaches the lighthouse.
+[2026.12.14-10.39.34:891][934]LogTemp: Display: Verified the skeleton guarding L34's lowered gate.
+[2026.12.14-10.39.37:186][927]LogTemp: Display: Verified the skeleton beyond L34's glowers.
+[2026.12.14-10.39.37:974][ 84]LogTemp: Display: Verified campaign arrival at L151.
+[2026.12.14-10.39.41:065][975]LogTemp: Display: Verified the L151 cave key.
+[2026.12.14-10.39.47:448][593]LogTemp: Display: Verified campaign arrival at L152.
+[2026.12.14-10.40.07:547][932]LogTemp: Display: Verified the L152 reservoir key.
+[2026.12.14-10.40.08:030][132]LogTemp: Display: Verified L152's authored west-bank Feather Fall potion.
+[2026.12.14-10.40.08:362][268]LogTemp: Display: Verified L152 consumed one collected source Feather Fall potion through normal ready/use input; the descent is protected.
+[2026.12.14-10.40.08:362][268]LogTemp: Display: Verified protect the reservoir descent with its collected Feather Fall potion.
+[2026.12.14-10.40.08:433][299]LogTemp: Display: Verified L152's hidden switch lowers the reservoir floor.
+[2026.12.14-10.40.17:237][  7]LogTemp: Display: Verified campaign arrival at L153.
+[2026.12.14-10.40.17:239][  7]LogTemp: Display: Verified L153's closed entry lets carried flight expire before grounded traversal.
+[2026.12.14-10.41.31:132][435]LogTemp: Display: Verified the L153 eastern vault key.
+[2026.12.14-10.41.37:203][673]LogTemp: Display: Verified L153 door 107 fully opened: floor 32.00 ceiling 184.00; source gap 152.00, imported open ceiling 184.00.
+[2026.12.14-10.41.39:615][631]LogTemp: Display: Verified L153's first switch opens the passage to the key doors.
+[2026.12.14-10.41.39:868][735]LogTemp: Display: Verified L153 door 107 fully opened: floor 32.00 ceiling 184.00; source gap 152.00, imported open ceiling 184.00.
+[2026.12.14-10.41.44:561][463]LogTemp: Display: Verified L153's west switch combination reopens the gate.
+[2026.12.14-10.41.49:392][226]LogTemp: Display: Verified the L153 center vault key.
+[2026.12.14-10.41.54:854][161]LogTemp: Display: Verified L153's flight potion clears the Gargoyle corridor.
+[2026.12.14-10.41.55:560][426]LogTemp: Display: Verified L153's orb switch combination opens the vault.
+[2026.12.14-10.41.55:833][510]LogTemp: Display: Collected WAD item type 954. Count 1.
+[2026.12.14-10.41.55:836][511]LogTemp: Display: Verified the original Orb of Defense.
+[2026.12.14-10.41.56:724][818]LogTemp: Display: Verified L153's flight potion clears the return corridor.
+[2026.12.14-10.42.02:928][504]LogTemp: Display: Verified L153's flight ends before climbing the return stairs.
+[2026.12.14-10.42.06:618][740]LogTemp: Display: WAD Paladin reached level 5. XP 289520, next 312000, max health 4410, max mana 4200.
+[2026.12.14-10.42.06:691][740]LogTemp: Display: Verified campaign quest 2 turn-in: 0 gold, 150000 experience.
+[2026.12.14-10.42.06:723][740]LogTemp: Display: Prepared Elmore journey completed through original Store purchases and all six maps; stopping after Elmore Town return.
+[2026.12.14-10.42.06:724][740]LogTemp: Display: Native WAD port review finished
+[2026.12.14-10.42.06:725][741]LogExit: Display: **** TestExit: Native WAD port review finished ****
