@@ -1,0 +1,261 @@
+{
+	"decisions": [
+		{
+			"target_quest": 1,
+			"completed_replays": 0,
+			"state": 1,
+			"reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+			"deficit_copper": 0,
+			"wallet": 95,
+			"bank": 0,
+			"preparation":
+			{
+				"target_quest": 1,
+				"completed_replays": 0,
+				"decision": "Ready",
+				"reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+				"state": 1,
+				"wallet_copper": 95,
+				"bank_copper": 0,
+				"missing_cost_copper": 0,
+				"deficit_copper": 0,
+				"paid_copper": 910,
+				"withdrawn_copper": 0,
+				"items_bought": 4,
+				"healing_minima": "quest 1: 2 basic-or-better; quest 2: 12 Greater, 7 mana scrolls, 1 electric attack scroll and 4 Armor scrolls; quest 3: 6 Greater; quest 4: 20 Greater and 8 mana scrolls for Paladin, 4 for other classes; quest 5: 12 Greater and 6 mana scrolls; quest 6: 1 Greater, 14 invisibility scrolls and 2 Lava Walking potions for Paladin, 10 invisibility scrolls for other classes, and 6 electric attack scrolls",
+				"missing_items": []
+			}
+		},
+		{
+			"target_quest": 2,
+			"completed_replays": 0,
+			"state": 2,
+			"reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+			"deficit_copper": 3615,
+			"wallet": 2095,
+			"bank": 0,
+			"preparation":
+			{
+				"target_quest": 2,
+				"completed_replays": 0,
+				"decision": "ReplayEarlierQuest",
+				"reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+				"state": 2,
+				"wallet_copper": 2095,
+				"bank_copper": 0,
+				"missing_cost_copper": 5710,
+				"deficit_copper": 3615,
+				"paid_copper": 0,
+				"withdrawn_copper": 0,
+				"items_bought": 0,
+				"healing_minima": "quest 1: 2 basic-or-better; quest 2: 12 Greater, 7 mana scrolls, 1 electric attack scroll and 4 Armor scrolls; quest 3: 6 Greater; quest 4: 20 Greater and 8 mana scrolls for Paladin, 4 for other classes; quest 5: 12 Greater and 6 mana scrolls; quest 6: 1 Greater, 14 invisibility scrolls and 2 Lava Walking potions for Paladin, 10 invisibility scrolls for other classes, and 6 electric attack scrolls",
+				"missing_items": [
+					{
+						"type": 246,
+						"missing": 1,
+						"unit_price": 10,
+						"stock_tier": 0
+					},
+					{
+						"type": 801,
+						"missing": 10,
+						"unit_price": 300,
+						"stock_tier": 1
+					},
+					{
+						"type": 362,
+						"missing": 7,
+						"unit_price": 150,
+						"stock_tier": 0
+					},
+					{
+						"type": 370,
+						"missing": 1,
+						"unit_price": 450,
+						"stock_tier": 2
+					},
+					{
+						"type": 358,
+						"missing": 4,
+						"unit_price": 300,
+						"stock_tier": 0
+					}
+				]
+			}
+		},
+		{
+			"target_quest": 2,
+			"completed_replays": 1,
+			"state": 2,
+			"reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+			"deficit_copper": 1615,
+			"wallet": 4095,
+			"bank": 0,
+			"preparation":
+			{
+				"target_quest": 2,
+				"completed_replays": 1,
+				"decision": "ReplayEarlierQuest",
+				"reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+				"state": 2,
+				"wallet_copper": 4095,
+				"bank_copper": 0,
+				"missing_cost_copper": 5710,
+				"deficit_copper": 1615,
+				"paid_copper": 0,
+				"withdrawn_copper": 0,
+				"items_bought": 0,
+				"healing_minima": "quest 1: 2 basic-or-better; quest 2: 12 Greater, 7 mana scrolls, 1 electric attack scroll and 4 Armor scrolls; quest 3: 6 Greater; quest 4: 20 Greater and 8 mana scrolls for Paladin, 4 for other classes; quest 5: 12 Greater and 6 mana scrolls; quest 6: 1 Greater, 14 invisibility scrolls and 2 Lava Walking potions for Paladin, 10 invisibility scrolls for other classes, and 6 electric attack scrolls",
+				"missing_items": [
+					{
+						"type": 246,
+						"missing": 1,
+						"unit_price": 10,
+						"stock_tier": 0
+					},
+					{
+						"type": 801,
+						"missing": 10,
+						"unit_price": 300,
+						"stock_tier": 1
+					},
+					{
+						"type": 362,
+						"missing": 7,
+						"unit_price": 150,
+						"stock_tier": 0
+					},
+					{
+						"type": 370,
+						"missing": 1,
+						"unit_price": 450,
+						"stock_tier": 2
+					},
+					{
+						"type": 358,
+						"missing": 4,
+						"unit_price": 300,
+						"stock_tier": 0
+					}
+				]
+			}
+		},
+		{
+			"target_quest": 2,
+			"completed_replays": 2,
+			"state": 1,
+			"reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+			"deficit_copper": 0,
+			"wallet": 385,
+			"bank": 0,
+			"preparation":
+			{
+				"target_quest": 2,
+				"completed_replays": 2,
+				"decision": "Ready",
+				"reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+				"state": 1,
+				"wallet_copper": 385,
+				"bank_copper": 0,
+				"missing_cost_copper": 0,
+				"deficit_copper": 0,
+				"paid_copper": 5710,
+				"withdrawn_copper": 0,
+				"items_bought": 23,
+				"healing_minima": "quest 1: 2 basic-or-better; quest 2: 12 Greater, 7 mana scrolls, 1 electric attack scroll and 4 Armor scrolls; quest 3: 6 Greater; quest 4: 20 Greater and 8 mana scrolls for Paladin, 4 for other classes; quest 5: 12 Greater and 6 mana scrolls; quest 6: 1 Greater, 14 invisibility scrolls and 2 Lava Walking potions for Paladin, 10 invisibility scrolls for other classes, and 6 electric attack scrolls",
+				"missing_items": []
+			}
+		},
+		{
+			"target_quest": 3,
+			"completed_replays": 0,
+			"state": 1,
+			"reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+			"deficit_copper": 0,
+			"wallet": 385,
+			"bank": 0,
+			"preparation":
+			{
+				"target_quest": 3,
+				"completed_replays": 0,
+				"decision": "Ready",
+				"reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+				"state": 1,
+				"wallet_copper": 385,
+				"bank_copper": 0,
+				"missing_cost_copper": 0,
+				"deficit_copper": 0,
+				"paid_copper": 0,
+				"withdrawn_copper": 0,
+				"items_bought": 0,
+				"healing_minima": "quest 1: 2 basic-or-better; quest 2: 12 Greater, 7 mana scrolls, 1 electric attack scroll and 4 Armor scrolls; quest 3: 6 Greater; quest 4: 20 Greater and 8 mana scrolls for Paladin, 4 for other classes; quest 5: 12 Greater and 6 mana scrolls; quest 6: 1 Greater, 14 invisibility scrolls and 2 Lava Walking potions for Paladin, 10 invisibility scrolls for other classes, and 6 electric attack scrolls",
+				"missing_items": []
+			}
+		},
+		{
+			"target_quest": 4,
+			"completed_replays": 0,
+			"state": 2,
+			"reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+			"deficit_copper": 15,
+			"wallet": 5385,
+			"bank": 0,
+			"preparation":
+			{
+				"target_quest": 4,
+				"completed_replays": 0,
+				"decision": "ReplayEarlierQuest",
+				"reason": "real source minimum basket exceeds earned purse and bank; no supplies sold",
+				"state": 2,
+				"wallet_copper": 5385,
+				"bank_copper": 0,
+				"missing_cost_copper": 5400,
+				"deficit_copper": 15,
+				"paid_copper": 0,
+				"withdrawn_copper": 0,
+				"items_bought": 0,
+				"healing_minima": "quest 1: 2 basic-or-better; quest 2: 12 Greater, 7 mana scrolls, 1 electric attack scroll and 4 Armor scrolls; quest 3: 6 Greater; quest 4: 20 Greater and 8 mana scrolls for Paladin, 4 for other classes; quest 5: 12 Greater and 6 mana scrolls; quest 6: 1 Greater, 14 invisibility scrolls and 2 Lava Walking potions for Paladin, 10 invisibility scrolls for other classes, and 6 electric attack scrolls",
+				"missing_items": [
+					{
+						"type": 801,
+						"missing": 14,
+						"unit_price": 300,
+						"stock_tier": 1
+					},
+					{
+						"type": 362,
+						"missing": 8,
+						"unit_price": 150,
+						"stock_tier": 0
+					}
+				]
+			}
+		},
+		{
+			"target_quest": 4,
+			"completed_replays": 1,
+			"state": 1,
+			"reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+			"deficit_copper": 0,
+			"wallet": 1985,
+			"bank": 0,
+			"preparation":
+			{
+				"target_quest": 4,
+				"completed_replays": 1,
+				"decision": "Ready",
+				"reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+				"state": 1,
+				"wallet_copper": 1985,
+				"bank_copper": 0,
+				"missing_cost_copper": 0,
+				"deficit_copper": 0,
+				"paid_copper": 5400,
+				"withdrawn_copper": 0,
+				"items_bought": 22,
+				"healing_minima": "quest 1: 2 basic-or-better; quest 2: 12 Greater, 7 mana scrolls, 1 electric attack scroll and 4 Armor scrolls; quest 3: 6 Greater; quest 4: 20 Greater and 8 mana scrolls for Paladin, 4 for other classes; quest 5: 12 Greater and 6 mana scrolls; quest 6: 1 Greater, 14 invisibility scrolls and 2 Lava Walking potions for Paladin, 10 invisibility scrolls for other classes, and 6 electric attack scrolls",
+				"missing_items": []
+			}
+		}
+	]
+}

@@ -1,0 +1,4 @@
+﻿BuildCookRun time: 101.70 s
+BUILD SUCCESSFUL
+AutomationTool executed for 0h 1m 42s
+AutomationTool exiting with ExitCode=0 (Success)

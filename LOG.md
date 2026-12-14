@@ -1417,3 +1417,44 @@ The source geometry audit found generated Blue Wizards near the earlier foyer ap
 Pre-wave probe 107 passed from fresh 08's exact L41 arrival. Before door 158, HP 4398/4910 and MP 2508 survived three Frost fizzles and a full natural mana recovery behind geometry cover. Cast four succeeded; readiness recorded Frost 59.95 seconds, full 4910 HP and MP 3660. The live corridor wave, foyer, ambush and lift passed, then L44 and the original Temple Town return completed at 17:54:44 for 35 gold and 200000 XP. Lift exit was Frost 0, HP 4910 and MP 4342. A logged-frame lower bound of 70.15 simulated seconds confirms natural ward expiry; Blue Wizard 1002's projectile 4004 is Acid 500, while Dispel is 4007. No claim of ward coverage throughout. Owned healing and movement completed the passage.
 
 All 294 WAD tests now pass on the pre-wave candidate, with exact queue-empty completion and exit 0; Editor and packaged builds succeeded. Earned remainder 108 has completed Lost City and begun legitimate Destruction funding. No full fresh proof or final reload success is claimed yet.
+
+
+Earned remainder 108 completed Lost City at 17:58:24 UTC for 75 gold, then three actual Andrew funding returns and the full Destruction route through final Town Hall at 18:06:39 for 100 gold and 350000 XP. This closes both remaining quests for the pre-wave candidate in a separate earned continuation; fresh attempt 09 remains independent and in its Journal return. All seven staged quest goals now pass on the latest gameplay controller. The final checkbox remains open until a complete empty-profile campaign and separate-process same-build reload both pass. Source, executable and Pak files remain frozen at 28e21b99 for attempt 09.
+
+
+Fresh attempt 09 completed the Journal route at 18:09:35 UTC on frozen source 28e21b99: class 8, level 3, XP 62829, wallet 1005, all five original maps and actual Journal turn-in. The supported L31 defeat/revival/item recovery remained normal, and the original lift timing passed. The same character entered Andrew L25. Earned remainder 108 evidence is separately preserved with all 34 actual purchase receipts; it is not used as this fresh run's final proof.
+
+
+Fresh attempt 09 completed Andrew at 18:14:33 UTC for 20 gold and zero quest XP, following all L25/L20/L60 checks. The native Lavawalk cast succeeded on its first attempt in this run. Two distinct quests now pass continuously; the same character has started the actual funding replay before Elmore preparation. The candidate remains frozen at 28e21b99.
+
+
+Fresh attempt 09 completed its first Andrew funding return at 18:20:15 UTC. This replay exercised the exact retry boundary: fifteen actual Lavawalk fizzles, normal mana regeneration, then a successful sixteenth/final allowed cast at 18:19:58. The original 1500-mana spell applied and the route completed. No attempt/time budget or spell-roll rule was changed. This is actual gameplay coverage of final-success precedence, beyond its existing unit regression.
+
+
+Fresh attempt 09 completed the second Andrew funding return at 18:23:47 UTC, paid normal Elmore preparation and entered L64 at 18:23:48. Both real funding rewards are in the same continuous witness; two distinct quests remain complete while the six-map Elmore chain is underway. No source, executable or content changes occurred.
+
+
+Fresh attempt 09 completed Elmore through all six maps and the actual Orb of Defense turn-in at 18:27:33 UTC for 150000 XP. Three distinct quests now pass continuously, in addition to the two earned Andrew funding returns. Undead has continued through L231 into L75 on the same frozen executable/content.
+
+
+Fresh attempt 09 completed Undead at 18:29:07 UTC for the original 50 gold. Four distinct quests now pass continuously. The actual Temple preparation basket required another earned Andrew funding replay, so the same Paladin re-entered L25/L20; no money or supplies were supplied outside the ordinary rewards and Store ledger. The pre-wave L41 strategy remains ahead on frozen candidate 28e21b99.
+
+
+Fresh attempt 09 passed the new L41 pre-wave preparation and timed lift at full HP 5040, but stopped at L44 step 51 before Key 3. Elymas, all three guards, Notes 380 and the three-plate puzzle had passed. The actual player was still MOVE_Flying 5 near (-661.676,3090.025,27.005), blocked by the native 32-unit plinth edge at X -672. The old Walk marker assumed ground step-up even while potion 805 still owned flight. Four distinct quests / 22 maps / three real Andrew funding returns / one normal bootstrap were recorded; no final reload ran.
+
+Changed the three key approach/return markers to ordinary Fly targets 64/80/64, preserving the existing low-anchor walking fallback after real potion expiry. The 80-unit plinth marker permits normal upward input over the edge; the two 64-unit corridor markers remain within the grounded fallback limits. Added isolated diagnostics that can wait for natural flight expiry and measured grounded support before testing the same route, with no effect removal, movement-mode setter or position grant. Both active and expired-flight replays from the actual L44 arrival will be tested before another fresh campaign.
+
+
+L44 active-flight probes 109 and 112 passed the key plinth and full Temple return using real upward input. Natural-expiry probes 110 and 111 passed grounded plinth pickup and the observed closed gate, then failed at the final pit. The source audit established why: marker (384,2790,69) is above sector 34 floor -80, and the following leg has rises of 60/80 units. The existing walking predicate correctly rejects it before blocker combat. No local safe floor-0 bypass exists; a full route still needs actual flight or real jumping. The blocker-only patch did not resolve that resource case and is not claimed to.
+
+A source-supported reserve is available earlier: L75 generator 4 creates original potion 805 beside the two authored pit potions, with its original 60-second interval and stock limit 40. Added Paladin-only preparation to wait safely on the rim for actual stock, descend with the existing dose, collect a third real carried potion with normal E, and ascend. L44 can normally use that carried reserve when a flight-required leg outlasts the first two doses. No generator count, timer, shop tier, map, jump/flight physics or item effect is changed. The controlled expiry proof will be rerun using a genuinely earned reserve.
+
+
+L75 reserve replay 113 passed the real collection: the original pit had three available 805 pickups; ordinary E collected counts 1, 2 and 3 at 19:04:41, and Undead returned at 19:06:35. Source generator timing and stock are unchanged. Temple continuation 114 then exposed a separate L52 rest omission: Thing 228, a 700-melee Bad Knight already covered by optional travel control, remained close after guards 196/197 died. Rejuvenate then ManaAtLeast did not defend; no carried healing was used during the lethal interval despite fifteen Greater potions on arrival. Normal recovery suffered a second defeat, and the existing guard correctly stopped the run.
+
+Added bounded held-position combat against actual acquired, visible close melee attackers before Paladin L52 rest actions. Added normal use of an earned carried flight reserve for a genuinely flight-required L44 leg, before the inventory-based Fly healing branch can hijack potion readiness. The final pit marker uses normal upward flight to Z 128; source headroom was checked, and this clears the observed live creature without modifying collision. Temple replay 116 is testing the same earned three-dose Town 3 checkpoint before the isolated natural-expiry rerun. No full fresh or final reload success is claimed.
+
+
+Probe 116 completed Temple at 19:19:09 UTC with the real L75 three-dose reserve and the actual L52 Thing 228 defense branch exercised. Probe 115 then copied its unchanged L44 arrival and deliberately waited for natural flight expiry: grounded key-plinth pickup passed, gate 68 was observed closed and crossed through ordinary E, and the final pit used the last actually carried potion through normal readiness/use. It returned to Town at 19:21:34 for 35 gold and 200000 XP. This validates both active-flight and naturally expired-flight approaches with genuine earned renewal; it is not fresh full-campaign proof.
+
+All 294 WAD tests now pass on this exact candidate, with queue-empty completion and exit zero. Editor and packaged builds succeeded. Earned remainder 118 is separately in Lost City after one actual funding replay for Q5 preparation. The next fresh profile will run on the committed, frozen candidate and perform the independent same-build final reload only after campaign success.

@@ -1023,15 +1023,19 @@ namespace
         {ECampaignAction::Fly, {-446, 3040, 56}}, {ECampaignAction::Use, {-488, 3040, 62}},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 96}, {ECampaignAction::Fly, {-558, 3040, 55}},
         // Skirt the low hanging brazier instead of steering through it.
-        // The key plinth rises 32, within the native 44-unit step limit.
-        {ECampaignAction::Walk, {-600, 3090, 0}}, {ECampaignAction::Walk, {-714, 3090, 0}},
+        // Use normal upward flight input over the 32-unit key plinth while
+        // the potion remains active. The low-anchor ground fallback handles
+        // the same route through native step-up after the potion expires.
+        {ECampaignAction::Fly, {-600, 3090, 64}}, {ECampaignAction::Fly, {-714, 3090, 80}},
         {ECampaignAction::Pickup, {-702, 3090, 44}, NativeWadRules::ElmoreKey3, TEXT("the original L44 Key 3")},
-        {ECampaignAction::Walk, {-600, 3090, 0}},
+        {ECampaignAction::Fly, {-600, 3090, 64}},
         {ECampaignAction::CrossDoor, {-440, 3040, 62}, 96, TEXT("L44's Key 3 vault door on the way back"), {-552, 3040}},
         {ECampaignAction::Walk, {-352, 3040, 0}}, {ECampaignAction::Walk, {-352, 2930, 0}},
         {ECampaignAction::CrossDoor, {-352, 2808, 62}, 68, TEXT("L44 timed gate crossing"), {-352,2930}},
         {ECampaignAction::Fly, {-328, 2808, 64}}, {ECampaignAction::Fly, {208, 2544, 64}},
-        {ECampaignAction::Fly, {384, 2790, 69}}, {ECampaignAction::Fly, {384, 3088, 54}},
+        // Clear the live pit-side creature with ordinary flight height; the
+        // source ceilings along this leg leave room above its actual capsule.
+        {ECampaignAction::Fly, {384, 2790, 128}}, {ECampaignAction::Fly, {384, 3088, 54}},
         {ECampaignAction::UseLockedDoor, {384, 3104, 66}, 42, TEXT("L44 Key 3 opens the Town Hall passage")},
         {ECampaignAction::Walk, {384, 3166, 0}}, {ECampaignAction::Walk, {384, 3296, 0}},
     };
@@ -1868,8 +1872,9 @@ namespace
         {ECampaignAction::Pickup, {1742, 1303, 0}, NativeWadRules::FlyingPotion, TEXT("L75's authored flight potion in the pit")},
         {ECampaignAction::Fly, {1744, 1274, -1738}},
         {ECampaignAction::Pickup, {1724, 1283, 0}, NativeWadRules::FlyingPotion, TEXT("L75's second authored pit flight potion")},
+        {ECampaignAction::Pickup, {1744, 1302, 0}, NativeWadRules::FlyingPotion, TEXT("L75 flight reserve check")},
         {ECampaignAction::Fly, {1900, 1180, 50}},
-        {ECampaignAction::FlightEnded, {}, INDEX_NONE, TEXT("L75's two collected flight potions are carried out of the pit")},
+        {ECampaignAction::FlightEnded, {}, INDEX_NONE, TEXT("L75's collected flight potions are carried out of the pit")},
         {ECampaignAction::Walk, {1999, 1082, 0}}, {ECampaignAction::Walk, {2271, 1054, 0}},
         {ECampaignAction::Walk, {2435, 1186, 0}}, {ECampaignAction::Walk, {2511, 1510, 0}},
         {ECampaignAction::Walk, {2323, 1822, 0}}, {ECampaignAction::Walk, {2059, 1859, 0}},
@@ -2536,6 +2541,11 @@ namespace
         int32 L41LiftExitPoint = INDEX_NONE;
         bool bL44ClosedGateObserved = false;
         double L44ClosedGateWaitAt = -1.0;
+        double L44KeyFlightWaitAt = -1.0;
+        bool bL44KeyFlightExpiryObserved = false;
+        double L75FlightReserveWaitAt = -1.0;
+        int32 L52RestDefensePoint = INDEX_NONE;
+        double L52RestDefenseStarted = -1.0;
         double L31ReturnProbeStarted = -1.0;
         bool bL31ReturnProbeTraceLogged = false;
         bool bObservedStartupLiftTop = false;
@@ -2776,6 +2786,9 @@ namespace
             L52GateReplays = 0;
             L41LiftWardPreparation={};L41LiftPreparationStarted=-1.0;bL41LiftPrepared=false;
             L41LiftEntryPoint=L41LiftExitPoint=INDEX_NONE;
+            L44KeyFlightWaitAt=-1.0;bL44KeyFlightExpiryObserved=false;
+            L75FlightReserveWaitAt=-1.0;
+            L52RestDefensePoint=INDEX_NONE;L52RestDefenseStarted=-1.0;
             bL72WandVerified=false;
             L12OrbApproachStage = 0;
             L12OrbPickupWalk.Reset();L12OrbExitBend=0;bL12OrbPickupReturning=false;bL12OrbFlatReturn=false;
@@ -9168,6 +9181,25 @@ namespace
             {
                 Stop(Player);
                 SetFlightThrust(Player, false);
+                if (bNamedCampaign&&Player.GetCharacterClass()==NativeWadRules::PaladinClass
+                    &&CampaignRoute->Map==75&&Step.Index==NativeWadRules::FlyingPotion&&Player.GetItemCount(Step.Index)<2)
+                {
+                    int32 Available=0;
+                    for (TActorIterator<ANativeWadPickup> Item(Player.GetWorld());Item;++Item)
+                    { if (Item->GetItemType()==Step.Index&&Item->IsAvailable()
+                        &&FVector2D(Item->GetActorLocation()).Equals({1744,1302},64.0)
+                        &&Item->GetActorLocation().Z<Level.GetActorLocation().Z-1600.0) { ++Available; } }
+                    if (Available<3)
+                    {
+                        const double Now=Player.GetWorld()->GetTimeSeconds();
+                        if (L75FlightReserveWaitAt<0.0)
+                        { L75FlightReserveWaitAt=Now;UE_LOG(LogTemp,Display,TEXT("L75 Paladin waits on the rim for an actual generated flight reserve before spending the descent dose; source generator unchanged.")); }
+                        if (Now-L75FlightReserveWaitAt>90.0)
+                        { return Finish(&Player,TEXT("L75 original generated flight reserve did not appear within its bounded source interval")); }
+                        CampaignStepTime=-1.0;return false;
+                    }
+                    UE_LOG(LogTemp,Display,TEXT("L75 measured %d real available flight pickups in the pit before descent; collecting a third carried dose through ordinary E."),Available);
+                }
                 const bool bReservoirFeatherfall = CampaignRoute->Map == 152 && Step.Index == NativeWadRules::FeatherfallPotion;
                 if (bReservoirFeatherfall && !bCampaignActionStarted && Player.GetItemCount(Step.Index) <= 0)
                 { return Finish(&Player, TEXT("the L152 reservoir descent is missing its collected Feather Fall potion")); }
@@ -9297,6 +9329,22 @@ namespace
                         // Once the real potion expires, walk them normally;
                         // collision and native step limits still apply.
                         SetFlightThrust(Player, false);
+                        FCampaignAction GroundStep=Step;GroundStep.Action=ECampaignAction::Walk;
+                        if (auto* Blocker=CloseCampaignMeleePathBlocker(Player,GroundStep))
+                        {
+                            const double Now=Player.GetWorld()->GetTimeSeconds();
+                            if (RouteCombatTarget.Get()!=Blocker)
+                            {
+                                RouteCombatTarget=Blocker;RouteCombatStarted=Now;
+                                UE_LOG(LogTemp,Display,TEXT("L44 grounded flight fallback at step %d handles actual swept blocker %s through normal held-position melee; original destination retained."),
+                                    NextPoint,*Blocker->GetActorNameOrLabel());
+                            }
+                            if (Now-RouteCombatStarted>90.0)
+                            { return Finish(&Player,TEXT("L44 grounded flight fallback could not clear its actual melee blocker within ninety seconds")); }
+                            FightCampaignEncounter(Player,*Blocker,true);
+                            return false;
+                        }
+                        RouteCombatTarget.Reset();
                         return WalkTo(Player, FVector2D(Step.Target), Step.Index > 0 ? Step.Index : 0.0);
                     }
                 }
@@ -9335,6 +9383,20 @@ namespace
                     // rune-entry frames. Do not strand a partial control spell.
                     if (Player.GetRunes() == TEXT("2") || Player.GetRunes() == TEXT("25"))
                     { Press(Player, EKeys::BackSpace); return false; }
+                }
+                // Complete required potion readiness before the generic Fly
+                // healing branch can interpret its open inventory as healing.
+                if (CampaignRoute->Map==44&&!Player.CanFly()&&Player.GetItemCount(NativeWadRules::FlyingPotion)>0)
+                {
+                    Stop(Player);ClearCampaignCombatMovement(Player);SetFlightThrust(Player,false);
+                    if (Player.GetReadyItem()!=NativeWadRules::FlyingPotion||Player.IsInventoryOpen())
+                    { ReadyCampaignItem(Player,NativeWadRules::FlyingPotion); }
+                    else
+                    {
+                        UE_LOG(LogTemp,Display,TEXT("L44 renews required flight at step %d using an actually carried potion; %d owned before normal use."),NextPoint,Player.GetItemCount(NativeWadRules::FlyingPotion));
+                        Press(Player,EKeys::LeftControl);
+                    }
+                    return false;
                 }
                 const int32 HealBelow = CampaignRoute->Map == 72 ? Player.GetMaxHealth() * 3 / 4 : 2300;
                 if (CampaignRoute->Map == 40 && Player.GetHealth() < 2600
@@ -9720,6 +9782,9 @@ namespace
             }
             case ECampaignAction::Pickup:
             {
+                if (CampaignRoute->Map==75&&Step.Label&&FCString::Strcmp(Step.Label,TEXT("L75 flight reserve check"))==0
+                    &&(!bNamedCampaign||Player.GetCharacterClass()!=NativeWadRules::PaladinClass
+                        ||Player.GetItemCount(NativeWadRules::FlyingPotion)>=3)) { return true; }
                 FVector Position = Step.Target;
                 if (Position.Z == 0.0)
                 {
@@ -10887,6 +10952,19 @@ namespace
                 else { Press(Player,EKeys::LeftControl);L40ReturnInvisibilityUseAt=Current.GetTimeSeconds(); }
                 return true;
             }
+            if (FParse::Param(FCommandLine::Get(),TEXT("WadReviewL44KeyFlightExpiry"))&&CampaignRoute->Map==44
+                &&Step.Action==ECampaignAction::Fly&&Step.Target.Equals(FVector(-600,3090,64),0.1)
+                &&!bL44KeyFlightExpiryObserved)
+            {
+                const double WaitNow=Current.GetTimeSeconds();
+                if (L44KeyFlightWaitAt<0.0) { L44KeyFlightWaitAt=WaitNow; }
+                if (WaitNow-L44KeyFlightWaitAt>70.0)
+                { return Finish(&Player,TEXT("L44 natural key-approach flight expiry exceeded its bounded observation")); }
+                Stop(Player);ClearCampaignCombatMovement(Player);SetFlightThrust(Player,false);
+                if (Player.CanFly()||!Player.GetCharacterMovement()->IsMovingOnGround()) { return true; }
+                bL44KeyFlightExpiryObserved=true;
+                UE_LOG(LogTemp,Display,TEXT("Observed natural flight expiry and grounded support before L44's key plinth; testing original step-up, no effect or position changes supplied."));
+            }
             if (FParse::Param(FCommandLine::Get(),TEXT("WadReviewL44ClosedGate"))&&CampaignRoute->Map==44
                 &&Step.Action==ECampaignAction::CrossDoor&&Step.Index==68&&!bL44ClosedGateObserved)
             {
@@ -10901,6 +10979,30 @@ namespace
                 UE_LOG(LogTemp,Display,TEXT("Observed L44 return gate 68 fully closed after ordinary waiting; original notes and Key 3 retained. Testing normal E/open/cross, no sector or player state supplied."));
             }
             bool LiftPreparationHandled=false;
+            if (bNamedCampaign&&CampaignRoute->Map==52&&Player.GetCharacterClass()==NativeWadRules::PaladinClass
+                &&(Step.Action==ECampaignAction::Rejuvenate||Step.Action==ECampaignAction::ManaAtLeast))
+            {
+                ANativeWadGuardian* Attacker=nullptr;double Closest=FMath::Square(144.0);
+                for (TActorIterator<ANativeWadGuardian> Enemy(&Current);Enemy;++Enemy)
+                {
+                    const double Distance=FVector::DistSquared2D(Player.GetActorLocation(),Enemy->GetActorLocation());
+                    if (!Enemy->IsDefeated()&&!Enemy->IsHidden()&&Enemy->HasAcquiredTarget()&&Enemy->CanSeePlayer(Player)
+                        &&Enemy->GetEncounterProfile().MeleeDamage>0&&Distance<Closest
+                        &&FMath::Abs(Enemy->GetActorLocation().Z-Player.GetActorLocation().Z)<54.0)
+                    { Attacker=*Enemy;Closest=Distance; }
+                }
+                if (Attacker)
+                {
+                    if (L52RestDefensePoint!=NextPoint)
+                    { L52RestDefensePoint=NextPoint;L52RestDefenseStarted=Current.GetTimeSeconds(); }
+                    if (Current.GetTimeSeconds()-L52RestDefenseStarted>90.0)
+                    { return Finish(&Player,TEXT("L52 close-attacker defense before rest exceeded ninety seconds")); }
+                    if (RouteCombatTarget.Get()!=Attacker)
+                    { RouteCombatTarget=Attacker;UE_LOG(LogTemp,Display,TEXT("L52 rest step %d defends against actual close attacker %s with normal held-position combat before regeneration."),NextPoint,*Attacker->GetActorNameOrLabel()); }
+                    FightCampaignEncounter(Player,*Attacker,true);CampaignStepTime=-1.0;return true;
+                }
+                if (L52RestDefensePoint==NextPoint) { RouteCombatTarget.Reset();ClearCampaignCombatMovement(Player); }
+            }
             if (!PreparePaladinL41Lift(Current,**Level,Player,Step,LiftPreparationHandled)) { return false; }
             if (LiftPreparationHandled) { return true; }
             const bool bLiftWindow=CampaignRoute->Map==41
@@ -11310,6 +11412,9 @@ namespace
             }
             if (bEnteredNextPortal || TickCampaignAction(**Level, Player, Step))
             {
+                if (CampaignRoute->Map==44&&Step.Action==ECampaignAction::Fly&&FMath::Abs(Step.Target.Y-3090.0)<0.1)
+                { UE_LOG(LogTemp,Display,TEXT("L44 key approach step %d reached %s at %s, actual flight %d, movement mode %d."),
+                    NextPoint,*Step.Target.ToCompactString(),*Player.GetActorLocation().ToCompactString(),Player.CanFly(),int32(Player.GetCharacterMovement()->MovementMode)); }
                 if (CampaignRoute->Map==41&&bL41LiftPrepared&&NextPoint==L41LiftExitPoint)
                 { UE_LOG(LogTemp,Display,TEXT("L41 original lift exit reached with actual Frost %.2f seconds, HP %d/%d, MP %d/%d."),
                     Player.GetOwnedEffectRemaining(TEXT("spell:94")),Player.GetHealth(),Player.GetMaxHealth(),Player.GetMana(),Player.GetMaxMana()); }
@@ -19697,7 +19802,8 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
             ||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13"))
             ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadPaladinL41LiftApproachReview")) { return false; }
     }
-    if (FParse::Param(FCommandLine::Get(),TEXT("WadReviewL44ClosedGate")))
+    if (FParse::Param(FCommandLine::Get(),TEXT("WadReviewL44ClosedGate"))
+        ||FParse::Param(FCommandLine::Get(),TEXT("WadReviewL44KeyFlightExpiry")))
     {
         FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
         if (Mode!=TEXT("campaignl44chain")||!FParse::Param(FCommandLine::Get(),TEXT("WadReviewNamedTactics"))

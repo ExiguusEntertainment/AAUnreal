@@ -1,0 +1,19 @@
+﻿[2026.12.14-18.39.55:694][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L44.
+[2026.12.14-18.40.09:827][484]LogTemp: Display: Verified L44's first potion reaches the high stairway.
+[2026.12.14-18.40.11:550][326]LogTemp: Display: Verified L44's high stairway guard approach.
+[2026.12.14-18.40.11:687][379]LogTemp: Display: Verified L44's western guard approach.
+[2026.12.14-18.40.11:689][380]LogTemp: Display: Verified L44's eastern guard approach.
+[2026.12.14-18.40.14:995][ 37]LogTemp: Display: Verified L44 three pressure plates raise gate 68.
+[2026.12.14-18.40.19:850][897]LogTemp: Display: Observed natural flight expiry and grounded support before L44's key plinth; testing original step-up, no effect or position changes supplied.
+[2026.12.14-18.40.19:905][932]LogTemp: Display: L44 key approach step 50 reached V(X=-600.00, Y=3090.00, Z=64.00) at V(X=-596.69, Y=3086.43, Z=29.15), actual flight 0, movement mode 1.
+[2026.12.14-18.40.19:992][985]LogTemp: Display: L44 key approach step 51 reached V(X=-714.00, Y=3090.00, Z=80.00) at V(X=-709.34, Y=3089.86, Z=61.08), actual flight 0, movement mode 1.
+[2026.12.14-18.40.19:994][986]LogTemp: Display: Verified the original L44 Key 3.
+[2026.12.14-18.40.20:075][ 36]LogTemp: Display: L44 key approach step 53 reached V(X=-600.00, Y=3090.00, Z=64.00) at V(X=-604.87, Y=3089.99, Z=29.15), actual flight 0, movement mode 1.
+[2026.12.14-18.40.20:308][177]LogTemp: Display: Verified L44's Key 3 vault door on the way back.
+[2026.12.14-18.40.20:484][271]LogTemp: Display: Observed L44 return gate 68 fully closed after ordinary waiting; original notes and Key 3 retained. Testing normal E/open/cross, no sector or player state supplied.
+[2026.12.14-18.40.20:676][368]LogTemp: Display: Verified L44 timed gate crossing.
+[2026.12.14-18.40.23:865][395]LogTemp: Display: Movement driver walking=0 strafe=0 backing=0 inventory=0 mode=1 velocity=V(0) pending=V(0) detour=none after=none control=P=0.000000 Y=-26.103411 R=0.000000
+[2026.12.14-18.40.23:865][395]LogTemp: Display: Movement environment sector=0 current=X=0.000 Y=0.000.
+[2026.12.14-18.40.23:865][396]LogTemp: Display: Campaign movement at Z29.15 hit CollisionCylinder on NativeWadGuardian_19 at V(X=213.75, Y=2547.69, Z=28.94) (center V(X=228.59, Y=2549.93, Z=28.65), extent V(X=15.00, Y=15.00, Z=38.00), normal V(X=-0.99, Y=-0.15)). Jump peak Z0.00.
+[2026.12.14-18.40.23:865][396]LogTemp: Error: Native WAD walk review failed at stage 0, point 60 (X=203.769 Y=2546.073 Z=29.150): L44 step 60 timed out waiting for action 20 toward V(X=384.00, Y=2790.00, Z=69.00)
+[2026.12.14-18.40.23:866][397]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

@@ -1,0 +1,18 @@
+{
+    "pid":  36516,
+    "name":  "L44Grounded111",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL44Grounded111",
+    "map":  "/Game/Maps/L44?WadLoad=NativeWadCampaignL44Review",
+    "mode":  "campaignl44chain",
+    "copiedFrom":  "Loop13-Paladin-Full-20261214-09Profile",
+    "startedUtc":  "2026-12-14T18:44:06.6357700Z",
+    "source":  "28e21b992224ed7493d93b5cc4d99865a5cc02e3",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+                           "-WadReviewNamedTactics",
+                           "-WadReviewL44KeyFlightExpiry",
+                           "-WadReviewL44ClosedGate"
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "AA49BC96D470938BFCECE29C8BFCCF258F06245103A8D3FD7891BC1BCD39B323"
+}

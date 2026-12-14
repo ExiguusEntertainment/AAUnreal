@@ -1,0 +1,18 @@
+{
+    "pid":  41020,
+    "name":  "L44EarnedReserveExpiry115",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL44EarnedReserveExpiry115",
+    "map":  "/Game/Maps/L44?WadLoad=NativeWadCampaignL44Review",
+    "mode":  "campaignl44chain",
+    "copiedFrom":  "Loop13-PaladinTempleReserve116",
+    "startedUtc":  "2026-12-14T19:20:53.5273144Z",
+    "source":  "28e21b992224ed7493d93b5cc4d99865a5cc02e3",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+                           "-WadReviewNamedTactics",
+                           "-WadReviewL44KeyFlightExpiry",
+                           "-WadReviewL44ClosedGate"
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "DEB5F1D3F717E611CCE8F8B6055ED04C18952F10F5D0E7D4ADCD3BEBE1E2D3A8"
+}

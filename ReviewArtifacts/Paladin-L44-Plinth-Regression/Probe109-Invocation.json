@@ -1,0 +1,16 @@
+{
+    "pid":  41968,
+    "name":  "L44Plinth109",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinL44Plinth109",
+    "map":  "/Game/Maps/L44?WadLoad=NativeWadCampaignL44Review",
+    "mode":  "campaignl44chain",
+    "copiedFrom":  "Loop13-Paladin-Full-20261214-09Profile",
+    "startedUtc":  "2026-12-14T18:39:46.8376225Z",
+    "source":  "28e21b992224ed7493d93b5cc4d99865a5cc02e3",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+                           "-WadReviewNamedTactics"
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "C32FC63054388767E2641F98934F8DC830AD395869D37BC760FCA4E441815B45"
+}

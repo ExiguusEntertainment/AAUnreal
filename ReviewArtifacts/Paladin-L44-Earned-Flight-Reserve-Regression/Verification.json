@@ -1,0 +1,57 @@
+﻿{
+    "passed":  true,
+    "scope":  "Focused natural-expiry L44 replay from actual116 arrival carrying three legitimately earned flight potions; full Temple return passed. Reserve lineage comes from113 original L75 collection through116.",
+    "source_commit_at_launch":  "28e21b992224ed7493d93b5cc4d99865a5cc02e3",
+    "tested_working_tree":  true,
+    "source_diff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "native_module_sha256":  "DEB5F1D3F717E611CCE8F8B6055ED04C18952F10F5D0E7D4ADCD3BEBE1E2D3A8",
+    "invocation_sha256":  "76056B1E2107E66C9E93EEBB3EA92A8CD45CC5B4F0C4F7307AFE0C13A1BBE04A",
+    "checkpoint_bridges":  [
+                               {
+                                   "scope":  "L75 earned reserve to Temple",
+                                   "original":  "Saved/Loop13-PaladinL75Reserve113/Saved/SaveGames/NativeWadCampaignTown3Review.sav",
+                                   "original_sha256":  "9731C1471935BED4C065789C983FC94E45E8FF3C0286AD5F50568474940AB62F",
+                                   "copied":  "Saved/Loop13-PaladinTempleReserve116/Saved/SaveGames/NativeWadCampaignTown3Review.sav",
+                                   "copied_sha256":  "9731C1471935BED4C065789C983FC94E45E8FF3C0286AD5F50568474940AB62F"
+                               },
+                               {
+                                   "scope":  "Temple L44 arrival to expiry replay",
+                                   "original":  "Saved/Loop13-PaladinTempleReserve116/Saved/SaveGames/NativeWadCampaignL44Review.sav",
+                                   "original_sha256":  "E7317815EFD7565AEE651884348F73DF125E07BFC53B7F4F80A442B4A36B3EE7",
+                                   "copied":  "Saved/Loop13-PaladinL44EarnedReserveExpiry115/Saved/SaveGames/NativeWadCampaignL44Review.sav",
+                                   "copied_sha256":  "E7317815EFD7565AEE651884348F73DF125E07BFC53B7F4F80A442B4A36B3EE7"
+                               }
+                           ],
+    "original_l75_actual805_pickup_counts":  [
+                                                 1,
+                                                 2,
+                                                 3
+                                             ],
+    "native_generator_rules_changed":  false,
+    "l44_arrival_carried_flight805":  3,
+    "normal_flight_item805_uses":  3,
+    "natural_expiry_observed":  true,
+    "key_marker_actual_flight":  0,
+    "key_marker_movement_mode":  1,
+    "key3_collected":  true,
+    "closed_gate68_observed_utc":  "2026-12-14T19:21:32.279Z",
+    "closed_gate68_crossed_normally":  true,
+    "step60_actual_owned_potion_before_use":  1,
+    "step60_normal_use_utc":  "2026-12-14T19:21:32.970Z",
+    "step60_review_flight_marker_z":  128,
+    "effect_or_player_state_forged":  false,
+    "town4_turnin_utc":  "2026-12-14T19:21:34.058Z",
+    "reward_gold":  35,
+    "reward_experience":  200000,
+    "final_town4_save":  "Saved/Loop13-PaladinL44EarnedReserveExpiry115/Saved/SaveGames/NativeWadCampaignTown4Review.sav",
+    "final_town4_sha256":  "C368A8A4376FBFDE19F723F08CE6D3926BE8502474DA6358B20F43308B10F3F2",
+    "automation_tests":  294,
+    "automation_successes":  294,
+    "automation_failures":  0,
+    "automation_exit_status":  0,
+    "package_build_succeeded":  true,
+    "process_exited_normally":  true,
+    "fresh_campaign_complete":  false,
+    "final_reload_verified":  false,
+    "remainder118_result_claimed":  false
+}

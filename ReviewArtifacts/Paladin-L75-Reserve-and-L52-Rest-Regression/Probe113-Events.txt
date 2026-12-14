@@ -1,0 +1,15 @@
+﻿[2026.12.14-19.04.32:215][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L75.
+[2026.12.14-19.04.35:265][230]LogTemp: Display: L75 Paladin waits on the rim for an actual generated flight reserve before spending the descent dose; source generator unchanged.
+[2026.12.14-19.04.40:372][601]LogTemp: Display: WAD generator 4 released item 805 (1/40).
+[2026.12.14-19.04.40:375][601]LogTemp: Display: L75 measured 3 real available flight pickups in the pit before descent; collecting a third carried dose through ordinary E.
+[2026.12.14-19.04.40:378][602]LogTemp: Display: L75 measured 3 real available flight pickups in the pit before descent; collecting a third carried dose through ordinary E.
+[2026.12.14-19.04.40:380][603]LogTemp: Display: L75 measured 3 real available flight pickups in the pit before descent; collecting a third carried dose through ordinary E.
+[2026.12.14-19.04.41:685][185]LogTemp: Display: Collected WAD item type 805. Count 1.
+[2026.12.14-19.04.41:725][203]LogTemp: Display: Collected WAD item type 805. Count 2.
+[2026.12.14-19.04.41:730][205]LogTemp: Display: Collected WAD item type 805. Count 3.
+[2026.12.14-19.04.48:165][202]LogTemp: Display: WAD generator 4 released item 805 (2/40).
+[2026.12.14-19.04.57:276][803]LogTemp: Display: WAD generator 4 released item 805 (3/40).
+[2026.12.14-19.04.59:531][261]LogTemp: Display: Verified campaign arrival at L10.
+[2026.12.14-19.05.09:653][378]LogTemp: Display: Verified campaign arrival at L12.
+[2026.12.14-19.06.35:142][468]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.
+[2026.12.14-19.06.35:142][468]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

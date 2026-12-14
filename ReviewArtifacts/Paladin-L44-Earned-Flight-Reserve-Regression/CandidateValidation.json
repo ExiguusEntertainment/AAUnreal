@@ -1,0 +1,18 @@
+﻿{
+    "scope":  "Exact candidate used by probes115/116; separate validation does not change historical failed-probe outcomes.",
+    "native_module_sha256":  "DEB5F1D3F717E611CCE8F8B6055ED04C18952F10F5D0E7D4ADCD3BEBE1E2D3A8",
+    "automation_log":  "Saved/Logs/Paladin-FlightReserveRest-Automation.log",
+    "automation_tests":  294,
+    "automation_successes":  294,
+    "automation_failures":  0,
+    "queue_empty_verified":  true,
+    "automation_exit_status":  0,
+    "editor_build_log":  "Saved/Logs/Paladin-TempleRestDefense-Build.log",
+    "editor_build_succeeded":  true,
+    "package_build_log":  "Saved/Logs/Paladin-FlightReserveRest-StageUAT.log",
+    "package_build_succeeded":  true,
+    "forced_natural_expiry_and_closed_gate_probe115_passed":  true,
+    "l52_actual_rest_defense_and_temple_probe116_passed":  true,
+    "fresh_campaign_complete":  false,
+    "final_reload_verified":  false
+}

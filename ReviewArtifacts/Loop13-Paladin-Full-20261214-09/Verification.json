@@ -1,0 +1,197 @@
+﻿{
+    "passed":  false,
+    "complete":  false,
+    "scope":  "Failed single empty-profile packaged attempt09 completed four distinct quests and22 unique maps, then stalled alive at L44 key plinth while Flying mode remained active.",
+    "source_commit":  "28e21b992224ed7493d93b5cc4d99865a5cc02e3",
+    "executable_sha256":  "5A47F1439BCA8D5E269331F1253B97004BD242B8C6638D8A1FB76D7DDDFC80B1",
+    "original_records":  [
+                             {
+                                 "file":  "Invocation.json",
+                                 "sha256":  "BA68670B784ED3624ECCAFFEA9C056225ADC49D1F1D6201F40A1F8E016565E73"
+                             },
+                             {
+                                 "file":  "Campaign-process.json",
+                                 "sha256":  "62AC9D4FBD2690390A6B78D2C57FECA9BAF00CC6D6E841CBF241DE993EF69D12"
+                             },
+                             {
+                                 "file":  "Campaign-preparation.json",
+                                 "sha256":  "EA72E1B3DB6524AB57730692CFDF00C004C25861A12572962872DA576A3EE0EB"
+                             },
+                             {
+                                 "file":  "Loop13-campaign-state.json",
+                                 "sha256":  "055D54F69E1AAE7B71A287EF12BE26B5772DBFAD0CBA34D12097C698C4C5CFBB"
+                             }
+                         ],
+    "typed_state_schema":  3,
+    "typed_state_passed":  false,
+    "typed_state_complete":  false,
+    "typed_state_error":  "",
+    "terminal_log_error_documented_separately":  true,
+    "bootstrap_named_begin_loads":  1,
+    "distinct_completed_quests":  [
+                                      0,
+                                      1,
+                                      2,
+                                      3
+                                  ],
+    "distinct_completed_quest_count":  4,
+    "total_successful_returns":  7,
+    "additional_andrew_funding_returns":  3,
+    "unique_map_count":  22,
+    "observed_maps":  [
+                          30,
+                          301,
+                          531,
+                          31,
+                          22,
+                          25,
+                          20,
+                          60,
+                          25,
+                          20,
+                          60,
+                          25,
+                          20,
+                          60,
+                          64,
+                          65,
+                          34,
+                          151,
+                          152,
+                          153,
+                          231,
+                          75,
+                          10,
+                          12,
+                          25,
+                          20,
+                          60,
+                          51,
+                          52,
+                          41,
+                          44
+                      ],
+    "returns":  [
+                    {
+                        "quest":  0,
+                        "run":  0,
+                        "succeeded":  true,
+                        "gold_reward":  10,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  1,
+                        "run":  1,
+                        "succeeded":  true,
+                        "gold_reward":  20,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  1,
+                        "run":  2,
+                        "succeeded":  true,
+                        "gold_reward":  20,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  1,
+                        "run":  3,
+                        "succeeded":  true,
+                        "gold_reward":  20,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  2,
+                        "run":  4,
+                        "succeeded":  true,
+                        "gold_reward":  0,
+                        "xp_reward":  150000,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  3,
+                        "run":  5,
+                        "succeeded":  true,
+                        "gold_reward":  50,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    },
+                    {
+                        "quest":  1,
+                        "run":  6,
+                        "succeeded":  true,
+                        "gold_reward":  20,
+                        "xp_reward":  0,
+                        "objective_count_before":  1,
+                        "objective_count_after":  0
+                    }
+                ],
+    "l41_prewave_preparation_passed":  true,
+    "l41_readiness_frost_seconds":  59.95,
+    "l41_readiness_health":  4746,
+    "l41_readiness_max_health":  5040,
+    "l41_lift_exit_frost_seconds":  0,
+    "l41_lift_exit_health":  5040,
+    "l41_lift_exit_max_health":  5040,
+    "l41_lift_exit_mana":  3894,
+    "l44_three_guard_approaches_verified":  true,
+    "elymas_defeated_utc":  "2026-12-14T18:33:31.117Z",
+    "notes380_collected_utc":  "2026-12-14T18:33:31.137Z",
+    "three_plate_gate68_verified_utc":  "2026-12-14T18:33:31.942Z",
+    "temple_town_return_verified":  false,
+    "terminal_map":  44,
+    "terminal_point":  51,
+    "terminal_action":  "Walk",
+    "terminal_target":  [
+                            -714,
+                            3090
+                        ],
+    "terminal_position":  [
+                              -661.676,
+                              3090.025,
+                              27.005
+                          ],
+    "movement_mode":  5,
+    "movement_mode_name":  "MOVE_Flying",
+    "player_alive_at_stop":  true,
+    "blocking_actor":  "NativeWadLevel_0",
+    "blocking_component":  "BoxComponent_330",
+    "blocking_impact":  [
+                            -671.75,
+                            3090.03,
+                            29.31
+                        ],
+    "blocking_box_center":  [
+                                -672,
+                                3088.5,
+                                16
+                            ],
+    "blocking_box_extent":  [
+                                0.25,
+                                47.5,
+                                16
+                            ],
+    "plinth_edge_height":  32,
+    "failure_checkpoint_saved":  false,
+    "settled_player_save_guard_retained":  true,
+    "terminal_error":  "L44 step 51 timed out waiting for action 1 toward V(X=-714.00, Y=3090.00)",
+    "terminal_error_utc":  "2026-12-14T18:33:35.563Z",
+    "actual_l44_arrival_for109_110":  "Saved/Loop13-Paladin-Full-20261214-09Profile/Saved/SaveGames/NativeWadCampaignL44Review.sav",
+    "l44_arrival_sha256":  "3E0599C7EE9FF729A54E0A9242AF1DCA6945A5D1F7FB614C82088D8E27F7D131",
+    "l44_arrival_modified":  false,
+    "new64_80_64flight_markers_verified_here":  false,
+    "natural_flight_expiry_variant_verified_here":  false,
+    "fresh_campaign_complete":  false,
+    "final_reload_verified":  false,
+    "process_exited_normally":  true
+}

@@ -1,0 +1,14 @@
+﻿[2026.12.14-19.21.02:432][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L44.
+[2026.12.14-19.21.17:891][759]LogTemp: Display: Used WAD flight item 805 for 57.14 seconds.
+[2026.12.14-19.21.24:260][520]LogTemp: Display: Used WAD flight item 805 for 57.14 seconds.
+[2026.12.14-19.21.31:472][949]LogTemp: Display: Observed natural flight expiry and grounded support before L44's key plinth; testing original step-up, no effect or position changes supplied.
+[2026.12.14-19.21.31:541][984]LogTemp: Display: L44 key approach step 50 reached V(X=-600.00, Y=3090.00, Z=64.00) at V(X=-596.70, Y=3086.43, Z=29.15), actual flight 0, movement mode 1.
+[2026.12.14-19.21.31:642][ 36]LogTemp: Display: L44 key approach step 51 reached V(X=-714.00, Y=3090.00, Z=80.00) at V(X=-709.34, Y=3089.86, Z=61.09), actual flight 0, movement mode 1.
+[2026.12.14-19.21.31:645][ 39]LogTemp: Display: Verified the original L44 Key 3.
+[2026.12.14-19.21.31:742][ 88]LogTemp: Display: L44 key approach step 53 reached V(X=-600.00, Y=3090.00, Z=64.00) at V(X=-604.87, Y=3089.99, Z=29.15), actual flight 0, movement mode 1.
+[2026.12.14-19.21.32:279][323]LogTemp: Display: Observed L44 return gate 68 fully closed after ordinary waiting; original notes and Key 3 retained. Testing normal E/open/cross, no sector or player state supplied.
+[2026.12.14-19.21.32:969][648]LogTemp: Display: L44 renews required flight at step 60 using an actually carried potion; 1 owned before normal use.
+[2026.12.14-19.21.32:970][649]LogTemp: Display: Used WAD flight item 805 for 57.14 seconds.
+[2026.12.14-19.21.33:572][939]LogTemp: Display: Verified L44 Key 3 opens the Town Hall passage.
+[2026.12.14-19.21.34:058][ 27]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.
+[2026.12.14-19.21.34:059][ 28]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

@@ -1,0 +1,105 @@
+﻿{
+    "scope":  "Active-flight probe109 fully passed; natural-expiry probe110 passed plinth/Key3/closed gate but later failed actual guardian obstruction. Both outcomes preserved separately.",
+    "cases":  [
+                  {
+                      "probe":  "Probe109",
+                      "passed":  true,
+                      "scope":  "Focused replay of unchanged fresh09 L44 arrival, not fresh continuity",
+                      "source_commit":  "28e21b992224ed7493d93b5cc4d99865a5cc02e3",
+                      "tested_working_tree":  true,
+                      "source_diff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                      "native_module_sha256":  "C32FC63054388767E2641F98934F8DC830AD395869D37BC760FCA4E441815B45",
+                      "invocation_sha256":  "E976CC09BC47A0BD51364E888114CAF84E0DA72F3C3A90DA77136066EA699CE1",
+                      "original_fresh09_l44_arrival":  "Saved/Loop13-Paladin-Full-20261214-09Profile/Saved/SaveGames/NativeWadCampaignL44Review.sav",
+                      "original_arrival_sha256":  "3E0599C7EE9FF729A54E0A9242AF1DCA6945A5D1F7FB614C82088D8E27F7D131",
+                      "copied_arrival_sha256":  "3E0599C7EE9FF729A54E0A9242AF1DCA6945A5D1F7FB614C82088D8E27F7D131",
+                      "key_markers":  [
+                                          64,
+                                          80,
+                                          64
+                                      ],
+                      "actual_plinth_crossing_passed":  true,
+                      "key3_collected":  true,
+                      "flight_or_sector_state_supplied":  false,
+                      "process_exited_normally":  true,
+                      "actual_flight_at_key_markers":  1,
+                      "movement_mode_at_key_markers":  5,
+                      "temple_town_turnin_verified":  true,
+                      "town_return_utc":  "2026-12-14T18:40:18.607Z",
+                      "reward_gold":  35,
+                      "reward_experience":  200000,
+                      "final_town4_save":  "Saved\\Loop13-PaladinL44Plinth109\\Saved\\SaveGames\\NativeWadCampaignTown4Review.sav",
+                      "final_town4_sha256":  "7D7BD1360658CBB152AF75506782A02A9BE7C9A266D9C9EF5CE7ED96E9127C14"
+                  },
+                  {
+                      "probe":  "Probe110",
+                      "passed":  false,
+                      "scope":  "Focused replay of unchanged fresh09 L44 arrival, not fresh continuity",
+                      "source_commit":  "28e21b992224ed7493d93b5cc4d99865a5cc02e3",
+                      "tested_working_tree":  true,
+                      "source_diff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+                      "native_module_sha256":  "C32FC63054388767E2641F98934F8DC830AD395869D37BC760FCA4E441815B45",
+                      "invocation_sha256":  "8F65646780941BFFE980477AE99BB94EC054C7F6D7D10F1183DE272C58310C46",
+                      "original_fresh09_l44_arrival":  "Saved/Loop13-Paladin-Full-20261214-09Profile/Saved/SaveGames/NativeWadCampaignL44Review.sav",
+                      "original_arrival_sha256":  "3E0599C7EE9FF729A54E0A9242AF1DCA6945A5D1F7FB614C82088D8E27F7D131",
+                      "copied_arrival_sha256":  "3E0599C7EE9FF729A54E0A9242AF1DCA6945A5D1F7FB614C82088D8E27F7D131",
+                      "key_markers":  [
+                                          64,
+                                          80,
+                                          64
+                                      ],
+                      "actual_plinth_crossing_passed":  true,
+                      "key3_collected":  true,
+                      "flight_or_sector_state_supplied":  false,
+                      "process_exited_normally":  true,
+                      "actual_flight_at_key_markers":  0,
+                      "movement_mode_at_key_markers":  1,
+                      "natural_expiry_and_grounded_support_observed":  true,
+                      "natural_expiry_observed_utc":  "2026-12-14T18:40:19.850Z",
+                      "closed_gate68_observed":  true,
+                      "closed_gate68_observed_utc":  "2026-12-14T18:40:20.484Z",
+                      "closed_gate68_crossed_normally":  true,
+                      "temple_town_turnin_verified":  false,
+                      "later_terminal_step":  60,
+                      "later_terminal_action":  "Fly action using existing grounded fallback",
+                      "terminal_position":  [
+                                                203.769,
+                                                2546.073,
+                                                29.15
+                                            ],
+                      "terminal_target":  [
+                                              384,
+                                              2790,
+                                              69
+                                          ],
+                      "terminal_movement_mode":  1,
+                      "swept_blocker_actor":  "NativeWadGuardian_19",
+                      "swept_blocker_component":  "CollisionCylinder",
+                      "swept_blocker_center":  [
+                                                   228.59,
+                                                   2549.93,
+                                                   28.65
+                                               ],
+                      "swept_blocker_extent":  [
+                                                   15,
+                                                   15,
+                                                   38
+                                               ],
+                      "swept_blocker_impact":  [
+                                                   213.75,
+                                                   2547.69,
+                                                   28.94
+                                               ],
+                      "terrain_failure_proven":  false,
+                      "failed_alive":  true,
+                      "terminal_utc":  "2026-12-14T18:40:23.865Z",
+                      "terminal_error":  "L44 step 60 timed out waiting for action 20 toward V(X=384.00, Y=2790.00, Z=69.00)"
+                  }
+              ],
+    "active_and_grounded_plinth_crossings_verified":  true,
+    "expired_variant_whole_temple_passed":  false,
+    "later_grounded_melee_blocker_fix_verified_here":  false,
+    "probe111_or112_result_claimed":  false,
+    "fresh_campaign_complete":  false,
+    "final_reload_verified":  false
+}

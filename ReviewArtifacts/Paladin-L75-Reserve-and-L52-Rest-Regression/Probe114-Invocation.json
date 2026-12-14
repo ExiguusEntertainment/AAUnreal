@@ -1,0 +1,16 @@
+{
+    "pid":  69272,
+    "name":  "TempleReserve114",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PaladinTempleReserve114",
+    "map":  "/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown3Review",
+    "mode":  "templepreparedchain",
+    "copiedFrom":  "Loop13-PaladinL75Reserve113",
+    "startedUtc":  "2026-12-14T19:07:31.9579253Z",
+    "source":  "28e21b992224ed7493d93b5cc4d99865a5cc02e3",
+    "characterClass":  "Paladin",
+    "extraArguments":  [
+
+                       ],
+    "sourceDiff":  "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+    "nativeModuleSha256":  "8F5B4E14E274C0FBFD56EEFA5F9471E5574B5BD82E0887B3BE7882DDB13E6523"
+}

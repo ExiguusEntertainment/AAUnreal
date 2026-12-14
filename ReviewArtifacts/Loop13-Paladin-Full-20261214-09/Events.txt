@@ -1,0 +1,46 @@
+﻿[2026.12.14-18.09.36:261][247]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-18.09.41:647][650]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-18.12.30:799][435]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-18.14.33:950][942]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-18.14.34:132][954]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-18.15.08:179][538]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-18.16.19:160][587]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-18.20.15:004][971]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-18.20.15:193][983]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-18.20.52:668][318]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-18.22.30:419][767]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-18.23.47:038][158]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-18.23.48:326][455]LogTemp: Display: Verified campaign arrival at L64.
+[2026.12.14-18.24.35:673][522]LogTemp: Display: Verified campaign arrival at L65.
+[2026.12.14-18.24.46:599][461]LogTemp: Display: Verified campaign arrival at L34.
+[2026.12.14-18.25.47:339][963]LogTemp: Display: Verified campaign arrival at L151.
+[2026.12.14-18.25.54:210][313]LogTemp: Display: Verified campaign arrival at L152.
+[2026.12.14-18.26.21:693][864]LogTemp: Display: Verified campaign arrival at L153.
+[2026.12.14-18.27.33:354][909]LogTemp: Display: Verified campaign quest 2 turn-in: 0 gold, 150000 experience.
+[2026.12.14-18.27.33:634][928]LogTemp: Display: Verified campaign arrival at L231.
+[2026.12.14-18.27.41:202][155]LogTemp: Display: Verified campaign arrival at L75.
+[2026.12.14-18.27.59:300][723]LogTemp: Display: Verified campaign arrival at L10.
+[2026.12.14-18.28.06:100][828]LogTemp: Display: Verified campaign arrival at L12.
+[2026.12.14-18.29.07:464][748]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.
+[2026.12.14-18.29.07:719][762]LogTemp: Display: Verified campaign arrival at L25.
+[2026.12.14-18.29.30:563][135]LogTemp: Display: Verified campaign arrival at L20.
+[2026.12.14-18.30.29:033][944]LogTemp: Display: Verified campaign arrival at L60.
+[2026.12.14-18.31.14:841][641]LogTemp: Display: Verified campaign quest 1 turn-in: 20 gold, 0 experience.
+[2026.12.14-18.31.17:015][985]LogTemp: Display: Verified campaign arrival at L51.
+[2026.12.14-18.31.44:340][250]LogTemp: Display: Verified campaign arrival at L52.
+[2026.12.14-18.32.15:609][207]LogTemp: Display: Verified campaign arrival at L41.
+[2026.12.14-18.33.04:311][653]LogTemp: Display: Verified L41 mandatory lift readiness: actual Frost Coat 59.95 seconds, HP 4746/5040 MP 2826/4570, 1 ordinary preparation casts; ready checkpoint saved 1. Continuing original ambush/lift without optional spell pauses.
+[2026.12.14-18.33.13:435][899]LogTemp: Display: L41 original lift exit reached with actual Frost 0.00 seconds, HP 5040/5040, MP 3894/4570.
+[2026.12.14-18.33.15:749][757]LogTemp: Display: Verified campaign arrival at L44.
+[2026.12.14-18.33.28:762][ 29]LogTemp: Display: Verified L44's high stairway guard approach.
+[2026.12.14-18.33.28:863][ 83]LogTemp: Display: Verified L44's western guard approach.
+[2026.12.14-18.33.29:051][191]LogTemp: Display: Verified L44's eastern guard approach.
+[2026.12.14-18.33.31:117][345]LogTemp: Display: Defeated the authored Elymas.
+[2026.12.14-18.33.31:137][358]LogTemp: Display: Collected WAD item type 380. Count 1.
+[2026.12.14-18.33.31:942][933]LogTemp: Display: Verified L44 three pressure plates raise gate 68.
+[2026.12.14-18.33.35:563][472]LogTemp: Display: Movement driver walking=0 strafe=0 backing=0 inventory=0 mode=5 velocity=V(0) pending=V(Z=-0.35) detour=none after=none control=P=0.000000 Y=-179.972411 R=0.000000
+[2026.12.14-18.33.35:563][472]LogTemp: Display: Movement environment sector=97 current=X=0.000 Y=0.000.
+[2026.12.14-18.33.35:563][472]LogTemp: Display: Campaign movement at Z27.01 hit BoxComponent_330 on NativeWadLevel_0 at V(X=-671.75, Y=3090.03, Z=29.31) (center V(X=-672.00, Y=3088.50, Z=16.00), extent V(X=0.25, Y=47.50, Z=16.00), normal V(X=1.00, Y=0.00)). Jump peak Z89.10.
+[2026.12.14-18.33.35:563][472]LogTemp: Display: Campaign failure checkpoint unavailable under the normal settled-player save guard.
+[2026.12.14-18.33.35:563][472]LogTemp: Error: Native WAD walk review failed at stage 0, point 51 (X=-661.676 Y=3090.025 Z=27.005): L44 step 51 timed out waiting for action 1 toward V(X=-714.00, Y=3090.00)
+[2026.12.14-18.33.35:564][473]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)
