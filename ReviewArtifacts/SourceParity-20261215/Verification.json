@@ -1,0 +1,294 @@
+{
+  "kind": "Derived verification index; native reports, invocations, witnesses and logs remain unmodified.",
+  "source_commit": "5c1725b0fc36176988541bf2faa6844998a8545a",
+  "passed": true,
+  "unit_tests_passed": 304,
+  "source_input_files_unchanged": 10,
+  "fast_earned_routes": 6,
+  "normal_time_packaged_routes": 3,
+  "older_save_compatibility_checks": 4,
+  "packaged_rendered_reload_checks": 2,
+  "original_campaign_packages": [
+    {
+      "archive": "ReviewArtifacts\\Loop13-Fresh-20261211-18",
+      "executable_sha256": "C58CBE2C58700A0B608FBBA4AC9683AB6D4C7E7077C5A93DCD3BBC8720AC3B40",
+      "original_executable_and_all_five_content_files_unchanged": true
+    },
+    {
+      "archive": "ReviewArtifacts\\Loop13-Paladin-Full-20261214-12",
+      "executable_sha256": "491CBFF621702D479D57680A155CB4A5359C25876C785353A53011AA4F089281",
+      "original_executable_and_all_five_content_files_unchanged": true
+    }
+  ],
+  "cases": [
+    {
+      "name": "Paladin-CompatibilityReload01",
+      "character_class": "Paladin",
+      "mode": "loop13reload",
+      "rendered": false,
+      "realtime": false,
+      "fixed_step": true,
+      "seed_sha256": "D082F2FD553EA410DBBFDBC48DE6E9B800A27F7DFD05B169436152249CACA765",
+      "original_and_isolated_seed_match": true,
+      "native_completion": true,
+      "native_exit_status": 0,
+      "completion_events": [
+        "[2026.12.15-09.08.03:878][755]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_reload_assertions": {
+        "passed": true,
+        "complete": true,
+        "all_30_worlds_deep_equal": true,
+        "final_alias_matches_continuous_witness": true,
+        "normal_result_dismissal_no_extra_reward": true,
+        "recorded_retries_validated": true
+      },
+      "unchanged_original_continuous_witness_sha256": "0584E25FC42A4048B2FC5A1D92FA00FB580F9BFFA50F85C80EECA8913456AE84",
+      "scope": "Older completed campaign save compatibility, not a fresh campaign on this build."
+    },
+    {
+      "name": "Paladin-L12-Fast01",
+      "character_class": "Paladin",
+      "mode": "campaignl12chain",
+      "rendered": false,
+      "realtime": false,
+      "fixed_step": true,
+      "seed_sha256": "EEDD2413C95C0518140D4CC83B94117923729DFF18E41AB6474318F236BF67B0",
+      "original_and_isolated_seed_match": true,
+      "native_completion": true,
+      "native_exit_status": 0,
+      "completion_events": [
+        "[2026.12.15-08.55.04:318][685]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.",
+        "[2026.12.15-08.55.04:318][686]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "scope": "Earned entry-save continuation through the actual quest turn-in; not a fresh campaign."
+    },
+    {
+      "name": "Paladin-L34-Fast01",
+      "character_class": "Paladin",
+      "mode": "campaignl34",
+      "rendered": false,
+      "realtime": false,
+      "fixed_step": true,
+      "seed_sha256": "CE191EAB4980186200F80AADECE79C386C6C38D75FE137AF74F3507C25C1A40A",
+      "original_and_isolated_seed_match": true,
+      "native_completion": true,
+      "native_exit_status": 0,
+      "completion_events": [
+        "[2026.12.15-08.59.45:579][111]LogTemp: Display: Verified campaign arrival at L151.",
+        "[2026.12.15-08.59.45:583][112]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "scope": "Earned L34 crusher route to L151 arrival only; no complete Orb quest reward claim."
+    },
+    {
+      "name": "Paladin-L44-Fast01",
+      "character_class": "Paladin",
+      "mode": "campaignl44chain",
+      "rendered": false,
+      "realtime": false,
+      "fixed_step": true,
+      "seed_sha256": "87673FC2765C6859B5F11EEA20E2871662B0391E66DABFF7F5A5407CDACB135F",
+      "original_and_isolated_seed_match": true,
+      "native_completion": true,
+      "native_exit_status": 0,
+      "completion_events": [
+        "[2026.12.15-08.56.33:396][  2]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.",
+        "[2026.12.15-08.56.33:397][  3]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "scope": "Earned entry-save continuation through the actual quest turn-in; not a fresh campaign."
+    },
+    {
+      "name": "Paladin-L44-Rendered01",
+      "character_class": "Paladin",
+      "mode": "campaignl44chain",
+      "rendered": true,
+      "realtime": true,
+      "fixed_step": false,
+      "seed_sha256": "87673FC2765C6859B5F11EEA20E2871662B0391E66DABFF7F5A5407CDACB135F",
+      "original_and_isolated_seed_match": true,
+      "native_completion": true,
+      "native_exit_status": 0,
+      "completion_events": [
+        "[2026.12.15-09.09.38:882][160]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.",
+        "[2026.12.15-09.09.38:882][161]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "normal_time_frame_cap": 60,
+      "game_executable_sha256": "92494BBB031C94D947B9C3EA39554873321C6FF3580F26EECA352AB3403E3BC6",
+      "scope": "Earned entry-save continuation through the actual quest turn-in; not a fresh campaign."
+    },
+    {
+      "name": "Paladin-PackagedReload01",
+      "character_class": "Paladin",
+      "mode": "loop13reload",
+      "rendered": true,
+      "realtime": true,
+      "fixed_step": false,
+      "seed_sha256": "D082F2FD553EA410DBBFDBC48DE6E9B800A27F7DFD05B169436152249CACA765",
+      "original_and_isolated_seed_match": true,
+      "native_completion": true,
+      "native_exit_status": 0,
+      "completion_events": [
+        "[2026.12.15-09.18.19:912][ 71]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "normal_time_frame_cap": 60,
+      "game_executable_sha256": "92494BBB031C94D947B9C3EA39554873321C6FF3580F26EECA352AB3403E3BC6",
+      "native_reload_assertions": {
+        "passed": true,
+        "complete": true,
+        "all_30_worlds_deep_equal": true,
+        "final_alias_matches_continuous_witness": true,
+        "normal_result_dismissal_no_extra_reward": true,
+        "recorded_retries_validated": true
+      },
+      "unchanged_original_continuous_witness_sha256": "0584E25FC42A4048B2FC5A1D92FA00FB580F9BFFA50F85C80EECA8913456AE84",
+      "scope": "Older completed campaign save compatibility, not a fresh campaign on this build."
+    },
+    {
+      "name": "Priest-CompatibilityReload01",
+      "character_class": "Priest",
+      "mode": "loop13reload",
+      "rendered": false,
+      "realtime": false,
+      "fixed_step": true,
+      "seed_sha256": "0A1CEF171259311FD6CFFE553D82C345FF73F1E88234C5546AADEC5CB0F6CDF6",
+      "original_and_isolated_seed_match": true,
+      "native_completion": true,
+      "native_exit_status": 0,
+      "completion_events": [
+        "[2026.12.15-09.08.03:772][716]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_reload_assertions": {
+        "passed": true,
+        "complete": true,
+        "all_30_worlds_deep_equal": true,
+        "final_alias_matches_continuous_witness": true,
+        "normal_result_dismissal_no_extra_reward": true,
+        "recorded_retries_validated": true
+      },
+      "unchanged_original_continuous_witness_sha256": "7D72288653FC206ED6275D140E2209FF436D5827B74C5B02AB82BF5DD5155E3C",
+      "scope": "Older completed campaign save compatibility, not a fresh campaign on this build."
+    },
+    {
+      "name": "Priest-L12-Fast01",
+      "character_class": "Priest",
+      "mode": "campaignl12chain",
+      "rendered": false,
+      "realtime": false,
+      "fixed_step": true,
+      "seed_sha256": "DD7AEB37766FD3D4CCF9391DFCE148B4205BDB0C9EE18D43C85493CC6F866326",
+      "original_and_isolated_seed_match": true,
+      "native_completion": true,
+      "native_exit_status": 0,
+      "completion_events": [
+        "[2026.12.15-08.55.08:150][209]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.",
+        "[2026.12.15-08.55.08:152][210]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "scope": "Earned entry-save continuation through the actual quest turn-in; not a fresh campaign."
+    },
+    {
+      "name": "Priest-L12-Rendered01",
+      "character_class": "Priest",
+      "mode": "campaignl12chain",
+      "rendered": true,
+      "realtime": true,
+      "fixed_step": false,
+      "seed_sha256": "DD7AEB37766FD3D4CCF9391DFCE148B4205BDB0C9EE18D43C85493CC6F866326",
+      "original_and_isolated_seed_match": true,
+      "native_completion": true,
+      "native_exit_status": 0,
+      "completion_events": [
+        "[2026.12.15-09.02.41:609][110]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.",
+        "[2026.12.15-09.02.41:610][111]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "normal_time_frame_cap": 60,
+      "game_executable_sha256": "92494BBB031C94D947B9C3EA39554873321C6FF3580F26EECA352AB3403E3BC6",
+      "scope": "Earned entry-save continuation through the actual quest turn-in; not a fresh campaign."
+    },
+    {
+      "name": "Priest-L34-Fast01",
+      "character_class": "Priest",
+      "mode": "campaignl34",
+      "rendered": false,
+      "realtime": false,
+      "fixed_step": true,
+      "seed_sha256": "A78D11269048FA845EE0D7221FE7E6F3227EA85C133D78F9C08E4132A9F44B27",
+      "original_and_isolated_seed_match": true,
+      "native_completion": true,
+      "native_exit_status": 0,
+      "completion_events": [
+        "[2026.12.15-08.59.16:805][247]LogTemp: Display: Verified campaign arrival at L151.",
+        "[2026.12.15-08.59.16:805][247]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "scope": "Earned L34 crusher route to L151 arrival only; no complete Orb quest reward claim."
+    },
+    {
+      "name": "Priest-L34-Rendered01",
+      "character_class": "Priest",
+      "mode": "campaignl34",
+      "rendered": true,
+      "realtime": true,
+      "fixed_step": false,
+      "seed_sha256": "A78D11269048FA845EE0D7221FE7E6F3227EA85C133D78F9C08E4132A9F44B27",
+      "original_and_isolated_seed_match": true,
+      "native_completion": true,
+      "native_exit_status": 0,
+      "completion_events": [
+        "[2026.12.15-09.17.09:267][853]LogTemp: Display: Verified campaign arrival at L151.",
+        "[2026.12.15-09.17.09:267][854]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "normal_time_frame_cap": 60,
+      "game_executable_sha256": "92494BBB031C94D947B9C3EA39554873321C6FF3580F26EECA352AB3403E3BC6",
+      "scope": "Earned L34 crusher route to L151 arrival only; no complete Orb quest reward claim."
+    },
+    {
+      "name": "Priest-L44-Fast01",
+      "character_class": "Priest",
+      "mode": "campaignl44chain",
+      "rendered": false,
+      "realtime": false,
+      "fixed_step": true,
+      "seed_sha256": "52FE4B40F9E0F6E46527D8D850DFAFFE04B2E62D851C276B3F2ACD6173391592",
+      "original_and_isolated_seed_match": true,
+      "native_completion": true,
+      "native_exit_status": 0,
+      "completion_events": [
+        "[2026.12.15-08.56.04:092][678]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.",
+        "[2026.12.15-08.56.04:093][679]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "scope": "Earned entry-save continuation through the actual quest turn-in; not a fresh campaign."
+    },
+    {
+      "name": "Priest-PackagedReload01",
+      "character_class": "Priest",
+      "mode": "loop13reload",
+      "rendered": true,
+      "realtime": true,
+      "fixed_step": false,
+      "seed_sha256": "0A1CEF171259311FD6CFFE553D82C345FF73F1E88234C5546AADEC5CB0F6CDF6",
+      "original_and_isolated_seed_match": true,
+      "native_completion": true,
+      "native_exit_status": 0,
+      "completion_events": [
+        "[2026.12.15-09.20.00:783][ 71]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "normal_time_frame_cap": 60,
+      "game_executable_sha256": "92494BBB031C94D947B9C3EA39554873321C6FF3580F26EECA352AB3403E3BC6",
+      "native_reload_assertions": {
+        "passed": true,
+        "complete": true,
+        "all_30_worlds_deep_equal": true,
+        "final_alias_matches_continuous_witness": true,
+        "normal_result_dismissal_no_extra_reward": true,
+        "recorded_retries_validated": true
+      },
+      "unchanged_original_continuous_witness_sha256": "7D72288653FC206ED6275D140E2209FF436D5827B74C5B02AB82BF5DD5155E3C",
+      "scope": "Older completed campaign save compatibility, not a fresh campaign on this build."
+    }
+  ],
+  "limitations": [
+    "No new empty-profile full campaign or Shipping installer acceptance.",
+    "L34 map-only mode emits no screenshot; route and exit are native-log verified.",
+    "Paladin L44 turn-in PNG caught an active source flash; settled Town images are the independent packaged reload images.",
+    "NPC crushing/death, object stacks and full fixed-point movement parity remain open; broader boss movement/regeneration/chance parity remains separate."
+  ]
+}

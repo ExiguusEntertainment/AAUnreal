@@ -1,0 +1,191 @@
+{
+  "kind": "Byte-preserving copies of final native logs and canonical saves; not new test results.",
+  "files": [
+    {
+      "source": "Saved\\Logs\\SourceParity-Paladin-CompatibilityReload01.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Paladin-CompatibilityReload01\\Native.log",
+      "bytes": 79820,
+      "sha256": "5544236CCE4A695BBE3D0344A8FF61A9B0CDDA04358261E8BF66196ACFB0068C"
+    },
+    {
+      "source": "Saved\\Loop13-SourceParity-Paladin-CompatibilityReload01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Paladin-CompatibilityReload01\\FinalCharacter0.sav",
+      "bytes": 1082252,
+      "sha256": "11980016EF9BEBACF98BD3A704BC1F53970681E3D74204CFFAEFCEE50AE19CB5"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-Paladin-L12-Fast01.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Paladin-L12-Fast01\\Native.log",
+      "bytes": 342976,
+      "sha256": "A7DA483623E6083330FA7C81B2BF2D6A88F07528D60679CEBF4D9135D87A9D0E"
+    },
+    {
+      "source": "Saved\\Loop13-SourceParity-Paladin-L12-Fast01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Paladin-L12-Fast01\\FinalCharacter0.sav",
+      "bytes": 621546,
+      "sha256": "630F5299C40B2DC62ABAF4F81D5402DD151F86ED86A9CA0724CE1B72A58B1E84"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-Paladin-L34-Fast01.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Paladin-L34-Fast01\\Native.log",
+      "bytes": 487589,
+      "sha256": "05EB478519C8E4CF5CBDEEE9CF0EC6931F169F283C0C2D150CE657822E4EF637"
+    },
+    {
+      "source": "Saved\\Loop13-SourceParity-Paladin-L34-Fast01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Paladin-L34-Fast01\\FinalCharacter0.sav",
+      "bytes": 634646,
+      "sha256": "C1BCE9790EA8047CB85AECD861D967F940D1A6FDB13211FC15950E6A7E2C2332"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-Paladin-L44-Fast01.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Paladin-L44-Fast01\\Native.log",
+      "bytes": 227333,
+      "sha256": "2D277E9A805ED4EE1FEE732E63230D1523E10933B5A077BBCF5589AA6C57CA1A"
+    },
+    {
+      "source": "Saved\\Loop13-SourceParity-Paladin-L44-Fast01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Paladin-L44-Fast01\\FinalCharacter0.sav",
+      "bytes": 801185,
+      "sha256": "F0791CE0C2037E636235AC1808FDF992C6993994F86A6EC2DF793A68A7FEA26D"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-Paladin-L44-Rendered01.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Paladin-L44-Rendered01\\Native.log",
+      "bytes": 185553,
+      "sha256": "A29B846583D3B77E0A571CF22594C8187D73DFD76F43E7F6F1AAE8E89A7187BE"
+    },
+    {
+      "source": "Saved\\Loop13-SourceParity-Paladin-L44-Rendered01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Paladin-L44-Rendered01\\FinalCharacter0.sav",
+      "bytes": 800999,
+      "sha256": "0F01D41B88165F5116B294C5CC4C07A7E6AE72C66F54332529E7F9C1229D5CD1"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-Paladin-PackagedReload01.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Paladin-PackagedReload01\\Native.log",
+      "bytes": 66928,
+      "sha256": "305947AFE4E8C13C6B868F28359397187227C4D1242AD8311BFF30671D4327CD"
+    },
+    {
+      "source": "Saved\\Loop13-SourceParity-Paladin-PackagedReload01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Paladin-PackagedReload01\\FinalCharacter0.sav",
+      "bytes": 1082212,
+      "sha256": "22441C7EC03DF545927FB9ACEFD7AD0FE15A209C82A67E034727969BA68E5CE1"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-Priest-CompatibilityReload01.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Priest-CompatibilityReload01\\Native.log",
+      "bytes": 79789,
+      "sha256": "DB74A0AFD91ADCB04BAEDAA2093B92F9F805B9DA60CE62F3E00C074612C00B9E"
+    },
+    {
+      "source": "Saved\\Loop13-SourceParity-Priest-CompatibilityReload01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Priest-CompatibilityReload01\\FinalCharacter0.sav",
+      "bytes": 1067338,
+      "sha256": "E11DDED423D66D3F2AD1B13295F0B082C8D3789921BB9CD3333F986A58CC1ADD"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-Priest-L12-Fast01.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Priest-L12-Fast01\\Native.log",
+      "bytes": 433366,
+      "sha256": "E883A177900EDBE748CC763BA2F31CFDF2159FD4C14D557498A1EB8E5EFA6578"
+    },
+    {
+      "source": "Saved\\Loop13-SourceParity-Priest-L12-Fast01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Priest-L12-Fast01\\FinalCharacter0.sav",
+      "bytes": 620674,
+      "sha256": "8E96C23E6A8AC3E1A2734036EB5A426F8FB0EED6721473DAB98C6D29C719783A"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-Priest-L12-Rendered01.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Priest-L12-Rendered01\\Native.log",
+      "bytes": 192928,
+      "sha256": "F19282C00A395AE7EF6E58830B6D1477A76E71CE5C1341562A201A7A8E089F56"
+    },
+    {
+      "source": "Saved\\Loop13-SourceParity-Priest-L12-Rendered01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Priest-L12-Rendered01\\FinalCharacter0.sav",
+      "bytes": 619960,
+      "sha256": "07E89171D8DF8094D1EDD2038B1007226E3039F429AFF1C7FA9D58D82CC6E7CC"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-Priest-L34-Fast01.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Priest-L34-Fast01\\Native.log",
+      "bytes": 571466,
+      "sha256": "06873C716B050239B50DA43B22974D94089C0574EE2B49194E9C3920C30BD3F0"
+    },
+    {
+      "source": "Saved\\Loop13-SourceParity-Priest-L34-Fast01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Priest-L34-Fast01\\FinalCharacter0.sav",
+      "bytes": 385485,
+      "sha256": "C4ACF42AC5D50C7A419B7DB0425B35DD6C9F0A9DB868DDA022D936390365375A"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-Priest-L34-Rendered01.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Priest-L34-Rendered01\\Native.log",
+      "bytes": 281485,
+      "sha256": "F6911397A86003819E83798B01559C9EA1F24534E4567A26A297948694B5AA9D"
+    },
+    {
+      "source": "Saved\\Loop13-SourceParity-Priest-L34-Rendered01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Priest-L34-Rendered01\\FinalCharacter0.sav",
+      "bytes": 385591,
+      "sha256": "26F9665554B6152330A8C7361A75AA295205441A861D2A14CD8158B8B095BCF2"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-Priest-L44-Fast01.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Priest-L44-Fast01\\Native.log",
+      "bytes": 237879,
+      "sha256": "CE593DF16DC30BA89889DB16B5628C12561B1E0FC4E9A39A5E43856ABDBE2881"
+    },
+    {
+      "source": "Saved\\Loop13-SourceParity-Priest-L44-Fast01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Priest-L44-Fast01\\FinalCharacter0.sav",
+      "bytes": 785221,
+      "sha256": "8B5DAC7D2EAF667CA05387D865230F6581682A9E7588A0831CDD2FE9385DE799"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-Priest-PackagedReload01.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Priest-PackagedReload01\\Native.log",
+      "bytes": 66906,
+      "sha256": "688DD8AB21810456557108EEE3D674F5F3DAB80879FBF1B550A9CF9C430A6ED1"
+    },
+    {
+      "source": "Saved\\Loop13-SourceParity-Priest-PackagedReload01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\Priest-PackagedReload01\\FinalCharacter0.sav",
+      "bytes": 1067298,
+      "sha256": "8633FB52A2F7A0F0613DB58F8395505C378C1E7741E3DAD4E64448486D4AF1AB"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-20261215-EditorBuild.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\BuildLogs\\EditorBuild.log",
+      "bytes": 14594,
+      "sha256": "4B84BDCDBC33A8CDAAB952752CA18557D670E137A5A0195BDCACF2DF29C417EA"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-20261215-EditorBuild2.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\BuildLogs\\EditorBuild2.log",
+      "bytes": 5952,
+      "sha256": "EBB94950E0A6E6F57BA7E4D495E1C1DD3307757F0168A3042C739C38043240B2"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-20261215-EditorBuild3.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\BuildLogs\\EditorBuild3.log",
+      "bytes": 4014,
+      "sha256": "177C60AC4404FDAC7A5C8AEE0CBE59D761B4A79B963E774D99EDC01B6A1CA95C"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-20261215-Automation01.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\BuildLogs\\Automation01.log",
+      "bytes": 706863,
+      "sha256": "54BC967EB96A492E28DE1CFD6333CAEB68D8928A2B1FF8CEAC95BAF1ED1A7520"
+    },
+    {
+      "source": "Saved\\Logs\\SourceParity-20261215-StageUAT.log",
+      "archive": "ReviewArtifacts\\SourceParity-20261215\\BuildLogs\\StageUAT.log",
+      "bytes": 67444,
+      "sha256": "69429EC859F78510190834B2452167F4EDB7EE2DBC8D3EEBA3E3A19FE8D7B06B"
+    }
+  ]
+}
