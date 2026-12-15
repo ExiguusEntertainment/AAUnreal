@@ -1,0 +1,49 @@
+﻿=== Priest-L12-Fast01 ===
+[2026.12.15-08.53.41:221][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L12.
+[2026.12.15-08.53.41:592][  1]LogTemp: Display: Verified L12's original fifty summon owners; 0 released and all remaining owners valid.
+[2026.12.15-08.54.22:219][407]LogTemp: Display: WAD generator 1000 released Electric Skeleton (1/50).
+[2026.12.15-08.54.30:167][268]LogTemp: Display: WAD generator 1000 released Electric Skeleton (2/50).
+[2026.12.15-08.54.36:669][908]LogTemp: Display: WAD generator 1000 released Electric Skeleton (3/50).
+[2026.12.15-08.54.45:605][945]LogTemp: Display: WAD generator 1000 released Electric Skeleton (4/50).
+[2026.12.15-08.54.50:921][141]LogTemp: Display: WAD generator 1000 released Electric Skeleton (5/50).
+[2026.12.15-08.55.03:717][167]LogTemp: Display: Defeated the authored Exiguus.
+[2026.12.15-08.55.04:048][258]LogTemp: Display: Collected WAD item type 955. Count 1.
+[2026.12.15-08.55.08:150][209]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.
+[2026.12.15-08.55.08:152][210]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)
+=== Paladin-L12-Fast01 ===
+[2026.12.15-08.53.41:241][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L12.
+[2026.12.15-08.53.41:592][  1]LogTemp: Display: Verified L12's original fifty summon owners; 0 released and all remaining owners valid.
+[2026.12.15-08.54.49:131][393]LogTemp: Display: WAD generator 1000 released Electric Skeleton (1/50).
+[2026.12.15-08.54.52:507][225]LogTemp: Display: Defeated the authored Exiguus.
+[2026.12.15-08.54.56:576][173]LogTemp: Display: Collected WAD item type 955. Count 1.
+[2026.12.15-08.55.04:318][685]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.
+[2026.12.15-08.55.04:318][686]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)
+=== Priest-L44-Fast01 ===
+[2026.12.15-08.55.45:139][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L44.
+[2026.12.15-08.55.58:915][631]LogTemp: Display: Defeated the authored Elymas.
+[2026.12.15-08.55.58:947][647]LogTemp: Display: Collected WAD item type 380. Count 1.
+[2026.12.15-08.56.04:092][678]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.
+[2026.12.15-08.56.04:093][679]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)
+=== Paladin-L44-Fast01 ===
+[2026.12.15-08.55.45:153][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L44.
+[2026.12.15-08.56.28:855][977]LogTemp: Display: Defeated the authored Elymas.
+[2026.12.15-08.56.28:892][993]LogTemp: Display: Collected WAD item type 380. Count 1.
+[2026.12.15-08.56.33:396][  2]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.
+[2026.12.15-08.56.33:397][  3]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)
+=== Priest-L34-Fast01 ===
+[2026.12.15-08.58.10:755][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L34.
+[2026.12.15-08.58.49:446][885]LogTemp: Display: Verified L34's original switch lowers the lighthouse exit floor.
+[2026.12.15-08.59.04:856][911]LogTemp: Display: Verified L34's hidden switch opens the return passage.
+[2026.12.15-08.59.07:422][545]LogTemp: Display: Verified L34's return teleporter reaches the lighthouse.
+[2026.12.15-08.59.16:805][247]LogTemp: Display: Verified campaign arrival at L151.
+[2026.12.15-08.59.16:805][247]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)
+=== Paladin-L34-Fast01 ===
+[2026.12.15-08.58.11:145][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L34.
+[2026.12.15-08.59.09:127][796]LogTemp: Display: Verified L34's original switch lowers the lighthouse exit floor.
+[2026.12.15-08.59.21:746][431]LogTemp: Display: Verified L34's hidden switch opens the return passage.
+[2026.12.15-08.59.23:871][ 66]LogTemp: Display: Verified L34's return teleporter reaches the lighthouse.
+[2026.12.15-08.59.45:579][111]LogTemp: Display: Verified campaign arrival at L151.
+[2026.12.15-08.59.45:583][112]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)
+=== Automation01 ===
+[2026.12.15-08.55.46:967][250]LogAutomationCommandLine: Display: ...Automation Test Queue Empty 304 tests performed.
+[2026.12.15-08.55.47:015][251]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)

@@ -81,6 +81,28 @@ ANativeWadGuardian::ANativeWadGuardian()
 
 void FWadEncounterProfile::ApplySourceRules()
 {
+    // Older boss imports stored only these exact names. Recover their combat
+    // rules without rewriting saved source IDs, actor tags or unrelated AI.
+    const int32 CombatType = SourceType == 0 && Name == TEXT("Exiguus") ? 1032
+        : SourceType == 0 && Name == TEXT("Elymas") ? 50158 : SourceType;
+    if (CombatType == 1032)
+    {
+        MeleeDamageMask = NormalDamage | DamageFlag(EProjectileDamage::ManaDrain);
+        ResistanceMask = DamageFlag(EProjectileDamage::Electricity) | DamageFlag(EProjectileDamage::Fire)
+            | DamageFlag(EProjectileDamage::Poison);
+        bResistsFire = true;
+    }
+    else if (CombatType == 50158)
+    {
+        // CREDATA.H Elymus: the homing projectile is Fire; melee is Piercing.
+        MeleeDamageMask = NormalDamage | DamageFlag(EProjectileDamage::Piercing);
+        ResistanceMask = DamageFlag(EProjectileDamage::Fire);
+        bResistsFire = true;
+    }
+    else if (CombatType == 1025)
+    {
+        ResistanceMask = DamageFlag(EProjectileDamage::Poison) | DamageFlag(EProjectileDamage::Electricity);
+    }
     switch (SourceType)
     {
     case 1006: case 1014: MeleeDamageMask = NormalDamage | DamageFlag(EProjectileDamage::Fire); break;

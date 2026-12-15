@@ -15,6 +15,7 @@ class UMaterialInterface;
 class UStaticMeshComponent;
 class UWorld;
 class UPrimitiveComponent;
+class ACharacter;
 class ANativeWadPlayer;
 class ANativeWadPickup;
 class ANativeWadGuardian;
@@ -322,6 +323,9 @@ public:
     void CheckActivitySector(ANativeWadPlayer& Player, int32& PreviousSector);
     int32 FindActivitySector(const FVector2D& Position, double Radius = 0.0, int32 PreviousSector = INDEX_NONE) const;
     int32 FindWadSector(const FVector2D& Position) const;
+    // Source area-sector queries include every sector touched by the object's footprint.
+    void GetOverlappingWadSectors(const FVector& Position, double Radius, TArray<int32>& Out) const;
+    bool IsWadCharacterCrushed(const ACharacter& Character) const;
     static constexpr ECollisionChannel WaterSurfaceChannel = ECC_GameTraceChannel2;
     static constexpr ECollisionChannel LavaSurfaceChannel = ECC_GameTraceChannel3;
     TOptional<double> FindWaterSurfaceZ(const FVector& Position) const;
@@ -532,6 +536,7 @@ private:
 
     bool UpdateDoor(const FAAWadNativeDoor& Door, FActiveDoor& Active, double DeltaSeconds);
     bool IsDoorObstructed(int32 Sector, double FromZ, double ToZ) const;
+    bool IsActivityCrushObstructed(int32 Sector, double NewHeight, bool bCeiling) const;
 
     UPROPERTY(VisibleAnywhere, Category="WAD")
     TArray<FAAWadNativeDoor> Doors;
@@ -576,6 +581,7 @@ private:
     FDoomWadMapData WallTopology;
     TArray<FWadSectorHeightRange> Heights;
     TArray<TArray<int32>> LinesBySector;
+    mutable TArray<FBox2D> CrushSectorBounds;
     // Additive source metadata only; old and refreshed maps remain legacy by default.
     UPROPERTY()
     FWadSourceLightingMetadata SourceLightingMetadata;

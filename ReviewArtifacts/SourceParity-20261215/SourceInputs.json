@@ -1,0 +1,69 @@
+{
+  "scope": "Exact working source inputs for the tested candidate; no content asset changes. Game and Editor are separate build targets.",
+  "base_commit": "b501d304c7cd7a3a185fef94f7f6c3b1e9e930d5",
+  "files": [
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadActivities.cpp",
+      "bytes": 41328,
+      "sha256": "4C39A092A3BD4E37EF762F7F6791A0BDF7D68357E31D014AE76E70610C23E35E",
+      "git_blob": "2e2d248d6b60255c9fecadad65b0e21260d0205b"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadCrush.cpp",
+      "bytes": 9313,
+      "sha256": "8C15F2ACDD01ABFFD9CDE307070E5485AAE64175DDC66CCEF7DD7623DB007336",
+      "git_blob": "f87dec49ecad473ecd3c3ba9ee15c45bd28e2652"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadEncounter.cpp",
+      "bytes": 66771,
+      "sha256": "FDEFAA619D922BDBFA15EFFCE12524501A711B2319BF538812C38D4ED193F0CE",
+      "git_blob": "1dc904f3fd348e5f9f9f588f02bf814704c06e87"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadLevel.cpp",
+      "bytes": 38116,
+      "sha256": "28EE0BA1CA7F52CAA653D08EB865DBC97721ABAD2DF10729EA612B064B955CD3",
+      "git_blob": "027477c3588cc8f627da6a339ef0a7a45bd5765b"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadLighting.cpp",
+      "bytes": 7694,
+      "sha256": "23707AD6EF372DEEBE766C452E79CAAF61768584E098ADC1E8EC6873F54A90FF",
+      "git_blob": "4327151dba080d314ef133d146a1b24528c36ff0"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadPlayer.cpp",
+      "bytes": 66560,
+      "sha256": "94472815401DB32715675BBE5F65E9A3A4D38A86EA136456B57822D4AA0387F9",
+      "git_blob": "e4c2a22ab104507caf8e9993ef9dd353ab7b2a23"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Public/NativeWadLevel.h",
+      "bytes": 21306,
+      "sha256": "93FBBFC2510642D377C9D5D2127D585AC70552EE5C23A3EA9F565E2A5637F152",
+      "git_blob": "f4bc14d958e3d8a36e39491a0c0eb0ff1cfb449b"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Public/NativeWadPlayer.h",
+      "bytes": 20956,
+      "sha256": "E00A4B21EABEE886790DC76F835933FB76D3935EDB17E3EC3B0D553FB5DB8B8B",
+      "git_blob": "49f808c6c64825e23059f8c28412e25cb267d344"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_BossCombatRulesTests.cpp",
+      "bytes": 9833,
+      "sha256": "CF5BD38305930D68D0D45869CFE604FE043ED1E268CB5724C775108F7F2F8D2E",
+      "git_blob": "b7c61b7482d75b841ac85a002460a7d9c139cb4d"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_CrushTests.cpp",
+      "bytes": 14460,
+      "sha256": "D33CDB47EBAC2A055747A0998C3454E579DC610F56C8C406B5073F0087DC5725",
+      "git_blob": "1750ea1e8eee041623c3bb546e37e70c7a89f71f"
+    }
+  ],
+  "editor_module_sha256": "F5B0929A683F3FE438B0FE8FCDCCBAC17BFB20CCB099C50C02749F6A4EB7D0DC",
+  "game_executable_sha256": "92494BBB031C94D947B9C3EA39554873321C6FF3580F26EECA352AB3403E3BC6",
+  "byte_hash_scope": "SHA256 of actual compiled working files; git_blob identifies normalized repository content independently of checkout line endings."
+}

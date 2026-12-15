@@ -39,6 +39,7 @@ namespace
 void ANativeWadLevel::BeginPlay()
 {
     Super::BeginPlay();
+    InitializeTopology();
     InitializeWaterSurfaces();
     for (const FAAWadNativeSector& Sector : Sectors)
     {

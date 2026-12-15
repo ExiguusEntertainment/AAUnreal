@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "tests": 304,
+  "failed": 0,
+  "queue_empty": true,
+  "process_exit_code": 0,
+  "new_groups": 10,
+  "log_sha256": "54BC967EB96A492E28DE1CFD6333CAEB68D8928A2B1FF8CEAC95BAF1ED1A7520",
+  "editor_build": "SourceParity-20261215-EditorBuild3.log",
+  "game_build": "SourceParity-20261215-StageUAT.log",
+  "prior_failed_builds_preserved": [
+    "SourceParity-20261215-EditorBuild.log",
+    "SourceParity-20261215-EditorBuild2.log"
+  ],
+  "scope": "Native regression suite and build summary. Rendered and compatibility results are recorded separately."
+}

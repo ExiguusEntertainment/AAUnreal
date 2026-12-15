@@ -623,9 +623,7 @@ void ANativeWadLevel::TickActivitySlides(float DeltaSeconds)
         FActivitySlide& Slide = ActivitySlides[Index];
         const double Age = FMath::Min(Slide.Elapsed + DeltaSeconds, Slide.Duration);
         const double Z = FMath::Lerp(Slide.From, Slide.To, Age / Slide.Duration);
-        FVector2D Before;
-        if (Slide.bPauseOnCrush && Slide.bCeiling && Slide.To < Slide.From && GetSectorSurfaceHeights(Slide.Sector, Before)
-            && IsDoorObstructed(Slide.Sector, Before.Y, Z))
+        if (Slide.bPauseOnCrush && IsActivityCrushObstructed(Slide.Sector, Z, Slide.bCeiling))
         {
             continue;
         }

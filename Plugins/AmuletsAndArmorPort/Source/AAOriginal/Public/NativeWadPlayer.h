@@ -160,6 +160,8 @@ public:
     TArray<FWadMagicMap::FMarker> GetMagicMapMarkers() const;
     void MagicMapCommand(FKey Key);
     double GetOwnedEffectRemaining(const FString& EffectOwner) const { return TimedEffects.Remaining(EffectOwner); }
+    // Shared by the normal player tick and deterministic native-world regressions.
+    void AdvanceWadCrushDamage(const ANativeWadLevel& Level, double DeltaSeconds);
     void StartWadEarthquake(double Duration);
     bool IsWadEarthquakeActive() const { return QuakeTime > 0.0; }
     bool SaveWadCheckpoint(const FString& Slot = FString()) const;
@@ -336,6 +338,7 @@ private:
     bool bCheckpointRestored = false;
     TOptional<double> TravelHour;
     double NeedsTime = 0.0;
+    double CrushTickFraction = 0.0;
     TArray<int32> CarriedItems;
     FWadCarriedObjectState CarriedObjectData;
     bool bCarriedObjectDataInitialized = false;

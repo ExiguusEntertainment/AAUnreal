@@ -500,6 +500,10 @@ bool ANativeWadLevel::IsDoorObstructed(int32 Sector, double FromZ, double ToZ) c
     {
         return false;
     }
+    // DOOR.C uses MapCheckCrushByCeiling too: the source head is 60 units,
+    // taller than the physical player capsule. Reverse before source crushing,
+    // while retaining the component sweep for other physical blockers.
+    if (IsActivityCrushObstructed(Sector, ToZ, true)) { return true; }
     UStaticMeshComponent* Ceiling = Sectors[Sector].Ceiling;
     const FVector Start = Ceiling->GetComponentLocation();
     const FVector End = Start + GetActorTransform().TransformVector(FVector(0.0, 0.0, ToZ - FromZ));

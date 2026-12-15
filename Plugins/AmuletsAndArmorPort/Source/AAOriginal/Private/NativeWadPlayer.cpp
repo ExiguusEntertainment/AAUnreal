@@ -471,6 +471,7 @@ void ANativeWadPlayer::Tick(float DeltaSeconds)
             UpdateWaterWalking(*Level);
             UpdateLavaWalking(*Level, DeltaSeconds);
             if (!IsDefeated()) { TickAcidTerrain(*Level, DeltaSeconds); }
+            if (!IsDefeated()) { AdvanceWadCrushDamage(*Level, DeltaSeconds); }
             if (IsDefeated())
             {
                 return;
