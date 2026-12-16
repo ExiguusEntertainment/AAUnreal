@@ -19,6 +19,8 @@ class UNativeWadMovement : public UCharacterMovementComponent
 protected:
     virtual void OnMovementUpdated(float DeltaSeconds,const FVector& OldLocation,const FVector& OldVelocity) override;
     virtual void PhysFalling(float DeltaTime, int32 Iterations) override;
+    virtual bool StepUp(const FVector& GravDir,const FVector& Delta,const FHitResult& Hit,FStepDownResult* OutStepDownResult=nullptr) override;
+    virtual void ComputeFloorDist(const FVector& CapsuleLocation,float LineDistance,float SweepDistance,FFindFloorResult& OutFloorResult,float SweepRadius,const FHitResult* DownwardSweepResult=nullptr) const override;
     virtual float GetGravityZ() const override;
     virtual void CalcVelocity(float DeltaTime, float Friction, bool bFluid, float BrakingDeceleration) override;
     virtual void ProcessLanded(const FHitResult& Hit, float RemainingTime, int32 Iterations) override;
@@ -26,4 +28,9 @@ protected:
     virtual FVector NewFallVelocity(const FVector& InitialVelocity, const FVector& Gravity, float DeltaTime) const override;
 private:
     bool TrySourceAirborneClimb(float DeltaTime);
+    bool FindSourceStepFloor(const FVector& Position,FFindFloorResult& Out) const;
+    TWeakObjectPtr<ANativeWadLevel> SourceStepLevel;
+    FVector SourceStepDirection=FVector::ZeroVector;
+    double SourceStepFloor=0;
+    FVector2D SourceStepOrigin=FVector2D::ZeroVector;
 };

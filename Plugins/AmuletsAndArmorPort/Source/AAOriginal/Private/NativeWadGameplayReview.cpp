@@ -1,6 +1,7 @@
 #include "CoreMinimal.h"
 #include "NativeWadReview.h"
 #include "NativeWadReviewRecoveryPolicy.h"
+#include "NativeWadCombatPursuitReview.h"
 
 #include "Algo/Find.h"
 #include "Components/CapsuleComponent.h"
@@ -2516,6 +2517,9 @@ namespace
         bool bL12SummonPoolVerified=false;
         double L12FocusLast=-1,L12FocusTotal=0,L12FocusBoss=0,L12FocusContact=0,L12FocusLost=0,L12FocusLongestLost=0;
         int32 L12FocusPeakSkeletons=0;
+        TArray<FVector2D> L12PursuitPath;
+        FVector2D L12PursuitEnemy=FVector2D::ZeroVector;
+        double L12PursuitReplanAt=0;
         double L12OrbApproachLogAt = 0.0;
         double LastCampaignJumpTime = -1.0;
         double CampaignNextUseTime = 0.0;
@@ -6855,7 +6859,7 @@ namespace
                 }
                 else { L12FocusLost+=Delta;L12FocusLongestLost=FMath::Max(L12FocusLongestLost,L12FocusLost); }
                 int32 Live=0;for(TActorIterator<ANativeWadGuardian> It(Player.GetWorld());It;++It)
-                { if(!It->IsHidden()&&!It->IsDefeated()&&It->GetEncounterName()==TEXT("Skeleton Knight")) { ++Live; } }
+                { if(!It->IsHidden()&&!It->IsDefeated()&&(It->GetSourceType()==1025||It->GetSourceType()==1033||It->GetEncounterName().Contains(TEXT("Skeleton")))) { ++Live; } }
                 L12FocusPeakSkeletons=FMath::Max(L12FocusPeakSkeletons,Live);
             }
 
@@ -7128,6 +7132,25 @@ namespace
                 : bNamedMeleeKite ? 84.0 : bL70MeleeArcher ? 54.0 : bLegionaryOrArcher || bShadow ? 74.0 : bSkeleton ? 64.0 : 54.0;
             bool bAdvance = bBossDodgeAdvance || (!bBossSideStep && !(Strafe != 0 && !bL70ArcherDodgeAdvance && !bNamedDodgeAdvance)
                 && !bBack && (Distance > Reach || bL70ArcherDodgeAdvance || bNamedDodgeAdvance));
+            TOptional<FVector2D> L12PursuitGoal;
+            if(bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==12&&bExiguus&&CombatLevel&&!bHoldPosition
+                &&Player.GetCharacterMovement()->IsMovingOnGround()&&!Player.CanFly()
+                &&(Distance<512.0||!L12PursuitPath.IsEmpty())
+                &&(Distance>Reach||Cast<ANativeWadLevel>(MeleeSight.GetActor())||!L12PursuitPath.IsEmpty()))
+            {
+                const double Time=Player.GetWorld()->GetTimeSeconds();
+                if(Time>=L12PursuitReplanAt||FVector2D::DistSquared(L12PursuitEnemy,FVector2D(Target))>FMath::Square(32.0))
+                {
+                    BuildWadCombatPursuitPath(**CombatLevel,Player,Boss,L12PursuitPath);
+                    L12PursuitEnemy=FVector2D(Target);L12PursuitReplanAt=Time+1.0;
+                    if(!L12PursuitPath.IsEmpty())
+                    { UE_LOG(LogTemp,Display,TEXT("L12 pursuit follows %d checked walking points around the blocked melee line, next %s."),L12PursuitPath.Num(),*L12PursuitPath[0].ToString()); }
+                }
+                while(!L12PursuitPath.IsEmpty()&&FVector2D::DistSquared(FVector2D(Player.GetActorLocation()),L12PursuitPath[0])<FMath::Square(5.0))
+                { L12PursuitPath.RemoveAt(0); }
+                if(!L12PursuitPath.IsEmpty()) { L12PursuitGoal=L12PursuitPath[0];bAdvance=true;bBack=false;Strafe=0; }
+            }
+            else { L12PursuitPath.Reset();L12PursuitReplanAt=0; }
             if(bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==73)
             {
                 const FVector2D Forward=(FVector2D(Target)-FVector2D(Player.GetActorLocation())).GetSafeNormal();
@@ -7213,6 +7236,22 @@ namespace
                 return true;
             }
             if (Strafe != 0 && !bL70ArcherDodgeAdvance && !bNamedDodgeAdvance) { Stop(Player); }
+            else if (L12PursuitGoal.IsSet())
+            {
+                // Walk through real terrain while continuing to look at the
+                // boss. Aim below must not rotate a forward key off this route.
+                Stop(Player,false);ClearCampaignCombatMovement(Player);
+                // Small grid waypoints need controlled arrival, just like the
+                // existing close-range walking controller. Full speed can
+                // overshoot a 16-unit waypoint on every frame indefinitely.
+                auto* Movement=Player.GetCharacterMovement();
+                const FVector2D Offset=L12PursuitGoal.GetValue()-FVector2D(Player.GetActorLocation());
+                const FVector2D Desired=Offset.GetClampedToMaxSize(Movement->GetMaxSpeed()/6.0)*6.0;
+                const FVector2D Error=Desired-FVector2D(Player.GetVelocity());
+                const double Acceleration=FMath::Max(1.0,double(Movement->GetMaxAcceleration())
+                    *FMath::Max(0.001f,Player.GetWorld()->GetDeltaSeconds()));
+                Player.AddMovementInput(FVector(Error.GetSafeNormal(),0),FMath::Min(1.0,Error.Size()/Acceleration));
+            }
             else if (bAdvance)
             {
                 WalkTo(Player, FVector2D(Target));

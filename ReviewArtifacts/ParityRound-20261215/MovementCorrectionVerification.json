@@ -1,0 +1,15 @@
+{
+  "scope": "Controlled fixtures and builds; earned final-candidate Temple replay remains separate.",
+  "passed": true,
+  "automation_tests": 331,
+  "failures": 0,
+  "editor_build": "EditorBuild18",
+  "game_build": "GameBuild06",
+  "native_queue_drained": true,
+  "native_exit_zero": true,
+  "corrected_cases": [
+    "Original 16-unit L12 stair from rest, sustained and close-point input at 60/120 Hz",
+    "Maximum 44-unit step, no input, low ceiling, exactly 60 units of headroom, no physical landing and ceiling support guards",
+    "Original creature square ledge predicate, source height 71, actual saved L44 profile, legacy identities, edge escape and real movement delegate"
+  ]
+}

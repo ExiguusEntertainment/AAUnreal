@@ -202,6 +202,8 @@ class AAORIGINAL_API ANativeWadGuardian : public ACharacter
 
 public:
     ANativeWadGuardian();
+    bool CanTakeSourceGroundStep(const FVector& From,const FVector& To) const;
+    UFUNCTION() void CheckSourceGroundMovement(float DeltaSeconds,FVector OldLocation,FVector OldVelocity);
     virtual void BeginPlay() override;
     virtual void Tick(float DeltaSeconds) override;
     void Configure(UStaticMesh* Plane, UMaterialInterface* Standing, UMaterialInterface* Downed,

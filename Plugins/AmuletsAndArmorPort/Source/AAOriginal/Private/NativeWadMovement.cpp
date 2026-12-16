@@ -4,6 +4,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
+#include "Engine/ScopedMovementUpdate.h"
 #include "NativeWadLevel.h"
 #include "NativeWadPlayer.h"
 #include "EngineUtils.h"
@@ -266,4 +267,103 @@ bool UNativeWadMovement::ResolvePenetrationImpl(const FVector& Adjustment, const
     const bool bMoved = MoveUpdatedComponent(Retreat, NewRotation, false, nullptr, ETeleportType::TeleportPhysics);
     bJustTeleported |= bMoved;
     return bMoved;
+}
+
+
+bool UNativeWadMovement::FindSourceStepFloor(const FVector& Position,FFindFloorResult& Out) const
+{
+    const auto* Level=SourceStepLevel.Get();const auto* Capsule=CharacterOwner?CharacterOwner->GetCapsuleComponent():nullptr;
+    if(!Level||!Capsule||!IsMovingOnGround()||SourceStepDirection.IsNearlyZero()
+        ||FVector2D::DistSquared(FVector2D(Position),SourceStepOrigin)>FMath::Square(Capsule->GetScaledCapsuleRadius()*2.0)) { return false; }
+    const double Feet=Position.Z-Capsule->GetScaledCapsuleHalfHeight();
+    const double Gap=Feet-SourceStepFloor;
+    if(Gap<0||Gap>MAX_FLOOR_DIST+0.1) { return false; }
+    // Source objects have a flat extent across their footprint. Probe a real
+    // floor immediately inside that footprint, never beyond the capsule radius.
+    const FVector Probe(Position.X+SourceStepDirection.X*(Capsule->GetScaledCapsuleRadius()-0.001),
+        Position.Y+SourceStepDirection.Y*(Capsule->GetScaledCapsuleRadius()-0.001),Feet);
+    FHitResult Hit;const FCollisionQueryParams Query(SCENE_QUERY_STAT(WadSourceStepFloor),false,CharacterOwner);
+    const FCollisionResponseParams Response(Capsule->GetCollisionResponseToChannels());
+    if(!GetWorld()->LineTraceSingleByChannel(Hit,Probe+FVector(0,0,0.01),Probe-FVector(0,0,MAX_FLOOR_DIST+0.1),
+        Capsule->GetCollisionObjectType(),Query,Response)||Hit.GetActor()!=Level||!IsWalkable(Hit)
+        ||!Hit.GetComponent()||!Hit.GetComponent()->CanCharacterStepUp(CharacterOwner)
+        ||!FMath::IsNearlyEqual(Hit.ImpactPoint.Z,SourceStepFloor,0.1)) { return false; }
+    Out.SetFromSweep(Hit,float(Feet-Hit.ImpactPoint.Z),true);return true;
+}
+
+void UNativeWadMovement::ComputeFloorDist(const FVector& Position,float LineDistance,float SweepDistance,
+    FFindFloorResult& Out,float SweepRadius,const FHitResult* DownwardSweepResult) const
+{
+    Super::ComputeFloorDist(Position,LineDistance,SweepDistance,Out,SweepRadius,DownwardSweepResult);
+    FFindFloorResult SourceFloor;
+    if(FindSourceStepFloor(Position,SourceFloor)&&(!Out.IsWalkableFloor()||SourceFloor.FloorDist<Out.FloorDist)) { Out=SourceFloor; }
+}
+
+bool UNativeWadMovement::StepUp(const FVector& Gravity,const FVector& Delta,const FHitResult& Wall,FStepDownResult* OutStepDownResult)
+{
+    const auto* Player=Cast<ANativeWadPlayer>(CharacterOwner);
+    auto* Level=Cast<ANativeWadLevel>(Wall.GetActor());
+    // The engine's 54-unit capsule must not make a source-60 head fit under a
+    // low ceiling, including when its ordinary step-up would otherwise succeed.
+    if(Player&&Level&&HasValidData()&&IsMovingOnGround()&&!HasCustomGravity()&&!FVector2D(Delta).IsNearlyZero())
+    {
+        const auto* Shape=Player->GetCapsuleComponent();
+        const FVector Probe=Wall.ImpactPoint+FVector(Delta.X,Delta.Y,0).GetSafeNormal()*(Shape->GetScaledCapsuleRadius()+1.0);
+        const int32 Sector=Level->FindWadSector(FVector2D(Probe));FVector2D Heights;
+        if(Level->GetSectorSurfaceHeights(Sector,Heights))
+        {
+            const double Floor=Level->GetActorLocation().Z+Level->GetWalkingHeight(Sector);
+            const double Feet=UpdatedComponent->GetComponentLocation().Z-Shape->GetScaledCapsuleHalfHeight();
+            if(Floor>Feet-CurrentFloor.FloorDist)
+            {
+                TArray<int32> Footprint;Level->GetOverlappingWadSectors(UpdatedComponent->GetComponentLocation(),Shape->GetScaledCapsuleRadius(),Footprint);Footprint.AddUnique(Sector);
+                for(int32 Id:Footprint)
+                {if(Floor+60.0>Level->GetActorLocation().Z+Level->GetSourceMovementCeiling(Id)){return false;}}
+            }
+        }
+    }
+    if(Super::StepUp(Gravity,Delta,Wall,OutStepDownResult)) { return true; }
+    if(!Player||!Level||!HasValidData()||!IsMovingOnGround()||HasCustomGravity()||MaxStepHeight<=0
+        ||!CanStepUp(Wall)||Wall.bStartPenetrating||FMath::Abs(Wall.ImpactNormal.Z)>0.2
+        ||FVector2D(Delta).IsNearlyZero()||FMath::Abs(Delta.Z)>0.01) { return false; }
+    const auto* Capsule=Player->GetCapsuleComponent();const double Half=Capsule->GetScaledCapsuleHalfHeight();
+    const FVector Start=UpdatedComponent->GetComponentLocation();const FVector Direction=FVector(Delta.X,Delta.Y,0).GetSafeNormal();
+    const double Feet=Start.Z-Half;
+    const double Base=CurrentFloor.IsWalkableFloor()?CurrentFloor.HitResult.ImpactPoint.Z:Feet;
+    const FVector LandingXY=Wall.ImpactPoint+Direction*(Capsule->GetScaledCapsuleRadius()+1.0);
+    FCollisionQueryParams Query(SCENE_QUERY_STAT(WadSourceGroundStep),false,Player);
+    const FCollisionResponseParams Response(Capsule->GetCollisionResponseToChannels());const auto Channel=Capsule->GetCollisionObjectType();
+    FHitResult Floor;
+    if(!GetWorld()->LineTraceSingleByChannel(Floor,FVector(LandingXY.X,LandingXY.Y,Base+MaxStepHeight+0.01),
+        FVector(LandingXY.X,LandingXY.Y,Base),Channel,Query,Response)||Floor.GetActor()!=Level||!IsWalkable(Floor)
+        ||!Floor.GetComponent()||!Floor.GetComponent()->CanCharacterStepUp(CharacterOwner)) { return false; }
+    const int32 Destination=Level->FindWadSector(FVector2D(Floor.ImpactPoint));
+    FVector2D Heights;if(!Level->GetSectorSurfaceHeights(Destination,Heights)) { return false; }
+    const double FloorZ=Level->GetActorLocation().Z+Level->GetWalkingHeight(Destination);
+    const double Rise=FloorZ-Base;
+    if(Rise<=0||Rise>MaxStepHeight||!FMath::IsNearlyEqual(Floor.ImpactPoint.Z,FloorZ,0.1)) { return false; }
+    TArray<int32> Footprint;Level->GetOverlappingWadSectors(Start,Capsule->GetScaledCapsuleRadius(),Footprint);Footprint.AddUnique(Destination);
+    for(int32 Sector:Footprint)
+    { if(FloorZ+60.0>Level->GetActorLocation().Z+Level->GetSourceMovementCeiling(Sector)) { return false; } }
+    const double Gap=FMath::Clamp(double(CurrentFloor.FloorDist),double(MIN_FLOOR_DIST),double(MAX_FLOOR_DIST));
+    const FVector Raised(Start.X,Start.Y,FloorZ+Half+Gap);const FVector End=Raised+Delta;
+    FHitResult Hit;const auto Shape=Capsule->GetCollisionShape();
+    if(GetWorld()->SweepSingleByChannel(Hit,Start,Raised,UpdatedComponent->GetComponentQuat(),Channel,Shape,Query,Response)
+        ||GetWorld()->SweepSingleByChannel(Hit,Raised,End,UpdatedComponent->GetComponentQuat(),Channel,Shape,Query,Response)
+        ||GetWorld()->OverlapBlockingTestByChannel(End,UpdatedComponent->GetComponentQuat(),Channel,Shape,Query,Response)) { return false; }
+    // Commit only the requested XY displacement. The upward correction is
+    // bounded by normal walking step height, not an extra jump or forward nudge.
+    FScopedMovementUpdate Scope(UpdatedComponent,EScopedUpdate::DeferredUpdates);
+    MoveUpdatedComponent(Raised-Start,UpdatedComponent->GetComponentQuat(),true,&Hit);
+    if(Hit.bBlockingHit) { Scope.RevertMove();return false; }
+    MoveUpdatedComponent(Delta,UpdatedComponent->GetComponentQuat(),true,&Hit);
+    if(Hit.bBlockingHit) { Scope.RevertMove();return false; }
+    const auto PreviousLevel=SourceStepLevel;const auto PreviousDirection=SourceStepDirection;const double PreviousFloor=SourceStepFloor;const FVector2D PreviousOrigin=SourceStepOrigin;
+    SourceStepLevel=Level;SourceStepDirection=-FVector(Wall.ImpactNormal.X,Wall.ImpactNormal.Y,0).GetSafeNormal();SourceStepFloor=FloorZ;SourceStepOrigin=FVector2D(UpdatedComponent->GetComponentLocation());
+    FFindFloorResult Support;
+    if(!FindSourceStepFloor(UpdatedComponent->GetComponentLocation(),Support))
+    { SourceStepLevel=PreviousLevel;SourceStepDirection=PreviousDirection;SourceStepFloor=PreviousFloor;SourceStepOrigin=PreviousOrigin;Scope.RevertMove();return false; }
+    CurrentFloor=Support;SetBaseFromFloor(CurrentFloor);
+    if(OutStepDownResult) { OutStepDownResult->bComputedFloor=true;OutStepDownResult->FloorResult=Support; }
+    return true;
 }

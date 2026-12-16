@@ -372,6 +372,7 @@ void ANativeWadGuardian::Configure(UStaticMesh* Plane, UMaterialInterface* Stand
 
 void ANativeWadGuardian::BeginPlay()
 {
+    OnCharacterMovementUpdated.AddUniqueDynamic(this,&ANativeWadGuardian::CheckSourceGroundMovement);
     Super::BeginPlay();
     Profile.ApplySourceRules();
     // Existing maps serialized the engine's default MaxFlySpeed before source flight was restored.
@@ -601,7 +602,8 @@ void ANativeWadGuardian::Tick(float DeltaSeconds)
         || Distance > Profile.BoltRange || Distance <= Profile.MinBoltRange)))
     {
         const FVector Direction = bRetreat || bCloseRetreat ? -TowardPlayer : TowardPlayer;
-        if (!Profile.bDipper || CanMoveOnLiquid(Direction, DeltaSeconds)) { AddMovementInput(Direction, 1.0f, true); }
+        if ((!Profile.bDipper || CanMoveOnLiquid(Direction, DeltaSeconds))
+            &&CanTakeSourceGroundStep(GetActorLocation(),GetActorLocation()+Direction*FMath::Max(1.0f,Profile.WalkSpeed*DeltaSeconds))) { AddMovementInput(Direction, 1.0f, true); }
         else { GetCharacterMovement()->StopMovementImmediately(); ConsumeMovementInputVector(); }
     }
     if (Updates == 0)

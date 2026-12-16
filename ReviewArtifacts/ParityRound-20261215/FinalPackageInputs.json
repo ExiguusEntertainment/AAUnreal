@@ -1,0 +1,55 @@
+{
+  "kind": "Final Game06 executable and unchanged fully cooked content, compared read-only with the staged stable runtime.",
+  "checked_utc": "2026-12-16T07:48:02.392156+00:00",
+  "passed": true,
+  "files": [
+    {
+      "relative_path": "UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+      "bytes": 321499648,
+      "sha256": "9181164A1D5701AF3DFB177A591BAE627C85C246587DFAEF8EF484F73BFB3CAD",
+      "source_path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\ParityRound-Final-20261215-Win64\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+      "stable_runtime_path": "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+      "runtime_matches": true
+    },
+    {
+      "relative_path": "UnrealAA\\Content\\Paks\\global.ucas",
+      "bytes": 2558112,
+      "sha256": "BC5179C6975C5CB42C5C61EB44CC3B31EFBF5124E437347C582E62F867AC1E6C",
+      "source_path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\ParityRound-Final-20261215-Win64\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+      "stable_runtime_path": "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+      "runtime_matches": true
+    },
+    {
+      "relative_path": "UnrealAA\\Content\\Paks\\global.utoc",
+      "bytes": 674,
+      "sha256": "2C9F0F4E9A7549E2E7C229E54BB64175356CBAD2AB0B23BDF0499A9870A7C5FB",
+      "source_path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\ParityRound-Final-20261215-Win64\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+      "stable_runtime_path": "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+      "runtime_matches": true
+    },
+    {
+      "relative_path": "UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+      "bytes": 11494896,
+      "sha256": "1F24F10086AC7F7EBC8D112211CF193B6B6525E1043CA2DA331A758FBBC0B3E5",
+      "source_path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\ParityRound-Final-20261215-Win64\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+      "stable_runtime_path": "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+      "runtime_matches": true
+    },
+    {
+      "relative_path": "UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+      "bytes": 342481680,
+      "sha256": "F9668332EFD915C46AEEB7156F198083AE10345DDD8B4C147A22B793470FC992",
+      "source_path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\ParityRound-Final-20261215-Win64\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+      "stable_runtime_path": "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+      "runtime_matches": true
+    },
+    {
+      "relative_path": "UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+      "bytes": 2509363,
+      "sha256": "6886275FC27BFCD0B66350E5F0469948DEA223E434938300F480AEF79E44F8A1",
+      "source_path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\ParityRound-Final-20261215-Win64\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+      "stable_runtime_path": "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+      "runtime_matches": true
+    }
+  ]
+}

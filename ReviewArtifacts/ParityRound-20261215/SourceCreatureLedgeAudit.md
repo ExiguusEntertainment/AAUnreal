@@ -1,0 +1,15 @@
+# Ground creature ledge correction
+
+The normal-time Priest L44 fight exposed Elymas retreating from the high platform onto the lower floor while the review controller correctly stayed on the high platform. That attempt timed out and remains incomplete.
+
+Original `CRELOGIC.C::IStepForward` preserves the old movement structure, tries its angular step, then rejects the new occupied square footprint when any walking floor is less than or equal to the previous feet minus the original object height. A creature already spanning such a drop may escape into a pit. The source also permits escape from an unsuitable sector; the default CREDATA sector mask excludes lava. Elymas uses that default, ground movement and a retreat threshold of 500.
+
+`OBJECT.C` sets object height from `ObjTypeGetHeight`; `OBJTYPE.C` obtains the stance-zero/frame-zero/angle-zero picture height. Elymas's original `WIZEVL/WIZEVL8.CPC` header supplies height 71. The special boss importer saves that same standing picture height in its encounter profile, including older exact-name actors with source type zero.
+
+The candidate guards voluntary movement and binds the existing character movement-updated delegate during BeginPlay. This also covers saved actors whose movement components were serialized before the correction. A rejected walking step restores its prior actor position, clears momentum and requests a fresh floor check. The callback uses the component's old position/velocity, so the first step that changes Walking to Falling is still checked. Existing airborne/vertical motion and source flight remain separate. Sector queries clip repaired boundary segments against the complete source square, rather than substituting the capsule's circular footprint.
+
+The controlled test now passes in the complete 331-test Editor 18 suite (`Automation12`). It reads the actual saved L44 boss profile and independent CPC header, and covers explicit/legacy identities, diagonal square-only cutouts, exact-height and shorter drop boundaries, edge/lava escape, flight, vertical air motion, delegate rollback and real walking-component ticks toward a colliding platform edge. The fixture initializes actors and callbacks through the real world lifecycle; calling DispatchBeginPlay alone had suppressed reflected callbacks in earlier failed fixtures. Normal-time final-package L44 verification is recorded separately.
+
+Remaining native approximations include clearing momentum instead of restoring every original fixed-point movement field, nondefault terrain masks outside the tested boss/default case, horizontal external impulse handling, and broader facing/turning/step cadence. The existing dipper liquid movement guard remains separate.
+
+The footprint uses the existing native encounter radius and contact geometry. Full original object dimensions, fixed-point contact and motion ordering remain broader physics work. Multiplayer restoration must place step acceptance and rollback on authoritative creature movement and replicate the accepted state to clients.
