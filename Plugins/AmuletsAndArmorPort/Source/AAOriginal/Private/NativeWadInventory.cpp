@@ -730,6 +730,7 @@ void ANativeWadPlayer::FireCrossbow()
         Image = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Maps/L30_Assets/Things/M_GuardianBolt.M_GuardianBolt"));
     }
     Bolt->Launch(Plane, Image, Direction * (30.0 * TicksPerSecond), Ammo.Damage);
+    Bolt->SetSourceProjectileType(Ammo.Missile);
     Bolt->SetDamageType(Ammo.Effect);
     const int32 FrameSpeed = 40000 + FMath::Clamp(GetEffectiveAttribute(SpeedAttribute), 0, 100) * 1100;
     NextMeleeTime = Now + FMath::DivideAndRoundUp(CrossbowFrames * 65536, FrameSpeed) / TicksPerSecond;

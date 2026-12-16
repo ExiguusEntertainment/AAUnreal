@@ -45,8 +45,6 @@ bool ANativeWadGuardian::CanTakeSourceGroundStep(const FVector& From,const FVect
     const double Radius=Profile.CollisionRadius;
     TArray<int32> Before,After;Footprint(**Level,From,Radius,Before);Footprint(**Level,To,Radius,After);
     if(Before.IsEmpty()) { return true; }
-    double Highest=-DBL_MAX;for(int32 Sector:Before) { Highest=FMath::Max(Highest,double(Level->GetWalkingHeight(Sector))); }
-    if(Feet>Highest+4.0) { return true; } // Already airborne: gravity/forced air movement is not a walking step.
     // Original IStepForward permits escape when already spanning an excessive
     // drop or an unsuitable sector. Default CREDATA mask includes all but lava.
     for(int32 Sector:Before)
@@ -56,8 +54,28 @@ bool ANativeWadGuardian::CanTakeSourceGroundStep(const FVector& From,const FVect
     return true;
 }
 
-void ANativeWadGuardian::CheckSourceGroundMovement(float,FVector OldLocation,FVector OldVelocity)
+void ANativeWadGuardian::ApplySourceExternalImpulse(FVector Impulse,bool bVelocityChange)
 {
+    if(Impulse.ContainsNaN()||IsDefeated()) { return; }
+    auto* Movement=GetCharacterMovement();
+    const double Speed=Impulse.Size2D()/(bVelocityChange?1.0:FMath::Max(1.0f,Movement->Mass));
+    // Provenance has a finite braking window even while AI continues walking.
+    // Source OBJMOVE velocity/friction remains separate from IStepForward.
+    ExternalGroundMotionSeconds=FMath::Max(ExternalGroundMotionSeconds,
+        FMath::Clamp(Speed/FMath::Max(1.0f,Movement->BrakingDecelerationWalking),1.0/70.0,1.0));
+    Movement->AddImpulse(Impulse,bVelocityChange);
+}
+void ANativeWadGuardian::LaunchCharacter(FVector LaunchVelocity,bool bXYOverride,bool bZOverride)
+{
+    if(LaunchVelocity.ContainsNaN()) { return; }
+    ExternalGroundMotionSeconds=FMath::Max(ExternalGroundMotionSeconds,
+        FMath::Clamp(LaunchVelocity.Size2D()/FMath::Max(1.0f,GetCharacterMovement()->BrakingDecelerationWalking),1.0/70.0,1.0));
+    Super::LaunchCharacter(LaunchVelocity,bXYOverride,bZOverride);
+}
+void ANativeWadGuardian::CheckSourceGroundMovement(float DeltaSeconds,FVector OldLocation,FVector OldVelocity)
+{
+    if(ExternalGroundMotionSeconds>0)
+    { ExternalGroundMotionSeconds=FMath::Max(0.0,ExternalGroundMotionSeconds-FMath::Max(0.0f,DeltaSeconds));return; }
     if(!FMath::IsNearlyZero(OldVelocity.Z,0.01)) { return; }
     if(CanTakeSourceGroundStep(OldLocation,GetActorLocation())) { return; }
     SetActorLocation(OldLocation,false,nullptr,ETeleportType::TeleportPhysics);

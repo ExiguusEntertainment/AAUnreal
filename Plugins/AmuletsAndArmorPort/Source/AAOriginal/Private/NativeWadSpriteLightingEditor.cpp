@@ -1,0 +1,141 @@
+#include "NativeWadSpriteLighting.h"
+#if WITH_EDITOR
+#include "NativeWadLevel.h"
+#include "NativeWadScenery.h"
+#include "NativeWadEncounter.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "Materials/Material.h"
+#include "Materials/MaterialExpressionTextureSample.h"
+#include "Materials/MaterialExpressionMultiply.h"
+#include "Materials/MaterialExpressionScalarParameter.h"
+#include "Materials/MaterialExpressionVectorParameter.h"
+#include "Materials/MaterialExpressionCustom.h"
+#include "Materials/MaterialExpressionLinearInterpolate.h"
+#include "AssetRegistry/AssetRegistryModule.h"
+#include "AssetRegistry/AssetData.h"
+#include "AssetCompilingManager.h"
+#include "Dom/JsonObject.h"
+#include "HAL/FileManager.h"
+#include "Misc/FileHelper.h"
+#include "Misc/PackageName.h"
+#include "Misc/Paths.h"
+#include "Misc/SecureHash.h"
+#include "Serialization/JsonSerializer.h"
+#include "UObject/SavePackage.h"
+namespace
+{
+ const FName EmissionName(TEXT("WadSpriteSectorEmission")),EnableName(TEXT("WadSpriteSectorEnabled"));
+ bool Save(UObject& Asset,bool Map=false)
+ {auto* P=Asset.GetOutermost();FSavePackageArgs A;A.TopLevelFlags=RF_Public|RF_Standalone;const FString File=FPackageName::LongPackageNameToFilename(P->GetName(),Map?FPackageName::GetMapPackageExtension():FPackageName::GetAssetPackageExtension());return IFileManager::Get().MakeDirectory(*FPaths::GetPath(File),true)&&UPackage::SavePackage(P,&Asset,*File,A);}
+ bool Write(TSharedRef<FJsonObject> Report,const FString& Path)
+ {FString Text;if(!FJsonSerializer::Serialize(Report,TJsonWriterFactory<>::Create(&Text))){return false;}return IFileManager::Get().MakeDirectory(*FPaths::GetPath(Path),true)&&FFileHelper::SaveStringToFile(Text,*Path);}
+ bool LoadFlags(UNativeWadSpriteLightingData& Data,FString& Error)
+ {
+  const FString Root=FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal/OBJS");
+  FString List;if(!FFileHelper::LoadFileToString(List,*(Root/TEXT("OBJS.FL")))){Error=TEXT("Missing original OBJS.FL");return false;}
+  TMap<int32,int32> Flags;TArray<FString> Lines;List.ParseIntoArrayLines(Lines);
+  for(const FString& Row:Lines)
+  {
+   TArray<FString> Words;Row.ParseIntoArrayWS(Words);
+   if(Words.Num()<2||!Words[1].IsNumeric()||!FPaths::GetExtension(Words[0]).Equals(TEXT("res"),ESearchCase::IgnoreCase)){continue;}
+   const FString Path=Words[0].Replace(TEXT("\\"),TEXT("/"));const FString Resource=FPaths::GetPath(Path).ToUpper();
+   const FString Name=Resource==TEXT("DEAD01")?TEXT("DEAD"):FPaths::GetBaseFilename(Path).ToUpper();
+   TArray<FString> Values;FString Text;
+   if(!FFileHelper::LoadFileToString(Text,*(Root/Resource/(Name+TEXT(".INF"))))) { Error=FString::Printf(TEXT("Missing original object header: %s/%s.INF"),*Resource,*Name);return false; }
+   Text.ParseIntoArrayLines(Values);TArray<int32> Header;
+   for(const FString& Line:Values)
+   {FString Value=Line.Left(Line.Find(TEXT(";"))==INDEX_NONE?Line.Len():Line.Find(TEXT(";"))).TrimStartAndEnd();if(Value.IsEmpty()){continue;}if(!Value.IsNumeric()){break;}Header.Add(FCString::Atoi(*Value));if(Header.Num()==3){break;}}
+   if(Header.Num()!=3||Header[2]<0||Header[2]>MAX_uint16){Error=TEXT("Malformed original object header: ")+Resource;return false;}
+   const int32 Type=FCString::Atoi(*Words[1]);if(Flags.Contains(Type)&&Flags[Type]!=Header[2]){Error=TEXT("Conflicting original object flags");return false;}Flags.Add(Type,Header[2]);
+  }
+  if(Flags.IsEmpty()){Error=TEXT("No original object header flags resolved");return false;}
+  FTCHARToUTF8 Bytes(*List);FSHAHash Hash;FSHA1::HashBuffer(Bytes.Get(),Bytes.Length(),Hash.Hash);
+  Data.Modify();Data.ObjectAttributes=MoveTemp(Flags);Data.ObjectListSha1=Hash.ToString();Data.MarkPackageDirty();return true;
+ }
+}
+bool NativeWadSpriteLighting::UpgradeMaterial(UMaterial& Material,FString& Reason,bool& Changed)
+{
+ Changed=false;
+ auto* Multiply=Cast<UMaterialExpressionMultiply>(Material.GetEditorOnlyData()->EmissiveColor.Expression);
+ auto* Sample=Multiply?Cast<UMaterialExpressionTextureSample>(Multiply->A.Expression):nullptr;
+ if(!Multiply||!Sample||Material.GetShadingModels()!=FMaterialShadingModelField(MSM_Unlit)||Material.BlendMode!=BLEND_Masked
+   ||Material.GetEditorOnlyData()->OpacityMask.Expression!=Sample||Material.GetEditorOnlyData()->OpacityMask.OutputIndex!=4)
+ {Reason=TEXT("Artist override or noncanonical material preserved");return false;}
+ if(auto* Lerp=Cast<UMaterialExpressionLinearInterpolate>(Multiply->B.Expression))
+ {
+  auto* Value=Cast<UMaterialExpressionScalarParameter>(Lerp->B.Expression);auto* Enable=Cast<UMaterialExpressionScalarParameter>(Lerp->Alpha.Expression);
+  if(Value&&Enable&&Value->ParameterName==EmissionName&&Enable->ParameterName==EnableName&&Value->bUseCustomPrimitiveData&&Enable->bUseCustomPrimitiveData
+    &&Value->PrimitiveDataIndex==EmissionIndex&&Enable->PrimitiveDataIndex==EnableIndex&&Lerp->ConstA==0.35f&&!Lerp->A.Expression)
+  {Reason=TEXT("Already upgraded");return true;}
+ }
+ if(Multiply->B.Expression||Multiply->ConstB!=0.35f){Reason=TEXT("Artist emission override preserved");return false;}
+ for(const auto& Expression:Material.GetExpressionCollection().Expressions)
+ {
+  if(const auto* Scalar=Cast<UMaterialExpressionScalarParameter>(Expression);Scalar&&Scalar->bUseCustomPrimitiveData
+    &&Scalar->PrimitiveDataIndex>=EmissionIndex&&Scalar->PrimitiveDataIndex<=EnableIndex)
+  {Reason=TEXT("Artist scalar primitive-data reservation preserved");return false;}
+  if(const auto* Vector=Cast<UMaterialExpressionVectorParameter>(Expression);Vector&&Vector->bUseCustomPrimitiveData
+    &&Vector->PrimitiveDataIndex<=EnableIndex&&Vector->PrimitiveDataIndex+3>=EmissionIndex)
+  {Reason=TEXT("Artist vector primitive-data reservation preserved");return false;}
+  if(const auto* Custom=Cast<UMaterialExpressionCustom>(Expression);Custom&&Custom->Code.Contains(TEXT("CustomPrimitiveData")))
+  {Reason=TEXT("Artist raw primitive-data graph preserved");return false;}
+ }
+
+ // Keep the original sample, palette, alpha, mip policy and all graph outputs.
+ Material.Modify();auto* Value=NewObject<UMaterialExpressionScalarParameter>(&Material);Value->ParameterName=EmissionName;Value->DefaultValue=0.35f;Value->bUseCustomPrimitiveData=true;Value->PrimitiveDataIndex=EmissionIndex;
+ auto* Enable=NewObject<UMaterialExpressionScalarParameter>(&Material);Enable->ParameterName=EnableName;Enable->DefaultValue=0;Enable->bUseCustomPrimitiveData=true;Enable->PrimitiveDataIndex=EnableIndex;
+ auto* Lerp=NewObject<UMaterialExpressionLinearInterpolate>(&Material);Lerp->ConstA=0.35f;Lerp->B.Connect(0,Value);Lerp->Alpha.Connect(0,Enable);
+ auto& Expressions=Material.GetExpressionCollection();Expressions.AddExpression(Value);Expressions.AddExpression(Enable);Expressions.AddExpression(Lerp);Multiply->B.Connect(0,Lerp);
+ Material.MarkPackageDirty();Material.PostEditChange();Changed=true;Reason=TEXT("Upgraded only world sprite emission control");return true;
+}
+bool NativeWadSpriteLighting::Refresh(const FString& Package,const FString& OutputPath,FOutputDevice& Output)
+{
+ if(!Package.StartsWith(TEXT("/Game/"))||!FPackageName::DoesPackageExist(Package)){return false;}
+ auto* World=LoadObject<UWorld>(nullptr,*(Package+TEXT(".")+FPackageName::GetShortName(Package)));
+ if(!World||(World->WorldType!=EWorldType::Editor&&World->WorldType!=EWorldType::Inactive)){return false;}
+ TSet<UMaterial*> Materials;TSet<FString> Folders;Folders.Add(Package+TEXT("_Assets/Things"));Folders.Add(TEXT("/Game/WadInterface/Inventory/Things"));
+ for(TActorIterator<AActor> It(World);It;++It)
+ {
+  if(!Cast<ANativeWadScenery>(*It)&&!Cast<ANativeWadGuardian>(*It)&&!Cast<ANativeWadPickup>(*It)){continue;}
+  TInlineComponentArray<UStaticMeshComponent*> Meshes(*It);
+  for(auto* Mesh:Meshes)
+  {
+   const auto& Default=Mesh->GetDefaultCustomPrimitiveData().Data;
+   if((Default.IsValidIndex(EmissionIndex)&&Default[EmissionIndex]!=0)||(Default.IsValidIndex(EnableIndex)&&Default[EnableIndex]!=0))
+   {Output.Log(TEXT("Sprite CPD indices already contain authored values; no writes performed."));return false;}
+   for(int32 I=0;I<Mesh->GetNumMaterials();++I){if(auto* M=Mesh->GetMaterial(I)){Materials.Add(M->GetMaterial());const FString Folder=FPaths::GetPath(M->GetMaterial()->GetOutermost()->GetName());if(Folder.Contains(TEXT("_Assets/Things"))){Folders.Add(Folder);}}}
+  }
+ }
+ auto& Registry=FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get();
+ for(const FString& Folder:Folders)
+ {
+  TArray<FAssetData> Assets;Registry.GetAssetsByPath(*Folder,Assets,true);
+  for(const auto& Asset:Assets){if(auto* M=Cast<UMaterial>(Asset.GetAsset())){Materials.Add(M);}}
+ }
+ // Validate the source flags before any material writes.
+ auto* Data=LoadObject<UNativeWadSpriteLightingData>(nullptr,UNativeWadSpriteLightingData::ObjectPath,nullptr,LOAD_NoWarn|LOAD_Quiet);
+ if(!Data){auto* P=CreatePackage(TEXT("/Game/WadInterface/Metadata/WorldSpriteLighting"));Data=NewObject<UNativeWadSpriteLightingData>(P,TEXT("WorldSpriteLighting"),RF_Public|RF_Standalone);FAssetRegistryModule::AssetCreated(Data);}
+ FString Error;if(!LoadFlags(*Data,Error)){Output.Log(*Error);return false;}
+ TArray<TSharedPtr<FJsonValue>> Rows;int32 Upgraded=0,Preserved=0;
+ for(auto* Material:Materials)
+ {
+  FString Reason;bool Changed=false;const bool Supported=UpgradeMaterial(*Material,Reason,Changed);
+  if(Changed){if(!Save(*Material)){return false;}++Upgraded;}if(!Supported){++Preserved;}
+  auto Row=MakeShared<FJsonObject>();Row->SetStringField(TEXT("material"),Material->GetPathName());Row->SetBoolField(TEXT("supported"),Supported);Row->SetBoolField(TEXT("changed"),Changed);Row->SetStringField(TEXT("reason"),Reason);Rows.Add(MakeShared<FJsonValueObject>(Row));
+ }
+ if(!Save(*Data)){return false;}InstallMetadataCache(*Data);FAssetCompilingManager::Get().FinishAllCompilation();
+ auto Report=MakeShared<FJsonObject>();Report->SetStringField(TEXT("map"),Package);Report->SetNumberField(TEXT("materials_upgraded"),Upgraded);Report->SetNumberField(TEXT("artist_or_noncanonical_materials_preserved"),Preserved);Report->SetNumberField(TEXT("object_flag_definitions"),Data->ObjectAttributes.Num());Report->SetArrayField(TEXT("materials"),Rows);Report->SetBoolField(TEXT("map_not_saved"),true);Report->SetBoolField(TEXT("passed"),true);
+ return Write(Report,OutputPath);
+}
+bool NativeWadSpriteLighting::Promote(const FString& Package,const FString& SourceWadPath,const FString& OutputPath,FOutputDevice& Output)
+{
+ auto* World=LoadObject<UWorld>(nullptr,*(Package+TEXT(".")+FPackageName::GetShortName(Package)));
+ if(!World||(World->WorldType!=EWorldType::Editor&&World->WorldType!=EWorldType::Inactive)){return false;}
+ TActorIterator<ANativeWadLevel> It(World);if(!It){return false;}auto* Level=*It;++It;if(It){return false;}
+ TArray<uint8> Bytes;FString Error;if(!FFileHelper::LoadFileToArray(Bytes,*SourceWadPath)||!Level->SetSourceLightFeedbackEnabled(true,Bytes,Error)){Output.Log(*Error);return false;}
+ if(!Save(*World,true)){return false;}
+ auto Report=MakeShared<FJsonObject>();Report->SetBoolField(TEXT("passed"),true);Report->SetStringField(TEXT("map"),Package);Report->SetBoolField(TEXT("source_feedback_enabled"),Level->IsSourceLightFeedbackEnabled());Report->SetStringField(TEXT("scope"),TEXT("Promotion requires prior candidate GPU, route and restart acceptance; native RGB response remains an indexed-shading approximation."));return Write(Report,OutputPath);
+}
+#endif

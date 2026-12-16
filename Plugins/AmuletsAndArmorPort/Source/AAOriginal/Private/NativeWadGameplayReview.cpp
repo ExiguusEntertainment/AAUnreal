@@ -2518,6 +2518,8 @@ namespace
         double L12FocusLast=-1,L12FocusTotal=0,L12FocusBoss=0,L12FocusContact=0,L12FocusLost=0,L12FocusLongestLost=0;
         int32 L12FocusPeakSkeletons=0;
         TArray<FVector2D> L12PursuitPath;
+        TArray<FVector2D> L12PickupPath;
+        double L12PickupReplanAt=0;
         FVector2D L12PursuitEnemy=FVector2D::ZeroVector;
         double L12PursuitReplanAt=0;
         TWeakObjectPtr<ANativeWadGuardian> L44DoorThreat;
@@ -10154,7 +10156,31 @@ namespace
                         return false;
                     }
                 }
-                if (FVector::DistSquared2D(Player.GetActorLocation(), Drop->GetActorLocation()) > FMath::Square(42.0))
+                if (CampaignRoute && CampaignRoute->Map==12)
+                {
+                    FHitResult Sight;
+                    FCollisionQueryParams Query(SCENE_QUERY_STAT(L12OrbUse),true,&Player);Query.AddIgnoredActor(Drop);
+                    const FVector Eye=Player.GetPawnViewLocation(),Target=Drop->GetActorLocation();
+                    const bool Blocked=Player.GetWorld()->LineTraceSingleByChannel(Sight,Eye,Target,ECC_Visibility,Query);
+                    if(Blocked||FVector::DistSquared(Eye,Target)>FMath::Square(60.0))
+                    {
+                        const double Now=Player.GetWorld()->GetTimeSeconds();
+                        if(Now>=L12PickupReplanAt)
+                        {
+                            BuildWadPickupApproachPath(Level,Player,*Drop,L12PickupPath);
+                            UE_LOG(LogTemp,Display,TEXT("L12 Orb approach: player %s eye %s drop %s distance %.2f, blocked %d by %s/%s at %s; checked path points %d."),
+                                *Player.GetActorLocation().ToString(),*Eye.ToString(),*Target.ToString(),FVector::Distance(Eye,Target),Blocked,
+                                *GetNameSafe(Sight.GetActor()),*GetNameSafe(Sight.GetComponent()),*Sight.ImpactPoint.ToString(),L12PickupPath.Num());
+                            L12PickupReplanAt=Now+1.0;
+                        }
+                        while(!L12PickupPath.IsEmpty()&&FVector2D::Distance(FVector2D(Player.GetActorLocation()),L12PickupPath[0])<3.0){L12PickupPath.RemoveAt(0);}
+                        if(!L12PickupPath.IsEmpty()){WalkTo(Player,L12PickupPath[0],2.0);}
+                        else{Stop(Player);}
+                        return false;
+                    }
+                    L12PickupPath.Reset();
+                }
+                else if (FVector::DistSquared2D(Player.GetActorLocation(), Drop->GetActorLocation()) > FMath::Square(42.0))
                 {
                     WalkTo(Player, FVector2D(Drop->GetActorLocation()));
                     return false;

@@ -5298,3 +5298,126 @@ bool RefreshNativeWadMapBehaviors(const FString& MapPackage,const FString& WadPa
 }
 
 #endif
+
+#if WITH_EDITOR
+bool RefreshNativeWadDayNightCreatures(const FString& MapPackage,const FString& WadPath,FOutputDevice& Output)
+{
+    const FString Name=FPackageName::GetShortName(MapPackage);
+    const FDoomWadMapData* Map=UDoomWadLoader::GetLastWadMapData();
+    if(!Map||(Name!=TEXT("L301")&&Name!=TEXT("L531"))||!FPackageName::DoesPackageExist(MapPackage)){return false;}
+    TArray<FString> Metadata;
+    if(!FFileHelper::LoadFileToStringArray(Metadata,*FPaths::ChangeExtension(WadPath,TEXT("I")))||Metadata.Num()<3
+       ||Metadata[2].TrimStartAndEnd()!=TEXT("1")){Output.Log(TEXT("Expected original MAP_SPECIAL_DAY_NIGHT_CREATURES metadata."));return false;}
+    UWorld* World=LoadObject<UWorld>(nullptr,*(MapPackage+TEXT(".")+Name));
+    ANativeWadLevel* Level=World?FAAWadNativeImport::FindMatchingLevel(*World,*Map):nullptr;
+    if(!Level||(World->WorldType!=EWorldType::Editor&&World->WorldType!=EWorldType::Inactive)){return false;}
+    TMap<FName,uint16> AccData;TSet<int32> Seen;int32 Day=0,Night=0;
+    for(TActorIterator<ANativeWadGuardian> It(World);It;++It)
+    {
+        int32 SourceId=INDEX_NONE;
+        for(const FName Tag:It->Tags)
+        {
+            const FString Text=Tag.ToString();const int32 Split=Text.Find(TEXT("Thing "),ESearchCase::CaseSensitive,ESearchDir::FromEnd);
+            int32 Parsed=INDEX_NONE;
+            if(Split!=INDEX_NONE&&LexTryParseString(Parsed,*Text.Mid(Split+6)))
+            {if(SourceId!=INDEX_NONE&&SourceId!=Parsed){Output.Log(TEXT("Ambiguous authored creature source ID."));return false;}SourceId=Parsed;}
+        }
+        if(!Map->Things.IsValidIndex(SourceId)||It->Tags.IsEmpty()||Seen.Contains(SourceId))
+        {Output.Logf(TEXT("Day/night refresh cannot bind original creature %s without changing its checkpoint tag."),*It->GetName());return false;}
+        const FWadThing& Thing=Map->Things[SourceId];
+        if(It->GetSourceType()>0&&uint16(It->GetSourceType())!=uint16(Thing.Type))
+        {Output.Log(TEXT("Day/night original type conflicts with current creature identity."));return false;}
+        if(AccData.Contains(It->Tags[0]))
+        {Output.Logf(TEXT("Duplicate primary checkpoint identity %s; day/night metadata was not changed."),*It->Tags[0].ToString());return false;}
+        Seen.Add(SourceId);AccData.Add(It->Tags[0],uint16(Thing.Flags));
+        if(Thing.Flags==0){++Day;}else{++Night;}
+    }
+    if(AccData.IsEmpty()){Output.Log(TEXT("No source creature bindings found."));return false;}
+    Level->Modify();Level->ConfigureSourceDayNightCreatures(true,AccData);
+    Output.Logf(TEXT("Day/night source metadata %s: %d day, %d night, %d unchanged checkpoint identities; no geometry/material/position edits."),*Name,Day,Night,AccData.Num());
+    return SaveAsset(*World,*FPackageName::GetMapPackageExtension());
+}
+#endif
+
+#if WITH_EDITOR
+bool RefreshNativeWadStoredDoorUnlock(const FString& MapPackage,FOutputDevice& Output)
+{
+    if(MapPackage!=TEXT("/Game/Maps/L44")||!FPackageName::DoesPackageExist(MapPackage)){return false;}
+    UWorld* World=LoadObject<UWorld>(nullptr,TEXT("/Game/Maps/L44.L44"));
+    const FDoomWadMapData* Map=UDoomWadLoader::GetLastWadMapData();
+    ANativeWadLevel* Level=World&&Map?FAAWadNativeImport::FindMatchingLevel(*World,*Map):nullptr;
+    if(!Level||(World->WorldType!=EWorldType::Editor&&World->WorldType!=EWorldType::Inactive)){return false;}
+    TArray<FWadScriptActivity> Parsed;const int32 Entries[]={2};
+    const FString Path=FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/S44.SRP");
+    if(!ImportWadScriptActivities(Path,Entries,Map->Sectors.Num(),Map->Sides.Num(),Parsed,Output)){return false;}
+    const auto* Source=Parsed.FindByPredicate([](const auto& A){return A.Id==2;});
+    if(!Source||Source->Commands.Num()!=2||Source->Commands[0].Operation!=EWadScriptOperation::UnlockDoor
+       ||Source->Commands[0].Left.bVariable||Source->Commands[0].Left.Value!=43
+       ||Source->Commands[1].Operation!=EWadScriptOperation::Message
+       ||Source->Commands[1].Text!=TEXT("You somehow feel less burdened."))
+    {Output.Log(TEXT("Original stored L44 activity2 changed; refusing an unaudited script replacement."));return false;}
+    const auto* Property=FindFProperty<FArrayProperty>(ANativeWadLevel::StaticClass(),TEXT("ImportedActivities"));
+    if(!Property){return false;}
+    auto& Activities=*Property->ContainerPtrToValuePtr<TArray<FWadScriptActivity>>(Level);
+    if(auto* Existing=Activities.FindByPredicate([](const auto& A){return A.Id==2;}))
+    {
+        if(!FWadScriptActivity::StaticStruct()->CompareScriptStruct(Existing,Source,0))
+        {Output.Log(TEXT("Stored activity2 has a user edit; preserving it rather than overwriting."));return false;}
+    }
+    else{Level->Modify();Activities.Add(*Source);}
+    Output.Log(TEXT("Stored L44 activity2 DoorUnlock43 and original message imported; no trigger, jump or completion reference was created."));
+    return SaveAsset(*World,*FPackageName::GetMapPackageExtension());
+}
+#endif
+
+#if WITH_EDITOR
+bool VerifyNativeWadArrivalRules(const FString& Package,const FString& Report,FOutputDevice& Output)
+{
+    const FString Name=FPackageName::GetShortName(Package);
+    auto* World=LoadObject<UWorld>(nullptr,*(Package+TEXT(".")+Name));
+    if(!World||(World->WorldType!=EWorldType::Editor&&World->WorldType!=EWorldType::Inactive)){return false;}
+    TActorIterator<ANativeWadLevel> It(World);if(!It){return false;}auto* Level=*It;++It;if(It){return false;}
+    FString Json;
+    if(Name==TEXT("L301")||Name==TEXT("L531"))
+    {
+        const auto* Enabled=FindFProperty<FBoolProperty>(ANativeWadLevel::StaticClass(),TEXT("bSourceDayNightCreatures"));
+        const auto* Data=FindFProperty<FMapProperty>(ANativeWadLevel::StaticClass(),TEXT("SourceDayNightCreatureAccData"));
+        if(!Enabled||!Data||!Enabled->GetPropertyValue_InContainer(Level)){return false;}
+        const auto& Values=*Data->ContainerPtrToValuePtr<TMap<FName,uint16>>(Level);
+        const auto* Source=UDoomWadLoader::GetLastWadMapData();if(!Source||Values.IsEmpty()){return false;}
+        int32 Day=0,Night=0,Count=0;TSet<FName> Seen;
+        for(TActorIterator<ANativeWadGuardian> Creature(World);Creature;++Creature)
+        {
+            if(Creature->Tags.IsEmpty()||Seen.Contains(Creature->Tags[0])){return false;}
+            int32 Id=INDEX_NONE;
+            for(const auto Tag:Creature->Tags)
+            {const FString Text=Tag.ToString();const int32 Split=Text.Find(TEXT("Thing "),ESearchCase::CaseSensitive,ESearchDir::FromEnd);if(Split!=INDEX_NONE){LexTryParseString(Id,*Text.Mid(Split+6));}}
+            if(!Source->Things.IsValidIndex(Id)){return false;}
+            const auto* AccData=Values.Find(Creature->Tags[0]);if(!AccData||*AccData!=Source->Things[Id].Flags){return false;}
+            Seen.Add(Creature->Tags[0]);++Count;if(*AccData==0){++Day;}else{++Night;}
+        }
+        if(Count!=Values.Num()){return false;}
+        Json=FString::Printf(TEXT("{\"passed\":true,\"authored_creatures\":%d,\"day\":%d,\"night\":%d}"),Count,Day,Night);
+    }
+    else if(Name==TEXT("L44"))
+    {
+        const auto* Property=FindFProperty<FArrayProperty>(ANativeWadLevel::StaticClass(),TEXT("ImportedActivities"));if(!Property){return false;}
+        const auto& Activities=*Property->ContainerPtrToValuePtr<TArray<FWadScriptActivity>>(Level);
+        const auto* A=Activities.FindByPredicate([](const auto& V){return V.Id==2;});
+        TArray<FWadScriptActivity> Parsed;const int32 Entries[]={2};
+        const FString SourcePath=FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/S44.SRP");
+        if(!ImportWadScriptActivities(SourcePath,Entries,4096,4096,Parsed,Output)){return false;}
+        const auto* SourceBody=Parsed.FindByPredicate([](const auto& Body){return Body.Id==2;});
+        if(!A||!SourceBody||SourceBody->Commands.Num()!=2
+           ||SourceBody->Commands[0].Operation!=EWadScriptOperation::UnlockDoor
+           ||SourceBody->Commands[0].Left.bVariable||SourceBody->Commands[0].Left.Value!=43
+           ||SourceBody->Commands[1].Operation!=EWadScriptOperation::Message
+           ||SourceBody->Commands[1].Text!=TEXT("You somehow feel less burdened.")
+           ||!FWadScriptActivity::StaticStruct()->CompareScriptStruct(A,SourceBody,0)){return false;}
+        Json=TEXT("{\"passed\":true,\"stored_activity\":2,\"door\":43,\"commands\":2,\"exact_source_body\":true}");
+    }
+    else{return false;}
+    IFileManager::Get().MakeDirectory(*FPaths::GetPath(Report),true);
+    return FFileHelper::SaveStringToFile(Json,*Report);
+}
+#endif

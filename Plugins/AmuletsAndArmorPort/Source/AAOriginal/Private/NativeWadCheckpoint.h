@@ -158,6 +158,10 @@ struct FWadLevelCheckpoint
 
     UPROPERTY()
     TMap<FName, FWadSavedEncounter> Encounters;
+    UPROPERTY() int32 DayNightSelectionVersion=0;
+    UPROPERTY() bool bSourceArrivalDay=true;
+    UPROPERTY() TSet<FName> DayNightExcludedCreatures;
+
     UPROPERTY() TMap<int32,double> MapHazardPhases;
     UPROPERTY() TSet<int32> ConsumedPushHazards;
 

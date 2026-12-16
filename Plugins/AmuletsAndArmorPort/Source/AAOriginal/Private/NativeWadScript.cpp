@@ -207,6 +207,10 @@ namespace
                 }
                 break;
             }
+            case 18:
+                Command.Operation=EWadScriptOperation::UnlockDoor;
+                if(!Reader.Number(Command.Left)){return false;}
+                break;
             case 57:
             case 58:
                 Command.Operation = Opcode == 57 ? EWadScriptOperation::ActivateGenerator : EWadScriptOperation::DeactivateGenerator;

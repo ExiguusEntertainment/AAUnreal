@@ -1,4 +1,11 @@
 #include "Misc/AutomationTest.h"
+#include "Misc/Guid.h"
+#include "Misc/PackageName.h"
+#include "UObject/Package.h"
+#include "../../AAOriginal/Private/NativeWadCharacters.h"
+#include "Misc/ScopeExit.h"
+#include "Kismet/GameplayStatics.h"
+#include "../../AAOriginal/Private/NativeWadCheckpoint.h"
 #include "NativeWadLevel.h"
 #include "NativeWadPlayer.h"
 #include "Components/BoxComponent.h"
@@ -20,10 +27,10 @@ struct FStairRetraceFixture
  ANativeWadPlayer* Player=nullptr;APlayerController* PC=nullptr;
  const FVector Start=FVector(-3655.694,3635.965,-522.85);
  const FVector Goal=FVector(-3665.13,3636,-506.85);
- FStairRetraceFixture(double Rise=16,double Ceiling=-400,bool WalkableUpper=true,bool UpperExists=true)
+ FStairRetraceFixture(double Rise=16,double Ceiling=-400,bool WalkableUpper=true,bool UpperExists=true,const TCHAR* Options=nullptr)
  {
   Instance=NewObject<UGameInstance>(GEngine);Instance->InitializeStandalone();World=Instance->GetWorld();if(!World){return;}
-  World->URL=FURL(nullptr,TEXT("/Game/Maps/L12?WadCreated=1?WadClass=4?WadItems=?WadWorn=-1,-1,-1,-1,-1,-1?WadHealth=10000?WadMaxHealth=10000?WadFood=0?WadWater=0"),TRAVEL_Absolute);
+  World->URL=FURL(nullptr,Options?Options:TEXT("/Game/Maps/L12?WadCreated=1?WadClass=4?WadItems=?WadWorn=-1,-1,-1,-1,-1,-1?WadHealth=10000?WadMaxHealth=10000?WadFood=0?WadWater=0"),TRAVEL_Absolute);
   Level=World->SpawnActor<ANativeWadLevel>();
   const auto* Property=FindFProperty<FArrayProperty>(ANativeWadLevel::StaticClass(),TEXT("Sectors"));
   auto& Sectors=*Property->ContainerPtrToValuePtr<TArray<FAAWadNativeSector>>(Level);Sectors.SetNum(20);
@@ -82,6 +89,56 @@ struct FStairRetraceFixture
  }
 };
 }
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalStairPartialCheckpoint,"AAOriginal.WAD.Campaign.StairPartialCheckpoint",
+ EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalStairPartialCheckpoint::RunTest(const FString&)
+{
+ const FString Slot=TEXT("PartialStair-")+FGuid::NewGuid().ToString(EGuidFormats::Digits);
+ ON_SCOPE_EXIT { UGameplayStatics::DeleteGameInSlot(Slot,0); };
+ FVector SavedPosition;FString Options,SavedPackage;
+ {
+  FStairRetraceFixture F;if(!F.Valid()) { return false; }
+  auto* Movement=F.Player->GetCharacterMovement();bool Stepped=false;
+  for(int32 Frame=0;Frame<180;++Frame)
+  {
+   F.Player->AddMovementInput(FVector(-1,0,0),1);
+   F.World->DeltaTimeSeconds=1.0f/60;F.World->TimeSeconds+=1.0f/60;
+   Movement->TickComponent(1.0f/60,LEVELTICK_All,nullptr);
+   if(F.Player->GetActorLocation().Z>F.Start.Z+12) { Stepped=true;break; }
+  }
+  if(!TestTrue(TEXT("Actual movement completes the first original sixteen-unit StepUp"),Stepped)) { return false; }
+  SavedPosition=F.Player->GetActorLocation();
+  TestTrue(TEXT("Checkpoint is taken while capsule center still over lower side of riser"),SavedPosition.X>-3666);
+  if(!TestTrue(TEXT("Production checkpoint writes the partial-footprint walking pose"),F.Player->SaveWadCheckpoint(Slot))) { return false; }
+  auto* Save=static_cast<UNativeWadCheckpoint*>(UGameplayStatics::LoadGameFromSlot(Slot,0));if(!Save) { return false; }
+  SavedPackage=Save->LevelPackage;Options=SavedPackage+TEXT("?WadLoad=")+Slot;
+  // GetMapName reads the OUTERMOST package, not the UWorld object name.
+  // Retire only this transient fixture package so a fresh package can reopen
+  // the saved identity without colliding with the destroyed world's objects.
+  F.World->GetOutermost()->Rename(*(TEXT("/Temp/RetiredPartialStair_")+FGuid::NewGuid().ToString(EGuidFormats::Digits)),nullptr,REN_DontCreateRedirectors|REN_NonTransactional);
+ }
+ FStairRetraceFixture Fresh(16,-400,true,true,*Options);if(!Fresh.Valid()) { return false; }
+ // Each standalone fixture has a unique /Temp world name. Recreate the same
+ // saved map identity, just as opening that level does; keep production guards.
+ Fresh.World->GetOutermost()->Rename(*SavedPackage,nullptr,REN_DontCreateRedirectors|REN_NonTransactional);
+ const auto* Verified=NativeWadCharacters::ReadValidatedCheckpoint(Slot);
+ if(!TestNotNull(TEXT("Disk checkpoint passes production payload/schema validation"),Verified)) { return false; }
+ const FString CurrentMap=FPackageName::GetLongPackagePath(Fresh.World->GetOutermost()->GetName())/Fresh.World->RemovePIEPrefix(Fresh.World->GetMapName());
+ TestEqual(TEXT("Fresh physical map identity exactly matches the saved package"),CurrentMap,Verified->LevelPackage);
+ TestFalse(TEXT("Controlled stair checkpoint is a gameplay level, not Town"),Verified->bTown);
+ TestTrue(TEXT("Fresh authored level accepts the production saved world snapshot"),Fresh.Level->RestoreCheckpoint(Verified->Level));
+ Fresh.Player->Tick(0.0f);
+ if(!TestTrue(TEXT("Fresh world restores through public production URL path"),Fresh.Player->HasRestoredWadCheckpoint())) { return false; }
+ TestEqual(TEXT("Reload retains exact saved location without a free step"),Fresh.Player->GetActorLocation(),SavedPosition);
+ auto* Movement=Fresh.Player->GetCharacterMovement();FFindFloorResult Floor;
+ Movement->ComputeFloorDist(SavedPosition,5,5,Floor,10);
+ TestTrue(TEXT("Real physical upper floor reconstructs partial support with no cached prior step"),Floor.IsWalkableFloor());
+ TestEqual(TEXT("Reconstructing floor does not alter saved actor elevation"),Fresh.Player->GetActorLocation(),SavedPosition);
+ double Peak;FVector Final;int32 Frames;
+ TestTrue(TEXT("Normal walking resumes across the riser after fresh-world restore"),Fresh.Run(true,1.0/60,Peak,Final,Frames));
+ return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalStairRetrace,"AAOriginal.WAD.Campaign.StairRetraceController",
  EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FAAOriginalStairRetrace::RunTest(const FString&)

@@ -399,8 +399,8 @@ void ANativeWadPlayer::SetupPlayerInputComponent(UInputComponent* Input)
     Input->KeyBindings.Add(MoveTemp(RightMouse));
     Input->BindAxisKey(EKeys::MouseX, this, &ANativeWadPlayer::LookYaw);
     Input->BindAxisKey(EKeys::MouseY, this, &ANativeWadPlayer::LookPitch);
-    Input->BindKey(EKeys::SpaceBar, IE_Pressed, this, &ANativeWadPlayer::JumpOrRevive);
-    Input->BindKey(EKeys::SpaceBar, IE_Released, this, &ANativeWadPlayer::StopJumping);
+    Input->BindKey(EKeys::SpaceBar, IE_Pressed, this, &ANativeWadPlayer::PressWadJump);
+    Input->BindKey(EKeys::SpaceBar, IE_Released, this, &ANativeWadPlayer::ReleaseWadJump);
 }
 
 void ANativeWadPlayer::Tick(float DeltaSeconds)
@@ -811,6 +811,11 @@ void ANativeWadPlayer::DefeatWadPlayer(int32 Damage)
 {
     if (IsDefeated()) { return; }
     MakeWadVoiceSound(9032);
+    // STATS.C primes vitals before ClientDied drops equipped items. Revival
+    // later changes dead state/stance, not vitals or remaining effect owners.
+    Health=MaxHealth;
+    Mana=MaxMana/2;
+    PoisonLevel=0;
     bDefeated = true;
     UE_LOG(LogTemp, Display, TEXT("WAD player defeated at %s by %d damage; poison %d, flight %.2f seconds."),
         *GetActorLocation().ToCompactString(), Damage, PoisonLevel, FlightSeconds);
@@ -819,6 +824,17 @@ void ANativeWadPlayer::DefeatWadPlayer(int32 Damage)
     Runes.Reset();
     if (bInventoryOpen) { ToggleInventory(); }
     ShowInteractionMessage(TEXT("Defeated. Press Space to revive."));
+}
+
+void ANativeWadPlayer::PressWadJump()
+{
+    if(!IsDefeated()) { Jump(); }
+}
+
+void ANativeWadPlayer::ReleaseWadJump()
+{
+    StopJumping();
+    if(IsDefeated()) { JumpOrRevive(); }
 }
 
 void ANativeWadPlayer::JumpOrRevive()
@@ -857,11 +873,6 @@ void ANativeWadPlayer::JumpOrRevive()
     GetCharacterMovement()->StopMovementImmediately();
     GetCharacterMovement()->SetMovementMode(MOVE_Falling);
     bDefeated = false;
-    Health = MaxHealth;
-    Mana = MaxMana / 2;
-    PoisonLevel = 0;
-    TimedEffects.RemoveKind(EWadTimedEffectKind::Paralysis);
-    RefreshTimedEffectCache();
     LastActivitySector = INDEX_NONE;
     LastLevelLink = INDEX_NONE;
     ShowInteractionMessage(TEXT("Revived at the level entrance."));

@@ -1,0 +1,18 @@
+# Eight-goal continuation
+
+Seven gameplay/persistence goals are verified. Source sprite rendering is prepared and verified; canonical source-light promotion remains under acceptance review.
+
+- Editor 06: all 340 native WAD tests pass, zero failures, drained queue and process status 0. Game 01 compiles; final package verification is separate.
+- Priest L12, attempt 3: rendered normal-time Exiguus defeat, actual Orb collection and full Town return pay exactly 50 gold / 0 XP. Independent reload matches all 18 visited worlds, ownership, advancement and the 6,805-copper wallet without another reward. Attempt 1 stalled after the boss died; attempt 2 was deliberately interrupted for the corrected optional-metadata loading bug. No fourth full attempt has been used.
+- Page 403: actual E recollection, classic Journal withdrawal/reinsertion and separate-process collected reload pass. Startup had already settled the page; exact serialized trajectory and immutable original witness still match. Earlier strict in-flight proof remains in the previous pass.
+- Partial stair support: actual disk checkpoint, fresh world with the same transient map identity, exact saved pose, physical support recovery and resumed ordinary walking pass. No transient movement cache is serialized or restored by a private API.
+- NPC forces: external impulses and launches can cross ledges; voluntary movement and finite provenance expiry remain checked. Stacked support, reset/checkpoint cases and existing crusher/object-stack tests pass. Exact fixed-point momentum/contact is still a fidelity follow-up.
+- Day/night: 30 L301 and 17 L531 authored creatures retain source AccData, arrival-only selection and modern/legacy checkpoint ownership. Fresh saved-map verification preserves actors, art and geometry.
+- DoorUnlock 18: stored L44 activity 2 includes DoorUnlock 43 and its original message. No authored trigger was invented. Exact full-body/idempotence, ordinary/absolute/key locks and checkpoint tests pass.
+- Piercing and revival: all source color tables and known legacy Elymas identity pass actual actor damage tests. Death primes health/half mana and clears poison; Space release revives without another refill or removing paralysis. Blocked retries and defeated-time expiry pass.
+
+All 30 canonical maps retain their prior lighting defaults. A total of 2,001 world sprite material parents are prepared (520 initial, 1,481 additional), with 542 original object-attribute definitions. Independent reopening preserves map bytes, actor/component/material identities and default primitive data. Dark/full/NO_SHADING GPU comparisons pass on L30, L64 and L151; private Night Vision keeps the other view, sky exclusion and 69,976 static HUD pixels unchanged. Source-light candidate rendering and clock/save restarts are being recorded separately from earned campaign evidence. Native RGB emission, distance shading and exact indexed rendering remain explicit approximations.
+
+`CurrentVerification.json` indexes native attempts and failures; `CurrentArchiveFiles.json` records byte-preserving log/save copies. `CoreCheckpointSourceInputs.json` binds the verified source tree and modules. `AssetProof` contains readable summaries plus lossless gzip copies of the original protected-state reports (the canonical report is 194 MB uncompressed). Each summary records both compressed and original SHA256 values; decompression restores the exact native JSON bytes.
+
+This is focused parity verification using isolated earned saves and declared controlled rendering fixtures, not a new empty-profile full campaign or release. Earlier campaign archives and profiles remain separate. Final packaging and the source-light default decision follow this checkpoint.

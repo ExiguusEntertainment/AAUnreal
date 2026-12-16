@@ -75,6 +75,13 @@ namespace
             }
             return false;
         }
+        bool Release(FKey Key) const
+        {
+            if(!Input){return false;}
+            for(const auto& Binding:Input->KeyBindings)
+            {if(Binding.KeyEvent==IE_Released&&Binding.Chord==FInputChord(Key)){Binding.KeyDelegate.Execute(Key);return true;}}
+            return false;
+        }
         bool Cast(const TCHAR* Runes = TEXT("924")) const
         {
             const FKey Keys[] = {EKeys::NumPadOne, EKeys::NumPadTwo, EKeys::NumPadThree, EKeys::NumPadFour, EKeys::NumPadFive,
@@ -196,8 +203,10 @@ bool FAAOriginalDeathWardLifecycle::RunTest(const FString& Parameters)
     Expiry.Player->ReceiveEncounterHit(100);
     TestEqual(TEXT("Further hits cannot repeat defeat or charge ward mana"), Expiry.Player->GetMana(), Mana);
     Expiry.Press(EKeys::SpaceBar);
+    TestTrue(TEXT("Ward expiry defeat remains dead on Space press"),Expiry.Player->IsDefeated());
+    Expiry.Release(EKeys::SpaceBar);
     TestFalse(TEXT("Only the actual defeat state selects Space revival"), Expiry.Player->IsDefeated());
-    TestEqual(TEXT("Revival keeps the established native full-health behavior"), Expiry.Player->GetHealth(), Expiry.Player->GetMaxHealth());
+    TestEqual(TEXT("Revival preserves source death-primed health"), Expiry.Player->GetHealth(), Expiry.Player->GetMaxHealth());
 
     FDeathWardFixture SavedDefeat(nullptr, TEXT("?WadHealth=500?WadDefeated=1"), true);
     if (!SavedDefeat.Valid()) { return false; }
@@ -209,6 +218,9 @@ bool FAAOriginalDeathWardLifecycle::RunTest(const FString& Parameters)
     SavedDefeat.Cast();
     TestEqual(TEXT("A genuinely defeated player cannot cast despite positive health"), SavedDefeat.Player->GetSuccessfulCasts(), FailedCasts);
     SavedDefeat.Press(EKeys::SpaceBar);
+    TestTrue(TEXT("Positive defeated HP still requires released Space"),SavedDefeat.Player->IsDefeated());
+    SavedDefeat.Release(EKeys::SpaceBar);
+    TestEqual(TEXT("Release preserves positive HP changed during defeated state"),SavedDefeat.Player->GetHealth(),600);
     TestFalse(TEXT("Space uses explicit defeat for revival despite positive health"), SavedDefeat.Player->IsDefeated());
 
     FDeathWardFixture Dispel;

@@ -56,3 +56,15 @@ bool CreateNativeWadSourceLightingCandidate(const FString& SourcePackage,const F
 bool RefreshNativeWadMapBehaviors(const FString& MapPackage,const FString& WadPath,FOutputDevice& Output);
 
 #endif
+
+#if WITH_EDITOR
+bool RefreshNativeWadDayNightCreatures(const FString& MapPackage,const FString& WadPath,FOutputDevice& Output);
+#endif
+
+#if WITH_EDITOR
+bool RefreshNativeWadStoredDoorUnlock(const FString& MapPackage,FOutputDevice& Output);
+#endif
+
+#if WITH_EDITOR
+bool VerifyNativeWadArrivalRules(const FString& MapPackage,const FString& Report,FOutputDevice& Output);
+#endif

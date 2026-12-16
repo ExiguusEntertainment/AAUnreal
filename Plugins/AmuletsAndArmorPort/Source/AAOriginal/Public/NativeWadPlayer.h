@@ -199,6 +199,8 @@ private:
     void ReturnSelectedCoin();
     void MoveInViewDirection(float Forward, float Right);
     void JumpOrRevive();
+    void PressWadJump();
+    void ReleaseWadJump();
     void EnterRuneKey(FKey Key);
     void EnterRune(int32 Rune);
     void DropDefeatedItems();

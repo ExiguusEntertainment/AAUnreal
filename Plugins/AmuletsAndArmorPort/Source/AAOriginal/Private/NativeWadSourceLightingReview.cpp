@@ -1,3 +1,7 @@
+#include "NativeWadSpriteLighting.h"
+#include "NativeWadScenery.h"
+#include "NativeWadHudData.h"
+#include "Components/StaticMeshComponent.h"
 #include "NativeWadSourceLightingReview.h"
 #include "NativeWadReview.h"
 #include "NativeWadLevel.h"
@@ -47,11 +51,26 @@ namespace
             for(const auto& Entry:VisualTicks){if(Entry.Key.IsValid()){Entry.Key->SetActorTickEnabled(Entry.Value);}}
             if(Camera.IsValid()){Camera->Destroy();}
             if(Failure){UE_LOG(LogTemp,Error,TEXT("Source lighting candidate review failed: %s"),Failure);}
-            else{UE_LOG(LogTemp,Display,TEXT("Source lighting candidate rendering/state checks passed; game-thread timings recorded for review. Native RGB ambient approximation, sprites unchanged."));}
+            else{UE_LOG(LogTemp,Display,TEXT("Source lighting candidate rendering/state checks passed; game-thread timings recorded for review. Native RGB ambient and sprite response remain indexed-shading approximations."));}
             UE_LOG(LogTemp,Display,TEXT("Native WAD port review finished"));return false;
+        }
+        void RefreshFrozenSprites()
+        {
+            for(TActorIterator<AActor> It(World());It;++It)
+            {
+                int32 Type=0;TOptional<uint16> Flags;
+                if(auto* Scenery=Cast<ANativeWadScenery>(*It)){Type=Scenery->GetSourceType();Flags=Scenery->GetSceneryDefinition().SourceAttributes;}
+                else if(auto* Creature=Cast<ANativeWadGuardian>(*It)){Type=Creature->GetLookSourceType();}
+                else if(auto* Pickup=Cast<ANativeWadPickup>(*It))
+                {Type=Pickup->GetItemType();const auto* C=UNativeWadHudData::LoadCatalog();if(const auto* D=C?C->ItemDetails.Find(Type):nullptr){Flags=D->WorldAttributes;}}
+                else{continue;}
+                TInlineComponentArray<UStaticMeshComponent*> Meshes(*It);
+                for(auto* Mesh:Meshes){NativeWadSpriteLighting::Apply(*Mesh,Type,Flags);}
+            }
         }
         bool Pixels(TArray<FLinearColor>& Result,const TCHAR* Label)
         {
+            RefreshFrozenSprites();
             auto* Actor=Camera.Get();if(!Actor){return false;}auto* C=Actor->GetCaptureComponent2D();C->CaptureScene();FlushRenderingCommands();
             auto* R=C->TextureTarget->GameThread_GetRenderTargetResource();
             return R&&R->ReadLinearColorPixels(Result)&&Result.Num()==Size*Size&&!Result.ContainsByPredicate([](const FLinearColor& P){return !FMath::IsFinite(P.R)||!FMath::IsFinite(P.G)||!FMath::IsFinite(P.B);})&&SaveWadReviewFrame(*C,Output,Label,Size);
@@ -113,7 +132,7 @@ namespace
                 }
                 FString Error;
                 if(!L->SetSourceLightFeedbackEnabled(false,{},Error)){return Finish(TEXT("could not publish legacy comparison"));}
-                int32 Difference=0;FVector2D XY;
+                int32 Difference=0;FVector2D XY=FVector2D::ZeroVector;
                 for(const auto& O:ReviewOwners)
                 {
                     if(O.CenterSector==INDEX_NONE){continue;}

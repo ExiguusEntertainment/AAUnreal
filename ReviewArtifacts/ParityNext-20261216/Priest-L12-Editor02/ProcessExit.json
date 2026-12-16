@@ -1,0 +1,5 @@
+{
+    "observedUtc":  "2026-12-16T10:19:40.7761175Z",
+    "terminated":  true,
+    "reason":  "Interrupted integration attempt after repeated missing sprite metadata loads caused per-frame synchronous package work; no route completion claimed."
+}

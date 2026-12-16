@@ -6,18 +6,17 @@
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
-bool BuildWadCombatPursuitPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
-    const ANativeWadGuardian& Enemy,TArray<FVector2D>& Out)
+static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
+    const AActor& IgnoredTarget,const FVector& Target,double Reach,TArray<FVector2D>& Out)
 {
     Out.Reset();
-    const FVector2D Origin(Player.GetActorLocation()),Goal(Enemy.GetActorLocation());
+    const FVector2D Origin(Player.GetActorLocation()),Goal(Target);
     const auto* Capsule=Player.GetCapsuleComponent();
     const double Half=Capsule->GetScaledCapsuleHalfHeight(),Step=Player.GetCharacterMovement()->MaxStepHeight;
     const int32 StandingSector=Level.FindWadSector(Origin);
     if(StandingSector==INDEX_NONE) { return false; }
     const double Eye=Player.GetPawnViewLocation().Z-(Level.GetActorLocation().Z+Level.GetWalkingHeight(StandingSector));
-    const FVector Target=Enemy.GetActorLocation()+FVector(0,0,Enemy.GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.35);
-    FCollisionQueryParams Query(SCENE_QUERY_STAT(WadReviewPursuit),false,&Player);Query.AddIgnoredActor(&Enemy);
+    FCollisionQueryParams Query(SCENE_QUERY_STAT(WadReviewPursuit),false,&Player);Query.AddIgnoredActor(&IgnoredTarget);
     const FCollisionResponseParams Response(Capsule->GetCollisionResponseToChannels());
     constexpr double Grid = 8.0;
     constexpr int32 GridExtent = 48; // Keep the existing 384-unit search domain.
@@ -45,6 +44,22 @@ bool BuildWadCombatPursuitPath(const ANativeWadLevel& Level,const ANativeWadPlay
         if(CurrentSupport)
         { C.Floor=FMath::Max(Level.GetActorLocation().Z+Level.GetWalkingHeight(Sector),FMath::FloorToDouble(Player.GetActorLocation().Z-Half)); }
         if(C.Ceiling-C.Floor<60.0) { ++RejectedSupport;return false; }
+        bool PhysicalSupport=false;
+        for(int32 Sample=0;Sample<25&&!PhysicalSupport;++Sample)
+        {
+            const double Angle=(Sample-1)*2.0*PI/16.0;
+            const double R=Capsule->GetScaledCapsuleRadius();
+            // Source floor extent is flat. Exact boundary contact must not
+            // disappear because the support probe was shrunk by .001 units.
+            const FVector2D Square[]={{-R,-R},{0,-R},{R,-R},{R,0},{R,R},{0,R},{-R,R},{-R,0}};
+            const FVector2D Offset=Sample==0?FVector2D::ZeroVector:Sample<17?FVector2D(FMath::Cos(Angle),FMath::Sin(Angle))*R:Square[Sample-17];
+            FHitResult FloorHit;const FVector Probe(C.XY+Offset,C.Floor);
+            PhysicalSupport=Player.GetWorld()->LineTraceSingleByChannel(FloorHit,Probe+FVector(0,0,3),Probe-FVector(0,0,3),ECC_Pawn,Query)
+                &&Cast<ANativeWadLevel>(FloorHit.GetActor())&&FloorHit.GetComponent()&&FloorHit.GetComponent()->CanCharacterStepUp(const_cast<ANativeWadPlayer*>(&Player))
+                &&FloorHit.ImpactNormal.Z>=Player.GetCharacterMovement()->GetWalkableFloorZ()
+                &&FMath::Abs(FloorHit.ImpactPoint.Z-C.Floor)<=2.5;
+        }
+        if(!PhysicalSupport){++RejectedSupport;return false;}
         const bool Clear=!CheckOccupancy||!Player.GetWorld()->OverlapBlockingTestByChannel(FVector(XY,C.Floor+Half+1),FQuat::Identity,ECC_Pawn,Capsule->GetCollisionShape(),Query,Response);
         if(!Clear) { ++BlockedPoses; }return Clear;
     };
@@ -67,18 +82,18 @@ bool BuildWadCombatPursuitPath(const ANativeWadLevel& Level,const ANativeWadPlay
     };
     const auto AttackSpot=[&](const FCell& C)
     {
-        if(FVector2D::DistSquared(C.XY,Goal)>FMath::Square(68.0)) { return false; }
+        if(FVector2D::DistSquared(C.XY,Goal)>FMath::Square(Reach-10.0)) { return false; }
         const FVector EyePosition(C.XY,C.Floor+Eye);
         // Native melee traces 78 units in 3D; XY proximity alone can leave a
         // player below a ledge with no reachable strike.
-        if(FVector::DistSquared(EyePosition,Target)>FMath::Square(78.0)) { ++RejectedReach;return false; }
+        if(FVector::DistSquared(EyePosition,Target)>FMath::Square(Reach)) { ++RejectedReach;return false; }
         FHitResult Hit;
         return !Player.GetWorld()->LineTraceSingleByChannel(Hit,FVector(C.XY,C.Floor+Eye),Target,ECC_Visibility,Query);
     };
     struct FOpen {FIntPoint Key;double Score;};TArray<FOpen> Open;
     const FIntPoint Start(0,0);auto& First=Cells.Add(Start);First.Valid=Read(Origin,First,false,true);First.Cost=0;First.Parent=Start;
     if(!First.Valid) { return false; }
-    Open.Add({Start,FMath::Max(0.0,FVector2D::Distance(Origin,Goal)-68)});
+    Open.Add({Start,FMath::Max(0.0,FVector2D::Distance(Origin,Goal)-(Reach-10.0))});
     int32 Expanded=0;
     while(!Open.IsEmpty()&&Expanded++<MaxExpanded)
     {
@@ -122,10 +137,21 @@ bool BuildWadCombatPursuitPath(const ANativeWadLevel& Level,const ANativeWadPlay
             const double Cost=Current.Cost+FVector2D::Distance(Current.XY,C.XY)+FMath::Abs(Current.Floor-C.Floor)*0.1;
             if(Cost>=C.Cost||!CanConnect(Current,C)) { continue; }
             C.Cost=Cost;C.Parent=Key;
-            Open.Add({Next,Cost+FMath::Max(0.0,FVector2D::Distance(C.XY,Goal)-68)});
+            Open.Add({Next,Cost+FMath::Max(0.0,FVector2D::Distance(C.XY,Goal)-(Reach-10.0))});
         } }
     }
     UE_LOG(LogTemp,Display,TEXT("Combat pursuit has no checked walking path: origin %s, target %s, expanded %d, cells %d, support rejects %d, occupied poses %d, step rejects %d, blocked sweeps %d, 3D reach rejects %d."),
-        *Player.GetActorLocation().ToString(),*Enemy.GetActorLocation().ToString(),Expanded,Cells.Num(),RejectedSupport,BlockedPoses,RejectedSteps,BlockedSweeps,RejectedReach);
+        *Player.GetActorLocation().ToString(),*Target.ToString(),Expanded,Cells.Num(),RejectedSupport,BlockedPoses,RejectedSteps,BlockedSweeps,RejectedReach);
     return false;
+}
+
+bool BuildWadCombatPursuitPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
+    const ANativeWadGuardian& Enemy,TArray<FVector2D>& Out)
+{
+    return BuildWadReachPath(Level,Player,Enemy,Enemy.GetActorLocation()+FVector(0,0,Enemy.GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.35),78.0,Out);
+}
+bool BuildWadPickupApproachPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
+    const ANativeWadPickup& Pickup,TArray<FVector2D>& Out)
+{
+    return BuildWadReachPath(Level,Player,Pickup,Pickup.GetActorLocation(),60.0,Out);
 }

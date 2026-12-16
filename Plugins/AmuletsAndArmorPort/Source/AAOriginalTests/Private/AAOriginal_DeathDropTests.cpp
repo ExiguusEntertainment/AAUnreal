@@ -49,6 +49,8 @@ namespace AAOriginalDeathDropTests
         {auto* Class=FindObject<UClass>(nullptr,TEXT("/Script/AAOriginal.NativeWadTravelState"));return Class?static_cast<UNativeWadTravelState*>(Instance->GetSubsystemBase(Class)):nullptr;}
         bool Press(FKey Key) const
         {for(const auto& B:Input->KeyBindings){if(B.KeyEvent==IE_Pressed&&B.Chord==FInputChord(Key)){B.KeyDelegate.Execute(Key);return true;}}return false;}
+        bool Release(FKey Key) const
+        {for(const auto& B:Input->KeyBindings){if(B.KeyEvent==IE_Released&&B.Chord==FInputChord(Key)){B.KeyDelegate.Execute(Key);return true;}}return false;}
         bool Add(int32 Type,int32 Data,bool bStore=true)
         {if(!Player->CreateWadItemInMouseHandWithAccessoryData(Type,Data)){return false;}if(bStore){Player->StoreMouseHandInInventory();}return true;}
         TArray<ANativeWadPickup*> Drops(int32 Type=0) const
@@ -206,16 +208,18 @@ bool FAAOriginalRevivalCollision::RunTest(const FString& Parameters)
     if(!TestTrue(TEXT("The registered fixture physically blocks the exact destination capsule"),F.World->OverlapBlockingTestByChannel(Destination,
         FQuat::Identity,Capsule->GetCollisionObjectType(),Capsule->GetCollisionShape(),Query,Response))){return false;}
     F.Press(EKeys::SpaceBar);
+    TestTrue(TEXT("Space press alone stays defeated"),F.Player->IsDefeated());
+    F.Release(EKeys::SpaceBar);
     TestTrue(TEXT("Blocked entrance cannot teleport a defeated capsule inside solid geometry"),F.Player->IsDefeated()&&F.Player->GetActorLocation().Equals(Dead));
-    TestEqual(TEXT("A blocked revival does not grant health"),F.Player->GetHealth(),0);
+    TestEqual(TEXT("Blocked revival preserves vitals already primed at death"),F.Player->GetHealth(),F.Player->GetMaxHealth());
     Box->SetCollisionEnabled(ECollisionEnabled::NoCollision);F.Level->SetSectorFloorZ(0,40);
-    F.Press(EKeys::SpaceBar);
+    F.Press(EKeys::SpaceBar);F.Release(EKeys::SpaceBar);
     TestFalse(TEXT("Normal Space retry revives once the entrance is clear"),F.Player->IsDefeated());
     TestTrue(TEXT("Revival follows the current moved entrance floor instead of stale spawn Z"),FMath::IsNearlyEqual(F.Player->GetActorLocation().Z,
         F.Origin.Z+40+ANativeWadPlayer::CapsuleHalfHeight+2,0.01));
     TestTrue(TEXT("Original entrance XY is retained"),FVector2D(F.Player->GetActorLocation()).Equals(FVector2D(Entrance),0.01));
-    TestEqual(TEXT("Successful Space retains established full-health/half-mana policy"),F.Player->GetHealth(),F.Player->GetMaxHealth());
-    TestEqual(TEXT("Successful Space restores half maximum mana"),F.Player->GetMana(),F.Player->GetMaxMana()/2);
+    TestEqual(TEXT("Release revival preserves health already primed at death"),F.Player->GetHealth(),F.Player->GetMaxHealth());
+    TestEqual(TEXT("Release revival preserves mana already primed at death"),F.Player->GetMana(),F.Player->GetMaxMana()/2);
     return true;
 }
 
@@ -225,7 +229,7 @@ bool FAAOriginalDeathDropPersistence::RunTest(const FString& Parameters)
 {
     using namespace AAOriginalDeathDropTests;
     FFixture F;if(!F.Valid()||!F.Prepare()){return false;}
-    F.Player->ReceiveEncounterHit(MAX_int32);F.Press(EKeys::SpaceBar);
+    F.Player->ReceiveEncounterHit(MAX_int32);F.Press(EKeys::SpaceBar);F.Release(EKeys::SpaceBar);
     if(!TestFalse(TEXT("Source Space revival completes before ordinary checkpoint saving"),F.Player->IsDefeated())){return false;}
     F.Player->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
     const FString Slot=TEXT("DeathDrop-")+FGuid::NewGuid().ToString(EGuidFormats::Digits);
@@ -244,5 +248,37 @@ bool FAAOriginalDeathDropPersistence::RunTest(const FString& Parameters)
     TestTrue(TEXT("Consumed cure stays absent from physical loot across disk"),Reload.Drops(807).IsEmpty());
     // Fresh-process map loading is verified by the root's earned route; this
     // bounded test uses real disk serialization plus fresh actor/level restore.
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalSourceRevivalRelease,"AAOriginal.WAD.Gameplay.SourceRevivalRelease",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalSourceRevivalRelease::RunTest(const FString&)
+{
+    using namespace AAOriginalDeathDropTests;
+    FFixture F;if(!F.Valid()){return false;}auto* P=F.Player;
+    P->ReceiveTrapPoison(100);P->ReceiveTrapParalysis();
+    TestTrue(TEXT("Source control and poison are real pre-death effects"),P->IsParalyzed()&&P->GetPoisonLevel()>0);
+    P->ReceiveEncounterHit(MAX_int32);
+    TestTrue(TEXT("Health priming does not clear actual defeat state"),P->IsDefeated());
+    TestEqual(TEXT("Death primes full health before ClientDied/drop"),P->GetHealth(),P->GetMaxHealth());
+    TestEqual(TEXT("Death primes half maximum mana"),P->GetMana(),P->GetMaxMana()/2);
+    TestEqual(TEXT("Death clears poison immediately"),P->GetPoisonLevel(),0);
+    TestTrue(TEXT("Death does not remove the original paralysis owner"),P->IsParalyzed());
+    P->RestoreWadVital(9,-1234);P->RestoreWadVital(10,-321);
+    const int32 ChangedHealth=P->GetHealth(),ChangedMana=P->GetMana();
+    TestTrue(TEXT("Production Space pressed binding executes"),F.Press(EKeys::SpaceBar));
+    TestTrue(TEXT("Pressed Space never revives the dead"),P->IsDefeated());
+    TestTrue(TEXT("Production Space released binding executes"),F.Release(EKeys::SpaceBar));
+    TestFalse(TEXT("Released Space revives explicit dead state"),P->IsDefeated());
+    TestEqual(TEXT("Release never refills health changed during death"),P->GetHealth(),ChangedHealth);
+    TestEqual(TEXT("Release never refills mana changed during death"),P->GetMana(),ChangedMana);
+    TestTrue(TEXT("Release preserves remaining paralysis lifetime"),P->IsParalyzed());
+    P->Tick(10.1f);
+    TestFalse(TEXT("Preserved paralysis expires through ordinary effect advancement"),P->IsParalyzed());
+    FFixture Expiry;if(!Expiry.Valid()){return false;}
+    Expiry.Player->ReceiveTrapParalysis();Expiry.Player->ReceiveEncounterHit(MAX_int32);Expiry.Player->Tick(10.1f);
+    TestTrue(TEXT("Effect expiry while dead never revives"),Expiry.Player->IsDefeated());
+    TestFalse(TEXT("Paralysis continues to expire during defeat"),Expiry.Player->IsParalyzed());
     return true;
 }

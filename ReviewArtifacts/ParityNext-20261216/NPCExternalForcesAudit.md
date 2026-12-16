@@ -1,0 +1,11 @@
+# NPC external motion and ledges
+
+`SERVERSH.C` applies area-damage knockback with `ObjectAccelFlat`, updating regular XY velocity before creature damage. `OBJMOVE.C` advances and damps that velocity independently. `CRELOGIC.C::IStepForward` rejects deliberate walking steps over excessive drops; its rollback is not a blanket prohibition against external velocity carrying a creature over an edge.
+
+The native movement-updated ledge guard previously rejected horizontal impulse movement as if it were a voluntary step. The candidate adds explicit provenance to guardian impulses and launches. Bolt push/pull, the Banshee area impulse and the authored push effect route through one helper. Player force behavior is unchanged. Ground-step admission still rejects voluntary movement, while the callback yields briefly to externally imparted momentum.
+
+The provenance window is bounded by native walking braking time, with a minimum of one source tick and a maximum of one second. It advances on movement updates even if AI continues walking. This prevents a push from making a creature permanently immune to ledge checks. It is a native approximation, not an implementation of original fixed-point velocity/friction or shared RNG. Generator reuse, profile replacement and checkpoint restoration clear the marker; restoration also stops unsaved NPC movement. Existing NPC checkpoints do not serialize momentum, and this patch does not claim otherwise.
+
+The sector-floor-plus-four airborne heuristic was removed from step admission because a creature standing on a solid object can legitimately be above its sector floor. Its original feet/object-height and square-footprint tests now apply there. Vertical air movement remains exempt in the movement callback, and the source already-spanning-edge exception remains intact.
+
+Candidate controlled tests extend the prior physical-platform fixture with real horizontal Push and Launch movement, expiry while ordinary AI input continues, restoration/reuse cleanup and elevated solid-stack step admission. These tests are pending execution when this note is written. Broader actor stacking, source gravity/friction and NPC momentum persistence remain separate work.

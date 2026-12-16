@@ -1,3 +1,5 @@
+#include "NativeWadSpriteLighting.h"
+#include "NativeWadForces.h"
 #include "NativeWadImpact.h"
 #include "NativeWadSpellFeedback.h"
 #include "NativeWadEncounter.h"
@@ -348,6 +350,7 @@ void ANativeWadGuardian::Configure(UStaticMesh* Plane, UMaterialInterface* Stand
     AttackingMaterial = Attacking;
     HurtMaterial = Hurt;
     BoltMaterial = Bolt;
+    ExternalGroundMotionSeconds=0;
     Profile = InProfile;
     Profile.ApplySourceRules();
     GetCapsuleComponent()->SetCapsuleSize(Profile.CollisionRadius, Profile.CollisionHalfHeight);
@@ -470,6 +473,7 @@ void ANativeWadGuardian::Tick(float DeltaSeconds)
     if (IsHidden()) { SetSpawned(false);return; }
     Super::Tick(DeltaSeconds);
     FacePlayer(*Sprite);
+    NativeWadSpriteLighting::Apply(*Sprite,GetLookSourceType());
     if (Profile.RailStart != Profile.RailEnd)
     {
         TickRailHazard(DeltaSeconds);
@@ -624,7 +628,7 @@ void ANativeWadGuardian::Tick(float DeltaSeconds)
             const auto Push = [&](ACharacter& Victim)
             {
                 const FVector Direction = (Victim.GetActorLocation() - Origin).GetSafeNormal2D();
-                Victim.GetCharacterMovement()->AddImpulse(Direction * ((Profile.MeleeDamage / 90) * TicksPerSecond / 8.0f), true);
+                NativeWadForces::AddImpulse(Victim,Direction * ((Profile.MeleeDamage / 90) * TicksPerSecond / 8.0f), true);
             };
             for (TActorIterator<ANativeWadGuardian> Victim(GetWorld()); Victim; ++Victim)
             {
@@ -862,7 +866,7 @@ bool ANativeWadGuardian::TakeHit(int32 Damage, ANativeWadPlayer* Credit, uint8 D
     }
     if (AppliedEffects & DamageFlag(EProjectileDamage::Piercing))
     {
-        Damage = int32(FMath::Min<int64>(MAX_int32,int64(Damage)+CreaturePiercingBonus(BaseDamage,Profile.ArmorClass,Profile.SourceType)));
+        Damage = int32(FMath::Min<int64>(MAX_int32,int64(Damage)+CreaturePiercingBonus(BaseDamage,Profile.ArmorClass,GetLookSourceType())));
     }
     const int32 Resisted = FMath::CountBits(DamageMask & Resistances);
     Damage -= int32(int64(Damage) * Resisted / FMath::CountBits(DamageMask));
@@ -931,6 +935,7 @@ void ANativeWadGuardian::DropDefeatTreasure()
 
 void ANativeWadGuardian::RestoreEncounterHealth(int32 SavedHealth)
 {
+    ExternalGroundMotionSeconds=0;GetCharacterMovement()->ClearAccumulatedForces();GetCharacterMovement()->StopMovementImmediately();
     Health = FMath::Clamp(SavedHealth, 0, Profile.MaxHealth);
     // Reopening a defeated life never rerolls treasure; its existing pickup is restored by the level checkpoint.
     bDefeatTreasureHandled = IsDefeated();
@@ -1008,6 +1013,7 @@ void ANativeWadGuardian::SetDefeatPickup(ANativeWadPickup* Pickup)
 
 void ANativeWadGuardian::SetSpawned(bool bSpawned)
 {
+    if(ActorHasTag(TEXT("WadDayNightExcluded"))) { bSpawned=false; }
     SetActorHiddenInGame(!bSpawned);
     SetActorEnableCollision(bSpawned);
     SetActorTickEnabled(bSpawned);
@@ -1016,6 +1022,7 @@ void ANativeWadGuardian::SetSpawned(bool bSpawned)
 
 void ANativeWadGuardian::ResetForGenerator()
 {
+    ExternalGroundMotionSeconds=0;GetCharacterMovement()->ClearAccumulatedForces();
     CreatureLife = CreatureLife == MAX_int32 ? MAX_int32 : CreatureLife + 1;
     ClearBerserkTarget();
     Health = Profile.MaxHealth;
@@ -1103,6 +1110,7 @@ void ANativeWadBolt::Launch(UStaticMesh* Plane, UMaterialInterface* Image, const
 void ANativeWadBolt::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    NativeWadSpriteLighting::Apply(*Sprite,SourceProjectileType);
     const FVector Start = GetActorLocation();
     if (const AActor* Target = HomingTarget.Get())
     {
@@ -1185,7 +1193,7 @@ void ANativeWadBolt::ApplyForce(ACharacter& Target, const FVector& Origin) const
     // SERVERSH.C adds damage/90 in source velocity units. OBJMOVE.C advances XV*delta/8 at 70 Hz.
     const float ImpulseSpeed = (Damage / 90) * TicksPerSecond / 8.0f;
     const FVector Direction = (Target.GetActorLocation() - Origin).GetSafeNormal2D();
-    Target.GetCharacterMovement()->AddImpulse(Direction * ImpulseSpeed * (bPull ? -1.0f : 1.0f), true);
+    NativeWadForces::AddImpulse(Target,Direction * ImpulseSpeed * (bPull ? -1.0f : 1.0f), true);
 }
 
 void ANativeWadBolt::ApplyBlast(const FVector& Origin)
@@ -1332,6 +1340,9 @@ void ANativeWadPickup::Destroyed()
 void ANativeWadPickup::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    const auto* LightingCatalog=UNativeWadHudData::LoadCatalog();
+    const auto* LightingDetails=LightingCatalog?LightingCatalog->ItemDetails.Find(ItemType):nullptr;
+    NativeWadSpriteLighting::Apply(*Sprite,ItemType,LightingDetails?TOptional<uint16>(LightingDetails->WorldAttributes):TOptional<uint16>());
     if(!ThrowVelocity.IsNearlyZero()){AdvanceThrow(DeltaSeconds);}else{UpdateSourceSupport();}
     if (!Scenery)
     {

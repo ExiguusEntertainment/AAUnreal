@@ -296,7 +296,53 @@ void UNativeWadMovement::ComputeFloorDist(const FVector& Position,float LineDist
 {
     Super::ComputeFloorDist(Position,LineDistance,SweepDistance,Out,SweepRadius,DownwardSweepResult);
     FFindFloorResult SourceFloor;
-    if(FindSourceStepFloor(Position,SourceFloor)&&(!Out.IsWalkableFloor()||SourceFloor.FloorDist<Out.FloorDist)) { Out=SourceFloor; }
+    if((FindSourceStepFloor(Position,SourceFloor)||(!Out.IsWalkableFloor()&&FindRestoredSourceStepFloor(Position,SourceFloor)))&&(!Out.IsWalkableFloor()||SourceFloor.FloorDist<Out.FloorDist)) { Out=SourceFloor; }
+}
+
+
+bool UNativeWadMovement::FindRestoredSourceStepFloor(const FVector& Position,FFindFloorResult& Out) const
+{
+    const auto* Player=Cast<ANativeWadPlayer>(CharacterOwner);
+    if(!Player||!Player->HasRestoredWadCheckpoint()||!HasValidData()||!IsMovingOnGround()||HasCustomGravity()
+        ||!Position.Equals(UpdatedComponent->GetComponentLocation(),0.01)) { return false; }
+    const auto* Capsule=Player->GetCapsuleComponent();
+    const double Radius=Capsule->GetScaledCapsuleRadius(),Half=Capsule->GetScaledCapsuleHalfHeight();
+    const double Feet=Position.Z-Half;
+    const FCollisionQueryParams Query(SCENE_QUERY_STAT(WadRestoredStepFloor),false,CharacterOwner);
+    const FCollisionResponseParams Response(Capsule->GetCollisionResponseToChannels());
+    if(GetWorld()->OverlapBlockingTestByChannel(Position,UpdatedComponent->GetComponentQuat(),Capsule->GetCollisionObjectType(),Capsule->GetCollisionShape(),Query,Response)) { return false; }
+    // Recover only existing support at these feet. No rise, Z adjustment, extra
+    // XY movement or metadata-only support is granted after reopening a save.
+    for(int32 Sample=0;Sample<16;++Sample)
+    {
+        const double Angle=Sample*(2.0*PI/16.0);
+        const FVector Probe(Position.X+FMath::Cos(Angle)*(Radius-0.001),Position.Y+FMath::Sin(Angle)*(Radius-0.001),Feet);
+        FHitResult Hit;
+        if(!GetWorld()->LineTraceSingleByChannel(Hit,Probe+FVector(0,0,.01),Probe-FVector(0,0,MAX_FLOOR_DIST+.1),Capsule->GetCollisionObjectType(),Query,Response)
+            ||!IsWalkable(Hit)||!Hit.GetComponent()||!Hit.GetComponent()->CanCharacterStepUp(CharacterOwner)) { continue; }
+        const auto* Level=Cast<ANativeWadLevel>(Hit.GetActor());if(!Level) { continue; }
+        int32 Sector=Level->FindWadSector(FVector2D(Hit.ImpactPoint));
+        TArray<int32> MatchingSectors;MatchingSectors.Add(Sector);
+        // ObjectGetX16/Y16 use signed >>16. Thin native riser collision can
+        // protrude a fraction into the lower polygon; query only sectors
+        // touching that exact quantized source point, not arbitrary neighbors.
+        FVector Local=Level->GetActorTransform().InverseTransformPosition(Hit.ImpactPoint);
+        Local.X=FMath::FloorToDouble(Local.X);Local.Y=FMath::FloorToDouble(Local.Y);
+        Level->GetOverlappingWadSectors(Level->GetActorTransform().TransformPosition(Local),0,MatchingSectors);
+        MatchingSectors.AddUnique(Sector);Sector=INDEX_NONE;
+        for(int32 Candidate:MatchingSectors)
+        { FVector2D Bounds;if(Level->GetSectorSurfaceHeights(Candidate,Bounds)
+            &&FMath::IsNearlyEqual(Hit.ImpactPoint.Z,Level->GetActorLocation().Z+Level->GetWalkingHeight(Candidate),.1)) { Sector=Candidate;break; } }
+        if(Sector==INDEX_NONE) { continue; }
+        const double Floor=Level->GetActorLocation().Z+Level->GetWalkingHeight(Sector),Gap=Feet-Floor;
+        if(Gap<0||Gap>MAX_FLOOR_DIST+.1) { continue; }
+        TArray<int32> Footprint;Level->GetOverlappingWadSectors(Position,Radius,Footprint);Footprint.AddUnique(Sector);
+        bool Headroom=true;for(int32 Other:Footprint)
+        { if(Floor+60.0>Level->GetActorLocation().Z+Level->GetSourceMovementCeiling(Other)) { Headroom=false;break; } }
+        if(!Headroom) { continue; }
+        Out.SetFromSweep(Hit,float(Gap),true);return true;
+    }
+    return false;
 }
 
 bool UNativeWadMovement::StepUp(const FVector& Gravity,const FVector& Delta,const FHitResult& Wall,FStepDownResult* OutStepDownResult)

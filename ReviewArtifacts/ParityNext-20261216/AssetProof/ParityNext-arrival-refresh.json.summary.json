@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "source": "Saved\\ReviewArtifacts\\ParityNext-arrival-refresh.json",
+  "uncompressed_bytes": 7260200,
+  "uncompressed_sha256": "dc7db746e940cf477145c48ed000661ddb60afc530d8b8f6df118cb2a869ae20",
+  "gzip": "ParityNext-arrival-refresh.json.gz",
+  "gzip_sha256": "766f4c54f43f27f8ea8523938308323d33f1fc4a9f4a30cdf826dae544fd6192",
+  "maps": {
+    "L301": {
+      "actors_preserved": 280,
+      "rules": {
+        "passed": true,
+        "authored_creatures": 30,
+        "day": 15,
+        "night": 15
+      },
+      "sha256": "5fc8745beb012f4f08cd85fcce24dd6a3ecd17108049f7c82448dafc1a1d9206"
+    },
+    "L531": {
+      "actors_preserved": 107,
+      "rules": {
+        "passed": true,
+        "authored_creatures": 17,
+        "day": 9,
+        "night": 8
+      },
+      "sha256": "3c224d642de124ab7ff3c0117420922afbc67cf6a438f7a1f956d50d1c6879f1"
+    },
+    "L44": {
+      "actors_preserved": 129,
+      "rules": {
+        "passed": true,
+        "stored_activity": 2,
+        "door": 43,
+        "commands": 2,
+        "exact_source_body": true
+      },
+      "sha256": "63bb761d7f9ab7c1fd1f10b2af3d886f38b2d704a03a8c151b2a84182d92ae68"
+    }
+  }
+}

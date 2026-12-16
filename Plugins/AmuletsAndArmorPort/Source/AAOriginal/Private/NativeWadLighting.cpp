@@ -90,6 +90,7 @@ void ANativeWadLevel::BeginPlay()
         }
         SetTimeOfDayHours(ArrivalHour);
     }
+    InitializeSourceDayNightSelection();
     if(bUseSourceLightFeedback)
     {
         FString Error;

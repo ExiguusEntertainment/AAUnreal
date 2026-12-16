@@ -35,7 +35,8 @@ enum class EWadScriptOperation : uint8
     AddJournalPage,
     ToggleWallSwitch,
     DeactivateGenerator,
-    ColorFlash
+    ColorFlash,
+    UnlockDoor
 };
 
 USTRUCT()

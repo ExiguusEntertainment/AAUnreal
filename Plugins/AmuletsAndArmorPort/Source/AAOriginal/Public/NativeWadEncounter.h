@@ -202,6 +202,9 @@ class AAORIGINAL_API ANativeWadGuardian : public ACharacter
 
 public:
     ANativeWadGuardian();
+    virtual void LaunchCharacter(FVector LaunchVelocity,bool bXYOverride,bool bZOverride) override;
+    void ApplySourceExternalImpulse(FVector Impulse,bool bVelocityChange);
+    bool HasSourceExternalGroundMotion() const { return ExternalGroundMotionSeconds>0; }
     bool CanTakeSourceGroundStep(const FVector& From,const FVector& To) const;
     UFUNCTION() void CheckSourceGroundMovement(float DeltaSeconds,FVector OldLocation,FVector OldVelocity);
     virtual void BeginPlay() override;
@@ -309,6 +312,7 @@ private:
     int32 MeleeDelay = 5;
     int32 BoltDelay = 5;
     bool bHasTarget = false;
+    double ExternalGroundMotionSeconds=0; // Transient provenance; NPC momentum is not checkpointed.
     double HitTime = 0.0;
     double HurtUntil = 0.0;
     double AttackPoseUntil = 0.0;

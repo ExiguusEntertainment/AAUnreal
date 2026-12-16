@@ -228,6 +228,20 @@ void ANativeWadLevel::RunWadScriptCommands(int32 Activity, int32 StartCommand, T
                 }
             }
             break;
+        case EWadScriptOperation::UnlockDoor:
+        {
+            // SCRIPT.C opcode18 calls DoorUnlock directly, including absolute
+            // locks; unlike missile Unlock this is not a strength reduction.
+            const int32 Raw=Command.Left.bVariable?ScriptVariables[Command.Left.Value]:Command.Left.Value;
+            const int32 Sector=uint16(Raw);
+            InitializeTopology();
+            if(HasAuthority()&&DoorBySector.Contains(Sector))
+            {
+                ScriptLockedDoors.Remove(Sector);DoorLockStrengths.Add(Sector,0);
+                if(Doors[DoorBySector.FindChecked(Sector)].RequiredItem>0){UnlockedItemDoors.Add(Sector);}
+            }
+            break;
+        }
         case EWadScriptOperation::Wait:
             ScheduleScriptContinuation(Activity, Index + 1, Player, Command.Ticks / TicksPerSecond);
             return;

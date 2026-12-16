@@ -1,0 +1,39 @@
+{
+	"held_witness": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityNext-Priest-ThrowCollect02/Saved/ParityUI-held-witness.json",
+	"first_observed_page_candidates": [
+		{
+			"actor": "/Game/Maps/L30.L30:PersistentLevel.NativeWadPickup_84",
+			"available": true,
+			"position_x": 1801.4635399915278,
+			"position_y": 432,
+			"position_z": 5.5,
+			"velocity_x": 0,
+			"velocity_y": 0,
+			"velocity_z": 0
+		}
+	],
+	"first_observed_velocity_x": 0,
+	"first_observed_velocity_y": 0,
+	"first_observed_velocity_z": 0,
+	"first_observed_position_x": 1801.4635399915278,
+	"first_observed_position_y": 432,
+	"first_observed_position_z": 5.5,
+	"exact_disk_trajectory_matches_immutable_witness": true,
+	"bounded_first_observation_in_flight": false,
+	"settled_after_restore_before_first_review_sample": true,
+	"restored_trajectory_settled_normally": true,
+	"settled_position_x": 1801.4635399915278,
+	"settled_position_y": 432,
+	"settled_position_z": 5.5,
+	"world_recollection_verified": true,
+	"ordinary_use_inputs": 1,
+	"recovered_page_classic_withdrawal_and_reinsertion_verified": true,
+	"normal_collected_checkpoint_saved": true,
+	"passed": true,
+	"complete": true,
+	"fresh_process_reload": true,
+	"error": "",
+	"stage": 3,
+	"page_id": 403,
+	"scope": "Isolated earned original physical Journal page: restored trajectory, actual walking and E recollection, classic Journal withdrawal/reinsertion, independent final disk reload. No resources or positions granted; no new campaign completion."
+}

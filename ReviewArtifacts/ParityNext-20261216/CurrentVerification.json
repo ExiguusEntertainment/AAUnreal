@@ -1,0 +1,372 @@
+{
+  "scope": "Focused integrated parity checks, not a new full campaign or release.",
+  "cases": [
+    {
+      "name": "Priest-L12-Baseline01",
+      "mode": "campaignl12chain",
+      "passed": false,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "05ECA91099513141AE770D38282B9BF4150108261E886595626E3937A9DD0F8A",
+      "completion_events": [
+        "[2026.12.16-10.03.27:238][116]LogTemp: Error: Native WAD walk review failed at stage 0, point 103 (X=-3833.685 Y=3850.295 Z=-570.850): L12 step 103 timed out waiting for action 9 toward V(0)",
+        "[2026.12.16-10.03.27:283][119]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L12-Editor02",
+      "mode": "campaignl12chain",
+      "passed": false,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "0E721255B5656A1D3AEF77F6B85419795157E18994B2BB26CB66EEAB2DDBC124",
+      "completion_events": [],
+      "native_log_exit_zero": false,
+      "observed_process_exit": {
+        "observedUtc": "2026-12-16T10:19:40.7761175Z",
+        "terminated": true,
+        "reason": "Interrupted integration attempt after repeated missing sprite metadata loads caused per-frame synchronous package work; no route completion claimed."
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L12-Editor03",
+      "mode": "campaignl12chain",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "B1618066DE74DA996714762732F632D50597D2814FA5E9767AF860D6518F90F2",
+      "completion_events": [
+        "[2026.12.16-10.34.08:942][991]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.",
+        "[2026.12.16-10.34.09:006][994]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L12-ReturnReload01",
+      "mode": "parityl12reload",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "84040485F119A30471FAE3D0FD4EB08279F2805407D9DC707DFAF36CEEA29C7C",
+      "completion_events": [
+        "[2026.12.16-10.42.34:579][ 96]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 6236,
+        "exitedUtc": "2026-12-16T10:42:35.0300036Z",
+        "observedExitCode": 0
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-ThrowCollect01",
+      "mode": "paritythrowcollect",
+      "passed": false,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "0E721255B5656A1D3AEF77F6B85419795157E18994B2BB26CB66EEAB2DDBC124",
+      "completion_events": [
+        "[2026.12.16-10.18.49:189][  1]LogTemp: Error: Throw review failed at 0: First restored observation did not contain the in-flight page",
+        "[2026.12.16-10.18.49:248][  3]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-ThrowCollect02",
+      "mode": "paritythrowcollect",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "B1618066DE74DA996714762732F632D50597D2814FA5E9767AF860D6518F90F2",
+      "completion_events": [
+        "[2026.12.16-10.28.36:840][189]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-ThrowCollectReload01",
+      "mode": "paritythrowcollectreload",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "B1618066DE74DA996714762732F632D50597D2814FA5E9767AF860D6518F90F2",
+      "completion_events": [
+        "[2026.12.16-10.29.31:776][ 32]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    }
+  ],
+  "controlled_lighting": [
+    {
+      "name": "NightVision-Parents01",
+      "mode": "nightvision",
+      "passed": true,
+      "module_sha256": "84040485F119A30471FAE3D0FD4EB08279F2805407D9DC707DFAF36CEEA29C7C",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 46232,
+        "exitedUtc": "2026-12-16T10:50:41.9134331Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SourceFeedback-L151-01",
+      "mode": "SourceLightingB",
+      "passed": true,
+      "module_sha256": "84040485F119A30471FAE3D0FD4EB08279F2805407D9DC707DFAF36CEEA29C7C",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 48012,
+        "exitedUtc": "2026-12-16T10:45:45.9606861Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SourceFeedback-L151-Reload01",
+      "mode": "SourceLightingBReload",
+      "passed": true,
+      "module_sha256": "84040485F119A30471FAE3D0FD4EB08279F2805407D9DC707DFAF36CEEA29C7C",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 30500,
+        "exitedUtc": "2026-12-16T10:49:56.7014348Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SourceFeedback-L30-01",
+      "mode": "SourceLightingB",
+      "passed": true,
+      "module_sha256": "84040485F119A30471FAE3D0FD4EB08279F2805407D9DC707DFAF36CEEA29C7C",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 51716,
+        "exitedUtc": "2026-12-16T10:45:46.1396566Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SourceFeedback-L30-Reload01",
+      "mode": "SourceLightingBReload",
+      "passed": true,
+      "module_sha256": "84040485F119A30471FAE3D0FD4EB08279F2805407D9DC707DFAF36CEEA29C7C",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 23772,
+        "exitedUtc": "2026-12-16T10:47:15.7590224Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SourceFeedback-L64-01",
+      "mode": "SourceLightingB",
+      "passed": true,
+      "module_sha256": "84040485F119A30471FAE3D0FD4EB08279F2805407D9DC707DFAF36CEEA29C7C",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 48300,
+        "exitedUtc": "2026-12-16T10:45:46.6522233Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SourceFeedback-L64-Reload01",
+      "mode": "SourceLightingBReload",
+      "passed": true,
+      "module_sha256": "84040485F119A30471FAE3D0FD4EB08279F2805407D9DC707DFAF36CEEA29C7C",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 22764,
+        "exitedUtc": "2026-12-16T10:55:10.5230105Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SpriteGPU-L151-01",
+      "mode": "spriteshading",
+      "passed": true,
+      "module_sha256": "84040485F119A30471FAE3D0FD4EB08279F2805407D9DC707DFAF36CEEA29C7C",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 9968,
+        "exitedUtc": "2026-12-16T10:43:28.4581712Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SpriteGPU-L30-01",
+      "mode": "spriteshading",
+      "passed": false,
+      "module_sha256": "B1618066DE74DA996714762732F632D50597D2814FA5E9767AF860D6518F90F2",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed."
+    },
+    {
+      "name": "SpriteGPU-L30-02",
+      "mode": "spriteshading",
+      "passed": true,
+      "module_sha256": "84040485F119A30471FAE3D0FD4EB08279F2805407D9DC707DFAF36CEEA29C7C",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 28372,
+        "exitedUtc": "2026-12-16T10:42:36.1802886Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SpriteGPU-L64-01",
+      "mode": "spriteshading",
+      "passed": true,
+      "module_sha256": "84040485F119A30471FAE3D0FD4EB08279F2805407D9DC707DFAF36CEEA29C7C",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 49504,
+        "exitedUtc": "2026-12-16T10:43:29.5177642Z",
+        "observedExitCode": 0
+      }
+    }
+  ],
+  "prelaunch_failures": [],
+  "builds": [
+    {
+      "name": "ParityNext-20261216-Automation01",
+      "kind": "automation",
+      "success": 337,
+      "failure": 2,
+      "drained": true
+    },
+    {
+      "name": "ParityNext-20261216-Automation02",
+      "kind": "automation",
+      "success": 32,
+      "failure": 1,
+      "drained": true
+    },
+    {
+      "name": "ParityNext-20261216-Automation03",
+      "kind": "automation",
+      "success": 340,
+      "failure": 0,
+      "drained": true
+    },
+    {
+      "name": "ParityNext-Asset02",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-Asset03",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-Asset04",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-AssetAllSprites01",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-AssetAllSpritesVerify01",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-AssetRefresh01",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-AssetSpriteOnly01",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-AssetSpriteOnly02",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-AssetSpriteVerify01",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-Editor01",
+      "kind": "compile",
+      "succeeded": false
+    },
+    {
+      "name": "ParityNext-Editor02",
+      "kind": "compile",
+      "succeeded": false
+    },
+    {
+      "name": "ParityNext-Editor03",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityNext-Editor04",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityNext-Editor05",
+      "kind": "compile",
+      "succeeded": false
+    },
+    {
+      "name": "ParityNext-Editor06",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityNext-Game01",
+      "kind": "compile",
+      "succeeded": true
+    }
+  ],
+  "original_packages": [
+    {
+      "name": "Loop13-Fresh-20261211-18",
+      "original_executable_and_five_content_files_unchanged": true
+    },
+    {
+      "name": "Loop13-Paladin-Full-20261214-12",
+      "original_executable_and_five_content_files_unchanged": true
+    }
+  ]
+}

@@ -18,6 +18,7 @@ bool FAAOriginalCombatPursuitSteps::RunTest(const FString&)
     auto* Level=World->SpawnActor<ANativeWadLevel>();
     const auto* P=FindFProperty<FArrayProperty>(ANativeWadLevel::StaticClass(),TEXT("Sectors"));
     auto& Sectors=*P->ContainerPtrToValuePtr<TArray<FAAWadNativeSector>>(Level);
+    TArray<UBoxComponent*> PhysicalFloors;
     const auto Room=[&](double L,double R,double B,double T,double Height)
     {
         auto& S=Sectors.AddDefaulted_GetRef();
@@ -27,7 +28,7 @@ bool FAAOriginalCombatPursuitSteps::RunTest(const FString&)
         S.Floor->SetRelativeLocation(FVector(0,0,Height));S.Ceiling->SetRelativeLocation(FVector(0,0,256));
         auto* Box=NewObject<UBoxComponent>(Level);Box->SetupAttachment(Level->GetRootComponent());
         Box->SetBoxExtent(FVector((R-L)/2,(T-B)/2,4));Box->SetRelativeLocation(FVector((R+L)/2,(T+B)/2,Height-4));
-        Box->SetCollisionProfileName(TEXT("BlockAll"));Box->RegisterComponent();
+        Box->SetCollisionProfileName(TEXT("BlockAll"));Box->RegisterComponent();PhysicalFloors.Add(Box);
     };
     Room(-128,128,-128,0,0);Room(-128,128,0,128,80);
     Room(128,160,-128,-96,16);Room(128,160,-96,-64,32);
@@ -71,5 +72,26 @@ bool FAAOriginalCombatPursuitSteps::RunTest(const FString&)
     TestEqual(TEXT("Planning never relocates the enemy"),Enemy->GetActorLocation(),EnemyBefore);
     for(const auto& Point:Path)
     { TestTrue(TEXT("Every returned point belongs to authored floor metadata"),Level->FindWadSector(Point)!=INDEX_NONE); }
+    Enemy->SetActorEnableCollision(false);
+    auto* Pickup=World->SpawnActor<ANativeWadPickup>(FVector(0,12,92),FRotator::ZeroRotator,Params);
+    Player->SetActorLocation(FVector(0,-16,27));
+    TestTrue(TEXT("Declared pickup fixture is XY-near while player remains below upper landing"),FVector::Dist2D(Player->GetActorLocation(),Pickup->GetActorLocation())<42);
+    FHitResult Blocked;FCollisionQueryParams UseQuery(SCENE_QUERY_STAT(PickupApproachTest),false,Player);UseQuery.AddIgnoredActor(Pickup);
+    TestTrue(TEXT("Real upper landing physically occludes a direct item-use trace"),World->LineTraceSingleByChannel(Blocked,Player->GetPawnViewLocation(),Pickup->GetActorLocation(),ECC_Visibility,UseQuery));
+    TArray<FVector2D> PickupPath;
+    TestTrue(TEXT("Pickup approach finds ordinary stair route from XY-near but occluded lower floor"),BuildWadPickupApproachPath(*Level,*Player,*Pickup,PickupPath));
+    if(!PickupPath.IsEmpty())
+    {
+        TArray<int32> EndFootprint;Level->GetOverlappingWadSectors(FVector(PickupPath.Last(),0),10,EndFootprint);
+        double Top=-DBL_MAX;for(int32 Sector:EndFootprint) { Top=FMath::Max(Top,Level->GetWalkingHeight(Sector)); }
+        TestEqual(TEXT("Pickup approach ends on actual upper landing support"),Top,80.0);
+        const FVector Eye(PickupPath.Last(),Top+49.0);
+        TestTrue(TEXT("Final pose respects original 64-unit interaction range with conservative margin"),FVector::Distance(Eye,Pickup->GetActorLocation())<=60.0);
+        TestFalse(TEXT("Final pose sees item past actual landing geometry"),World->LineTraceSingleByChannel(Blocked,Eye,Pickup->GetActorLocation(),ECC_Visibility,UseQuery));
+    }
+    Player->SetActorLocation(Before);Pickup->SetActorLocation(FVector(0,80,92));
+    for(auto* Floor:PhysicalFloors) { Floor->SetCollisionEnabled(ECollisionEnabled::NoCollision); }
+    TArray<FVector2D> MissingLanding;
+    TestFalse(TEXT("Source metadata cannot invent a pickup approach when all physical landing floors are absent"),BuildWadPickupApproachPath(*Level,*Player,*Pickup,MissingLanding));
     World->DestroyWorld(false);return true;
 }

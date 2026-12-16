@@ -29,6 +29,7 @@ protected:
 private:
     bool TrySourceAirborneClimb(float DeltaTime);
     bool FindSourceStepFloor(const FVector& Position,FFindFloorResult& Out) const;
+    bool FindRestoredSourceStepFloor(const FVector& Position,FFindFloorResult& Out) const;
     TWeakObjectPtr<ANativeWadLevel> SourceStepLevel;
     FVector SourceStepDirection=FVector::ZeroVector;
     double SourceStepFloor=0;

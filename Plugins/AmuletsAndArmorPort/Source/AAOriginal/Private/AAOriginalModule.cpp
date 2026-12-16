@@ -1,3 +1,6 @@
+#include "NativeWadQuestReturnReview.h"
+#include "NativeWadSpriteLightingReview.h"
+#include "NativeWadSpriteLighting.h"
 #include "NativeWadThrowReview.h"
 #include "NativeWadParityUIReview.h"
 #include "Modules/ModuleManager.h"
@@ -1216,6 +1219,43 @@ public:
             UE_LOG(LogTemp, Display, TEXT("Native WAD acid environment refresh finished"));
             return true;
         }
+        else if (FParse::Command(&Cmd, TEXT("AA.VERIFYNATIVEWADARRIVALRULES")))
+        {
+            const FString Wad=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            const FString Package=FParse::Token(Cmd,false),Report=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            if(!UDoomWadLoader::LoadDoomWadMap(Wad,FPaths::GetBaseFilename(Wad))||!VerifyNativeWadArrivalRules(Package,Report,Ar))
+            {UE_LOG(LogTemp,Error,TEXT("Saved arrival rules verification failed"));}
+            return true;
+        }
+        else if (FParse::Command(&Cmd, TEXT("AA.REFRESHNATIVEWADDAYNIGHT")))
+        {
+            const FString Wad=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            const FString Package=FParse::Token(Cmd,false);
+            if(!UDoomWadLoader::LoadDoomWadMap(Wad,FPaths::GetBaseFilename(Wad))||!RefreshNativeWadDayNightCreatures(Package,Wad,Ar)){UE_LOG(LogTemp,Error,TEXT("Day/night metadata refresh failed"));}
+            return true;
+        }
+        else if (FParse::Command(&Cmd, TEXT("AA.REFRESHNATIVEWADSTOREDDOORUNLOCK")))
+        {
+            const FString Wad=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            const FString Package=FParse::Token(Cmd,false);
+            if(!UDoomWadLoader::LoadDoomWadMap(Wad,TEXT("L44"))||!RefreshNativeWadStoredDoorUnlock(Package,Ar)){UE_LOG(LogTemp,Error,TEXT("Stored DoorUnlock refresh failed"));}
+            return true;
+        }
+        else if (FParse::Command(&Cmd, TEXT("AA.REFRESHNATIVEWADSPRITELIGHTING")))
+        {
+            const FString Package=FParse::Token(Cmd,false);
+            const FString Report=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            if(!NativeWadSpriteLighting::Refresh(Package,Report,Ar)){UE_LOG(LogTemp,Error,TEXT("World sprite lighting refresh failed"));}
+            return true;
+        }
+        else if (FParse::Command(&Cmd, TEXT("AA.PROMOTENATIVEWADSOURCELIGHTING")))
+        {
+            const FString Package=FParse::Token(Cmd,false);
+            const FString Wad=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            const FString Report=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            if(!NativeWadSpriteLighting::Promote(Package,Wad,Report,Ar)){UE_LOG(LogTemp,Error,TEXT("Source lighting promotion failed"));}
+            return true;
+        }
         else if (FParse::Command(&Cmd, TEXT("AA.REFRESHNATIVEWADMAPBEHAVIORS")))
         {
             const FString WadPath=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
@@ -1432,6 +1472,12 @@ public:
                 {
                     bStarted=StartNativeWadTownLoopReview(InWorld,Output,Review);
                 }
+                else if(Review==TEXT("parityl12reload"))
+                {bStarted=StartNativeWadQuestReturnReview(InWorld,Output);}
+                else if(Review==TEXT("spriteshading"))
+                {bStarted=StartNativeWadSpriteLightingReview(InWorld,Output,ImageSize);}
+                else if(Review==TEXT("paritythrowcollect")||Review==TEXT("paritythrowcollectreload"))
+                {bStarted=StartNativeWadThrowCollectReview(InWorld,Output,Review==TEXT("paritythrowcollectreload"));}
                 else if(Review==TEXT("paritythrow")||Review==TEXT("paritythrowreload"))
                 {bStarted=StartNativeWadThrowReview(InWorld,Output,Review==TEXT("paritythrowreload"));}
                 else if (Review==TEXT("parityui")||Review==TEXT("parityuireload"))

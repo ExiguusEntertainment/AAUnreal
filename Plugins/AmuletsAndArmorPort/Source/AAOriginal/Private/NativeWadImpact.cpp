@@ -1,3 +1,4 @@
+#include "NativeWadSpriteLighting.h"
 #include "NativeWadImpact.h"
 #include "Components/StaticMeshComponent.h"
 #include "NativeWadBillboard.h"
@@ -34,6 +35,8 @@ void ANativeWadImpact::ConfigureFlame(const FVector& InVelocity)
 void ANativeWadImpact::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    // EFX.C adds NO_SHADING to both generic explosions and shrapnel.
+    NativeWadSpriteLighting::Apply(*Sprite,0,uint16(Definition.SourceAttributes|NativeWadSpriteLighting::NoShading));
     Age+=FMath::Max(0.0f,DeltaSeconds);
     if(bFlame)
     {

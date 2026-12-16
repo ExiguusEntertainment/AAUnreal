@@ -175,6 +175,9 @@ bool ANativeWadLevel::WriteCheckpoint(FWadLevelCheckpoint& OutCheckpoint, bool b
         }
     }
     Checkpoint.Hour = GetTimeOfDayHours();
+    Checkpoint.DayNightSelectionVersion=DayNightSelectionVersion;
+    Checkpoint.bSourceArrivalDay=bSourceArrivalDay;
+    Checkpoint.DayNightExcludedCreatures=DayNightExcludedCreatures;
     for (const FActivitySlide& Slide : ActivitySlides)
     {
         Checkpoint.Slides.Add({Slide.Sector, Slide.From, Slide.To, Slide.Duration, Slide.Elapsed,
@@ -239,6 +242,7 @@ bool ANativeWadLevel::RestoreCheckpoint(const FWadLevelCheckpoint& Checkpoint)
     FString LightingError;
     // Validate before geometry, script, encounter or other checkpoint mutation.
     if(!ValidateSourceLightCheckpoint(Checkpoint.SourceLighting,LightingError)){return false;}
+    if(!ValidateSourceDayNightCheckpoint(Checkpoint)){return false;}
     for(const auto& Drop:Checkpoint.DroppedItems)
     {
         if(Drop.ThrowVelocity.ContainsNaN()||!FMath::IsFinite(Drop.ThrowPhase)
@@ -364,6 +368,7 @@ bool ANativeWadLevel::RestoreCheckpoint(const FWadLevelCheckpoint& Checkpoint)
             return false;
         }
     }
+    RestoreSourceDayNightSelection(Checkpoint);
     // Restore recorded geometry before actor state; transient current actors
     // must not clamp or recursively displace the saved floor during this replay.
     TGuardValue<bool> RestoringGeometry(bRestoringCheckpointGeometry,true);

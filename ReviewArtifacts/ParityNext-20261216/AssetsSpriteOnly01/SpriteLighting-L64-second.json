@@ -1,0 +1,2086 @@
+{
+	"map": "/Game/Maps/SourceLightingCandidates/L64_SourceB",
+	"materials_upgraded": 0,
+	"artist_or_noncanonical_materials_preserved": 0,
+	"object_flag_definitions": 542,
+	"materials": [
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_TORCH1_0.M_Scenery_TORCH1_0",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_GLOWER_0.M_Scenery_GLOWER_0",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_TROPHY_0.M_Scenery_TROPHY_0",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_BRAFIR_0.M_Scenery_BRAFIR_0",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_CANDAB1_1.M_Scenery_CANDAB1_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_TABLE01_1.M_Scenery_TABLE01_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_CHAIR01_1.M_Scenery_CHAIR01_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_SKULL_0.M_Scenery_SKULL_0",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_CANDSTK1_1.M_Scenery_CANDSTK1_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_BARREL3_0.M_Scenery_BARREL3_0",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_MOSSROCK_0.M_Scenery_MOSSROCK_0",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_ROCK_1_0.M_Scenery_ROCK_1_0",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_STONE_0.M_Scenery_STONE_0",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_BIGTREE_0.M_Scenery_BIGTREE_0",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_TREE4_1.M_Scenery_TREE4_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_TREE7_1.M_Scenery_TREE7_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_TREE9_1.M_Scenery_TREE9_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_MYROCK1_1.M_Scenery_MYROCK1_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_BARREL1_0.M_Scenery_BARREL1_0",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_SWPPLT03_0.M_Scenery_SWPPLT03_0",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_RKWG1_1.M_Scenery_RKWG1_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_RKWG2_1.M_Scenery_RKWG2_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_PRTGRN3_1.M_Scenery_PRTGRN3_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_PLNT2_1.M_Scenery_PLNT2_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_PLNT3_1.M_Scenery_PLNT3_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_BRONZE.M_BRONZE",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_BLUE.M_BLUE",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SKULL_SKULL.M_SKULL_SKULL",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AXE_AXE.M_AXE_AXE",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_STONE_STONE.M_STONE_STONE",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BRKPOT8_BRKPOT8.M_BRKPOT8_BRKPOT8",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_ITEM14_ITEM14.M_ITEM14_ITEM14",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SMVASE_SMVASE.M_SMVASE_SMVASE",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_GLASS_GLASS.M_GLASS_GLASS",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_ITEM12_ITEM12.M_ITEM12_ITEM12",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BRKPOT1_BRKPOT1.M_BRKPOT1_BRKPOT1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BRKPOT3_BRKPOT3.M_BRKPOT3_BRKPOT3",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BRKPOT6_BRKPOT6.M_BRKPOT6_BRKPOT6",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_GRPE_GRPE.M_GRPE_GRPE",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_KFC_KFC.M_KFC_KFC",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_PLATHELM_PLATHELM.M_PLATHELM_PLATHELM",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SWPPLT01_SWPPLT01.M_SWPPLT01_SWPPLT01",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION16_POTION16.M_POTION16_POTION16",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION19_POTION19.M_POTION19_POTION19",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION22_POTION22.M_POTION22_POTION22",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION01_POTION01.M_POTION01_POTION01",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCRL1_SCRL1.M_SCRL1_SCRL1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_CCOIN1_CCOIN1.M_CCOIN1_CCOIN1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION12_POTION12.M_POTION12_POTION12",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_MAILHEAD_CHAINCOI.M_MAILHEAD_CHAINCOI",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_MAILCHST_CHAINCHE.M_MAILCHST_CHAINCHE",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_MAILRARM_ARMCHAIN.M_MAILRARM_ARMCHAIN",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_MAILLEGS_CHAINLEG.M_MAILLEGS_CHAINLEG",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_PLATCHST_PLATCHES.M_PLATCHST_PLATCHES",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_PLATRARM_ARMPLAT2.M_PLATRARM_ARMPLAT2",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_PLATLEGS_PLATLEG.M_PLATLEGS_PLATLEG",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BONESB_BONESB.M_BONESB_BONESB",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_LGSWD_LGSWD.M_LGSWD_LGSWD",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCRL6_SCRL6.M_SCRL6_SCRL6",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Ammo886.M_Ammo886",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Ammo887.M_Ammo887",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Ammo888.M_Ammo888",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Ammo889.M_Ammo889",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Ammo890.M_Ammo890",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Ammo891.M_Ammo891",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Ammo892.M_Ammo892",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_PlasmaProjectile.M_PlasmaProjectile",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand31.M_Wand31",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4000.M_Wand4000",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4001.M_Wand4001",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4002.M_Wand4002",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4003.M_Wand4003",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4004.M_Wand4004",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4005.M_Wand4005",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4006.M_Wand4006",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4007.M_Wand4007",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4008.M_Wand4008",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4009.M_Wand4009",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4010.M_Wand4010",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4011.M_Wand4011",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4012.M_Wand4012",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4013.M_Wand4013",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4014.M_Wand4014",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4015.M_Wand4015",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4018.M_Wand4018",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4019.M_Wand4019",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_Wand4020.M_Wand4020",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BONESA_BONESA.M_BONESA_BONESA",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BRKPOT4_BRKPOT4.M_BRKPOT4_BRKPOT4",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_CART_CART.M_CART_CART",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_CHRI_CHRI.M_CHRI_CHRI",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_GEM4_1.M_GEM4_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_ITEM1_ITEM1.M_ITEM1_ITEM1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_ITEM2_ITEM2.M_ITEM2_ITEM2",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_ITEM3_ITEM3.M_ITEM3_ITEM3",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_ITEM5_ITEM5.M_ITEM5_ITEM5",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_ITEM7_ITEM7.M_ITEM7_ITEM7",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION00_POTION00.M_POTION00_POTION00",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION02_POTION02.M_POTION02_POTION02",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION09_POTION09.M_POTION09_POTION09",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION18_POTION18.M_POTION18_POTION18",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE00_RUNE00.M_RUNE00_RUNE00",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE01_RUNE01.M_RUNE01_RUNE01",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCOIN1_SCOIN1.M_SCOIN1_SCOIN1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL12_SCROLL12.M_SCROLL12_SCROLL12",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL16_SCROLL16.M_SCROLL16_SCROLL16",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL17_SCROLL17.M_SCROLL17_SCROLL17",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL19_SCROLL19.M_SCROLL19_SCROLL19",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SHROOM_SHROOM.M_SHROOM_SHROOM",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_STAFF_STAFF2.M_STAFF_STAFF2",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_STSWD_STSWD.M_STSWD_STSWD",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_XBOW_SMBOW2.M_XBOW_SMBOW2",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_XBOWBOLT_BOLT0.M_XBOWBOLT_BOLT0",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET00_AMULET00.M_AMULET00_AMULET00",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET02_AMULET02.M_AMULET02_AMULET02",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET03_AMULET03.M_AMULET03_AMULET03",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET04_AMULET04.M_AMULET04_AMULET04",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET05_AMULET05.M_AMULET05_AMULET05",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET06_AMULET06.M_AMULET06_AMULET06",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET07_AMULET07.M_AMULET07_AMULET07",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET08_AMULET08.M_AMULET08_AMULET08",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET09_AMULET09.M_AMULET09_AMULET09",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET10_AMULET10.M_AMULET10_AMULET10",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET11_AMULET11.M_AMULET11_AMULET11",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET12_AMULET12.M_AMULET12_AMULET12",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET13_AMULET13.M_AMULET13_AMULET13",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET14_AMULET14.M_AMULET14_AMULET14",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET15_AMULET15.M_AMULET15_AMULET15",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET16_AMULET16.M_AMULET16_AMULET16",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET17_AMULET17.M_AMULET17_AMULET17",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET18_AMULET18.M_AMULET18_AMULET18",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AMULET19_AMULET19.M_AMULET19_AMULET19",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AXEAC_AXEAC.M_AXEAC_AXEAC",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_AXEPOW_AXEPOW.M_AXEPOW_AXEPOW",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BERI_BERI.M_BERI_BERI",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BGVASE_BGVASE.M_BGVASE_BGVASE",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BOLTPIR_4.M_BOLTPIR_4",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BOLTPOI_1.M_BOLTPOI_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BOLTWHT_1.M_BOLTWHT_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BONESC_BONESC.M_BONESC_BONESC",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BONESD_BONESD.M_BONESD_BONESD",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BOOK_BOOK.M_BOOK_BOOK",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BOTTLEEM_BOTTLEEM.M_BOTTLEEM_BOTTLEEM",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BRKPOT2_BRKPOT2.M_BRKPOT2_BRKPOT2",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BRKPOT7_BRKPOT7.M_BRKPOT7_BRKPOT7",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_BUCKET_BUCKET.M_BUCKET_BUCKET",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_CCOIN5_CCOIN5.M_CCOIN5_CCOIN5",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_CHEST_CHEST.M_CHEST_CHEST",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_CLOTHLEG_LEGCLOTH.M_CLOTHLEG_LEGCLOTH",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_DAGACC_DAGACC.M_DAGACC_DAGACC",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_DAGACID_DAGACID.M_DAGACID_DAGACID",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_DAGGER_DAGGER.M_DAGGER_DAGGER",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_DAGPIR_DAGPIR.M_DAGPIR_DAGPIR",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_DAGPOI_DAGPOI.M_DAGPOI_DAGPOI",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_DAGSLI_DAGSLI.M_DAGSLI_DAGSLI",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_DAGSPE_DAGSPE.M_DAGSPE_DAGSPE",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_DAGSTRI_DAGSTRI.M_DAGSTRI_DAGSTRI",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_FLASK_FLASK.M_FLASK_FLASK",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_GCOIN1_GCOIN1.M_GCOIN1_GCOIN1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_GCOIN5_GCOIN5.M_GCOIN5_GCOIN5",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_GEM1_1.M_GEM1_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_GEM2_1.M_GEM2_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_GEM3_1.M_GEM3_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_GRD_GRD.M_GRD_GRD",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_GREENAPP_GAPPLE.M_GREENAPP_GAPPLE",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_HOLYPOT_HOLYPOT.M_HOLYPOT_HOLYPOT",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_ITEM13_ITEM13.M_ITEM13_ITEM13",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_ITEM4_ITEM4.M_ITEM4_ITEM4",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_ITEM6_ITEM6.M_ITEM6_ITEM6",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_ITEM9_ITEM9.M_ITEM9_ITEM9",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_JAW_JAW.M_JAW_JAW",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_KEY1_KEY1.M_KEY1_KEY1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_KEY2_KEY2.M_KEY2_KEY2",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_KEY3_KEY3.M_KEY3_KEY3",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_KEY4_KEY4.M_KEY4_KEY4",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_KEY5_KEY5.M_KEY5_KEY5",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_KEY6_KEY6.M_KEY6_KEY6",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_KEY8_KEY8.M_KEY8_KEY8",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_KEY9_KEY9.M_KEY9_KEY9",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_LGSWDSPE_LGSWDSPE.M_LGSWDSPE_LGSWDSPE",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_LGSWSTRI_LGSWSTRI.M_LGSWSTRI_LGSWSTRI",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_LOAF_LOAF.M_LOAF_LOAF",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_MACEELEC_MACEELEC.M_MACEELEC_MACEELEC",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_MACEPOI_MACEPOI.M_MACEPOI_MACEPOI",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_MACESPE_MACESPE.M_MACESPE_MACESPE",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_MACE_MACE.M_MACE_MACE",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_NANA_NANA.M_NANA_NANA",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_NECKLACE_NECKLACE.M_NECKLACE_NECKLACE",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_ORB5_ORB5.M_ORB5_ORB5",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_ORB7_ORB7.M_ORB7_ORB7",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_PCOIN1_PCOIN1.M_PCOIN1_PCOIN1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_PCOIN5_PCOIN5.M_PCOIN5_PCOIN5",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_PKAX1_PKAX.M_PKAX1_PKAX",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_PKAX_PKAX.M_PKAX_PKAX",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_PNAPLE_PNAPL.M_PNAPLE_PNAPL",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POBOT_POBOT.M_POBOT_POBOT",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION03_POTION03.M_POTION03_POTION03",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION04_POTION04.M_POTION04_POTION04",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION05_POTION05.M_POTION05_POTION05",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION06_POTION06.M_POTION06_POTION06",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION07_POTION07.M_POTION07_POTION07",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION08_POT08B.M_POTION08_POT08B",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION10_POTION10.M_POTION10_POTION10",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION11_POTION11.M_POTION11_POTION11",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION13_POTION13.M_POTION13_POTION13",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION14_POTION14.M_POTION14_POTION14",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION15_POTION15.M_POTION15_POTION15",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION17_POTION17.M_POTION17_POTION17",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION20_POTION20.M_POTION20_POTION20",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION21_POTION21.M_POTION21_POTION21",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION23_POTION23.M_POTION23_POTION23",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION24_POTION24.M_POTION24_POTION24",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION25_POTION25.M_POTION25_POTION25",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION26_POTION26.M_POTION26_POTION26",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTION27_POTION27.M_POTION27_POTION27",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTN2_POTN2.M_POTN2_POTN2",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POTN4_POTN4.M_POTN4_POTN4",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_POUCH_POUCH.M_POUCH_POUCH",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_QUIVAC_QUIVAC.M_QUIVAC_QUIVAC",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_QUIVEL_QUIVEL.M_QUIVEL_QUIVEL",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_QUIVER_QUIVER.M_QUIVER_QUIVER",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_QUIVFI_QUIVFI.M_QUIVFI_QUIVFI",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_QUIVMD_QUIVMD.M_QUIVMD_QUIVMD",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_QUIVPI_QUIVPI.M_QUIVPI_QUIVPI",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_QUIVPO_QUIVPO.M_QUIVPO_QUIVPO",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RARM_ARMLEATH.M_RARM_ARMLEATH",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RBALL1_RBALL1.M_RBALL1_RBALL1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RCHEST_SHIRT.M_RCHEST_SHIRT",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING00_RING00.M_RING00_RING00",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING01_RING01.M_RING01_RING01",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING02_RING02.M_RING02_RING02",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING05_RING05.M_RING05_RING05",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING06_RING06.M_RING06_RING06",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING07_RING07.M_RING07_RING07",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING08_RING08.M_RING08_RING08",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING11_RING11.M_RING11_RING11",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING12_RING12.M_RING12_RING12",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING15_RING15.M_RING15_RING15",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING16_RING16.M_RING16_RING16",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING17_RING17.M_RING17_RING17",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING18_RING18.M_RING18_RING18",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING19_RING19.M_RING19_RING19",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING20_RING20.M_RING20_RING20",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING21_RING21.M_RING21_RING21",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING26_RING26.M_RING26_RING26",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING27_RING27.M_RING27_RING27",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING29_RING29.M_RING29_RING29",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING30_RING30.M_RING30_RING30",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING32_RING32.M_RING32_RING32",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING34_RING34.M_RING34_RING34",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING35_RING35.M_RING35_RING35",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RING38_RING38.M_RING38_RING38",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RTOOLS_TOOLS.M_RTOOLS_TOOLS",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE02_RUNE02.M_RUNE02_RUNE02",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE03_RUNE03.M_RUNE03_RUNE03",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE04_RUNE04.M_RUNE04_RUNE04",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE05_RUNE05.M_RUNE05_RUNE05",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE06_RUNE06.M_RUNE06_RUNE06",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE07_RUNE07.M_RUNE07_RUNE07",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE08_RUNE08.M_RUNE08_RUNE08",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE09_RUNE09.M_RUNE09_RUNE09",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE10_RUNE10.M_RUNE10_RUNE10",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE11_RUNE11.M_RUNE11_RUNE11",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE12_RUNE12.M_RUNE12_RUNE12",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE13_RUNE13.M_RUNE13_RUNE13",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE14_RUNE14.M_RUNE14_RUNE14",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE15_RUNE15.M_RUNE15_RUNE15",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE16_RUNE16.M_RUNE16_RUNE16",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_RUNE17_RUNE17.M_RUNE17_RUNE17",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCOIN5_SCOIN5.M_SCOIN5_SCOIN5",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL00_SCROLL00.M_SCROLL00_SCROLL00",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL01_SCROLL01.M_SCROLL01_SCROLL01",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL02_SCROLL02.M_SCROLL02_SCROLL02",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL03_SCROLL03.M_SCROLL03_SCROLL03",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL04_SCROLL04.M_SCROLL04_SCROLL04",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL05_SCROLL05.M_SCROLL05_SCROLL05",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL06_SCROLL06.M_SCROLL06_SCROLL06",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL07_SCROLL07.M_SCROLL07_SCROLL07",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL08_SCROLL08.M_SCROLL08_SCROLL08",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL09_SCROLL09.M_SCROLL09_SCROLL09",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL10_SCROLL10.M_SCROLL10_SCROLL10",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL11_SCROLL11.M_SCROLL11_SCROLL11",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL13_SCROLL13.M_SCROLL13_SCROLL13",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL14_SCROLL14.M_SCROLL14_SCROLL14",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL15_SCROLL15.M_SCROLL15_SCROLL15",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL18_SCROLL18.M_SCROLL18_SCROLL18",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL20_SCROLL20.M_SCROLL20_SCROLL20",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL21_SCROLL21.M_SCROLL21_SCROLL21",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL22_SCROLL22.M_SCROLL22_SCROLL22",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SCROLL23_SCROLL09.M_SCROLL23_SCROLL09",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SHIELD02_PLH01.M_SHIELD02_PLH01",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SHIELD02_PLH02.M_SHIELD02_PLH02",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_SKULLFRG_SKULLFRG.M_SKULLFRG_SKULLFRG",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_STAFFPOI_GRNSTAF.M_STAFFPOI_GRNSTAF",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_STAFFPOW_STAFFPOW.M_STAFFPOW_STAFFPOW",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_STAFFSPE_STAFFSPE.M_STAFFSPE_STAFFSPE",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_STSWDPIR_STSWDPIR.M_STSWDPIR_STSWDPIR",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_STSWDPOI_STSWDPOI.M_STSWDPOI_STSWDPOI",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_STSWSTRI_STSWSTRI.M_STSWSTRI_STSWSTRI",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_USA_USA.M_USA_USA",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND00_WAND00.M_WAND00_WAND00",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND01_WAND01.M_WAND01_WAND01",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND02_WAND02.M_WAND02_WAND02",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND03_WAND03.M_WAND03_WAND03",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND04_WAND04.M_WAND04_WAND04",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND05_WAND05.M_WAND05_WAND05",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND06_WAND06.M_WAND06_WAND06",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND07_WAND07.M_WAND07_WAND07",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND08_WAND08.M_WAND08_WAND08",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND09_WAND09.M_WAND09_WAND09",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND10_WAND10.M_WAND10_WAND10",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND11_WAND11.M_WAND11_WAND11",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND12_WAND12.M_WAND12_WAND12",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND13_WAND13.M_WAND13_WAND13",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND14_WAND14.M_WAND14_WAND14",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND15_WAND15.M_WAND15_WAND15",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND16_WAND16.M_WAND16_WAND16",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND17_WAND17.M_WAND17_WAND17",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND18_WAND18.M_WAND18_WAND18",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND19_WAND19.M_WAND19_WAND19",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/WadInterface/Inventory/Things/M_WAND20_WAND20.M_WAND20_WAND20",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_TROPHY_3.M_Scenery_TROPHY_3",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_TROPHY_2.M_Scenery_TROPHY_2",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_TROPHY_1.M_Scenery_TROPHY_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_TORCH1_3.M_Scenery_TORCH1_3",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_TORCH1_2.M_Scenery_TORCH1_2",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_TORCH1_1.M_Scenery_TORCH1_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_TABLE01_2.M_Scenery_TABLE01_2",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_GLOWER_3.M_Scenery_GLOWER_3",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_GLOWER_2.M_Scenery_GLOWER_2",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_GLOWER_1.M_Scenery_GLOWER_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_CHAIR01_5.M_Scenery_CHAIR01_5",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_CHAIR01_4.M_Scenery_CHAIR01_4",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_CHAIR01_3.M_Scenery_CHAIR01_3",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_CHAIR01_2.M_Scenery_CHAIR01_2",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_CANDSTK1_2.M_Scenery_CANDSTK1_2",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_CANDAB1_2.M_Scenery_CANDAB1_2",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_BRAFIR_3.M_Scenery_BRAFIR_3",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_BRAFIR_2.M_Scenery_BRAFIR_2",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_Scenery_BRAFIR_1.M_Scenery_BRAFIR_1",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_BRONZE_Hurt.M_BRONZE_Hurt",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_BRONZE_Down.M_BRONZE_Down",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_BRONZE_Attack.M_BRONZE_Attack",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_BLUE_Hurt.M_BLUE_Hurt",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_BLUE_Down.M_BLUE_Down",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		},
+		{
+			"material": "/Game/Maps/L64_Assets/Things/M_BLUE_Attack.M_BLUE_Attack",
+			"supported": true,
+			"changed": false,
+			"reason": "Already upgraded"
+		}
+	],
+	"map_not_saved": true,
+	"passed": true
+}

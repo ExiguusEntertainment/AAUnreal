@@ -1,4 +1,5 @@
 #include "NativeWadScenery.h"
+#include "NativeWadSpriteLighting.h"
 #include "NativeWadEncounter.h"
 
 #include "Components/BoxComponent.h"
@@ -162,6 +163,7 @@ void ANativeWadScenery::Tick(float DeltaSeconds)
     }
 
     UpdateElevation();
+    NativeWadSpriteLighting::Apply(*Sprite,SourceType,Definition.SourceAttributes,Sector);
     const APlayerController* Controller = GetWorld()->GetFirstPlayerController();
     if (!Controller || !Controller->GetViewTarget())
     {

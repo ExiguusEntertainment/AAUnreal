@@ -282,6 +282,14 @@ public:
 
     bool HasDaySky() const { return DaySky != nullptr; }
     double GetTimeOfDayHours() const { return TimeOfDayHours; }
+    void InitializeSourceDayNightSelection();
+    bool ValidateSourceDayNightCheckpoint(const FWadLevelCheckpoint& State) const;
+    void RestoreSourceDayNightSelection(const FWadLevelCheckpoint& State);
+    void ConfigureSourceDayNightCreatures(bool Enabled,const TMap<FName,uint16>& AccData);
+    int32 GetSourceDayNightSelectionVersion() const {return DayNightSelectionVersion;}
+    bool IsSourceArrivalDay() const {return bSourceArrivalDay;}
+    const TSet<FName>& GetSourceExcludedDayNightCreatures() const {return DayNightExcludedCreatures;}
+
     UFUNCTION(BlueprintPure, Category="WAD|Runtime")
     int32 GetSectorLightLevel(int32 Sector) const;
 
@@ -559,6 +567,13 @@ private:
     double TimeOfDayHours = 12.0;
 
     bool bRunDayClock = false;
+    UPROPERTY(VisibleAnywhere,Category="WAD|Source") bool bSourceDayNightCreatures=false;
+    UPROPERTY() TMap<FName,uint16> SourceDayNightCreatureAccData;
+    int32 DayNightSelectionVersion=0;
+    bool bSourceArrivalDay=true;
+    TSet<FName> DayNightExcludedCreatures;
+    void ApplySourceDayNightExclusions();
+
 
     UPROPERTY(VisibleAnywhere, Category="WAD|Lighting")
     bool bUseSectorLightingRules = false;

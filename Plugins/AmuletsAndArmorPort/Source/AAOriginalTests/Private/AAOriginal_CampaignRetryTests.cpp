@@ -191,7 +191,12 @@ bool FAAOriginalCampaignRetryRuntime::RunTest(const FString& Parameters)
     TestTrue(TEXT("Production defeat actually drops non-rune item"), Player->IsDefeated() && Player->GetItemCount(362) == 0);
     TestTrue(TEXT("Runtime policy declares real death before Space"), Policy.Tick(*World,*Player,30,0,12,true,1).Action == EAction::Wait);
     TestTrue(TEXT("Runtime policy requests ordinary Space"), Policy.Tick(*World,*Player,30,0,12,true,1.3).Action == EAction::PressSpace);
-    if (!TestTrue(TEXT("Actual Space binding executes"), Press(EKeys::SpaceBar))) { return false; }
+    if (!TestTrue(TEXT("Actual Space pressed binding executes"), Press(EKeys::SpaceBar))) { return false; }
+    TestTrue(TEXT("Space press alone does not revive"),Player->IsDefeated());
+    bool Released=false;
+    for(const auto& Binding:Input->KeyBindings)
+    {if(Binding.KeyEvent==IE_Released&&Binding.Chord==FInputChord(EKeys::SpaceBar)){Binding.KeyDelegate.Execute(EKeys::SpaceBar);Released=true;break;}}
+    if(!TestTrue(TEXT("Actual Space release binding executes"),Released)){return false;}
     TestTrue(TEXT("Production revival keeps same map and returns to entrance"), !Player->IsDefeated() && FVector2D(Player->GetActorLocation()).Equals(FVector2D(Entrance),0.01));
     TestEqual(TEXT("Ordinary revival restores production maximum health"),Player->GetHealth(),Player->GetMaxHealth());
     TestEqual(TEXT("Ordinary revival restores production half maximum mana"),Player->GetMana(),Player->GetMaxMana()/2);

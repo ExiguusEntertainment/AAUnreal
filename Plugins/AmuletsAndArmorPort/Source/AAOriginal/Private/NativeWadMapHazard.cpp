@@ -1,3 +1,4 @@
+#include "NativeWadForces.h"
 #include "NativeWadMapHazard.h"
 #include "NativeWadEncounter.h"
 #include "NativeWadPlayer.h"
@@ -50,7 +51,7 @@ void ANativeWadMapHazard::Tick(float DeltaSeconds)
             // CREDATA31: stationary collision missile, special Push2500.
             FVector Direction=(It->GetActorLocation()-Center).GetSafeNormal();
             if(Direction.IsNearlyZero()) { Direction=GetActorForwardVector(); }
-            It->GetCharacterMovement()->AddImpulse(Direction*((2500/90)*70.0/8.0),true);
+            NativeWadForces::AddImpulse(**It,Direction*((2500/90)*70.0/8.0),true);
             if(Player) { Player->ReceiveTypedHit(2500,NativeWadRules::SpecialDamageFlag(NativeWadRules::ESpecialDamage::Push)); }
             bConsumed=true;SetActorHiddenInGame(true);SetActorEnableCollision(false);break;
         }

@@ -1,0 +1,1280 @@
+﻿Log file open, 12/16/26 04:29:08
+LogConfig: No local boot hotfix file found at: [F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityNext-Priest-ThrowCollect02/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+LogConfig: Display: Loading VulkanPC ini files took 0.09 seconds
+LogConfig: Display: Loading Android ini files took 0.09 seconds
+LogConfig: Display: Loading Mac ini files took 0.09 seconds
+LogPluginManager: Looking for build plugins target receipt
+LogConfig: Display: Loading IOS ini files took 0.10 seconds
+LogConfig: Display: Loading VisionOS ini files took 0.10 seconds
+LogConfig: Display: Loading Unix ini files took 0.11 seconds
+LogConfig: Display: Loading Windows ini files took 0.11 seconds
+LogConfig: Display: Loading TVOS ini files took 0.11 seconds
+LogConfig: Display: Loading Linux ini files took 0.11 seconds
+LogPluginManager: Found matching target receipt: F:/lshields/UnrealAA/UnrealAA/Binaries/Win64/UnrealAAEditor.target
+LogPluginManager: Looking for enabled plugins target receipt
+LogPluginManager: Found matching target receipt: F:/lshields/UnrealAA/UnrealAA/Binaries/Win64/UnrealAAEditor.target
+LogPluginManager: Mounting Engine plugin Bridge
+LogPluginManager: Mounting Engine plugin ChaosCloth
+LogPluginManager: Mounting Engine plugin ChaosInsights
+LogPluginManager: Mounting Engine plugin ChaosVD
+LogPluginManager: Mounting Engine plugin CmdLinkServer
+LogPluginManager: Mounting Engine plugin EnhancedInput
+LogPluginManager: Mounting Engine plugin Fab
+LogPluginManager: Mounting Engine plugin FastBuildController
+LogPluginManager: Mounting Engine plugin IoStoreInsights
+LogPluginManager: Mounting Engine plugin MassInsights
+LogPluginManager: Mounting Engine plugin MeshPainting
+LogPluginManager: Mounting Engine plugin RenderGraphInsights
+LogPluginManager: Mounting Engine plugin TraceUtilities
+LogPluginManager: Mounting Engine plugin UbaController
+LogPluginManager: Mounting Engine plugin WorldMetrics
+LogPluginManager: Mounting Engine plugin XGEController
+LogPluginManager: Mounting Engine plugin AISupport
+LogPluginManager: Mounting Engine plugin EnvironmentQueryEditor
+LogPluginManager: Mounting Engine plugin AssetManagerEditor
+LogPluginManager: Mounting Engine plugin OodleNetwork
+LogPluginManager: Mounting Engine plugin BlueprintHeaderView
+LogPluginManager: Mounting Engine plugin ColorGrading
+LogPluginManager: Mounting Engine plugin ChangelistReview
+LogPluginManager: Mounting Engine plugin CryptoKeys
+LogPluginManager: Mounting Engine plugin CurveEditorTools
+LogPluginManager: Mounting Engine plugin DataValidation
+LogPluginManager: Mounting Engine plugin EditorDebugTools
+LogPluginManager: Mounting Engine plugin EditorScriptingUtilities
+LogPluginManager: Mounting Engine plugin EngineAssetDefinitions
+LogPluginManager: Mounting Engine plugin FacialAnimation
+LogPluginManager: Mounting Engine plugin GameplayTagsEditor
+LogPluginManager: Mounting Engine plugin GeometryMode
+LogPluginManager: Mounting Engine plugin MacGraphicsSwitching
+LogPluginManager: Mounting Engine plugin MeshLODToolset
+LogPluginManager: Mounting Engine plugin MaterialAnalyzer
+LogPluginManager: Mounting Engine plugin MobileLauncherProfileWizard
+LogPluginManager: Mounting Engine plugin ModelingToolsEditorMode
+LogPluginManager: Mounting Engine plugin PluginBrowser
+LogPluginManager: Mounting Engine plugin ProxyLODPlugin
+LogPluginManager: Mounting Engine plugin SequencerAnimTools
+LogPluginManager: Mounting Engine plugin SpeedTreeImporter
+LogPluginManager: Mounting Engine plugin StylusInput
+LogPluginManager: Mounting Engine plugin UMGWidgetPreview
+LogPluginManager: Mounting Engine plugin UVEditor
+LogPluginManager: Mounting Engine plugin WorldPartitionHLODUtilities
+LogPluginManager: Mounting Engine plugin AdvancedRenamer
+LogPluginManager: Mounting Engine plugin AutomationUtils
+LogPluginManager: Mounting Engine plugin BackChannel
+LogPluginManager: Mounting Engine plugin ChaosCaching
+LogPluginManager: Mounting Engine plugin ChaosEditor
+LogPluginManager: Mounting Engine plugin ChaosNiagara
+LogPluginManager: Mounting Engine plugin ChaosSolverPlugin
+LogPluginManager: Mounting Engine plugin ChaosUserDataPT
+LogPluginManager: Mounting Engine plugin CharacterAI
+LogPluginManager: Mounting Engine plugin Dataflow
+LogPluginManager: Mounting Engine plugin EditorDataStorageFeatures
+LogPluginManager: Mounting Engine plugin EditorDataStorage
+LogPluginManager: Mounting Engine plugin EditorPerformance
+LogPluginManager: Mounting Engine plugin EditorTelemetry
+LogPluginManager: Mounting Engine plugin Fracture
+LogPluginManager: Mounting Engine plugin FullBodyIK
+LogPluginManager: Mounting Engine plugin GeometryCollectionPlugin
+LogPluginManager: Mounting Engine plugin GeometryFlow
+LogPluginManager: Mounting Engine plugin GeometryDataflow
+LogPluginManager: Mounting Engine plugin LevelSequenceNavigatorBridge
+LogPluginManager: Mounting Engine plugin LowLevelNetTrace
+LogPluginManager: Mounting Engine plugin LocalizableMessage
+LogPluginManager: Mounting Engine plugin MeshModelingToolsetExp
+LogPluginManager: Mounting Engine plugin NFORDenoise
+LogPluginManager: Mounting Engine plugin PlanarCut
+LogPluginManager: Mounting Engine plugin PlatformCrypto
+LogPluginManager: Mounting Engine plugin PythonScriptPlugin
+LogPluginManager: Mounting Engine plugin RuntimeTelemetry
+LogPluginManager: Mounting Engine plugin SequenceNavigator
+LogPluginManager: Mounting Engine plugin SkeletalReduction
+LogPluginManager: Mounting Engine plugin ToolPresets
+LogPluginManager: Mounting Engine plugin EOSShared
+LogPluginManager: Mounting Engine plugin MetaHumanSDK
+LogPluginManager: Mounting Engine plugin OnlineBase
+LogPluginManager: Mounting Engine plugin OnlineServices
+LogPluginManager: Mounting Engine plugin OnlineSubsystem
+LogPluginManager: Mounting Engine plugin OnlineSubsystemNull
+LogPluginManager: Mounting Engine plugin OnlineSubsystemUtils
+LogPluginManager: Mounting Engine plugin InterchangeEditor
+LogPluginManager: Mounting Engine plugin InterchangeAssets
+LogPluginManager: Mounting Engine plugin Interchange
+LogPluginManager: Mounting Engine plugin AndroidMedia
+LogPluginManager: Mounting Engine plugin AvfMedia
+LogPluginManager: Mounting Engine plugin ImgMedia
+LogPluginManager: Mounting Engine plugin MediaCompositing
+LogPluginManager: Mounting Engine plugin MediaPlayerEditor
+LogPluginManager: Mounting Engine plugin MediaPlate
+LogPluginManager: Mounting Engine plugin WebMMedia
+LogPluginManager: Mounting Engine plugin UdpMessaging
+LogPluginManager: Mounting Engine plugin TcpMessaging
+LogPluginManager: Mounting Engine plugin WmfMedia
+LogPluginManager: Mounting Engine plugin LauncherChunkInstaller
+LogPluginManager: Mounting Engine plugin ActorLayerUtilities
+LogPluginManager: Mounting Engine plugin AndroidDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin AndroidPermission
+LogPluginManager: Mounting Engine plugin AndroidFileServer
+LogPluginManager: Mounting Engine plugin AndroidMoviePlayer
+LogPluginManager: Mounting Engine plugin AppleMoviePlayer
+LogPluginManager: Mounting Engine plugin AppleImageUtils
+LogPluginManager: Mounting Engine plugin AssetTags
+LogPluginManager: Mounting Engine plugin ArchVisCharacter
+LogPluginManager: Mounting Engine plugin AudioCapture
+LogPluginManager: Mounting Engine plugin CableComponent
+LogPluginManager: Mounting Engine plugin AudioWidgets
+LogPluginManager: Mounting Engine plugin ChunkDownloader
+LogPluginManager: Mounting Engine plugin ComputeFramework
+LogPluginManager: Mounting Engine plugin AudioSynesthesia
+LogPluginManager: Mounting Engine plugin CustomMeshComponent
+LogPluginManager: Mounting Engine plugin ExampleDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin GeometryCache
+LogPluginManager: Mounting Engine plugin GeometryProcessing
+LogPluginManager: Mounting Engine plugin GoogleCloudMessaging
+LogPluginManager: Mounting Engine plugin GooglePAD
+LogPluginManager: Mounting Engine plugin HairStrands
+LogPluginManager: Mounting Engine plugin InputDebugging
+LogPluginManager: Mounting Engine plugin IOSDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin LinuxDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin LocationServicesBPLibrary
+LogPluginManager: Mounting Engine plugin MeshModelingToolset
+LogPluginManager: Mounting Engine plugin Metasound
+LogPluginManager: Mounting Engine plugin MobilePatchingUtils
+LogPluginManager: Mounting Engine plugin MsQuic
+LogPluginManager: Mounting Engine plugin PropertyAccessEditor
+LogPluginManager: Mounting Engine plugin ProceduralMeshComponent
+LogPluginManager: Mounting Engine plugin PropertyBindingUtils
+LogPluginManager: Mounting Engine plugin ResonanceAudio
+LogPluginManager: Mounting Engine plugin RigVM
+LogPluginManager: Mounting Engine plugin SignificanceManager
+LogPluginManager: Mounting Engine plugin SoundFields
+LogPluginManager: Mounting Engine plugin StateTree
+LogPluginManager: Mounting Engine plugin Synthesis
+LogPluginManager: Mounting Engine plugin WaveTable
+LogPluginManager: Mounting Engine plugin WebMMoviePlayer
+LogPluginManager: Mounting Engine plugin WindowsMoviePlayer
+LogPluginManager: Mounting Engine plugin WindowsDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin CameraCalibrationCore
+LogPluginManager: Mounting Engine plugin Takes
+LogPluginManager: Mounting Engine plugin Paper2D
+LogPluginManager: Mounting Engine plugin ACLPlugin
+LogPluginManager: Mounting Engine plugin AnimationData
+LogPluginManager: Mounting Engine plugin BlendSpaceMotionAnalysis
+LogPluginManager: Mounting Engine plugin ControlRig
+LogPluginManager: Mounting Engine plugin ControlRigModules
+LogPluginManager: Mounting Engine plugin AnimationModifierLibrary
+LogPluginManager: Mounting Engine plugin ControlRigSpline
+LogPluginManager: Mounting Engine plugin DeformerGraph
+LogPluginManager: Mounting Engine plugin GameplayInsights
+LogPluginManager: Mounting Engine plugin IKRig
+LogPluginManager: Mounting Engine plugin RigLogic
+LogPluginManager: Mounting Engine plugin CameraShakePreviewer
+LogPluginManager: Mounting Engine plugin EngineCameras
+LogPluginManager: Mounting Engine plugin SkeletalMeshModelingTools
+LogPluginManager: Mounting Engine plugin GameplayCameras
+LogPluginManager: Mounting Engine plugin CLionSourceCodeAccess
+LogPluginManager: Mounting Engine plugin TweeningUtils
+LogPluginManager: Mounting Engine plugin AnimationSharing
+LogPluginManager: Mounting Engine plugin CodeLiteSourceCodeAccess
+LogPluginManager: Mounting Engine plugin GitSourceControl
+LogPluginManager: Mounting Engine plugin KDevelopSourceCodeAccess
+LogPluginManager: Mounting Engine plugin N10XSourceCodeAccess
+LogPluginManager: Mounting Engine plugin NullSourceCodeAccess
+LogPluginManager: Mounting Engine plugin PluginUtils
+LogPluginManager: Mounting Engine plugin PixWinPlugin
+LogPluginManager: Mounting Engine plugin PerforceSourceControl
+LogPluginManager: Mounting Engine plugin PlasticSourceControl
+LogPluginManager: Mounting Engine plugin DumpGPUServices
+LogPluginManager: Mounting Engine plugin NamingTokens
+LogPluginManager: Mounting Engine plugin ProjectLauncher
+LogPluginManager: Mounting Engine plugin RiderSourceCodeAccess
+LogPluginManager: Mounting Engine plugin TextureFormatOodle
+LogPluginManager: Mounting Engine plugin SubversionSourceControl
+LogPluginManager: Mounting Engine plugin RenderDocPlugin
+LogPluginManager: Mounting Engine plugin PropertyAccessNode
+LogPluginManager: Mounting Engine plugin VisualStudioCodeSourceCodeAccess
+LogPluginManager: Mounting Engine plugin UObjectPlugin
+LogPluginManager: Mounting Engine plugin XCodeSourceCodeAccess
+LogPluginManager: Mounting Engine plugin VisualStudioSourceCodeAccess
+LogPluginManager: Mounting Engine plugin DatasmithContent
+LogPluginManager: Mounting Engine plugin Cascade
+LogPluginManager: Mounting Engine plugin GLTFExporter
+LogPluginManager: Mounting Engine plugin VariantManager
+LogPluginManager: Mounting Engine plugin VariantManagerContent
+LogPluginManager: Mounting Engine plugin Niagara
+LogPluginManager: Mounting Engine plugin AlembicImporter
+LogPluginManager: Mounting Engine plugin ActorSequence
+LogPluginManager: Mounting Engine plugin NiagaraSimCaching
+LogPluginManager: Mounting Engine plugin LevelSequenceEditor
+LogPluginManager: Mounting Engine plugin SequencerScripting
+LogPluginManager: Mounting Engine plugin TemplateSequence
+LogPluginManager: Mounting Engine plugin NNEDenoiser
+LogPluginManager: Mounting Engine plugin NNERuntimeORT
+LogPluginManager: Mounting Engine plugin InterchangeTests
+LogPluginManager: Mounting Engine plugin LightMixer
+LogPluginManager: Mounting Engine plugin ObjectMixer
+LogPluginManager: Mounting Engine plugin PortableObjectFileDataSource
+LogPluginManager: Mounting Engine plugin OnlineSubsystemGooglePlay
+LogPluginManager: Mounting Engine plugin CompositeCore
+LogPluginManager: Mounting Engine plugin OnlineSubsystemIOS
+LogPluginManager: Mounting Engine plugin XInputDevice
+LogPluginManager: Mounting Engine plugin ContentBrowserClassDataSource
+LogPluginManager: Mounting Engine plugin ContentBrowserAssetDataSource
+LogPluginManager: Mounting Engine plugin BaseCharacterFXEditor
+LogPluginManager: Mounting Engine plugin ContentBrowserFileDataSource
+LogPluginManager: Mounting Project plugin AmuletsAndArmorPort
+SourceControl: Revision control is disabled
+SourceControl: Revision control is disabled
+SourceControl: Revision control is disabled
+LogNFORDenoise: NFORDenoise function starting up
+LogStudioTelemetry: Started StudioTelemetry Session
+LogInit: Using libcurl 8.12.1
+LogInit:  - built for Windows
+LogInit:  - supports SSL with OpenSSL/1.1.1t
+LogInit:  - supports HTTP deflate (compression) using libz 1.3
+LogInit:  - other features:
+LogInit:      CURL_VERSION_SSL
+LogInit:      CURL_VERSION_LIBZ
+LogInit:      CURL_VERSION_IPV6
+LogInit:      CURL_VERSION_ASYNCHDNS
+LogInit:      CURL_VERSION_LARGEFILE
+LogInit:      CURL_VERSION_TLSAUTH_SRP
+LogInit:      CURL_VERSION_HTTP2
+LogInit:  CurlRequestOptions (configurable via config and command line):
+LogInit:  - bVerifyPeer = true  - Libcurl will verify peer certificate
+LogInit:  - bUseHttpProxy = false  - Libcurl will NOT use HTTP proxy
+LogInit:  - bDontReuseConnections = false  - Libcurl will reuse connections
+LogInit:  - MaxHostConnections = 16  - Libcurl will limit the number of connections to a host
+LogInit:  - LocalHostAddr = Default
+LogInit:  - BufferSize = 65536
+LogInit: CreateHttpThread using FCurlMultiPollEventLoopHttpThread
+LogInit: Creating http thread with maximum 256 concurrent requests
+LogInit: WinSock: version 1.1 (2.2), MaxSocks=32767, MaxUdp=65467
+LogOnline: OSS: Created online subsystem instance for: NULL
+LogOnline: OSS: TryLoadSubsystemAndSetDefault: Loaded subsystem for type [NULL]
+LogWindows: Failed to load 'WinPixGpuCapturer.dll' (GetLastError=126)
+LogWindows: File 'WinPixGpuCapturer.dll' does not exist
+PixWinPlugin: PIX capture plugin failed to initialize! Check that the process is launched from PIX.
+LogConfig: Applying CVar settings from Section [/Script/RenderDocPlugin.RenderDocPluginSettings] File [Engine]
+RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+LogConfig: Applying CVar settings from Section [/Script/CompositeCore.CompositeCorePluginSettings] File [Engine]
+LogInit: ExecutableName: UnrealEditor.exe
+LogInit: Build: ++UE5+Release-5.6-CL-44394996
+LogInit: Platform=WindowsEditor
+LogInit: MachineId=24b7fb494bd85273b9307592fb8767bc
+LogInit: DeviceId=
+LogInit: Engine Version: 5.6.1-44394996+++UE5+Release-5.6
+LogInit: Compatible Engine Version: 5.6.0-43139311+++UE5+Release-5.6
+LogInit: Net CL: 43139311
+LogInit: OS: Windows 11 (26H2) [10.0.26300.10251] (), CPU: AMD Ryzen 9 3900X 12-Core Processor            , GPU: NVIDIA GeForce RTX 3080
+LogInit: Compiled (64-bit): Jul 28 2025 20:53:34
+LogInit: Architecture: x64
+LogInit: Compiled with Visual C++: 19.38.33130.00
+LogInit: Build Configuration: Development
+LogInit: Branch Name: ++UE5+Release-5.6
+LogInit: Command Line: /Game/Maps/L30?WadLoad=NativeWadParityUICollected?WadParityUI -game -FORCELOGFLUSH -unattended -nosound -NoEOS -ddc=InstalledNoZenLocalFallback -WadReviewLogicalTownViewport -WadReviewFireWand -WadReviewNamedTactics -FixedSeed -ResX=800 -ResY=500 -UserDir=F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-ParityNext-Priest-ThrowCollect02 -abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ParityNext-Priest-ThrowCollectReload01.log -TestExit="Native WAD port review finished" -ExecCmds="t.MaxFPS 60,AA.ExportNativeWadPortReview paritythrowcollectreload F:\lshields\UnrealAA\UnrealAA\ReviewArtifacts\ParityNext-20261216\Priest-ThrowCollectReload01/Review.png 512" -RenderOffscreen -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+LogInit: Base Directory: M:/Games/UE_5.6/Engine/Binaries/Win64/
+LogInit: Allocator: Mimalloc
+LogInit: Installed Engine Build: 1
+LogInit: This binary is optimized with LTO: no, PGO: no, instrumented for PGO data collection: no
+LogDevObjectVersion: Number of dev versions registered: 37
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 10
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 4
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 40
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 37
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 3
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 20
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 49
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 13
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 3
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogDevObjectVersion:   Private-Geometry (6EACA3D4-40EC-4CC1-B786-8BED09428FC5): 3
+LogDevObjectVersion:   Dev-AnimPhys (29E575DD-E0A3-4627-9D10-D276232CDCEA): 17
+LogDevObjectVersion:   Dev-Anim (AF43A65D-7FD3-4947-9873-3E8ED9C1BB05): 15
+LogDevObjectVersion:   Dev-ReflectionCapture (6B266CEC-1EC7-4B8F-A30B-E4D90942FC07): 1
+LogDevObjectVersion:   Dev-Automation (0DF73D61-A23F-47EA-B727-89E90C41499A): 1
+LogDevObjectVersion:   FortniteMain (601D1886-AC64-4F84-AA16-D3DE0DEAC7D6): 207
+LogDevObjectVersion:   FortniteValkyrie (8DBC2C5B-54A7-43E0-A768-FCBB7DA29060): 8
+LogDevObjectVersion:   FortniteSeason (5B4C06B7-2463-4AF8-805B-BF70CDF5D0DD): 13
+LogDevObjectVersion:   FortniteRelease (E7086368-6B23-4C58-8439-1B7016265E91): 17
+LogDevObjectVersion:   Dev-Enterprise (9DFFBCD6-494F-0158-E221-12823C92A888): 11
+LogDevObjectVersion:   Dev-Niagara (F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC): 1
+LogDevObjectVersion:   Dev-Destruction (174F1F0B-B4C6-45A5-B13F-2EE8D0FB917D): 10
+LogDevObjectVersion:   Dev-Physics-Ext (35F94A83-E258-406C-A318-09F59610247C): 41
+LogDevObjectVersion:   Dev-PhysicsMaterial-Chaos (B68FC16E-8B1B-42E2-B453-215C058844FE): 1
+LogDevObjectVersion:   Dev-CineCamera (B2E18506-4273-CFC2-A54E-F4BB758BBA07): 1
+LogDevObjectVersion:   Dev-VirtualProduction (64F58936-FD1B-42BA-BA96-7289D5D0FA4E): 1
+LogDevObjectVersion:   UE5-Main (697DD581-E64F-41AB-AA4A-51ECBEB7B628): 121
+LogDevObjectVersion:   UE5-Release (D89B5E42-24BD-4D46-8412-ACA8DF641779): 56
+LogDevObjectVersion:   UE5-SpecialProject (59DA5D52-1232-4948-B878-597870B8E98B): 9
+LogDevObjectVersion:   Dev-MediaFramework (6F0ED827-A609-4895-9C91-998D90180EA4): 2
+LogDevObjectVersion:   Dev-NaniteResearch (30D58BE3-95EA-4282-A6E3-B159D8EBB06A): 1
+LogDevObjectVersion:   Dev-ComputeFramework (6304A3E7-0059-4F59-8CFC-21BD7721FD4E): 0
+LogDevObjectVersion:   LensFileVersion (8652A554-966A-466C-9FD7-1C6DD61B1ADB): 1
+LogInit: Presizing for max 25165824 objects, including 0 objects not considered by GC.
+LogInit: Object subsystem initialized
+LogConfig: Set CVar [[con.DebugEarlyDefault:1]]
+[2026.12.16-10.29.14:396][  0]LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+[2026.12.16-10.29.14:413][  0]LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+[2026.12.16-10.29.14:429][  0]LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+[2026.12.16-10.29.14:445][  0]LogConfig: Set CVar [[r.setres:1280x720]]
+[2026.12.16-10.29.14:459][  0]LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+[2026.12.16-10.29.14:475][  0]LogConfig: Set CVar [[fx.NiagaraAllowRuntimeScalabilityChanges:1]]
+[2026.12.16-10.29.14:491][  0]LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+[2026.12.16-10.29.14:507][  0]LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+[2026.12.16-10.29.14:523][  0]LogConfig: Set CVar [[r.Nanite.Streaming.ReservedResources:1]]
+[2026.12.16-10.29.14:537][  0]LogConfig: CVar [[D3D12.Bindless.ResourceDescriptorHeapSize:32768]] deferred - dummy variable created
+[2026.12.16-10.29.14:552][  0]LogConfig: CVar [[D3D12.Bindless.SamplerDescriptorHeapSize:2048]] deferred - dummy variable created
+[2026.12.16-10.29.14:568][  0]LogConfig: Set CVar [[r.PSOPrecache.GlobalShaders:1]]
+[2026.12.16-10.29.14:584][  0]LogConfig: Set CVar [[r.VRS.EnableSoftware:1]]
+[2026.12.16-10.29.14:600][  0]LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
+[2026.12.16-10.29.14:616][  0]LogConfig: Set CVar [[r.EyeAdaptationQuality:0]]
+[2026.12.16-10.29.14:630][  0]LogConfig: Set CVar [[r.LocalExposure:0]]
+[2026.12.16-10.29.14:647][  0]LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+[2026.12.16-10.29.14:662][  0]LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+[2026.12.16-10.29.14:679][  0]LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+[2026.12.16-10.29.14:693][  0]LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+[2026.12.16-10.29.14:709][  0]LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+[2026.12.16-10.29.14:724][  0]LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+[2026.12.16-10.29.14:741][  0]LogConfig: CVar [[D3D12.Bindless.ResourceDescriptorHeapSize:32768]] deferred - dummy variable created
+[2026.12.16-10.29.14:756][  0]LogConfig: CVar [[D3D12.Bindless.SamplerDescriptorHeapSize:2048]] deferred - dummy variable created
+[2026.12.16-10.29.14:770][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererSettings] File [Engine]
+[2026.12.16-10.29.14:787][  0]LogConfig: CVar [[VisualizeCalibrationColorMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationColor.PPM_DefaultCalibrationColor]] deferred - dummy variable created
+[2026.12.16-10.29.14:802][  0]LogConfig: CVar [[VisualizeCalibrationGrayscaleMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationGrayscale.PPM_DefaultCalibrationGrayscale]] deferred - dummy variable created
+[2026.12.16-10.29.14:819][  0]LogConfig: Set CVar [[r.GPUCrashDebugging:0]]
+[2026.12.16-10.29.14:835][  0]LogConfig: CVar [[MaxSkinBones:(Default=65536,PerPlatform=(("Mobile", 256)))]] deferred - dummy variable created
+[2026.12.16-10.29.14:851][  0]LogConfig: Set CVar [[r.Shaders.RemoveUnusedInterpolators:1]]
+[2026.12.16-10.29.14:867][  0]LogConfig: Set CVar [[r.Shadow.DetectVertexShaderLayerAtRuntime:1]]
+[2026.12.16-10.29.14:882][  0]LogConfig: Set CVar [[r.CustomDepth:3]]
+[2026.12.16-10.29.14:898][  0]LogConfig: Set CVar [[r.AllowStaticLighting:0]]
+[2026.12.16-10.29.14:914][  0]LogConfig: Set CVar [[r.GenerateMeshDistanceFields:1]]
+[2026.12.16-10.29.14:930][  0]LogConfig: Set CVar [[r.DynamicGlobalIlluminationMethod:1]]
+[2026.12.16-10.29.14:945][  0]LogConfig: Set CVar [[r.ReflectionMethod:1]]
+[2026.12.16-10.29.14:961][  0]LogConfig: Set CVar [[r.SkinCache.CompileShaders:1]]
+[2026.12.16-10.29.14:978][  0]LogConfig: Set CVar [[r.RayTracing.RayTracingProxies.ProjectEnabled:1]]
+[2026.12.16-10.29.14:992][  0]LogConfig: Set CVar [[r.Shadow.Virtual.Enable:1]]
+[2026.12.16-10.29.15:008][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure.ExtendDefaultLuminanceRange:1]]
+[2026.12.16-10.29.15:024][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure:0]]
+[2026.12.16-10.29.15:038][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure.Bias:0.0]]
+[2026.12.16-10.29.15:054][  0]LogConfig: Set CVar [[r.DefaultFeature.LocalExposure.HighlightContrastScale:1.0]]
+[2026.12.16-10.29.15:065][  0]LogConfig: Set CVar [[r.DefaultFeature.LocalExposure.ShadowContrastScale:1.0]]
+[2026.12.16-10.29.15:077][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererOverrideSettings] File [Engine]
+[2026.12.16-10.29.15:089][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.StreamingSettings] File [Engine]
+[2026.12.16-10.29.15:101][  0]LogConfig: Set CVar [[s.MinBulkDataSizeForAsyncLoading:131072]]
+[2026.12.16-10.29.15:113][  0]LogConfig: Set CVar [[s.AsyncLoadingThreadEnabled:1]]
+[2026.12.16-10.29.15:124][  0]LogConfig: Set CVar [[s.EventDrivenLoaderEnabled:1]]
+[2026.12.16-10.29.15:136][  0]LogConfig: Set CVar [[s.WarnIfTimeLimitExceeded:0]]
+[2026.12.16-10.29.15:148][  0]LogConfig: Set CVar [[s.TimeLimitExceededMultiplier:1.5]]
+[2026.12.16-10.29.15:160][  0]LogConfig: Set CVar [[s.TimeLimitExceededMinTime:0.005]]
+[2026.12.16-10.29.15:172][  0]LogConfig: Set CVar [[s.UseBackgroundLevelStreaming:1]]
+[2026.12.16-10.29.15:182][  0]LogConfig: Set CVar [[s.PriorityAsyncLoadingExtraTime:15.0]]
+[2026.12.16-10.29.15:194][  0]LogConfig: Set CVar [[s.LevelStreamingActorsUpdateTimeLimit:5.0]]
+[2026.12.16-10.29.15:206][  0]LogConfig: Set CVar [[s.PriorityLevelStreamingActorsUpdateExtraTime:5.0]]
+[2026.12.16-10.29.15:218][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsRegistrationGranularity:10]]
+[2026.12.16-10.29.15:230][  0]LogConfig: Set CVar [[s.UnregisterComponentsTimeLimit:1.0]]
+[2026.12.16-10.29.15:242][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsUnregistrationGranularity:5]]
+[2026.12.16-10.29.15:254][  0]LogConfig: CVar [[s.MaxPackageSummarySize:16384]] deferred - dummy variable created
+[2026.12.16-10.29.15:265][  0]LogConfig: Set CVar [[s.FlushStreamingOnExit:1]]
+[2026.12.16-10.29.15:276][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__SoundBase]] deferred - dummy variable created
+[2026.12.16-10.29.15:288][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__MaterialInterface]] deferred - dummy variable created
+[2026.12.16-10.29.15:299][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__DeviceProfileManager]] deferred - dummy variable created
+[2026.12.16-10.29.15:312][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.GarbageCollectionSettings] File [Engine]
+[2026.12.16-10.29.15:323][  0]LogConfig: Set CVar [[gc.MaxObjectsNotConsideredByGC:1]]
+[2026.12.16-10.29.15:334][  0]LogConfig: Set CVar [[gc.FlushStreamingOnGC:0]]
+[2026.12.16-10.29.15:346][  0]LogConfig: Set CVar [[gc.NumRetriesBeforeForcingGC:10]]
+[2026.12.16-10.29.15:358][  0]LogConfig: Set CVar [[gc.AllowParallelGC:1]]
+[2026.12.16-10.29.15:370][  0]LogConfig: Set CVar [[gc.TimeBetweenPurgingPendingKillObjects:61.1]]
+[2026.12.16-10.29.15:381][  0]LogConfig: Set CVar [[gc.MaxObjectsInEditor:25165824]]
+[2026.12.16-10.29.15:392][  0]LogConfig: Set CVar [[gc.IncrementalBeginDestroyEnabled:1]]
+[2026.12.16-10.29.15:405][  0]LogConfig: Set CVar [[gc.CreateGCClusters:1]]
+[2026.12.16-10.29.15:416][  0]LogConfig: Set CVar [[gc.MinGCClusterSize:5]]
+[2026.12.16-10.29.15:428][  0]LogConfig: Set CVar [[gc.AssetClustreringEnabled:0]]
+[2026.12.16-10.29.15:440][  0]LogConfig: Set CVar [[gc.ActorClusteringEnabled:0]]
+[2026.12.16-10.29.15:452][  0]LogConfig: Set CVar [[gc.VerifyUObjectsAreNotFGCObjects:0]]
+[2026.12.16-10.29.15:464][  0]LogConfig: Set CVar [[gc.GarbageEliminationEnabled:1]]
+[2026.12.16-10.29.15:475][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.NetworkSettings] File [Engine]
+[2026.12.16-10.29.15:487][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Average",ToolTip="Simulates average internet conditions")]] deferred - dummy variable created
+[2026.12.16-10.29.15:498][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Bad",ToolTip="Simulates laggy internet conditions")]] deferred - dummy variable created
+[2026.12.16-10.29.15:510][  0]LogConfig: Applying CVar settings from Section [/Script/UnrealEd.CookerSettings] File [Engine]
+[2026.12.16-10.29.15:521][  0]LogConfig: CVar [[DefaultASTCQualityBySpeed:2]] deferred - dummy variable created
+[2026.12.16-10.29.15:533][  0]LogConfig: CVar [[DefaultASTCQualityBySize:3]] deferred - dummy variable created
+[2026.12.16-10.29.15:545][  0]LogConfig: CVar [[DefaultASTCQualityBySizeHQ:4]] deferred - dummy variable created
+[2026.12.16-10.29.15:556][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:WidgetBlueprint]] deferred - dummy variable created
+[2026.12.16-10.29.15:568][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:GroupActor]] deferred - dummy variable created
+[2026.12.16-10.29.15:579][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:MetaData]] deferred - dummy variable created
+[2026.12.16-10.29.15:591][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:ObjectRedirector]] deferred - dummy variable created
+[2026.12.16-10.29.15:602][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:NavMeshRenderingComponent]] deferred - dummy variable created
+[2026.12.16-10.29.15:615][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:ReflectionCaptureComponent]] deferred - dummy variable created
+[2026.12.16-10.29.15:626][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:TextRenderComponent]] deferred - dummy variable created
+[2026.12.16-10.29.15:638][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:Font]] deferred - dummy variable created
+[2026.12.16-10.29.15:650][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:InterpCurveEdSetup]] deferred - dummy variable created
+[2026.12.16-10.29.15:662][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:MaterialExpression]] deferred - dummy variable created
+[2026.12.16-10.29.15:674][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:NiagaraEmitter]] deferred - dummy variable created
+[2026.12.16-10.29.15:686][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:NiagaraScript]] deferred - dummy variable created
+[2026.12.16-10.29.15:698][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:ParticleEmitter]] deferred - dummy variable created
+[2026.12.16-10.29.15:710][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:ParticleLODLevel]] deferred - dummy variable created
+[2026.12.16-10.29.15:722][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:ParticleModule]] deferred - dummy variable created
+[2026.12.16-10.29.15:733][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:SubUVAnimation]] deferred - dummy variable created
+[2026.12.16-10.29.15:746][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:SoundNode]] deferred - dummy variable created
+[2026.12.16-10.29.15:758][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:GameplayEffectUIData]] deferred - dummy variable created
+[2026.12.16-10.29.15:768][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:AmbientSound]] deferred - dummy variable created
+[2026.12.16-10.29.15:780][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedClient:WidgetBlueprint]] deferred - dummy variable created
+[2026.12.16-10.29.15:792][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedClient:GroupActor]] deferred - dummy variable created
+[2026.12.16-10.29.15:803][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedClient:MetaData]] deferred - dummy variable created
+[2026.12.16-10.29.15:815][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedClient:ObjectRedirector]] deferred - dummy variable created
+[2026.12.16-10.29.15:826][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedClient:InterpCurveEdSetup]] deferred - dummy variable created
+[2026.12.16-10.29.15:838][  0]LogConfig: CVar [[VersionedIntRValues:r.AllowStaticLighting]] deferred - dummy variable created
+[2026.12.16-10.29.15:850][  0]LogConfig: CVar [[VersionedIntRValues:r.MaterialEditor.LWCTruncateMode]] deferred - dummy variable created
+[2026.12.16-10.29.15:861][  0]LogConfig: CVar [[VersionedIntRValues:r.GBuffer]] deferred - dummy variable created
+[2026.12.16-10.29.15:873][  0]LogConfig: CVar [[VersionedIntRValues:r.VelocityOutputPass]] deferred - dummy variable created
+[2026.12.16-10.29.15:885][  0]LogConfig: CVar [[VersionedIntRValues:r.SelectiveBasePassOutputs]] deferred - dummy variable created
+[2026.12.16-10.29.15:896][  0]LogConfig: CVar [[VersionedIntRValues:r.DBuffer]] deferred - dummy variable created
+[2026.12.16-10.29.15:908][  0]LogConfig: CVar [[VersionedIntRValues:r.Mobile.DBuffer]] deferred - dummy variable created
+[2026.12.16-10.29.15:920][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.Symbols]] deferred - dummy variable created
+[2026.12.16-10.29.15:932][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.GenerateSymbols]] deferred - dummy variable created
+[2026.12.16-10.29.15:942][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.WriteSymbols]] deferred - dummy variable created
+[2026.12.16-10.29.15:955][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.AllowUniqueSymbols]] deferred - dummy variable created
+[2026.12.16-10.29.15:966][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.ExtraData]] deferred - dummy variable created
+[2026.12.16-10.29.15:978][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.Optimize]] deferred - dummy variable created
+[2026.12.16-10.29.15:989][  0]LogConfig: CVar [[VersionedIntRValues:r.CompileShadersForDevelopment]] deferred - dummy variable created
+[2026.12.16-10.29.16:001][  0]LogConfig: CVar [[VersionedIntRValues:r.MobileHDR]] deferred - dummy variable created
+[2026.12.16-10.29.16:012][  0]LogConfig: CVar [[VersionedIntRValues:r.UsePreExposure]] deferred - dummy variable created
+[2026.12.16-10.29.16:025][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="800"
+[2026.12.16-10.29.16:036][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="500"
+[2026.12.16-10.29.16:048][  0]LogConfig: Applying CVar settings from Section [ViewDistanceQuality@3] File [Scalability]
+[2026.12.16-10.29.16:059][  0]LogConfig: Set CVar [[r.SkeletalMeshLODBias:0]]
+[2026.12.16-10.29.16:071][  0]LogConfig: Set CVar [[r.ViewDistanceScale:1.0]]
+[2026.12.16-10.29.16:082][  0]LogConfig: Applying CVar settings from Section [AntiAliasingQuality@3] File [Scalability]
+[2026.12.16-10.29.16:093][  0]LogConfig: Set CVar [[r.FXAA.Quality:4]]
+[2026.12.16-10.29.16:104][  0]LogConfig: Set CVar [[r.TemporalAA.Quality:2]]
+[2026.12.16-10.29.16:117][  0]LogConfig: Set CVar [[r.TSR.History.R11G11B10:1]]
+[2026.12.16-10.29.16:129][  0]LogConfig: Set CVar [[r.TSR.History.ScreenPercentage:200]]
+[2026.12.16-10.29.16:141][  0]LogConfig: Set CVar [[r.TSR.History.UpdateQuality:3]]
+[2026.12.16-10.29.16:152][  0]LogConfig: Set CVar [[r.TSR.ShadingRejection.Flickering:1]]
+[2026.12.16-10.29.16:164][  0]LogConfig: Set CVar [[r.TSR.RejectionAntiAliasingQuality:2]]
+[2026.12.16-10.29.16:176][  0]LogConfig: Set CVar [[r.TSR.ReprojectionField:1]]
+[2026.12.16-10.29.16:188][  0]LogConfig: Set CVar [[r.TSR.Resurrection:1]]
+[2026.12.16-10.29.16:200][  0]LogConfig: Applying CVar settings from Section [ShadowQuality@3] File [Scalability]
+[2026.12.16-10.29.16:212][  0]LogConfig: Set CVar [[r.LightFunctionQuality:1]]
+[2026.12.16-10.29.16:224][  0]LogConfig: Set CVar [[r.ShadowQuality:5]]
+[2026.12.16-10.29.16:236][  0]LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:10]]
+[2026.12.16-10.29.16:247][  0]LogConfig: Set CVar [[r.Shadow.MaxResolution:2048]]
+[2026.12.16-10.29.16:259][  0]LogConfig: Set CVar [[r.Shadow.MaxCSMResolution:2048]]
+[2026.12.16-10.29.16:271][  0]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.01]]
+[2026.12.16-10.29.16:282][  0]LogConfig: Set CVar [[r.Shadow.DistanceScale:1.0]]
+[2026.12.16-10.29.16:294][  0]LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:1.0]]
+[2026.12.16-10.29.16:306][  0]LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:1.0]]
+[2026.12.16-10.29.16:316][  0]LogConfig: Set CVar [[r.DistanceFieldShadowing:1]]
+[2026.12.16-10.29.16:327][  0]LogConfig: Set CVar [[r.VolumetricFog:1]]
+[2026.12.16-10.29.16:339][  0]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:8]]
+[2026.12.16-10.29.16:351][  0]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:128]]
+[2026.12.16-10.29.16:362][  0]LogConfig: Set CVar [[r.VolumetricFog.HistoryMissSupersampleCount:4]]
+[2026.12.16-10.29.16:374][  0]LogConfig: Set CVar [[r.LightMaxDrawDistanceScale:1]]
+[2026.12.16-10.29.16:385][  0]LogConfig: Set CVar [[r.CapsuleShadows:1]]
+[2026.12.16-10.29.16:395][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:4096]]
+[2026.12.16-10.29.16:408][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:-1.5]]
+[2026.12.16-10.29.16:420][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:-1.5]]
+[2026.12.16-10.29.16:431][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocal:0.0]]
+[2026.12.16-10.29.16:443][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocalMoving:1.0]]
+[2026.12.16-10.29.16:454][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountDirectional:8]]
+[2026.12.16-10.29.16:466][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayDirectional:4]]
+[2026.12.16-10.29.16:478][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:8]]
+[2026.12.16-10.29.16:490][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayLocal:4]]
+[2026.12.16-10.29.16:501][  0]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
+[2026.12.16-10.29.16:512][  0]LogConfig: Set CVar [[r.DistanceFieldAO:1]]
+[2026.12.16-10.29.16:524][  0]LogConfig: Set CVar [[r.SkylightIntensityMultiplier:1.0]]
+[2026.12.16-10.29.16:535][  0]LogConfig: Set CVar [[r.AOQuality:2]]
+[2026.12.16-10.29.16:548][  0]LogConfig: Set CVar [[r.Lumen.DiffuseIndirect.Allow:1]]
+[2026.12.16-10.29.16:559][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:8]]
+[2026.12.16-10.29.16:571][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:32]]
+[2026.12.16-10.29.16:583][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:64]]
+[2026.12.16-10.29.16:595][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:4]]
+[2026.12.16-10.29.16:606][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:4]]
+[2026.12.16-10.29.16:618][  0]LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:1]]
+[2026.12.16-10.29.16:631][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:32]]
+[2026.12.16-10.29.16:642][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget:100]]
+[2026.12.16-10.29.16:654][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:16]]
+[2026.12.16-10.29.16:665][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:8]]
+[2026.12.16-10.29.16:677][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TracingOctahedronResolution:8]]
+[2026.12.16-10.29.16:689][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:0]]
+[2026.12.16-10.29.16:700][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:0]]
+[2026.12.16-10.29.16:712][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.FullResolutionJitterWidth:1]]
+[2026.12.16-10.29.16:725][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:1]]
+[2026.12.16-10.29.16:736][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ScreenTraces.HZBTraversal.FullResDepth:1]]
+[2026.12.16-10.29.16:748][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HardwareRayTracing:0]]
+[2026.12.16-10.29.16:760][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:1]]
+[2026.12.16-10.29.16:773][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:32]]
+[2026.12.16-10.29.16:784][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:1]]
+[2026.12.16-10.29.16:797][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TracingOctahedronResolution:3]]
+[2026.12.16-10.29.16:806][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.ProbeResolution:8]]
+[2026.12.16-10.29.16:819][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.NumProbesToTraceBudget:70]]
+[2026.12.16-10.29.16:831][  0]LogConfig: Set CVar [[r.RayTracing.Scene.BuildMode:1]]
+[2026.12.16-10.29.16:843][  0]LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
+[2026.12.16-10.29.16:854][  0]LogConfig: Set CVar [[r.SSR.Quality:3]]
+[2026.12.16-10.29.16:865][  0]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:0]]
+[2026.12.16-10.29.16:876][  0]LogConfig: Set CVar [[r.Lumen.Reflections.Allow:1]]
+[2026.12.16-10.29.16:888][  0]LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:1]]
+[2026.12.16-10.29.16:900][  0]LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.4]]
+[2026.12.16-10.29.16:913][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.8]]
+[2026.12.16-10.29.16:924][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:5]]
+[2026.12.16-10.29.16:934][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:0]]
+[2026.12.16-10.29.16:946][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:1]]
+[2026.12.16-10.29.16:958][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Enable:0]]
+[2026.12.16-10.29.16:972][  0]LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
+[2026.12.16-10.29.16:985][  0]LogConfig: Set CVar [[r.MotionBlurQuality:4]]
+[2026.12.16-10.29.16:996][  0]LogConfig: Set CVar [[r.MotionBlur.HalfResGather:0]]
+[2026.12.16-10.29.17:006][  0]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.4]]
+[2026.12.16-10.29.17:019][  0]LogConfig: Set CVar [[r.AmbientOcclusionMaxQuality:100]]
+[2026.12.16-10.29.17:030][  0]LogConfig: Set CVar [[r.AmbientOcclusionLevels:-1]]
+[2026.12.16-10.29.17:041][  0]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.0]]
+[2026.12.16-10.29.17:054][  0]LogConfig: Set CVar [[r.DepthOfFieldQuality:2]]
+[2026.12.16-10.29.17:065][  0]LogConfig: Set CVar [[r.RenderTargetPoolMin:400]]
+[2026.12.16-10.29.17:076][  0]LogConfig: Set CVar [[r.LensFlareQuality:2]]
+[2026.12.16-10.29.17:087][  0]LogConfig: Set CVar [[r.SceneColorFringeQuality:1]]
+[2026.12.16-10.29.17:104][  0]LogConfig: Set CVar [[r.BloomQuality:5]]
+[2026.12.16-10.29.17:114][  0]LogConfig: Set CVar [[r.Bloom.ScreenPercentage:50.000]]
+[2026.12.16-10.29.17:124][  0]LogConfig: Set CVar [[r.FastBlurThreshold:100]]
+[2026.12.16-10.29.17:140][  0]LogConfig: Set CVar [[r.Upscale.Quality:3]]
+[2026.12.16-10.29.17:156][  0]LogConfig: Set CVar [[r.LightShaftQuality:1]]
+[2026.12.16-10.29.17:162][  0]LogConfig: Set CVar [[r.Filter.SizeScale:1]]
+[2026.12.16-10.29.17:177][  0]LogConfig: Set CVar [[r.Tonemapper.Quality:5]]
+[2026.12.16-10.29.17:190][  0]LogConfig: Set CVar [[r.DOF.Gather.ResolutionDivisor:2         ; lower gathering resolution]]
+[2026.12.16-10.29.17:202][  0]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:1        ; higher gathering accumulator quality]]
+[2026.12.16-10.29.17:212][  0]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:1          ; Median3x3 postfilering method]]
+[2026.12.16-10.29.17:226][  0]LogConfig: Set CVar [[r.DOF.Gather.EnableBokehSettings:0       ; no bokeh simulation when gathering]]
+[2026.12.16-10.29.17:239][  0]LogConfig: Set CVar [[r.DOF.Gather.RingCount:4                 ; medium number of samples when gathering]]
+[2026.12.16-10.29.17:252][  0]LogConfig: Set CVar [[r.DOF.Scatter.ForegroundCompositing:1    ; additive foreground scattering]]
+[2026.12.16-10.29.17:262][  0]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:2    ; additive background scattering]]
+[2026.12.16-10.29.17:275][  0]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:1      ; bokeh simulation when scattering]]
+[2026.12.16-10.29.17:286][  0]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.1         ; only a maximum of 10% of scattered bokeh]]
+[2026.12.16-10.29.17:299][  0]LogConfig: Set CVar [[r.DOF.Recombine.Quality:1                ; cheap slight out of focus]]
+[2026.12.16-10.29.17:314][  0]LogConfig: Set CVar [[r.DOF.Recombine.EnableBokehSettings:0    ; no bokeh simulation on slight out of focus]]
+[2026.12.16-10.29.17:329][  0]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:1                ; more stable temporal accumulation]]
+[2026.12.16-10.29.17:336][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.025]]
+[2026.12.16-10.29.17:355][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.025]]
+[2026.12.16-10.29.17:363][  0]LogConfig: Applying CVar settings from Section [TextureQuality@3] File [Scalability]
+[2026.12.16-10.29.17:375][  0]LogConfig: Set CVar [[r.Streaming.MipBias:0]]
+[2026.12.16-10.29.17:391][  0]LogConfig: Set CVar [[r.Streaming.AmortizeCPUToGPUCopy:0]]
+[2026.12.16-10.29.17:403][  0]LogConfig: Set CVar [[r.Streaming.MaxNumTexturesToStreamPerFrame:0]]
+[2026.12.16-10.29.17:414][  0]LogConfig: Set CVar [[r.Streaming.Boost:1]]
+[2026.12.16-10.29.17:423][  0]LogConfig: Set CVar [[r.MaxAnisotropy:8]]
+[2026.12.16-10.29.17:442][  0]LogConfig: Set CVar [[r.VT.MaxAnisotropy:8]]
+[2026.12.16-10.29.17:453][  0]LogConfig: Set CVar [[r.Streaming.LimitPoolSizeToVRAM:0]]
+[2026.12.16-10.29.17:464][  0]LogConfig: Set CVar [[r.Streaming.PoolSize:1000]]
+[2026.12.16-10.29.17:475][  0]LogConfig: Set CVar [[r.Streaming.MaxEffectiveScreenSize:0]]
+[2026.12.16-10.29.17:487][  0]LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
+[2026.12.16-10.29.17:498][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolumeDim:64]]
+[2026.12.16-10.29.17:510][  0]LogConfig: Set CVar [[r.RefractionQuality:2]]
+[2026.12.16-10.29.17:522][  0]LogConfig: Set CVar [[r.SceneColorFormat:4]]
+[2026.12.16-10.29.17:534][  0]LogConfig: Set CVar [[r.DetailMode:3]]
+[2026.12.16-10.29.17:546][  0]LogConfig: Set CVar [[r.TranslucencyVolumeBlur:1]]
+[2026.12.16-10.29.17:558][  0]LogConfig: Set CVar [[r.MaterialQualityLevel:1 ; High quality]]
+[2026.12.16-10.29.17:569][  0]LogConfig: Set CVar [[r.SSS.Scale:1]]
+[2026.12.16-10.29.17:582][  0]LogConfig: Set CVar [[r.SSS.SampleSet:2]]
+[2026.12.16-10.29.17:594][  0]LogConfig: Set CVar [[r.SSS.Quality:1]]
+[2026.12.16-10.29.17:605][  0]LogConfig: Set CVar [[r.SSS.HalfRes:0]]
+[2026.12.16-10.29.17:617][  0]LogConfig: Set CVar [[r.SSGI.Quality:3]]
+[2026.12.16-10.29.17:630][  0]LogConfig: Set CVar [[r.EmitterSpawnRateScale:1.0]]
+[2026.12.16-10.29.17:641][  0]LogConfig: Set CVar [[r.ParticleLightQuality:2]]
+[2026.12.16-10.29.17:653][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.FastApplyOnOpaque:1 ; Always have FastSkyLUT 1 in this case to avoid wrong sky]]
+[2026.12.16-10.29.17:665][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:4]]
+[2026.12.16-10.29.17:676][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.DepthResolution:16.0]]
+[2026.12.16-10.29.17:689][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT:1]]
+[2026.12.16-10.29.17:701][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMin:4.0]]
+[2026.12.16-10.29.17:712][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:128.0]]
+[2026.12.16-10.29.17:725][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMin:4.0]]
+[2026.12.16-10.29.17:736][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:128.0]]
+[2026.12.16-10.29.17:748][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.UseSmallFormat:0]]
+[2026.12.16-10.29.17:760][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.SampleCount:10.0]]
+[2026.12.16-10.29.17:772][  0]LogConfig: Set CVar [[r.SkyAtmosphere.MultiScatteringLUT.SampleCount:15.0]]
+[2026.12.16-10.29.17:783][  0]LogConfig: Set CVar [[fx.Niagara.QualityLevel:3]]
+[2026.12.16-10.29.17:794][  0]LogConfig: Set CVar [[r.Refraction.OffsetQuality:1]]
+[2026.12.16-10.29.17:806][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.DownsampleFactor:2]]
+[2026.12.16-10.29.17:818][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:256]]
+[2026.12.16-10.29.17:830][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Resolution:256]]
+[2026.12.16-10.29.17:841][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.MaxSampleCount:8]]
+[2026.12.16-10.29.17:854][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.UseExistenceMask:0]]
+[2026.12.16-10.29.17:865][  0]LogConfig: Applying CVar settings from Section [FoliageQuality@3] File [Scalability]
+[2026.12.16-10.29.17:878][  0]LogConfig: Set CVar [[foliage.DensityScale:1.0]]
+[2026.12.16-10.29.17:890][  0]LogConfig: Set CVar [[grass.DensityScale:1.0]]
+[2026.12.16-10.29.17:901][  0]LogConfig: Applying CVar settings from Section [ShadingQuality@3] File [Scalability]
+[2026.12.16-10.29.17:913][  0]LogConfig: Set CVar [[r.HairStrands.SkyLighting.IntegrationType:2]]
+[2026.12.16-10.29.17:924][  0]LogConfig: Set CVar [[r.HairStrands.SkyAO.SampleCount:4]]
+[2026.12.16-10.29.17:935][  0]LogConfig: Set CVar [[r.HairStrands.Visibility.MSAA.SamplePerPixel:4]]
+[2026.12.16-10.29.17:948][  0]LogConfig: Set CVar [[r.AnisotropicMaterials:1]]
+[2026.12.16-10.29.17:960][  0]LogConfig: Applying CVar settings from Section [LandscapeQuality@3] File [Scalability]
+[2026.12.16-10.29.17:971][  0]LogRHI: Using Default RHI: D3D12
+[2026.12.16-10.29.17:982][  0]LogRHI: Using Highest Feature Level of D3D12: SM6
+[2026.12.16-10.29.17:995][  0]LogRHI: Loading RHI module D3D12RHI
+[2026.12.16-10.29.18:006][  0]LogD3D12RHI: Loading WinPixEventRuntime.dll for PIX profiling (from ../../../Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64).
+[2026.12.16-10.29.18:018][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM6 is supported by your system.
+[2026.12.16-10.29.18:030][  0]LogD3D12RHI: Found D3D12 adapter 0: NVIDIA GeForce RTX 3080 (VendorId: 10de, DeviceId: 2206, SubSysId: 161219da, Revision: 00a1
+[2026.12.16-10.29.18:041][  0]LogD3D12RHI:   Max supported Feature Level 12_2, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.12.16-10.29.18:052][  0]LogD3D12RHI:   Adapter has 10053MB of dedicated video memory, 0MB of dedicated system memory, and 49056MB of shared system memory, 2 output[s], UMA:false
+[2026.12.16-10.29.18:065][  0]LogD3D12RHI:   Driver Version: 610.88 (internal:32.0.16.1088, unified:610.88)
+[2026.12.16-10.29.18:075][  0]LogD3D12RHI:      Driver Date: 7-22-2026
+[2026.12.16-10.29.18:088][  0]LogD3D12RHI: Found D3D12 adapter 1: Microsoft Basic Render Driver (VendorId: 1414, DeviceId: 008c, SubSysId: 0000, Revision: 0000
+[2026.12.16-10.29.18:099][  0]LogD3D12RHI:   Max supported Feature Level 12_1, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.12.16-10.29.18:112][  0]LogD3D12RHI:   Adapter has 0MB of dedicated video memory, 0MB of dedicated system memory, and 49056MB of shared system memory, 0 output[s], UMA:true
+[2026.12.16-10.29.18:123][  0]LogD3D12RHI: Found D3D12 adapter 2: NVIDIA GeForce RTX 3080 (VendorId: 10de, DeviceId: 2206, SubSysId: 161219da, Revision: 00a1
+[2026.12.16-10.29.18:135][  0]LogD3D12RHI:   Max supported Feature Level 12_2, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.12.16-10.29.18:147][  0]LogD3D12RHI:   Adapter has 10053MB of dedicated video memory, 0MB of dedicated system memory, and 49056MB of shared system memory, 0 output[s], UMA:false
+[2026.12.16-10.29.18:159][  0]LogD3D12RHI:   Driver Version: 610.88 (internal:32.0.16.1088, unified:610.88)
+[2026.12.16-10.29.18:171][  0]LogD3D12RHI:      Driver Date: 7-22-2026
+[2026.12.16-10.29.18:183][  0]LogD3D12RHI: DirectX Agility SDK runtime found.
+[2026.12.16-10.29.18:194][  0]LogD3D12RHI: Chosen D3D12 Adapter Id = 0
+[2026.12.16-10.29.18:206][  0]LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.
+[2026.12.16-10.29.18:218][  0]LogInit: Selected Device Profile: [WindowsEditor]
+[2026.12.16-10.29.18:230][  0]LogHAL: Display: Platform has ~ 64 GB [68619513856 / 68719476736 / 64], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.12.16-10.29.18:241][  0]LogDeviceProfileManager: Going up to parent DeviceProfile [Windows]
+[2026.12.16-10.29.18:253][  0]LogDeviceProfileManager: Going up to parent DeviceProfile []
+[2026.12.16-10.29.18:265][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.RasterizationMode:Bitmap -> Msdf]]
+[2026.12.16-10.29.18:276][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.ResolutionLevel:2 -> 2]]
+[2026.12.16-10.29.18:288][  0]LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
+[2026.12.16-10.29.18:299][  0]LogConfig: Set CVar [[r.DumpShaderDebugInfo:2]]
+[2026.12.16-10.29.18:312][  0]LogConfig: Set CVar [[p.chaos.AllowCreatePhysxBodies:1]]
+[2026.12.16-10.29.18:324][  0]LogConfig: Set CVar [[fx.SkipVectorVMBackendOptimizations:1]]
+[2026.12.16-10.29.18:336][  0]LogConfig: CVar [[ds.CADTranslator.Meshing.ActivateThinZoneMeshing:0]] deferred - dummy variable created
+[2026.12.16-10.29.18:348][  0]LogConfig: CVar [[ds.CADTranslator.Stitching.RemoveThinFaces:0]] deferred - dummy variable created
+[2026.12.16-10.29.18:360][  0]LogConfig: Applying CVar settings from Section [Startup_Windows] File [../../../Engine/Config/ConsoleVariables.ini]
+[2026.12.16-10.29.18:371][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
+[2026.12.16-10.29.18:383][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityNext-Priest-ThrowCollect02/Saved/Config/WindowsEditor/Editor.ini]
+[2026.12.16-10.29.18:394][  0]LogInit: Computer: MORNINGSTAR
+[2026.12.16-10.29.18:406][  0]LogInit: User: lysle
+[2026.12.16-10.29.18:418][  0]LogInit: CPU Page size=4096, Cores=12
+[2026.12.16-10.29.18:429][  0]LogInit: High frequency timer resolution =10.000000 MHz
+[2026.12.16-10.29.18:441][  0]LogMemory: Process is running as part of a Windows Job with separate resource limits
+[2026.12.16-10.29.18:452][  0]LogMemory: Memory total: Physical=63.9GB (64GB approx) Virtual=77.4GB
+[2026.12.16-10.29.18:464][  0]LogMemory: Platform Memory Stats for WindowsEditor
+[2026.12.16-10.29.18:475][  0]LogMemory: Process Physical Memory: 571.16 MB used, 599.28 MB peak
+[2026.12.16-10.29.18:488][  0]LogMemory: Process Virtual Memory: 574.67 MB used, 575.08 MB peak
+[2026.12.16-10.29.18:500][  0]LogMemory: Physical Memory: 26828.86 MB used,  38611.81 MB free, 65440.67 MB total
+[2026.12.16-10.29.18:512][  0]LogMemory: Virtual Memory: 38838.69 MB used,  40425.98 MB free, 79264.67 MB total
+[2026.12.16-10.29.18:522][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.12.16-10.29.18:534][  0]LogWindows: WindowsPlatformFeatures enabled
+[2026.12.16-10.29.18:546][  0]LogChaosDD: Chaos Debug Draw Startup
+[2026.12.16-10.29.18:558][  0]LogInit: Physics initialised using underlying interface: Chaos
+[2026.12.16-10.29.18:569][  0]LogInit: Using OS detected language (en-US).
+[2026.12.16-10.29.18:582][  0]LogInit: Using OS detected locale (en-US).
+[2026.12.16-10.29.18:594][  0]LogTextLocalizationManager: No specific localization for 'en-US' exists, so 'en' will be used for the language.
+[2026.12.16-10.29.18:606][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.12.16-10.29.18:617][  0]LogSlate: New Slate User Created. Platform User Id 0, User Index 0, Is Virtual User: 0
+[2026.12.16-10.29.18:629][  0]LogSlate: Slate User Registered.  User Index 0, Is Virtual User: 0
+[2026.12.16-10.29.18:641][  0]LogRHI: Using Default RHI: D3D12
+[2026.12.16-10.29.18:652][  0]LogRHI: Using Highest Feature Level of D3D12: SM6
+[2026.12.16-10.29.18:664][  0]LogRHI: Loading RHI module D3D12RHI
+[2026.12.16-10.29.18:676][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM6 is supported by your system.
+[2026.12.16-10.29.18:688][  0]LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.
+[2026.12.16-10.29.18:700][  0]LogD3D12RHI: Integrated GPU (iGPU): false
+[2026.12.16-10.29.18:711][  0]LogD3D12RHI: Display: Creating D3D12 RHI with Max Feature Level SM6
+[2026.12.16-10.29.18:722][  0]LogWindows: Attached monitors:
+[2026.12.16-10.29.18:735][  0]LogWindows:     resolution: 2560x1440, work area: (0, 0) -> (2560, 1392), device: '\\.\DISPLAY1' [PRIMARY]
+[2026.12.16-10.29.18:746][  0]LogWindows:     resolution: 1280x720, work area: (0, -720) -> (1280, 0), device: '\\.\DISPLAY2'
+[2026.12.16-10.29.18:758][  0]LogWindows: Found 2 attached monitors.
+[2026.12.16-10.29.18:770][  0]LogWindows: Gathering driver information using Windows Setup API
+[2026.12.16-10.29.18:781][  0]LogRHI: RHI Adapter Info:
+[2026.12.16-10.29.18:793][  0]LogRHI:             Name: NVIDIA GeForce RTX 3080
+[2026.12.16-10.29.18:805][  0]LogRHI:   Driver Version: 610.88 (internal:32.0.16.1088, unified:610.88)
+[2026.12.16-10.29.18:817][  0]LogRHI:      Driver Date: 7-22-2026
+[2026.12.16-10.29.18:828][  0]LogD3D12RHI:     GPU DeviceId: 0x2206 (for the marketing name, search the web for "GPU Device Id")
+[2026.12.16-10.29.18:840][  0]LogD3D12RHI: InitD3DDevice: -D3DDebug = off -D3D12GPUValidation = off
+[2026.12.16-10.29.18:851][  0]LogNvidiaAftermath: Aftermath initialized
+[2026.12.16-10.29.18:863][  0]LogD3D12RHI: Emitting draw events for PIX profiling.
+[2026.12.16-10.29.18:875][  0]LogNvidiaAftermath: Aftermath enabled. Active feature flags: 
+[2026.12.16-10.29.18:887][  0]LogNvidiaAftermath:  - Feature: EnableResourceTracking
+[2026.12.16-10.29.18:899][  0]LogD3D12RHI: ID3D12Device1 is supported.
+[2026.12.16-10.29.18:911][  0]LogD3D12RHI: ID3D12Device2 is supported.
+[2026.12.16-10.29.18:922][  0]LogD3D12RHI: ID3D12Device3 is supported.
+[2026.12.16-10.29.18:935][  0]LogD3D12RHI: ID3D12Device4 is supported.
+[2026.12.16-10.29.18:949][  0]LogD3D12RHI: ID3D12Device5 is supported.
+[2026.12.16-10.29.18:961][  0]LogD3D12RHI: ID3D12Device6 is supported.
+[2026.12.16-10.29.18:972][  0]LogD3D12RHI: ID3D12Device7 is supported.
+[2026.12.16-10.29.18:984][  0]LogD3D12RHI: ID3D12Device8 is supported.
+[2026.12.16-10.29.18:996][  0]LogD3D12RHI: ID3D12Device9 is supported.
+[2026.12.16-10.29.19:008][  0]LogD3D12RHI: ID3D12Device10 is supported.
+[2026.12.16-10.29.19:020][  0]LogD3D12RHI: ID3D12Device11 is supported.
+[2026.12.16-10.29.19:031][  0]LogD3D12RHI: ID3D12Device12 is supported.
+[2026.12.16-10.29.19:043][  0]LogD3D12RHI: Bindless resources are supported
+[2026.12.16-10.29.19:055][  0]LogD3D12RHI: Stencil ref from pixel shader is not supported
+[2026.12.16-10.29.19:067][  0]LogD3D12RHI: Raster order views are supported
+[2026.12.16-10.29.19:079][  0]LogD3D12RHI: Wave Operations are supported (wave size: min=32 max=32).
+[2026.12.16-10.29.19:091][  0]LogD3D12RHI: D3D12 ray tracing tier 1.1 and bindless resources are supported.
+[2026.12.16-10.29.19:103][  0]LogD3D12RHI: Mesh shader tier 1.0 is supported
+[2026.12.16-10.29.19:114][  0]LogD3D12RHI: AtomicInt64OnTypedResource is supported
+[2026.12.16-10.29.19:125][  0]LogD3D12RHI: AtomicInt64OnGroupShared is supported
+[2026.12.16-10.29.19:138][  0]LogD3D12RHI: AtomicInt64OnDescriptorHeapResource is supported
+[2026.12.16-10.29.19:150][  0]LogD3D12RHI: Shader Model 6.6 atomic64 is supported
+[2026.12.16-10.29.19:161][  0]LogD3D12RHI: Work Graphs are supported
+[2026.12.16-10.29.19:172][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x0000021F8A5B0AC0)
+[2026.12.16-10.29.19:184][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x0000021F8A5B0D80)
+[2026.12.16-10.29.19:196][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x0000021F8A5B1040)
+[2026.12.16-10.29.19:208][  0]LogD3D12RHI: Display: Not using pipeline state disk cache per r.D3D12.PSO.DiskCache=0
+[2026.12.16-10.29.19:220][  0]LogD3D12RHI: Display: Not using driver-optimized pipeline state disk cache per r.D3D12.PSO.DriverOptimizedDiskCache=0
+[2026.12.16-10.29.19:232][  0]LogD3D12RHI: NVIDIA Shader Execution Reordering NOT supported!
+[2026.12.16-10.29.19:243][  0]LogD3D12RHI: Display: Batched command list execution is disabled for async queues due to known bugs in the current driver.
+[2026.12.16-10.29.19:255][  0]LogRHI: Texture pool is 5849 MB (70% of 8356 MB)
+[2026.12.16-10.29.19:266][  0]LogD3D12RHI: Async texture creation enabled
+[2026.12.16-10.29.19:279][  0]LogD3D12RHI: RHI has support for 64 bit atomics
+[2026.12.16-10.29.19:291][  0]LogVRS: Current RHI supports per-draw and screenspace Variable Rate Shading
+[2026.12.16-10.29.19:302][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="D3D12"
+[2026.12.16-10.29.19:315][  0]LogCsvProfiler: Display: Metadata set : rhiname="D3D12"
+[2026.12.16-10.29.19:327][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+[2026.12.16-10.29.19:339][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+[2026.12.16-10.29.19:351][  0]LogInit: Initializing FReadOnlyCVARCache
+[2026.12.16-10.29.19:364][  0]LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+[2026.12.16-10.29.19:376][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+[2026.12.16-10.29.19:388][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+[2026.12.16-10.29.19:400][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+[2026.12.16-10.29.19:412][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+[2026.12.16-10.29.19:424][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+[2026.12.16-10.29.19:436][  0]LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.13
+[2026.12.16-10.29.19:447][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.13.dll
+[2026.12.16-10.29.19:459][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.5.dll
+[2026.12.16-10.29.19:471][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+[2026.12.16-10.29.19:483][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+[2026.12.16-10.29.19:495][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+[2026.12.16-10.29.19:506][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+[2026.12.16-10.29.19:518][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+[2026.12.16-10.29.19:530][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
+[2026.12.16-10.29.19:541][  0]LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+[2026.12.16-10.29.19:553][  0]LogRendererCore: Ray tracing is disabled. Reason: disabled through project setting (r.RayTracing=0).
+[2026.12.16-10.29.19:565][  0]LogDerivedDataCache: Display: Memory: Max Cache Size: -1 MB
+[2026.12.16-10.29.19:575][  0]LogDerivedDataCache: FDerivedDataBackendGraph: Pak pak cache file F:/lshields/UnrealAA/UnrealAA/DerivedDataCache/DDC.ddp not found, will not use a pak cache.
+[2026.12.16-10.29.19:588][  0]LogDerivedDataCache: Unable to find inner node Pak for hierarchy Root.
+[2026.12.16-10.29.19:600][  0]LogDerivedDataCache: FDerivedDataBackendGraph: CompressedPak pak cache file F:/lshields/UnrealAA/UnrealAA/DerivedDataCache/Compressed.ddp not found, will not use a pak cache.
+[2026.12.16-10.29.19:612][  0]LogDerivedDataCache: Unable to find inner node CompressedPak for hierarchy Root.
+[2026.12.16-10.29.19:622][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1350 MiB)
+[2026.12.16-10.29.19:635][  0]LogDerivedDataCache: FDerivedDataBackendGraph: EnterprisePak pak cache file ../../../Enterprise/DerivedDataCache/Compressed.ddp not found, will not use a pak cache.
+[2026.12.16-10.29.19:647][  0]LogDerivedDataCache: Unable to find inner node EnterprisePak for hierarchy Root.
+[2026.12.16-10.29.19:659][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Speed tests took 0.01 seconds.
+[2026.12.16-10.29.19:671][  0]LogDerivedDataCache: Display: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.06ms. RandomReadSpeed=684.30MBs, RandomWriteSpeed=126.54MBs. Assigned SpeedClass 'Local'
+[2026.12.16-10.29.19:683][  0]LogDerivedDataCache: Local: Using data cache path C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Writable
+[2026.12.16-10.29.19:695][  0]LogDerivedDataCache: ZenShared: Disabled because Host is set to 'None'
+[2026.12.16-10.29.19:706][  0]LogDerivedDataCache: Unable to find inner node ZenShared for hierarchy Root.
+[2026.12.16-10.29.19:718][  0]LogDerivedDataCache: Shared: Disabled because no path is configured.
+[2026.12.16-10.29.19:730][  0]LogDerivedDataCache: Unable to find inner node Shared for hierarchy Root.
+[2026.12.16-10.29.19:742][  0]LogDerivedDataCache: Cloud: Disabled because Host is set to 'None'
+[2026.12.16-10.29.19:752][  0]LogDerivedDataCache: Unable to find inner node Cloud for hierarchy Root.
+[2026.12.16-10.29.19:764][  0]LogShaderCompilers: Guid format shader working directory is -30 characters bigger than the processId version (F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityNext-Priest-ThrowCollect02/Intermediate/Shaders/WorkingDirectory/12828/).
+[2026.12.16-10.29.19:776][  0]LogShaderCompilers: Cleaned the shader compiler working directory 'C:/Users/lysle/AppData/Local/Temp/UnrealShaderWorkingDir/A0A1AF804D3686323E6082AE434F74CB/'.
+[2026.12.16-10.29.19:788][  0]LogXGEController: Cannot use XGE Controller as Incredibuild is not installed on this machine.
+[2026.12.16-10.29.19:800][  0]LogShaderCompilers: Display: Using 12 local workers for shader compilation
+[2026.12.16-10.29.19:812][  0]LogShaderCompilers: Display: Compiling shader autogen file: F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityNext-Priest-ThrowCollect02/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+[2026.12.16-10.29.19:823][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.12.16-10.29.19:834][  0]LogSlate: Using FreeType 2.10.0
+[2026.12.16-10.29.19:846][  0]LogSlate: SlateFontServices - WITH_FREETYPE: 1, WITH_HARFBUZZ: 1
+[2026.12.16-10.29.19:858][  0]LogStreaming: Warning: Failed to read file '../../../Engine/Platforms/VisionOS/Content/Editor/Slate/Launcher/Platform_VisionOS_24x.png' error.
+[2026.12.16-10.29.19:869][  0]LogSlate: Could not load file for Slate resource: [../../../Engine/Platforms/VisionOS/Content/Editor/Slate/Launcher/Platform_VisionOS_24x.png] file: [../../../Engine/Platforms/VisionOS/Content/Editor/Slate/Launcher/Platform_VisionOS_24x.png]
+[2026.12.16-10.29.19:881][  0]LogStreaming: Warning: Failed to read file '../../../Engine/Platforms/VisionOS/Content/Editor/Slate/Launcher/Platform_VisionOS_128x.png' error.
+[2026.12.16-10.29.19:892][  0]LogSlate: Could not load file for Slate resource: [../../../Engine/Platforms/VisionOS/Content/Editor/Slate/Launcher/Platform_VisionOS_128x.png] file: [../../../Engine/Platforms/VisionOS/Content/Editor/Slate/Launcher/Platform_VisionOS_128x.png]
+[2026.12.16-10.29.19:904][  0]LogInit: Using OS detected language (en-US).
+[2026.12.16-10.29.19:915][  0]LogInit: Using OS detected locale (en-US).
+[2026.12.16-10.29.19:926][  0]LogTextLocalizationManager: No localization for 'en-US' exists, so 'en' will be used for the language.
+[2026.12.16-10.29.19:938][  0]LogTextLocalizationManager: No localization for 'en-US' exists, so 'en' will be used for the locale.
+[2026.12.16-10.29.19:949][  0]LogSlate: FontCache flush requested. Reason: Culture for localization was changed
+[2026.12.16-10.29.19:962][  0]LogSlate: FontCache flush requested. Reason: Culture for localization was changed
+[2026.12.16-10.29.19:972][  0]LogAssetRegistry: FAssetRegistry took 0.0008 seconds to start up
+[2026.12.16-10.29.19:985][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.12.16-10.29.19:997][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.12.16-10.29.20:009][  0]LogDeviceProfileManager: Active device profile: [00000220142C6400][0000021FB6972800 66] WindowsEditor
+[2026.12.16-10.29.20:021][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+[2026.12.16-10.29.20:032][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+[2026.12.16-10.29.20:044][  0]LogPackageLocalizationCache: Processed 68 localized package path(s) for 1 prioritized culture(s) in 0.003492 seconds
+[2026.12.16-10.29.20:056][  0]LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+[2026.12.16-10.29.20:068][  0]LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+[2026.12.16-10.29.20:080][  0]LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+[2026.12.16-10.29.20:091][  0]LogStreaming: Display: Flushing package /Engine/Functions/Engine_MaterialFunctions01/Shading/PowerToRoughness (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-10.29.20:103][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/Functions/Engine_MaterialFunctions01/Shading/PowerToRoughness because of a recursive sync load
+[2026.12.16-10.29.20:115][  0]LogStreaming: Display: Flushing package /Engine/Functions/Engine_MaterialFunctions01/Shading/PowerToRoughness (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-10.29.20:127][  0]LogStreaming: Display: Flushing package /Engine/Functions/Engine_MaterialFunctions01/Shading/ConvertFromDiffSpec (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-10.29.20:138][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/Functions/Engine_MaterialFunctions01/Shading/ConvertFromDiffSpec because of a recursive sync load
+[2026.12.16-10.29.20:150][  0]LogStreaming: Display: Flushing package /Engine/Functions/Engine_MaterialFunctions01/Shading/ConvertFromDiffSpec (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-10.29.20:162][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/WorldGridMaterial (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-10.29.20:174][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/EngineMaterials/T_Default_Material_Grid_M because of a recursive sync load
+[2026.12.16-10.29.20:186][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/EngineMaterials/T_Default_Material_Grid_N because of a recursive sync load
+[2026.12.16-10.29.20:197][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/Functions/Engine_MaterialFunctions01/Opacity/CameraDepthFade because of a recursive sync load
+[2026.12.16-10.29.20:208][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/WorldGridMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-10.29.20:220][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-10.29.20:232][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultPostProcessMaterial (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-10.29.20:244][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultLightFunctionMaterial is adding a dynamic import to package /Engine/EngineMaterials/DefaultDiffuse because of a recursive sync load
+[2026.12.16-10.29.20:256][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultLightFunctionMaterial is adding a dynamic import to package /Engine/Functions/Engine_MaterialFunctions02/Utility/BreakOutFloat2Components because of a recursive sync load
+[2026.12.16-10.29.20:268][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultLightFunctionMaterial is adding a dynamic import to package /Engine/EngineMaterials/DefaultPostProcessMaterial because of a recursive sync load
+[2026.12.16-10.29.20:280][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultPostProcessMaterial (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-10.29.20:292][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultDeferredDecalMaterial is adding a dynamic import to package /Engine/EngineMaterials/DefaultLightFunctionMaterial because of a recursive sync load
+[2026.12.16-10.29.20:302][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-10.29.20:316][  0]LogStreaming: Display: Package /Engine/EngineMaterials/WorldGridMaterial is adding a dynamic import to package /Engine/EngineMaterials/DefaultDeferredDecalMaterial because of a recursive sync load
+[2026.12.16-10.29.20:329][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/WorldGridMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-10.29.20:341][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/EngineMaterials/WorldGridMaterial because of a recursive sync load
+[2026.12.16-10.29.20:353][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/WorldGridMaterial (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-10.29.20:364][  0]LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.12.16-10.29.20:376][  0]LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+[2026.12.16-10.29.20:388][  0]LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+[2026.12.16-10.29.20:399][  0]LogMeshReduction: Display: No distributed automatic mesh merging module available
+[2026.12.16-10.29.20:412][  0]LogMeshMerging: No distributed automatic mesh merging module available
+[2026.12.16-10.29.20:423][  0]LogConfig: Applying CVar settings from Section [/Script/CQTest.CQTestSettings] File [Engine]
+[2026.12.16-10.29.20:434][  0]LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+[2026.12.16-10.29.20:446][  0]LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+[2026.12.16-10.29.20:458][  0]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: NetActorFactory name: NetActorFactory id: 0
+[2026.12.16-10.29.20:470][  0]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: NetSubObjectFactory name: NetSubObjectFactory id: 1
+[2026.12.16-10.29.20:482][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+[2026.12.16-10.29.20:495][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 3.216 ms
+[2026.12.16-10.29.20:506][  0]LogMoviePlayer: Initializing movie player
+[2026.12.16-10.29.20:518][  0]LogInit: XR: Instanced Stereo Rendering is Disabled
+[2026.12.16-10.29.20:530][  0]LogInit: XR: MultiViewport is Disabled
+[2026.12.16-10.29.20:541][  0]LogInit: XR: Mobile Multiview is Disabled
+[2026.12.16-10.29.20:553][  0]LogStats: UGameplayTagsManager::InitializeManager -  0.000 s
+[2026.12.16-10.29.20:564][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.12.16-10.29.20:576][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.12.16-10.29.20:587][  0]LogMetaSound: MetaSound Engine Initialized
+[2026.12.16-10.29.20:599][  0]LogNiagaraDebuggerClient: Niagara Debugger Client Initialized | Session: 94AD330B339C4C11800000000000EC00 | Instance: F9F9F8074523B90C6C220F95C4CE6242 (MORNINGSTAR-12828).
+[2026.12.16-10.29.20:611][  0]LogCollectionManager: Loaded 0 collections in 0.000984 seconds
+[2026.12.16-10.29.20:622][  0]LogFileCache: Scanning file cache for directory 'F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityNext-Priest-ThrowCollect02/Saved/Collections/' took 0.00s
+[2026.12.16-10.29.20:634][  0]LogFileCache: Scanning file cache for directory 'F:/lshields/UnrealAA/UnrealAA/Content/Developers/lysle/Collections/' took 0.00s
+[2026.12.16-10.29.20:644][  0]LogFileCache: Scanning file cache for directory 'F:/lshields/UnrealAA/UnrealAA/Content/Collections/' took 0.00s
+[2026.12.16-10.29.20:657][  0]LogCollectionManager: Fixed up redirectors for 0 collections in 0.000001 seconds (updated 0 objects)
+[2026.12.16-10.29.20:669][  0]LogNNERuntimeORT: Available graphics and compute adapters:
+[2026.12.16-10.29.20:681][  0]LogNNERuntimeORT: Selecting NPU adapter: NVIDIA GeForce RTX 3080
+[2026.12.16-10.29.20:692][  0]LogNNERuntimeORT: MakeRuntimeORTDml:
+[2026.12.16-10.29.20:704][  0]LogNNERuntimeORT:   DirectML:  yes
+[2026.12.16-10.29.20:716][  0]LogNNERuntimeORT:   RHI D3D12: yes
+[2026.12.16-10.29.20:728][  0]LogNNERuntimeORT:   D3D12:     yes
+[2026.12.16-10.29.20:740][  0]LogNNERuntimeORT:   NPU:       yes
+[2026.12.16-10.29.20:752][  0]LogNNERuntimeORT: Interface availability:
+[2026.12.16-10.29.20:764][  0]LogNNERuntimeORT:   GPU: yes
+[2026.12.16-10.29.20:776][  0]LogNNERuntimeORT:   RDG: yes
+[2026.12.16-10.29.20:788][  0]LogNNERuntimeORT:   NPU: yes
+[2026.12.16-10.29.20:799][  0]LogNNERuntimeORT: Available graphics and compute adapters:
+[2026.12.16-10.29.20:812][  0]LogNNERuntimeORT: Selecting NPU adapter: NVIDIA GeForce RTX 3080
+[2026.12.16-10.29.20:824][  0]LogAndroidPermission: UAndroidPermissionCallbackProxy::GetInstance
+[2026.12.16-10.29.20:836][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.16-10.29.20:848][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.16-10.29.20:859][  0]SourceControl: Revision control is disabled
+[2026.12.16-10.29.20:871][  0]LogConfig: Applying CVar settings from Section [/Script/NNEDenoiser.NNEDenoiserSettings] File [Engine]
+[2026.12.16-10.29.21:416][  0]LogUObjectArray: 42132 objects as part of root set at end of initial load.
+[2026.12.16-10.29.21:421][  0]LogUObjectArray: CloseDisregardForGC: 0/0 objects in disregard for GC pool
+[2026.12.16-10.29.21:549][  0]LogEngine: Initializing Engine...
+[2026.12.16-10.29.21:889][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.12.dll
+[2026.12.16-10.29.21:952][  0]LogNetVersion: Set ProjectVersion to 0.03. Version Checksum will be recalculated on next use.
+[2026.12.16-10.29.21:960][  0]LogInit: Texture streaming: Enabled
+[2026.12.16-10.29.22:026][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.12.16-10.29.22:042][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world Untitled
+[2026.12.16-10.29.22:060][  0]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.12.16-10.29.22:074][  0]LogInit: Display: Game Engine Initialized.
+[2026.12.16-10.29.22:086][  0]LogNNEDenoiser: Ray Tracing is not enabled, therefore NNEDenoiser is not registered!
+[2026.12.16-10.29.22:106][  0]LogNiagaraEditor: GEditor isn't valid! Particle reset commands will not work for Niagara components!
+[2026.12.16-10.29.22:125][  0]LogPython: Python enabled via CVar 'Engine.Python.IsEnabledByDefault'
+[2026.12.16-10.29.22:145][  0]LogPython: Using Python 3.11.8
+[2026.12.16-10.29.22:165][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.12.16-10.29.22:468][  0]LogInit: Display: Starting Game.
+[2026.12.16-10.29.22:481][  0]LogGlobalStatus: UEngine::Browse Started Browse: "/Game/Maps/L30?Name=Player?WadLoad=NativeWadParityUICollected?WadParityUI"
+[2026.12.16-10.29.22:499][  0]LogNet: Browse: /Game/Maps/L30?Name=Player?WadLoad=NativeWadParityUICollected?WadParityUI
+[2026.12.16-10.29.22:520][  0]LogLoad: LoadMap: /Game/Maps/L30?Name=Player?WadLoad=NativeWadParityUICollected?WadParityUI
+[2026.12.16-10.29.22:540][  0]LogWorld: BeginTearingDown for /Temp/Untitled_0
+[2026.12.16-10.29.22:558][  0]LogWorld: UWorld::CleanupWorld for Untitled, bSessionEnded=true, bCleanupResources=true
+[2026.12.16-10.29.22:577][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.16-10.29.22:596][  0]LogUObjectHash: Compacting FUObjectHashTables data took   0.74ms
+[2026.12.16-10.29.23:450][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world L30
+[2026.12.16-10.29.23:459][  0]LogLoad: Game class is 'NativeWadGameMode'
+[2026.12.16-10.29.23:485][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Engine/BasicShapes/Plane.Plane being ready before playing
+[2026.12.16-10.29.23:498][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Wall_Masked.SM_Wall_Masked being ready before playing
+[2026.12.16-10.29.23:518][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Wall_Translucent.SM_Wall_Translucent being ready before playing
+[2026.12.16-10.29.23:536][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Engine/BasicShapes/Sphere.Sphere being ready before playing
+[2026.12.16-10.29.23:556][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_000_Ceiling.SM_Sector_000_Ceiling being ready before playing
+[2026.12.16-10.29.23:574][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_000_Floor.SM_Sector_000_Floor being ready before playing
+[2026.12.16-10.29.23:594][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_001_Ceiling.SM_Sector_001_Ceiling being ready before playing
+[2026.12.16-10.29.23:612][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_001_Floor.SM_Sector_001_Floor being ready before playing
+[2026.12.16-10.29.23:630][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_002_Ceiling.SM_Sector_002_Ceiling being ready before playing
+[2026.12.16-10.29.23:650][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_002_Floor.SM_Sector_002_Floor being ready before playing
+[2026.12.16-10.29.23:669][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_003_Ceiling.SM_Sector_003_Ceiling being ready before playing
+[2026.12.16-10.29.23:688][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_003_Floor.SM_Sector_003_Floor being ready before playing
+[2026.12.16-10.29.23:707][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_004_Ceiling.SM_Sector_004_Ceiling being ready before playing
+[2026.12.16-10.29.23:726][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_004_Floor.SM_Sector_004_Floor being ready before playing
+[2026.12.16-10.29.23:744][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_005_Ceiling.SM_Sector_005_Ceiling being ready before playing
+[2026.12.16-10.29.23:762][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_005_Floor.SM_Sector_005_Floor being ready before playing
+[2026.12.16-10.29.23:782][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_006_Ceiling.SM_Sector_006_Ceiling being ready before playing
+[2026.12.16-10.29.23:800][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_006_Floor.SM_Sector_006_Floor being ready before playing
+[2026.12.16-10.29.23:820][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_007_Ceiling.SM_Sector_007_Ceiling being ready before playing
+[2026.12.16-10.29.23:839][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_007_Floor.SM_Sector_007_Floor being ready before playing
+[2026.12.16-10.29.23:858][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_008_Ceiling.SM_Sector_008_Ceiling being ready before playing
+[2026.12.16-10.29.23:877][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_008_Floor.SM_Sector_008_Floor being ready before playing
+[2026.12.16-10.29.23:896][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_009_Ceiling.SM_Sector_009_Ceiling being ready before playing
+[2026.12.16-10.29.23:916][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_009_Floor.SM_Sector_009_Floor being ready before playing
+[2026.12.16-10.29.23:934][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_010_Ceiling.SM_Sector_010_Ceiling being ready before playing
+[2026.12.16-10.29.23:954][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_010_Floor.SM_Sector_010_Floor being ready before playing
+[2026.12.16-10.29.23:973][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_011_Ceiling.SM_Sector_011_Ceiling being ready before playing
+[2026.12.16-10.29.23:992][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_012_Ceiling.SM_Sector_012_Ceiling being ready before playing
+[2026.12.16-10.29.24:010][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_012_Floor.SM_Sector_012_Floor being ready before playing
+[2026.12.16-10.29.24:030][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_013_Ceiling.SM_Sector_013_Ceiling being ready before playing
+[2026.12.16-10.29.24:049][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_013_Floor.SM_Sector_013_Floor being ready before playing
+[2026.12.16-10.29.24:067][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_014_Ceiling.SM_Sector_014_Ceiling being ready before playing
+[2026.12.16-10.29.24:085][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_014_Floor.SM_Sector_014_Floor being ready before playing
+[2026.12.16-10.29.24:104][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_016_Floor.SM_Sector_016_Floor being ready before playing
+[2026.12.16-10.29.24:124][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_017_Ceiling.SM_Sector_017_Ceiling being ready before playing
+[2026.12.16-10.29.24:143][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_017_Floor.SM_Sector_017_Floor being ready before playing
+[2026.12.16-10.29.24:163][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_018_Ceiling.SM_Sector_018_Ceiling being ready before playing
+[2026.12.16-10.29.24:183][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_018_Floor.SM_Sector_018_Floor being ready before playing
+[2026.12.16-10.29.24:201][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_019_Floor.SM_Sector_019_Floor being ready before playing
+[2026.12.16-10.29.24:221][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_020_Floor.SM_Sector_020_Floor being ready before playing
+[2026.12.16-10.29.24:241][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_021_Floor.SM_Sector_021_Floor being ready before playing
+[2026.12.16-10.29.24:261][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_022_Floor.SM_Sector_022_Floor being ready before playing
+[2026.12.16-10.29.24:280][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_023_Floor.SM_Sector_023_Floor being ready before playing
+[2026.12.16-10.29.24:300][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_024_Floor.SM_Sector_024_Floor being ready before playing
+[2026.12.16-10.29.24:319][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_026_Ceiling.SM_Sector_026_Ceiling being ready before playing
+[2026.12.16-10.29.24:339][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_026_Floor.SM_Sector_026_Floor being ready before playing
+[2026.12.16-10.29.24:358][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_027_Ceiling.SM_Sector_027_Ceiling being ready before playing
+[2026.12.16-10.29.24:378][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_027_Floor.SM_Sector_027_Floor being ready before playing
+[2026.12.16-10.29.24:395][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_032_Floor.SM_Sector_032_Floor being ready before playing
+[2026.12.16-10.29.24:415][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_037_Ceiling.SM_Sector_037_Ceiling being ready before playing
+[2026.12.16-10.29.24:435][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_037_Floor.SM_Sector_037_Floor being ready before playing
+[2026.12.16-10.29.24:453][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_038_Ceiling.SM_Sector_038_Ceiling being ready before playing
+[2026.12.16-10.29.24:472][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_038_Floor.SM_Sector_038_Floor being ready before playing
+[2026.12.16-10.29.24:492][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_039_Ceiling.SM_Sector_039_Ceiling being ready before playing
+[2026.12.16-10.29.24:511][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_039_Floor.SM_Sector_039_Floor being ready before playing
+[2026.12.16-10.29.24:531][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_040_Ceiling.SM_Sector_040_Ceiling being ready before playing
+[2026.12.16-10.29.24:550][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_040_Floor.SM_Sector_040_Floor being ready before playing
+[2026.12.16-10.29.24:569][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_041_Ceiling.SM_Sector_041_Ceiling being ready before playing
+[2026.12.16-10.29.24:589][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_041_Floor.SM_Sector_041_Floor being ready before playing
+[2026.12.16-10.29.24:608][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_042_Ceiling.SM_Sector_042_Ceiling being ready before playing
+[2026.12.16-10.29.24:626][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_042_Floor.SM_Sector_042_Floor being ready before playing
+[2026.12.16-10.29.24:646][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_043_Ceiling.SM_Sector_043_Ceiling being ready before playing
+[2026.12.16-10.29.24:665][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_043_Floor.SM_Sector_043_Floor being ready before playing
+[2026.12.16-10.29.24:685][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_044_Ceiling.SM_Sector_044_Ceiling being ready before playing
+[2026.12.16-10.29.24:704][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_044_Floor.SM_Sector_044_Floor being ready before playing
+[2026.12.16-10.29.24:723][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_045_Ceiling.SM_Sector_045_Ceiling being ready before playing
+[2026.12.16-10.29.24:742][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_046_Ceiling.SM_Sector_046_Ceiling being ready before playing
+[2026.12.16-10.29.24:762][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_047_Ceiling.SM_Sector_047_Ceiling being ready before playing
+[2026.12.16-10.29.24:781][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_047_Floor.SM_Sector_047_Floor being ready before playing
+[2026.12.16-10.29.24:800][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_048_Ceiling.SM_Sector_048_Ceiling being ready before playing
+[2026.12.16-10.29.24:820][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_048_Floor.SM_Sector_048_Floor being ready before playing
+[2026.12.16-10.29.24:840][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_049_Ceiling.SM_Sector_049_Ceiling being ready before playing
+[2026.12.16-10.29.24:860][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_049_Floor.SM_Sector_049_Floor being ready before playing
+[2026.12.16-10.29.24:879][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_050_Ceiling.SM_Sector_050_Ceiling being ready before playing
+[2026.12.16-10.29.24:898][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_051_Ceiling.SM_Sector_051_Ceiling being ready before playing
+[2026.12.16-10.29.24:917][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_051_Floor.SM_Sector_051_Floor being ready before playing
+[2026.12.16-10.29.24:936][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_052_Ceiling.SM_Sector_052_Ceiling being ready before playing
+[2026.12.16-10.29.24:955][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_052_Floor.SM_Sector_052_Floor being ready before playing
+[2026.12.16-10.29.24:974][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_053_Ceiling.SM_Sector_053_Ceiling being ready before playing
+[2026.12.16-10.29.24:994][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_053_Floor.SM_Sector_053_Floor being ready before playing
+[2026.12.16-10.29.25:013][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_054_Ceiling.SM_Sector_054_Ceiling being ready before playing
+[2026.12.16-10.29.25:032][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_054_Floor.SM_Sector_054_Floor being ready before playing
+[2026.12.16-10.29.25:052][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_055_Ceiling.SM_Sector_055_Ceiling being ready before playing
+[2026.12.16-10.29.25:071][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_055_Floor.SM_Sector_055_Floor being ready before playing
+[2026.12.16-10.29.25:090][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_056_Ceiling.SM_Sector_056_Ceiling being ready before playing
+[2026.12.16-10.29.25:109][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_057_Ceiling.SM_Sector_057_Ceiling being ready before playing
+[2026.12.16-10.29.25:128][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_058_Ceiling.SM_Sector_058_Ceiling being ready before playing
+[2026.12.16-10.29.25:147][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_059_Ceiling.SM_Sector_059_Ceiling being ready before playing
+[2026.12.16-10.29.25:167][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_059_Floor.SM_Sector_059_Floor being ready before playing
+[2026.12.16-10.29.25:185][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_060_Ceiling.SM_Sector_060_Ceiling being ready before playing
+[2026.12.16-10.29.25:204][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_060_Floor.SM_Sector_060_Floor being ready before playing
+[2026.12.16-10.29.25:224][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_061_Ceiling.SM_Sector_061_Ceiling being ready before playing
+[2026.12.16-10.29.25:242][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_061_Floor.SM_Sector_061_Floor being ready before playing
+[2026.12.16-10.29.25:261][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_062_Ceiling.SM_Sector_062_Ceiling being ready before playing
+[2026.12.16-10.29.25:286][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_063_Ceiling.SM_Sector_063_Ceiling being ready before playing
+[2026.12.16-10.29.25:300][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_063_Floor.SM_Sector_063_Floor being ready before playing
+[2026.12.16-10.29.25:320][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_064_Ceiling.SM_Sector_064_Ceiling being ready before playing
+[2026.12.16-10.29.25:339][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_064_Floor.SM_Sector_064_Floor being ready before playing
+[2026.12.16-10.29.25:356][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_065_Ceiling.SM_Sector_065_Ceiling being ready before playing
+[2026.12.16-10.29.25:375][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_065_Floor.SM_Sector_065_Floor being ready before playing
+[2026.12.16-10.29.25:395][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_066_Ceiling.SM_Sector_066_Ceiling being ready before playing
+[2026.12.16-10.29.25:414][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_066_Floor.SM_Sector_066_Floor being ready before playing
+[2026.12.16-10.29.25:434][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_067_Ceiling.SM_Sector_067_Ceiling being ready before playing
+[2026.12.16-10.29.25:454][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_067_Floor.SM_Sector_067_Floor being ready before playing
+[2026.12.16-10.29.25:472][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_068_Ceiling.SM_Sector_068_Ceiling being ready before playing
+[2026.12.16-10.29.25:491][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_069_Ceiling.SM_Sector_069_Ceiling being ready before playing
+[2026.12.16-10.29.25:511][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_069_Floor.SM_Sector_069_Floor being ready before playing
+[2026.12.16-10.29.25:530][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_070_Ceiling.SM_Sector_070_Ceiling being ready before playing
+[2026.12.16-10.29.25:549][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_071_Ceiling.SM_Sector_071_Ceiling being ready before playing
+[2026.12.16-10.29.25:568][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_072_Ceiling.SM_Sector_072_Ceiling being ready before playing
+[2026.12.16-10.29.25:588][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_073_Ceiling.SM_Sector_073_Ceiling being ready before playing
+[2026.12.16-10.29.25:607][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_074_Ceiling.SM_Sector_074_Ceiling being ready before playing
+[2026.12.16-10.29.25:627][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_075_Ceiling.SM_Sector_075_Ceiling being ready before playing
+[2026.12.16-10.29.25:646][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_076_Ceiling.SM_Sector_076_Ceiling being ready before playing
+[2026.12.16-10.29.25:665][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_077_Ceiling.SM_Sector_077_Ceiling being ready before playing
+[2026.12.16-10.29.25:684][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_078_Ceiling.SM_Sector_078_Ceiling being ready before playing
+[2026.12.16-10.29.25:701][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_079_Ceiling.SM_Sector_079_Ceiling being ready before playing
+[2026.12.16-10.29.25:721][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_079_Floor.SM_Sector_079_Floor being ready before playing
+[2026.12.16-10.29.25:740][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_080_Ceiling.SM_Sector_080_Ceiling being ready before playing
+[2026.12.16-10.29.25:759][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_080_Floor.SM_Sector_080_Floor being ready before playing
+[2026.12.16-10.29.25:778][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_081_Floor.SM_Sector_081_Floor being ready before playing
+[2026.12.16-10.29.25:797][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_082_Floor.SM_Sector_082_Floor being ready before playing
+[2026.12.16-10.29.25:816][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_083_Floor.SM_Sector_083_Floor being ready before playing
+[2026.12.16-10.29.25:835][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_084_Floor.SM_Sector_084_Floor being ready before playing
+[2026.12.16-10.29.25:854][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_085_Floor.SM_Sector_085_Floor being ready before playing
+[2026.12.16-10.29.25:873][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_086_Floor.SM_Sector_086_Floor being ready before playing
+[2026.12.16-10.29.25:892][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_087_Floor.SM_Sector_087_Floor being ready before playing
+[2026.12.16-10.29.25:912][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_088_Floor.SM_Sector_088_Floor being ready before playing
+[2026.12.16-10.29.25:930][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_089_Floor.SM_Sector_089_Floor being ready before playing
+[2026.12.16-10.29.25:950][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_090_Ceiling.SM_Sector_090_Ceiling being ready before playing
+[2026.12.16-10.29.25:969][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_090_Floor.SM_Sector_090_Floor being ready before playing
+[2026.12.16-10.29.25:988][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_091_Ceiling.SM_Sector_091_Ceiling being ready before playing
+[2026.12.16-10.29.26:008][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_091_Floor.SM_Sector_091_Floor being ready before playing
+[2026.12.16-10.29.26:027][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_092_Floor.SM_Sector_092_Floor being ready before playing
+[2026.12.16-10.29.26:046][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_093_Ceiling.SM_Sector_093_Ceiling being ready before playing
+[2026.12.16-10.29.26:064][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_093_Floor.SM_Sector_093_Floor being ready before playing
+[2026.12.16-10.29.26:084][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_094_Ceiling.SM_Sector_094_Ceiling being ready before playing
+[2026.12.16-10.29.26:104][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_094_Floor.SM_Sector_094_Floor being ready before playing
+[2026.12.16-10.29.26:123][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_095_Ceiling.SM_Sector_095_Ceiling being ready before playing
+[2026.12.16-10.29.26:141][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_095_Floor.SM_Sector_095_Floor being ready before playing
+[2026.12.16-10.29.26:162][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_096_Ceiling.SM_Sector_096_Ceiling being ready before playing
+[2026.12.16-10.29.26:180][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_096_Floor.SM_Sector_096_Floor being ready before playing
+[2026.12.16-10.29.26:198][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_097_Ceiling.SM_Sector_097_Ceiling being ready before playing
+[2026.12.16-10.29.26:216][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_098_Ceiling.SM_Sector_098_Ceiling being ready before playing
+[2026.12.16-10.29.26:234][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_099_Ceiling.SM_Sector_099_Ceiling being ready before playing
+[2026.12.16-10.29.26:254][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_099_Floor.SM_Sector_099_Floor being ready before playing
+[2026.12.16-10.29.26:272][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_100_Ceiling.SM_Sector_100_Ceiling being ready before playing
+[2026.12.16-10.29.26:290][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_100_Floor.SM_Sector_100_Floor being ready before playing
+[2026.12.16-10.29.26:309][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_101_Ceiling.SM_Sector_101_Ceiling being ready before playing
+[2026.12.16-10.29.26:328][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_101_Floor.SM_Sector_101_Floor being ready before playing
+[2026.12.16-10.29.26:348][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_102_Ceiling.SM_Sector_102_Ceiling being ready before playing
+[2026.12.16-10.29.26:368][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_102_Floor.SM_Sector_102_Floor being ready before playing
+[2026.12.16-10.29.26:388][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_103_Ceiling.SM_Sector_103_Ceiling being ready before playing
+[2026.12.16-10.29.26:408][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_103_Floor.SM_Sector_103_Floor being ready before playing
+[2026.12.16-10.29.26:427][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_104_Ceiling.SM_Sector_104_Ceiling being ready before playing
+[2026.12.16-10.29.26:447][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_104_Floor.SM_Sector_104_Floor being ready before playing
+[2026.12.16-10.29.26:466][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_105_Ceiling.SM_Sector_105_Ceiling being ready before playing
+[2026.12.16-10.29.26:486][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_105_Floor.SM_Sector_105_Floor being ready before playing
+[2026.12.16-10.29.26:509][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_106_Ceiling.SM_Sector_106_Ceiling being ready before playing
+[2026.12.16-10.29.26:528][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_106_Floor.SM_Sector_106_Floor being ready before playing
+[2026.12.16-10.29.26:550][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_107_Ceiling.SM_Sector_107_Ceiling being ready before playing
+[2026.12.16-10.29.26:569][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_107_Floor.SM_Sector_107_Floor being ready before playing
+[2026.12.16-10.29.26:590][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_108_Ceiling.SM_Sector_108_Ceiling being ready before playing
+[2026.12.16-10.29.26:610][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_109_Ceiling.SM_Sector_109_Ceiling being ready before playing
+[2026.12.16-10.29.26:631][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_109_Floor.SM_Sector_109_Floor being ready before playing
+[2026.12.16-10.29.26:650][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_110_Ceiling.SM_Sector_110_Ceiling being ready before playing
+[2026.12.16-10.29.26:670][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_110_Floor.SM_Sector_110_Floor being ready before playing
+[2026.12.16-10.29.26:690][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_111_Ceiling.SM_Sector_111_Ceiling being ready before playing
+[2026.12.16-10.29.26:709][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_111_Floor.SM_Sector_111_Floor being ready before playing
+[2026.12.16-10.29.26:729][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_112_Ceiling.SM_Sector_112_Ceiling being ready before playing
+[2026.12.16-10.29.26:749][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_112_Floor.SM_Sector_112_Floor being ready before playing
+[2026.12.16-10.29.26:768][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_113_Ceiling.SM_Sector_113_Ceiling being ready before playing
+[2026.12.16-10.29.26:789][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_113_Floor.SM_Sector_113_Floor being ready before playing
+[2026.12.16-10.29.26:809][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_114_Ceiling.SM_Sector_114_Ceiling being ready before playing
+[2026.12.16-10.29.26:830][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_114_Floor.SM_Sector_114_Floor being ready before playing
+[2026.12.16-10.29.26:850][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_115_Ceiling.SM_Sector_115_Ceiling being ready before playing
+[2026.12.16-10.29.26:871][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_116_Ceiling.SM_Sector_116_Ceiling being ready before playing
+[2026.12.16-10.29.26:891][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_116_Floor.SM_Sector_116_Floor being ready before playing
+[2026.12.16-10.29.26:912][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_117_Ceiling.SM_Sector_117_Ceiling being ready before playing
+[2026.12.16-10.29.26:932][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_117_Floor.SM_Sector_117_Floor being ready before playing
+[2026.12.16-10.29.26:950][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_118_Ceiling.SM_Sector_118_Ceiling being ready before playing
+[2026.12.16-10.29.26:966][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_118_Floor.SM_Sector_118_Floor being ready before playing
+[2026.12.16-10.29.26:986][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_119_Ceiling.SM_Sector_119_Ceiling being ready before playing
+[2026.12.16-10.29.27:006][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_119_Floor.SM_Sector_119_Floor being ready before playing
+[2026.12.16-10.29.27:025][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_120_Ceiling.SM_Sector_120_Ceiling being ready before playing
+[2026.12.16-10.29.27:046][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_120_Floor.SM_Sector_120_Floor being ready before playing
+[2026.12.16-10.29.27:062][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_121_Ceiling.SM_Sector_121_Ceiling being ready before playing
+[2026.12.16-10.29.27:079][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_122_Ceiling.SM_Sector_122_Ceiling being ready before playing
+[2026.12.16-10.29.27:096][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_122_Floor.SM_Sector_122_Floor being ready before playing
+[2026.12.16-10.29.27:115][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_123_Ceiling.SM_Sector_123_Ceiling being ready before playing
+[2026.12.16-10.29.27:133][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_123_Floor.SM_Sector_123_Floor being ready before playing
+[2026.12.16-10.29.27:151][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_124_Ceiling.SM_Sector_124_Ceiling being ready before playing
+[2026.12.16-10.29.27:169][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_125_Ceiling.SM_Sector_125_Ceiling being ready before playing
+[2026.12.16-10.29.27:189][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_126_Ceiling.SM_Sector_126_Ceiling being ready before playing
+[2026.12.16-10.29.27:208][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_127_Ceiling.SM_Sector_127_Ceiling being ready before playing
+[2026.12.16-10.29.27:227][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_127_Floor.SM_Sector_127_Floor being ready before playing
+[2026.12.16-10.29.27:246][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_128_Ceiling.SM_Sector_128_Ceiling being ready before playing
+[2026.12.16-10.29.27:265][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_129_Ceiling.SM_Sector_129_Ceiling being ready before playing
+[2026.12.16-10.29.27:285][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_129_Floor.SM_Sector_129_Floor being ready before playing
+[2026.12.16-10.29.27:304][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_130_Ceiling.SM_Sector_130_Ceiling being ready before playing
+[2026.12.16-10.29.27:324][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_130_Floor.SM_Sector_130_Floor being ready before playing
+[2026.12.16-10.29.27:342][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_131_Ceiling.SM_Sector_131_Ceiling being ready before playing
+[2026.12.16-10.29.27:361][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_131_Floor.SM_Sector_131_Floor being ready before playing
+[2026.12.16-10.29.27:381][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_132_Ceiling.SM_Sector_132_Ceiling being ready before playing
+[2026.12.16-10.29.27:399][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_132_Floor.SM_Sector_132_Floor being ready before playing
+[2026.12.16-10.29.27:416][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_133_Ceiling.SM_Sector_133_Ceiling being ready before playing
+[2026.12.16-10.29.27:436][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_133_Floor.SM_Sector_133_Floor being ready before playing
+[2026.12.16-10.29.27:455][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_134_Ceiling.SM_Sector_134_Ceiling being ready before playing
+[2026.12.16-10.29.27:474][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_134_Floor.SM_Sector_134_Floor being ready before playing
+[2026.12.16-10.29.27:493][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_135_Ceiling.SM_Sector_135_Ceiling being ready before playing
+[2026.12.16-10.29.27:511][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_135_Floor.SM_Sector_135_Floor being ready before playing
+[2026.12.16-10.29.27:530][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_136_Ceiling.SM_Sector_136_Ceiling being ready before playing
+[2026.12.16-10.29.27:549][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_136_Floor.SM_Sector_136_Floor being ready before playing
+[2026.12.16-10.29.27:568][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_137_Ceiling.SM_Sector_137_Ceiling being ready before playing
+[2026.12.16-10.29.27:587][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_137_Floor.SM_Sector_137_Floor being ready before playing
+[2026.12.16-10.29.27:605][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_138_Ceiling.SM_Sector_138_Ceiling being ready before playing
+[2026.12.16-10.29.27:624][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_138_Floor.SM_Sector_138_Floor being ready before playing
+[2026.12.16-10.29.27:643][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_139_Ceiling.SM_Sector_139_Ceiling being ready before playing
+[2026.12.16-10.29.27:662][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_139_Floor.SM_Sector_139_Floor being ready before playing
+[2026.12.16-10.29.27:681][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_140_Ceiling.SM_Sector_140_Ceiling being ready before playing
+[2026.12.16-10.29.27:700][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_140_Floor.SM_Sector_140_Floor being ready before playing
+[2026.12.16-10.29.27:719][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_141_Ceiling.SM_Sector_141_Ceiling being ready before playing
+[2026.12.16-10.29.27:737][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_142_Ceiling.SM_Sector_142_Ceiling being ready before playing
+[2026.12.16-10.29.27:755][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_142_Floor.SM_Sector_142_Floor being ready before playing
+[2026.12.16-10.29.27:772][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_143_Ceiling.SM_Sector_143_Ceiling being ready before playing
+[2026.12.16-10.29.27:790][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_143_Floor.SM_Sector_143_Floor being ready before playing
+[2026.12.16-10.29.27:809][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_144_Ceiling.SM_Sector_144_Ceiling being ready before playing
+[2026.12.16-10.29.27:828][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_145_Ceiling.SM_Sector_145_Ceiling being ready before playing
+[2026.12.16-10.29.27:847][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_145_Floor.SM_Sector_145_Floor being ready before playing
+[2026.12.16-10.29.27:865][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_146_Ceiling.SM_Sector_146_Ceiling being ready before playing
+[2026.12.16-10.29.27:885][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_146_Floor.SM_Sector_146_Floor being ready before playing
+[2026.12.16-10.29.27:904][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_147_Ceiling.SM_Sector_147_Ceiling being ready before playing
+[2026.12.16-10.29.27:923][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_147_Floor.SM_Sector_147_Floor being ready before playing
+[2026.12.16-10.29.27:941][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_148_Ceiling.SM_Sector_148_Ceiling being ready before playing
+[2026.12.16-10.29.27:960][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_148_Floor.SM_Sector_148_Floor being ready before playing
+[2026.12.16-10.29.27:979][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_149_Ceiling.SM_Sector_149_Ceiling being ready before playing
+[2026.12.16-10.29.27:999][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_150_Ceiling.SM_Sector_150_Ceiling being ready before playing
+[2026.12.16-10.29.28:017][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_151_Ceiling.SM_Sector_151_Ceiling being ready before playing
+[2026.12.16-10.29.28:035][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_152_Ceiling.SM_Sector_152_Ceiling being ready before playing
+[2026.12.16-10.29.28:053][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_153_Ceiling.SM_Sector_153_Ceiling being ready before playing
+[2026.12.16-10.29.28:071][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_153_Floor.SM_Sector_153_Floor being ready before playing
+[2026.12.16-10.29.28:089][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_154_Ceiling.SM_Sector_154_Ceiling being ready before playing
+[2026.12.16-10.29.28:108][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_154_Floor.SM_Sector_154_Floor being ready before playing
+[2026.12.16-10.29.28:127][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_155_Ceiling.SM_Sector_155_Ceiling being ready before playing
+[2026.12.16-10.29.28:146][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_155_Floor.SM_Sector_155_Floor being ready before playing
+[2026.12.16-10.29.28:164][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_156_Ceiling.SM_Sector_156_Ceiling being ready before playing
+[2026.12.16-10.29.28:183][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_156_Floor.SM_Sector_156_Floor being ready before playing
+[2026.12.16-10.29.28:201][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_157_Ceiling.SM_Sector_157_Ceiling being ready before playing
+[2026.12.16-10.29.28:220][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_157_Floor.SM_Sector_157_Floor being ready before playing
+[2026.12.16-10.29.28:239][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_158_Ceiling.SM_Sector_158_Ceiling being ready before playing
+[2026.12.16-10.29.28:258][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_158_Floor.SM_Sector_158_Floor being ready before playing
+[2026.12.16-10.29.28:276][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_159_Ceiling.SM_Sector_159_Ceiling being ready before playing
+[2026.12.16-10.29.28:295][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_159_Floor.SM_Sector_159_Floor being ready before playing
+[2026.12.16-10.29.28:314][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_160_Ceiling.SM_Sector_160_Ceiling being ready before playing
+[2026.12.16-10.29.28:332][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_160_Floor.SM_Sector_160_Floor being ready before playing
+[2026.12.16-10.29.28:350][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_161_Ceiling.SM_Sector_161_Ceiling being ready before playing
+[2026.12.16-10.29.28:368][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_161_Floor.SM_Sector_161_Floor being ready before playing
+[2026.12.16-10.29.28:386][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_162_Ceiling.SM_Sector_162_Ceiling being ready before playing
+[2026.12.16-10.29.28:402][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_162_Floor.SM_Sector_162_Floor being ready before playing
+[2026.12.16-10.29.28:422][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_163_Ceiling.SM_Sector_163_Ceiling being ready before playing
+[2026.12.16-10.29.28:441][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_163_Floor.SM_Sector_163_Floor being ready before playing
+[2026.12.16-10.29.28:459][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_164_Ceiling.SM_Sector_164_Ceiling being ready before playing
+[2026.12.16-10.29.28:479][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_164_Floor.SM_Sector_164_Floor being ready before playing
+[2026.12.16-10.29.28:498][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_165_Ceiling.SM_Sector_165_Ceiling being ready before playing
+[2026.12.16-10.29.28:516][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_165_Floor.SM_Sector_165_Floor being ready before playing
+[2026.12.16-10.29.28:534][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_166_Ceiling.SM_Sector_166_Ceiling being ready before playing
+[2026.12.16-10.29.28:554][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_166_Floor.SM_Sector_166_Floor being ready before playing
+[2026.12.16-10.29.28:573][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_167_Ceiling.SM_Sector_167_Ceiling being ready before playing
+[2026.12.16-10.29.28:592][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_167_Floor.SM_Sector_167_Floor being ready before playing
+[2026.12.16-10.29.28:611][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_168_Ceiling.SM_Sector_168_Ceiling being ready before playing
+[2026.12.16-10.29.28:631][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_168_Floor.SM_Sector_168_Floor being ready before playing
+[2026.12.16-10.29.28:649][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_169_Ceiling.SM_Sector_169_Ceiling being ready before playing
+[2026.12.16-10.29.28:667][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_169_Floor.SM_Sector_169_Floor being ready before playing
+[2026.12.16-10.29.28:685][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_170_Ceiling.SM_Sector_170_Ceiling being ready before playing
+[2026.12.16-10.29.28:703][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_170_Floor.SM_Sector_170_Floor being ready before playing
+[2026.12.16-10.29.28:721][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_171_Ceiling.SM_Sector_171_Ceiling being ready before playing
+[2026.12.16-10.29.28:740][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_171_Floor.SM_Sector_171_Floor being ready before playing
+[2026.12.16-10.29.28:759][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_172_Ceiling.SM_Sector_172_Ceiling being ready before playing
+[2026.12.16-10.29.28:777][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_172_Floor.SM_Sector_172_Floor being ready before playing
+[2026.12.16-10.29.28:796][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_173_Ceiling.SM_Sector_173_Ceiling being ready before playing
+[2026.12.16-10.29.28:815][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_173_Floor.SM_Sector_173_Floor being ready before playing
+[2026.12.16-10.29.28:834][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_174_Ceiling.SM_Sector_174_Ceiling being ready before playing
+[2026.12.16-10.29.28:852][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_174_Floor.SM_Sector_174_Floor being ready before playing
+[2026.12.16-10.29.28:872][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_175_Ceiling.SM_Sector_175_Ceiling being ready before playing
+[2026.12.16-10.29.28:891][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_175_Floor.SM_Sector_175_Floor being ready before playing
+[2026.12.16-10.29.28:909][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_176_Ceiling.SM_Sector_176_Ceiling being ready before playing
+[2026.12.16-10.29.28:929][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_176_Floor.SM_Sector_176_Floor being ready before playing
+[2026.12.16-10.29.28:948][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_177_Ceiling.SM_Sector_177_Ceiling being ready before playing
+[2026.12.16-10.29.28:963][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_177_Floor.SM_Sector_177_Floor being ready before playing
+[2026.12.16-10.29.28:978][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_178_Ceiling.SM_Sector_178_Ceiling being ready before playing
+[2026.12.16-10.29.28:995][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Wall_Opaque.SM_Wall_Opaque being ready before playing
+[2026.12.16-10.29.29:010][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_011_Floor.SM_Sector_011_Floor being ready before playing
+[2026.12.16-10.29.29:025][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_068_Floor.SM_Sector_068_Floor being ready before playing
+[2026.12.16-10.29.29:041][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_098_Floor.SM_Sector_098_Floor being ready before playing
+[2026.12.16-10.29.29:056][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_015_Ceiling.SM_Sector_015_Ceiling being ready before playing
+[2026.12.16-10.29.29:071][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_016_Ceiling.SM_Sector_016_Ceiling being ready before playing
+[2026.12.16-10.29.29:086][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_019_Ceiling.SM_Sector_019_Ceiling being ready before playing
+[2026.12.16-10.29.29:102][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_020_Ceiling.SM_Sector_020_Ceiling being ready before playing
+[2026.12.16-10.29.29:117][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_021_Ceiling.SM_Sector_021_Ceiling being ready before playing
+[2026.12.16-10.29.29:134][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_022_Ceiling.SM_Sector_022_Ceiling being ready before playing
+[2026.12.16-10.29.29:149][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_023_Ceiling.SM_Sector_023_Ceiling being ready before playing
+[2026.12.16-10.29.29:164][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_024_Ceiling.SM_Sector_024_Ceiling being ready before playing
+[2026.12.16-10.29.29:180][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_025_Ceiling.SM_Sector_025_Ceiling being ready before playing
+[2026.12.16-10.29.29:196][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_028_Ceiling.SM_Sector_028_Ceiling being ready before playing
+[2026.12.16-10.29.29:212][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_029_Ceiling.SM_Sector_029_Ceiling being ready before playing
+[2026.12.16-10.29.29:228][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_030_Ceiling.SM_Sector_030_Ceiling being ready before playing
+[2026.12.16-10.29.29:244][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_031_Ceiling.SM_Sector_031_Ceiling being ready before playing
+[2026.12.16-10.29.29:259][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_032_Ceiling.SM_Sector_032_Ceiling being ready before playing
+[2026.12.16-10.29.29:275][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_033_Ceiling.SM_Sector_033_Ceiling being ready before playing
+[2026.12.16-10.29.29:291][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_034_Ceiling.SM_Sector_034_Ceiling being ready before playing
+[2026.12.16-10.29.29:306][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_035_Ceiling.SM_Sector_035_Ceiling being ready before playing
+[2026.12.16-10.29.29:321][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_036_Ceiling.SM_Sector_036_Ceiling being ready before playing
+[2026.12.16-10.29.29:338][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_015_Floor.SM_Sector_015_Floor being ready before playing
+[2026.12.16-10.29.29:353][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_025_Floor.SM_Sector_025_Floor being ready before playing
+[2026.12.16-10.29.29:369][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_028_Floor.SM_Sector_028_Floor being ready before playing
+[2026.12.16-10.29.29:384][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_029_Floor.SM_Sector_029_Floor being ready before playing
+[2026.12.16-10.29.29:401][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_030_Floor.SM_Sector_030_Floor being ready before playing
+[2026.12.16-10.29.29:416][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_031_Floor.SM_Sector_031_Floor being ready before playing
+[2026.12.16-10.29.29:432][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_033_Floor.SM_Sector_033_Floor being ready before playing
+[2026.12.16-10.29.29:448][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_034_Floor.SM_Sector_034_Floor being ready before playing
+[2026.12.16-10.29.29:464][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_035_Floor.SM_Sector_035_Floor being ready before playing
+[2026.12.16-10.29.29:479][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_036_Floor.SM_Sector_036_Floor being ready before playing
+[2026.12.16-10.29.29:495][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_045_Floor.SM_Sector_045_Floor being ready before playing
+[2026.12.16-10.29.29:511][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_046_Floor.SM_Sector_046_Floor being ready before playing
+[2026.12.16-10.29.29:526][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_050_Floor.SM_Sector_050_Floor being ready before playing
+[2026.12.16-10.29.29:541][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_056_Floor.SM_Sector_056_Floor being ready before playing
+[2026.12.16-10.29.29:557][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_057_Floor.SM_Sector_057_Floor being ready before playing
+[2026.12.16-10.29.29:573][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_058_Floor.SM_Sector_058_Floor being ready before playing
+[2026.12.16-10.29.29:588][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_062_Floor.SM_Sector_062_Floor being ready before playing
+[2026.12.16-10.29.29:604][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_149_Floor.SM_Sector_149_Floor being ready before playing
+[2026.12.16-10.29.29:619][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_150_Floor.SM_Sector_150_Floor being ready before playing
+[2026.12.16-10.29.29:635][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_151_Floor.SM_Sector_151_Floor being ready before playing
+[2026.12.16-10.29.29:651][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_152_Floor.SM_Sector_152_Floor being ready before playing
+[2026.12.16-10.29.29:666][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_178_Floor.SM_Sector_178_Floor being ready before playing
+[2026.12.16-10.29.29:681][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_070_Floor.SM_Sector_070_Floor being ready before playing
+[2026.12.16-10.29.29:696][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_071_Floor.SM_Sector_071_Floor being ready before playing
+[2026.12.16-10.29.29:712][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_072_Floor.SM_Sector_072_Floor being ready before playing
+[2026.12.16-10.29.29:728][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_073_Floor.SM_Sector_073_Floor being ready before playing
+[2026.12.16-10.29.29:742][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_074_Floor.SM_Sector_074_Floor being ready before playing
+[2026.12.16-10.29.29:758][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_075_Floor.SM_Sector_075_Floor being ready before playing
+[2026.12.16-10.29.29:774][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_076_Floor.SM_Sector_076_Floor being ready before playing
+[2026.12.16-10.29.29:789][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_077_Floor.SM_Sector_077_Floor being ready before playing
+[2026.12.16-10.29.29:805][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_078_Floor.SM_Sector_078_Floor being ready before playing
+[2026.12.16-10.29.29:820][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_121_Floor.SM_Sector_121_Floor being ready before playing
+[2026.12.16-10.29.29:836][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_124_Floor.SM_Sector_124_Floor being ready before playing
+[2026.12.16-10.29.29:851][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_125_Floor.SM_Sector_125_Floor being ready before playing
+[2026.12.16-10.29.29:866][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_126_Floor.SM_Sector_126_Floor being ready before playing
+[2026.12.16-10.29.29:881][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_128_Floor.SM_Sector_128_Floor being ready before playing
+[2026.12.16-10.29.29:895][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_081_Ceiling.SM_Sector_081_Ceiling being ready before playing
+[2026.12.16-10.29.29:911][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_082_Ceiling.SM_Sector_082_Ceiling being ready before playing
+[2026.12.16-10.29.29:926][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_083_Ceiling.SM_Sector_083_Ceiling being ready before playing
+[2026.12.16-10.29.29:941][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_084_Ceiling.SM_Sector_084_Ceiling being ready before playing
+[2026.12.16-10.29.29:955][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_085_Ceiling.SM_Sector_085_Ceiling being ready before playing
+[2026.12.16-10.29.29:970][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_086_Ceiling.SM_Sector_086_Ceiling being ready before playing
+[2026.12.16-10.29.29:986][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_087_Ceiling.SM_Sector_087_Ceiling being ready before playing
+[2026.12.16-10.29.30:000][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_088_Ceiling.SM_Sector_088_Ceiling being ready before playing
+[2026.12.16-10.29.30:016][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_089_Ceiling.SM_Sector_089_Ceiling being ready before playing
+[2026.12.16-10.29.30:032][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_092_Ceiling.SM_Sector_092_Ceiling being ready before playing
+[2026.12.16-10.29.30:047][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_097_Floor.SM_Sector_097_Floor being ready before playing
+[2026.12.16-10.29.30:063][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_108_Floor.SM_Sector_108_Floor being ready before playing
+[2026.12.16-10.29.30:078][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_115_Floor.SM_Sector_115_Floor being ready before playing
+[2026.12.16-10.29.30:094][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_144_Floor.SM_Sector_144_Floor being ready before playing
+[2026.12.16-10.29.30:110][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L30_Assets/Meshes/SM_Sector_141_Floor.SM_Sector_141_Floor being ready before playing
+[2026.12.16-10.29.30:125][  0]LogWorld: Bringing World /Game/Maps/L30.L30 up for play (max tick rate 0) at 2026.12.16-04.29.23
+[2026.12.16-10.29.30:141][  0]LogWorld: Bringing up level for play took: 0.134889
+[2026.12.16-10.29.30:156][  0]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.16-10.29.30:172][  0]LogLoad: Took 1.175517 seconds to LoadMap(/Game/Maps/L30)
+[2026.12.16-10.29.30:188][  0]LogGlobalStatus: UEngine::LoadMap Load map complete /Game/Maps/L30
+[2026.12.16-10.29.30:204][  0]LogSlate: Took 0.000190 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' (155K)
+[2026.12.16-10.29.30:219][  0]LogAssetRegistry: Display: No AssetDiscovery cache present at F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityNext-Priest-ThrowCollect02/Intermediate/CachedAssetRegistryDiscovery.bin. AssetRegistry discovery of files will be uncached.
+[2026.12.16-10.29.30:235][  0]LogAssetRegistry: Display: Triggering cache save on discovery complete
+[2026.12.16-10.29.30:250][  0]LogAssetRegistry: Display: AssetDataGatherer spent 0.000s loading caches F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityNext-Priest-ThrowCollect02/Intermediate/CachedAssetRegistry_*.bin.
+[2026.12.16-10.29.30:266][  0]LogAssetRegistry: AssetRegistryGather time 1.8389s: AssetDataDiscovery 0.0000s, AssetDataGather 1.5246s, StoreResults 0.3143s. Wall time 7.2910s.
+	NumCachedDirectories 0. NumUncachedDirectories 2981. NumCachedFiles 0. NumUncachedFiles 27742.
+	BackgroundTickInterruptions 0.
+[2026.12.16-10.29.30:282][  0]LogInit: Display: Engine is initialized. Leaving FEngineLoop::Init()
+[2026.12.16-10.29.30:297][  0]LogLoad: (Engine Initialization) Total time: 18.05 seconds
+[2026.12.16-10.29.30:313][  0]LogInit: Adding external input plugin.
+[2026.12.16-10.29.30:328][  0]LogTemp: Display: Initialized cached source support for84 authored pickups from204 solid scenery records.
+[2026.12.16-10.29.30:344][  0]LogContentStreaming: Texture pool size now 1000 MB
+[2026.12.16-10.29.30:359][  0]LogCsvProfiler: Display: Metadata set : streamingpoolsizemb="1000"
+[2026.12.16-10.29.30:375][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.16-10.29.30:390][  0]LogAutomationController: Ignoring very large delta of 16863549.44 seconds in calls to FAutomationControllerManager::Tick() and not penalizing unresponsive tests
+[2026.12.16-10.29.30:406][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.16-10.29.30:422][  0]LogPython: Display: Running start-up script M:/Games/UE_5.6/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.12.16-10.29.30:438][  0]LogPython: registering <class 'ControlRigWorkflows.workflow_deformation_rig_preset.provider'>
+
+[2026.12.16-10.29.30:464][  0]LogPython: Display: Running start-up script M:/Games/UE_5.6/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 4.30 sec
+[2026.12.16-10.29.30:481][  1]t.MaxFPS = "60"
+[2026.12.16-10.29.30:500][  1]LogWindows: WindowsPlatformFeatures enabled
+[2026.12.16-10.29.30:542][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L30.
+[2026.12.16-10.29.30:592][  1]LogSlate: Took 0.000292 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' (155K)
+[2026.12.16-10.29.30:635][  1]LogAutomationController: Ignoring very large delta of 4.47 seconds in calls to FAutomationControllerManager::Tick() and not penalizing unresponsive tests
+[2026.12.16-10.29.31:245][  3]LogCore: Display: Tracing Screenshot "Review" taken with size: 800 x 500
+[2026.12.16-10.29.31:747][ 32]LogTemp: Display: Native WAD port review finished
+[2026.12.16-10.29.31:754][ 32]LogExit: Display: **** TestExit: Native WAD port review finished ****
+[2026.12.16-10.29.31:765][ 32]LogWindows: FPlatformMisc::RequestExit(1, FEngineLoop::Tick.GScopedTestExit)
+[2026.12.16-10.29.31:776][ 32]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)
+[2026.12.16-10.29.31:788][ 32]LogCore: Engine exit requested (reason: Win RequestExit)
