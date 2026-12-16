@@ -1,0 +1,116 @@
+{
+	"map": "/Game/Maps/L10",
+	"applied": true,
+	"passed": true,
+	"count": 18,
+	"actors": [
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_0",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_1",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_2",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_3",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_4",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_5",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_6",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_7",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_8",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_9",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_10",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_11",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_12",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_13",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_14",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_15",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_16",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		},
+		{
+			"actor": "/Game/Maps/L10.L10:PersistentLevel.NativeWadGuardian_17",
+			"before_armor": 0,
+			"before_profile": "(Name=\"Evil Knight\",SourceType=4080,MaxHealth=3000,RetreatHealth=300,MeleeDamage=400,MeleeDamageMask=1,MeleeDelayUpdates=10,RangedDelayUpdates=50,CollisionRadius=15.000000,CollisionHalfHeight=31.000000,SpriteSize=(X=77.000000,Y=62.000000),WalkSpeed=70.000000,UpdateTicks=7,RegenPerUpdate=1,MeleeRange=30.000000,VisionHalfAngle=90.000000,RailStart=(X=0.000000,Y=0.000000),RailEnd=(X=0.000000,Y=0.000000))",
+			"after_armor": 2
+		}
+	]
+}

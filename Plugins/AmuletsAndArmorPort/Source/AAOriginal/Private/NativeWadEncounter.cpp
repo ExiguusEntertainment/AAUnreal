@@ -85,6 +85,9 @@ ANativeWadGuardian::ANativeWadGuardian()
 
 void FWadEncounterProfile::ApplySourceRules()
 {
+    // CREDATA.H base Evil Knight wears plate. Old placed/pool profiles stored
+    // cloth; correct that rule without resetting health, identity or lifecycle.
+    if (SourceType == 4080) { ArmorClass = 2; }
     // Older boss imports stored only these exact names. Recover their source
     // rules without rewriting saved source IDs or actor/checkpoint tags.
     const int32 CombatType = SourceType == 0 && Name == TEXT("Exiguus") ? 1032
@@ -905,9 +908,9 @@ void ANativeWadGuardian::DropDefeatTreasure()
     const UNativeWadHudData* Catalog = UNativeWadHudData::LoadCatalog();
     const int32 OffsetX = uint16(FMath::Rand32()) % 6 - 3;
     const int32 OffsetY = uint16(FMath::Rand32()) % 6 - 3;
-    const FWadCreatureTreasure Treasure = ResolveWadCreatureTreasure(SourceType, uint16(FMath::Rand32()));
+    const uint16 TreasureRoll = uint16(FMath::Rand32());
     const TArray<FWadCreatureTreasure> Drops = bWasStolenFrom ? ResolveWadTreasureAfterTheft(SourceType)
-        : TArray<FWadCreatureTreasure>{Treasure, {Treasure.AdditionalItemType}};
+        : ResolveWadUnstolenTreasure(SourceType,TreasureRoll);
     for (const auto& DropData : Drops)
     {
         if (DropData.ItemType == 0) { continue; }
@@ -918,8 +921,8 @@ void ANativeWadGuardian::DropDefeatTreasure()
             continue;
         }
         FVector Position = GetActorLocation();
-        Position.X += OffsetX - (DropData.AmmoIndex != INDEX_NONE ? 2 : 0);
-        Position.Y += OffsetY;
+        Position.X += OffsetX + DropData.OffsetX - (DropData.AmmoIndex != INDEX_NONE ? 2 : 0);
+        Position.Y += OffsetY + DropData.OffsetY;
         Position.Z += Details->SpriteSize.Y * 0.5 - GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
         if (ANativeWadPickup* Drop = ANativeWadPickup::SpawnDropped(**Level, DropData.ItemType, Position))
         {

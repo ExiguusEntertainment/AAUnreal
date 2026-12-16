@@ -20,6 +20,8 @@ struct FWadCreatureTreasure
     // -1 means no source payload; recorded zero is a valid, distinct value.
     int32 AccessoryData = INDEX_NONE;
     int32 AdditionalItemType = 0; // Verified multi-item ordinary treasure (Jugurtha).
+    int32 OffsetX = 0;
+    int32 OffsetY = 0;
     bool HasAccessoryData() const { return AccessoryData >= 0 && AccessoryData <= MAX_uint16; }
 };
 
@@ -39,6 +41,9 @@ inline FWadCreatureTreasure ResolveWadCreatureTreasure(int32 SourceType, uint16 
     {
     case 1002: return {(Roll & 1) ? 102 : 362};
     case 1006: return (Roll & 1) ? FWadCreatureTreasure{373, INDEX_NONE, 0, 407} : FWadCreatureTreasure{104};
+    case 37866: return {104}; // CREDATA: TREASURE_TYPE_1_GOLD, not orange-wizard random treasure.
+    case 37883: return {234}; // Vitorix's ordinary companion page is resolved below.
+    case 1016: return {247}; // Elk has four offset pieces, resolved below.
     case 1008: return {147, 2, 6};
     case 1009: return {144, 0, 12};
     case 1011: return {Trojan[Roll % 12]};
@@ -62,6 +67,16 @@ inline FWadCreatureTreasure ResolveWadCreatureTreasure(int32 SourceType, uint16 
     // Momma Dragon's key is commented out. Packed-family restoration is separate.
     default: return {};
     }
+}
+
+inline TArray<FWadCreatureTreasure> ResolveWadUnstolenTreasure(int32 SourceType,uint16 Roll)
+{
+    // CRELOGIC.C multi-object ordinary death cases carry independent payloads.
+    if(SourceType==37883){return {{234},{373,INDEX_NONE,0,672}};}
+    if(SourceType==1016){return {{247,INDEX_NONE,0,INDEX_NONE,0,0,-2},
+        {247,INDEX_NONE,0,INDEX_NONE,0,2,0},{247,INDEX_NONE,0,INDEX_NONE,0,-2,0},{247,INDEX_NONE,0,INDEX_NONE,0,0,2}};}
+    const auto T=ResolveWadCreatureTreasure(SourceType,Roll);
+    return {T,{T.AdditionalItemType}};
 }
 
 // CRELOGIC.C CreatureStolenFrom is deliberately a different table from death

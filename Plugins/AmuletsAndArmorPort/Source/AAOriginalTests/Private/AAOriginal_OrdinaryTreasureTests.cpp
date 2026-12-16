@@ -101,11 +101,12 @@ bool FAAOriginalOrdinaryTreasureTables::RunTest(const FString& Parameters)
             || !Exact(3000, 101) || !Exact(3001, 102) || !Exact(3002, 102) || !Exact(3003, 101)
             || !Exact(4080, EvilKnight[Roll % 12]) || !Exact(50158, 417)) { return false; }
     }
-    for (int32 Type : {0, 1012, 1015, 1037, 37866, 37886})
+    for (int32 Type : {0, 1012, 1015, 1037, 37886})
     {
         TestEqual(TEXT("Source no-drop cases and unsupported identities gain no guessed treasure"),
             ResolveWadCreatureTreasure(Type, 1).ItemType, 0);
     }
+    TestEqual(TEXT("Packed wizard CREDATA gold treasure is not a no-drop case"),ResolveWadCreatureTreasure(37866,1).ItemType,104);
     TestTrue(TEXT("Elymas's full identity does not collapse to the Orange Wizard journal table"),
         ResolveWadCreatureTreasure(50158, 1).ItemType == 417 && ResolveWadCreatureTreasure(50158 & 0xfff, 1).ItemType == 373
             && ResolveWadCreatureTreasure(50158, 1).AccessoryData == INDEX_NONE
@@ -119,6 +120,62 @@ bool FAAOriginalOrdinaryTreasureTables::RunTest(const FString& Parameters)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalOrdinaryTreasureLives,
     "AAOriginal.WAD.Gameplay.OrdinaryTreasureLives",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalRemainingSourceTreasure,
+    "AAOriginal.WAD.Gameplay.RemainingSourceTreasure",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAAOriginalRemainingSourceTreasure::RunTest(const FString& Parameters)
+{
+    FString Data,Logic;const FString Root=FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor");
+    if(!FFileHelper::LoadFileToString(Data,*(Root/TEXT("Include/CREDATA.H")))
+        ||!FFileHelper::LoadFileToString(Logic,*(Root/TEXT("Source/CRELOGIC.C")))){return false;}
+    for(const auto& Pair:TArray<TPair<int32,FString>>{{1016,TEXT("TREASURE_TYPE_ELK")},{37866,TEXT("TREASURE_TYPE_1_GOLD")},{37883,TEXT("TREASURE_TYPE_VITORIX")}})
+    {
+        FRegexMatcher M(FRegexPattern(FString::Printf(TEXT("/\\*[^*]*\\*/\\s*(%d\\s*,[^}]+)"),Pair.Key)),Data);
+        if(!TestTrue(TEXT("Independent full-type source record"),M.FindNext())){return false;}
+        TArray<FString> Fields;M.GetCaptureGroup(1).ParseIntoArray(Fields,TEXT(","),true);for(auto& F:Fields){F.TrimStartAndEndInline();}
+        if(!TestTrue(TEXT("Source treasure field exists"),Fields.IsValidIndex(23))){return false;}
+        TestEqual(TEXT("Source full type maps to exact treasure branch"),Fields[23],Pair.Value);
+    }
+    const int32 ElkStart=Logic.Find(TEXT("case TREASURE_TYPE_ELK:"));const int32 ElkEnd=Logic.Find(TEXT("case TREASURE_TYPE_ELF_ARCHER:"),ESearchCase::CaseSensitive,ESearchDir::FromStart,ElkStart);
+    const FString ElkBody=Logic.Mid(ElkStart,ElkEnd-ElkStart);
+    for(const TCHAR* Exact:{TEXT("247, x, y-2, z"),TEXT("247, x+2, y, z"),TEXT("247, x-2, y, z"),TEXT("247, x, y+2, z")})
+    {TestTrue(TEXT("Original Elk placements retained independently"),ElkBody.Contains(Exact));}
+    const auto Elk=ResolveWadUnstolenTreasure(1016,0);TestEqual(TEXT("Four meat pieces"),Elk.Num(),4);
+    for(const auto& Drop:Elk){TestEqual(TEXT("Every Elk piece is original meat247"),Drop.ItemType,247);TestEqual(TEXT("Every Elk offset is exactly two units"),FMath::Abs(Drop.OffsetX)+FMath::Abs(Drop.OffsetY),2);}
+    const auto Vitorix=ResolveWadUnstolenTreasure(37883,0);TestEqual(TEXT("Vitorix has two independent objects"),Vitorix.Num(),2);
+    if(Vitorix.Num()!=2){return false;}TestEqual(TEXT("Vitorix mace"),Vitorix[0].ItemType,234);TestEqual(TEXT("Vitorix page item"),Vitorix[1].ItemType,373);TestEqual(TEXT("Vitorix page payload"),Vitorix[1].AccessoryData,672);
+    TestEqual(TEXT("Theft leaves only Vitorix's page"),ResolveWadTreasureAfterTheft(37883).Num(),1);
+    TestEqual(TEXT("Elk has nothing to steal"),ResolveWadStolenTreasure(1016,0),0);
+    TestEqual(TEXT("Packed wizard stolen gold matches its ordinary gold"),ResolveWadStolenTreasure(37866,1),104);
+    UWorld* World=UWorld::CreateWorld(EWorldType::Game,false);if(!World){return false;}ON_SCOPE_EXIT{World->DestroyWorld(false);};
+    auto* Level=World->SpawnActor<ANativeWadLevel>();if(!Level||!InstallTreasureFloor(*Level)){return false;}
+    for(int32 Type:{1016,37866,37883})
+    {
+        const int32 Before=OrdinaryDrops(*World).Num();auto* Enemy=World->SpawnActor<ANativeWadGuardian>(FVector(0,0,34),FRotator::ZeroRotator);
+        if(!Enemy){return false;}FWadEncounterProfile P;P.SourceType=Type;P.MaxHealth=1000;P.CollisionHalfHeight=32;
+        Enemy->Configure(nullptr,nullptr,nullptr,nullptr,nullptr,nullptr,P);Enemy->RestoreEncounterHealth(1000);
+        TestTrue(TEXT("Actual lethal hit invokes ordinary treasure"),Enemy->TakeHit(10000));
+        const auto Drops=OrdinaryDrops(*World);const int32 Expected=Type==1016?4:Type==37883?2:1;
+        TestEqual(TEXT("Actual actor creates every source ordinary object"),Drops.Num()-Before,Expected);
+        int32 Owned=0;bool Mace=false,Page=false;
+        for(auto* Drop:Drops)
+        {
+            if(Drop->GetOwner()!=Enemy){continue;}++Owned;
+            if(Type==1016){TestEqual(TEXT("Actual Elk drops are meat"),Drop->GetItemType(),247);}
+            if(Type==37866){TestEqual(TEXT("Actual packed wizard drop is gold"),Drop->GetItemType(),104);}
+            if(Type==37883)
+            {
+                Mace|=Drop->GetItemType()==234;
+                Page|=Drop->GetItemType()==373&&Drop->HasAccessoryData()&&Drop->GetAccessoryData()==672;
+            }
+        }
+        TestEqual(TEXT("Each spawned object retains its creature owner"),Owned,Expected);
+        if(Type==37883){TestTrue(TEXT("Actual Vitorix drop retains both mace and exact page payload"),Mace&&Page);}
+        Enemy->RestoreEncounterHealth(0);TestEqual(TEXT("Restoring dead state never duplicates treasure"),OrdinaryDrops(*World).Num(),Drops.Num());
+    }
+    return true;
+}
 
 bool FAAOriginalOrdinaryTreasureLives::RunTest(const FString& Parameters)
 {

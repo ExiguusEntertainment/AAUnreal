@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "scope": "Source armor and ordinary treasure milestones. Editor03 module/source inputs retained separately; other ongoing feature edits were not part of these checks. Final integrated packaging remains pending.",
+  "placed_armor": 28,
+  "pool_armor": 16,
+  "source_census_tests": {
+    "Armor01": {
+      "success": 1,
+      "failure": 0,
+      "drained": true,
+      "native_exit_zero": true
+    },
+    "RemainingTreasure01": {
+      "success": 1,
+      "failure": 0,
+      "drained": true,
+      "native_exit_zero": true
+    },
+    "TreasureCoverage01": {
+      "success": 1,
+      "failure": 0,
+      "drained": true,
+      "native_exit_zero": true
+    }
+  },
+  "asset_reports": [
+    {
+      "name": "EvilKnightArmor.json.gz",
+      "sha256": "db1dfbeed1c04bb15b990852bcc48f4c757d127dce74e268017f1d4c1748722a",
+      "original_sha256": "b25cb12decc11cb6671fc59f032c676394dfe05d19696395511b37ea5220950b",
+      "bytes": 23134814
+    },
+    {
+      "name": "EvilKnightArmorFreshVerification.json.gz",
+      "sha256": "db1dfbeed1c04bb15b990852bcc48f4c757d127dce74e268017f1d4c1748722a",
+      "original_sha256": "b25cb12decc11cb6671fc59f032c676394dfe05d19696395511b37ea5220950b",
+      "bytes": 23134814
+    }
+  ],
+  "failed_preflight01_preserved": true,
+  "original_texture_data_not_changed_by_this_milestone": true
+}

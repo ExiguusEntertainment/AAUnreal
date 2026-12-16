@@ -9,6 +9,9 @@ class AAORIGINAL_API UNativeWadArtEditor : public UBlueprintFunctionLibrary
 {
     GENERATED_BODY()
 public:
+    // Bounded saved-profile migration; never changes runtime state or art.
+    UFUNCTION(BlueprintCallable,Category="WAD|Review")
+    static bool RefreshEvilKnightArmor(const FString& MapPackage,const FString& ReportPath,bool bApply=false);
     // Editor maintenance only. Positive return proves all planned saves succeeded;
     // the JSON separately reports unresolved source identities/custom overrides.
     UFUNCTION(BlueprintCallable,Category="WAD|Review")
