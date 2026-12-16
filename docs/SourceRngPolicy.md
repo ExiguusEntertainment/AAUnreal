@@ -1,41 +1,60 @@
-# Source random-state policy
+# Saved gameplay RNG and server authority
 
-Decision for the remaining deterministic-RNG task: restore the original shared
-table and cursor as a **versioned world simulation mode**, after the complete
-consumer audit. Do not replace loot RNG independently or switch an existing
-world halfway through its simulation. This decision does not claim that the
-source sequence is currently implemented.
+User-confirmed direction (December 16): reproducible save/load is required;
+reproducing the original game's random table, cursor sequence or synchronous
+network simulation is not. The original networking used shared randomness for
+lockstep. This port will use an authoritative client/server architecture with
+Host/Join support.
 
-`RANDOM.C` contains 4,096 uint16 entries. `RandomValue` advances the cursor
-before reading and wraps with `size-1`; `RandomReset` sets the cursor to zero.
-`CLIENT.C` resets it immediately before the original `MapLoad` call. Creature
-wandering, targeting, retreat, treasure and some sound-event choices consume the
-shared sequence. Muting automation must not suppress simulation RNG consumption.
+This supersedes the earlier decision to require restoration of the original
+4,096-entry table and source consumer interleaving. That source census remains
+valid historical evidence, not a mandatory implementation specification. No
+runtime RNG or networking implementation is claimed by this policy change.
 
-The implementation contract is:
+## Save/load contract
 
-- A genuinely new map/quest instance starts at source cursor zero. Its first
-  request returns entry 1, rather than entry 0. Ordinary save/load resumes the
-  saved cursor; it never reseeds or resets it.
-- The simulation authority owns the cursor. Future multiplayer clients submit
-  validated actions; they must not independently consume gameplay random values.
-  Stable source event ordering, including simultaneous actors, is part of the
-  restoration. Merely copying the table does not reproduce the source sequence.
-- Each checkpoint atomically records mode/version, table identity and cursor
-  with the world state that consumed those values. Reject invalid versions,
-  table identities and out-of-range cursors before applying any state.
-- Native revisits resume a persisted world's cursor. This is an explicit
-  extension of the original map-load reset, consistent with this port's saved
-  world revisits. A legitimately restarted quest creates fresh world states.
-- Older checkpoints cannot reveal the source cursor. Preserve their declared
-  native RNG mode instead of inventing a recovered cursor. A complete future
-  migration must define the new-instance boundary and retain old-save support.
-- Camera/text effects that already use private visual randomness remain private.
-  Audit every original `RandomValue` consumer before deciding that a particular
-  sound or visual event is presentation-only.
+- Give authoritative gameplay randomness an explicit, serializable generator.
+  An Unreal seeded stream is acceptable. The original generator is also
+  acceptable if useful; exact agreement with its old sequence is not required.
+- A checkpoint atomically stores the current generator state with the world
+  state. For a seed-based generator this can be its current evolving seed;
+  another valid representation is an initial seed plus sequence position.
+  Storing only the initial seed would restart, rather than resume, the sequence.
+  Include a format/algorithm version and every gameplay stream actually used.
+- Reloading the same saved world and applying the same authoritative actions
+  and event order must reproduce the same subsequent gameplay random results.
+  Test actual damage, loot and AI decisions as well as generator values. This
+  is not a promise of identical results after different player actions, nor of
+  bit-exact cross-platform physics or rendering.
+- Prevent presentation randomness (audio variation, particles, text, camera
+  effects) from advancing gameplay streams. Muted tests must retain the same
+  gameplay outcomes. Use stable identities and separate streams where needed
+  to keep unrelated updates from shifting another object's results.
+- Preserve state for persisted map revisits; a genuinely new quest/world
+  instance can receive a new seed. A restart must not silently reroll an already
+  saved outcome or duplicate rewards.
+- Older saves have no recoverable random state. Define a versioned, repeatable
+  migration and preserve existing character/world progress; never claim to
+  reconstruct the missing old sequence or choose a fresh clock-based seed on
+  each reload. Record the migrated state in subsequent saves.
 
-Acceptance for implementation will require the exact table/first/wrap sequence,
-all-consumer source coverage, deterministic actor scheduling, atomic cursor
-save/reload, old-mode continuation, muted/unmuted equivalence and multiplayer
-authority/replay checks. The current completed campaigns retain their recorded
-native RNG behavior and remain evidence for those builds.
+## Multiplayer contract
+
+- The server owns gameplay RNG, AI, damage, loot, shared map changes and
+  validated inventory/quest transactions. Clients submit requests; they do not
+  independently roll authoritative outcomes.
+- Host creates a listen server: one player runs the authority and plays locally;
+  other players Join as clients. Keep server logic independent of that local
+  player's UI/view so the architecture can also support a dedicated server.
+  Dedicated-server deployment is not claimed implemented or required this round.
+- Replicate authoritative state, outcomes and relevant events. Client prediction
+  and interpolation may improve responsiveness, with server correction. Do not
+  require clients to stay in lockstep or consume identical random calls.
+- Keep per-player state and private visual effects separate from shared world
+  state. Multiplayer save ownership and permissions need explicit verification.
+
+Acceptance requires native generator save/resume and fresh-process gameplay
+checks, documented legacy migration, muted/unmuted gameplay equivalence, and
+Host/Join authority tests when networking is implemented. Exact original-table
+comparison, original call ordering and synchronized client simulation are no
+longer acceptance requirements. Existing campaign evidence remains unchanged.
