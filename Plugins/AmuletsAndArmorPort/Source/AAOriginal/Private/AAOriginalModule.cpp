@@ -3,6 +3,12 @@
 #include "NativeWadSpriteLighting.h"
 #include "NativeWadThrowReview.h"
 #include "NativeWadParityUIReview.h"
+#include "NativeWadControlsReview.h"
+#include "NativeWadControlsArtEditor.h"
+#include "NativeWadItemFeedback.h"
+#include "NativeWadTranslucentEffectReview.h"
+#include "NativeWadSavePolicyReview.h"
+#include "NativeWadSourcePickingReview.h"
 #include "Modules/ModuleManager.h"
 #include "CoreMinimal.h"
 #include "Engine/Engine.h"
@@ -1265,6 +1271,30 @@ public:
             if(!NativeWadSpriteLighting::Promote(Package,Wad,Report,Ar)){UE_LOG(LogTemp,Error,TEXT("Source lighting promotion failed"));}
             return true;
         }
+        else if (FParse::Command(&Cmd, TEXT("AA.REFRESHWADCROSSBOWDING")))
+        {
+            const FString Report=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            const bool Apply=FParse::Token(Cmd,false).Equals(TEXT("Apply"),ESearchCase::IgnoreCase);
+            if(!NativeWadItemFeedback::RefreshCrossbowDing(Report,Apply,Ar)){UE_LOG(LogTemp,Error,TEXT("Bounded original crossbow refusal sound refresh failed"));}
+            return true;
+        }
+        else if (FParse::Command(&Cmd, TEXT("AA.REFRESHWADCONTROLSART")))
+        {
+            const FString Report=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            const bool Apply=FParse::Token(Cmd,false).Equals(TEXT("Apply"),ESearchCase::IgnoreCase);
+            if(!RefreshNativeWadControlsArt(Report,Apply,Ar)){UE_LOG(LogTemp,Error,TEXT("Bounded classic controls art refresh failed"));}
+            return true;
+        }
+        else if (FParse::Command(&Cmd, TEXT("AA.REFRESHNATIVEWADTRANSLUCENTEFFECTS")))
+        {
+            const FString Wad=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            const FString Map=SanitizeMapMarker(FParse::Token(Cmd,false));
+            const FString Package=FParse::Token(Cmd,false);
+            const FString Report=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            if(!UDoomWadLoader::LoadDoomWadMap(Wad,Map)||!RefreshNativeWadTranslucentEffects(Package,Wad,Report,Ar))
+            {UE_LOG(LogTemp,Error,TEXT("Source effect presentation refresh failed: %s"),*Map);}
+            return true;
+        }
         else if (FParse::Command(&Cmd, TEXT("AA.REFRESHNATIVEWADMAPBEHAVIORS")))
         {
             const FString WadPath=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
@@ -1485,6 +1515,14 @@ public:
                 {bStarted=StartNativeWadQuestReturnReview(InWorld,Output);}
                 else if(Review==TEXT("spriteshading"))
                 {bStarted=StartNativeWadSpriteLightingReview(InWorld,Output,ImageSize);}
+                else if(Review==TEXT("controls"))
+                {bStarted=StartNativeWadControlsReview(InWorld,Output);}
+                else if(Review==TEXT("effecttranslucency")||Review==TEXT("effecttranslucencyreload"))
+                {bStarted=StartNativeWadTranslucentEffectReview(InWorld,Output,ImageSize,Review==TEXT("effecttranslucencyreload"));}
+                else if(Review==TEXT("savepolicy")||Review==TEXT("savepolicyreload"))
+                {bStarted=StartNativeWadSavePolicyReview(InWorld,Output,Review==TEXT("savepolicyreload"));}
+                else if(Review==TEXT("sourcepicking"))
+                {bStarted=StartNativeWadSourcePickingReview(InWorld,Output);}
                 else if(Review==TEXT("paritythrowcollect")||Review==TEXT("paritythrowcollectreload"))
                 {bStarted=StartNativeWadThrowCollectReview(InWorld,Output,Review==TEXT("paritythrowcollectreload"));}
                 else if(Review==TEXT("paritythrow")||Review==TEXT("paritythrowreload"))

@@ -119,14 +119,14 @@ struct FParityUI
  for(const auto& Action:NativeWadOptions::GameplayActions()){if(Action!=TEXT("Use")&&Action!=TEXT("Attack")&&NativeWadOptions::GetGameplayKey(Action)==EKeys::V){return Finish(TEXT("V belongs to another original action; preserving user assignments"));}}
  SettingsActive=true;PC->InputKey(FInputKeyEventArgs(nullptr,IPlatformInputDeviceMapper::Get().GetDefaultInputDevice(),EKeys::Escape,IE_Pressed,FPlatformTime::Cycles64()));HeldEscape=true;BindingFrames=0;Step=20;return true;}
  if(Step==20)
- {if(++BindingFrames<3){return true;}Hud->ClickHUD(Pixel(*PC,{160,83}));Hud->ClickHUD(Pixel(*PC,{160,119}));
+ {if(++BindingFrames<3){return true;}Hud->ClickHUD(Pixel(*PC,{160,51}));Hud->ClickHUD(Pixel(*PC,{287,38}));Hud->ClickHUD(Pixel(*PC,{287,47}));
  const auto& New=NativeWadOptions::GetGameplayPreferences();if(New.bInvertMouse==OriginalSettings.bInvertMouse||FMath::IsNearlyEqual(New.MouseSensitivity,OriginalSettings.MouseSensitivity)){return Finish(TEXT("Normal Escape clicks did not change inversion and sensitivity"));}Step=21;return true;}
  if(Step==21)
- {Hud->ClickHUD(Pixel(*PC,{160,83}));for(int32 I=0;I<10&&!FMath::IsNearlyEqual(NativeWadOptions::GetGameplayPreferences().MouseSensitivity,OriginalSettings.MouseSensitivity);++I){Hud->ClickHUD(Pixel(*PC,{160,119}));}
+ {Hud->ClickHUD(Pixel(*PC,{287,38}));for(int32 I=0;I<20&&!FMath::IsNearlyEqual(NativeWadOptions::GetGameplayPreferences().MouseSensitivity,OriginalSettings.MouseSensitivity);++I){Hud->ClickHUD(Pixel(*PC,{287,47}));}
  const auto& New=NativeWadOptions::GetGameplayPreferences();if(New.bInvertMouse!=OriginalSettings.bInvertMouse||!FMath::IsNearlyEqual(New.MouseSensitivity,OriginalSettings.MouseSensitivity)){return Finish(TEXT("Settings did not restore through normal controls"));}Proof->SetBoolField(TEXT("inversion_sensitivity_ui_toggle_and_restore"),true);
- Hud->ClickHUD(Pixel(*PC,{160,44}));Step=30;BindingStage=0;return true;}
+ Hud->ClickHUD(Pixel(*PC,{33,140}));Hud->ClickHUD(Pixel(*PC,{160,40}));Step=30;BindingStage=0;return true;}
  if(Step==30)
- {Hud->ClickHUD(Pixel(*PC,{160,BindingStage%2==0?99.0:89.0}));BindingFrames=0;CapturePollStart=Hud->GetControlCapturePolls();
+ {Hud->ClickHUD(Pixel(*PC,{287,BindingStage%2==0?92.0:101.0}));BindingFrames=0;CapturePollStart=Hud->GetControlCapturePolls();
  UE_LOG(LogTemp,Display,TEXT("Parity UI stage %d selected row %d, menu %d, pending %s, polls %d, Use %s, Attack %s."),BindingStage,BindingStage%2==0?7:6,Hud->GetEscapeMenuPage(),*Hud->GetPendingControlAction().ToString(),CapturePollStart,*NativeWadOptions::GetGameplayKey(TEXT("Use")).ToString(),*NativeWadOptions::GetGameplayKey(TEXT("Attack")).ToString());
  if(Hud->GetEscapeMenuPage()!=3||Hud->GetPendingControlAction()!=(BindingStage%2==0?FName(TEXT("Use")):FName(TEXT("Attack")))){return Finish(TEXT("Pointer did not select the expected Controls action row"));}
  Step=31;return true;}
@@ -143,7 +143,7 @@ struct FParityUI
  if((BindingStage==0&&Use!=EKeys::V)||(BindingStage==1&&(Attack!=EKeys::V||Use.IsValid()))||(BindingStage==2&&Use!=OriginalUse)||(BindingStage==3&&(Use!=OriginalUse||Attack!=OriginalAttack))){return Finish(TEXT("Normal key capture or duplicate clearing did not match source rules"));}
  if(++BindingStage<4){Step=30;return true;}
  Proof->SetBoolField(TEXT("actual_key_capture_duplicate_clear_and_restore"),true);
- Hud->ClickHUD(Pixel(*PC,{160,99}));BindingFrames=0;Step=34;return true;}
+ Hud->ClickHUD(Pixel(*PC,{287,92}));BindingFrames=0;Step=34;return true;}
  if(Step==34)
  {if(++BindingFrames<3){return true;}PC->InputKey(FInputKeyEventArgs(nullptr,IPlatformInputDeviceMapper::Get().GetDefaultInputDevice(),EKeys::Escape,IE_Pressed,FPlatformTime::Cycles64()));HeldEscape=true;BindingFrames=0;Step=35;return true;}
  if(Step==35)

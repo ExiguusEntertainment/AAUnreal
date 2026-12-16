@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "scope": "Review isolation profile-family guard refused startup; no native success report. Actual exit0 is not accepted as a pass.",
+  "superseded_by": "FinalL12ReturnReload02"
+}

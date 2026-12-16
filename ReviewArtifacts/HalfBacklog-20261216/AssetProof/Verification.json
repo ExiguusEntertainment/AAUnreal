@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "scope": "Bounded saved-asset migrations and separate-process disk verification. Gzip archives are lossless; original and compressed SHA-256 identify exact reports. Native GPU/input and final packaged acceptance are recorded separately.",
+  "reports": [
+    {
+      "file": "NativeTranslucentEffects.json.gz",
+      "raw_sha256": "510848df42b30d86128460cdb8cd086cb5c67dd1af5f9a00bdad53ec3421062a",
+      "compressed_sha256": "61d221599f192dcb0e98e412897c1b6f9b3265d4c5d25b8f93460d4b4402c43a",
+      "raw_bytes": 56720392,
+      "passed": true
+    },
+    {
+      "file": "NativeTranslucentEffects-reload.json.gz",
+      "raw_sha256": "49f2ad33cee8ec6cd019dd22bdbcd70105124969877fda2dc1fd327768c15abb",
+      "compressed_sha256": "091de3aaec54882b64ad72ce23bf6973420736d5de76b44d107799b48733dbf7",
+      "raw_bytes": 287,
+      "passed": true
+    },
+    {
+      "file": "CrossbowDing.json.gz",
+      "raw_sha256": "0cba599c47e76eea875b8ad9799a90f75eba6e820b082fd8b2e49f510d58e53b",
+      "compressed_sha256": "becefd7af450edc28ee64160184bf8f09308f6267f549aea39f752f268fccb5f",
+      "raw_bytes": 2754771,
+      "passed": true
+    },
+    {
+      "file": "CrossbowDing-reload.json.gz",
+      "raw_sha256": "e376d20945e594cc536e53d46ba768ada92fc1976cda96c34cc4ac4eff19752e",
+      "compressed_sha256": "aeebab74f14fa7d2d4a259a892b04b8dc30d5d88345c75f55c33b994d7032dfd",
+      "raw_bytes": 2754772,
+      "passed": true
+    },
+    {
+      "file": "ControlsArt.json.gz",
+      "raw_sha256": "161708fe4c7a436d31b50962333e64a333a9c29560d8357b9db461ad335be23e",
+      "compressed_sha256": "44d3f81b1d1cf8724487ea92ca1d12272e065decb5d5c4aa27540b3f868cfb1e",
+      "raw_bytes": 2756343,
+      "passed": true
+    },
+    {
+      "file": "ControlsArt-reload.json.gz",
+      "raw_sha256": "b069966dbf81b77aa25bb3a4fa4dc61089522a1ce41542b6ca6791f2fc20fa12",
+      "compressed_sha256": "2f38855899d96ea6d7e72a5c8a5e8824d90e1bf37ca20eae7e4b12995fe3a3fc",
+      "raw_bytes": 2756350,
+      "passed": true
+    },
+    {
+      "file": "ItemPalettes.json.gz",
+      "raw_sha256": "d7211e6a3d4e853b06ee83994068aa2c448c9e21b2627a4233b3491b817322ee",
+      "compressed_sha256": "d1a03cc215a4c4ab9a0921aa8290875e1832eb322fc1d09f9d375cd216ca91cb",
+      "raw_bytes": 175938437,
+      "passed": true
+    },
+    {
+      "file": "ItemPalettesFreshVerification.json.gz",
+      "raw_sha256": "d7211e6a3d4e853b06ee83994068aa2c448c9e21b2627a4233b3491b817322ee",
+      "compressed_sha256": "d1a03cc215a4c4ab9a0921aa8290875e1832eb322fc1d09f9d375cd216ca91cb",
+      "raw_bytes": 175938437,
+      "passed": true
+    },
+    {
+      "file": "PickingMaskRefresh.json.gz",
+      "raw_sha256": "646925888aa1f74730e96fc9c9051e762a7f77b315b2e198c371bfcdc90d11d9",
+      "compressed_sha256": "ef7ff16373f7d77e049b1e45e6f60359ef89170040a009927fa5da64e27b08c7",
+      "raw_bytes": 3363524,
+      "passed": true
+    },
+    {
+      "file": "PickingMaskRefresh-reload.json.gz",
+      "raw_sha256": "e3dca87b22654fc851fb032121e63288dc4d4f04bb2cdb30704d97be92179e26",
+      "compressed_sha256": "cead885fae2290bc2698e6c57f0e6bd082a861130301b52d19b280257c5e558e",
+      "raw_bytes": 104,
+      "passed": true
+    },
+    {
+      "file": "PickingMaskRefresh-native.json.gz",
+      "raw_sha256": "f0ea193fc1ae25f14d0a08ba1d779e1d794c2e2482f3d4a1277b3616eb4e4938",
+      "compressed_sha256": "f929122625b17a30816b643df8644505ff5618e44b1197816a9567759fb92264",
+      "raw_bytes": 628953,
+      "passed": true
+    },
+    {
+      "file": "PickingMaskRefresh-native-reload.json.gz",
+      "raw_sha256": "1387c242cccec753bfcaff809960cda4b56dd3034ffbfd1996df3d0f105e27b4",
+      "compressed_sha256": "da9dd11cd35bd9c74f3a6c01a37142868117d8783603c1591299ae44932c8d30",
+      "raw_bytes": 628952,
+      "passed": true
+    }
+  ],
+  "source_texture_recovery": "../MaskRecovery.json",
+  "full02_success": 366,
+  "full02_failure": 0,
+  "failed_full01_and_earlier_compile_attempts_preserved": true
+}

@@ -1,0 +1,24 @@
+{
+    "pid":  47648,
+    "startedUtc":  "2026-12-16T13:32:40.7633426Z",
+    "executable":  "M:/Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "-run=pythonscript",
+                      "-script=F:/lshields/UnrealAA/UnrealAA/Saved/AgentWork/export_half_plane.py",
+                      "-unattended",
+                      "-nop4",
+                      "-nosound",
+                      "-NoEOS",
+                      "-nullrhi",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAssetsPlaneReference01",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/HalfBacklog-AssetPlaneReference01.log",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "moduleSha256":  "693D48CCB31D6FA0C81E298A790510FCFB8B70330A4BCD54D265C98AE266706B",
+    "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/HalfBacklog-AssetPlaneReference01.log"
+}

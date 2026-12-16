@@ -1,0 +1,8 @@
+{
+  "material": "/Game/Maps/L30_Assets/Things/M_IronDagger.M_IronDagger",
+  "blend": "<BlendMode.BLEND_MASKED: 1>",
+  "mask_node": "MaterialExpressionTextureSample",
+  "mask_texture": "/Game/Maps/L30_Assets/Things/T_IronDagger.T_IronDagger",
+  "mask_has_coverage": true,
+  "color_node": "MaterialExpressionMultiply"
+}

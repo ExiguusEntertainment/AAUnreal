@@ -1,0 +1,28 @@
+{
+    "pid":  54516,
+    "startedUtc":  "2026-12-16T15:10:41.5267787Z",
+    "executable":  "M:/Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "/Game/Maps/WadTown",
+                      "-unattended",
+                      "-nop4",
+                      "-nosplash",
+                      "-NoEOS",
+                      "-nosound",
+                      "-nullrhi",
+                      "-FORCELOGFLUSH",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-20261216-Full01",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/HalfBacklog-20261216-AutomationFull01.log",
+                      "-TestExit=Automation Test Queue Empty",
+                      "-ExecCmds=Automation RunTests AAOriginal.WAD",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "source":  "a186e15b3de8cb12db4e8c7c261c920082132ac8",
+    "moduleSha256":  "546CA75674E31050D3EB5D04E8C83D3CC4385BC3AF4424C6FF09D0CD3A2991FE",
+    "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/HalfBacklog-20261216-AutomationFull01.log"
+}

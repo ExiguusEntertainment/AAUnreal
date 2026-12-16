@@ -88,7 +88,16 @@ bool FAAOriginalItemInfAuthoredItems::RunTest(const FString& Parameters)
     {
         const auto& Item=Items.FindChecked(Type);
         TestEqual(TEXT("All eleven source variants select exact original first picture"),Item.Picture,FString(TEXT("SHIELD02/PLH01.CPC")));
-        TestEqual(TEXT("Asset requests encode the corrected picture"),Item.AssetName(),FString(TEXT("SHIELD02_PLH01")));
+        // OBJECT.H/VIEWFILE.H select COLORIZE by the unsigned full type's
+        // upper four bits. Frame identity remains PLH01 for every variant.
+        const int32 Color=(uint16(Type)&0xf000)>>12;
+        const FString ExpectedName=FString(TEXT("SHIELD02_PLH01"))+(Color?FString::Printf(TEXT("_Color%02d"),Color):FString());
+        TestEqual(TEXT("Asset requests retain the exact first frame and source full-type palette"),Item.AssetName(),ExpectedName);
+        TestEqual(TEXT("Recipe preserves the original complete identity"),Item.FullType,Type);
+        TArray<uint8> ExpectedTable;
+        if(Color&&!TestTrue(TEXT("Read the independent original full-type color table"),FFileHelper::LoadFileToArray(ExpectedTable,
+            *(FPaths::GetPath(Objects())/TEXT("COLORIZE")/FString::Printf(TEXT("COLORT%02d"),Color))))){return false;}
+        TestTrue(TEXT("Frame recoloring uses exact source bytes, or unchanged indices for palette zero"),Item.ColorTable==ExpectedTable&&(!Color||ExpectedTable.Num()==256));
         TestEqual(TEXT("Source shield radius unchanged"),Item.Radius,20);TestEqual(TEXT("Source weight unchanged"),Item.Weight,350);
         FString Description;
         if (!TestTrue(TEXT("Read this exact variant's original armor descriptor"),FFileHelper::LoadFileToString(Description,

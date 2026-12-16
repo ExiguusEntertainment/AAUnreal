@@ -1,0 +1,29 @@
+{
+	"packed_ready_and_bag_icon":
+	{
+		"full_source_type": 32968,
+		"character_class": 8,
+		"texture": "/Game/WadInterface/Inventory/Things/T_DAGGER_DAGGER_Color08.T_DAGGER_DAGGER_Color08",
+		"original_cpc": "OBJS/DAGGER/DAGGER.CPC",
+		"source_sha1": "0CAE184100EBE40713BA81A46421D23EE5E5C87D",
+		"palette_domain": 0,
+		"uploaded_mip_sha1": "1E3CDF8F5D3CE5CC07E20BD4BF8827C026B1D98F",
+		"variant_table_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+		"provenance_full_types": [ 32968 ]
+	},
+	"strict_ready_type_override": true,
+	"normal_no_key": true,
+	"normal_duplicate_reassignment": true,
+	"normal_escape_cancel": true,
+	"all_five_source_gameplay_buttons": true,
+	"seven_rendered_control_images_written": true,
+	"packed_bag_slot_before_use": 2,
+	"packed_ready_slot_before_use": 3,
+	"packed_ready_and_bag_copy_visible": true,
+	"normal_two_button_look_bag_quick_use": true,
+	"packed_ready_and_bag_ownership_preserved": true,
+	"berry_count_after": 1,
+	"passed": true,
+	"error": "",
+	"scope": "Declared rendered controls fixture; actual viewport mouse/key input; user settings restored; no character/world grants."
+}

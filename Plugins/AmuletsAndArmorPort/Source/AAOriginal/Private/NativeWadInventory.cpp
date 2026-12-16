@@ -571,46 +571,48 @@ void ANativeWadPlayer::ClickJewelrySlot(int32 Location)
 
 void ANativeWadPlayer::UseReadyHand()
 {
-    if (IsDefeated() || bInventoryOpen || !EnsureCarriedObjectData())
+    if(IsDefeated()||bInventoryOpen||!EnsureCarriedObjectData()){return;}
+    const int32 Type=GetReadyItem();
+    if(!CanUseWadItem(Type)){ShowInteractionMessage(TEXT("Your class can't use this item."));return;}
+    // Preserve original ready-hand priority for identification, thieving and wands,
+    // even when an item also has weapon metadata.
+    if(const auto* Rules=GetItemRules(Type);Rules&&(Rules->IdentificationScope>0||Rules->bThieving||Rules->WandManaCost>0))
+    {UseWadInventorySlot(ReadySlot);return;}
+    if(Type==WandOfDisintegration){UseWadInventorySlot(ReadySlot);return;}
+    if(Type==Crossbow){FireCrossbow();return;}
+    if(Type==0||GetEquippedWeapon()!=0){AttackPressed();return;}
+    UseWadInventorySlot(ReadySlot);
+}
+
+bool ANativeWadPlayer::QuickUseBagSlot(int32 Slot)
+{
+    if(IsDefeated()||!bInventoryOpen||GetWorld()->IsPaused()||!EnsureCarriedObjectData()
+        ||!CarriedItems.IsValidIndex(Slot)||Slot==SelectedInventorySlot||Slot==ReadySlot||IsWornInventorySlot(Slot)){return false;}
+    EnsureBagLayout();const int32 Leader=BagLayout.LeaderOf(Slot);
+    if(Leader==INDEX_NONE||!BagLayout.GetPlacements().IsValidIndex(Leader)
+        ||BagLayout.GetPlacements()[Leader].Page!=BagPage){return false;}
+    // INVENTOR.C InventoryUseItem invokes this exact object's USE, without a READY
+    // transaction or class/equipment changes. This also preserves duplicate accessory data.
+    return UseWadInventorySlot(Slot);
+}
+
+bool ANativeWadPlayer::UseWadInventorySlot(int32 Slot)
+{
+    if(!CarriedItems.IsValidIndex(Slot)){return false;}
+    const int32 Type=CarriedItems[Slot];
+    if(UseIdentificationItem(Slot)){return true;}
+    if(const auto* Rules=GetItemRules(Type);Rules&&Rules->bThieving)
+    {RecordItemUseIdentification(Type);TryWadThieving();return true;}
+    if(const auto* Rules=GetItemRules(Type);Rules&&Rules->WandManaCost>0)
     {
-        return;
+        if(const auto* Projectile=FindWandProjectile(Rules->WandProjectile))
+        {FireWand(*Projectile,Rules->WandManaCost,Type);return true;}
     }
-    const int32 Type = GetReadyItem();
-    if (!CanUseWadItem(Type))
-    {
-        ShowInteractionMessage(TEXT("Your class can't use this item."));
-        return;
-    }
-    if (UseIdentificationItem(ReadySlot)) { return; }
-    if (const FWadInventoryDetails* Rules = GetItemRules(Type); Rules && Rules->bThieving)
-    { RecordItemUseIdentification(Type); TryWadThieving(); return; }
-    if (Type == Crossbow)
-    {
-        FireCrossbow();
-        return;
-    }
-    if (const FWadInventoryDetails* Rules = GetItemRules(Type); Rules && Rules->WandManaCost > 0)
-    {
-        if (const FWadWandProjectile* Projectile = FindWandProjectile(Rules->WandProjectile))
-        {
-            FireWand(*Projectile, Rules->WandManaCost);
-            return;
-        }
-    }
-    if (Type == WandOfDisintegration)
-    {
-        FireWand(*FindWandProjectile(28), DisintegrationManaCost);
-        return;
-    }
-    if (Type == 0 || GetEquippedWeapon() != 0)
-    {
-        AttackPressed();
-        return;
-    }
+    if(Type==WandOfDisintegration){FireWand(*FindWandProjectile(28),DisintegrationManaCost,Type);return true;}
     if (Type == FlyingPotion || Type == FlyingScroll)
     {
         const auto Feedback = NativeWadItemFeedback::Capture(*this,Type,NativeWadItemFeedback::ETrigger::Use);
-        if (RemoveInventorySlot(ReadySlot))
+        if (RemoveInventorySlot(Slot))
         {
             RecordItemUseIdentification(Type);
             const double Duration = Type == FlyingPotion ? FlyingPotionSeconds : FlyingScrollSeconds;
@@ -619,12 +621,12 @@ void ANativeWadPlayer::UseReadyHand()
             else { ShowInteractionMessage(TEXT("You feel as light as the air around you!")); }
             UE_LOG(LogTemp, Display, TEXT("Used WAD flight item %d for %.2f seconds."), Type, Duration);
         }
-        return;
+        return true;
     }
     if (Type == WaterWalkPotion || Type == FeatherfallPotion)
     {
         const auto Feedback = NativeWadItemFeedback::Capture(*this,Type,NativeWadItemFeedback::ETrigger::Use);
-        if (RemoveInventorySlot(ReadySlot))
+        if (RemoveInventorySlot(Slot))
         {
             RecordItemUseIdentification(Type);
             if (Type == WaterWalkPotion)
@@ -639,12 +641,12 @@ void ANativeWadPlayer::UseReadyHand()
             if (!Feedback.IsEmpty()) { NativeWadSpellFeedback::Present(*this,Feedback); }
             else { ShowInteractionMessage(FString::Printf(TEXT("Used %s"), *GetInventoryItemDescription(Type))); }
         }
-        return;
+        return true;
     }
     if (Type >= ShieldPotionFirst && Type <= ShieldPotionLast)
     {
         const auto Feedback = NativeWadItemFeedback::Capture(*this,Type,NativeWadItemFeedback::ETrigger::Use);
-        if (RemoveInventorySlot(ReadySlot))
+        if (RemoveInventorySlot(Slot))
         {
             RecordItemUseIdentification(Type);
             ApplyTimedEffect(FWadPlayerEffects::ConsumableOwner(Type), EWadTimedEffectKind::ShieldPotion,
@@ -652,19 +654,22 @@ void ANativeWadPlayer::UseReadyHand()
             if (!Feedback.IsEmpty()) { NativeWadSpellFeedback::Present(*this,Feedback); }
             else { ShowInteractionMessage(TEXT("You feel protected!")); }
         }
-        return;
+        return true;
     }
     if (const FWadInventoryDetails* Rules = GetItemRules(Type); Rules && Rules->bUsable)
     {
-        UseConsumable(*Rules);
+        UseConsumable(*Rules,Slot);
+        return true;
     }
     else if (Type == Berry)
     {
         FWadInventoryDetails BerryRules;
         BerryRules.Food = BerryFood;
         BerryRules.bConsumed = true;
-        UseConsumable(BerryRules);
+        UseConsumable(BerryRules,Slot);
+        return true;
     }
+    return false;
 }
 
 void ANativeWadPlayer::FireCrossbow()
@@ -676,14 +681,11 @@ void ANativeWadPlayer::FireCrossbow()
     }
     if (GetAmmoCount(SelectedAmmo) == 0)
     {
-        for (int32 Index = 0; Index < UE_ARRAY_COUNT(CrossbowAmmo); ++Index)
-        {
-            if (GetAmmoCount(Index) > 0)
-            {
-                SelectedAmmo = Index;
-                break;
-            }
-        }
+        // INVENTOR.C checks only the banner-selected ammunition. Choosing a
+        // different nonempty pool is an explicit player action, never a shot.
+        const NativeWadSpellFeedback::FCue Cues[]={{TEXT("You are out of ammo!"),FIntVector::ZeroValue,6011,255,false}};
+        NativeWadSpellFeedback::Present(*this,Cues);
+        return;
     }
     const FWadAmmo& Ammo = CrossbowAmmo[SelectedAmmo];
     const bool bFromReserve = AmmoReserve[SelectedAmmo] > 0;
@@ -691,7 +693,8 @@ void ANativeWadPlayer::FireCrossbow()
     const int32 QuiverSlot = AmmoSlot == INDEX_NONE ? CarriedItems.Find(Ammo.Quiver) : INDEX_NONE;
     if (!bFromReserve && AmmoSlot == INDEX_NONE && QuiverSlot == INDEX_NONE)
     {
-        ShowInteractionMessage(TEXT("No bolts."));
+        const NativeWadSpellFeedback::FCue Cues[]={{TEXT("You are out of ammo!"),FIntVector::ZeroValue,6011,255,false}};
+        NativeWadSpellFeedback::Present(*this,Cues);
         return;
     }
 
@@ -811,7 +814,7 @@ void ANativeWadPlayer::ReturnSelectedCoin()
     }
 }
 
-void ANativeWadPlayer::FireWand(const FWadWandProjectile& Projectile, int32 ManaCost)
+void ANativeWadPlayer::FireWand(const FWadWandProjectile& Projectile, int32 ManaCost,int32 ItemType)
 {
     const double Now = GetWorld()->GetTimeSeconds();
     if (Now < NextMeleeTime)
@@ -832,7 +835,7 @@ void ANativeWadPlayer::FireWand(const FWadWandProjectile& Projectile, int32 Mana
     if (!LaunchWadProjectile(Projectile)) { return; }
     Mana -= ManaCost;
     NextMeleeTime = Now + WandDelay;
-    const FString Name = GetInventoryItemDescription(GetReadyItem());
+    const FString Name = GetInventoryItemDescription(ItemType?ItemType:GetReadyItem());
     ShowInteractionMessage(FString::Printf(TEXT("Fired %s."), *Name));
     UE_LOG(LogTemp, Display, TEXT("Fired WAD missile %d with %s. Mana %d -> %d."), Projectile.Type, *Name, ManaBefore, Mana);
 }
@@ -873,9 +876,10 @@ bool ANativeWadPlayer::LaunchWadProjectile(const FWadWandProjectile& Projectile)
     return true;
 }
 
-void ANativeWadPlayer::UseConsumable(const FWadInventoryDetails& Details)
+void ANativeWadPlayer::UseConsumable(const FWadInventoryDetails& Details,int32 Slot)
 {
-    const int32 Type = GetReadyItem();
+    if(!CarriedItems.IsValidIndex(Slot)){return;}
+    const int32 Type = CarriedItems[Slot];
     using NativeWadItemFeedback::EUseBarrier;
     const EUseBarrier Barrier=Details.Experience>0?EUseBarrier::Experience:Details.UseDamagePower>0
         ?EUseBarrier::TypedDamage:Details.Health<0?EUseBarrier::RawHealthDamage:EUseBarrier::None;
@@ -898,7 +902,7 @@ void ANativeWadPlayer::UseConsumable(const FWadInventoryDetails& Details)
     }
     if (Details.bConsumed)
     {
-        RemoveInventorySlot(ReadySlot);
+        RemoveInventorySlot(Slot);
     }
     if (Details.Experience > 0)
     {

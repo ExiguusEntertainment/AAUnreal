@@ -230,4 +230,8 @@ public:
 
     UPROPERTY()
     FWadTownFont Medium;
+
+    // ESCMENU*.FRM FontNormal from SAMPLE.RES, distinct from FontMedium.
+    UPROPERTY()
+    FWadTownFont Normal;
 };

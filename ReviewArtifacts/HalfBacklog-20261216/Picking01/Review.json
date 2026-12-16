@@ -1,0 +1,39 @@
+{
+	"viewport_width": 800,
+	"viewport_height": 500,
+	"classic_pixel_scale": 2.5,
+	"clear_cardinal_units": 240,
+	"fixture_view_yaw": 0,
+	"front":
+	{
+		"texture": "/Game/WadWorldArt/Items/T_MACE_MACE.T_MACE_MACE",
+		"material": "/Game/WadInterface/Inventory/Things/M_MACE_MACE.M_MACE_MACE",
+		"original_cpc": "OBJS/MACE/MACE.CPC",
+		"source_sha1": "52FAE47A5F1811F50717158AFEAD1B17B767E89D",
+		"uploaded_mip_sha1": "C02B577D6EF1592AF1A0DD386018DB535EF70885",
+		"source_type": 201
+	},
+	"rear":
+	{
+		"texture": "/Game/WadWorldArt/Items/T_BERI_BERI.T_BERI_BERI",
+		"material": "/Game/WadInterface/Inventory/Things/M_BERI_BERI.M_BERI_BERI",
+		"original_cpc": "OBJS/BERI/BERI.CPC",
+		"source_sha1": "7ACE048D96ED5EC7E5B41E8869BABC7673B54161",
+		"uploaded_mip_sha1": "07E1D61BB1C66251D75C904F51391069B2FEB9D7",
+		"source_type": 243
+	},
+	"decor":
+	{
+		"texture": "/Game/Maps/L30_Assets/Things/T_Scenery_TREE5_1.T_Scenery_TREE5_1",
+		"material": "/Game/Maps/L30_Assets/Things/M_Scenery_TREE5_1.M_Scenery_TREE5_1",
+		"original_cpc": "OBJS/TREE5/tree5.cpc",
+		"source_sha1": "6432DA0DD26153E70F269FFB8E33B0E73067BA49",
+		"uploaded_mip_sha1": "EFB0BE536A08AB4A8904E8ED39DBFBB1317746F4",
+		"source_type": 4075
+	},
+	"fixture_lighting": "Temporary NO_SHADING rule for clear alpha inspection; original texture and material unchanged.",
+	"collection_destination": "bag",
+	"passed": false,
+	"error": "Could not bind original opaque and transparent-edge fallback pixels to the rendered viewport.",
+	"scope": "Declared isolated original-CPC fixture. Temporary sprites, wall, visibility/collision/ticking and camera are restored/removed; collected fixture ownership is removed. No earned campaign proof or save writes."
+}

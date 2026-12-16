@@ -3,6 +3,10 @@
 #include "NativeWadAmbient.h"
 #include "NativeWadArt.h"
 #include "NativeWadArtEditor.h"
+#include "NativeWadSpriteLighting.h"
+#include "Misc/OutputDevice.h"
+#include "UObject/Linker.h"
+#include "Materials/MaterialExpressionLinearInterpolate.h"
 #include "NativeWadCreatureArt.h"
 #include "NativeWadSpellFeedback.h"
 #include "NativeWadItemFeedback.h"
@@ -107,6 +111,30 @@ void ConfigureWadExposure(FPostProcessSettings& Settings)
 #include "WadSurfaceTextures.h"
 
 struct FAAWadNativeImport;
+
+bool ConfigureNativeWadEffectTranslucency(UMaterial& Material,bool& bChanged,bool bApply)
+{
+    bChanged=false;
+    auto* Emissive=Cast<UMaterialExpressionMultiply>(Material.GetEditorOnlyData()->EmissiveColor.Expression);
+    auto* Sample=Emissive?Cast<UMaterialExpressionTextureSample>(Emissive->A.Expression):nullptr;
+    if(!Sample||Material.GetShadingModels()!=FMaterialShadingModelField(MSM_Unlit)||!Material.TwoSided){return false;}
+    if(Material.BlendMode==BLEND_Translucent)
+    {
+        const auto* Alpha=Cast<UMaterialExpressionMultiply>(Material.GetEditorOnlyData()->Opacity.Expression);
+        return Alpha&&Alpha->A.Expression==Sample&&Alpha->A.OutputIndex==4&&!Alpha->B.Expression&&Alpha->ConstB==0.5f;
+    }
+    if(Material.BlendMode!=BLEND_Masked||Material.GetEditorOnlyData()->OpacityMask.Expression!=Sample
+       ||Material.GetEditorOnlyData()->OpacityMask.OutputIndex!=4||Material.GetEditorOnlyData()->Opacity.Expression){return false;}
+    // Preserve the sample, source pixels/palette, emission graph (including
+    // existing CPD migration), parameter identities and every other output.
+    // This is explicit native alpha, never an emulation of TRANSLUC.DAT.
+    if(!bApply){return true;}
+    Material.Modify();auto* Alpha=NewObject<UMaterialExpressionMultiply>(&Material);
+    Alpha->A.Connect(4,Sample);Alpha->ConstB=0.5f;Material.GetExpressionCollection().AddExpression(Alpha);
+    Material.GetEditorOnlyData()->Opacity.Connect(0,Alpha);Material.GetEditorOnlyData()->OpacityMask.Expression=nullptr;
+    Material.GetEditorOnlyData()->OpacityMask.OutputIndex=0;Material.BlendMode=BLEND_Translucent;
+    Material.MarkPackageDirty();Material.PostEditChange();bChanged=true;return true;
+}
 
 namespace
 {
@@ -951,18 +979,19 @@ struct FAAWadNativeImport
         TMap<int32, UTexture2D*> Icons;
         for (const auto& [Type, Item] : Items)
         {
+            FWadArtRequest ItemArt;if(!ReadWadItemArtRequest(Type,Item.Picture,ItemArt,Output)){return false;}
             const FString Name = Item.AssetName();
             const FString MaterialName = TEXT("M_") + Name;
             const FString ImageName = TEXT("T_") + Name;
             const FString MaterialPackage = Item.WorldMaterialPackage();
-            UMaterial*& Material = ItemMaterials.FindOrAdd(Item.Picture);
+            UMaterial*& Material = ItemMaterials.FindOrAdd(Item.AssetName());
             if (!Material)
             {
                 Material = FPackageName::DoesPackageExist(MaterialPackage)
                     ? LoadObject<UMaterial>(nullptr, *(MaterialPackage + TEXT(".") + MaterialName))
-                    : SpriteMaterial(Name, Item.Picture);
+                    : SpriteMaterialRequest(ItemArt);
             }
-            if(!InterfaceIcon(Name,Item.Picture)){return false;}
+            if(!InterfaceIcon(Name,Item.Picture,Item.ColorTable,Type)){return false;}
             const FString ImagePackage = AssetRoot / TEXT("Things") / ImageName;
             const FString ImagePath = ImagePackage + TEXT(".") + ImageName;
             UTexture2D* Image = FindObject<UTexture2D>(nullptr, *ImagePath);
@@ -2064,6 +2093,11 @@ struct FAAWadNativeImport
                     {
                         return false;
                     }
+                    if((Resource==TEXT("FIRE")||Resource==TEXT("GAS")||Resource==TEXT("ELMARK"))&&(Values[2]&0x0100))
+                    {
+                        bool Changed=false;auto* Material=Cast<UMaterial>(NewPicture.Material);
+                        if(!Material||!ConfigureNativeWadEffectTranslucency(*Material,Changed)){return false;}
+                    }
                     Pictures.Add(PictureId, NewPicture);
                 }
                 FWadSceneryView& ResultView = Result.Views.Add_GetRef(Pictures.FindChecked(PictureId));
@@ -2191,6 +2225,12 @@ struct FAAWadNativeImport
                         }
                         else { View.Material = SpriteMaterial(Name, Resource / Source.PictureFiles.FindChecked(Id), &View.Size); }
                         if (!View.Material || View.Size.X <= 0 || View.Size.Y <= 0) { return false; }
+                        if(Type==834)
+                        {
+                            bool Changed=false;auto* Material=Cast<UMaterial>(View.Material);
+                            if(!Material||!ConfigureNativeWadEffectTranslucency(*Material,Changed)){return false;}
+                            if(Changed){QueueSave(*Material);}
+                        }
                         Pictures.Add(Id, View);
                     }
                     auto& View = Imported.Views.Add_GetRef(Pictures.FindChecked(Id));
@@ -2355,6 +2395,23 @@ struct FAAWadNativeImport
     {
         // The importer is the level's friend; private cache access stays here.
         Actor.InitializeTopology();
+    }
+
+    static int32 RebindItemPalette(UWorld& World,int32 Type,UMaterialInterface* New,
+        TFunctionRef<bool(UMaterialInterface*)> Original,bool Apply,TArray<FString>& Components)
+    {
+        int32 Count=0;
+        const auto Bind=[&](UStaticMeshComponent* Sprite)
+        {if(Sprite&&Original(Sprite->GetMaterial(0))){++Count;Components.Add(Sprite->GetPathName());if(Apply){Sprite->Modify();Sprite->SetMaterial(0,New);}}};
+        for(TActorIterator<ANativeWadPickup> P(&World);P;++P)
+        {if(P->GetItemType()==Type){Bind(P->Sprite);}}
+        for(TActorIterator<ANativeWadScenery> S(&World);S;++S)
+        {
+            if(!S->GetPickup()||S->GetPickup()->GetItemType()!=Type){continue;}Bind(S->Sprite);
+            for(auto& F:S->Definition.Frames){for(auto& V:F.Views)
+            {if(Original(V.Material)){++Count;if(Apply){S->Modify();V.Material=New;}}}}
+        }
+        return Count;
     }
 
     bool InstallRetreatEncounters(UWorld& World, ANativeWadLevel& Actor, const FDoomWadMapData& Map, FOutputDevice& Output, int32 OnlyType = 0, bool bL151 = false)
@@ -2753,17 +2810,34 @@ struct FAAWadNativeImport
         return Material;
     }
 
-    UTexture2D* InterfaceIcon(const FString& Name,const FString& PicturePath)
+    bool RecordInterfaceItemIdentity(UTexture2D& Texture,const FString& Name,const FString& PicturePath,TConstArrayView<uint8> ColorTable,int32 FullType)
+    {
+        if(FullType==INDEX_NONE){return true;}const auto* Saved=NativeWadArt::GetSource(Texture);TArray64<uint8> Actual;
+        if(!Saved||Saved->Palette!=EWadArtPalette::InterfaceGame||Saved->ResourcePath!=TEXT("OBJS/")+PicturePath
+            ||Saved->ColorTable.Num()!=ColorTable.Num()||(ColorTable.Num()&&FMemory::Memcmp(Saved->ColorTable.GetData(),ColorTable.GetData(),ColorTable.Num()))
+            ||Saved->MipSHA1.Num()!=1||!Texture.Source.GetMipData(Actual,0)
+            ||Saved->MipSHA1[0]!=NativeWadArt::SHA1(MakeArrayView(Actual.GetData(),int32(Actual.Num())))){return true;} // Preserve unproven overrides.
+        if(!bArtManifestLoaded)
+        {TArray<FWadArtRequest> Requests;if(!ReadWadCreatureArtRequests(Requests,*GWarn)){return false;}for(const auto& R:Requests){ArtManifest.Add(R.AssetName.ToUpper(),R);}bArtManifestLoaded=true;}
+        auto Source=*Saved;const auto* Canonical=ArtManifest.Find(Name.ToUpper());
+        if(Canonical&&Canonical->Picture==PicturePath&&Canonical->ColorTable==Source.ColorTable){Source.SourceTypes=Canonical->SourceTypes;}
+        else{Source.SourceTypes.AddUnique(FullType);Source.SourceTypes.Sort();}
+        if(Source.SourceTypes!=Saved->SourceTypes){if(!NativeWadArt::RecordSource(Texture,Source)){return false;}QueueSave(Texture);}
+        return true;
+    }
+
+    UTexture2D* InterfaceIcon(const FString& Name,const FString& PicturePath,TConstArrayView<uint8> ColorTable={},int32 FullType=INDEX_NONE)
     {
         const FString Package=AssetRoot/TEXT("Things/T_")+Name;
         if(FPackageName::DoesPackageExist(Package))
-        {return LoadObject<UTexture2D>(nullptr,*(Package+TEXT(".T_")+Name));}
-        FIntPoint Size;TArray<FColor> Pixels;if(!LoadWadSprite(PicturePath,Size,Pixels)){return nullptr;}
+        {auto* Texture=LoadObject<UTexture2D>(nullptr,*(Package+TEXT(".T_")+Name));return Texture&&RecordInterfaceItemIdentity(*Texture,Name,PicturePath,ColorTable,FullType)?Texture:nullptr;}
+        FIntPoint Size;TArray<FColor> Pixels;if(!LoadWadSprite(PicturePath,Size,Pixels,ColorTable,EWadArtPalette::InterfaceGame)){return nullptr;}
         auto* Texture=FindOrCreateAsset<UTexture2D>(TEXT("Things"),TEXT("T_")+Name);if(!Texture){return nullptr;}
         Texture->Source.Init(Size.X,Size.Y,1,1,TSF_BGRA8,reinterpret_cast<const uint8*>(Pixels.GetData()));
         Texture->CompressionSettings=TC_EditorIcon;Texture->MipGenSettings=TMGS_NoMipmaps;Texture->Filter=TF_Nearest;
         Texture->AddressX=TA_Clamp;Texture->AddressY=TA_Clamp;Texture->NeverStream=true;Texture->SRGB=true;
-        if(!NativeWadArt::RecordPicture(*Texture,EWadArtEncoding::Sprite,EWadArtPalette::InterfaceGame,TEXT("OBJS/")+PicturePath,Size,Pixels,true)){return nullptr;}
+        if(!NativeWadArt::RecordPicture(*Texture,EWadArtEncoding::Sprite,EWadArtPalette::InterfaceGame,TEXT("OBJS/")+PicturePath,Size,Pixels,true,ColorTable)){return nullptr;}
+        if(!RecordInterfaceItemIdentity(*Texture,Name,PicturePath,ColorTable,FullType)){return nullptr;}
         Texture->PostEditChange();QueueSave(*Texture);return Texture;
     }
 
@@ -3805,6 +3879,7 @@ bool SaveNativeWadItemRules(FOutputDevice& Output)
     }
     for (const auto& [Type, Item] : Items)
     {
+        FWadArtRequest ItemArt;if(!ReadWadItemArtRequest(Type,Item.Picture,ItemArt,Output)){return false;}
         if (!Catalog->Items.Contains(Type))
         {
             const FString Name = Item.AssetName();
@@ -3815,7 +3890,7 @@ bool SaveNativeWadItemRules(FOutputDevice& Output)
             {
                 Image = LoadObject<UTexture2D>(nullptr, *ImagePath);
             }
-            if (!Image){Image=Import.InterfaceIcon(Name,Item.Picture);}
+            if (!Image){Image=Import.InterfaceIcon(Name,Item.Picture,Item.ColorTable,Type);}
             if (!Image)
             {
                 Output.Logf(TEXT("Could not import the shop item icon %d."), Type);
@@ -3828,9 +3903,9 @@ bool SaveNativeWadItemRules(FOutputDevice& Output)
         Details.WorldRadius = Item.Radius;
         const FString MaterialPackage = Item.WorldMaterialPackage();
         const FString MaterialPath = MaterialPackage + TEXT(".") + FPackageName::GetShortName(MaterialPackage);
-        if ((NativeWadRules::CoinValueCopper(Type) > 0 || Type == 350 || Type == 351 || Type == 373 || Type == NativeWadRules::OrbOfDefense || OrdinaryTreasureTypes.Contains(Type) || CreatedItemTypes.Contains(Type) || DangerousItemTypes.Contains(Type) || UtilityItemTypes.Contains(Type) || DeathQuiverTypes.Contains(Type))
+        if ((Type>=4096 || NativeWadRules::CoinValueCopper(Type) > 0 || Type == 350 || Type == 351 || Type == 373 || Type == NativeWadRules::OrbOfDefense || OrdinaryTreasureTypes.Contains(Type) || CreatedItemTypes.Contains(Type) || DangerousItemTypes.Contains(Type) || UtilityItemTypes.Contains(Type) || DeathQuiverTypes.Contains(Type))
             && !FindObject<UMaterialInterface>(nullptr, *MaterialPath)
-            && !FPackageName::DoesPackageExist(MaterialPackage) && !Import.SpriteMaterial(Item.AssetName(), Item.Picture))
+            && !FPackageName::DoesPackageExist(MaterialPackage) && !Import.SpriteMaterialRequest(ItemArt))
         {
             Output.Logf(TEXT("Could not import the world art for source item %d."), Type);
             return false;
@@ -4274,6 +4349,7 @@ bool SaveNativeWadHud(FOutputDevice& Output)
     if (Data->JournalPageCatalog.IsEmpty()) { Output.Log(TEXT("No finished source journal pages were available.")); return false; }
     Output.Logf(TEXT("Imported %d finished original journal page bitmaps into the shared runtime catalog."), Data->JournalPageCatalog.Num());
     TArray<FString> Pictures = {
+        TEXT("UI/3DUI/KEYBUT"), TEXT("UI/3DUI/ESCMLINE"),
         TEXT("UI/3DUI/MAINBACK"), TEXT("UI/3DUI/INVBAR3"), TEXT("UI/3DUI/STABAR"),
         TEXT("UI/3DUI/EQPBAR"), TEXT("UI/3DUI/2EQBUTN"), TEXT("UI/3DUI/2INVBUTN"),
         TEXT("UI/3DUI/JNLBAR"), TEXT("UI/3DUI/RWND"), TEXT("UI/3DUI/FFWD"),
@@ -5306,6 +5382,83 @@ bool RefreshNativeWadMapBehaviors(const FString& MapPackage,const FString& WadPa
 #endif
 
 #if WITH_EDITOR
+bool RefreshNativeWadTranslucentEffects(const FString& MapPackage,const FString& WadPath,const FString& ReportPath,FOutputDevice& Output)
+{
+    const auto* Map=UDoomWadLoader::GetLastWadMapData();
+    if(!Map||!MapPackage.StartsWith(TEXT("/Game/Maps/"))||!FPackageName::DoesPackageExist(MapPackage)){return false;}
+    auto* World=LoadObject<UWorld>(nullptr,*(MapPackage+TEXT(".")+FPackageName::GetShortName(MapPackage)));
+    auto* Level=World?FAAWadNativeImport::FindMatchingLevel(*World,*Map):nullptr;
+    if(!Level||(World->WorldType!=EWorldType::Editor&&World->WorldType!=EWorldType::Inactive)){return false;}
+    struct FMissing {int32 Id,Sector;};TArray<FMissing> Missing;TSet<UMaterial*> Materials;
+    TMap<int32,int32> Census;int32 Existing=0;
+    FWadScenerySource Elmark;FString Error;
+    if(!NativeWadScenerySource::Load(TEXT("ELMARK"),Elmark,Error)||Elmark.Attributes!=0x0141||Elmark.MoveAttributes!=0x0500
+       ||Elmark.Radius!=0||Elmark.Frames.Num()!=8||Elmark.FrameTicks!=6){Output.Log(*Error);return false;}
+    // Reject ambiguous identities and custom/noncanonical parents before any
+    // graph/actor write. Existing actor/component/definition data is untouched.
+    for(int32 Id=0;Id<Map->Things.Num();++Id)
+    {
+        const auto& Thing=Map->Things[Id];if(Thing.Type!=88&&Thing.Type!=89&&Thing.Type!=834){continue;}
+        ++Census.FindOrAdd(Thing.Type);ANativeWadScenery* Found=nullptr;
+        for(TActorIterator<ANativeWadScenery> It(World);It;++It)
+        {
+            if(It->GetSourceThingId()!=Id){continue;}
+            if(Found||It->GetSourceType()!=Thing.Type){Output.Log(TEXT("Ambiguous original translucent effect identity; no writes performed."));return false;}
+            Found=*It;
+        }
+        if(!Found)
+        {
+            if(Thing.Type!=834){Output.Log(TEXT("Expected existing source cloud is absent; run map behavior preparation first."));return false;}
+            int32 Sector=INDEX_NONE;bool Fallback=false;
+            if(!NativeWadScenerySource::ResolveMountSector(WadPath,FIntPoint(Thing.X,Thing.Y),Sector,Fallback,Error)||!Map->Sectors.IsValidIndex(Sector))
+            {Output.Log(*Error);return false;}
+            Missing.Add({Id,Sector});continue;
+        }
+        ++Existing;const auto& Definition=Found->GetSceneryDefinition();
+        if(Definition.SourceAttributes!=0x0141||!Definition.bPassable||Definition.Frames.IsEmpty())
+        {Output.Log(TEXT("Original translucent effect flags/frames differ; no writes performed."));return false;}
+        if(Thing.Type==834&&(Definition.SourceMoveAttributes!=Elmark.MoveAttributes||Definition.Frames.Num()!=8||Definition.FrameTicks!=6))
+        {Output.Log(TEXT("Existing ELMARK source definition differs; no writes performed."));return false;}
+        for(const auto& Frame:Definition.Frames)for(const auto& View:Frame.Views)
+        {
+            bool Changed=false;auto* Material=Cast<UMaterial>(View.Material);
+            if(!Material||!ConfigureNativeWadEffectTranslucency(*Material,Changed,false))
+            {Output.Log(TEXT("Artist/noncanonical effect parent preserved; refresh refused before writes."));return false;}
+            Materials.Add(Material);
+        }
+    }
+    FAAWadNativeImport Import;Import.AssetRoot=MapPackage+TEXT("_Assets");
+    if(!Missing.IsEmpty())
+    {
+        FWadSceneryDefinition Definition;
+        if(!Import.ImportSceneryDefinition(TEXT("ELMARK"),Definition)){return false;}
+        auto* Plane=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Plane.Plane"));if(!Plane){return false;}
+        for(const auto& Placement:Missing)
+        {
+            const auto& Thing=Map->Things[Placement.Id];const FString Tag=FString::Printf(TEXT("WAD Scenery Thing %d"),Placement.Id);
+            auto* Prop=Import.ImportSliceThing<ANativeWadScenery>(*World,*Map,Placement.Id,0.0,*Tag);if(!Prop){return false;}
+            Prop->Configure(*Level,Plane,Definition,Placement.Sector,Placement.Id,false,834);
+        }
+    }
+    TArray<TSharedPtr<FJsonValue>> ChangedPaths;int32 ChangedCount=0;
+    for(auto* Material:Materials)
+    {
+        bool Changed=false;if(!ConfigureNativeWadEffectTranslucency(*Material,Changed)){return false;}
+        if(Changed){Import.QueueSave(*Material);ChangedPaths.Add(MakeShared<FJsonValueString>(Material->GetPathName()));++ChangedCount;}
+    }
+    FAssetCompilingManager::Get().FinishAllCompilation();
+    for(auto* Asset:Import.AssetsToSave){if(!SaveAsset(*Asset,*FPackageName::GetAssetPackageExtension())){return false;}}
+    if(!Missing.IsEmpty()&&!SaveAsset(*World,*FPackageName::GetMapPackageExtension())){return false;}
+    auto Report=MakeShared<FJsonObject>();Report->SetBoolField(TEXT("passed"),true);Report->SetStringField(TEXT("map"),MapPackage);
+    Report->SetNumberField(TEXT("fire_clouds"),Census.FindRef(88));Report->SetNumberField(TEXT("poison_clouds"),Census.FindRef(89));
+    Report->SetNumberField(TEXT("elmark_effects"),Census.FindRef(834));Report->SetNumberField(TEXT("elmark_created"),Missing.Num());
+    Report->SetNumberField(TEXT("existing_actors_untouched"),Existing);Report->SetNumberField(TEXT("materials_changed"),ChangedCount);
+    Report->SetArrayField(TEXT("changed_materials"),ChangedPaths);Report->SetBoolField(TEXT("map_saved"),!Missing.IsEmpty());
+    Report->SetStringField(TEXT("presentation"),TEXT("Native half-alpha, original no-shading/passability/frame/rooting. Destination-indexed TRANSLUC.DAT remains unimplemented."));
+    FString Json;if(!FJsonSerializer::Serialize(Report,TJsonWriterFactory<>::Create(&Json))){return false;}
+    return IFileManager::Get().MakeDirectory(*FPaths::GetPath(ReportPath),true)&&FFileHelper::SaveStringToFile(Json,*ReportPath);
+}
+
 bool RefreshNativeWadDayNightCreatures(const FString& MapPackage,const FString& WadPath,FOutputDevice& Output)
 {
     const FString Name=FPackageName::GetShortName(MapPackage);
@@ -5425,5 +5578,136 @@ bool VerifyNativeWadArrivalRules(const FString& Package,const FString& Report,FO
     else{return false;}
     IFileManager::Get().MakeDirectory(*FPaths::GetPath(Report),true);
     return FFileHelper::SaveStringToFile(Json,*Report);
+}
+
+namespace
+{
+bool ItemPalettePixels(UTexture2D* Texture,const FWadAuthoredItem& Item,bool Colored,EWadArtPalette Domain)
+{
+    if(!Texture||Texture->Source.GetFormat()!=TSF_BGRA8||Texture->Source.GetNumMips()!=1||!Texture->SRGB
+        ||Texture->Filter!=TF_Nearest||Texture->MipGenSettings!=TMGS_NoMipmaps||Texture->AddressX!=TA_Clamp||Texture->AddressY!=TA_Clamp){return false;}
+    FIntPoint Size;TArray<FColor> Pixels;TArray64<uint8> Actual;
+    const TConstArrayView<uint8> Table=Colored?MakeArrayView(Item.ColorTable):TConstArrayView<uint8>();
+    if(!LoadWadSprite(Item.Picture,Size,Pixels,Table,Domain)||Texture->Source.GetSizeX()!=Size.X||Texture->Source.GetSizeY()!=Size.Y
+        ||!Texture->Source.GetMipData(Actual,0)||Actual.Num()!=int64(Pixels.Num())*sizeof(FColor)
+        ||FMemory::Memcmp(Actual.GetData(),Pixels.GetData(),Actual.Num())){return false;}
+    return true;
+}
+bool ItemPaletteMaterial(UMaterialInterface* Interface,const FWadAuthoredItem& Item,bool Colored)
+{
+    auto* M=Cast<UMaterial>(Interface);
+    if(!M||M->MaterialDomain!=MD_Surface||M->BlendMode!=BLEND_Masked||!M->TwoSided||M->bDisableDepthTest||M->bUseMaterialAttributes
+        ||M->OpacityMaskClipValue!=GetDefault<UMaterial>()->OpacityMaskClipValue){return false;}
+    UTexture2D* Texture=nullptr;UMaterialExpressionTextureSample* Sample=nullptr;int32 Samples=0;
+    for(UMaterialExpression* E:M->GetExpressionCollection().Expressions)
+    {if(auto* S=Cast<UMaterialExpressionTextureSample>(E)){++Samples;Sample=S;Texture=Cast<UTexture2D>(S->Texture);
+        if(S->Coordinates.Expression||S->ConstCoordinate!=0||S->SamplerType!=SAMPLERTYPE_Color||S->SamplerSource!=SSM_FromTextureAsset){return false;}}}
+    if(Samples!=1||(!ItemPalettePixels(Texture,Item,Colored,EWadArtPalette::WorldStandard)
+        &&(Colored||!ItemPalettePixels(Texture,Item,Colored,EWadArtPalette::InterfaceGame)))){return false;}
+    for(int32 P=0;P<MP_MAX;++P)
+    {auto* Input=M->GetExpressionInputForProperty(EMaterialProperty(P));if(Input&&Input->Expression&&P!=MP_EmissiveColor&&P!=MP_OpacityMask){return false;}}
+    const auto* E=M->GetEditorOnlyData();auto* Multiply=Cast<UMaterialExpressionMultiply>(E->EmissiveColor.Expression);
+    if(!Multiply||Multiply->A.Expression!=Sample||Multiply->A.OutputIndex!=0||E->EmissiveColor.OutputIndex!=0
+        ||E->OpacityMask.Expression!=Sample||E->OpacityMask.OutputIndex!=4){return false;}
+    if(!Multiply->B.Expression){return Multiply->ConstB==0.35f&&M->GetExpressionCollection().Expressions.Num()==2;}
+    const auto* Lerp=Cast<UMaterialExpressionLinearInterpolate>(Multiply->B.Expression);
+    const auto* Value=Lerp?Cast<UMaterialExpressionScalarParameter>(Lerp->B.Expression):nullptr;
+    const auto* Enable=Lerp?Cast<UMaterialExpressionScalarParameter>(Lerp->Alpha.Expression):nullptr;
+    return Lerp&&Value&&Enable&&!Lerp->A.Expression&&Lerp->ConstA==0.35f
+        &&Value->ParameterName==TEXT("WadSpriteSectorEmission")&&Enable->ParameterName==TEXT("WadSpriteSectorEnabled")
+        &&Value->bUseCustomPrimitiveData&&Enable->bUseCustomPrimitiveData&&Value->PrimitiveDataIndex==5&&Enable->PrimitiveDataIndex==6
+        &&Value->DefaultValue==0.35f&&Enable->DefaultValue==0&&M->GetExpressionCollection().Expressions.Num()==5;
+}
+FString ItemPaletteNonArt(UNativeWadHudData& Catalog,const TSet<int32>& Types)
+{
+    auto Details=Catalog.ItemDetails;auto Icons=Catalog.Items;
+    for(int32 Type:Types){if(auto* D=Details.Find(Type)){D->WorldMaterial.Reset();}Icons.Remove(Type);}
+    FString Text;for(TFieldIterator<FProperty> P(Catalog.GetClass());P;++P)
+    {if(P->HasAnyPropertyFlags(CPF_Transient)){continue;}Text+=P->GetName()+TEXT("=");
+        const void* Value=P->GetName()==TEXT("ItemDetails")?static_cast<const void*>(&Details):P->GetName()==TEXT("Items")?static_cast<const void*>(&Icons):P->ContainerPtrToValuePtr<void>(&Catalog);
+        P->ExportTextItem_Direct(Text,Value,nullptr,&Catalog,PPF_None);Text+=TEXT("\n");}
+    return Text;
+}
+bool SaveItemPaletteAsset(UObject& Asset,bool Map,FOutputDevice& Output)
+{
+    auto* Package=Asset.GetOutermost();const FString File=FPackageName::LongPackageNameToFilename(Package->GetName(),Map?FPackageName::GetMapPackageExtension():FPackageName::GetAssetPackageExtension());
+    // Loaded texture source bulk data can retain its old package reader on
+    // Windows. Fully load exports, then detach the linker (which first loads
+    // and detaches attached bulk data). Never regenerate pixels to release it.
+    Package->FullyLoad();
+    for(int32 Attempt=0;Attempt<2;++Attempt)
+    {
+        ResetLoaders(Package);
+        FSavePackageArgs Args;Args.TopLevelFlags=RF_Public|RF_Standalone;Args.SaveFlags=SAVE_NoError;
+        FStringOutputDevice Errors;Args.Error=&Errors;
+        if(UPackage::SavePackage(Package,&Asset,*File,Args)){return true;}
+        Output.Logf(TEXT("Item palette save attempt %d refused for %s: %s"),Attempt+1,*File,*Errors);
+    }
+    Output.Logf(TEXT("Item palette refresh stopped after two nonfatal save refusals for %s; existing source pixels were not regenerated."),*File);
+    return false;
+}
+}
+
+bool RefreshNativeWadItemPaletteArt(const FString& MapPackage,const FString& ReportPath,bool Apply,FOutputDevice& Output)
+{
+    if(!MapPackage.StartsWith(TEXT("/Game/Maps/L"))||!FPackageName::DoesPackageExist(MapPackage)||ReportPath.IsEmpty()
+        ||!FPaths::IsUnderDirectory(FPaths::ConvertRelativePathToFull(ReportPath),FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()))){return false;}
+    auto* W=LoadObject<UWorld>(nullptr,*(MapPackage+TEXT(".")+FPackageName::GetShortName(MapPackage)));
+    auto* C=LoadObject<UNativeWadHudData>(nullptr,UNativeWadHudData::ObjectPath);
+    if(!W||W->IsGameWorld()||!C){return false;}
+    TSet<int32> Types;for(const auto& P:C->ItemDetails){if(P.Key>=4096){Types.Add(P.Key);}}
+    TMap<int32,FWadAuthoredItem> Items;if(!ReadWadAuthoredItems(Types,Items,Output)||Items.Num()!=Types.Num()){return false;}
+    const FString Before=ItemPaletteNonArt(*C,Types);FAAWadNativeImport Import;Import.AssetRoot=TEXT("/Game/WadInterface/Inventory");
+    TArray<TSharedPtr<FJsonValue>> Rows;bool MapChanged=false,CatalogChanged=false;int32 Overrides=0;
+    for(const auto& P:Items)
+    {
+        const int32 Type=P.Key;const auto& Item=P.Value;auto Row=MakeShared<FJsonObject>();Row->SetNumberField(TEXT("type"),Type);Row->SetStringField(TEXT("asset"),Item.AssetName());
+        FWadArtRequest Request;if(!ReadWadItemArtRequest(Type,Item.Picture,Request,Output)){return false;}
+        const FString IconPackage=Import.AssetRoot/TEXT("Things/T_")+Item.AssetName();
+        auto* Icon=LoadObject<UTexture2D>(nullptr,*(IconPackage+TEXT(".T_")+Item.AssetName()),nullptr,LOAD_NoWarn|LOAD_Quiet);
+        auto* Material=LoadObject<UMaterial>(nullptr,*(Item.WorldMaterialPackage()+TEXT(".M_")+Item.AssetName()),nullptr,LOAD_NoWarn|LOAD_Quiet);
+        if((Icon&&!ItemPalettePixels(Icon,Item,true,EWadArtPalette::InterfaceGame))||(Material&&!ItemPaletteMaterial(Material,Item,true)))
+        {Output.Logf(TEXT("Existing palette destination override preserved for item %d; refusing replacement."),Type);return false;}
+        if(Apply)
+        {
+            if(!Icon){Icon=Import.InterfaceIcon(Item.AssetName(),Item.Picture,Item.ColorTable,Type);}
+            if(!Material){Material=Import.SpriteMaterialRequest(Request);}
+            if(!Icon||!Material){return false;}
+            FString Reason;bool Changed=false;
+            if(!NativeWadSpriteLighting::UpgradeMaterial(*Material,Reason,Changed)){return false;}
+            if(Changed){Import.QueueSave(*Material);}
+        }
+        auto* OldIcon=C->Items.FindRef(Type).Get();auto* D=C->ItemDetails.Find(Type);
+        auto* OldMaterial=D?D->WorldMaterial.LoadSynchronous():nullptr;
+        const bool IconOriginal=OldIcon&&ItemPalettePixels(OldIcon,Item,false,EWadArtPalette::InterfaceGame);
+        const bool WorldOriginal=!OldMaterial||ItemPaletteMaterial(OldMaterial,Item,false);
+        Row->SetBoolField(TEXT("icon_original"),IconOriginal);Row->SetBoolField(TEXT("world_original"),WorldOriginal);
+        Row->SetStringField(TEXT("icon_before"),GetPathNameSafe(OldIcon));Row->SetStringField(TEXT("world_before"),GetPathNameSafe(OldMaterial));
+        if(OldIcon!=Icon&&IconOriginal&&Apply){C->Modify();C->Items.Add(Type,Icon);CatalogChanged=true;}
+        else if(!IconOriginal&&OldIcon!=Icon){++Overrides;}
+        if(D&&OldMaterial!=Material&&WorldOriginal&&Apply){C->Modify();D->WorldMaterial=Material;CatalogChanged=true;}
+        else if(!WorldOriginal&&OldMaterial!=Material){++Overrides;}
+        TMap<UMaterialInterface*,bool> Cache;
+        const auto Original=[&](UMaterialInterface* M)
+        {if(!M||M==Material){return false;}if(const auto* Found=Cache.Find(M)){return *Found;}const bool Valid=ItemPaletteMaterial(M,Item,false);Cache.Add(M,Valid);return Valid;};
+        TArray<FString> ChangedComponents;
+        const int32 Bindings=FAAWadNativeImport::RebindItemPalette(*W,Type,Material,Original,Apply,ChangedComponents);MapChanged|=Apply&&Bindings>0;
+        TArray<TSharedPtr<FJsonValue>> ComponentRows;for(const auto& Name:ChangedComponents){ComponentRows.Add(MakeShared<FJsonValueString>(Name));}
+        Row->SetArrayField(TEXT("changed_components"),ComponentRows);
+        Row->SetNumberField(TEXT("actor_bindings"),Bindings);Row->SetStringField(TEXT("icon_after"),GetPathNameSafe(C->Items.FindRef(Type).Get()));
+        Row->SetStringField(TEXT("world_after"),D?D->WorldMaterial.ToSoftObjectPath().ToString():FString());Rows.Add(MakeShared<FJsonValueObject>(Row));
+    }
+    if(Before!=ItemPaletteNonArt(*C,Types)){return false;}
+    if(Apply)
+    {
+        FAssetCompilingManager::Get().FinishAllCompilation();
+        for(auto* A:Import.AssetsToSave){if(!SaveItemPaletteAsset(*A,false,Output)){return false;}}
+        if(CatalogChanged&&!SaveItemPaletteAsset(*C,false,Output)){return false;}
+        if(MapChanged&&!SaveItemPaletteAsset(*W,true,Output)){return false;}
+    }
+    auto Report=MakeShared<FJsonObject>();Report->SetBoolField(TEXT("passed"),true);Report->SetBoolField(TEXT("applied"),Apply);
+    Report->SetStringField(TEXT("map"),MapPackage);Report->SetNumberField(TEXT("variants"),Items.Num());Report->SetNumberField(TEXT("overrides_preserved"),Overrides);
+    Report->SetBoolField(TEXT("nonart_catalog_exact"),true);Report->SetArrayField(TEXT("items"),Rows);
+    FString Text;return FJsonSerializer::Serialize(Report,TJsonWriterFactory<>::Create(&Text))&&FFileHelper::SaveStringToFile(Text,*ReportPath);
 }
 #endif

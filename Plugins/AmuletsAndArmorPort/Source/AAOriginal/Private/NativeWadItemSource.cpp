@@ -8,6 +8,7 @@
 #include "Internationalization/Regex.h"
 #include "NativeWadRules.h"
 #include "NativeWadShopPrice.h"
+#include "NativeWadArtRequests.h"
 
 namespace
 {
@@ -406,7 +407,8 @@ bool ParseWadObjectInitialPicture(TConstArrayView<int32> Values, int32& SignedPi
 
 FString FWadAuthoredItem::AssetName() const
 {
-    return FPaths::GetCleanFilename(FPaths::GetPath(Picture)) + TEXT("_") + FPaths::GetBaseFilename(Picture);
+    const FString Base=FPaths::GetCleanFilename(FPaths::GetPath(Picture)) + TEXT("_") + FPaths::GetBaseFilename(Picture);
+    return FullType>>12 ? Base+FString::Printf(TEXT("_Color%02d"),FullType>>12) : Base;
 }
 
 FString FWadAuthoredItem::WorldMaterialPackage() const
@@ -475,6 +477,9 @@ bool ReadWadAuthoredItems(const TSet<int32>& ThingTypes, TMap<int32, FWadAuthore
             }
         }
         FWadAuthoredItem Item = ArtByBaseType.FindChecked(BasicType);
+        FWadArtRequest Art;
+        if(!ReadWadItemArtRequest(Type,Item.Picture,Art,Output)){return false;}
+        Item.FullType=Type;Item.ColorTable=MoveTemp(Art.ColorTable);
         if (!FFileHelper::LoadFileToStringArray(Lines, *InventoryPath)
             || !FFileHelper::LoadFileToString(Item.Details.Description, *(Source / TEXT("OBJDESC2") / File)))
         {

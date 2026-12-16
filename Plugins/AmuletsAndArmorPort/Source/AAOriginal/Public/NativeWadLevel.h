@@ -353,7 +353,7 @@ public:
     int32 GetWadSectorFriction(int32 Sector) const;
     int32 GetSupportingWadFriction(const UPrimitiveComponent* Support, const FVector& Position) const;
     bool AttachActorToWadFloor(AActor& Actor, int32 Sector) const;
-    FVector2D GetCurrentInput(const FVector& Feet, bool bWaterWalking = false) const;
+    FVector2D GetCurrentInput(const FVector& Feet, bool bWaterWalking = false, bool bLavaWalking = false) const;
     int32 CountPlayingAmbientEmitters(int32 Sound) const;
     // Read-only audio inspection for saved-content verification and runtime diagnostics.
     UFUNCTION(BlueprintPure, Category="WAD|Audio")

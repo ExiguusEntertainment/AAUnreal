@@ -1,0 +1,203 @@
+{
+  "passed": true,
+  "utc": "2026-12-16T15:59:18.210841+00:00",
+  "scope": "Half-backlog implementation and bounded audits; final Development package, not a new full campaign, Shipping release or exact indexed renderer.",
+  "automation": {
+    "success": 366,
+    "failure": 0,
+    "queue_drained": true,
+    "log_sha256": "43ebbc09c2217cec68a85f66a91e423a04afd03a8697efc1132209f635cca344"
+  },
+  "cases": [
+    {
+      "name": "Controls01",
+      "passed": true,
+      "pid": 9272,
+      "report_sha256": "aa75e8f25523c05af32b496e8b8247658d6bd51232ec685b686c01191ef8e9c3",
+      "native_log_sha256": "8918ef90796eeadc47a04f85e7dbf18551ab24241eabf460fc6a2ad467646ebe",
+      "packaged": false
+    },
+    {
+      "name": "ControlsPalette01",
+      "passed": true,
+      "pid": 54076,
+      "report_sha256": "28946649a8bf1f732e353a12998bb09193389fbb5ae2a1b18eab88025da87086",
+      "native_log_sha256": "4508c77fbbe3206f4d5790407a41f5f4208561eed192959a0ab7ee76b32e2c47",
+      "packaged": false
+    },
+    {
+      "name": "Picking02",
+      "passed": true,
+      "pid": 44060,
+      "report_sha256": "b0d364add4a15ee633fcca6373d87aee893568833d1fe6294fe90ad4bd2b5645",
+      "native_log_sha256": "9c52ac39e48699f48791159e4746ac97019ff07d03c2bcd51afa1c8c9f1a8688",
+      "packaged": false
+    },
+    {
+      "name": "Effects01",
+      "passed": true,
+      "pid": 56068,
+      "report_sha256": "e230bf6788a383cc2b2e4a7cf3ce8614d7ee1d1b2811214894c0ab2eb5f557a9",
+      "native_log_sha256": "c77a72e391be219d09e6a9f8a9c3c4436362b38a120cece7745ef35f7d46c67a",
+      "packaged": false
+    },
+    {
+      "name": "EffectsReload01",
+      "passed": true,
+      "pid": 15684,
+      "report_sha256": "b9753931b5e557975cfc3a93e86ec13458bf28a27a988ef1d38a9ba6128be820",
+      "native_log_sha256": "eda924bf48a08e48a10a6047db708ed64ff50aac9e66e4360884ced206922c6e",
+      "packaged": false
+    },
+    {
+      "name": "SavePolicy01",
+      "passed": true,
+      "pid": 53420,
+      "report_sha256": "8232fb47684446f1f0ac3f1d079145ef4e57a8245013249e55458d8a1517c28d",
+      "native_log_sha256": "348295bfe8b8721556695b9fd6668c55cd8f7312c31c356c48189a5853063236",
+      "packaged": false
+    },
+    {
+      "name": "SavePolicyReload01",
+      "passed": true,
+      "pid": 35616,
+      "report_sha256": "bbdc9aa4c4e0bcedb4b8756d520ffd9c1e0bc899211d8f7e2e87084d59383ece",
+      "native_log_sha256": "2f7b62180d7213be964a7d71cdc10d63204d1764dfb9e32499401cb864700274",
+      "packaged": false
+    },
+    {
+      "name": "PackagedControls01",
+      "passed": true,
+      "pid": 40560,
+      "report_sha256": "28946649a8bf1f732e353a12998bb09193389fbb5ae2a1b18eab88025da87086",
+      "native_log_sha256": "900f0370bb28ebfdee0a963239faadf0cc0f2a7b13508a785b3d88dcc797f4b5",
+      "packaged": true
+    },
+    {
+      "name": "PackagedPicking01",
+      "passed": true,
+      "pid": 13448,
+      "report_sha256": "1c35da7323555c296b3db55ebe993dc5e5f25a170b53f13d86f954582f068f49",
+      "native_log_sha256": "c90362e94df03d83aa50e12eaf1fdf86845e58bc75e28a23035c9f3cf443903c",
+      "packaged": true
+    },
+    {
+      "name": "PackagedEffects01",
+      "passed": true,
+      "pid": 22948,
+      "report_sha256": "d98115e333e84eeaa344dd8bbfa5e15016d4e8b89e2d18b51d4181edc753b490",
+      "native_log_sha256": "058e059e9069bee0c74df3e628c782a610cee7736b0dc51c7df28266fb20dbc4",
+      "packaged": true
+    },
+    {
+      "name": "PackagedPriestReload01",
+      "passed": true,
+      "pid": 18844,
+      "report_sha256": "ecba01556d714b257b95b9bc5bc9581a0c8103031370347cdd37cbee8acaa608",
+      "native_log_sha256": "d706a1ae96ac5f915e1bf948b05a9fdefca5f1999f9a7ca0f60671cf1636e610",
+      "packaged": true
+    },
+    {
+      "name": "PackagedPaladinReload01",
+      "passed": true,
+      "pid": 39656,
+      "report_sha256": "a90b6bac43f0947372e0d38b2071bb59692575006c3d0bce8a46bc9b3c547b17",
+      "native_log_sha256": "3f07019d03282f151fd0500736b2b2ed6c70ed34a81fba8e082ad6c77d28aa4a",
+      "packaged": true
+    },
+    {
+      "name": "FinalControls01",
+      "passed": true,
+      "pid": 7620,
+      "report_sha256": "28946649a8bf1f732e353a12998bb09193389fbb5ae2a1b18eab88025da87086",
+      "native_log_sha256": "66c39bf2f15111247727b47c0b385915a9d85121cfd0039f3a23faf5a965b07c",
+      "packaged": true
+    },
+    {
+      "name": "FinalPicking01",
+      "passed": true,
+      "pid": 52468,
+      "report_sha256": "1c35da7323555c296b3db55ebe993dc5e5f25a170b53f13d86f954582f068f49",
+      "native_log_sha256": "207f72bd18795550ee5ae7547830a578e54567d5f64113ac1afb38e165b31b08",
+      "packaged": true
+    },
+    {
+      "name": "FinalEffects01",
+      "passed": true,
+      "pid": 33972,
+      "report_sha256": "d9b8531ab195863e763df22db6c56ce6e43db6af6780dbc38e313fcbc6b87d11",
+      "native_log_sha256": "059c3a7e222f4ebaf82dd4b579b372391cb1eb842322d4f55125a8c0152c04fe",
+      "packaged": true
+    },
+    {
+      "name": "FinalEffectsReload01",
+      "passed": true,
+      "pid": 54456,
+      "report_sha256": "beac739e634cf38708118bddbe214e7712e2d9ccbfa8e8e7fa4efcc84a51d152",
+      "native_log_sha256": "7523cdef09dd7b7ecb00d419c05c2029cb3bf714715c3060ab4bcb721b9406dd",
+      "packaged": true
+    },
+    {
+      "name": "FinalSavePolicy01",
+      "passed": true,
+      "pid": 51328,
+      "report_sha256": "8232fb47684446f1f0ac3f1d079145ef4e57a8245013249e55458d8a1517c28d",
+      "native_log_sha256": "37ee2c35fab3c5ca037e4636751f6153ecea130a26c4e20914fdf7afdb16cc42",
+      "packaged": true
+    },
+    {
+      "name": "FinalSavePolicyReload01",
+      "passed": true,
+      "pid": 55744,
+      "report_sha256": "bbdc9aa4c4e0bcedb4b8756d520ffd9c1e0bc899211d8f7e2e87084d59383ece",
+      "native_log_sha256": "67909523e3cd51258e5c306f6a45519dbe4f6cf39796eb531241c4e943a1cd2e",
+      "packaged": true
+    },
+    {
+      "name": "FinalPriestReload01",
+      "passed": true,
+      "pid": 54280,
+      "report_sha256": "ecba01556d714b257b95b9bc5bc9581a0c8103031370347cdd37cbee8acaa608",
+      "native_log_sha256": "3d33623b2bcade6d504e185bdf31c61b9bb80628ddf04529c47a17e7837e0f55",
+      "packaged": true
+    },
+    {
+      "name": "FinalPaladinReload01",
+      "passed": true,
+      "pid": 21008,
+      "report_sha256": "a90b6bac43f0947372e0d38b2071bb59692575006c3d0bce8a46bc9b3c547b17",
+      "native_log_sha256": "f68a450a23015fef785a28245837a00fbb6975ceee8a00e6ff4c4cddb4334c1c",
+      "packaged": true
+    },
+    {
+      "name": "FinalL12ReturnReload02",
+      "passed": true,
+      "pid": 52088,
+      "report_sha256": "8e3dda0a73ca2e99a87e8c68171f486aa3017ddc3a7ce49ddda8d645c4e10b32",
+      "native_log_sha256": "ed3174c6a0deba3c28f4eef767d85bc86bc12717001dcb008d39c115c4138eb1",
+      "packaged": true
+    }
+  ],
+  "source_asset_maps": 30,
+  "packed_item_identities": 112,
+  "packed_creature_placements": 81,
+  "picking_textures": 2244,
+  "final_archive": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\HalfBacklog-Final-20261216-Win64\\Windows",
+  "final_executable_sha256": "2a54e39c4ed487d7a3631369e8e3e6af1cab5329e789dd6542f1c9ca73531e10",
+  "cooked_archive_hashes": {
+    "UnrealAA/Content/Paks/global.ucas": "f9031f386bf5616d8f3465b08466ec8c7ae624ba95c76e3f8c2a54f120ff5245",
+    "UnrealAA/Content/Paks/global.utoc": "ec9baf950134a7a3e7ea26219d3769f1a3f9174455d46cec1293acc1facd2e88",
+    "UnrealAA/Content/Paks/UnrealAA-Windows.pak": "a06db40bcd51f2117f6ba097a09ee33962ad0de1f2de2979ce8890896c7453f6",
+    "UnrealAA/Content/Paks/UnrealAA-Windows.ucas": "14477e1f96a68d9587ace094e379b593a9ddc27c650d4b1dc2b45e869a8479bb",
+    "UnrealAA/Content/Paks/UnrealAA-Windows.utoc": "8dff22c2e41e35ef84eb78c17eb242bdc54aa164cea7751b8bae01e3c10e5fd4"
+  },
+  "final_content_unchanged_since_packed_audit": true,
+  "class_fixture_verified": true,
+  "full_legacy_slice_route_passed": false,
+  "open_findings": [
+    "Legacy Slice route point81 needs ordinary-creature handling.",
+    "Closed nice-door capsule-edge/occupancy boundary remains a separate contact follow-up.",
+    "Original ordinary weapon swing/cry audio remains missing."
+  ],
+  "original_campaign_scope": "Independent completed 30-world Priest and Paladin reloads plus completed L12 return reload. No additional full L12 combat attempt."
+}

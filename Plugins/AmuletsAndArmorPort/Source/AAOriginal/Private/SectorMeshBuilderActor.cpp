@@ -1,3 +1,4 @@
+#include "NativeWadHudArchive.h"
 #include "SectorMeshBuilderActor.h"
 #include "DoomWadLoader.h"
 #include "DoomWadWalls.h"
@@ -317,8 +318,8 @@ bool LoadWadInterfacePicture(const FString& PicturePath, FIntPoint& Size, TArray
     if (!FPaths::FileExists(Filename) && FPaths::GetExtension(Filename).IsEmpty()) { Filename += TEXT(".PIC"); }
     TArray<FColor> Palette;
     TArray<uint8> Picture;
-    if (!LoadGamePalette(Palette) || !FFileHelper::LoadFileToArray(Picture, *Filename)
-        || Picture.Num() < 4)
+    if (!LoadGamePalette(Palette) || (!FFileHelper::LoadFileToArray(Picture, *Filename)
+        && !NativeWadHudArchive::ReadPicture(PicturePath, Picture)) || Picture.Num() < 4)
     {
         return false;
     }

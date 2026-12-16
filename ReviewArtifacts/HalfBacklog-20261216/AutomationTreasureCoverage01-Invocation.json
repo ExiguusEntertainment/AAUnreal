@@ -1,0 +1,28 @@
+{
+    "pid":  37928,
+    "startedUtc":  "2026-12-16T14:01:48.9206321Z",
+    "executable":  "M:/Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "/Game/Maps/WadTown",
+                      "-unattended",
+                      "-nop4",
+                      "-nosplash",
+                      "-NoEOS",
+                      "-nosound",
+                      "-nullrhi",
+                      "-FORCELOGFLUSH",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-20261216-TreasureCoverage01",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/HalfBacklog-20261216-AutomationTreasureCoverage01.log",
+                      "-TestExit=Automation Test Queue Empty",
+                      "-ExecCmds=Automation RunTests AAOriginal.WAD.Gameplay.CreatureTreasureSourceCoverage",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "source":  "2ee43dd9fc05d778c49ac4301e5f846bed42b556",
+    "moduleSha256":  "2BE87D8639C23C478D246F448D9956FB9D30A84335BE404EC7B4D0CE8307FB84",
+    "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/HalfBacklog-20261216-AutomationTreasureCoverage01.log"
+}

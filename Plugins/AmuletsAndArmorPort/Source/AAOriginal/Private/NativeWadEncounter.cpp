@@ -3,6 +3,7 @@
 #include "NativeWadImpact.h"
 #include "NativeWadSpellFeedback.h"
 #include "NativeWadEncounter.h"
+#include "NativeWadCreatureTerrain.h"
 
 #include "Components/CapsuleComponent.h"
 #include "Components/SphereComponent.h"
@@ -729,17 +730,10 @@ bool ANativeWadGuardian::CanMoveOnLiquid(const FVector& Direction, float DeltaSe
 {
     const ANativeWadLevel* Level = DipperLevel.Get();
     if (!Level) { return false; }
-    const FVector Position = GetActorLocation() + Direction * FMath::Max(double(Profile.WalkSpeed * DeltaSeconds), 2.0);
-    const double Radius = GetCapsuleComponent()->GetScaledCapsuleRadius();
-    // Match the source stayOnSector rule over the moving object's footprint, not only its center.
-    for (const FVector2D Offset : {FVector2D::ZeroVector, FVector2D(Radius, 0), FVector2D(-Radius, 0), FVector2D(0, Radius), FVector2D(0, -Radius)})
-    {
-        const int32 Sector = Level->FindWadSector(FVector2D(Position) + Offset);
-        if (!Level->GetSectors().IsValidIndex(Sector)) { return false; }
-        const FAAWadNativeSector& Entry = Level->GetSectors()[Sector];
-        if (!Entry.bWater && !Entry.bLava) { return false; }
-    }
-    return true;
+    const FVector Feet=GetActorLocation()-FVector(0,0,GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+    const FVector Destination=Feet+Direction*FMath::Max(double(Profile.WalkSpeed*DeltaSeconds),2.0);
+    const double Height=Profile.SpriteSize.Y>0?Profile.SpriteSize.Y:GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*2;
+    return NativeWadCreatureTerrain::CanTakeLiquidStep(*Level,Feet,Destination,Profile.CollisionRadius,Height);
 }
 
 void ANativeWadGuardian::TickRailHazard(float DeltaSeconds)

@@ -1,0 +1,3707 @@
+{
+  "scope": "Independent read-only original recipe availability: descriptor, identified description, basic RES, strict INF numeric layout, initial CPC reference/header/column bounds and exact color table. No Unreal/native run or asset mutation.",
+  "total_descriptors": 474,
+  "importable": 442,
+  "rejections": {
+    "missing basic RES mapping": 22,
+    "missing OBJDESC2": 10
+  },
+  "records": [
+    {
+      "type": 12,
+      "importable": true,
+      "picture": "OBJS/tomato/tomato.cpc",
+      "width": 10,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 16,
+      "importable": true,
+      "picture": "OBJS/bucket/bucket.cpc",
+      "width": 18,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 19,
+      "importable": true,
+      "picture": "OBJS/greenapp/gapple.cpc",
+      "width": 14,
+      "height": 17,
+      "color": 0
+    },
+    {
+      "type": 23,
+      "importable": true,
+      "picture": "OBJS/swpplt01/swpplt01.cpc",
+      "width": 24,
+      "height": 10,
+      "color": 0
+    },
+    {
+      "type": 28,
+      "importable": true,
+      "picture": "OBJS/xbow/smbow2.cpc",
+      "width": 34,
+      "height": 24,
+      "color": 0
+    },
+    {
+      "type": 29,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 49,
+      "importable": true,
+      "picture": "OBJS/bonesa/bonesa.cpc",
+      "width": 73,
+      "height": 33,
+      "color": 0
+    },
+    {
+      "type": 50,
+      "importable": true,
+      "picture": "OBJS/bonesb/bonesb.cpc",
+      "width": 101,
+      "height": 30,
+      "color": 0
+    },
+    {
+      "type": 51,
+      "importable": true,
+      "picture": "OBJS/bonesc/bonesc.cpc",
+      "width": 77,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 52,
+      "importable": true,
+      "picture": "OBJS/bonesd/bonesd.cpc",
+      "width": 45,
+      "height": 30,
+      "color": 0
+    },
+    {
+      "type": 54,
+      "importable": true,
+      "picture": "OBJS/bottleem/bottleem.cpc",
+      "width": 12,
+      "height": 12,
+      "color": 0
+    },
+    {
+      "type": 55,
+      "importable": true,
+      "picture": "OBJS/bottlefl/bottlefl.cpc",
+      "width": 12,
+      "height": 12,
+      "color": 0
+    },
+    {
+      "type": 56,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 57,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 59,
+      "importable": true,
+      "picture": "OBJS/jaw/jaw.cpc",
+      "width": 16,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 60,
+      "importable": true,
+      "picture": "OBJS/pouch/pouch.cpc",
+      "width": 12,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 63,
+      "importable": true,
+      "picture": "OBJS/shroom/shroom.cpc",
+      "width": 12,
+      "height": 12,
+      "color": 0
+    },
+    {
+      "type": 65,
+      "importable": true,
+      "picture": "OBJS/skull/skull.cpc",
+      "width": 23,
+      "height": 16,
+      "color": 0
+    },
+    {
+      "type": 66,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 67,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 68,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 69,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 70,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 71,
+      "importable": true,
+      "picture": "OBJS/skullfrg/skullfrg.cpc",
+      "width": 20,
+      "height": 19,
+      "color": 0
+    },
+    {
+      "type": 72,
+      "importable": true,
+      "picture": "OBJS/stone/stone.cpc",
+      "width": 12,
+      "height": 7,
+      "color": 0
+    },
+    {
+      "type": 77,
+      "importable": true,
+      "picture": "OBJS/rball1/rball1.cpc",
+      "width": 12,
+      "height": 12,
+      "color": 0
+    },
+    {
+      "type": 78,
+      "importable": true,
+      "picture": "OBJS/rball2/rball2.cpc",
+      "width": 23,
+      "height": 23,
+      "color": 0
+    },
+    {
+      "type": 100,
+      "importable": true,
+      "picture": "OBJS/ccoin1/ccoin1.cpc",
+      "width": 9,
+      "height": 9,
+      "color": 0
+    },
+    {
+      "type": 101,
+      "importable": true,
+      "picture": "OBJS/ccoin5/ccoin5.cpc",
+      "width": 9,
+      "height": 9,
+      "color": 0
+    },
+    {
+      "type": 102,
+      "importable": true,
+      "picture": "OBJS/scoin1/scoin1.cpc",
+      "width": 9,
+      "height": 9,
+      "color": 0
+    },
+    {
+      "type": 103,
+      "importable": true,
+      "picture": "OBJS/scoin5/scoin5.cpc",
+      "width": 9,
+      "height": 9,
+      "color": 0
+    },
+    {
+      "type": 104,
+      "importable": true,
+      "picture": "OBJS/gcoin1/gcoin1.cpc",
+      "width": 9,
+      "height": 9,
+      "color": 0
+    },
+    {
+      "type": 105,
+      "importable": true,
+      "picture": "OBJS/gcoin5/gcoin5.cpc",
+      "width": 9,
+      "height": 9,
+      "color": 0
+    },
+    {
+      "type": 106,
+      "importable": true,
+      "picture": "OBJS/pcoin1/pcoin1.cpc",
+      "width": 9,
+      "height": 9,
+      "color": 0
+    },
+    {
+      "type": 107,
+      "importable": true,
+      "picture": "OBJS/pcoin5/pcoin5.cpc",
+      "width": 9,
+      "height": 9,
+      "color": 0
+    },
+    {
+      "type": 108,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 109,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 110,
+      "importable": true,
+      "picture": "OBJS/gem1/1.cpc",
+      "width": 13,
+      "height": 7,
+      "color": 0
+    },
+    {
+      "type": 111,
+      "importable": true,
+      "picture": "OBJS/gem2/1.cpc",
+      "width": 9,
+      "height": 7,
+      "color": 0
+    },
+    {
+      "type": 112,
+      "importable": true,
+      "picture": "OBJS/gem3/1.cpc",
+      "width": 11,
+      "height": 9,
+      "color": 0
+    },
+    {
+      "type": 113,
+      "importable": true,
+      "picture": "OBJS/gem4/1.cpc",
+      "width": 14,
+      "height": 16,
+      "color": 0
+    },
+    {
+      "type": 114,
+      "importable": true,
+      "picture": "OBJS/smvase/smvase.cpc",
+      "width": 15,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 115,
+      "importable": true,
+      "picture": "OBJS/bgvase/bgvase.cpc",
+      "width": 16,
+      "height": 27,
+      "color": 0
+    },
+    {
+      "type": 116,
+      "importable": true,
+      "picture": "OBJS/glass/glass.cpc",
+      "width": 16,
+      "height": 27,
+      "color": 0
+    },
+    {
+      "type": 117,
+      "importable": true,
+      "picture": "OBJS/chest/chest.cpc",
+      "width": 34,
+      "height": 19,
+      "color": 0
+    },
+    {
+      "type": 118,
+      "importable": true,
+      "picture": "OBJS/flask/flask.cpc",
+      "width": 22,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 119,
+      "importable": true,
+      "picture": "OBJS/pobot/pobot.cpc",
+      "width": 16,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 143,
+      "importable": true,
+      "picture": "OBJS/rtools/tools.cpc",
+      "width": 12,
+      "height": 12,
+      "color": 0
+    },
+    {
+      "type": 144,
+      "importable": true,
+      "picture": "OBJS/quiver/quiver.cpc",
+      "width": 12,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 145,
+      "importable": true,
+      "picture": "OBJS/quivfi/quivfi.cpc",
+      "width": 12,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 146,
+      "importable": true,
+      "picture": "OBJS/quivpo/quivpo.cpc",
+      "width": 12,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 147,
+      "importable": true,
+      "picture": "OBJS/quivac/quivac.cpc",
+      "width": 12,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 148,
+      "importable": true,
+      "picture": "OBJS/quivpi/quivpi.cpc",
+      "width": 12,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 149,
+      "importable": true,
+      "picture": "OBJS/quivel/quivel.cpc",
+      "width": 12,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 150,
+      "importable": true,
+      "picture": "OBJS/quivmd/quivmd.cpc",
+      "width": 12,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 200,
+      "importable": true,
+      "picture": "OBJS/dagger/dagger.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 201,
+      "importable": true,
+      "picture": "OBJS/mace/mace.cpc",
+      "width": 24,
+      "height": 23,
+      "color": 0
+    },
+    {
+      "type": 202,
+      "importable": true,
+      "picture": "OBJS/staff/staff2.cpc",
+      "width": 34,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 203,
+      "importable": true,
+      "picture": "OBJS/stswd/stswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 204,
+      "importable": true,
+      "picture": "OBJS/lgswd/lgswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 205,
+      "importable": true,
+      "picture": "OBJS/axe/axe.cpc",
+      "width": 26,
+      "height": 22,
+      "color": 0
+    },
+    {
+      "type": 206,
+      "importable": true,
+      "picture": "OBJS/xbowbolt/bolt0.cpc",
+      "width": 12,
+      "height": 9,
+      "color": 0
+    },
+    {
+      "type": 210,
+      "importable": true,
+      "picture": "OBJS/dagstri/dagstri.cpc",
+      "width": 30,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 211,
+      "importable": true,
+      "picture": "OBJS/stswstri/stswstri.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 212,
+      "importable": true,
+      "picture": "OBJS/lgswstri/lgswstri.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 213,
+      "importable": true,
+      "picture": "OBJS/xbowbolt/bolt0.cpc",
+      "width": 12,
+      "height": 9,
+      "color": 0
+    },
+    {
+      "type": 214,
+      "importable": true,
+      "picture": "OBJS/dagsli/dagsli.cpc",
+      "width": 19,
+      "height": 16,
+      "color": 0
+    },
+    {
+      "type": 215,
+      "importable": true,
+      "picture": "OBJS/dagpir/dagpir.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 216,
+      "importable": true,
+      "picture": "OBJS/stswdpir/stswdpir.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 217,
+      "importable": true,
+      "picture": "OBJS/lgswdpir/lgswdpir.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 218,
+      "importable": true,
+      "picture": "OBJS/boltpir/4.cpc",
+      "width": 25,
+      "height": 19,
+      "color": 0
+    },
+    {
+      "type": 219,
+      "importable": true,
+      "picture": "OBJS/staffpoi/grnstaf.cpc",
+      "width": 34,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 220,
+      "importable": true,
+      "picture": "OBJS/dagpoi/dagpoi.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 221,
+      "importable": true,
+      "picture": "OBJS/stswdpoi/stswdpoi.cpc",
+      "width": 29,
+      "height": 22,
+      "color": 0
+    },
+    {
+      "type": 222,
+      "importable": true,
+      "picture": "OBJS/boltpoi/1.cpc",
+      "width": 28,
+      "height": 24,
+      "color": 0
+    },
+    {
+      "type": 223,
+      "importable": true,
+      "picture": "OBJS/dagspe/dagspe.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 224,
+      "importable": true,
+      "picture": "OBJS/macespe/macespe.cpc",
+      "width": 26,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 225,
+      "importable": true,
+      "picture": "OBJS/staffspe/staffspe.cpc",
+      "width": 28,
+      "height": 23,
+      "color": 0
+    },
+    {
+      "type": 226,
+      "importable": true,
+      "picture": "OBJS/lgswdspe/lgswdspe.cpc",
+      "width": 28,
+      "height": 21,
+      "color": 0
+    },
+    {
+      "type": 227,
+      "importable": true,
+      "picture": "OBJS/dagacc/dagacc.cpc",
+      "width": 22,
+      "height": 20,
+      "color": 0
+    },
+    {
+      "type": 228,
+      "importable": true,
+      "picture": "OBJS/axeac/axeac.cpc",
+      "width": 28,
+      "height": 24,
+      "color": 0
+    },
+    {
+      "type": 229,
+      "importable": true,
+      "picture": "OBJS/boltwht/1.cpc",
+      "width": 8,
+      "height": 8,
+      "color": 0
+    },
+    {
+      "type": 230,
+      "importable": true,
+      "picture": "OBJS/dagacid/dagacid.cpc",
+      "width": 20,
+      "height": 17,
+      "color": 0
+    },
+    {
+      "type": 231,
+      "importable": true,
+      "picture": "OBJS/macepoi/macepoi.cpc",
+      "width": 23,
+      "height": 21,
+      "color": 0
+    },
+    {
+      "type": 232,
+      "importable": true,
+      "picture": "OBJS/axepow/axepow.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 233,
+      "importable": true,
+      "picture": "OBJS/staffpow/staffpow.cpc",
+      "width": 26,
+      "height": 23,
+      "color": 0
+    },
+    {
+      "type": 234,
+      "importable": true,
+      "picture": "OBJS/maceelec/maceelec.cpc",
+      "width": 24,
+      "height": 24,
+      "color": 0
+    },
+    {
+      "type": 240,
+      "importable": true,
+      "picture": "OBJS/boltacc/1.cpc",
+      "width": 28,
+      "height": 24,
+      "color": 0
+    },
+    {
+      "type": 241,
+      "importable": true,
+      "picture": "OBJS/boltyel/1.cpc",
+      "width": 12,
+      "height": 9,
+      "color": 0
+    },
+    {
+      "type": 242,
+      "importable": true,
+      "picture": "OBJS/boltpur/1.cpc",
+      "width": 10,
+      "height": 7,
+      "color": 0
+    },
+    {
+      "type": 243,
+      "importable": true,
+      "picture": "OBJS/beri/beri.cpc",
+      "width": 8,
+      "height": 10,
+      "color": 0
+    },
+    {
+      "type": 244,
+      "importable": true,
+      "picture": "OBJS/cart/cart.cpc",
+      "width": 24,
+      "height": 16,
+      "color": 0
+    },
+    {
+      "type": 245,
+      "importable": true,
+      "picture": "OBJS/chri/chri.cpc",
+      "width": 9,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 246,
+      "importable": true,
+      "picture": "OBJS/grd/grd.cpc",
+      "width": 22,
+      "height": 16,
+      "color": 0
+    },
+    {
+      "type": 247,
+      "importable": true,
+      "picture": "OBJS/kfc/kfc.cpc",
+      "width": 22,
+      "height": 7,
+      "color": 0
+    },
+    {
+      "type": 248,
+      "importable": true,
+      "picture": "OBJS/grpe/grpe.cpc",
+      "width": 22,
+      "height": 10,
+      "color": 0
+    },
+    {
+      "type": 249,
+      "importable": true,
+      "picture": "OBJS/nana/nana.cpc",
+      "width": 15,
+      "height": 9,
+      "color": 0
+    },
+    {
+      "type": 251,
+      "importable": true,
+      "picture": "OBJS/pnaple/pnapl.cpc",
+      "width": 12,
+      "height": 21,
+      "color": 0
+    },
+    {
+      "type": 257,
+      "importable": true,
+      "picture": "OBJS/key1/key1.cpc",
+      "width": 31,
+      "height": 16,
+      "color": 0
+    },
+    {
+      "type": 258,
+      "importable": true,
+      "picture": "OBJS/key2/key2.cpc",
+      "width": 31,
+      "height": 16,
+      "color": 0
+    },
+    {
+      "type": 259,
+      "importable": true,
+      "picture": "OBJS/key3/key3.cpc",
+      "width": 31,
+      "height": 16,
+      "color": 0
+    },
+    {
+      "type": 260,
+      "importable": true,
+      "picture": "OBJS/key4/key4.cpc",
+      "width": 31,
+      "height": 16,
+      "color": 0
+    },
+    {
+      "type": 261,
+      "importable": true,
+      "picture": "OBJS/key5/key5.cpc",
+      "width": 26,
+      "height": 19,
+      "color": 0
+    },
+    {
+      "type": 262,
+      "importable": true,
+      "picture": "OBJS/key6/key6.cpc",
+      "width": 27,
+      "height": 21,
+      "color": 0
+    },
+    {
+      "type": 263,
+      "importable": true,
+      "picture": "OBJS/key7/key7.cpc",
+      "width": 21,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 264,
+      "importable": true,
+      "picture": "OBJS/key8/key8.cpc",
+      "width": 19,
+      "height": 42,
+      "color": 0
+    },
+    {
+      "type": 265,
+      "importable": true,
+      "picture": "OBJS/key9/key9.cpc",
+      "width": 30,
+      "height": 15,
+      "color": 0
+    },
+    {
+      "type": 286,
+      "importable": true,
+      "picture": "OBJS/brkpot1/brkpot1.cpc",
+      "width": 86,
+      "height": 46,
+      "color": 0
+    },
+    {
+      "type": 287,
+      "importable": true,
+      "picture": "OBJS/brkpot2/brkpot2.cpc",
+      "width": 32,
+      "height": 27,
+      "color": 0
+    },
+    {
+      "type": 288,
+      "importable": true,
+      "picture": "OBJS/brkpot3/brkpot3.cpc",
+      "width": 60,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 289,
+      "importable": true,
+      "picture": "OBJS/brkpot4/brkpot4.cpc",
+      "width": 30,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 290,
+      "importable": true,
+      "picture": "OBJS/brkpot5/brkpot5.cpc",
+      "width": 24,
+      "height": 36,
+      "color": 0
+    },
+    {
+      "type": 291,
+      "importable": true,
+      "picture": "OBJS/brkpot6/brkpot6.cpc",
+      "width": 28,
+      "height": 15,
+      "color": 0
+    },
+    {
+      "type": 292,
+      "importable": true,
+      "picture": "OBJS/brkpot7/brkpot7.cpc",
+      "width": 26,
+      "height": 33,
+      "color": 0
+    },
+    {
+      "type": 293,
+      "importable": true,
+      "picture": "OBJS/brkpot8/brkpot8.cpc",
+      "width": 51,
+      "height": 28,
+      "color": 0
+    },
+    {
+      "type": 298,
+      "importable": true,
+      "picture": "OBJS/loaf/loaf.cpc",
+      "width": 17,
+      "height": 10,
+      "color": 0
+    },
+    {
+      "type": 300,
+      "importable": true,
+      "picture": "OBJS/rune00/rune00.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 301,
+      "importable": true,
+      "picture": "OBJS/rune01/rune01.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 302,
+      "importable": true,
+      "picture": "OBJS/rune02/rune02.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 303,
+      "importable": true,
+      "picture": "OBJS/rune03/rune03.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 304,
+      "importable": true,
+      "picture": "OBJS/rune04/rune04.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 305,
+      "importable": true,
+      "picture": "OBJS/rune05/rune05.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 306,
+      "importable": true,
+      "picture": "OBJS/rune06/rune06.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 307,
+      "importable": true,
+      "picture": "OBJS/rune07/rune07.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 308,
+      "importable": true,
+      "picture": "OBJS/rune08/rune08.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 309,
+      "importable": true,
+      "picture": "OBJS/rune09/rune09.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 310,
+      "importable": true,
+      "picture": "OBJS/rune10/rune10.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 311,
+      "importable": true,
+      "picture": "OBJS/rune11/rune11.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 312,
+      "importable": true,
+      "picture": "OBJS/rune12/rune12.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 313,
+      "importable": true,
+      "picture": "OBJS/rune13/rune13.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 314,
+      "importable": true,
+      "picture": "OBJS/rune14/rune14.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 315,
+      "importable": true,
+      "picture": "OBJS/rune15/rune15.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 316,
+      "importable": true,
+      "picture": "OBJS/rune16/rune16.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 317,
+      "importable": true,
+      "picture": "OBJS/rune17/rune17.cpc",
+      "width": 16,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 350,
+      "importable": true,
+      "picture": "OBJS/scroll00/scroll00.cpc",
+      "width": 24,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 351,
+      "importable": true,
+      "picture": "OBJS/scroll01/scroll01.cpc",
+      "width": 25,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 352,
+      "importable": true,
+      "picture": "OBJS/scroll02/scroll02.cpc",
+      "width": 25,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 353,
+      "importable": true,
+      "picture": "OBJS/scroll03/scroll03.cpc",
+      "width": 24,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 354,
+      "importable": true,
+      "picture": "OBJS/scroll04/scroll04.cpc",
+      "width": 24,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 355,
+      "importable": true,
+      "picture": "OBJS/scroll05/scroll05.cpc",
+      "width": 26,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 356,
+      "importable": true,
+      "picture": "OBJS/scroll06/scroll06.cpc",
+      "width": 24,
+      "height": 24,
+      "color": 0
+    },
+    {
+      "type": 357,
+      "importable": true,
+      "picture": "OBJS/scroll07/scroll07.cpc",
+      "width": 24,
+      "height": 24,
+      "color": 0
+    },
+    {
+      "type": 358,
+      "importable": true,
+      "picture": "OBJS/scroll08/scroll08.cpc",
+      "width": 24,
+      "height": 24,
+      "color": 0
+    },
+    {
+      "type": 359,
+      "importable": true,
+      "picture": "OBJS/scroll09/scroll09.cpc",
+      "width": 21,
+      "height": 23,
+      "color": 0
+    },
+    {
+      "type": 360,
+      "importable": true,
+      "picture": "OBJS/scroll10/scroll10.cpc",
+      "width": 23,
+      "height": 24,
+      "color": 0
+    },
+    {
+      "type": 361,
+      "importable": true,
+      "picture": "OBJS/scroll11/scroll11.cpc",
+      "width": 24,
+      "height": 24,
+      "color": 0
+    },
+    {
+      "type": 362,
+      "importable": true,
+      "picture": "OBJS/scroll12/scroll12.cpc",
+      "width": 23,
+      "height": 24,
+      "color": 0
+    },
+    {
+      "type": 363,
+      "importable": true,
+      "picture": "OBJS/scroll13/scroll13.cpc",
+      "width": 24,
+      "height": 24,
+      "color": 0
+    },
+    {
+      "type": 364,
+      "importable": true,
+      "picture": "OBJS/scroll14/scroll14.cpc",
+      "width": 25,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 365,
+      "importable": true,
+      "picture": "OBJS/scroll15/scroll15.cpc",
+      "width": 24,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 366,
+      "importable": true,
+      "picture": "OBJS/scroll16/scroll16.cpc",
+      "width": 24,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 367,
+      "importable": true,
+      "picture": "OBJS/scroll17/scroll17.cpc",
+      "width": 25,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 368,
+      "importable": true,
+      "picture": "OBJS/scroll18/scroll18.cpc",
+      "width": 24,
+      "height": 24,
+      "color": 0
+    },
+    {
+      "type": 369,
+      "importable": true,
+      "picture": "OBJS/scroll19/scroll19.cpc",
+      "width": 24,
+      "height": 24,
+      "color": 0
+    },
+    {
+      "type": 370,
+      "importable": true,
+      "picture": "OBJS/scroll20/scroll20.cpc",
+      "width": 25,
+      "height": 24,
+      "color": 0
+    },
+    {
+      "type": 371,
+      "importable": true,
+      "picture": "OBJS/scroll21/scroll21.cpc",
+      "width": 24,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 372,
+      "importable": true,
+      "picture": "OBJS/scroll22/scroll22.cpc",
+      "width": 24,
+      "height": 24,
+      "color": 0
+    },
+    {
+      "type": 373,
+      "importable": true,
+      "picture": "OBJS/scrl1/scrl1.cpc",
+      "width": 21,
+      "height": 9,
+      "color": 0
+    },
+    {
+      "type": 374,
+      "importable": false,
+      "reason": "missing OBJDESC2"
+    },
+    {
+      "type": 375,
+      "importable": false,
+      "reason": "missing OBJDESC2"
+    },
+    {
+      "type": 376,
+      "importable": false,
+      "reason": "missing OBJDESC2"
+    },
+    {
+      "type": 377,
+      "importable": false,
+      "reason": "missing OBJDESC2"
+    },
+    {
+      "type": 378,
+      "importable": true,
+      "picture": "OBJS/scrl6/scrl6.cpc",
+      "width": 19,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 379,
+      "importable": false,
+      "reason": "missing OBJDESC2"
+    },
+    {
+      "type": 380,
+      "importable": true,
+      "picture": "OBJS/scrl8/scrl8.cpc",
+      "width": 34,
+      "height": 7,
+      "color": 0
+    },
+    {
+      "type": 381,
+      "importable": false,
+      "reason": "missing OBJDESC2"
+    },
+    {
+      "type": 382,
+      "importable": false,
+      "reason": "missing OBJDESC2"
+    },
+    {
+      "type": 383,
+      "importable": false,
+      "reason": "missing OBJDESC2"
+    },
+    {
+      "type": 384,
+      "importable": true,
+      "picture": "OBJS/scroll23/scroll09.cpc",
+      "width": 21,
+      "height": 23,
+      "color": 0
+    },
+    {
+      "type": 400,
+      "importable": true,
+      "picture": "OBJS/ring00/ring00.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 401,
+      "importable": true,
+      "picture": "OBJS/ring01/ring01.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 402,
+      "importable": true,
+      "picture": "OBJS/ring02/ring02.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 403,
+      "importable": true,
+      "picture": "OBJS/ring03/ring03.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 404,
+      "importable": true,
+      "picture": "OBJS/ring04/ring04.cpc",
+      "width": 7,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 405,
+      "importable": true,
+      "picture": "OBJS/ring05/ring05.cpc",
+      "width": 7,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 406,
+      "importable": true,
+      "picture": "OBJS/ring06/ring06.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 407,
+      "importable": true,
+      "picture": "OBJS/ring07/ring07.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 408,
+      "importable": true,
+      "picture": "OBJS/ring08/ring08.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 409,
+      "importable": true,
+      "picture": "OBJS/ring09/ring09.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 410,
+      "importable": true,
+      "picture": "OBJS/ring10/ring10.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 411,
+      "importable": true,
+      "picture": "OBJS/ring11/ring11.cpc",
+      "width": 7,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 412,
+      "importable": true,
+      "picture": "OBJS/ring12/ring12.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 413,
+      "importable": true,
+      "picture": "OBJS/ring13/ring13.cpc",
+      "width": 6,
+      "height": 7,
+      "color": 0
+    },
+    {
+      "type": 414,
+      "importable": true,
+      "picture": "OBJS/ring14/ring14.cpc",
+      "width": 7,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 415,
+      "importable": true,
+      "picture": "OBJS/ring15/ring15.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 416,
+      "importable": true,
+      "picture": "OBJS/ring16/ring16.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 417,
+      "importable": true,
+      "picture": "OBJS/ring17/ring17.cpc",
+      "width": 7,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 418,
+      "importable": true,
+      "picture": "OBJS/ring18/ring18.cpc",
+      "width": 7,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 419,
+      "importable": true,
+      "picture": "OBJS/ring19/ring19.cpc",
+      "width": 7,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 420,
+      "importable": true,
+      "picture": "OBJS/ring20/ring20.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 421,
+      "importable": true,
+      "picture": "OBJS/ring21/ring21.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 422,
+      "importable": true,
+      "picture": "OBJS/ring22/ring22.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 423,
+      "importable": true,
+      "picture": "OBJS/ring23/ring23.cpc",
+      "width": 7,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 424,
+      "importable": true,
+      "picture": "OBJS/ring24/ring24.cpc",
+      "width": 7,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 425,
+      "importable": true,
+      "picture": "OBJS/ring25/ring25.cpc",
+      "width": 7,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 426,
+      "importable": true,
+      "picture": "OBJS/ring26/ring26.cpc",
+      "width": 7,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 427,
+      "importable": true,
+      "picture": "OBJS/ring27/ring27.cpc",
+      "width": 7,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 428,
+      "importable": true,
+      "picture": "OBJS/ring28/ring28.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 429,
+      "importable": true,
+      "picture": "OBJS/ring29/ring29.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 430,
+      "importable": true,
+      "picture": "OBJS/ring30/ring30.cpc",
+      "width": 7,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 431,
+      "importable": true,
+      "picture": "OBJS/ring31/ring31.cpc",
+      "width": 7,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 432,
+      "importable": true,
+      "picture": "OBJS/ring32/ring32.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 433,
+      "importable": true,
+      "picture": "OBJS/ring33/ring33.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 434,
+      "importable": true,
+      "picture": "OBJS/ring34/ring34.cpc",
+      "width": 7,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 435,
+      "importable": true,
+      "picture": "OBJS/ring35/ring35.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 438,
+      "importable": true,
+      "picture": "OBJS/ring38/ring38.cpc",
+      "width": 7,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 440,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 441,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 442,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 450,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 451,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 452,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 453,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 600,
+      "importable": true,
+      "picture": "OBJS/amulet00/amulet00.cpc",
+      "width": 14,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 601,
+      "importable": true,
+      "picture": "OBJS/amulet01/amulet01.cpc",
+      "width": 14,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 602,
+      "importable": true,
+      "picture": "OBJS/amulet02/amulet02.cpc",
+      "width": 14,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 603,
+      "importable": true,
+      "picture": "OBJS/amulet03/amulet03.cpc",
+      "width": 14,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 604,
+      "importable": true,
+      "picture": "OBJS/amulet04/amulet04.cpc",
+      "width": 14,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 605,
+      "importable": true,
+      "picture": "OBJS/amulet05/amulet05.cpc",
+      "width": 14,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 606,
+      "importable": true,
+      "picture": "OBJS/amulet06/amulet06.cpc",
+      "width": 14,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 607,
+      "importable": true,
+      "picture": "OBJS/amulet07/amulet07.cpc",
+      "width": 14,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 608,
+      "importable": true,
+      "picture": "OBJS/amulet08/amulet08.cpc",
+      "width": 14,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 609,
+      "importable": true,
+      "picture": "OBJS/amulet09/amulet09.cpc",
+      "width": 14,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 610,
+      "importable": true,
+      "picture": "OBJS/amulet10/amulet10.cpc",
+      "width": 14,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 611,
+      "importable": true,
+      "picture": "OBJS/amulet11/amulet11.cpc",
+      "width": 14,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 612,
+      "importable": true,
+      "picture": "OBJS/amulet12/amulet12.cpc",
+      "width": 14,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 613,
+      "importable": true,
+      "picture": "OBJS/amulet13/amulet13.cpc",
+      "width": 14,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 614,
+      "importable": true,
+      "picture": "OBJS/amulet14/amulet14.cpc",
+      "width": 14,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 615,
+      "importable": true,
+      "picture": "OBJS/amulet15/amulet15.cpc",
+      "width": 14,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 616,
+      "importable": true,
+      "picture": "OBJS/amulet16/amulet16.cpc",
+      "width": 14,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 617,
+      "importable": true,
+      "picture": "OBJS/amulet17/amulet17.cpc",
+      "width": 14,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 618,
+      "importable": true,
+      "picture": "OBJS/amulet18/amulet18.cpc",
+      "width": 14,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 619,
+      "importable": true,
+      "picture": "OBJS/amulet19/amulet19.cpc",
+      "width": 14,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 652,
+      "importable": true,
+      "picture": "OBJS/item1/item1.cpc",
+      "width": 18,
+      "height": 29,
+      "color": 0
+    },
+    {
+      "type": 653,
+      "importable": true,
+      "picture": "OBJS/item2/item2.cpc",
+      "width": 22,
+      "height": 36,
+      "color": 0
+    },
+    {
+      "type": 654,
+      "importable": true,
+      "picture": "OBJS/item3/item3.cpc",
+      "width": 24,
+      "height": 15,
+      "color": 0
+    },
+    {
+      "type": 655,
+      "importable": true,
+      "picture": "OBJS/item4/item4.cpc",
+      "width": 14,
+      "height": 16,
+      "color": 0
+    },
+    {
+      "type": 656,
+      "importable": true,
+      "picture": "OBJS/item5/item5.cpc",
+      "width": 25,
+      "height": 30,
+      "color": 0
+    },
+    {
+      "type": 657,
+      "importable": true,
+      "picture": "OBJS/item6/item6.cpc",
+      "width": 27,
+      "height": 12,
+      "color": 0
+    },
+    {
+      "type": 658,
+      "importable": true,
+      "picture": "OBJS/item7/item7.cpc",
+      "width": 10,
+      "height": 18,
+      "color": 0
+    },
+    {
+      "type": 659,
+      "importable": true,
+      "picture": "OBJS/item8/item8.cpc",
+      "width": 10,
+      "height": 18,
+      "color": 0
+    },
+    {
+      "type": 660,
+      "importable": true,
+      "picture": "OBJS/item9/item9.cpc",
+      "width": 25,
+      "height": 16,
+      "color": 0
+    },
+    {
+      "type": 661,
+      "importable": true,
+      "picture": "OBJS/item10/item10.cpc",
+      "width": 24,
+      "height": 10,
+      "color": 0
+    },
+    {
+      "type": 662,
+      "importable": true,
+      "picture": "OBJS/item11/item11.cpc",
+      "width": 13,
+      "height": 15,
+      "color": 0
+    },
+    {
+      "type": 663,
+      "importable": true,
+      "picture": "OBJS/item12/item12.cpc",
+      "width": 18,
+      "height": 8,
+      "color": 0
+    },
+    {
+      "type": 664,
+      "importable": true,
+      "picture": "OBJS/item13/item13.cpc",
+      "width": 16,
+      "height": 8,
+      "color": 0
+    },
+    {
+      "type": 665,
+      "importable": true,
+      "picture": "OBJS/item14/item14.cpc",
+      "width": 21,
+      "height": 8,
+      "color": 0
+    },
+    {
+      "type": 670,
+      "importable": true,
+      "picture": "OBJS/pkax/pkax.cpc",
+      "width": 59,
+      "height": 64,
+      "color": 0
+    },
+    {
+      "type": 671,
+      "importable": true,
+      "picture": "OBJS/pkax1/pkax.cpc",
+      "width": 20,
+      "height": 28,
+      "color": 0
+    },
+    {
+      "type": 678,
+      "importable": false,
+      "reason": "missing OBJDESC2"
+    },
+    {
+      "type": 700,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 701,
+      "importable": true,
+      "picture": "OBJS/rchest/shirt.cpc",
+      "width": 24,
+      "height": 17,
+      "color": 0
+    },
+    {
+      "type": 702,
+      "importable": true,
+      "picture": "OBJS/rarm/armleath.cpc",
+      "width": 21,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 703,
+      "importable": true,
+      "picture": "OBJS/clothleg/legcloth.cpc",
+      "width": 29,
+      "height": 14,
+      "color": 0
+    },
+    {
+      "type": 704,
+      "importable": true,
+      "picture": "OBJS/mailhead/chaincoi.cpc",
+      "width": 9,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 705,
+      "importable": true,
+      "picture": "OBJS/mailchst/chainche.cpc",
+      "width": 20,
+      "height": 19,
+      "color": 0
+    },
+    {
+      "type": 706,
+      "importable": true,
+      "picture": "OBJS/mailrarm/armchain.cpc",
+      "width": 21,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 707,
+      "importable": true,
+      "picture": "OBJS/maillegs/chainleg.cpc",
+      "width": 39,
+      "height": 15,
+      "color": 0
+    },
+    {
+      "type": 708,
+      "importable": true,
+      "picture": "OBJS/plathelm/plathelm.cpc",
+      "width": 12,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 709,
+      "importable": true,
+      "picture": "OBJS/platchst/platches.cpc",
+      "width": 21,
+      "height": 19,
+      "color": 0
+    },
+    {
+      "type": 710,
+      "importable": true,
+      "picture": "OBJS/platrarm/armplat2.cpc",
+      "width": 25,
+      "height": 8,
+      "color": 0
+    },
+    {
+      "type": 711,
+      "importable": true,
+      "picture": "OBJS/platlegs/platleg.cpc",
+      "width": 43,
+      "height": 17,
+      "color": 0
+    },
+    {
+      "type": 712,
+      "importable": true,
+      "picture": "OBJS/shield02/plh01.cpc",
+      "width": 64,
+      "height": 64,
+      "color": 0
+    },
+    {
+      "type": 800,
+      "importable": true,
+      "picture": "OBJS/potion00/potion00.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 801,
+      "importable": true,
+      "picture": "OBJS/potion01/potion01.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 802,
+      "importable": true,
+      "picture": "OBJS/potion02/potion02.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 803,
+      "importable": true,
+      "picture": "OBJS/potion03/potion03.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 804,
+      "importable": true,
+      "picture": "OBJS/potion04/potion04.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 805,
+      "importable": true,
+      "picture": "OBJS/potion05/potion05.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 806,
+      "importable": true,
+      "picture": "OBJS/potion06/potion06.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 807,
+      "importable": true,
+      "picture": "OBJS/potion07/potion07.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 808,
+      "importable": true,
+      "picture": "OBJS/potion08/pot08b.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 809,
+      "importable": true,
+      "picture": "OBJS/potion09/potion09.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 810,
+      "importable": true,
+      "picture": "OBJS/potion10/potion10.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 811,
+      "importable": true,
+      "picture": "OBJS/potion11/potion11.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 812,
+      "importable": true,
+      "picture": "OBJS/potion12/potion12.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 813,
+      "importable": true,
+      "picture": "OBJS/potion13/potion13.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 814,
+      "importable": true,
+      "picture": "OBJS/potion14/potion14.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 815,
+      "importable": true,
+      "picture": "OBJS/potion15/potion15.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 816,
+      "importable": true,
+      "picture": "OBJS/potion16/potion16.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 817,
+      "importable": true,
+      "picture": "OBJS/potion17/potion17.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 818,
+      "importable": true,
+      "picture": "OBJS/potion18/potion18.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 819,
+      "importable": true,
+      "picture": "OBJS/potion19/potion19.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 820,
+      "importable": true,
+      "picture": "OBJS/potion20/potion20.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 821,
+      "importable": true,
+      "picture": "OBJS/potion21/potion21.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 822,
+      "importable": true,
+      "picture": "OBJS/potion22/potion22.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 823,
+      "importable": true,
+      "picture": "OBJS/potion23/potion23.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 824,
+      "importable": true,
+      "picture": "OBJS/potion24/potion24.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 825,
+      "importable": true,
+      "picture": "OBJS/potion25/potion25.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 826,
+      "importable": true,
+      "picture": "OBJS/potion26/potion26.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 827,
+      "importable": true,
+      "picture": "OBJS/potion27/potion27.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 828,
+      "importable": true,
+      "picture": "OBJS/potn/potn.cpc",
+      "width": 10,
+      "height": 28,
+      "color": 0
+    },
+    {
+      "type": 829,
+      "importable": false,
+      "reason": "missing OBJDESC2"
+    },
+    {
+      "type": 830,
+      "importable": true,
+      "picture": "OBJS/potn2/potn2.cpc",
+      "width": 16,
+      "height": 26,
+      "color": 0
+    },
+    {
+      "type": 831,
+      "importable": true,
+      "picture": "OBJS/potn3/potn3.cpc",
+      "width": 24,
+      "height": 18,
+      "color": 0
+    },
+    {
+      "type": 832,
+      "importable": true,
+      "picture": "OBJS/potn4/potn4.cpc",
+      "width": 27,
+      "height": 48,
+      "color": 0
+    },
+    {
+      "type": 833,
+      "importable": true,
+      "picture": "OBJS/holypot/holypot.cpc",
+      "width": 9,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 900,
+      "importable": true,
+      "picture": "OBJS/wand00/wand00.cpc",
+      "width": 25,
+      "height": 2,
+      "color": 0
+    },
+    {
+      "type": 901,
+      "importable": true,
+      "picture": "OBJS/wand01/wand01.cpc",
+      "width": 27,
+      "height": 2,
+      "color": 0
+    },
+    {
+      "type": 902,
+      "importable": true,
+      "picture": "OBJS/wand02/wand02.cpc",
+      "width": 29,
+      "height": 4,
+      "color": 0
+    },
+    {
+      "type": 903,
+      "importable": true,
+      "picture": "OBJS/wand03/wand03.cpc",
+      "width": 27,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 904,
+      "importable": true,
+      "picture": "OBJS/wand04/wand04.cpc",
+      "width": 27,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 905,
+      "importable": true,
+      "picture": "OBJS/wand05/wand05.cpc",
+      "width": 26,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 906,
+      "importable": true,
+      "picture": "OBJS/wand06/wand06.cpc",
+      "width": 31,
+      "height": 7,
+      "color": 0
+    },
+    {
+      "type": 907,
+      "importable": true,
+      "picture": "OBJS/wand07/wand07.cpc",
+      "width": 29,
+      "height": 8,
+      "color": 0
+    },
+    {
+      "type": 908,
+      "importable": true,
+      "picture": "OBJS/wand08/wand08.cpc",
+      "width": 28,
+      "height": 3,
+      "color": 0
+    },
+    {
+      "type": 909,
+      "importable": true,
+      "picture": "OBJS/wand09/wand09.cpc",
+      "width": 28,
+      "height": 3,
+      "color": 0
+    },
+    {
+      "type": 910,
+      "importable": true,
+      "picture": "OBJS/wand10/wand10.cpc",
+      "width": 28,
+      "height": 3,
+      "color": 0
+    },
+    {
+      "type": 911,
+      "importable": true,
+      "picture": "OBJS/wand11/wand11.cpc",
+      "width": 30,
+      "height": 8,
+      "color": 0
+    },
+    {
+      "type": 912,
+      "importable": true,
+      "picture": "OBJS/wand12/wand12.cpc",
+      "width": 30,
+      "height": 9,
+      "color": 0
+    },
+    {
+      "type": 913,
+      "importable": true,
+      "picture": "OBJS/wand13/wand13.cpc",
+      "width": 27,
+      "height": 7,
+      "color": 0
+    },
+    {
+      "type": 914,
+      "importable": true,
+      "picture": "OBJS/wand14/wand14.cpc",
+      "width": 27,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 915,
+      "importable": true,
+      "picture": "OBJS/wand15/wand15.cpc",
+      "width": 31,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 916,
+      "importable": true,
+      "picture": "OBJS/wand16/wand16.cpc",
+      "width": 30,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 917,
+      "importable": true,
+      "picture": "OBJS/wand17/wand17.cpc",
+      "width": 30,
+      "height": 6,
+      "color": 0
+    },
+    {
+      "type": 918,
+      "importable": true,
+      "picture": "OBJS/wand18/wand18.cpc",
+      "width": 30,
+      "height": 8,
+      "color": 0
+    },
+    {
+      "type": 919,
+      "importable": true,
+      "picture": "OBJS/wand19/wand19.cpc",
+      "width": 30,
+      "height": 7,
+      "color": 0
+    },
+    {
+      "type": 920,
+      "importable": true,
+      "picture": "OBJS/wand20/wand20.cpc",
+      "width": 32,
+      "height": 7,
+      "color": 0
+    },
+    {
+      "type": 954,
+      "importable": true,
+      "picture": "OBJS/orb5/orb5.cpc",
+      "width": 7,
+      "height": 12,
+      "color": 0
+    },
+    {
+      "type": 955,
+      "importable": true,
+      "picture": "OBJS/orb6/orb6.cpc",
+      "width": 16,
+      "height": 13,
+      "color": 0
+    },
+    {
+      "type": 956,
+      "importable": true,
+      "picture": "OBJS/orb7/orb7.cpc",
+      "width": 7,
+      "height": 12,
+      "color": 0
+    },
+    {
+      "type": 957,
+      "importable": true,
+      "picture": "OBJS/book/book.cpc",
+      "width": 10,
+      "height": 25,
+      "color": 0
+    },
+    {
+      "type": 958,
+      "importable": true,
+      "picture": "OBJS/necklace/necklace.cpc",
+      "width": 14,
+      "height": 11,
+      "color": 0
+    },
+    {
+      "type": 4092,
+      "importable": true,
+      "picture": "OBJS/usa/usa.cpc",
+      "width": 13,
+      "height": 5,
+      "color": 0
+    },
+    {
+      "type": 4296,
+      "importable": true,
+      "picture": "OBJS/dagger/dagger.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 1
+    },
+    {
+      "type": 4297,
+      "importable": true,
+      "picture": "OBJS/mace/mace.cpc",
+      "width": 24,
+      "height": 23,
+      "color": 1
+    },
+    {
+      "type": 4298,
+      "importable": true,
+      "picture": "OBJS/staff/staff2.cpc",
+      "width": 34,
+      "height": 26,
+      "color": 1
+    },
+    {
+      "type": 4299,
+      "importable": true,
+      "picture": "OBJS/stswd/stswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 1
+    },
+    {
+      "type": 4300,
+      "importable": true,
+      "picture": "OBJS/lgswd/lgswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 1
+    },
+    {
+      "type": 4301,
+      "importable": true,
+      "picture": "OBJS/axe/axe.cpc",
+      "width": 26,
+      "height": 22,
+      "color": 1
+    },
+    {
+      "type": 4808,
+      "importable": true,
+      "picture": "OBJS/shield02/plh01.cpc",
+      "width": 64,
+      "height": 64,
+      "color": 1
+    },
+    {
+      "type": 8392,
+      "importable": true,
+      "picture": "OBJS/dagger/dagger.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 2
+    },
+    {
+      "type": 8393,
+      "importable": true,
+      "picture": "OBJS/mace/mace.cpc",
+      "width": 24,
+      "height": 23,
+      "color": 2
+    },
+    {
+      "type": 8394,
+      "importable": true,
+      "picture": "OBJS/staff/staff2.cpc",
+      "width": 34,
+      "height": 26,
+      "color": 2
+    },
+    {
+      "type": 8395,
+      "importable": true,
+      "picture": "OBJS/stswd/stswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 2
+    },
+    {
+      "type": 8396,
+      "importable": true,
+      "picture": "OBJS/lgswd/lgswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 2
+    },
+    {
+      "type": 8397,
+      "importable": true,
+      "picture": "OBJS/axe/axe.cpc",
+      "width": 26,
+      "height": 22,
+      "color": 2
+    },
+    {
+      "type": 8896,
+      "importable": true,
+      "picture": "OBJS/mailhead/chaincoi.cpc",
+      "width": 9,
+      "height": 13,
+      "color": 2
+    },
+    {
+      "type": 8897,
+      "importable": true,
+      "picture": "OBJS/mailchst/chainche.cpc",
+      "width": 20,
+      "height": 19,
+      "color": 2
+    },
+    {
+      "type": 8898,
+      "importable": true,
+      "picture": "OBJS/mailrarm/armchain.cpc",
+      "width": 21,
+      "height": 6,
+      "color": 2
+    },
+    {
+      "type": 8899,
+      "importable": true,
+      "picture": "OBJS/maillegs/chainleg.cpc",
+      "width": 39,
+      "height": 15,
+      "color": 2
+    },
+    {
+      "type": 8900,
+      "importable": true,
+      "picture": "OBJS/plathelm/plathelm.cpc",
+      "width": 12,
+      "height": 13,
+      "color": 2
+    },
+    {
+      "type": 8901,
+      "importable": true,
+      "picture": "OBJS/platchst/platches.cpc",
+      "width": 21,
+      "height": 19,
+      "color": 2
+    },
+    {
+      "type": 8902,
+      "importable": true,
+      "picture": "OBJS/platrarm/armplat2.cpc",
+      "width": 25,
+      "height": 8,
+      "color": 2
+    },
+    {
+      "type": 8903,
+      "importable": true,
+      "picture": "OBJS/platlegs/platleg.cpc",
+      "width": 43,
+      "height": 17,
+      "color": 2
+    },
+    {
+      "type": 8904,
+      "importable": true,
+      "picture": "OBJS/shield02/plh01.cpc",
+      "width": 64,
+      "height": 64,
+      "color": 2
+    },
+    {
+      "type": 12488,
+      "importable": true,
+      "picture": "OBJS/dagger/dagger.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 3
+    },
+    {
+      "type": 12489,
+      "importable": true,
+      "picture": "OBJS/mace/mace.cpc",
+      "width": 24,
+      "height": 23,
+      "color": 3
+    },
+    {
+      "type": 12490,
+      "importable": true,
+      "picture": "OBJS/staff/staff2.cpc",
+      "width": 34,
+      "height": 26,
+      "color": 3
+    },
+    {
+      "type": 12491,
+      "importable": true,
+      "picture": "OBJS/stswd/stswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 3
+    },
+    {
+      "type": 12492,
+      "importable": true,
+      "picture": "OBJS/lgswd/lgswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 3
+    },
+    {
+      "type": 12493,
+      "importable": true,
+      "picture": "OBJS/axe/axe.cpc",
+      "width": 26,
+      "height": 22,
+      "color": 3
+    },
+    {
+      "type": 12988,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 12989,
+      "importable": true,
+      "picture": "OBJS/rchest/shirt.cpc",
+      "width": 24,
+      "height": 17,
+      "color": 3
+    },
+    {
+      "type": 12990,
+      "importable": true,
+      "picture": "OBJS/rarm/armleath.cpc",
+      "width": 21,
+      "height": 6,
+      "color": 3
+    },
+    {
+      "type": 12991,
+      "importable": true,
+      "picture": "OBJS/clothleg/legcloth.cpc",
+      "width": 29,
+      "height": 14,
+      "color": 3
+    },
+    {
+      "type": 12992,
+      "importable": true,
+      "picture": "OBJS/mailhead/chaincoi.cpc",
+      "width": 9,
+      "height": 13,
+      "color": 3
+    },
+    {
+      "type": 12993,
+      "importable": true,
+      "picture": "OBJS/mailchst/chainche.cpc",
+      "width": 20,
+      "height": 19,
+      "color": 3
+    },
+    {
+      "type": 12994,
+      "importable": true,
+      "picture": "OBJS/mailrarm/armchain.cpc",
+      "width": 21,
+      "height": 6,
+      "color": 3
+    },
+    {
+      "type": 12995,
+      "importable": true,
+      "picture": "OBJS/maillegs/chainleg.cpc",
+      "width": 39,
+      "height": 15,
+      "color": 3
+    },
+    {
+      "type": 12996,
+      "importable": true,
+      "picture": "OBJS/plathelm/plathelm.cpc",
+      "width": 12,
+      "height": 13,
+      "color": 3
+    },
+    {
+      "type": 12997,
+      "importable": true,
+      "picture": "OBJS/platchst/platches.cpc",
+      "width": 21,
+      "height": 19,
+      "color": 3
+    },
+    {
+      "type": 12998,
+      "importable": true,
+      "picture": "OBJS/platrarm/armplat2.cpc",
+      "width": 25,
+      "height": 8,
+      "color": 3
+    },
+    {
+      "type": 12999,
+      "importable": true,
+      "picture": "OBJS/platlegs/platleg.cpc",
+      "width": 43,
+      "height": 17,
+      "color": 3
+    },
+    {
+      "type": 13000,
+      "importable": true,
+      "picture": "OBJS/shield02/plh01.cpc",
+      "width": 64,
+      "height": 64,
+      "color": 3
+    },
+    {
+      "type": 20680,
+      "importable": true,
+      "picture": "OBJS/dagger/dagger.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 5
+    },
+    {
+      "type": 20681,
+      "importable": true,
+      "picture": "OBJS/mace/mace.cpc",
+      "width": 24,
+      "height": 23,
+      "color": 5
+    },
+    {
+      "type": 20682,
+      "importable": true,
+      "picture": "OBJS/staff/staff2.cpc",
+      "width": 34,
+      "height": 26,
+      "color": 5
+    },
+    {
+      "type": 20683,
+      "importable": true,
+      "picture": "OBJS/stswd/stswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 5
+    },
+    {
+      "type": 20684,
+      "importable": true,
+      "picture": "OBJS/lgswd/lgswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 5
+    },
+    {
+      "type": 20685,
+      "importable": true,
+      "picture": "OBJS/axe/axe.cpc",
+      "width": 26,
+      "height": 22,
+      "color": 5
+    },
+    {
+      "type": 21180,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 21181,
+      "importable": true,
+      "picture": "OBJS/rchest/shirt.cpc",
+      "width": 24,
+      "height": 17,
+      "color": 5
+    },
+    {
+      "type": 21182,
+      "importable": true,
+      "picture": "OBJS/rarm/armleath.cpc",
+      "width": 21,
+      "height": 6,
+      "color": 5
+    },
+    {
+      "type": 21183,
+      "importable": true,
+      "picture": "OBJS/clothleg/legcloth.cpc",
+      "width": 29,
+      "height": 14,
+      "color": 5
+    },
+    {
+      "type": 21184,
+      "importable": true,
+      "picture": "OBJS/mailhead/chaincoi.cpc",
+      "width": 9,
+      "height": 13,
+      "color": 5
+    },
+    {
+      "type": 21185,
+      "importable": true,
+      "picture": "OBJS/mailchst/chainche.cpc",
+      "width": 20,
+      "height": 19,
+      "color": 5
+    },
+    {
+      "type": 21186,
+      "importable": true,
+      "picture": "OBJS/mailrarm/armchain.cpc",
+      "width": 21,
+      "height": 6,
+      "color": 5
+    },
+    {
+      "type": 21187,
+      "importable": true,
+      "picture": "OBJS/maillegs/chainleg.cpc",
+      "width": 39,
+      "height": 15,
+      "color": 5
+    },
+    {
+      "type": 21188,
+      "importable": true,
+      "picture": "OBJS/plathelm/plathelm.cpc",
+      "width": 12,
+      "height": 13,
+      "color": 5
+    },
+    {
+      "type": 21189,
+      "importable": true,
+      "picture": "OBJS/platchst/platches.cpc",
+      "width": 21,
+      "height": 19,
+      "color": 5
+    },
+    {
+      "type": 21190,
+      "importable": true,
+      "picture": "OBJS/platrarm/armplat2.cpc",
+      "width": 25,
+      "height": 8,
+      "color": 5
+    },
+    {
+      "type": 21191,
+      "importable": true,
+      "picture": "OBJS/platlegs/platleg.cpc",
+      "width": 43,
+      "height": 17,
+      "color": 5
+    },
+    {
+      "type": 21192,
+      "importable": true,
+      "picture": "OBJS/shield02/plh01.cpc",
+      "width": 64,
+      "height": 64,
+      "color": 5
+    },
+    {
+      "type": 24776,
+      "importable": true,
+      "picture": "OBJS/dagger/dagger.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 6
+    },
+    {
+      "type": 24777,
+      "importable": true,
+      "picture": "OBJS/mace/mace.cpc",
+      "width": 24,
+      "height": 23,
+      "color": 6
+    },
+    {
+      "type": 24778,
+      "importable": true,
+      "picture": "OBJS/staff/staff2.cpc",
+      "width": 34,
+      "height": 26,
+      "color": 6
+    },
+    {
+      "type": 24779,
+      "importable": true,
+      "picture": "OBJS/stswd/stswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 6
+    },
+    {
+      "type": 24780,
+      "importable": true,
+      "picture": "OBJS/lgswd/lgswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 6
+    },
+    {
+      "type": 24781,
+      "importable": true,
+      "picture": "OBJS/axe/axe.cpc",
+      "width": 26,
+      "height": 22,
+      "color": 6
+    },
+    {
+      "type": 25276,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 25277,
+      "importable": true,
+      "picture": "OBJS/rchest/shirt.cpc",
+      "width": 24,
+      "height": 17,
+      "color": 6
+    },
+    {
+      "type": 25278,
+      "importable": true,
+      "picture": "OBJS/rarm/armleath.cpc",
+      "width": 21,
+      "height": 6,
+      "color": 6
+    },
+    {
+      "type": 25279,
+      "importable": true,
+      "picture": "OBJS/clothleg/legcloth.cpc",
+      "width": 29,
+      "height": 14,
+      "color": 6
+    },
+    {
+      "type": 25280,
+      "importable": true,
+      "picture": "OBJS/mailhead/chaincoi.cpc",
+      "width": 9,
+      "height": 13,
+      "color": 6
+    },
+    {
+      "type": 25281,
+      "importable": true,
+      "picture": "OBJS/mailchst/chainche.cpc",
+      "width": 20,
+      "height": 19,
+      "color": 6
+    },
+    {
+      "type": 25282,
+      "importable": true,
+      "picture": "OBJS/mailrarm/armchain.cpc",
+      "width": 21,
+      "height": 6,
+      "color": 6
+    },
+    {
+      "type": 25283,
+      "importable": true,
+      "picture": "OBJS/maillegs/chainleg.cpc",
+      "width": 39,
+      "height": 15,
+      "color": 6
+    },
+    {
+      "type": 25284,
+      "importable": true,
+      "picture": "OBJS/plathelm/plathelm.cpc",
+      "width": 12,
+      "height": 13,
+      "color": 6
+    },
+    {
+      "type": 25285,
+      "importable": true,
+      "picture": "OBJS/platchst/platches.cpc",
+      "width": 21,
+      "height": 19,
+      "color": 6
+    },
+    {
+      "type": 25286,
+      "importable": true,
+      "picture": "OBJS/platrarm/armplat2.cpc",
+      "width": 25,
+      "height": 8,
+      "color": 6
+    },
+    {
+      "type": 25287,
+      "importable": true,
+      "picture": "OBJS/platlegs/platleg.cpc",
+      "width": 43,
+      "height": 17,
+      "color": 6
+    },
+    {
+      "type": 25288,
+      "importable": true,
+      "picture": "OBJS/shield02/plh01.cpc",
+      "width": 64,
+      "height": 64,
+      "color": 6
+    },
+    {
+      "type": 28872,
+      "importable": true,
+      "picture": "OBJS/dagger/dagger.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 7
+    },
+    {
+      "type": 28873,
+      "importable": true,
+      "picture": "OBJS/mace/mace.cpc",
+      "width": 24,
+      "height": 23,
+      "color": 7
+    },
+    {
+      "type": 28874,
+      "importable": true,
+      "picture": "OBJS/staff/staff2.cpc",
+      "width": 34,
+      "height": 26,
+      "color": 7
+    },
+    {
+      "type": 28875,
+      "importable": true,
+      "picture": "OBJS/stswd/stswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 7
+    },
+    {
+      "type": 28876,
+      "importable": true,
+      "picture": "OBJS/lgswd/lgswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 7
+    },
+    {
+      "type": 28877,
+      "importable": true,
+      "picture": "OBJS/axe/axe.cpc",
+      "width": 26,
+      "height": 22,
+      "color": 7
+    },
+    {
+      "type": 29376,
+      "importable": true,
+      "picture": "OBJS/mailhead/chaincoi.cpc",
+      "width": 9,
+      "height": 13,
+      "color": 7
+    },
+    {
+      "type": 29377,
+      "importable": true,
+      "picture": "OBJS/mailchst/chainche.cpc",
+      "width": 20,
+      "height": 19,
+      "color": 7
+    },
+    {
+      "type": 29378,
+      "importable": true,
+      "picture": "OBJS/mailrarm/armchain.cpc",
+      "width": 21,
+      "height": 6,
+      "color": 7
+    },
+    {
+      "type": 29379,
+      "importable": true,
+      "picture": "OBJS/maillegs/chainleg.cpc",
+      "width": 39,
+      "height": 15,
+      "color": 7
+    },
+    {
+      "type": 29380,
+      "importable": true,
+      "picture": "OBJS/plathelm/plathelm.cpc",
+      "width": 12,
+      "height": 13,
+      "color": 7
+    },
+    {
+      "type": 29381,
+      "importable": true,
+      "picture": "OBJS/platchst/platches.cpc",
+      "width": 21,
+      "height": 19,
+      "color": 7
+    },
+    {
+      "type": 29382,
+      "importable": true,
+      "picture": "OBJS/platrarm/armplat2.cpc",
+      "width": 25,
+      "height": 8,
+      "color": 7
+    },
+    {
+      "type": 29383,
+      "importable": true,
+      "picture": "OBJS/platlegs/platleg.cpc",
+      "width": 43,
+      "height": 17,
+      "color": 7
+    },
+    {
+      "type": 29384,
+      "importable": true,
+      "picture": "OBJS/shield02/plh01.cpc",
+      "width": 64,
+      "height": 64,
+      "color": 7
+    },
+    {
+      "type": 32968,
+      "importable": true,
+      "picture": "OBJS/dagger/dagger.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 8
+    },
+    {
+      "type": 32969,
+      "importable": true,
+      "picture": "OBJS/mace/mace.cpc",
+      "width": 24,
+      "height": 23,
+      "color": 8
+    },
+    {
+      "type": 32970,
+      "importable": true,
+      "picture": "OBJS/staff/staff2.cpc",
+      "width": 34,
+      "height": 26,
+      "color": 8
+    },
+    {
+      "type": 32971,
+      "importable": true,
+      "picture": "OBJS/stswd/stswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 8
+    },
+    {
+      "type": 32972,
+      "importable": true,
+      "picture": "OBJS/lgswd/lgswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 8
+    },
+    {
+      "type": 32973,
+      "importable": true,
+      "picture": "OBJS/axe/axe.cpc",
+      "width": 26,
+      "height": 22,
+      "color": 8
+    },
+    {
+      "type": 33468,
+      "importable": false,
+      "reason": "missing basic RES mapping"
+    },
+    {
+      "type": 33469,
+      "importable": true,
+      "picture": "OBJS/rchest/shirt.cpc",
+      "width": 24,
+      "height": 17,
+      "color": 8
+    },
+    {
+      "type": 33470,
+      "importable": true,
+      "picture": "OBJS/rarm/armleath.cpc",
+      "width": 21,
+      "height": 6,
+      "color": 8
+    },
+    {
+      "type": 33471,
+      "importable": true,
+      "picture": "OBJS/clothleg/legcloth.cpc",
+      "width": 29,
+      "height": 14,
+      "color": 8
+    },
+    {
+      "type": 33472,
+      "importable": true,
+      "picture": "OBJS/mailhead/chaincoi.cpc",
+      "width": 9,
+      "height": 13,
+      "color": 8
+    },
+    {
+      "type": 33473,
+      "importable": true,
+      "picture": "OBJS/mailchst/chainche.cpc",
+      "width": 20,
+      "height": 19,
+      "color": 8
+    },
+    {
+      "type": 33474,
+      "importable": true,
+      "picture": "OBJS/mailrarm/armchain.cpc",
+      "width": 21,
+      "height": 6,
+      "color": 8
+    },
+    {
+      "type": 33475,
+      "importable": true,
+      "picture": "OBJS/maillegs/chainleg.cpc",
+      "width": 39,
+      "height": 15,
+      "color": 8
+    },
+    {
+      "type": 33476,
+      "importable": true,
+      "picture": "OBJS/plathelm/plathelm.cpc",
+      "width": 12,
+      "height": 13,
+      "color": 8
+    },
+    {
+      "type": 33477,
+      "importable": true,
+      "picture": "OBJS/platchst/platches.cpc",
+      "width": 21,
+      "height": 19,
+      "color": 8
+    },
+    {
+      "type": 33478,
+      "importable": true,
+      "picture": "OBJS/platrarm/armplat2.cpc",
+      "width": 25,
+      "height": 8,
+      "color": 8
+    },
+    {
+      "type": 33479,
+      "importable": true,
+      "picture": "OBJS/platlegs/platleg.cpc",
+      "width": 43,
+      "height": 17,
+      "color": 8
+    },
+    {
+      "type": 33480,
+      "importable": true,
+      "picture": "OBJS/shield02/plh01.cpc",
+      "width": 64,
+      "height": 64,
+      "color": 8
+    },
+    {
+      "type": 37064,
+      "importable": true,
+      "picture": "OBJS/dagger/dagger.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 9
+    },
+    {
+      "type": 37065,
+      "importable": true,
+      "picture": "OBJS/mace/mace.cpc",
+      "width": 24,
+      "height": 23,
+      "color": 9
+    },
+    {
+      "type": 37066,
+      "importable": true,
+      "picture": "OBJS/staff/staff2.cpc",
+      "width": 34,
+      "height": 26,
+      "color": 9
+    },
+    {
+      "type": 37067,
+      "importable": true,
+      "picture": "OBJS/stswd/stswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 9
+    },
+    {
+      "type": 37068,
+      "importable": true,
+      "picture": "OBJS/lgswd/lgswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 9
+    },
+    {
+      "type": 37069,
+      "importable": true,
+      "picture": "OBJS/axe/axe.cpc",
+      "width": 26,
+      "height": 22,
+      "color": 9
+    },
+    {
+      "type": 37568,
+      "importable": true,
+      "picture": "OBJS/mailhead/chaincoi.cpc",
+      "width": 9,
+      "height": 13,
+      "color": 9
+    },
+    {
+      "type": 37569,
+      "importable": true,
+      "picture": "OBJS/mailchst/chainche.cpc",
+      "width": 20,
+      "height": 19,
+      "color": 9
+    },
+    {
+      "type": 37570,
+      "importable": true,
+      "picture": "OBJS/mailrarm/armchain.cpc",
+      "width": 21,
+      "height": 6,
+      "color": 9
+    },
+    {
+      "type": 37571,
+      "importable": true,
+      "picture": "OBJS/maillegs/chainleg.cpc",
+      "width": 39,
+      "height": 15,
+      "color": 9
+    },
+    {
+      "type": 37572,
+      "importable": true,
+      "picture": "OBJS/plathelm/plathelm.cpc",
+      "width": 12,
+      "height": 13,
+      "color": 9
+    },
+    {
+      "type": 37573,
+      "importable": true,
+      "picture": "OBJS/platchst/platches.cpc",
+      "width": 21,
+      "height": 19,
+      "color": 9
+    },
+    {
+      "type": 37574,
+      "importable": true,
+      "picture": "OBJS/platrarm/armplat2.cpc",
+      "width": 25,
+      "height": 8,
+      "color": 9
+    },
+    {
+      "type": 37575,
+      "importable": true,
+      "picture": "OBJS/platlegs/platleg.cpc",
+      "width": 43,
+      "height": 17,
+      "color": 9
+    },
+    {
+      "type": 37576,
+      "importable": true,
+      "picture": "OBJS/shield02/plh01.cpc",
+      "width": 64,
+      "height": 64,
+      "color": 9
+    },
+    {
+      "type": 41160,
+      "importable": true,
+      "picture": "OBJS/dagger/dagger.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 10
+    },
+    {
+      "type": 41161,
+      "importable": true,
+      "picture": "OBJS/mace/mace.cpc",
+      "width": 24,
+      "height": 23,
+      "color": 10
+    },
+    {
+      "type": 41162,
+      "importable": true,
+      "picture": "OBJS/staff/staff2.cpc",
+      "width": 34,
+      "height": 26,
+      "color": 10
+    },
+    {
+      "type": 41163,
+      "importable": true,
+      "picture": "OBJS/stswd/stswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 10
+    },
+    {
+      "type": 41164,
+      "importable": true,
+      "picture": "OBJS/lgswd/lgswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 10
+    },
+    {
+      "type": 41165,
+      "importable": true,
+      "picture": "OBJS/axe/axe.cpc",
+      "width": 26,
+      "height": 22,
+      "color": 10
+    },
+    {
+      "type": 41668,
+      "importable": true,
+      "picture": "OBJS/plathelm/plathelm.cpc",
+      "width": 12,
+      "height": 13,
+      "color": 10
+    },
+    {
+      "type": 41669,
+      "importable": true,
+      "picture": "OBJS/platchst/platches.cpc",
+      "width": 21,
+      "height": 19,
+      "color": 10
+    },
+    {
+      "type": 41670,
+      "importable": true,
+      "picture": "OBJS/platrarm/armplat2.cpc",
+      "width": 25,
+      "height": 8,
+      "color": 10
+    },
+    {
+      "type": 41671,
+      "importable": true,
+      "picture": "OBJS/platlegs/platleg.cpc",
+      "width": 43,
+      "height": 17,
+      "color": 10
+    },
+    {
+      "type": 41672,
+      "importable": true,
+      "picture": "OBJS/shield02/plh01.cpc",
+      "width": 64,
+      "height": 64,
+      "color": 10
+    },
+    {
+      "type": 45256,
+      "importable": true,
+      "picture": "OBJS/dagger/dagger.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 11
+    },
+    {
+      "type": 45257,
+      "importable": true,
+      "picture": "OBJS/mace/mace.cpc",
+      "width": 24,
+      "height": 23,
+      "color": 11
+    },
+    {
+      "type": 45258,
+      "importable": true,
+      "picture": "OBJS/staff/staff2.cpc",
+      "width": 34,
+      "height": 26,
+      "color": 11
+    },
+    {
+      "type": 45259,
+      "importable": true,
+      "picture": "OBJS/stswd/stswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 11
+    },
+    {
+      "type": 45260,
+      "importable": true,
+      "picture": "OBJS/lgswd/lgswd.cpc",
+      "width": 31,
+      "height": 25,
+      "color": 11
+    },
+    {
+      "type": 45261,
+      "importable": true,
+      "picture": "OBJS/axe/axe.cpc",
+      "width": 26,
+      "height": 22,
+      "color": 11
+    },
+    {
+      "type": 45764,
+      "importable": true,
+      "picture": "OBJS/plathelm/plathelm.cpc",
+      "width": 12,
+      "height": 13,
+      "color": 11
+    },
+    {
+      "type": 45765,
+      "importable": true,
+      "picture": "OBJS/platchst/platches.cpc",
+      "width": 21,
+      "height": 19,
+      "color": 11
+    },
+    {
+      "type": 45766,
+      "importable": true,
+      "picture": "OBJS/platrarm/armplat2.cpc",
+      "width": 25,
+      "height": 8,
+      "color": 11
+    },
+    {
+      "type": 45767,
+      "importable": true,
+      "picture": "OBJS/platlegs/platleg.cpc",
+      "width": 43,
+      "height": 17,
+      "color": 11
+    },
+    {
+      "type": 45768,
+      "importable": true,
+      "picture": "OBJS/shield02/plh01.cpc",
+      "width": 64,
+      "height": 64,
+      "color": 11
+    }
+  ]
+}

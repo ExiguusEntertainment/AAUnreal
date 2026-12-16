@@ -445,13 +445,15 @@ TOptional<double> ANativeWadLevel::FindAcidSurfaceZ(const FVector& Position) con
     return {};
 }
 
-FVector2D ANativeWadLevel::GetCurrentInput(const FVector& Feet, bool bWaterWalking) const
+FVector2D ANativeWadLevel::GetCurrentInput(const FVector& Feet, bool bWaterWalking, bool bLavaWalking) const
 {
     const FVector Local = GetActorTransform().InverseTransformPosition(Feet);
     for (int32 Sector : FlowSectors)
     {
         const FAAWadNativeSector& Entry = Sectors[Sector];
-        if ((!Entry.bWater || (!bWaterWalking && Local.Z <= Entry.Floor->GetRelativeLocation().Z + 2.5))
+        // PLAYER.C disables flow only for the effect matching this liquid.
+        if (!(Entry.bLava && bLavaWalking)
+            && (!Entry.bWater || (!bWaterWalking && Local.Z <= Entry.Floor->GetRelativeLocation().Z + 2.5))
             && ContainsSectorPoint(Sector, FVector2D(Local)))
         {
             // Keep current strength relative to the movement speed of the native first-person character.

@@ -63,6 +63,7 @@ public:
     int32 GetJewelryInventorySlot(int32 Location) const;
     bool HasEquippedItem(int32 Type) const;
     bool CanUseWadItem(int32 Type) const;
+    bool QuickUseBagSlot(int32 Slot);
     int32 GetSuccessfulCasts() const { return SuccessfulCasts; }
     int32 GetMaxHealth() const { return MaxHealth; }
     int32 GetMaxMana() const { return MaxMana; }
@@ -207,7 +208,7 @@ private:
     void UsePressed();
     void AttackPressed();
     void FireCrossbow();
-    void FireWand(const NativeWadRules::FWadWandProjectile& Projectile, int32 ManaCost);
+    void FireWand(const NativeWadRules::FWadWandProjectile& Projectile, int32 ManaCost,int32 ItemType=0);
     void ResolveMeleeHit(int32 Damage);
     const FWadInventoryDetails* GetItemRules(int32 Type) const;
     bool RemoveInventorySlot(int32 Slot);
@@ -221,7 +222,8 @@ private:
     int32 BagPage=0;
     void EquipArmor(int32 Slot, const FWadInventoryDetails& Details);
     bool EquipJewelry(int32 Slot, const FWadInventoryDetails& Details, int32 Location = INDEX_NONE);
-    void UseConsumable(const FWadInventoryDetails& Details);
+    void UseConsumable(const FWadInventoryDetails& Details,int32 Slot);
+    bool UseWadInventorySlot(int32 Slot);
     void ApplyTimedEffect(const FString& EffectOwner, EWadTimedEffectKind Kind, int32 Status, int32 Power, double Seconds);
     void RefreshTimedEffectCache();
     void UpdateNightVisionRendering();
@@ -407,12 +409,17 @@ public:
     int32 GetNotesScroll() const;
     bool IsOptionsOpen() const;
     bool IsControlsOpen() const;
+    void RefreshControlBindings();
+    int32 GetControlPage() const { return ControlPage; }
     int32 GetControlCapturePolls() const { return ControlCapturePolls; }
     FName GetPendingControlAction() const { return PendingControlAction; }
     int32 GetEscapeMenuPage() const { return int32(EscapePage); }
     int32 GetOptionsScroll() const { return OptionsScroll; }
     int32 GetControlsScroll() const { return ControlsScroll; }
     bool ExamineAt(const FVector2D& ViewportPoint);
+    void BeginPointerLook();
+    void EndPointerLook(const FVector2D& ViewportPoint);
+    bool IsPointerLookHeld() const { return bPointerLookHeld; }
     bool IsLookOpen() const;
     void ShowJournalPage(int32 PageId);
     AAORIGINAL_API int32 GetJournalPageId() const;
@@ -467,7 +474,9 @@ private:
     int32 DraggedOptionSlider = INDEX_NONE;
     TSharedPtr<FNativeWadNotesEditor> NotesEditor;
     TSharedPtr<SWidget> NotesInputWidget;
-    enum class EEscapePage : uint8 { Closed, Options, ConfirmAbort, Controls };
+    enum class EEscapePage : uint8 { Closed, Options, ConfirmAbort, Controls, Gameplay };
+    bool bPointerLookHeld=false,bPointerLookUsed=false;
+    int32 ControlPage=0;
     int32 ControlCapturePolls=0;
     FName PendingControlAction=NAME_None;
     TSet<FKey> ControlKeysDown;

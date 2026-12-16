@@ -2,7 +2,12 @@
 #include "NativeWadCreatureArt.h"
 #include "NativeWadScenerySource.h"
 #include "Misc/Paths.h"
+#include "Misc/FileHelper.h"
 #include "NativeWadRules.h"
+#if WITH_EDITOR
+#include "NativeWadItemSource.h"
+#include "HAL/FileManager.h"
+#endif
 
 namespace
 {
@@ -50,6 +55,21 @@ namespace
         {TEXT("OrbOfDestruction"),TEXT("ORB7/ORB7.CPC")},
         {TEXT("WandOfDisintegration"),TEXT("WAND18/WAND18.CPC")},
     };
+}
+bool ReadWadItemArtRequest(int32 FullType,const FString& Picture,FWadArtRequest& Out,FOutputDevice& Output)
+{
+    if(FullType<0||FullType>MAX_uint16||Picture.IsEmpty()){return false;}
+    FWadArtRequest R;R.Picture=Picture;R.SourceTypes.Add(FullType);R.Role=TEXT("carried_dropped_item");
+    R.AssetName=FPaths::GetCleanFilename(FPaths::GetPath(Picture))+TEXT("_")+FPaths::GetBaseFilename(Picture);
+    const int32 Color=FullType>>12;
+    if(Color)
+    {
+        const FString File=FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal/COLORIZE")/FString::Printf(TEXT("COLORT%02d"),Color);
+        if(!FFileHelper::LoadFileToArray(R.ColorTable,*File)||R.ColorTable.Num()!=256)
+        {Output.Logf(TEXT("Missing exact item color table %d for full type %d."),Color,FullType);return false;}
+        R.AssetName+=FString::Printf(TEXT("_Color%02d"),Color);
+    }
+    Out=MoveTemp(R);return true;
 }
 bool ReadWadFixedArtRequest(const FString& Key,FWadArtRequest& Out)
 {
@@ -117,6 +137,22 @@ bool ReadWadCreatureArtRequests(TArray<FWadArtRequest>& Out,FOutputDevice& Outpu
     {FWadArtRequest Request;if(!ResolveWadScriptMissileArt(Type,Request)||!Add(Request)){return false;}}
     TArray<FWadArtRequest> Shared;ReadWadSharedProjectileArtRequests(Shared);
     for(const auto& Request:Shared){if(!Add(Request)){return false;}}
+#if WITH_EDITOR
+    TArray<FString> Descriptors;const FString Inventory=FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal/INVDESC");
+    IFileManager::Get().FindFiles(Descriptors,*(Inventory/TEXT("DES*.TXT")),true,false);TSet<int32> Types;
+    TArray<FString> ObjectLines;TSet<int32> BasicResources;
+    if(!FFileHelper::LoadFileToStringArray(ObjectLines,*(FPaths::GetPath(Inventory)/TEXT("OBJS/OBJS.FL")))){return false;}
+    for(const auto& Line:ObjectLines){TArray<FString> Words;Line.ParseIntoArrayWS(Words);int32 Basic=0;
+        if(Words.Num()>=2&&FPaths::GetExtension(Words[0]).Equals(TEXT("RES"),ESearchCase::IgnoreCase)&&LexTryParseString(Basic,*Words[1])){BasicResources.Add(Basic);}}
+    // Ten authoring placeholders have no identified OBJDESC2 resource. They
+    // remain in the feedback census but are not complete native item recipes.
+    for(const auto& File:Descriptors){const FString Digits=FPaths::GetBaseFilename(File).Mid(3);int32 Type=0;
+        if(Digits.IsNumeric()&&LexTryParseString(Type,*Digits)&&Type>=0&&Type<=MAX_uint16
+            &&BasicResources.Contains(Type&0xfff)&&FPaths::FileExists(FPaths::GetPath(Inventory)/TEXT("OBJDESC2")/File)){Types.Add(Type);}}
+    TMap<int32,FWadAuthoredItem> Items;if(!ReadWadAuthoredItems(Types,Items,Output)){return false;}
+    for(const auto& Pair:Items)
+    {FWadArtRequest R;if(!ReadWadItemArtRequest(Pair.Key,Pair.Value.Picture,R,Output)||!Add(R)){return false;}}
+#endif
     Requests.Sort([](const auto& A,const auto& B){return A.AssetName<B.AssetName;});Out=MoveTemp(Requests);return true;
 }
 

@@ -1,3 +1,4 @@
+#include "NativeWadReviewPicking.h"
 #include "CoreMinimal.h"
 #include "NativeWadReview.h"
 #include "NativeWadReviewRecoveryPolicy.h"
@@ -365,7 +366,8 @@ namespace
     }
 
     enum class ESliceAction { Walk, Use, Ceiling, Ranged, Cover, Rejuvenate, Pickup, Equip, Guardian, EatBerry,
-        TimedClosed, TimedReset, TrapStart, TrapCycle, PressureOpen, GateOpen, Checkpoint, Lift, Capture, Travel, Complete };
+        TimedClosed, TimedReset, TrapStart, TrapCycle, PressureOpen, GateOpen, Checkpoint, Lift, Capture, Travel, Complete,
+        TimedPassageReady };
 
     struct FSliceStep
     {
@@ -407,7 +409,7 @@ namespace
         {EAction::Use, {136,1136,49}},
         {EAction::Walk, {96,1164,0}}, {EAction::Use, {96,1136,49}},
         {EAction::Walk, {176,1164,0}}, {EAction::Use, {176,1136,49}},
-        {EAction::Walk, {16,1164,0}}, {EAction::Walk, {8,1080,0}}, {EAction::Walk, {8,792,0}},
+        {EAction::Walk, {16,1164,0}}, {EAction::Walk, {8,1080,0}}, {EAction::TimedPassageReady, {},166}, {EAction::Walk, {8,792,0}},
         {EAction::Ceiling, {}, 162, 140}, {EAction::PressureOpen},
         {EAction::Walk, {80,640,0}}, {EAction::Walk, {80,572,0}}, {EAction::Walk, {16,508,0}},
         {EAction::Use, {16,480,10}}, {EAction::GateOpen},
@@ -13180,7 +13182,7 @@ namespace
         {
             using namespace NativeWadRules;
             const TActorIterator<ANativeWadLevel> Level(&Current);
-            if (!Level || Player.GetHealth() == 0)
+            if (!Level || Player.IsDefeated() || Player.GetHealth() == 0)
             {
                 return Finish(&Player, TEXT("the playable slice lost its native level or player"));
             }
@@ -13231,6 +13233,17 @@ namespace
             bool bSaved = false;
             switch (Step.Action)
             {
+            case EAction::TimedPassageReady:
+            {
+                // Wait outside the first delayed gate's footprint. Walking
+                // into its still-closed nice slider can obstruct its opening.
+                Stop(Player);FVector2D Heights;
+                const double Feet=Player.GetActorLocation().Z-Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+                bDone=Level->GetSectorSurfaceHeights(Step.Sector,Heights)
+                    &&Level->GetActorLocation().Z+Heights.Y-Feet>=64.0;
+                if(bDone){UE_LOG(LogTemp,Display,TEXT("Verified actual delayed gate %d clearance before the normal timed-passage walk."),Step.Sector);}
+                break;
+            }
             case EAction::Walk:
                 bDone = WalkTo(Player, FVector2D(Step.Target));
                 break;
@@ -13299,7 +13312,7 @@ namespace
                 }
                 if (Player.GetSuccessfulCasts() == 1)
                 {
-                    const int32 Restored = FMath::Min(MaxHealth, HealthBeforeCast + RejuvenatePower);
+                    const int32 Restored = FMath::Min(Player.GetMaxHealth(), HealthBeforeCast + RejuvenatePower);
                     if (Player.GetMana() != ManaBeforeCast - RejuvenateCost || Player.GetHealth() != Restored)
                     {
                         return Finish(&Player, TEXT("Rejuvenate did not use the source mana cost and healing"));
@@ -13356,24 +13369,25 @@ namespace
                     if (StartingExperience > 0)
                     {
                         const TConstArrayView<int32> Attributes = Player.GetAttributes();
+                        const auto& ClassBase=CharacterClasses[Player.GetCharacterClass()].Base;
                         int32 Gain = 0;
                         for (int32 Index = 0; Index < AttributeCount; ++Index)
                         {
-                            if (Attributes[Index] < PriestAttributes[Index] + 2)
+                            if (Attributes[Index] < ClassBase[Index] + 2)
                             {
-                                return Finish(&Player, TEXT("a priest attribute missed its guaranteed level gain"));
+                                return Finish(&Player, TEXT("a class attribute missed its guaranteed level gain"));
                             }
-                            Gain += Attributes[Index] - PriestAttributes[Index];
+                            Gain += Attributes[Index] - ClassBase[Index];
                         }
                         const int32 NextThreshold = FirstLevelThreshold + 2000 + 10000 * 2 + 3000 * 4;
                         if (Player.GetExperience() < FirstLevelThreshold || Player.GetCharacterLevel() != 2
                             || Player.GetExperienceNeeded() != NextThreshold || Gain != 18
-                            || Player.GetMaxHealth() != MaxHealth + (Attributes[ConstitutionAttribute] + 10) * 10
-                            || Player.GetMaxMana() != MaxMana + (Attributes[MagicAttribute] + 10) * 10)
+                            || Player.GetMaxHealth() != (10+ClassBase[ConstitutionAttribute]/2)*100 + (Attributes[ConstitutionAttribute] + 10) * 10
+                            || Player.GetMaxMana() != ClassBase[MagicAttribute]*100 + (Attributes[MagicAttribute] + 10) * 10)
                         {
                             return Finish(&Player, TEXT("the source level-up gains did not apply at the first threshold"));
                         }
-                        UE_LOG(LogTemp, Display, TEXT("Verified first priest level-up with 18 attribute points and source health/mana gains."));
+                        UE_LOG(LogTemp, Display, TEXT("Verified first class %d level-up with 18 attribute points and source health/mana gains."),Player.GetCharacterClass());
                     }
                     UE_LOG(LogTemp, Display, TEXT("Verified Guardian melee and %d XP from 700 starting health plus %d recovered health."),
                         Earned, Guardian->GetRegeneratedHealth());
@@ -13425,9 +13439,9 @@ namespace
                 const bool bBarrelDagger=!bSecondMap&&Type==IronDagger;
                 if (bBarrelDagger)
                 {
-                    // Original dagger300 overlaps solid barrel215's footprint.
-                    // Walk around its west edge and look at the exposed south
-                    // cap; normal64-unit Use still performs both collision rays.
+                    // Original dagger 300 overlaps solid barrel 215's footprint.
+                    // Keep the legal west-side approach; selection below uses
+                    // actual visible source pixels and normal Use/wall checks.
                     if (!WalkTo(Player,FVector2D(1768,1323))) { break; }
                 }
                 else if (FVector::Dist2D(Player.GetActorLocation(), Pickup->GetActorLocation()) > 40.0)
@@ -13436,7 +13450,11 @@ namespace
                     break;
                 }
                 Stop(Player);
-                Aim(Player, Pickup->GetActorLocation()+(bBarrelDagger?FVector(0,-9,0):FVector::ZeroVector));
+                // Select a genuinely visible original CPC pixel. The former
+                // south sphere-edge offset could point into transparent art.
+                // The helper only turns the camera; existing normal E performs
+                // the take after a later frame confirms the actual selection.
+                if(!AimReviewAtVisiblePickupPixel(Player,**Pickup)){break;}
                 if (CapturedItem != Type)
                 {
                     if (!CaptureView(Player, Step.Frame, bSaved))
@@ -19964,6 +19982,19 @@ bool StartNativeWadWalkReview(UWorld* World, const FString& OutputPath, int32 Im
     if (!Context || !World->GetMapName().EndsWith(bSecondMap ? TEXT("L151") : TEXT("L30")))
     {
         return false;
+    }
+    if(bSlice&&(!World->URL.HasOption(TEXT("WadSliceFixture"))||World->URL.HasOption(TEXT("WadLoad="))
+        ||FString(World->URL.GetOption(TEXT("WadClass="),TEXT("")))!=TEXT("8")
+        ||!FPaths::ProjectSavedDir().Contains(TEXT("SliceFixture"))))
+    {
+        UE_LOG(LogTemp,Error,TEXT("Slice requires an isolated declared fixture: L30?WadClass=8?WadXP=1280?WadItems=312,313?WadCreated=1?WadRuneRules=1?WadSliceFixture and a separate SliceFixture UserDir. Existing character saves are not converted."));
+        return false;
+    }
+    if(bSlice)
+    {
+        const auto* Fixture=Cast<ANativeWadPlayer>(UGameplayStatics::GetPlayerPawn(World,0));
+        if(!Fixture||!Fixture->CanUseWadItem(NativeWadRules::IronDagger)||!Fixture->HasRune(4)||!Fixture->HasRune(5))
+        {UE_LOG(LogTemp,Error,TEXT("Declared Paladin Slice fixture requires usable dagger permission and actual Cleric runes 312/313."));return false;}
     }
     const TSharedRef<FWalkReview> Review = MakeShared<FWalkReview>();
     Review->WorldHandle = Context->ContextHandle;

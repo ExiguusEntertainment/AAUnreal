@@ -1,0 +1,12 @@
+{
+	"normal_no_key": true,
+	"normal_duplicate_reassignment": true,
+	"normal_escape_cancel": true,
+	"all_five_source_gameplay_buttons": true,
+	"seven_rendered_control_images_written": true,
+	"normal_two_button_look_bag_quick_use": true,
+	"berry_count_after": 1,
+	"passed": true,
+	"error": "",
+	"scope": "Declared rendered controls fixture; actual viewport mouse/key input; user settings restored; no character/world grants."
+}

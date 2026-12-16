@@ -1,0 +1,24 @@
+{
+    "pid":  46352,
+    "startedUtc":  "2026-12-16T14:37:17.3800180Z",
+    "executable":  "M:/Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "-run=pythonscript",
+                      "-script=F:/lshields/UnrealAA/UnrealAA/Saved/AgentWork/half_packed_audit.py",
+                      "-unattended",
+                      "-nop4",
+                      "-nosound",
+                      "-NoEOS",
+                      "-nullrhi",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAssetsPackedAudit01",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/HalfBacklog-AssetPackedAudit01.log",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "moduleSha256":  "2BE87D8639C23C478D246F448D9956FB9D30A84335BE404EC7B4D0CE8307FB84",
+    "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/HalfBacklog-AssetPackedAudit01.log"
+}

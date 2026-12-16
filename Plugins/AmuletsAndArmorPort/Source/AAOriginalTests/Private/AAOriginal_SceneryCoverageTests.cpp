@@ -14,6 +14,37 @@
 #include "NativeWadScenery.h"
 #include "NativeWadScenerySource.h"
 #include "UObject/UnrealType.h"
+#include "../../AAOriginal/Private/NativeWadImport.h"
+#include "Materials/MaterialExpressionMultiply.h"
+#include "Materials/MaterialExpressionTextureSample.h"
+
+#if WITH_EDITOR
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalEffectTranslucency,"AAOriginal.WAD.Art.NativeTranslucentEffects",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalEffectTranslucency::RunTest(const FString&)
+{
+    auto* Material=NewObject<UMaterial>(GetTransientPackage());Material->SetShadingModel(MSM_Unlit);
+    Material->BlendMode=BLEND_Masked;Material->TwoSided=true;
+    auto* Sample=NewObject<UMaterialExpressionTextureSample>(Material);
+    auto* Emission=NewObject<UMaterialExpressionMultiply>(Material);Emission->A.Connect(0,Sample);Emission->ConstB=.35f;
+    Material->GetExpressionCollection().AddExpression(Sample);Material->GetExpressionCollection().AddExpression(Emission);
+    Material->GetEditorOnlyData()->EmissiveColor.Connect(0,Emission);Material->GetEditorOnlyData()->OpacityMask.Connect(4,Sample);
+    bool Changed=true;
+    TestTrue(TEXT("Source effect preflight accepts a canonical parent without mutation"),ConfigureNativeWadEffectTranslucency(*Material,Changed,false));
+    TestFalse(TEXT("Preflight does not edit graph"),Changed);TestEqual(TEXT("Preflight preserves masked mode"),Material->BlendMode,TEnumAsByte<EBlendMode>(BLEND_Masked));
+    TestTrue(TEXT("Explicit native effect conversion succeeds"),ConfigureNativeWadEffectTranslucency(*Material,Changed));
+    TestTrue(TEXT("First conversion changes the graph"),Changed);
+    TestEqual(TEXT("Native alpha is translucent rather than masked"),Material->BlendMode,TEnumAsByte<EBlendMode>(BLEND_Translucent));
+    TestTrue(TEXT("Original emission and sample remain identical"),Material->GetEditorOnlyData()->EmissiveColor.Expression==Emission&&Emission->A.Expression==Sample&&Emission->ConstB==.35f);
+    const auto* Alpha=Cast<UMaterialExpressionMultiply>(Material->GetEditorOnlyData()->Opacity.Expression);
+    TestTrue(TEXT("Transparent source pixels remain zero and opaque pixels use declared half alpha"),Alpha&&Alpha->A.Expression==Sample&&Alpha->A.OutputIndex==4&&Alpha->ConstB==.5f&&!Alpha->B.Expression);
+    TestTrue(TEXT("Second conversion is idempotent"),ConfigureNativeWadEffectTranslucency(*Material,Changed));TestFalse(TEXT("Second conversion has no graph write"),Changed);
+    auto* Override=NewObject<UMaterialExpressionMultiply>(Material);Material->GetEditorOnlyData()->Opacity.Expression=Override;
+    TestFalse(TEXT("Artist opacity is preserved instead of overwritten"),ConfigureNativeWadEffectTranslucency(*Material,Changed));
+    TestTrue(TEXT("Artist opacity identity is unchanged"),Material->GetEditorOnlyData()->Opacity.Expression==Override);
+    return true;
+}
+#endif
 
 namespace
 {
@@ -125,16 +156,22 @@ bool FAAOriginalScenerySourceCoverage::RunTest(const FString& Parameters)
             {
                 FWadScenerySource Source;
                 const bool Loaded=NativeWadScenerySource::Load(Resources.FindChecked(Type),Source,Error);
-                if(Type==834){TestFalse(TEXT("ELMARK translucency is explicit, not silently rendered as masked"),Loaded);}
-                else if(!TestTrue(*FString::Printf(TEXT("Initial authored stance has valid CPC art: type%d %s"),Type,*Error),Loaded)){return false;}
+                if(!TestTrue(*FString::Printf(TEXT("Initial authored stance has valid CPC art: type%d %s"),Type,*Error),Loaded)){return false;}
+                if(Type==834)
+                {
+                    TestEqual(TEXT("ELMARK retains NO_SHADING, native-translucent and passable source flags"),Source.Attributes,uint16(0x0141));
+                    TestEqual(TEXT("ELMARK retains raised and liquid rooting source flags"),Source.MoveAttributes,uint16(0x0500));
+                    TestEqual(TEXT("ELMARK retains all eight original frame identities"),Source.Frames.Num(),8);
+                    TestEqual(TEXT("ELMARK retains original six-tick frame cadence"),Source.FrameTicks,6);
+                }
                 Validated.Add(Type);
             }
-            if(Type==834){++Missing;}else{++Supported;}
+            ++Supported;
         }
     }
     TestEqual(TEXT("All30 independent ordinary placements"),Ordinary,3382);
-    TestEqual(TEXT("Only five translucent ELMARK placements remain explicitly unsupported"),Missing,5);
-    TestEqual(TEXT("Supported ordinary placement count, not a claim about saved actors"),Supported,3377);
+    TestEqual(TEXT("No source placement lacks its declared native presentation"),Missing,0);
+    TestEqual(TEXT("Supported ordinary placement count, not exact indexed translucency or a claim about saved actors"),Supported,3382);
     TestEqual(TEXT("Exact ordinary types across all30"),Types.Num(),99);
     FWadScenerySource Bone,Tree,Torch,Hanging;
     if(!TestTrue(TEXT("Two-stance Bone Throne initial stance0 is parsed with correct header offset"),NativeWadScenerySource::Load(TEXT("BONETHR"),Bone,Error))){return false;}

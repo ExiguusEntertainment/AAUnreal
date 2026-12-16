@@ -30,6 +30,7 @@ namespace NativeWadOptions
     AAORIGINAL_API TArray<FName> GameplayActions();
     AAORIGINAL_API FKey GetGameplayKey(FName Action);
     AAORIGINAL_API bool RebindGameplayKey(FName Action,FKey Key);
+    AAORIGINAL_API bool UnbindGameplayKey(FName Action);
 
     AAORIGINAL_API void SetGameplayPreferences(FGameplayPreferences Preferences);
 

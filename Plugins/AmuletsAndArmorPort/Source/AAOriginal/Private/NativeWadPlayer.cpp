@@ -1,6 +1,9 @@
 #include "NativeWadOptions.h"
+#include "NativeWadControls.h"
+#include "NativeWadEffectClock.h"
 #include "NativeWadItemFeedback.h"
 #include "NativeWadPlayer.h"
+#include "NativeWadPicking.h"
 #include "NativeWadPlayerVoice.h"
 
 #include "Algo/AnyOf.h"
@@ -360,52 +363,79 @@ void ANativeWadPlayer::SetupPlayerInputComponent(UInputComponent* Input)
         Input->BindKey(EKeys::LeftMouseButton, IE_Pressed, this, &ANativeWadPlayer::TownClick);
         return;
     }
-    for (const FKey Key : {EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Seven})
-    { Input->BindKey(Key, IE_Pressed, this, &ANativeWadPlayer::MagicMapCommand); }
-    Input->BindKey(NativeWadOptions::GetGameplayKey(TEXT("Use")), IE_Pressed, this, &ANativeWadPlayer::UsePressed);
-    Input->BindKey(EKeys::F5, IE_Pressed, this, &ANativeWadPlayer::WadSave);
-    Input->BindKey(EKeys::F9, IE_Pressed, this, &ANativeWadPlayer::WadLoad);
-    Input->BindKey(EKeys::Escape, IE_Pressed, this, &ANativeWadPlayer::EscapePressed).bExecuteWhenPaused = true;
-    Input->BindKey(EKeys::LeftMouseButton, IE_Pressed, this, &ANativeWadPlayer::ClickPressed).bExecuteWhenPaused = true;
-    Input->BindKey(NativeWadOptions::GetGameplayKey(TEXT("Attack")), IE_Pressed, this, &ANativeWadPlayer::UseReadyHand);
-    Input->BindKey(FInputChord(EKeys::NumPadSeven, EModifierKey::Alt), IE_Pressed, this, &ANativeWadPlayer::ToggleInventory);
-    Input->BindKey(FInputChord(EKeys::NumPadSix, EModifierKey::Alt), IE_Pressed, this, &ANativeWadPlayer::ToggleFinances);
-    Input->BindKey(NativeWadOptions::GetGameplayKey(TEXT("Inventory")), IE_Pressed, this, &ANativeWadPlayer::ToggleInventory);
-    Input->BindKey(NativeWadOptions::GetGameplayKey(TEXT("Drop")), IE_Pressed, this, &ANativeWadPlayer::DropInventoryItem);
-    Input->BindKey(EKeys::PageUp, IE_Pressed, this, &ANativeWadPlayer::ScrollMessagesUp);
-    Input->BindKey(EKeys::PageDown, IE_Pressed, this, &ANativeWadPlayer::ScrollMessagesDown);
-    Input->BindKey(EKeys::PageUp, IE_Repeat, this, &ANativeWadPlayer::ScrollMessagesUp);
-    Input->BindKey(EKeys::PageDown, IE_Repeat, this, &ANativeWadPlayer::ScrollMessagesDown);
-    Input->BindKey(EKeys::MouseScrollUp, IE_Pressed, this, &ANativeWadPlayer::InventoryPageUp);
-    Input->BindKey(EKeys::MouseScrollDown, IE_Pressed, this, &ANativeWadPlayer::InventoryPageDown);
-    Input->BindKey(NativeWadOptions::GetGameplayKey(TEXT("MouseLook")), IE_Pressed, this, &ANativeWadPlayer::ToggleMouseLook);
-    for (const FKey& Key : RuneKeys)
+    const auto BindAction=[this,Input](FName Action,void(ANativeWadPlayer::*Method)(),bool bAlt=false)
     {
-        Input->BindKey(Key, IE_Pressed, this, &ANativeWadPlayer::EnterRuneKey);
+        const FKey Key=NativeWadOptions::GetGameplayKey(Action);
+        if(Key.IsValid()){Input->BindKey(FInputChord(Key,bAlt?EModifierKey::Alt:EModifierKey::None),IE_Pressed,this,Method);}
+    };
+    const FKey MapKeys[]={EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Seven};
+    for(int32 I=0;I<UE_ARRAY_COUNT(MapKeys);++I)
+    {
+        const FKey Key=NativeWadOptions::GetGameplayKey(*FString::Printf(TEXT("Map%d"),I+1));
+        if(!Key.IsValid()){continue;}
+        FInputKeyBinding Binding(FInputChord(Key),IE_Pressed);
+        Binding.KeyDelegate.GetDelegateForManualSet().BindWeakLambda(this,[this,I,MapKeys]{MagicMapCommand(MapKeys[I]);});
+        Input->KeyBindings.Add(MoveTemp(Binding));
     }
-    Input->BindKey(EKeys::BackSpace, IE_Pressed, this, &ANativeWadPlayer::RuneBackspace);
-    Input->BindKey(EKeys::Enter, IE_Pressed, this, &ANativeWadPlayer::CastRejuvenate);
+    BindAction(TEXT("Use"),&ANativeWadPlayer::UsePressed);
+    Input->BindKey(EKeys::F5,IE_Pressed,this,&ANativeWadPlayer::WadSave);
+    Input->BindKey(EKeys::F9,IE_Pressed,this,&ANativeWadPlayer::WadLoad);
+    Input->BindKey(EKeys::Escape,IE_Pressed,this,&ANativeWadPlayer::EscapePressed).bExecuteWhenPaused=true;
+    Input->BindKey(EKeys::LeftMouseButton,IE_Pressed,this,&ANativeWadPlayer::ClickPressed).bExecuteWhenPaused=true;
+    BindAction(TEXT("Attack"),&ANativeWadPlayer::UseReadyHand);
+    BindAction(TEXT("InventoryAlt"),&ANativeWadPlayer::ToggleInventory,true);
+    BindAction(TEXT("FinancesAlt"),&ANativeWadPlayer::ToggleFinances,true);
+    BindAction(TEXT("Inventory"),&ANativeWadPlayer::ToggleInventory);
+    BindAction(TEXT("Drop"),&ANativeWadPlayer::DropInventoryItem);
+    BindAction(TEXT("MessagesUp"),&ANativeWadPlayer::ScrollMessagesUp);
+    BindAction(TEXT("MessagesDown"),&ANativeWadPlayer::ScrollMessagesDown);
+    if(const FKey Key=NativeWadOptions::GetGameplayKey(TEXT("MessagesUp"));Key.IsValid()){Input->BindKey(Key,IE_Repeat,this,&ANativeWadPlayer::ScrollMessagesUp);}
+    if(const FKey Key=NativeWadOptions::GetGameplayKey(TEXT("MessagesDown"));Key.IsValid()){Input->BindKey(Key,IE_Repeat,this,&ANativeWadPlayer::ScrollMessagesDown);}
+    Input->BindKey(EKeys::MouseScrollUp,IE_Pressed,this,&ANativeWadPlayer::InventoryPageUp);
+    Input->BindKey(EKeys::MouseScrollDown,IE_Pressed,this,&ANativeWadPlayer::InventoryPageDown);
+    BindAction(TEXT("MouseLook"),&ANativeWadPlayer::ToggleMouseLook);
+    BindAction(TEXT("CastSpell"),&ANativeWadPlayer::CastRejuvenate);
+    BindAction(TEXT("AbortSpell"),&ANativeWadPlayer::RuneBackspace);
+    if(const FKey Key=NativeWadOptions::GetGameplayKey(TEXT("Pause"));Key.IsValid()){Input->BindKey(Key,IE_Pressed,this,&ANativeWadPlayer::EscapePressed).bExecuteWhenPaused=true;}
+    for(int32 I=0;I<UE_ARRAY_COUNT(RuneKeys);++I)
+    {
+        const FKey Key=NativeWadOptions::GetGameplayKey(*FString::Printf(TEXT("Rune%d"),I+1));
+        if(!Key.IsValid()){continue;}
+        FInputKeyBinding Binding(FInputChord(Key),IE_Pressed);
+        Binding.KeyDelegate.GetDelegateForManualSet().BindWeakLambda(this,[this,I]{EnterRuneKey(RuneKeys[I]);});
+        Input->KeyBindings.Add(MoveTemp(Binding));
+    }
     FInputKeyBinding RightMouse(FInputChord(EKeys::RightMouseButton), IE_Pressed);
     RightMouse.KeyDelegate.GetDelegateForManualSet().BindWeakLambda(this, [this]
     {
-        if (bMouseLook || !Runes.IsEmpty()) { CastRejuvenate(); return; }
-        if (auto* Controller = GetController<APlayerController>())
-        {
-            FVector2D Cursor;
-            if (auto* HUD = Controller->GetHUD<ANativeWadHUD>(); HUD && Controller->GetMousePosition(Cursor.X, Cursor.Y))
-            { HUD->ExamineAt(Cursor); }
-        }
+        if(bMouseLook){CastRejuvenate();return;}
+        if(auto* PC=GetController<APlayerController>()){if(auto* HUD=PC->GetHUD<ANativeWadHUD>()){HUD->BeginPointerLook();}}
     });
     Input->KeyBindings.Add(MoveTemp(RightMouse));
+    FInputKeyBinding RightRelease(FInputChord(EKeys::RightMouseButton),IE_Released);
+    RightRelease.KeyDelegate.GetDelegateForManualSet().BindWeakLambda(this,[this]
+    {
+        if(auto* PC=GetController<APlayerController>())
+        {
+            FVector2D Point(-1,-1);PC->GetMousePosition(Point.X,Point.Y);
+            if(auto* HUD=PC->GetHUD<ANativeWadHUD>()){HUD->EndPointerLook(Point);}
+        }
+    });
+    Input->KeyBindings.Add(MoveTemp(RightRelease));
     Input->BindAxisKey(EKeys::MouseX, this, &ANativeWadPlayer::LookYaw);
     Input->BindAxisKey(EKeys::MouseY, this, &ANativeWadPlayer::LookPitch);
-    Input->BindKey(EKeys::SpaceBar, IE_Pressed, this, &ANativeWadPlayer::PressWadJump);
-    Input->BindKey(EKeys::SpaceBar, IE_Released, this, &ANativeWadPlayer::ReleaseWadJump);
+    if(const FKey Key=NativeWadOptions::GetGameplayKey(TEXT("Jump"));Key.IsValid())
+    {
+        Input->BindKey(Key,IE_Pressed,this,&ANativeWadPlayer::PressWadJump);
+        Input->BindKey(Key,IE_Released,this,&ANativeWadPlayer::ReleaseWadJump);
+    }
 }
 
 void ANativeWadPlayer::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    // AddAdditiveOffset composes, it does not replace: rebuild this frame's bob/quake once.
+    ViewCamera->ClearAdditiveOffset();
     ColorFlash.UpdateClock(GetWorld()->GetTimeSeconds());
     ManaFeedback.UpdateClock(GetWorld()->GetTimeSeconds());
     if (bRestoreVisitedOnTick && GetController())
@@ -433,7 +463,6 @@ void ANativeWadPlayer::Tick(float DeltaSeconds)
     {
         QuakeTime = FMath::Max(0.0, QuakeTime - DeltaSeconds);
         const double Phase = GetWorld()->GetTimeSeconds() * 22.0;
-        ViewCamera->ClearAdditiveOffset();
         if (QuakeTime > 0.0)
         {
             ViewCamera->AddAdditiveOffset(FTransform(FVector(5 * FMath::Sin(Phase), 5 * FMath::Sin(1.3 * Phase),
@@ -446,16 +475,28 @@ void ANativeWadPlayer::Tick(float DeltaSeconds)
         {
             const auto& Preferences=NativeWadOptions::GetGameplayPreferences();
             const float Turn=float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("TurnRight"))))-float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("TurnLeft"))));
-            if(Turn!=0) { FRotator R=Player->GetControlRotation();R.Yaw+=Turn*Preferences.KeyboardTurnDegrees*DeltaSeconds;const_cast<APlayerController*>(Player)->SetControlRotation(R); }
+            const bool bSidestep=Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("Sidestep")));
+            const bool bSlower=Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("Slower")));
+            FRotator Rotation=Player->GetControlRotation();bool bChanged=false;
+            if(Turn!=0&&!bSidestep){Rotation.Yaw+=Turn*Preferences.KeyboardTurnDegrees*DeltaSeconds*(bSlower?0.5f:1.0f);bChanged=true;}
+            const float Look=float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("LookUp"))))-float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("LookDown"))));
+            const bool bCenter=Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("CenterView")));
+            if(Look!=0||bCenter){Rotation.Pitch=NativeWadControls::KeyboardLookPitch(Rotation.Pitch,Look,DeltaSeconds,bCenter);bChanged=true;}
+            if(bChanged){const_cast<APlayerController*>(Player)->SetControlRotation(Rotation);}
             if(Preferences.bHeadBob&&QuakeTime<=0&&GetCharacterMovement()->IsMovingOnGround())
             { ViewCamera->AddAdditiveOffset(FTransform(FVector(0,0,FMath::Sin(GetWorld()->GetTimeSeconds()*12.0)*FMath::Min(2.0,GetVelocity().Size2D()/100.0))),0.0f); }
         }
         // UPDATE.C continues EffectUpdate while dead. Timed ownership must not
         // freeze until revival, but a defeated pawn must remain immobile.
-        TickItemStatuses(DeltaSeconds);
+        TickItemStatuses(float(NativeWadEffectClock::ModeDelta(DeltaSeconds,IsInWadTown(),UGameplayStatics::IsGamePaused(this))));
         if (IsDefeated()) { return; }
         const float Forward = float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("Forward")))) - float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("Backward"))));
-        const float Right = float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("StrafeRight")))) - float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("StrafeLeft"))));
+        float Right = float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("StrafeRight")))) - float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("StrafeLeft"))));
+        if(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("Sidestep"))))
+        {
+            Right=FMath::Clamp(Right+float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("TurnRight"))))
+                -float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("TurnLeft")))),-1.0f,1.0f);
+        }
         UCharacterMovementComponent* Movement = GetCharacterMovement();
         const bool bFlying = CanFly();
         if (bFlying && !Movement->IsFlying())
@@ -473,7 +514,7 @@ void ANativeWadPlayer::Tick(float DeltaSeconds)
         if (bFlying)
         {
             // The original jump input thrusts upward while the effect is active.
-            const bool bAscending = !bInventoryOpen && Player->IsInputKeyDown(EKeys::SpaceBar);
+            const bool bAscending = !bInventoryOpen && Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("Jump")));
             AddMovementInput(FVector::UpVector, bAscending ? 1.0f : -0.35f);
         }
         if (const ANativeWadLevel* Level = NativeLevel.Get())
@@ -487,7 +528,7 @@ void ANativeWadPlayer::Tick(float DeltaSeconds)
                 return;
             }
             const FVector Feet = GetActorLocation() - FVector(0, 0, CapsuleHalfHeight);
-            const FVector2D CurrentInput = Level->GetCurrentInput(Feet, bOnWaterSurface);
+            const FVector2D CurrentInput = Level->GetCurrentInput(Feet, bOnWaterSurface, bOnLavaSurface);
             AddMovementInput(FVector(CurrentInput.GetSafeNormal(), 0), CurrentInput.Size());
         }
         if (ShouldShowEncounterHUD())
@@ -666,33 +707,7 @@ bool ANativeWadPlayer::Use()
     }
     const FVector Start = GetPawnViewLocation();
     const FVector Direction = GetControlRotation().Vector();
-    FCollisionQueryParams Query(SCENE_QUERY_STAT(UseWadPickup), true, this);
-    FHitResult Hit;
-    const FVector Reach = Start + Direction * 64.0;
-    const bool bObstructed = GetWorld()->LineTraceSingleByChannel(Hit, Start, Reach, ECC_Visibility, Query);
-    FHitResult ItemHit;
-    if (GetWorld()->LineTraceSingleByChannel(ItemHit, Start, bObstructed ? Hit.ImpactPoint : Reach,
-        ANativeWadPickup::InteractionChannel, Query))
-    {
-        if (ANativeWadPickup* Pickup = Cast<ANativeWadPickup>(ItemHit.GetActor()))
-        {
-            return Pickup->Collect(*this);
-        }
-    }
-    if (bObstructed)
-    {
-        if (ANativeWadPickup* Pickup = Cast<ANativeWadPickup>(Hit.GetActor()))
-        {
-            return Pickup->Collect(*this);
-        }
-        if (const ANativeWadScenery* Scenery = Cast<ANativeWadScenery>(Hit.GetActor()))
-        {
-            if (ANativeWadPickup* Pickup = Scenery->GetPickup())
-            {
-                return Pickup->Collect(*this);
-            }
-        }
-    }
+    if(NativeWadPicking::CollectFromView(*this)){return true;}
     for (TActorIterator<ANativeWadLevel> Level(GetWorld()); Level; ++Level)
     {
         if (Level->UseActivityFromView(*this) || Level->UseDoorFromView(Start, Direction, 112.0, this))
@@ -1059,8 +1074,10 @@ void ANativeWadPlayer::TickItemStatuses(float DeltaSeconds)
     const int32 EffectiveSpeed = GetEffectiveAttribute(SpeedAttribute);
     // Keep the existing native baseline while applying the original MaxVWalking=(Speed/5)+10 modifier ratio.
     const float SpeedRatio = float(EffectiveSpeed / 5 + 10) / float(EffectiveAttribute(Attributes[SpeedAttribute], 0) / 5 + 10);
-    GetCharacterMovement()->MaxWalkSpeed = 190.0f * SpeedRatio;
-    GetCharacterMovement()->MaxFlySpeed = 600.0f * SpeedRatio;
+    const auto* PC=GetController<APlayerController>();
+    const float ControlScale=NativeWadControls::MovementScale(PC&&PC->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("Slower"))));
+    GetCharacterMovement()->MaxWalkSpeed = 190.0f * SpeedRatio * ControlScale;
+    GetCharacterMovement()->MaxFlySpeed = 600.0f * SpeedRatio * ControlScale;
     const int32 Concealment = ConcealmentThreshold(GetEffectiveAttribute(StealthAttribute),
         GetStatusPower(InvisibleStatus) != 0, GetStatusPower(TranslucentStatus) != 0);
     if (const double Now = GetWorld()->GetTimeSeconds(); Now >= NextConcealmentRoll)
@@ -1453,4 +1470,5 @@ void ANativeWadPlayer::RefreshWadKeyBindings()
     if(!InputComponent){return;}
     InputComponent->KeyBindings.Reset();InputComponent->AxisKeyBindings.Reset();
     SetupPlayerInputComponent(InputComponent);
+    if(auto* PC=GetController<APlayerController>()){if(auto* HUD=PC->GetHUD<ANativeWadHUD>()){HUD->RefreshControlBindings();}}
 }

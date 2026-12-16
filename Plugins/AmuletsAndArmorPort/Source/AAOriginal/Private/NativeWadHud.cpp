@@ -16,7 +16,10 @@
 #include "NativeWadInventoryView.h"
 #include "NativeWadNotes.h"
 #include "NativeWadOptions.h"
+#include "NativeWadControls.h"
 #include "NativeWadLook.h"
+#include "NativeWadPicking.h"
+#include "NativeWadScenery.h"
 #include "NativeWadLevel.h"
 #include "NativeWadEffectIcons.h"
 #include "NativeWadEquipmentView.h"
@@ -200,6 +203,12 @@ namespace
                 Layout.Scale, AvailableWidth, Rows, 0, bCenter, White);
         }
 
+        void NormalText(const FString& Value,int32 X,int32 Y,int32 AvailableWidth,int32 Rows=1,bool bCenter=false) const
+        {
+            DrawWadBitmapText(Canvas,Data.Normal.Atlas?Data.Normal:Data.Medium,TextPalette,Value,Layout.At({double(X),double(Y)}),
+                Layout.Scale,AvailableWidth,Rows,0,bCenter,White);
+        }
+
         void Item(int32 Type, FBox2D Box) const
         {
             if (const UTexture2D* Image = Data.Items.FindRef(Type))
@@ -276,14 +285,26 @@ void ANativeWadHUD::BeginPlay()
     if (ClassicData && GetOwningPlayerController())
     {
         EnableInput(GetOwningPlayerController());
-        InputComponent->BindKey(FInputChord(EKeys::NumPadTwo, EModifierKey::Alt), IE_Pressed, this, &ANativeWadHUD::ToggleNotes);
-        InputComponent->BindKey(FInputChord(EKeys::NumPadThree, EModifierKey::Alt), IE_Pressed, this, &ANativeWadHUD::ToggleJournal);
-        InputComponent->BindKey(FInputChord(EKeys::NumPadFour, EModifierKey::Alt), IE_Pressed, this, &ANativeWadHUD::ToggleOptions);
-        InputComponent->BindKey(FInputChord(EKeys::NumPadEight, EModifierKey::Alt), IE_Pressed, this, &ANativeWadHUD::ToggleEquipment);
-        InputComponent->BindKey(FInputChord(EKeys::NumPadNine, EModifierKey::Alt), IE_Pressed, this, &ANativeWadHUD::ToggleStatistics);
-        InputComponent->BindKey(FInputChord(EKeys::NumPadOne, EModifierKey::Alt), IE_Pressed, this, &ANativeWadHUD::ToggleAmmo);
-        InputComponent->BindKey(EKeys::F1, IE_Pressed, this, &ANativeWadHUD::ToggleControls);
+        RefreshControlBindings();
     }
+}
+
+void ANativeWadHUD::RefreshControlBindings()
+{
+    if (!InputComponent) { return; }
+    InputComponent->KeyBindings.Reset();
+    const auto Bind=[this](FName Action,void(ANativeWadHUD::*Method)())
+    {
+        const FKey Key=NativeWadOptions::GetGameplayKey(Action);
+        if (Key.IsValid()) { InputComponent->BindKey(FInputChord(Key,EModifierKey::Alt),IE_Pressed,this,Method); }
+    };
+    Bind(TEXT("NotesAlt"),&ANativeWadHUD::ToggleNotes);
+    Bind(TEXT("JournalAlt"),&ANativeWadHUD::ToggleJournal);
+    Bind(TEXT("OptionsAlt"),&ANativeWadHUD::ToggleOptions);
+    Bind(TEXT("EquipmentAlt"),&ANativeWadHUD::ToggleEquipment);
+    Bind(TEXT("StatisticsAlt"),&ANativeWadHUD::ToggleStatistics);
+    Bind(TEXT("AmmoAlt"),&ANativeWadHUD::ToggleAmmo);
+    InputComponent->BindKey(EKeys::F1,IE_Pressed,this,&ANativeWadHUD::ToggleControls);
 }
 
 void ANativeWadHUD::Tick(float DeltaSeconds)
@@ -352,6 +373,19 @@ bool ANativeWadHUD::IsLookOpen() const
     return Player && Player->IsInventoryOpen() && Form == EForm::Look;
 }
 
+void ANativeWadHUD::BeginPointerLook()
+{
+    auto* Player=Cast<ANativeWadPlayer>(GetOwningPawn());
+    bPointerLookHeld=Player&&!Player->IsDefeated()&&!Player->IsMouseLook()&&EscapePage==EEscapePage::Closed;
+    bPointerLookUsed=false;
+}
+void ANativeWadHUD::EndPointerLook(const FVector2D& Point)
+{
+    const bool bExamine=bPointerLookHeld&&!bPointerLookUsed;
+    bPointerLookHeld=false;bPointerLookUsed=false;
+    if(bExamine){ExamineAt(Point);}
+}
+
 bool ANativeWadHUD::ExamineAt(const FVector2D& ViewportPoint)
 {
     auto* Player = Cast<ANativeWadPlayer>(GetOwningPawn());
@@ -379,25 +413,15 @@ bool ANativeWadHUD::ExamineAt(const FVector2D& ViewportPoint)
     }
     const FBox2D VisibleView(ViewOpening.Min, {Player->IsInventoryOpen() ? 205.0 : ViewOpening.Max.X, ViewOpening.Max.Y});
     if (!VisibleView.IsInside(Point)) { return false; }
-    FVector Origin, Direction;
-    FHitResult Hit;
-    FCollisionQueryParams Query(SCENE_QUERY_STAT(WadCreatureLook), true, Player);
-    const bool bRay = Controller->DeprojectScreenPositionToWorld(ViewportPoint.X, ViewportPoint.Y, Origin, Direction);
-    const bool bHit = bRay
-        && GetWorld()->LineTraceSingleByChannel(Hit, Origin, Origin + Direction * 20000.0, ECC_Visibility, Query);
-    // Authored pickups deliberately ignore visibility so they do not block combat rays. Use the
-    // existing pickup channel, bounded by the nearest visible wall/creature, just as normal Use does.
-    FHitResult ItemHit;
-    const bool bItemHit = bRay && GetWorld()->LineTraceSingleByChannel(ItemHit, Origin,
-        bHit ? Hit.ImpactPoint : Origin + Direction * 20000.0, ANativeWadPickup::InteractionChannel, Query);
-    const auto* Item = bItemHit ? Cast<ANativeWadPickup>(ItemHit.GetActor())
-        : bHit ? Cast<ANativeWadPickup>(Hit.GetActor()) : nullptr;
-    if (Item && Item->IsAvailable())
+    AActor* Found=NativeWadPicking::FindAt(*Player,ViewportPoint,Layout.Scale);
+    const auto* Scenery=Cast<ANativeWadScenery>(Found);
+    const auto* Item=Scenery?Scenery->GetPickup():Cast<ANativeWadPickup>(Found);
+    if(Item&&Item->IsAvailable())
     {
         Player->ShowInteractionMessage(Player->GetInventoryItemDescription(Item->GetItemType()));
         return true;
     }
-    const auto* Creature = bHit ? Cast<ANativeWadGuardian>(Hit.GetActor()) : nullptr;
+    const auto* Creature=Cast<ANativeWadGuardian>(Found);
     if (!Creature || Creature->IsHidden())
     {
         Player->ShowInteractionMessage(TEXT("I don't see anything special there."));
@@ -648,7 +672,7 @@ void ANativeWadHUD::EscapePressed()
     auto* Controller = GetOwningPlayerController();
     if (!Player || !Controller) { return; }
     if(!PendingControlAction.IsNone()){PendingControlAction=NAME_None;return;}
-    if(EscapePage==EEscapePage::Controls){EscapePage=EEscapePage::Options;return;}
+    if(EscapePage==EEscapePage::Controls||EscapePage==EEscapePage::Gameplay){EscapePage=EEscapePage::Options;return;}
     if (EscapePage == EEscapePage::ConfirmAbort)
     {
         EscapePage = EEscapePage::Options;
@@ -673,7 +697,7 @@ void ANativeWadHUD::CloseEscapeMenu()
 {
     auto* Controller = GetOwningPlayerController();
     if (!Controller || !Controller->SetPause(false)) { return; }
-    EscapePage = EEscapePage::Closed;PendingControlAction=NAME_None;
+    EscapePage = EEscapePage::Closed;PendingControlAction=NAME_None;bPointerLookHeld=false;bPointerLookUsed=false;
     if (auto* Player = Cast<ANativeWadPlayer>(GetOwningPawn()))
     {
         Player->SetMouseLook(bResumeMouseLook);
@@ -685,26 +709,43 @@ void ANativeWadHUD::ClickEscapeMenu(const FVector2D& Point)
     if (EscapePage == EEscapePage::Options)
     {
         if (EscapeResume.IsInside(Point)) { CloseEscapeMenu(); }
-        else if(FBox2D({14,39},{306,49}).IsInside(Point)){EscapePage=EEscapePage::Controls;}
+        else if(FBox2D({14,36},{306,46}).IsInside(Point)){EscapePage=EEscapePage::Controls;ControlPage=0;}
+        else if(FBox2D({14,47},{306,57}).IsInside(Point)){EscapePage=EEscapePage::Gameplay;}
         else if (EscapeAbort.IsInside(Point)) { EscapePage = EEscapePage::ConfirmAbort; }
-        else if(Point.X>14&&Point.X<306&&Point.Y>=78&&Point.Y<138)
+    }
+    else if(EscapePage==EEscapePage::Gameplay)
+    {
+        if(FBox2D({14,136},{52,144}).IsInside(Point)){EscapePage=EEscapePage::Options;return;}
+        for(int32 Row=0;Row<5;++Row)
         {
-            auto Preferences=NativeWadOptions::GetGameplayPreferences();
-            const int32 Row=int32((Point.Y-78)/12);
-            if(Row==0){Preferences.bInvertMouse=!Preferences.bInvertMouse;}
-            else if(Row==1){Preferences.bHeadBob=!Preferences.bHeadBob;}
-            else if(Row==2){Preferences.bDyingDropsItems=!Preferences.bDyingDropsItems;}
-            else if(Row==3){Preferences.MouseSensitivity=Preferences.MouseSensitivity>=4?0.25f:Preferences.MouseSensitivity*2;}
-            else if(Row==4){Preferences.KeyboardTurnDegrees=Preferences.KeyboardTurnDegrees>=240?60:Preferences.KeyboardTurnDegrees*2;}
-            NativeWadOptions::SetGameplayPreferences(Preferences);
+            if(FBox2D({268,25.0+Row*9},{306,33.0+Row*9}).IsInside(Point))
+            { NativeWadControls::CycleGameplayOption(Row); return; }
         }
     }
     else if(EscapePage==EEscapePage::Controls)
     {
-        const auto Actions=NativeWadOptions::GameplayActions();
-        const int32 Row=FMath::FloorToInt((Point.Y-25.0)/10.0);
-        if(Point.X>14&&Point.X<306&&Row>=0&&Row<Actions.Num())
-        {PendingControlAction=Actions[Row];bCaptureControlSnapshot=true;ControlKeysDown.Reset();UE_LOG(LogTemp,Display,TEXT("WAD control pointer selected row %d, action %s, polls %d, paused %d."),Row,*PendingControlAction.ToString(),ControlCapturePolls,GetWorld()->IsPaused());}
+        if(!PendingControlAction.IsNone())
+        {
+            if(FBox2D({14,136},{52,144}).IsInside(Point)){PendingControlAction=NAME_None;return;}
+            if(FBox2D({53,136},{91,144}).IsInside(Point))
+            {
+                NativeWadOptions::UnbindGameplayKey(PendingControlAction);PendingControlAction=NAME_None;
+                if(auto* Player=Cast<ANativeWadPlayer>(GetOwningPawn())){Player->RefreshWadKeyBindings();}
+            }
+            return;
+        }
+        if(FBox2D({14,136},{52,144}).IsInside(Point)){EscapePage=EEscapePage::Options;return;}
+        if(ControlPage>0&&FBox2D({229,136},{267,144}).IsInside(Point)){--ControlPage;return;}
+        if(ControlPage<4&&FBox2D({268,136},{306,144}).IsInside(Point)){++ControlPage;return;}
+        for(const auto& Row:NativeWadControls::Rows())
+        {
+            if(Row.Page==ControlPage&&!Row.Action.IsNone()&&FBox2D({268,double(Row.Y)},{306,double(Row.Y+8)}).IsInside(Point))
+            {
+                PendingControlAction=Row.Action;bCaptureControlSnapshot=true;ControlKeysDown.Reset();
+                UE_LOG(LogTemp,Display,TEXT("WAD original control pointer selected source index %d, action %s."),Row.SourceIndex,*Row.Action.ToString());
+                return;
+            }
+        }
     }
     else if (EscapeCancel.IsInside(Point))
     {
@@ -742,8 +783,25 @@ void ANativeWadHUD::ClickHUD(const FVector2D& Position)
         return;
     }
     const FVector2D Point = (Position - Layout.Origin) / Layout.Scale;
+    if(bPointerLookHeld)
+    {
+        if(bPointerLookUsed){return;}
+        const FBox2D VisibleView(ViewOpening.Min,{Player->IsInventoryOpen()?205.0:ViewOpening.Max.X,ViewOpening.Max.Y});
+        if(VisibleView.IsInside(Point))
+        {bPointerLookUsed=true;Player->CastRejuvenate();}
+        else if(Player->IsInventoryOpen()&&Form==EForm::Inventory&&NativeWadInventoryView::InBag(Point))
+        {
+            const int32 Slot=Player->BagItemAt(Player->GetBagPage(),Point);
+            if(Slot!=INDEX_NONE){bPointerLookUsed=true;Player->QuickUseBagSlot(Slot);}
+        }
+        return;
+    }
     if(Point.X>=0&&Point.X<212&&Point.Y>=0&&Point.Y<140&&Player->GetMouseHandItem()!=0)
     {Player->ThrowWadMouseHand(Point);return;}
+
+    const FBox2D VisibleView(ViewOpening.Min,{Player->IsInventoryOpen()?205.0:ViewOpening.Max.X,ViewOpening.Max.Y});
+    if(VisibleView.IsInside(Point))
+    {NativeWadPicking::CollectAt(*Player,Position,Layout.Scale);return;}
 
     const auto* Travel = GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
     const bool bHasJournal = Travel && !Travel->JournalPages.IsEmpty();
@@ -959,40 +1017,64 @@ void ANativeWadHUD::DrawHUD()
         if (EscapePage != EEscapePage::Closed)
         {
             Screen.Rect(ViewOpening, FLinearColor(0.04f, 0.02f, 0.01f, 0.90f));
-            const auto Button = [&Screen](FBox2D Bounds, const FString& Text)
+            const auto KeyButton = [&Screen](int32 X,int32 Y,const FString& Label)
             {
-                Screen.Rect(Bounds, Screen.Color(76));
-                Screen.Text(Text, Bounds.Min.X, Bounds.Min.Y + 1, Bounds.GetSize().X, 1, true);
+                Screen.Picture(TEXT("KEYBUT"),{double(X),double(Y)});
+                Screen.Text(Label,X,Y+1,38,1,true);
+            };
+            const auto LineButton = [&Screen](int32 Y,const FString& Label)
+            {
+                Screen.Picture(TEXT("ESCMLINE"),{14,double(Y)});
+                Screen.NormalText(Label,14,Y+1,292,1,true);
             };
             if (EscapePage == EEscapePage::Options)
             {
-                Screen.Text(TEXT("Options"), 14, 11, 292, 1, true);
-                Button(EscapeResume, TEXT("Resume Game"));
-                Button(FBox2D({14,39},{306,49}),TEXT("Customize Keys"));
-                Button(EscapeAbort, TEXT("Abort This Level and Go Back to Town!"));
-                const auto& Preferences=NativeWadOptions::GetGameplayPreferences();
-                Button(FBox2D({14,78},{306,88}),FString::Printf(TEXT("Invert mouse: %s"),Preferences.bInvertMouse?TEXT("On"):TEXT("Off")));
-                Button(FBox2D({14,90},{306,100}),FString::Printf(TEXT("Head bob: %s"),Preferences.bHeadBob?TEXT("On"):TEXT("Off")));
-                Button(FBox2D({14,102},{306,112}),FString::Printf(TEXT("Drop items on defeat: %s"),Preferences.bDyingDropsItems?TEXT("On"):TEXT("Off")));
-                Button(FBox2D({14,114},{306,124}),FString::Printf(TEXT("Mouse speed: %.2gx"),Preferences.MouseSensitivity));
-                Button(FBox2D({14,126},{306,136}),FString::Printf(TEXT("Keyboard turn: %.0f degrees/sec"),Preferences.KeyboardTurnDegrees));
+                Screen.NormalText(TEXT("Options"),14,11,292,1,true);
+                LineButton(25,TEXT("Resume Game"));
+                LineButton(36,TEXT("Configure Keyboard"));
+                LineButton(47,TEXT("Game Play"));
+                LineButton(58,TEXT("Abort This Level and Go Back to Town!"));
+            }
+            else if(EscapePage==EEscapePage::Gameplay)
+            {
+                Screen.NormalText(TEXT("Game Play Options"),14,11,292,1,true);
+                const auto& P=NativeWadOptions::GetGameplayPreferences();
+                const TCHAR* Labels[]={TEXT("Head Bobbing"),TEXT("Invert Mouse Y Direction"),TEXT("Mouse Turn Speed"),TEXT("Keyboard Turn Speed"),TEXT("Dying Drops All Items")};
+                const FString Values[]={P.bHeadBob?TEXT("ON"):TEXT("OFF"),P.bInvertMouse?TEXT("ON"):TEXT("OFF"),
+                    FString::Printf(TEXT("%d%%"),FMath::RoundToInt(P.MouseSensitivity*100)),
+                    FString::Printf(TEXT("%d%%"),FMath::RoundToInt(P.KeyboardTurnDegrees/1.2f)),P.bDyingDropsItems?TEXT("ON"):TEXT("OFF")};
+                for(int32 Row=0;Row<5;++Row){Screen.Text(Labels[Row],14,25+Row*9,252);KeyButton(268,25+Row*9,Values[Row]);}
+                KeyButton(14,136,TEXT("Done"));
             }
             else if(EscapePage==EEscapePage::Controls)
             {
-                Screen.Text(PendingControlAction.IsNone()?TEXT("Select an action; Escape returns"):TEXT("Press a key; Escape cancels"),14,11,292,1,true);
-                const auto Actions=NativeWadOptions::GameplayActions();
-                for(int32 Row=0;Row<Actions.Num();++Row)
+                if(!PendingControlAction.IsNone())
                 {
-                    const FKey Key=NativeWadOptions::GetGameplayKey(Actions[Row]);
-                    const FString Text=Actions[Row].ToString()+TEXT(": ")+(PendingControlAction==Actions[Row]?TEXT("..."):Key.IsValid()?Key.GetDisplayName().ToString():TEXT("Unassigned"));
-                    Button(FBox2D({14,25.0+Row*10},{306,34.0+Row*10}),Text);
+                    Screen.NormalText(TEXT("Configure Key"),14,11,292,1,true);
+                    Screen.NormalText(TEXT("^007Press the key that you wish this action to be.\n\nNOTE: Some keys require ^009ALT^007, just press other key."),14,40,292,4);
+                    KeyButton(14,136,TEXT("Cancel"));KeyButton(53,136,TEXT("No Key"));
+                }
+                else
+                {
+                    Screen.NormalText(FString::Printf(TEXT("Configure Keyboard (Page %d of 5)"),ControlPage+1),14,11,292,1,true);
+                    for(const auto& Row:NativeWadControls::Rows())
+                    {
+                        if(Row.Page!=ControlPage){continue;}
+                        Screen.Text(Row.Label,14,Row.Y,252);
+                        if(Row.bAlt){Screen.Text(TEXT("^009ALT+"),236,Row.Y,30);}
+                        KeyButton(268,Row.Y,Row.Action.IsNone()?TEXT("N/A"):NativeWadControls::KeyLabel(NativeWadOptions::GetGameplayKey(Row.Action)));
+                    }
+                    // The network/chat/gamma actions are retained in their source positions, visibly unavailable.
+                    Screen.Text(TEXT("N/A: action not implemented in this port"),53,138,175);
+                    KeyButton(14,136,TEXT("Done"));
+                    if(ControlPage>0){KeyButton(229,136,TEXT("Prev"));}
+                    if(ControlPage<4){KeyButton(268,136,TEXT("Next"));}
                 }
             }
             else
             {
-                Screen.Text(TEXT("^007Abort Level and ^005LOSE ALL PROGRESS^007?"), 14, 60, 292, 1, true);
-                Button(EscapeCancel, TEXT("CANCEL"));
-                Button(EscapeConfirm, TEXT("ABORT"));
+                Screen.NormalText(TEXT("^007Abort Level and ^005LOSE ALL PROGRESS^007?"),14,60,292,1,true);
+                KeyButton(14,136,TEXT("Cancel"));KeyButton(268,136,TEXT("Abort"));
             }
         }
         else if (auto* Controller = GetOwningPlayerController())

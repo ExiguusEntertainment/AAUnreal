@@ -6,6 +6,7 @@ struct FPostProcessSettings;
 class UWorld;
 class UTexture2D;
 class UMaterialInterface;
+class UMaterial;
 class ISceneViewExtension;
 
 void ConfigureWadLumen(FPostProcessSettings& Settings);
@@ -13,6 +14,8 @@ AAORIGINAL_API void ConfigureWadExposure(FPostProcessSettings& Settings);
 AAORIGINAL_API TSharedRef<ISceneViewExtension, ESPMode::ThreadSafe> CreateWadExposureViewExtension();
 
 #if WITH_EDITOR
+AAORIGINAL_API bool ConfigureNativeWadEffectTranslucency(UMaterial& Material,bool& bChanged,bool bApply=true);
+bool RefreshNativeWadTranslucentEffects(const FString& MapPackage,const FString& WadPath,const FString& ReportPath,FOutputDevice& Output);
 AAORIGINAL_API bool MatchesNativeWadShieldFrameTexture(UTexture2D& Texture, bool bLegacy);
 AAORIGINAL_API int32 RebindNativeWadShieldFrameMaterials(UWorld& World, UMaterialInterface& OldMaterial, UMaterialInterface& NewMaterial);
 bool RefreshNativeWadShieldInitialFrame(const FString& MapPackage, bool bApply, FOutputDevice& Output);
@@ -67,4 +70,5 @@ bool RefreshNativeWadStoredDoorUnlock(const FString& MapPackage,FOutputDevice& O
 
 #if WITH_EDITOR
 bool VerifyNativeWadArrivalRules(const FString& MapPackage,const FString& Report,FOutputDevice& Output);
+AAORIGINAL_API bool RefreshNativeWadItemPaletteArt(const FString& MapPackage,const FString& ReportPath,bool Apply,FOutputDevice& Output);
 #endif

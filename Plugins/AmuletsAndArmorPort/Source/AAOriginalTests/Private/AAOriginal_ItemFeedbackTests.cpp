@@ -92,7 +92,7 @@ bool FAAOriginalItemFeedbackCatalog::RunTest(const FString&)
     TestEqual(TEXT("All full-type descriptors retained"),Catalog->ItemFeedback.Num(),474);
     TestTrue(TEXT("Genuine absent MSG12 stays absent"),!Catalog->CannedMessages.Contains(12));
     TestEqual(TEXT("Exact berry text"),Catalog->CannedMessages.FindRef(243),FString(TEXT("You get berry juice all over your face.")));
-    for(int32 Sound:{2014,6000,6012,6013,6014,6015,2012,2001})
+    for(int32 Sound:{2014,6000,6011,6012,6013,6014,6015,2012,2001})
     {const auto* Sample=Catalog->SpellFeedbackSounds.Find(Sound);TestTrue(*FString::Printf(TEXT("Exact original PCM%d is saved"),Sound),Sample&&!Sample->UnsignedSamples.IsEmpty());}
     TestFalse(TEXT("Original absent latch1036 is not replaced with invented PCM"),Catalog->SpellFeedbackSounds.Contains(1036));
     const auto Cues=Resolve(Catalog->ItemFeedback.FindChecked(800),Catalog->CannedMessages,ETrigger::Use);

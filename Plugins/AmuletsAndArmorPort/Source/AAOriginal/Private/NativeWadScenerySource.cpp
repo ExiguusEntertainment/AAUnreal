@@ -91,8 +91,10 @@ bool NativeWadScenerySource::Load(const FString& Resource, FWadScenerySource& Re
     if (Values.Num() < 12 || Values[0] < 1 || Values[0] > 16 || Values[1] < 0 || Values[1] > 32767
         || Values[2] < 0 || Values[2] > 65535 || Values[7] < 0 || Values[7] > 65535 || Values[5] != 0)
     { Error = TEXT("Unsupported object header/script: ") + Resource; return false; }
-    // Native masked billboards do not yet implement original translucent/no-shade ELMARK.
-    if (Values[2] & (0x0100 | 0x0400 | 0x4000))
+    // ELMARK uses a declared native half-alpha presentation. Original
+    // destination-indexed TRANSLUC composition remains a renderer follow-up.
+    const bool NativeElmark=Resource==TEXT("ELMARK")&&Values[2]==0x0141;
+    if ((Values[2] & (0x0400 | 0x4000))||((Values[2]&0x0100)&&!NativeElmark))
     { Error = TEXT("Unsupported translucent/piecewise/body-part object: ") + Resource; return false; }
     Result.StanceCount = Values[0]; Result.Radius = Values[1]; Result.Attributes = uint16(Values[2]);
     Result.MoveAttributes = uint16(Values[7]);

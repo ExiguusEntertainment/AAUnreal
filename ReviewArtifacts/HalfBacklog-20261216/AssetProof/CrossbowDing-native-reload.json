@@ -1,0 +1,14 @@
+{
+	"applied": false,
+	"saved": false,
+	"other_catalog_fields_exact": true,
+	"existing_nonempty_sample_preserved": true,
+	"artist_sample_preserved": false,
+	"sample_present": true,
+	"source_pcm_sha1": "8681FF842B32D607032652F3550F17BD5021FFF6",
+	"actual_pcm_sha1": "8681FF842B32D607032652F3550F17BD5021FFF6",
+	"source_pcm_bytes": 6894,
+	"sound": 6011,
+	"passed": true,
+	"error": ""
+}

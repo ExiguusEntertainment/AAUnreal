@@ -2,9 +2,11 @@
 
 #include "CoreMinimal.h"
 #include "Engine/AssetUserData.h"
+#include "Engine/DataAsset.h"
 #include "NativeWadArt.generated.h"
 
 class UTexture2D;
+class UMaterialInterface;
 
 UENUM()
 enum class EWadArtPalette : uint8
@@ -55,6 +57,27 @@ class AAORIGINAL_API UNativeWadArtSource : public UAssetUserData
     GENERATED_BODY()
 public:
     UPROPERTY() FWadArtProvenance Source;
+    // Source-sized, row-major one-bit coverage. Kept in cooked asset data so
+    // picking never reads GPU-compressed textures or external resource files.
+    UPROPERTY() TArray<uint8> OpaquePixels;
+};
+
+USTRUCT()
+struct AAORIGINAL_API FWadPickingCoverage
+{
+    GENERATED_BODY()
+    UPROPERTY() FIntPoint Size=FIntPoint::ZeroValue;
+    UPROPERTY() FString SourceMipSHA1;
+    UPROPERTY() TArray<uint8> Bits;
+};
+UCLASS()
+class AAORIGINAL_API UNativeWadPickingData : public UDataAsset
+{
+    GENERATED_BODY()
+public:
+    UPROPERTY() TMap<FString,FWadPickingCoverage> Textures;
+    UPROPERTY() TMap<FString,FString> Materials;
+    static constexpr const TCHAR* ObjectPath=TEXT("/Game/WadInterface/Metadata/WorldSpritePicking.WorldSpritePicking");
 };
 
 namespace NativeWadArt
@@ -78,6 +101,10 @@ namespace NativeWadArt
     // Metadata only: this never regenerates pixels or changes material properties.
     AAORIGINAL_API bool RecordSource(UTexture2D& Texture,const FWadArtProvenance& Source);
     AAORIGINAL_API const FWadArtProvenance* GetSource(const UTexture2D& Texture);
+    AAORIGINAL_API bool RecordOpacity(UTexture2D& Texture,FIntPoint Size,TConstArrayView<FColor> Pixels);
+    AAORIGINAL_API bool HasOpacity(const UTexture2D& Texture);
+    AAORIGINAL_API bool IsOpaque(const UTexture2D& Texture,int32 X,int32 Y);
+    AAORIGINAL_API UTexture2D* PickingTexture(UMaterialInterface& Material);
     AAORIGINAL_API bool RecordPicture(UTexture2D& Texture,EWadArtEncoding Encoding,EWadArtPalette Palette,
         const FString& RelativePath,FIntPoint Size,TConstArrayView<FColor> Pixels,
         bool bZeroTransparent,TConstArrayView<uint8> ColorTable={});

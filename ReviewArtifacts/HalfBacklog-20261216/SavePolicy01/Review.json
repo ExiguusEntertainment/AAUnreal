@@ -1,0 +1,12 @@
+{
+	"grounded_save_and_readback": true,
+	"transient_palette_flash_save_allowed": true,
+	"airborne_refusal_preserves_disk": true,
+	"moving_projectile_refusal_preserves_disk": true,
+	"earthquake_refusal_preserves_disk": true,
+	"settled_save_resumes": true,
+	"passed": true,
+	"complete": true,
+	"error": "",
+	"scope": "Declared L30 fixture; native NPC/level ticks frozen during policy probes. No earned campaign progress or supplies granted. Ordinary player save and production URL reload."
+}

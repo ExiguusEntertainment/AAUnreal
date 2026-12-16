@@ -10,6 +10,9 @@
 #include "Kismet/GameplayStatics.h"
 #include "NativeWadEncounter.h"
 #include "NativeWadPlayer.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "../../AAOriginal/Private/NativeWadBillboard.h"
 #include "../../AAOriginal/Private/NativeWadCheckpoint.h"
 #include "../../AAOriginal/Private/NativeWadHudData.h"
 #include "../../AAOriginal/Private/NativeWadPickupMetadata.h"
@@ -73,7 +76,16 @@ namespace
             Parameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
             auto* Pickup = World->SpawnActor<ANativeWadPickup>(Player->GetPawnViewLocation() + FVector(30, 0, 0),
                 FRotator::ZeroRotator, Parameters);
-            if (Pickup) { Pickup->Configure(nullptr, nullptr, Type); }
+            if(Pickup)
+            {
+                const auto* Catalog=static_cast<UNativeWadHudData*>(LoadObject<UObject>(nullptr,UNativeWadHudData::ObjectPath));
+                const auto* Rules=Catalog?Catalog->ItemDetails.Find(Type):nullptr;
+                auto* Plane=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Plane.Plane"));
+                if(!Rules||!Plane||!Rules->WorldMaterial.LoadSynchronous()){Pickup->Destroy();return nullptr;}
+                Pickup->ConfigureAuthored(Plane,Rules->WorldMaterial.Get(),Type,0,Rules->SpriteSize,0,true,nullptr);
+                TInlineComponentArray<UStaticMeshComponent*> Meshes(Pickup);
+                for(auto* Mesh:Meshes){NativeWadBillboard::AlignToCamera(*Mesh,*Controller);}
+            }
             return Pickup;
         }
     };

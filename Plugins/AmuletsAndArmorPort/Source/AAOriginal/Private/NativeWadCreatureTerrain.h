@@ -1,0 +1,10 @@
+#pragma once
+#include "CoreMinimal.h"
+class ANativeWadLevel;
+namespace NativeWadCreatureTerrain
+{
+    // Original Collide3dGetSectorsInBox footprint, shared by ordinary walkers
+    // and liquid-only Hydra navigation. Positions are world coordinates.
+    AAORIGINAL_API void GetSquareSectors(const ANativeWadLevel& Level,const FVector& Position,double Radius,TArray<int32>& Out);
+    AAORIGINAL_API bool CanTakeLiquidStep(const ANativeWadLevel& Level,const FVector& FromFeet,const FVector& ToFeet,double Radius,double SourceHeight);
+}

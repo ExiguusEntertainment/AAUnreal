@@ -4,7 +4,8 @@ Run verify_scenery(refresh=True) after building the matching C++ change.
 Fresh process: verify_scenery(refresh=False) reopens every saved map, compares
 with the durable first-process census and geometry/actor invariants, no writes
 to map content. Filters are independently derived from original files; this
-never calls the importer to ask what should exist. ELMARK834 is explicit open.
+never calls the importer to ask what should exist. ELMARK834 has declared native
+half-alpha presentation; exact destination-indexed translucency remains open.
 """
 from pathlib import Path
 from collections import Counter
@@ -70,8 +71,8 @@ def source_metadata(root, kind, resource):
     require(len(values) >= 12 and values[0] > 0, f'Bad source INF {resource}')
     if kind == 834:
         require(values[2] == 0x0141, 'ELMARK source translucency definition changed')
-        return None
-    require(values[5] == 0 and not values[2] & (0x100 | 0x400 | 0x4000), f'Unsupported source effect {resource}')
+    require(values[5] == 0 and not values[2] & (0x400 | 0x4000)
+            and (not values[2] & 0x100 or kind == 834), f'Unsupported source effect {resource}')
     require(values[11] in (-1, 0), f'Unimplemented stance transition {resource}')
     first = 8 + 4 * values[0]
     frame_count = values[8]

@@ -10,6 +10,8 @@ struct AAORIGINAL_API FWadAuthoredItem
 {
     FWadInventoryDetails Details;
     FString Picture;
+    int32 FullType = 0;
+    TArray<uint8> ColorTable;
     int32 Weight = 0;
     int32 Radius = 0;
     uint16 MoveAttributes = 0;

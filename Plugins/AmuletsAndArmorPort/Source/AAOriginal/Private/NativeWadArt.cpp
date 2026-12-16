@@ -4,9 +4,36 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Misc/SecureHash.h"
+#include "UObject/StrongObjectPtr.h"
+#include "Materials/MaterialInterface.h"
+#include "Materials/Material.h"
+#if WITH_EDITOR
+#include "Materials/MaterialExpressionTextureSample.h"
+#include "Materials/MaterialExpressionTextureSampleParameter2D.h"
+#include "Materials/MaterialExpressionTextureCoordinate.h"
+#include "Materials/MaterialExpressionMultiply.h"
+#endif
 
 namespace
 {
+    UNativeWadPickingData* PickingLibrary()
+    {
+        static bool Attempted=false;
+        static TStrongObjectPtr<UNativeWadPickingData> Library;
+        if(!Attempted)
+        {
+            Attempted=true;
+            Library.Reset(LoadObject<UNativeWadPickingData>(nullptr,UNativeWadPickingData::ObjectPath,nullptr,LOAD_NoWarn|LOAD_Quiet));
+        }
+        return Library.Get();
+    }
+    const FWadPickingCoverage* StoredCoverage(const UTexture2D& Texture,const FWadArtProvenance& Source)
+    {
+        const auto* Library=PickingLibrary();
+        const auto* Entry=Library?Library->Textures.Find(Texture.GetPathName()):nullptr;
+        return Entry&&Entry->Size==Source.OriginalSize&&!Source.MipSHA1.IsEmpty()
+            &&Entry->SourceMipSHA1==Source.MipSHA1[0]?Entry:nullptr;
+    }
     bool HexHash(const FString& Text)
     {
         if(Text.Len()!=40){return false;}
@@ -48,6 +75,53 @@ bool FWadArtProvenance::IsValid() const
 }
 namespace NativeWadArt
 {
+    UTexture2D* PickingTexture(UMaterialInterface& Interface)
+    {
+        UMaterial* Material=Interface.GetMaterial();if(!Material){return nullptr;}
+        // A material instance can alter rendered coverage without changing its
+        // parent's expressions. Unknown coverage overrides retain wall queries.
+        if(Interface.GetBlendMode()!=Material->GetBlendMode()
+            ||Interface.IsTwoSided()!=Material->IsTwoSided()
+            ||Interface.GetOpacityMaskClipValue()!=Material->GetOpacityMaskClipValue()){return nullptr;}
+#if WITH_EDITOR
+        // Read the actual connected source graph. Shader reflection is absent
+        // in null-RHI/asset commandlets; unknown artist graphs fail closed.
+        auto* Data=Material->GetEditorOnlyData();
+        if(!Data||!Material->GetShadingModels().HasOnlyShadingModel(MSM_Unlit)
+            ||Data->WorldPositionOffset.Expression||Data->PixelDepthOffset.Expression){return nullptr;}
+        for(const auto& UV:Data->CustomizedUVs){if(UV.Expression){return nullptr;}}
+        UMaterialExpressionTextureSample* Sample=nullptr;
+        for(const auto& E:Material->GetExpressionCollection().Expressions)
+        {
+            auto* Candidate=Cast<UMaterialExpressionTextureSample>(E);
+            if(!Candidate){continue;}
+            if(Sample||Candidate->IsA<UMaterialExpressionTextureSampleParameter2D>()){return nullptr;}
+            Sample=Candidate;
+        }
+        if(!Sample){return nullptr;}
+        if(Sample->Coordinates.Expression)
+        {
+            const auto* UV=Cast<UMaterialExpressionTextureCoordinate>(Sample->Coordinates.Expression);
+            if(!UV||UV->CoordinateIndex!=0||UV->UTiling!=1||UV->VTiling!=1||UV->UnMirrorU||UV->UnMirrorV){return nullptr;}
+        }
+        else if(Sample->ConstCoordinate!=0){return nullptr;}
+        const FExpressionInput* Alpha=Material->BlendMode==BLEND_Masked?&Data->OpacityMask
+            :Material->BlendMode==BLEND_Translucent?&Data->Opacity:nullptr;
+        if(!Alpha){return nullptr;}
+        bool Match=Alpha->Expression==Sample&&Alpha->OutputIndex==4;
+        if(!Match&&Material->BlendMode==BLEND_Translucent)
+        {
+            const auto* M=Cast<UMaterialExpressionMultiply>(Alpha->Expression);
+            Match=M&&M->A.Expression==Sample&&M->A.OutputIndex==4&&!M->B.Expression&&M->ConstB==0.5f;
+        }
+        auto* Texture=Cast<UTexture2D>(Sample->Texture);const auto* Source=Texture?GetSource(*Texture):nullptr;
+        return Match&&Source&&Source->Encoding==EWadArtEncoding::Sprite?Texture:nullptr;
+#else
+        const auto* Library=PickingLibrary();
+        const auto* Path=Library?Library->Materials.Find(Material->GetPathName()):nullptr;
+        return Path?LoadObject<UTexture2D>(nullptr,**Path,nullptr,LOAD_NoWarn|LOAD_Quiet):nullptr;
+#endif
+    }
     bool DecodePalette(TConstArrayView<uint8> Game,TConstArrayView<uint8> View,EWadArtPalette Domain,TArray<FColor>& Out)
     {
         if(Game.Num()!=PaletteBytes||uint8(Domain)>uint8(EWadArtPalette::WorldStandard)
@@ -158,6 +232,10 @@ namespace NativeWadArt
         if(!Source.IsValid()){return false;}
         auto* Data=Cast<UNativeWadArtSource>(Texture.GetAssetUserDataOfClass(UNativeWadArtSource::StaticClass()));
         if(!Data){Data=NewObject<UNativeWadArtSource>(&Texture);Texture.AddAssetUserData(Data);}
+        // A different frame invalidates the old coverage until its pixels are
+        // supplied. Metadata-only repeats retain a matching mask.
+        if(Data->Source.OriginalSize!=Source.OriginalSize||Data->Source.MipSHA1!=Source.MipSHA1)
+        {Data->OpaquePixels.Reset();}
         Data->Source=Source;return true;
     }
     bool RecordPicture(UTexture2D& Texture,EWadArtEncoding Encoding,EWadArtPalette Palette,
@@ -176,7 +254,36 @@ namespace NativeWadArt
         TArray<uint8> Raw;if(!FFileHelper::LoadFileToArray(Raw,*(Root/Source.ResourcePath))){return false;}
         Source.SourceSHA1=SHA1(Raw);
         Source.MipSHA1[0]=SHA1(MakeArrayView(reinterpret_cast<const uint8*>(Pixels.GetData()),Pixels.Num()*int32(sizeof(FColor))));
-        return RecordSource(Texture,Source);
+        return RecordSource(Texture,Source)&&RecordOpacity(Texture,Size,Pixels);
+    }
+    bool RecordOpacity(UTexture2D& Texture,FIntPoint Size,TConstArrayView<FColor> Pixels)
+    {
+        auto* Data=Cast<UNativeWadArtSource>(Texture.GetAssetUserDataOfClass(UNativeWadArtSource::StaticClass()));
+        if(!Data||Data->Source.OriginalSize!=Size||Size.X<=0||Size.Y<=0||Size.X>4096||Size.Y>4096
+            ||int64(Size.X)*Size.Y!=Pixels.Num()){return false;}
+        TArray<uint8> Bits;Bits.SetNumZeroed((Pixels.Num()+7)/8);
+        for(int32 I=0;I<Pixels.Num();++I){if(Pixels[I].A!=0){Bits[I/8]|=uint8(1u<<(I%8));}}
+        Data->OpaquePixels=MoveTemp(Bits);return true;
+    }
+    bool HasOpacity(const UTexture2D& Texture)
+    {
+        const auto* Data=Cast<UNativeWadArtSource>(const_cast<UTexture2D&>(Texture).GetAssetUserDataOfClass(UNativeWadArtSource::StaticClass()));
+        if(!Data){return false;}const auto S=Data->Source.OriginalSize;
+        if(S.X<=0||S.Y<=0||S.X>4096||S.Y>4096){return false;}
+        const int64 Count=(int64(S.X)*S.Y+7)/8;
+        if(Data->OpaquePixels.Num()==Count){return true;}
+        const auto* Stored=StoredCoverage(Texture,Data->Source);
+        return Stored&&Stored->Bits.Num()==Count;
+    }
+    bool IsOpaque(const UTexture2D& Texture,int32 X,int32 Y)
+    {
+        if(!HasOpacity(Texture)){return false;}
+        const auto* Data=Cast<UNativeWadArtSource>(const_cast<UTexture2D&>(Texture).GetAssetUserDataOfClass(UNativeWadArtSource::StaticClass()));
+        const auto S=Data->Source.OriginalSize;if(X<0||Y<0||X>=S.X||Y>=S.Y){return false;}
+        const int32 I=Y*S.X+X;
+        if(Data->OpaquePixels.Num()==(int64(S.X)*S.Y+7)/8){return (Data->OpaquePixels[I/8]&(1u<<(I%8)))!=0;}
+        const auto* Stored=StoredCoverage(Texture,Data->Source);
+        return Stored&&(Stored->Bits[I/8]&(1u<<(I%8)))!=0;
     }
     const FWadArtProvenance* GetSource(const UTexture2D& Texture)
     {

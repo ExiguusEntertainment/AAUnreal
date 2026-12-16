@@ -18,7 +18,7 @@ bool FAAOriginalGameplayPreferences::RunTest(const FString&)
     Changed.KeyboardTurnDegrees=-100;
     SetGameplayPreferences(Changed);
     TestEqual(TEXT("Mouse speed clamps supported bounds"),GetGameplayPreferences().MouseSensitivity,4.0f);
-    TestEqual(TEXT("Turn speed clamps supported bounds"),GetGameplayPreferences().KeyboardTurnDegrees,30.0f);
+    TestEqual(TEXT("Turn speed clamps supported bounds"),GetGameplayPreferences().KeyboardTurnDegrees,24.0f);
     FConfigFile Disk;Disk.Read(AudioSettingsPath());
     bool Invert=Original.bInvertMouse,Drop=Original.bDyingDropsItems,Bob=Original.bHeadBob;
     const TCHAR* Section=TEXT("AmuletsAndArmor.Controls");

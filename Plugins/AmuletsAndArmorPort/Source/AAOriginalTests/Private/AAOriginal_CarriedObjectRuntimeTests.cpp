@@ -414,3 +414,31 @@ bool FAAOriginalGameplayKeyBindings::RunTest(const FString&)
     TestTrue(TEXT("Production new binding executes without invalid delegate"),F.Press(EKeys::V));
     return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalBagQuickUse,"AAOriginal.WAD.Inventory.SourceBagQuickUse",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalBagQuickUse::RunTest(const FString&)
+{
+    using namespace AAOriginalCarriedRuntimeTests;
+    FCarriedDataFixture F(TEXT("/Game/Maps/L30?WadClass=4?WadCreated=1?WadRuneRules=1?WadReady=-1?WadItems=?WadMaxHealth=30000?WadHealth=10000?WadFood=0?WadDefeated=0"));
+    if(!F.Valid()){return false;}auto* P=F.Player;
+    for(int32 Data:{111,222})
+    {if(!P->CreateWadItemInMouseHandWithAccessoryData(243,Data)){return false;}P->StoreMouseHandInInventory();}
+    if(!P->CreateWadItemInMouseHandWithAccessoryData(201,333)||!P->SwapMouseAndReady()){return false;}
+    if(!P->CreateWadItemInMouseHandWithAccessoryData(373,407)){return false;}
+    const FString Owners=P->GetOwnedEffects().Encode();const int32 Ready=P->GetReadyItem();if(!F.Press(NativeWadOptions::GetGameplayKey(TEXT("Inventory")))){return false;}
+    if(!TestTrue(TEXT("Current visible bag's exact USE works while inventory is open"),P->QuickUseBagSlot(0))){return false;}
+    TestEqual(TEXT("Exactly one source food USE applied"),P->GetFood(),NativeWadRules::BerryFood);
+    TestEqual(TEXT("Only one member removed from visual stack"),P->GetItemCount(243),1);
+    TestTrue(TEXT("The other same-type member retains its own accessory data"),F.Data(0,243,true,222));
+    TestEqual(TEXT("Quick use never swaps the ready item"),P->GetReadyItem(),Ready);
+    TestTrue(TEXT("Ready item's exact metadata survives index compaction"),F.Data(P->GetReadySlot(),201,true,333));
+    TestEqual(TEXT("Mouse hand ownership is retained"),P->GetMouseHandItem(),373);
+    TestTrue(TEXT("Mouse hand's original page identity is retained"),F.Data(P->GetMouseHandSlot(),373,true,407));
+    TestEqual(TEXT("Quick use does not run READY/UNREADY passive transactions"),P->GetOwnedEffects().Encode(),Owners);
+    TestTrue(TEXT("Source quick use keeps the bag open"),P->IsInventoryOpen());
+    TestFalse(TEXT("Ready slot cannot be remotely quick-used as a bag item"),P->QuickUseBagSlot(P->GetReadySlot()));
+    TestFalse(TEXT("Held slot cannot be remotely quick-used as a bag item"),P->QuickUseBagSlot(P->GetMouseHandSlot()));
+    if(!F.Press(NativeWadOptions::GetGameplayKey(TEXT("Inventory")))){return false;}TestFalse(TEXT("Closed bag cannot invoke the bag-only UI path"),P->QuickUseBagSlot(0));
+    return true;
+}

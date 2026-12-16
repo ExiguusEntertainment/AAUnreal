@@ -1,0 +1,47 @@
+{
+	"applied": false,
+	"scope": "Exact original controls buttons and FontNormal only; all other catalog properties and artist overrides retained.",
+	"noncontrol_fields_exact": true,
+	"artist_overrides_preserved": 0,
+	"controls": [
+		{
+			"name": "KEYBUT",
+			"archive": "Exe/PICS.RES",
+			"entry": "UI/3DUI/KEYBUT",
+			"source_sha1": "03C83A8ED420303EF726B2BEE7B7B9C54BE0165C",
+			"width": 38,
+			"height": 8,
+			"artist_override_preserved": false,
+			"new_texture": false,
+			"catalog_binding_added": false,
+			"texture": "/Game/WadInterface/Graphics/Controls/T_KEYBUT.T_KEYBUT"
+		},
+		{
+			"name": "ESCMLINE",
+			"archive": "Exe/PICS.RES",
+			"entry": "UI/3DUI/ESCMLINE",
+			"source_sha1": "01D75BB20ACE2C2770F07412950F97280B242448",
+			"width": 292,
+			"height": 10,
+			"artist_override_preserved": false,
+			"new_texture": false,
+			"catalog_binding_added": false,
+			"texture": "/Game/WadInterface/Graphics/Controls/T_ESCMLINE.T_ESCMLINE"
+		},
+		{
+			"name": "FONTNORMAL",
+			"archive": "Exe/SAMPLE.RES",
+			"entry": "FontNormal",
+			"source_sha1": "201211DEF64C20ECA85D7F931A1A305970B40C94",
+			"width": 128,
+			"height": 128,
+			"artist_override_preserved": false,
+			"new_texture": false,
+			"catalog_binding_added": false,
+			"texture": "/Game/WadInterface/Graphics/Controls/T_FONTNORMAL.T_FONTNORMAL"
+		}
+	],
+	"passed": true,
+	"error": "",
+	"nonfatal_save_error_capture": true
+}

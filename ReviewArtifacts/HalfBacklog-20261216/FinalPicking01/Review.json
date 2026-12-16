@@ -1,0 +1,89 @@
+{
+	"requested_front_full_type": 32968,
+	"strict_front_override": true,
+	"viewport_width": 800,
+	"viewport_height": 500,
+	"classic_pixel_scale": 2.5,
+	"clear_cardinal_units": 240,
+	"fixture_view_yaw": 0,
+	"front":
+	{
+		"texture": "/Game/WadWorldArt/Items/T_DAGGER_DAGGER_Color08.T_DAGGER_DAGGER_Color08",
+		"material": "/Game/WadInterface/Inventory/Things/M_DAGGER_DAGGER_Color08.M_DAGGER_DAGGER_Color08",
+		"original_cpc": "OBJS/DAGGER/DAGGER.CPC",
+		"source_sha1": "0CAE184100EBE40713BA81A46421D23EE5E5C87D",
+		"uploaded_mip_sha1": "F292618A51692BD25F984FA03041281545716305",
+		"palette_domain": 1,
+		"variant_table_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+		"provenance_full_types": [ 32968 ],
+		"source_type": 32968
+	},
+	"rear":
+	{
+		"texture": "/Game/WadWorldArt/Items/T_BERI_BERI.T_BERI_BERI",
+		"material": "/Game/WadInterface/Inventory/Things/M_BERI_BERI.M_BERI_BERI",
+		"original_cpc": "OBJS/BERI/BERI.CPC",
+		"source_sha1": "7ACE048D96ED5EC7E5B41E8869BABC7673B54161",
+		"uploaded_mip_sha1": "07E1D61BB1C66251D75C904F51391069B2FEB9D7",
+		"palette_domain": 1,
+		"provenance_full_types": [],
+		"source_type": 243
+	},
+	"decor":
+	{
+		"texture": "/Game/Maps/L30_Assets/Things/T_Scenery_TREE5_1.T_Scenery_TREE5_1",
+		"material": "/Game/Maps/L30_Assets/Things/M_Scenery_TREE5_1.M_Scenery_TREE5_1",
+		"original_cpc": "OBJS/TREE5/tree5.cpc",
+		"source_sha1": "6432DA0DD26153E70F269FFB8E33B0E73067BA49",
+		"uploaded_mip_sha1": "EFB0BE536A08AB4A8904E8ED39DBFBB1317746F4",
+		"palette_domain": 1,
+		"provenance_full_types": [],
+		"source_type": 4075
+	},
+	"fixture_lighting": "Temporary NO_SHADING rule for clear alpha inspection; original texture and material unchanged.",
+	"opaque_projection_success": true,
+	"opaque_point":
+	{
+		"x": 400,
+		"y": 250
+	},
+	"opaque_inside_visible_view": true,
+	"opaque_raw_original_pixel": true,
+	"opaque_picker_front_match": true,
+	"opaque_selected_actor": "NativeWadPickup_2147480863",
+	"front_quad_width_world": 31,
+	"front_quad_height_world": 25,
+	"transparent_edge_candidates_tested": 1,
+	"transparent_fallback_point":
+	{
+		"x": 342.85714721679688,
+		"y": 186.50791931152344
+	},
+	"opaque_front_viewport_click_collected": true,
+	"transparent_center_5x5_fallback": true,
+	"fallback_center_original_pixel_opaque": false,
+	"rear_test_front_original_pixel_opaque": false,
+	"rear_test_rear_original_pixel_opaque": true,
+	"transparent_front_actual_click_collected_rear": true,
+	"range199":
+	{
+		"integer_dx": 199,
+		"integer_dy": 0,
+		"integer_xy_distance": 199
+	},
+	"inside_integer_xy_distance": 199,
+	"source199_actual_use_collected": true,
+	"range200":
+	{
+		"integer_dx": 200,
+		"integer_dy": 0,
+		"integer_xy_distance": 200
+	},
+	"source200_actual_use_refused": true,
+	"real_visible_wall_actual_use_refused": true,
+	"nongrab_scenery_actual_click_refused": true,
+	"collection_destination": "bag",
+	"passed": true,
+	"error": "",
+	"scope": "Declared isolated original-CPC fixture. Temporary sprites, wall, visibility/collision/ticking and camera are restored/removed; collected fixture ownership is removed. No earned campaign proof or save writes."
+}

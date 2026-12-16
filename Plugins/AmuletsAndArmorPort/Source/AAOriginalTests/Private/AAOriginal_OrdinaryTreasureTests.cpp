@@ -1,3 +1,5 @@
+#include "NativeWadArt.h"
+#include "../../AAOriginal/Private/NativeWadPicking.h"
 #include "Misc/AutomationTest.h"
 #include "NativeWadEncounter.h"
 #include "NativeWadLevel.h"
@@ -340,7 +342,7 @@ bool FAAOriginalOrdinaryTreasureCollection::RunTest(const FString& Parameters)
         if (Type == 373)
         {
             const auto Treasure = ResolveWadCreatureTreasure(1006, 1);
-            if (!TestTrue(TEXT("The original Orange Wizard branch sets page407 before GET"), Drop->SetAccessoryData(Treasure.AccessoryData))) { return false; }
+            if (!TestTrue(TEXT("The original Orange Wizard branch sets page 407 before GET"), Drop->SetAccessoryData(Treasure.AccessoryData))) { return false; }
         }
         const int32 InventoryBefore = Player->GetItemCount(Type);
         const int64 PurseBefore = Travel->Quest.GetWalletCopper();
@@ -356,7 +358,7 @@ bool FAAOriginalOrdinaryTreasureCollection::RunTest(const FString& Parameters)
         { TestEqual(TEXT("A plain source quiver GET grants its effective ammunition quantity"), Player->GetAmmoCount(AmmoIndex), AmmoBefore + AmmoQuantity); }
         if (Type == 373)
         {
-            TestTrue(TEXT("The actual catalog-backed GET stores original journal page407"), Travel->JournalPages.Contains(407));
+            TestTrue(TEXT("The actual catalog-backed GET stores original journal page 407"), Travel->JournalPages.Contains(407));
             TestFalse(TEXT("A consumed journal cannot execute its GET twice"), Drop->Collect(*Player));
         }
     }
@@ -429,13 +431,13 @@ bool FAAOriginalOrangeWizardJournalLife::RunTest(const FString& Parameters)
         Wizard->SetSpawned(true);
     }
     if (!TestNotNull(TEXT("A real ordinary Orange Wizard death produced its journal branch"),Page)) { return false; }
-    TestTrue(TEXT("The defeat path records the exact original page407 payload"),Page->HasAccessoryData() && Page->GetAccessoryData()==407);
+    TestTrue(TEXT("The defeat path records the exact original page 407 payload"),Page->HasAccessoryData() && Page->GetAccessoryData()==407);
     Wizard->TakeHit(1000);
     Wizard->RestoreEncounterHealth(0);
     TestEqual(TEXT("Further hits/restored defeat cannot duplicate the journal"),OrdinaryDrops(*World).Num(),1);
     UNativeWadCheckpoint* Save=NewObject<UNativeWadCheckpoint>();
     if (!Level->WriteCheckpoint(Save->Level) || Save->Level.DroppedItems.Num()!=1) { return false; }
-    TestTrue(TEXT("The real actor checkpoint explicitly records source page407"),Save->Level.DroppedItems[0].bAccessoryDataRecorded
+    TestTrue(TEXT("The real actor checkpoint explicitly records source page 407"),Save->Level.DroppedItems[0].bAccessoryDataRecorded
         && Save->Level.DroppedItems[0].AccessoryData==407);
     TArray<uint8> Bytes;
     if (!UGameplayStatics::SaveGameToMemory(Save,Bytes)) { return false; }
@@ -444,14 +446,35 @@ bool FAAOriginalOrangeWizardJournalLife::RunTest(const FString& Parameters)
     auto Drops=OrdinaryDrops(*World);
     if (!TestEqual(TEXT("SaveGame reopen restores only the existing journal object"),Drops.Num(),1)) { return false; }
     Page=Drops[0];
-    TestTrue(TEXT("Reopened source payload remains present and exactly407"),Page->HasAccessoryData() && Page->GetAccessoryData()==407);
+    TestTrue(TEXT("Reopened source payload remains present and exactly 407"),Page->HasAccessoryData() && Page->GetAccessoryData()==407);
     TestTrue(TEXT("Reopened corpse retains once-per-life ordinary loot state"),Wizard->IsDefeated() && Wizard->HasHandledDefeatTreasure());
     Player->SetActorLocation(Page->GetActorLocation()-FVector(30,0,Player->BaseEyeHeight),false,nullptr,ETeleportType::TeleportPhysics);
     Controller->SetControlRotation(FRotator::ZeroRotator);
+    // The real game ticks its restored pickup before the next input frame.
+    // This headless fixture formerly left its sprite horizontal and relied on
+    // the retired interaction sphere. Keep the real billboard/pixel/Use path.
+    Page->Tick(0.0f);
+    auto* PageSprite=Page->FindComponentByClass<UStaticMeshComponent>();
+    auto* PageMaterial=PageSprite?PageSprite->GetMaterial(0):nullptr;
+    auto* PageTexture=PageMaterial?NativeWadArt::PickingTexture(*PageMaterial):nullptr;
+    const auto* PageSource=PageTexture?NativeWadArt::GetSource(*PageTexture):nullptr;
+    if(!TestTrue(TEXT("Restored journal retains original visible CPC coverage"),PageSource&&NativeWadArt::HasOpacity(*PageTexture))){return false;}
+    FIntPoint Opaque(-1,-1);double Best=DBL_MAX;
+    for(int32 Y=0;Y<PageSource->OriginalSize.Y;++Y){for(int32 X=0;X<PageSource->OriginalSize.X;++X)
+    {
+        if(!NativeWadArt::IsOpaque(*PageTexture,X,Y)){continue;}
+        const double Distance=FMath::Square(X-PageSource->OriginalSize.X*0.5)+FMath::Square(Y-PageSource->OriginalSize.Y*0.5);
+        if(Distance<Best){Best=Distance;Opaque={X,Y};}
+    }}
+    if(!TestTrue(TEXT("Actual restored page contains an opaque source pixel"),Opaque.X>=0)){return false;}
+    const FVector Local((Opaque.X+0.5)/PageSource->OriginalSize.X*100-50,(Opaque.Y+0.5)/PageSource->OriginalSize.Y*100-50,0);
+    const FVector Aim=PageSprite->GetComponentTransform().TransformPosition(Local);
+    Controller->SetControlRotation((Aim-Player->GetPawnViewLocation()).Rotation());
+    if(!TestTrue(TEXT("Actual source pixel picker selects the restored journal before Use"),NativeWadPicking::FindAt(*Player,{},1)==Page)){return false;}
     const int64 PurseBefore=Travel->Quest.GetWalletCopper();
     if (!TestTrue(TEXT("Normal player Use executes the restored journal object's original GET"),Player->Use())) { return false; }
-    TestTrue(TEXT("Actual source-catalog page407 is retained in the player's journal"),Travel->JournalPages.Contains(407));
-    TestEqual(TEXT("Journal GET never adds373 to the inventory bag"),Player->GetItemCount(373),0);
+    TestTrue(TEXT("Actual source-catalog page 407 is retained in the player's journal"),Travel->JournalPages.Contains(407));
+    TestEqual(TEXT("Journal GET never adds 373 to the inventory bag"),Player->GetItemCount(373),0);
     TestEqual(TEXT("Journal GET does not add or spend purse currency"),Travel->Quest.GetWalletCopper(),PurseBefore);
     TestFalse(TEXT("Consumed journal cannot execute GET twice"),Page->Collect(*Player));
     FWadLevelCheckpoint Removed;

@@ -1,38 +1,9 @@
 #include "NativeWadEncounter.h"
+#include "NativeWadCreatureTerrain.h"
 #include "NativeWadLevel.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "EngineUtils.h"
-
-namespace
-{
-    bool SegmentTouchesSquare(FVector2D A,FVector2D B,const FVector2D& Center,double Radius)
-    {
-        A-=Center;B-=Center;const FVector2D D=B-A;double Lo=0,Hi=1;
-        for(int32 Axis=0;Axis<2;++Axis)
-        {
-            if(FMath::Abs(D[Axis])<1.e-9) { if(FMath::Abs(A[Axis])>Radius) { return false; } }
-            else { double X=(-Radius-A[Axis])/D[Axis],Y=(Radius-A[Axis])/D[Axis];if(X>Y) { Swap(X,Y); }Lo=FMath::Max(Lo,X);Hi=FMath::Min(Hi,Y);if(Lo>Hi) { return false; } }
-        }
-        return true;
-    }
-    void Footprint(const ANativeWadLevel& Level,const FVector& World,double Radius,TArray<int32>& Result)
-    {
-        const FVector2D Center(Level.GetActorTransform().InverseTransformPosition(World));
-        // Collide3dGetSectorsInBox queries the complete axis-aligned source square.
-        const auto& Sectors=Level.GetSectors();
-        const int32 Middle=Level.FindWadSector(FVector2D(World));
-        for(int32 I=0;I<Sectors.Num();++I)
-        {
-            bool Touches=I==Middle;
-            const auto Test=[&](const auto& Edges)
-            { for(int32 E=0;!Touches&&E+1<Edges.Num();E+=2) { Touches=SegmentTouchesSquare(FVector2D(double(Edges[E].X),double(Edges[E].Y)),FVector2D(double(Edges[E+1].X),double(Edges[E+1].Y)),Center,Radius); } };
-            if(!Sectors[I].RepairedBoundaryPoints.IsEmpty()) { Test(Sectors[I].RepairedBoundaryPoints); }
-            else { Test(Sectors[I].RepairedBoundary); }
-            if(Touches) { Result.Add(I); }
-        }
-    }
-}
 
 bool ANativeWadGuardian::CanTakeSourceGroundStep(const FVector& From,const FVector& To) const
 {
@@ -43,7 +14,7 @@ bool ANativeWadGuardian::CanTakeSourceGroundStep(const FVector& From,const FVect
     const double Height=Profile.SpriteSize.Y>0?Profile.SpriteSize.Y:GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*2;
     const double Lowest=Feet-Height;
     const double Radius=Profile.CollisionRadius;
-    TArray<int32> Before,After;Footprint(**Level,From,Radius,Before);Footprint(**Level,To,Radius,After);
+    TArray<int32> Before,After;NativeWadCreatureTerrain::GetSquareSectors(**Level,From,Radius,Before);NativeWadCreatureTerrain::GetSquareSectors(**Level,To,Radius,After);
     if(Before.IsEmpty()) { return true; }
     // Original IStepForward permits escape when already spanning an excessive
     // drop or an unsuitable sector. Default CREDATA mask includes all but lava.

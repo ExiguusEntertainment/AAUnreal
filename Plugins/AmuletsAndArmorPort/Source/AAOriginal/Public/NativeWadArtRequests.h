@@ -24,3 +24,5 @@ AAORIGINAL_API bool ReadWadSharedProjectileArtRequests(TArray<FWadArtRequest>& O
 // A texture uses the original unmirrored CPC. Signed per-view mirroring remains
 // in FWadScenerySourceFrame and the imported scenery definition, not baked here.
 AAORIGINAL_API bool ReadWadSceneryArtRequest(const FString& Resource,int32 PictureId,FWadArtRequest& Out);
+// OBJECT.H uses the unsigned full type's upper four bits as COLORIZE index.
+AAORIGINAL_API bool ReadWadItemArtRequest(int32 FullType,const FString& Picture,FWadArtRequest& Out,FOutputDevice& Output);

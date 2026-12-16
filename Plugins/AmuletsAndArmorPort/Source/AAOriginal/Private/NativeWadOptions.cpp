@@ -1,4 +1,5 @@
 #include "NativeWadOptions.h"
+#include "NativeWadControls.h"
 
 #include "Components/AudioComponent.h"
 #include "Misc/ConfigCacheIni.h"
@@ -18,7 +19,36 @@ namespace NativeWadOptions
         const TArray<TPair<FName,FKey>> Defaults={
             {TEXT("Forward"),EKeys::W},{TEXT("Backward"),EKeys::S},{TEXT("StrafeLeft"),EKeys::A},{TEXT("StrafeRight"),EKeys::D},
             {TEXT("TurnLeft"),EKeys::Left},{TEXT("TurnRight"),EKeys::Right},{TEXT("Attack"),EKeys::LeftControl},
-            {TEXT("Use"),EKeys::E},{TEXT("Inventory"),EKeys::I},{TEXT("MouseLook"),EKeys::Tab},{TEXT("Drop"),EKeys::G}};
+            {TEXT("Use"),EKeys::E},{TEXT("Inventory"),EKeys::I},{TEXT("MouseLook"),EKeys::Tab},{TEXT("Drop"),EKeys::G},
+            {TEXT("Jump"),EKeys::SpaceBar},{TEXT("CastSpell"),EKeys::Enter},{TEXT("AbortSpell"),EKeys::BackSpace},
+            {TEXT("Pause"),EKeys::Pause},
+            {TEXT("Sidestep"),EKeys::LeftAlt},{TEXT("Slower"),EKeys::LeftShift},
+            {TEXT("LookUp"),EKeys::Home},{TEXT("LookDown"),EKeys::End},{TEXT("CenterView"),EKeys::Insert},
+            {TEXT("Rune1"),EKeys::NumPadOne},
+            {TEXT("Rune2"),EKeys::NumPadTwo},
+            {TEXT("Rune3"),EKeys::NumPadThree},
+            {TEXT("Rune4"),EKeys::NumPadFour},
+            {TEXT("Rune5"),EKeys::NumPadFive},
+            {TEXT("Rune6"),EKeys::NumPadSix},
+            {TEXT("Rune7"),EKeys::NumPadSeven},
+            {TEXT("Rune8"),EKeys::NumPadEight},
+            {TEXT("Rune9"),EKeys::NumPadNine},
+            {TEXT("Map1"),EKeys::One},
+            {TEXT("Map2"),EKeys::Two},
+            {TEXT("Map3"),EKeys::Three},
+            {TEXT("Map4"),EKeys::Four},
+            {TEXT("Map5"),EKeys::Five},
+            {TEXT("Map6"),EKeys::Six},
+            {TEXT("Map7"),EKeys::Seven},
+            {TEXT("InventoryAlt"),EKeys::NumPadSeven},
+            {TEXT("EquipmentAlt"),EKeys::NumPadEight},
+            {TEXT("StatisticsAlt"),EKeys::NumPadNine},
+            {TEXT("OptionsAlt"),EKeys::NumPadFour},
+            {TEXT("FinancesAlt"),EKeys::NumPadSix},
+            {TEXT("AmmoAlt"),EKeys::NumPadOne},
+            {TEXT("NotesAlt"),EKeys::NumPadTwo},
+            {TEXT("JournalAlt"),EKeys::NumPadThree},
+            {TEXT("MessagesUp"),EKeys::PageUp},{TEXT("MessagesDown"),EKeys::PageDown}};
         FString LoadedIni;
         bool bPreferencesNeedWrite = false;
         struct FTrackedAudio { EAudioChannel Channel; float AuthoredVolume; };
@@ -104,8 +134,8 @@ namespace NativeWadOptions
                 File.GetBool(GameSection,TEXT("DyingDropsItems"),Gameplay.bDyingDropsItems);
                 File.GetFloat(GameSection,TEXT("MouseSensitivity"),Gameplay.MouseSensitivity);
                 File.GetFloat(GameSection,TEXT("KeyboardTurnDegrees"),Gameplay.KeyboardTurnDegrees);
-                Gameplay.MouseSensitivity=FMath::IsFinite(Gameplay.MouseSensitivity)?FMath::Clamp(Gameplay.MouseSensitivity,0.25f,4.0f):1.0f;
-                Gameplay.KeyboardTurnDegrees=FMath::IsFinite(Gameplay.KeyboardTurnDegrees)?FMath::Clamp(Gameplay.KeyboardTurnDegrees,30.0f,360.0f):120.0f;
+                Gameplay.MouseSensitivity=FMath::IsFinite(Gameplay.MouseSensitivity)?FMath::Clamp(Gameplay.MouseSensitivity,0.2f,4.0f):1.0f;
+                Gameplay.KeyboardTurnDegrees=FMath::IsFinite(Gameplay.KeyboardTurnDegrees)?FMath::Clamp(Gameplay.KeyboardTurnDegrees,24.0f,360.0f):120.0f;
                 File.GetBool(Section, TEXT("MusicEnabled"), Preferences.bMusic);
                 File.GetBool(Section, TEXT("EffectsEnabled"), Preferences.bEffects);
                 File.GetFloat(Section, TEXT("MusicVolume"), Preferences.MusicVolume);
@@ -153,13 +183,17 @@ namespace NativeWadOptions
     bool RebindGameplayKey(FName Action,FKey Key)
     {
         if(!GameplayActions().Contains(Action)||!Key.IsValid()||Key.IsAxis1D()||Key.IsAxis2D()||Key.IsAxis3D()
-            ||Key==EKeys::AnyKey||Key==EKeys::Escape||Key==EKeys::F1||Key==EKeys::F5||Key==EKeys::F9||Key.IsMouseButton()
-            ||Key.GetFName().ToString().StartsWith(TEXT("NumPad"))||Key==EKeys::Enter||Key==EKeys::BackSpace
-            ||Key==EKeys::PageUp||Key==EKeys::PageDown){return false;}
+            ||Key==EKeys::AnyKey||Key==EKeys::Escape||Key==EKeys::F1||Key==EKeys::F5||Key==EKeys::F9||Key.IsMouseButton()){return false;}
         GetAudioPreferences();
         // ESCMENU.C clears duplicate unmodified assignments before setting the new one.
-        for(const auto& Entry:Defaults){if(GetGameplayKey(Entry.Key)==Key){Gameplay.Keys.Add(Entry.Key,FKey());}}
+        for(const auto& Entry:Defaults){if(NativeWadControls::RequiresAlt(Entry.Key)==NativeWadControls::RequiresAlt(Action)&&GetGameplayKey(Entry.Key)==Key){Gameplay.Keys.Add(Entry.Key,FKey());}}
         Gameplay.Keys.Add(Action,Key);WritePreferences();return true;
+    }
+
+    bool UnbindGameplayKey(FName Action)
+    {
+        if (!GameplayActions().Contains(Action)) { return false; }
+        GetAudioPreferences(); Gameplay.Keys.Add(Action,FKey()); WritePreferences(); return true;
     }
 
     const FGameplayPreferences& GetGameplayPreferences()
@@ -167,8 +201,8 @@ namespace NativeWadOptions
     void SetGameplayPreferences(FGameplayPreferences Value)
     {
         GetAudioPreferences();
-        Value.MouseSensitivity=FMath::IsFinite(Value.MouseSensitivity)?FMath::Clamp(Value.MouseSensitivity,0.25f,4.0f):1.0f;
-        Value.KeyboardTurnDegrees=FMath::IsFinite(Value.KeyboardTurnDegrees)?FMath::Clamp(Value.KeyboardTurnDegrees,30.0f,360.0f):120.0f;
+        Value.MouseSensitivity=FMath::IsFinite(Value.MouseSensitivity)?FMath::Clamp(Value.MouseSensitivity,0.2f,4.0f):1.0f;
+        Value.KeyboardTurnDegrees=FMath::IsFinite(Value.KeyboardTurnDegrees)?FMath::Clamp(Value.KeyboardTurnDegrees,24.0f,360.0f):120.0f;
         Gameplay=Value;WritePreferences();
     }
 

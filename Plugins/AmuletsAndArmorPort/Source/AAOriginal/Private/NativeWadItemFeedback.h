@@ -26,5 +26,6 @@ namespace NativeWadItemFeedback
     AAORIGINAL_API NativeWadSpellFeedback::FCue Advancement();
 #if WITH_EDITOR
     AAORIGINAL_API bool ImportCatalog(UNativeWadHudData& Catalog,FOutputDevice& Output);
+    AAORIGINAL_API bool RefreshCrossbowDing(const FString& ReportPath,bool Apply,FOutputDevice& Output);
 #endif
 }

@@ -5,6 +5,17 @@
 #include "Misc/Paths.h"
 #include "HAL/FileManager.h"
 #include "NativeWadScript.h"
+#if WITH_EDITOR
+#include "NativeWadArt.h"
+#include "Dom/JsonObject.h"
+#include "Misc/OutputDevice.h"
+#include "Misc/PackageName.h"
+#include "UObject/Linker.h"
+#include "UObject/Package.h"
+#include "UObject/SavePackage.h"
+#include "UObject/UnrealType.h"
+#include "Serialization/JsonSerializer.h"
+#endif
 
 namespace NativeWadItemFeedback
 {
@@ -118,7 +129,7 @@ namespace NativeWadItemFeedback
         const FString Root=FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal");
         TArray<FString> Files;IFileManager::Get().FindFiles(Files,*(Root/TEXT("INVDESC/DES*.TXT")),true,false);
         Files.Sort();TMap<int32,FWadItemFeedbackDescriptor> Descriptors;TMap<int32,FString> Messages;
-        TSet<int32> RequiredSounds{6014};int32 MissingMessages=0;
+        TSet<int32> RequiredSounds{6014,6011};int32 MissingMessages=0; // SOUND_DING: selected crossbow ammunition refusal.
         for(const auto& File:Files)
         {
             const FString Stem=FPaths::GetBaseFilename(File);int32 Type=0;
@@ -162,6 +173,53 @@ namespace NativeWadItemFeedback
         Output.Logf(TEXT("Imported %d original item feedback descriptors, %d canned messages, %d required sounds; %d source-missing MSG00012 references remain no-ops."),
             Catalog.ItemFeedback.Num(),Catalog.CannedMessages.Num(),Samples.Num(),MissingMessages);
         return true;
+    }
+
+    bool RefreshCrossbowDing(const FString& ReportPath,bool Apply,FOutputDevice& Output)
+    {
+        if(ReportPath.IsEmpty()){return false;}
+        auto* Catalog=LoadObject<UNativeWadHudData>(nullptr,UNativeWadHudData::ObjectPath);if(!Catalog){return false;}
+        TMap<int32,FWadSoundSample> Source;
+        const FString Archive=FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/SOUNDS.RES");
+        if(!ImportWadSoundSamples(Archive,{6011},Source,Output)||!Source.Contains(6011)||Source[6011].UnsignedSamples.IsEmpty()){return false;}
+        const auto Protected=[&]()
+        {
+            auto Sounds=Catalog->SpellFeedbackSounds;Sounds.Remove(6011);FString Text;
+            for(TFieldIterator<FProperty> P(Catalog->GetClass());P;++P)
+            {
+                if(P->HasAnyPropertyFlags(CPF_Transient)){continue;}Text+=P->GetName()+TEXT("=");
+                const void* Value=P->GetName()==TEXT("SpellFeedbackSounds")?static_cast<const void*>(&Sounds):P->ContainerPtrToValuePtr<void>(Catalog);
+                P->ExportTextItem_Direct(Text,Value,nullptr,Catalog,PPF_None);Text+=TEXT("\n");
+            }
+            return Text;
+        };
+        const FString Before=Protected();const auto* Existing=Catalog->SpellFeedbackSounds.Find(6011);
+        const bool HadSample=Existing&&!Existing->UnsignedSamples.IsEmpty();const bool Override=HadSample&&Existing->UnsignedSamples!=Source[6011].UnsignedSamples;
+        bool Saved=false;FString Error;
+        if(Apply&&!HadSample)
+        {
+            Catalog->Modify();Catalog->SpellFeedbackSounds.Add(6011,Source[6011]);Catalog->MarkPackageDirty();
+            auto* Package=Catalog->GetOutermost();Package->FullyLoad();
+            const FString File=FPackageName::LongPackageNameToFilename(Package->GetName(),FPackageName::GetAssetPackageExtension());
+            for(int32 Attempt=0;Attempt<2&&!Saved;++Attempt)
+            {
+                ResetLoaders(Package);FSavePackageArgs Args;Args.TopLevelFlags=RF_Public|RF_Standalone;Args.SaveFlags=SAVE_NoError;FStringOutputDevice Errors;Args.Error=&Errors;
+                Saved=UPackage::SavePackage(Package,Catalog,*File,Args);if(!Saved){Error=Errors;Output.Logf(TEXT("Crossbow Ding catalog save attempt %d refused: %s"),Attempt+1,*Errors);}
+            }
+            if(Saved){Error.Reset();}
+        }
+        const bool Preserved=Before==Protected();const auto* Actual=Catalog->SpellFeedbackSounds.Find(6011);
+        auto Report=MakeShared<FJsonObject>();Report->SetBoolField(TEXT("applied"),Apply);Report->SetBoolField(TEXT("saved"),Saved);
+        Report->SetBoolField(TEXT("other_catalog_fields_exact"),Preserved);Report->SetBoolField(TEXT("existing_nonempty_sample_preserved"),HadSample);
+        Report->SetBoolField(TEXT("artist_sample_preserved"),Override);Report->SetBoolField(TEXT("sample_present"),Actual&&!Actual->UnsignedSamples.IsEmpty());
+        Report->SetStringField(TEXT("source_pcm_sha1"),NativeWadArt::SHA1(Source[6011].UnsignedSamples));
+        Report->SetStringField(TEXT("actual_pcm_sha1"),Actual?NativeWadArt::SHA1(Actual->UnsignedSamples):FString());
+        Report->SetNumberField(TEXT("source_pcm_bytes"),Source[6011].UnsignedSamples.Num());Report->SetNumberField(TEXT("sound"),6011);
+        const bool Passed=Preserved&&(!Apply||HadSample||Saved);Report->SetBoolField(TEXT("passed"),Passed);Report->SetStringField(TEXT("error"),Error);
+        FString Text;IFileManager::Get().MakeDirectory(*FPaths::GetPath(ReportPath),true);
+        const bool Wrote=FJsonSerializer::Serialize(Report,TJsonWriterFactory<>::Create(&Text))&&FFileHelper::SaveStringToFile(Text,*ReportPath);
+        if(Passed&&Wrote){Output.Logf(TEXT("Crossbow Ding bounded refresh passed; applied %d, saved %d, original or preserved sample present %d."),Apply,Saved,Actual&&!Actual->UnsignedSamples.IsEmpty());}
+        return Passed&&Wrote;
     }
 #endif
 }

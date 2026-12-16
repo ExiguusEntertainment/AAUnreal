@@ -1,3 +1,10 @@
+#include "Camera/CameraComponent.h"
+#include "GameFramework/PlayerInput.h"
+#include "InputKeyEventArgs.h"
+#include "GenericPlatform/GenericPlatformInputDeviceMapper.h"
+#include "Misc/ScopeExit.h"
+#include "../../AAOriginal/Private/NativeWadOptions.h"
+#include "../../AAOriginal/Private/NativeWadControls.h"
 #include "Misc/AutomationTest.h"
 #include "Algo/Find.h"
 #include "Misc/FileHelper.h"
@@ -359,5 +366,68 @@ bool FAAOriginalParalysisCrossEffects::RunTest(const FString&)
     if(!TestTrue(TEXT("Legacy saved paralysis fixture"),Legacy.Valid())) { return false; }
     TestTrue(TEXT("Previously saved paralysis kind remains readable"),Legacy.Player->IsParalyzed());
     TestEqual(TEXT("Legacy saved kind now applies source speed rather than freeze"),Legacy.Player->GetStatusPower(SpeedStatus),-120);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalSourceKeyboardMotion,"AAOriginal.WAD.Interface.SourceKeyboardMotion",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalSourceKeyboardMotion::RunTest(const FString&)
+{
+    const auto Original=NativeWadOptions::GetGameplayPreferences();ON_SCOPE_EXIT{NativeWadOptions::SetGameplayPreferences(Original);};
+    auto Pref=Original;Pref.bHeadBob=false;Pref.bInvertMouse=false;Pref.KeyboardTurnDegrees=120;NativeWadOptions::SetGameplayPreferences(Pref);
+    FMovementSpellFixture F;if(!TestTrue(TEXT("Controlled single-player input fixture"),F.Valid())){return false;}
+    auto* P=F.Player;auto* PC=F.Controller;PC->PlayerInput=NewObject<UPlayerInput>(PC);
+    const auto Key=[&](const TCHAR* Action,bool Down)
+    {
+        PC->InputKey(FInputKeyEventArgs(nullptr,IPlatformInputDeviceMapper::Get().GetDefaultInputDevice(),NativeWadOptions::GetGameplayKey(Action),Down?IE_Pressed:IE_Released,FPlatformTime::Cycles64()));
+        TArray<UInputComponent*> Empty;PC->PlayerInput->ProcessInputStack(Empty,1.0f/70.0f,false);
+    };
+    PC->SetControlRotation(FRotator::ZeroRotator);Key(TEXT("TurnRight"),true);P->Tick(0.1f);
+    TestTrue(TEXT("Ordinary right action rotates at configured turn speed"),FMath::IsNearlyEqual(PC->GetControlRotation().Yaw,12.0f));
+    P->ConsumeMovementInputVector();Key(TEXT("Sidestep"),true);P->Tick(0.1f);
+    TestTrue(TEXT("Source Sidestep suppresses yaw"),FMath::IsNearlyEqual(PC->GetControlRotation().Yaw,12.0f));
+    const FVector Right=FRotationMatrix(FRotator(0,12,0)).GetUnitAxis(EAxis::Y);
+    TestTrue(TEXT("Same held turn action produces lateral movement instead"),FVector::DotProduct(P->GetPendingMovementInputVector(),Right)>0.99);
+    Key(TEXT("Sidestep"),false);Key(TEXT("Slower"),true);P->Tick(0.1f);
+    TestTrue(TEXT("Source slower modifier halves keyboard turn"),FMath::IsNearlyEqual(PC->GetControlRotation().Yaw,18.0f));
+    TestTrue(TEXT("Source walking versus running cap is one third"),FMath::IsNearlyEqual(P->GetCharacterMovement()->MaxWalkSpeed,190.0f/3,0.001f));
+    TestTrue(TEXT("Flying uses the same source slower modifier"),FMath::IsNearlyEqual(P->GetCharacterMovement()->MaxFlySpeed,200.0f));
+    Key(TEXT("Slower"),false);Key(TEXT("TurnRight"),false);P->Tick(0.01f);
+    TestTrue(TEXT("Releasing modifier restores native normal cap"),FMath::IsNearlyEqual(P->GetCharacterMovement()->MaxWalkSpeed,190.0f));
+    Key(TEXT("LookUp"),true);P->Tick(1.0f/70.0f);const float Up=PC->GetControlRotation().Pitch;
+    TestTrue(TEXT("Keyboard Look Up applies one authored three-pixel tick"),FMath::IsNearlyEqual(Up,FMath::RadiansToDegrees(FMath::Atan(3.0f/156)),0.001f));
+    Key(TEXT("LookUp"),false);Key(TEXT("CenterView"),true);P->Tick(0.01f);Key(TEXT("CenterView"),false);
+    TestTrue(TEXT("Center view resets actual controller pitch"),FMath::IsNearlyZero(PC->GetControlRotation().Pitch));
+    Pref.bInvertMouse=true;NativeWadOptions::SetGameplayPreferences(Pref);Key(TEXT("LookUp"),true);P->Tick(1.0f/70.0f);
+    TestTrue(TEXT("Mouse inversion does not invert keyboard lookup"),FMath::IsNearlyEqual(PC->GetControlRotation().Pitch,Up,0.001f));
+    Key(TEXT("LookUp"),false);
+    const float Limit=FMath::RadiansToDegrees(FMath::Atan(72.0f/156));
+    TestTrue(TEXT("Native adaptation preserves source positive horizon bound"),FMath::IsNearlyEqual(NativeWadControls::KeyboardLookPitch(0,1,10,false),Limit));
+    TestTrue(TEXT("Native adaptation preserves source negative horizon bound"),FMath::IsNearlyEqual(NativeWadControls::KeyboardLookPitch(0,-1,10,false),-Limit));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalCameraComposition,"AAOriginal.WAD.Interface.CameraBobComposition",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalCameraComposition::RunTest(const FString&)
+{
+    const auto Original=NativeWadOptions::GetGameplayPreferences();ON_SCOPE_EXIT{NativeWadOptions::SetGameplayPreferences(Original);};
+    auto Pref=Original;Pref.bHeadBob=true;NativeWadOptions::SetGameplayPreferences(Pref);
+    FMovementSpellFixture F;if(!F.Valid()){return false;}auto* Camera=F.Player->FindComponentByClass<UCameraComponent>();
+    if(!TestNotNull(TEXT("Actual native view camera"),Camera)){return false;}
+    FTransform Offset;float FOV=0;
+    for(int32 I=0;I<8;++I)
+    {
+        // A prior bob/quake frame is a real accumulated camera transform. At rest
+        // this frame must replace it with zero, instead of integrating old offsets.
+        Camera->AddAdditiveOffset(FTransform(FVector(0,0,1.75)),0);F.Player->Tick(0.01f);Camera->GetAdditiveOffset(Offset,FOV);
+        TestTrue(TEXT("Repeated stationary frames never accumulate the previous offset"),Offset.GetTranslation().IsNearlyZero());
+    }
+    Camera->AddAdditiveOffset(FTransform(FVector(1,2,1.75)),0);Pref.bHeadBob=false;NativeWadOptions::SetGameplayPreferences(Pref);
+    F.Player->Tick(0.01f);Camera->GetAdditiveOffset(Offset,FOV);
+    TestTrue(TEXT("Turning head bob off clears previous view translation immediately"),Offset.GetTranslation().IsNearlyZero());
+    F.Player->StartWadEarthquake(1);F.Player->Tick(0.01f);Camera->GetAdditiveOffset(Offset,FOV);
+    const FVector First=Offset.GetTranslation();F.Player->Tick(0.01f);Camera->GetAdditiveOffset(Offset,FOV);
+    TestEqual(TEXT("Quake composes once per frame rather than accumulating"),Offset.GetTranslation(),First);
     return true;
 }
