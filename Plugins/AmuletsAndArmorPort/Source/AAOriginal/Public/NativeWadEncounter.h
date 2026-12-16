@@ -264,6 +264,7 @@ public:
     UFUNCTION(BlueprintPure, Category="WAD|Creature")
     UMaterialInterface* GetPortraitMaterial() const { return StandingMaterial.Get(); }
     FVector2D GetPortraitSize() const;
+    UFUNCTION(BlueprintPure, Category="WAD|Creature")
     int32 GetLookSourceType() const;
     bool CanSeePlayer(const ANativeWadPlayer& Player) const;
     const FString& GetEncounterName() const { return Profile.Name; }

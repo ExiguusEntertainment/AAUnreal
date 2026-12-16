@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "maps": 30,
+  "placements": 81,
+  "full_types": {
+    "33787": 13,
+    "46075": 1,
+    "37886": 10,
+    "16368": 17,
+    "24560": 16,
+    "33803": 22,
+    "50158": 1,
+    "54268": 1
+  },
+  "scope": "Read-only original source placement/description/art/identity census. Actual source CPC and original palette tables checked through saved material graph; all Content hashes and map dirty states unchanged. No invented source-only creature placement.",
+  "raw_report_sha256": "0e7b53dc1eee1e122185875040d15b680d50ad58454336ad6580b8e64e656ac2",
+  "earlier_shader_reflection_audit_failure_retained": true
+}
