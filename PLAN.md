@@ -26,6 +26,31 @@ Campaign verification must allow legitimate quest repetition, backtracking and s
 
 ## Remaining Playable Loops
 
+### Next half-backlog round (December 16)
+
+User authorized roughly half the remaining plan. The previous raw count was 53 unchecked entries, including duplicate summaries, completed-but-stale descriptions, external asset requests and outside reviews. This round targets the following 18 distinct work packages; bookkeeping reconciliation is not counted as new implementation. Source comparisons may close an audit when the implementation is already correct, but remaining fidelity limitations must stay explicit. Missing original assets and outside listening/installer reviews do not become implementation successes merely because their absence was confirmed.
+
+1. Correct and migrate Evil Knight 4080 armor, including dormant generator actors and older checkpoints.
+2. Audit remaining runtime ready-hand weapon/armor rules and correct demonstrated differences.
+3. Verify remaining timed potion/scroll terrain and creature cross-effect combinations.
+4. Compare remaining consumable/status restrictions, cures and feedback to source.
+5. Restore original classic settings/control forms, key assignment and duplicate-key handling.
+6. Complete the remaining normal-input HUD interaction audit, preserving existing forms and scrolling.
+7. Independently census full packed creature identities, descriptions and original art in saved maps.
+8. Complete ordinary treasure and stealing tables for remaining creature variants.
+9. **Decision complete:** source RNG state/authority/migration policy is recorded in [SourceRngPolicy.md](docs/SourceRngPolicy.md); the read-only source census verifies the exact table and reset boundary. Runtime restoration remains a separate implementation task.
+10. Audit all stored script opcode and argument coverage, including unreachable labels.
+11. Correct native cloud presentation and verify source pulses, flags and persistence; retain the indexed-translucency limit.
+12. Restore the five original ELMARK placements and their native effect presentation; retain the indexed-translucency limit.
+13. Restore opaque-pixel object picking, the original fallback scan and strict source grab range with real wall occlusion.
+14. Restore full-type palette art for carried/dropped equipment without changing its gameplay identity.
+15. Compare Town and pause-state effect advancement with the source and correct demonstrated differences.
+16. Define and verify save/refusal behavior during airborne movement, live projectiles and screen effects.
+17. Decide the unrecoverable legacy boolean missile-lock migration policy and verify its boundaries.
+18. Replace the legacy Slice review's invalid Priest/dagger setup with a declared class-permitted fixture.
+
+Append progress to LOG.md, use isolated review profiles, keep successful earlier packages and saves unchanged, and commit/push verified milestones. Build and run verification centrally after concurrent edits are released. Final acceptance requires the relevant native tests, rendered checks where presentation changes, real process restarts for persistence changes, and a packaged regression before this round closes.
+
 ### Active eight-goal continuation (December 16)
 
 This continuation covers eight remaining goals within the user-authorized larger parity pass. Keep the earlier evidence immutable, use a fresh bounded L12 batch, append status to LOG.md, and commit/push each verified milestone. Existing completed entries below are reconciled rather than implemented twice.
@@ -258,7 +283,8 @@ Use this checklist to flesh out the [playable loops](#remaining-playable-loops).
 - [x] Audit import registration across all 30 original maps, script place tables and generator files; record current omissions below. All 1,942 inventory placements, including 151 packed items, match saved pickup source bindings. This is a source-registration audit; an independent saved actor census and behavior checks remain necessary.
 - [ ] Audit packed/colored creature types separately from base combat families. Original Look uses the full authored type (for example Elymas 50158); exact base-type import comparisons may omit other packed placements. Preserve combat rules, authored palette, description identity, and existing checkpoint tags together.
 - [ ] Finish ordinary creature treasure parity for remaining packed variants and stealing. Base Blue/Orange Wizards, both Andrew knights, Eastern Archer, Legionary, Bad/Evil Knights, barbarians and Elmore are verified, including 27-item collection and Orange Wizard 373/407 GET. Exiguus 416 and Elymas 50158's 417 accompany separate quest drops. Mighty Hunter has no ordinary unstolen-death treasure; its quiver/pages occur only in stealing. Shadow/Lich intentionally drop nothing, and Momma's extra key is commented out. Source RNG sequence remains separate.
-- [ ] Decide deterministic source RNG restoration. RANDOM.C uses a shared 4,096-entry uint16 table and cursor; current native RNG preserves individual branch rules but not that synchronized sequence/distribution. Saving or replicating source RNG state needs a policy across consumers, rather than a separate loot-only table.
+- [x] Decide deterministic source RNG restoration. [SourceRngPolicy.md](docs/SourceRngPolicy.md) specifies a versioned authority-owned world cursor, genuine-map-instance reset, atomic save/reload, explicit legacy-mode continuation and a full consumer/event-order audit. [SourceRngAudit.json](ReviewArtifacts/HalfBacklog-20261216/SourceRngAudit.json) verifies the original 4,096-word table, advance-before-read and map-load reset. This closes the decision only.
+- [ ] Implement the decided deterministic source RNG mode across all original consumers and simulation scheduling. Current native RNG preserves individual branch rules, not the synchronized source sequence/distribution. Preserve legacy mode and per-view randomness; do not restore a loot-only table or invent an old checkpoint's cursor.
 
 ### Presentation and playability
 

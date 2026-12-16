@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "scope": "Read-only source census and RNG policy evidence; native source RNG is not implemented by this audit.",
+  "entries": 4096,
+  "table_uint16_le_sha256": "8b9561a8ae35717dc58a4b7a48c155a8caa08cc77255e51f8773e6b8d0f61e2d",
+  "source_sha256": "f16dde5d4937079f11c2488406d1104c6bdf4c73de6d12068091ce50ffde462c",
+  "first_value_after_reset": 17126,
+  "last_before_wrap": 59032,
+  "wrap_value": 33370,
+  "consumers": {
+    "CRELOGIC.C": [
+      1160,
+      1834,
+      2226,
+      2541,
+      2732,
+      3021,
+      3854,
+      3861,
+      3873,
+      4228,
+      4520,
+      4521,
+      4523,
+      4730
+    ],
+    "RANDOM.C": [
+      4120
+    ],
+    "SERVER.C": [
+      290
+    ]
+  }
+}
