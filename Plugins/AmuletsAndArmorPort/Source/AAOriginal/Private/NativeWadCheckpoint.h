@@ -113,6 +113,9 @@ struct FWadSavedDrop
     bool bAccessoryDataRecorded = false;
     UPROPERTY()
     uint16 AccessoryData = 0;
+    UPROPERTY() FVector ThrowVelocity=FVector::ZeroVector;
+    UPROPERTY() double ThrowPhase=0;
+
 };
 
 USTRUCT()
@@ -155,6 +158,8 @@ struct FWadLevelCheckpoint
 
     UPROPERTY()
     TMap<FName, FWadSavedEncounter> Encounters;
+    UPROPERTY() TMap<int32,double> MapHazardPhases;
+    UPROPERTY() TSet<int32> ConsumedPushHazards;
 
     UPROPERTY()
     TArray<FWadSavedSlide> Slides;

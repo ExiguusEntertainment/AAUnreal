@@ -105,6 +105,7 @@ public:
     int32 GetAnimationFrame() const { return CurrentFrame; }
     double GetSourceUnstackedMount() const;
     double GetSourceSupportTop() const;
+    void SetSourceBottom(double WorldBottom);
     void SetPickupSupportLift(double Lift);
     double GetPickupSupportLift() const { return PickupSupportLift; }
     int32 GetMagicMapRadius() const { return Definition.Radius; }

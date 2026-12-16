@@ -1,3 +1,4 @@
+#include "NativeWadMapHazard.h"
 #include "NativeWadCheckpoint.h"
 #include "NativeWadCharacters.h"
 #include "NativeWadPersistenceRetry.h"
@@ -137,6 +138,11 @@ bool ANativeWadLevel::WriteCheckpoint(FWadLevelCheckpoint& OutCheckpoint, bool b
     // Capture a replacement, never append to a caller's previous snapshot.
     // Commit only after validation so a refused save retains its prior value.
     FWadLevelCheckpoint Checkpoint;
+    for(TActorIterator<ANativeWadMapHazard> It(GetWorld());It;++It)
+    {
+        Checkpoint.MapHazardPhases.Add(It->GetSourceThingId(),It->GetSourcePhase());
+        if(It->IsConsumed()) { Checkpoint.ConsumedPushHazards.Add(It->GetSourceThingId()); }
+    }
     for (int32 Sector = 0; Sector < Sectors.Num(); ++Sector)
     {
         FVector2D Values;
@@ -233,6 +239,24 @@ bool ANativeWadLevel::RestoreCheckpoint(const FWadLevelCheckpoint& Checkpoint)
     FString LightingError;
     // Validate before geometry, script, encounter or other checkpoint mutation.
     if(!ValidateSourceLightCheckpoint(Checkpoint.SourceLighting,LightingError)){return false;}
+    for(const auto& Drop:Checkpoint.DroppedItems)
+    {
+        if(Drop.ThrowVelocity.ContainsNaN()||!FMath::IsFinite(Drop.ThrowPhase)
+            ||Drop.ThrowPhase<0||Drop.ThrowPhase>1.0/70.0) { return false; }
+    }
+    TMap<int32,int32> HazardTypes;
+    for(TActorIterator<ANativeWadMapHazard> It(GetWorld());It;++It)
+    {
+        if(HazardTypes.Contains(It->GetSourceThingId())) { return false; }
+        HazardTypes.Add(It->GetSourceThingId(),It->GetSourceType());
+    }
+    for(const auto& Phase:Checkpoint.MapHazardPhases)
+    {
+        if(!HazardTypes.Contains(Phase.Key)||!FMath::IsFinite(Phase.Value)||Phase.Value<0||Phase.Value>10.0/70.0) { return false; }
+    }
+    for(int32 Id:Checkpoint.ConsumedPushHazards)
+    { const int32* Type=HazardTypes.Find(Id);if(!Type||*Type!=31||!Checkpoint.MapHazardPhases.Contains(Id)) { return false; } }
+
 
     if (Checkpoint.Variables.Num() != UE_ARRAY_COUNT(ScriptVariables) || Checkpoint.Flags.Num() != UE_ARRAY_COUNT(ScriptFlags))
     {
@@ -340,6 +364,9 @@ bool ANativeWadLevel::RestoreCheckpoint(const FWadLevelCheckpoint& Checkpoint)
             return false;
         }
     }
+    // Restore recorded geometry before actor state; transient current actors
+    // must not clamp or recursively displace the saved floor during this replay.
+    TGuardValue<bool> RestoringGeometry(bRestoringCheckpointGeometry,true);
     for (const auto& [Sector, Values] : Checkpoint.SectorHeights)
     {
         FVector2D Before;
@@ -423,6 +450,12 @@ bool ANativeWadLevel::RestoreCheckpoint(const FWadLevelCheckpoint& Checkpoint)
     }
     LightOverrides = Checkpoint.LightLevels;
     if(!RestoreSourceLightState(Checkpoint.SourceLighting,LightingError)){return false;}
+    for(TActorIterator<ANativeWadMapHazard> It(GetWorld());It;++It)
+    {
+        const double* Phase=Checkpoint.MapHazardPhases.Find(It->GetSourceThingId());
+        It->RestoreSourcePhase(Phase?*Phase:0,Checkpoint.ConsumedPushHazards.Contains(It->GetSourceThingId()));
+    }
+
     RefreshSectorLights();
     TSet<const ANativeWadPickup*> DormantPickups;
     for (const auto& [Id, Generator] : CreatureGenerators)
@@ -473,6 +506,7 @@ bool ANativeWadLevel::RestoreCheckpoint(const FWadLevelCheckpoint& Checkpoint)
             return false;
         }
         NativeWadPickupMetadata::RestoreSavedDrop(Drop, *Item);
+        if(!Drop.ThrowVelocity.ContainsNaN()&&!Drop.ThrowVelocity.IsNearlyZero()){Item->StartThrow(*this,Drop.ThrowVelocity,Drop.ThrowPhase);}
         RestoredDrops.Add(Item);
     }
     for (ANativeWadPickup* Item : OldDrops)

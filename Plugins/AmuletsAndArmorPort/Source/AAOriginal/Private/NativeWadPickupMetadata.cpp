@@ -36,6 +36,8 @@ void NativeWadPickupMetadata::WriteSavedDrop(const ANativeWadPickup& Pickup, FWa
 {
     Saved.Type = Pickup.GetItemType();
     Saved.Position = Pickup.GetActorLocation();
+    Saved.ThrowVelocity=Pickup.GetThrowVelocity();
+    Saved.ThrowPhase=Pickup.GetThrowPhase();
     Saved.AmmoIndex = Pickup.GetAmmoIndex();
     Saved.AmmoQuantity = Pickup.GetAmmoQuantity();
     Saved.bAccessoryDataRecorded = Pickup.HasAccessoryData();

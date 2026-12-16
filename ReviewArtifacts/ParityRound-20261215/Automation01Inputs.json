@@ -1,0 +1,319 @@
+{
+  "scope": "Exact working inputs for integrated candidate; base commit plus listed source replacements/additions. Compiled Editor target; Game identity is recorded after its separate build.",
+  "base_commit": "c477d97316db7515b54e71d466a6aeeabd52325d",
+  "files": [
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/AAOriginalModule.cpp",
+      "bytes": 80158,
+      "sha256": "B0B550BDC172B8A5C75299976AC67771F4C58CB19C5E698BFC07ABB4AE327602",
+      "git_blob": "7e3c1d1db41229bce2f7511f14b042dbf6fba2b6"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadAcid.cpp",
+      "bytes": 3072,
+      "sha256": "2BD68FF99D1AA92CA813858529E26A11F1E3387631952A97C411B9D62482F653",
+      "git_blob": "8a1976d49948bffd3061d0de2d8b24c3ccc9f372"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadActivities.cpp",
+      "bytes": 41393,
+      "sha256": "0B168563E41583CF4DEEC1C09ABECEFE3FB0A1677023FF7431CE1ED673EE2A28",
+      "git_blob": "a34866efe22f9997540191538a259fdfd3c7d070"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadCampaignVerification.cpp",
+      "bytes": 40967,
+      "sha256": "40FC7CF71DB1ADA63CBCD576A6349811B8FBE3A5A64D871B3D53BD9B555DED05",
+      "git_blob": "73974573d1183a3897e2aedcf04b87ea0cdfb8a3"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadCheckpoint.cpp",
+      "bytes": 34139,
+      "sha256": "1DE8E4116A4A03BB763B69611685BB4F27465FC5914443EB621F22851EF3AA23",
+      "git_blob": "6cfaa35f6c8a346ec2afffbc4bf46fca6e80f8a2"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadCheckpoint.h",
+      "bytes": 7271,
+      "sha256": "DC51D4636F480AB99E594F6D4E4408147F6C4CC0BCAD5864DEF2C90A9799B0A5",
+      "git_blob": "7095dbe5d0cf39585dffa08712171a08604dbe8b"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadCrush.cpp",
+      "bytes": 15545,
+      "sha256": "69D146ACEA681340F33CAC1461CD6384447410775D74A7610A2260C72FB92E58",
+      "git_blob": "58b89acee4222811408196c6bad34d5bd73bb181"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadEncounter.cpp",
+      "bytes": 69677,
+      "sha256": "8C094FB03DF33C6972657D2449243D656FB9F2E5C9F8B00A7C41BF52E0D4DD26",
+      "git_blob": "dd55977156ffbd4ac1fae413127df4ff7298e810"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+      "bytes": 1221548,
+      "sha256": "79100856AAE1CE771E7C23EB90A1AEE4ED120133E63A0D4225A059FBA9C6BE8F",
+      "git_blob": "b41f80c6d15abb24aaa45351f9912b6222bac2f8"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadHud.cpp",
+      "bytes": 61127,
+      "sha256": "06412869D318124CDAFE4A07CA5F7FC21B213C8D046E86CF516BD1DB08C642E2",
+      "git_blob": "0408c393f59e5c28284c2e50a672b275c628d78f"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadHudData.h",
+      "bytes": 5737,
+      "sha256": "027BD57CA5CCFAD62150BF68076ED2A47865D9F13781AF042662B4BFD8FB8B5E",
+      "git_blob": "bf3c80ee93b83ded6dfe525897f65330870f70a2"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadImpact.cpp",
+      "bytes": 2985,
+      "sha256": "82850A9DB222D83FACE9CA7CDA5318104A37B1384839D20F9DC16ABADFB6D31D",
+      "git_blob": "483a578de7f22732e787a03c4db7de622ebf1d55"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadImport.cpp",
+      "bytes": 280742,
+      "sha256": "C037B49EAD2647AC5D403D1472FBE3CCAFF547B590575E57A15736E53AC56F50",
+      "git_blob": "aec7534fe38d9208121022acc73b57bb52a8236d"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadImport.h",
+      "bytes": 3071,
+      "sha256": "D68AD00609A9EF21AA0D574C848413D1A30691CD7DA7DD236B77DB9B0C0CA05D",
+      "git_blob": "d4108de034ddc71f898959c2f1be774620ba01e3"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadInventory.cpp",
+      "bytes": 52363,
+      "sha256": "33DF29AE1045654A58FFCC5EB74924895432E9BC93F02232727B2238CA5F8719",
+      "git_blob": "9fdc75e1f538067f10af86d1238f5df6574c9811"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadJournal.cpp",
+      "bytes": 1767,
+      "sha256": "1F00FC560558B2E8DB481130100DEFAC79A9183D1FEF48880DA56A0099B0F2CE",
+      "git_blob": "a14f4f16b26f0e61d2ecab4aed111f28ab6145d0"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadLevel.cpp",
+      "bytes": 39952,
+      "sha256": "120E147E9E8293559D97136D9D149B3BCE58998B7F95C9C9595BCA48A87F60BF",
+      "git_blob": "a09a04d98df2b07e2422705018b32c965261acad"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadLighting.cpp",
+      "bytes": 7732,
+      "sha256": "3225D971A228EAF5C95DBD75D24159D6C3B2A887A2B3056FF584851208CF8CC6",
+      "git_blob": "815a2207c11816d53cb9122e10ae92f6c4b1451d"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadMapHazard.cpp",
+      "bytes": 3758,
+      "sha256": "BC27EBF49DEE12D9866907DA29DD24CACD2B72617E1931BA1C5B66CF53A0CC29",
+      "git_blob": "5bdefbdcdc667de9f8756fc1a0c7a1a666e2db55"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadMovement.cpp",
+      "bytes": 14989,
+      "sha256": "610AE4BE8C2C5369487D3D784DCE5F5594B3CD2C62BBC794FA86A94C0FE34560",
+      "git_blob": "4e367238a2038b372c0463b1ec80f83f6aede999"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadMovement.h",
+      "bytes": 1258,
+      "sha256": "8BFD8277A7A088EB5D6DA396341EB71158F4A8E6BB5FFB5A7ED0860C89053E72",
+      "git_blob": "f57d9d5db8407c43f2ca6c738801cbf796425f2a"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadObjectSupport.cpp",
+      "bytes": 3238,
+      "sha256": "4FAEEEDD68FF5CCF83A6F272D440D0A0A713AE74A9D36C0A3BBD907666F22C17",
+      "git_blob": "e23fc1a942f2bd086df08c66719ab6e3a8741a82"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadObjectSupport.h",
+      "bytes": 1531,
+      "sha256": "3DAE3A33B5747EAA7A18C28B6C5FD30E69F870081B0F7A9F22F1FFBD4406EB97",
+      "git_blob": "9e6a4fe064b9c0faf33e90f70c36fac9638a9471"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadOptions.cpp",
+      "bytes": 15800,
+      "sha256": "FD4597FC8B00E4914526648FB7C9A23DBA6215C60ADBD99878A6E475289ABEFD",
+      "git_blob": "9cad331fe5ebccbe2c857d4f6b9fe3ed77d44438"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadOptions.h",
+      "bytes": 1642,
+      "sha256": "0273E76910F2E5CE4E757EDE442EEF88D6AE967904E8E58101695596DD2E53CD",
+      "git_blob": "82bd8754d417c706e46e583cc0da03e1366f0a09"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadParityUIReview.cpp",
+      "bytes": 12769,
+      "sha256": "3429D4448ECDCE338B771323ABF908F04A3A4314722F8A9F6ED6217DC710138E",
+      "git_blob": "116c742b913a08e214f7da56a833c412981b4555"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadParityUIReview.h",
+      "bytes": 120,
+      "sha256": "A0C724E3644200476C77E8D68F9901A9E0905F688A54FA5C50E1C57FC2C92CA7",
+      "git_blob": "9297c713eb9597e594da7e4c7baff4bdce11209b"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadPickupMetadata.cpp",
+      "bytes": 2289,
+      "sha256": "22D5DEA2E9E5B679743855B9011BABED6414C5E4983FC9530984D3C17B75AB04",
+      "git_blob": "2bbdd7ac8d2452e5c3bb9b5b4f342c0d3775ab98"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadPlayer.cpp",
+      "bytes": 68054,
+      "sha256": "94E16051494BC85953F7D2BA76082718139B12026AFDE079D57479965908FD06",
+      "git_blob": "41dec449d981def9e248affb153abe1922eef89a"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadScenery.cpp",
+      "bytes": 14173,
+      "sha256": "D5D378449F13307F71B049E0BBF1CAFA44690C9A227DB8B069C4E33F95EB38A6",
+      "git_blob": "8ff8529b3229e46df12c01833c0d8f8709b228dd"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadSpellFeedback.cpp",
+      "bytes": 19170,
+      "sha256": "670D8232E15292837473A9F710399572C366A652E13C07613670107D9083218C",
+      "git_blob": "d91d30c993d4c5d1b4198c9ba8d110921a51eff0"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadSpellFeedback.h",
+      "bytes": 1859,
+      "sha256": "8577A0A32AA4DC98DB45E5420FAFD7174F8DCC4B5C0BF2B06867ED4749A5D369",
+      "git_blob": "bb9e3576de935338058e1bb17e6ba954871720b3"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadThrow.cpp",
+      "bytes": 4980,
+      "sha256": "ACCF99A64B649E954120D8DE76D953486EE587A1BB205E0360A7201516189FF5",
+      "git_blob": "28a4aa11196ffa88b815b5975dbc225802cb1f07"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadTown.cpp",
+      "bytes": 57670,
+      "sha256": "84004BE0B93F8659AB954477BB7D9DC89CE49825C775C83B8342B2BEF9E76DB7",
+      "git_blob": "0f5b6f87682cd6a68d47dd8fa0229e56fe8612cb"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadTownLedger.cpp",
+      "bytes": 20200,
+      "sha256": "536E227876060A189B07920BEBEA02260A583B7E4BCFEB5544DA4CE82A0B728B",
+      "git_blob": "a1c6f416c45bcbe45dacc1bf3a01f4eaec9c280e"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Public/NativeWadEncounter.h",
+      "bytes": 17404,
+      "sha256": "C9B94F8D9614B530518E46A743C63EF98AAA0BDD3753A39FE8FD04CC6C4375AE",
+      "git_blob": "994d4ecb2a6544e5d74b904da69c7f1c05e6882c"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Public/NativeWadImpact.h",
+      "bytes": 1057,
+      "sha256": "C605087CC0849651BDAC5F82BB44D3B05AD4677447F6911051CA432801EA89CA",
+      "git_blob": "c26a0f598f9ba7b615890267a6d9e64a9d2c5e5e"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Public/NativeWadLevel.h",
+      "bytes": 21510,
+      "sha256": "009CBD64B8ED7A9D59489130BF961D5880DDBBDCCA9D1C2F3F05183AD159561F",
+      "git_blob": "9fa5d37a070e74911f16ac6fea7a340b4eaf7416"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Public/NativeWadMapHazard.h",
+      "bytes": 607,
+      "sha256": "2B440B6FB97B8E814417523AF464230C47A6669658BD0B4ADC68884FD2073E2C",
+      "git_blob": "f490ef004c9742250e7948e43349b6198d3c9af4"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Public/NativeWadPlayer.h",
+      "bytes": 21372,
+      "sha256": "63B67290E5C66F1852A58C06A7E596CCE6B5D40C2158E75F78EA32A66A9FDF20",
+      "git_blob": "d14c6da2a7ce7184e75753b8e660d05e343db6c7"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Public/NativeWadScenery.h",
+      "bytes": 4876,
+      "sha256": "718CB7F45AF20F8C614825F02811713436F1843F613BD9AF93C4328108AC7790",
+      "git_blob": "11b94c07c2f9e1451414d7b74b36ae2a558f9087"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_AcidInventoryTests.cpp",
+      "bytes": 5526,
+      "sha256": "CFE4B7158A6167B8B6CC7C2C17157648A53ECA14816225F9A8D19BA1B0D82917",
+      "git_blob": "ba3ee1bd246c1ee9ec09bfdad51154d35de66257"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_BossBehaviorTests.cpp",
+      "bytes": 15473,
+      "sha256": "E3E4EFE771D9C9F5A0043621BCEB8A21F3C671795384BBB318E6CB4FB379A06E",
+      "git_blob": "af8006db42a6126c988a596429a53c00c9d00fa1"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_CarriedObjectRuntimeTests.cpp",
+      "bytes": 32885,
+      "sha256": "9997E0D4414BD102B166A97D2314FDDE49DED876860351A0B4BF28D204629CF0",
+      "git_blob": "bc7891c816e6f23c248ea586d30810528732880e"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_GameplayPreferencesTests.cpp",
+      "bytes": 2680,
+      "sha256": "C560C2E289E5218969AF31D378343EE5A05DE304F57470750B1AD472EAE24E9E",
+      "git_blob": "78c9fd2757713ecc5a4ba1f417630a6bd87d0d51"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_InvulnerabilityTests.cpp",
+      "bytes": 23227,
+      "sha256": "9B3C20815A8876E0EA1E0CD69D94D4AB47602758B70D22609AC9AC0481A97517",
+      "git_blob": "6f9ca37c2800ca46f938f0ec4bdb19b27735774e"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_MapHazardTests.cpp",
+      "bytes": 3337,
+      "sha256": "DF704D5902114120A3230EBFC743F6AF68BBB0C2E4183554723C118D4F877BEC",
+      "git_blob": "e099a1c6f7c53b0507f3469291bdca3a00d0777f"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_MovementSpellTests.cpp",
+      "bytes": 24041,
+      "sha256": "F8A8C550E292EC1C2C0A501045D573809A29FB20B104170DCB49655EAB279ABF",
+      "git_blob": "64ef7464e773d44b1ccab97745f13306f3e91b34"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_ObjectSupportTests.cpp",
+      "bytes": 15988,
+      "sha256": "3DBC51DD27D3B0EFD43FA2A5C7C8BB0D395069C6BF460453A34001A498DF08E8",
+      "git_blob": "39212b4ea2af36e589eb3946b6bdf3faac048ca7"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_ProjectileImpactTests.cpp",
+      "bytes": 5684,
+      "sha256": "2C3C19C6666F2D03470A84EE8D5FCFE85B4042DF64ECA43722955658C223ABA6",
+      "git_blob": "f224e9c4dbd36f854b5c8a49c452a669c355ea8d"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_SourceCeilingTests.cpp",
+      "bytes": 2685,
+      "sha256": "A15D653DDEBC512ED9966FF3CCF5CEE92F451EDB0C13051F0E80C320435CA4CD",
+      "git_blob": "116d0b6fef76fa5a7cfe076adedb0b3c142999fe"
+    },
+    {
+      "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginalTests/Private/AAOriginal_TownLedgerTests.cpp",
+      "bytes": 14140,
+      "sha256": "171822C7C56FCA1CE5CA4EA61FBD9EB42F6E436172DA372AC3CDFE42CFF6963E",
+      "git_blob": "ecf3b4e501ff4891ef5c0ef42241b5bf8aa2a8d3"
+    }
+  ],
+  "editor_module_sha256": "FB54CBAB02064EAD0254DB2748F1D3635726A917C05F9F7BA5718B32BA87BDBA"
+}

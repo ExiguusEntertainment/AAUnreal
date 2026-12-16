@@ -6,6 +6,7 @@
 #include "Misc/SecureHash.h"
 #include "Sound/SoundWave.h"
 #include "NativeWadRules.h"
+#include "NativeWadObjectSupport.h"
 
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -14,6 +15,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Materials/MaterialInterface.h"
 #include "NativeWadPlayer.h"
+#include "NativeWadEncounter.h"
 
 namespace
 {
@@ -677,12 +679,15 @@ void ANativeWadLevel::SetSectorHeight(int32 Sector, double Z, bool bCeiling)
     }
     InitializeTopology();
     FWadSectorHeightRange& Range = Heights[Sector];
-    const double NewHeight = bCeiling ? FMath::Max(Z, Range.Floor) : FMath::Min(Z, Range.Ceiling);
+    double NewHeight = bCeiling ? FMath::Max(Z, Range.Floor) : FMath::Min(Z, Range.Ceiling);
+    if(!bRestoringCheckpointGeometry&&!bCeiling&&NewHeight>Range.Floor)
+    { NewHeight=NativeWadObjectSupport::ClampCrushedFloor(*this,Sector,NewHeight); }
     double& Height = bCeiling ? Range.Ceiling : Range.Floor;
     if (Height == NewHeight)
     {
         return;
     }
+    const double PreviousHeight = Height;
     Height = NewHeight;
     ++WallGeometryRevision;
     FVector Location = Mesh->GetRelativeLocation();
@@ -693,6 +698,8 @@ void ANativeWadLevel::SetSectorHeight(int32 Sector, double Z, bool bCeiling)
         Location.Z -= Sectors[Sector].FloorDepth;
         Sectors[Sector].WalkingFloor->SetRelativeLocation(Location, false, nullptr, ETeleportType::TeleportPhysics);
     }
+    if (!bRestoringCheckpointGeometry && !bCeiling && NewHeight > PreviousHeight)
+    { NativeWadObjectSupport::PushFloorObjects(*this, Sector, NewHeight); }
     for (const int32 Line : LinesBySector[Sector])
     {
         UpdateLine(Line, false);
@@ -946,4 +953,52 @@ FString ANativeWadLevel::DescribeWadAmbientAudio() const
     }
     Root->SetArrayField(TEXT("emitters"),Emitters);Root->SetArrayField(TEXT("samples"),Samples);
     FString Text;FJsonSerializer::Serialize(Root,TJsonWriterFactory<>::Create(&Text));return Text;
+}
+
+
+double ANativeWadLevel::GetSourceMovementCeiling(int32 Sector) const
+{
+    FVector2D Surface;
+    if(!GetSectorSurfaceHeights(Sector,Surface)) { return -DBL_MAX; }
+    const double* Limit=SourceCeilingLimits.Find(Sector);
+    return Limit?FMath::Min(Surface.Y,*Limit):Surface.Y;
+}
+
+FString ANativeWadLevel::DescribeSourceMapBehaviors() const
+{
+    auto Root=MakeShared<FJsonObject>();auto Limits=MakeShared<FJsonObject>();
+    for(const auto& Entry:SourceCeilingLimits) { Limits->SetNumberField(FString::FromInt(Entry.Key),Entry.Value); }
+    Root->SetObjectField(TEXT("virtual_limits"),Limits);
+    TArray<TSharedPtr<FJsonValue>> Generators;
+    for(const auto& Entry:CreatureGenerators)
+    {
+        const auto& G=Entry.Value;if(G.Pickups.IsEmpty()) { continue; }
+        auto Row=MakeShared<FJsonObject>();Row->SetNumberField(TEXT("id"),Entry.Key);
+        Row->SetNumberField(TEXT("type"),G.SourceType);Row->SetNumberField(TEXT("interval"),G.Interval);
+        Row->SetBoolField(TEXT("starts_active"),G.bStartsActive);
+        TArray<TSharedPtr<FJsonValue>> Types;
+        for(const auto& Pickup:G.Pickups) { Types.Add(MakeShared<FJsonValueNumber>(IsValid(Pickup.Get())?Pickup->GetItemType():0)); }
+        Row->SetArrayField(TEXT("pool_types"),Types);Generators.Add(MakeShared<FJsonValueObject>(Row));
+    }
+    Root->SetArrayField(TEXT("pickup_generators"),Generators);
+    FString Text;FJsonSerializer::Serialize(Root,TJsonWriterFactory<>::Create(&Text));return Text;
+}
+
+void ANativeWadLevel::InitializeSourceCeilingLimits()
+{
+    for(const auto& Entry:SourceCeilingLimits)
+    {
+        if(!Sectors.IsValidIndex(Entry.Key)||!Sectors[Entry.Key].Ceiling) { continue; }
+        const auto* Original=Sectors[Entry.Key].Ceiling.Get();
+        auto* Barrier=NewObject<UStaticMeshComponent>(this);
+        Barrier->SetupAttachment(GetRootComponent());Barrier->SetStaticMesh(Original->GetStaticMesh());
+        Barrier->SetRelativeTransform(Original->GetRelativeTransform());
+        FVector Position=Barrier->GetRelativeLocation();Position.Z=Entry.Value;Barrier->SetRelativeLocation(Position);
+        Barrier->SetHiddenInGame(true);Barrier->SetVisibility(false);Barrier->SetCastShadow(false);
+        Barrier->SetCanEverAffectNavigation(false);
+        Barrier->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+        Barrier->SetCollisionResponseToAllChannels(ECR_Ignore);Barrier->SetCollisionResponseToChannel(ECC_Pawn,ECR_Block);
+        Barrier->SetWalkableSlopeOverride(FWalkableSlopeOverride(WalkableSlope_Unwalkable,0));
+        Barrier->RegisterComponent();AddInstanceComponent(Barrier);
+    }
 }

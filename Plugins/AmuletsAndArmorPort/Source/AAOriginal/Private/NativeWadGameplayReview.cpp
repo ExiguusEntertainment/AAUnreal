@@ -2514,6 +2514,8 @@ namespace
         int32 L12OrbReturnBend=0;
         FVector2D L12OrbReturnAnchor=FVector2D::ZeroVector;
         bool bL12SummonPoolVerified=false;
+        double L12FocusLast=-1,L12FocusTotal=0,L12FocusBoss=0,L12FocusContact=0,L12FocusLost=0,L12FocusLongestLost=0;
+        int32 L12FocusPeakSkeletons=0;
         double L12OrbApproachLogAt = 0.0;
         double LastCampaignJumpTime = -1.0;
         double CampaignNextUseTime = 0.0;
@@ -2576,6 +2578,21 @@ namespace
 
         bool Finish(ANativeWadPlayer* Player, const TCHAR* Failure = nullptr)
         {
+            if(L12FocusTotal>0)
+            {
+                auto Report=MakeShared<FJsonObject>();
+                Report->SetStringField(TEXT("scope"),TEXT("L12 sampled combat-controller time only, excluding gaps over one second. Target means requested enemy; contact means clear visibility trace within 77 units of Exiguus. Live skeleton count includes any authored live Skeleton Knights, not only summons."));
+                Report->SetBoolField(TEXT("route_passed"),Failure==nullptr);
+                Report->SetStringField(TEXT("route_error"),Failure?Failure:TEXT(""));
+                Report->SetNumberField(TEXT("sampled_combat_seconds"),L12FocusTotal);
+                Report->SetNumberField(TEXT("boss_requested_seconds"),L12FocusBoss);
+                Report->SetNumberField(TEXT("boss_contact_seconds"),L12FocusContact);
+                Report->SetNumberField(TEXT("longest_other_target_seconds"),L12FocusLongestLost);
+                Report->SetNumberField(TEXT("peak_live_skeletons"),L12FocusPeakSkeletons);
+                FString Text;FJsonSerializer::Serialize(Report,TJsonWriterFactory<>::Create(&Text));
+                if(!NativeWadPersistenceRetry::SaveText(Text,FPaths::GetPath(Output)/TEXT("L12-focus.json")))
+                { Failure=TEXT("could not archive L12 combat focus metrics"); }
+            }
             if(bL22RecoveryDiagnostic&&Player)
             {
                 auto Report=NativeWadCampaignRetry::CaptureJson(*Player->GetWorld());
@@ -6822,6 +6839,25 @@ namespace
 
         bool FightCampaignEncounter(ANativeWadPlayer& Player, ANativeWadGuardian& Boss, bool bHoldPosition = false)
         {
+            if(bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==12)
+            {
+                const double Now=Player.GetWorld()->GetTimeSeconds();
+                const double Delta=L12FocusLast>=0&&Now-L12FocusLast<=1.0?FMath::Max(0.0,Now-L12FocusLast):0.0;
+                L12FocusLast=Now;L12FocusTotal+=Delta;
+                const bool Focus=Boss.GetEncounterName()==TEXT("Exiguus");
+                if(Focus)
+                {
+                    L12FocusBoss+=Delta;L12FocusLost=0;
+                    FHitResult Hit;FCollisionQueryParams Query(SCENE_QUERY_STAT(L12FocusVisibility),true,&Player);
+                    if(FVector::Dist2D(Player.GetActorLocation(),Boss.GetActorLocation())<=77.0
+                        &&(!Player.GetWorld()->LineTraceSingleByChannel(Hit,Player.GetActorLocation(),Boss.GetActorLocation(),ECC_Visibility,Query)||Hit.GetActor()==&Boss))
+                    { L12FocusContact+=Delta; }
+                }
+                else { L12FocusLost+=Delta;L12FocusLongestLost=FMath::Max(L12FocusLongestLost,L12FocusLost); }
+                int32 Live=0;for(TActorIterator<ANativeWadGuardian> It(Player.GetWorld());It;++It)
+                { if(!It->IsHidden()&&!It->IsDefeated()&&It->GetEncounterName()==TEXT("Skeleton Knight")) { ++Live; } }
+                L12FocusPeakSkeletons=FMath::Max(L12FocusPeakSkeletons,Live);
+            }
 
             if(bNamedCampaign&&bCampaignWalkAction&&!Boss.IsDefeated()&&!Boss.IsHidden())
             {RecordCampaignWalkCombat(Player);}

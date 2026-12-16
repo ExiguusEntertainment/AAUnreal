@@ -490,6 +490,8 @@ void ANativeWadPlayer::TownBank() { if (auto* HUD = TownHUD(*this)) { HUD->OpenS
 
 bool ANativeWadPlayer::RentWadRoom(int32 Room)
 {
+    NativeWadTownLedger::FTransaction Transaction(*this,TEXT("inn_room"),false,Room,
+        Room >= 0 && Room < UE_ARRAY_COUNT(RoomPrices) ? RoomPrices[Room] : 0);
     UNativeWadTravelState* Travel = TownTravel(*GetWorld());
     if (IsDefeated() || !IsInWadTown() || !Travel || Room < 0 || Room >= UE_ARRAY_COUNT(RoomPrices))
     {
@@ -512,6 +514,7 @@ bool ANativeWadPlayer::RentWadRoom(int32 Room)
         PoisonLevel = Room == 3 ? 0 : Room == 2 ? PoisonLevel / 2 : PoisonLevel;
     }
     ShowInteractionMessage(SaveWadCheckpoint() ? TEXT("Rested at the inn. Checkpoint saved.") : TEXT("Rested at the inn."));
+    Transaction.Accept();
     return true;
 }
 
@@ -860,9 +863,9 @@ bool ANativeWadTownHUD::RentRoom(int32 Room)
     }
     if (auto* Player = Cast<ANativeWadPlayer>(GetOwningPawn()))
     {
-        Player->RentWadRoom(Room);
+        return Player->RentWadRoom(Room);
     }
-    return true;
+    return false;
 }
 
 void ANativeWadTownHUD::ClickAction(const FVector2D& Position)

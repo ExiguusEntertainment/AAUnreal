@@ -239,6 +239,9 @@ namespace NativeWadSpellFeedback
     }
 
     void Present(ANativeWadPlayer& Player, TConstArrayView<FCue> Cues)
+    { PresentAt(Player,Cues,Player.GetActorLocation()); }
+
+    void PresentAt(ANativeWadPlayer& Player,TConstArrayView<FCue> Cues,const FVector& Position)
     {
         const UNativeWadHudData* Catalog = UNativeWadHudData::LoadCatalog();
         TArray<FString> Messages;
@@ -274,7 +277,7 @@ namespace NativeWadSpellFeedback
                 USoundAttenuation* Attenuation = NewObject<USoundAttenuation>();
                 Attenuation->Attenuation.AttenuationShapeExtents = FVector::ZeroVector;
                 Attenuation->Attenuation.FalloffDistance = float(FMath::Max(0,Cue.AreaRadius));
-                Audio = UGameplayStatics::SpawnSoundAtLocation(&Player, Wave, Player.GetActorLocation(), FRotator::ZeroRotator,
+                Audio = UGameplayStatics::SpawnSoundAtLocation(&Player, Wave, Position, FRotator::ZeroRotator,
                     Volume, 1.0f, 0.0f, Attenuation);
             }
             else { Audio = UGameplayStatics::SpawnSound2D(&Player, Wave, Volume); }
@@ -297,6 +300,8 @@ namespace NativeWadSpellFeedback
         TSet<int32> Required;
         for (int32 Id = 1000; Id <= 1010; ++Id) { Required.Add(Id); }
         for (int32 Id = 2000; Id <= 2016; ++Id) { if (Id != 2003) { Required.Add(Id); } } //2003 has no live spell cue.
+        for(int32 Id=9100;Id<=9113;++Id) { Required.Add(Id); }
+        Required.Add(6005);Required.Add(6006);Required.Add(6016); // EFFECT.C item sounds and NOTES.C page withdrawal.
         Required.Add(6014); // STATS.C per-level local advancement feedback.
         for (int32 Id=9010;Id<=9017;++Id) { Required.Add(Id); }
         for (int32 Id=9020;Id<=9022;++Id) { Required.Add(Id); }

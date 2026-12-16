@@ -176,6 +176,10 @@ public:
     bool ConsumeItem(int32 Type);
     bool TradeWadTownItem(int32 Selection, bool bSelling, bool bBank);
     bool RentWadRoom(int32 Room);
+    bool TransferWadJournalPage(int32 PageId);
+    bool ThrowWadMouseHand(FVector2D ViewPoint);
+    void RefreshWadKeyBindings();
+    int32 GetAcidDamageCount() const {return AcidDamageCount;}
     void AwardExperience(int32 Amount);
     bool TryWadThieving();
 
@@ -183,6 +187,8 @@ public:
     static constexpr float CapsuleHalfHeight = 27.0f;
 
 private:
+    uint16 AcidDamageCount=0;
+    void ApplyAcidInventoryDamage(int32 Amount,uint8 Mask);
     friend class ANativeWadHUD;
     friend class ANativeWadTownHUD;
     bool bWadCharacterCreated = false;
@@ -456,7 +462,10 @@ private:
     int32 DraggedOptionSlider = INDEX_NONE;
     TSharedPtr<FNativeWadNotesEditor> NotesEditor;
     TSharedPtr<SWidget> NotesInputWidget;
-    enum class EEscapePage : uint8 { Closed, Options, ConfirmAbort };
+    enum class EEscapePage : uint8 { Closed, Options, ConfirmAbort, Controls };
+    FName PendingControlAction=NAME_None;
+    TSet<FKey> ControlKeysDown;
+    bool bCaptureControlSnapshot=false;
     EEscapePage EscapePage = EEscapePage::Closed;
     bool bResumeMouseLook = false;
 };

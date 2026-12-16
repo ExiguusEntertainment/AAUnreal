@@ -1,3 +1,4 @@
+#include "NativeWadMapHazard.h"
 #include "NativeWadImport.h"
 #include "NativeWadAmbient.h"
 #include "NativeWadArt.h"
@@ -1446,16 +1447,17 @@ struct FAAWadNativeImport
                     Id, Record.Count, Creature.Name, Generator.bInfinite, PoolSize);
             }
         }
-        if (bTargeted) { return true; } // The separate flying-potion pass also owns generator assets/state.
+        if (bTargeted && !OnlyTypes.Contains(200)) { return true; } // Explicit pickup refresh can select the original dagger generator.
         for (int32 Id = 0; Id < Source.Num(); ++Id)
         {
             const FGeneratorSource& Record = Source[Id];
-            if (MapName.Equals(TEXT("L75"), ESearchCase::IgnoreCase) && Record.Type == NativeWadRules::FlyingPotion)
+            if ((MapName.Equals(TEXT("L75"), ESearchCase::IgnoreCase) && Record.Type == NativeWadRules::FlyingPotion)
+                || (MapName.Equals(TEXT("L301"), ESearchCase::IgnoreCase) && Record.Type == 200))
             {
                 const FVector2D XY(Record.X, Record.Y);
                 const int32 Sector = Actor.FindWadSector(XY);
                 FIntPoint Size;
-                UMaterialInterface* Material = SpriteMaterialFixed(TEXT("GeneratedFlyingPotion"), &Size);
+                UMaterialInterface* Material = SpriteMaterialFixed(Record.Type==200?TEXT("IronDagger"):TEXT("GeneratedFlyingPotion"), &Size);
                 if (!Plane || !Material || !Actor.Sectors.IsValidIndex(Sector) || !Actor.Sectors[Sector].Floor
                     || Record.Count <= 0 || Record.Count > 40 || Record.Interval <= 0)
                 {
@@ -1469,6 +1471,7 @@ struct FAAWadNativeImport
                 Generator.SourceType = Record.Type;
                 Generator.MaxActive = FMath::Min(Record.MaxActive, Record.MaxLike);
                 Generator.bStartsActive = Record.Active != 0;
+                Generator.Pickups.Reset();
                 for (int32 Index = 0; Index < Record.Count; ++Index)
                 {
                     const FVector Position = Actor.GetActorLocation() + FVector(XY, Actor.GetWalkingHeight(Sector) + Size.Y * 0.5);
@@ -5222,6 +5225,76 @@ bool RefreshNativeWadPackedEncounterFamilies(const FString& MapPackage,FOutputDe
     if (!SaveAsset(*World,*FPackageName::GetMapPackageExtension())) { return false; }
     Output.Logf(TEXT("Restored exact packed encounters in%s: bronze%d silver%d mithril%d obsidian%d Mattan%d; retained scripts, generators, quest pickups and all geometry."),
         *Name,(*Counts)[0],(*Counts)[1],(*Counts)[2],(*Counts)[3],(*Counts)[4]);return true;
+}
+
+#endif
+
+
+#if WITH_EDITOR
+bool RefreshNativeWadMapBehaviors(const FString& MapPackage,const FString& WadPath,FOutputDevice& Output)
+{
+    const FDoomWadMapData* Map=UDoomWadLoader::GetLastWadMapData();
+    if(!Map||!MapPackage.StartsWith(TEXT("/Game/"))||!FPackageName::DoesPackageExist(MapPackage)) { return false; }
+    UWorld* World=LoadObject<UWorld>(nullptr,*(MapPackage+TEXT(".")+FPackageName::GetShortName(MapPackage)));
+    ANativeWadLevel* Level=World?FAAWadNativeImport::FindMatchingLevel(*World,*Map):nullptr;
+    if(!Level||(World->WorldType!=EWorldType::Editor&&World->WorldType!=EWorldType::Inactive)) { return false; }
+    FAAWadNativeImport Import;Import.AssetRoot=MapPackage+TEXT("_Assets");
+    // Initialize transient topology without changing any serialized geometry.
+    FWadWallLine Scratch;Level->GetWallLine(0,Scratch);
+    UStaticMesh* Plane=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Plane.Plane"));
+    if(!Plane) { return false; }
+    for(int32 Id=0;Id<Map->Things.Num();++Id)
+    {
+        const auto& Thing=Map->Things[Id];if(Thing.Type!=88&&Thing.Type!=89&&Thing.Type!=31) { continue; }
+        const FString Resource=Thing.Type==88?TEXT("FIRE"):Thing.Type==89?TEXT("GAS"):TEXT("FIREBALL");
+        FWadSceneryDefinition Definition;
+        if(!Import.ImportSceneryDefinition(Resource,Definition)) { return false; }
+        Definition.bPassable=true;
+        const int32 Sector=Level->FindWadSector(FVector2D(Thing.X,Thing.Y));
+        if(Sector==INDEX_NONE) { return false; }
+        const FVector Position=Level->GetActorLocation()+FVector(Thing.X,Thing.Y,Level->GetWalkingHeight(Sector));
+        const FString Label=FString::Printf(TEXT("WAD Source Hazard Thing %d"),Id);
+        auto* Hazard=Import.ImportTaggedActor<ANativeWadMapHazard>(*World,Position,FRotator(0,Thing.Angle*45.0,0),*Label);
+        if(!Hazard) { return false; }
+        Hazard->Configure(*Level,Plane,Definition,Sector,Id,false,Thing.Type);
+        Hazard->SetActorEnableCollision(false);
+    }
+    if(FPackageName::GetShortName(MapPackage)==TEXT("L30"))
+    {
+        auto* Hud=LoadObject<UNativeWadHudData>(nullptr,UNativeWadHudData::ObjectPath);
+        if(!Hud) { return false; }
+        const TMap<int32,FString> Resources={{82,TEXT("EFXA")},{83,TEXT("EFXB")},{85,TEXT("EFXD")},{86,TEXT("EFXE")},{87,TEXT("EFXF")},{97,TEXT("EFXN")},{98,TEXT("EFXO")}};
+        for(const auto& Resource:Resources)
+        { if(!Import.ImportSceneryDefinition(Resource.Value,Hud->ProjectileImpactArt.FindOrAdd(Resource.Key))) { return false; } }
+        if(!NativeWadSpellFeedback::ImportCatalogSamples(*Hud,Output)||!SaveAsset(*Hud,*FPackageName::GetAssetPackageExtension())) { return false; }
+    }
+    Level->SourceCeilingLimits.Reset();
+    // Original object traversal overwrites the absolute sector limit; moving
+    // floors later must not move this authored limit.
+    for(const FWadThing& Thing:Map->Things)
+    {
+        if(Thing.Type!=1520) { continue; }
+        const int32 Sector=Level->FindWadSector(FVector2D(Thing.X,Thing.Y));
+        if(!Map->Sectors.IsValidIndex(Sector)) { return false; }
+        Level->SourceCeilingLimits.Add(Sector,double(Map->Sectors[Sector].FloorHeight)+Thing.Flags);
+    }
+    if(FPackageName::GetShortName(MapPackage)==TEXT("L301"))
+    {
+        const int32 Types[]={200};
+        if(!Import.InstallCampaignCreatures(*World,*Level,*Map,WadPath,Output,false,Types)) { return false; }
+    }
+    for(int32 Type:{31,88,89})
+    {
+        const int32 Expected=Map->Things.FilterByPredicate([&](const FWadThing& Thing){return Thing.Type==Type;}).Num();
+        TSet<int32> Ids;int32 Count=0;
+        for(TActorIterator<ANativeWadMapHazard> It(World);It;++It)
+        { if(It->GetSourceType()==Type) { ++Count;Ids.Add(It->GetSourceThingId()); } }
+        Output.Logf(TEXT("Source hazard census %s type %d: expected %d, actual %d, distinct authored IDs %d."),*MapPackage,Type,Expected,Count,Ids.Num());
+        if(Count!=Expected||Ids.Num()!=Count) { return false; }
+    }
+    FAssetCompilingManager::Get().FinishAllCompilation();
+    for(UObject* Asset:Import.AssetsToSave) { if(!SaveAsset(*Asset,*FPackageName::GetAssetPackageExtension())) { return false; } }
+    return SaveAsset(*World,*FPackageName::GetMapPackageExtension());
 }
 
 #endif

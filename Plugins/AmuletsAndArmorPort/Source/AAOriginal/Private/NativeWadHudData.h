@@ -3,6 +3,7 @@
 #include "NativeWadTown.h"
 #include "NativeWadRules.h"
 #include "NativeWadScript.h"
+#include "NativeWadScenery.h"
 #include "NativeWadHudData.generated.h"
 
 class UMaterialInterface;
@@ -207,6 +208,7 @@ public:
     // Original cast/effect feedback samples, cooked independently of level scripts.
     UPROPERTY()
     TMap<int32, FWadSoundSample> SpellFeedbackSounds;
+    UPROPERTY() TMap<int32,FWadSceneryDefinition> ProjectileImpactArt;
 
     UPROPERTY()
     TMap<int32, FWadItemFeedbackDescriptor> ItemFeedback;

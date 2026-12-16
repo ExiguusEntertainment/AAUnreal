@@ -1,6 +1,31 @@
 #include "Misc/AutomationTest.h"
 #include "../../AAOriginal/Private/NativeWadObjectSupport.h"
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalFloorStackPush,"AAOriginal.WAD.Gameplay.FloorStackPush",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalFloorStackPush::RunTest(const FString&)
+{
+    using namespace NativeWadObjectSupport;
+    const auto Entry=[](int32 Id,double X,double Bottom,int32 Height,uint16 Attributes,bool OnFloor)
+    { FStackObject E;E.Object.Thing=Id;E.Object.XY={X,0};E.Object.Bottom=Bottom;E.Object.Height=Height;E.Object.Radius=5;E.Object.Attributes=Attributes;E.bOnFloor=OnFloor;return E; };
+    TArray<FStackObject> Stack={Entry(0,0,0,20,0,true),Entry(1,0,20,10,0,false),Entry(2,0,30,5,1,false),Entry(3,20,20,10,0,false)};
+    PushFloorStack(Stack,8.9);
+    TestEqual(TEXT("Floor movement uses original signed integer height"),Stack[0].Object.Bottom,8.0);
+    TestEqual(TEXT("Solid lower object pushes the next object"),Stack[1].Object.Bottom,28.0);
+    TestEqual(TEXT("Recursive stack includes passable item above solid supports"),Stack[2].Object.Bottom,38.0);
+    TestEqual(TEXT("Outside square footprint remains untouched"),Stack[3].Object.Bottom,20.0);
+    PushFloorStack(Stack,2);
+    TestEqual(TEXT("Lowering floor does not teleport a falling stack down"),Stack[0].Object.Bottom,8.0);
+    TArray<FStackObject> Passable={Entry(0,0,0,20,1,true),Entry(1,0,20,10,0,false)};
+    PushFloorStack(Passable,8);
+    TestEqual(TEXT("Passable objects are raised by floors"),Passable[0].Object.Bottom,8.0);
+    TestEqual(TEXT("Passable objects never recursively push another object"),Passable[1].Object.Bottom,20.0);
+    TArray<FStackObject> Degenerate={Entry(0,0,0,0,0,true),Entry(1,0,0,20,0,true)};
+    PushFloorStack(Degenerate,8);
+    TestTrue(TEXT("Zero-height and initially intersecting input terminates finitely"),FMath::IsFinite(Degenerate[1].Object.Bottom));
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalObjectSupportRules, "AAOriginal.WAD.Gameplay.ObjectSupportRules",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
@@ -119,6 +144,42 @@ bool FAAOriginalObjectSupportRuntime::RunTest(const FString& Parameters)
     Table->SetActorHiddenInGame(true);Book->UpdateSourceSupport();
     TestEqual(TEXT("Unavailable support is not used"),Book->GetSupportThingId(),INDEX_NONE);
     TestEqual(TEXT("Removal falls to floor retaining explicit edit"),Book->GetActorLocation().Z,26.5);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalFloorStackRuntime,"AAOriginal.WAD.Gameplay.FloorStackRuntime",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalFloorStackRuntime::RunTest(const FString&)
+{
+    using namespace AAOriginalObjectSupportRuntimeTests;
+    FFixture F;if(!F.Valid()) { return false; }
+    auto* Lower=F.Scene(10,{0,0},10,20);
+    auto* Upper=F.Scene(11,{0,0},10,10);Upper->SetSourceBottom(20);
+    auto* Item=F.Scene(12,{0,0},5,5,1);Item->SetSourceBottom(30);
+    F.Level->SetSectorFloorZ(0,8);
+    TestEqual(TEXT("Actual floor movement raises the solid lower prop"),Lower->GetActorLocation().Z,8.0);
+    TestEqual(TEXT("Normal sector API recursively raises the upper solid prop"),Upper->GetActorLocation().Z,28.0);
+    TestEqual(TEXT("A passable top item rides the physical support chain"),Item->GetActorLocation().Z,38.0);
+    for(int32 I=0;I<3;++I){Lower->Tick(0);Upper->Tick(0);Item->Tick(0);}
+    TestEqual(TEXT("Following mount ticks never double-add moving floor displacement"),Upper->GetActorLocation().Z,28.0);
+    TestEqual(TEXT("Support top includes the displaced stack height"),Upper->GetSourceSupportTop(),38.0);
+    F.Level->SetSectorFloorZ(0,12);
+    TestEqual(TEXT("A second floor motion preserves the stack's geometry"),Item->GetActorLocation().Z,42.0);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalCrushedFloorClamp,"AAOriginal.WAD.Gameplay.CrushedFloorClamp",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalCrushedFloorClamp::RunTest(const FString&)
+{
+    using namespace AAOriginalObjectSupportRuntimeTests;
+    FFixture F(30);if(!F.Valid()) { return false; }
+    auto* Crushed=F.Scene(1,{0,0},10,40);
+    F.Level->SetSectorFloorZ(0,10);
+    FVector2D Heights;F.Level->GetSectorSurfaceHeights(0,Heights);
+    TestEqual(TEXT("MAP.C stops a floor at an already-crushed object's source bottom"),Heights.X,0.0);
+    Crushed->Destroy();F.Level->SetSectorFloorZ(0,10);F.Level->GetSectorSurfaceHeights(0,Heights);
+    TestEqual(TEXT("Removing the crushed object permits the requested rise"),Heights.X,10.0);
     return true;
 }
 

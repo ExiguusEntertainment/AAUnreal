@@ -37,3 +37,31 @@ NativeWadObjectSupport::FResult NativeWadObjectSupport::Resolve(const FObject& M
     }
     return Result;
 }
+
+void NativeWadObjectSupport::PushFloorStack(TArray<FStackObject>& Objects, double Floor)
+{
+    Floor=FMath::FloorToDouble(Floor);
+    TSet<int32> Ancestors;
+    TFunction<void(int32,double)> Push=[&](int32 Index,double Bottom)
+    {
+        if(Ancestors.Contains(Index)) { return; } // Invalid intersecting stacks must not recurse forever.
+        auto& Moving=Objects[Index].Object;
+        Moving.Bottom=Bottom;
+        if((Moving.Attributes&0x0001)||Moving.Height<=0) { return; }
+        Ancestors.Add(Index);
+        const double Top=Bottom+Moving.Height;
+        for(int32 Other=0;Other<Objects.Num();++Other)
+        {
+            if(Other==Index||Ancestors.Contains(Other)) { continue; }
+            const auto& Candidate=Objects[Other].Object;
+            const double HalfWidth=Moving.Radius+Candidate.Radius;
+            if(FMath::Abs(FMath::FloorToDouble(Moving.XY.X)-FMath::FloorToDouble(Candidate.XY.X))>HalfWidth
+                ||FMath::Abs(FMath::FloorToDouble(Moving.XY.Y)-FMath::FloorToDouble(Candidate.XY.Y))>HalfWidth) { continue; }
+            const double CandidateBottom=FMath::FloorToDouble(Candidate.Bottom);
+            if(CandidateBottom<Top&&CandidateBottom+Candidate.Height>Bottom) { Push(Other,Top); }
+        }
+        Ancestors.Remove(Index);
+    };
+    for(int32 Index=0;Index<Objects.Num();++Index)
+    { if(Objects[Index].bOnFloor&&FMath::FloorToDouble(Objects[Index].Object.Bottom)<Floor) { Push(Index,Floor); } }
+}

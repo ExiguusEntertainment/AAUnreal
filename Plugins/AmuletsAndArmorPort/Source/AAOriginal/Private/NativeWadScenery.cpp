@@ -225,7 +225,17 @@ double ANativeWadScenery::GetSourceUnstackedMount() const
 double ANativeWadScenery::GetSourceSupportTop() const
 {
     if(Definition.Frames.IsEmpty()||Definition.Frames[0].Views.IsEmpty()){return GetSourceUnstackedMount();}
-    return GetSourceUnstackedMount()+(Definition.bHanging?0.0:Definition.Frames[0].Views[0].Size.Y);
+    return GetSourceUnstackedMount()+(Definition.bHanging?0.0:PickupSupportLift+Definition.Frames[0].Views[0].Size.Y);
+}
+
+void ANativeWadScenery::SetSourceBottom(double WorldBottom)
+{
+    if(!FMath::IsFinite(WorldBottom)||Definition.Frames.IsEmpty()||Definition.Frames[0].Views.IsEmpty()) { return; }
+    const double Anchor=WorldBottom+(Definition.bHanging?Definition.Frames[0].Views[0].Size.Y:0.0);
+    const double Current=GetSourceUnstackedMount()+(Definition.bHanging?0.0:PickupSupportLift);
+    MountOffset+=Anchor-Current;
+    FVector Position=GetActorLocation();Position.Z=Anchor;SetActorLocation(Position);
+    LastMountedZ=Anchor;bHasMountedZ=true;
 }
 
 void ANativeWadScenery::SetPickupSupportLift(double Lift)

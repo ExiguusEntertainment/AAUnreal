@@ -1,3 +1,5 @@
+#include "NativeWadImpact.h"
+#include "NativeWadSpellFeedback.h"
 #include "NativeWadEncounter.h"
 
 #include "Components/CapsuleComponent.h"
@@ -81,8 +83,8 @@ ANativeWadGuardian::ANativeWadGuardian()
 
 void FWadEncounterProfile::ApplySourceRules()
 {
-    // Older boss imports stored only these exact names. Recover their combat
-    // rules without rewriting saved source IDs, actor tags or unrelated AI.
+    // Older boss imports stored only these exact names. Recover their source
+    // rules without rewriting saved source IDs or actor/checkpoint tags.
     const int32 CombatType = SourceType == 0 && Name == TEXT("Exiguus") ? 1032
         : SourceType == 0 && Name == TEXT("Elymas") ? 50158 : SourceType;
     if (CombatType == 1032)
@@ -91,6 +93,14 @@ void FWadEncounterProfile::ApplySourceRules()
         ResistanceMask = DamageFlag(EProjectileDamage::Electricity) | DamageFlag(EProjectileDamage::Fire)
             | DamageFlag(EProjectileDamage::Poison);
         bResistsFire = true;
+        // CREDATA.H: combo fighter/archer flees strictly below hurtHealth.
+        // Its step is 10, not the 12 inherited by the old wizard importer.
+        RetreatHealth = 10000;
+        UpdateTicks = 7;
+        WalkSpeed = 10.0f * TicksPerSecond / (UpdateTicks + (UpdateTicks >> 1));
+        RegenPerUpdate = 0;
+        ChanceAttackCreature = 20;
+        ChanceContinueAttack = 5;
     }
     else if (CombatType == 50158)
     {
@@ -98,6 +108,10 @@ void FWadEncounterProfile::ApplySourceRules()
         MeleeDamageMask = NormalDamage | DamageFlag(EProjectileDamage::Piercing);
         ResistanceMask = DamageFlag(EProjectileDamage::Fire);
         bResistsFire = true;
+        UpdateTicks = 8;
+        RegenPerUpdate = 2;
+        ChanceAttackCreature = 20;
+        ChanceContinueAttack = 20;
     }
     else if (CombatType == 1025)
     {
@@ -112,26 +126,26 @@ void FWadEncounterProfile::ApplySourceRules()
     case 1002: MeleeDamageMask = SpecialDamageFlag(ESpecialDamage::Push); break; // Source Push: no player health damage.
     default: break;
     }
-    switch (SourceType)
+    switch (CombatType)
     {
     case 1003: case 1005: ChanceAttackCreature = 50; break;
     case 1006: case 1017: ChanceAttackCreature = 70; break;
     case 1008: case 1025: case 1033: case 1035: case 1036: ChanceAttackCreature = 10; break;
-    case 1009: case 1019: case 1023: case 1032: ChanceAttackCreature = 20; break;
+    case 1009: case 1019: case 1023: case 1032: case 50158: ChanceAttackCreature = 20; break;
     case 1011: case 1014: case 1020: ChanceAttackCreature = 25; break;
     case 1018: case 1022: ChanceAttackCreature = 40; break;
     case 1034: ChanceAttackCreature = 60; break;
     default: if (SourceType != 0) { ChanceAttackCreature = 0; } break;
     }
     // CREDATA.H chanceContinueAttack, used after the initial ten-second Berserk interval.
-    switch (SourceType)
+    switch (CombatType)
     {
     case 1003: ChanceContinueAttack = 50; break;
     case 1005: case 1006: case 1008: case 1009: case 1025: case 1033: case 1035: case 1036: ChanceContinueAttack = 10; break;
     case 1011: ChanceContinueAttack = 40; break;
     case 1014: case 1020: ChanceContinueAttack = 25; break;
     case 1017: ChanceContinueAttack = 60; break;
-    case 1018: ChanceContinueAttack = 20; break;
+    case 1018: case 50158: ChanceContinueAttack = 20; break;
     case 1019: ChanceContinueAttack = 15; break;
     case 1022: ChanceContinueAttack = 30; break;
     case 1023: case 1034: ChanceContinueAttack = 80; break;
@@ -488,6 +502,21 @@ void ANativeWadGuardian::Tick(float DeltaSeconds)
     const double Interval = (bRetreat ? UpdateTicks - (UpdateTicks >> 2) : UpdateTicks) / TicksPerSecond;
     const int32 Updates = FMath::FloorToInt(LogicTime / Interval);
     LogicTime -= Updates * Interval;
+    if (Updates > 0)
+    {
+        for (TActorIterator<ANativeWadLevel> Level(GetWorld()); Level; ++Level)
+        {
+            if (!Level->IsWadCharacterCrushed(*this)) { continue; }
+            // CRELOGIC.C checks crushing before navigation/regeneration on
+            // each source AI update, using that update's slowed/fleeing time.
+            // Native catch-up updates retain the same total damage budget.
+            const int32 SourceTicks = bRetreat ? UpdateTicks - (UpdateTicks >> 2) : UpdateTicks;
+            const int64 Injury = int64(Updates) * SourceTicks * 30;
+            TakeHit(int32(FMath::Min(Injury, int64(MAX_int32))), nullptr, NormalDamage);
+            if (IsDefeated()) { return; }
+            break;
+        }
+    }
     const int32 Recovery = FMath::Min(Updates * Profile.RegenPerUpdate, Profile.MaxHealth - Health);
     Health += Recovery;
     RegeneratedHealth += Recovery;
@@ -1016,6 +1045,7 @@ void ANativeWadGuardian::FireBolt(AActor& Target)
     if (ANativeWadBolt* Bolt = GetWorld()->SpawnActor<ANativeWadBolt>(Start, Direction.Rotation(), Parameters))
     {
         Bolt->Launch(Sprite->GetStaticMesh(), BoltMaterial, Direction * (30 * TicksPerSecond), Profile.BoltDamage);
+        Bolt->SetSourceProjectileType(Profile.SourceMissileType);
         Bolt->SetDamageType(EProjectileDamage(Profile.BoltElement));
         if (Profile.SourceMissileType == 886)
         {
@@ -1040,6 +1070,7 @@ void ANativeWadGuardian::FireBolt(AActor& Target)
             Bolt->SetHomingTarget(&Target);
             Bolt->SetBlastRadius(Homing->Radius);
             Bolt->SetDamageMask(Homing->DamageMask);
+            Bolt->SetSourceProjectileType(Homing->Type);
         }
         ++BoltsFired;
     }
@@ -1089,6 +1120,22 @@ void ANativeWadBolt::Tick(float DeltaSeconds)
         // payload also explodes nearby. Preserve existing review/telemetry counts.
         if (!Cast<ANativeWadPlayer>(Hit.GetActor()) && !Cast<ANativeWadGuardian>(Hit.GetActor()))
         { if (ANativeWadLevel* Level = ScriptTrap.Get()) { Level->CountBlockedScriptMissile(); } }
+        const auto Impact=GetWadProjectileImpact(SourceProjectileType);
+        if(Impact.Sound)
+        {
+            if(auto* Player=Cast<ANativeWadPlayer>(UGameplayStatics::GetPlayerPawn(this,0)))
+            { NativeWadSpellFeedback::FCue Cue;Cue.Sound=Impact.Sound;Cue.AreaRadius=800;NativeWadSpellFeedback::PresentAt(*Player,MakeArrayView(&Cue,1),Hit.Location); }
+            if(const auto* Catalog=UNativeWadHudData::LoadCatalog())
+            { if(const auto* Art=Catalog->ProjectileImpactArt.Find(Impact.ObjectType))
+              { if(auto* Visual=GetWorld()->SpawnActor<ANativeWadImpact>(Hit.Location+FVector(0,0,Impact.ZOffset),FRotator::ZeroRotator)) { Visual->Configure(Sprite->GetStaticMesh(),*Art); } }
+              if(Impact.ObjectType==98)
+              { if(const auto* Flame=Catalog->ProjectileImpactArt.Find(85))
+                { for(int32 Index=0;Index<3;++Index)
+                  { if(auto* Visual=GetWorld()->SpawnActor<ANativeWadImpact>(Hit.Location,FRotator::ZeroRotator))
+                    { Visual->Configure(Sprite->GetStaticMesh(),*Flame);
+                      Visual->ConfigureFlame(ANativeWadImpact::SourceShrapnelVelocity(FMath::RandRange(0,32767),FMath::RandRange(0,32767),FMath::RandRange(0,32767),FMath::RandRange(0,32767),FMath::RandRange(0,32767))); } } } }
+            }
+        }
         if (BlastRadius > 0.0f)
         {
             ApplyBlast(Hit.Location);
@@ -1283,7 +1330,7 @@ void ANativeWadPickup::Destroyed()
 void ANativeWadPickup::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
-    UpdateSourceSupport();
+    if(!ThrowVelocity.IsNearlyZero()){AdvanceThrow(DeltaSeconds);}else{UpdateSourceSupport();}
     if (!Scenery)
     {
         FacePlayer(*Sprite);

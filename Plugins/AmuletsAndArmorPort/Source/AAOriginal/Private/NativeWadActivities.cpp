@@ -877,6 +877,7 @@ void ANativeWadLevel::LaunchActivityMissile(const FWadScriptCommand& Command)
         {
             Missile->SetBlastRadius(Projectile->Radius);
             Missile->SetDamageMask(Projectile->DamageMask);
+            Missile->SetSourceProjectileType(Projectile->Type);
         }
         ++ScriptMissileCount;
         ++ScriptMissilesByType.FindOrAdd(Command.Target);

@@ -1,3 +1,4 @@
+#include "NativeWadParityUIReview.h"
 #include "Modules/ModuleManager.h"
 #include "CoreMinimal.h"
 #include "Engine/Engine.h"
@@ -1214,6 +1215,15 @@ public:
             UE_LOG(LogTemp, Display, TEXT("Native WAD acid environment refresh finished"));
             return true;
         }
+        else if (FParse::Command(&Cmd, TEXT("AA.REFRESHNATIVEWADMAPBEHAVIORS")))
+        {
+            const FString WadPath=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            const FString MapName=SanitizeMapMarker(FParse::Token(Cmd,false));
+            const FString Package=FParse::Token(Cmd,false);
+            if(!UDoomWadLoader::LoadDoomWadMap(WadPath,MapName)||!RefreshNativeWadMapBehaviors(Package,WadPath,Ar))
+            { UE_LOG(LogTemp,Error,TEXT("Map behavior refresh failed: %s"),*MapName); }
+            return true;
+        }
         else if (FParse::Command(&Cmd, TEXT("AA.REFRESHNATIVEWADTERRAINFRICTION")))
         {
             const FString WadPath = ResolvePathOrProjectRelative(FParse::Token(Cmd, false));
@@ -1421,6 +1431,8 @@ public:
                 {
                     bStarted=StartNativeWadTownLoopReview(InWorld,Output,Review);
                 }
+                else if (Review==TEXT("parityui")||Review==TEXT("parityuireload"))
+                { bStarted=StartNativeWadParityUIReview(InWorld,Output,Review==TEXT("parityuireload")); }
                 else if (Review.StartsWith(TEXT("equipmentmapping")) || Review.StartsWith(TEXT("equipmenttraction")))
                 {
                     bStarted = StartNativeWadEquipmentJourneyReview(InWorld, Output, Review);

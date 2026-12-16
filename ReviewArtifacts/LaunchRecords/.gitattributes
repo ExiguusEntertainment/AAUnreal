@@ -1,2 +1,3 @@
 Loop13-Paladin-Full-20261214-12-*.json -text whitespace=cr-at-eol
 SourceParity-*.json -text whitespace=cr-at-eol
+ParityRound-*.json -text whitespace=cr-at-eol

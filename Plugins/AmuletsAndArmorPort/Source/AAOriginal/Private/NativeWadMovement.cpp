@@ -6,6 +6,48 @@
 #include "Engine/World.h"
 #include "NativeWadLevel.h"
 #include "NativeWadPlayer.h"
+#include "EngineUtils.h"
+
+bool NativeWadMovementRules::ConstrainVirtualCeiling(ANativeWadPlayer& Player,const ANativeWadLevel& Level,
+    const FVector& OldLocation,FVector& Velocity)
+{
+    if(Level.SourceCeilingLimits.IsEmpty()) { return false; }
+    const auto* Capsule=Player.GetCapsuleComponent();
+    TArray<int32> Footprint;Level.GetOverlappingWadSectors(Player.GetActorLocation(),Capsule->GetScaledCapsuleRadius(),Footprint);
+    double Ceiling=DBL_MAX,Floor=-DBL_MAX;
+    for(int32 Sector:Footprint)
+    {
+        FVector2D Heights;if(!Level.GetSectorSurfaceHeights(Sector,Heights)) { continue; }
+        Floor=FMath::Max(Floor,Level.GetWalkingHeight(Sector));
+        if(Level.SourceCeilingLimits.Contains(Sector)) { Ceiling=FMath::Min(Ceiling,Level.GetSourceMovementCeiling(Sector)); }
+    }
+    if(Ceiling==DBL_MAX) { return false; }
+    const double Bottom=FMath::FloorToDouble(Player.GetActorLocation().Z-Level.GetActorLocation().Z-Capsule->GetScaledCapsuleHalfHeight());
+    if(Bottom+60.0<=Ceiling) { return false; }
+    if(Floor+60.0>Ceiling)
+    {
+        // Reject entry into a virtual volume which cannot contain the original
+        // player, rather than putting his capsule below the sector's floor.
+        Player.SetActorLocation(OldLocation,false,nullptr,ETeleportType::TeleportPhysics);
+        Velocity=FVector::ZeroVector;
+    }
+    else
+    {
+        FVector Position=Player.GetActorLocation();
+        Position.Z=Level.GetActorLocation().Z+Ceiling-60.0+Capsule->GetScaledCapsuleHalfHeight();
+        Player.SetActorLocation(Position,false,nullptr,ETeleportType::TeleportPhysics);
+        Velocity.Z=FMath::Min(0.0,Velocity.Z);
+    }
+    return true;
+}
+
+void UNativeWadMovement::OnMovementUpdated(float DeltaSeconds,const FVector& OldLocation,const FVector& OldVelocity)
+{
+    Super::OnMovementUpdated(DeltaSeconds,OldLocation,OldVelocity);
+    if(auto* Player=Cast<ANativeWadPlayer>(CharacterOwner))
+    { for(TActorIterator<ANativeWadLevel> Level(GetWorld());Level;++Level)
+      { if(NativeWadMovementRules::ConstrainVirtualCeiling(*Player,**Level,OldLocation,Velocity)) { break; } } }
+}
 
 void UNativeWadMovement::PhysFalling(float DeltaTime, int32 Iterations)
 {

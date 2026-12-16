@@ -314,7 +314,7 @@ private:
 };
 
 UCLASS()
-class ANativeWadBolt : public AActor
+class AAORIGINAL_API ANativeWadBolt : public AActor
 {
     GENERATED_BODY()
 
@@ -324,6 +324,7 @@ public:
         EWadBoltEffect Effect = EWadBoltEffect::Damage, ANativeWadLevel* ScriptLevel = nullptr);
     void SetHomingTarget(AActor* Target) { HomingTarget = Target; }
     void SetBlastRadius(float Radius) { BlastRadius = Radius; }
+    void SetSourceProjectileType(int32 Type) { SourceProjectileType=Type; }
     void SetDamageType(NativeWadRules::EProjectileDamage Element)
     {
         SetDamageMask(NativeWadRules::NormalDamage | NativeWadRules::DamageFlag(Element));
@@ -340,6 +341,7 @@ private:
     TObjectPtr<UStaticMeshComponent> Sprite;
 
     FVector Velocity = FVector::ZeroVector;
+    int32 SourceProjectileType=0;
     float BlastRadius = 0.0f;
     uint8 DamageMask = NativeWadRules::NormalDamage;
     int32 Damage = 0;
@@ -394,6 +396,11 @@ public:
     UFUNCTION(BlueprintPure,Category="WAD|Pickups")
     double GetSupportLift() const { return SupportLift; }
     void UpdateSourceSupport();
+    void StartThrow(ANativeWadLevel& Level,const FVector& Velocity,double Phase=0);
+    void AdvanceThrow(float DeltaSeconds);
+    FVector GetThrowVelocity() const {return ThrowVelocity;}
+    double GetThrowPhase() const {return ThrowPhase;}
+
 
 private:
     friend struct FAAWadNativeImport; // Bounded editor art migration preserves actor/state identity.
@@ -418,6 +425,9 @@ private:
     uint16 AccessoryData = 0;
     bool bCollectionCommitted = false;
     bool bDropped = false;
+    TWeakObjectPtr<ANativeWadLevel> ThrowLevel;
+    FVector ThrowVelocity=FVector::ZeroVector;
+    double ThrowPhase=0;
     UPROPERTY() uint16 SourceMoveAttributes=0;
     bool bSourceSupportCached=false;
     bool bInitialSourceSupport=true;

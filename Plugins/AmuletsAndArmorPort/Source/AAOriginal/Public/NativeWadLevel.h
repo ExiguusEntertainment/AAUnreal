@@ -254,6 +254,11 @@ class AAORIGINAL_API ANativeWadLevel : public AActor
 public:
     ANativeWadLevel();
     virtual void BeginPlay() override;
+    void InitializeSourceCeilingLimits();
+    double GetSourceMovementCeiling(int32 Sector) const;
+    UFUNCTION(BlueprintPure,Category="WAD|Runtime")
+    FString DescribeSourceMapBehaviors() const;
+    UPROPERTY() TMap<int32,double> SourceCeilingLimits;
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
     virtual void Tick(float DeltaSeconds) override;
 
@@ -599,6 +604,7 @@ private:
     double SourceLastMilliseconds = 0.0;
     FString SourceLightingError;
     FString SourceRestoredDigest;
+    bool bRestoringCheckpointGeometry=false;
 
 
     TArray<TArray<int32>> LightingNeighbors;

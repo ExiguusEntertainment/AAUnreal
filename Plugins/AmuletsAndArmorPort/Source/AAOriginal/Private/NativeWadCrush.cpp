@@ -3,9 +3,12 @@
 #include "NativeWadEncounter.h"
 #include "NativeWadScenery.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/Character.h"
+#include "NativeWadObjectSupport.h"
+#include "NativeWadHudData.h"
 
 namespace
 {
@@ -143,6 +146,7 @@ bool ANativeWadLevel::IsActivityCrushObstructed(int32 Sector,double NewHeight,bo
         const auto* Capsule=It->GetCapsuleComponent();
         if(!Capsule||It->IsHidden()||!It->GetActorEnableCollision()
             ||Capsule->GetCollisionEnabled()==ECollisionEnabled::NoCollision) { continue; }
+        if(const auto* Player=Cast<ANativeWadPlayer>(*It);Player&&Player->IsDefeated()) { continue; }
         const double Bottom=Map.InverseTransformPosition(It->GetActorLocation()-FVector(0,0,Capsule->GetScaledCapsuleHalfHeight())).Z;
         if(WouldCrush(It->GetActorLocation(),Capsule->GetScaledCapsuleRadius(),Bottom,CharacterSourceHeight(**It,Map))) { return true; }
     }
@@ -154,6 +158,17 @@ bool ANativeWadLevel::IsActivityCrushObstructed(int32 Sector,double NewHeight,bo
         const double Bottom=Map.InverseTransformPosition(FVector(It->GetActorLocation().X,It->GetActorLocation().Y,
             It->GetSourceSupportTop()-Height)).Z;
         if(WouldCrush(It->GetActorLocation(),Definition.Radius,Bottom,Height)) { return true; }
+    }
+    if(const auto* Catalog=UNativeWadHudData::LoadCatalog())
+    {
+        for(TActorIterator<ANativeWadPickup> It(GetWorld());It;++It)
+        {
+            if(It->IsHidden()||!It->IsAvailable()||It->GetSourceScenery()) { continue; }
+            const auto* D=Catalog->ItemDetails.Find(It->GetItemType());
+            if(!D||(D->WorldAttributes&0x0001)||D->SpriteSize.Y<=0) { continue; }
+            const double Bottom=Map.InverseTransformPosition(It->GetActorLocation()-FVector(0,0,D->SpriteSize.Y*0.5)).Z;
+            if(WouldCrush(It->GetActorLocation(),D->WorldRadius,Bottom,D->SpriteSize.Y)) { return true; }
+        }
     }
     return false;
 }
@@ -169,4 +184,101 @@ void ANativeWadPlayer::AdvanceWadCrushDamage(const ANativeWadLevel& Level,double
     // Keep fractional frame time until a real source tick, with no minimum
     // invented frame damage and no bypass of armor, effects or normal defeat.
     if(WholeTicks>0) { ReceiveTypedHit(WholeTicks*30,NativeWadRules::NormalDamage); }
+}
+
+void NativeWadObjectSupport::PushFloorObjects(ANativeWadLevel& Level,int32 Sector,double Floor)
+{
+    UWorld* World=Level.GetWorld();if(!World) { return; }
+    struct FActorObject { AActor* Actor; double OriginalBottom; double AnchorOffset; };
+    TArray<FActorObject> Actors;
+    TArray<FStackObject> Objects;
+    const FTransform Map=Level.GetActorTransform();
+    FBox2D SectorBounds(ForceInit);
+    if(Level.GetSectors().IsValidIndex(Sector))
+    { const auto& S=Level.GetSectors()[Sector];for(const auto& P:S.RepairedBoundaryPoints) { SectorBounds+=FVector2D(double(P.X),double(P.Y)); }
+      if(!SectorBounds.bIsValid) { for(const auto& P:S.RepairedBoundary) { SectorBounds+=FVector2D(double(P.X),double(P.Y)); } } }
+    const auto Add=[&](AActor& Actor,double Bottom,double Height,int32 Radius,uint16 Attributes,bool Hanging,bool AlreadyCarried=false)
+    {
+        if(Actor.IsHidden()||Height<=0) { return; }
+        auto& Entry=Objects.AddDefaulted_GetRef();
+        Entry.Object.XY=FVector2D(Map.InverseTransformPosition(Actor.GetActorLocation()));
+        Entry.Object.Bottom=FMath::FloorToDouble(Map.InverseTransformPosition(FVector(Actor.GetActorLocation().X,Actor.GetActorLocation().Y,Bottom)).Z);
+        Entry.Object.Height=int32(Height);Entry.Object.Radius=Radius;Entry.Object.Attributes=Attributes;
+        if(!Hanging&&!AlreadyCarried&&(!SectorBounds.bIsValid||SectorBounds.ExpandBy(Radius).IsInsideOrOn(Entry.Object.XY)))
+        { TArray<int32> Footprint;Level.GetOverlappingWadSectors(Actor.GetActorLocation(),Radius,Footprint);Entry.bOnFloor=Footprint.Contains(Sector); }
+        Actors.Add({&Actor,Entry.Object.Bottom,Actor.GetActorLocation().Z-Bottom});
+    };
+    for(TActorIterator<ANativeWadScenery> It(World);It;++It)
+    {
+        const auto& D=It->GetSceneryDefinition();if(D.Frames.IsEmpty()||D.Frames[0].Views.IsEmpty()) { continue; }
+        const double Height=D.Frames[0].Views[0].Size.Y;
+        // Read the actual pre-update anchor: the floor mesh has moved already,
+        // but scenery elevation has not yet ticked to the new floor.
+        Add(**It,It->GetActorLocation().Z-(D.bHanging?Height:0.0),Height,D.Radius,D.SourceAttributes,D.bHanging);
+    }
+    for(TActorIterator<ACharacter> It(World);It;++It)
+    {
+        const auto* C=It->GetCapsuleComponent();
+        if(!C||!It->GetActorEnableCollision()||C->GetCollisionEnabled()==ECollisionEnabled::NoCollision) { continue; }
+        if(const auto* Player=Cast<ANativeWadPlayer>(*It);Player&&Player->IsDefeated()) { continue; }
+        Add(**It,It->GetActorLocation().Z-C->GetScaledCapsuleHalfHeight(),CharacterSourceHeight(**It,Map),int32(C->GetScaledCapsuleRadius()),0,false);
+    }
+    if(const auto* Catalog=UNativeWadHudData::LoadCatalog())
+    {
+        for(TActorIterator<ANativeWadPickup> It(World);It;++It)
+        {
+            if(!It->IsAvailable()||It->GetSourceScenery()) { continue; }
+            if(const auto* D=Catalog->ItemDetails.Find(It->GetItemType()))
+            {
+                // Settled drops already followed this floor through their UE
+                // attachment. Keep them as stack targets without lifting twice.
+                const auto* Parent=It->GetRootComponent()?It->GetRootComponent()->GetAttachParent():nullptr;
+                const bool Carried=Level.GetSectors().IsValidIndex(Sector)&&Parent==Level.GetSectors()[Sector].Floor.Get();
+                Add(**It,It->GetActorLocation().Z-D->SpriteSize.Y*0.5,D->SpriteSize.Y,D->WorldRadius,D->WorldAttributes,It->IsSourceHanging(),Carried);
+            }
+        }
+    }
+    PushFloorStack(Objects,Floor);
+    for(int32 Index=0;Index<Objects.Num();++Index)
+    {
+        const double Bottom=Objects[Index].Object.Bottom;
+        if(Bottom==Actors[Index].OriginalBottom) { continue; }
+        AActor* Actor=Actors[Index].Actor;
+        const double WorldBottom=Map.TransformPosition(FVector(Objects[Index].Object.XY,Bottom)).Z;
+        if(auto* Scene=Cast<ANativeWadScenery>(Actor)) { Scene->SetSourceBottom(WorldBottom); }
+        else { FVector Position=Actor->GetActorLocation();Position.Z=WorldBottom+Actors[Index].AnchorOffset;Actor->SetActorLocation(Position,false,nullptr,ETeleportType::TeleportPhysics); }
+    }
+}
+
+double NativeWadObjectSupport::ClampCrushedFloor(const ANativeWadLevel& Level,int32 Sector,double Floor)
+{
+    FVector2D Heights;if(!Level.GetSectorSurfaceHeights(Sector,Heights)) { return Floor; }
+    const FTransform Map=Level.GetActorTransform();
+    const double Ceiling=FMath::FloorToDouble(Heights.Y);
+    const auto Check=[&](const AActor& Actor,double WorldBottom,double Height,double Radius)
+    {
+        if(Actor.IsHidden()) { return; }
+        const double Bottom=FMath::FloorToDouble(Map.InverseTransformPosition(FVector(Actor.GetActorLocation().X,Actor.GetActorLocation().Y,WorldBottom)).Z);
+        if(Bottom+Height<=Ceiling||Bottom>=Floor) { return; }
+        TArray<int32> Footprint;Level.GetOverlappingWadSectors(Actor.GetActorLocation(),Radius,Footprint);
+        if(Footprint.Contains(Sector)) { Floor=Bottom; }
+    };
+    for(TActorIterator<ACharacter> It(Level.GetWorld());It;++It)
+    {
+        const auto* C=It->GetCapsuleComponent();if(!C||!It->GetActorEnableCollision()||C->GetCollisionEnabled()==ECollisionEnabled::NoCollision) { continue; }
+        if(const auto* Player=Cast<ANativeWadPlayer>(*It);Player&&Player->IsDefeated()) { continue; }
+        Check(**It,It->GetActorLocation().Z-C->GetScaledCapsuleHalfHeight(),CharacterSourceHeight(**It,Map),C->GetScaledCapsuleRadius());
+    }
+    for(TActorIterator<ANativeWadScenery> It(Level.GetWorld());It;++It)
+    {
+        const auto& D=It->GetSceneryDefinition();if(D.Frames.IsEmpty()||D.Frames[0].Views.IsEmpty()) { continue; }
+        const double Height=D.Frames[0].Views[0].Size.Y;
+        Check(**It,It->GetActorLocation().Z-(D.bHanging?Height:0.0),Height,D.Radius);
+    }
+    if(const auto* Catalog=UNativeWadHudData::LoadCatalog())
+    { for(TActorIterator<ANativeWadPickup> It(Level.GetWorld());It;++It)
+      { if(!It->IsAvailable()||It->GetSourceScenery()) { continue; }
+        if(const auto* D=Catalog->ItemDetails.Find(It->GetItemType()))
+        { Check(**It,It->GetActorLocation().Z-D->SpriteSize.Y*0.5,D->SpriteSize.Y,D->WorldRadius); } } }
+    return Floor;
 }

@@ -150,4 +150,34 @@ bool FAATownLedger::RunTest(const FString& Parameters)
     TestTrue(TEXT("empty enabled session validates final dismissal with no transactions"),ValidateJson(*CaptureJson(*F.World),Error));
     return true;
 }
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalInnLedger,"AAOriginal.WAD.Town.PaidInnLedger",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalInnLedger::RunTest(const FString& Parameters)
+{
+    using namespace NativeWadTownLedger;
+    AATownLedgerTests::FFixture F;if(!F.Valid()){return false;}
+    // Declared fixture funds cover each source room once; not earned campaign proof.
+    F.Travel->Quest.SetWalletCopper(3200);
+    Begin(*F.World);
+    const TArray<int32> Items=F.Player->GetCarriedItems();
+    for(int32 Room=0;Room<4;++Room)
+    {if(!TestTrue(TEXT("Each source room can be paid through production Inn action"),F.Player->RentWadRoom(Room))){return false;}}
+    TestEqual(TEXT("Source paid rooms spend 200+1000+2000 copper"),F.Travel->Quest.GetWalletCopper(),int64(0));
+    TestFalse(TEXT("Unaffordable suite refuses"),F.Player->RentWadRoom(3));
+    TestFalse(TEXT("Invalid room refuses"),F.Player->RentWadRoom(4));
+    TestTrue(TEXT("Inn retains all owned items"),Items==F.Player->GetCarriedItems());
+    auto Proof=CaptureJson(*F.World);FString Error;
+    TestTrue(TEXT("Paid Inn rows and refusals validate"),ValidateJson(*Proof,Error));
+    TestEqual(TEXT("Inn recorder captures all six attempts"),Revision(*F.World),6);
+    auto Changed=AATownLedgerTests::Copy(Proof);
+    Changed->GetArrayField(TEXT("rows"))[1]->AsObject()->SetNumberField(TEXT("source_unit_price"),199);
+    TestFalse(TEXT("One-copper Inn price substitution rejected"),ValidateJson(*Changed,Error));
+    Changed=AATownLedgerTests::Copy(Proof);
+    Changed->GetArrayField(TEXT("rows"))[2]->AsObject()->GetObjectField(TEXT("after"))->SetNumberField(TEXT("bank"),501);
+    TestFalse(TEXT("Inn cannot create bank money"),ValidateJson(*Changed,Error));
+    Changed=AATownLedgerTests::Copy(Proof);
+    Changed->GetArrayField(TEXT("rows"))[4]->AsObject()->SetBoolField(TEXT("accepted"),true);
+    TestFalse(TEXT("Unpaid suite cannot be reported accepted"),ValidateJson(*Changed,Error));
+    return true;
+}
 #endif

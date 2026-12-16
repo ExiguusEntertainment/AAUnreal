@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+class ANativeWadLevel;
 
 namespace NativeWadObjectSupport
 {
@@ -27,4 +28,15 @@ namespace NativeWadObjectSupport
     // reposition supports or invent chains. RAISED's separate +32 is caller-owned.
     AAORIGINAL_API FResult Resolve(const FObject& Moving, TConstArrayView<FObject> Candidates,
         double Floor, double Ceiling, bool bInitialSentinel = false);
+
+    struct FStackObject
+    {
+        FObject Object;
+        bool bOnFloor = false;
+    };
+    // MAP.C IMoveUpObjects/IMapPushUpObjects. Source integer coordinates and
+    // square footprints; passable objects can be lifted but cannot push others.
+    AAORIGINAL_API void PushFloorStack(TArray<FStackObject>& Objects, double Floor);
+    AAORIGINAL_API void PushFloorObjects(ANativeWadLevel& Level, int32 Sector, double Floor);
+    AAORIGINAL_API double ClampCrushedFloor(const ANativeWadLevel& Level,int32 Sector,double Floor);
 }

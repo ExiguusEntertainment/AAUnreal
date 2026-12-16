@@ -1,0 +1,23 @@
+{
+  "kind": "Derived implementation checkpoint summary, not fresh-campaign or rendered acceptance.",
+  "passed": true,
+  "automation_tests": 328,
+  "failed_tests": 0,
+  "native_process_exit": 0,
+  "editor_build": "EditorBuild08",
+  "game_build": "GameBuild02",
+  "map_refresh": "Refresh03",
+  "fresh_map_reload": "MapFresh01",
+  "maps": 11,
+  "authored_hazards": 77,
+  "earlier_failures_preserved": [
+    "EditorBuild01",
+    "EditorBuild02",
+    "EditorBuild03",
+    "EditorBuild05",
+    "Automation01 (320 pass, 8 fail)",
+    "Automation02 (327 pass, 1 fail)",
+    "Refresh01",
+    "Refresh02"
+  ]
+}

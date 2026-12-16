@@ -1,3 +1,4 @@
+#include "NativeWadOptions.h"
 #include "NativeWadItemFeedback.h"
 #include "NativeWadPlayer.h"
 #include "NativeWadPlayerVoice.h"
@@ -164,6 +165,7 @@ void ANativeWadPlayer::ReadTravelOptions(const FURL& URL)
     ReadStat(TEXT("WadXP="), Experience, 0, MAX_int32);
     ReadStat(TEXT("WadCasts="), SuccessfulCasts, 0, MAX_int32);
     ReadStat(TEXT("WadPoison="), PoisonLevel, 0, MAX_int16);
+    int32 SavedAcid=0;ReadStat(TEXT("WadAcidCount="),SavedAcid,0,MAX_uint16);AcidDamageCount=uint16(SavedAcid);
     SelectedAmmo = 0;
     FMemory::Memzero(AmmoReserve);
     ReadStat(TEXT("WadAmmo="), SelectedAmmo, 0, UE_ARRAY_COUNT(CrossbowAmmo) - 1);
@@ -360,23 +362,23 @@ void ANativeWadPlayer::SetupPlayerInputComponent(UInputComponent* Input)
     }
     for (const FKey Key : {EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Seven})
     { Input->BindKey(Key, IE_Pressed, this, &ANativeWadPlayer::MagicMapCommand); }
-    Input->BindKey(EKeys::E, IE_Pressed, this, &ANativeWadPlayer::UsePressed);
+    Input->BindKey(NativeWadOptions::GetGameplayKey(TEXT("Use")), IE_Pressed, this, &ANativeWadPlayer::UsePressed);
     Input->BindKey(EKeys::F5, IE_Pressed, this, &ANativeWadPlayer::WadSave);
     Input->BindKey(EKeys::F9, IE_Pressed, this, &ANativeWadPlayer::WadLoad);
     Input->BindKey(EKeys::Escape, IE_Pressed, this, &ANativeWadPlayer::EscapePressed).bExecuteWhenPaused = true;
     Input->BindKey(EKeys::LeftMouseButton, IE_Pressed, this, &ANativeWadPlayer::ClickPressed).bExecuteWhenPaused = true;
-    Input->BindKey(EKeys::LeftControl, IE_Pressed, this, &ANativeWadPlayer::UseReadyHand);
+    Input->BindKey(NativeWadOptions::GetGameplayKey(TEXT("Attack")), IE_Pressed, this, &ANativeWadPlayer::UseReadyHand);
     Input->BindKey(FInputChord(EKeys::NumPadSeven, EModifierKey::Alt), IE_Pressed, this, &ANativeWadPlayer::ToggleInventory);
     Input->BindKey(FInputChord(EKeys::NumPadSix, EModifierKey::Alt), IE_Pressed, this, &ANativeWadPlayer::ToggleFinances);
-    Input->BindKey(EKeys::I, IE_Pressed, this, &ANativeWadPlayer::ToggleInventory);
-    Input->BindKey(EKeys::G, IE_Pressed, this, &ANativeWadPlayer::DropInventoryItem);
+    Input->BindKey(NativeWadOptions::GetGameplayKey(TEXT("Inventory")), IE_Pressed, this, &ANativeWadPlayer::ToggleInventory);
+    Input->BindKey(NativeWadOptions::GetGameplayKey(TEXT("Drop")), IE_Pressed, this, &ANativeWadPlayer::DropInventoryItem);
     Input->BindKey(EKeys::PageUp, IE_Pressed, this, &ANativeWadPlayer::ScrollMessagesUp);
     Input->BindKey(EKeys::PageDown, IE_Pressed, this, &ANativeWadPlayer::ScrollMessagesDown);
     Input->BindKey(EKeys::PageUp, IE_Repeat, this, &ANativeWadPlayer::ScrollMessagesUp);
     Input->BindKey(EKeys::PageDown, IE_Repeat, this, &ANativeWadPlayer::ScrollMessagesDown);
     Input->BindKey(EKeys::MouseScrollUp, IE_Pressed, this, &ANativeWadPlayer::InventoryPageUp);
     Input->BindKey(EKeys::MouseScrollDown, IE_Pressed, this, &ANativeWadPlayer::InventoryPageDown);
-    Input->BindKey(EKeys::Tab, IE_Pressed, this, &ANativeWadPlayer::ToggleMouseLook);
+    Input->BindKey(NativeWadOptions::GetGameplayKey(TEXT("MouseLook")), IE_Pressed, this, &ANativeWadPlayer::ToggleMouseLook);
     for (const FKey& Key : RuneKeys)
     {
         Input->BindKey(Key, IE_Pressed, this, &ANativeWadPlayer::EnterRuneKey);
@@ -440,12 +442,20 @@ void ANativeWadPlayer::Tick(float DeltaSeconds)
     }
     if (const APlayerController* Player = Cast<APlayerController>(GetController()); Player && Player->IsLocalController())
     {
+        if(!bInventoryOpen&&!IsDefeated())
+        {
+            const auto& Preferences=NativeWadOptions::GetGameplayPreferences();
+            const float Turn=float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("TurnRight"))))-float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("TurnLeft"))));
+            if(Turn!=0) { FRotator R=Player->GetControlRotation();R.Yaw+=Turn*Preferences.KeyboardTurnDegrees*DeltaSeconds;const_cast<APlayerController*>(Player)->SetControlRotation(R); }
+            if(Preferences.bHeadBob&&QuakeTime<=0&&GetCharacterMovement()->IsMovingOnGround())
+            { ViewCamera->AddAdditiveOffset(FTransform(FVector(0,0,FMath::Sin(GetWorld()->GetTimeSeconds()*12.0)*FMath::Min(2.0,GetVelocity().Size2D()/100.0))),0.0f); }
+        }
         // UPDATE.C continues EffectUpdate while dead. Timed ownership must not
         // freeze until revival, but a defeated pawn must remain immobile.
         TickItemStatuses(DeltaSeconds);
         if (IsDefeated()) { return; }
-        const float Forward = float(Player->IsInputKeyDown(EKeys::W)) - float(Player->IsInputKeyDown(EKeys::S));
-        const float Right = float(Player->IsInputKeyDown(EKeys::D)) - float(Player->IsInputKeyDown(EKeys::A));
+        const float Forward = float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("Forward")))) - float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("Backward"))));
+        const float Right = float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("StrafeRight")))) - float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("StrafeLeft"))));
         UCharacterMovementComponent* Movement = GetCharacterMovement();
         const bool bFlying = CanFly();
         if (bFlying && !Movement->IsFlying())
@@ -456,14 +466,14 @@ void ANativeWadPlayer::Tick(float DeltaSeconds)
         {
             Movement->SetMovementMode(MOVE_Falling);
         }
-        if (!bInventoryOpen && !IsParalyzed())
+        if (!bInventoryOpen)
         {
             MoveInViewDirection(Forward, Right);
         }
         if (bFlying)
         {
             // The original jump input thrusts upward while the effect is active.
-            const bool bAscending = !bInventoryOpen && !IsParalyzed() && Player->IsInputKeyDown(EKeys::SpaceBar);
+            const bool bAscending = !bInventoryOpen && Player->IsInputKeyDown(EKeys::SpaceBar);
             AddMovementInput(FVector::UpVector, bAscending ? 1.0f : -0.35f);
         }
         if (const ANativeWadLevel* Level = NativeLevel.Get())
@@ -622,6 +632,7 @@ FString ANativeWadPlayer::MakeTravelOptions() const
     }
     Options += FString::Printf(TEXT("?WadCreated=%d?WadRuneRules=1"), bWadCharacterCreated);
     Options += FString::Printf(TEXT("?WadMouseHand=%d"), SelectedInventorySlot);
+    Options+=FString::Printf(TEXT("?WadAcidCount=%d"),int32(AcidDamageCount));
     return Options;
 }
 
@@ -914,6 +925,7 @@ void ANativeWadPlayer::ReceiveTypedHit(int32 Damage, uint8 DamageMask)
     // STATS.C handles special controls before invulnerability, but blocks all
     // ordinary damage and its poison/mana/inventory side effects afterward.
     if (GetStatusPower(InvulnerableStatus) > 0) { return; }
+    ApplyAcidInventoryDamage(Damage,DamageMask);
     // The source rolls one of the six armor locations for electricity, including the shield hand.
     const int32 ArmorClass = DamageMask & DamageFlag(EProjectileDamage::Electricity)
         ? GetArmorClass(FMath::RandRange(0, EquipmentSlotCount - 1)) : 0;
@@ -938,8 +950,7 @@ void ANativeWadPlayer::ReceiveTrapParalysis()
     if (IsDefeated()) { return; }
     // Share the source incoming owner with Slow, while retaining the established freeze behavior.
     ApplyTimedEffect(FWadPlayerEffects::IncomingControlOwner, EWadTimedEffectKind::Paralysis, INDEX_NONE, 1, 10.0);
-    GetCharacterMovement()->StopMovementImmediately();
-    ConsumeMovementInputVector();
+
     ShowInteractionMessage(TEXT("Paralyzed"));
 }
 
@@ -956,7 +967,7 @@ int32 ANativeWadPlayer::GetWadJumpPower() const
 bool ANativeWadPlayer::TryWadLeap(int32 ExtraPower)
 {
     UCharacterMovementComponent* Movement = GetCharacterMovement();
-    if (IsDefeated() || bInventoryOpen || IsParalyzed() || ExtraPower < 0 || ExtraPower > 28000
+    if (IsDefeated() || bInventoryOpen || ExtraPower < 0 || ExtraPower > 28000
         || (!Movement->IsMovingOnGround() && !CanFly())) { return false; }
     const uint16 Power = SourceLeapPower(GetWadJumpPower(), ExtraPower);
     Movement->JumpZVelocity = float(SourceVerticalSpeed(Power));
@@ -973,7 +984,7 @@ bool ANativeWadPlayer::TryWadLeap(int32 ExtraPower)
 
 bool ANativeWadPlayer::BlinkWadForward(int32 Distance)
 {
-    if (IsDefeated() || bInventoryOpen || IsParalyzed() || Distance <= 0 || Distance > 28000) { return false; }
+    if (IsDefeated() || bInventoryOpen || Distance <= 0 || Distance > 28000) { return false; }
     UCharacterMovementComponent* Movement = GetCharacterMovement();
     const FVector Before = GetActorLocation();
     const FVector Velocity = Movement->Velocity;
@@ -1423,4 +1434,11 @@ FString ANativeWadPlayer::GetCharacterTitle() const
     const auto* Catalog=UNativeWadHudData::LoadCatalog();
     const int32 Index=CharacterClass*20+FMath::Clamp(CharacterLevel-1,0,19);
     return Catalog&&Catalog->CharacterTitles.IsValidIndex(Index)?Catalog->CharacterTitles[Index]:FString();
+}
+
+void ANativeWadPlayer::RefreshWadKeyBindings()
+{
+    if(!InputComponent){return;}
+    InputComponent->KeyBindings.Reset();InputComponent->AxisKeyBindings.Reset();
+    SetupPlayerInputComponent(InputComponent);
 }

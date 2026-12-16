@@ -129,7 +129,8 @@ bool FAAOriginalSourceJumpMovement::RunTest(const FString& Parameters)
     Player->ReceiveTrapParalysis();
     Movement->SetMovementMode(MOVE_Walking);
     Fixture.Press(EKeys::SpaceBar);
-    TestEqual(TEXT("Paralysis still prevents an ordinary jump"), Movement->Velocity.Z, 0.0);
+    TestEqual(TEXT("Source paralysis reduces speed but does not forbid ordinary jump"), Movement->Velocity.Z, 328.125);
+    TestEqual(TEXT("Original -120 speed modifier clamps effective speed to ten"),Player->GetEffectiveAttribute(SpeedAttribute),10);
 
     FMovementSpellFixture Flying(CitizenClass, TEXT("1~spell:41,1,-1,1,30"));
     if (!TestTrue(TEXT("Flight jump fixture is ready"), Flying.Valid())) { return false; }
@@ -194,9 +195,9 @@ bool FAAOriginalSweptBlink::RunTest(const FString& Parameters)
     Player->BlinkWadForward(500);
     TestTrue(TEXT("Blink cannot pass a route blocked only at head height"), Player->GetActorLocation().X <= 99 && FMath::IsNearlyEqual(Player->GetActorLocation().Z, 60.0));
     Player->ReceiveTrapParalysis();
-    const FVector Before = Player->GetActorLocation();
-    TestFalse(TEXT("Paralysis prevents Blink movement"), Player->BlinkWadForward(500));
-    TestTrue(TEXT("A refused Blink leaves the pawn in place"), Player->GetActorLocation().Equals(Before));
+    Player->SetActorLocation(FVector(0,600,60),false,nullptr,ETeleportType::TeleportPhysics);
+    TestTrue(TEXT("Source speed modifier does not refuse a collision-clear Blink"),Player->BlinkWadForward(500));
+    TestTrue(TEXT("Blink still makes real forward progress during paralysis"),Player->GetActorLocation().X>0);
     return true;
 }
 
@@ -332,5 +333,31 @@ bool FAAOriginalSourceJumpArc::RunTest(const FString& Parameters)
     TestTrue(TEXT("Real collision movement reaches a source-scale ordinary jump apex"), Apex - Start > 41 && Apex - Start < 47);
     TestTrue(TEXT("The real jump falls back onto the physical floor"), bLanded);
     TestTrue(TEXT("Landing leaves the capsule above the floor"), Player->GetActorLocation().Z >= Player->CapsuleHalfHeight);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalParalysisCrossEffects,"AAOriginal.WAD.Gameplay.ParalysisCrossEffects",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalParalysisCrossEffects::RunTest(const FString&)
+{
+    using namespace NativeWadRules;
+    const FString SpeedOwner=FString::Printf(TEXT("1~spell:24,0,%d,25,30"),int32(SpeedStatus));
+    FMovementSpellFixture F(CitizenClass,*SpeedOwner);
+    if(!TestTrue(TEXT("Declared controlled speed effect fixture"),F.Valid())) { return false; }
+    auto* P=F.Player;
+    TestEqual(TEXT("Independent positive speed effect"),P->GetStatusPower(SpeedStatus),25);
+    P->ReceiveTrapParalysis();
+    TestEqual(TEXT("Paralysis adds source -120 to other owners"),P->GetStatusPower(SpeedStatus),-95);
+    TestEqual(TEXT("Source effective speed clamps at ten"),P->GetEffectiveAttribute(SpeedAttribute),10);
+    P->ReceiveTypedHit(1,SpecialDamageFlag(ESpecialDamage::Slow));
+    TestFalse(TEXT("Slow replaces shared paralysis owner"),P->IsParalyzed());
+    TestEqual(TEXT("New Slow retains independent speed owner"),P->GetStatusPower(SpeedStatus),5);
+    P->ReceiveTrapParalysis();P->Tick(10.1f);
+    TestFalse(TEXT("Paralysis expires on its source duration"),P->IsParalyzed());
+    TestEqual(TEXT("Other owner survives paralysis expiry"),P->GetStatusPower(SpeedStatus),25);
+    FMovementSpellFixture Legacy(CitizenClass,TEXT("1~control:incoming,5,-1,1,7"));
+    if(!TestTrue(TEXT("Legacy saved paralysis fixture"),Legacy.Valid())) { return false; }
+    TestTrue(TEXT("Previously saved paralysis kind remains readable"),Legacy.Player->IsParalyzed());
+    TestEqual(TEXT("Legacy saved kind now applies source speed rather than freeze"),Legacy.Player->GetStatusPower(SpeedStatus),-120);
     return true;
 }

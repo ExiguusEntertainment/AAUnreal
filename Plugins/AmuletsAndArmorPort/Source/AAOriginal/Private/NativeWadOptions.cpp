@@ -13,6 +13,12 @@ namespace NativeWadOptions
     {
         constexpr const TCHAR* Section = TEXT("AmuletsAndArmor.Audio");
         FAudioPreferences Preferences;
+        FGameplayPreferences Gameplay;
+        constexpr const TCHAR* GameSection=TEXT("AmuletsAndArmor.Controls");
+        const TArray<TPair<FName,FKey>> Defaults={
+            {TEXT("Forward"),EKeys::W},{TEXT("Backward"),EKeys::S},{TEXT("StrafeLeft"),EKeys::A},{TEXT("StrafeRight"),EKeys::D},
+            {TEXT("TurnLeft"),EKeys::Left},{TEXT("TurnRight"),EKeys::Right},{TEXT("Attack"),EKeys::LeftControl},
+            {TEXT("Use"),EKeys::E},{TEXT("Inventory"),EKeys::I},{TEXT("MouseLook"),EKeys::Tab},{TEXT("Drop"),EKeys::G}};
         FString LoadedIni;
         bool bPreferencesNeedWrite = false;
         struct FTrackedAudio { EAudioChannel Channel; float AuthoredVolume; };
@@ -25,6 +31,12 @@ namespace NativeWadOptions
             const FString Path = AudioSettingsPath();
             FConfigFile File;
             File.bCanSaveAllSections = true;
+            for(const auto& Entry:Defaults) {const FKey* Key=Gameplay.Keys.Find(Entry.Key);File.SetString(GameSection,*(TEXT("Key_")+Entry.Key.ToString()),*(Key?Key->ToString():Entry.Value.ToString()));}
+            File.SetBool(GameSection,TEXT("InvertMouse"),Gameplay.bInvertMouse);
+            File.SetBool(GameSection,TEXT("HeadBob"),Gameplay.bHeadBob);
+            File.SetBool(GameSection,TEXT("DyingDropsItems"),Gameplay.bDyingDropsItems);
+            File.SetFloat(GameSection,TEXT("MouseSensitivity"),Gameplay.MouseSensitivity);
+            File.SetFloat(GameSection,TEXT("KeyboardTurnDegrees"),Gameplay.KeyboardTurnDegrees);
             File.SetBool(Section, TEXT("MusicEnabled"), Preferences.bMusic);
             File.SetBool(Section, TEXT("EffectsEnabled"), Preferences.bEffects);
             File.SetFloat(Section, TEXT("MusicVolume"), Preferences.MusicVolume);
@@ -68,12 +80,21 @@ namespace NativeWadOptions
         {
             LoadedIni = Path;
             Preferences = FAudioPreferences();
+            Gameplay=FGameplayPreferences();
             bPreferencesNeedWrite = false;
             bool bMigrate = false;
             if (IFileManager::Get().FileExists(*Path))
             {
                 FConfigFile File;
                 File.Read(Path);
+                for(const auto& Entry:Defaults){FString Key;if(File.GetString(GameSection,*(TEXT("Key_")+Entry.Key.ToString()),Key)){Gameplay.Keys.Add(Entry.Key,FKey(FName(*Key)));}}
+                File.GetBool(GameSection,TEXT("InvertMouse"),Gameplay.bInvertMouse);
+                File.GetBool(GameSection,TEXT("HeadBob"),Gameplay.bHeadBob);
+                File.GetBool(GameSection,TEXT("DyingDropsItems"),Gameplay.bDyingDropsItems);
+                File.GetFloat(GameSection,TEXT("MouseSensitivity"),Gameplay.MouseSensitivity);
+                File.GetFloat(GameSection,TEXT("KeyboardTurnDegrees"),Gameplay.KeyboardTurnDegrees);
+                Gameplay.MouseSensitivity=FMath::IsFinite(Gameplay.MouseSensitivity)?FMath::Clamp(Gameplay.MouseSensitivity,0.25f,4.0f):1.0f;
+                Gameplay.KeyboardTurnDegrees=FMath::IsFinite(Gameplay.KeyboardTurnDegrees)?FMath::Clamp(Gameplay.KeyboardTurnDegrees,30.0f,360.0f):120.0f;
                 File.GetBool(Section, TEXT("MusicEnabled"), Preferences.bMusic);
                 File.GetBool(Section, TEXT("EffectsEnabled"), Preferences.bEffects);
                 File.GetFloat(Section, TEXT("MusicVolume"), Preferences.MusicVolume);
@@ -107,6 +128,37 @@ namespace NativeWadOptions
         Preferences = Value;
         WritePreferences();
         ApplyLive();
+    }
+
+    TArray<FName> GameplayActions()
+    {TArray<FName> Result;for(const auto& Entry:Defaults){Result.Add(Entry.Key);}return Result;}
+    FKey GetGameplayKey(FName Action)
+    {
+        GetAudioPreferences();
+        if(const FKey* Key=Gameplay.Keys.Find(Action)){return *Key;}
+        for(const auto& Entry:Defaults){if(Entry.Key==Action){return Entry.Value;}}
+        return FKey();
+    }
+    bool RebindGameplayKey(FName Action,FKey Key)
+    {
+        if(!GameplayActions().Contains(Action)||!Key.IsValid()||Key.IsAxis1D()||Key.IsAxis2D()||Key.IsAxis3D()
+            ||Key==EKeys::Escape||Key==EKeys::F1||Key==EKeys::F5||Key==EKeys::F9||Key.IsMouseButton()
+            ||Key.GetFName().ToString().StartsWith(TEXT("NumPad"))||Key==EKeys::Enter||Key==EKeys::BackSpace
+            ||Key==EKeys::PageUp||Key==EKeys::PageDown){return false;}
+        GetAudioPreferences();
+        // ESCMENU.C clears duplicate unmodified assignments before setting the new one.
+        for(const auto& Entry:Defaults){if(GetGameplayKey(Entry.Key)==Key){Gameplay.Keys.Add(Entry.Key,FKey());}}
+        Gameplay.Keys.Add(Action,Key);WritePreferences();return true;
+    }
+
+    const FGameplayPreferences& GetGameplayPreferences()
+    { GetAudioPreferences();return Gameplay; }
+    void SetGameplayPreferences(FGameplayPreferences Value)
+    {
+        GetAudioPreferences();
+        Value.MouseSensitivity=FMath::IsFinite(Value.MouseSensitivity)?FMath::Clamp(Value.MouseSensitivity,0.25f,4.0f):1.0f;
+        Value.KeyboardTurnDegrees=FMath::IsFinite(Value.KeyboardTurnDegrees)?FMath::Clamp(Value.KeyboardTurnDegrees,30.0f,360.0f):120.0f;
+        Gameplay=Value;WritePreferences();
     }
 
     float EffectiveVolume(EAudioChannel Channel, float AuthoredVolume)

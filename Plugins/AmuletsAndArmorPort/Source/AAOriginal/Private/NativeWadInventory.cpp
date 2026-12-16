@@ -1,3 +1,4 @@
+#include "NativeWadOptions.h"
 #include "NativeWadItemFeedback.h"
 #include "NativeWadDeathDrops.h"
 #include "NativeWadPlayer.h"
@@ -130,6 +131,9 @@ int32 ANativeWadPlayer::GetStatusPower(EItemStatus Status) const
         return Rules && CanUseWadItem(Type) && Rules->Status == Status && Rules->StatusTicks == 0 ? Rules->StatusPower : 0;
     };
     int32 Power = ItemStatusSeconds[Status] > 0.0 ? ItemStatusPower[Status] : 0;
+    // STATS.C paralysis shares Slow's owner but applies SPEED_MOD -120.
+    // Retain the legacy kind on disk while interpreting it as the source modifier.
+    if (Status == SpeedStatus && IsParalyzed()) { Power -= 120; }
     TArray<int32, TInlineAllocator<1 + EquipmentSlotCount + JewelrySlotCount>> Owners;
     const auto AddOwner = [&](int32 Slot)
     {
@@ -666,7 +670,7 @@ void ANativeWadPlayer::UseReadyHand()
 void ANativeWadPlayer::FireCrossbow()
 {
     const double Now = GetWorld()->GetTimeSeconds();
-    if (IsParalyzed() || Now < NextMeleeTime)
+    if (Now < NextMeleeTime)
     {
         return;
     }
@@ -809,7 +813,7 @@ void ANativeWadPlayer::ReturnSelectedCoin()
 void ANativeWadPlayer::FireWand(const FWadWandProjectile& Projectile, int32 ManaCost)
 {
     const double Now = GetWorld()->GetTimeSeconds();
-    if (IsParalyzed() || Now < NextMeleeTime)
+    if (Now < NextMeleeTime)
     {
         return;
     }
@@ -864,6 +868,7 @@ bool ANativeWadPlayer::LaunchWadProjectile(const FWadWandProjectile& Projectile)
     }
     Bolt->SetBlastRadius(Projectile.Radius);
     Bolt->SetDamageMask(Projectile.DamageMask);
+    Bolt->SetSourceProjectileType(Projectile.Type);
     return true;
 }
 
@@ -934,7 +939,7 @@ void ANativeWadPlayer::DropInventoryItem()
 {
     const int32 Slot = GetMouseHandItem() != 0 ? SelectedInventorySlot : ReadySlot;
     ANativeWadLevel* Level = NativeLevel.Get();
-    if (IsDefeated() || IsParalyzed() || !CarriedItems.IsValidIndex(Slot) || !Level || !GetCharacterMovement()->IsMovingOnGround())
+    if (IsDefeated() || !CarriedItems.IsValidIndex(Slot) || !Level || !GetCharacterMovement()->IsMovingOnGround())
     {
         return;
     }
@@ -968,6 +973,7 @@ void ANativeWadPlayer::DropInventoryItem()
 
 void ANativeWadPlayer::DropDefeatedItems()
 {
+    if(!NativeWadOptions::GetGameplayPreferences().bDyingDropsItems){return;}
     if(!EnsureCarriedObjectData()){return;}
     ANativeWadLevel* Level = NativeLevel.Get();
     if(!Level){return;}
@@ -1147,7 +1153,7 @@ void ANativeWadPlayer::LookYaw(float Axis)
 {
     if (bMouseLook)
     {
-        AddControllerYawInput(Axis);
+        AddControllerYawInput(Axis*NativeWadOptions::GetGameplayPreferences().MouseSensitivity);
     }
 }
 
@@ -1155,7 +1161,8 @@ void ANativeWadPlayer::LookPitch(float Axis)
 {
     if (bMouseLook)
     {
-        AddControllerPitchInput(-Axis);
+        const auto& Preferences=NativeWadOptions::GetGameplayPreferences();
+        AddControllerPitchInput(Axis*Preferences.MouseSensitivity*(Preferences.bInvertMouse?1.0f:-1.0f));
     }
 }
 

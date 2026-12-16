@@ -1,3 +1,4 @@
+#include "../../AAOriginal/Private/NativeWadOptions.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/ScopeExit.h"
 #include "Components/InputComponent.h"
@@ -17,6 +18,7 @@
 #include "../../AAOriginal/Private/NativeWadCheckpoint.h"
 #include "../../AAOriginal/Private/NativeWadHudData.h"
 #include "../../AAOriginal/Private/NativeWadTown.h"
+#include "Misc/Guid.h"
 
 namespace AAOriginalCarriedRuntimeTests
 {
@@ -318,5 +320,97 @@ bool FAAOriginalCarriedMetadataTown::RunTest(const FString& Parameters)
     if(!TestTrue(TEXT("Actual Bank selling removes that exact metadata row"),F.Player->TradeWadTownItem(Bought,true,true))){return false;}
     TestTrue(TEXT("Sale remapping preserves the original physical page and valid ownership"),F.Data(0,373,true,407)&&F.Player->HasValidCarriedObjectData());
     TestEqual(TEXT("Buy/sell roundtrip leaves the original item count"),F.Player->GetCarriedItems().Num(),Before);
+    return true;
+}
+
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalPhysicalJournalTransfer,"AAOriginal.WAD.Interface.PhysicalJournalTransfer",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalPhysicalJournalTransfer::RunTest(const FString& Parameters)
+{
+    using namespace AAOriginalCarriedRuntimeTests;
+    FCarriedDataFixture F(nullptr,false,true);if(!F.Valid()){return false;}
+    auto* P=F.Player;auto* T=F.Travel();const auto* Catalog=LoadObject<UNativeWadHudData>(nullptr,UNativeWadHudData::ObjectPath);
+    if(!T||!Catalog||!Catalog->JournalPageCatalog.Contains(407)||!Catalog->JournalPageCatalog.Contains(0)){return false;}
+    T->JournalPages.Add(407,Catalog->JournalPageCatalog.FindChecked(407));
+    T->JournalPages.Add(0,Catalog->JournalPageCatalog.FindChecked(0));
+    TestFalse(TEXT("Missing selected page cannot create a scroll"),P->TransferWadJournalPage(1023));
+    if(!TestTrue(TEXT("Withdrawal uses production ownership transfer"),P->TransferWadJournalPage(407))){return false;}
+    TestTrue(TEXT("Exactly page407 leaves journal and becomes held373 with explicit AccData"),
+        !T->JournalPages.Contains(407)&&T->JournalPages.Contains(0)&&P->GetMouseHandItem()==373&&F.Data(P->GetMouseHandSlot(),373,true,407));
+    const FString Slot=TEXT("PhysicalJournal-")+FGuid::NewGuid().ToString(EGuidFormats::Digits);
+    ON_SCOPE_EXIT{UGameplayStatics::DeleteGameInSlot(Slot,0);};
+    if(!TestTrue(TEXT("Withdrawn ownership saves to real checkpoint"),P->SaveWadCheckpoint(Slot))){return false;}
+    const auto* Save=static_cast<UNativeWadCheckpoint*>(UGameplayStatics::LoadGameFromSlot(Slot,0));
+    if(!Save){return false;}
+    TestTrue(TEXT("Saved journal excludes withdrawn page"),!Save->JournalPages.Contains(407)&&Save->JournalPages.Contains(0));
+    const FString Load=Save->LevelPackage+TEXT("?WadLoad=")+Slot;
+    P->Destroy();F.World->URL=FURL(nullptr,*Load,TRAVEL_Absolute);F.SpawnPlayer();P=F.Player;P->Tick(0.0f);
+    if(!TestTrue(TEXT("Fresh actor restores withdrawn page in same mouse hand"),P->HasRestoredWadCheckpoint()&&P->GetMouseHandItem()==373&&F.Data(P->GetMouseHandSlot(),373,true,407))){return false;}
+    if(!TestTrue(TEXT("Insertion uses held AccData rather than currently displayed page"),P->TransferWadJournalPage(0))){return false;}
+    TestTrue(TEXT("Insertion restores407, retains0, consumes exactly held373"),T->JournalPages.Contains(407)&&T->JournalPages.Contains(0)&&P->GetMouseHandItem()==0&&P->GetItemCount(373)==0);
+    if(!TestTrue(TEXT("Recorded page0 can also be withdrawn"),P->TransferWadJournalPage(0))){return false;}
+    TestTrue(TEXT("Page0 remains explicitly recorded, not missing metadata"),F.Data(P->GetMouseHandSlot(),373,true,0));
+    TestTrue(TEXT("Page0 reinserts"),P->TransferWadJournalPage(407));
+    if(!P->CreateWadItemInMouseHand(201)){return false;}
+    const auto Before=P->GetCarriedItems();
+    TestFalse(TEXT("Non-page held item does not remove or insert journal entry"),P->TransferWadJournalPage(407));
+    TestTrue(TEXT("Refusal preserves exact owned items"),Before==P->GetCarriedItems()&&T->JournalPages.Num()==2);
+    P->StoreMouseHandInInventory();
+    if(!P->CreateWadItemInMouseHandWithAccessoryData(373,407)){return false;}
+    TestTrue(TEXT("Valid duplicate physical page follows source consume-and-retain-one semantics"),P->TransferWadJournalPage(0));
+    TestTrue(TEXT("Duplicate neither duplicates journal entry nor leaves carried373"),T->JournalPages.Num()==2&&P->GetItemCount(373)==0);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalMouseHandThrow,"AAOriginal.WAD.Interface.MouseHandThrow",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalMouseHandThrow::RunTest(const FString&)
+{
+    using namespace AAOriginalCarriedRuntimeTests;
+    FCarriedDataFixture F(nullptr,true);if(!F.Valid()){return false;}
+    auto* P=F.Player;
+    TestTrue(TEXT("Physical note is held with exact page metadata"),P->CreateWadItemInMouseHandWithAccessoryData(373,407));
+    if(!TestTrue(TEXT("Normal world throw transfers actual ownership"),P->ThrowWadMouseHand({106,139}))){return false;}
+    TestEqual(TEXT("Held ownership removed only after successful spawn"),P->GetMouseHandItem(),0);
+    ANativeWadPickup* Item=nullptr;ANativeWadLevel* Level=nullptr;
+    for(TActorIterator<ANativeWadLevel> It(F.World);It;++It){Level=*It;break;}
+    for(TActorIterator<ANativeWadPickup> It(F.World);It;++It){if(It->IsDropped()){Item=*It;break;}}
+    if(!Item||!Level){AddError(TEXT("Throw did not create a world pickup"));return false;}
+    TestEqual(TEXT("Thrown journal identity preserved"),Item->GetAccessoryData(),uint16(407));
+    TestTrue(TEXT("Cursor speed produces real horizontal velocity"),Item->GetThrowVelocity().X>600);
+    const FVector Before=Item->GetActorLocation();Item->AdvanceThrow(0.05f);
+    TestTrue(TEXT("Thrown object advances and falls"),Item->GetActorLocation().X>Before.X&&Item->GetActorLocation().Z<Before.Z);
+    FWadLevelCheckpoint Checkpoint;
+    if(!TestTrue(TEXT("In-flight state writes through production checkpoint"),Level->WriteCheckpoint(Checkpoint,false))){return false;}
+    if(!TestEqual(TEXT("One world ownership entry"),Checkpoint.DroppedItems.Num(),1)){return false;}
+    const FVector Velocity=Item->GetThrowVelocity();
+    TestEqual(TEXT("Checkpoint carries in-flight velocity"),Checkpoint.DroppedItems[0].ThrowVelocity,Velocity);
+    TestTrue(TEXT("In-flight world checkpoint restores"),Level->RestoreCheckpoint(Checkpoint));
+    Item=nullptr;for(TActorIterator<ANativeWadPickup> It(F.World);It;++It){if(It->IsDropped()){Item=*It;break;}}
+    if(!Item){return false;}
+    TestEqual(TEXT("Reload keeps trajectory velocity"),Item->GetThrowVelocity(),Velocity);
+    Item->AdvanceThrow(0.5f);
+    TestTrue(TEXT("Trajectory settles on the physical floor"),Item->GetThrowVelocity().IsNearlyZero());
+    TestTrue(TEXT("Settled physical page can be collected"),Item->Collect(*P));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalGameplayKeyBindings,"AAOriginal.WAD.Interface.GameplayKeyBindings",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalGameplayKeyBindings::RunTest(const FString&)
+{
+    using namespace AAOriginalCarriedRuntimeTests;
+    const auto Original=NativeWadOptions::GetGameplayPreferences();
+    ON_SCOPE_EXIT { NativeWadOptions::SetGameplayPreferences(Original); };
+    TestTrue(TEXT("Rebind Use to new supported key"),NativeWadOptions::RebindGameplayKey(TEXT("Use"),EKeys::V));
+    TestTrue(TEXT("Assign Attack same key using source duplicate unassignment"),NativeWadOptions::RebindGameplayKey(TEXT("Attack"),EKeys::V));
+    FCarriedDataFixture F;
+    if(!F.Valid()){return false;}
+    int32 Bound=0;
+    for(const auto& B:F.Input->KeyBindings){if(B.KeyEvent==IE_Pressed&&B.Chord.Key==EKeys::V){++Bound;}}
+    TestEqual(TEXT("Production player setup binds reassigned key exactly once"),Bound,1);
+    TestFalse(TEXT("Old action remains explicitly unassigned"),NativeWadOptions::GetGameplayKey(TEXT("Use")).IsValid());
+    TestTrue(TEXT("Production new binding executes without invalid delegate"),F.Press(EKeys::V));
     return true;
 }

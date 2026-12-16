@@ -31,6 +31,7 @@ namespace NativeWadSpellFeedback
     AAORIGINAL_API FString PlayerEffectStopped(int32 SourceType, int32 Power, int32 TotalSourcePower);
     AAORIGINAL_API bool IsIconBright(int32 RemainingSourceTicks);
     AAORIGINAL_API void Present(ANativeWadPlayer& Player, TConstArrayView<FCue> Cues);
+    AAORIGINAL_API void PresentAt(ANativeWadPlayer& Player,TConstArrayView<FCue> Cues,const FVector& Position);
     AAORIGINAL_API void PresentRemovedSpellEffects(ANativeWadPlayer& Player,
         TConstArrayView<FWadTimedPlayerEffect> Before, TConstArrayView<FWadTimedPlayerEffect> After);
 #if WITH_EDITOR

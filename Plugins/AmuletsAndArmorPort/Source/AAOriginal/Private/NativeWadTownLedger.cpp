@@ -187,13 +187,20 @@ bool ValidateJson(const FJsonObject& Proof,FString& Error)
         if(!Number(**Row,TEXT("item_count_before"),CountBefore,0,65536)||!Number(**Row,TEXT("item_count_after"),CountAfter,0,65536)
             ||CountBefore!=ActualBefore||CountAfter!=ActualAfter){return Fail(TEXT("Town item count differs from owned object witnesses"));}
         const bool Buy=Action==TEXT("purchase"),Sell=Action==TEXT("sale");
-        const bool Deposit=Action==TEXT("deposit"),Withdraw=Action==TEXT("withdraw");
-        if(!Buy&&!Sell&&!Deposit&&!Withdraw){return Fail(TEXT("unknown Town action"));}
+        const bool Deposit=Action==TEXT("deposit"),Withdraw=Action==TEXT("withdraw"),Inn=Action==TEXT("inn_room");
+        if(!Buy&&!Sell&&!Deposit&&!Withdraw&&!Inn){return Fail(TEXT("unknown Town action"));}
         const auto* Rules=(Buy||Sell)?Catalog->ItemDetails.Find(int32(Type)):nullptr;
         if(Buy||Sell)
         {
             const int64 SourcePrice=Rules?(Sell?SalePrice(*Rules,int32(Type),BankShop):Rules->ValueCopper):0;
             if(Price!=SourcePrice){return Fail(TEXT("Town price differs from original item/merchant rules"));}
+        }
+        else if(Inn)
+        {
+            // INNUI.C: commons, small, large and suite prices in copper.
+            constexpr int64 Rooms[]={0,200,1000,2000};
+            if(BankShop||Type!=0||(Selection>=0&&Selection<4?Price!=Rooms[Selection]:Accepted||Price!=0))
+            {return Fail(TEXT("invalid original Inn room or price"));}
         }
         else
         {
@@ -257,6 +264,12 @@ bool ValidateJson(const FJsonObject& Proof,FString& Error)
             if(ActualKnown.Num()!=ExpectedKnown.Num()){return Fail(TEXT("trade corrupted identification knowledge"));}
             for(int32 I=0;I<ExpectedKnown.Num();++I)
             {if(ActualKnown[I]->AsNumber()!=ExpectedKnown[I]){return Fail(TEXT("trade corrupted identification knowledge"));}}
+        }
+        else if(Inn)
+        {
+            if(AW-BW!=-Price||AB!=BB||BW<Price){return Fail(TEXT("Inn payment differs from source room price"));}
+            for(const TCHAR* Key:{TEXT("objects"),TEXT("ready"),TEXT("hand"),TEXT("worn"),TEXT("jewelry"),TEXT("identified"),TEXT("identification_recorded")})
+            {if(!Same(A.Values.FindRef(Key),B.Values.FindRef(Key))){return Fail(TEXT("Inn payment mutated owned object state"));}}
         }
         else
         {

@@ -65,6 +65,11 @@ namespace WadCampaignVerification
         for(const auto& P:A){Keys.Add(P.Key);}for(const auto& P:B){Keys.Add(P.Key);}
         for(const auto& Key:Keys)
         {
+            // Checkpoints predating corrosion have the documented zero default.
+            // Only an absent-versus-literal-zero addition is compatible; every
+            // nonzero count must match exactly, like all other stable tokens.
+            if(Key==TEXT("WadAcidCount")&&A.Contains(Key)!=B.Contains(Key)
+                &&(A.Contains(Key)?A.FindRef(Key):B.FindRef(Key))==TEXT("0")) { continue; }
             if(Key==TEXT("WadOwnedEffects")){if(!Effects(A.FindRef(Key),B.FindRef(Key),Elapsed,Error)){return false;}continue;}
             if(Timer(Key))
             {
@@ -100,7 +105,8 @@ namespace WadCampaignVerification
         if(P.GetCharacterSlot()!=0||P.GetCharacterClass()!=ExpectedClass||P.GetCharacterClass()!=Int(TEXT("WadClass"),INDEX_NONE)
             ||Hex!=Values.FindRef(TEXT("WadNameHex"))||P.GetExperience()!=Int(TEXT("WadXP"))
             ||P.GetCharacterLevel()!=Int(TEXT("WadLevel"))||P.GetExperienceNeeded()!=Int(TEXT("WadNextXP"))||P.GetMaxHealth()!=Int(TEXT("WadMaxHealth"))
-            ||P.GetMaxMana()!=Int(TEXT("WadMaxMana"))||P.GetReadySlot()!=Int(TEXT("WadReady"),INDEX_NONE)||P.GetMouseHandSlot()!=Int(TEXT("WadMouseHand"),INDEX_NONE))
+            ||P.GetMaxMana()!=Int(TEXT("WadMaxMana"))||P.GetReadySlot()!=Int(TEXT("WadReady"),INDEX_NONE)||P.GetMouseHandSlot()!=Int(TEXT("WadMouseHand"),INDEX_NONE)
+            ||P.GetAcidDamageCount()!=Int(TEXT("WadAcidCount")))
         {Error=TEXT("live named identity, advancement or hand ownership differs from final save");return false;}
         const auto List=[&](const TCHAR* Key,int32 EmptySlots=0){TArray<FString> Rows;if(!Values.Contains(Key)){Rows.Init(TEXT("-1"),EmptySlots);}
             else{Values.FindRef(Key).ParseIntoArray(Rows,TEXT(","),false);}return Rows;};

@@ -51,3 +51,8 @@ bool RefreshNativeWadSourceLighting(const FString& MapPackage, const FString& Wa
 bool CreateNativeWadSourceLightingCandidate(const FString& SourcePackage,const FString& CandidatePackage,
     const FString& WadPath,FOutputDevice& Output);
 #endif
+
+#if WITH_EDITOR
+bool RefreshNativeWadMapBehaviors(const FString& MapPackage,const FString& WadPath,FOutputDevice& Output);
+
+#endif

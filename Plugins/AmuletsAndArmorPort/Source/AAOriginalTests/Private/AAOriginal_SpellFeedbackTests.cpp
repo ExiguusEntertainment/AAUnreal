@@ -123,12 +123,14 @@ bool FAAOriginalSpellFeedbackSource::RunTest(const FString&)
     if (!TestNotNull(TEXT("Native catalog class is registered"), CatalogClass)) { return false; }
     auto* Catalog = static_cast<UNativeWadHudData*>(NewObject<UObject>(GetTransientPackage(), CatalogClass));
     FOutputDeviceNull Log;
-    TestTrue(TEXT("All43 shipped cast/effect/advancement/voice samples exist"), ImportCatalogSamples(*Catalog, Log));
-    TestEqual(TEXT("Exact expanded sample whitelist, with no substitutes"), Catalog->SpellFeedbackSounds.Num(), 43);
+    TestTrue(TEXT("All 60 shipped cast/effect/advancement/voice/impact/item/UI samples exist"), ImportCatalogSamples(*Catalog, Log));
+    TestEqual(TEXT("Exact expanded sample whitelist, with no substitutes"), Catalog->SpellFeedbackSounds.Num(), 60);
     TSet<int32> Expected;
     for(int32 Id=1000;Id<=1010;++Id){Expected.Add(Id);}
     for(int32 Id=2000;Id<=2016;++Id){if(Id!=2003){Expected.Add(Id);}}
     Expected.Add(6014);
+    Expected.Add(6005);Expected.Add(6006);Expected.Add(6016);
+    for(int32 Id=9100;Id<=9113;++Id){Expected.Add(Id);}
     for(int32 Id=9010;Id<=9017;++Id){Expected.Add(Id);}
     for(int32 Id=9020;Id<=9022;++Id){Expected.Add(Id);}
     for(int32 Id:{9030,9031,9033,9034}){Expected.Add(Id);}
