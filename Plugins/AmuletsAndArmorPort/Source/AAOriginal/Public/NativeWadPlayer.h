@@ -405,6 +405,9 @@ public:
     int32 GetNotesScroll() const;
     bool IsOptionsOpen() const;
     bool IsControlsOpen() const;
+    int32 GetControlCapturePolls() const { return ControlCapturePolls; }
+    FName GetPendingControlAction() const { return PendingControlAction; }
+    int32 GetEscapeMenuPage() const { return int32(EscapePage); }
     int32 GetOptionsScroll() const { return OptionsScroll; }
     int32 GetControlsScroll() const { return ControlsScroll; }
     bool ExamineAt(const FVector2D& ViewportPoint);
@@ -463,6 +466,7 @@ private:
     TSharedPtr<FNativeWadNotesEditor> NotesEditor;
     TSharedPtr<SWidget> NotesInputWidget;
     enum class EEscapePage : uint8 { Closed, Options, ConfirmAbort, Controls };
+    int32 ControlCapturePolls=0;
     FName PendingControlAction=NAME_None;
     TSet<FKey> ControlKeysDown;
     bool bCaptureControlSnapshot=false;

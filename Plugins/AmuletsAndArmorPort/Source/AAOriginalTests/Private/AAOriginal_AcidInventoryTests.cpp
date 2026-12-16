@@ -7,17 +7,17 @@
 #if WITH_DEV_AUTOMATION_TESTS
 namespace
 {
-    struct FAcidFixture
+    struct FAcidInventoryFixture
     {
         UWorld* World=UWorld::CreateWorld(EWorldType::Game,false);
         ANativeWadPlayer* Player=nullptr;
-        explicit FAcidFixture(const TCHAR* Items=TEXT("300,257,800,800,373"),int32 Ready=-1,const TCHAR* Extra=TEXT(""))
+        explicit FAcidInventoryFixture(const TCHAR* Items=TEXT("300,257,800,800,373"),int32 Ready=-1,const TCHAR* Extra=TEXT(""))
         {
             World->SetGameInstance(NewObject<UGameInstance>());
             World->URL=FURL(nullptr,*(FString::Printf(TEXT("/Game/Maps/L30?WadCreated=1?WadRuneRules=1?WadClass=%d?WadMaxHealth=30000?WadHealth=30000?WadFood=0?WadWater=0?WadItems=%s?WadReady=%d?WadWorn=-1,-1,-1,-1,-1,-1"),NativeWadRules::PaladinClass,Items,Ready)+Extra),TRAVEL_Absolute);
             Player=World->SpawnActor<ANativeWadPlayer>();if(Player) { Player->DispatchBeginPlay(); }
         }
-        ~FAcidFixture(){World->DestroyWorld(false);}
+        ~FAcidInventoryFixture(){World->DestroyWorld(false);}
     };
     int32 BranchSeed(bool Equipped)
     {
@@ -30,7 +30,7 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalAcidStoredDestruction,"AAOriginal.WA
     EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FAAOriginalAcidStoredDestruction::RunTest(const FString&)
 {
-    FAcidFixture F;if(!F.Player) { return false; }
+    FAcidInventoryFixture F;if(!F.Player) { return false; }
     TestTrue(TEXT("A physical page may be held independently of its stack"),F.Player->TakeInventoryItem(4));
     FMath::RandInit(BranchSeed(false));
     F.Player->ReceiveTypedHit(5000,NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Acid));
@@ -47,13 +47,13 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalAcidEquipmentDestruction,"AAOriginal
     EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FAAOriginalAcidEquipmentDestruction::RunTest(const FString&)
 {
-    FAcidFixture F(TEXT("200,800"),0);if(!F.Player) { return false; }
+    FAcidInventoryFixture F(TEXT("200,800"),0);if(!F.Player) { return false; }
     FMath::RandInit(BranchSeed(true));
     F.Player->ReceiveTypedHit(5000,NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Acid));
     TestEqual(TEXT("Equipped branch destroys the ready item"),F.Player->GetReadyItem(),0);
     TestEqual(TEXT("An unrelated stored unit survives equipped destruction"),F.Player->GetCarriedItems().Num(),1);
     TestEqual(TEXT("Survivor is the original potion"),F.Player->GetCarriedItems()[0],800);
-    FAcidFixture Empty(TEXT("800"));FMath::RandInit(BranchSeed(true));
+    FAcidInventoryFixture Empty(TEXT("800"));FMath::RandInit(BranchSeed(true));
     Empty.Player->ReceiveTypedHit(5000,NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Acid));
     TestEqual(TEXT("Empty chosen equipment branch never falls back to stored inventory"),Empty.Player->GetCarriedItems().Num(),1);
     return true;
@@ -62,7 +62,7 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalAcidCounterProtection,"AAOriginal.WA
     EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FAAOriginalAcidCounterProtection::RunTest(const FString&)
 {
-    FAcidFixture F(TEXT("800"));if(!F.Player) { return false; }
+    FAcidInventoryFixture F(TEXT("800"));if(!F.Player) { return false; }
     F.Player->ReceiveTypedHit(20,NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Acid));
     TestEqual(TEXT("Small acid hits accumulate until the first source chance"),F.Player->GetAcidDamageCount(),20);
     F.Player->ReceiveTypedHit(20,NativeWadRules::NormalDamage);
@@ -70,12 +70,12 @@ bool FAAOriginalAcidCounterProtection::RunTest(const FString&)
     F.Player->ReceiveTypedHit(30,NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Acid));
     TestEqual(TEXT("The first whole chance clears residual acid even if its random roll fails"),F.Player->GetAcidDamageCount(),0);
     const FString ResistOptions=FString::Printf(TEXT("?WadEffect%d=30?WadEffectPower%d=1"),NativeWadRules::AcidResistStatus,NativeWadRules::AcidResistStatus);
-    FAcidFixture Resist(TEXT("800"),-1,*ResistOptions);
+    FAcidInventoryFixture Resist(TEXT("800"),-1,*ResistOptions);
     TestTrue(TEXT("Production saved acid resistance is active"),(Resist.Player->GetResistanceMask()&NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Acid))!=0);
     Resist.Player->ReceiveTypedHit(5000,NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Acid));
     TestEqual(TEXT("Acid resistance protects items and corrosion counter"),Resist.Player->GetAcidDamageCount(),0);
     TestEqual(TEXT("Resisted inventory unit survives"),Resist.Player->GetCarriedItems().Num(),1);
-    FAcidFixture Saved(TEXT("800"),-1,TEXT("?WadAcidCount=23"));
+    FAcidInventoryFixture Saved(TEXT("800"),-1,TEXT("?WadAcidCount=23"));
     TestEqual(TEXT("Partial source corrosion counter loads from saved options"),Saved.Player->GetAcidDamageCount(),23);
     return true;
 }

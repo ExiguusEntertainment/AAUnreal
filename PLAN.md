@@ -37,11 +37,11 @@ User-authorized scope: finish the four recommended goals (boss rules, crusher in
 - [x] Restore the source virtual movement ceilings on L12/L34.
 - [ ] Run earned Priest/Paladin regressions, rendered normal-time checks and process-restart checks on the integrated candidate.
 - [x] Record paid Inn transactions using actual source prices and immutable inventory witnesses.
-- [ ] Restore physical Journal page withdrawal/insertion through normal classic UI and saved ownership metadata.
+- [x] Restore physical Journal page withdrawal/insertion through normal classic UI and saved ownership metadata. The earned page 403 journey and independent process reinsertion pass; the worn Flying Amulet is removed/stored through Equipment before the grounded checkpoint.
 - [x] Add persisted gameplay controls, including inversion, sensitivity, keyboard turning, head bob and defeat drops; keep original artwork and key rebinding requirements explicit.
-- [ ] Restore mouse-hand throwing, collision, metadata ownership and saved airborne state.
+- [x] Restore mouse-hand throwing, collision, metadata ownership and saved airborne state. An earned page 403 is thrown through the classic viewport, saved in flight, restored in a separate process with exact disk trajectory/metadata and observed settling. World recollection is covered by separate native pickup tests, not claimed by this rendered journey; gravity/bounce/friction remain native approximations.
 - [x] Restore acid's random item destruction and original paralysis movement/action semantics with source-backed tests.
-- [ ] Restore remaining projectile impact feedback where original assets permit, and record remaining equipment/status/source-rule discrepancies precisely.
+- [x] Restore remaining projectile impact feedback where original assets permit, and record remaining equipment/status/source-rule discrepancies precisely. Original impact art/frame tables and 60 PCM samples pass source-byte checks; full indexed/translucent rendering, fragment physics and original audio-channel scheduling remain separate fidelity work.
 
 Commit and push verified milestones, append results to LOG.md, preserve original campaign packages/profiles, and keep this pass distinct from a new Shipping release.
 

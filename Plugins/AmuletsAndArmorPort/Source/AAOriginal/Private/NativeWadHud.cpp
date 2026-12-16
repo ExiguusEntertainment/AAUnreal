@@ -291,14 +291,16 @@ void ANativeWadHUD::Tick(float DeltaSeconds)
     Super::Tick(DeltaSeconds);
     if(EscapePage==EEscapePage::Controls&&!PendingControlAction.IsNone())
     {
+        ++ControlCapturePolls;
         auto* Controller=GetOwningPlayerController();TArray<FKey> All;EKeys::GetAllKeys(All);TSet<FKey> Down;
         if(Controller){for(const FKey& Key:All){if(Controller->IsInputKeyDown(Key)){Down.Add(Key);}}}
         if(!bCaptureControlSnapshot)
         {
             for(const FKey& Key:Down)
             {
-                if(ControlKeysDown.Contains(Key)||Key.IsMouseButton()){continue;}
+                if(ControlKeysDown.Contains(Key)||Key.IsMouseButton()||Key==EKeys::AnyKey){continue;}
                 if(Key==EKeys::Escape){PendingControlAction=NAME_None;break;}
+                UE_LOG(LogTemp,Display,TEXT("WAD control capture polls %d, action %s, rising key %s, paused %d."),ControlCapturePolls,*PendingControlAction.ToString(),*Key.ToString(),GetWorld()->IsPaused());
                 if(NativeWadOptions::RebindGameplayKey(PendingControlAction,Key))
                 {PendingControlAction=NAME_None;if(auto* Player=Cast<ANativeWadPlayer>(GetOwningPawn())){Player->RefreshWadKeyBindings();}break;}
             }
@@ -702,7 +704,7 @@ void ANativeWadHUD::ClickEscapeMenu(const FVector2D& Point)
         const auto Actions=NativeWadOptions::GameplayActions();
         const int32 Row=FMath::FloorToInt((Point.Y-25.0)/10.0);
         if(Point.X>14&&Point.X<306&&Row>=0&&Row<Actions.Num())
-        {PendingControlAction=Actions[Row];bCaptureControlSnapshot=true;ControlKeysDown.Reset();}
+        {PendingControlAction=Actions[Row];bCaptureControlSnapshot=true;ControlKeysDown.Reset();UE_LOG(LogTemp,Display,TEXT("WAD control pointer selected row %d, action %s, polls %d, paused %d."),Row,*PendingControlAction.ToString(),ControlCapturePolls,GetWorld()->IsPaused());}
     }
     else if (EscapeCancel.IsInside(Point))
     {

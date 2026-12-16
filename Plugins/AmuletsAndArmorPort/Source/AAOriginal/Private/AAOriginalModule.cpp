@@ -1,3 +1,4 @@
+#include "NativeWadThrowReview.h"
 #include "NativeWadParityUIReview.h"
 #include "Modules/ModuleManager.h"
 #include "CoreMinimal.h"
@@ -1431,6 +1432,8 @@ public:
                 {
                     bStarted=StartNativeWadTownLoopReview(InWorld,Output,Review);
                 }
+                else if(Review==TEXT("paritythrow")||Review==TEXT("paritythrowreload"))
+                {bStarted=StartNativeWadThrowReview(InWorld,Output,Review==TEXT("paritythrowreload"));}
                 else if (Review==TEXT("parityui")||Review==TEXT("parityuireload"))
                 { bStarted=StartNativeWadParityUIReview(InWorld,Output,Review==TEXT("parityuireload")); }
                 else if (Review.StartsWith(TEXT("equipmentmapping")) || Review.StartsWith(TEXT("equipmenttraction")))

@@ -87,7 +87,18 @@ namespace NativeWadOptions
             {
                 FConfigFile File;
                 File.Read(Path);
-                for(const auto& Entry:Defaults){FString Key;if(File.GetString(GameSection,*(TEXT("Key_")+Entry.Key.ToString()),Key)){Gameplay.Keys.Add(Entry.Key,FKey(FName(*Key)));}}
+                for(const auto& Entry:Defaults)
+                {
+                    FString Key;
+                    if(File.GetString(GameSection,*(TEXT("Key_")+Entry.Key.ToString()),Key))
+                    {
+                        const FKey SavedKey{FName(*Key)};
+                        // Repair profiles written by the former synthetic
+                        // AnyKey capture bug. None remains intentionally unbound.
+                        Gameplay.Keys.Add(Entry.Key,SavedKey==EKeys::AnyKey?Entry.Value:SavedKey);
+                        bMigrate|=SavedKey==EKeys::AnyKey;
+                    }
+                }
                 File.GetBool(GameSection,TEXT("InvertMouse"),Gameplay.bInvertMouse);
                 File.GetBool(GameSection,TEXT("HeadBob"),Gameplay.bHeadBob);
                 File.GetBool(GameSection,TEXT("DyingDropsItems"),Gameplay.bDyingDropsItems);
@@ -142,7 +153,7 @@ namespace NativeWadOptions
     bool RebindGameplayKey(FName Action,FKey Key)
     {
         if(!GameplayActions().Contains(Action)||!Key.IsValid()||Key.IsAxis1D()||Key.IsAxis2D()||Key.IsAxis3D()
-            ||Key==EKeys::Escape||Key==EKeys::F1||Key==EKeys::F5||Key==EKeys::F9||Key.IsMouseButton()
+            ||Key==EKeys::AnyKey||Key==EKeys::Escape||Key==EKeys::F1||Key==EKeys::F5||Key==EKeys::F9||Key.IsMouseButton()
             ||Key.GetFName().ToString().StartsWith(TEXT("NumPad"))||Key==EKeys::Enter||Key==EKeys::BackSpace
             ||Key==EKeys::PageUp||Key==EKeys::PageDown){return false;}
         GetAudioPreferences();

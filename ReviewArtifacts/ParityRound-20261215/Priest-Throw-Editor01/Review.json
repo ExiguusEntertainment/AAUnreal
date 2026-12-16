@@ -1,0 +1,14 @@
+{
+	"held_witness": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityRound-Priest-UI-Editor04/Saved/ParityUI-held-witness.json",
+	"classic_viewport_throw_removed_held_owner": true,
+	"single_new_world_page_with_exact_accessory": true,
+	"normal_guarded_checkpoint_saved_in_flight": true,
+	"throw_witness": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityRound-Priest-UI-Editor04/Saved/ParityUI-throw-witness.json",
+	"passed": true,
+	"complete": true,
+	"fresh_process_reload": false,
+	"error": "",
+	"stage": 3,
+	"page_id": 403,
+	"scope": "Isolated earned physical Journal page: classic viewport throw, guarded in-flight disk save, separate-process trajectory restore and settling. Recollection is not claimed; native gravity/bounce/friction remain approximations."
+}

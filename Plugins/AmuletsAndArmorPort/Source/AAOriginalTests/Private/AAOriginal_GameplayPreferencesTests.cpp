@@ -8,6 +8,7 @@ bool FAAOriginalGameplayPreferences::RunTest(const FString&)
 {
     using namespace NativeWadOptions;
     const auto Original=GetGameplayPreferences();
+    TestNotEqual(TEXT("Loaded controls repair legacy synthetic AnyKey captures"),GetGameplayKey(TEXT("Attack")),EKeys::AnyKey);
     const auto Audio=GetAudioPreferences();
     auto Changed=Original;
     Changed.bInvertMouse=!Original.bInvertMouse;
@@ -30,6 +31,8 @@ bool FAAOriginalGameplayPreferences::RunTest(const FString&)
     TestFalse(TEXT("Source duplicate assignment clears old action"),GetGameplayKey(TEXT("Forward")).IsValid());
     TestEqual(TEXT("New action owns duplicate key"),GetGameplayKey(TEXT("Backward")),EKeys::V);
     TestFalse(TEXT("Reserved Escape cannot be bound"),RebindGameplayKey(TEXT("Attack"),EKeys::Escape));
+    TestFalse(TEXT("Synthetic AnyKey cannot replace a physical capture binding"),RebindGameplayKey(TEXT("Attack"),EKeys::AnyKey));
+    TestEqual(TEXT("Rejected pseudo key preserves the existing physical assignment"),GetGameplayKey(TEXT("Backward")),EKeys::V);
     TestFalse(TEXT("Unknown action cannot create arbitrary config"),RebindGameplayKey(TEXT("Missing"),EKeys::V));
     FConfigFile Keys;Keys.Read(AudioSettingsPath());FString Stored;
     TestTrue(TEXT("Changed key survives independent disk read"),Keys.GetString(Section,TEXT("Key_Backward"),Stored)&&Stored==EKeys::V.ToString());
