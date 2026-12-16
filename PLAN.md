@@ -39,7 +39,7 @@ User authorized roughly half the remaining plan. The previous raw count was 53 u
 7. Independently census full packed creature identities, descriptions and original art in saved maps.
 8. **Complete:** source treasure/table coverage and actual lifetime tests pass, including the missing packed-wizard gold, Vitorix mace/page payload and four Elk meat drops. Source RNG sequence remains separate.
 9. **Decision complete:** source RNG state/authority/migration policy is recorded in [SourceRngPolicy.md](docs/SourceRngPolicy.md); the read-only source census verifies the exact table and reset boundary. Runtime restoration remains a separate implementation task.
-10. Audit all stored script opcode and argument coverage, including unreachable labels.
+10. **Complete:** independent original-bytecode census and production parser cover all 30 scripts, 443 stored labels, 2,880 commands and 31 operation variants, including unreachable bodies. See [stored script verification](ReviewArtifacts/HalfBacklog-20261216/StoredScripts/Verification.json).
 11. Correct native cloud presentation and verify source pulses, flags and persistence; retain the indexed-translucency limit.
 12. Restore the five original ELMARK placements and their native effect presentation; retain the indexed-translucency limit.
 13. Restore opaque-pixel object picking, the original fallback scan and strict source grab range with real wall occlusion.
@@ -303,7 +303,7 @@ The independent scan covers 9,037 authored THINGS/475 exact types,443 unique SRP
 - [ ] Promote and fully verify source object-light/glow feedback on canonical campaign maps. Step 260 already imports all 655 owners and the 151 effective animation directives; step 261 verifies opt-in feedback on three candidate copies with save/reload and GPU checks. Canonical maps deliberately retain legacy lighting until step 267 acceptance. Remaining spawned/retyped-light ownership, sprite/indexed shading and renderer/cadence differences stay open; do not list the metadata/candidate work as unimplemented.
 - [x] Restore virtual glass-ceiling 1520: L34×13 and L12×7. Absolute floor-at-import plus auxiliary limits are saved, instantiated as hidden nonwalkable barriers and applied to the original 60-unit player head after movement. Source unit tests and independent saved-map reload pass; raw rendered sector ceilings remain intact for crushing.
 - [ ] Audit the original day/night creature visibility rules on L301/L531, whose .I files set MAP_SPECIAL_DAY_NIGHT_CREATURES. Sky/day-clock support does not implement those creature flags.
-- [ ] Cover all source script commands, including currently unreachable stored labels. L44 activity 2 DoorUnlock(43), opcode 18, has no decoded trigger/jump/call/completion reference; record it as unimplemented, not a proven campaign blocker.
+- [x] Audit all stored source script commands, including unreachable labels. Independent bytecode and production-parser checks cover all 30 files, 443 labels, 2,880 commands and 31 operation variants. DoorUnlock(43) in L44 activity 2 is implemented and tested; no authored trigger is invented. This closes stored-command coverage, while individual runtime behaviors retain their separate tests and fidelity limitations. See the December 16 stored script verification.
 
 Route automation includes harness stops and, in controlled modes, explicitly declared fixture positioning. It exercises actual runtime systems but does not replace final uninterrupted player-input and packaged campaign checks.
 

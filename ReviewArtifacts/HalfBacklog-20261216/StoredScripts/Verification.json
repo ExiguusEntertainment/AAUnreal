@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "maps": 30,
+  "stored_labels": 443,
+  "decoded_commands": 2880,
+  "operation_variants": 31,
+  "scope": "Original stored bytecode census and production parser coverage, including unreachable labels; no invented authored trigger or new full campaign claimed.",
+  "raw_census_sha256": "d9f21ef2aa72349c083357cd952bd6fafba324258f75ded181e5512fbb3b03a3"
+}
