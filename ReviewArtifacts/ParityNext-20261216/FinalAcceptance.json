@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "utc": "2026-12-16T12:31:02.153591+00:00",
+  "scope": "Eight-goal focused parity acceptance; actual rendered final Development package, not new empty-profile campaigns or Shipping installer.",
+  "automation": {
+    "success": 342,
+    "failure": 0,
+    "queue_drained": true,
+    "log_sha256": "f1d8a0c402b8361694263d007be4bbf241fa91d8cd57044cf6c3a191c4263eab"
+  },
+  "canonical_source_maps": 30,
+  "final_package_cases": [
+    {
+      "name": "FinalDefaultSprite-L30-02",
+      "passed": true,
+      "report": "ReviewArtifacts/ParityNext-20261216/FinalDefaultSprite-L30-02/Review.json",
+      "report_sha256": "5c9f6c5b31ed6aceef4a3194dede6ba6557451bab28cd9c3dbc8362cd546b932",
+      "native_log_sha256": "03ab9498b688cfee138562fdd5e10ece540b224ec0d5e6ca53f74b415b6e08fa",
+      "packaged_launch": {
+        "executable": "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+        "sha256": "D639EB1FBE858913F1787ED8AC8A8B6D9A916D931CC59F138B1EA313024D6AEF",
+        "launchRecord": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\ParityNext-FinalDefaultSprite-L30-02-58971ab609ad47d0bacc92e330923c1d.json",
+        "package": "Saved/Builds/ParityNext-Final2-20261216-Win64/Windows"
+      }
+    },
+    {
+      "name": "FinalDefaultSprite-L64-02",
+      "passed": true,
+      "report": "ReviewArtifacts/ParityNext-20261216/FinalDefaultSprite-L64-02/Review.json",
+      "report_sha256": "a470f724f6baf07794b2bc442ea071763b79f04cda36621c86b42ee283608559",
+      "native_log_sha256": "763633f2d3ced0fa9919b6aadd74455529c0c063bf4f44a427080b47742bb62f",
+      "packaged_launch": {
+        "executable": "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+        "sha256": "D639EB1FBE858913F1787ED8AC8A8B6D9A916D931CC59F138B1EA313024D6AEF",
+        "launchRecord": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\ParityNext-FinalDefaultSprite-L64-02-3361f9ba2572419c8bd3e15b9af31837.json",
+        "package": "Saved/Builds/ParityNext-Final2-20261216-Win64/Windows"
+      }
+    },
+    {
+      "name": "FinalDefaultSprite-L151-02",
+      "passed": true,
+      "report": "ReviewArtifacts/ParityNext-20261216/FinalDefaultSprite-L151-02/Review.json",
+      "report_sha256": "883961a551e6fdd3c5d369b570c8e23e00cb0e7e191147c8cc27c051c9f2fe0a",
+      "native_log_sha256": "a6a392b99354b57b0069a8498088e9be06bdcac6ce342c4b897e605c3f617037",
+      "packaged_launch": {
+        "executable": "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+        "sha256": "D639EB1FBE858913F1787ED8AC8A8B6D9A916D931CC59F138B1EA313024D6AEF",
+        "launchRecord": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\ParityNext-FinalDefaultSprite-L151-02-b09458c5fe024a808a7392d9f2266781.json",
+        "package": "Saved/Builds/ParityNext-Final2-20261216-Win64/Windows"
+      }
+    },
+    {
+      "name": "FinalDefaultFeedback-L30-02",
+      "passed": true,
+      "report": "ReviewArtifacts/ParityNext-20261216/FinalDefaultFeedback-L30-02/Review-metrics.json",
+      "report_sha256": "fe464327c81d1e4db669f51a2639e4556e88dbcd62308112205fcbe0ccb2a5a7",
+      "native_log_sha256": "f2677ab18c7c18bbdfc4035773a730a47ca2ecaa2fd54c5937d24e62e698e3bf",
+      "packaged_launch": {
+        "executable": "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+        "sha256": "D639EB1FBE858913F1787ED8AC8A8B6D9A916D931CC59F138B1EA313024D6AEF",
+        "launchRecord": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\ParityNext-FinalDefaultFeedback-L30-02-62370a34b2854e2fab6e8da84513c525.json",
+        "package": "Saved/Builds/ParityNext-Final2-20261216-Win64/Windows"
+      }
+    },
+    {
+      "name": "FinalDefaultFeedback-L30-Reload02",
+      "passed": true,
+      "report": "ReviewArtifacts/ParityNext-20261216/FinalDefaultFeedback-L30-Reload02/Review-metrics.json",
+      "report_sha256": "46955238a12832b18412a54e08c5d816e81385394b633d6b6e9d1b9fa4dea35f",
+      "native_log_sha256": "2daa4a59c2cc939e9b611327fcb2a3fc16d2148950f56ca45b55283b0784fd36",
+      "packaged_launch": {
+        "executable": "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+        "sha256": "D639EB1FBE858913F1787ED8AC8A8B6D9A916D931CC59F138B1EA313024D6AEF",
+        "launchRecord": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\ParityNext-FinalDefaultFeedback-L30-Reload02-71ac1baa47014077bae593f61535a401.json",
+        "package": "Saved/Builds/ParityNext-Final2-20261216-Win64/Windows"
+      }
+    },
+    {
+      "name": "Final-Priest-CompatibilityReload03",
+      "passed": true,
+      "report": "ReviewArtifacts/ParityNext-20261216/Final-Priest-CompatibilityReload03/Review.json",
+      "report_sha256": "ecba01556d714b257b95b9bc5bc9581a0c8103031370347cdd37cbee8acaa608",
+      "native_log_sha256": "3329c6076e853ef7e7e63c5a6c5f4053b60e76ae6b346965ced74f39f1d6e96d",
+      "packaged_launch": {
+        "executable": "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+        "sha256": "D639EB1FBE858913F1787ED8AC8A8B6D9A916D931CC59F138B1EA313024D6AEF",
+        "launchRecord": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\ParityNext-Final-Priest-CompatibilityReload03-b2096bdeeae24605b4f239ee86e2e84b.json",
+        "package": "Saved/Builds/ParityNext-Final2-20261216-Win64/Windows"
+      }
+    },
+    {
+      "name": "Final-Paladin-CompatibilityReload02",
+      "passed": true,
+      "report": "ReviewArtifacts/ParityNext-20261216/Final-Paladin-CompatibilityReload02/Review.json",
+      "report_sha256": "a90b6bac43f0947372e0d38b2071bb59692575006c3d0bce8a46bc9b3c547b17",
+      "native_log_sha256": "28a18127b8167f5f0f5aa489b2221797065faaf38cdc7f326e8d6a172a2ca97a",
+      "packaged_launch": {
+        "executable": "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+        "sha256": "D639EB1FBE858913F1787ED8AC8A8B6D9A916D931CC59F138B1EA313024D6AEF",
+        "launchRecord": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\ParityNext-Final-Paladin-CompatibilityReload02-814dc3757ae64a01b7cc3b01cc25744c.json",
+        "package": "Saved/Builds/ParityNext-Final2-20261216-Win64/Windows"
+      }
+    },
+    {
+      "name": "Final-L12-SourceReturnReload02",
+      "passed": true,
+      "report": "ReviewArtifacts/ParityNext-20261216/Final-L12-SourceReturnReload02/Review.json",
+      "report_sha256": "e9ea04b23093c84e8c79dd8da881807c03b6304a9168b29f6f8659a9147aaf34",
+      "native_log_sha256": "b581371f84d49bec1bad9d9dcc3889aa69c98f0b3da99ecbaaa000f64a651f2b",
+      "packaged_launch": {
+        "executable": "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+        "sha256": "D639EB1FBE858913F1787ED8AC8A8B6D9A916D931CC59F138B1EA313024D6AEF",
+        "launchRecord": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\ParityNext-Final-L12-SourceReturnReload02-e1951d811ba04249a3444422bd768eff.json",
+        "package": "Saved/Builds/ParityNext-Final2-20261216-Win64/Windows"
+      }
+    }
+  ],
+  "limits": [
+    "Native RGB and per-view postprocessing approximate the original indexed palette and distance shading.",
+    "Feedback timings measure updates, not whole-frame GPU performance or long-session resource release.",
+    "Native momentum/contact remains a bounded approximation."
+  ],
+  "earlier_failures_preserved": true
+}

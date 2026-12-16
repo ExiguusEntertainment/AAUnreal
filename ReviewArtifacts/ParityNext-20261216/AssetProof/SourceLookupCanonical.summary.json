@@ -1,0 +1,401 @@
+{
+  "passed": true,
+  "source_bytes": 193511869,
+  "source_sha256": "6c71a28bf23676c9857a0e0b819948522f30d2d4a0f38e7b255b8c04e9630647",
+  "gzip": "SourceLookupCanonical.json.gz",
+  "gzip_sha256": "35fe9a73611590ae3d87ad07a8d46dbab1f37a8007890943eb0e583e31841788",
+  "changed_maps": [
+    "Maps/L10.umap",
+    "Maps/L12.umap",
+    "Maps/L151.umap",
+    "Maps/L152.umap",
+    "Maps/L153.umap",
+    "Maps/L20.umap",
+    "Maps/L22.umap",
+    "Maps/L231.umap",
+    "Maps/L25.umap",
+    "Maps/L30.umap",
+    "Maps/L301.umap",
+    "Maps/L31.umap",
+    "Maps/L32.umap",
+    "Maps/L34.umap",
+    "Maps/L40.umap",
+    "Maps/L41.umap",
+    "Maps/L44.umap",
+    "Maps/L51.umap",
+    "Maps/L52.umap",
+    "Maps/L531.umap",
+    "Maps/L60.umap",
+    "Maps/L61.umap",
+    "Maps/L64.umap",
+    "Maps/L65.umap",
+    "Maps/L70.umap",
+    "Maps/L71.umap",
+    "Maps/L72.umap",
+    "Maps/L73.umap",
+    "Maps/L74.umap",
+    "Maps/L75.umap"
+  ],
+  "maps": {
+    "L30": {
+      "actors_preserved": 371,
+      "native": {
+        "map": "/Game/Maps/L30",
+        "passed": true,
+        "source_sha1": "09BAAEA7439DC9542AC22132BA1BC1F154D89191",
+        "lookup_bytes": 140046,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L301": {
+      "actors_preserved": 280,
+      "native": {
+        "map": "/Game/Maps/L301",
+        "passed": true,
+        "source_sha1": "9FDFF80E4FA256F26F55B08C0D23C4F951724293",
+        "lookup_bytes": 34192,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L531": {
+      "actors_preserved": 107,
+      "native": {
+        "map": "/Game/Maps/L531",
+        "passed": true,
+        "source_sha1": "7D433835D73A495C614133914168689E0F26E03C",
+        "lookup_bytes": 22115,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L31": {
+      "actors_preserved": 227,
+      "native": {
+        "map": "/Game/Maps/L31",
+        "passed": true,
+        "source_sha1": "A78A9CE2ECF0672A329C1DA983641C5758B9AF81",
+        "lookup_bytes": 99875,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L22": {
+      "actors_preserved": 100,
+      "native": {
+        "map": "/Game/Maps/L22",
+        "passed": true,
+        "source_sha1": "621FA36727A9C5C20536D34AC4EDBD64F3EBFF76",
+        "lookup_bytes": 101053,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L25": {
+      "actors_preserved": 149,
+      "native": {
+        "map": "/Game/Maps/L25",
+        "passed": true,
+        "source_sha1": "9FFC13A86E9CFFC2E2F3F7BAD141CBC3F7B4AEDD",
+        "lookup_bytes": 110675,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L20": {
+      "actors_preserved": 144,
+      "native": {
+        "map": "/Game/Maps/L20",
+        "passed": true,
+        "source_sha1": "0B60A1B574B213E893B7CCACBF501C0BC01C5672",
+        "lookup_bytes": 78081,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L60": {
+      "actors_preserved": 197,
+      "native": {
+        "map": "/Game/Maps/L60",
+        "passed": true,
+        "source_sha1": "73CA34D545F15940CC2AD39269B0F70AF3E1F9E8",
+        "lookup_bytes": 166451,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L64": {
+      "actors_preserved": 266,
+      "native": {
+        "map": "/Game/Maps/L64",
+        "passed": true,
+        "source_sha1": "A0D91B33992B24325D685D8001CE65F2AC299267",
+        "lookup_bytes": 237908,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L65": {
+      "actors_preserved": 156,
+      "native": {
+        "map": "/Game/Maps/L65",
+        "passed": true,
+        "source_sha1": "C52E187F960FFD28FA2C52F3AE43B10941C919D3",
+        "lookup_bytes": 106043,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L34": {
+      "actors_preserved": 174,
+      "native": {
+        "map": "/Game/Maps/L34",
+        "passed": true,
+        "source_sha1": "3502F6682E2159F26CE7868258AD640D543B4FE1",
+        "lookup_bytes": 109973,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L151": {
+      "actors_preserved": 162,
+      "native": {
+        "map": "/Game/Maps/L151",
+        "passed": true,
+        "source_sha1": "92D67BEDAFBBBE0EA3291A438514A5F744485B38",
+        "lookup_bytes": 40113,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L152": {
+      "actors_preserved": 419,
+      "native": {
+        "map": "/Game/Maps/L152",
+        "passed": true,
+        "source_sha1": "FF87D9ECA85A3268D1EDE1F297D89C2ECCC83A8E",
+        "lookup_bytes": 44796,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L153": {
+      "actors_preserved": 343,
+      "native": {
+        "map": "/Game/Maps/L153",
+        "passed": true,
+        "source_sha1": "B93B096BC595C2F66822FA538B56107EE0E9C624",
+        "lookup_bytes": 161329,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L231": {
+      "actors_preserved": 237,
+      "native": {
+        "map": "/Game/Maps/L231",
+        "passed": true,
+        "source_sha1": "9239AA476F15499C650BDA974FB20045E7D91818",
+        "lookup_bytes": 151570,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L75": {
+      "actors_preserved": 427,
+      "native": {
+        "map": "/Game/Maps/L75",
+        "passed": true,
+        "source_sha1": "1DA0D3682D4E32AB14E3623D41B98811961C82E7",
+        "lookup_bytes": 122826,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L10": {
+      "actors_preserved": 226,
+      "native": {
+        "map": "/Game/Maps/L10",
+        "passed": true,
+        "source_sha1": "8C885858F1373C2EAD08CEB41E75AF33CFF5E5D8",
+        "lookup_bytes": 140543,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L12": {
+      "actors_preserved": 594,
+      "native": {
+        "map": "/Game/Maps/L12",
+        "passed": true,
+        "source_sha1": "1D0357887F8574CE28268B982C131E65F526EF15",
+        "lookup_bytes": 174986,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L51": {
+      "actors_preserved": 160,
+      "native": {
+        "map": "/Game/Maps/L51",
+        "passed": true,
+        "source_sha1": "56670E5938DA3DB87B44529E1C943A2283CB35D7",
+        "lookup_bytes": 93996,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L52": {
+      "actors_preserved": 189,
+      "native": {
+        "map": "/Game/Maps/L52",
+        "passed": true,
+        "source_sha1": "CFE9769F443790A242675CAA43CD40873CF86539",
+        "lookup_bytes": 98908,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L41": {
+      "actors_preserved": 249,
+      "native": {
+        "map": "/Game/Maps/L41",
+        "passed": true,
+        "source_sha1": "8D391F57E9A13B82A960BDC6048AA3251515FE33",
+        "lookup_bytes": 192201,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L44": {
+      "actors_preserved": 129,
+      "native": {
+        "map": "/Game/Maps/L44",
+        "passed": true,
+        "source_sha1": "F061F4ACCF26A7518F20F9126802D9AB6A19940A",
+        "lookup_bytes": 63278,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L74": {
+      "actors_preserved": 149,
+      "native": {
+        "map": "/Game/Maps/L74",
+        "passed": true,
+        "source_sha1": "601B06CECE2ABC95D5ADBFD96BF0CD7350BC9CA8",
+        "lookup_bytes": 118797,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L73": {
+      "actors_preserved": 195,
+      "native": {
+        "map": "/Game/Maps/L73",
+        "passed": true,
+        "source_sha1": "E55CD8E5D0BA6F971C544A193528DBB51293AA27",
+        "lookup_bytes": 135776,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L72": {
+      "actors_preserved": 163,
+      "native": {
+        "map": "/Game/Maps/L72",
+        "passed": true,
+        "source_sha1": "BFE4D2736B13B3E21517D2A681A42DA369612D1F",
+        "lookup_bytes": 221894,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L32": {
+      "actors_preserved": 231,
+      "native": {
+        "map": "/Game/Maps/L32",
+        "passed": true,
+        "source_sha1": "A4EF9F7C5FD401EE31AD767644AE8C9DFB86C5B5",
+        "lookup_bytes": 146071,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L71": {
+      "actors_preserved": 244,
+      "native": {
+        "map": "/Game/Maps/L71",
+        "passed": true,
+        "source_sha1": "CF66BA24A20EA60A83F02E2AFE728AFDF3476D5F",
+        "lookup_bytes": 81437,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L70": {
+      "actors_preserved": 119,
+      "native": {
+        "map": "/Game/Maps/L70",
+        "passed": true,
+        "source_sha1": "5752481FBF781886F167ACC187376E82376B2E04",
+        "lookup_bytes": 69403,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L61": {
+      "actors_preserved": 263,
+      "native": {
+        "map": "/Game/Maps/L61",
+        "passed": true,
+        "source_sha1": "166305E8D74B75EB317DE9EFB12B0F83FD968F51",
+        "lookup_bytes": 105679,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    },
+    "L40": {
+      "actors_preserved": 76,
+      "native": {
+        "map": "/Game/Maps/L40",
+        "passed": true,
+        "source_sha1": "BC7B6CAF20D00BAD1ED5E0F9DCED74F142684E91",
+        "lookup_bytes": 99257,
+        "source_feedback_enabled": false,
+        "map_saved": true,
+        "scope": "Original lookup payload only; legacy lighting mode and presentation unchanged."
+      }
+    }
+  }
+}

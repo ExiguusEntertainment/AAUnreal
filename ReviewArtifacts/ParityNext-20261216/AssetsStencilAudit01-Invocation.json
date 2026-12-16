@@ -1,0 +1,24 @@
+{
+    "pid":  48108,
+    "startedUtc":  "2026-12-16T11:39:28.4744982Z",
+    "executable":  "M:/Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "-run=pythonscript",
+                      "-script=F:/lshields/UnrealAA/UnrealAA/Saved/AgentWork/audit_next_sprite_stencils.py",
+                      "-unattended",
+                      "-nop4",
+                      "-nosound",
+                      "-NoEOS",
+                      "-nullrhi",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsStencilAudit01",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ParityNext-AssetStencilAudit01.log",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "moduleSha256":  "F0DA83E16BFBC85D8F07526B404EEED16A2E0B534BBA0A8F25AE4CC6B71660E0",
+    "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ParityNext-AssetStencilAudit01.log"
+}

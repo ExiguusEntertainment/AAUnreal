@@ -4,6 +4,8 @@
 
 class UPrimitiveComponent;
 class UMaterialInterface;
+class UMaterialInstanceDynamic;
+struct FPostProcessSettings;
 
 namespace NativeWadNightVision
 {
@@ -11,6 +13,11 @@ namespace NativeWadNightVision
     inline constexpr const TCHAR* MaterialPath = TEXT("/Game/WadInterface/Effects/M_WadNightVision.M_WadNightVision");
     inline constexpr const TCHAR* SwatchMaterialPath = TEXT("/Game/WadInterface/Effects/M_WadNightVisionSwatch.M_WadNightVisionSwatch");
     inline constexpr const TCHAR* PowerParameter = TEXT("NightVisionPower");
+    inline constexpr const TCHAR* SourceSpriteModeParameter=TEXT("SourceSpriteMode");
+    // Per-view owner/MID; removes duplicate instances of this owned parent only.
+    AAORIGINAL_API UMaterialInstanceDynamic* ConfigureView(FPostProcessSettings& Settings,UObject& Owner,
+        UMaterialInstanceDynamic* Existing,int32 Power,bool SourceSpriteMode);
+
     AAORIGINAL_API void MarkSky(UPrimitiveComponent& Component);
     // Startup/first-use priming requests background editor compilation and an
     // asynchronous actual-render-resource proof. Cooked builds only validate.
@@ -20,12 +27,21 @@ namespace NativeWadNightVision
     // Native policy: strongest surviving owner, never summed. The source directly
     // assigned the last-started power and reset it when ANY owner stopped.
     inline int32 BoundPower(int32 Power) { return FMath::Clamp(Power, 0, 127); }
+    // VIEW.C782 shifts bounded SeeDark power by1; 3D_VIEW.C3261 adds then clamps.
+    inline int32 SourceSpriteShade(int32 SectorShade,int32 Power)
+    {return FMath::Clamp(FMath::Clamp(SectorShade,0,63)+(BoundPower(Power)>>1),0,63);}
+
     inline bool IsVisibleSky(int32 Stencil, float CustomDepth, float SceneDepth)
     {
         // UE bIsSky uses SkyPass without scene-depth writes. Clear/far scene depth
         // is sky too; only opaque geometry in FRONT of sky depth cancels the mask.
         return Stencil == SkyStencil && CustomDepth > 0.0f && SceneDepth > 0.0f
             && SceneDepth >= CustomDepth - FMath::Max(1.0f, CustomDepth * 0.0001f);
+    }
+    inline bool IsVisibleSourceSprite(int32 Stencil,float CustomDepth,float SceneDepth)
+    {
+        return Stencil>=32&&Stencil<=95&&CustomDepth>0&&SceneDepth>0
+            &&FMath::Abs(CustomDepth-SceneDepth)<=FMath::Max(0.02f,FMath::Abs(SceneDepth)*0.0000001f);
     }
     // SDR approximation after tonemapping: neutral luminance-weighted shadow gain,
     // not the original indexed-palette shade table. Black texels remain black.

@@ -64,7 +64,7 @@ namespace
         for(const auto& Pair:Before)
         { if(!ElapsedField(Pair.Key)&&After.FindRef(Pair.Key)!=Pair.Value) { Error=TEXT("Changed stable player option: ")+Pair.Key;return false; } }
         for(const auto& Pair:After)
-        { if(!ElapsedField(Pair.Key)&&!Before.Contains(Pair.Key)) { Error=TEXT("New stable player option: ")+Pair.Key;return false; } }
+        { if(!ElapsedField(Pair.Key)&&!Before.Contains(Pair.Key)&&!(Pair.Key==TEXT("WadDeathTiming")&&Pair.Value==TEXT("1"))) { Error=TEXT("New stable player option: ")+Pair.Key;return false; } }
         FWadPlayerEffects OldEffects,NewEffects;
         if(!OldEffects.Decode(*Before.FindRef(TEXT("WadOwnedEffects")))||!NewEffects.Decode(*After.FindRef(TEXT("WadOwnedEffects"))))
         { Error=TEXT("Invalid saved effect owner payload");return false; }
@@ -141,6 +141,7 @@ struct FNativeWadQuestReturnReview
                 Hud->ClickAction((FVector2D(Width,Height)-FVector2D(320,200)*Scale)*.5+FVector2D(139,134)*Scale);return true;
             }
             TArray<uint8> Bytes;if(!FFileHelper::LoadFileToArray(Bytes,*BaselinePath)||Bytes!=BaselineBytes) { return Finish(TEXT("Immutable completed return witness changed")); }
+            Proof->SetNumberField(TEXT("normal_result_ok_clicks"),Clicks);Proof->SetBoolField(TEXT("result_visible_in_completed_witness"),Baseline->Quest.bShowResult);
             Proof->SetBoolField(TEXT("normal_result_dismissal_no_extra_reward"),true);Proof->SetBoolField(TEXT("baseline_bytes_unchanged"),true);
             Proof->SetNumberField(TEXT("wallet_copper"),T->Quest.GetWalletCopper());Proof->SetNumberField(TEXT("bank_copper"),double(T->Quest.BankCopper));Proof->SetNumberField(TEXT("experience"),P->GetExperience());Proof->SetNumberField(TEXT("character_level"),P->GetCharacterLevel());
             FScreenshotRequest::RequestScreenshot(Output,true,false);Stage=2;Frames=0;return true;

@@ -5,6 +5,9 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "NativeWadEncounter.h"
 #include "NativeWadNightVision.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#include "Misc/Paths.h"
 
 namespace
 {
@@ -91,6 +94,18 @@ void ANativeWadLevel::BeginPlay()
         SetTimeOfDayHours(ArrivalHour);
     }
     InitializeSourceDayNightSelection();
+    // Process-only preview of the proposed defaults, using cooked metadata.
+    // Earned campaign profiles are cloned; no map package is edited here.
+    if(FParse::Param(FCommandLine::Get(),TEXT("WadReviewSourceLighting"))&&!bUseSourceLightFeedback)
+    {
+        if(!FPaths::ProjectSavedDir().Contains(TEXT("Loop13-ParityNext")))
+        {UE_LOG(LogTemp,Error,TEXT("Source-light gameplay preview requires an isolated ParityNext profile."));FPlatformMisc::RequestExitWithStatus(false,4);return;}
+        FString PreviewError;
+        if(!SetSourceLightFeedbackEnabled(true,{},PreviewError))
+        {UE_LOG(LogTemp,Error,TEXT("Source-light gameplay preview startup blocked on %s: %s"),*GetWorld()->GetMapName(),*PreviewError);FPlatformMisc::RequestExitWithStatus(false,4);return;}
+        UE_LOG(LogTemp,Display,TEXT("Enabled source lighting for isolated gameplay review on %s, original MAP SHA1 %s."),
+            *GetWorld()->GetMapName(),*SourceLightingMetadata.SourceMapSha1);
+    }
     if(bUseSourceLightFeedback)
     {
         FString Error;

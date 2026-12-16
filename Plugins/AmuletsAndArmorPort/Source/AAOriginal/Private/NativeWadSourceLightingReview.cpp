@@ -1,3 +1,6 @@
+#include "NativeWadNightVision.h"
+#include "NativeWadHudData.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "NativeWadSpriteLighting.h"
 #include "NativeWadScenery.h"
 #include "NativeWadHudData.h"
@@ -33,7 +36,7 @@ namespace
     {
         FName WorldHandle;FString Output;int32 Size=512,Phase=0,Frames=0;bool bReload=false;
         double Started=FPlatformTime::Seconds(),RunStarted=0.0,LastSampleTime=0.0;uint64 StartSteps=0,FrozenLookups=0;
-        TWeakObjectPtr<ANativeWadLevel> Level;TWeakObjectPtr<ASceneCapture2D> Camera;
+        TWeakObjectPtr<ANativeWadLevel> Level;TWeakObjectPtr<ASceneCapture2D> Camera;TWeakObjectPtr<UMaterialInstanceDynamic> SpriteViewMID;
         FWadSourceLightState Frozen;TArray<int32> BDisplay;TArray<FLinearColor> BPixels;TArray<double> Samples;
         TOptional<float> Temporal;int32 ReviewSector=INDEX_NONE;double MaxChanged=0.0,BaselineNoise=0.0;int32 ChangedPixels=0;
         TMap<TWeakObjectPtr<AActor>,bool> VisualTicks;
@@ -148,9 +151,19 @@ namespace
                 auto* C=Camera->GetCaptureComponent2D();C->ShowFlags.SetTemporalAA(false);C->ShowFlags.SetAntiAliasing(false);C->ShowFlags.SetMotionBlur(false);C->ShowFlags.SetGrain(false);
                 if(auto* Sequence=IConsoleManager::Get().FindConsoleVariable(TEXT("r.Test.FreezeTemporalSequences")))
                 {Temporal=Sequence->GetFloat();Sequence->Set(1.0f,ECVF_SetByCode);}
+                C->CaptureSource=ESceneCaptureSource::SCS_FinalColorLDR;C->PostProcessBlendWeight=1;
+                SpriteViewMID=NativeWadNightVision::ConfigureView(C->PostProcessSettings,*C,nullptr,0,true);
                 Phase=2;Frames=0;return true;
             }
-            if(Camera.IsValid()){Camera->GetCaptureComponent2D()->CaptureScene();}
+            if(Camera.IsValid())
+            {
+                const auto* Catalog=UNativeWadHudData::LoadCatalog();auto* Parent=Catalog?Catalog->NightVisionPostProcess.Get():nullptr;
+                if(!Parent) { return Finish(TEXT("source sprite post-process parent missing")); }
+                NativeWadNightVision::PrimeRendering(*Parent);if(!NativeWadNightVision::IsRenderingReady(*Parent)) { return true; }
+                auto* Capture=Camera->GetCaptureComponent2D();
+                SpriteViewMID=NativeWadNightVision::ConfigureView(Capture->PostProcessSettings,*Capture,SpriteViewMID.Get(),0,L->IsSourceLightFeedbackEnabled());
+                Capture->CaptureScene();
+            }
             if(++Frames<20){return true;}Frames=0;
             if(Phase==2)
             {
@@ -194,7 +207,9 @@ namespace
 
 bool StartNativeWadSourceLightingReview(UWorld* World,const FString& Output,int32 Size,bool bReload)
 {
-    if(!World||!GEngine||!World->IsGameWorld()||!World->GetPackage()->GetName().Contains(TEXT("/SourceLightingCandidates/"))
+    const bool IsolatedCanonical=FParse::Param(FCommandLine::Get(),TEXT("WadReviewSourceLighting"))
+        &&FPaths::ProjectSavedDir().Contains(TEXT("Loop13-ParityNext-"));
+    if(!World||!GEngine||!World->IsGameWorld()||(!World->GetPackage()->GetName().Contains(TEXT("/SourceLightingCandidates/"))&&!IsolatedCanonical)
         ||!World->URL.HasOption(TEXT("WadSourceLightingFixture"))||FParse::Param(FCommandLine::Get(),TEXT("nullrhi"))||Size<128||Size>2048){return false;}
     const auto* Context=GEngine->GetWorldContextFromWorld(World);if(!Context){return false;}
     auto Review=MakeShared<FSourceLightingReview>();Review->WorldHandle=Context->ContextHandle;Review->Output=Output;Review->Size=Size;Review->bReload=bReload;

@@ -4809,17 +4809,23 @@ bool SaveNativeWadNightVision(FOutputDevice& Output)
     Power->ParameterName = NativeWadNightVision::PowerParameter;
     Power->DefaultValue = 0.0f;
     Expressions.AddExpression(Power);
+    auto* SpriteMode=NewObject<UMaterialExpressionScalarParameter>(Material);
+    SpriteMode->ParameterName=NativeWadNightVision::SourceSpriteModeParameter;
+    SpriteMode->DefaultValue=0.0f;Expressions.AddExpression(SpriteMode);
     auto* Lift = NewObject<UMaterialExpressionCustom>(Material);
-    Lift->Description = TEXT("Per-view neutral NightVision; visible sky depth/stencil exclusion; SDR approximation");
+    Lift->Description = TEXT("Per-view source sprite shade plus SeeDark adjustment; neutral legacy NightVision; visible sky exclusion");
     Lift->OutputType = CMOT_Float3;
-    Lift->Inputs.SetNum(5);
-    const FName Names[] = {TEXT("InputColor"), TEXT("OpaqueDepth"), TEXT("SkyDepth"), TEXT("SkyStencil"), TEXT("VisionPower")};
-    UMaterialExpression* Nodes[] = {Scene, Depth, SkyDepth, Stencil, Power};
-    for (int32 Index = 0; Index < 5; ++Index)
+    Lift->Inputs.SetNum(6);
+    const FName Names[] = {TEXT("InputColor"), TEXT("OpaqueDepth"), TEXT("SkyDepth"), TEXT("SkyStencil"), TEXT("VisionPower"),TEXT("SourceSpriteMode")};
+    UMaterialExpression* Nodes[] = {Scene, Depth, SkyDepth, Stencil, Power, SpriteMode};
+    for (int32 Index = 0; Index < 6; ++Index)
     { Lift->Inputs[Index].InputName = Names[Index]; Lift->Inputs[Index].Input.Connect(0, Nodes[Index]); }
     Lift->Code = TEXT("float3 Color = InputColor.rgb;\n")
         TEXT("float Tolerance = max(1.0, SkyDepth.r * 0.0001);\n")
         TEXT("bool VisibleSky = abs(SkyStencil.r - 254.0) < 0.5 && SkyDepth.r > 0.0 && OpaqueDepth.r > 0.0 && OpaqueDepth.r >= SkyDepth.r - Tolerance;\n")
+        TEXT("float SpriteTolerance = max(0.02, abs(OpaqueDepth.r) * 0.0000001);\n")
+        TEXT("bool VisibleSourceSprite = SourceSpriteMode > 0.5 && SkyStencil.r >= 31.5 && SkyStencil.r < 95.5 && SkyDepth.r > 0.0 && OpaqueDepth.r > 0.0 && abs(SkyDepth.r - OpaqueDepth.r) <= SpriteTolerance;\n")
+        TEXT("if (VisibleSourceSprite) { float SourceShade = clamp(round(SkyStencil.r) - 32.0 + floor(clamp(VisionPower, 0.0, 127.0) * 0.5), 0.0, 63.0); return Color * (SourceShade / 63.0); }\n")
         TEXT("if (VisibleSky || VisionPower <= 0.0) return Color;\n")
         TEXT("float Luminance = saturate(dot(Color, float3(0.2126, 0.7152, 0.0722)));\n")
         TEXT("float Shadow = 1.0 - Luminance;\n")

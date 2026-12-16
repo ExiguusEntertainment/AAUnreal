@@ -282,3 +282,70 @@ bool FAAOriginalSourceRevivalRelease::RunTest(const FString&)
     TestFalse(TEXT("Paralysis continues to expire during defeat"),Expiry.Player->IsParalyzed());
     return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalDeathCheckpointTiming,"AAOriginal.WAD.Gameplay.DeathCheckpointTimingMigration",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalDeathCheckpointTiming::RunTest(const FString&)
+{
+    using namespace AAOriginalDeathDropTests;
+    struct FCase {const TCHAR* Timing;bool Defeated;int32 Health;bool Prime;};
+    const FCase Cases[]={{nullptr,true,0,true},{TEXT("1"),true,0,false},{TEXT("1"),false,0,false},{nullptr,true,500,false}};
+    for(const auto& Case:Cases)
+    {
+        FFixture F;if(!F.Valid()){return false;}
+        auto* Loot=ANativeWadPickup::SpawnDropped(*F.Level,373,F.Origin+FVector(200,0,16));
+        if(!TestNotNull(TEXT("Controlled existing world loot fixture"),Loot)){return false;}
+        Loot->RestoreAccessoryData(407,true);
+        F.Player->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+        const FString Slot=TEXT("NativeDeathTiming-")+FGuid::NewGuid().ToString(EGuidFormats::Digits);
+        ON_SCOPE_EXIT {UGameplayStatics::DeleteGameInSlot(Slot,0);};
+        if(!TestTrue(TEXT("Real current writer creates baseline disk checkpoint"),F.Player->SaveWadCheckpoint(Slot))){return false;}
+        auto* Save=Cast<UNativeWadCheckpoint>(UGameplayStatics::LoadGameFromSlot(Slot,0));if(!Save){return false;}
+        FURL Options(nullptr,*(Save->LevelPackage+TEXT("?")+Save->PlayerOptions),TRAVEL_Absolute);
+        TestTrue(TEXT("New writers stamp source death-timing provenance"),FCString::Strcmp(Options.GetOption(TEXT("WadDeathTiming="),TEXT("")),TEXT("1"))==0);
+        Options.RemoveOption(TEXT("WadDeathTiming"));
+        if(Case.Timing){Options.AddOption(*(FString(TEXT("WadDeathTiming="))+Case.Timing));}
+        Options.AddOption(*FString::Printf(TEXT("WadDefeated=%d"),int32(Case.Defeated)));
+        Options.AddOption(*FString::Printf(TEXT("WadHealth=%d"),Case.Health));
+        Options.AddOption(TEXT("WadMana=321"));Options.AddOption(TEXT("WadPoison=320"));
+        Save->PlayerOptions.Reset();for(const auto& Option:Options.Op){Save->PlayerOptions+=TEXT("?")+Option;}
+        if(!TestTrue(TEXT("Serialize actual legacy or modern defeated disk fixture"),UGameplayStatics::SaveGameToSlot(Save,Slot,0))){return false;}
+        const auto Carried=F.Player->GetCarriedItems();
+        auto* Controller=F.Player->GetController<APlayerController>();Controller->UnPossess();F.Player->Destroy();
+        F.World->URL=FURL(nullptr,*(Save->LevelPackage+TEXT("?WadLoad=")+Slot),TRAVEL_Absolute);
+        F.Player=F.World->SpawnActor<ANativeWadPlayer>(F.Origin+FVector(100,0,32),FRotator::ZeroRotator);
+        if(!F.Player){return false;}Controller->Possess(F.Player);F.Player->DispatchBeginPlay();
+        F.Input=NewObject<UInputComponent>(F.Player);F.Player->SetupPlayerInputComponent(F.Input);F.Player->Tick(0);
+        if(!TestTrue(TEXT("Fresh actor restores through the actual disk-loading path"),F.Player->HasRestoredWadCheckpoint())){return false;}
+        TestEqual(TEXT("Migration never changes explicit liveness"),F.Player->IsDefeated(),Case.Defeated);
+        TestEqual(TEXT("Only absent-marker defeated zero is health-primed"),F.Player->GetHealth(),Case.Prime?F.Player->GetMaxHealth():Case.Health);
+        TestEqual(TEXT("Modern or positive legacy dead-time mana is retained"),F.Player->GetMana(),Case.Prime?F.Player->GetMaxMana()/2:321);
+        TestEqual(TEXT("Only the migrated original death transition clears poison"),F.Player->GetPoisonLevel(),Case.Prime?0:320);
+        TestTrue(TEXT("Checkpoint migration never replays inventory drops"),F.Player->GetCarriedItems()==Carried);
+        const auto RestoredLoot=F.Drops(373);
+        if(!TestEqual(TEXT("Existing saved world loot is not duplicated"),RestoredLoot.Num(),1)){return false;}
+        TestTrue(TEXT("Existing world loot retains exact auxiliary ownership"),RestoredLoot[0]->HasAccessoryData()&&RestoredLoot[0]->GetAccessoryData()==407);
+        const int32 Health=F.Player->GetHealth(),Mana=F.Player->GetMana();
+        F.Press(EKeys::SpaceBar);F.Release(EKeys::SpaceBar);
+        if(Case.Defeated){TestFalse(TEXT("Restored defeated state revives on release"),F.Player->IsDefeated());}
+        TestEqual(TEXT("Release performs no second health migration or refill"),F.Player->GetHealth(),Health);
+        TestEqual(TEXT("Release performs no second mana migration or refill"),F.Player->GetMana(),Mana);
+        if(Case.Prime)
+        {
+            for(const TCHAR* Invalid:{TEXT("0"),TEXT("2"),TEXT("junk")})
+            {
+                FURL InvalidURL(nullptr,*(Save->LevelPackage+TEXT("?")+Save->PlayerOptions),TRAVEL_Absolute);
+                InvalidURL.AddOption(*(FString(TEXT("WadDeathTiming="))+Invalid));
+                Save->PlayerOptions.Reset();for(const auto& Option:InvalidURL.Op){Save->PlayerOptions+=TEXT("?")+Option;}
+                if(!UGameplayStatics::SaveGameToSlot(Save,Slot,0)){return false;}
+                Controller->UnPossess();F.Player->Destroy();
+                F.Player=F.World->SpawnActor<ANativeWadPlayer>(F.Origin+FVector(100,0,32),FRotator::ZeroRotator);
+                if(!F.Player){return false;}Controller->Possess(F.Player);F.Player->DispatchBeginPlay();
+                AddExpectedError(TEXT("No compatible WAD checkpoint for this map."),EAutomationExpectedErrorFlags::Contains,1);
+                F.Player->Tick(0);
+                TestFalse(TEXT("Unsupported or malformed death-timing marker rejects actual disk restore"),F.Player->HasRestoredWadCheckpoint());
+            }
+        }
+    }
+    return true;
+}

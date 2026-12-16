@@ -1,0 +1,6 @@
+{
+    "pid":  46092,
+    "passed":  false,
+    "reason":  "Same malformed URL identified in helper; brace-delimited PowerShell variable now applied and inspected.",
+    "terminatedUtc":  "2026-12-16T12:14:35.3805876Z"
+}

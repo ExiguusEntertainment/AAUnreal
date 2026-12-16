@@ -1,0 +1,15 @@
+{
+  "mode": "controlled candidate",
+  "source_sha1": "92D67BEDAFBBBE0EA3291A438514A5F744485B38",
+  "state_digest": "78435654FE7C7E0D4CA19CF51C3E213275C1B0E4",
+  "steps": 147,
+  "pending_ticks": 0.7219662070274353,
+  "cooked_lookup_resolutions": 0,
+  "perf_samples": 119,
+  "mean_game_thread_ms": 0.00980935,
+  "p95_game_thread_ms": 0.01249835,
+  "owner_sector": 35,
+  "baseline_control_max_difference": 0.00000000,
+  "changed_pixels_above_3x_control": 204304,
+  "max_linear_rgb_difference": 0.54426670
+}

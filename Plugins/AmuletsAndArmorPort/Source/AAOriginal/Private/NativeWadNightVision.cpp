@@ -10,6 +10,7 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "NativeWadHudData.h"
 #include "NativeWadPlayer.h"
+#include "NativeWadLevel.h"
 
 namespace
 {
@@ -135,44 +136,41 @@ int32 ANativeWadPlayer::GetNightVisionPower() const
     return NativeWadNightVision::BoundPower(Strongest);
 }
 
+UMaterialInstanceDynamic* NativeWadNightVision::ConfigureView(FPostProcessSettings& Settings,UObject& Owner,
+    UMaterialInstanceDynamic* Existing,int32 Power,bool SourceSpriteMode)
+{
+    const auto* Catalog=UNativeWadHudData::LoadCatalog();
+    UMaterialInterface* Parent=Catalog?Catalog->NightVisionPostProcess.Get():nullptr;
+    Settings.WeightedBlendables.Array.RemoveAll([&](const FWeightedBlendable& Entry)
+    {
+        const auto* Material=Cast<UMaterialInterface>(Entry.Object);
+        return Entry.Object==Existing||(Parent&&Material&&Material->GetMaterial()==Parent->GetMaterial());
+    });
+    if(Existing&&(Existing->Parent!=Parent||Existing->GetOuter()!=&Owner)){Existing=nullptr;}
+    if(!Parent||(!SourceSpriteMode&&Power<=0))
+    {
+        if(Existing){Existing->SetScalarParameterValue(PowerParameter,0);Existing->SetScalarParameterValue(SourceSpriteModeParameter,0);}
+        return Existing;
+    }
+    if(!Existing){Existing=UMaterialInstanceDynamic::Create(Parent,&Owner);}
+    if(!Existing){return nullptr;}
+    Existing->SetScalarParameterValue(PowerParameter,float(BoundPower(Power)));
+    Existing->SetScalarParameterValue(SourceSpriteModeParameter,SourceSpriteMode?1.0f:0.0f);
+    if(IsRenderingReady(*Parent)) {Settings.WeightedBlendables.Array.Add(FWeightedBlendable(1.0f,Existing));}
+    return Existing;
+}
+
 void ANativeWadPlayer::UpdateNightVisionRendering()
 {
-    if (!ViewCamera) { return; }
-    const int32 Power = GetNightVisionPower();
-    if (Power <= 0)
+    if(!ViewCamera){return;}
+    const int32 Power=GetNightVisionPower();
+    const bool SourceMode=NativeLevel.IsValid()&&NativeLevel->IsSourceLightFeedbackEnabled();
+    const auto* Catalog=UNativeWadHudData::LoadCatalog();
+    if((Power>0||SourceMode)&&(!Catalog||!Catalog->NightVisionPostProcess))
     {
-        if (NightVisionMaterial)
-        {
-            NightVisionMaterial->SetScalarParameterValue(NativeWadNightVision::PowerParameter, 0.0f);
-            ViewCamera->RemoveBlendable(TScriptInterface<IBlendableInterface>(NightVisionMaterial.Get()));
-        }
-        return;
+        if(!bNightVisionAssetWarning)
+        {bNightVisionAssetWarning=true;UE_LOG(LogTemp,Error,TEXT("Night vision/source sprite shading has no saved camera postprocess parent. Run AA.ImportWadNightVision before review/cooking."));}
     }
-    const auto* Catalog = UNativeWadHudData::LoadCatalog();
-    UMaterialInterface* Parent = Catalog ? Catalog->NightVisionPostProcess.Get() : nullptr;
-    if (!Parent)
-    {
-        if (!bNightVisionAssetWarning)
-        {
-            bNightVisionAssetWarning = true;
-            UE_LOG(LogTemp, Error, TEXT("Night vision has no saved camera postprocess parent. Run AA.ImportWadNightVision before review/cooking."));
-        }
-        return;
-    }
-    if (NightVisionMaterial && NightVisionMaterial->Parent != Parent)
-    {
-        ViewCamera->RemoveBlendable(TScriptInterface<IBlendableInterface>(NightVisionMaterial.Get()));
-        NightVisionMaterial = nullptr;
-    }
-    if (!NightVisionMaterial) { NightVisionMaterial = UMaterialInstanceDynamic::Create(Parent, this); }
-    NightVisionMaterial->SetScalarParameterValue(NativeWadNightVision::PowerParameter, float(Power));
-    if (!NativeWadNightVision::IsRenderingReady(*Parent))
-    {
-        // Keep the desired owner/power and private MID, but never attach an
-        // incomplete/fallback parent. No compilation or render flush here.
-        ViewCamera->RemoveBlendable(TScriptInterface<IBlendableInterface>(NightVisionMaterial.Get()));
-        return;
-    }
-    ViewCamera->AddOrUpdateBlendable(TScriptInterface<IBlendableInterface>(NightVisionMaterial.Get()), 1.0f);
-    ViewCamera->SetPostProcessBlendWeight(1.0f);
+    NightVisionMaterial=NativeWadNightVision::ConfigureView(ViewCamera->PostProcessSettings,*this,NightVisionMaterial.Get(),Power,SourceMode);
+    if(Power>0||SourceMode){ViewCamera->SetPostProcessBlendWeight(1.0f);}
 }

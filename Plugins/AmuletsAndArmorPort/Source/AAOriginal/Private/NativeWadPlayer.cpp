@@ -568,6 +568,7 @@ FString ANativeWadPlayer::MakeTravelOptions() const
         Health, Mana, Food, Water, Experience, ReadySlot, SuccessfulCasts, CharacterLevel, ExperienceNeeded, MaxHealth, MaxMana,
         PoisonLevel, ParalysisSeconds, *FString::JoinBy(GetAttributes(), TEXT(","), [](int32 Value) { return LexToString(Value); }));
     Options += FString::Printf(TEXT("?WadDefeated=%d"), int32(bDefeated));
+    Options += TEXT("?WadDeathTiming=1");
     const auto WriteDuration = [&Options](const TCHAR* Key, double Seconds)
     {
         if (Seconds > 0.0)

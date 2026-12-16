@@ -39,6 +39,8 @@ namespace
         const FURL URL(nullptr, *(Save->LevelPackage + TEXT("?") + Save->PlayerOptions), TRAVEL_Absolute);
         if (const TCHAR* Defeated = URL.GetOption(TEXT("WadDefeated="), nullptr);
             Defeated && FCString::Strcmp(Defeated, TEXT("0")) != 0 && FCString::Strcmp(Defeated, TEXT("1")) != 0) { return false; }
+        if(const TCHAR* Timing=URL.GetOption(TEXT("WadDeathTiming="),nullptr);
+            Timing&&FCString::Strcmp(Timing,TEXT("1"))!=0){return false;}
         if (const TCHAR* Payload = URL.GetOption(TEXT("WadFlightOwners="), nullptr))
         {
             TArray<int32> Owners;
@@ -694,6 +696,15 @@ void ANativeWadPlayer::RestoreWadCheckpoint()
     CarriedObjectData=FWadCarriedObjectState();
     bCarriedObjectDataInitialized=false;bCarriedObjectDataValid=true;
     ReadTravelOptions(SavedURL);
+    if(!SavedURL.GetOption(TEXT("WadDeathTiming="),nullptr)&&bDefeated&&Health==0)
+    {
+        // Older native defeated checkpoints stored zero before revival primed
+        // vitals. Perform that missing transition once on actual disk restore,
+        // without rerunning Defeat, item drops or defeat side effects. Modern
+        // marked checkpoints retain intentional dead-time stat changes.
+        Health=MaxHealth;Mana=MaxMana/2;PoisonLevel=0;
+        UE_LOG(LogTemp,Display,TEXT("Migrated legacy defeated-zero checkpoint to source death-time vitals without repeating drops."));
+    }
     RestoreItemIdentification(Save->IdentifiedItemTypes, Save->bItemIdentificationRecorded);
     NeedsTime = FMath::Clamp(Save->NeedsTime, 0.0, 6.0);
     SetActorLocation(Save->Position, false, nullptr, ETeleportType::TeleportPhysics);

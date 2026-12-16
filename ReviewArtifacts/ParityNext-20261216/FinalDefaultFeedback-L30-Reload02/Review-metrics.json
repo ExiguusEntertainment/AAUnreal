@@ -1,0 +1,15 @@
+{
+  "mode": "new-process restart",
+  "source_sha1": "09BAAEA7439DC9542AC22132BA1BC1F154D89191",
+  "state_digest": "D5B54F2C9012C741B20803C39582471914CD07AF",
+  "steps": 309,
+  "pending_ticks": 0.27507132291793823,
+  "cooked_lookup_resolutions": 0,
+  "perf_samples": 118,
+  "mean_game_thread_ms": 0.09067792,
+  "p95_game_thread_ms": 0.14340132,
+  "owner_sector": 163,
+  "baseline_control_max_difference": 0.00195312,
+  "changed_pixels_above_3x_control": 92149,
+  "max_linear_rgb_difference": 0.64648438
+}

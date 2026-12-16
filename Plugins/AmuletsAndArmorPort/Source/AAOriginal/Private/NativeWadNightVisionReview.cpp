@@ -50,6 +50,8 @@ namespace
         TOptional<FKey> Held;
         TWeakObjectPtr<ANativeWadPlayer> OtherPlayer;
         TWeakObjectPtr<ASceneCapture2D> CaptureA, CaptureB;
+        TWeakObjectPtr<UMaterialInstanceDynamic> CaptureMID_A,CaptureMID_B;
+        bool SourceSpriteMode=false;
         TWeakObjectPtr<ACameraActor> ViewOff, ViewOn;
         TArray<TWeakObjectPtr<AActor>> Cards;
         FMinimalViewInfo ActiveView;
@@ -107,6 +109,8 @@ namespace
             Capture->ShowFlags.SetTemporalAA(false);Capture->ShowFlags.SetMotionBlur(false);
             Capture->PostProcessBlendWeight=1;
             Capture->PostProcessSettings=View.PostProcessSettings;
+            auto* Private=NativeWadNightVision::ConfigureView(Capture->PostProcessSettings,*Capture,nullptr,0,SourceSpriteMode);
+            if(!CaptureA.IsValid()){CaptureMID_A=Private;}else{CaptureMID_B=Private;}
             ConfigureWadLumen(Capture->PostProcessSettings);
             return Actor;
         }
@@ -214,8 +218,14 @@ namespace
                 OtherPlayer->SetActorEnableCollision(false);OtherPlayer->SetActorTickEnabled(false);OtherPlayer->GetCharacterMovement()->DisableMovement();
                 FMinimalViewInfo OtherView;OtherPlayer->CalcCamera(0,OtherView);
                 OtherView.Location=ActiveView.Location;OtherView.Rotation=ActiveView.Rotation;OtherView.FOV=ActiveView.FOV;
-                if (OtherPlayer->GetNightVisionPower()!=0||!OtherView.PostProcessSettings.WeightedBlendables.Array.IsEmpty())
-                { return Finish(Player,TEXT("independent viewerB incorrectly inherited viewerA's vision")); }
+                SourceSpriteMode=false;for(TActorIterator<ANativeWadLevel> It(Current);It;++It){SourceSpriteMode=It->IsSourceLightFeedbackEnabled();break;}
+                if(OtherPlayer->GetNightVisionPower()!=0){return Finish(Player,TEXT("independent viewerB incorrectly inherited viewerA's vision"));}
+                for(const auto& Blend:OtherView.PostProcessSettings.WeightedBlendables.Array)
+                {
+                    auto* MID=::Cast<UMaterialInstanceDynamic>(Blend.Object);
+                    if(!SourceSpriteMode||!MID||MID->K2_GetScalarParameterValue(NativeWadNightVision::PowerParameter)!=0)
+                    {return Finish(Player,TEXT("independent viewerB has an unexpected active vision blendable"));}
+                }
                 FMinimalViewInfo Baseline=ActiveView;Baseline.PostProcessSettings.WeightedBlendables.Array.Reset();
                 // Compare identical sampling sequences: independent captures otherwise
                 // differ at sky edges and by 1-2 quantization codes without any effect.
@@ -280,7 +290,9 @@ namespace
                 TArray<FColor> A0,A1,B0,B1;
                 if (!Read(*CaptureA,A0,TEXT("swatch-a-off"))||!Read(*CaptureB,B0,TEXT("swatch-b-before")))
                 { return Finish(Player,TEXT("baseline GPU capture/readback failed")); }
-                auto* A=CaptureA->GetCaptureComponent2D();A->PostProcessSettings=ActiveView.PostProcessSettings;ConfigureWadLumen(A->PostProcessSettings);
+                auto* A=CaptureA->GetCaptureComponent2D();A->PostProcessSettings=ActiveView.PostProcessSettings;
+                CaptureMID_A=NativeWadNightVision::ConfigureView(A->PostProcessSettings,*A,CaptureMID_A.Get(),Player->GetNightVisionPower(),SourceSpriteMode);
+                ConfigureWadLumen(A->PostProcessSettings);
                 if (!Read(*CaptureA,A1,TEXT("swatch-a-on"))||!Read(*CaptureB,B1,TEXT("swatch-b-after")))
                 { return Finish(Player,TEXT("active GPU capture/readback failed")); }
                 const auto Mean=[&](const TArray<FColor>& Pixels,int32 X,int32 Y)
@@ -302,7 +314,7 @@ namespace
                 for (int32 Index=0;Index<B0.Num();++Index)
                 { OtherMax=FMath::Max3(OtherMax,FMath::Abs(int32(B0[Index].R)-B1[Index].R),FMath::Abs(int32(B0[Index].G)-B1[Index].G));OtherMax=FMath::Max(OtherMax,FMath::Abs(int32(B0[Index].B)-B1[Index].B)); }
                 if (OtherMax>1) { return Finish(Player,TEXT("changing A's private postprocess changed independent viewB")); }
-                UE_LOG(LogTemp,Display,TEXT("NightVision GPU proof: dark grey %.2f -> %.2f, independentB max channel difference%d; sky/background depth exclusion passed."),Dark0,Dark1,OtherMax);
+                UE_LOG(LogTemp,Display,TEXT("NightVision GPU proof: dark grey %.2f -> %.2f, independent B max channel difference %d; sky/background depth exclusion passed."),Dark0,Dark1,OtherMax);
                 ViewOff=Current->SpawnActor<ACameraActor>(ActiveView.Location,ActiveView.Rotation);
                 ViewOn=Current->SpawnActor<ACameraActor>(ActiveView.Location,ActiveView.Rotation);
                 if (!ViewOff.IsValid()||!ViewOn.IsValid()) { return Finish(Player,TEXT("HUD comparison cameras unavailable")); }
@@ -314,8 +326,10 @@ namespace
                     Camera->SetAspectRatio(ActiveView.AspectRatio);
                     Camera->SetConstraintAspectRatio(ActiveView.bConstrainAspectRatio);
                     Camera->SetPostProcessBlendWeight(1);Camera->PostProcessSettings=ActiveView.PostProcessSettings;ConfigureWadLumen(Camera->PostProcessSettings);
+                    NativeWadNightVision::ConfigureView(Camera->PostProcessSettings,*Camera,nullptr,Player->GetNightVisionPower(),SourceSpriteMode);
                 }
-                ViewOff->GetCameraComponent()->PostProcessSettings.WeightedBlendables.Array.Reset();
+                auto* OffCamera=ViewOff->GetCameraComponent();
+                NativeWadNightVision::ConfigureView(OffCamera->PostProcessSettings,*OffCamera,nullptr,0,SourceSpriteMode);
                 Controller->SetViewTarget(ViewOff.Get());Phase=5;Frames=0;return true;
             }
             if (Phase==5)
@@ -355,7 +369,7 @@ namespace
                         ++Compared;const FColor A=HudBefore[Y*Width+X],B=After[Y*Width+X];Changed+=(A.R!=B.R||A.G!=B.G||A.B!=B.B);
                     } }
                 if (Compared<1000||Changed) { return Finish(Player,TEXT("private world postprocess changed original static HUD pixels")); }
-                UE_LOG(LogTemp,Display,TEXT("Verified controlled NightVision GPU/two-view proof and%d unchanged original static HUD pixels (source-animated vial/wave regions excluded). Native SDR shadow gain, not exact palette-shade rendering."),Compared);
+                UE_LOG(LogTemp,Display,TEXT("Verified controlled NightVision GPU/two-view proof and %d unchanged original static HUD pixels (source-animated vial/wave regions excluded). Native SDR shadow gain, not exact palette-shade rendering."),Compared);
                 return Finish(Player);
             }
             return true;

@@ -2,6 +2,151 @@
   "scope": "Focused integrated parity checks, not a new full campaign or release.",
   "cases": [
     {
+      "name": "Final-L12-SourceReturnReload01",
+      "mode": "parityl12reload",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "125826097897B76649420028B3CCCF624F6BAFF20B153814104B92076DF9ACC8",
+      "completion_events": [
+        "[2026.12.16-12.25.57:627][ 96]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 45924,
+        "exitedUtc": "2026-12-16T12:25:57.9726881Z",
+        "observedExitCode": 0
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Final-L12-SourceReturnReload02",
+      "mode": "parityl12reload",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "693D48CCB31D6FA0C81E298A790510FCFB8B70330A4BCD54D265C98AE266706B",
+      "completion_events": [
+        "[2026.12.16-12.30.38:068][ 96]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 38284,
+        "exitedUtc": "2026-12-16T12:30:38.4059340Z",
+        "observedExitCode": 0
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Final-Paladin-CompatibilityReload01",
+      "mode": "loop13reload",
+      "passed": false,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "125826097897B76649420028B3CCCF624F6BAFF20B153814104B92076DF9ACC8",
+      "completion_events": [
+        "[2026.12.16-12.25.39:626][ 38]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 27468,
+        "exitedUtc": "2026-12-16T12:25:39.9617390Z",
+        "observedExitCode": 0
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Final-Paladin-CompatibilityReload02",
+      "mode": "loop13reload",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "693D48CCB31D6FA0C81E298A790510FCFB8B70330A4BCD54D265C98AE266706B",
+      "completion_events": [
+        "[2026.12.16-12.30.08:998][ 73]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 41076,
+        "exitedUtc": "2026-12-16T12:30:09.3432189Z",
+        "observedExitCode": 0
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Final-Priest-CompatibilityReload01",
+      "mode": "loop13reload",
+      "passed": false,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "125826097897B76649420028B3CCCF624F6BAFF20B153814104B92076DF9ACC8",
+      "completion_events": [
+        "[2026.12.16-12.25.22:538][ 39]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 4856,
+        "exitedUtc": "2026-12-16T12:25:22.8900520Z",
+        "observedExitCode": 0
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Final-Priest-CompatibilityReload03",
+      "mode": "loop13reload",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "693D48CCB31D6FA0C81E298A790510FCFB8B70330A4BCD54D265C98AE266706B",
+      "completion_events": [
+        "[2026.12.16-12.29.46:689][ 73]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 48308,
+        "exitedUtc": "2026-12-16T12:29:47.0313202Z",
+        "observedExitCode": 0
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Packaged-L12-SourceReload01",
+      "mode": "parityl12reload",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "C4EF0367290329615AAC007356D0BE5539845ABFFCCF5A078A7E680CA457ED1F",
+      "completion_events": [
+        "[2026.12.16-12.15.16:412][ 96]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 19348,
+        "exitedUtc": "2026-12-16T12:15:16.7568686Z",
+        "observedExitCode": 0
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Paladin-L44-SourcePreview01",
+      "mode": "campaignl44chain",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "C4EF0367290329615AAC007356D0BE5539845ABFFCCF5A078A7E680CA457ED1F",
+      "completion_events": [
+        "[2026.12.16-12.07.11:902][440]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.",
+        "[2026.12.16-12.07.11:950][441]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 25456,
+        "exitedUtc": "2026-12-16T12:07:12.4325201Z",
+        "observedExitCode": 0
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
       "name": "Priest-L12-Baseline01",
       "mode": "campaignl12chain",
       "passed": false,
@@ -64,6 +209,80 @@
       "original_and_clone_seed_match": true
     },
     {
+      "name": "Priest-L12-SourcePreview01",
+      "mode": "campaignl12chain",
+      "passed": false,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "8A166D7479D1B8AEE17F71C200586D1320FB40A38BD962558FAF69DE63A20364",
+      "completion_events": [
+        "[2026.12.16-11.52.03:292][  0]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 3, LaunchWindowsStartup.ExceptionHandler)"
+      ],
+      "native_log_exit_zero": false,
+      "observed_process_exit": {
+        "pid": 49360,
+        "exitedUtc": "2026-12-16T11:52:03.7019793Z",
+        "observedExitCode": 3
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L12-SourcePreview02",
+      "mode": "campaignl12chain",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "C4EF0367290329615AAC007356D0BE5539845ABFFCCF5A078A7E680CA457ED1F",
+      "completion_events": [
+        "[2026.12.16-12.06.48:579][421]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.",
+        "[2026.12.16-12.06.48:627][424]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 37304,
+        "exitedUtc": "2026-12-16T12:06:49.2174894Z",
+        "observedExitCode": 0
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L12-SourceReturnReload01",
+      "mode": "parityl12reload",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "C4EF0367290329615AAC007356D0BE5539845ABFFCCF5A078A7E680CA457ED1F",
+      "completion_events": [
+        "[2026.12.16-12.08.05:018][ 96]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 46496,
+        "exitedUtc": "2026-12-16T12:08:05.4570244Z",
+        "observedExitCode": 0
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L34-SourcePreview01",
+      "mode": "campaignl34",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "C4EF0367290329615AAC007356D0BE5539845ABFFCCF5A078A7E680CA457ED1F",
+      "completion_events": [
+        "[2026.12.16-12.07.40:749][992]LogTemp: Display: Verified campaign arrival at L151.",
+        "[2026.12.16-12.07.40:795][994]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 6068,
+        "exitedUtc": "2026-12-16T12:07:41.2588536Z",
+        "observedExitCode": 0
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
       "name": "Priest-ThrowCollect01",
       "mode": "paritythrowcollect",
       "passed": false,
@@ -106,6 +325,146 @@
   ],
   "controlled_lighting": [
     {
+      "name": "FinalDefaultFeedback-L30-01",
+      "mode": "SourceLightingB",
+      "passed": true,
+      "module_sha256": "125826097897B76649420028B3CCCF624F6BAFF20B153814104B92076DF9ACC8",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 52904,
+        "exitedUtc": "2026-12-16T12:24:54.3921425Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "FinalDefaultFeedback-L30-02",
+      "mode": "SourceLightingB",
+      "passed": true,
+      "module_sha256": "693D48CCB31D6FA0C81E298A790510FCFB8B70330A4BCD54D265C98AE266706B",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 49352,
+        "exitedUtc": "2026-12-16T12:29:01.7701997Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "FinalDefaultFeedback-L30-Reload01",
+      "mode": "SourceLightingBReload",
+      "passed": false,
+      "module_sha256": "125826097897B76649420028B3CCCF624F6BAFF20B153814104B92076DF9ACC8",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 20068,
+        "exitedUtc": "2026-12-16T12:25:05.4012914Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "FinalDefaultFeedback-L30-Reload02",
+      "mode": "SourceLightingBReload",
+      "passed": true,
+      "module_sha256": "693D48CCB31D6FA0C81E298A790510FCFB8B70330A4BCD54D265C98AE266706B",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 36964,
+        "exitedUtc": "2026-12-16T12:29:12.8598108Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "FinalDefaultSprite-L151-01",
+      "mode": "spriteshading",
+      "passed": true,
+      "module_sha256": "125826097897B76649420028B3CCCF624F6BAFF20B153814104B92076DF9ACC8",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 47644,
+        "exitedUtc": "2026-12-16T12:24:43.2242338Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "FinalDefaultSprite-L151-02",
+      "mode": "spriteshading",
+      "passed": true,
+      "module_sha256": "693D48CCB31D6FA0C81E298A790510FCFB8B70330A4BCD54D265C98AE266706B",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 38096,
+        "exitedUtc": "2026-12-16T12:28:51.1055117Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "FinalDefaultSprite-L30-01",
+      "mode": "spriteshading",
+      "passed": true,
+      "module_sha256": "125826097897B76649420028B3CCCF624F6BAFF20B153814104B92076DF9ACC8",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 13344,
+        "exitedUtc": "2026-12-16T12:24:22.9223803Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "FinalDefaultSprite-L30-02",
+      "mode": "spriteshading",
+      "passed": true,
+      "module_sha256": "693D48CCB31D6FA0C81E298A790510FCFB8B70330A4BCD54D265C98AE266706B",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 18224,
+        "exitedUtc": "2026-12-16T12:28:31.2252359Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "FinalDefaultSprite-L64-01",
+      "mode": "spriteshading",
+      "passed": true,
+      "module_sha256": "125826097897B76649420028B3CCCF624F6BAFF20B153814104B92076DF9ACC8",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 30432,
+        "exitedUtc": "2026-12-16T12:24:33.3188676Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "FinalDefaultSprite-L64-02",
+      "mode": "spriteshading",
+      "passed": true,
+      "module_sha256": "693D48CCB31D6FA0C81E298A790510FCFB8B70330A4BCD54D265C98AE266706B",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 11568,
+        "exitedUtc": "2026-12-16T12:28:41.4342149Z",
+        "observedExitCode": 0
+      }
+    },
+    {
       "name": "NightVision-Parents01",
       "mode": "nightvision",
       "passed": true,
@@ -116,6 +475,62 @@
       "observed_process_exit": {
         "pid": 46232,
         "exitedUtc": "2026-12-16T10:50:41.9134331Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "PackagedSprite-L30-01",
+      "mode": "spriteshading",
+      "passed": false,
+      "module_sha256": "C4EF0367290329615AAC007356D0BE5539845ABFFCCF5A078A7E680CA457ED1F",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 46616,
+        "exitedUtc": "2026-12-16T12:13:48.2850945Z",
+        "observedExitCode": -1
+      }
+    },
+    {
+      "name": "PackagedSprite-L30-03",
+      "mode": "spriteshading",
+      "passed": false,
+      "module_sha256": "C4EF0367290329615AAC007356D0BE5539845ABFFCCF5A078A7E680CA457ED1F",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 46092,
+        "exitedUtc": "2026-12-16T12:14:35.7431744Z",
+        "observedExitCode": -1
+      }
+    },
+    {
+      "name": "PackagedSprite-L30-05",
+      "mode": "spriteshading",
+      "passed": false,
+      "module_sha256": "C4EF0367290329615AAC007356D0BE5539845ABFFCCF5A078A7E680CA457ED1F",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 47416,
+        "exitedUtc": "2026-12-16T12:14:54.3651462Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "PackagedSprite-L30-06",
+      "mode": "spriteshading",
+      "passed": false,
+      "module_sha256": "1BC030F4579191FE3B6297407BCBE1671F21482B08BDA446614C4F81040E67A7",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 40228,
+        "exitedUtc": "2026-12-16T12:17:13.6388747Z",
         "observedExitCode": 0
       }
     },
@@ -134,6 +549,20 @@
       }
     },
     {
+      "name": "SourceFeedback-L151-02",
+      "mode": "SourceLightingB",
+      "passed": true,
+      "module_sha256": "C4EF0367290329615AAC007356D0BE5539845ABFFCCF5A078A7E680CA457ED1F",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 13416,
+        "exitedUtc": "2026-12-16T12:13:38.8612087Z",
+        "observedExitCode": 0
+      }
+    },
+    {
       "name": "SourceFeedback-L151-Reload01",
       "mode": "SourceLightingBReload",
       "passed": true,
@@ -144,6 +573,20 @@
       "observed_process_exit": {
         "pid": 30500,
         "exitedUtc": "2026-12-16T10:49:56.7014348Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SourceFeedback-L151-Reload02",
+      "mode": "SourceLightingBReload",
+      "passed": true,
+      "module_sha256": "C4EF0367290329615AAC007356D0BE5539845ABFFCCF5A078A7E680CA457ED1F",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 30964,
+        "exitedUtc": "2026-12-16T12:13:51.9325616Z",
         "observedExitCode": 0
       }
     },
@@ -162,6 +605,20 @@
       }
     },
     {
+      "name": "SourceFeedback-L30-02",
+      "mode": "SourceLightingB",
+      "passed": true,
+      "module_sha256": "C4EF0367290329615AAC007356D0BE5539845ABFFCCF5A078A7E680CA457ED1F",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 39128,
+        "exitedUtc": "2026-12-16T12:12:42.4910535Z",
+        "observedExitCode": 0
+      }
+    },
+    {
       "name": "SourceFeedback-L30-Reload01",
       "mode": "SourceLightingBReload",
       "passed": true,
@@ -172,6 +629,20 @@
       "observed_process_exit": {
         "pid": 23772,
         "exitedUtc": "2026-12-16T10:47:15.7590224Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SourceFeedback-L30-Reload02",
+      "mode": "SourceLightingBReload",
+      "passed": true,
+      "module_sha256": "C4EF0367290329615AAC007356D0BE5539845ABFFCCF5A078A7E680CA457ED1F",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 52992,
+        "exitedUtc": "2026-12-16T12:12:56.7501024Z",
         "observedExitCode": 0
       }
     },
@@ -190,6 +661,20 @@
       }
     },
     {
+      "name": "SourceFeedback-L64-02",
+      "mode": "SourceLightingB",
+      "passed": true,
+      "module_sha256": "C4EF0367290329615AAC007356D0BE5539845ABFFCCF5A078A7E680CA457ED1F",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 39508,
+        "exitedUtc": "2026-12-16T12:13:11.0659641Z",
+        "observedExitCode": 0
+      }
+    },
+    {
       "name": "SourceFeedback-L64-Reload01",
       "mode": "SourceLightingBReload",
       "passed": true,
@@ -200,6 +685,20 @@
       "observed_process_exit": {
         "pid": 22764,
         "exitedUtc": "2026-12-16T10:55:10.5230105Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SourceFeedback-L64-Reload02",
+      "mode": "SourceLightingBReload",
+      "passed": true,
+      "module_sha256": "C4EF0367290329615AAC007356D0BE5539845ABFFCCF5A078A7E680CA457ED1F",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 19856,
+        "exitedUtc": "2026-12-16T12:13:25.7629733Z",
         "observedExitCode": 0
       }
     },
@@ -253,9 +752,121 @@
         "exitedUtc": "2026-12-16T10:43:29.5177642Z",
         "observedExitCode": 0
       }
+    },
+    {
+      "name": "SpriteView-L151-01",
+      "mode": "spriteshading",
+      "passed": true,
+      "module_sha256": "8A166D7479D1B8AEE17F71C200586D1320FB40A38BD962558FAF69DE63A20364",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 44392,
+        "exitedUtc": "2026-12-16T11:51:43.4047840Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SpriteView-L30-01",
+      "mode": "spriteshading",
+      "passed": false,
+      "module_sha256": "22BE1B877EE5FB35558429D23F6A3CC3D2CABA5EA6786FCF7919DACF4A006CDB",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 42800,
+        "exitedUtc": "2026-12-16T11:27:11.5633605Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SpriteView-L30-02",
+      "mode": "spriteshading",
+      "passed": false,
+      "module_sha256": "F0DA83E16BFBC85D8F07526B404EEED16A2E0B534BBA0A8F25AE4CC6B71660E0",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 14172,
+        "exitedUtc": "2026-12-16T11:35:28.1188399Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SpriteView-L30-03",
+      "mode": "spriteshading",
+      "passed": false,
+      "module_sha256": "CAB2377FDD862EF65488A85D6314F45C028C134396AFDFC69EB0E6CC2DFAC60B",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 41240,
+        "exitedUtc": "2026-12-16T11:41:59.8671078Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SpriteView-L30-04",
+      "mode": "spriteshading",
+      "passed": true,
+      "module_sha256": "8A166D7479D1B8AEE17F71C200586D1320FB40A38BD962558FAF69DE63A20364",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 25088,
+        "exitedUtc": "2026-12-16T11:49:58.2404348Z",
+        "observedExitCode": 0
+      }
+    },
+    {
+      "name": "SpriteView-L64-01",
+      "mode": "spriteshading",
+      "passed": true,
+      "module_sha256": "8A166D7479D1B8AEE17F71C200586D1320FB40A38BD962558FAF69DE63A20364",
+      "rendered": true,
+      "realtime": true,
+      "scope": "Controlled opt-in lighting fixture; no earned campaign progress claimed.",
+      "observed_process_exit": {
+        "pid": 39980,
+        "exitedUtc": "2026-12-16T11:51:45.8511305Z",
+        "observedExitCode": 0
+      }
     }
   ],
-  "prelaunch_failures": [],
+  "prelaunch_failures": [
+    {
+      "name": "Final-Priest-CompatibilityReload02",
+      "report": {
+        "passed": false,
+        "native_run_started": false,
+        "reason": "Stable runtime copy refused transient executable file lock after previous exited review; profile clone created but game not launched."
+      },
+      "native_run_started": false
+    },
+    {
+      "name": "PackagedSprite-L30-02",
+      "report": {
+        "passed": false,
+        "native_run_started": false,
+        "reason": "Stable runtime copy remained locked during termination of preceding owned startup-error process; no launch."
+      },
+      "native_run_started": false
+    },
+    {
+      "name": "PackagedSprite-L30-04",
+      "report": {
+        "passed": false,
+        "native_run_started": false,
+        "reason": "Stable runtime copy remained locked during termination of preceding owned startup-error process; no launch."
+      },
+      "native_run_started": false
+    }
+  ],
   "builds": [
     {
       "name": "ParityNext-20261216-Automation01",
@@ -275,6 +886,48 @@
       "name": "ParityNext-20261216-Automation03",
       "kind": "automation",
       "success": 340,
+      "failure": 0,
+      "drained": true
+    },
+    {
+      "name": "ParityNext-20261216-Automation04",
+      "kind": "automation",
+      "success": 341,
+      "failure": 0,
+      "drained": true
+    },
+    {
+      "name": "ParityNext-20261216-Automation05",
+      "kind": "automation",
+      "success": 8,
+      "failure": 0,
+      "drained": true
+    },
+    {
+      "name": "ParityNext-20261216-Automation06",
+      "kind": "automation",
+      "success": 342,
+      "failure": 0,
+      "drained": true
+    },
+    {
+      "name": "ParityNext-20261216-Automation07",
+      "kind": "automation",
+      "success": 342,
+      "failure": 0,
+      "drained": true
+    },
+    {
+      "name": "ParityNext-20261216-Automation08",
+      "kind": "automation",
+      "success": 8,
+      "failure": 0,
+      "drained": true
+    },
+    {
+      "name": "ParityNext-20261216-Automation09",
+      "kind": "automation",
+      "success": 342,
       "failure": 0,
       "drained": true
     },
@@ -304,6 +957,26 @@
       "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
     },
     {
+      "name": "ParityNext-AssetLookup01",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-AssetLookupVerify01",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-AssetPromote01",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-AssetPromoteVerify01",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
       "name": "ParityNext-AssetRefresh01",
       "kind": "asset or operational log",
       "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
@@ -320,6 +993,16 @@
     },
     {
       "name": "ParityNext-AssetSpriteVerify01",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-AssetStencilAudit01",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-AssetViewShader01",
       "kind": "asset or operational log",
       "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
     },
@@ -354,9 +1037,84 @@
       "succeeded": true
     },
     {
+      "name": "ParityNext-Editor07",
+      "kind": "compile",
+      "succeeded": false
+    },
+    {
+      "name": "ParityNext-Editor08",
+      "kind": "compile",
+      "succeeded": false
+    },
+    {
+      "name": "ParityNext-Editor09",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityNext-Editor10",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityNext-Editor11",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityNext-Editor12",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityNext-Editor13",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityNext-Editor14",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityNext-Editor15",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityNext-Editor16",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
       "name": "ParityNext-Game01",
       "kind": "compile",
       "succeeded": true
+    },
+    {
+      "name": "ParityNext-Game02",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityNext-UATFinal01",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-UATFinal02",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-UATPreview01",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityNext-UATPreview02",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
     }
   ],
   "original_packages": [

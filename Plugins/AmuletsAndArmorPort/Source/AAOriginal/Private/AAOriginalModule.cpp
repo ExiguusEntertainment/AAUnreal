@@ -1248,6 +1248,15 @@ public:
             if(!NativeWadSpriteLighting::Refresh(Package,Report,Ar)){UE_LOG(LogTemp,Error,TEXT("World sprite lighting refresh failed"));}
             return true;
         }
+        else if (FParse::Command(&Cmd, TEXT("AA.PREPARENATIVEWADSOURCELOOKUP")))
+        {
+            const FString Package=FParse::Token(Cmd,false);
+            const FString Wad=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            const FString Report=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            if(!NativeWadSpriteLighting::PrepareLookup(Package,Wad,Report,Ar))
+            {UE_LOG(LogTemp,Error,TEXT("Cooked source lookup preparation failed"));}
+            return true;
+        }
         else if (FParse::Command(&Cmd, TEXT("AA.PROMOTENATIVEWADSOURCELIGHTING")))
         {
             const FString Package=FParse::Token(Cmd,false);

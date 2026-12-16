@@ -1,0 +1,9 @@
+{
+    "observedNativeExitCode":  0,
+    "log":  "Saved/Logs/ParityNext-UATFinal01.log",
+    "logSha256":  "83B965EA8312E9E5E413270F41DB429AAAEB306BB8D9447D4DFC9984B3985A78",
+    "archive":  "Saved/Builds/ParityNext-Final-20261216-Win64/Windows",
+    "configuration":  "Development Win64",
+    "freshCook":  true,
+    "scope":  "Focused parity package; no Shipping installer release."
+}

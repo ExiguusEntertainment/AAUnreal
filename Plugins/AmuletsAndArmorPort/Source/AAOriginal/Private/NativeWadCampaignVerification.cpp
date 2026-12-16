@@ -65,6 +65,9 @@ namespace WadCampaignVerification
         for(const auto& P:A){Keys.Add(P.Key);}for(const auto& P:B){Keys.Add(P.Key);}
         for(const auto& Key:Keys)
         {
+            // A resave stamps the current death-timing schema on older saves.
+            // Allow only the forward absent-to-literal-1 marker migration.
+            if(Key==TEXT("WadDeathTiming")&&!A.Contains(Key)&&B.FindRef(Key)==TEXT("1")) { continue; }
             // Checkpoints predating corrosion have the documented zero default.
             // Only an absent-versus-literal-zero addition is compatible; every
             // nonzero count must match exactly, like all other stable tokens.

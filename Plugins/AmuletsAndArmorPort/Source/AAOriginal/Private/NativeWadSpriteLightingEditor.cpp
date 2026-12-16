@@ -3,6 +3,8 @@
 #include "NativeWadLevel.h"
 #include "NativeWadScenery.h"
 #include "NativeWadEncounter.h"
+#include "NativeWadLightRules.h"
+#include "NativeWadScenerySource.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -24,6 +26,7 @@
 #include "Misc/SecureHash.h"
 #include "Serialization/JsonSerializer.h"
 #include "UObject/SavePackage.h"
+#include "UObject/UnrealType.h"
 namespace
 {
  const FName EmissionName(TEXT("WadSpriteSectorEmission")),EnableName(TEXT("WadSpriteSectorEnabled"));
@@ -129,11 +132,80 @@ bool NativeWadSpriteLighting::Refresh(const FString& Package,const FString& Outp
  auto Report=MakeShared<FJsonObject>();Report->SetStringField(TEXT("map"),Package);Report->SetNumberField(TEXT("materials_upgraded"),Upgraded);Report->SetNumberField(TEXT("artist_or_noncanonical_materials_preserved"),Preserved);Report->SetNumberField(TEXT("object_flag_definitions"),Data->ObjectAttributes.Num());Report->SetArrayField(TEXT("materials"),Rows);Report->SetBoolField(TEXT("map_not_saved"),true);Report->SetBoolField(TEXT("passed"),true);
  return Write(Report,OutputPath);
 }
+bool NativeWadSpriteLighting::PrepareLookup(const FString& Package,const FString& SourceWadPath,const FString& OutputPath,FOutputDevice& Output)
+{
+ if(!Package.StartsWith(TEXT("/Game/Maps/"))||!FPackageName::DoesPackageExist(Package)){return false;}
+ auto* World=LoadObject<UWorld>(nullptr,*(Package+TEXT(".")+FPackageName::GetShortName(Package)));
+ if(!World||(World->WorldType!=EWorldType::Editor&&World->WorldType!=EWorldType::Inactive)){return false;}
+ TActorIterator<ANativeWadLevel> It(World);if(!It){return false;}auto* Level=*It;++It;if(It){return false;}
+ if(Level->IsSourceLightFeedbackEnabled()){Output.Log(TEXT("Lookup preparation requires unchanged legacy mode."));return false;}
+ const auto Metadata=Level->GetSourceLightingMetadata();const auto& Sectors=Level->GetSectors();
+ TArray<uint8> Bytes;FString Error;
+ if(!FFileHelper::LoadFileToArray(Bytes,*SourceWadPath)||Bytes.Num()<12||Bytes.Num()>16*1024*1024)
+ {Output.Log(TEXT("Original lookup bytes are missing or outside bounded size."));return false;}
+ FSHAHash Hash;FSHA1::HashBuffer(Bytes.GetData(),Bytes.Num(),Hash.Hash);
+ if(Hash.ToString()!=Metadata.SourceMapSha1||!NativeWadLightRules::Validate(Metadata,Error)||Metadata.Sectors.Num()!=Sectors.Num())
+ {Output.Logf(TEXT("Lookup preparation metadata/digest mismatch: %s"),*Error);return false;}
+ NativeWadLightRules::FPreparedKernel Prepared;
+ if(!Prepared.Initialize(Metadata,Error)){Output.Log(*Error);return false;}
+ for(const auto& Owner:Metadata.Illuminators)
+ {
+  if(Owner.SourceType==924){continue;}
+  const auto* Prop=Cast<ANativeWadScenery>(Owner.BoundActor);
+  if(!Prop||Prop->GetSourceThingId()!=Owner.ThingId||(Prop->GetSourceType()!=0&&Prop->GetSourceType()!=Owner.SourceType))
+  {Output.Log(TEXT("Lookup preparation requires original illumination ownership."));return false;}
+  const FVector Local=Level->GetActorTransform().InverseTransformPosition(Prop->GetActorLocation());const FVector2D XY(Local.X,Local.Y);
+  if(!FMath::IsFinite(XY.X)||!FMath::IsFinite(XY.Y)||XY.X<MIN_int16||XY.X>MAX_int16||XY.Y<MIN_int16||XY.Y>MAX_int16)
+  {Output.Log(TEXT("Lookup preparation found an invalid actual illumination center."));return false;}
+  if(XY!=Owner.CenterPosition)
+  {
+   int32 Sector=INDEX_NONE;bool Fallback=false;
+   if(!NativeWadScenerySource::ResolveMountSector(Bytes,FIntPoint(FMath::FloorToInt(XY.X),FMath::FloorToInt(XY.Y)),Sector,Fallback,Error)||!Sectors.IsValidIndex(Sector))
+   {Output.Log(*Error);return false;}
+  }
+ }
+ for(const auto& Sector:Metadata.Sectors)
+ {
+  if(Sector.bDoor&&!Level->GetDoors().FindByPredicate([&](const auto& Door){return Door.Sector==Sector.Sector&&Door.OpenZ>Door.ClosedZ;}))
+  {Output.Log(TEXT("Lookup preparation lacks a native original door range."));return false;}
+ }
+ // All fallible source preflight is complete. Only this serialized byte array
+ // is copied: no transient mode toggle, kernel installation or light refresh.
+ auto* Property=FindFProperty<FArrayProperty>(Level->GetClass(),TEXT("SourceLightLookupBytes"));
+ if(!Property||!CastField<FByteProperty>(Property->Inner)){Output.Log(TEXT("Lookup payload schema mismatch."));return false;}
+ auto* Destination=Property->ContainerPtrToValuePtr<TArray<uint8>>(Level);
+ const bool Changed=*Destination!=Bytes;
+ if(Changed){Level->Modify();*Destination=Bytes;Level->MarkPackageDirty();if(!Save(*World,true)){return false;}}
+ auto Report=MakeShared<FJsonObject>();Report->SetStringField(TEXT("map"),Package);Report->SetBoolField(TEXT("passed"),true);
+ Report->SetStringField(TEXT("source_sha1"),Hash.ToString());Report->SetNumberField(TEXT("lookup_bytes"),Bytes.Num());
+ Report->SetBoolField(TEXT("source_feedback_enabled"),Level->IsSourceLightFeedbackEnabled());Report->SetBoolField(TEXT("map_saved"),Changed);
+ Report->SetStringField(TEXT("scope"),TEXT("Original lookup payload only; legacy lighting mode and presentation unchanged."));
+ return Write(Report,OutputPath);
+}
 bool NativeWadSpriteLighting::Promote(const FString& Package,const FString& SourceWadPath,const FString& OutputPath,FOutputDevice& Output)
 {
  auto* World=LoadObject<UWorld>(nullptr,*(Package+TEXT(".")+FPackageName::GetShortName(Package)));
  if(!World||(World->WorldType!=EWorldType::Editor&&World->WorldType!=EWorldType::Inactive)){return false;}
  TActorIterator<ANativeWadLevel> It(World);if(!It){return false;}auto* Level=*It;++It;if(It){return false;}
+ // Promotion reserves a whole stencil byte. Reject conflicts before changing
+ // the level mode, generating light data, marking packages dirty or saving.
+ for(TActorIterator<AActor> Actor(World);Actor;++Actor)
+ {
+  TInlineComponentArray<UPrimitiveComponent*> Primitives(*Actor);
+  for(const auto* Primitive:Primitives)
+  {
+   if(!Primitive->bRenderCustomDepth){continue;}
+   const bool Reserved=Primitive->CustomDepthStencilValue>=ShadeStencilMin&&Primitive->CustomDepthStencilValue<=ShadeStencilMax;
+   const bool FullMask=Primitive->CustomDepthStencilWriteMask==ERendererStencilMask::ERSM_Default
+     ||Primitive->CustomDepthStencilWriteMask==ERendererStencilMask::ERSM_255;
+   if(Reserved||!FullMask)
+   {
+    Output.Logf(TEXT("Source lighting promotion rejected: active custom-depth conflict on %s (stencil %d, mask %d). No map changes performed."),
+      *Primitive->GetPathName(),Primitive->CustomDepthStencilValue,int32(Primitive->CustomDepthStencilWriteMask));
+    return false;
+   }
+  }
+ }
  TArray<uint8> Bytes;FString Error;if(!FFileHelper::LoadFileToArray(Bytes,*SourceWadPath)||!Level->SetSourceLightFeedbackEnabled(true,Bytes,Error)){Output.Log(*Error);return false;}
  if(!Save(*World,true)){return false;}
  auto Report=MakeShared<FJsonObject>();Report->SetBoolField(TEXT("passed"),true);Report->SetStringField(TEXT("map"),Package);Report->SetBoolField(TEXT("source_feedback_enabled"),Level->IsSourceLightFeedbackEnabled());Report->SetStringField(TEXT("scope"),TEXT("Promotion requires prior candidate GPU, route and restart acceptance; native RGB response remains an indexed-shading approximation."));return Write(Report,OutputPath);

@@ -1,3 +1,5 @@
+#include "NativeWadNightVision.h"
+#include "NativeWadHudData.h"
 #include "CoreMinimal.h"
 #include "NativeWadReview.h"
 
@@ -51,11 +53,24 @@ namespace
         ConfigureWadLumen(Capture->PostProcessSettings);
         Capture->PostProcessSettings.bOverride_LumenSurfaceCacheResolution = true;
         Capture->PostProcessSettings.LumenSurfaceCacheResolution = 1.0f;
+        bool SourceMode=false;
+        for(TActorIterator<ANativeWadLevel> Level(&World);Level;++Level){SourceMode=Level->IsSourceLightFeedbackEnabled();break;}
+        NativeWadNightVision::ConfigureView(Capture->PostProcessSettings,*Capture,nullptr,0,SourceMode);
         return Actor;
     }
 
     bool SaveWadReviewFrame(const USceneCaptureComponent2D& Capture, const FString& Output, const TCHAR* Name, int32 Size)
     {
+        bool SourceMode=false;
+        for(TActorIterator<ANativeWadLevel> Level(Capture.GetWorld());Level;++Level){SourceMode=Level->IsSourceLightFeedbackEnabled();break;}
+        if(SourceMode)
+        {
+            const auto* Catalog=UNativeWadHudData::LoadCatalog();auto* Parent=Catalog?Catalog->NightVisionPostProcess.Get():nullptr;
+            if(!Parent||!NativeWadNightVision::IsRenderingReady(*Parent)){return false;}
+            auto& Mutable=const_cast<USceneCaptureComponent2D&>(Capture);
+            if(!NativeWadNightVision::ConfigureView(Mutable.PostProcessSettings,Mutable,nullptr,0,true)){return false;}
+            Mutable.CaptureScene();
+        }
         FlushRenderingCommands();
         FTextureRenderTargetResource* Target = Capture.TextureTarget->GameThread_GetRenderTargetResource();
         TArray<FLinearColor> Colors;

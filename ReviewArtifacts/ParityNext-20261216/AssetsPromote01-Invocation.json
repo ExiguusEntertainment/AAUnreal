@@ -1,0 +1,25 @@
+{
+    "pid":  24596,
+    "startedUtc":  "2026-12-16T12:18:07.4426649Z",
+    "executable":  "M:/Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "-run=pythonscript",
+                      "-script=F:/lshields/UnrealAA/UnrealAA/Saved/AgentWork/promote_next_lighting.py",
+                      "-unattended",
+                      "-nop4",
+                      "-nosound",
+                      "-NoEOS",
+                      "-nullrhi",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsPromote01",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ParityNext-AssetPromote01.log",
+                      "-AASourcePromotionAcceptance=F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/ParityNext-20261216/PromotionAcceptance.json",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "moduleSha256":  "1BC030F4579191FE3B6297407BCBE1671F21482B08BDA446614C4F81040E67A7",
+    "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ParityNext-AssetPromote01.log"
+}

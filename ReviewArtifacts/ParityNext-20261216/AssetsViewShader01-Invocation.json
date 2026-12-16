@@ -1,0 +1,27 @@
+{
+    "pid":  53096,
+    "startedUtc":  "2026-12-16T11:22:12.1088865Z",
+    "executable":  "M:/Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "-run=pythonscript",
+                      "-script=F:/lshields/UnrealAA/UnrealAA/Saved/AgentWork/refresh_next_view_shader.py",
+                      "-unattended",
+                      "-nop4",
+                      "-nosound",
+                      "-NoEOS",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsViewShader01",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ParityNext-AssetViewShader01.log",
+                      "-AllowCommandletRendering",
+                      "-RenderOffscreen",
+                      "-ResX=800",
+                      "-ResY=500",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "moduleSha256":  "22BE1B877EE5FB35558429D23F6A3CC3D2CABA5EA6786FCF7919DACF4A006CDB",
+    "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ParityNext-AssetViewShader01.log"
+}

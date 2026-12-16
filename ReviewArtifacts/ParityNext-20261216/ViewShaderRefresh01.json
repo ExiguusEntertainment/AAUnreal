@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "scope": "Rendered editor postprocess regeneration; native log must also confirm complete shader maps and successful save.",
+  "scalar_parameters": [
+    "NightVisionPower",
+    "SourceSpriteMode"
+  ],
+  "changed_assets": {
+    "WadInterface/Effects/M_WadNightVision.uasset": "503fc5470bcc7a877cfbd30b0c6aca5cc48d4758d6f4f0afeb49db93419d4df9",
+    "WadInterface/Effects/M_WadNightVisionSwatch.uasset": "3955e9856fcebe1122242df2bd4993c32a01708951e6121d455befed92ea842c",
+    "WadInterface/Graphics/ClassicHud.uasset": "43071ecefbed532a4e7550c599cde2dc4772b3846249f4cbdc4e73b29ad06cf6"
+  },
+  "all_map_hashes_unchanged": {
+    "Maps/L10.umap": "950a18e94a594c5b164403aa419656ad5b955e92e471917cb291159014394c22",
+    "Maps/L12.umap": "616d512bd4774496326b2907dbb4e9e02145b3b7333db38e1f89184e9113aaca",
+    "Maps/L151.umap": "ccc8bad9aa7372d5f500923904b027fc68c3f0e2597b7fe405eb93feb6781889",
+    "Maps/L152.umap": "b8aeac8e74b85eebfa931e0ece3c7ef4e227bef62c86a19c93961698f60bbfa5",
+    "Maps/L153.umap": "59ee92e4f0fbe461f086f42bd408e63bc384d37ffed651c15e6f8b2b6c5b54a4",
+    "Maps/L20.umap": "dc7b1272f9f1187b98a96f1743f7baf8635805a4ca4c42f2afe3bb6ac30a7118",
+    "Maps/L22.umap": "0441725d906d2a9d0020ecb480ed655ba4bad34498fe34d59f5b946b30b96500",
+    "Maps/L231.umap": "a829228d06907088e9ea3cbab50e2d00ae0026a994150a5979befc42126c12ab",
+    "Maps/L25.umap": "5efa774e164f97a336b85a34af793b83d13d7fa69641fbda0af88ddaa81d33d6",
+    "Maps/L30.umap": "bed7a8ba7348d4a497dfe27ed987a49cdd648121193994b45fea020161fc3631",
+    "Maps/L301.umap": "5fc8745beb012f4f08cd85fcce24dd6a3ecd17108049f7c82448dafc1a1d9206",
+    "Maps/L31.umap": "7923de4880ddbe6b304ff3de0ed7deb906dd6b39952019d2cccbaaa1791045d1",
+    "Maps/L32.umap": "29a8a98c5890667c341bab40446e5e7bd695599d1a94ab0770f4a6fc9614747d",
+    "Maps/L34.umap": "4916903d1074c40bc831c11797ad77b47dc76d4012842f948d5e177554da8094",
+    "Maps/L40.umap": "1e4d4c79f083167fd20a3a12f544d556a3a5ecb2cf09ea8497a05b3d16bfa621",
+    "Maps/L41.umap": "563ffdbb2e44986073c8df57e15a6a52dd3a3d4603c1e04ff5faf1a9d5d812d0",
+    "Maps/L44.umap": "63bb761d7f9ab7c1fd1f10b2af3d886f38b2d704a03a8c151b2a84182d92ae68",
+    "Maps/L51.umap": "5e9c1249fcb2245ce14df09619163d8cf81976f20ac49448bbb30d5199e0cd2b",
+    "Maps/L52.umap": "775cbf58e62e6026b62699a492a4c70b0919f303792e2f526bb961e653e23371",
+    "Maps/L531.umap": "3c224d642de124ab7ff3c0117420922afbc67cf6a438f7a1f956d50d1c6879f1",
+    "Maps/L60.umap": "87c1f679fc2ce07d65c3e63e5c85feef9b0d049787700a02d9f97da5786d2828",
+    "Maps/L61.umap": "f4f85cf0e4223fce15f637e161139bb0627b5621299da882437c4e9f59577437",
+    "Maps/L64.umap": "602a60d83fc80b5165716e749c382214dcf3e29f5bba20d8a8737da1e2cba2d0",
+    "Maps/L65.umap": "aeeca9a1d91e76d7a162186dd9673edde3928d5d52fe76c8f32f3f852b95ba6b",
+    "Maps/L70.umap": "d1f66fe84f3c532f7afa0d732acef9bd3a774365bf7626a0aa0391e7a083a58c",
+    "Maps/L71.umap": "1c720ed10bfeed84ac8a38b01f4df3f2d4383e364d724d5490304646fc05b04f",
+    "Maps/L72.umap": "fba3ab358ad5060f869a26555683ff6f5f27d8510547fff33e4741e6adeeef12",
+    "Maps/L73.umap": "8180f18283a7ab13db91b19af4f1aba9513b8cc1634b8523d934282fc9908739",
+    "Maps/L74.umap": "d25542ee7ecb2c6e5bc104be81e22d8f69416024877f7d472c8df9cd1b8cf370",
+    "Maps/L75.umap": "412f63c1c020660d743e9d6bcd1b376e6a890a0e13410472bbe670ab1d0ab301",
+    "Maps/Untitled.umap": "985347dffda0460c06733c7c79700e4656a9c7e5995ff080cd45c5e7685abea3",
+    "Maps/WadTown.umap": "12da63c4f44366310088d84349044954db4e921067761075929ff1b0f7d2bfce",
+    "Maps/SourceLightingCandidates/L151_SourceB.umap": "7e97995c2b27dd4f8b2760789499c02084c5a89df7cd691cf82f368ceac5d4e1",
+    "Maps/SourceLightingCandidates/L30_SourceB.umap": "8c8dc0906abbcd35faf55276099b5d63c433992f96f5be17a64934d86f63ccde",
+    "Maps/SourceLightingCandidates/L64_SourceB.umap": "619a5202f4aa8b532ec6c8f5c18301de61edc15110483fac19b0374cd91eb184"
+  }
+}

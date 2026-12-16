@@ -1,0 +1,21 @@
+{
+	"actual_sprite": "/Game/Maps/SourceLightingCandidates/L30_SourceB.L30_SourceB:PersistentLevel.NativeWadScenery_0.Sprite",
+	"actual_material": "/Game/Maps/L30_Assets/Things/M_Scenery_TREE5_1.M_Scenery_TREE5_1",
+	"source_type": 4075,
+	"source_thing": 13,
+	"authored_attributes": 0,
+	"sector": 69,
+	"capture_size": 512,
+	"show_only_actual_sprite": true,
+	"camera_plane_normal": "X=1.000 Y=0.000 Z=-0.000",
+	"shared_zero_light_byte_preserved": true,
+	"view_capture_did_not_mutate_shared_primitive": true,
+	"source_state_restored_exactly": true,
+	"sector_override_restored_exactly": true,
+	"primitive_depth_stencil_restored_exactly": true,
+	"primitive_runtime_bytes_restored_exactly": true,
+	"passed": false,
+	"complete": false,
+	"error": "Actual sprite material produced no measurable pixels; check migration and camera",
+	"scope": "Candidate-only GPU proof using one actual migrated scenery sprite material and texture. Native RGB emission is an approximation of original indexed shading; no campaign, actor-position, or saved-map modification."
+}

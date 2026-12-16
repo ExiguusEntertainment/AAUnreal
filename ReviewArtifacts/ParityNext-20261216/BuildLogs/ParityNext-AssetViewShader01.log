@@ -1,0 +1,1287 @@
+﻿Log file open, 12/16/26 05:22:12
+LogWindows: Failed to load 'aqProf.dll' (GetLastError=126)
+LogWindows: File 'aqProf.dll' does not exist
+LogProfilingDebugging: Loading WinPixEventRuntime.dll for PIX profiling (from ../../../Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64).
+LogWindows: Failed to load 'VtuneApi.dll' (GetLastError=126)
+LogWindows: File 'VtuneApi.dll' does not exist
+LogWindows: Failed to load 'VtuneApi32e.dll' (GetLastError=126)
+LogWindows: File 'VtuneApi32e.dll' does not exist
+LogWindows: Started CrashReportClient (pid=10436)
+LogWindows: Custom abort handler registered for crash reporting.
+LogInit: Display: Running engine for game: UnrealAA
+LogCore: UTS: Unreal Trace Server launched successfully
+LogTrace: Initializing trace...
+LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+LogTrace: Display: Control listening on port 1985
+LogTrace: Finished trace initialization.
+LogCsvProfiler: Display: Metadata set : platform="Windows"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.6-CL-44394996"
+LogCsvProfiler: Display: Metadata set : engineversion="5.6.1-44394996+++UE5+Release-5.6"
+LogCsvProfiler: Display: Metadata set : os="Windows 11 (26H2) [10.0.26300.10251] "
+LogCsvProfiler: Display: Metadata set : cpu="AuthenticAMD|AMD Ryzen 9 3900X 12-Core Processor"
+LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+LogCsvProfiler: Display: Metadata set : asan="0"
+LogCsvProfiler: Display: Metadata set : commandline="" F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject -run=pythonscript -script=F:/lshields/UnrealAA/UnrealAA/Saved/AgentWork/refresh_next_view_shader.py -unattended -nop4 -nosound -NoEOS -ddc=InstalledNoZenLocalFallback -UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsViewShader01 -abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ParityNext-AssetViewShader01.log -AllowCommandletRendering -RenderOffscreen -ResX=800 -ResY=500 -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False""
+LogCsvProfiler: Display: Metadata set : loginid="24b7fb494bd85273b9307592fb8767bc"
+LogCsvProfiler: Display: Metadata set : llm="0"
+LogStats: Stats thread started at 0.410365
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+LogICUInternationalization: ICU TimeZone Detection - Raw Offset: -6:00, Platform Override: ''
+LogInit: Session CrashGUID >====================================================
+         Session CrashGUID >   UECC-Windows-2B8B717843E45A1EE970E3A364F96367
+         Session CrashGUID >====================================================
+LogConfig: No local boot hotfix file found at: [F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsViewShader01/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+LogPluginManager: Looking for build plugins target receipt
+LogPluginManager: Found matching target receipt: F:/lshields/UnrealAA/UnrealAA/Binaries/Win64/UnrealAAEditor.target
+LogPluginManager: Looking for enabled plugins target receipt
+LogConfig: Display: Loading VulkanPC ini files took 0.06 seconds
+LogConfig: Display: Loading Android ini files took 0.07 seconds
+LogConfig: Display: Loading Mac ini files took 0.07 seconds
+LogConfig: Display: Loading IOS ini files took 0.07 seconds
+LogConfig: Display: Loading Windows ini files took 0.08 seconds
+LogConfig: Display: Loading Unix ini files took 0.08 seconds
+LogConfig: Display: Loading TVOS ini files took 0.08 seconds
+LogConfig: Display: Loading VisionOS ini files took 0.08 seconds
+LogPluginManager: Found matching target receipt: F:/lshields/UnrealAA/UnrealAA/Binaries/Win64/UnrealAAEditor.target
+LogConfig: Display: Loading Linux ini files took 0.09 seconds
+LogPluginManager: Mounting Engine plugin Bridge
+LogPluginManager: Mounting Engine plugin ChaosCloth
+LogPluginManager: Mounting Engine plugin ChaosInsights
+LogPluginManager: Mounting Engine plugin ChaosVD
+LogPluginManager: Mounting Engine plugin CmdLinkServer
+LogPluginManager: Mounting Engine plugin EnhancedInput
+LogPluginManager: Mounting Engine plugin Fab
+LogPluginManager: Mounting Engine plugin FastBuildController
+LogPluginManager: Mounting Engine plugin IoStoreInsights
+LogPluginManager: Mounting Engine plugin MassInsights
+LogPluginManager: Mounting Engine plugin MeshPainting
+LogPluginManager: Mounting Engine plugin RenderGraphInsights
+LogPluginManager: Mounting Engine plugin UbaController
+LogPluginManager: Mounting Engine plugin TraceUtilities
+LogPluginManager: Mounting Engine plugin WorldMetrics
+LogPluginManager: Mounting Engine plugin XGEController
+LogPluginManager: Mounting Engine plugin OodleNetwork
+LogPluginManager: Mounting Engine plugin Cascade
+LogPluginManager: Mounting Engine plugin Niagara
+LogPluginManager: Mounting Engine plugin NiagaraSimCaching
+LogPluginManager: Mounting Engine plugin InterchangeAssets
+LogPluginManager: Mounting Engine plugin InterchangeEditor
+LogPluginManager: Mounting Engine plugin Interchange
+LogPluginManager: Mounting Engine plugin AndroidMedia
+LogPluginManager: Mounting Engine plugin AvfMedia
+LogPluginManager: Mounting Engine plugin ImgMedia
+LogPluginManager: Mounting Engine plugin MediaCompositing
+LogPluginManager: Mounting Engine plugin MediaPlate
+LogPluginManager: Mounting Engine plugin MediaPlayerEditor
+LogPluginManager: Mounting Engine plugin WebMMedia
+LogPluginManager: Mounting Engine plugin WmfMedia
+LogPluginManager: Mounting Engine plugin TcpMessaging
+LogPluginManager: Mounting Engine plugin LauncherChunkInstaller
+LogPluginManager: Mounting Engine plugin UdpMessaging
+LogPluginManager: Mounting Engine plugin InterchangeTests
+LogPluginManager: Mounting Engine plugin CameraCalibrationCore
+LogPluginManager: Mounting Engine plugin Takes
+LogPluginManager: Mounting Engine plugin AdvancedRenamer
+LogPluginManager: Mounting Engine plugin AutomationUtils
+LogPluginManager: Mounting Engine plugin BackChannel
+LogPluginManager: Mounting Engine plugin ChaosEditor
+LogPluginManager: Mounting Engine plugin ChaosCaching
+LogPluginManager: Mounting Engine plugin ChaosUserDataPT
+LogPluginManager: Mounting Engine plugin ChaosNiagara
+LogPluginManager: Mounting Engine plugin ChaosSolverPlugin
+LogPluginManager: Mounting Engine plugin CharacterAI
+LogPluginManager: Mounting Engine plugin Dataflow
+LogPluginManager: Mounting Engine plugin EditorDataStorage
+LogPluginManager: Mounting Engine plugin EditorTelemetry
+LogPluginManager: Mounting Engine plugin EditorDataStorageFeatures
+LogPluginManager: Mounting Engine plugin EditorPerformance
+LogPluginManager: Mounting Engine plugin Fracture
+LogPluginManager: Mounting Engine plugin FullBodyIK
+LogPluginManager: Mounting Engine plugin GeometryCollectionPlugin
+LogPluginManager: Mounting Engine plugin GeometryFlow
+LogPluginManager: Mounting Engine plugin GeometryDataflow
+LogPluginManager: Mounting Engine plugin LevelSequenceNavigatorBridge
+LogPluginManager: Mounting Engine plugin LocalizableMessage
+LogPluginManager: Mounting Engine plugin LowLevelNetTrace
+LogPluginManager: Mounting Engine plugin MeshModelingToolsetExp
+LogPluginManager: Mounting Engine plugin NFORDenoise
+LogPluginManager: Mounting Engine plugin PlanarCut
+LogPluginManager: Mounting Engine plugin PlatformCrypto
+LogPluginManager: Mounting Engine plugin PythonScriptPlugin
+LogPluginManager: Mounting Engine plugin RuntimeTelemetry
+LogPluginManager: Mounting Engine plugin SequenceNavigator
+LogPluginManager: Mounting Engine plugin SkeletalReduction
+LogPluginManager: Mounting Engine plugin ToolPresets
+LogPluginManager: Mounting Engine plugin MetaHumanSDK
+LogPluginManager: Mounting Engine plugin EOSShared
+LogPluginManager: Mounting Engine plugin OnlineBase
+LogPluginManager: Mounting Engine plugin OnlineServices
+LogPluginManager: Mounting Engine plugin OnlineSubsystem
+LogPluginManager: Mounting Engine plugin OnlineSubsystemUtils
+LogPluginManager: Mounting Engine plugin OnlineSubsystemNull
+LogPluginManager: Mounting Engine plugin ActorLayerUtilities
+LogPluginManager: Mounting Engine plugin AndroidDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin AndroidPermission
+LogPluginManager: Mounting Engine plugin AndroidMoviePlayer
+LogPluginManager: Mounting Engine plugin AndroidFileServer
+LogPluginManager: Mounting Engine plugin AppleImageUtils
+LogPluginManager: Mounting Engine plugin AppleMoviePlayer
+LogPluginManager: Mounting Engine plugin AudioCapture
+LogPluginManager: Mounting Engine plugin AudioSynesthesia
+LogPluginManager: Mounting Engine plugin AssetTags
+LogPluginManager: Mounting Engine plugin ArchVisCharacter
+LogPluginManager: Mounting Engine plugin AudioWidgets
+LogPluginManager: Mounting Engine plugin CableComponent
+LogPluginManager: Mounting Engine plugin ChunkDownloader
+LogPluginManager: Mounting Engine plugin CustomMeshComponent
+LogPluginManager: Mounting Engine plugin ComputeFramework
+LogPluginManager: Mounting Engine plugin ExampleDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin GeometryCache
+LogPluginManager: Mounting Engine plugin GeometryProcessing
+LogPluginManager: Mounting Engine plugin GooglePAD
+LogPluginManager: Mounting Engine plugin GoogleCloudMessaging
+LogPluginManager: Mounting Engine plugin HairStrands
+LogPluginManager: Mounting Engine plugin InputDebugging
+LogPluginManager: Mounting Engine plugin IOSDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin LinuxDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin LocationServicesBPLibrary
+LogPluginManager: Mounting Engine plugin Metasound
+LogPluginManager: Mounting Engine plugin MeshModelingToolset
+LogPluginManager: Mounting Engine plugin MobilePatchingUtils
+LogPluginManager: Mounting Engine plugin MsQuic
+LogPluginManager: Mounting Engine plugin PropertyBindingUtils
+LogPluginManager: Mounting Engine plugin PropertyAccessEditor
+LogPluginManager: Mounting Engine plugin ProceduralMeshComponent
+LogPluginManager: Mounting Engine plugin RigVM
+LogPluginManager: Mounting Engine plugin ResonanceAudio
+LogPluginManager: Mounting Engine plugin SignificanceManager
+LogPluginManager: Mounting Engine plugin SoundFields
+LogPluginManager: Mounting Engine plugin WaveTable
+LogPluginManager: Mounting Engine plugin StateTree
+LogPluginManager: Mounting Engine plugin Synthesis
+LogPluginManager: Mounting Engine plugin WebMMoviePlayer
+LogPluginManager: Mounting Engine plugin WindowsDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin WindowsMoviePlayer
+LogPluginManager: Mounting Engine plugin Paper2D
+LogPluginManager: Mounting Engine plugin AISupport
+LogPluginManager: Mounting Engine plugin EnvironmentQueryEditor
+LogPluginManager: Mounting Engine plugin AnimationModifierLibrary
+LogPluginManager: Mounting Engine plugin ACLPlugin
+LogPluginManager: Mounting Engine plugin AnimationData
+LogPluginManager: Mounting Engine plugin ControlRig
+LogPluginManager: Mounting Engine plugin DeformerGraph
+LogPluginManager: Mounting Engine plugin BlendSpaceMotionAnalysis
+LogPluginManager: Mounting Engine plugin ControlRigSpline
+LogPluginManager: Mounting Engine plugin ControlRigModules
+LogPluginManager: Mounting Engine plugin GameplayInsights
+LogPluginManager: Mounting Engine plugin IKRig
+LogPluginManager: Mounting Engine plugin RigLogic
+LogPluginManager: Mounting Engine plugin TweeningUtils
+LogPluginManager: Mounting Engine plugin SkeletalMeshModelingTools
+LogPluginManager: Mounting Engine plugin GameplayCameras
+LogPluginManager: Mounting Engine plugin CameraShakePreviewer
+LogPluginManager: Mounting Engine plugin EngineCameras
+LogPluginManager: Mounting Engine plugin CLionSourceCodeAccess
+LogPluginManager: Mounting Engine plugin AnimationSharing
+LogPluginManager: Mounting Engine plugin CodeLiteSourceCodeAccess
+LogPluginManager: Mounting Engine plugin DumpGPUServices
+LogPluginManager: Mounting Engine plugin KDevelopSourceCodeAccess
+LogPluginManager: Mounting Engine plugin GitSourceControl
+LogPluginManager: Mounting Engine plugin NullSourceCodeAccess
+LogPluginManager: Mounting Engine plugin N10XSourceCodeAccess
+LogPluginManager: Mounting Engine plugin PerforceSourceControl
+LogPluginManager: Mounting Engine plugin PixWinPlugin
+LogPluginManager: Mounting Engine plugin NamingTokens
+LogPluginManager: Mounting Engine plugin PluginUtils
+LogPluginManager: Mounting Engine plugin ProjectLauncher
+LogPluginManager: Mounting Engine plugin PropertyAccessNode
+LogPluginManager: Mounting Engine plugin PlasticSourceControl
+LogPluginManager: Mounting Engine plugin RiderSourceCodeAccess
+LogPluginManager: Mounting Engine plugin RenderDocPlugin
+LogPluginManager: Mounting Engine plugin SubversionSourceControl
+LogPluginManager: Mounting Engine plugin TextureFormatOodle
+LogPluginManager: Mounting Engine plugin UObjectPlugin
+LogPluginManager: Mounting Engine plugin VisualStudioSourceCodeAccess
+LogPluginManager: Mounting Engine plugin XCodeSourceCodeAccess
+LogPluginManager: Mounting Engine plugin VisualStudioCodeSourceCodeAccess
+LogPluginManager: Mounting Engine plugin BlueprintHeaderView
+LogPluginManager: Mounting Engine plugin AssetManagerEditor
+LogPluginManager: Mounting Engine plugin ChangelistReview
+LogPluginManager: Mounting Engine plugin ColorGrading
+LogPluginManager: Mounting Engine plugin CurveEditorTools
+LogPluginManager: Mounting Engine plugin CryptoKeys
+LogPluginManager: Mounting Engine plugin DataValidation
+LogPluginManager: Mounting Engine plugin EditorDebugTools
+LogPluginManager: Mounting Engine plugin EditorScriptingUtilities
+LogPluginManager: Mounting Engine plugin EngineAssetDefinitions
+LogPluginManager: Mounting Engine plugin FacialAnimation
+LogPluginManager: Mounting Engine plugin GeometryMode
+LogPluginManager: Mounting Engine plugin GameplayTagsEditor
+LogPluginManager: Mounting Engine plugin MacGraphicsSwitching
+LogPluginManager: Mounting Engine plugin MaterialAnalyzer
+LogPluginManager: Mounting Engine plugin MobileLauncherProfileWizard
+LogPluginManager: Mounting Engine plugin ModelingToolsEditorMode
+LogPluginManager: Mounting Engine plugin MeshLODToolset
+LogPluginManager: Mounting Engine plugin PluginBrowser
+LogPluginManager: Mounting Engine plugin ProxyLODPlugin
+LogPluginManager: Mounting Engine plugin SpeedTreeImporter
+LogPluginManager: Mounting Engine plugin SequencerAnimTools
+LogPluginManager: Mounting Engine plugin StylusInput
+LogPluginManager: Mounting Engine plugin UVEditor
+LogPluginManager: Mounting Engine plugin UMGWidgetPreview
+LogPluginManager: Mounting Engine plugin WorldPartitionHLODUtilities
+LogPluginManager: Mounting Engine plugin DatasmithContent
+LogPluginManager: Mounting Engine plugin GLTFExporter
+LogPluginManager: Mounting Engine plugin VariantManager
+LogPluginManager: Mounting Engine plugin VariantManagerContent
+LogPluginManager: Mounting Engine plugin AlembicImporter
+LogPluginManager: Mounting Engine plugin ActorSequence
+LogPluginManager: Mounting Engine plugin LevelSequenceEditor
+LogPluginManager: Mounting Engine plugin SequencerScripting
+LogPluginManager: Mounting Engine plugin NNERuntimeORT
+LogPluginManager: Mounting Engine plugin NNEDenoiser
+LogPluginManager: Mounting Engine plugin TemplateSequence
+LogPluginManager: Mounting Engine plugin BaseCharacterFXEditor
+LogPluginManager: Mounting Engine plugin CompositeCore
+LogPluginManager: Mounting Engine plugin ContentBrowserClassDataSource
+LogPluginManager: Mounting Engine plugin ContentBrowserFileDataSource
+LogPluginManager: Mounting Engine plugin ContentBrowserAssetDataSource
+LogPluginManager: Mounting Engine plugin ObjectMixer
+LogPluginManager: Mounting Engine plugin LightMixer
+LogPluginManager: Mounting Engine plugin OnlineSubsystemIOS
+LogPluginManager: Mounting Engine plugin PortableObjectFileDataSource
+LogPluginManager: Mounting Engine plugin OnlineSubsystemGooglePlay
+LogPluginManager: Mounting Engine plugin XInputDevice
+LogPluginManager: Mounting Project plugin AmuletsAndArmorPort
+SourceControl: Revision control is disabled
+SourceControl: Revision control is disabled
+SourceControl: Revision control is disabled
+LogStudioTelemetry: Started StudioTelemetry Session
+LogNFORDenoise: NFORDenoise function starting up
+LogInit: Using libcurl 8.12.1
+LogInit:  - built for Windows
+LogInit:  - supports SSL with OpenSSL/1.1.1t
+LogInit:  - supports HTTP deflate (compression) using libz 1.3
+LogInit:  - other features:
+LogInit:      CURL_VERSION_SSL
+LogInit:      CURL_VERSION_LIBZ
+LogInit:      CURL_VERSION_IPV6
+LogInit:      CURL_VERSION_ASYNCHDNS
+LogInit:      CURL_VERSION_LARGEFILE
+LogInit:      CURL_VERSION_TLSAUTH_SRP
+LogInit:      CURL_VERSION_HTTP2
+LogInit:  CurlRequestOptions (configurable via config and command line):
+LogInit:  - bVerifyPeer = true  - Libcurl will verify peer certificate
+LogInit:  - bUseHttpProxy = false  - Libcurl will NOT use HTTP proxy
+LogInit:  - bDontReuseConnections = false  - Libcurl will reuse connections
+LogInit:  - MaxHostConnections = 16  - Libcurl will limit the number of connections to a host
+LogInit:  - LocalHostAddr = Default
+LogInit:  - BufferSize = 65536
+LogInit: CreateHttpThread using FCurlMultiPollEventLoopHttpThread
+LogInit: Creating http thread with maximum 256 concurrent requests
+LogInit: WinSock: version 1.1 (2.2), MaxSocks=32767, MaxUdp=65467
+LogOnline: OSS: Created online subsystem instance for: NULL
+LogOnline: OSS: TryLoadSubsystemAndSetDefault: Loaded subsystem for type [NULL]
+LogWindows: Failed to load 'WinPixGpuCapturer.dll' (GetLastError=126)
+LogWindows: File 'WinPixGpuCapturer.dll' does not exist
+PixWinPlugin: PIX capture plugin failed to initialize! Check that the process is launched from PIX.
+LogConfig: Applying CVar settings from Section [/Script/RenderDocPlugin.RenderDocPluginSettings] File [Engine]
+RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+LogConfig: Applying CVar settings from Section [/Script/CompositeCore.CompositeCorePluginSettings] File [Engine]
+LogInit: ExecutableName: UnrealEditor-Cmd.exe
+LogInit: Build: ++UE5+Release-5.6-CL-44394996
+LogInit: Platform=WindowsEditor
+LogInit: MachineId=24b7fb494bd85273b9307592fb8767bc
+LogInit: DeviceId=
+LogInit: Engine Version: 5.6.1-44394996+++UE5+Release-5.6
+LogInit: Compatible Engine Version: 5.6.0-43139311+++UE5+Release-5.6
+LogInit: Net CL: 43139311
+LogInit: OS: Windows 11 (26H2) [10.0.26300.10251] (), CPU: AMD Ryzen 9 3900X 12-Core Processor            , GPU: NVIDIA GeForce RTX 3080
+LogInit: Compiled (64-bit): Jul 28 2025 20:53:34
+LogInit: Architecture: x64
+LogInit: Compiled with Visual C++: 19.38.33130.00
+LogInit: Build Configuration: Development
+LogInit: Branch Name: ++UE5+Release-5.6
+LogInit: Command Line:  F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject -run=pythonscript -script=F:/lshields/UnrealAA/UnrealAA/Saved/AgentWork/refresh_next_view_shader.py -unattended -nop4 -nosound -NoEOS -ddc=InstalledNoZenLocalFallback -UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsViewShader01 -abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ParityNext-AssetViewShader01.log -AllowCommandletRendering -RenderOffscreen -ResX=800 -ResY=500 -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+LogInit: Base Directory: M:/Games/UE_5.6/Engine/Binaries/Win64/
+LogInit: Allocator: Mimalloc
+LogInit: Installed Engine Build: 1
+LogInit: This binary is optimized with LTO: no, PGO: no, instrumented for PGO data collection: no
+LogDevObjectVersion: Number of dev versions registered: 37
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 10
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 4
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 40
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 37
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 3
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 20
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 49
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 13
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 3
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogDevObjectVersion:   Private-Geometry (6EACA3D4-40EC-4CC1-B786-8BED09428FC5): 3
+LogDevObjectVersion:   Dev-AnimPhys (29E575DD-E0A3-4627-9D10-D276232CDCEA): 17
+LogDevObjectVersion:   Dev-Anim (AF43A65D-7FD3-4947-9873-3E8ED9C1BB05): 15
+LogDevObjectVersion:   Dev-ReflectionCapture (6B266CEC-1EC7-4B8F-A30B-E4D90942FC07): 1
+LogDevObjectVersion:   Dev-Automation (0DF73D61-A23F-47EA-B727-89E90C41499A): 1
+LogDevObjectVersion:   FortniteMain (601D1886-AC64-4F84-AA16-D3DE0DEAC7D6): 207
+LogDevObjectVersion:   FortniteValkyrie (8DBC2C5B-54A7-43E0-A768-FCBB7DA29060): 8
+LogDevObjectVersion:   FortniteSeason (5B4C06B7-2463-4AF8-805B-BF70CDF5D0DD): 13
+LogDevObjectVersion:   FortniteRelease (E7086368-6B23-4C58-8439-1B7016265E91): 17
+LogDevObjectVersion:   Dev-Enterprise (9DFFBCD6-494F-0158-E221-12823C92A888): 11
+LogDevObjectVersion:   Dev-Niagara (F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC): 1
+LogDevObjectVersion:   Dev-Destruction (174F1F0B-B4C6-45A5-B13F-2EE8D0FB917D): 10
+LogDevObjectVersion:   Dev-Physics-Ext (35F94A83-E258-406C-A318-09F59610247C): 41
+LogDevObjectVersion:   Dev-PhysicsMaterial-Chaos (B68FC16E-8B1B-42E2-B453-215C058844FE): 1
+LogDevObjectVersion:   Dev-CineCamera (B2E18506-4273-CFC2-A54E-F4BB758BBA07): 1
+LogDevObjectVersion:   Dev-VirtualProduction (64F58936-FD1B-42BA-BA96-7289D5D0FA4E): 1
+LogDevObjectVersion:   UE5-Main (697DD581-E64F-41AB-AA4A-51ECBEB7B628): 121
+LogDevObjectVersion:   UE5-Release (D89B5E42-24BD-4D46-8412-ACA8DF641779): 56
+LogDevObjectVersion:   UE5-SpecialProject (59DA5D52-1232-4948-B878-597870B8E98B): 9
+LogDevObjectVersion:   Dev-MediaFramework (6F0ED827-A609-4895-9C91-998D90180EA4): 2
+LogDevObjectVersion:   Dev-NaniteResearch (30D58BE3-95EA-4282-A6E3-B159D8EBB06A): 1
+LogDevObjectVersion:   LensFileVersion (8652A554-966A-466C-9FD7-1C6DD61B1ADB): 1
+LogDevObjectVersion:   Dev-ComputeFramework (6304A3E7-0059-4F59-8CFC-21BD7721FD4E): 0
+LogInit: Presizing for max 25165824 objects, including 0 objects not considered by GC.
+LogInit: Object subsystem initialized
+LogConfig: Set CVar [[con.DebugEarlyDefault:1]]
+LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+LogConfig: Set CVar [[r.setres:1280x720]]
+LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+LogConfig: Set CVar [[fx.NiagaraAllowRuntimeScalabilityChanges:1]]
+LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+LogConfig: Set CVar [[r.Nanite.Streaming.ReservedResources:1]]
+LogConfig: CVar [[D3D12.Bindless.ResourceDescriptorHeapSize:32768]] deferred - dummy variable created
+LogConfig: CVar [[D3D12.Bindless.SamplerDescriptorHeapSize:2048]] deferred - dummy variable created
+LogConfig: Set CVar [[r.PSOPrecache.GlobalShaders:1]]
+LogConfig: Set CVar [[r.VRS.EnableSoftware:1]]
+LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
+LogConfig: Set CVar [[r.EyeAdaptationQuality:0]]
+LogConfig: Set CVar [[r.LocalExposure:0]]
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[D3D12.Bindless.ResourceDescriptorHeapSize:32768]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[D3D12.Bindless.SamplerDescriptorHeapSize:2048]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererSettings] File [Engine]
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[VisualizeCalibrationColorMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationColor.PPM_DefaultCalibrationColor]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[VisualizeCalibrationGrayscaleMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationGrayscale.PPM_DefaultCalibrationGrayscale]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[r.GPUCrashDebugging:0]]
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[MaxSkinBones:(Default=65536,PerPlatform=(("Mobile", 256)))]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[r.Shaders.RemoveUnusedInterpolators:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[r.Shadow.DetectVertexShaderLayerAtRuntime:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[r.CustomDepth:3]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[r.AllowStaticLighting:0]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[r.GenerateMeshDistanceFields:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[r.DynamicGlobalIlluminationMethod:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[r.ReflectionMethod:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[r.SkinCache.CompileShaders:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[r.RayTracing.RayTracingProxies.ProjectEnabled:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[r.Shadow.Virtual.Enable:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure.ExtendDefaultLuminanceRange:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure:0]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure.Bias:0.0]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[r.DefaultFeature.LocalExposure.HighlightContrastScale:1.0]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[r.DefaultFeature.LocalExposure.ShadowContrastScale:1.0]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererOverrideSettings] File [Engine]
+[2026.12.16-11.22.13:124][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.StreamingSettings] File [Engine]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[s.MinBulkDataSizeForAsyncLoading:131072]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[s.AsyncLoadingThreadEnabled:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[s.EventDrivenLoaderEnabled:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[s.WarnIfTimeLimitExceeded:0]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[s.TimeLimitExceededMultiplier:1.5]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[s.TimeLimitExceededMinTime:0.005]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[s.UseBackgroundLevelStreaming:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[s.PriorityAsyncLoadingExtraTime:15.0]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[s.LevelStreamingActorsUpdateTimeLimit:5.0]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[s.PriorityLevelStreamingActorsUpdateExtraTime:5.0]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsRegistrationGranularity:10]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[s.UnregisterComponentsTimeLimit:1.0]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsUnregistrationGranularity:5]]
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[s.MaxPackageSummarySize:16384]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[s.FlushStreamingOnExit:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__SoundBase]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__MaterialInterface]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__DeviceProfileManager]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.GarbageCollectionSettings] File [Engine]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[gc.MaxObjectsNotConsideredByGC:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[gc.FlushStreamingOnGC:0]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[gc.NumRetriesBeforeForcingGC:10]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[gc.AllowParallelGC:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[gc.TimeBetweenPurgingPendingKillObjects:61.1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[gc.MaxObjectsInEditor:25165824]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[gc.IncrementalBeginDestroyEnabled:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[gc.CreateGCClusters:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[gc.MinGCClusterSize:5]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[gc.AssetClustreringEnabled:0]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[gc.ActorClusteringEnabled:0]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[gc.VerifyUObjectsAreNotFGCObjects:0]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Set CVar [[gc.GarbageEliminationEnabled:1]]
+[2026.12.16-11.22.13:124][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.NetworkSettings] File [Engine]
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Average",ToolTip="Simulates average internet conditions")]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Bad",ToolTip="Simulates laggy internet conditions")]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: Applying CVar settings from Section [/Script/UnrealEd.CookerSettings] File [Engine]
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[DefaultASTCQualityBySpeed:2]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[DefaultASTCQualityBySize:3]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[DefaultASTCQualityBySizeHQ:4]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:WidgetBlueprint]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:GroupActor]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:MetaData]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:ObjectRedirector]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:NavMeshRenderingComponent]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:ReflectionCaptureComponent]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:TextRenderComponent]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:Font]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:InterpCurveEdSetup]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:MaterialExpression]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:NiagaraEmitter]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:NiagaraScript]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:ParticleEmitter]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:ParticleLODLevel]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:ParticleModule]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:SubUVAnimation]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:SoundNode]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:GameplayEffectUIData]] deferred - dummy variable created
+[2026.12.16-11.22.13:124][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:AmbientSound]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedClient:WidgetBlueprint]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedClient:GroupActor]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedClient:MetaData]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedClient:ObjectRedirector]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedClient:InterpCurveEdSetup]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[VersionedIntRValues:r.AllowStaticLighting]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[VersionedIntRValues:r.MaterialEditor.LWCTruncateMode]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[VersionedIntRValues:r.GBuffer]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[VersionedIntRValues:r.VelocityOutputPass]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[VersionedIntRValues:r.SelectiveBasePassOutputs]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[VersionedIntRValues:r.DBuffer]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[VersionedIntRValues:r.Mobile.DBuffer]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.Symbols]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.GenerateSymbols]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.WriteSymbols]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.AllowUniqueSymbols]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.ExtraData]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.Optimize]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[VersionedIntRValues:r.CompileShadersForDevelopment]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[VersionedIntRValues:r.MobileHDR]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: CVar [[VersionedIntRValues:r.UsePreExposure]] deferred - dummy variable created
+[2026.12.16-11.22.13:125][  0]LogConfig: Applying CVar settings from Section [ViewDistanceQuality@3] File [Scalability]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.SkeletalMeshLODBias:0]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.ViewDistanceScale:1.0]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Applying CVar settings from Section [AntiAliasingQuality@3] File [Scalability]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.FXAA.Quality:4]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.TemporalAA.Quality:2]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.TSR.History.R11G11B10:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.TSR.History.ScreenPercentage:200]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.TSR.History.UpdateQuality:3]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.TSR.ShadingRejection.Flickering:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.TSR.RejectionAntiAliasingQuality:2]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.TSR.ReprojectionField:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.TSR.Resurrection:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Applying CVar settings from Section [ShadowQuality@3] File [Scalability]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.LightFunctionQuality:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.ShadowQuality:5]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:10]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Shadow.MaxResolution:2048]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Shadow.MaxCSMResolution:2048]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.01]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Shadow.DistanceScale:1.0]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:1.0]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:1.0]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.DistanceFieldShadowing:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.VolumetricFog:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:8]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:128]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.VolumetricFog.HistoryMissSupersampleCount:4]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.LightMaxDrawDistanceScale:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.CapsuleShadows:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:4096]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:-1.5]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:-1.5]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocal:0.0]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocalMoving:1.0]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountDirectional:8]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayDirectional:4]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:8]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayLocal:4]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.DistanceFieldAO:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.SkylightIntensityMultiplier:1.0]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.AOQuality:2]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.DiffuseIndirect.Allow:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:8]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:32]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:64]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:4]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:4]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:32]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget:100]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:16]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:8]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TracingOctahedronResolution:8]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:0]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:0]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.FullResolutionJitterWidth:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ScreenTraces.HZBTraversal.FullResDepth:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HardwareRayTracing:0]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:32]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TracingOctahedronResolution:3]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.ProbeResolution:8]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.NumProbesToTraceBudget:70]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.RayTracing.Scene.BuildMode:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.SSR.Quality:3]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:0]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.Reflections.Allow:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.4]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.8]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:5]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:0]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:1]]
+[2026.12.16-11.22.13:125][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Enable:0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.MotionBlurQuality:4]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.MotionBlur.HalfResGather:0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.4]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.AmbientOcclusionMaxQuality:100]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.AmbientOcclusionLevels:-1]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.DepthOfFieldQuality:2]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.RenderTargetPoolMin:400]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.LensFlareQuality:2]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SceneColorFringeQuality:1]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.BloomQuality:5]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.Bloom.ScreenPercentage:50.000]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.FastBlurThreshold:100]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.Upscale.Quality:3]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.LightShaftQuality:1]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.Filter.SizeScale:1]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.Tonemapper.Quality:5]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.DOF.Gather.ResolutionDivisor:2         ; lower gathering resolution]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:1        ; higher gathering accumulator quality]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:1          ; Median3x3 postfilering method]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.DOF.Gather.EnableBokehSettings:0       ; no bokeh simulation when gathering]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.DOF.Gather.RingCount:4                 ; medium number of samples when gathering]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.DOF.Scatter.ForegroundCompositing:1    ; additive foreground scattering]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:2    ; additive background scattering]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:1      ; bokeh simulation when scattering]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.1         ; only a maximum of 10% of scattered bokeh]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.DOF.Recombine.Quality:1                ; cheap slight out of focus]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.DOF.Recombine.EnableBokehSettings:0    ; no bokeh simulation on slight out of focus]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:1                ; more stable temporal accumulation]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.025]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.025]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Applying CVar settings from Section [TextureQuality@3] File [Scalability]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.Streaming.MipBias:0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.Streaming.AmortizeCPUToGPUCopy:0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.Streaming.MaxNumTexturesToStreamPerFrame:0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.Streaming.Boost:1]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.MaxAnisotropy:8]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.VT.MaxAnisotropy:8]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.Streaming.LimitPoolSizeToVRAM:0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.Streaming.PoolSize:1000]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.Streaming.MaxEffectiveScreenSize:0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolumeDim:64]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.RefractionQuality:2]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SceneColorFormat:4]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.DetailMode:3]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.TranslucencyVolumeBlur:1]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.MaterialQualityLevel:1 ; High quality]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SSS.Scale:1]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SSS.SampleSet:2]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SSS.Quality:1]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SSS.HalfRes:0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SSGI.Quality:3]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.EmitterSpawnRateScale:1.0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.ParticleLightQuality:2]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.FastApplyOnOpaque:1 ; Always have FastSkyLUT 1 in this case to avoid wrong sky]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:4]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.DepthResolution:16.0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT:1]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMin:4.0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:128.0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMin:4.0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:128.0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.UseSmallFormat:0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.SampleCount:10.0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.SkyAtmosphere.MultiScatteringLUT.SampleCount:15.0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[fx.Niagara.QualityLevel:3]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.Refraction.OffsetQuality:1]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.DownsampleFactor:2]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:256]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Resolution:256]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.MaxSampleCount:8]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.UseExistenceMask:0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Applying CVar settings from Section [FoliageQuality@3] File [Scalability]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[foliage.DensityScale:1.0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[grass.DensityScale:1.0]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Applying CVar settings from Section [ShadingQuality@3] File [Scalability]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.HairStrands.SkyLighting.IntegrationType:2]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.HairStrands.SkyAO.SampleCount:4]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.HairStrands.Visibility.MSAA.SamplePerPixel:4]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Set CVar [[r.AnisotropicMaterials:1]]
+[2026.12.16-11.22.13:126][  0]LogConfig: Applying CVar settings from Section [LandscapeQuality@3] File [Scalability]
+[2026.12.16-11.22.13:131][  0]LogRHI: Using Default RHI: D3D12
+[2026.12.16-11.22.13:131][  0]LogRHI: Using Highest Feature Level of D3D12: SM6
+[2026.12.16-11.22.13:131][  0]LogRHI: Loading RHI module D3D12RHI
+[2026.12.16-11.22.13:135][  0]LogD3D12RHI: Loading WinPixEventRuntime.dll for PIX profiling (from ../../../Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64).
+[2026.12.16-11.22.13:135][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM6 is supported by your system.
+[2026.12.16-11.22.13:457][  0]LogD3D12RHI: Found D3D12 adapter 0: NVIDIA GeForce RTX 3080 (VendorId: 10de, DeviceId: 2206, SubSysId: 161219da, Revision: 00a1
+[2026.12.16-11.22.13:457][  0]LogD3D12RHI:   Max supported Feature Level 12_2, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.12.16-11.22.13:457][  0]LogD3D12RHI:   Adapter has 10053MB of dedicated video memory, 0MB of dedicated system memory, and 49056MB of shared system memory, 2 output[s], UMA:false
+[2026.12.16-11.22.13:458][  0]LogD3D12RHI:   Driver Version: 610.88 (internal:32.0.16.1088, unified:610.88)
+[2026.12.16-11.22.13:458][  0]LogD3D12RHI:      Driver Date: 7-22-2026
+[2026.12.16-11.22.13:468][  0]LogD3D12RHI: Found D3D12 adapter 1: Microsoft Basic Render Driver (VendorId: 1414, DeviceId: 008c, SubSysId: 0000, Revision: 0000
+[2026.12.16-11.22.13:468][  0]LogD3D12RHI:   Max supported Feature Level 12_1, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.12.16-11.22.13:468][  0]LogD3D12RHI:   Adapter has 0MB of dedicated video memory, 0MB of dedicated system memory, and 49056MB of shared system memory, 0 output[s], UMA:true
+[2026.12.16-11.22.13:733][  0]LogD3D12RHI: Found D3D12 adapter 2: NVIDIA GeForce RTX 3080 (VendorId: 10de, DeviceId: 2206, SubSysId: 161219da, Revision: 00a1
+[2026.12.16-11.22.13:733][  0]LogD3D12RHI:   Max supported Feature Level 12_2, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.12.16-11.22.13:733][  0]LogD3D12RHI:   Adapter has 10053MB of dedicated video memory, 0MB of dedicated system memory, and 49056MB of shared system memory, 0 output[s], UMA:false
+[2026.12.16-11.22.13:734][  0]LogD3D12RHI:   Driver Version: 610.88 (internal:32.0.16.1088, unified:610.88)
+[2026.12.16-11.22.13:734][  0]LogD3D12RHI:      Driver Date: 7-22-2026
+[2026.12.16-11.22.13:734][  0]LogD3D12RHI: DirectX Agility SDK runtime found.
+[2026.12.16-11.22.13:734][  0]LogD3D12RHI: Chosen D3D12 Adapter Id = 0
+[2026.12.16-11.22.13:734][  0]LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.
+[2026.12.16-11.22.13:734][  0]LogInit: Selected Device Profile: [WindowsEditor]
+[2026.12.16-11.22.13:734][  0]LogHAL: Display: Platform has ~ 64 GB [68619513856 / 68719476736 / 64], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.12.16-11.22.13:735][  0]LogDeviceProfileManager: Going up to parent DeviceProfile [Windows]
+[2026.12.16-11.22.13:735][  0]LogDeviceProfileManager: Going up to parent DeviceProfile []
+[2026.12.16-11.22.13:735][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.RasterizationMode:Bitmap -> Msdf]]
+[2026.12.16-11.22.13:735][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.ResolutionLevel:2 -> 2]]
+[2026.12.16-11.22.13:735][  0]LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
+[2026.12.16-11.22.13:735][  0]LogConfig: Set CVar [[r.DumpShaderDebugInfo:2]]
+[2026.12.16-11.22.13:735][  0]LogConfig: Set CVar [[p.chaos.AllowCreatePhysxBodies:1]]
+[2026.12.16-11.22.13:735][  0]LogConfig: Set CVar [[fx.SkipVectorVMBackendOptimizations:1]]
+[2026.12.16-11.22.13:735][  0]LogConfig: CVar [[ds.CADTranslator.Meshing.ActivateThinZoneMeshing:0]] deferred - dummy variable created
+[2026.12.16-11.22.13:735][  0]LogConfig: CVar [[ds.CADTranslator.Stitching.RemoveThinFaces:0]] deferred - dummy variable created
+[2026.12.16-11.22.13:735][  0]LogConfig: Applying CVar settings from Section [Startup_Windows] File [../../../Engine/Config/ConsoleVariables.ini]
+[2026.12.16-11.22.13:735][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
+[2026.12.16-11.22.13:735][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsViewShader01/Saved/Config/WindowsEditor/Editor.ini]
+[2026.12.16-11.22.13:735][  0]LogInit: Computer: MORNINGSTAR
+[2026.12.16-11.22.13:736][  0]LogInit: User: lysle
+[2026.12.16-11.22.13:736][  0]LogInit: CPU Page size=4096, Cores=12
+[2026.12.16-11.22.13:736][  0]LogInit: High frequency timer resolution =10.000000 MHz
+[2026.12.16-11.22.13:736][  0]LogMemory: Process is running as part of a Windows Job with separate resource limits
+[2026.12.16-11.22.13:736][  0]LogMemory: Memory total: Physical=63.9GB (64GB approx) Virtual=77.4GB
+[2026.12.16-11.22.13:736][  0]LogMemory: Platform Memory Stats for WindowsEditor
+[2026.12.16-11.22.13:736][  0]LogMemory: Process Physical Memory: 572.76 MB used, 601.72 MB peak
+[2026.12.16-11.22.13:736][  0]LogMemory: Process Virtual Memory: 603.12 MB used, 603.93 MB peak
+[2026.12.16-11.22.13:736][  0]LogMemory: Physical Memory: 29721.04 MB used,  35719.63 MB free, 65440.67 MB total
+[2026.12.16-11.22.13:736][  0]LogMemory: Virtual Memory: 38224.21 MB used,  41040.45 MB free, 79264.67 MB total
+[2026.12.16-11.22.13:736][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.12.16-11.22.13:740][  0]LogWindows: WindowsPlatformFeatures enabled
+[2026.12.16-11.22.13:743][  0]LogChaosDD: Chaos Debug Draw Startup
+[2026.12.16-11.22.13:743][  0]LogInit: Physics initialised using underlying interface: Chaos
+[2026.12.16-11.22.13:743][  0]LogInit: Using OS detected language (en-US).
+[2026.12.16-11.22.13:744][  0]LogInit: Using OS detected locale (en-US).
+[2026.12.16-11.22.13:748][  0]LogTextLocalizationManager: No specific localization for 'en-US' exists, so 'en' will be used for the language.
+[2026.12.16-11.22.14:156][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.12.16-11.22.14:334][  0]LogRHI: Using Default RHI: D3D12
+[2026.12.16-11.22.14:334][  0]LogRHI: Using Highest Feature Level of D3D12: SM6
+[2026.12.16-11.22.14:334][  0]LogRHI: Loading RHI module D3D12RHI
+[2026.12.16-11.22.14:334][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM6 is supported by your system.
+[2026.12.16-11.22.14:334][  0]LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.
+[2026.12.16-11.22.14:334][  0]LogD3D12RHI: Integrated GPU (iGPU): false
+[2026.12.16-11.22.14:334][  0]LogD3D12RHI: Display: Creating D3D12 RHI with Max Feature Level SM6
+[2026.12.16-11.22.14:334][  0]LogWindows: Attached monitors:
+[2026.12.16-11.22.14:334][  0]LogWindows:     resolution: 2560x1440, work area: (0, 0) -> (2560, 1392), device: '\\.\DISPLAY1' [PRIMARY]
+[2026.12.16-11.22.14:334][  0]LogWindows:     resolution: 1280x720, work area: (0, -720) -> (1280, 0), device: '\\.\DISPLAY2'
+[2026.12.16-11.22.14:334][  0]LogWindows: Found 2 attached monitors.
+[2026.12.16-11.22.14:334][  0]LogWindows: Gathering driver information using Windows Setup API
+[2026.12.16-11.22.14:335][  0]LogRHI: RHI Adapter Info:
+[2026.12.16-11.22.14:335][  0]LogRHI:             Name: NVIDIA GeForce RTX 3080
+[2026.12.16-11.22.14:335][  0]LogRHI:   Driver Version: 610.88 (internal:32.0.16.1088, unified:610.88)
+[2026.12.16-11.22.14:335][  0]LogRHI:      Driver Date: 7-22-2026
+[2026.12.16-11.22.14:335][  0]LogD3D12RHI:     GPU DeviceId: 0x2206 (for the marketing name, search the web for "GPU Device Id")
+[2026.12.16-11.22.14:335][  0]LogD3D12RHI: InitD3DDevice: -D3DDebug = off -D3D12GPUValidation = off
+[2026.12.16-11.22.14:502][  0]LogNvidiaAftermath: Aftermath initialized
+[2026.12.16-11.22.14:502][  0]LogD3D12RHI: Emitting draw events for PIX profiling.
+[2026.12.16-11.22.14:572][  0]LogNvidiaAftermath: Aftermath enabled. Active feature flags: 
+[2026.12.16-11.22.14:572][  0]LogNvidiaAftermath:  - Feature: EnableResourceTracking
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: ID3D12Device1 is supported.
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: ID3D12Device2 is supported.
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: ID3D12Device3 is supported.
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: ID3D12Device4 is supported.
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: ID3D12Device5 is supported.
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: ID3D12Device6 is supported.
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: ID3D12Device7 is supported.
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: ID3D12Device8 is supported.
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: ID3D12Device9 is supported.
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: ID3D12Device10 is supported.
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: ID3D12Device11 is supported.
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: ID3D12Device12 is supported.
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: Bindless resources are supported
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: Stencil ref from pixel shader is not supported
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: Raster order views are supported
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: Wave Operations are supported (wave size: min=32 max=32).
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: D3D12 ray tracing tier 1.1 and bindless resources are supported.
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: Mesh shader tier 1.0 is supported
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: AtomicInt64OnTypedResource is supported
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: AtomicInt64OnGroupShared is supported
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: AtomicInt64OnDescriptorHeapResource is supported
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: Shader Model 6.6 atomic64 is supported
+[2026.12.16-11.22.14:572][  0]LogD3D12RHI: Work Graphs are supported
+[2026.12.16-11.22.14:647][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x000001C9FF2E52C0)
+[2026.12.16-11.22.14:647][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x000001C9FF2E5580)
+[2026.12.16-11.22.14:648][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x000001C9FF2E5840)
+[2026.12.16-11.22.14:648][  0]LogD3D12RHI: Display: Not using pipeline state disk cache per r.D3D12.PSO.DiskCache=0
+[2026.12.16-11.22.14:648][  0]LogD3D12RHI: Display: Not using driver-optimized pipeline state disk cache per r.D3D12.PSO.DriverOptimizedDiskCache=0
+[2026.12.16-11.22.14:742][  0]LogD3D12RHI: NVIDIA Shader Execution Reordering NOT supported!
+[2026.12.16-11.22.14:742][  0]LogD3D12RHI: Display: Batched command list execution is disabled for async queues due to known bugs in the current driver.
+[2026.12.16-11.22.14:742][  0]LogRHI: Texture pool is 5849 MB (70% of 8356 MB)
+[2026.12.16-11.22.14:742][  0]LogD3D12RHI: Async texture creation enabled
+[2026.12.16-11.22.14:742][  0]LogD3D12RHI: RHI has support for 64 bit atomics
+[2026.12.16-11.22.14:755][  0]LogVRS: Current RHI supports per-draw and screenspace Variable Rate Shading
+[2026.12.16-11.22.14:758][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="D3D12"
+[2026.12.16-11.22.14:758][  0]LogCsvProfiler: Display: Metadata set : rhiname="D3D12"
+[2026.12.16-11.22.14:758][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+[2026.12.16-11.22.14:758][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+[2026.12.16-11.22.14:758][  0]LogInit: Initializing FReadOnlyCVARCache
+[2026.12.16-11.22.14:766][  0]LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+[2026.12.16-11.22.14:766][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+[2026.12.16-11.22.14:766][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+[2026.12.16-11.22.14:766][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+[2026.12.16-11.22.14:766][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+[2026.12.16-11.22.14:766][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+[2026.12.16-11.22.14:766][  0]LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.13
+[2026.12.16-11.22.14:766][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.13.dll
+[2026.12.16-11.22.14:766][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.5.dll
+[2026.12.16-11.22.14:767][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+[2026.12.16-11.22.14:801][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android'
+[2026.12.16-11.22.14:801][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_ASTC'
+[2026.12.16-11.22.14:801][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_DXT'
+[2026.12.16-11.22.14:801][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_ETC2'
+[2026.12.16-11.22.14:802][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_OpenXR'
+[2026.12.16-11.22.14:802][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'AndroidClient'
+[2026.12.16-11.22.14:802][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_ASTCClient'
+[2026.12.16-11.22.14:802][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_DXTClient'
+[2026.12.16-11.22.14:802][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_ETC2Client'
+[2026.12.16-11.22.14:802][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_OpenXRClient'
+[2026.12.16-11.22.14:802][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_Multi'
+[2026.12.16-11.22.14:802][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_MultiClient'
+[2026.12.16-11.22.14:820][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'IOS'
+[2026.12.16-11.22.14:820][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'IOSClient'
+[2026.12.16-11.22.14:836][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Linux'
+[2026.12.16-11.22.14:837][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxEditor'
+[2026.12.16-11.22.14:837][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxServer'
+[2026.12.16-11.22.14:837][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxClient'
+[2026.12.16-11.22.14:852][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Mac'
+[2026.12.16-11.22.14:852][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'MacEditor'
+[2026.12.16-11.22.14:852][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'MacServer'
+[2026.12.16-11.22.14:854][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'MacClient'
+[2026.12.16-11.22.14:871][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'TVOS'
+[2026.12.16-11.22.14:872][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'TVOSClient'
+[2026.12.16-11.22.14:888][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+[2026.12.16-11.22.14:888][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+[2026.12.16-11.22.14:888][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+[2026.12.16-11.22.14:890][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+[2026.12.16-11.22.14:890][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
+[2026.12.16-11.22.14:894][  0]LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+[2026.12.16-11.22.14:935][  0]LogTargetPlatformManager: Unable to find shader format SF_METAL_ES3_1_IOS from hinted modules, loading all potential format modules to find it
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager: Loaded format module MetalShaderFormat
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   SF_METAL_ES3_1_IOS
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   SF_METAL_SM5_IOS
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   SF_METAL_ES3_1_TVOS
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   SF_METAL_SM5_TVOS
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   SF_METAL_SM5
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   SF_METAL_SM6
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   SF_METAL_SIM
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   SF_METAL_ES3_1
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager: Loaded format module ShaderFormatD3D
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   PCD3D_SM6
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   PCD3D_SM5
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   PCD3D_ES31
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager: Loaded format module ShaderFormatOpenGL
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   GLSL_150_ES31
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   GLSL_ES3_1_ANDROID
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager: Loaded format module ShaderFormatVectorVM
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   VVM_1_0
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager: Loaded format module VulkanShaderFormat
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   SF_VULKAN_SM5
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   SF_VULKAN_ES31_ANDROID
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   SF_VULKAN_ES31
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   SF_VULKAN_SM5_ANDROID
+[2026.12.16-11.22.14:946][  0]LogTargetPlatformManager:   SF_VULKAN_SM6
+[2026.12.16-11.22.14:946][  0]LogRendererCore: Ray tracing is disabled. Reason: disabled through project setting (r.RayTracing=0).
+[2026.12.16-11.22.14:950][  0]LogDerivedDataCache: Display: Memory: Max Cache Size: -1 MB
+[2026.12.16-11.22.14:950][  0]LogDerivedDataCache: FDerivedDataBackendGraph: Pak pak cache file F:/lshields/UnrealAA/UnrealAA/DerivedDataCache/DDC.ddp not found, will not use a pak cache.
+[2026.12.16-11.22.14:950][  0]LogDerivedDataCache: Unable to find inner node Pak for hierarchy Root.
+[2026.12.16-11.22.14:950][  0]LogDerivedDataCache: FDerivedDataBackendGraph: CompressedPak pak cache file F:/lshields/UnrealAA/UnrealAA/DerivedDataCache/Compressed.ddp not found, will not use a pak cache.
+[2026.12.16-11.22.14:950][  0]LogDerivedDataCache: Unable to find inner node CompressedPak for hierarchy Root.
+[2026.12.16-11.22.15:203][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1350 MiB)
+[2026.12.16-11.22.15:203][  0]LogDerivedDataCache: FDerivedDataBackendGraph: EnterprisePak pak cache file ../../../Enterprise/DerivedDataCache/Compressed.ddp not found, will not use a pak cache.
+[2026.12.16-11.22.15:203][  0]LogDerivedDataCache: Unable to find inner node EnterprisePak for hierarchy Root.
+[2026.12.16-11.22.15:216][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Speed tests took 0.01 seconds.
+[2026.12.16-11.22.15:216][  0]LogDerivedDataCache: Display: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.08ms. RandomReadSpeed=460.72MBs, RandomWriteSpeed=100.44MBs. Assigned SpeedClass 'Local'
+[2026.12.16-11.22.15:218][  0]LogDerivedDataCache: Local: Using data cache path C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Writable
+[2026.12.16-11.22.15:218][  0]LogDerivedDataCache: ZenShared: Disabled because Host is set to 'None'
+[2026.12.16-11.22.15:218][  0]LogDerivedDataCache: Unable to find inner node ZenShared for hierarchy Root.
+[2026.12.16-11.22.15:218][  0]LogDerivedDataCache: Shared: Disabled because no path is configured.
+[2026.12.16-11.22.15:218][  0]LogDerivedDataCache: Unable to find inner node Shared for hierarchy Root.
+[2026.12.16-11.22.15:218][  0]LogDerivedDataCache: Cloud: Disabled because Host is set to 'None'
+[2026.12.16-11.22.15:218][  0]LogDerivedDataCache: Unable to find inner node Cloud for hierarchy Root.
+[2026.12.16-11.22.15:218][  0]LogShaderCompilers: Guid format shader working directory is -19 characters bigger than the processId version (F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsViewShader01/Intermediate/Shaders/WorkingDirectory/53096/).
+[2026.12.16-11.22.15:220][  0]LogShaderCompilers: Cleaned the shader compiler working directory 'C:/Users/lysle/AppData/Local/Temp/UnrealShaderWorkingDir/6FCD48A04E88ACE8AF96A39F76CFDB98/'.
+[2026.12.16-11.22.15:220][  0]LogXGEController: Cannot use XGE Controller as Incredibuild is not installed on this machine.
+[2026.12.16-11.22.15:221][  0]LogUbaHorde: Display: UBA/Horde Configuration [Uba.Provider.Horde]: Not Enabled
+[2026.12.16-11.22.15:221][  0]LogShaderCompilers: Display: Using 21 local workers for shader compilation
+[2026.12.16-11.22.15:223][  0]LogShaderCompilers: Display: Compiling shader autogen file: F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsViewShader01/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+[2026.12.16-11.22.15:223][  0]LogShaderCompilers: Display: Failed to delete old shader autogen file: F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsViewShader01/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+[2026.12.16-11.22.15:223][  0]LogShaderCompilers: Display: Shader autogen file written: F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsViewShader01/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+[2026.12.16-11.22.16:672][  0]LogAssetRegistry: FAssetRegistry took 0.0005 seconds to start up
+[2026.12.16-11.22.16:672][  0]LogEditorDomain: Display: EditorDomain is Disabled
+[2026.12.16-11.22.16:945][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.12.16-11.22.16:945][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.12.16-11.22.16:991][  0]LogDeviceProfileManager: Active device profile: [000001CA720DA500][000001CA63E35000 66] WindowsEditor
+[2026.12.16-11.22.16:991][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+[2026.12.16-11.22.16:994][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+[2026.12.16-11.22.16:996][  0]LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+[2026.12.16-11.22.16:996][  0]LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+[2026.12.16-11.22.16:996][  0]LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+[2026.12.16-11.22.17:022][  0]LogStreaming: Display: Flushing package /Engine/Functions/Engine_MaterialFunctions01/Shading/PowerToRoughness (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-11.22.17:022][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/Functions/Engine_MaterialFunctions01/Shading/PowerToRoughness because of a recursive sync load
+[2026.12.16-11.22.17:023][  0]LogStreaming: Display: Flushing package /Engine/Functions/Engine_MaterialFunctions01/Shading/PowerToRoughness (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-11.22.17:023][  0]LogStreaming: Display: Flushing package /Engine/Functions/Engine_MaterialFunctions01/Shading/ConvertFromDiffSpec (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-11.22.17:023][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/Functions/Engine_MaterialFunctions01/Shading/ConvertFromDiffSpec because of a recursive sync load
+[2026.12.16-11.22.17:024][  0]LogStreaming: Display: Flushing package /Engine/Functions/Engine_MaterialFunctions01/Shading/ConvertFromDiffSpec (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-11.22.17:024][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/WorldGridMaterial (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-11.22.17:025][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/EngineMaterials/T_Default_Material_Grid_M because of a recursive sync load
+[2026.12.16-11.22.17:025][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/EngineMaterials/T_Default_Material_Grid_N because of a recursive sync load
+[2026.12.16-11.22.17:027][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/Functions/Engine_MaterialFunctions01/Opacity/CameraDepthFade because of a recursive sync load
+[2026.12.16-11.22.17:027][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/WorldGridMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-11.22.17:028][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-11.22.17:028][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultPostProcessMaterial (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-11.22.17:029][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultLightFunctionMaterial is adding a dynamic import to package /Engine/EngineMaterials/DefaultDiffuse because of a recursive sync load
+[2026.12.16-11.22.17:029][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultLightFunctionMaterial is adding a dynamic import to package /Engine/Functions/Engine_MaterialFunctions02/Utility/BreakOutFloat2Components because of a recursive sync load
+[2026.12.16-11.22.17:030][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultLightFunctionMaterial is adding a dynamic import to package /Engine/EngineMaterials/DefaultPostProcessMaterial because of a recursive sync load
+[2026.12.16-11.22.17:031][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultPostProcessMaterial (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-11.22.17:057][  0]LogMaterial: Display: Missing cached shadermap for DefaultPostProcessMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 865a2eabbd3911c2330e2d3482b1c11e539ed512), compiling. 
+[2026.12.16-11.22.21:436][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultDeferredDecalMaterial is adding a dynamic import to package /Engine/EngineMaterials/DefaultLightFunctionMaterial because of a recursive sync load
+[2026.12.16-11.22.21:437][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-11.22.21:448][  0]LogMaterial: Display: Missing cached shadermap for DefaultLightFunctionMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 494c91929e35556d2ce94d4136540d023d976679), compiling. 
+[2026.12.16-11.22.24:520][  0]LogStreaming: Display: Package /Engine/EngineMaterials/WorldGridMaterial is adding a dynamic import to package /Engine/EngineMaterials/DefaultDeferredDecalMaterial because of a recursive sync load
+[2026.12.16-11.22.24:520][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/WorldGridMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-11.22.24:530][  0]LogMaterial: Display: Missing cached shadermap for DefaultDeferredDecalMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 076717719a70102489d5d439ecac08f975ae2a99), compiling. 
+[2026.12.16-11.22.28:154][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/EngineMaterials/WorldGridMaterial because of a recursive sync load
+[2026.12.16-11.22.28:154][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/WorldGridMaterial (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-11.22.28:286][  0]LogMaterial: Display: Missing cached shadermap for WorldGridMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 492745ddb24df13ce916fb45f063c02490b9cd5a), compiling. Is special engine material.
+[2026.12.16-11.24.13:144][  0]LogShaderCompilers: Display: FShaderCompileThreadRunnable::WriteNewTasks() took too long (0.375 seconds, threshold is 0.300 s), will parallelize next time.
+[2026.12.16-11.24.21:383][  0]LogMaterial: Display: Missing cached shadermap for DefaultTextMaterialOpaque in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 132b13482b703567bf396c37fabb191cab594f55), compiling. 
+[2026.12.16-11.24.21:414][  0]LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.12.16-11.24.21:414][  0]LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+[2026.12.16-11.24.21:414][  0]LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+[2026.12.16-11.24.21:415][  0]LogMeshReduction: Display: No distributed automatic mesh merging module available
+[2026.12.16-11.24.21:415][  0]LogMeshMerging: No distributed automatic mesh merging module available
+[2026.12.16-11.24.21:615][  0]LogMaterial: Display: Missing cached shadermap for Main in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 1be0509dbfe7ba6209fef72613a5975ea1b9e5b8), compiling. 
+[2026.12.16-11.24.21:622][  0]LogMaterial: Display: Missing cached shadermap for Xray in PCD3D_SM6, Default, SM6, Editor (DDC key hash: aa8b18651a3bdc184a12e2b7a77bf44cc0f46629), compiling. 
+[2026.12.16-11.24.21:652][  0]LogMaterial: Display: Missing cached shadermap for M_VolumeRenderSphereTracePP in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 4a511ea2b23274fb5d559c481bcd1443a3e7a685), compiling. 
+[2026.12.16-11.24.21:666][  0]LogMaterial: Display: Missing cached shadermap for CineMat in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a115a5881b157b23d04aca41aa7e8392bdc6efb8), compiling. 
+[2026.12.16-11.24.21:718][  0]LogMaterial: Display: Missing cached shadermap for SplineEditorMeshMat in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a192d5847c144cbd169c77d35da74d3fe1eebac2), compiling. 
+[2026.12.16-11.24.21:739][  0]LogMaterial: Display: Missing cached shadermap for M_DefaultOddSquare in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7b70a40fb23bf789a76c397f16ab10c28f9e10ad), compiling. 
+[2026.12.16-11.24.21:744][  0]LogMaterial: Display: Missing cached shadermap for M_DefaultEvenSquare in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 482fc56a636b7706e38251015e48fe31066b185a), compiling. 
+[2026.12.16-11.24.21:797][  0]LogMaterial: Display: Missing cached shadermap for HairDebugMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 9ea190543f92f1bfe512eedcc8ab979acd245a85), compiling. 
+[2026.12.16-11.24.21:818][  0]LogMaterial: Display: Missing cached shadermap for HairDefaultMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 467c0fd940c9e7cc1c3757579d35bc9f211cce1e), compiling. 
+[2026.12.16-11.24.21:834][  0]LogMaterial: Display: Missing cached shadermap for HairCardsDefaultMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 27ef4bd7e37074831e0bd97491aa109d2161b887), compiling. 
+[2026.12.16-11.24.21:852][  0]LogMaterial: Display: Missing cached shadermap for HairMeshesDefaultMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 556f1da7d5a37dcfb60477509f42b30528e73db4), compiling. 
+[2026.12.16-11.24.21:867][  0]LogMaterial: Display: Missing cached shadermap for Widget3DPassThrough in PCD3D_SM6, Default, SM6, Editor (DDC key hash: fa080b3224f6c71ef42b0388fcebd82ff93955b1), compiling. 
+[2026.12.16-11.24.21:873][  0]LogMaterial: Display: Missing cached shadermap for Widget3DPassThrough_Translucent in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 73207857bf35e40fe711b8e66337225e54594232), compiling. 
+[2026.12.16-11.24.21:884][  0]LogMaterial: Display: Missing cached shadermap for Widget3DPassThrough_Opaque in PCD3D_SM6, Default, SM6, Editor (DDC key hash: c269f5dd4f68dc58140dd62e7186be365f9e0b87), compiling. 
+[2026.12.16-11.24.21:893][  0]LogMaterial: Display: Missing cached shadermap for Widget3DPassThrough_Opaque_OneSided in PCD3D_SM6, Default, SM6, Editor (DDC key hash: f43d1fee385d552ebacf43306ccc7351e4df3ac1), compiling. 
+[2026.12.16-11.24.21:902][  0]LogMaterial: Display: Missing cached shadermap for Widget3DPassThrough_Masked in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7d1f39e0352165b4a0694ea5d3c71baddd7db2e1), compiling. 
+[2026.12.16-11.24.21:912][  0]LogMaterial: Display: Missing cached shadermap for Widget3DPassThrough_Masked_OneSided in PCD3D_SM6, Default, SM6, Editor (DDC key hash: ac1fad38b072a5de44074acb2d69bd9053b43909), compiling. 
+[2026.12.16-11.24.21:955][  0]LogMaterial: Display: Missing cached shadermap for TranslucentTransformGizmoMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5e4b9185c25ac0e5b137e79c30742e776ea0cef1), compiling. 
+[2026.12.16-11.24.21:962][  0]LogMaterial: Display: Missing cached shadermap for SnapGridMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 92f5402af109ab25eb72f1538ec3c4c14ced7aed), compiling. 
+[2026.12.16-11.24.21:972][  0]LogMaterial: Display: Missing cached shadermap for TransformGizmoMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e630bd1740f29292212cd0b5dfbe6e2071e46351), compiling. 
+[2026.12.16-11.24.22:014][  0]LogMaterial: Display: Missing cached shadermap for M_SimpleUnlitTranslucent in PCD3D_SM6, Default, SM6, Editor (DDC key hash: ab313c860be874515c873e77424bcaf55a727852), compiling. 
+[2026.12.16-11.24.22:028][  0]LogConfig: Applying CVar settings from Section [/Script/CQTest.CQTestSettings] File [Engine]
+[2026.12.16-11.24.22:073][  0]LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+[2026.12.16-11.24.22:074][  0]LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+[2026.12.16-11.24.22:074][  0]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: NetActorFactory name: NetActorFactory id: 0
+[2026.12.16-11.24.22:074][  0]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: NetSubObjectFactory name: NetSubObjectFactory id: 1
+[2026.12.16-11.24.22:108][  0]LogSlate: Border
+[2026.12.16-11.24.22:108][  0]LogSlate: BreadcrumbButton
+[2026.12.16-11.24.22:108][  0]LogSlate: Brushes.Title
+[2026.12.16-11.24.22:108][  0]LogSlate: ColorPicker.ColorThemes
+[2026.12.16-11.24.22:108][  0]LogSlate: Default
+[2026.12.16-11.24.22:108][  0]LogSlate: Icons.Save
+[2026.12.16-11.24.22:108][  0]LogSlate: Icons.Toolbar.Settings
+[2026.12.16-11.24.22:108][  0]LogSlate: ListView
+[2026.12.16-11.24.22:108][  0]LogSlate: SoftwareCursor_CardinalCross
+[2026.12.16-11.24.22:108][  0]LogSlate: SoftwareCursor_Grab
+[2026.12.16-11.24.22:108][  0]LogSlate: TableView.DarkRow
+[2026.12.16-11.24.22:108][  0]LogSlate: TableView.Row
+[2026.12.16-11.24.22:108][  0]LogSlate: TreeView
+[2026.12.16-11.24.22:161][  0]LogMaterial: Display: Missing cached shadermap for BaseColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7d49d31e62732595ccbdce8bec7e3f7eeb97bbcf), compiling. 
+[2026.12.16-11.24.22:168][  0]LogMaterial: Display: Missing cached shadermap for CustomDepth in PCD3D_SM6, Default, SM6, Editor (DDC key hash: dc8eb5070c1b40c5986b71ff8f0b996cf7b1f85a), compiling. 
+[2026.12.16-11.24.22:182][  0]LogMaterial: Display: Missing cached shadermap for CustomStencil in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 291d64928e79c859b1bf2ad523054133291b27fb), compiling. 
+[2026.12.16-11.24.22:190][  0]LogMaterial: Display: Missing cached shadermap for FinalImage in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e1dea4a2d674fdea57b50b6508a37b80346aa364), compiling. 
+[2026.12.16-11.24.22:198][  0]LogMaterial: Display: Missing cached shadermap for LightingModel in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0ff7b8b2b2a44c67b412685464b6d4a6f349688d), compiling. 
+[2026.12.16-11.24.22:203][  0]LogMaterial: Display: Missing cached shadermap for MaterialAO in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 85c9242a171a0b70bcee006c402e04ddbd33ca09), compiling. 
+[2026.12.16-11.24.22:209][  0]LogMaterial: Display: Missing cached shadermap for Metallic in PCD3D_SM6, Default, SM6, Editor (DDC key hash: edef7ac19aae66970dd5d93228432e2342bbc127), compiling. 
+[2026.12.16-11.24.22:215][  0]LogMaterial: Display: Missing cached shadermap for Opacity in PCD3D_SM6, Default, SM6, Editor (DDC key hash: c89dc561ddcf3119b1a6c715d99a9e0d83c092c5), compiling. 
+[2026.12.16-11.24.22:221][  0]LogMaterial: Display: Missing cached shadermap for Roughness in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 68b36362d28ac06746b078df14bfb16b312a1406), compiling. 
+[2026.12.16-11.24.22:228][  0]LogMaterial: Display: Missing cached shadermap for Anisotropy in PCD3D_SM6, Default, SM6, Editor (DDC key hash: b5670a91477d0224aea32b745dfe37b5da8db516), compiling. 
+[2026.12.16-11.24.22:234][  0]LogMaterial: Display: Missing cached shadermap for SceneColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e2259c6c186b563c5229bdc8f44e4b22fb1ac43a), compiling. 
+[2026.12.16-11.24.22:240][  0]LogMaterial: Display: Missing cached shadermap for SceneDepth in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 1ce948862dc952f4d53365a1ca8431d58a5fb234), compiling. 
+[2026.12.16-11.24.22:246][  0]LogMaterial: Display: Missing cached shadermap for SeparateTranslucencyRGB in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 06ee2d074c8333e5da439c7dd0caab2840ccb08e), compiling. 
+[2026.12.16-11.24.22:255][  0]LogMaterial: Display: Missing cached shadermap for SeparateTranslucencyA in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0577edf6d14e286e1471f736cf0fa38b156208e7), compiling. 
+[2026.12.16-11.24.22:260][  0]LogMaterial: Display: Missing cached shadermap for Specular in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 056eeed033291d9a2e3e60b43789b3b68418ef7c), compiling. 
+[2026.12.16-11.24.22:265][  0]LogMaterial: Display: Missing cached shadermap for SubsurfaceColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e7d98afd17da3deeeceba850ac654e62e646d976), compiling. 
+[2026.12.16-11.24.22:271][  0]LogMaterial: Display: Missing cached shadermap for WorldNormal in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 46763610e287ef9e8e25d02d64e7b0941a03d040), compiling. 
+[2026.12.16-11.24.22:277][  0]LogMaterial: Display: Missing cached shadermap for WorldTangent in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 8441305016d7690c8569255898907dccb065aa5a), compiling. 
+[2026.12.16-11.24.22:285][  0]LogMaterial: Display: Missing cached shadermap for AmbientOcclusion in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 9e7a52677e0a81f5ecb22f5a9b6d8b45b05eebc6), compiling. 
+[2026.12.16-11.24.22:292][  0]LogMaterial: Display: Missing cached shadermap for CustomDepthWorldUnits in PCD3D_SM6, Default, SM6, Editor (DDC key hash: f3eeb542ad6235a61e39fe48bf9b2699df8012b6), compiling. 
+[2026.12.16-11.24.22:299][  0]LogMaterial: Display: Missing cached shadermap for SceneDepthWorldUnits in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 699e8c4e7989320966053cb1df8f043a97e2ea5b), compiling. 
+[2026.12.16-11.24.22:305][  0]LogMaterial: Display: Missing cached shadermap for Velocity in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 81714c90b27213f7202d2f0ffd6741762059d97a), compiling. 
+[2026.12.16-11.24.22:310][  0]LogMaterial: Display: Missing cached shadermap for PreTonemapHDRColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: cd65073ea028ea66cee439651fc754130f167bb1), compiling. 
+[2026.12.16-11.24.22:316][  0]LogMaterial: Display: Missing cached shadermap for PostTonemapHDRColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: ff6bed624c3fe8b8068155d669b10de1e68cf83f), compiling. 
+[2026.12.16-11.24.22:380][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+[2026.12.16-11.24.22:384][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 4.286 ms
+[2026.12.16-11.24.22:404][  0]LogInit: XR: Instanced Stereo Rendering is Disabled
+[2026.12.16-11.24.22:404][  0]LogInit: XR: MultiViewport is Disabled
+[2026.12.16-11.24.22:404][  0]LogInit: XR: Mobile Multiview is Disabled
+[2026.12.16-11.24.22:443][  0]LogStats: UGameplayTagsManager::InitializeManager -  0.000 s
+[2026.12.16-11.24.22:452][  0]LogNiagaraDebuggerClient: Niagara Debugger Client Initialized | Session: 04BA330B237F41738000000000001100 | Instance: 71CB064A429CB3D40785C98E8A4F5C9B (MORNINGSTAR-53096).
+[2026.12.16-11.24.22:491][  0]LogCollectionManager: Loaded 0 collections in 0.001164 seconds
+[2026.12.16-11.24.22:493][  0]LogFileCache: Scanning file cache for directory 'F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsViewShader01/Saved/Collections/' took 0.00s
+[2026.12.16-11.24.22:495][  0]LogFileCache: Scanning file cache for directory 'F:/lshields/UnrealAA/UnrealAA/Content/Developers/lysle/Collections/' took 0.00s
+[2026.12.16-11.24.22:496][  0]LogFileCache: Scanning file cache for directory 'F:/lshields/UnrealAA/UnrealAA/Content/Collections/' took 0.00s
+[2026.12.16-11.24.22:497][  0]LogCollectionManager: Fixed up redirectors for 0 collections in 0.000001 seconds (updated 0 objects)
+[2026.12.16-11.24.22:677][  0]LogMaterial: Display: Missing cached shadermap for ControlRigXRayMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 408aa37e18cafc273f857818b2dcdb9b4a01ce18), compiling. 
+[2026.12.16-11.24.22:778][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.12.16-11.24.22:779][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.12.16-11.24.22:785][  0]LogMetaSound: MetaSound Engine Initialized
+[2026.12.16-11.24.22:860][  0]LogMaterial: Display: Missing cached shadermap for DefaultSpriteMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a385cfb12744423421984f03f5b8137391320add), compiling. 
+[2026.12.16-11.24.22:872][  0]LogMaterial: Display: Missing cached shadermap for OpaqueUnlitSpriteMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: bbed32263b4174e500998d0cf5d0293169e2b1e8), compiling. 
+[2026.12.16-11.24.22:899][  0]LogMaterial: Display: Missing cached shadermap for M_Manip in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e2bff62d4c5b3e3ba55ddef88d13a4ad5f27495f), compiling. 
+[2026.12.16-11.24.23:020][  0]LogNNERuntimeORT: Available graphics and compute adapters:
+[2026.12.16-11.24.23:020][  0]LogNNERuntimeORT: Selecting NPU adapter: NVIDIA GeForce RTX 3080
+[2026.12.16-11.24.23:020][  0]LogNNERuntimeORT: MakeRuntimeORTDml:
+[2026.12.16-11.24.23:020][  0]LogNNERuntimeORT:   DirectML:  yes
+[2026.12.16-11.24.23:020][  0]LogNNERuntimeORT:   RHI D3D12: yes
+[2026.12.16-11.24.23:020][  0]LogNNERuntimeORT:   D3D12:     yes
+[2026.12.16-11.24.23:020][  0]LogNNERuntimeORT:   NPU:       yes
+[2026.12.16-11.24.23:020][  0]LogNNERuntimeORT: Interface availability:
+[2026.12.16-11.24.23:020][  0]LogNNERuntimeORT:   GPU: yes
+[2026.12.16-11.24.23:020][  0]LogNNERuntimeORT:   RDG: yes
+[2026.12.16-11.24.23:020][  0]LogNNERuntimeORT:   NPU: yes
+[2026.12.16-11.24.23:021][  0]LogNNERuntimeORT: Available graphics and compute adapters:
+[2026.12.16-11.24.23:021][  0]LogNNERuntimeORT: Selecting NPU adapter: NVIDIA GeForce RTX 3080
+[2026.12.16-11.24.23:056][  0]LogChaosVDEditor: [FChaosVDExtensionsManager::RegisterExtension] Registering CVD Extension [FChaosVDGenericDebugDrawExtension] ...
+[2026.12.16-11.24.23:057][  0]LogChaosVDEditor: [FChaosVDExtensionsManager::RegisterExtension] Registering CVD Extension [FChaosVDAccelerationStructuresExtension] ...
+[2026.12.16-11.24.23:062][  0]LogTimingProfiler: Initialize
+[2026.12.16-11.24.23:062][  0]LogTimingProfiler: OnSessionChanged
+[2026.12.16-11.24.23:063][  0]LoadingProfiler: Initialize
+[2026.12.16-11.24.23:063][  0]LoadingProfiler: OnSessionChanged
+[2026.12.16-11.24.23:063][  0]LogNetworkingProfiler: Initialize
+[2026.12.16-11.24.23:063][  0]LogNetworkingProfiler: OnSessionChanged
+[2026.12.16-11.24.23:063][  0]LogMemoryProfiler: Initialize
+[2026.12.16-11.24.23:063][  0]LogMemoryProfiler: OnSessionChanged
+[2026.12.16-11.24.23:350][  0]LogAndroidPermission: UAndroidPermissionCallbackProxy::GetInstance
+[2026.12.16-11.24.23:356][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.16-11.24.23:356][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.16-11.24.23:448][  0]SourceControl: Revision control is disabled
+[2026.12.16-11.24.23:460][  0]SourceControl: Revision control is disabled
+[2026.12.16-11.24.23:536][  0]LogMaterial: Display: Missing cached shadermap for SpeedTreeMaster in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0542709201eaf3d013f08a117657c64aa7aa589d), compiling. 
+[2026.12.16-11.24.23:562][  0]LogMaterial: Display: Missing cached shadermap for SpeedTreeBillboardMaster in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 3269e12df86d26f809d89cd7c1c97fb39c849801), compiling. 
+[2026.12.16-11.24.23:659][  0]LogConfig: Applying CVar settings from Section [/Script/NNEDenoiser.NNEDenoiserSettings] File [Engine]
+[2026.12.16-11.24.23:712][  0]LogMaterial: Display: Missing cached shadermap for VertexColorMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 74ee04755d0edbca2ccf17d39cceeab21fbe5277), compiling. 
+[2026.12.16-11.24.24:190][  0]LogMaterial: Display: Missing cached shadermap for M_WadNightVision in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a6f850e7d6862b21724780aa5bc4a8190a3ffbf6), compiling. 
+[2026.12.16-11.24.24:280][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXA_1 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7e8fa28cf3ecb56855fd15e56241da71819c3443), compiling. 
+[2026.12.16-11.24.24:289][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXA_2 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: fe98c091bf9c3d3d114c4c64e9e3a7666f3972a8), compiling. 
+[2026.12.16-11.24.24:295][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXA_3 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 28fec65e9d4bc7e532f16a23c651fbb89df54402), compiling. 
+[2026.12.16-11.24.24:304][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXA_4 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 4f2caef55d9c9658cc7809ac56e05303dabf6022), compiling. 
+[2026.12.16-11.24.24:311][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXA_5 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: fc4060d3043a0084470732d0a20613d20cfe24f4), compiling. 
+[2026.12.16-11.24.24:318][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXA_6 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: ff8f06f8c5d69a550620347174237f6d436aac09), compiling. 
+[2026.12.16-11.24.24:324][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXA_7 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7d4e2c50b443d3f5510ce28d02cb4c378daab05c), compiling. 
+[2026.12.16-11.24.24:331][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXA_8 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: bea348152c172a49d1fecf4422b2f9dac1186934), compiling. 
+[2026.12.16-11.24.24:338][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXA_9 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 6541ca3d349a7b46fd1740a592c00dc1da8faf12), compiling. 
+[2026.12.16-11.24.24:345][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXB_1 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0840dc9ac9f90047f0727f801215689ea8bcf975), compiling. 
+[2026.12.16-11.24.24:351][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXB_2 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 1bb82e9fff333caef6678f5272da92612ea35290), compiling. 
+[2026.12.16-11.24.24:359][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXB_3 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 02a5f2cfa1285873abac72aaca674a9edcbe11fe), compiling. 
+[2026.12.16-11.24.24:365][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXB_4 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: bdffe3adfe08838094ddf272ad5bb29e3e9eedd4), compiling. 
+[2026.12.16-11.24.24:372][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXB_5 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: cde915d9d7ad9ab3b6200821a438974449a3e253), compiling. 
+[2026.12.16-11.24.24:379][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXB_6 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e8f388a29b0377c830ee71210c1c1a3cb02aebbe), compiling. 
+[2026.12.16-11.24.24:386][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXB_7 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: c6aa7c082543a3674db9a1027b3c65f4144d5de5), compiling. 
+[2026.12.16-11.24.24:393][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXB_8 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: ae5757678d7cd37b48d6ade8daeb8a489932a6be), compiling. 
+[2026.12.16-11.24.24:399][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXD_1 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5ddc6f2249f3fd784ba469ad81ddc98ff077033e), compiling. 
+[2026.12.16-11.24.24:407][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXD_2 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 94e034929d8c81defa143ba6330ce85d430de64d), compiling. 
+[2026.12.16-11.24.24:413][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXD_3 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 35c8d15e74a5fe34b48de7df4ef820ac316994c9), compiling. 
+[2026.12.16-11.24.24:420][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXD_4 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e69baee074985577587194f1ff2ec670a7c94944), compiling. 
+[2026.12.16-11.24.24:427][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXD_5 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 3f46c05274f4a770044d7699b4d2caf4e8c6bdfc), compiling. 
+[2026.12.16-11.24.24:433][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXD_6 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 318442f5c83d57d9feaef3e85c2366e4401df7b0), compiling. 
+[2026.12.16-11.24.24:440][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXD_7 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 37e3c3ad014b0eec0e9b7f743d5cfcf3840e7b78), compiling. 
+[2026.12.16-11.24.24:446][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXD_8 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 62631fedc6e103984718995d617298d0413ae5f1), compiling. 
+[2026.12.16-11.24.24:453][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXE_1 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 8dde4021574bd9ed3c093895dc58c9a2b3c842db), compiling. 
+[2026.12.16-11.24.24:460][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXE_2 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: b59943b0b3b2c8d527cdefca80e41b47e3014dd5), compiling. 
+[2026.12.16-11.24.24:468][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXE_3 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 217a452a482734a577d5b64aba7d3fbaa79f942f), compiling. 
+[2026.12.16-11.24.24:474][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXE_4 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: fda1e175a1db294a731fb1759ab43ed3f2cdc333), compiling. 
+[2026.12.16-11.24.24:480][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXE_5 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: bd0e7682a91848716d3a4669701bad646426b0a9), compiling. 
+[2026.12.16-11.24.24:488][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXE_6 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: b91c71f8fb07158227fb214258d8f477839191e2), compiling. 
+[2026.12.16-11.24.24:495][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXE_7 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 65e0bfd163d193a5247510d70bd83f5bd6d1a65a), compiling. 
+[2026.12.16-11.24.24:501][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXE_8 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 9047bb39fbb069a4dd8d068d20f0eb3af5abc09d), compiling. 
+[2026.12.16-11.24.24:509][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXF_1 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 58d0414699cbff3564a0039497d59a9c8565831b), compiling. 
+[2026.12.16-11.24.24:514][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXF_2 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: baba1b28d2cdf1a52e92da6146234e255b34d0e0), compiling. 
+[2026.12.16-11.24.24:522][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXF_3 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: dbcee67522216fd47c39652b30b2d8dd5d032ca3), compiling. 
+[2026.12.16-11.24.24:529][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXF_4 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 2bd1bff19a23a4031f9deead1bb88781caad8f32), compiling. 
+[2026.12.16-11.24.24:536][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXF_5 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a9c5c87f24260ada27cba3e23b7591f899b5f5e9), compiling. 
+[2026.12.16-11.24.24:542][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXF_6 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 3453db1d732c535924c7629c6ea4fa702fa1262d), compiling. 
+[2026.12.16-11.24.24:550][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXF_7 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 6d70bb6956a5e71db62455f39c50f2a1d3a63e6e), compiling. 
+[2026.12.16-11.24.24:556][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXF_8 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 59f89a958f8f2a0e79986ff11a50f592e2f6d095), compiling. 
+[2026.12.16-11.24.24:563][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXN_1 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: b738efe1bdb20b6e8d583dd4a8ff2cf18076f704), compiling. 
+[2026.12.16-11.24.24:570][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXN_2 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: fc163c5bb150af0e46007a949aa081e8b02ae253), compiling. 
+[2026.12.16-11.24.24:577][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXN_3 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 1e3acf7768523b35e4a050456512c9f28129cfb5), compiling. 
+[2026.12.16-11.24.24:583][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXN_4 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 712255144740ea1001cfd58d387f9b63cf95352a), compiling. 
+[2026.12.16-11.24.24:590][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXN_5 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0d42d740370f45df678e7142fd780be98ee79216), compiling. 
+[2026.12.16-11.24.24:597][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXN_6 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0027ee09c0ef2bd70d0ed30201629ca77c4112d3), compiling. 
+[2026.12.16-11.24.24:604][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXN_7 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 3998160c8d18b4646d3769f22b8f7bde53be3b40), compiling. 
+[2026.12.16-11.24.24:610][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXN_8 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: f6b866f6cdc2ad86dbd947ae6349cd1aab0b3388), compiling. 
+[2026.12.16-11.24.24:618][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXO_1 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 9b641a0c5cfec22fd07a4061b0bc39e3bd257607), compiling. 
+[2026.12.16-11.24.24:624][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXO_2 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 1bb6d2060ec409401d587120480930f72dd0b19d), compiling. 
+[2026.12.16-11.24.24:632][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXO_3 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a1723cc7dc21165c7a9747203cbad8e1203d43e9), compiling. 
+[2026.12.16-11.24.24:638][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXO_4 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: ff3503d3a50afd8eb738828e3aea9350a1f04b23), compiling. 
+[2026.12.16-11.24.24:645][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXO_5 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 2016ea25a0639fc7145bad3a4060d33e913ae65d), compiling. 
+[2026.12.16-11.24.24:651][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXO_6 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: d9d633dbb04f48ae83aec5d5a9105c2f3b40e9a2), compiling. 
+[2026.12.16-11.24.24:658][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXO_7 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 76a8f12b96f863fa35ac6ac3f44d8f6fc9bc3c27), compiling. 
+[2026.12.16-11.24.24:664][  0]LogMaterial: Display: Missing cached shadermap for M_Scenery_EFXO_8 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 8d33dd4f056f0eab324faf37ff5a8c1285df3489), compiling. 
+[2026.12.16-11.24.24:670][  0]LogMaterial: Display: Missing cached shadermap for M_Ammo886 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 18d8d6b325f6e3e85b34fe4e065b529a6ded05c5), compiling. 
+[2026.12.16-11.24.24:678][  0]LogMaterial: Display: Missing cached shadermap for M_Ammo887 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 6dc76e7f45baf10ac491740192224bf74e7420c9), compiling. 
+[2026.12.16-11.24.24:684][  0]LogMaterial: Display: Missing cached shadermap for M_Ammo888 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7a8720756b5784fbaeff3236169ec7fb06027908), compiling. 
+[2026.12.16-11.24.24:690][  0]LogMaterial: Display: Missing cached shadermap for M_Ammo889 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0df6e7b12e6a3019ae08cebd418b3ab2d1cb5de7), compiling. 
+[2026.12.16-11.24.24:698][  0]LogMaterial: Display: Missing cached shadermap for M_Ammo890 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 63762e1e04686f665dbf2875ea414eaaaf5c6581), compiling. 
+[2026.12.16-11.24.24:704][  0]LogMaterial: Display: Missing cached shadermap for M_Ammo891 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a40d77154f7ed4b35e1fe7f7e83a2ea28660af89), compiling. 
+[2026.12.16-11.24.24:711][  0]LogMaterial: Display: Missing cached shadermap for M_Ammo892 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 78f06e84f2e2558b3ee67daaf48c33184eab7aae), compiling. 
+[2026.12.16-11.24.24:719][  0]LogMaterial: Display: Missing cached shadermap for M_PlasmaProjectile in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 273360009e6cffd2a5137b87498ffbfca7afb3eb), compiling. 
+[2026.12.16-11.24.24:725][  0]LogMaterial: Display: Missing cached shadermap for M_Wand31 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 81a5c959e2952c3cd3b6beea361dbdf277cebddd), compiling. 
+[2026.12.16-11.24.24:732][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4000 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 1d245842bd76b5b4f704a2c0aa0c642bc35636c4), compiling. 
+[2026.12.16-11.24.24:739][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4001 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: fbb9b51ad64f1b217f6a16fc7460f0ab2d6d9938), compiling. 
+[2026.12.16-11.24.24:744][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4002 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: abe5a132b8b8912391ecf5696a104181b24efd81), compiling. 
+[2026.12.16-11.24.24:752][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4003 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: fae5a8a8f13a77317d37d7ad9e4feea4dfda4d2b), compiling. 
+[2026.12.16-11.24.24:758][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4004 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 841eb757d640989d6b48d770f88c5ea53b38e4f7), compiling. 
+[2026.12.16-11.24.24:764][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4005 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 6dc76960dcd139649c794dc087a40425f6229230), compiling. 
+[2026.12.16-11.24.24:770][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4006 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 82aaed2602cbc714d93702e785f7f7bbfcd1c40d), compiling. 
+[2026.12.16-11.24.24:777][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4007 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: f953ddc76f95bf184b5e2eb905c332425238f68e), compiling. 
+[2026.12.16-11.24.24:783][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4008 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 621578524be198fc3f7b320c027ba73e49fe0263), compiling. 
+[2026.12.16-11.24.24:789][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4009 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: ac39d4af666a0b6b1fba2ed7e4b1de2639976b77), compiling. 
+[2026.12.16-11.24.24:795][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4010 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: b8fc95dcae178fc2907935d439492394492c26d2), compiling. 
+[2026.12.16-11.24.24:801][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4011 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: cfc2dc8318250f8a15f243cf6787bbc0f2329574), compiling. 
+[2026.12.16-11.24.24:808][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4012 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: f1dae34ba22449c3be844017a3caaa1165d3af60), compiling. 
+[2026.12.16-11.24.24:815][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4013 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5c82dab957bf28097f8566674cc0fa838ef774a2), compiling. 
+[2026.12.16-11.24.24:821][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4014 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5f808302322d5436a1c23425bb7ad2746149ecc0), compiling. 
+[2026.12.16-11.24.24:829][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4015 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 539c46bab2c9cb3c1940a2882afd98d688633f7c), compiling. 
+[2026.12.16-11.24.24:835][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4018 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: cbc4fc6d456f9bfc4b9104c8a3177e77192285bb), compiling. 
+[2026.12.16-11.24.24:842][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4019 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 60619e2aae22ec4abcf32080433332121e97ef4b), compiling. 
+[2026.12.16-11.24.24:849][  0]LogMaterial: Display: Missing cached shadermap for M_Wand4020 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 2dee57d01ce27162d48ce437c7e5c39bd55d14c6), compiling. 
+[2026.12.16-11.24.24:900][  0]LogMaterial: Display: Missing cached shadermap for BasicShapeMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 72877dd45422f3aca08fcad14b1523fdf14d3783), compiling. 
+[2026.12.16-11.24.24:909][  0]LogMaterial: Display: Missing cached shadermap for DataflowVertexMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 33d07b6295f14160421add9a68f5ee0ce42cf4dd), compiling. 
+[2026.12.16-11.24.24:921][  0]LogMaterial: Display: Missing cached shadermap for DataflowTwoSidedVertexMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 644a1947e54ff4ff539a35f7207ff8995292b3c7), compiling. 
+[2026.12.16-11.24.24:927][  0]LogMaterial: Display: Missing cached shadermap for SculptMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 665d76215840b2728ca84cac7b5a45227ec69e15), compiling. 
+[2026.12.16-11.24.24:983][  0]LogUObjectArray: 45094 objects as part of root set at end of initial load.
+[2026.12.16-11.24.24:983][  0]LogUObjectArray: CloseDisregardForGC: 0/0 objects in disregard for GC pool
+[2026.12.16-11.24.25:018][  0]LogInit: Executing Class /Script/PythonScriptPlugin.PythonScriptCommandlet
+[2026.12.16-11.24.25:018][  0]LogInit: Initializing Editor Engine...
+[2026.12.16-11.24.25:018][  0]LogEngine: Initializing Engine...
+[2026.12.16-11.24.25:027][  0]LogMaterial: Display: Missing cached shadermap for LayerVisMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 32e7588d45b0fa3e0c05de111d42b588f4adf1ef), compiling. 
+[2026.12.16-11.24.25:034][  0]LogMaterial: Display: Missing cached shadermap for LandscapeMaterialInstanceConstant_LayerVisMaterial_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 92d636b7f332d8ef15710670548360f08481189a), compiling. 
+[2026.12.16-11.24.25:048][  0]LogMaterial: Display: Missing cached shadermap for SelectBrushMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 8edf364b6a74768d85755cbba32ea9ad8d5058f1), compiling. 
+[2026.12.16-11.24.25:056][  0]LogMaterial: Display: Missing cached shadermap for LandscapeMaterialInstanceConstant_SelectBrushMaterial_Selected_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 696d24366a7eee1deb9f6153f204c60205fe7e00), compiling. 
+[2026.12.16-11.24.25:065][  0]LogMaterial: Display: Missing cached shadermap for SelectBrushMaterial_SelectedRegion in PCD3D_SM6, Default, SM6, Editor (DDC key hash: f5a30f329ca19c0ba4a62af70328d1ba5b0f681a), compiling. 
+[2026.12.16-11.24.25:070][  0]LogMaterial: Display: Missing cached shadermap for LandscapeMaterialInstanceConstant_SelectBrushMaterial_SelectedRegion_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 8afe4fbbf835503bfeca33f5f607d52b1689037c), compiling. 
+[2026.12.16-11.24.25:084][  0]LogMaterial: Display: Missing cached shadermap for MaskBrushMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: b693f1408005563cfa902506081d94fc94452cbc), compiling. 
+[2026.12.16-11.24.25:092][  0]LogMaterial: Display: Missing cached shadermap for LandscapeMaterialInstanceConstant_MaskBrushMaterial_MaskedRegion_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: b6643cb4e193c45cc6db38d095e4fa83f45a1a2e), compiling. 
+[2026.12.16-11.24.25:102][  0]LogMaterial: Display: Missing cached shadermap for ColorMaskBrushMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 66fd6b4f80f42387df0a1fd95f864eb265afde7c), compiling. 
+[2026.12.16-11.24.25:107][  0]LogMaterial: Display: Missing cached shadermap for LandscapeMaterialInstanceConstant_ColorMaskBrushMaterial_MaskedRegion_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a1b76d100f374eabe676353e3bc8a743d405f197), compiling. 
+[2026.12.16-11.24.25:116][  0]LogMaterial: Display: Missing cached shadermap for LandscapeDirtyMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 74ed738960a18a52ffaab4df2de51b8654c9fd86), compiling. 
+[2026.12.16-11.24.25:124][  0]LogMaterial: Display: Missing cached shadermap for LandscapeMaterialInstanceConstant_LandscapeDirtyMaterial_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 423890440e282d5cac11e8607e81e17d6d7275b0), compiling. 
+[2026.12.16-11.24.25:145][  0]LogMaterial: Display: Missing cached shadermap for LandscapeLayerUsageMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 3e7c157749cec0f55ffd8a41462a37261c7eb57a), compiling. 
+[2026.12.16-11.24.25:155][  0]LogMaterial: Display: Missing cached shadermap for LandscapeMaterialInstanceConstant_LandscapeLayerUsageMaterial_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 51eb351a2fe2cc314d036be98ef81fd76d946a5f), compiling. 
+[2026.12.16-11.24.25:171][  0]LogTedsSettings: UTedsSettingsEditorSubsystem::Initialize
+[2026.12.16-11.24.25:182][  0]LogMaterial: Display: Missing cached shadermap for WireframeMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 901913233303ed3ff6360226949f50d7d87348da), compiling. Is special engine material.
+[2026.12.16-11.24.25:259][  0]LogMaterial: Display: Missing cached shadermap for LevelColorationLitMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: f7216ed627e5d9004095fd541b5824d69eb7510e), compiling. Is special engine material.
+[2026.12.16-11.24.25:334][  0]LogMaterial: Display: Missing cached shadermap for LevelColorationUnlitMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 892735be61e1dec08b7093125db178015a2a64bf), compiling. Is special engine material.
+[2026.12.16-11.24.25:406][  0]LogMaterial: Display: Missing cached shadermap for MAT_LevelColorationLitLightmapUV in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a87d9763dad43e0943515df979197c570bf87a60), compiling. Is special engine material.
+[2026.12.16-11.24.25:483][  0]LogMaterial: Display: Missing cached shadermap for ShadedLevelColorationLitMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 190a2727f4e3a8c6ae32fd18c65e673d31c7986f), compiling. Is special engine material.
+[2026.12.16-11.24.25:557][  0]LogMaterial: Display: Missing cached shadermap for ShadedLevelColorationUnlitMateri in PCD3D_SM6, Default, SM6, Editor (DDC key hash: ce292d56ec8bb1175bb3841779cefb6594861e51), compiling. Is special engine material.
+[2026.12.16-11.24.25:629][  0]LogMaterial: Display: Missing cached shadermap for VertexColorViewMode_ColorOnly in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 589a202b2269742568003a566f18856d97a78914), compiling. 
+[2026.12.16-11.24.25:641][  0]LogMaterial: Display: Missing cached shadermap for VertexColorViewMode_AlphaAsColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: ac6e3237bff0e9b37c34bfaf34086c038fa21436), compiling. 
+[2026.12.16-11.24.25:650][  0]LogMaterial: Display: Missing cached shadermap for VertexColorViewMode_RedOnly in PCD3D_SM6, Default, SM6, Editor (DDC key hash: afc3c46cbaae6a8cb6f7de36bb987aeb39aa31d1), compiling. 
+[2026.12.16-11.24.25:659][  0]LogMaterial: Display: Missing cached shadermap for VertexColorViewMode_GreenOnly in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0394604fb1f0ad32849ccec1368cb8d18a21287e), compiling. 
+[2026.12.16-11.24.25:668][  0]LogMaterial: Display: Missing cached shadermap for VertexColorViewMode_BlueOnly in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e7c6eb23fca1fe85e03def8cf644b63614263658), compiling. 
+[2026.12.16-11.24.25:680][  0]LogMaterial: Display: Missing cached shadermap for TextureColorViewMode in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 859ee1bf187d859b894ff82f8e4054aa50abb54e), compiling. 
+[2026.12.16-11.24.25:691][  0]LogMaterial: Display: Missing cached shadermap for NaniteHiddenSectionMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 4cbcab5f2baa893b84b0006fe8248b2aa13826a9), compiling. 
+[2026.12.16-11.24.25:699][  0]LogMaterial: Display: Missing cached shadermap for RemoveSurfaceMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0ea6fdc6abf29f7dac2c54927c290c6006e49ee8), compiling. 
+[2026.12.16-11.24.25:705][  0]LogMaterial: Display: Missing cached shadermap for DebugMeshMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: edc13c91999aca2558f94ae209f397b55ff889ec), compiling. 
+[2026.12.16-11.24.25:713][  0]LogMaterial: Display: Missing cached shadermap for EmissiveMeshMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 6f6053a2846e6f53117e40f9ecb6e0fb24ec049f), compiling. 
+[2026.12.16-11.24.25:724][  0]LogMaterial: Display: Missing cached shadermap for M_InvalidLightmapSettings in PCD3D_SM6, Default, SM6, Editor (DDC key hash: cd01d422c00d7193b8ec269e01e2a68dce9d96b2), compiling. 
+[2026.12.16-11.24.25:731][  0]LogMaterial: Display: Missing cached shadermap for GizmoMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 00c823bc762dccfd8ddb0fd66f9bf855f5ed2528), compiling. 
+[2026.12.16-11.24.25:740][  0]LogMaterial: Display: Missing cached shadermap for PhAT_JointLimitMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: b077b3837acf6c441cb944bab01ae4759562aa2e), compiling. 
+[2026.12.16-11.24.25:755][  0]LogMaterial: Display: Missing cached shadermap for FlattenMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 260f24bfca30c40608f6f180d09b62c3874bcd50), compiling. 
+[2026.12.16-11.24.25:770][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.11.dll
+[2026.12.16-11.24.25:829][  0]LogMaterial: Display: Missing cached shadermap for FlattenMaterial_VT in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 1c9702d71587f07c08ce20cdc729dfd8e6d6166d), compiling. 
+[2026.12.16-11.24.25:840][  0]LogMaterial: Display: Missing cached shadermap for FlattenMaterial_WS_Normal_VT in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5e132f6453345f48ab86007bbb4e4d86ed030bfc), compiling. 
+[2026.12.16-11.24.25:850][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.12.dll
+[2026.12.16-11.24.25:913][  0]LogTexture: Display: Waiting for textures to be ready 851/866 (/Engine/EngineMaterials/BaseFlattenDiffuseMap_VT) ...
+[2026.12.16-11.24.25:946][  0]LogTexture: Display: Waiting for textures to be ready 853/866 (/Engine/EngineMaterials/BaseFlattenGrayscaleMap_VT) ...
+[2026.12.16-11.24.25:977][  0]LogTexture: Display: Waiting for textures to be ready 855/866 (/Engine/EngineMaterials/BaseFlattenNormalMap_VT) ...
+[2026.12.16-11.24.26:053][  0]LogAssetRegistry: Display: No AssetDiscovery cache present at F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsViewShader01/Intermediate/CachedAssetRegistryDiscovery.bin. AssetRegistry discovery of files will be uncached.
+[2026.12.16-11.24.26:118][  0]LogAssetRegistry: Display: AssetDataGatherer spent 0.000s loading caches F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsViewShader01/Intermediate/CachedAssetRegistry_*.bin.
+[2026.12.16-11.24.28:384][  0]LogChaosDD: Not creating Chaos Debug Draw Scene for world Untitled
+[2026.12.16-11.24.28:415][  0]LogNetVersion: Set ProjectVersion to 0.03. Version Checksum will be recalculated on next use.
+[2026.12.16-11.24.28:415][  0]LogInit: Texture streaming: Enabled
+[2026.12.16-11.24.28:427][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.12.16-11.24.28:436][  0]LogInit: Initializing Editor Engine Completed
+[2026.12.16-11.24.28:439][  0]LogNNEDenoiser: Ray Tracing is not enabled, therefore NNEDenoiser is not registered!
+[2026.12.16-11.24.28:473][  0]LogMaterial: Display: Missing cached shadermap for M_DynamicMeshComponentVtxColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5d71d93c5823be28094922afe84225d41f72f6fd), compiling. 
+[2026.12.16-11.24.28:497][  0]LogMaterial: Display: Missing cached shadermap for DefaultMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: b9e03e6eb6343a62d037e8181611db5c9f3c0816), compiling. 
+[2026.12.16-11.24.28:530][  0]LogPython: Python enabled via CVar 'Engine.Python.IsEnabledByDefault'
+[2026.12.16-11.24.28:530][  0]LogPython: Using Python 3.11.8
+[2026.12.16-11.24.28:572][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.12.16-11.24.29:181][  0]LogComputeFramework: DG_LinearBlendSkin_Morph_Cloth/UpdateGraph_ComputeGraph/LinearBlendSkin_Morph_Cloth_OptimusNode_ComputeKernel_1: Loaded PCD3D_SM6 shaders from DDC.
+[2026.12.16-11.24.29:272][  0]LogComputeFramework: DG_LinearBlendSkin_Morph_Cloth_RecomputeNormals/UpdateGraph_ComputeGraph/LinearBlendSkin_Morph_Cloth_PositionOnly_OptimusNode_ComputeKernel_1: Loaded PCD3D_SM6 shaders from DDC.
+[2026.12.16-11.24.29:340][  0]LogComputeFramework: DG_LinearBlendSkin_Morph_Cloth_RecomputeNormals/UpdateGraph_ComputeGraph/ComputeNormalsTangents_OptimusNode_CustomComputeKernel_0: Loaded PCD3D_SM6 shaders from DDC.
+[2026.12.16-11.24.29:361][  0]LogMaterial: Display: Missing cached shadermap for PhAT_UnselectedMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 98b4acd1c5f1a7007a9d195aed5da092e812989e), compiling. 
+[2026.12.16-11.24.29:368][  0]LogMaterial: Display: Missing cached shadermap for PhAT_NoCollisionMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: da19ef3c0bfd61aac94b85a0917edff53777faed), compiling. 
+[2026.12.16-11.24.29:495][  0]LogLevelSequenceEditor: LevelSequenceEditor subsystem initialized.
+[2026.12.16-11.24.29:532][  0]LogEditorDataStorage: Initializing
+[2026.12.16-11.24.29:540][  0]LogEditorDataStorage: Initialized
+[2026.12.16-11.24.29:543][  0]LogPython: Python enabled via IPythonScriptPlugin::ForceEnablePythonAtRuntime: D:\build\++UE5\Sync\Engine\Plugins\Experimental\PythonScriptPlugin\Source\PythonScriptPlugin\Private\PythonScriptCommandlet.cpp(40:28) int __cdecl UPythonScriptCommandlet::Main(const class FString &)
+[2026.12.16-11.24.29:544][  0]LogPython: Display: Running start-up script M:/Games/UE_5.6/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.12.16-11.24.29:604][  0]LogPython: registering <class 'ControlRigWorkflows.workflow_deformation_rig_preset.provider'>
+
+[2026.12.16-11.24.29:612][  0]LogPython: Display: Running start-up script M:/Games/UE_5.6/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 68.293 ms
+[2026.12.16-11.24.29:612][  0]LogPythonScriptCommandlet: Display: Running Python script: F:/lshields/UnrealAA/UnrealAA/Saved/AgentWork/refresh_next_view_shader.py
+[2026.12.16-11.24.34:660][  0]Cmd: AA.ImportWadNightVision
+[2026.12.16-11.24.34:662][  0]LogMaterial: Display: Missing cached shadermap for M_WadNightVisionSwatch in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a449b3568e561938b5509b6307b34ce05092deb1), compiling. 
+[2026.12.16-11.24.34:689][  0]LogMaterial: Display: Missing cached shadermap for M_WadNightVision in PCD3D_SM6, Default, SM6, Editor (DDC key hash: d6567e57136939d3df547a1e474952b0ea44648e), compiling. 
+[2026.12.16-11.24.34:733][  0]LogMaterial: Display: Missing cached shadermap for M_WadNightVisionSwatch in PCD3D_SM6, Default, SM6, Editor (DDC key hash: c74567ae7b44fe6ac249884993ae63a42ea8f635), compiling. 
+[2026.12.16-11.26.14:804][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/5a/f0/ad5de92bd524d74dd5cb891cdd12ec167c83.udd from '/Engine/EngineDebugMaterials/LevelColorationUnlitMaterial.LevelColorationUnlitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:806][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/22/69/7b01c24010b9f8ba3a82a91354c32ccd87c1.udd from '/Engine/EngineDebugMaterials/LevelColorationUnlitMaterial.LevelColorationUnlitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:810][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/48/b0/260f3668cba573da71954dfe16c8fa009cff.udd from '/Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:816][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/4f/32/3be4115896af3aa42169ac9d227294ef4b73.udd from '/Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:818][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/4e/7b/676bdb6f3e65e553a6dbdb190b11bb787f6d.udd from '/Engine/EngineDebugMaterials/LevelColorationUnlitMaterial.LevelColorationUnlitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:832][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/da/25/e491f8b48f4deaba04a3946c8aae3744fb17.udd from '/Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:837][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/6c/af/0bbceb5de98ab9ca71f87dc8ae55ce79977b.udd from '/Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:840][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/e4/4f/029020f4aecf1d2db2643d81751eb91c4d9b.udd from '/Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:849][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/cc/fd/3415e987ec9e50b7e7f0bc18060dcaa92681.udd from '/Engine/EngineDebugMaterials/LevelColorationUnlitMaterial.LevelColorationUnlitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:849][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/cc/fd/3415e987ec9e50b7e7f0bc18060dcaa92681.udd from '/Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:853][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/af/46/b42f710262e5d03d655310380725747a7f73.udd from '/Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:857][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/f4/59/69c90cd421b96a1279bcda687f123a34f82e.udd from '/Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:864][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/30/c3/1011b2a540f1c1d93f7e337f4ad06393a2b1.udd from '/Engine/EngineDebugMaterials/LevelColorationUnlitMaterial.LevelColorationUnlitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:868][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/9d/93/7df13321fd767645d668b5ae234117c4fe99.udd from '/Engine/EngineDebugMaterials/LevelColorationUnlitMaterial.LevelColorationUnlitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:870][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/c7/d8/2977df06c2622fa333485924e01ed0bc7560.udd from '/Engine/EngineDebugMaterials/LevelColorationUnlitMaterial.LevelColorationUnlitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:871][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/c7/d8/2977df06c2622fa333485924e01ed0bc7560.udd from '/Engine/EngineDebugMaterials/LevelColorationLitMaterial.LevelColorationLitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:874][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/ca/e8/c6fe62a15fb9332d5917dd16aa49d30e6941.udd from '/Engine/EngineDebugMaterials/LevelColorationUnlitMaterial.LevelColorationUnlitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:875][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/ca/e8/c6fe62a15fb9332d5917dd16aa49d30e6941.udd from '/Engine/EngineDebugMaterials/LevelColorationLitMaterial.LevelColorationLitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:878][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/74/47/f139f40489daf163929ebbb8d08224d0dd58.udd from '/Engine/EngineDebugMaterials/LevelColorationUnlitMaterial.LevelColorationUnlitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:878][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/74/47/f139f40489daf163929ebbb8d08224d0dd58.udd from '/Engine/EngineDebugMaterials/LevelColorationLitMaterial.LevelColorationLitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:881][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/76/2b/8222e918ae185b1a2d12a44eb77ee794138d.udd from '/Engine/EngineDebugMaterials/LevelColorationLitMaterial.LevelColorationLitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:883][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/76/2b/8222e918ae185b1a2d12a44eb77ee794138d.udd from '/Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:885][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/34/9d/e703e854d5ed6fe5847366507b55de2b68c1.udd from '/Engine/EngineDebugMaterials/LevelColorationLitMaterial.LevelColorationLitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:886][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/34/9d/e703e854d5ed6fe5847366507b55de2b68c1.udd from '/Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:889][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/ff/c8/cdf5db078ae876e3433b5b994f56e7593682.udd from '/Engine/EngineDebugMaterials/LevelColorationUnlitMaterial.LevelColorationUnlitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:889][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/ff/c8/cdf5db078ae876e3433b5b994f56e7593682.udd from '/Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:893][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/2b/59/540262923b85a413e51931ff7bb507c66dfb.udd from '/Engine/EngineDebugMaterials/LevelColorationUnlitMaterial.LevelColorationUnlitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:893][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/2b/59/540262923b85a413e51931ff7bb507c66dfb.udd from '/Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:896][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/32/55/47e704c527fca649bb71012dcce7c64a4422.udd from '/Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:897][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/32/55/47e704c527fca649bb71012dcce7c64a4422.udd from '/Engine/EngineDebugMaterials/LevelColorationLitMaterial.LevelColorationLitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:899][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/e7/17/398c5cccd6c05ebb951fb7245ec5cdd9193c.udd from '/Engine/EngineDebugMaterials/LevelColorationUnlitMaterial.LevelColorationUnlitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:900][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/e7/17/398c5cccd6c05ebb951fb7245ec5cdd9193c.udd from '/Engine/EngineDebugMaterials/LevelColorationLitMaterial.LevelColorationLitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:903][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/3f/88/6ef46afef53886e9714e2a472ed8eb6450a1.udd from '/Engine/EngineDebugMaterials/LevelColorationLitMaterial.LevelColorationLitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:903][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/3f/88/6ef46afef53886e9714e2a472ed8eb6450a1.udd from '/Engine/EngineDebugMaterials/LevelColorationUnlitMaterial.LevelColorationUnlitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:905][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/0b/8d/f89e51877d254c2024683288cf778802dcd3.udd from '/Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:911][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/5b/a7/b95f7732a53003915c139fe07780cd84d478.udd from '/Engine/EngineDebugMaterials/LevelColorationUnlitMaterial.LevelColorationUnlitMaterial [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.14:911][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache/Content/5b/a7/b95f7732a53003915c139fe07780cd84d478.udd from '/Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV [PCD3D_SM6, SM6, Default]'.
+[2026.12.16-11.26.15:248][  0]LogTemp: Display: NightVision shader before cache completion /Game/WadInterface/Effects/M_WadNightVision.M_WadNightVision base/Game/WadInterface/Effects/M_WadNightVision.M_WadNightVision resource000001CAEC0D7000 requestedFeature4 ready0
+[2026.12.16-11.26.15:248][  0]LogTemp: Display: NightVision shader detail: feature4 quality4 map000001CAEC197200 valid0 flagComplete0 cachePending0 errors0
+[2026.12.16-11.26.15:248][  0]LogTemp: Display: NightVision shader map finalized0 platform49 shaders0 pipelines0
+[2026.12.16-11.26.16:928][  0]LogTemp: Display: NightVision actual render resource: exact1 complete1 fallback0 ready1 legacyFinalizedValid1
+[2026.12.16-11.26.16:928][  0]LogTemp: Display: NightVision shader after ordered submit/finish /Game/WadInterface/Effects/M_WadNightVision.M_WadNightVision base/Game/WadInterface/Effects/M_WadNightVision.M_WadNightVision resource000001CAEC0D7000 requestedFeature4 ready1
+[2026.12.16-11.26.16:928][  0]LogTemp: Display: NightVision shader detail: feature4 quality4 map000001CAB966AB00 valid1 flagComplete1 cachePending0 errors0
+[2026.12.16-11.26.16:928][  0]LogTemp: Display: NightVision shader map finalized1 platform49 shaders11 pipelines0
+[2026.12.16-11.26.16:928][  0]LogTemp: Display: NightVision actual render resource: exact1 complete1 fallback0 ready1 legacyFinalizedValid1
+[2026.12.16-11.26.16:928][  0]LogTemp: Display: NightVision actual render resource: exact1 complete1 fallback0 ready1 legacyFinalizedValid1
+[2026.12.16-11.26.16:928][  0]LogTemp: Display: NightVision shader before cache completion /Game/WadInterface/Effects/M_WadNightVisionSwatch.M_WadNightVisionSwatch base/Game/WadInterface/Effects/M_WadNightVisionSwatch.M_WadNightVisionSwatch resource000001CAEC0DA100 requestedFeature4 ready0
+[2026.12.16-11.26.16:928][  0]LogTemp: Display: NightVision shader detail: feature4 quality4 map000001CAEC199300 valid0 flagComplete0 cachePending0 errors0
+[2026.12.16-11.26.16:928][  0]LogTemp: Display: NightVision shader map finalized0 platform49 shaders0 pipelines0
+[2026.12.16-11.26.18:353][  0]LogTemp: Display: NightVision actual render resource: exact1 complete1 fallback0 ready1 legacyFinalizedValid1
+[2026.12.16-11.26.18:353][  0]LogTemp: Display: NightVision shader after ordered submit/finish /Game/WadInterface/Effects/M_WadNightVisionSwatch.M_WadNightVisionSwatch base/Game/WadInterface/Effects/M_WadNightVisionSwatch.M_WadNightVisionSwatch resource000001CAEC0DA100 requestedFeature4 ready1
+[2026.12.16-11.26.18:353][  0]LogTemp: Display: NightVision shader detail: feature4 quality4 map000001CAB9663900 valid1 flagComplete1 cachePending0 errors0
+[2026.12.16-11.26.18:353][  0]LogTemp: Display: NightVision shader map finalized1 platform49 shaders20 pipelines2
+[2026.12.16-11.26.18:353][  0]LogTemp: Display: NightVision actual render resource: exact1 complete1 fallback0 ready1 legacyFinalizedValid1
+[2026.12.16-11.26.18:353][  0]LogTemp: Display: NightVision actual render resource: exact1 complete1 fallback0 ready1 legacyFinalizedValid1
+[2026.12.16-11.26.18:362][  0]LogSavePackage: Moving output files for package: /Game/WadInterface/Effects/M_WadNightVision
+[2026.12.16-11.26.18:366][  0]LogSavePackage: Moving 'F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsViewShader01/Saved/M_WadNightVisionB7DD8C0B4EED25A4B75E958CB6CA015C.tmp' to 'F:/lshields/UnrealAA/UnrealAA/Content/WadInterface/Effects/M_WadNightVision.uasset'
+[2026.12.16-11.26.18:375][  0]LogSavePackage: Moving output files for package: /Game/WadInterface/Effects/M_WadNightVisionSwatch
+[2026.12.16-11.26.18:375][  0]LogSavePackage: Moving 'F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsViewShader01/Saved/M_WadNightVisionSwatch7F0CAA424D323A753975F8A21CA288C4.tmp' to 'F:/lshields/UnrealAA/UnrealAA/Content/WadInterface/Effects/M_WadNightVisionSwatch.uasset'
+[2026.12.16-11.26.18:689][  0]LogSavePackage: Moving output files for package: /Game/WadInterface/Graphics/ClassicHud
+[2026.12.16-11.26.18:689][  0]LogSavePackage: Moving 'F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsViewShader01/Saved/ClassicHud45D6C66743D7EECC6C77D6BFDC10525A.tmp' to 'F:/lshields/UnrealAA/UnrealAA/Content/WadInterface/Graphics/ClassicHud.uasset'
+[2026.12.16-11.26.18:690][  0]Saved per-camera NightVision postprocess parent and controlled review swatch material. Source palette-shade parity remains open; r.CustomDepth=3 and visible-sky classification are required.
+[2026.12.16-11.26.18:959][  0]Item826 uses validated shipped DES00826 piercing1000 rather than the differing authoring TXT fire rule.
+[2026.12.16-11.26.20:751][  0]Identified authored music for 30 levels.
+[2026.12.16-11.26.20:792][  0]Imported 19 authored sound samples from F:/lshields/UnrealAA/UnrealAA/Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/SOUNDS.RES.
+[2026.12.16-11.26.20:792][  0]The supplied sound archive lacks authored script sample 1036.
+[2026.12.16-11.26.20:792][  0]Imported 474 original item feedback descriptors, 88 canned messages, 19 required sounds; 1 source-missing MSG00012 references remain no-ops.
+[2026.12.16-11.26.20:793][  0]Original voice9032 has no shipped PCM; no substitute will be imported.
+[2026.12.16-11.26.20:793][  0]Imported 60 authored sound samples from F:/lshields/UnrealAA/UnrealAA/Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/SOUNDS.RES.
+[2026.12.16-11.26.21:059][  0]LogSavePackage: Moving output files for package: /Game/WadInterface/Graphics/ClassicHud
+[2026.12.16-11.26.21:059][  0]LogSavePackage: Moving 'F:/lshields/UnrealAA/UnrealAA/Saved/ParityNextAssetsViewShader01/Saved/ClassicHudE22FB633409913E53DA437B7933598DA.tmp' to 'F:/lshields/UnrealAA/UnrealAA/Content/WadInterface/Graphics/ClassicHud.uasset'
+[2026.12.16-11.26.21:059][  0]Saved WAD inventory rules for 379 types, with 65 consumables, 70 melee weapons, and 80 armor entries.
+[2026.12.16-11.26.21:059][  0]LogTemp: Display: Native WAD NightVision material import finished
+[2026.12.16-11.26.24:430][  0]LogPython: Per-view source sprite/Night Vision postprocess import and protected content checks passed
+[2026.12.16-11.26.24:430][  0]LogPythonScriptCommandlet: Display: Python script executed successfully
+[2026.12.16-11.26.24:430][  0]LogCore: Engine exit requested (reason: Commandlet PythonScriptCommandlet_0 finished execution (result 0))
+[2026.12.16-11.26.24:430][  0]LogInit: Display: 
+[2026.12.16-11.26.24:430][  0]LogInit: Display: Success - 0 error(s), 0 warning(s)
+[2026.12.16-11.26.24:431][  0]LogInit: Display: 
+Execution of commandlet took:  1m 54s (114.89 seconds)
+[2026.12.16-11.26.24:431][  0]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
+[2026.12.16-11.26.24:431][  0]LogStaticMesh: Abandoning remaining async distance field tasks for shutdown
+[2026.12.16-11.26.24:431][  0]LogStaticMesh: Abandoning remaining async card representation tasks for shutdown
+[2026.12.16-11.26.24:434][  0]LogTedsSettings: UTedsSettingsEditorSubsystem::Deinitialize
+[2026.12.16-11.26.24:435][  0]LogStylusInput: Shutting down StylusInput subsystem.
+[2026.12.16-11.26.24:435][  0]LogLevelSequenceEditor: LevelSequenceEditor subsystem deinitialized.
+[2026.12.16-11.26.24:435][  0]LogRuntimeTelemetry: Recording EnginePreExit events
+[2026.12.16-11.26.24:435][  0]LogStudioTelemetry: Ended StudioTelemetry Session
+[2026.12.16-11.26.24:437][  0]LogExit: Preparing to exit.
+[2026.12.16-11.26.24:461][  0]LogUObjectHash: Compacting FUObjectHashTables data took   0.82ms
+[2026.12.16-11.26.24:540][  0]LogEditorDataStorage: Deinitializing
+[2026.12.16-11.26.24:565][  0]LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
+[2026.12.16-11.26.24:591][  0]LogExit: Editor shut down
+[2026.12.16-11.26.24:714][  0]LogExit: Object subsystem successfully closed.
+[2026.12.16-11.26.24:794][  0]LogShaderCompilers: Display: Shaders left to compile 0
+[2026.12.16-11.26.25:124][  0]LogMemoryProfiler: Shutdown
+[2026.12.16-11.26.25:124][  0]LogNetworkingProfiler: Shutdown
+[2026.12.16-11.26.25:125][  0]LoadingProfiler: Shutdown
+[2026.12.16-11.26.25:125][  0]LogTimingProfiler: Shutdown
+[2026.12.16-11.26.25:125][  0]LogChaosVDEditor: [FChaosVDExtensionsManager::UnRegisterExtension] UnRegistering CVD Extension [FChaosVDGenericDebugDrawExtension] ...
+[2026.12.16-11.26.25:125][  0]LogChaosVDEditor: [FChaosVDExtensionsManager::UnRegisterExtension] UnRegistering CVD Extension [FChaosVDAccelerationStructuresExtension] ...
+[2026.12.16-11.26.25:181][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Maintenance finished in +00:02:09.960 and deleted 0 files with total size 0 MiB and 0 empty folders. Scanned 70099 files in 63639 folders with total size 364 MiB.
+[2026.12.16-11.26.25:184][  0]LogChaosDD: Chaos Debug Draw Shutdown
+[2026.12.16-11.26.25:193][  0]RenderDocPlugin: plugin has been unloaded.
+[2026.12.16-11.26.25:235][  0]LogNFORDenoise: NFORDenoise function shutting down
+[2026.12.16-11.26.25:241][  0]LogXGEController: Cleaning working directory: C:/Users/lysle/AppData/Local/Temp/UnrealXGEWorkingDir/
+[2026.12.16-11.26.25:242][  0]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: None name: NetActorFactory id: 0
+[2026.12.16-11.26.25:242][  0]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: None name: NetSubObjectFactory id: 1
+[2026.12.16-11.26.25:243][  0]LogPakFile: Destroying PakPlatformFile
+[2026.12.16-11.26.25:321][  0]LogD3D12RHI: ~FD3D12DynamicRHI
+[2026.12.16-11.26.25:357][  0]LogExit: Exiting.
+[2026.12.16-11.26.25:404][  0]Log file closed, 12/16/26 05:26:25

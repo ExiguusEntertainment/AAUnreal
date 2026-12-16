@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "scope": "Actual migrated sprite materials, final per-view postprocess, original source SeeDark power, raw-opacity geometry masks, matched local control noise. Not default promotion or full campaign proof.",
+  "cases": [
+    {
+      "name": "SpriteView-L30-04",
+      "passed": true,
+      "source_type": 4075,
+      "geometry_pixels": 22985,
+      "local_signal_pixels": 110,
+      "nightvision_full_max_error": 0,
+      "normal_view_change": 0,
+      "mid_shade_max_error": 0.0019919079920602224,
+      "opaque_front_change": 0
+    },
+    {
+      "name": "SpriteView-L64-01",
+      "passed": true,
+      "source_type": 27,
+      "geometry_pixels": 15318,
+      "local_signal_pixels": 12506,
+      "nightvision_full_max_error": 0,
+      "normal_view_change": 0,
+      "mid_shade_max_error": 0.0021164022267810834,
+      "opaque_front_change": 0
+    },
+    {
+      "name": "SpriteView-L151-01",
+      "passed": true,
+      "source_type": 4072,
+      "geometry_pixels": 17899,
+      "local_signal_pixels": 216,
+      "nightvision_full_max_error": 0,
+      "normal_view_change": 0,
+      "mid_shade_max_error": 0.0020541553533384724,
+      "opaque_front_change": 0
+    }
+  ]
+}

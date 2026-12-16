@@ -1,0 +1,5 @@
+{
+    "passed":  false,
+    "native_run_started":  false,
+    "reason":  "Stable runtime copy remained locked during termination of preceding owned startup-error process; no launch."
+}

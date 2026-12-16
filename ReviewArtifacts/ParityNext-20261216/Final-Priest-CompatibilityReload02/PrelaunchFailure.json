@@ -1,0 +1,5 @@
+{
+    "passed":  false,
+    "native_run_started":  false,
+    "reason":  "Stable runtime copy refused transient executable file lock after previous exited review; profile clone created but game not launched."
+}

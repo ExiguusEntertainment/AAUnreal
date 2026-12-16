@@ -1,0 +1,501 @@
+{
+  "scope": "Actual opt-in source-preview acceptance evidence for PLAN 267, including packaged completed-save reload and packaged final-color per-view sprite proof; no new empty-profile campaign or final release claim.",
+  "source_feedback": [
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L30-02/Review-metrics.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L30-02/Native.log",
+      "native_marker": "Source lighting candidate rendering/state checks passed; game-thread timings recorded for review.",
+      "checks": [
+        {
+          "pointer": "/changed_pixels_above_3x_control",
+          "min": 16
+        },
+        {
+          "pointer": "/steps",
+          "min": 1
+        },
+        {
+          "pointer": "/pending_ticks",
+          "min": 0
+        }
+      ]
+    },
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L30-Reload02/Review-metrics.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L30-Reload02/Native.log",
+      "native_marker": "Source lighting candidate rendering/state checks passed; game-thread timings recorded for review.",
+      "checks": [
+        {
+          "pointer": "/changed_pixels_above_3x_control",
+          "min": 16
+        },
+        {
+          "pointer": "/steps",
+          "min": 1
+        },
+        {
+          "pointer": "/pending_ticks",
+          "min": 0
+        }
+      ]
+    },
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L64-02/Review-metrics.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L64-02/Native.log",
+      "native_marker": "Source lighting candidate rendering/state checks passed; game-thread timings recorded for review.",
+      "checks": [
+        {
+          "pointer": "/changed_pixels_above_3x_control",
+          "min": 16
+        },
+        {
+          "pointer": "/steps",
+          "min": 1
+        },
+        {
+          "pointer": "/pending_ticks",
+          "min": 0
+        }
+      ]
+    },
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L64-Reload02/Review-metrics.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L64-Reload02/Native.log",
+      "native_marker": "Source lighting candidate rendering/state checks passed; game-thread timings recorded for review.",
+      "checks": [
+        {
+          "pointer": "/changed_pixels_above_3x_control",
+          "min": 16
+        },
+        {
+          "pointer": "/steps",
+          "min": 1
+        },
+        {
+          "pointer": "/pending_ticks",
+          "min": 0
+        }
+      ]
+    },
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L151-02/Review-metrics.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L151-02/Native.log",
+      "native_marker": "Source lighting candidate rendering/state checks passed; game-thread timings recorded for review.",
+      "checks": [
+        {
+          "pointer": "/changed_pixels_above_3x_control",
+          "min": 16
+        },
+        {
+          "pointer": "/steps",
+          "min": 1
+        },
+        {
+          "pointer": "/pending_ticks",
+          "min": 0
+        }
+      ]
+    },
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L151-Reload02/Review-metrics.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L151-Reload02/Native.log",
+      "native_marker": "Source lighting candidate rendering/state checks passed; game-thread timings recorded for review.",
+      "checks": [
+        {
+          "pointer": "/changed_pixels_above_3x_control",
+          "min": 16
+        },
+        {
+          "pointer": "/steps",
+          "min": 1
+        },
+        {
+          "pointer": "/pending_ticks",
+          "min": 0
+        }
+      ]
+    }
+  ],
+  "sprite_shading": [
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/SpriteView-L30-04/Review.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/SpriteView-L30-04/Native.log",
+      "native_marker": "Sprite lighting GPU dark/full/NO_SHADING comparison finished.",
+      "checks": [
+        {
+          "pointer": "/passed",
+          "equals": true
+        },
+        {
+          "pointer": "/complete",
+          "equals": true
+        },
+        {
+          "pointer": "/measured_sprite_pixels",
+          "min": 16
+        },
+        {
+          "pointer": "/independent_per_view_instances",
+          "equals": true
+        },
+        {
+          "pointer": "/source_state_restored_exactly",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/SpriteView-L64-01/Review.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/SpriteView-L64-01/Native.log",
+      "native_marker": "Sprite lighting GPU dark/full/NO_SHADING comparison finished.",
+      "checks": [
+        {
+          "pointer": "/passed",
+          "equals": true
+        },
+        {
+          "pointer": "/complete",
+          "equals": true
+        },
+        {
+          "pointer": "/measured_sprite_pixels",
+          "min": 16
+        },
+        {
+          "pointer": "/independent_per_view_instances",
+          "equals": true
+        },
+        {
+          "pointer": "/source_state_restored_exactly",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/SpriteView-L151-01/Review.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/SpriteView-L151-01/Native.log",
+      "native_marker": "Sprite lighting GPU dark/full/NO_SHADING comparison finished.",
+      "checks": [
+        {
+          "pointer": "/passed",
+          "equals": true
+        },
+        {
+          "pointer": "/complete",
+          "equals": true
+        },
+        {
+          "pointer": "/measured_sprite_pixels",
+          "min": 16
+        },
+        {
+          "pointer": "/independent_per_view_instances",
+          "equals": true
+        },
+        {
+          "pointer": "/source_state_restored_exactly",
+          "equals": true
+        }
+      ]
+    }
+  ],
+  "representative_movement_combat": [
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/Priest-L12-SourcePreview02/L12-focus.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/Priest-L12-SourcePreview02/Native.log",
+      "native_marker": "Verified campaign quest 3 turn-in: 50 gold, 0 experience.",
+      "checks": [
+        {
+          "pointer": "/route_passed",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/Paladin-L44-SourcePreview01/ProcessExit.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/Paladin-L44-SourcePreview01/Native.log",
+      "native_marker": "Verified campaign quest 4 turn-in: 35 gold, 200000 experience.",
+      "checks": [
+        {
+          "pointer": "/observedExitCode",
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/Priest-L34-SourcePreview01/ProcessExit.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/Priest-L34-SourcePreview01/Native.log",
+      "native_marker": "Saved WAD checkpoint in /Game/Maps/L151.",
+      "checks": [
+        {
+          "pointer": "/observedExitCode",
+          "equals": 0
+        }
+      ]
+    }
+  ],
+  "save_travel": [
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/Priest-L12-SourceReturnReload01/Review.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/Priest-L12-SourceReturnReload01/Native.log",
+      "native_marker": "Native WAD port review finished",
+      "checks": [
+        {
+          "pointer": "/passed",
+          "equals": true
+        },
+        {
+          "pointer": "/all_visited_worlds_deep_equal",
+          "equals": true
+        },
+        {
+          "pointer": "/visited_worlds",
+          "equals": 18
+        },
+        {
+          "pointer": "/stable_player_options_equal",
+          "equals": true
+        },
+        {
+          "pointer": "/journal_knowledge_ownership_equal",
+          "equals": true
+        },
+        {
+          "pointer": "/normal_result_dismissal_no_extra_reward",
+          "equals": true
+        },
+        {
+          "pointer": "/baseline_bytes_unchanged",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/Priest-L34-SourcePreview01/ProcessExit.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/Priest-L34-SourcePreview01/Native.log",
+      "native_marker": "Saved WAD checkpoint in /Game/Maps/L151.",
+      "checks": [
+        {
+          "pointer": "/observedExitCode",
+          "equals": 0
+        }
+      ]
+    }
+  ],
+  "performance": [
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L30-02/Review-metrics.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L30-02/Native.log",
+      "native_marker": "Source lighting candidate rendering/state checks passed; game-thread timings recorded for review.",
+      "checks": [
+        {
+          "pointer": "/perf_samples",
+          "min": 1
+        },
+        {
+          "pointer": "/mean_game_thread_ms",
+          "min": 0
+        },
+        {
+          "pointer": "/p95_game_thread_ms",
+          "min": 0
+        }
+      ]
+    },
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L30-Reload02/Review-metrics.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L30-Reload02/Native.log",
+      "native_marker": "Source lighting candidate rendering/state checks passed; game-thread timings recorded for review.",
+      "checks": [
+        {
+          "pointer": "/perf_samples",
+          "min": 1
+        },
+        {
+          "pointer": "/mean_game_thread_ms",
+          "min": 0
+        },
+        {
+          "pointer": "/p95_game_thread_ms",
+          "min": 0
+        }
+      ]
+    },
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L64-02/Review-metrics.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L64-02/Native.log",
+      "native_marker": "Source lighting candidate rendering/state checks passed; game-thread timings recorded for review.",
+      "checks": [
+        {
+          "pointer": "/perf_samples",
+          "min": 1
+        },
+        {
+          "pointer": "/mean_game_thread_ms",
+          "min": 0
+        },
+        {
+          "pointer": "/p95_game_thread_ms",
+          "min": 0
+        }
+      ]
+    },
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L64-Reload02/Review-metrics.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L64-Reload02/Native.log",
+      "native_marker": "Source lighting candidate rendering/state checks passed; game-thread timings recorded for review.",
+      "checks": [
+        {
+          "pointer": "/perf_samples",
+          "min": 1
+        },
+        {
+          "pointer": "/mean_game_thread_ms",
+          "min": 0
+        },
+        {
+          "pointer": "/p95_game_thread_ms",
+          "min": 0
+        }
+      ]
+    },
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L151-02/Review-metrics.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L151-02/Native.log",
+      "native_marker": "Source lighting candidate rendering/state checks passed; game-thread timings recorded for review.",
+      "checks": [
+        {
+          "pointer": "/perf_samples",
+          "min": 1
+        },
+        {
+          "pointer": "/mean_game_thread_ms",
+          "min": 0
+        },
+        {
+          "pointer": "/p95_game_thread_ms",
+          "min": 0
+        }
+      ]
+    },
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L151-Reload02/Review-metrics.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/SourceFeedback-L151-Reload02/Native.log",
+      "native_marker": "Source lighting candidate rendering/state checks passed; game-thread timings recorded for review.",
+      "checks": [
+        {
+          "pointer": "/perf_samples",
+          "min": 1
+        },
+        {
+          "pointer": "/mean_game_thread_ms",
+          "min": 0
+        },
+        {
+          "pointer": "/p95_game_thread_ms",
+          "min": 0
+        }
+      ]
+    }
+  ],
+  "packaging": [
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/Packaged-L12-SourceReload01/Review.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/Packaged-L12-SourceReload01/Native.log",
+      "native_marker": "Native WAD port review finished",
+      "checks": [
+        {
+          "pointer": "/passed",
+          "equals": true
+        },
+        {
+          "pointer": "/all_visited_worlds_deep_equal",
+          "equals": true
+        },
+        {
+          "pointer": "/visited_worlds",
+          "equals": 18
+        },
+        {
+          "pointer": "/stable_player_options_equal",
+          "equals": true
+        },
+        {
+          "pointer": "/journal_knowledge_ownership_equal",
+          "equals": true
+        },
+        {
+          "pointer": "/normal_result_dismissal_no_extra_reward",
+          "equals": true
+        },
+        {
+          "pointer": "/baseline_bytes_unchanged",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "report": "ReviewArtifacts/ParityNext-20261216/PackagedSprite-L30-06/Review.json",
+      "native_log": "ReviewArtifacts/ParityNext-20261216/PackagedSprite-L30-06/Native.log",
+      "native_marker": "Sprite lighting GPU dark/full/NO_SHADING comparison finished.",
+      "checks": [
+        {
+          "pointer": "/passed",
+          "equals": true
+        },
+        {
+          "pointer": "/complete",
+          "equals": true
+        },
+        {
+          "pointer": "/independent_per_view_instances",
+          "equals": true
+        },
+        {
+          "pointer": "/final_post_processed_color",
+          "equals": true
+        },
+        {
+          "pointer": "/source_state_restored_exactly",
+          "equals": true
+        },
+        {
+          "pointer": "/sector_override_restored_exactly",
+          "equals": true
+        },
+        {
+          "pointer": "/primitive_depth_stencil_restored_exactly",
+          "equals": true
+        },
+        {
+          "pointer": "/primitive_runtime_bytes_restored_exactly",
+          "equals": true
+        },
+        {
+          "pointer": "/shared_zero_light_byte_preserved",
+          "equals": true
+        },
+        {
+          "pointer": "/view_capture_did_not_mutate_shared_primitive",
+          "equals": true
+        },
+        {
+          "pointer": "/changed_geometry_pixels_above_3x_local_control_noise",
+          "min": 16
+        },
+        {
+          "pointer": "/nightvision_vs_full_max_difference",
+          "equals": 0
+        },
+        {
+          "pointer": "/other_normal_vs_dark_max_difference",
+          "equals": 0
+        },
+        {
+          "pointer": "/opaque_point1_front_max_difference",
+          "equals": 0
+        }
+      ]
+    }
+  ]
+}

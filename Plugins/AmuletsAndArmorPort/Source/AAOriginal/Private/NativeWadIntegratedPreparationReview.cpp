@@ -119,6 +119,8 @@ namespace WadIntegratedPreparationReview
             }
             if(K.StartsWith(TEXT("WadEffectPower"))&&!B.Contains(K)
                 &&FCString::Atod(*A.FindRef(TEXT("WadEffect")+K.Mid(14)))<=Elapsed+0.05){continue;}
+            // Older saves gain only this literal schema marker on resave.
+            if(K==TEXT("WadDeathTiming")&&!A.Contains(K)&&B.FindRef(K)==TEXT("1")){continue;}
             if(A.Contains(K)!=B.Contains(K)||A.FindRef(K)!=B.FindRef(K)){Error=TEXT("stable player option changed: ")+K;return false;}
         }
         return true;

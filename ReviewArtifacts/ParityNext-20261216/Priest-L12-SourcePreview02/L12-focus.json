@@ -1,0 +1,10 @@
+{
+	"scope": "L12 sampled combat-controller time only, excluding gaps over one second. Target means requested enemy; contact means clear visibility trace within 77 units of Exiguus. Live skeleton count includes any authored live Skeleton Knights, not only summons.",
+	"route_passed": true,
+	"route_error": "",
+	"sampled_combat_seconds": 41.53535870090127,
+	"boss_requested_seconds": 41.53535870090127,
+	"boss_contact_seconds": 40.53170420229435,
+	"longest_other_target_seconds": 0,
+	"peak_live_skeletons": 24
+}

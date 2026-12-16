@@ -1,0 +1,6 @@
+{
+    "pid":  46616,
+    "reason":  "Invalid review URL from helper variable interpolation; native Failed to enter /Game/Maps/ before gameplay. Terminating owned error-dialog process.",
+    "terminatedUtc":  "2026-12-16T12:13:47.9542719Z",
+    "passed":  false
+}

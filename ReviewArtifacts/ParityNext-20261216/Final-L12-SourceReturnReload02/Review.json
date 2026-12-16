@@ -1,0 +1,21 @@
+{
+	"stable_player_options_equal": true,
+	"all_visited_worlds_deep_equal": true,
+	"visited_worlds": 18,
+	"completed_levels": 4,
+	"verification_alias": "NativeWadParityReturnVerified_9328FCA24C6E23DBE8C999918BE8B3C2",
+	"baseline_slot": "NativeWadParityL12Completed",
+	"journal_knowledge_ownership_equal": true,
+	"normal_result_ok_clicks": 4,
+	"result_visible_in_completed_witness": true,
+	"normal_result_dismissal_no_extra_reward": true,
+	"baseline_bytes_unchanged": true,
+	"wallet_copper": 6805,
+	"bank_copper": 0,
+	"experience": 281308,
+	"character_level": 5,
+	"passed": true,
+	"complete": true,
+	"error": "",
+	"scope": "Independent reload of actual earned L12 quest return; no new campaign, supplies or positions granted. Public save writes only this isolated clone's canonical and new verification alias."
+}
