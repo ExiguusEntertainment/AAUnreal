@@ -1,0 +1,91 @@
+{
+  "kind": "Derived independent read-only rehash against original immutable campaign invocation manifests.",
+  "checked_utc": "2026-12-16T06:46:17.281140+00:00",
+  "passed": true,
+  "case_count": 2,
+  "file_count": 12,
+  "cases": [
+    {
+      "original_invocation": "ReviewArtifacts\\Loop13-Fresh-20261211-18\\Invocation.json",
+      "files": [
+        {
+          "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleLichReserve-20261211\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+          "expected_sha256": "C58CBE2C58700A0B608FBBA4AC9683AB6D4C7E7077C5A93DCD3BBC8720AC3B40",
+          "actual_sha256": "C58CBE2C58700A0B608FBBA4AC9683AB6D4C7E7077C5A93DCD3BBC8720AC3B40",
+          "unchanged": true
+        },
+        {
+          "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleLichReserve-20261211\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+          "expected_sha256": "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108",
+          "actual_sha256": "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108",
+          "unchanged": true
+        },
+        {
+          "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleLichReserve-20261211\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+          "expected_sha256": "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F",
+          "actual_sha256": "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F",
+          "unchanged": true
+        },
+        {
+          "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleLichReserve-20261211\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+          "expected_sha256": "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C",
+          "actual_sha256": "7103874F2832A9122EE9F5227D7CB379BB7D4B765DDAE486E7BBC1B4C228241C",
+          "unchanged": true
+        },
+        {
+          "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleLichReserve-20261211\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+          "expected_sha256": "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577",
+          "actual_sha256": "45B864B13C35EA9CAF24B055644B94E6DADBDD123528A682A2679771D4F04577",
+          "unchanged": true
+        },
+        {
+          "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\Loop13-TempleLichReserve-20261211\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+          "expected_sha256": "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488",
+          "actual_sha256": "420FF9D7C2BFAEEB4399B1A8F5ADFBC0B90D8F25668A100767F09BF2BBBA3488",
+          "unchanged": true
+        }
+      ]
+    },
+    {
+      "original_invocation": "ReviewArtifacts\\Loop13-Paladin-Full-20261214-12\\Invocation.json",
+      "files": [
+        {
+          "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\PaladinCampaign-Win64\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+          "expected_sha256": "491CBFF621702D479D57680A155CB4A5359C25876C785353A53011AA4F089281",
+          "actual_sha256": "491CBFF621702D479D57680A155CB4A5359C25876C785353A53011AA4F089281",
+          "unchanged": true
+        },
+        {
+          "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\PaladinCampaign-Win64\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+          "expected_sha256": "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108",
+          "actual_sha256": "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108",
+          "unchanged": true
+        },
+        {
+          "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\PaladinCampaign-Win64\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+          "expected_sha256": "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F",
+          "actual_sha256": "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F",
+          "unchanged": true
+        },
+        {
+          "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\PaladinCampaign-Win64\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+          "expected_sha256": "442C360921880CDAAAD8C832073F3D60E5AF2714A4C13884A40A359F4B06085B",
+          "actual_sha256": "442C360921880CDAAAD8C832073F3D60E5AF2714A4C13884A40A359F4B06085B",
+          "unchanged": true
+        },
+        {
+          "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\PaladinCampaign-Win64\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+          "expected_sha256": "6F844EF02BAB6DB181D29965C7190DB6777757B8239616F082691E15CBD8BCE4",
+          "actual_sha256": "6F844EF02BAB6DB181D29965C7190DB6777757B8239616F082691E15CBD8BCE4",
+          "unchanged": true
+        },
+        {
+          "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Builds\\PaladinCampaign-Win64\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+          "expected_sha256": "A379988BE70A4254D430EA5C0E2EA9C0DF9CFD28221A63E91B64614FAC1EFDEE",
+          "actual_sha256": "A379988BE70A4254D430EA5C0E2EA9C0DF9CFD28221A63E91B64614FAC1EFDEE",
+          "unchanged": true
+        }
+      ]
+    }
+  ]
+}

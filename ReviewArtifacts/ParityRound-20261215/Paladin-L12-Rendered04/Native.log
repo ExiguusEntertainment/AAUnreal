@@ -1,0 +1,1172 @@
+﻿Log file open, 12/16/26 01:04:50
+LogAssetRegistry: Premade AssetRegistry loaded from '../../../UnrealAA/AssetRegistry.bin'
+LogConfig: No local boot hotfix file found at: [F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityRound-Paladin-L12-Rendered04/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+LogPluginManager: Mounting Project plugin AmuletsAndArmorPort
+LogPluginManager: Mounting Engine plugin Paper2D
+LogPluginManager: Mounting Engine plugin AISupport
+LogPluginManager: Mounting Engine plugin EnvironmentQueryEditor
+LogPluginManager: Mounting Engine plugin ACLPlugin
+LogPluginManager: Mounting Engine plugin AnimationData
+LogPluginManager: Mounting Engine plugin ControlRigModules
+LogPluginManager: Mounting Engine plugin ControlRigSpline
+LogPluginManager: Mounting Engine plugin ControlRig
+LogPluginManager: Mounting Engine plugin DeformerGraph
+LogPluginManager: Mounting Engine plugin IKRig
+LogPluginManager: Mounting Engine plugin RigLogic
+LogPluginManager: Mounting Engine plugin SkeletalMeshModelingTools
+LogPluginManager: Mounting Engine plugin TweeningUtils
+LogPluginManager: Mounting Engine plugin Bridge
+LogPluginManager: Mounting Engine plugin CameraShakePreviewer
+LogPluginManager: Mounting Engine plugin EngineCameras
+LogPluginManager: Mounting Engine plugin GameplayCameras
+LogPluginManager: Mounting Engine plugin ChaosCloth
+LogPluginManager: Mounting Engine plugin ChaosVD
+LogPluginManager: Mounting Engine plugin OodleNetwork
+LogPluginManager: Mounting Engine plugin AnimationSharing
+LogPluginManager: Mounting Engine plugin DumpGPUServices
+LogPluginManager: Mounting Engine plugin NamingTokens
+LogPluginManager: Mounting Engine plugin PixWinPlugin
+LogPluginManager: Mounting Engine plugin PluginUtils
+LogPluginManager: Mounting Engine plugin RenderDocPlugin
+LogPluginManager: Mounting Engine plugin UObjectPlugin
+LogPluginManager: Mounting Engine plugin AssetManagerEditor
+LogPluginManager: Mounting Engine plugin BlueprintHeaderView
+LogPluginManager: Mounting Engine plugin ColorGrading
+LogPluginManager: Mounting Engine plugin ContentBrowserAssetDataSource
+LogPluginManager: Mounting Engine plugin CurveEditorTools
+LogPluginManager: Mounting Engine plugin DataValidation
+LogPluginManager: Mounting Engine plugin EditorScriptingUtilities
+LogPluginManager: Mounting Engine plugin EngineAssetDefinitions
+LogPluginManager: Mounting Engine plugin FacialAnimation
+LogPluginManager: Mounting Engine plugin GeometryMode
+LogPluginManager: Mounting Engine plugin LightMixer
+LogPluginManager: Mounting Engine plugin ObjectMixer
+LogPluginManager: Mounting Engine plugin SequencerAnimTools
+LogPluginManager: Mounting Engine plugin SpeedTreeImporter
+LogPluginManager: Mounting Engine plugin UMGWidgetPreview
+LogPluginManager: Mounting Engine plugin UVEditor
+LogPluginManager: Mounting Engine plugin EnhancedInput
+LogPluginManager: Mounting Engine plugin DatasmithContent
+LogPluginManager: Mounting Engine plugin GLTFExporter
+LogPluginManager: Mounting Engine plugin VariantManagerContent
+LogPluginManager: Mounting Engine plugin VariantManager
+LogPluginManager: Mounting Engine plugin AutomationUtils
+LogPluginManager: Mounting Engine plugin BackChannel
+LogPluginManager: Mounting Engine plugin ChaosCaching
+LogPluginManager: Mounting Engine plugin ChaosEditor
+LogPluginManager: Mounting Engine plugin ChaosNiagara
+LogPluginManager: Mounting Engine plugin ChaosSolverPlugin
+LogPluginManager: Mounting Engine plugin ChaosUserDataPT
+LogPluginManager: Mounting Engine plugin CharacterAI
+LogPluginManager: Mounting Engine plugin CompositeCore
+LogPluginManager: Mounting Engine plugin Dataflow
+LogPluginManager: Mounting Engine plugin EditorDataStorageFeatures
+LogPluginManager: Mounting Engine plugin EditorDataStorage
+LogPluginManager: Mounting Engine plugin Fracture
+LogPluginManager: Mounting Engine plugin FullBodyIK
+LogPluginManager: Mounting Engine plugin GeometryCollectionPlugin
+LogPluginManager: Mounting Engine plugin GeometryDataflow
+LogPluginManager: Mounting Engine plugin LevelSequenceNavigatorBridge
+LogPluginManager: Mounting Engine plugin LocalizableMessage
+LogPluginManager: Mounting Engine plugin NFORDenoise
+LogPluginManager: Mounting Engine plugin PlatformCrypto
+LogPluginManager: Mounting Engine plugin PythonScriptPlugin
+LogPluginManager: Mounting Engine plugin RuntimeTelemetry
+LogPluginManager: Mounting Engine plugin ToolPresets
+LogPluginManager: Mounting Engine plugin Cascade
+LogPluginManager: Mounting Engine plugin NiagaraSimCaching
+LogPluginManager: Mounting Engine plugin Niagara
+LogPluginManager: Mounting Engine plugin Fab
+LogPluginManager: Mounting Engine plugin AlembicImporter
+LogPluginManager: Mounting Engine plugin InterchangeAssets
+LogPluginManager: Mounting Engine plugin InterchangeEditor
+LogPluginManager: Mounting Engine plugin Interchange
+LogPluginManager: Mounting Engine plugin AvfMedia
+LogPluginManager: Mounting Engine plugin ImgMedia
+LogPluginManager: Mounting Engine plugin MediaCompositing
+LogPluginManager: Mounting Engine plugin MediaPlate
+LogPluginManager: Mounting Engine plugin WebMMedia
+LogPluginManager: Mounting Engine plugin WmfMedia
+LogPluginManager: Mounting Engine plugin MeshPainting
+LogPluginManager: Mounting Engine plugin TcpMessaging
+LogPluginManager: Mounting Engine plugin UdpMessaging
+LogPluginManager: Mounting Engine plugin MetaHumanSDK
+LogPluginManager: Mounting Engine plugin ActorSequence
+LogPluginManager: Mounting Engine plugin LevelSequenceEditor
+LogPluginManager: Mounting Engine plugin SequencerScripting
+LogPluginManager: Mounting Engine plugin TemplateSequence
+LogPluginManager: Mounting Engine plugin NNEDenoiser
+LogPluginManager: Mounting Engine plugin NNERuntimeORT
+LogPluginManager: Mounting Engine plugin OnlineBase
+LogPluginManager: Mounting Engine plugin OnlineServices
+LogPluginManager: Mounting Engine plugin OnlineSubsystemNull
+LogPluginManager: Mounting Engine plugin OnlineSubsystemUtils
+LogPluginManager: Mounting Engine plugin OnlineSubsystem
+LogPluginManager: Mounting Engine plugin LauncherChunkInstaller
+LogPluginManager: Mounting Engine plugin ActorLayerUtilities
+LogPluginManager: Mounting Engine plugin AndroidFileServer
+LogPluginManager: Mounting Engine plugin AndroidPermission
+LogPluginManager: Mounting Engine plugin AppleImageUtils
+LogPluginManager: Mounting Engine plugin ArchVisCharacter
+LogPluginManager: Mounting Engine plugin AssetTags
+LogPluginManager: Mounting Engine plugin AudioCapture
+LogPluginManager: Mounting Engine plugin AudioSynesthesia
+LogPluginManager: Mounting Engine plugin AudioWidgets
+LogPluginManager: Mounting Engine plugin CableComponent
+LogPluginManager: Mounting Engine plugin ChunkDownloader
+LogPluginManager: Mounting Engine plugin ComputeFramework
+LogPluginManager: Mounting Engine plugin CustomMeshComponent
+LogPluginManager: Mounting Engine plugin ExampleDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin GeometryCache
+LogPluginManager: Mounting Engine plugin GeometryProcessing
+LogPluginManager: Mounting Engine plugin GooglePAD
+LogPluginManager: Mounting Engine plugin HairStrands
+LogPluginManager: Mounting Engine plugin InputDebugging
+LogPluginManager: Mounting Engine plugin LocationServicesBPLibrary
+LogPluginManager: Mounting Engine plugin Metasound
+LogPluginManager: Mounting Engine plugin MobilePatchingUtils
+LogPluginManager: Mounting Engine plugin MsQuic
+LogPluginManager: Mounting Engine plugin ProceduralMeshComponent
+LogPluginManager: Mounting Engine plugin PropertyAccessEditor
+LogPluginManager: Mounting Engine plugin PropertyBindingUtils
+LogPluginManager: Mounting Engine plugin ResonanceAudio
+LogPluginManager: Mounting Engine plugin RigVM
+LogPluginManager: Mounting Engine plugin SignificanceManager
+LogPluginManager: Mounting Engine plugin SoundFields
+LogPluginManager: Mounting Engine plugin StateTree
+LogPluginManager: Mounting Engine plugin Synthesis
+LogPluginManager: Mounting Engine plugin WaveTable
+LogPluginManager: Mounting Engine plugin WebMMoviePlayer
+LogPluginManager: Mounting Engine plugin WindowsDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin WindowsMoviePlayer
+LogPluginManager: Mounting Engine plugin XInputDevice
+LogPluginManager: Mounting Engine plugin InterchangeTests
+LogPluginManager: Mounting Engine plugin TraceUtilities
+LogPluginManager: Mounting Engine plugin CameraCalibrationCore
+LogPluginManager: Mounting Engine plugin Takes
+LogPluginManager: Mounting Engine plugin WorldMetrics
+LogWindows: Failed to load 'WinPixGpuCapturer.dll' (GetLastError=126)
+LogWindows: File 'WinPixGpuCapturer.dll' does not exist
+PixWinPlugin: PIX capture plugin failed to initialize! Check that the process is launched from PIX.
+LogConfig: Applying CVar settings from Section [/Script/RenderDocPlugin.RenderDocPluginSettings] File [Engine]
+RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+LogConfig: Applying CVar settings from Section [/Script/CompositeCore.CompositeCorePluginSettings] File [Engine]
+LogNFORDenoise: NFORDenoise function starting up
+LogStudioTelemetry: Started StudioTelemetry Session
+LogInit: Using libcurl 8.12.1
+LogInit:  - built for Windows
+LogInit:  - supports SSL with OpenSSL/1.1.1t
+LogInit:  - supports HTTP deflate (compression) using libz 1.3
+LogInit:  - other features:
+LogInit:      CURL_VERSION_SSL
+LogInit:      CURL_VERSION_LIBZ
+LogInit:      CURL_VERSION_IPV6
+LogInit:      CURL_VERSION_ASYNCHDNS
+LogInit:      CURL_VERSION_LARGEFILE
+LogInit:      CURL_VERSION_TLSAUTH_SRP
+LogInit:      CURL_VERSION_HTTP2
+LogInit:  CurlRequestOptions (configurable via config and command line):
+LogInit:  - bVerifyPeer = true  - Libcurl will verify peer certificate
+LogInit:  - bUseHttpProxy = false  - Libcurl will NOT use HTTP proxy
+LogInit:  - bDontReuseConnections = false  - Libcurl will reuse connections
+LogInit:  - MaxHostConnections = 16  - Libcurl will limit the number of connections to a host
+LogInit:  - LocalHostAddr = Default
+LogInit:  - BufferSize = 65536
+LogInit: CreateHttpThread using FCurlMultiPollEventLoopHttpThread
+LogInit: Creating http thread with maximum 256 concurrent requests
+LogInit: WinSock: version 1.1 (2.2), MaxSocks=32767, MaxUdp=65467
+LogOnline: OSS: Created online subsystem instance for: NULL
+LogOnline: OSS: TryLoadSubsystemAndSetDefault: Loaded subsystem for type [NULL]
+LogInit: ExecutableName: UnrealAA.exe
+LogInit: Build: ++UE5+Release-5.6-CL-44394996
+LogInit: Platform=Windows
+LogInit: MachineId=24b7fb494bd85273b9307592fb8767bc
+LogInit: DeviceId=
+LogInit: Engine Version: 5.6.1-44394996+++UE5+Release-5.6
+LogInit: Compatible Engine Version: 5.6.0-43139311+++UE5+Release-5.6
+LogInit: Net CL: 43139311
+LogInit: OS: Windows 11 (26H2) [10.0.26300.10251] (), CPU: AMD Ryzen 9 3900X 12-Core Processor            , GPU: NVIDIA GeForce RTX 3080
+LogInit: Compiled (64-bit): Jul 28 2025 21:02:46
+LogInit: Architecture: x64
+LogInit: Compiled with Visual C++: 19.38.33130.00
+LogInit: Build Configuration: Development
+LogInit: Branch Name: ++UE5+Release-5.6
+LogInit: Command Line:  /Game/Maps/L12?WadLoad=NativeWadCampaignL12Review -game -unattended -nosound -NoEOS -ddc=InstalledNoZenLocalFallback -WadReviewLogicalTownViewport -WadReviewFireWand -WadReviewNamedTactics -FixedSeed -ResX=800 -ResY=500 -UserDir=F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-ParityRound-Paladin-L12-Rendered04 -abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ParityRound-Paladin-L12-Rendered04.log -TestExit="Native WAD port review finished" -ExecCmds="t.MaxFPS 60,AA.ExportNativeWadPortReview campaignl12chain F:\lshields\UnrealAA\UnrealAA\ReviewArtifacts\ParityRound-20261215\Paladin-L12-Rendered04/Review.png 512" -WadReviewPaladin -RenderOffscreen -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+LogInit: Base Directory: C:/Users/lysle/AppData/Local/AAUnreal/ReviewRuntime/Windows/UnrealAA/Binaries/Win64/
+LogInit: Allocator: Binned2
+LogInit: Installed Engine Build: 0
+LogInit: This binary is optimized with LTO: no, PGO: no, instrumented for PGO data collection: no
+LogDevObjectVersion: Number of dev versions registered: 42
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 10
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 4
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 40
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 37
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 3
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 20
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 49
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 13
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 3
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogDevObjectVersion:   Private-Geometry (6EACA3D4-40EC-4CC1-B786-8BED09428FC5): 3
+LogDevObjectVersion:   Dev-AnimPhys (29E575DD-E0A3-4627-9D10-D276232CDCEA): 17
+LogDevObjectVersion:   Dev-Anim (AF43A65D-7FD3-4947-9873-3E8ED9C1BB05): 15
+LogDevObjectVersion:   Dev-ReflectionCapture (6B266CEC-1EC7-4B8F-A30B-E4D90942FC07): 1
+LogDevObjectVersion:   Dev-Automation (0DF73D61-A23F-47EA-B727-89E90C41499A): 1
+LogDevObjectVersion:   FortniteMain (601D1886-AC64-4F84-AA16-D3DE0DEAC7D6): 207
+LogDevObjectVersion:   FortniteValkyrie (8DBC2C5B-54A7-43E0-A768-FCBB7DA29060): 8
+LogDevObjectVersion:   FortniteSeason (5B4C06B7-2463-4AF8-805B-BF70CDF5D0DD): 13
+LogDevObjectVersion:   FortniteRelease (E7086368-6B23-4C58-8439-1B7016265E91): 17
+LogDevObjectVersion:   Dev-Enterprise (9DFFBCD6-494F-0158-E221-12823C92A888): 11
+LogDevObjectVersion:   Dev-Niagara (F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC): 1
+LogDevObjectVersion:   Dev-Destruction (174F1F0B-B4C6-45A5-B13F-2EE8D0FB917D): 10
+LogDevObjectVersion:   Dev-Physics-Ext (35F94A83-E258-406C-A318-09F59610247C): 41
+LogDevObjectVersion:   Dev-PhysicsMaterial-Chaos (B68FC16E-8B1B-42E2-B453-215C058844FE): 1
+LogDevObjectVersion:   Dev-CineCamera (B2E18506-4273-CFC2-A54E-F4BB758BBA07): 1
+LogDevObjectVersion:   Dev-VirtualProduction (64F58936-FD1B-42BA-BA96-7289D5D0FA4E): 1
+LogDevObjectVersion:   UE5-Main (697DD581-E64F-41AB-AA4A-51ECBEB7B628): 121
+LogDevObjectVersion:   UE5-Release (D89B5E42-24BD-4D46-8412-ACA8DF641779): 56
+LogDevObjectVersion:   UE5-SpecialProject (59DA5D52-1232-4948-B878-597870B8E98B): 9
+LogDevObjectVersion:   Dev-MediaFramework (6F0ED827-A609-4895-9C91-998D90180EA4): 2
+LogDevObjectVersion:   Dev-NaniteResearch (30D58BE3-95EA-4282-A6E3-B159D8EBB06A): 1
+LogDevObjectVersion:   Dev-RigVM (DC49959B-53C0-4DE7-9156-EA885E7C5D39): 18
+LogDevObjectVersion:   Dev-ControlRig (A7820CFB-20A7-4359-8C54-2C149623CF50): 38
+LogDevObjectVersion:   Dev-IKRig (F6DFBB78-BB50-A0E4-4018-B84D60CBAF23): 6
+LogDevObjectVersion:   Dev-ComputeFramework (6304A3E7-0059-4F59-8CFC-21BD7721FD4E): 0
+LogDevObjectVersion:   Dev-Optimus (93EDE1AA-10CA-7375-4DF9-8A2849B157A0): 14
+LogDevObjectVersion:   LensFileVersion (8652A554-966A-466C-9FD7-1C6DD61B1ADB): 1
+LogDevObjectVersion:   FN-Main-InterchangePipeline (B69D2E47-E2A8-4003-BF77-18A492C4D899): 1
+LogInit: Presizing for max 2097152 objects, including 1 objects not considered by GC.
+LogInit: Object subsystem initialized
+LogConfig: Set CVar [[con.DebugEarlyDefault:1]]
+LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+LogConfig: Set CVar [[r.setres:1280x720]]
+LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+LogConfig: Set CVar [[fx.NiagaraAllowRuntimeScalabilityChanges:1]]
+LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+LogConfig: Set CVar [[r.Nanite.Streaming.ReservedResources:1]]
+LogConfig: Set CVar [[D3D12.Bindless.ResourceDescriptorHeapSize:32768]]
+LogConfig: Set CVar [[D3D12.Bindless.SamplerDescriptorHeapSize:2048]]
+LogConfig: Set CVar [[r.PSOPrecache.GlobalShaders:1]]
+LogConfig: Set CVar [[r.VRS.EnableSoftware:1]]
+LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
+LogConfig: Set CVar [[r.EyeAdaptationQuality:0]]
+LogConfig: Set CVar [[r.LocalExposure:0]]
+[2026.12.16-07.04.50:805][  0]LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+[2026.12.16-07.04.50:805][  0]LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+[2026.12.16-07.04.50:805][  0]LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+[2026.12.16-07.04.50:805][  0]LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+[2026.12.16-07.04.50:805][  0]LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+[2026.12.16-07.04.50:805][  0]LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+[2026.12.16-07.04.50:805][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererSettings] File [Engine]
+[2026.12.16-07.04.50:805][  0]LogConfig: CVar [[VisualizeCalibrationColorMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationColor.PPM_DefaultCalibrationColor]] deferred - dummy variable created
+[2026.12.16-07.04.50:805][  0]LogConfig: CVar [[VisualizeCalibrationGrayscaleMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationGrayscale.PPM_DefaultCalibrationGrayscale]] deferred - dummy variable created
+[2026.12.16-07.04.50:805][  0]LogConfig: Set CVar [[r.GPUCrashDebugging:0]]
+[2026.12.16-07.04.50:805][  0]LogConfig: CVar [[MaxSkinBones:(Default=65536,PerPlatform=(("Mobile", 256)))]] deferred - dummy variable created
+[2026.12.16-07.04.50:805][  0]LogConfig: Set CVar [[r.Shaders.RemoveUnusedInterpolators:1]]
+[2026.12.16-07.04.50:805][  0]LogConfig: Set CVar [[r.Shadow.DetectVertexShaderLayerAtRuntime:1]]
+[2026.12.16-07.04.50:805][  0]LogConfig: Set CVar [[r.CustomDepth:3]]
+[2026.12.16-07.04.50:805][  0]LogConfig: Set CVar [[r.AllowStaticLighting:0]]
+[2026.12.16-07.04.50:805][  0]LogConfig: Set CVar [[r.GenerateMeshDistanceFields:1]]
+[2026.12.16-07.04.50:805][  0]LogConfig: Set CVar [[r.DynamicGlobalIlluminationMethod:1]]
+[2026.12.16-07.04.50:805][  0]LogConfig: Set CVar [[r.ReflectionMethod:1]]
+[2026.12.16-07.04.50:805][  0]LogConfig: Set CVar [[r.SkinCache.CompileShaders:1]]
+[2026.12.16-07.04.50:805][  0]LogConfig: Set CVar [[r.RayTracing.RayTracingProxies.ProjectEnabled:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.Virtual.Enable:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure.ExtendDefaultLuminanceRange:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure:0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure.Bias:0.0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.DefaultFeature.LocalExposure.HighlightContrastScale:1.0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.DefaultFeature.LocalExposure.ShadowContrastScale:1.0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererOverrideSettings] File [Engine]
+[2026.12.16-07.04.50:806][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.StreamingSettings] File [Engine]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[s.MinBulkDataSizeForAsyncLoading:131072]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[s.AsyncLoadingThreadEnabled:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[s.EventDrivenLoaderEnabled:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[s.WarnIfTimeLimitExceeded:0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[s.TimeLimitExceededMultiplier:1.5]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[s.TimeLimitExceededMinTime:0.005]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[s.UseBackgroundLevelStreaming:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[s.PriorityAsyncLoadingExtraTime:15.0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[s.LevelStreamingActorsUpdateTimeLimit:5.0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[s.PriorityLevelStreamingActorsUpdateExtraTime:5.0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsRegistrationGranularity:10]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[s.UnregisterComponentsTimeLimit:1.0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsUnregistrationGranularity:5]]
+[2026.12.16-07.04.50:806][  0]LogConfig: CVar [[s.MaxPackageSummarySize:16384]] deferred - dummy variable created
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[s.FlushStreamingOnExit:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__SoundBase]] deferred - dummy variable created
+[2026.12.16-07.04.50:806][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__MaterialInterface]] deferred - dummy variable created
+[2026.12.16-07.04.50:806][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__DeviceProfileManager]] deferred - dummy variable created
+[2026.12.16-07.04.50:806][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.GarbageCollectionSettings] File [Engine]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[gc.MaxObjectsNotConsideredByGC:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[gc.FlushStreamingOnGC:0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[gc.NumRetriesBeforeForcingGC:10]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[gc.AllowParallelGC:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[gc.TimeBetweenPurgingPendingKillObjects:61.1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[gc.MaxObjectsInEditor:25165824]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[gc.IncrementalBeginDestroyEnabled:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[gc.CreateGCClusters:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[gc.MinGCClusterSize:5]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[gc.AssetClustreringEnabled:0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[gc.ActorClusteringEnabled:0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[gc.VerifyUObjectsAreNotFGCObjects:0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[gc.GarbageEliminationEnabled:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.NetworkSettings] File [Engine]
+[2026.12.16-07.04.50:806][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Average",ToolTip="Simulates average internet conditions")]] deferred - dummy variable created
+[2026.12.16-07.04.50:806][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Bad",ToolTip="Simulates laggy internet conditions")]] deferred - dummy variable created
+[2026.12.16-07.04.50:806][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="800"
+[2026.12.16-07.04.50:806][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="500"
+[2026.12.16-07.04.50:806][  0]LogConfig: Applying CVar settings from Section [ViewDistanceQuality@3] File [Scalability]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.SkeletalMeshLODBias:0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.ViewDistanceScale:1.0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Applying CVar settings from Section [AntiAliasingQuality@3] File [Scalability]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.FXAA.Quality:4]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.TemporalAA.Quality:2]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.TSR.History.R11G11B10:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.TSR.History.ScreenPercentage:200]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.TSR.History.UpdateQuality:3]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.TSR.ShadingRejection.Flickering:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.TSR.RejectionAntiAliasingQuality:2]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.TSR.ReprojectionField:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.TSR.Resurrection:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Applying CVar settings from Section [ShadowQuality@3] File [Scalability]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.LightFunctionQuality:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.ShadowQuality:5]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:10]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.MaxResolution:2048]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.MaxCSMResolution:2048]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.01]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.DistanceScale:1.0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:1.0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:1.0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.DistanceFieldShadowing:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.VolumetricFog:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:8]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:128]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.VolumetricFog.HistoryMissSupersampleCount:4]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.LightMaxDrawDistanceScale:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.CapsuleShadows:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:4096]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:-1.5]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:-1.5]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocal:0.0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocalMoving:1.0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountDirectional:8]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayDirectional:4]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:8]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayLocal:4]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.DistanceFieldAO:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.SkylightIntensityMultiplier:1.0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.AOQuality:2]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Lumen.DiffuseIndirect.Allow:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:8]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:32]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:64]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:4]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:4]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:1]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:32]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget:100]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:16]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:8]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TracingOctahedronResolution:8]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:0]]
+[2026.12.16-07.04.50:806][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.FullResolutionJitterWidth:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ScreenTraces.HZBTraversal.FullResDepth:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HardwareRayTracing:0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:32]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TracingOctahedronResolution:3]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.ProbeResolution:8]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.NumProbesToTraceBudget:70]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.RayTracing.Scene.BuildMode:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SSR.Quality:3]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.Reflections.Allow:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.4]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.8]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:5]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Enable:0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.MotionBlurQuality:4]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.MotionBlur.HalfResGather:0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.4]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.AmbientOcclusionMaxQuality:100]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.AmbientOcclusionLevels:-1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.DepthOfFieldQuality:2]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.RenderTargetPoolMin:400]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.LensFlareQuality:2]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SceneColorFringeQuality:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.BloomQuality:5]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Bloom.ScreenPercentage:50.000]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.FastBlurThreshold:100]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Upscale.Quality:3]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.LightShaftQuality:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Filter.SizeScale:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Tonemapper.Quality:5]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.DOF.Gather.ResolutionDivisor:2         ; lower gathering resolution]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:1        ; higher gathering accumulator quality]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:1          ; Median3x3 postfilering method]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.DOF.Gather.EnableBokehSettings:0       ; no bokeh simulation when gathering]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.DOF.Gather.RingCount:4                 ; medium number of samples when gathering]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.DOF.Scatter.ForegroundCompositing:1    ; additive foreground scattering]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:2    ; additive background scattering]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:1      ; bokeh simulation when scattering]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.1         ; only a maximum of 10% of scattered bokeh]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.DOF.Recombine.Quality:1                ; cheap slight out of focus]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.DOF.Recombine.EnableBokehSettings:0    ; no bokeh simulation on slight out of focus]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:1                ; more stable temporal accumulation]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.025]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.025]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Applying CVar settings from Section [TextureQuality@3] File [Scalability]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Streaming.MipBias:0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Streaming.AmortizeCPUToGPUCopy:0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Streaming.MaxNumTexturesToStreamPerFrame:0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Streaming.Boost:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.MaxAnisotropy:8]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.VT.MaxAnisotropy:8]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Streaming.LimitPoolSizeToVRAM:0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Streaming.PoolSize:1000]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Streaming.MaxEffectiveScreenSize:0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolumeDim:64]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.RefractionQuality:2]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SceneColorFormat:4]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.DetailMode:3]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.TranslucencyVolumeBlur:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.MaterialQualityLevel:1 ; High quality]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SSS.Scale:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SSS.SampleSet:2]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SSS.Quality:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SSS.HalfRes:0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SSGI.Quality:3]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.EmitterSpawnRateScale:1.0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.ParticleLightQuality:2]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.FastApplyOnOpaque:1 ; Always have FastSkyLUT 1 in this case to avoid wrong sky]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:4]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.DepthResolution:16.0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMin:4.0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:128.0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMin:4.0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:128.0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.UseSmallFormat:0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.SampleCount:10.0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.SkyAtmosphere.MultiScatteringLUT.SampleCount:15.0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[fx.Niagara.QualityLevel:3]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.Refraction.OffsetQuality:1]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.DownsampleFactor:2]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:256]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Resolution:256]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.MaxSampleCount:8]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.UseExistenceMask:0]]
+[2026.12.16-07.04.50:807][  0]LogConfig: Applying CVar settings from Section [FoliageQuality@3] File [Scalability]
+[2026.12.16-07.04.50:807][  0]LogConfig: Set CVar [[foliage.DensityScale:1.0]]
+[2026.12.16-07.04.50:808][  0]LogConfig: Set CVar [[grass.DensityScale:1.0]]
+[2026.12.16-07.04.50:808][  0]LogConfig: Applying CVar settings from Section [ShadingQuality@3] File [Scalability]
+[2026.12.16-07.04.50:808][  0]LogConfig: Set CVar [[r.HairStrands.SkyLighting.IntegrationType:2]]
+[2026.12.16-07.04.50:808][  0]LogConfig: Set CVar [[r.HairStrands.SkyAO.SampleCount:4]]
+[2026.12.16-07.04.50:808][  0]LogConfig: Set CVar [[r.HairStrands.Visibility.MSAA.SamplePerPixel:4]]
+[2026.12.16-07.04.50:808][  0]LogConfig: Set CVar [[r.AnisotropicMaterials:1]]
+[2026.12.16-07.04.50:808][  0]LogConfig: Applying CVar settings from Section [LandscapeQuality@3] File [Scalability]
+[2026.12.16-07.04.50:822][  0]LogRHI: Using Default RHI: D3D12
+[2026.12.16-07.04.50:822][  0]LogRHI: Using Highest Feature Level of D3D12: SM6
+[2026.12.16-07.04.50:822][  0]LogRHI: Loading RHI module D3D12RHI
+[2026.12.16-07.04.50:822][  0]LogD3D12RHI: Loading WinPixEventRuntime.dll for PIX profiling (from ../../../Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64).
+[2026.12.16-07.04.50:823][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM6 is supported by your system.
+[2026.12.16-07.04.51:319][  0]LogD3D12RHI: Found D3D12 adapter 0: NVIDIA GeForce RTX 3080 (VendorId: 10de, DeviceId: 2206, SubSysId: 161219da, Revision: 00a1
+[2026.12.16-07.04.51:319][  0]LogD3D12RHI:   Max supported Feature Level 12_2, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.12.16-07.04.51:319][  0]LogD3D12RHI:   Adapter has 10053MB of dedicated video memory, 0MB of dedicated system memory, and 49056MB of shared system memory, 2 output[s], UMA:false
+[2026.12.16-07.04.51:320][  0]LogD3D12RHI:   Driver Version: 610.88 (internal:32.0.16.1088, unified:610.88)
+[2026.12.16-07.04.51:320][  0]LogD3D12RHI:      Driver Date: 7-22-2026
+[2026.12.16-07.04.51:332][  0]LogD3D12RHI: Found D3D12 adapter 1: Microsoft Basic Render Driver (VendorId: 1414, DeviceId: 008c, SubSysId: 0000, Revision: 0000
+[2026.12.16-07.04.51:332][  0]LogD3D12RHI:   Max supported Feature Level 12_1, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.12.16-07.04.51:332][  0]LogD3D12RHI:   Adapter has 0MB of dedicated video memory, 0MB of dedicated system memory, and 49056MB of shared system memory, 0 output[s], UMA:true
+[2026.12.16-07.04.51:731][  0]LogD3D12RHI: Found D3D12 adapter 2: NVIDIA GeForce RTX 3080 (VendorId: 10de, DeviceId: 2206, SubSysId: 161219da, Revision: 00a1
+[2026.12.16-07.04.51:731][  0]LogD3D12RHI:   Max supported Feature Level 12_2, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.12.16-07.04.51:731][  0]LogD3D12RHI:   Adapter has 10053MB of dedicated video memory, 0MB of dedicated system memory, and 49056MB of shared system memory, 0 output[s], UMA:false
+[2026.12.16-07.04.51:731][  0]LogD3D12RHI:   Driver Version: 610.88 (internal:32.0.16.1088, unified:610.88)
+[2026.12.16-07.04.51:731][  0]LogD3D12RHI:      Driver Date: 7-22-2026
+[2026.12.16-07.04.51:731][  0]LogD3D12RHI: DirectX Agility SDK runtime found.
+[2026.12.16-07.04.51:731][  0]LogD3D12RHI: Chosen D3D12 Adapter Id = 0
+[2026.12.16-07.04.51:731][  0]LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.
+[2026.12.16-07.04.51:731][  0]LogInit: Selected Device Profile: [Windows]
+[2026.12.16-07.04.51:731][  0]LogHAL: Display: Platform has ~ 64 GB [68619513856 / 68719476736 / 64], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.12.16-07.04.51:732][  0]LogDeviceProfileManager: Going up to parent DeviceProfile []
+[2026.12.16-07.04.51:732][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.RasterizationMode:Bitmap -> Msdf]]
+[2026.12.16-07.04.51:732][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.ResolutionLevel:2 -> 2]]
+[2026.12.16-07.04.51:732][  0]LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
+[2026.12.16-07.04.51:732][  0]LogConfig: Set CVar [[r.DumpShaderDebugInfo:2]]
+[2026.12.16-07.04.51:732][  0]LogConfig: Set CVar [[p.chaos.AllowCreatePhysxBodies:1]]
+[2026.12.16-07.04.51:732][  0]LogConfig: Set CVar [[fx.SkipVectorVMBackendOptimizations:1]]
+[2026.12.16-07.04.51:732][  0]LogConfig: CVar [[ds.CADTranslator.Meshing.ActivateThinZoneMeshing:0]] deferred - dummy variable created
+[2026.12.16-07.04.51:732][  0]LogConfig: CVar [[ds.CADTranslator.Stitching.RemoveThinFaces:0]] deferred - dummy variable created
+[2026.12.16-07.04.51:732][  0]LogConfig: Applying CVar settings from Section [Startup_Windows] File [../../../Engine/Config/ConsoleVariables.ini]
+[2026.12.16-07.04.51:732][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
+[2026.12.16-07.04.51:732][  0]LogInit: Computer: MORNINGSTAR
+[2026.12.16-07.04.51:732][  0]LogInit: User: lysle
+[2026.12.16-07.04.51:732][  0]LogInit: CPU Page size=4096, Cores=12
+[2026.12.16-07.04.51:732][  0]LogInit: High frequency timer resolution =10.000000 MHz
+[2026.12.16-07.04.51:732][  0]LogMemory: Process is running as part of a Windows Job with separate resource limits
+[2026.12.16-07.04.51:732][  0]LogMemory: Memory total: Physical=63.9GB (64GB approx) Virtual=77.4GB
+[2026.12.16-07.04.51:732][  0]LogMemory: Platform Memory Stats for Windows
+[2026.12.16-07.04.51:732][  0]LogMemory: Process Physical Memory: 227.10 MB used, 353.23 MB peak
+[2026.12.16-07.04.51:732][  0]LogMemory: Process Virtual Memory: 198.37 MB used, 200.89 MB peak
+[2026.12.16-07.04.51:732][  0]LogMemory: Physical Memory: 25702.82 MB used,  39737.85 MB free, 65440.67 MB total
+[2026.12.16-07.04.51:732][  0]LogMemory: Virtual Memory: 38221.45 MB used,  41043.22 MB free, 79264.67 MB total
+[2026.12.16-07.04.51:732][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.12.16-07.04.51:739][  0]LogWindows: WindowsPlatformFeatures enabled
+[2026.12.16-07.04.51:740][  0]LogChaosDD: Chaos Debug Draw Startup
+[2026.12.16-07.04.51:740][  0]LogInit: Physics initialised using underlying interface: Chaos
+[2026.12.16-07.04.51:741][  0]LogInit: Using OS detected language (en-US).
+[2026.12.16-07.04.51:741][  0]LogInit: Using OS detected locale (en-US).
+[2026.12.16-07.04.51:742][  0]LogTextLocalizationManager: No specific localization for 'en-US' exists, so 'en' will be used for the language.
+[2026.12.16-07.04.51:829][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.12.16-07.04.51:832][  0]LogSlate: New Slate User Created. Platform User Id 0, User Index 0, Is Virtual User: 0
+[2026.12.16-07.04.51:832][  0]LogSlate: Slate User Registered.  User Index 0, Is Virtual User: 0
+[2026.12.16-07.04.51:859][  0]LogRHI: Using Default RHI: D3D12
+[2026.12.16-07.04.51:859][  0]LogRHI: Using Highest Feature Level of D3D12: SM6
+[2026.12.16-07.04.51:859][  0]LogRHI: Loading RHI module D3D12RHI
+[2026.12.16-07.04.51:859][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM6 is supported by your system.
+[2026.12.16-07.04.51:859][  0]LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.
+[2026.12.16-07.04.51:859][  0]LogD3D12RHI: Integrated GPU (iGPU): false
+[2026.12.16-07.04.51:859][  0]LogD3D12RHI: Display: Creating D3D12 RHI with Max Feature Level SM6
+[2026.12.16-07.04.51:860][  0]LogWindows: Attached monitors:
+[2026.12.16-07.04.51:860][  0]LogWindows:     resolution: 2560x1440, work area: (0, 0) -> (2560, 1392), device: '\\.\DISPLAY1' [PRIMARY]
+[2026.12.16-07.04.51:860][  0]LogWindows:     resolution: 1280x720, work area: (0, -720) -> (1280, 0), device: '\\.\DISPLAY2'
+[2026.12.16-07.04.51:860][  0]LogWindows: Found 2 attached monitors.
+[2026.12.16-07.04.51:860][  0]LogWindows: Gathering driver information using Windows Setup API
+[2026.12.16-07.04.51:861][  0]LogRHI: RHI Adapter Info:
+[2026.12.16-07.04.51:861][  0]LogRHI:             Name: NVIDIA GeForce RTX 3080
+[2026.12.16-07.04.51:861][  0]LogRHI:   Driver Version: 610.88 (internal:32.0.16.1088, unified:610.88)
+[2026.12.16-07.04.51:861][  0]LogRHI:      Driver Date: 7-22-2026
+[2026.12.16-07.04.51:861][  0]LogD3D12RHI:     GPU DeviceId: 0x2206 (for the marketing name, search the web for "GPU Device Id")
+[2026.12.16-07.04.51:861][  0]LogD3D12RHI: InitD3DDevice: -D3DDebug = off -D3D12GPUValidation = off
+[2026.12.16-07.04.52:097][  0]LogNvidiaAftermath: Aftermath initialized
+[2026.12.16-07.04.52:097][  0]LogD3D12RHI: Emitting draw events for PIX profiling.
+[2026.12.16-07.04.52:230][  0]LogNvidiaAftermath: Aftermath enabled. Active feature flags: 
+[2026.12.16-07.04.52:230][  0]LogNvidiaAftermath:  - Feature: EnableResourceTracking
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: ID3D12Device1 is supported.
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: ID3D12Device2 is supported.
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: ID3D12Device3 is supported.
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: ID3D12Device4 is supported.
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: ID3D12Device5 is supported.
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: ID3D12Device6 is supported.
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: ID3D12Device7 is supported.
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: ID3D12Device8 is supported.
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: ID3D12Device9 is supported.
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: ID3D12Device10 is supported.
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: ID3D12Device11 is supported.
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: ID3D12Device12 is supported.
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: Bindless resources are supported
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: Stencil ref from pixel shader is not supported
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: Raster order views are supported
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: Wave Operations are supported (wave size: min=32 max=32).
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: D3D12 ray tracing tier 1.1 and bindless resources are supported.
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: Mesh shader tier 1.0 is supported
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: AtomicInt64OnTypedResource is supported
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: AtomicInt64OnGroupShared is supported
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: AtomicInt64OnDescriptorHeapResource is supported
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: Shader Model 6.6 atomic64 is supported
+[2026.12.16-07.04.52:230][  0]LogD3D12RHI: Work Graphs are supported
+[2026.12.16-07.04.52:324][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x000001F71ECA50C0)
+[2026.12.16-07.04.52:324][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x000001F71ECA5380)
+[2026.12.16-07.04.52:324][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x000001F71ECA5640)
+[2026.12.16-07.04.52:325][  0]LogD3D12RHI: Display: Not using pipeline state disk cache per r.D3D12.PSO.DiskCache=0
+[2026.12.16-07.04.52:325][  0]LogD3D12RHI: Display: Not using driver-optimized pipeline state disk cache per r.D3D12.PSO.DriverOptimizedDiskCache=0
+[2026.12.16-07.04.52:440][  0]LogD3D12RHI: NVIDIA Shader Execution Reordering NOT supported!
+[2026.12.16-07.04.52:440][  0]LogD3D12RHI: Display: Batched command list execution is disabled for async queues due to known bugs in the current driver.
+[2026.12.16-07.04.52:440][  0]LogRHI: Texture pool is 5849 MB (70% of 8356 MB)
+[2026.12.16-07.04.52:440][  0]LogD3D12RHI: Async texture creation enabled
+[2026.12.16-07.04.52:440][  0]LogD3D12RHI: RHI has support for 64 bit atomics
+[2026.12.16-07.04.52:451][  0]LogVRS: Current RHI supports per-draw and screenspace Variable Rate Shading
+[2026.12.16-07.04.52:454][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="D3D12"
+[2026.12.16-07.04.52:454][  0]LogCsvProfiler: Display: Metadata set : rhiname="D3D12"
+[2026.12.16-07.04.52:454][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+[2026.12.16-07.04.52:454][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+[2026.12.16-07.04.52:454][  0]LogInit: Initializing FReadOnlyCVARCache
+[2026.12.16-07.04.52:463][  0]LogRendererCore: Ray tracing is disabled. Reason: disabled through project setting (r.RayTracing=0).
+[2026.12.16-07.04.52:464][  0]LogShaderLibrary: Display: Using IoDispatcher for shader code library Global. Total 8022 unique shaders.
+[2026.12.16-07.04.52:464][  0]LogShaderLibrary: Display: Cooked Context: Using Shared Shader Library Global
+[2026.12.16-07.04.52:464][  0]LogShaderLibrary: Display: Logical shader library 'Global' has been created as a monolithic library
+[2026.12.16-07.04.52:464][  0]LogTemp: Display: Clearing the OS Cache
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: --- StereoAspects begin ---
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: Platform=PCD3D_SM6 (49)
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: bInstancedStereo = 0
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: bMobilePlatform = 0
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: bMobilePostprocessing = 1
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: bMobileMultiView = 0
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: bMultiViewportCapable = 1
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: bInstancedStereoNative = 0
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: ---
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: bMobileMultiViewCoreSupport = 0
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: bMobileMultiViewNative = 0
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: bMobileMultiViewFallback = 0
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: ---
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: bInstancedMultiViewportEnabled = 0
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: bInstancedStereoEnabled = 0
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: bMobileMultiViewEnabled = 0
+[2026.12.16-07.04.52:475][  0]LogInit: FStereoShaderAspects: --- StereoAspects end ---
+[2026.12.16-07.04.52:489][  0]LogInit: XR: Instanced Stereo Rendering is Disabled
+[2026.12.16-07.04.52:489][  0]LogInit: XR: MultiViewport is Disabled
+[2026.12.16-07.04.52:489][  0]LogInit: XR: Mobile Multiview is Disabled
+[2026.12.16-07.04.52:509][  0]LogSlate: Using FreeType 2.10.0
+[2026.12.16-07.04.52:509][  0]LogSlate: SlateFontServices - WITH_FREETYPE: 1, WITH_HARFBUZZ: 1
+[2026.12.16-07.04.52:548][  0]LogShaderLibrary: Display: Using IoDispatcher for shader code library UnrealAA. Total 1796 unique shaders.
+[2026.12.16-07.04.52:548][  0]LogShaderLibrary: Display: Cooked Context: Using Shared Shader Library UnrealAA
+[2026.12.16-07.04.52:548][  0]LogShaderLibrary: Display: Logical shader library 'UnrealAA' has been created as a monolithic library
+[2026.12.16-07.04.52:548][  0]LogRHI: Could not open FPipelineCacheFile: ../../../UnrealAA/Content/PipelineCaches/Windows/UnrealAA_PCD3D_SM6.stable.upipelinecache
+[2026.12.16-07.04.52:548][  0]LogRHI: Could not open FPipelineCacheFile: ../../../UnrealAA/Content/PipelineCaches/Windows/UnrealAA_PCD3D_SM6.stable.upipelinecache
+[2026.12.16-07.04.52:548][  0]LogShaderLibrary: Display: Tried to open again shader library 'UnrealAA', but could not find new components for it (existing components: 1).
+[2026.12.16-07.04.52:548][  0]LogRHI: Could not open FPipelineCacheFile: ../../../UnrealAA/Content/PipelineCaches/Windows/UnrealAA_PCD3D_SM6.stable.upipelinecache
+[2026.12.16-07.04.52:548][  0]LogInit: Using OS detected language (en-US).
+[2026.12.16-07.04.52:549][  0]LogInit: Using OS detected locale (en-US).
+[2026.12.16-07.04.52:549][  0]LogTextLocalizationManager: No localization for 'en-US' exists, so 'en' will be used for the language.
+[2026.12.16-07.04.52:549][  0]LogTextLocalizationManager: No localization for 'en-US' exists, so 'en' will be used for the locale.
+[2026.12.16-07.04.52:549][  0]LogSlate: FontCache flush requested. Reason: Culture for localization was changed
+[2026.12.16-07.04.52:549][  0]LogSlate: FontCache flush requested. Reason: Culture for localization was changed
+[2026.12.16-07.04.52:550][  0]LogAssetRegistry: FAssetRegistry took 0.0003 seconds to start up
+[2026.12.16-07.04.52:711][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+[2026.12.16-07.04.52:713][  0]LogFilePackageStore: Updated: NewPackages=19396, OldPackages=0, TotalPackages=19396
+[2026.12.16-07.04.52:718][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.12.16-07.04.52:718][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.12.16-07.04.52:721][  0]LogDeviceProfileManager: Active device profile: [00007FF42AB61800][000001F75F3A9250 66] Windows
+[2026.12.16-07.04.52:721][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="Windows"
+[2026.12.16-07.04.52:767][  0]LogShaderLibrary: Warning: Spent 1.55 ms in a blocking wait for shader preload, NumRefs: 1, FramePreloadStarted: 1, CurrentFrame: 1
+[2026.12.16-07.04.52:876][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.16-07.04.52:886][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.12.16-07.04.52:889][  0]LogPackageLocalizationCache: Processed 62 localized package path(s) for 1 prioritized culture(s) in 0.000275 seconds
+[2026.12.16-07.04.52:893][  0]LogStats: UGameplayTagsManager::InitializeManager -  0.000 s
+[2026.12.16-07.04.52:943][  0]LogConfig: Applying CVar settings from Section [/Script/NNEDenoiser.NNEDenoiserSettings] File [Engine]
+[2026.12.16-07.04.52:949][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.16-07.04.52:966][  0]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: NetActorFactory name: NetActorFactory id: 0
+[2026.12.16-07.04.52:966][  0]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: NetSubObjectFactory name: NetSubObjectFactory id: 1
+[2026.12.16-07.04.52:968][  0]LogMoviePlayer: Initializing movie player
+[2026.12.16-07.04.52:974][  0]LogNiagaraDebuggerClient: Niagara Debugger Client Initialized | Session: B27D330BDD58479C8000000000001700 | Instance: 386776A047B53FC6C1868880625D06B9 (MORNINGSTAR-49608).
+[2026.12.16-07.04.52:986][  0]LogNNERuntimeORT: Available graphics and compute adapters:
+[2026.12.16-07.04.52:986][  0]LogNNERuntimeORT: Selecting NPU adapter: NVIDIA GeForce RTX 3080
+[2026.12.16-07.04.52:986][  0]LogNNERuntimeORT: MakeRuntimeORTDml:
+[2026.12.16-07.04.52:986][  0]LogNNERuntimeORT:   DirectML:  yes
+[2026.12.16-07.04.52:986][  0]LogNNERuntimeORT:   RHI D3D12: yes
+[2026.12.16-07.04.52:986][  0]LogNNERuntimeORT:   D3D12:     yes
+[2026.12.16-07.04.52:986][  0]LogNNERuntimeORT:   NPU:       yes
+[2026.12.16-07.04.52:986][  0]LogNNERuntimeORT: Interface availability:
+[2026.12.16-07.04.52:986][  0]LogNNERuntimeORT:   GPU: yes
+[2026.12.16-07.04.52:986][  0]LogNNERuntimeORT:   RDG: yes
+[2026.12.16-07.04.52:986][  0]LogNNERuntimeORT:   NPU: yes
+[2026.12.16-07.04.52:986][  0]LogNNERuntimeORT: Available graphics and compute adapters:
+[2026.12.16-07.04.52:986][  0]LogNNERuntimeORT: Selecting NPU adapter: NVIDIA GeForce RTX 3080
+[2026.12.16-07.04.53:016][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.12.16-07.04.53:017][  0]LogMetaSound: MetaSound Engine Initialized
+[2026.12.16-07.04.53:032][  0]LogAndroidPermission: UAndroidPermissionCallbackProxy::GetInstance
+[2026.12.16-07.04.53:048][  0]LogUObjectArray: 29796 objects as part of root set at end of initial load.
+[2026.12.16-07.04.53:048][  0]LogUObjectArray: 4 objects are not in the root set, but can never be destroyed because they are in the DisregardForGC set.
+[2026.12.16-07.04.53:048][  0]LogUObjectArray: CloseDisregardForGC: 29796/29796 objects in disregard for GC pool
+[2026.12.16-07.04.53:327][  0]LogEngine: Initializing Engine...
+[2026.12.16-07.04.53:354][  0]LogNetVersion: Set ProjectVersion to 0.03. Version Checksum will be recalculated on next use.
+[2026.12.16-07.04.53:354][  0]LogInit: Texture streaming: Enabled
+[2026.12.16-07.04.53:355][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.12.16-07.04.54:012][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world Untitled
+[2026.12.16-07.04.54:017][  0]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.12.16-07.04.54:017][  0]LogInit: Display: Game Engine Initialized.
+[2026.12.16-07.04.54:018][  0]LogNNEDenoiser: Ray Tracing is not enabled, therefore NNEDenoiser is not registered!
+[2026.12.16-07.04.54:025][  0]LogInit: Display: Starting Game.
+[2026.12.16-07.04.54:025][  0]LogGlobalStatus: UEngine::Browse Started Browse: "/Game/Maps/L12?Name=Player?WadLoad=NativeWadCampaignL12Review"
+[2026.12.16-07.04.54:025][  0]LogNet: Browse: /Game/Maps/L12?Name=Player?WadLoad=NativeWadCampaignL12Review
+[2026.12.16-07.04.54:025][  0]LogLoad: LoadMap: /Game/Maps/L12?Name=Player?WadLoad=NativeWadCampaignL12Review
+[2026.12.16-07.04.54:025][  0]LogWorld: BeginTearingDown for /Temp/Untitled_0
+[2026.12.16-07.04.54:025][  0]LogWorld: UWorld::CleanupWorld for Untitled, bSessionEnded=true, bCleanupResources=true
+[2026.12.16-07.04.54:025][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.16-07.04.54:031][  0]LogUObjectHash: Compacting FUObjectHashTables data took   0.81ms
+[2026.12.16-07.04.54:214][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world L12
+[2026.12.16-07.04.54:217][  0]LogLoad: Game class is 'NativeWadGameMode'
+[2026.12.16-07.04.54:294][  0]LogWorld: Bringing World /Game/Maps/L12.L12 up for play (max tick rate 0) at 2026.12.16-01.04.54
+[2026.12.16-07.04.54:298][  0]LogWorld: Bringing up level for play took: 0.080976
+[2026.12.16-07.04.54:305][  0]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.16-07.04.54:309][  0]LogLoad: Took 0.284689 seconds to LoadMap(/Game/Maps/L12)
+[2026.12.16-07.04.54:309][  0]LogGlobalStatus: UEngine::LoadMap Load map complete /Game/Maps/L12
+[2026.12.16-07.04.54:328][  0]LogSlate: Took 0.000696 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' (155K)
+[2026.12.16-07.04.54:329][  0]LogRHI: Display: ShaderPipelineCache: Paused Batching. 1
+[2026.12.16-07.04.54:329][  0]LogPakFile: AllPaks IndexSizes: DirectoryHashSize=32, PathHashSize=16, EntriesSize=32752, DirTreeIndexSize=174432, TotalSize=207232
+[2026.12.16-07.04.54:329][  0]LogRHI: Display: ShaderPipelineCache: Resumed Batching. 0
+[2026.12.16-07.04.54:329][  0]LogRHI: Display: ShaderPipelineCache: Batching Resumed.
+[2026.12.16-07.04.54:372][  0]LogInit: Display: Engine is initialized. Leaving FEngineLoop::Init()
+[2026.12.16-07.04.54:372][  0]LogLoad: (Engine Initialization) Total time: 4.15 seconds
+[2026.12.16-07.04.54:373][  0]LogInit: Adding external input plugin.
+[2026.12.16-07.04.54:377][  0]LogTemp: Display: Initialized cached source support for117 authored pickups from263 solid scenery records.
+[2026.12.16-07.04.54:379][  0]LogContentStreaming: Texture pool size now 1000 MB
+[2026.12.16-07.04.54:379][  0]LogCsvProfiler: Display: Metadata set : streamingpoolsizemb="1000"
+[2026.12.16-07.04.54:380][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.16-07.04.54:482][  0]LogRHI: Display: Encountered a new graphics PSO: 4244327328
+[2026.12.16-07.04.54:483][  0]LogRHI: Display: Encountered a new graphics PSO: 705690822
+[2026.12.16-07.04.54:483][  0]LogRHI: Display: Encountered a new graphics PSO: 160219027
+[2026.12.16-07.04.54:483][  0]LogRHI: Display: Encountered a new graphics PSO: 1813214286
+[2026.12.16-07.04.54:484][  0]LogRHI: Display: Encountered a new graphics PSO: 3998340595
+[2026.12.16-07.04.54:484][  0]LogRHI: Display: Encountered a new graphics PSO: 2681323088
+[2026.12.16-07.04.54:484][  0]LogRHI: Display: Encountered a new graphics PSO: 2658227933
+[2026.12.16-07.04.54:484][  0]LogRHI: Display: Encountered a new graphics PSO: 4208628807
+[2026.12.16-07.04.54:484][  0]LogRHI: Display: Encountered a new graphics PSO: 3824476886
+[2026.12.16-07.04.54:484][  0]LogRHI: Display: Encountered a new graphics PSO: 834665915
+[2026.12.16-07.04.54:485][  0]LogRHI: Display: Encountered a new graphics PSO: 2110643698
+[2026.12.16-07.04.54:485][  0]LogRHI: Display: Encountered a new graphics PSO: 147391968
+[2026.12.16-07.04.54:485][  0]LogRHI: Display: Encountered a new graphics PSO: 3283202619
+[2026.12.16-07.04.54:485][  0]LogRHI: Display: Encountered a new graphics PSO: 2336378202
+[2026.12.16-07.04.54:485][  0]LogRHI: Display: Encountered a new graphics PSO: 1638372711
+[2026.12.16-07.04.54:485][  0]LogRHI: Display: Encountered a new graphics PSO: 4087366115
+[2026.12.16-07.04.54:486][  0]LogRHI: Display: Encountered a new graphics PSO: 1004208946
+[2026.12.16-07.04.54:486][  0]LogRHI: Display: Encountered a new graphics PSO: 3540805760
+[2026.12.16-07.04.54:487][  0]LogRHI: Display: Encountered a new graphics PSO: 482174781
+[2026.12.16-07.04.54:488][  0]LogRHI: Display: Encountered a new graphics PSO: 2917786177
+[2026.12.16-07.04.54:488][  0]LogRHI: Display: Encountered a new graphics PSO: 877799743
+[2026.12.16-07.04.54:488][  0]LogRHI: Display: Encountered a new graphics PSO: 4109891773
+[2026.12.16-07.04.54:489][  0]LogRHI: Display: Encountered a new graphics PSO: 4251240980
+[2026.12.16-07.04.54:489][  0]LogRHI: Display: Encountered a new graphics PSO: 845140217
+[2026.12.16-07.04.54:489][  0]LogRHI: Display: Encountered a new graphics PSO: 2567597411
+[2026.12.16-07.04.54:490][  0]LogRHI: Display: Encountered a new graphics PSO: 3642771862
+[2026.12.16-07.04.54:490][  0]LogRHI: Display: Encountered a new graphics PSO: 951714545
+[2026.12.16-07.04.54:557][  0]LogRHI: Display: Encountered a new graphics PSO: 1159554010
+[2026.12.16-07.04.55:160][  0]LogSlate: Slate font cache was flushed
+[2026.12.16-07.04.55:161][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.16-07.04.55:161][  0]t.MaxFPS = "60"
+[2026.12.16-07.04.55:161][  0]LogTemp: Display: Enabled named controller tactics for an isolated earned-checkpoint diagnostic only; this run does not prove campaign continuity.
+[2026.12.16-07.04.55:163][  0]LogTrace: Display: Control listening on port 1985
+[2026.12.16-07.04.55:197][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L12.
+[2026.12.16-07.04.55:238][  1]LogSlate: Took 0.000588 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' (155K)
+[2026.12.16-07.04.55:243][  1]LogTemp: Display: Verified L12's original fifty summon owners; 0 released and all remaining owners valid.
+[2026.12.16-07.04.55:256][  2]LogRHI: Display: Encountered a new graphics PSO: 870707484
+[2026.12.16-07.04.55:256][  2]LogRHI: Display: Encountered a new graphics PSO: 980861877
+[2026.12.16-07.04.55:256][  2]LogRHI: Display: Encountered a new graphics PSO: 4115519832
+[2026.12.16-07.04.55:256][  2]LogRHI: Display: Encountered a new graphics PSO: 1578656962
+[2026.12.16-07.04.55:256][  2]LogRHI: Display: Encountered a new graphics PSO: 4138595354
+[2026.12.16-07.04.55:256][  2]LogRHI: Display: Encountered a new graphics PSO: 4241033875
+[2026.12.16-07.04.55:256][  2]LogRHI: Display: Encountered a new graphics PSO: 337535265
+[2026.12.16-07.04.55:256][  2]LogRHI: Display: Encountered a new graphics PSO: 3685707420
+[2026.12.16-07.04.55:256][  2]LogRHI: Display: Encountered a new graphics PSO: 1794894816
+[2026.12.16-07.04.55:256][  2]LogRHI: Display: Encountered a new graphics PSO: 4081066142
+[2026.12.16-07.07.14:063][328]LogRHI: Display: Encountered a new graphics PSO: 2128705413
+[2026.12.16-07.07.29:311][242]LogTemp: Display: L12 Walk 6 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 497 at 895.7 units; continuing the original route between casts, no kill claimed. HP 4114, MP 4120.
+[2026.12.16-07.07.29:323][243]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.07.29:323][243]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.07.29:338][244]LogRHI: Display: Encountered a new graphics PSO: 1063930896
+[2026.12.16-07.07.29:339][244]LogRHI: Display: Encountered a new graphics PSO: 700642516
+[2026.12.16-07.07.29:557][257]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.07.32:061][407]LogTemp: Display: L12 Walk 6 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 499 at 140.7 units; continuing the original route between casts, no kill claimed. HP 4143, MP 4087.
+[2026.12.16-07.07.32:074][408]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.07.32:074][408]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.07.32:075][408]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.07.35:061][587]LogTemp: Display: L12 Walk 7 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 499 at 308.4 units; continuing the original route between casts, no kill claimed. HP 4045, MP 3987.
+[2026.12.16-07.07.35:074][588]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.07.35:074][588]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.07.35:141][592]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.07.48:944][420]LogTemp: Display: Collected WAD item type 317. Count 1.
+[2026.12.16-07.07.48:949][420]LogTemp: Display: Verified the original L12 Cleric Rune 9.
+[2026.12.16-07.07.52:897][657]LogTemp: Display: WAD activity changed mana from 4086 to 3786 (authored drain 300).
+[2026.12.16-07.07.54:194][735]LogTemp: Display: Collected WAD item type 257. Count 1.
+[2026.12.16-07.07.54:200][735]LogTemp: Display: Verified the original L12 key.
+[2026.12.16-07.07.54:329][743]LogTemp: Display: WAD activity changed mana from 3786 to 3386 (authored drain 400).
+[2026.12.16-07.08.07:401][527]LogTemp: Display: L12 Walk 37 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 497 at 996.1 units; continuing the original route between casts, no kill claimed. HP 3533, MP 3584.
+[2026.12.16-07.08.07:414][528]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.08.07:414][528]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.08.07:682][544]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.08.08:683][604]LogTemp: Display: L12 Walk 37 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 498 at 189.8 units; continuing the original route between casts, no kill claimed. HP 3533, MP 3484.
+[2026.12.16-07.08.08:697][605]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.16-07.08.11:018][744]LogTemp: Display: L12 Walk 37 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 497 at 372.6 units; continuing the original route between casts, no kill claimed. HP 3337, MP 3434.
+[2026.12.16-07.08.11:031][745]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.08.11:031][745]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.08.11:048][746]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.08.11:767][789]LogTemp: Display: L12 Walk 38 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 498 at 544.6 units; continuing the original route between casts, no kill claimed. HP 3239, MP 3334.
+[2026.12.16-07.08.11:781][790]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.08.11:781][790]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.08.11:915][798]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.08.14:018][924]LogTemp: Display: L12 Walk 38 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 497 at 266.1 units; continuing the original route between casts, no kill claimed. HP 2756, MP 3300.
+[2026.12.16-07.08.14:031][925]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.08.14:032][925]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.08.14:049][926]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.08.16:969][101]LogTemp: Display: L12 Walk 41 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 496 at 405.4 units; continuing the original route between casts, no kill claimed. HP 2756, MP 3200.
+[2026.12.16-07.08.16:982][102]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.08.16:982][102]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.08.17:082][108]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.08.18:652][202]LogTemp: Display: L12 Walk 43 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 495 at 204.8 units; continuing the original route between casts, no kill claimed. HP 2756, MP 3100.
+[2026.12.16-07.08.18:665][203]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.08.18:665][203]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.08.18:715][206]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.08.19:081][228]LogTemp: Display: Collected WAD item type 801. Count 9.
+[2026.12.16-07.08.19:085][228]LogTemp: Display: Verified L12's healing potion before the key door.
+[2026.12.16-07.08.21:715][386]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.16-07.08.21:715][386]LogTemp: Display: Cast Rejuvenate. Mana 3016 -> 2016, health 2097 -> 2597.
+[2026.12.16-07.08.21:769][389]LogTemp: Display: L12 Walk 49 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 495 at 115.0 units; continuing the original route between casts, no kill claimed. HP 2597, MP 1966.
+[2026.12.16-07.08.21:782][390]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.08.21:782][390]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.08.21:800][391]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.08.22:516][434]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-07.08.23:516][494]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.16-07.08.23:519][494]LogTemp: Display: Verified L12's timed plate raises the passage floor.
+[2026.12.16-07.08.24:769][569]LogTemp: Display: L12 Walk 53 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 495 at 218.9 units; continuing the original route between casts, no kill claimed. HP 2546, MP 1932.
+[2026.12.16-07.08.24:782][570]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.08.24:782][570]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.08.24:834][573]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.08.28:100][769]LogTemp: Display: Ran imported WAD script activity 7.
+[2026.12.16-07.08.33:517][ 94]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.16-07.08.35:769][229]LogTemp: Display: Ran imported WAD script activity 5.
+[2026.12.16-07.08.38:773][409]LogTemp: Display: Verified L12's lower corridor opens the descent.
+[2026.12.16-07.08.54:171][333]LogTemp: Display: Ran imported WAD script activity 12.
+[2026.12.16-07.08.55:672][423]LogTemp: Display: Launched WAD script missile 4005 from X=-2727.000 Y=3606.000 Z=-550.000.
+[2026.12.16-07.08.56:004][443]LogTemp: Display: WAD spell feedback sound9102 volume255 area1 bytes12987.
+[2026.12.16-07.09.02:537][835]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.16-07.09.02:554][836]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.16-07.09.02:554][836]LogTemp: Display: Cast Insulate for 1000 mana.
+[2026.12.16-07.09.06:923][ 98]LogTemp: Display: Ran imported WAD script activity 11.
+[2026.12.16-07.09.06:923][ 98]LogTemp: Display: Launched WAD script missile 4016 from X=-3450.000 Y=3607.000 Z=-630.000.
+[2026.12.16-07.09.08:392][186]LogTemp: Display: Exiguus combat: boss health 10000, player health 1711, distance 127.8. Player V(X=-3369.88, Y=3600.00, Z=-570.85), boss V(X=-3497.62, Y=3601.66, Z=-537.98), ready item 0, weapon -1.
+[2026.12.16-07.09.08:393][186]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.16-07.09.08:393][186]LogTemp: Display: Campaign combat resources: map 12, point 98, mana 719, runes [589], inventory open 0, blocking enemy None.
+[2026.12.16-07.09.08:394][186]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3433.880 Y=3600.000.
+[2026.12.16-07.09.08:394][186]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.09.08:394][186]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.09.08:394][186]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.09.08:394][186]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.09.08:394][186]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.09.08:394][186]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.09.08:394][186]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.09.08:394][186]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.09.08:394][186]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.09.08:394][186]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.09.08:394][186]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.09.08:409][187]LogTemp: Display: L12 Walk 98 retraces 1 recorded grounded combat samples from V(X=-3370.43, Y=3600.00, Z=-570.85) toward V(X=-3369.88, Y=3600.00, Z=-570.85); pending goal V(X=-3520.00, Y=3600.00).
+[2026.12.16-07.09.08:424][188]LogTemp: Display: Launched WAD script missile 4005 from X=-2802.000 Y=3686.000 Z=-630.000.
+[2026.12.16-07.09.08:424][188]LogTemp: Display: Launched WAD script missile 4005 from X=-2802.000 Y=3523.000 Z=-630.000.
+[2026.12.16-07.09.08:438][189]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.16-07.09.08:438][189]LogTemp: Display: Used WAD item 362. Health 1711 -> 1711, food 1120 -> 1120.
+[2026.12.16-07.09.08:505][193]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.16-07.09.08:505][193]LogTemp: Display: Cast Rejuvenate. Mana 2669 -> 1669, health 1711 -> 2211.
+[2026.12.16-07.09.08:559][196]LogTemp: Display: L12 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 111.9 units; continuing the original route between casts, no kill claimed. HP 2211, MP 1619.
+[2026.12.16-07.09.08:572][197]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.09.08:572][197]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.09.08:576][197]LogTemp: Display: L12 Walk 98 retraces 2 recorded grounded combat samples from V(X=-3374.46, Y=3600.00, Z=-570.85) toward V(X=-3372.47, Y=3600.00, Z=-570.85); pending goal V(X=-3520.00, Y=3600.00).
+[2026.12.16-07.09.08:589][198]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.09.08:610][199]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.09.08:610][199]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.09.08:610][199]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.09.08:610][199]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.09.08:610][199]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.09.08:610][199]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.09.08:610][199]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.09.08:610][199]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.09.09:189][234]LogTemp: Display: WAD activity changed mana from 1519 to 1119 (authored drain 400).
+[2026.12.16-07.09.09:192][234]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.09.09:192][234]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.09.09:192][234]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.09.09:192][234]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.09.09:192][234]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.09.09:192][234]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.09.09:192][234]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.09.09:193][234]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.09.09:221][236]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.16-07.09.09:221][236]LogTemp: Display: Used WAD item 801. Health 1819 -> 4319, food 1120 -> 1120.
+[2026.12.16-07.09.09:226][236]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.09.09:226][236]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.09.09:226][237]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.09.09:226][237]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.09.09:274][239]LogTemp: Display: WAD spell feedback sound6014 volume255 area0 bytes31082.
+[2026.12.16-07.09.09:274][239]LogTemp: Display: WAD Paladin reached level 6. XP 312307, next 482000, max health 4940, max mana 4660.
+[2026.12.16-07.09.09:274][239]LogTemp: Display: WAD melee hit: raw damage 341, critical=0.
+[2026.12.16-07.09.09:609][259]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3406.862 Y=3598.661.
+[2026.12.16-07.09.09:976][281]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3431.967 Y=3599.096.
+[2026.12.16-07.09.10:140][291]LogTemp: Display: WAD melee hit: raw damage 356, critical=0.
+[2026.12.16-07.09.10:475][311]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3446.676 Y=3599.197.
+[2026.12.16-07.09.10:843][332]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3551.770 Y=3663.801.
+[2026.12.16-07.09.11:029][344]LogTemp: Display: WAD melee hit: raw damage 483, critical=0.
+[2026.12.16-07.09.11:631][380]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3548.178 Y=3645.385.
+[2026.12.16-07.09.11:896][396]LogTemp: Display: WAD melee hit: raw damage 510, critical=0.
+[2026.12.16-07.09.12:231][416]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3548.523 Y=3624.236.
+[2026.12.16-07.09.12:698][444]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3549.039 Y=3593.730.
+[2026.12.16-07.09.12:779][449]LogTemp: Display: WAD melee hit: raw damage 842, critical=1.
+[2026.12.16-07.09.13:114][469]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3549.062 Y=3582.310.
+[2026.12.16-07.09.13:398][486]LogTemp: Display: Exiguus combat: boss health 7468, player health 4354, distance 86.8. Player V(X=-3549.06, Y=3587.37, Z=-538.92), boss V(X=-3567.10, Y=3502.43, Z=-521.97), ready item 204, weapon 204.
+[2026.12.16-07.09.13:398][486]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.16-07.09.13:398][486]LogTemp: Display: Campaign combat resources: map 12, point 98, mana 1197, runes [25], inventory open 0, blocking enemy NativeWadGuardian_0.
+[2026.12.16-07.09.13:582][497]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3549.948 Y=3551.867.
+[2026.12.16-07.09.13:663][502]LogTemp: Display: WAD melee hit: raw damage 326, critical=0.
+[2026.12.16-07.09.14:350][543]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3555.737 Y=3520.738.
+[2026.12.16-07.09.14:546][555]LogTemp: Display: WAD melee hit: raw damage 427, critical=0.
+[2026.12.16-07.09.14:866][574]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3564.703 Y=3507.712.
+[2026.12.16-07.09.15:332][602]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3569.733 Y=3471.787.
+[2026.12.16-07.09.15:430][608]LogTemp: Display: WAD melee hit: raw damage 540, critical=0.
+[2026.12.16-07.09.15:865][634]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3571.268 Y=3452.863.
+[2026.12.16-07.09.16:249][657]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3583.602 Y=3433.246.
+[2026.12.16-07.09.16:313][661]LogTemp: Display: WAD melee hit: raw damage 553, critical=0.
+[2026.12.16-07.09.16:632][680]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3588.661 Y=3427.812.
+[2026.12.16-07.09.16:966][700]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3590.735 Y=3399.355.
+[2026.12.16-07.09.17:196][714]LogTemp: Display: WAD melee hit: raw damage 558, critical=0.
+[2026.12.16-07.09.17:249][717]LogTemp: Display: L12 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 581 at 31.3 units; continuing the original route between casts, no kill claimed. HP 3962, MP 1197.
+[2026.12.16-07.09.17:261][718]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.16-07.09.17:532][734]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3600.620 Y=3387.246.
+[2026.12.16-07.09.17:850][753]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3602.369 Y=3358.652.
+[2026.12.16-07.09.17:998][762]LogTemp: Display: L12 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 79.3 units; continuing the original route between casts, no kill claimed. HP 3962, MP 1147.
+[2026.12.16-07.09.18:011][763]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.09.18:012][763]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.09.18:013][763]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.09.18:016][763]LogTemp: Display: L12 Walk 98 retraces 222 recorded grounded combat samples from V(X=-3602.37, Y=3365.11, Z=-570.85) toward V(X=-3602.37, Y=3365.82, Z=-570.85); pending goal V(X=-3520.00, Y=3600.00).
+[2026.12.16-07.09.18:232][776]LogTemp: Display: L12 Walk 98 return collision: from V(X=-3602.08, Y=3370.61, Z=-570.85) tail V(X=-3600.60, Y=3381.36, Z=-570.85) distance 10.85; hit NativeWadGuardian_24 component CollisionCylinder at V(X=-3598.52, Y=3383.93, Z=-566.18), hit distance 3.83, velocity V(0), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.16-07.09.18:232][776]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(0), capsule 10.00/27.00.
+[2026.12.16-07.09.18:232][776]LogTemp: Display: Return full tail to V(X=-3600.60, Y=3381.36, Z=-570.85): hit NativeWadGuardian_24 component CollisionCylinder distance 3.829 penetrating 0 depth 0.000, point V(X=-3598.52, Y=3383.93, Z=-566.18) normal V(X=-0.30, Y=-0.95), center V(X=-3593.96, Y=3398.22, Z=-559.85) extent V(X=19.13, Y=19.13, Z=38.00).
+[2026.12.16-07.09.18:232][776]LogTemp: Display: Return full ahead to V(X=-3597.71, Y=3402.31, Z=-570.85): hit NativeWadGuardian_24 component CollisionCylinder distance 3.829 penetrating 0 depth 0.000, point V(X=-3598.52, Y=3383.93, Z=-566.18) normal V(X=-0.30, Y=-0.95), center V(X=-3593.96, Y=3398.22, Z=-559.85) extent V(X=19.13, Y=19.13, Z=38.00).
+[2026.12.16-07.09.18:232][776]LogTemp: Display: Return full goal to V(X=-3520.00, Y=3600.00, Z=-570.85): hit NativeWadGuardian_24 component CollisionCylinder distance 3.788 penetrating 0 depth 0.000, point V(X=-3598.06, Y=3383.79, Z=-566.18) normal V(X=-0.27, Y=-0.96), center V(X=-3593.96, Y=3398.22, Z=-559.85) extent V(X=19.13, Y=19.13, Z=38.00).
+[2026.12.16-07.09.18:232][776]LogTemp: Display: L12 Walk 98 fights physically blocking return creature NativeWadGuardian_24, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.16-07.09.18:232][776]LogTemp: Display: L12 Walk 98 retrace interrupted by actual close attacker NativeWadGuardian_24; recording its walked branch.
+[2026.12.16-07.09.18:398][786]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 3962, distance 48.9. Player V(X=-3607.76, Y=3351.31, Z=-570.85), boss V(X=-3593.96, Y=3398.22, Z=-546.55), ready item 204, weapon 204.
+[2026.12.16-07.09.18:398][786]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_24. Strafe 0.
+[2026.12.16-07.09.18:398][786]LogTemp: Display: Campaign combat resources: map 12, point 98, mana 1047, runes [25], inventory open 0, blocking enemy NativeWadGuardian_24.
+[2026.12.16-07.09.18:749][807]LogTemp: Display: L12 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 79 at 273.4 units; continuing the original route between casts, no kill claimed. HP 3962, MP 1047.
+[2026.12.16-07.09.18:762][808]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.09.18:762][808]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.09.18:829][812]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.09.18:964][820]LogTemp: Display: WAD melee hit: raw damage 621, critical=0.
+[2026.12.16-07.09.19:847][873]LogTemp: Display: WAD melee hit: raw damage 360, critical=0.
+[2026.12.16-07.09.20:730][926]LogTemp: Display: WAD melee hit: raw damage 1056, critical=1.
+[2026.12.16-07.09.21:614][979]LogTemp: Display: WAD melee hit: raw damage 752, critical=1.
+[2026.12.16-07.09.21:748][987]LogTemp: Display: L12 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 79 at 273.4 units; continuing the original route between casts, no kill claimed. HP 3997, MP 1025.
+[2026.12.16-07.09.21:762][988]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.09.21:762][988]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.09.21:829][992]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.09.22:498][ 32]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.16-07.09.22:498][ 32]LogTemp: Display: WAD melee hit: raw damage 482, critical=0.
+[2026.12.16-07.09.22:500][ 32]LogTemp: Display: L12 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 580 at 222.0 units; continuing the original route between casts, no kill claimed. HP 3997, MP 925.
+[2026.12.16-07.09.22:512][ 33]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.09.22:512][ 33]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.09.22:516][ 33]LogTemp: Display: L12 Walk 98 retraces 232 recorded grounded combat samples from V(X=-3604.48, Y=3326.46, Z=-570.85) toward V(X=-3604.80, Y=3326.92, Z=-570.85); pending goal V(X=-3520.00, Y=3600.00).
+[2026.12.16-07.09.22:563][ 36]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.09.27:515][333]LogTemp: Display: L12 Walk 98 retraces 166 recorded grounded combat samples from V(X=-3568.39, Y=3495.61, Z=-538.98) toward V(X=-3566.48, Y=3502.96, Z=-538.92); pending goal V(X=-3520.00, Y=3600.00).
+[2026.12.16-07.09.28:699][404]LogTemp: Display: L12 Walk 98 return collision: from V(X=-3558.86, Y=3514.54, Z=-538.98) tail V(X=-3555.78, Y=3524.39, Z=-538.92) distance 10.32; hit NativeWadGuardian_23 component CollisionCylinder at V(X=-3551.68, Y=3525.47, Z=-534.24), hit distance 3.24, velocity V(0), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.16-07.09.28:699][404]LogTemp: Display: Return movement support Sector_017_Floor on NativeWadLevel_0, friction 2, max speed 190.00, acceleration V(0), capsule 10.00/27.00.
+[2026.12.16-07.09.28:699][404]LogTemp: Display: Return full tail to V(X=-3555.78, Y=3524.39, Z=-538.98): hit NativeWadGuardian_23 component CollisionCylinder distance 3.239 penetrating 0 depth 0.000, point V(X=-3551.68, Y=3525.47, Z=-534.25) normal V(X=-0.62, Y=-0.78, Z=0.00), center V(X=-3542.36, Y=3537.22, Z=-527.85) extent V(X=16.39, Y=16.39, Z=38.00).
+[2026.12.16-07.09.28:699][404]LogTemp: Display: Return full ahead to V(X=-3549.30, Y=3545.08, Z=-538.98): hit NativeWadGuardian_23 component CollisionCylinder distance 3.239 penetrating 0 depth 0.000, point V(X=-3551.68, Y=3525.47, Z=-534.25) normal V(X=-0.62, Y=-0.78, Z=0.00), center V(X=-3542.36, Y=3537.22, Z=-527.85) extent V(X=16.39, Y=16.39, Z=38.00).
+[2026.12.16-07.09.28:699][404]LogTemp: Display: Return full goal to V(X=-3520.00, Y=3600.00, Z=-538.98): hit NativeWadGuardian_23 component CollisionCylinder distance 3.118 penetrating 0 depth 0.000, point V(X=-3551.49, Y=3525.32, Z=-534.25) normal V(X=-0.61, Y=-0.79, Z=0.00), center V(X=-3542.36, Y=3537.22, Z=-527.85) extent V(X=16.39, Y=16.39, Z=38.00).
+[2026.12.16-07.09.28:699][404]LogTemp: Display: L12 Walk 98 fights physically blocking return creature NativeWadGuardian_23, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.16-07.09.28:699][404]LogTemp: Display: L12 Walk 98 retrace interrupted by actual close attacker NativeWadGuardian_23; recording its walked branch.
+[2026.12.16-07.09.28:699][404]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 4032, distance 28.0. Player V(X=-3558.86, Y=3514.54, Z=-538.98), boss V(X=-3542.36, Y=3537.22, Z=-514.55), ready item 204, weapon 204.
+[2026.12.16-07.09.28:699][404]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_23. Strafe 0.
+[2026.12.16-07.09.28:699][404]LogTemp: Display: Campaign combat resources: map 12, point 98, mana 903, runes [25], inventory open 0, blocking enemy NativeWadGuardian_23.
+[2026.12.16-07.09.29:248][437]LogTemp: Display: WAD melee hit: raw damage 319, critical=0.
+[2026.12.16-07.09.30:131][490]LogTemp: Display: WAD melee hit: raw damage 652, critical=1.
+[2026.12.16-07.09.31:015][543]LogTemp: Display: WAD melee hit: raw damage 458, critical=0.
+[2026.12.16-07.09.31:897][596]LogTemp: Display: WAD melee hit: raw damage 698, critical=1.
+[2026.12.16-07.09.32:781][649]LogTemp: Display: WAD melee hit: raw damage 595, critical=0.
+[2026.12.16-07.09.33:664][702]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.16-07.09.33:664][702]LogTemp: Display: WAD melee hit: raw damage 908, critical=1.
+[2026.12.16-07.09.33:666][702]LogTemp: Display: L12 Walk 98 safely rejoins the same pending goal from V(X=-3578.34, Y=3487.77, Z=-538.98); discarding 169 combat samples without advancing the objective.
+[2026.12.16-07.09.36:846][893]LogTemp: Display: WAD generator 1000 released Electric Skeleton (1/50).
+[2026.12.16-07.09.37:232][916]LogTemp: Display: Ran imported WAD script activity 13.
+[2026.12.16-07.09.40:233][ 96]LogTemp: Display: Verified L12's boss chamber plate opens the Town Hall exit.
+[2026.12.16-07.09.43:147][271]LogTemp: Display: WAD generator 1000 released Electric Skeleton (2/50).
+[2026.12.16-07.09.43:750][307]LogTemp: Display: Exiguus combat: boss health 5064, player health 4137, distance 339.1. Player V(X=-3521.69, Y=3600.58, Z=-554.85), boss V(X=-3619.49, Y=3275.84, Z=-553.98), ready item 204, weapon 204.
+[2026.12.16-07.09.43:750][307]LogTemp: Display: Combat aim is blocked by None on None. Strafe 1.
+[2026.12.16-07.09.43:750][307]LogTemp: Display: Campaign combat resources: map 12, point 103, mana 1137, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-07.09.43:767][307]LogTemp: Display: L12 pursuit follows 2 checked walking points around the blocked melee line, next X=-3553.691 Y=3512.576.
+[2026.12.16-07.09.45:353][403]LogTemp: Display: WAD melee hit: raw damage 339, critical=0.
+[2026.12.16-07.09.46:237][456]LogTemp: Display: WAD melee hit: raw damage 501, critical=0.
+[2026.12.16-07.09.46:633][479]LogTemp: Display: L12 pursuit follows 3 checked walking points around the blocked melee line, next X=-3580.872 Y=3496.706.
+[2026.12.16-07.09.47:120][509]LogTemp: Display: WAD melee hit: raw damage 522, critical=0.
+[2026.12.16-07.09.47:352][522]LogTemp: Display: L12 pursuit follows 3 checked walking points around the blocked melee line, next X=-3584.538 Y=3503.657.
+[2026.12.16-07.09.47:943][557]LogTemp: Display: L12 pursuit follows 3 checked walking points around the blocked melee line, next X=-3584.610 Y=3546.303.
+[2026.12.16-07.09.48:014][562]LogTemp: Display: WAD melee hit: raw damage 471, critical=0.
+[2026.12.16-07.09.48:170][570]LogTemp: Display: L12 pursuit follows 4 checked walking points around the blocked melee line, next X=-3586.121 Y=3552.443.
+[2026.12.16-07.09.48:530][591]LogTemp: Display: L12 pursuit follows 4 checked walking points around the blocked melee line, next X=-3578.422 Y=3591.314.
+[2026.12.16-07.09.48:750][605]LogTemp: Display: Exiguus combat: boss health 5064, player health 3941, distance 323.1. Player V(X=-3576.45, Y=3590.30, Z=-538.85), boss V(X=-3620.69, Y=3270.29, Z=-553.98), ready item 204, weapon 204.
+[2026.12.16-07.09.48:750][605]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_112. Strafe 0.
+[2026.12.16-07.09.48:750][605]LogTemp: Display: Campaign combat resources: map 12, point 103, mana 1137, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-07.09.49:049][623]LogTemp: Display: WAD melee hit: raw damage 450, critical=0.
+[2026.12.16-07.09.49:915][675]LogTemp: Display: WAD melee hit: raw damage 960, critical=1.
+[2026.12.16-07.09.50:798][728]LogTemp: Display: WAD melee hit: raw damage 422, critical=0.
+[2026.12.16-07.09.51:683][781]LogTemp: Display: WAD melee hit: raw damage 523, critical=0.
+[2026.12.16-07.09.52:567][834]LogTemp: Display: WAD melee hit: raw damage 664, critical=1.
+[2026.12.16-07.09.52:631][838]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.16-07.09.53:262][874]LogTemp: Display: L12 pursuit follows 4 checked walking points around the blocked melee line, next X=-3604.722 Y=3597.253.
+[2026.12.16-07.09.53:767][905]LogTemp: Display: Exiguus combat: boss health 5064, player health 3290, distance 355.5. Player V(X=-3598.54, Y=3625.06, Z=-523.38), boss V(X=-3620.69, Y=3270.29, Z=-553.98), ready item 204, weapon 204.
+[2026.12.16-07.09.53:767][906]LogTemp: Display: Combat aim is blocked by None on None. Strafe -1.
+[2026.12.16-07.09.53:767][906]LogTemp: Display: Campaign combat resources: map 12, point 103, mana 640, runes [589], inventory open 0, blocking enemy None.
+[2026.12.16-07.09.54:265][934]LogTemp: Display: L12 pursuit follows 3 checked walking points around the blocked melee line, next X=-3623.372 Y=3545.033.
+[2026.12.16-07.09.55:099][985]LogTemp: Display: WAD generator 1000 released Electric Skeleton (3/50).
+[2026.12.16-07.09.55:886][ 32]LogTemp: Display: WAD melee hit: raw damage 1000, critical=1.
+[2026.12.16-07.09.56:769][ 85]LogTemp: Display: WAD melee hit: raw damage 602, critical=0.
+[2026.12.16-07.09.57:652][138]LogTemp: Display: WAD melee hit: raw damage 342, critical=0.
+[2026.12.16-07.09.58:536][191]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.16-07.09.58:536][191]LogTemp: Display: WAD melee hit: raw damage 519, critical=0.
+[2026.12.16-07.09.58:549][191]LogTemp: Display: L12 pursuit follows 2 checked walking points around the blocked melee line, next X=-3585.611 Y=3438.537.
+[2026.12.16-07.09.58:771][205]LogTemp: Display: Electric Skeleton combat: boss health 2020, player health 3129, distance 26.9. Player V(X=-3549.16, Y=3526.07, Z=-538.85), boss V(X=-3540.91, Y=3500.48, Z=-519.92), ready item 204, weapon 204.
+[2026.12.16-07.09.58:771][205]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_114. Strafe 0.
+[2026.12.16-07.09.58:771][205]LogTemp: Display: Campaign combat resources: map 12, point 103, mana 718, runes [589], inventory open 0, blocking enemy None.
+[2026.12.16-07.09.58:799][206]LogTemp: Display: L12 pursuit follows 2 checked walking points around the blocked melee line, next X=-3565.609 Y=3517.280.
+[2026.12.16-07.09.59:071][223]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.09.59:071][223]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.09.59:071][223]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.09.59:071][223]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.09.59:072][223]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.09.59:072][223]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.09.59:072][223]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.09.59:072][223]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.09.59:101][225]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.16-07.09.59:101][225]LogTemp: Display: Used WAD item 362. Health 2835 -> 2835, food 1112 -> 1112.
+[2026.12.16-07.09.59:118][226]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.16-07.09.59:134][227]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.16-07.09.59:151][228]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.16-07.09.59:151][228]LogTemp: Display: Cast Insulate for 1000 mana.
+[2026.12.16-07.09.59:154][228]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.09.59:154][228]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.09.59:154][228]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.09.59:154][228]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.09.59:154][228]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.09.59:154][228]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.09.59:154][228]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.09.59:154][228]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.09.59:154][228]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.09.59:154][228]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.09.59:154][228]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.09.59:154][229]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.09.59:184][230]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.16-07.09.59:184][230]LogTemp: Display: Used WAD item 362. Health 2835 -> 2835, food 1112 -> 1112.
+[2026.12.16-07.09.59:189][230]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.09.59:189][230]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.09.59:189][230]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.09.59:189][230]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.09.59:189][230]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.09.59:189][230]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.09.59:189][230]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.09.59:189][231]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.09.59:269][234]LogTemp: Display: L12 pursuit follows 2 checked walking points around the blocked melee line, next X=-3568.930 Y=3495.914.
+[2026.12.16-07.09.59:734][262]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3609.681 Y=3253.408.
+[2026.12.16-07.10.00:103][285]LogTemp: Display: WAD generator 1000 released Electric Skeleton (4/50).
+[2026.12.16-07.10.01:123][346]LogTemp: Display: WAD melee hit: raw damage 314, critical=0.
+[2026.12.16-07.10.02:007][399]LogTemp: Display: WAD melee hit: raw damage 579, critical=0.
+[2026.12.16-07.10.02:263][414]LogTemp: Display: L12 pursuit follows 2 checked walking points around the blocked melee line, next X=-3629.111 Y=3346.824.
+[2026.12.16-07.10.02:728][442]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3635.190 Y=3200.452.
+[2026.12.16-07.10.02:792][446]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.10.02:792][446]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.10.02:792][446]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.10.02:792][446]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.10.02:792][446]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.10.02:792][446]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.10.02:792][446]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.10.02:792][447]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.10.02:821][448]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.16-07.10.02:821][448]LogTemp: Display: Used WAD item 801. Health 2282 -> 4782, food 1111 -> 1111.
+[2026.12.16-07.10.02:825][448]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.10.02:825][448]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.10.02:825][449]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.10.02:825][449]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.10.03:558][492]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3649.791 Y=3187.937.
+[2026.12.16-07.10.03:774][505]LogTemp: Display: Exiguus combat: boss health 5064, player health 4782, distance 87.4. Player V(X=-3644.75, Y=3200.19, Z=-570.85), boss V(X=-3695.91, Y=3129.30, Z=-553.97), ready item 204, weapon 204.
+[2026.12.16-07.10.03:774][505]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.16-07.10.03:774][506]LogTemp: Display: Campaign combat resources: map 12, point 103, mana 2796, runes [589], inventory open 0, blocking enemy None.
+[2026.12.16-07.10.04:058][522]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3664.367 Y=3174.224.
+[2026.12.16-07.10.04:223][532]LogTemp: Display: WAD melee hit: raw damage 1166, critical=1.
+[2026.12.16-07.10.04:559][552]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3673.188 Y=3166.165.
+[2026.12.16-07.10.04:841][569]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3686.722 Y=3155.743.
+[2026.12.16-07.10.05:107][585]LogTemp: Display: WAD melee hit: raw damage 912, critical=1.
+[2026.12.16-07.10.05:109][585]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3700.779 Y=3146.423.
+[2026.12.16-07.10.05:492][608]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3713.474 Y=3149.747.
+[2026.12.16-07.10.05:859][630]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3738.250 Y=3147.004.
+[2026.12.16-07.10.05:989][638]LogTemp: Display: WAD melee hit: raw damage 890, critical=1.
+[2026.12.16-07.10.06:326][658]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3743.437 Y=3138.750.
+[2026.12.16-07.10.06:642][677]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3772.163 Y=3137.915.
+[2026.12.16-07.10.06:873][691]LogTemp: Display: WAD melee hit: raw damage 545, critical=0.
+[2026.12.16-07.10.07:210][711]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3791.233 Y=3137.300.
+[2026.12.16-07.10.07:576][733]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3816.292 Y=3136.220.
+[2026.12.16-07.10.07:757][744]LogTemp: Display: WAD melee hit: raw damage 393, critical=0.
+[2026.12.16-07.10.08:092][764]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3832.962 Y=3135.894.
+[2026.12.16-07.10.08:459][786]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3858.037 Y=3135.000.
+[2026.12.16-07.10.08:640][797]LogTemp: Display: WAD melee hit: raw damage 508, critical=0.
+[2026.12.16-07.10.08:775][805]LogTemp: Display: Exiguus combat: boss health 650, player health 4817, distance 75.2. Player V(X=-3858.71, Y=3134.73, Z=-570.85), boss V(X=-3933.71, Y=3129.25, Z=-553.98), ready item 204, weapon 204.
+[2026.12.16-07.10.08:775][805]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.16-07.10.08:775][805]LogTemp: Display: Campaign combat resources: map 12, point 103, mana 2874, runes [589], inventory open 0, blocking enemy None.
+[2026.12.16-07.10.08:992][818]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3874.712 Y=3134.731.
+[2026.12.16-07.10.09:342][839]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3899.800 Y=3134.002.
+[2026.12.16-07.10.09:523][850]LogTemp: Display: WAD melee hit: raw damage 491, critical=0.
+[2026.12.16-07.10.09:875][871]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3916.660 Y=3133.776.
+[2026.12.16-07.10.10:226][892]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3941.762 Y=3133.171.
+[2026.12.16-07.10.10:407][903]LogStreaming: Display: FlushAsyncLoading(64): 1 QueuedPackages, 0 AsyncPackages
+[2026.12.16-07.10.10:409][903]LogTemp: Display: Released source creature treasure: type 416, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.16-07.10.10:409][903]LogTemp: Display: Defeated the authored Exiguus.
+[2026.12.16-07.10.10:409][903]LogTemp: Display: WAD melee hit: raw damage 430, critical=0.
+[2026.12.16-07.10.10:671][919]LogTemp: Display: Collected WAD item type 955. Count 1.
+[2026.12.16-07.10.10:676][919]LogTemp: Display: L12 Orb collected; retracing 588 actual pickup samples to the original portal approach.
+[2026.12.16-07.10.10:676][919]LogTemp: Display: L12 Orb return: 588 samples, player V(X=-3975.82, Y=3131.40, Z=-570.85) goal X=-3975.268 Y=3131.426 distance 0.5533 velocity V(X=-33.15, Y=-1.78), capsule hit None on None distance 0.0000, grounded 1 inventory 0 paralysis 0.
+[2026.12.16-07.10.11:556][972]LogTemp: Display: WAD melee hit: raw damage 1198, critical=1.
+[2026.12.16-07.10.12:441][ 25]LogTemp: Display: WAD melee hit: raw damage 479, critical=0.
+[2026.12.16-07.10.13:325][ 78]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.16-07.10.13:325][ 78]LogTemp: Display: WAD melee hit: raw damage 569, critical=0.
+[2026.12.16-07.10.15:677][219]LogTemp: Display: L12 Orb return: 572 samples, player V(X=-3930.68, Y=3133.16, Z=-570.85) goal X=-3928.260 Y=3133.160 distance 2.4164 velocity V(X=15.12, Y=0.02), capsule hit None on None distance 0.0000, grounded 1 inventory 0 paralysis 0.
+[2026.12.16-07.10.15:726][222]LogTemp: Display: Electric Skeleton combat: boss health 2139, player health 4264, distance 28.5. Player V(X=-3930.24, Y=3133.16, Z=-570.85), boss V(X=-3904.40, Y=3145.20, Z=-546.55), ready item 204, weapon 204.
+[2026.12.16-07.10.15:726][222]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_114. Strafe 0.
+[2026.12.16-07.10.15:726][222]LogTemp: Display: Campaign combat resources: map 12, point 103, mana 2952, runes [589], inventory open 0, blocking enemy None.
+[2026.12.16-07.10.16:275][255]LogTemp: Display: WAD melee hit: raw damage 346, critical=0.
+[2026.12.16-07.10.17:159][308]LogTemp: Display: WAD melee hit: raw damage 437, critical=0.
+[2026.12.16-07.10.18:042][361]LogTemp: Display: WAD melee hit: raw damage 614, critical=0.
+[2026.12.16-07.10.18:926][414]LogTemp: Display: WAD melee hit: raw damage 322, critical=0.
+[2026.12.16-07.10.20:677][519]LogTemp: Display: L12 Orb return: 563 samples, player V(X=-3906.25, Y=3133.77, Z=-570.85) goal X=-3903.658 Y=3133.776 distance 2.5945 velocity V(X=16.23, Y=0.04), capsule hit None on None distance 0.0000, grounded 1 inventory 0 paralysis 0.
+[2026.12.16-07.10.25:679][819]LogTemp: Display: L12 Orb return: 532 samples, player V(X=-3824.66, Y=3135.88, Z=-570.85) goal X=-3822.300 Y=3135.894 distance 2.3579 velocity V(X=14.75, Y=0.11), capsule hit None on None distance 0.0000, grounded 1 inventory 0 paralysis 0.
+[2026.12.16-07.10.30:462][106]LogTemp: Display: L12 Orb return rejoins the original flat approach through a checked capsule corridor and step-height ground samples; 503 pickup samples remain until normal arrival, no objective advanced.
+[2026.12.16-07.10.30:679][119]LogTemp: Display: L12 Orb return: 503 samples, player V(X=-3730.21, Y=3167.06, Z=-570.85) goal X=-3520.000 Y=3600.000 distance 481.2767 velocity V(X=86.28, Y=169.28), capsule hit BoxComponent_103 on NativeWadLevel_0 distance 315.9813, grounded 1 inventory 0 paralysis 0.
+[2026.12.16-07.10.31:578][173]LogTemp: Display: Electric Skeleton combat: boss health 543, player health 3291, distance 90.3. Player V(X=-3655.31, Y=3320.78, Z=-570.85), boss V(X=-3598.09, Y=3390.67, Z=-546.55), ready item 204, weapon 204.
+[2026.12.16-07.10.31:578][173]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_114. Strafe 0.
+[2026.12.16-07.10.31:578][173]LogTemp: Display: Campaign combat resources: map 12, point 103, mana 3186, runes [589], inventory open 0, blocking enemy None.
+[2026.12.16-07.10.32:126][206]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.16-07.10.32:126][206]LogTemp: Display: WAD melee hit: raw damage 601, critical=0.
+[2026.12.16-07.10.37:626][536]LogTemp: Display: Ran imported WAD script activity 13.
+[2026.12.16-07.10.38:079][563]LogTemp: Display: Verified Exiguus drops the authored quest item 955 on defeat.
+[2026.12.16-07.10.38:146][567]LogTemp: Display: L12 Walk 104 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 80 at 629.6 units; continuing the original route between casts, no kill claimed. HP 3326, MP 3214.
+[2026.12.16-07.10.38:159][568]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.10.38:159][568]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.10.38:327][578]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.10.38:512][589]LogTemp: Display: Ran imported WAD script activity 200.
+[2026.12.16-07.10.38:512][589]LogTemp: Display: WAD activity teleported the player into sector 273 at X=2240.000 Y=2822.000 Z=29.000.
+[2026.12.16-07.10.38:512][589]LogTemp: Display: WAD activity teleported the player into sector 273 at X=2440.000 Y=3216.000 Z=29.000.
+[2026.12.16-07.10.38:512][589]LogTemp: Display: WAD activity teleported the player into sector 273 at X=2536.000 Y=2994.000 Z=29.000.
+[2026.12.16-07.10.38:512][589]LogTemp: Display: WAD activity teleported the player into sector 259 at X=2500.000 Y=2835.000 Z=-1.000.
+[2026.12.16-07.10.38:514][589]LogTemp: Display: Verified L12's chamber portal returns to the entrance tunnels.
+[2026.12.16-07.10.38:897][612]LogTemp: Display: L12 Walk 106 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 498 at 385.1 units; continuing the original route between casts, no kill claimed. HP 3326, MP 3114.
+[2026.12.16-07.10.38:909][613]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.10.38:909][613]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.10.39:010][619]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.10.39:646][657]LogTemp: Display: L12 Walk 106 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 497 at 535.1 units; continuing the original route between casts, no kill claimed. HP 3326, MP 3014.
+[2026.12.16-07.10.39:659][658]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.10.39:659][658]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.10.39:794][666]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.10.49:746][263]LogTemp: Display: Archived WAD level /Game/Maps/L12 on departure.
+[2026.12.16-07.10.49:746][263]LogTemp: Display: Entered WAD campaign form 20004.
+[2026.12.16-07.10.49:761][264]LogGlobalStatus: UEngine::Browse Started Browse: "/Game/Maps/WadTown?WadHealth=3396?WadMana=3069?WadFood=1103?WadWater=1456?WadXP=340462?WadReady=5?WadCasts=315?WadLevel=6?WadNextXP=482000?WadMaxHealth=4940?WadMaxMana=4660?WadPoison=0?WadParalysis=0.000000?WadAttributes=52,33,39,28,21,47?WadDefeated=0?WadClass=8?WadNameHex=43616D706169676E2050616C6164696E?WadCharacterSlot=0?WadFlightOwners=1?WadEffect14=9.390853?WadEffectPower14=1?WadObjectData=1;38;309:0:0,310:0:0,311:0:0,312:0:0,200:1:0,204:0:0,701:0:0,703:0:0,702:0:0,702:0:0,234:0:0,313:1:0,315:1:0,316:1:0,315:1:0,316:1:0,315:1:0,316:1:0,246:0:0,801:0:0,801:0:0,801:0:0,801:0:0,362:0:0,362:0:0,370:0:0,800:1:0,800:1:0,800:1:0,800:1:0,805:1:0,805:1:7,805:0:0,801:1:7,801:1:7,317:1:0,801:1:7,955:0:0?WadBagLayout=1,5,0,135~309,-1,-1,-1,-1,2~310,-1,-1,-1,-1,3~311,-1,-1,-1,-1,4~312,-1,-1,-1,-1,5~200,0,4,6,4,27~204,-1,-1,-1,-1,28~701,-1,-1,-1,-1,29~703,-1,-1,-1,-1,33~702,-1,-1,-1,-1,37~702,-1,-1,-1,-1,38~234,0,4,2,10,49~313,-1,-1,-1,-1,57~315,-1,-1,-1,-1,58~316,-1,-1,-1,-1,60~315,-1,-1,-1,-1,65~316,-1,-1,-1,-1,67~315,-1,-1,-1,-1,72~316,-1,-1,-1,-1,74~246,0,0,0,18,78~801,0,3,1,19,84~801,0,4,1,20,85~801,0,5,1,21,86~801,0,0,2,22,87~362,0,0,4,23,93~362,-1,-1,-1,23,-1~370,0,2,4,25,95~800,0,5,4,26,106~800,-1,-1,-1,26,-1~800,-1,-1,-1,26,-1~800,0,4,5,29,109~805,0,5,5,30,122~805,-1,-1,-1,30,-1~805,-1,-1,-1,30,-1~801,0,4,0,33,81~801,-1,-1,-1,33,-1~317,-1,-1,-1,-1,129~801,-1,-1,-1,33,-1~955,0,5,0,37,134?WadBagPage=0?WadOwnedEffects=1~spell:96,0,14,1,9.3908528015017509?WadMagicMap=1,0,72,0,1,8192~L10,1051,F428FF4B,42,48,49,52,58,59,72,80,81,84,89,92,94,95,99,103,106,111,112,114,115,118,120,135,139,141,142,145,148,149,160,161,162,167,168,170,171,172,173,174,175,177,178,180,183,185,188,190,205,206,211,212,213,214,217,218,219,220,223,228,229,230,239,244,245,246,251,252,253,254,258,259,261,263,265,266,267,268,269,270,271,273,275,276,277,278,279,280,281,282,283,284,286,287,288,289,291,295,296,299,300,301,302,303,305,307,308,309,310,311,320,321,324,325,326,327,328,329,371,374,398,419,421,428,475,476,480,483,484,485,486,488,489,492,495,498,499,500,501,502,509,511,512,513,520,531,534,541,568,579,581,583,587,588,589,591,594,597,633,638,639,640,688,691,694,698,703,704,768,783,787,816,818,819,821,823,828,834,835,853,855,860,873,878,879,880,882,883,884,886,887,888,889,890,894,895,896,899,900,911,913,915,916,919,921,922,926,927,928,929,930,931,933,934,1014,1041,1043,1044,1045,1047,1049~L12,1368,D2B82C9A,1,2,16,17,19,22,23,24,25,26,27,31,33,35,42,43,45,46,47,48,49,55,56,57,59,60,64,69,70,71,72,73,74,76,77,78,85,86,88,89,90,91,92,93,94,95,96,97,99,100,101,102,103,104,105,106,107,108,109,110,111,113,114,115,120,121,124,126,127,128,129,130,131,132,133,134,135,136,139,140,141,142,144,145,148,151,152,157,161,166,167,168,171,173,174,175,177,178,179,180,184,189,190,191,192,195,198,199,201,204,207,208,209,213,214,215,216,217,219,220,221,224,225,226,229,233,234,235,240,246,254,262,265,271,272,276,277,280,288,289,292,295,296,297,299,301,302,303,305,307,308,310,311,314,316,317,318,319,320,321,325,327,328,335,338,339,341,343,344,346,347,348,351,352,353,355,357,360,361,363,364,368,369,370,371,372,373,374,376,377,378,382,383,387,388,389,390,391,396,398,400,404,409,410,414,415,416,417,419,424,426,428,429,431,455,457,458,464,465,466,506,508,518,520,523,525,528,529,553,557,558,560,588,604,608,609,612,617,619,623,626,627,628,631,633,634,635,636,637,638,639,640,642,643,644,646,647,648,649,650,651,652,653,654,655,656,657,659,660,662,663,664,665,666,667,671,672,673,674,675,676,677,678,681,682,683,684,685,686,687,689,690,691,692,693,694,695,696,697,698,699,700,706,707,708,709,710,711,713,714,716,717,718,719,720,721,722,723,724,725,726,727,728,729,730,731,732,733,735,736,737,738,740,742,744,745,746,750,751,752,753,754,755,757,758,760,761,763,765,766,767,768,769,770,772,773,774,775,776,779,780,781,782,783,784,785,786,787,788,789,790,791,792,793,794,795,797,798,801,804,812,813,820,821,823,824,825,827,828,830,835,842,882,883,884,886,889,911,914,924,938,941,942,943,945,989,990,994,997,1008,1011,1012,1015,1016,1017,1034,1035,1037,1039,1040,1041,1046,1047,1048,1088,1090,1092,1093,1094,1099,1104,1106,1136,1138,1139,1159,1160,1161,1162,1174,1175,1213,1214,1222,1223,1224,1225,1234,1235,1237,1242,1243,1244,1246,1248,1249,1252,1253,1254,1255,1257,1258,1260,1261,1262,1263,1266,1268,1269,1272,1273,1274,1275,1276,1277,1278,1279,1280,1284,1285,1291,1292,1307,1309,1312,1317,1318,1319,1321,1336,1337,1341,1342,1344,1345,1346,1347,1352,1353,1355,1359,1360,1361,1363,1365~L151,271,75882AF9,0,1,2,3,14,22,23,24,28,29,30,31,32,33,34,36,37,40,41,42,46,47,48,54,55,56,61,64,66,67,70,72,79,80,82,83,85,86,91,92,94,95,97,98,99,100,102,104,105,106,107,109,110,111,112,113,114,115,117,119,120,121,122,123,124,125,126,127,128,129,130,133,134,135,136,137,138,139,141,142,143,144,145,146,147,148,152,154,155,157,158,160,161,162,163,164,165,166,172,174,175,176,177,180,185,188,190,191,194,195,196,198,199,200,211,212,216,217,222,235,236,238,241,242,243,244,245,246,247,248,249,250,251,252,253,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270~L152,306,66FD4719,0,2,4,6,7,8,9,10,12,13,14,15,16,17,18,19,22,23,25,26,27,29,30,31,32,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,52,54,55,57,58,59,60,61,62,63,64,65,66,68,69,70,71,72,74,76,77,80,81,82,83,84,86,87,88,89,90,91,93,94,96,97,98,99,100,101,103,105,106,107,109,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,133,134,135,136,137,138,139,142,147,149,151,152,153,154,155,156,159,160,162,163,164,165,168,169,170,172,173,174,177,178,179,180,181,182,185,186,191,192,198,199,203,210,224,226,228,231,232,234,235,236,237,238,239,240,241,242,243,244,245,249,250,251,254,255,256,262,263,264,266,268,269,271,274,275,277,278,288,289,290,291,292,298,300,301,303,304,305~L153,1340,AB4F17F1,21,22,57,59,63,65,66,67,68,69,73,74,75,76,79,80,81,82,83,84,88,93,95,99,103,104,111,132,133,134,135,142,143,144,150,153,154,159,160,161,162,163,168,169,170,171,173,174,175,180,183,184,185,187,189,190,192,193,195,196,197,198,199,200,201,202,203,205,206,207,208,209,212,213,216,222,224,225,227,228,230,238,241,298,302,303,305,306,307,308,309,310,311,313,314,315,318,322,327,330,334,335,336,337,338,339,340,341,343,346,347,348,349,350,351,352,353,354,363,381,382,383,393,396,397,413,416,417,420,422,431,432,469,472,478,480,494,495,496,497,498,503,504,505,510,512,513,514,515,516,522,523,547,548,549,550,551,553,556,558,559,560,571,575,576,577,579,581,583,592,593,594,595,596,598,599,600,604,605,606,608,609,612,613,616,619,620,622,624,626,628,632,634,635,636,637,641,642,646,647,648,651,653,655,656,664,673,674,676,678,681,683,685,687,688,689,690,693,694,695,698,699,701,703,704,707,708,712,713,715,716,720,721,722,723,724,725,728,729,730,731,732,736,738,750,752,753,756,765,766,767,771,772,799,800,801,805,807,808,810,811,812,816,817,818,819,822,823,824,828,831,839,843,857,859,866,875,880,881,884,917,927,929,938,939,941,951,960,1004,1021,1022,1023,1025,1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,1037,1038,1041,1042,1043,1048,1057,1062,1064,1071,1077,1080,1085,1086,1088,1094,1132,1140,1144,1145,1152,1153,1154,1155,1175,1179,1181,1183,1185,1186,1193,1208,1228,1257,1262,1266,1285,1288,1295,1297,1306,1323,1326,1327,1331,1336,1337,1338~L20,668,00EDDEB5,0,1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,23,24,25,26,28,29,31,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,58,59,60,61,63,65,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,85,86,87,88,89,90,91,92,93,94,96,97,98,99,102,104,105,106,107,108,109,110,111,112,113,114,116,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,138,140,145,146,147,148,149,150,151,152,153,154,155,156,159,160,161,162,164,165,167,168,169,170,174,176,177,178,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,198,201,202,203,204,205,207,208,209,210,211,212,214,219,221,222,223,224,226,227,232,238,241,242,246,247,249,251,252,254,259,267,270,272,273,274,275,276,277,279,280,281,283,284,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,307,310,311,312,313,317,319,320,321,322,323,324,325,326,327,329,330,331,332,333,337,340,343,344,346,347,350,351,352,353,354,356,357,359,360,362,363,364,366,367,369,370,372,373,374,375,376,377,378,379,381,382,383,384,385,386,388,390,392,393,394,396,397,398,399,400,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,418,422,423,426,435,438,441,444,445,446,447,448,449,450,451,452,453,454,455,457,458,459,461,462,463,464,466,467,468,472,474,482,483,484,485,486,489,490,491,492,493,495,496,498,499,500,502,503,504,505,506,507,508,509,510,511,512,513,514,518,519,521,522,527,529,530,531,533,535,537,538,540,541,542,543,545,547,548,550,552,553,554,555,556,557,558,559,561,563,564,565,566,568,569,571,573,574,576,577,578,579,580,581,582,583,584,585,586,587,590,592,602,607,610,611,612,613,614,615,619,621,634,636,663,664~L22,812,018F1A71,0,1,2,3,4,5,10,11,14,17,20,21,22,24,25,27,28,29,30,31,32,35,36,37,38,39,40,43,46,47,48,49,51,54,55,56,57,59,60,61,63,64,65,66,67,68,69,70,71,74,75,76,77,79,80,82,83,85,86,87,88,89,90,91,92,93,94,96,97,98,99,100,101,102,103,104,105,110,112,113,114,115,118,119,121,122,123,124,127,129,131,132,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,169,170,171,173,174,176,177,178,179,180,181,183,184,185,186,192,193,200,205,208,210,211,212,213,214,215,217,218,219,220,221,224,227,228,229,230,233,237,240,241,243,245,247,252,253,254,256,259,260,261,264,265,266,268,269,270,273,274,275,276,281,282,296,299,300,302,307,308,309,310,311,314,315,316,317,318,319,320,321,324,325,326,327,329,330,331,332,334,335,336,337,338,339,341,342,343,344,345,346,347,348,349,350,351,352,353,355,356,357,358,361,363,364,365,366,369,370,371,372,374,377,378,379,380,381,382,383,384,385,386,387,388,389,390,391,393,394,395,396,397,398,399,400,401,402,403,405,407,408,411,413,419,420,421,422,423,424,425,426,427,434,436,437,438,440,441,442,443,444,445,446,447,448,449,451,452,453,454,455,457,458,459,460,461,462,463,464,465,466,467,468,469,470,471,473,474,475,476,477,481,484,485,486,488,489,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,509,510,512,513,515,516,517,518,520,521,522,523,524,525,526,527,528,529,530,531,532,535,538,539,540,541,543,547,548,556,559,561,562,569,570,572,574,575,576,578,579,580,581,583,584,585,586,587,588,589,590,591,592,593,594,595,596,598,600,601,602,603,605,606,607,610,612,614,615,616,617,618,621,623,624,627,628,629,631,632,634,635,636,638,639,640,641,642,643,644,645,646,647,648,649,650,651,655,656,657,658,659,660,661,662,663,664,665,666,667,668,669,670,671,672,673,674,676,677,679,680,682,683,684,685,686,687,689,690,691,692,693,694,695,696,697,698,699,700,701,702,703,704,705,706,707,708,709,711,713,714,715,716,717,718,719,720,721,722,723,724,725,726,727,729,730,731,732,733,734,735,736,737,738,739,740,741,742,744,745,746,747,748,749,751,754,757,758,759,760,761,762,763,764,765,767,768,769,770,771,772,773,774,779,780,781,782,785,786,787,788,789,792,794,796,799,800,804,806,808,809,811~L231,1122,C7B07921,15,25,37,60,67,71,76,79,83,84,87,89,98,99,100,103,107,108,110,128,136,141,149,152,153,158,159,160,164,166,168,170,171,172,173,175,176,178,179,181,182,183,184,187,188,189,190,191,194,195,196,197,200,202,204,208,209,210,211,213,214,216,217,219,220,222,223,224,225,226,228,229,231,234,235,239,240,241,243,245,246,247,248,254,255,257,258,269,270,271,275,276,277,278,279,280,282,285,290,291,292,293,297,302,303,304,305,306,307,312,313,314,315,320,321,322,327,328,329,330,331,336,337,338,339,344,345,346,351,352,353,395,397,403,408,410,429,430,432,435,441,443,447,450,453,458,464,474,475,476,484,485,496,499,502,504,508,509,511,518,519,526,530,555,557,569,573,576,599,604,642,645,646,647,650,653,655,656,659,664,666,669,670,672,674,709,713,714,719,733,737,746,749,750,752,754,765,789,793,794,795,799,813,814,816,817,820,832,834,879,881,883,885,889,946,948,949,964,978,981,984,986,989,1013,1016,1020,1021,1042,1043,1045,1046,1047,1048,1049,1050,1052,1058,1078,1107,1114~L25,865,EEE80B87,0,1,3,28,30,31,33,35,36,38,39,41,42,43,45,46,48,49,51,56,57,58,60,61,62,63,64,65,66,67,68,69,70,71,73,74,75,76,77,80,81,82,83,88,89,117,118,119,120,121,124,125,128,130,131,132,141,142,153,154,155,156,158,159,160,161,162,164,165,167,169,171,176,177,178,179,181,182,183,184,189,200,204,206,241,247,260,261,262,263,264,265,266,267,268,272,275,278,280,286,294,299,308,314,315,316,318,319,320,325,326,331,332,345,346,348,351,352,353,354,355,356,358,359,360,362,363,365,366,367,368,369,370,373,374,375,376,377,378,379,380,382,383,397,404,405,406,407,409,410,411,413,414,415,419,420,422,423,425,428,429,431,433,434,435,440,444,447,452,453,454,455,458,459,460,462,464,467,468,469,470,471,472,474,475,477,478,479,480,481,484,486,487,488,489,490,493,495,499,502,503,504,506,507,508,509,510,511,513,514,516,517,518,519,521,522,523,525,526,527,528,529,531,533,534,537,539,541,542,543,546,547,551,552,554,556,557,559,560,561,562,563,564,565,566,567,568,570,571,572,574,575,576,578,579,580,581,584,585,586,591,596,613,614,620,621,623,625,627,629,631,633,634,649,651,655,660,661,665,670,671,672,676,677,678,682,691,692,694,695,696,697,702,703,704,705,707,708,709,711,712,715,716,722,727,728,730,731,732,734,736,737,739,740,742,743,745,748,751,752,755,756,758,760,761,767,768,774,775,776,781,783,784,785,786,787,789,790,792,798,799,801,802,804,806,808,811,814,815,816,818,819,822,827,828,829,830,831,832,837,838,840,841,843,845,851,852,853,855,856,859,861~L30,1186,3DEBF700,75,76,86,256,257,258,259,261,262,266,288,289,291,292,293,294,296,297,300,303,311,314,360,362,364,365,367,368,369,372,374,375,376,377,378,379,380,381,382,383,384,385,386,387,389,393,395,403,404,406,409,410,414,415,416,417,418,421,422,424,425,426,430,431,432,433,434,435,437,438,439,510,511,512,513,515,516,517,519,520,521,523,524,525,526,527,528,529,530,531,532,533,535,536,537,538,539,540,541,542,543,544,545,546,547,548,549,550,552,553,554,555,556,557,558,559,560,561,562,563,564,565,566,567,568,569,570,571,573,575,576,578,579,580,581,583,584,585,586,587,588,589,590,591,592,593,596,604,606,611,612,616,618,624,629,631,633,634,635,637,638,639,640,641,672,673,674,676,678,695,697,699,701,702,703,704,705,706,707,708,710,714,716,721,722,727,729,730,731,761,766,769,784,787,788,789,790,791,792,793,794,795,796,797,804,809,810,811,851,852,853,854,856,857,858,859,860,865,866,867,876,878,896,899,911,914,935,936,937,949,953,955,956,961,963,995,997,998,999,1000,1001,1002,1003,1004,1006,1027,1029,1033,1034,1035,1036,1038,1039,1040,1041,1042,1043,1044,1045,1046,1047,1048,1049,1050,1051,1052,1053,1054,1057,1058,1059,1060,1067,1068,1069,1070,1071,1072,1073,1074,1075,1077,1080,1081,1082,1083,1084,1085,1091,1093,1095,1097,1098,1099,1103,1105,1106,1107,1108,1109,1110,1112,1113,1114,1115,1116,1117,1118,1119,1120,1121,1123,1124,1125,1126,1127,1129,1130,1131,1132,1134,1135,1138,1139,1140,1141,1142,1143,1144,1146,1147,1148,1150,1151,1152,1154,1158,1161,1162,1163,1164,1165,1166,1167,1168,1171,1182,1183~L301,196,69E5A7F2,0,1,2,3,4,5,6,7,8,9,10,11,14,15,17,18,19,20,21,23,24,29,30,35,36,37,38,39,40,42,44,45,46,47,50,52,54,55,56,57,58,60,61,62,63,64,65,66,68,69,71,72,73,76,77,80,81,82,83,84,85,88,90,91,92,94,95,96,98,100,101,102,103,104,105,106,108,109,110,111,112,114,116,117,118,119,120,121,122,123,124,125,126,128,129,133,134,135,137,138,139,140,141,142,143,144,145,146,149,151,152,153,154,155,156,157,161,162,163,164,165,166,167,170,171,172,173,177,180,181,183,184,185,186,187,188,189,190,191,192,193,194,195~L31,746,02251E03,22,23,25,29,31,32,35,36,45,46,58,60,61,67,69,72,73,74,75,76,80,89,90,91,93,94,95,96,97,98,99,100,101,102,103,104,105,134,135,136,140,141,152,154,155,157,158,160,161,162,164,167,169,171,173,175,176,178,180,181,183,186,191,192,194,195,196,198,199,202,203,231,232,233,234,235,236,237,240,241,242,243,244,247,248,255,258,260,261,262,263,270,271,272,274,275,276,277,280,285,286,290,292,293,294,295,298,309,313,314,317,318,323,326,329,331,334,335,338,339,342,399,400,414,418,419,421,422,423,425,453,464,465,467,469,470,471,474,475,476,477,478,479,480,481,482,483,484,487,488,491,492,493,497,498,499,500,503,592,593,594,604,617,619,631,674,676,677,678,679,680,681,684,685,686,687,689,690,691,692,693,694,695,696,697,698,699,700,701,731,732,734,735,738~L34,915,0B098D5A,1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,21,23,26,27,30,31,33,34,35,36,37,42,44,46,47,49,50,51,58,60,62,63,64,65,67,68,69,70,71,72,76,77,79,80,81,82,83,87,88,89,91,92,93,95,96,97,98,100,101,106,109,111,113,115,117,122,124,125,126,127,128,129,130,132,135,137,140,141,159,172,189,190,191,192,194,196,197,199,200,201,202,203,204,206,207,210,211,212,213,214,216,218,226,229,230,231,233,234,235,236,237,238,239,245,246,250,251,253,256,264,266,267,268,269,271,272,273,299,301,302,303,304,305,306,307,308,312,315,316,317,319,320,322,323,327,328,329,331,334,335,336,339,342,343,345,346,348,349,351,354,355,359,360,363,365,366,368,373,374,377,378,379,380,383,384,386,389,392,393,394,395,398,399,400,401,404,405,406,407,409,410,412,413,416,417,418,419,423,424,425,427,428,429,432,433,434,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450,451,452,453,454,455,456,457,460,462,463,465,466,469,470,471,474,475,477,478,480,481,483,484,485,486,488,492,493,494,495,498,499,506,507,508,509,510,513,514,517,518,519,520,521,522,523,524,525,526,527,528,529,530,531,533,535,537,538,539,540,541,546,547,550,552,559,560,568,569,590,591,593,595,596,602,603,606,608,610,615,617,627,636,639,640,641,642,644,645,646,647,649,651,652,653,654,655,657,665,666,667,668,669,670,671,672,673,675,676,678,679,680,681,682,684,685,687,689,691,692,695,696,697,698,699,700,701,702,703,704,707,708,709,711,712,713,714,715,716,717,718,719,722,723,724,727,728,735,737,738,741,746,748,751,752,753,755,760,761,764,768,769,771,772,774,775,777,778,780,782,783,784,785,786,787,788,790,791,792,794,796,797,799,804,807,808,811,812,813,814,815,816,819,820,821,822,823,824,825,827,828,832,833,834,835,837,838,840,842,843,846,848,849,850,851,852,854,855,856,857,858,859,860,861,863,864,865,866,868,871,872,873,875,876,877,879,880,881,887,888,903,906,907,908,910,912,914~L531,137,43B37024,0,1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31,32,34,35,37,38,39,40,41,42,44,45,46,47,48,49,51,52,53,54,55,56,57,58,59,61,62,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,81,82,83,84,85,87,88,89,90,91,92,93,94,95,96,97,98,99,101,102,103,104,105,107,108,109,110,113,114,115,116,117,120,121,123,124,127,131,132,134,136~L60,1276,A98A946D,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,22,24,26,35,36,37,38,39,40,41,42,43,44,45,46,48,49,50,51,52,53,56,57,58,67,71,87,91,93,97,104,114,115,116,119,120,121,124,128,129,130,131,132,134,135,136,138,140,141,142,143,144,145,147,149,151,154,158,159,160,161,165,166,167,170,172,174,179,180,181,184,185,189,193,195,196,197,201,202,203,204,206,208,210,211,213,226,242,243,244,278,279,280,285,341,345,346,347,349,350,351,356,357,358,362,363,364,366,367,368,369,370,371,372,374,375,376,377,378,379,380,381,382,383,384,422,432,435,438,442,447,450,452,453,489,492,497,498,499,500,501,502,503,507,511,524,526,528,537,538,539,540,541,542,543,545,548,550,551,552,553,555,556,557,558,559,566,567,571,572,573,580,583,584,591,594,595,596,597,598,599,600,601,603,604,605,606,608,609,612,613,614,615,616,617,618,619,621,622,623,624,634,637,639,640,641,642,643,644,648,649,650,651,656,657,659,662,663,664,667,670,671,672,673,674,675,676,680,687,688,689,690,691,694,695,696,697,699,700,702,703,704,705,706,707,708,709,710,711,712,713,715,717,718,719,720,721,722,723,724,727,729,731,732,733,734,735,736,738,740,742,745,746,747,748,749,750,751,754,755,756,757,758,759,760,761,762,763,764,765,766,767,768,769,771,772,773,775,776,777,778,780,781,782,783,784,785,786,789,792,794,796,797,798,799,800,801,802,803,804,805,806,807,808,810,811,812,813,815,817,818,819,820,821,822,824,826,827,828,829,830,831,832,833,834,835,836,837,839,841,842,844,845,846,847,848,850,857,869,870,871,872,873,874,875,881,882,883,884,885,887,890,891,892,893,895,897,898,901,902,905,906,913,914,917,922,926,927,932,933,934,936,938,975,977,978,979,982,983,984,985,986,987,988,989,998,999,1000,1002,1003,1004,1005,1007,1008,1009,1010,1011,1012,1017,1018,1019,1020,1021,1023,1024,1025,1026,1027,1028,1030,1031,1033,1034,1035,1036,1039,1040,1041,1043,1048,1049,1050,1051,1052,1061,1062,1063,1067,1068,1069,1070,1071,1072,1075,1076,1077,1078,1079,1080,1081,1082,1084,1086,1087,1088,1089,1092,1094,1095,1096,1097,1098,1102,1103,1104,1105,1106,1107,1108,1109,1110,1112,1113,1114,1115,1121,1122,1123,1124,1125,1126,1127,1128,1130,1132,1135,1136,1140,1141,1142,1144,1146,1147,1149,1150,1151,1153,1154,1155,1159,1162,1165,1166,1170,1216,1217,1236,1237,1239,1240,1242,1243,1245,1249,1250,1252,1253,1254,1255,1256,1257,1258,1259,1260,1261~L64,1864,D8E29905,1,2,6,20,30,31,35,36,41,69,86,128,129,131,142,143,144,150,152,195,197,198,209,219,220,221,225,230,232,236,237,238,239,240,242,243,244,247,249,250,251,253,254,255,257,258,365,889,896,898,901,906,908,909,910,984,985,990,991,992,993,994,999,1237,1242,1243,1244,1246,1247,1267,1287,1335,1365,1395,1397,1399,1401,1440,1447,1450,1453,1561,1585,1643,1715,1716,1717,1718,1719,1720,1721,1723,1724,1725,1726,1727,1728,1734,1737,1738,1739,1756,1758,1838~L65,852,A789A4A4,26,49,57,58,61,62,63,70,71,76,77,82,86,87,89,90,91,92,96,105,108,109,111,163,167,168,171,172,173,174,175,179,180,181,185,186,188,189,194,195,196,198,201,207,208,209,218,377,378,379,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400,401,402,524,525,526,533,540,541,542,544,545,546,554,555,558,559,561,583,587,590,641,642,648,708,709,711,714,715,716,717,721,724,725,727,779,804,807,808,809,834,836,838,839,843,846,847~L75,979,B7D550F5,0,2,9,17,19,22,29,31,32,39,44,45,48,51,54,56,58,59,73,74,75,77,78,79,82,84,85,88,95,96,98,99,101,102,117,127,141,142,150,151,152,153,154,155,178,184,187,188,189,237,238,239,240,241,242,245,246,247,248,249,250,251,252,253,257,259,260,261,265,277,278,284,286,288,304,309,310,316,318,319,321,322,323,324,325,330,332,348,349,350,351,352,353,354,355,356,360,361,372,373,386,387,389,390,391,392,396,421,426,427,428,430,431,432,433,437,438,440,446,447,448,451,452,457,460,468,469,470,484,485,530,532,541,544,545,547,548,558,569,570,672,675,808,810,811,812,813,839,841,842,868,869,879,880,881,884,885,886,887,888,907,909,910,913,916,918,919,936,937,943,946,952,964,966,967,969,971,972,973?WadHour=12.273914132?WadItems=309,310,311,312,200,204,701,703,702,702,234,313,315,316,315,316,315,316,246,801,801,801,801,362,362,370,800,800,800,800,805,805,805,801,801,317,801,955?WadWorn=-1,8,9,7,6,-1?WadJewelry=-1,-1,-1,-1,-1?WadCreated=1?WadRuneRules=1?WadMouseHand=-1?WadAcidCount=0"
+[2026.12.16-07.10.49:761][264]LogNet: Browse: /Game/Maps/WadTown?WadHealth=3396?WadMana=3069?WadFood=1103?WadWater=1456?WadXP=340462?WadReady=5?WadCasts=315?WadLevel=6?WadNextXP=482000?WadMaxHealth=4940?WadMaxMana=4660?WadPoison=0?WadParalysis=0.000000?WadAttributes=52,33,39,28,21,47?WadDefeated=0?WadClass=8?WadNameHex=43616D706169676E2050616C6164696E?WadCharacterSlot=0?WadFlightOwners=1?WadEffect14=9.390853?WadEffectPower14=1?WadObjectData=1;38;309:0:0,310:0:0,311:0:0,312:0:0,200:1:0,204:0:0,701:0:0,703:0:0,702:0:0,702:0:0,234:0:0,313:1:0,315:1:0,316:1:0,315:1:0,316:1:0,315:1:0,316:1:0,246:0:0,801:0:0,801:0:0,801:0:0,801:0:0,362:0:0,362:0:0,370:0:0,800:1:0,800:1:0,800:1:0,800:1:0,805:1:0,805:1:7,805:0:0,801:1:7,801:1:7,317:1:0,801:1:7,955:0:0?WadBagLayout=1,5,0,135~309,-1,-1,-1,-1,2~310,-1,-1,-1,-1,3~311,-1,-1,-1,-1,4~312,-1,-1,-1,-1,5~200,0,4,6,4,27~204,-1,-1,-1,-1,28~701,-1,-1,-1,-1,29~703,-1,-1,-1,-1,33~702,-1,-1,-1,-1,37~702,-1,-1,-1,-1,38~234,0,4,2,10,49~313,-1,-1,-1,-1,57~315,-1,-1,-1,-1,58~316,-1,-1,-1,-1,60~315,-1,-1,-1,-1,65~316,-1,-1,-1,-1,67~315,-1,-1,-1,-1,72~316,-1,-1,-1,-1,74~246,0,0,0,18,78~801,0,3,1,19,84~801,0,4,1,20,85~801,0,5,1,21,86~801,0,0,2,22,87~362,0,0,4,23,93~362,-1,-1,-1,23,-1~370,0,2,4,25,95~800,0,5,4,26,106~800,-1,-1,-1,26,-1~800,-1,-1,-1,26,-1~800,0,4,5,29,109~805,0,5,5,30,122~805,-1,-1,-1,30,-1~805,-1,-1,-1,30,-1~801,0,4,0,33,81~801,-1,-1,-1,33,-1~317,-1,-1,-1,-1,129~801,-1,-1,-1,33,-1~955,0,5,0,37,134?WadBagPage=0?WadOwnedEffects=1~spell:96,0,14,1,9.3908528015017509?WadMagicMap=1,0,72,0,1,8192~L10,1051,F428FF4B,42,48,49,52,58,59,72,80,81,84,89,92,94,95,99,103,106,111,112,114,115,118,120,135,139,141,142,145,148,149,160,161,162,167,168,170,171,172,173,174,175,177,178,180,183,185,188,190,205,206,211,212,213,214,217,218,219,220,223,228,229,230,239,244,245,246,251,252,253,254,258,259,261,263,265,266,267,268,269,270,271,273,275,276,277,278,279,280,281,282,283,284,286,287,288,289,291,295,296,299,300,301,302,303,305,307,308,309,310,311,320,321,324,325,326,327,328,329,371,374,398,419,421,428,475,476,480,483,484,485,486,488,489,492,495,498,499,500,501,502,509,511,512,513,520,531,534,541,568,579,581,583,587,588,589,591,594,597,633,638,639,640,688,691,694,698,703,704,768,783,787,816,818,819,821,823,828,834,835,853,855,860,873,878,879,880,882,883,884,886,887,888,889,890,894,895,896,899,900,911,913,915,916,919,921,922,926,927,928,929,930,931,933,934,1014,1041,1043,1044,1045,1047,1049~L12,1368,D2B82C9A,1,2,16,17,19,22,23,24,25,26,27,31,33,35,42,43,45,46,47,48,49,55,56,57,59,60,64,69,70,71,72,73,74,76,77,78,85,86,88,89,90,91,92,93,94,95,96,97,99,100,101,102,103,104,105,106,107,108,109,110,111,113,114,115,120,121,124,126,127,128,129,130,131,132,133,134,135,136,139,140,141,142,144,145,148,151,152,157,161,166,167,168,171,173,174,175,177,178,179,180,184,189,190,191,192,195,198,199,201,204,207,208,209,213,214,215,216,217,219,220,221,224,225,226,229,233,234,235,240,246,254,262,265,271,272,276,277,280,288,289,292,295,296,297,299,301,302,303,305,307,308,310,311,314,316,317,318,319,320,321,325,327,328,335,338,339,341,343,344,346,347,348,351,352,353,355,357,360,361,363,364,368,369,370,371,372,373,374,376,377,378,382,383,387,388,389,390,391,396,398,400,404,409,410,414,415,416,417,419,424,426,428,429,431,455,457,458,464,465,466,506,508,518,520,523,525,528,529,553,557,558,560,588,604,608,609,612,617,619,623,626,627,628,631,633,634,635,636,637,638,639,640,642,643,644,646,647,648,649,650,651,652,653,654,655,656,657,659,660,662,663,664,665,666,667,671,672,673,674,675,676,677,678,681,682,683,684,685,686,687,689,690,691,692,693,694,695,696,697,698,699,700,706,707,708,709,710,711,713,714,716,717,718,719,720,721,722,723,724,725,726,727,728,729,730,731,732,733,735,736,737,738,740,742,744,745,746,750,751,752,753,754,755,757,758,760,761,763,765,766,767,768,769,770,772,773,774,775,776,779,780,781,782,783,784,785,786,787,788,789,790,791,792,793,794,795,797,798,801,804,812,813,820,821,823,824,825,827,828,830,835,842,882,883,884,886,889,911,914,924,938,941,942,943,945,989,990,994,997,1008,1011,1012,1015,1016,1017,1034,1035,1037,1039,1040,1041,1046,1047,1048,1088,1090,1092,1093,1094,1099,1104,1106,1136,1138,1139,1159,1160,1161,1162,1174,1175,1213,1214,1222,1223,1224,1225,1234,1235,1237,1242,1243,1244,1246,1248,1249,1252,1253,1254,1255,1257,1258,1260,1261,1262,1263,1266,1268,1269,1272,1273,1274,1275,1276,1277,1278,1279,1280,1284,1285,1291,1292,1307,1309,1312,1317,1318,1319,1321,1336,1337,1341,1342,1344,1345,1346,1347,1352,1353,1355,1359,1360,1361,1363,1365~L151,271,75882AF9,0,1,2,3,14,22,23,24,28,29,30,31,32,33,34,36,37,40,41,42,46,47,48,54,55,56,61,64,66,67,70,72,79,80,82,83,85,86,91,92,94,95,97,98,99,100,102,104,105,106,107,109,110,111,112,113,114,115,117,119,120,121,122,123,124,125,126,127,128,129,130,133,134,135,136,137,138,139,141,142,143,144,145,146,147,148,152,154,155,157,158,160,161,162,163,164,165,166,172,174,175,176,177,180,185,188,190,191,194,195,196,198,199,200,211,212,216,217,222,235,236,238,241,242,243,244,245,246,247,248,249,250,251,252,253,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270~L152,306,66FD4719,0,2,4,6,7,8,9,10,12,13,14,15,16,17,18,19,22,23,25,26,27,29,30,31,32,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,52,54,55,57,58,59,60,61,62,63,64,65,66,68,69,70,71,72,74,76,77,80,81,82,83,84,86,87,88,89,90,91,93,94,96,97,98,99,100,101,103,105,106,107,109,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,133,134,135,136,137,138,139,142,147,149,151,152,153,154,155,156,159,160,162,163,164,165,168,169,170,172,173,174,177,178,179,180,181,182,185,186,191,192,198,199,203,210,224,226,228,231,232,234,235,236,237,238,239,240,241,242,243,244,245,249,250,251,254,255,256,262,263,264,266,268,269,271,274,275,277,278,288,289,290,291,292,298,300,301,303,304,305~L153,1340,AB4F17F1,21,22,57,59,63,65,66,67,68,69,73,74,75,76,79,80,81,82,83,84,88,93,95,99,103,104,111,132,133,134,135,142,143,144,150,153,154,159,160,161,162,163,168,169,170,171,173,174,175,180,183,184,185,187,189,190,192,193,195,196,197,198,199,200,201,202,203,205,206,207,208,209,212,213,216,222,224,225,227,228,230,238,241,298,302,303,305,306,307,308,309,310,311,313,314,315,318,322,327,330,334,335,336,337,338,339,340,341,343,346,347,348,349,350,351,352,353,354,363,381,382,383,393,396,397,413,416,417,420,422,431,432,469,472,478,480,494,495,496,497,498,503,504,505,510,512,513,514,515,516,522,523,547,548,549,550,551,553,556,558,559,560,571,575,576,577,579,581,583,592,593,594,595,596,598,599,600,604,605,606,608,609,612,613,616,619,620,622,624,626,628,632,634,635,636,637,641,642,646,647,648,651,653,655,656,664,673,674,676,678,681,683,685,687,688,689,690,693,694,695,698,699,701,703,704,707,708,712,713,715,716,720,721,722,723,724,725,728,729,730,731,732,736,738,750,752,753,756,765,766,767,771,772,799,800,801,805,807,808,810,811,812,816,817,818,819,822,823,824,828,831,839,843,857,859,866,875,880,881,884,917,927,929,938,939,941,951,960,1004,1021,1022,1023,1025,1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,1037,1038,1041,1042,1043,1048,1057,1062,1064,1071,1077,1080,1085,1086,1088,1094,1132,1140,1144,1145,1152,1153,1154,1155,1175,1179,1181,1183,1185,1186,1193,1208,1228,1257,1262,1266,1285,1288,1295,1297,1306,1323,1326,1327,1331,1336,1337,1338~L20,668,00EDDEB5,0,1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,23,24,25,26,28,29,31,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,58,59,60,61,63,65,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,85,86,87,88,89,90,91,92,93,94,96,97,98,99,102,104,105,106,107,108,109,110,111,112,113,114,116,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,138,140,145,146,147,148,149,150,151,152,153,154,155,156,159,160,161,162,164,165,167,168,169,170,174,176,177,178,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,198,201,202,203,204,205,207,208,209,210,211,212,214,219,221,222,223,224,226,227,232,238,241,242,246,247,249,251,252,254,259,267,270,272,273,274,275,276,277,279,280,281,283,284,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,307,310,311,312,313,317,319,320,321,322,323,324,325,326,327,329,330,331,332,333,337,340,343,344,346,347,350,351,352,353,354,356,357,359,360,362,363,364,366,367,369,370,372,373,374,375,376,377,378,379,381,382,383,384,385,386,388,390,392,393,394,396,397,398,399,400,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,418,422,423,426,435,438,441,444,445,446,447,448,449,450,451,452,453,454,455,457,458,459,461,462,463,464,466,467,468,472,474,482,483,484,485,486,489,490,491,492,493,495,496,498,499,500,502,503,504,505,506,507,508,509,510,511,512,513,514,518,519,521,522,527,529,530,531,533,535,537,538,540,541,542,543,545,547,548,550,552,553,554,555,556,557,558,559,561,563,564,565,566,568,569,571,573,574,576,577,578,579,580,581,582,583,584,585,586,587,590,592,602,607,610,611,612,613,614,615,619,621,634,636,663,664~L22,812,018F1A71,0,1,2,3,4,5,10,11,14,17,20,21,22,24,25,27,28,29,30,31,32,35,36,37,38,39,40,43,46,47,48,49,51,54,55,56,57,59,60,61,63,64,65,66,67,68,69,70,71,74,75,76,77,79,80,82,83,85,86,87,88,89,90,91,92,93,94,96,97,98,99,100,101,102,103,104,105,110,112,113,114,115,118,119,121,122,123,124,127,129,131,132,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,169,170,171,173,174,176,177,178,179,180,181,183,184,185,186,192,193,200,205,208,210,211,212,213,214,215,217,218,219,220,221,224,227,228,229,230,233,237,240,241,243,245,247,252,253,254,256,259,260,261,264,265,266,268,269,270,273,274,275,276,281,282,296,299,300,302,307,308,309,310,311,314,315,316,317,318,319,320,321,324,325,326,327,329,330,331,332,334,335,336,337,338,339,341,342,343,344,345,346,347,348,349,350,351,352,353,355,356,357,358,361,363,364,365,366,369,370,371,372,374,377,378,379,380,381,382,383,384,385,386,387,388,389,390,391,393,394,395,396,397,398,399,400,401,402,403,405,407,408,411,413,419,420,421,422,423,424,425,426,427,434,436,437,438,440,441,442,443,444,445,446,447,448,449,451,452,453,454,455,457,458,459,460,461,462,463,464,465,466,467,468,469,470,471,473,474,475,476,477,481,484,485,486,488,489,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,509,510,512,513,515,516,517,518,520,521,522,523,524,525,526,527,528,529,530,531,532,535,538,539,540,541,543,547,548,556,559,561,562,569,570,572,574,575,576,578,579,580,581,583,584,585,586,587,588,589,590,591,592,593,594,595,596,598,600,601,602,603,605,606,607,610,612,614,615,616,617,618,621,623,624,627,628,629,631,632,634,635,636,638,639,640,641,642,643,644,645,646,647,648,649,650,651,655,656,657,658,659,660,661,662,663,664,665,666,667,668,669,670,671,672,673,674,676,677,679,680,682,683,684,685,686,687,689,690,691,692,693,694,695,696,697,698,699,700,701,702,703,704,705,706,707,708,709,711,713,714,715,716,717,718,719,720,721,722,723,724,725,726,727,729,730,731,732,733,734,735,736,737,738,739,740,741,742,744,745,746,747,748,749,751,754,757,758,759,760,761,762,763,764,765,767,768,769,770,771,772,773,774,779,780,781,782,785,786,787,788,789,792,794,796,799,800,804,806,808,809,811~L231,1122,C7B07921,15,25,37,60,67,71,76,79,83,84,87,89,98,99,100,103,107,108,110,128,136,141,149,152,153,158,159,160,164,166,168,170,171,172,173,175,176,178,179,181,182,183,184,187,188,189,190,191,194,195,196,197,200,202,204,208,209,210,211,213,214,216,217,219,220,222,223,224,225,226,228,229,231,234,235,239,240,241,243,245,246,247,248,254,255,257,258,269,270,271,275,276,277,278,279,280,282,285,290,291,292,293,297,302,303,304,305,306,307,312,313,314,315,320,321,322,327,328,329,330,331,336,337,338,339,344,345,346,351,352,353,395,397,403,408,410,429,430,432,435,441,443,447,450,453,458,464,474,475,476,484,485,496,499,502,504,508,509,511,518,519,526,530,555,557,569,573,576,599,604,642,645,646,647,650,653,655,656,659,664,666,669,670,672,674,709,713,714,719,733,737,746,749,750,752,754,765,789,793,794,795,799,813,814,816,817,820,832,834,879,881,883,885,889,946,948,949,964,978,981,984,986,989,1013,1016,1020,1021,1042,1043,1045,1046,1047,1048,1049,1050,1052,1058,1078,1107,1114~L25,865,EEE80B87,0,1,3,28,30,31,33,35,36,38,39,41,42,43,45,46,48,49,51,56,57,58,60,61,62,63,64,65,66,67,68,69,70,71,73,74,75,76,77,80,81,82,83,88,89,117,118,119,120,121,124,125,128,130,131,132,141,142,153,154,155,156,158,159,160,161,162,164,165,167,169,171,176,177,178,179,181,182,183,184,189,200,204,206,241,247,260,261,262,263,264,265,266,267,268,272,275,278,280,286,294,299,308,314,315,316,318,319,320,325,326,331,332,345,346,348,351,352,353,354,355,356,358,359,360,362,363,365,366,367,368,369,370,373,374,375,376,377,378,379,380,382,383,397,404,405,406,407,409,410,411,413,414,415,419,420,422,423,425,428,429,431,433,434,435,440,444,447,452,453,454,455,458,459,460,462,464,467,468,469,470,471,472,474,475,477,478,479,480,481,484,486,487,488,489,490,493,495,499,502,503,504,506,507,508,509,510,511,513,514,516,517,518,519,521,522,523,525,526,527,528,529,531,533,534,537,539,541,542,543,546,547,551,552,554,556,557,559,560,561,562,563,564,565,566,567,568,570,571,572,574,575,576,578,579,580,581,584,585,586,591,596,613,614,620,621,623,625,627,629,631,633,634,649,651,655,660,661,665,670,671,672,676,677,678,682,691,692,694,695,696,697,702,703,704,705,707,708,709,711,712,715,716,722,727,728,730,731,732,734,736,737,739,740,742,743,745,748,751,752,755,756,758,760,761,767,768,774,775,776,781,783,784,785,786,787,789,790,792,798,799,801,802,804,806,808,811,814,815,816,818,819,822,827,828,829,830,831,832,837,838,840,841,843,845,851,852,853,855,856,859,861~L30,1186,3DEBF700,75,76,86,256,257,258,259,261,262,266,288,289,291,292,293,294,296,297,300,303,311,314,360,362,364,365,367,368,369,372,374,375,376,377,378,379,380,381,382,383,384,385,386,387,389,393,395,403,404,406,409,410,414,415,416,417,418,421,422,424,425,426,430,431,432,433,434,435,437,438,439,510,511,512,513,515,516,517,519,520,521,523,524,525,526,527,528,529,530,531,532,533,535,536,537,538,539,540,541,542,543,544,545,546,547,548,549,550,552,553,554,555,556,557,558,559,560,561,562,563,564,565,566,567,568,569,570,571,573,575,576,578,579,580,581,583,584,585,586,587,588,589,590,591,592,593,596,604,606,611,612,616,618,624,629,631,633,634,635,637,638,639,640,641,672,673,674,676,678,695,697,699,701,702,703,704,705,706,707,708,710,714,716,721,722,727,729,730,731,761,766,769,784,787,788,789,790,791,792,793,794,795,796,797,804,809,810,811,851,852,853,854,856,857,858,859,860,865,866,867,876,878,896,899,911,914,935,936,937,949,953,955,956,961,963,995,997,998,999,1000,1001,1002,1003,1004,1006,1027,1029,1033,1034,1035,1036,1038,1039,1040,1041,1042,1043,1044,1045,1046,1047,1048,1049,1050,1051,1052,1053,1054,1057,1058,1059,1060,1067,1068,1069,1070,1071,1072,1073,1074,1075,1077,1080,1081,1082,1083,1084,1085,1091,1093,1095,1097,1098,1099,1103,1105,1106,1107,1108,1109,1110,1112,1113,1114,1115,1116,1117,1118,1119,1120,1121,1123,1124,1125,1126,1127,1129,1130,1131,1132,1134,1135,1138,1139,1140,1141,1142,1143,1144,1146,1147,1148,1150,1151,1152,1154,1158,1161,1162,1163,1164,1165,1166,1167,1168,1171,1182,1183~L301,196,69E5A7F2,0,1,2,3,4,5,6,7,8,9,10,11,14,15,17,18,19,20,21,23,24,29,30,35,36,37,38,39,40,42,44,45,46,47,50,52,54,55,56,57,58,60,61,62,63,64,65,66,68,69,71,72,73,76,77,80,81,82,83,84,85,88,90,91,92,94,95,96,98,100,101,102,103,104,105,106,108,109,110,111,112,114,116,117,118,119,120,121,122,123,124,125,126,128,129,133,134,135,137,138,139,140,141,142,143,144,145,146,149,151,152,153,154,155,156,157,161,162,163,164,165,166,167,170,171,172,173,177,180,181,183,184,185,186,187,188,189,190,191,192,193,194,195~L31,746,02251E03,22,23,25,29,31,32,35,36,45,46,58,60,61,67,69,72,73,74,75,76,80,89,90,91,93,94,95,96,97,98,99,100,101,102,103,104,105,134,135,136,140,141,152,154,155,157,158,160,161,162,164,167,169,171,173,175,176,178,180,181,183,186,191,192,194,195,196,198,199,202,203,231,232,233,234,235,236,237,240,241,242,243,244,247,248,255,258,260,261,262,263,270,271,272,274,275,276,277,280,285,286,290,292,293,294,295,298,309,313,314,317,318,323,326,329,331,334,335,338,339,342,399,400,414,418,419,421,422,423,425,453,464,465,467,469,470,471,474,475,476,477,478,479,480,481,482,483,484,487,488,491,492,493,497,498,499,500,503,592,593,594,604,617,619,631,674,676,677,678,679,680,681,684,685,686,687,689,690,691,692,693,694,695,696,697,698,699,700,701,731,732,734,735,738~L34,915,0B098D5A,1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,21,23,26,27,30,31,33,34,35,36,37,42,44,46,47,49,50,51,58,60,62,63,64,65,67,68,69,70,71,72,76,77,79,80,81,82,83,87,88,89,91,92,93,95,96,97,98,100,101,106,109,111,113,115,117,122,124,125,126,127,128,129,130,132,135,137,140,141,159,172,189,190,191,192,194,196,197,199,200,201,202,203,204,206,207,210,211,212,213,214,216,218,226,229,230,231,233,234,235,236,237,238,239,245,246,250,251,253,256,264,266,267,268,269,271,272,273,299,301,302,303,304,305,306,307,308,312,315,316,317,319,320,322,323,327,328,329,331,334,335,336,339,342,343,345,346,348,349,351,354,355,359,360,363,365,366,368,373,374,377,378,379,380,383,384,386,389,392,393,394,395,398,399,400,401,404,405,406,407,409,410,412,413,416,417,418,419,423,424,425,427,428,429,432,433,434,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450,451,452,453,454,455,456,457,460,462,463,465,466,469,470,471,474,475,477,478,480,481,483,484,485,486,488,492,493,494,495,498,499,506,507,508,509,510,513,514,517,518,519,520,521,522,523,524,525,526,527,528,529,530,531,533,535,537,538,539,540,541,546,547,550,552,559,560,568,569,590,591,593,595,596,602,603,606,608,610,615,617,627,636,639,640,641,642,644,645,646,647,649,651,652,653,654,655,657,665,666,667,668,669,670,671,672,673,675,676,678,679,680,681,682,684,685,687,689,691,692,695,696,697,698,699,700,701,702,703,704,707,708,709,711,712,713,714,715,716,717,718,719,722,723,724,727,728,735,737,738,741,746,748,751,752,753,755,760,761,764,768,769,771,772,774,775,777,778,780,782,783,784,785,786,787,788,790,791,792,794,796,797,799,804,807,808,811,812,813,814,815,816,819,820,821,822,823,824,825,827,828,832,833,834,835,837,838,840,842,843,846,848,849,850,851,852,854,855,856,857,858,859,860,861,863,864,865,866,868,871,872,873,875,876,877,879,880,881,887,888,903,906,907,908,910,912,914~L531,137,43B37024,0,1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31,32,34,35,37,38,39,40,41,42,44,45,46,47,48,49,51,52,53,54,55,56,57,58,59,61,62,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,81,82,83,84,85,87,88,89,90,91,92,93,94,95,96,97,98,99,101,102,103,104,105,107,108,109,110,113,114,115,116,117,120,121,123,124,127,131,132,134,136~L60,1276,A98A946D,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,22,24,26,35,36,37,38,39,40,41,42,43,44,45,46,48,49,50,51,52,53,56,57,58,67,71,87,91,93,97,104,114,115,116,119,120,121,124,128,129,130,131,132,134,135,136,138,140,141,142,143,144,145,147,149,151,154,158,159,160,161,165,166,167,170,172,174,179,180,181,184,185,189,193,195,196,197,201,202,203,204,206,208,210,211,213,226,242,243,244,278,279,280,285,341,345,346,347,349,350,351,356,357,358,362,363,364,366,367,368,369,370,371,372,374,375,376,377,378,379,380,381,382,383,384,422,432,435,438,442,447,450,452,453,489,492,497,498,499,500,501,502,503,507,511,524,526,528,537,538,539,540,541,542,543,545,548,550,551,552,553,555,556,557,558,559,566,567,571,572,573,580,583,584,591,594,595,596,597,598,599,600,601,603,604,605,606,608,609,612,613,614,615,616,617,618,619,621,622,623,624,634,637,639,640,641,642,643,644,648,649,650,651,656,657,659,662,663,664,667,670,671,672,673,674,675,676,680,687,688,689,690,691,694,695,696,697,699,700,702,703,704,705,706,707,708,709,710,711,712,713,715,717,718,719,720,721,722,723,724,727,729,731,732,733,734,735,736,738,740,742,745,746,747,748,749,750,751,754,755,756,757,758,759,760,761,762,763,764,765,766,767,768,769,771,772,773,775,776,777,778,780,781,782,783,784,785,786,789,792,794,796,797,798,799,800,801,802,803,804,805,806,807,808,810,811,812,813,815,817,818,819,820,821,822,824,826,827,828,829,830,831,832,833,834,835,836,837,839,841,842,844,845,846,847,848,850,857,869,870,871,872,873,874,875,881,882,883,884,885,887,890,891,892,893,895,897,898,901,902,905,906,913,914,917,922,926,927,932,933,934,936,938,975,977,978,979,982,983,984,985,986,987,988,989,998,999,1000,1002,1003,1004,1005,1007,1008,1009,1010,1011,1012,1017,1018,1019,1020,1021,1023,1024,1025,1026,1027,1028,1030,1031,1033,1034,1035,1036,1039,1040,1041,1043,1048,1049,1050,1051,1052,1061,1062,1063,1067,1068,1069,1070,1071,1072,1075,1076,1077,1078,1079,1080,1081,1082,1084,1086,1087,1088,1089,1092,1094,1095,1096,1097,1098,1102,1103,1104,1105,1106,1107,1108,1109,1110,1112,1113,1114,1115,1121,1122,1123,1124,1125,1126,1127,1128,1130,1132,1135,1136,1140,1141,1142,1144,1146,1147,1149,1150,1151,1153,1154,1155,1159,1162,1165,1166,1170,1216,1217,1236,1237,1239,1240,1242,1243,1245,1249,1250,1252,1253,1254,1255,1256,1257,1258,1259,1260,1261~L64,1864,D8E29905,1,2,6,20,30,31,35,36,41,69,86,128,129,131,142,143,144,150,152,195,197,198,209,219,220,221,225,230,232,236,237,238,239,240,242,243,244,247,249,250,251,253,254,255,257,258,365,889,896,898,901,906,908,909,910,984,985,990,991,992,993,994,999,1237,1242,1243,1244,1246,1247,1267,1287,1335,1365,1395,1397,1399,1401,1440,1447,1450,1453,1561,1585,1643,1715,1716,1717,1718,1719,1720,1721,1723,1724,1725,1726,1727,1728,1734,1737,1738,1739,1756,1758,1838~L65,852,A789A4A4,26,49,57,58,61,62,63,70,71,76,77,82,86,87,89,90,91,92,96,105,108,109,111,163,167,168,171,172,173,174,175,179,180,181,185,186,188,189,194,195,196,198,201,207,208,209,218,377,378,379,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400,401,402,524,525,526,533,540,541,542,544,545,546,554,555,558,559,561,583,587,590,641,642,648,708,709,711,714,715,716,717,721,724,725,727,779,804,807,808,809,834,836,838,839,843,846,847~L75,979,B7D550F5,0,2,9,17,19,22,29,31,32,39,44,45,48,51,54,56,58,59,73,74,75,77,78,79,82,84,85,88,95,96,98,99,101,102,117,127,141,142,150,151,152,153,154,155,178,184,187,188,189,237,238,239,240,241,242,245,246,247,248,249,250,251,252,253,257,259,260,261,265,277,278,284,286,288,304,309,310,316,318,319,321,322,323,324,325,330,332,348,349,350,351,352,353,354,355,356,360,361,372,373,386,387,389,390,391,392,396,421,426,427,428,430,431,432,433,437,438,440,446,447,448,451,452,457,460,468,469,470,484,485,530,532,541,544,545,547,548,558,569,570,672,675,808,810,811,812,813,839,841,842,868,869,879,880,881,884,885,886,887,888,907,909,910,913,916,918,919,936,937,943,946,952,964,966,967,969,971,972,973?WadHour=12.273914132?WadItems=309,310,311,312,200,204,701,703,702,702,234,313,315,316,315,316,315,316,246,801,801,801,801,362,362,370,800,800,800,800,805,805,805,801,801,317,801,955?WadWorn=-1,8,9,7,6,-1?WadJewelry=-1,-1,-1,-1,-1?WadCreated=1?WadRuneRules=1?WadMouseHand=-1?WadAcidCount=0
+[2026.12.16-07.10.49:761][264]LogLoad: LoadMap: /Game/Maps/WadTown?WadHealth=3396?WadMana=3069?WadFood=1103?WadWater=1456?WadXP=340462?WadReady=5?WadCasts=315?WadLevel=6?WadNextXP=482000?WadMaxHealth=4940?WadMaxMana=4660?WadPoison=0?WadParalysis=0.000000?WadAttributes=52,33,39,28,21,47?WadDefeated=0?WadClass=8?WadNameHex=43616D706169676E2050616C6164696E?WadCharacterSlot=0?WadFlightOwners=1?WadEffect14=9.390853?WadEffectPower14=1?WadObjectData=1;38;309:0:0,310:0:0,311:0:0,312:0:0,200:1:0,204:0:0,701:0:0,703:0:0,702:0:0,702:0:0,234:0:0,313:1:0,315:1:0,316:1:0,315:1:0,316:1:0,315:1:0,316:1:0,246:0:0,801:0:0,801:0:0,801:0:0,801:0:0,362:0:0,362:0:0,370:0:0,800:1:0,800:1:0,800:1:0,800:1:0,805:1:0,805:1:7,805:0:0,801:1:7,801:1:7,317:1:0,801:1:7,955:0:0?WadBagLayout=1,5,0,135~309,-1,-1,-1,-1,2~310,-1,-1,-1,-1,3~311,-1,-1,-1,-1,4~312,-1,-1,-1,-1,5~200,0,4,6,4,27~204,-1,-1,-1,-1,28~701,-1,-1,-1,-1,29~703,-1,-1,-1,-1,33~702,-1,-1,-1,-1,37~702,-1,-1,-1,-1,38~234,0,4,2,10,49~313,-1,-1,-1,-1,57~315,-1,-1,-1,-1,58~316,-1,-1,-1,-1,60~315,-1,-1,-1,-1,65~316,-1,-1,-1,-1,67~315,-1,-1,-1,-1,72~316,-1,-1,-1,-1,74~246,0,0,0,18,78~801,0,3,1,19,84~801,0,4,1,20,85~801,0,5,1,21,86~801,0,0,2,22,87~362,0,0,4,23,93~362,-1,-1,-1,23,-1~370,0,2,4,25,95~800,0,5,4,26,106~800,-1,-1,-1,26,-1~800,-1,-1,-1,26,-1~800,0,4,5,29,109~805,0,5,5,30,122~805,-1,-1,-1,30,-1~805,-1,-1,-1,30,-1~801,0,4,0,33,81~801,-1,-1,-1,33,-1~317,-1,-1,-1,-1,129~801,-1,-1,-1,33,-1~955,0,5,0,37,134?WadBagPage=0?WadOwnedEffects=1~spell:96,0,14,1,9.3908528015017509?WadMagicMap=1,0,72,0,1,8192~L10,1051,F428FF4B,42,48,49,52,58,59,72,80,81,84,89,92,94,95,99,103,106,111,112,114,115,118,120,135,139,141,142,145,148,149,160,161,162,167,168,170,171,172,173,174,175,177,178,180,183,185,188,190,205,206,211,212,213,214,217,218,219,220,223,228,229,230,239,244,245,246,251,252,253,254,258,259,261,263,265,266,267,268,269,270,271,273,275,276,277,278,279,280,281,282,283,284,286,287,288,289,291,295,296,299,300,301,302,303,305,307,308,309,310,311,320,321,324,325,326,327,328,329,371,374,398,419,421,428,475,476,480,483,484,485,486,488,489,492,495,498,499,500,501,502,509,511,512,513,520,531,534,541,568,579,581,583,587,588,589,591,594,597,633,638,639,640,688,691,694,698,703,704,768,783,787,816,818,819,821,823,828,834,835,853,855,860,873,878,879,880,882,883,884,886,887,888,889,890,894,895,896,899,900,911,913,915,916,919,921,922,926,927,928,929,930,931,933,934,1014,1041,1043,1044,1045,1047,1049~L12,1368,D2B82C9A,1,2,16,17,19,22,23,24,25,26,27,31,33,35,42,43,45,46,47,48,49,55,56,57,59,60,64,69,70,71,72,73,74,76,77,78,85,86,88,89,90,91,92,93,94,95,96,97,99,100,101,102,103,104,105,106,107,108,109,110,111,113,114,115,120,121,124,126,127,128,129,130,131,132,133,134,135,136,139,140,141,142,144,145,148,151,152,157,161,166,167,168,171,173,174,175,177,178,179,180,184,189,190,191,192,195,198,199,201,204,207,208,209,213,214,215,216,217,219,220,221,224,225,226,229,233,234,235,240,246,254,262,265,271,272,276,277,280,288,289,292,295,296,297,299,301,302,303,305,307,308,310,311,314,316,317,318,319,320,321,325,327,328,335,338,339,341,343,344,346,347,348,351,352,353,355,357,360,361,363,364,368,369,370,371,372,373,374,376,377,378,382,383,387,388,389,390,391,396,398,400,404,409,410,414,415,416,417,419,424,426,428,429,431,455,457,458,464,465,466,506,508,518,520,523,525,528,529,553,557,558,560,588,604,608,609,612,617,619,623,626,627,628,631,633,634,635,636,637,638,639,640,642,643,644,646,647,648,649,650,651,652,653,654,655,656,657,659,660,662,663,664,665,666,667,671,672,673,674,675,676,677,678,681,682,683,684,685,686,687,689,690,691,692,693,694,695,696,697,698,699,700,706,707,708,709,710,711,713,714,716,717,718,719,720,721,722,723,724,725,726,727,728,729,730,731,732,733,735,736,737,738,740,742,744,745,746,750,751,752,753,754,755,757,758,760,761,763,765,766,767,768,769,770,772,773,774,775,776,779,780,781,782,783,784,785,786,787,788,789,790,791,792,793,794,795,797,798,801,804,812,813,820,821,823,824,825,827,828,830,835,842,882,883,884,886,889,911,914,924,938,941,942,943,945,989,990,994,997,1008,1011,1012,1015,1016,1017,1034,1035,1037,1039,1040,1041,1046,1047,1048,1088,1090,1092,1093,1094,1099,1104,1106,1136,1138,1139,1159,1160,1161,1162,1174,1175,1213,1214,1222,1223,1224,1225,1234,1235,1237,1242,1243,1244,1246,1248,1249,1252,1253,1254,1255,1257,1258,1260,1261,1262,1263,1266,1268,1269,1272,1273,1274,1275,1276,1277,1278,1279,1280,1284,1285,1291,1292,1307,1309,1312,1317,1318,1319,1321,1336,1337,1341,1342,1344,1345,1346,1347,1352,1353,1355,1359,1360,1361,1363,1365~L151,271,75882AF9,0,1,2,3,14,22,23,24,28,29,30,31,32,33,34,36,37,40,41,42,46,47,48,54,55,56,61,64,66,67,70,72,79,80,82,83,85,86,91,92,94,95,97,98,99,100,102,104,105,106,107,109,110,111,112,113,114,115,117,119,120,121,122,123,124,125,126,127,128,129,130,133,134,135,136,137,138,139,141,142,143,144,145,146,147,148,152,154,155,157,158,160,161,162,163,164,165,166,172,174,175,176,177,180,185,188,190,191,194,195,196,198,199,200,211,212,216,217,222,235,236,238,241,242,243,244,245,246,247,248,249,250,251,252,253,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270~L152,306,66FD4719,0,2,4,6,7,8,9,10,12,13,14,15,16,17,18,19,22,23,25,26,27,29,30,31,32,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,52,54,55,57,58,59,60,61,62,63,64,65,66,68,69,70,71,72,74,76,77,80,81,82,83,84,86,87,88,89,90,91,93,94,96,97,98,99,100,101,103,105,106,107,109,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,133,134,135,136,137,138,139,142,147,149,151,152,153,154,155,156,159,160,162,163,164,165,168,169,170,172,173,174,177,178,179,180,181,182,185,186,191,192,198,199,203,210,224,226,228,231,232,234,235,236,237,238,239,240,241,242,243,244,245,249,250,251,254,255,256,262,263,264,266,268,269,271,274,275,277,278,288,289,290,291,292,298,300,301,303,304,305~L153,1340,AB4F17F1,21,22,57,59,63,65,66,67,68,69,73,74,75,76,79,80,81,82,83,84,88,93,95,99,103,104,111,132,133,134,135,142,143,144,150,153,154,159,160,161,162,163,168,169,170,171,173,174,175,180,183,184,185,187,189,190,192,193,195,196,197,198,199,200,201,202,203,205,206,207,208,209,212,213,216,222,224,225,227,228,230,238,241,298,302,303,305,306,307,308,309,310,311,313,314,315,318,322,327,330,334,335,336,337,338,339,340,341,343,346,347,348,349,350,351,352,353,354,363,381,382,383,393,396,397,413,416,417,420,422,431,432,469,472,478,480,494,495,496,497,498,503,504,505,510,512,513,514,515,516,522,523,547,548,549,550,551,553,556,558,559,560,571,575,576,577,579,581,583,592,593,594,595,596,598,599,600,604,605,606,608,609,612,613,616,619,620,622,624,626,628,632,634,635,636,637,641,642,646,647,648,651,653,655,656,664,673,674,676,678,681,683,685,687,688,689,690,693,694,695,698,699,701,703,704,707,708,712,713,715,716,720,721,722,723,724,725,728,729,730,731,732,736,738,750,752,753,756,765,766,767,771,772,799,800,801,805,807,808,810,811,812,816,817,818,819,822,823,824,828,831,839,843,857,859,866,875,880,881,884,917,927,929,938,939,941,951,960,1004,1021,1022,1023,1025,1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,1037,1038,1041,1042,1043,1048,1057,1062,1064,1071,1077,1080,1085,1086,1088,1094,1132,1140,1144,1145,1152,1153,1154,1155,1175,1179,1181,1183,1185,1186,1193,1208,1228,1257,1262,1266,1285,1288,1295,1297,1306,1323,1326,1327,1331,1336,1337,1338~L20,668,00EDDEB5,0,1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,23,24,25,26,28,29,31,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,58,59,60,61,63,65,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,85,86,87,88,89,90,91,92,93,94,96,97,98,99,102,104,105,106,107,108,109,110,111,112,113,114,116,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,138,140,145,146,147,148,149,150,151,152,153,154,155,156,159,160,161,162,164,165,167,168,169,170,174,176,177,178,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,198,201,202,203,204,205,207,208,209,210,211,212,214,219,221,222,223,224,226,227,232,238,241,242,246,247,249,251,252,254,259,267,270,272,273,274,275,276,277,279,280,281,283,284,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,307,310,311,312,313,317,319,320,321,322,323,324,325,326,327,329,330,331,332,333,337,340,343,344,346,347,350,351,352,353,354,356,357,359,360,362,363,364,366,367,369,370,372,373,374,375,376,377,378,379,381,382,383,384,385,386,388,390,392,393,394,396,397,398,399,400,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,418,422,423,426,435,438,441,444,445,446,447,448,449,450,451,452,453,454,455,457,458,459,461,462,463,464,466,467,468,472,474,482,483,484,485,486,489,490,491,492,493,495,496,498,499,500,502,503,504,505,506,507,508,509,510,511,512,513,514,518,519,521,522,527,529,530,531,533,535,537,538,540,541,542,543,545,547,548,550,552,553,554,555,556,557,558,559,561,563,564,565,566,568,569,571,573,574,576,577,578,579,580,581,582,583,584,585,586,587,590,592,602,607,610,611,612,613,614,615,619,621,634,636,663,664~L22,812,018F1A71,0,1,2,3,4,5,10,11,14,17,20,21,22,24,25,27,28,29,30,31,32,35,36,37,38,39,40,43,46,47,48,49,51,54,55,56,57,59,60,61,63,64,65,66,67,68,69,70,71,74,75,76,77,79,80,82,83,85,86,87,88,89,90,91,92,93,94,96,97,98,99,100,101,102,103,104,105,110,112,113,114,115,118,119,121,122,123,124,127,129,131,132,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,169,170,171,173,174,176,177,178,179,180,181,183,184,185,186,192,193,200,205,208,210,211,212,213,214,215,217,218,219,220,221,224,227,228,229,230,233,237,240,241,243,245,247,252,253,254,256,259,260,261,264,265,266,268,269,270,273,274,275,276,281,282,296,299,300,302,307,308,309,310,311,314,315,316,317,318,319,320,321,324,325,326,327,329,330,331,332,334,335,336,337,338,339,341,342,343,344,345,346,347,348,349,350,351,352,353,355,356,357,358,361,363,364,365,366,369,370,371,372,374,377,378,379,380,381,382,383,384,385,386,387,388,389,390,391,393,394,395,396,397,398,399,400,401,402,403,405,407,408,411,413,419,420,421,422,423,424,425,426,427,434,436,437,438,440,441,442,443,444,445,446,447,448,449,451,452,453,454,455,457,458,459,460,461,462,463,464,465,466,467,468,469,470,471,473,474,475,476,477,481,484,485,486,488,489,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,509,510,512,513,515,516,517,518,520,521,522,523,524,525,526,527,528,529,530,531,532,535,538,539,540,541,543,547,548,556,559,561,562,569,570,572,574,575,576,578,579,580,581,583,584,585,586,587,588,589,590,591,592,593,594,595,596,598,600,601,602,603,605,606,607,610,612,614,615,616,617,618,621,623,624,627,628,629,631,632,634,635,636,638,639,640,641,642,643,644,645,646,647,648,649,650,651,655,656,657,658,659,660,661,662,663,664,665,666,667,668,669,670,671,672,673,674,676,677,679,680,682,683,684,685,686,687,689,690,691,692,693,694,695,696,697,698,699,700,701,702,703,704,705,706,707,708,709,711,713,714,715,716,717,718,719,720,721,722,723,724,725,726,727,729,730,731,732,733,734,735,736,737,738,739,740,741,742,744,745,746,747,748,749,751,754,757,758,759,760,761,762,763,764,765,767,768,769,770,771,772,773,774,779,780,781,782,785,786,787,788,789,792,794,796,799,800,804,806,808,809,811~L231,1122,C7B07921,15,25,37,60,67,71,76,79,83,84,87,89,98,99,100,103,107,108,110,128,136,141,149,152,153,158,159,160,164,166,168,170,171,172,173,175,176,178,179,181,182,183,184,187,188,189,190,191,194,195,196,197,200,202,204,208,209,210,211,213,214,216,217,219,220,222,223,224,225,226,228,229,231,234,235,239,240,241,243,245,246,247,248,254,255,257,258,269,270,271,275,276,277,278,279,280,282,285,290,291,292,293,297,302,303,304,305,306,307,312,313,314,315,320,321,322,327,328,329,330,331,336,337,338,339,344,345,346,351,352,353,395,397,403,408,410,429,430,432,435,441,443,447,450,453,458,464,474,475,476,484,485,496,499,502,504,508,509,511,518,519,526,530,555,557,569,573,576,599,604,642,645,646,647,650,653,655,656,659,664,666,669,670,672,674,709,713,714,719,733,737,746,749,750,752,754,765,789,793,794,795,799,813,814,816,817,820,832,834,879,881,883,885,889,946,948,949,964,978,981,984,986,989,1013,1016,1020,1021,1042,1043,1045,1046,1047,1048,1049,1050,1052,1058,1078,1107,1114~L25,865,EEE80B87,0,1,3,28,30,31,33,35,36,38,39,41,42,43,45,46,48,49,51,56,57,58,60,61,62,63,64,65,66,67,68,69,70,71,73,74,75,76,77,80,81,82,83,88,89,117,118,119,120,121,124,125,128,130,131,132,141,142,153,154,155,156,158,159,160,161,162,164,165,167,169,171,176,177,178,179,181,182,183,184,189,200,204,206,241,247,260,261,262,263,264,265,266,267,268,272,275,278,280,286,294,299,308,314,315,316,318,319,320,325,326,331,332,345,346,348,351,352,353,354,355,356,358,359,360,362,363,365,366,367,368,369,370,373,374,375,376,377,378,379,380,382,383,397,404,405,406,407,409,410,411,413,414,415,419,420,422,423,425,428,429,431,433,434,435,440,444,447,452,453,454,455,458,459,460,462,464,467,468,469,470,471,472,474,475,477,478,479,480,481,484,486,487,488,489,490,493,495,499,502,503,504,506,507,508,509,510,511,513,514,516,517,518,519,521,522,523,525,526,527,528,529,531,533,534,537,539,541,542,543,546,547,551,552,554,556,557,559,560,561,562,563,564,565,566,567,568,570,571,572,574,575,576,578,579,580,581,584,585,586,591,596,613,614,620,621,623,625,627,629,631,633,634,649,651,655,660,661,665,670,671,672,676,677,678,682,691,692,694,695,696,697,702,703,704,705,707,708,709,711,712,715,716,722,727,728,730,731,732,734,736,737,739,740,742,743,745,748,751,752,755,756,758,760,761,767,768,774,775,776,781,783,784,785,786,787,789,790,792,798,799,801,802,804,806,808,811,814,815,816,818,819,822,827,828,829,830,831,832,837,838,840,841,843,845,851,852,853,855,856,859,861~L30,1186,3DEBF700,75,76,86,256,257,258,259,261,262,266,288,289,291,292,293,294,296,297,300,303,311,314,360,362,364,365,367,368,369,372,374,375,376,377,378,379,380,381,382,383,384,385,386,387,389,393,395,403,404,406,409,410,414,415,416,417,418,421,422,424,425,426,430,431,432,433,434,435,437,438,439,510,511,512,513,515,516,517,519,520,521,523,524,525,526,527,528,529,530,531,532,533,535,536,537,538,539,540,541,542,543,544,545,546,547,548,549,550,552,553,554,555,556,557,558,559,560,561,562,563,564,565,566,567,568,569,570,571,573,575,576,578,579,580,581,583,584,585,586,587,588,589,590,591,592,593,596,604,606,611,612,616,618,624,629,631,633,634,635,637,638,639,640,641,672,673,674,676,678,695,697,699,701,702,703,704,705,706,707,708,710,714,716,721,722,727,729,730,731,761,766,769,784,787,788,789,790,791,792,793,794,795,796,797,804,809,810,811,851,852,853,854,856,857,858,859,860,865,866,867,876,878,896,899,911,914,935,936,937,949,953,955,956,961,963,995,997,998,999,1000,1001,1002,1003,1004,1006,1027,1029,1033,1034,1035,1036,1038,1039,1040,1041,1042,1043,1044,1045,1046,1047,1048,1049,1050,1051,1052,1053,1054,1057,1058,1059,1060,1067,1068,1069,1070,1071,1072,1073,1074,1075,1077,1080,1081,1082,1083,1084,1085,1091,1093,1095,1097,1098,1099,1103,1105,1106,1107,1108,1109,1110,1112,1113,1114,1115,1116,1117,1118,1119,1120,1121,1123,1124,1125,1126,1127,1129,1130,1131,1132,1134,1135,1138,1139,1140,1141,1142,1143,1144,1146,1147,1148,1150,1151,1152,1154,1158,1161,1162,1163,1164,1165,1166,1167,1168,1171,1182,1183~L301,196,69E5A7F2,0,1,2,3,4,5,6,7,8,9,10,11,14,15,17,18,19,20,21,23,24,29,30,35,36,37,38,39,40,42,44,45,46,47,50,52,54,55,56,57,58,60,61,62,63,64,65,66,68,69,71,72,73,76,77,80,81,82,83,84,85,88,90,91,92,94,95,96,98,100,101,102,103,104,105,106,108,109,110,111,112,114,116,117,118,119,120,121,122,123,124,125,126,128,129,133,134,135,137,138,139,140,141,142,143,144,145,146,149,151,152,153,154,155,156,157,161,162,163,164,165,166,167,170,171,172,173,177,180,181,183,184,185,186,187,188,189,190,191,192,193,194,195~L31,746,02251E03,22,23,25,29,31,32,35,36,45,46,58,60,61,67,69,72,73,74,75,76,80,89,90,91,93,94,95,96,97,98,99,100,101,102,103,104,105,134,135,136,140,141,152,154,155,157,158,160,161,162,164,167,169,171,173,175,176,178,180,181,183,186,191,192,194,195,196,198,199,202,203,231,232,233,234,235,236,237,240,241,242,243,244,247,248,255,258,260,261,262,263,270,271,272,274,275,276,277,280,285,286,290,292,293,294,295,298,309,313,314,317,318,323,326,329,331,334,335,338,339,342,399,400,414,418,419,421,422,423,425,453,464,465,467,469,470,471,474,475,476,477,478,479,480,481,482,483,484,487,488,491,492,493,497,498,499,500,503,592,593,594,604,617,619,631,674,676,677,678,679,680,681,684,685,686,687,689,690,691,692,693,694,695,696,697,698,699,700,701,731,732,734,735,738~L34,915,0B098D5A,1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,21,23,26,27,30,31,33,34,35,36,37,42,44,46,47,49,50,51,58,60,62,63,64,65,67,68,69,70,71,72,76,77,79,80,81,82,83,87,88,89,91,92,93,95,96,97,98,100,101,106,109,111,113,115,117,122,124,125,126,127,128,129,130,132,135,137,140,141,159,172,189,190,191,192,194,196,197,199,200,201,202,203,204,206,207,210,211,212,213,214,216,218,226,229,230,231,233,234,235,236,237,238,239,245,246,250,251,253,256,264,266,267,268,269,271,272,273,299,301,302,303,304,305,306,307,308,312,315,316,317,319,320,322,323,327,328,329,331,334,335,336,339,342,343,345,346,348,349,351,354,355,359,360,363,365,366,368,373,374,377,378,379,380,383,384,386,389,392,393,394,395,398,399,400,401,404,405,406,407,409,410,412,413,416,417,418,419,423,424,425,427,428,429,432,433,434,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450,451,452,453,454,455,456,457,460,462,463,465,466,469,470,471,474,475,477,478,480,481,483,484,485,486,488,492,493,494,495,498,499,506,507,508,509,510,513,514,517,518,519,520,521,522,523,524,525,526,527,528,529,530,531,533,535,537,538,539,540,541,546,547,550,552,559,560,568,569,590,591,593,595,596,602,603,606,608,610,615,617,627,636,639,640,641,642,644,645,646,647,649,651,652,653,654,655,657,665,666,667,668,669,670,671,672,673,675,676,678,679,680,681,682,684,685,687,689,691,692,695,696,697,698,699,700,701,702,703,704,707,708,709,711,712,713,714,715,716,717,718,719,722,723,724,727,728,735,737,738,741,746,748,751,752,753,755,760,761,764,768,769,771,772,774,775,777,778,780,782,783,784,785,786,787,788,790,791,792,794,796,797,799,804,807,808,811,812,813,814,815,816,819,820,821,822,823,824,825,827,828,832,833,834,835,837,838,840,842,843,846,848,849,850,851,852,854,855,856,857,858,859,860,861,863,864,865,866,868,871,872,873,875,876,877,879,880,881,887,888,903,906,907,908,910,912,914~L531,137,43B37024,0,1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31,32,34,35,37,38,39,40,41,42,44,45,46,47,48,49,51,52,53,54,55,56,57,58,59,61,62,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,81,82,83,84,85,87,88,89,90,91,92,93,94,95,96,97,98,99,101,102,103,104,105,107,108,109,110,113,114,115,116,117,120,121,123,124,127,131,132,134,136~L60,1276,A98A946D,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,22,24,26,35,36,37,38,39,40,41,42,43,44,45,46,48,49,50,51,52,53,56,57,58,67,71,87,91,93,97,104,114,115,116,119,120,121,124,128,129,130,131,132,134,135,136,138,140,141,142,143,144,145,147,149,151,154,158,159,160,161,165,166,167,170,172,174,179,180,181,184,185,189,193,195,196,197,201,202,203,204,206,208,210,211,213,226,242,243,244,278,279,280,285,341,345,346,347,349,350,351,356,357,358,362,363,364,366,367,368,369,370,371,372,374,375,376,377,378,379,380,381,382,383,384,422,432,435,438,442,447,450,452,453,489,492,497,498,499,500,501,502,503,507,511,524,526,528,537,538,539,540,541,542,543,545,548,550,551,552,553,555,556,557,558,559,566,567,571,572,573,580,583,584,591,594,595,596,597,598,599,600,601,603,604,605,606,608,609,612,613,614,615,616,617,618,619,621,622,623,624,634,637,639,640,641,642,643,644,648,649,650,651,656,657,659,662,663,664,667,670,671,672,673,674,675,676,680,687,688,689,690,691,694,695,696,697,699,700,702,703,704,705,706,707,708,709,710,711,712,713,715,717,718,719,720,721,722,723,724,727,729,731,732,733,734,735,736,738,740,742,745,746,747,748,749,750,751,754,755,756,757,758,759,760,761,762,763,764,765,766,767,768,769,771,772,773,775,776,777,778,780,781,782,783,784,785,786,789,792,794,796,797,798,799,800,801,802,803,804,805,806,807,808,810,811,812,813,815,817,818,819,820,821,822,824,826,827,828,829,830,831,832,833,834,835,836,837,839,841,842,844,845,846,847,848,850,857,869,870,871,872,873,874,875,881,882,883,884,885,887,890,891,892,893,895,897,898,901,902,905,906,913,914,917,922,926,927,932,933,934,936,938,975,977,978,979,982,983,984,985,986,987,988,989,998,999,1000,1002,1003,1004,1005,1007,1008,1009,1010,1011,1012,1017,1018,1019,1020,1021,1023,1024,1025,1026,1027,1028,1030,1031,1033,1034,1035,1036,1039,1040,1041,1043,1048,1049,1050,1051,1052,1061,1062,1063,1067,1068,1069,1070,1071,1072,1075,1076,1077,1078,1079,1080,1081,1082,1084,1086,1087,1088,1089,1092,1094,1095,1096,1097,1098,1102,1103,1104,1105,1106,1107,1108,1109,1110,1112,1113,1114,1115,1121,1122,1123,1124,1125,1126,1127,1128,1130,1132,1135,1136,1140,1141,1142,1144,1146,1147,1149,1150,1151,1153,1154,1155,1159,1162,1165,1166,1170,1216,1217,1236,1237,1239,1240,1242,1243,1245,1249,1250,1252,1253,1254,1255,1256,1257,1258,1259,1260,1261~L64,1864,D8E29905,1,2,6,20,30,31,35,36,41,69,86,128,129,131,142,143,144,150,152,195,197,198,209,219,220,221,225,230,232,236,237,238,239,240,242,243,244,247,249,250,251,253,254,255,257,258,365,889,896,898,901,906,908,909,910,984,985,990,991,992,993,994,999,1237,1242,1243,1244,1246,1247,1267,1287,1335,1365,1395,1397,1399,1401,1440,1447,1450,1453,1561,1585,1643,1715,1716,1717,1718,1719,1720,1721,1723,1724,1725,1726,1727,1728,1734,1737,1738,1739,1756,1758,1838~L65,852,A789A4A4,26,49,57,58,61,62,63,70,71,76,77,82,86,87,89,90,91,92,96,105,108,109,111,163,167,168,171,172,173,174,175,179,180,181,185,186,188,189,194,195,196,198,201,207,208,209,218,377,378,379,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400,401,402,524,525,526,533,540,541,542,544,545,546,554,555,558,559,561,583,587,590,641,642,648,708,709,711,714,715,716,717,721,724,725,727,779,804,807,808,809,834,836,838,839,843,846,847~L75,979,B7D550F5,0,2,9,17,19,22,29,31,32,39,44,45,48,51,54,56,58,59,73,74,75,77,78,79,82,84,85,88,95,96,98,99,101,102,117,127,141,142,150,151,152,153,154,155,178,184,187,188,189,237,238,239,240,241,242,245,246,247,248,249,250,251,252,253,257,259,260,261,265,277,278,284,286,288,304,309,310,316,318,319,321,322,323,324,325,330,332,348,349,350,351,352,353,354,355,356,360,361,372,373,386,387,389,390,391,392,396,421,426,427,428,430,431,432,433,437,438,440,446,447,448,451,452,457,460,468,469,470,484,485,530,532,541,544,545,547,548,558,569,570,672,675,808,810,811,812,813,839,841,842,868,869,879,880,881,884,885,886,887,888,907,909,910,913,916,918,919,936,937,943,946,952,964,966,967,969,971,972,973?WadHour=12.273914132?WadItems=309,310,311,312,200,204,701,703,702,702,234,313,315,316,315,316,315,316,246,801,801,801,801,362,362,370,800,800,800,800,805,805,805,801,801,317,801,955?WadWorn=-1,8,9,7,6,-1?WadJewelry=-1,-1,-1,-1,-1?WadCreated=1?WadRuneRules=1?WadMouseHand=-1?WadAcidCount=0
+[2026.12.16-07.10.49:762][264]LogWorld: BeginTearingDown for /Game/Maps/L12
+[2026.12.16-07.10.49:763][264]LogWorld: UWorld::CleanupWorld for L12, bSessionEnded=true, bCleanupResources=true
+[2026.12.16-07.10.49:777][264]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.16-07.10.49:849][264]LogUObjectHash: Compacting FUObjectHashTables data took   1.47ms
+[2026.12.16-07.10.49:857][264]LogStreaming: Display: FlushAsyncLoading(65): 1 QueuedPackages, 0 AsyncPackages
+[2026.12.16-07.10.49:872][264]LogChaosDD: Creating Chaos Debug Draw Scene for world WadTown
+[2026.12.16-07.10.49:874][264]LogLoad: Game class is 'NativeWadTownGameMode'
+[2026.12.16-07.10.49:874][264]LogWorld: Bringing World /Game/Maps/WadTown.WadTown up for play (max tick rate 60) at 2026.12.16-01.10.49
+[2026.12.16-07.10.49:874][264]LogWorld: Bringing up level for play took: 0.000481
+[2026.12.16-07.10.49:876][264]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.10.49:876][264]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.10.49:877][264]LogLoad: Took 0.116865 seconds to LoadMap(/Game/Maps/WadTown)
+[2026.12.16-07.10.49:877][264]LogGlobalStatus: UEngine::LoadMap Load map complete /Game/Maps/WadTown
+[2026.12.16-07.10.49:878][264]LogTemp: Display: WAD quest 3 concluded at L12. Success=1, gold=56.
+[2026.12.16-07.10.50:311][283]LogTemp: Display: Saved WAD checkpoint in /Game/Maps/WadTown.
+[2026.12.16-07.10.50:311][283]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.

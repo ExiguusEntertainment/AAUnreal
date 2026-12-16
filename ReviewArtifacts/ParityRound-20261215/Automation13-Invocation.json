@@ -1,0 +1,28 @@
+{
+    "pid":  38344,
+    "startedUtc":  "2026-12-16T08:03:04.7303618Z",
+    "executable":  "M:/Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "/Game/Maps/WadTown",
+                      "-unattended",
+                      "-nop4",
+                      "-nosplash",
+                      "-NoEOS",
+                      "-nosound",
+                      "-nullrhi",
+                      "-FORCELOGFLUSH",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/ParityRoundAutomation-20261215-13",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ParityRound-20261215-Automation13.log",
+                      "-TestExit=Automation Test Queue Empty",
+                      "-ExecCmds=Automation RunTests AAOriginal.WAD",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "source":  "176583745864cec646814b7458207fbdfc2ba40d",
+    "moduleSha256":  "DD34FFA82E1E2FC7A26ED74B97A40166D3AEEF6D492FC350E6A71B8B32E38875",
+    "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ParityRound-20261215-Automation13.log"
+}

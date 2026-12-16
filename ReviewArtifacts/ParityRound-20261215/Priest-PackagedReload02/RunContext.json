@@ -1,0 +1,7 @@
+{
+  "runtime_reused_without_staging": true,
+  "read_only_runtime_identity_manifest": "../FinalPackageInputs.json",
+  "concurrent_headless_compatibility_checks": true,
+  "concurrent_with_root_rendered_review": true,
+  "scope": "Functional save compatibility only; concurrency excludes isolated performance claims."
+}

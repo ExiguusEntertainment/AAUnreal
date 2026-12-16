@@ -1,0 +1,1436 @@
+﻿Log file open, 12/16/26 02:03:04
+LogConfig: No local boot hotfix file found at: [F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityRound-Priest-L44-Fast03/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+LogPluginManager: Looking for build plugins target receipt
+LogConfig: Display: Loading Android ini files took 0.07 seconds
+LogConfig: Display: Loading Mac ini files took 0.08 seconds
+LogConfig: Display: Loading VulkanPC ini files took 0.08 seconds
+LogConfig: Display: Loading IOS ini files took 0.08 seconds
+LogConfig: Display: Loading Unix ini files took 0.09 seconds
+LogConfig: Display: Loading VisionOS ini files took 0.09 seconds
+LogConfig: Display: Loading Windows ini files took 0.10 seconds
+LogConfig: Display: Loading TVOS ini files took 0.10 seconds
+LogConfig: Display: Loading Linux ini files took 0.10 seconds
+LogPluginManager: Found matching target receipt: F:/lshields/UnrealAA/UnrealAA/Binaries/Win64/UnrealAAEditor.target
+LogPluginManager: Looking for enabled plugins target receipt
+LogPluginManager: Found matching target receipt: F:/lshields/UnrealAA/UnrealAA/Binaries/Win64/UnrealAAEditor.target
+LogPluginManager: Mounting Engine plugin Bridge
+LogPluginManager: Mounting Engine plugin ChaosCloth
+LogPluginManager: Mounting Engine plugin ChaosInsights
+LogPluginManager: Mounting Engine plugin ChaosVD
+LogPluginManager: Mounting Engine plugin CmdLinkServer
+LogPluginManager: Mounting Engine plugin EnhancedInput
+LogPluginManager: Mounting Engine plugin FastBuildController
+LogPluginManager: Mounting Engine plugin Fab
+LogPluginManager: Mounting Engine plugin IoStoreInsights
+LogPluginManager: Mounting Engine plugin MassInsights
+LogPluginManager: Mounting Engine plugin MeshPainting
+LogPluginManager: Mounting Engine plugin RenderGraphInsights
+LogPluginManager: Mounting Engine plugin TraceUtilities
+LogPluginManager: Mounting Engine plugin UbaController
+LogPluginManager: Mounting Engine plugin WorldMetrics
+LogPluginManager: Mounting Engine plugin XGEController
+LogPluginManager: Mounting Engine plugin AISupport
+LogPluginManager: Mounting Engine plugin EnvironmentQueryEditor
+LogPluginManager: Mounting Engine plugin CameraShakePreviewer
+LogPluginManager: Mounting Engine plugin EngineCameras
+LogPluginManager: Mounting Engine plugin GameplayCameras
+LogPluginManager: Mounting Engine plugin OodleNetwork
+LogPluginManager: Mounting Engine plugin AssetManagerEditor
+LogPluginManager: Mounting Engine plugin BlueprintHeaderView
+LogPluginManager: Mounting Engine plugin ChangelistReview
+LogPluginManager: Mounting Engine plugin ColorGrading
+LogPluginManager: Mounting Engine plugin CryptoKeys
+LogPluginManager: Mounting Engine plugin CurveEditorTools
+LogPluginManager: Mounting Engine plugin DataValidation
+LogPluginManager: Mounting Engine plugin EditorDebugTools
+LogPluginManager: Mounting Engine plugin EditorScriptingUtilities
+LogPluginManager: Mounting Engine plugin EngineAssetDefinitions
+LogPluginManager: Mounting Engine plugin FacialAnimation
+LogPluginManager: Mounting Engine plugin GameplayTagsEditor
+LogPluginManager: Mounting Engine plugin GeometryMode
+LogPluginManager: Mounting Engine plugin MacGraphicsSwitching
+LogPluginManager: Mounting Engine plugin MeshLODToolset
+LogPluginManager: Mounting Engine plugin MaterialAnalyzer
+LogPluginManager: Mounting Engine plugin MobileLauncherProfileWizard
+LogPluginManager: Mounting Engine plugin PluginBrowser
+LogPluginManager: Mounting Engine plugin ModelingToolsEditorMode
+LogPluginManager: Mounting Engine plugin ProxyLODPlugin
+LogPluginManager: Mounting Engine plugin SequencerAnimTools
+LogPluginManager: Mounting Engine plugin SpeedTreeImporter
+LogPluginManager: Mounting Engine plugin UMGWidgetPreview
+LogPluginManager: Mounting Engine plugin StylusInput
+LogPluginManager: Mounting Engine plugin UVEditor
+LogPluginManager: Mounting Engine plugin WorldPartitionHLODUtilities
+LogPluginManager: Mounting Engine plugin AlembicImporter
+LogPluginManager: Mounting Engine plugin AndroidMedia
+LogPluginManager: Mounting Engine plugin AvfMedia
+LogPluginManager: Mounting Engine plugin ImgMedia
+LogPluginManager: Mounting Engine plugin MediaCompositing
+LogPluginManager: Mounting Engine plugin MediaPlate
+LogPluginManager: Mounting Engine plugin MediaPlayerEditor
+LogPluginManager: Mounting Engine plugin WebMMedia
+LogPluginManager: Mounting Engine plugin ActorSequence
+LogPluginManager: Mounting Engine plugin WmfMedia
+LogPluginManager: Mounting Engine plugin LevelSequenceEditor
+LogPluginManager: Mounting Engine plugin SequencerScripting
+LogPluginManager: Mounting Engine plugin TemplateSequence
+LogPluginManager: Mounting Engine plugin EOSShared
+LogPluginManager: Mounting Engine plugin OnlineBase
+LogPluginManager: Mounting Engine plugin OnlineServices
+LogPluginManager: Mounting Engine plugin OnlineSubsystem
+LogPluginManager: Mounting Engine plugin OnlineSubsystemNull
+LogPluginManager: Mounting Engine plugin OnlineSubsystemUtils
+LogPluginManager: Mounting Engine plugin InterchangeTests
+LogPluginManager: Mounting Engine plugin CameraCalibrationCore
+LogPluginManager: Mounting Engine plugin Takes
+LogPluginManager: Mounting Engine plugin AnimationData
+LogPluginManager: Mounting Engine plugin ACLPlugin
+LogPluginManager: Mounting Engine plugin BlendSpaceMotionAnalysis
+LogPluginManager: Mounting Engine plugin AnimationModifierLibrary
+LogPluginManager: Mounting Engine plugin ControlRigModules
+LogPluginManager: Mounting Engine plugin ControlRig
+LogPluginManager: Mounting Engine plugin ControlRigSpline
+LogPluginManager: Mounting Engine plugin DeformerGraph
+LogPluginManager: Mounting Engine plugin IKRig
+LogPluginManager: Mounting Engine plugin GameplayInsights
+LogPluginManager: Mounting Engine plugin RigLogic
+LogPluginManager: Mounting Engine plugin SkeletalMeshModelingTools
+LogPluginManager: Mounting Engine plugin TweeningUtils
+LogPluginManager: Mounting Engine plugin DatasmithContent
+LogPluginManager: Mounting Engine plugin GLTFExporter
+LogPluginManager: Mounting Engine plugin VariantManager
+LogPluginManager: Mounting Engine plugin Cascade
+LogPluginManager: Mounting Engine plugin VariantManagerContent
+LogPluginManager: Mounting Engine plugin Niagara
+LogPluginManager: Mounting Engine plugin NiagaraSimCaching
+LogPluginManager: Mounting Engine plugin InterchangeAssets
+LogPluginManager: Mounting Engine plugin InterchangeEditor
+LogPluginManager: Mounting Engine plugin Interchange
+LogPluginManager: Mounting Engine plugin MetaHumanSDK
+LogPluginManager: Mounting Engine plugin NNERuntimeORT
+LogPluginManager: Mounting Engine plugin NNEDenoiser
+LogPluginManager: Mounting Engine plugin Paper2D
+LogPluginManager: Mounting Engine plugin AnimationSharing
+LogPluginManager: Mounting Engine plugin CLionSourceCodeAccess
+LogPluginManager: Mounting Engine plugin CodeLiteSourceCodeAccess
+LogPluginManager: Mounting Engine plugin DumpGPUServices
+LogPluginManager: Mounting Engine plugin NullSourceCodeAccess
+LogPluginManager: Mounting Engine plugin N10XSourceCodeAccess
+LogPluginManager: Mounting Engine plugin KDevelopSourceCodeAccess
+LogPluginManager: Mounting Engine plugin NamingTokens
+LogPluginManager: Mounting Engine plugin PerforceSourceControl
+LogPluginManager: Mounting Engine plugin GitSourceControl
+LogPluginManager: Mounting Engine plugin PixWinPlugin
+LogPluginManager: Mounting Engine plugin PluginUtils
+LogPluginManager: Mounting Engine plugin PlasticSourceControl
+LogPluginManager: Mounting Engine plugin ProjectLauncher
+LogPluginManager: Mounting Engine plugin RenderDocPlugin
+LogPluginManager: Mounting Engine plugin PropertyAccessNode
+LogPluginManager: Mounting Engine plugin TextureFormatOodle
+LogPluginManager: Mounting Engine plugin SubversionSourceControl
+LogPluginManager: Mounting Engine plugin VisualStudioCodeSourceCodeAccess
+LogPluginManager: Mounting Engine plugin UObjectPlugin
+LogPluginManager: Mounting Engine plugin VisualStudioSourceCodeAccess
+LogPluginManager: Mounting Engine plugin RiderSourceCodeAccess
+LogPluginManager: Mounting Engine plugin XCodeSourceCodeAccess
+LogPluginManager: Mounting Engine plugin AdvancedRenamer
+LogPluginManager: Mounting Engine plugin AutomationUtils
+LogPluginManager: Mounting Engine plugin BackChannel
+LogPluginManager: Mounting Engine plugin ChaosCaching
+LogPluginManager: Mounting Engine plugin ChaosEditor
+LogPluginManager: Mounting Engine plugin ChaosNiagara
+LogPluginManager: Mounting Engine plugin ChaosSolverPlugin
+LogPluginManager: Mounting Engine plugin ChaosUserDataPT
+LogPluginManager: Mounting Engine plugin CharacterAI
+LogPluginManager: Mounting Engine plugin Dataflow
+LogPluginManager: Mounting Engine plugin EditorPerformance
+LogPluginManager: Mounting Engine plugin EditorDataStorageFeatures
+LogPluginManager: Mounting Engine plugin EditorTelemetry
+LogPluginManager: Mounting Engine plugin EditorDataStorage
+LogPluginManager: Mounting Engine plugin Fracture
+LogPluginManager: Mounting Engine plugin FullBodyIK
+LogPluginManager: Mounting Engine plugin GeometryDataflow
+LogPluginManager: Mounting Engine plugin GeometryCollectionPlugin
+LogPluginManager: Mounting Engine plugin GeometryFlow
+LogPluginManager: Mounting Engine plugin LowLevelNetTrace
+LogPluginManager: Mounting Engine plugin LevelSequenceNavigatorBridge
+LogPluginManager: Mounting Engine plugin LocalizableMessage
+LogPluginManager: Mounting Engine plugin MeshModelingToolsetExp
+LogPluginManager: Mounting Engine plugin NFORDenoise
+LogPluginManager: Mounting Engine plugin PlanarCut
+LogPluginManager: Mounting Engine plugin PlatformCrypto
+LogPluginManager: Mounting Engine plugin PythonScriptPlugin
+LogPluginManager: Mounting Engine plugin RuntimeTelemetry
+LogPluginManager: Mounting Engine plugin SequenceNavigator
+LogPluginManager: Mounting Engine plugin SkeletalReduction
+LogPluginManager: Mounting Engine plugin ToolPresets
+LogPluginManager: Mounting Engine plugin UdpMessaging
+LogPluginManager: Mounting Engine plugin LauncherChunkInstaller
+LogPluginManager: Mounting Engine plugin ActorLayerUtilities
+LogPluginManager: Mounting Engine plugin TcpMessaging
+LogPluginManager: Mounting Engine plugin AndroidDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin AndroidMoviePlayer
+LogPluginManager: Mounting Engine plugin AndroidFileServer
+LogPluginManager: Mounting Engine plugin AndroidPermission
+LogPluginManager: Mounting Engine plugin AppleMoviePlayer
+LogPluginManager: Mounting Engine plugin AppleImageUtils
+LogPluginManager: Mounting Engine plugin ArchVisCharacter
+LogPluginManager: Mounting Engine plugin AudioSynesthesia
+LogPluginManager: Mounting Engine plugin AssetTags
+LogPluginManager: Mounting Engine plugin AudioCapture
+LogPluginManager: Mounting Engine plugin AudioWidgets
+LogPluginManager: Mounting Engine plugin CableComponent
+LogPluginManager: Mounting Engine plugin ComputeFramework
+LogPluginManager: Mounting Engine plugin ChunkDownloader
+LogPluginManager: Mounting Engine plugin ExampleDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin CustomMeshComponent
+LogPluginManager: Mounting Engine plugin GeometryCache
+LogPluginManager: Mounting Engine plugin GooglePAD
+LogPluginManager: Mounting Engine plugin GoogleCloudMessaging
+LogPluginManager: Mounting Engine plugin HairStrands
+LogPluginManager: Mounting Engine plugin GeometryProcessing
+LogPluginManager: Mounting Engine plugin InputDebugging
+LogPluginManager: Mounting Engine plugin IOSDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin LinuxDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin LocationServicesBPLibrary
+LogPluginManager: Mounting Engine plugin MeshModelingToolset
+LogPluginManager: Mounting Engine plugin Metasound
+LogPluginManager: Mounting Engine plugin MsQuic
+LogPluginManager: Mounting Engine plugin MobilePatchingUtils
+LogPluginManager: Mounting Engine plugin PropertyAccessEditor
+LogPluginManager: Mounting Engine plugin PropertyBindingUtils
+LogPluginManager: Mounting Engine plugin ProceduralMeshComponent
+LogPluginManager: Mounting Engine plugin RigVM
+LogPluginManager: Mounting Engine plugin ResonanceAudio
+LogPluginManager: Mounting Engine plugin SignificanceManager
+LogPluginManager: Mounting Engine plugin SoundFields
+LogPluginManager: Mounting Engine plugin StateTree
+LogPluginManager: Mounting Engine plugin Synthesis
+LogPluginManager: Mounting Engine plugin WebMMoviePlayer
+LogPluginManager: Mounting Engine plugin WaveTable
+LogPluginManager: Mounting Engine plugin WindowsDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin WindowsMoviePlayer
+LogPluginManager: Mounting Engine plugin ContentBrowserAssetDataSource
+LogPluginManager: Mounting Engine plugin ContentBrowserClassDataSource
+LogPluginManager: Mounting Engine plugin ContentBrowserFileDataSource
+LogPluginManager: Mounting Engine plugin OnlineSubsystemGooglePlay
+LogPluginManager: Mounting Engine plugin CompositeCore
+LogPluginManager: Mounting Engine plugin OnlineSubsystemIOS
+LogPluginManager: Mounting Engine plugin BaseCharacterFXEditor
+LogPluginManager: Mounting Engine plugin PortableObjectFileDataSource
+LogPluginManager: Mounting Engine plugin LightMixer
+LogPluginManager: Mounting Engine plugin XInputDevice
+LogPluginManager: Mounting Engine plugin ObjectMixer
+LogPluginManager: Mounting Project plugin AmuletsAndArmorPort
+SourceControl: Revision control is disabled
+SourceControl: Revision control is disabled
+SourceControl: Revision control is disabled
+LogInit: Using libcurl 8.12.1
+LogInit:  - built for Windows
+LogInit:  - supports SSL with OpenSSL/1.1.1t
+LogInit:  - supports HTTP deflate (compression) using libz 1.3
+LogInit:  - other features:
+LogInit:      CURL_VERSION_SSL
+LogInit:      CURL_VERSION_LIBZ
+LogInit:      CURL_VERSION_IPV6
+LogInit:      CURL_VERSION_ASYNCHDNS
+LogInit:      CURL_VERSION_LARGEFILE
+LogInit:      CURL_VERSION_TLSAUTH_SRP
+LogInit:      CURL_VERSION_HTTP2
+LogInit:  CurlRequestOptions (configurable via config and command line):
+LogInit:  - bVerifyPeer = true  - Libcurl will verify peer certificate
+LogInit:  - bUseHttpProxy = false  - Libcurl will NOT use HTTP proxy
+LogInit:  - bDontReuseConnections = false  - Libcurl will reuse connections
+LogInit:  - MaxHostConnections = 16  - Libcurl will limit the number of connections to a host
+LogInit:  - LocalHostAddr = Default
+LogInit:  - BufferSize = 65536
+LogInit: CreateHttpThread using FCurlMultiPollEventLoopHttpThread
+LogInit: Creating http thread with maximum 256 concurrent requests
+LogInit: WinSock: version 1.1 (2.2), MaxSocks=32767, MaxUdp=65467
+LogOnline: OSS: Created online subsystem instance for: NULL
+LogOnline: OSS: TryLoadSubsystemAndSetDefault: Loaded subsystem for type [NULL]
+LogWindows: Failed to load 'WinPixGpuCapturer.dll' (GetLastError=126)
+LogWindows: File 'WinPixGpuCapturer.dll' does not exist
+PixWinPlugin: PIX capture plugin failed to initialize! Check that the process is launched from PIX.
+LogConfig: Applying CVar settings from Section [/Script/RenderDocPlugin.RenderDocPluginSettings] File [Engine]
+RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+LogNFORDenoise: NFORDenoise function starting up
+LogStudioTelemetry: Started StudioTelemetry Session
+LogConfig: Applying CVar settings from Section [/Script/CompositeCore.CompositeCorePluginSettings] File [Engine]
+LogInit: ExecutableName: UnrealEditor.exe
+LogInit: Build: ++UE5+Release-5.6-CL-44394996
+LogInit: Platform=WindowsEditor
+LogInit: MachineId=24b7fb494bd85273b9307592fb8767bc
+LogInit: DeviceId=
+LogInit: Engine Version: 5.6.1-44394996+++UE5+Release-5.6
+LogInit: Compatible Engine Version: 5.6.0-43139311+++UE5+Release-5.6
+LogInit: Net CL: 43139311
+LogInit: OS: Windows 11 (26H2) [10.0.26300.10251] (), CPU: AMD Ryzen 9 3900X 12-Core Processor            , GPU: NVIDIA GeForce RTX 3080
+LogInit: Compiled (64-bit): Jul 28 2025 20:53:34
+LogInit: Architecture: x64
+LogInit: Compiled with Visual C++: 19.38.33130.00
+LogInit: Build Configuration: Development
+LogInit: Branch Name: ++UE5+Release-5.6
+LogInit: Command Line: /Game/Maps/L44?WadLoad=NativeWadCampaignL44Review -game -FORCELOGFLUSH -unattended -nosound -NoEOS -ddc=InstalledNoZenLocalFallback -WadReviewLogicalTownViewport -WadReviewFireWand -WadReviewNamedTactics -FixedSeed -ResX=800 -ResY=500 -UserDir=F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-ParityRound-Priest-L44-Fast03 -abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ParityRound-Priest-L44-Fast03.log -TestExit="Native WAD port review finished" -ExecCmds="AA.ExportNativeWadPortReview campaignl44chain F:\lshields\UnrealAA\UnrealAA\ReviewArtifacts\ParityRound-20261215\Priest-L44-Fast03/Review.png 512" -nullrhi -benchmark -UseFixedTimeStep -FPS=60 -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+LogInit: Base Directory: M:/Games/UE_5.6/Engine/Binaries/Win64/
+LogInit: Allocator: Mimalloc
+LogInit: Installed Engine Build: 1
+LogInit: This binary is optimized with LTO: no, PGO: no, instrumented for PGO data collection: no
+LogDevObjectVersion: Number of dev versions registered: 37
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 10
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 4
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 40
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 37
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 3
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 20
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 49
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 13
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 3
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogDevObjectVersion:   Private-Geometry (6EACA3D4-40EC-4CC1-B786-8BED09428FC5): 3
+LogDevObjectVersion:   Dev-AnimPhys (29E575DD-E0A3-4627-9D10-D276232CDCEA): 17
+LogDevObjectVersion:   Dev-Anim (AF43A65D-7FD3-4947-9873-3E8ED9C1BB05): 15
+LogDevObjectVersion:   Dev-ReflectionCapture (6B266CEC-1EC7-4B8F-A30B-E4D90942FC07): 1
+LogDevObjectVersion:   Dev-Automation (0DF73D61-A23F-47EA-B727-89E90C41499A): 1
+LogDevObjectVersion:   FortniteMain (601D1886-AC64-4F84-AA16-D3DE0DEAC7D6): 207
+LogDevObjectVersion:   FortniteValkyrie (8DBC2C5B-54A7-43E0-A768-FCBB7DA29060): 8
+LogDevObjectVersion:   FortniteSeason (5B4C06B7-2463-4AF8-805B-BF70CDF5D0DD): 13
+LogDevObjectVersion:   FortniteRelease (E7086368-6B23-4C58-8439-1B7016265E91): 17
+LogDevObjectVersion:   Dev-Enterprise (9DFFBCD6-494F-0158-E221-12823C92A888): 11
+LogDevObjectVersion:   Dev-Niagara (F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC): 1
+LogDevObjectVersion:   Dev-Destruction (174F1F0B-B4C6-45A5-B13F-2EE8D0FB917D): 10
+LogDevObjectVersion:   Dev-Physics-Ext (35F94A83-E258-406C-A318-09F59610247C): 41
+LogDevObjectVersion:   Dev-PhysicsMaterial-Chaos (B68FC16E-8B1B-42E2-B453-215C058844FE): 1
+LogDevObjectVersion:   Dev-CineCamera (B2E18506-4273-CFC2-A54E-F4BB758BBA07): 1
+LogDevObjectVersion:   Dev-VirtualProduction (64F58936-FD1B-42BA-BA96-7289D5D0FA4E): 1
+LogDevObjectVersion:   UE5-Main (697DD581-E64F-41AB-AA4A-51ECBEB7B628): 121
+LogDevObjectVersion:   UE5-Release (D89B5E42-24BD-4D46-8412-ACA8DF641779): 56
+LogDevObjectVersion:   UE5-SpecialProject (59DA5D52-1232-4948-B878-597870B8E98B): 9
+LogDevObjectVersion:   Dev-MediaFramework (6F0ED827-A609-4895-9C91-998D90180EA4): 2
+LogDevObjectVersion:   Dev-NaniteResearch (30D58BE3-95EA-4282-A6E3-B159D8EBB06A): 1
+LogDevObjectVersion:   LensFileVersion (8652A554-966A-466C-9FD7-1C6DD61B1ADB): 1
+LogDevObjectVersion:   Dev-ComputeFramework (6304A3E7-0059-4F59-8CFC-21BD7721FD4E): 0
+LogInit: Presizing for max 25165824 objects, including 0 objects not considered by GC.
+LogInit: Object subsystem initialized
+LogConfig: Set CVar [[con.DebugEarlyDefault:1]]
+[2026.12.16-08.03.09:702][  0]LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+[2026.12.16-08.03.09:717][  0]LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+[2026.12.16-08.03.09:729][  0]LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+[2026.12.16-08.03.09:741][  0]LogConfig: Set CVar [[r.setres:1280x720]]
+[2026.12.16-08.03.09:753][  0]LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+[2026.12.16-08.03.09:766][  0]LogConfig: Set CVar [[fx.NiagaraAllowRuntimeScalabilityChanges:1]]
+[2026.12.16-08.03.09:778][  0]LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+[2026.12.16-08.03.09:789][  0]LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+[2026.12.16-08.03.09:801][  0]LogConfig: Set CVar [[r.Nanite.Streaming.ReservedResources:1]]
+[2026.12.16-08.03.09:813][  0]LogConfig: CVar [[D3D12.Bindless.ResourceDescriptorHeapSize:32768]] deferred - dummy variable created
+[2026.12.16-08.03.09:824][  0]LogConfig: CVar [[D3D12.Bindless.SamplerDescriptorHeapSize:2048]] deferred - dummy variable created
+[2026.12.16-08.03.09:836][  0]LogConfig: Set CVar [[r.PSOPrecache.GlobalShaders:1]]
+[2026.12.16-08.03.09:848][  0]LogConfig: Set CVar [[r.VRS.EnableSoftware:1]]
+[2026.12.16-08.03.09:860][  0]LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
+[2026.12.16-08.03.09:872][  0]LogConfig: Set CVar [[r.EyeAdaptationQuality:0]]
+[2026.12.16-08.03.09:884][  0]LogConfig: Set CVar [[r.LocalExposure:0]]
+[2026.12.16-08.03.09:896][  0]LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+[2026.12.16-08.03.09:908][  0]LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+[2026.12.16-08.03.09:920][  0]LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+[2026.12.16-08.03.09:932][  0]LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+[2026.12.16-08.03.09:944][  0]LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+[2026.12.16-08.03.09:956][  0]LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+[2026.12.16-08.03.09:968][  0]LogConfig: CVar [[D3D12.Bindless.ResourceDescriptorHeapSize:32768]] deferred - dummy variable created
+[2026.12.16-08.03.09:980][  0]LogConfig: CVar [[D3D12.Bindless.SamplerDescriptorHeapSize:2048]] deferred - dummy variable created
+[2026.12.16-08.03.09:991][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererSettings] File [Engine]
+[2026.12.16-08.03.10:003][  0]LogConfig: CVar [[VisualizeCalibrationColorMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationColor.PPM_DefaultCalibrationColor]] deferred - dummy variable created
+[2026.12.16-08.03.10:015][  0]LogConfig: CVar [[VisualizeCalibrationGrayscaleMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationGrayscale.PPM_DefaultCalibrationGrayscale]] deferred - dummy variable created
+[2026.12.16-08.03.10:027][  0]LogConfig: Set CVar [[r.GPUCrashDebugging:0]]
+[2026.12.16-08.03.10:039][  0]LogConfig: CVar [[MaxSkinBones:(Default=65536,PerPlatform=(("Mobile", 256)))]] deferred - dummy variable created
+[2026.12.16-08.03.10:051][  0]LogConfig: Set CVar [[r.Shaders.RemoveUnusedInterpolators:1]]
+[2026.12.16-08.03.10:063][  0]LogConfig: Set CVar [[r.Shadow.DetectVertexShaderLayerAtRuntime:1]]
+[2026.12.16-08.03.10:075][  0]LogConfig: Set CVar [[r.CustomDepth:3]]
+[2026.12.16-08.03.10:086][  0]LogConfig: Set CVar [[r.AllowStaticLighting:0]]
+[2026.12.16-08.03.10:098][  0]LogConfig: Set CVar [[r.GenerateMeshDistanceFields:1]]
+[2026.12.16-08.03.10:110][  0]LogConfig: Set CVar [[r.DynamicGlobalIlluminationMethod:1]]
+[2026.12.16-08.03.10:121][  0]LogConfig: Set CVar [[r.ReflectionMethod:1]]
+[2026.12.16-08.03.10:133][  0]LogConfig: Set CVar [[r.SkinCache.CompileShaders:1]]
+[2026.12.16-08.03.10:145][  0]LogConfig: Set CVar [[r.RayTracing.RayTracingProxies.ProjectEnabled:1]]
+[2026.12.16-08.03.10:157][  0]LogConfig: Set CVar [[r.Shadow.Virtual.Enable:1]]
+[2026.12.16-08.03.10:169][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure.ExtendDefaultLuminanceRange:1]]
+[2026.12.16-08.03.10:181][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure:0]]
+[2026.12.16-08.03.10:193][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure.Bias:0.0]]
+[2026.12.16-08.03.10:206][  0]LogConfig: Set CVar [[r.DefaultFeature.LocalExposure.HighlightContrastScale:1.0]]
+[2026.12.16-08.03.10:218][  0]LogConfig: Set CVar [[r.DefaultFeature.LocalExposure.ShadowContrastScale:1.0]]
+[2026.12.16-08.03.10:230][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererOverrideSettings] File [Engine]
+[2026.12.16-08.03.10:242][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.StreamingSettings] File [Engine]
+[2026.12.16-08.03.10:254][  0]LogConfig: Set CVar [[s.MinBulkDataSizeForAsyncLoading:131072]]
+[2026.12.16-08.03.10:266][  0]LogConfig: Set CVar [[s.AsyncLoadingThreadEnabled:1]]
+[2026.12.16-08.03.10:278][  0]LogConfig: Set CVar [[s.EventDrivenLoaderEnabled:1]]
+[2026.12.16-08.03.10:304][  0]LogConfig: Set CVar [[s.WarnIfTimeLimitExceeded:0]]
+[2026.12.16-08.03.10:319][  0]LogConfig: Set CVar [[s.TimeLimitExceededMultiplier:1.5]]
+[2026.12.16-08.03.10:334][  0]LogConfig: Set CVar [[s.TimeLimitExceededMinTime:0.005]]
+[2026.12.16-08.03.10:351][  0]LogConfig: Set CVar [[s.UseBackgroundLevelStreaming:1]]
+[2026.12.16-08.03.10:367][  0]LogConfig: Set CVar [[s.PriorityAsyncLoadingExtraTime:15.0]]
+[2026.12.16-08.03.10:382][  0]LogConfig: Set CVar [[s.LevelStreamingActorsUpdateTimeLimit:5.0]]
+[2026.12.16-08.03.10:397][  0]LogConfig: Set CVar [[s.PriorityLevelStreamingActorsUpdateExtraTime:5.0]]
+[2026.12.16-08.03.10:413][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsRegistrationGranularity:10]]
+[2026.12.16-08.03.10:429][  0]LogConfig: Set CVar [[s.UnregisterComponentsTimeLimit:1.0]]
+[2026.12.16-08.03.10:444][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsUnregistrationGranularity:5]]
+[2026.12.16-08.03.10:461][  0]LogConfig: CVar [[s.MaxPackageSummarySize:16384]] deferred - dummy variable created
+[2026.12.16-08.03.10:475][  0]LogConfig: Set CVar [[s.FlushStreamingOnExit:1]]
+[2026.12.16-08.03.10:491][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__SoundBase]] deferred - dummy variable created
+[2026.12.16-08.03.10:506][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__MaterialInterface]] deferred - dummy variable created
+[2026.12.16-08.03.10:522][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__DeviceProfileManager]] deferred - dummy variable created
+[2026.12.16-08.03.10:539][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.GarbageCollectionSettings] File [Engine]
+[2026.12.16-08.03.10:553][  0]LogConfig: Set CVar [[gc.MaxObjectsNotConsideredByGC:1]]
+[2026.12.16-08.03.10:568][  0]LogConfig: Set CVar [[gc.FlushStreamingOnGC:0]]
+[2026.12.16-08.03.10:584][  0]LogConfig: Set CVar [[gc.NumRetriesBeforeForcingGC:10]]
+[2026.12.16-08.03.10:599][  0]LogConfig: Set CVar [[gc.AllowParallelGC:1]]
+[2026.12.16-08.03.10:616][  0]LogConfig: Set CVar [[gc.TimeBetweenPurgingPendingKillObjects:61.1]]
+[2026.12.16-08.03.10:632][  0]LogConfig: Set CVar [[gc.MaxObjectsInEditor:25165824]]
+[2026.12.16-08.03.10:648][  0]LogConfig: Set CVar [[gc.IncrementalBeginDestroyEnabled:1]]
+[2026.12.16-08.03.10:662][  0]LogConfig: Set CVar [[gc.CreateGCClusters:1]]
+[2026.12.16-08.03.10:678][  0]LogConfig: Set CVar [[gc.MinGCClusterSize:5]]
+[2026.12.16-08.03.10:693][  0]LogConfig: Set CVar [[gc.AssetClustreringEnabled:0]]
+[2026.12.16-08.03.10:709][  0]LogConfig: Set CVar [[gc.ActorClusteringEnabled:0]]
+[2026.12.16-08.03.10:724][  0]LogConfig: Set CVar [[gc.VerifyUObjectsAreNotFGCObjects:0]]
+[2026.12.16-08.03.10:741][  0]LogConfig: Set CVar [[gc.GarbageEliminationEnabled:1]]
+[2026.12.16-08.03.10:755][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.NetworkSettings] File [Engine]
+[2026.12.16-08.03.10:770][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Average",ToolTip="Simulates average internet conditions")]] deferred - dummy variable created
+[2026.12.16-08.03.10:787][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Bad",ToolTip="Simulates laggy internet conditions")]] deferred - dummy variable created
+[2026.12.16-08.03.10:802][  0]LogConfig: Applying CVar settings from Section [/Script/UnrealEd.CookerSettings] File [Engine]
+[2026.12.16-08.03.10:817][  0]LogConfig: CVar [[DefaultASTCQualityBySpeed:2]] deferred - dummy variable created
+[2026.12.16-08.03.10:833][  0]LogConfig: CVar [[DefaultASTCQualityBySize:3]] deferred - dummy variable created
+[2026.12.16-08.03.10:849][  0]LogConfig: CVar [[DefaultASTCQualityBySizeHQ:4]] deferred - dummy variable created
+[2026.12.16-08.03.10:865][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:WidgetBlueprint]] deferred - dummy variable created
+[2026.12.16-08.03.10:879][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:GroupActor]] deferred - dummy variable created
+[2026.12.16-08.03.10:895][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:MetaData]] deferred - dummy variable created
+[2026.12.16-08.03.10:912][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:ObjectRedirector]] deferred - dummy variable created
+[2026.12.16-08.03.10:928][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:NavMeshRenderingComponent]] deferred - dummy variable created
+[2026.12.16-08.03.10:943][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:ReflectionCaptureComponent]] deferred - dummy variable created
+[2026.12.16-08.03.10:958][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:TextRenderComponent]] deferred - dummy variable created
+[2026.12.16-08.03.10:974][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:Font]] deferred - dummy variable created
+[2026.12.16-08.03.10:990][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:InterpCurveEdSetup]] deferred - dummy variable created
+[2026.12.16-08.03.11:006][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:MaterialExpression]] deferred - dummy variable created
+[2026.12.16-08.03.11:019][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:NiagaraEmitter]] deferred - dummy variable created
+[2026.12.16-08.03.11:037][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:NiagaraScript]] deferred - dummy variable created
+[2026.12.16-08.03.11:053][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:ParticleEmitter]] deferred - dummy variable created
+[2026.12.16-08.03.11:066][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:ParticleLODLevel]] deferred - dummy variable created
+[2026.12.16-08.03.11:083][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:ParticleModule]] deferred - dummy variable created
+[2026.12.16-08.03.11:098][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:SubUVAnimation]] deferred - dummy variable created
+[2026.12.16-08.03.11:114][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:SoundNode]] deferred - dummy variable created
+[2026.12.16-08.03.11:129][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:GameplayEffectUIData]] deferred - dummy variable created
+[2026.12.16-08.03.11:145][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedServer:AmbientSound]] deferred - dummy variable created
+[2026.12.16-08.03.11:160][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedClient:WidgetBlueprint]] deferred - dummy variable created
+[2026.12.16-08.03.11:176][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedClient:GroupActor]] deferred - dummy variable created
+[2026.12.16-08.03.11:190][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedClient:MetaData]] deferred - dummy variable created
+[2026.12.16-08.03.11:206][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedClient:ObjectRedirector]] deferred - dummy variable created
+[2026.12.16-08.03.11:225][  0]LogConfig: CVar [[ClassesExcludedOnDedicatedClient:InterpCurveEdSetup]] deferred - dummy variable created
+[2026.12.16-08.03.11:239][  0]LogConfig: CVar [[VersionedIntRValues:r.AllowStaticLighting]] deferred - dummy variable created
+[2026.12.16-08.03.11:254][  0]LogConfig: CVar [[VersionedIntRValues:r.MaterialEditor.LWCTruncateMode]] deferred - dummy variable created
+[2026.12.16-08.03.11:269][  0]LogConfig: CVar [[VersionedIntRValues:r.GBuffer]] deferred - dummy variable created
+[2026.12.16-08.03.11:285][  0]LogConfig: CVar [[VersionedIntRValues:r.VelocityOutputPass]] deferred - dummy variable created
+[2026.12.16-08.03.11:301][  0]LogConfig: CVar [[VersionedIntRValues:r.SelectiveBasePassOutputs]] deferred - dummy variable created
+[2026.12.16-08.03.11:317][  0]LogConfig: CVar [[VersionedIntRValues:r.DBuffer]] deferred - dummy variable created
+[2026.12.16-08.03.11:334][  0]LogConfig: CVar [[VersionedIntRValues:r.Mobile.DBuffer]] deferred - dummy variable created
+[2026.12.16-08.03.11:348][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.Symbols]] deferred - dummy variable created
+[2026.12.16-08.03.11:364][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.GenerateSymbols]] deferred - dummy variable created
+[2026.12.16-08.03.11:380][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.WriteSymbols]] deferred - dummy variable created
+[2026.12.16-08.03.11:395][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.AllowUniqueSymbols]] deferred - dummy variable created
+[2026.12.16-08.03.11:411][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.ExtraData]] deferred - dummy variable created
+[2026.12.16-08.03.11:427][  0]LogConfig: CVar [[VersionedIntRValues:r.Shaders.Optimize]] deferred - dummy variable created
+[2026.12.16-08.03.11:441][  0]LogConfig: CVar [[VersionedIntRValues:r.CompileShadersForDevelopment]] deferred - dummy variable created
+[2026.12.16-08.03.11:457][  0]LogConfig: CVar [[VersionedIntRValues:r.MobileHDR]] deferred - dummy variable created
+[2026.12.16-08.03.11:473][  0]LogConfig: CVar [[VersionedIntRValues:r.UsePreExposure]] deferred - dummy variable created
+[2026.12.16-08.03.11:490][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="800"
+[2026.12.16-08.03.11:504][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="500"
+[2026.12.16-08.03.11:518][  0]LogConfig: Applying CVar settings from Section [ViewDistanceQuality@3] File [Scalability]
+[2026.12.16-08.03.11:534][  0]LogConfig: Set CVar [[r.SkeletalMeshLODBias:0]]
+[2026.12.16-08.03.11:549][  0]LogConfig: Set CVar [[r.ViewDistanceScale:1.0]]
+[2026.12.16-08.03.11:565][  0]LogConfig: Applying CVar settings from Section [AntiAliasingQuality@3] File [Scalability]
+[2026.12.16-08.03.11:581][  0]LogConfig: Set CVar [[r.FXAA.Quality:4]]
+[2026.12.16-08.03.11:597][  0]LogConfig: Set CVar [[r.TemporalAA.Quality:2]]
+[2026.12.16-08.03.11:614][  0]LogConfig: Set CVar [[r.TSR.History.R11G11B10:1]]
+[2026.12.16-08.03.11:629][  0]LogConfig: Set CVar [[r.TSR.History.ScreenPercentage:200]]
+[2026.12.16-08.03.11:644][  0]LogConfig: Set CVar [[r.TSR.History.UpdateQuality:3]]
+[2026.12.16-08.03.11:659][  0]LogConfig: Set CVar [[r.TSR.ShadingRejection.Flickering:1]]
+[2026.12.16-08.03.11:675][  0]LogConfig: Set CVar [[r.TSR.RejectionAntiAliasingQuality:2]]
+[2026.12.16-08.03.11:689][  0]LogConfig: Set CVar [[r.TSR.ReprojectionField:1]]
+[2026.12.16-08.03.11:705][  0]LogConfig: Set CVar [[r.TSR.Resurrection:1]]
+[2026.12.16-08.03.11:722][  0]LogConfig: Applying CVar settings from Section [ShadowQuality@3] File [Scalability]
+[2026.12.16-08.03.11:739][  0]LogConfig: Set CVar [[r.LightFunctionQuality:1]]
+[2026.12.16-08.03.11:753][  0]LogConfig: Set CVar [[r.ShadowQuality:5]]
+[2026.12.16-08.03.11:768][  0]LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:10]]
+[2026.12.16-08.03.11:784][  0]LogConfig: Set CVar [[r.Shadow.MaxResolution:2048]]
+[2026.12.16-08.03.11:801][  0]LogConfig: Set CVar [[r.Shadow.MaxCSMResolution:2048]]
+[2026.12.16-08.03.11:816][  0]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.01]]
+[2026.12.16-08.03.11:831][  0]LogConfig: Set CVar [[r.Shadow.DistanceScale:1.0]]
+[2026.12.16-08.03.11:846][  0]LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:1.0]]
+[2026.12.16-08.03.11:863][  0]LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:1.0]]
+[2026.12.16-08.03.11:878][  0]LogConfig: Set CVar [[r.DistanceFieldShadowing:1]]
+[2026.12.16-08.03.11:894][  0]LogConfig: Set CVar [[r.VolumetricFog:1]]
+[2026.12.16-08.03.11:910][  0]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:8]]
+[2026.12.16-08.03.11:924][  0]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:128]]
+[2026.12.16-08.03.11:939][  0]LogConfig: Set CVar [[r.VolumetricFog.HistoryMissSupersampleCount:4]]
+[2026.12.16-08.03.11:955][  0]LogConfig: Set CVar [[r.LightMaxDrawDistanceScale:1]]
+[2026.12.16-08.03.11:971][  0]LogConfig: Set CVar [[r.CapsuleShadows:1]]
+[2026.12.16-08.03.11:985][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:4096]]
+[2026.12.16-08.03.12:001][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:-1.5]]
+[2026.12.16-08.03.12:018][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:-1.5]]
+[2026.12.16-08.03.12:034][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocal:0.0]]
+[2026.12.16-08.03.12:049][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocalMoving:1.0]]
+[2026.12.16-08.03.12:064][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountDirectional:8]]
+[2026.12.16-08.03.12:081][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayDirectional:4]]
+[2026.12.16-08.03.12:095][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:8]]
+[2026.12.16-08.03.12:110][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayLocal:4]]
+[2026.12.16-08.03.12:127][  0]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
+[2026.12.16-08.03.12:143][  0]LogConfig: Set CVar [[r.DistanceFieldAO:1]]
+[2026.12.16-08.03.12:158][  0]LogConfig: Set CVar [[r.SkylightIntensityMultiplier:1.0]]
+[2026.12.16-08.03.12:174][  0]LogConfig: Set CVar [[r.AOQuality:2]]
+[2026.12.16-08.03.12:188][  0]LogConfig: Set CVar [[r.Lumen.DiffuseIndirect.Allow:1]]
+[2026.12.16-08.03.12:204][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:8]]
+[2026.12.16-08.03.12:221][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:32]]
+[2026.12.16-08.03.12:237][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:64]]
+[2026.12.16-08.03.12:251][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:4]]
+[2026.12.16-08.03.12:266][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:4]]
+[2026.12.16-08.03.12:283][  0]LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:1]]
+[2026.12.16-08.03.12:298][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:32]]
+[2026.12.16-08.03.12:314][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget:100]]
+[2026.12.16-08.03.12:329][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:16]]
+[2026.12.16-08.03.12:345][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:8]]
+[2026.12.16-08.03.12:361][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TracingOctahedronResolution:8]]
+[2026.12.16-08.03.12:375][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:0]]
+[2026.12.16-08.03.12:391][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:0]]
+[2026.12.16-08.03.12:406][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.FullResolutionJitterWidth:1]]
+[2026.12.16-08.03.12:422][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:1]]
+[2026.12.16-08.03.12:438][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ScreenTraces.HZBTraversal.FullResDepth:1]]
+[2026.12.16-08.03.12:454][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HardwareRayTracing:0]]
+[2026.12.16-08.03.12:469][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:1]]
+[2026.12.16-08.03.12:484][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:32]]
+[2026.12.16-08.03.12:500][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:1]]
+[2026.12.16-08.03.12:516][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TracingOctahedronResolution:3]]
+[2026.12.16-08.03.12:543][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.ProbeResolution:8]]
+[2026.12.16-08.03.12:559][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.NumProbesToTraceBudget:70]]
+[2026.12.16-08.03.12:581][  0]LogConfig: Set CVar [[r.RayTracing.Scene.BuildMode:1]]
+[2026.12.16-08.03.12:601][  0]LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
+[2026.12.16-08.03.12:620][  0]LogConfig: Set CVar [[r.SSR.Quality:3]]
+[2026.12.16-08.03.12:638][  0]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:0]]
+[2026.12.16-08.03.12:646][  0]LogConfig: Set CVar [[r.Lumen.Reflections.Allow:1]]
+[2026.12.16-08.03.12:658][  0]LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:1]]
+[2026.12.16-08.03.12:674][  0]LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.4]]
+[2026.12.16-08.03.12:687][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.8]]
+[2026.12.16-08.03.12:704][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:5]]
+[2026.12.16-08.03.12:723][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:0]]
+[2026.12.16-08.03.12:740][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:1]]
+[2026.12.16-08.03.12:752][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Enable:0]]
+[2026.12.16-08.03.12:770][  0]LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
+[2026.12.16-08.03.12:788][  0]LogConfig: Set CVar [[r.MotionBlurQuality:4]]
+[2026.12.16-08.03.12:806][  0]LogConfig: Set CVar [[r.MotionBlur.HalfResGather:0]]
+[2026.12.16-08.03.12:814][  0]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.4]]
+[2026.12.16-08.03.12:834][  0]LogConfig: Set CVar [[r.AmbientOcclusionMaxQuality:100]]
+[2026.12.16-08.03.12:845][  0]LogConfig: Set CVar [[r.AmbientOcclusionLevels:-1]]
+[2026.12.16-08.03.12:860][  0]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.0]]
+[2026.12.16-08.03.12:875][  0]LogConfig: Set CVar [[r.DepthOfFieldQuality:2]]
+[2026.12.16-08.03.12:891][  0]LogConfig: Set CVar [[r.RenderTargetPoolMin:400]]
+[2026.12.16-08.03.12:907][  0]LogConfig: Set CVar [[r.LensFlareQuality:2]]
+[2026.12.16-08.03.12:923][  0]LogConfig: Set CVar [[r.SceneColorFringeQuality:1]]
+[2026.12.16-08.03.12:938][  0]LogConfig: Set CVar [[r.BloomQuality:5]]
+[2026.12.16-08.03.12:957][  0]LogConfig: Set CVar [[r.Bloom.ScreenPercentage:50.000]]
+[2026.12.16-08.03.12:969][  0]LogConfig: Set CVar [[r.FastBlurThreshold:100]]
+[2026.12.16-08.03.12:985][  0]LogConfig: Set CVar [[r.Upscale.Quality:3]]
+[2026.12.16-08.03.13:001][  0]LogConfig: Set CVar [[r.LightShaftQuality:1]]
+[2026.12.16-08.03.13:016][  0]LogConfig: Set CVar [[r.Filter.SizeScale:1]]
+[2026.12.16-08.03.13:031][  0]LogConfig: Set CVar [[r.Tonemapper.Quality:5]]
+[2026.12.16-08.03.13:048][  0]LogConfig: Set CVar [[r.DOF.Gather.ResolutionDivisor:2         ; lower gathering resolution]]
+[2026.12.16-08.03.13:062][  0]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:1        ; higher gathering accumulator quality]]
+[2026.12.16-08.03.13:079][  0]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:1          ; Median3x3 postfilering method]]
+[2026.12.16-08.03.13:093][  0]LogConfig: Set CVar [[r.DOF.Gather.EnableBokehSettings:0       ; no bokeh simulation when gathering]]
+[2026.12.16-08.03.13:109][  0]LogConfig: Set CVar [[r.DOF.Gather.RingCount:4                 ; medium number of samples when gathering]]
+[2026.12.16-08.03.13:125][  0]LogConfig: Set CVar [[r.DOF.Scatter.ForegroundCompositing:1    ; additive foreground scattering]]
+[2026.12.16-08.03.13:140][  0]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:2    ; additive background scattering]]
+[2026.12.16-08.03.13:156][  0]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:1      ; bokeh simulation when scattering]]
+[2026.12.16-08.03.13:173][  0]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.1         ; only a maximum of 10% of scattered bokeh]]
+[2026.12.16-08.03.13:188][  0]LogConfig: Set CVar [[r.DOF.Recombine.Quality:1                ; cheap slight out of focus]]
+[2026.12.16-08.03.13:203][  0]LogConfig: Set CVar [[r.DOF.Recombine.EnableBokehSettings:0    ; no bokeh simulation on slight out of focus]]
+[2026.12.16-08.03.13:218][  0]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:1                ; more stable temporal accumulation]]
+[2026.12.16-08.03.13:235][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.025]]
+[2026.12.16-08.03.13:250][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.025]]
+[2026.12.16-08.03.13:267][  0]LogConfig: Applying CVar settings from Section [TextureQuality@3] File [Scalability]
+[2026.12.16-08.03.13:280][  0]LogConfig: Set CVar [[r.Streaming.MipBias:0]]
+[2026.12.16-08.03.13:296][  0]LogConfig: Set CVar [[r.Streaming.AmortizeCPUToGPUCopy:0]]
+[2026.12.16-08.03.13:310][  0]LogConfig: Set CVar [[r.Streaming.MaxNumTexturesToStreamPerFrame:0]]
+[2026.12.16-08.03.13:326][  0]LogConfig: Set CVar [[r.Streaming.Boost:1]]
+[2026.12.16-08.03.13:342][  0]LogConfig: Set CVar [[r.MaxAnisotropy:8]]
+[2026.12.16-08.03.13:357][  0]LogConfig: Set CVar [[r.VT.MaxAnisotropy:8]]
+[2026.12.16-08.03.13:372][  0]LogConfig: Set CVar [[r.Streaming.LimitPoolSizeToVRAM:0]]
+[2026.12.16-08.03.13:388][  0]LogConfig: Set CVar [[r.Streaming.PoolSize:1000]]
+[2026.12.16-08.03.13:403][  0]LogConfig: Set CVar [[r.Streaming.MaxEffectiveScreenSize:0]]
+[2026.12.16-08.03.13:419][  0]LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
+[2026.12.16-08.03.13:435][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolumeDim:64]]
+[2026.12.16-08.03.13:452][  0]LogConfig: Set CVar [[r.RefractionQuality:2]]
+[2026.12.16-08.03.13:467][  0]LogConfig: Set CVar [[r.SceneColorFormat:4]]
+[2026.12.16-08.03.13:482][  0]LogConfig: Set CVar [[r.DetailMode:3]]
+[2026.12.16-08.03.13:498][  0]LogConfig: Set CVar [[r.TranslucencyVolumeBlur:1]]
+[2026.12.16-08.03.13:513][  0]LogConfig: Set CVar [[r.MaterialQualityLevel:1 ; High quality]]
+[2026.12.16-08.03.13:529][  0]LogConfig: Set CVar [[r.SSS.Scale:1]]
+[2026.12.16-08.03.13:544][  0]LogConfig: Set CVar [[r.SSS.SampleSet:2]]
+[2026.12.16-08.03.13:559][  0]LogConfig: Set CVar [[r.SSS.Quality:1]]
+[2026.12.16-08.03.13:574][  0]LogConfig: Set CVar [[r.SSS.HalfRes:0]]
+[2026.12.16-08.03.13:590][  0]LogConfig: Set CVar [[r.SSGI.Quality:3]]
+[2026.12.16-08.03.13:605][  0]LogConfig: Set CVar [[r.EmitterSpawnRateScale:1.0]]
+[2026.12.16-08.03.13:622][  0]LogConfig: Set CVar [[r.ParticleLightQuality:2]]
+[2026.12.16-08.03.13:637][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.FastApplyOnOpaque:1 ; Always have FastSkyLUT 1 in this case to avoid wrong sky]]
+[2026.12.16-08.03.13:653][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:4]]
+[2026.12.16-08.03.13:668][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.DepthResolution:16.0]]
+[2026.12.16-08.03.13:683][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT:1]]
+[2026.12.16-08.03.13:700][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMin:4.0]]
+[2026.12.16-08.03.13:715][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:128.0]]
+[2026.12.16-08.03.13:729][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMin:4.0]]
+[2026.12.16-08.03.13:745][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:128.0]]
+[2026.12.16-08.03.13:760][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.UseSmallFormat:0]]
+[2026.12.16-08.03.13:776][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.SampleCount:10.0]]
+[2026.12.16-08.03.13:792][  0]LogConfig: Set CVar [[r.SkyAtmosphere.MultiScatteringLUT.SampleCount:15.0]]
+[2026.12.16-08.03.13:806][  0]LogConfig: Set CVar [[fx.Niagara.QualityLevel:3]]
+[2026.12.16-08.03.13:823][  0]LogConfig: Set CVar [[r.Refraction.OffsetQuality:1]]
+[2026.12.16-08.03.13:838][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.DownsampleFactor:2]]
+[2026.12.16-08.03.13:854][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:256]]
+[2026.12.16-08.03.13:870][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Resolution:256]]
+[2026.12.16-08.03.13:885][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.MaxSampleCount:8]]
+[2026.12.16-08.03.13:900][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.UseExistenceMask:0]]
+[2026.12.16-08.03.13:916][  0]LogConfig: Applying CVar settings from Section [FoliageQuality@3] File [Scalability]
+[2026.12.16-08.03.13:931][  0]LogConfig: Set CVar [[foliage.DensityScale:1.0]]
+[2026.12.16-08.03.13:947][  0]LogConfig: Set CVar [[grass.DensityScale:1.0]]
+[2026.12.16-08.03.13:963][  0]LogConfig: Applying CVar settings from Section [ShadingQuality@3] File [Scalability]
+[2026.12.16-08.03.13:978][  0]LogConfig: Set CVar [[r.HairStrands.SkyLighting.IntegrationType:2]]
+[2026.12.16-08.03.13:995][  0]LogConfig: Set CVar [[r.HairStrands.SkyAO.SampleCount:4]]
+[2026.12.16-08.03.14:009][  0]LogConfig: Set CVar [[r.HairStrands.Visibility.MSAA.SamplePerPixel:4]]
+[2026.12.16-08.03.14:026][  0]LogConfig: Set CVar [[r.AnisotropicMaterials:1]]
+[2026.12.16-08.03.14:041][  0]LogConfig: Applying CVar settings from Section [LandscapeQuality@3] File [Scalability]
+[2026.12.16-08.03.14:056][  0]LogInit: Selected Device Profile: [WindowsEditor]
+[2026.12.16-08.03.14:071][  0]LogHAL: Display: Platform has ~ 64 GB [68619513856 / 68719476736 / 64], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.12.16-08.03.14:088][  0]LogDeviceProfileManager: Going up to parent DeviceProfile [Windows]
+[2026.12.16-08.03.14:103][  0]LogDeviceProfileManager: Going up to parent DeviceProfile []
+[2026.12.16-08.03.14:120][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.RasterizationMode:Bitmap -> Msdf]]
+[2026.12.16-08.03.14:135][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.ResolutionLevel:2 -> 2]]
+[2026.12.16-08.03.14:150][  0]LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
+[2026.12.16-08.03.14:166][  0]LogConfig: Set CVar [[r.DumpShaderDebugInfo:2]]
+[2026.12.16-08.03.14:181][  0]LogConfig: Set CVar [[p.chaos.AllowCreatePhysxBodies:1]]
+[2026.12.16-08.03.14:199][  0]LogConfig: Set CVar [[fx.SkipVectorVMBackendOptimizations:1]]
+[2026.12.16-08.03.14:213][  0]LogConfig: CVar [[ds.CADTranslator.Meshing.ActivateThinZoneMeshing:0]] deferred - dummy variable created
+[2026.12.16-08.03.14:228][  0]LogConfig: CVar [[ds.CADTranslator.Stitching.RemoveThinFaces:0]] deferred - dummy variable created
+[2026.12.16-08.03.14:243][  0]LogConfig: Applying CVar settings from Section [Startup_Windows] File [../../../Engine/Config/ConsoleVariables.ini]
+[2026.12.16-08.03.14:259][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
+[2026.12.16-08.03.14:275][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityRound-Priest-L44-Fast03/Saved/Config/WindowsEditor/Editor.ini]
+[2026.12.16-08.03.14:290][  0]LogInit: Computer: MORNINGSTAR
+[2026.12.16-08.03.14:306][  0]LogInit: User: lysle
+[2026.12.16-08.03.14:321][  0]LogInit: CPU Page size=4096, Cores=12
+[2026.12.16-08.03.14:336][  0]LogInit: High frequency timer resolution =10.000000 MHz
+[2026.12.16-08.03.14:353][  0]LogMemory: Process is running as part of a Windows Job with separate resource limits
+[2026.12.16-08.03.14:368][  0]LogMemory: Memory total: Physical=63.9GB (64GB approx) Virtual=77.4GB
+[2026.12.16-08.03.14:384][  0]LogMemory: Platform Memory Stats for WindowsEditor
+[2026.12.16-08.03.14:399][  0]LogMemory: Process Physical Memory: 549.10 MB used, 549.10 MB peak
+[2026.12.16-08.03.14:415][  0]LogMemory: Process Virtual Memory: 539.97 MB used, 539.97 MB peak
+[2026.12.16-08.03.14:430][  0]LogMemory: Physical Memory: 28037.26 MB used,  37403.41 MB free, 65440.67 MB total
+[2026.12.16-08.03.14:446][  0]LogMemory: Virtual Memory: 41247.78 MB used,  38016.89 MB free, 79264.67 MB total
+[2026.12.16-08.03.14:460][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.12.16-08.03.14:477][  0]LogWindows: WindowsPlatformFeatures enabled
+[2026.12.16-08.03.14:492][  0]LogChaosDD: Chaos Debug Draw Startup
+[2026.12.16-08.03.14:507][  0]LogInit: Physics initialised using underlying interface: Chaos
+[2026.12.16-08.03.14:523][  0]LogInit: Using OS detected language (en-US).
+[2026.12.16-08.03.14:539][  0]LogInit: Using OS detected locale (en-US).
+[2026.12.16-08.03.14:554][  0]LogTextLocalizationManager: No specific localization for 'en-US' exists, so 'en' will be used for the language.
+[2026.12.16-08.03.14:570][  0]LogWindowsTextInputMethodSystem: Available input methods:
+[2026.12.16-08.03.14:586][  0]LogWindowsTextInputMethodSystem:   - English (United States) - (Keyboard).
+[2026.12.16-08.03.14:602][  0]LogWindowsTextInputMethodSystem: Activated input method: English (United States) - (Keyboard).
+[2026.12.16-08.03.14:616][  0]LogWindowsTouchpad: Display: CacheForceMaxTouchpadSensitivityMode SetMaxTouchpadSensitivity
+[2026.12.16-08.03.14:633][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.12.16-08.03.14:648][  0]LogSlate: New Slate User Created. Platform User Id 0, User Index 0, Is Virtual User: 0
+[2026.12.16-08.03.14:663][  0]LogSlate: Slate User Registered.  User Index 0, Is Virtual User: 0
+[2026.12.16-08.03.14:680][  0]LogVRS: Current RHI does not support Variable Rate Shading
+[2026.12.16-08.03.14:695][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="Null"
+[2026.12.16-08.03.14:710][  0]LogCsvProfiler: Display: Metadata set : rhiname="Null"
+[2026.12.16-08.03.14:726][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+[2026.12.16-08.03.14:742][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+[2026.12.16-08.03.14:758][  0]LogInit: Initializing FReadOnlyCVARCache
+[2026.12.16-08.03.14:772][  0]LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+[2026.12.16-08.03.14:788][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+[2026.12.16-08.03.14:804][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+[2026.12.16-08.03.14:819][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+[2026.12.16-08.03.14:834][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+[2026.12.16-08.03.14:851][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+[2026.12.16-08.03.14:865][  0]LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.13
+[2026.12.16-08.03.14:882][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.13.dll
+[2026.12.16-08.03.14:896][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.5.dll
+[2026.12.16-08.03.14:913][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+[2026.12.16-08.03.14:929][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+[2026.12.16-08.03.14:945][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+[2026.12.16-08.03.14:959][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+[2026.12.16-08.03.14:976][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+[2026.12.16-08.03.14:990][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
+[2026.12.16-08.03.15:006][  0]LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+[2026.12.16-08.03.15:022][  0]LogRendererCore: Ray tracing is disabled. Reason: disabled through project setting (r.RayTracing=0).
+[2026.12.16-08.03.15:037][  0]LogDerivedDataCache: Display: Memory: Max Cache Size: -1 MB
+[2026.12.16-08.03.15:053][  0]LogDerivedDataCache: FDerivedDataBackendGraph: Pak pak cache file F:/lshields/UnrealAA/UnrealAA/DerivedDataCache/DDC.ddp not found, will not use a pak cache.
+[2026.12.16-08.03.15:069][  0]LogDerivedDataCache: Unable to find inner node Pak for hierarchy Root.
+[2026.12.16-08.03.15:084][  0]LogDerivedDataCache: FDerivedDataBackendGraph: CompressedPak pak cache file F:/lshields/UnrealAA/UnrealAA/DerivedDataCache/Compressed.ddp not found, will not use a pak cache.
+[2026.12.16-08.03.15:100][  0]LogDerivedDataCache: Unable to find inner node CompressedPak for hierarchy Root.
+[2026.12.16-08.03.15:115][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1350 MiB)
+[2026.12.16-08.03.15:131][  0]LogDerivedDataCache: FDerivedDataBackendGraph: EnterprisePak pak cache file ../../../Enterprise/DerivedDataCache/Compressed.ddp not found, will not use a pak cache.
+[2026.12.16-08.03.15:147][  0]LogDerivedDataCache: Unable to find inner node EnterprisePak for hierarchy Root.
+[2026.12.16-08.03.15:162][  0]LogDerivedDataCache: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Speed tests took 0.01 seconds.
+[2026.12.16-08.03.15:177][  0]LogDerivedDataCache: Display: C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.06ms. RandomReadSpeed=705.48MBs, RandomWriteSpeed=120.10MBs. Assigned SpeedClass 'Local'
+[2026.12.16-08.03.15:193][  0]LogDerivedDataCache: Local: Using data cache path C:/Users/lysle/AppData/Local/UnrealEngine/Common/DerivedDataCache: Writable
+[2026.12.16-08.03.15:209][  0]LogDerivedDataCache: ZenShared: Disabled because Host is set to 'None'
+[2026.12.16-08.03.15:223][  0]LogDerivedDataCache: Unable to find inner node ZenShared for hierarchy Root.
+[2026.12.16-08.03.15:239][  0]LogDerivedDataCache: Shared: Disabled because no path is configured.
+[2026.12.16-08.03.15:255][  0]LogDerivedDataCache: Unable to find inner node Shared for hierarchy Root.
+[2026.12.16-08.03.15:270][  0]LogDerivedDataCache: Cloud: Disabled because Host is set to 'None'
+[2026.12.16-08.03.15:287][  0]LogDerivedDataCache: Unable to find inner node Cloud for hierarchy Root.
+[2026.12.16-08.03.15:301][  0]LogShaderCompilers: Guid format shader working directory is -27 characters bigger than the processId version (F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityRound-Priest-L44-Fast03/Intermediate/Shaders/WorkingDirectory/45448/).
+[2026.12.16-08.03.15:317][  0]LogShaderCompilers: Cleaned the shader compiler working directory 'C:/Users/lysle/AppData/Local/Temp/UnrealShaderWorkingDir/2226C7E345393136A77402A7A5462153/'.
+[2026.12.16-08.03.15:333][  0]LogXGEController: Cannot use XGE Controller as Incredibuild is not installed on this machine.
+[2026.12.16-08.03.15:348][  0]LogShaderCompilers: Display: Using 12 local workers for shader compilation
+[2026.12.16-08.03.15:363][  0]LogShaderCompilers: Display: Compiling shader autogen file: F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityRound-Priest-L44-Fast03/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+[2026.12.16-08.03.15:379][  0]LogShaderCompilers: Display: Failed to delete old shader autogen file: F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityRound-Priest-L44-Fast03/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+[2026.12.16-08.03.15:395][  0]LogShaderCompilers: Display: Shader autogen file written: F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityRound-Priest-L44-Fast03/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+[2026.12.16-08.03.15:411][  0]LogSlate: Using FreeType 2.10.0
+[2026.12.16-08.03.15:426][  0]LogSlate: SlateFontServices - WITH_FREETYPE: 1, WITH_HARFBUZZ: 1
+[2026.12.16-08.03.15:441][  0]LogInit: Using OS detected language (en-US).
+[2026.12.16-08.03.15:457][  0]LogInit: Using OS detected locale (en-US).
+[2026.12.16-08.03.15:473][  0]LogTextLocalizationManager: No localization for 'en-US' exists, so 'en' will be used for the language.
+[2026.12.16-08.03.15:487][  0]LogTextLocalizationManager: No localization for 'en-US' exists, so 'en' will be used for the locale.
+[2026.12.16-08.03.15:503][  0]LogSlate: FontCache flush requested. Reason: Culture for localization was changed
+[2026.12.16-08.03.15:518][  0]LogAssetRegistry: FAssetRegistry took 0.0006 seconds to start up
+[2026.12.16-08.03.15:534][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.12.16-08.03.15:550][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.12.16-08.03.15:566][  0]LogDeviceProfileManager: Active device profile: [000001B90CE36900][000001B9087FA000 66] WindowsEditor
+[2026.12.16-08.03.15:581][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+[2026.12.16-08.03.15:597][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+[2026.12.16-08.03.15:611][  0]LogPackageLocalizationCache: Processed 68 localized package path(s) for 1 prioritized culture(s) in 0.003077 seconds
+[2026.12.16-08.03.15:627][  0]LogStreaming: Display: Flushing package /Engine/Functions/Engine_MaterialFunctions01/Shading/PowerToRoughness (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-08.03.15:643][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/Functions/Engine_MaterialFunctions01/Shading/PowerToRoughness because of a recursive sync load
+[2026.12.16-08.03.15:659][  0]LogStreaming: Display: Flushing package /Engine/Functions/Engine_MaterialFunctions01/Shading/PowerToRoughness (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-08.03.15:673][  0]LogStreaming: Display: Flushing package /Engine/Functions/Engine_MaterialFunctions01/Shading/ConvertFromDiffSpec (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-08.03.15:690][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/Functions/Engine_MaterialFunctions01/Shading/ConvertFromDiffSpec because of a recursive sync load
+[2026.12.16-08.03.15:704][  0]LogStreaming: Display: Flushing package /Engine/Functions/Engine_MaterialFunctions01/Shading/ConvertFromDiffSpec (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-08.03.15:721][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/WorldGridMaterial (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-08.03.15:736][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/EngineMaterials/T_Default_Material_Grid_M because of a recursive sync load
+[2026.12.16-08.03.15:752][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/EngineMaterials/T_Default_Material_Grid_N because of a recursive sync load
+[2026.12.16-08.03.15:767][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/Functions/Engine_MaterialFunctions01/Opacity/CameraDepthFade because of a recursive sync load
+[2026.12.16-08.03.15:784][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/WorldGridMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-08.03.15:798][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-08.03.15:814][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultPostProcessMaterial (state: WaitingForIo) recursively from another package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-08.03.15:829][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultLightFunctionMaterial is adding a dynamic import to package /Engine/EngineMaterials/DefaultDiffuse because of a recursive sync load
+[2026.12.16-08.03.15:845][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultLightFunctionMaterial is adding a dynamic import to package /Engine/Functions/Engine_MaterialFunctions02/Utility/BreakOutFloat2Components because of a recursive sync load
+[2026.12.16-08.03.15:860][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultLightFunctionMaterial is adding a dynamic import to package /Engine/EngineMaterials/DefaultPostProcessMaterial because of a recursive sync load
+[2026.12.16-08.03.15:877][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultPostProcessMaterial (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-08.03.15:891][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultDeferredDecalMaterial is adding a dynamic import to package /Engine/EngineMaterials/DefaultLightFunctionMaterial because of a recursive sync load
+[2026.12.16-08.03.15:907][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-08.03.15:923][  0]LogStreaming: Display: Package /Engine/EngineMaterials/WorldGridMaterial is adding a dynamic import to package /Engine/EngineMaterials/DefaultDeferredDecalMaterial because of a recursive sync load
+[2026.12.16-08.03.15:939][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/WorldGridMaterial (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-08.03.15:954][  0]LogStreaming: Display: Package /Engine/EngineMaterials/DefaultTextMaterialOpaque is adding a dynamic import to package /Engine/EngineMaterials/WorldGridMaterial because of a recursive sync load
+[2026.12.16-08.03.15:970][  0]LogStreaming: Display: Flushing package /Engine/EngineMaterials/WorldGridMaterial (state: DeferredPostLoad) recursively from another package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: CreateLinkerLoadExports) will result in a partially loaded package to avoid a deadlock.
+[2026.12.16-08.03.15:986][  0]LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+[2026.12.16-08.03.16:000][  0]LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+[2026.12.16-08.03.16:018][  0]LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+[2026.12.16-08.03.16:033][  0]LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.12.16-08.03.16:048][  0]LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+[2026.12.16-08.03.16:064][  0]LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+[2026.12.16-08.03.16:079][  0]LogMeshReduction: Display: No distributed automatic mesh merging module available
+[2026.12.16-08.03.16:094][  0]LogMeshMerging: No distributed automatic mesh merging module available
+[2026.12.16-08.03.16:109][  0]LogConfig: Applying CVar settings from Section [/Script/CQTest.CQTestSettings] File [Engine]
+[2026.12.16-08.03.16:126][  0]LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+[2026.12.16-08.03.16:140][  0]LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+[2026.12.16-08.03.16:155][  0]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: NetActorFactory name: NetActorFactory id: 0
+[2026.12.16-08.03.16:172][  0]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: NetSubObjectFactory name: NetSubObjectFactory id: 1
+[2026.12.16-08.03.16:187][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+[2026.12.16-08.03.16:202][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 3.238 ms
+[2026.12.16-08.03.16:219][  0]LogStats: UGameplayTagsManager::InitializeManager -  0.000 s
+[2026.12.16-08.03.16:235][  0]LogNiagaraDebuggerClient: Niagara Debugger Client Initialized | Session: 578B330BE1C94FDF800000000000AF00 | Instance: E302F3504C234319012E8CB744CB1621 (MORNINGSTAR-45448).
+[2026.12.16-08.03.16:250][  0]LogCollectionManager: Loaded 0 collections in 0.001039 seconds
+[2026.12.16-08.03.16:266][  0]LogFileCache: Scanning file cache for directory 'F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityRound-Priest-L44-Fast03/Saved/Collections/' took 0.00s
+[2026.12.16-08.03.16:282][  0]LogFileCache: Scanning file cache for directory 'F:/lshields/UnrealAA/UnrealAA/Content/Developers/lysle/Collections/' took 0.00s
+[2026.12.16-08.03.16:296][  0]LogFileCache: Scanning file cache for directory 'F:/lshields/UnrealAA/UnrealAA/Content/Collections/' took 0.00s
+[2026.12.16-08.03.16:311][  0]LogCollectionManager: Fixed up redirectors for 0 collections in 0.000000 seconds (updated 0 objects)
+[2026.12.16-08.03.16:327][  0]LogNNERuntimeORT: Available graphics and compute adapters:
+[2026.12.16-08.03.16:343][  0]LogNNERuntimeORT: Selecting NPU adapter: NVIDIA GeForce RTX 3080
+[2026.12.16-08.03.16:358][  0]LogNNERuntimeORT: MakeRuntimeORTDml:
+[2026.12.16-08.03.16:374][  0]LogNNERuntimeORT:   DirectML:  yes
+[2026.12.16-08.03.16:389][  0]LogNNERuntimeORT:   RHI D3D12: no
+[2026.12.16-08.03.16:405][  0]LogNNERuntimeORT:   D3D12:     yes
+[2026.12.16-08.03.16:422][  0]LogNNERuntimeORT:   NPU:       yes
+[2026.12.16-08.03.16:437][  0]LogNNERuntimeORT: Interface availability:
+[2026.12.16-08.03.16:452][  0]LogNNERuntimeORT:   GPU: yes
+[2026.12.16-08.03.16:468][  0]LogNNERuntimeORT:   RDG: no
+[2026.12.16-08.03.16:483][  0]LogNNERuntimeORT:   NPU: yes
+[2026.12.16-08.03.16:499][  0]LogNNERuntimeORT: Available graphics and compute adapters:
+[2026.12.16-08.03.16:515][  0]LogNNERuntimeORT: Selecting NPU adapter: NVIDIA GeForce RTX 3080
+[2026.12.16-08.03.16:530][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.12.16-08.03.16:545][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.12.16-08.03.16:562][  0]LogMetaSound: MetaSound Engine Initialized
+[2026.12.16-08.03.16:576][  0]LogConfig: Applying CVar settings from Section [/Script/NNEDenoiser.NNEDenoiserSettings] File [Engine]
+[2026.12.16-08.03.16:593][  0]SourceControl: Revision control is disabled
+[2026.12.16-08.03.16:607][  0]LogAndroidPermission: UAndroidPermissionCallbackProxy::GetInstance
+[2026.12.16-08.03.16:624][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.16-08.03.16:639][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.16-08.03.16:656][  0]LogUObjectArray: 41864 objects as part of root set at end of initial load.
+[2026.12.16-08.03.16:671][  0]LogUObjectArray: CloseDisregardForGC: 0/0 objects in disregard for GC pool
+[2026.12.16-08.03.16:777][  0]LogEngine: Initializing Engine...
+[2026.12.16-08.03.16:821][  0]LogNetVersion: Set ProjectVersion to 0.03. Version Checksum will be recalculated on next use.
+[2026.12.16-08.03.16:827][  0]LogInit: Texture streaming: Disabled
+[2026.12.16-08.03.16:846][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.12.16-08.03.16:859][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world Untitled
+[2026.12.16-08.03.16:873][  0]LogNiagara: UAV Float16 is not supported, compressed GPU emitters will be disabled.
+[2026.12.16-08.03.16:888][  0]LogEngine: GameWindow did not exist.  Was created
+[2026.12.16-08.03.16:904][  0]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.12.16-08.03.16:920][  0]LogInit: Display: Game Engine Initialized.
+[2026.12.16-08.03.16:936][  0]LogNNEDenoiser: Ray Tracing is not enabled, therefore NNEDenoiser is not registered!
+[2026.12.16-08.03.16:950][  0]LogPython: Python enabled via CVar 'Engine.Python.IsEnabledByDefault'
+[2026.12.16-08.03.16:966][  0]LogPython: Using Python 3.11.8
+[2026.12.16-08.03.16:982][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.12.16-08.03.17:250][  0]LogNiagaraEditor: GEditor isn't valid! Particle reset commands will not work for Niagara components!
+[2026.12.16-08.03.17:271][  0]LogInit: Display: Starting Game.
+[2026.12.16-08.03.17:277][  0]LogGlobalStatus: UEngine::Browse Started Browse: "/Game/Maps/L44?Name=Player?WadLoad=NativeWadCampaignL44Review"
+[2026.12.16-08.03.17:292][  0]LogNet: Browse: /Game/Maps/L44?Name=Player?WadLoad=NativeWadCampaignL44Review
+[2026.12.16-08.03.17:307][  0]LogLoad: LoadMap: /Game/Maps/L44?Name=Player?WadLoad=NativeWadCampaignL44Review
+[2026.12.16-08.03.17:323][  0]LogWorld: BeginTearingDown for /Temp/Untitled_0
+[2026.12.16-08.03.17:338][  0]LogWorld: UWorld::CleanupWorld for Untitled, bSessionEnded=true, bCleanupResources=true
+[2026.12.16-08.03.17:354][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.16-08.03.17:370][  0]LogUObjectHash: Compacting FUObjectHashTables data took   0.70ms
+[2026.12.16-08.03.17:777][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world L44
+[2026.12.16-08.03.17:790][  0]LogLoad: Game class is 'NativeWadGameMode'
+[2026.12.16-08.03.17:805][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Engine/BasicShapes/Plane.Plane being ready before playing
+[2026.12.16-08.03.17:821][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Wall_Masked.SM_Wall_Masked being ready before playing
+[2026.12.16-08.03.17:836][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Engine/BasicShapes/Sphere.Sphere being ready before playing
+[2026.12.16-08.03.17:852][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_000_Ceiling.SM_Sector_000_Ceiling being ready before playing
+[2026.12.16-08.03.17:867][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_000_Floor.SM_Sector_000_Floor being ready before playing
+[2026.12.16-08.03.17:882][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_001_Ceiling.SM_Sector_001_Ceiling being ready before playing
+[2026.12.16-08.03.17:898][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_002_Ceiling.SM_Sector_002_Ceiling being ready before playing
+[2026.12.16-08.03.17:913][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_003_Ceiling.SM_Sector_003_Ceiling being ready before playing
+[2026.12.16-08.03.17:929][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_003_Floor.SM_Sector_003_Floor being ready before playing
+[2026.12.16-08.03.17:944][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_004_Ceiling.SM_Sector_004_Ceiling being ready before playing
+[2026.12.16-08.03.17:960][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_004_Floor.SM_Sector_004_Floor being ready before playing
+[2026.12.16-08.03.17:975][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_005_Ceiling.SM_Sector_005_Ceiling being ready before playing
+[2026.12.16-08.03.17:991][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_005_Floor.SM_Sector_005_Floor being ready before playing
+[2026.12.16-08.03.18:007][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_006_Ceiling.SM_Sector_006_Ceiling being ready before playing
+[2026.12.16-08.03.18:022][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_006_Floor.SM_Sector_006_Floor being ready before playing
+[2026.12.16-08.03.18:039][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_007_Ceiling.SM_Sector_007_Ceiling being ready before playing
+[2026.12.16-08.03.18:053][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_007_Floor.SM_Sector_007_Floor being ready before playing
+[2026.12.16-08.03.18:069][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_008_Ceiling.SM_Sector_008_Ceiling being ready before playing
+[2026.12.16-08.03.18:085][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_008_Floor.SM_Sector_008_Floor being ready before playing
+[2026.12.16-08.03.18:100][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_009_Ceiling.SM_Sector_009_Ceiling being ready before playing
+[2026.12.16-08.03.18:116][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_009_Floor.SM_Sector_009_Floor being ready before playing
+[2026.12.16-08.03.18:132][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_010_Ceiling.SM_Sector_010_Ceiling being ready before playing
+[2026.12.16-08.03.18:147][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_010_Floor.SM_Sector_010_Floor being ready before playing
+[2026.12.16-08.03.18:163][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_011_Ceiling.SM_Sector_011_Ceiling being ready before playing
+[2026.12.16-08.03.18:178][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_011_Floor.SM_Sector_011_Floor being ready before playing
+[2026.12.16-08.03.18:194][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_012_Ceiling.SM_Sector_012_Ceiling being ready before playing
+[2026.12.16-08.03.18:210][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_012_Floor.SM_Sector_012_Floor being ready before playing
+[2026.12.16-08.03.18:225][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_013_Ceiling.SM_Sector_013_Ceiling being ready before playing
+[2026.12.16-08.03.18:241][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_013_Floor.SM_Sector_013_Floor being ready before playing
+[2026.12.16-08.03.18:256][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_014_Ceiling.SM_Sector_014_Ceiling being ready before playing
+[2026.12.16-08.03.18:272][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_014_Floor.SM_Sector_014_Floor being ready before playing
+[2026.12.16-08.03.18:287][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_015_Ceiling.SM_Sector_015_Ceiling being ready before playing
+[2026.12.16-08.03.18:303][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_015_Floor.SM_Sector_015_Floor being ready before playing
+[2026.12.16-08.03.18:318][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_016_Ceiling.SM_Sector_016_Ceiling being ready before playing
+[2026.12.16-08.03.18:334][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_016_Floor.SM_Sector_016_Floor being ready before playing
+[2026.12.16-08.03.18:350][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_017_Ceiling.SM_Sector_017_Ceiling being ready before playing
+[2026.12.16-08.03.18:366][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_017_Floor.SM_Sector_017_Floor being ready before playing
+[2026.12.16-08.03.18:382][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_018_Ceiling.SM_Sector_018_Ceiling being ready before playing
+[2026.12.16-08.03.18:398][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_018_Floor.SM_Sector_018_Floor being ready before playing
+[2026.12.16-08.03.18:413][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_019_Ceiling.SM_Sector_019_Ceiling being ready before playing
+[2026.12.16-08.03.18:429][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_019_Floor.SM_Sector_019_Floor being ready before playing
+[2026.12.16-08.03.18:444][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_020_Ceiling.SM_Sector_020_Ceiling being ready before playing
+[2026.12.16-08.03.18:459][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_020_Floor.SM_Sector_020_Floor being ready before playing
+[2026.12.16-08.03.18:476][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_021_Ceiling.SM_Sector_021_Ceiling being ready before playing
+[2026.12.16-08.03.18:490][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_021_Floor.SM_Sector_021_Floor being ready before playing
+[2026.12.16-08.03.18:506][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_022_Ceiling.SM_Sector_022_Ceiling being ready before playing
+[2026.12.16-08.03.18:522][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_022_Floor.SM_Sector_022_Floor being ready before playing
+[2026.12.16-08.03.18:538][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_023_Ceiling.SM_Sector_023_Ceiling being ready before playing
+[2026.12.16-08.03.18:555][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_023_Floor.SM_Sector_023_Floor being ready before playing
+[2026.12.16-08.03.18:571][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_024_Ceiling.SM_Sector_024_Ceiling being ready before playing
+[2026.12.16-08.03.18:586][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_024_Floor.SM_Sector_024_Floor being ready before playing
+[2026.12.16-08.03.18:602][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_025_Ceiling.SM_Sector_025_Ceiling being ready before playing
+[2026.12.16-08.03.18:617][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_025_Floor.SM_Sector_025_Floor being ready before playing
+[2026.12.16-08.03.18:633][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_026_Ceiling.SM_Sector_026_Ceiling being ready before playing
+[2026.12.16-08.03.18:648][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_026_Floor.SM_Sector_026_Floor being ready before playing
+[2026.12.16-08.03.18:664][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_027_Ceiling.SM_Sector_027_Ceiling being ready before playing
+[2026.12.16-08.03.18:681][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_027_Floor.SM_Sector_027_Floor being ready before playing
+[2026.12.16-08.03.18:695][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_028_Ceiling.SM_Sector_028_Ceiling being ready before playing
+[2026.12.16-08.03.18:711][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_028_Floor.SM_Sector_028_Floor being ready before playing
+[2026.12.16-08.03.18:726][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_029_Ceiling.SM_Sector_029_Ceiling being ready before playing
+[2026.12.16-08.03.18:743][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_029_Floor.SM_Sector_029_Floor being ready before playing
+[2026.12.16-08.03.18:758][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_030_Ceiling.SM_Sector_030_Ceiling being ready before playing
+[2026.12.16-08.03.18:773][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_030_Floor.SM_Sector_030_Floor being ready before playing
+[2026.12.16-08.03.18:791][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_031_Ceiling.SM_Sector_031_Ceiling being ready before playing
+[2026.12.16-08.03.18:804][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_031_Floor.SM_Sector_031_Floor being ready before playing
+[2026.12.16-08.03.18:819][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_032_Ceiling.SM_Sector_032_Ceiling being ready before playing
+[2026.12.16-08.03.18:835][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_032_Floor.SM_Sector_032_Floor being ready before playing
+[2026.12.16-08.03.18:851][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_033_Ceiling.SM_Sector_033_Ceiling being ready before playing
+[2026.12.16-08.03.18:865][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_033_Floor.SM_Sector_033_Floor being ready before playing
+[2026.12.16-08.03.18:883][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_034_Ceiling.SM_Sector_034_Ceiling being ready before playing
+[2026.12.16-08.03.18:897][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_035_Ceiling.SM_Sector_035_Ceiling being ready before playing
+[2026.12.16-08.03.18:913][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_035_Floor.SM_Sector_035_Floor being ready before playing
+[2026.12.16-08.03.18:929][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_036_Ceiling.SM_Sector_036_Ceiling being ready before playing
+[2026.12.16-08.03.18:943][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_036_Floor.SM_Sector_036_Floor being ready before playing
+[2026.12.16-08.03.18:958][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_037_Ceiling.SM_Sector_037_Ceiling being ready before playing
+[2026.12.16-08.03.18:974][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_037_Floor.SM_Sector_037_Floor being ready before playing
+[2026.12.16-08.03.18:989][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_038_Ceiling.SM_Sector_038_Ceiling being ready before playing
+[2026.12.16-08.03.19:006][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_038_Floor.SM_Sector_038_Floor being ready before playing
+[2026.12.16-08.03.19:021][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_039_Ceiling.SM_Sector_039_Ceiling being ready before playing
+[2026.12.16-08.03.19:038][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_039_Floor.SM_Sector_039_Floor being ready before playing
+[2026.12.16-08.03.19:051][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_040_Ceiling.SM_Sector_040_Ceiling being ready before playing
+[2026.12.16-08.03.19:067][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_040_Floor.SM_Sector_040_Floor being ready before playing
+[2026.12.16-08.03.19:083][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_041_Ceiling.SM_Sector_041_Ceiling being ready before playing
+[2026.12.16-08.03.19:098][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_042_Ceiling.SM_Sector_042_Ceiling being ready before playing
+[2026.12.16-08.03.19:115][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_043_Ceiling.SM_Sector_043_Ceiling being ready before playing
+[2026.12.16-08.03.19:131][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_044_Ceiling.SM_Sector_044_Ceiling being ready before playing
+[2026.12.16-08.03.19:147][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_045_Ceiling.SM_Sector_045_Ceiling being ready before playing
+[2026.12.16-08.03.19:161][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_046_Ceiling.SM_Sector_046_Ceiling being ready before playing
+[2026.12.16-08.03.19:177][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_046_Floor.SM_Sector_046_Floor being ready before playing
+[2026.12.16-08.03.19:194][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_047_Ceiling.SM_Sector_047_Ceiling being ready before playing
+[2026.12.16-08.03.19:209][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_048_Ceiling.SM_Sector_048_Ceiling being ready before playing
+[2026.12.16-08.03.19:223][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_049_Ceiling.SM_Sector_049_Ceiling being ready before playing
+[2026.12.16-08.03.19:239][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_050_Ceiling.SM_Sector_050_Ceiling being ready before playing
+[2026.12.16-08.03.19:255][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_051_Ceiling.SM_Sector_051_Ceiling being ready before playing
+[2026.12.16-08.03.19:270][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_052_Ceiling.SM_Sector_052_Ceiling being ready before playing
+[2026.12.16-08.03.19:286][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_053_Ceiling.SM_Sector_053_Ceiling being ready before playing
+[2026.12.16-08.03.19:301][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_054_Ceiling.SM_Sector_054_Ceiling being ready before playing
+[2026.12.16-08.03.19:318][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_055_Ceiling.SM_Sector_055_Ceiling being ready before playing
+[2026.12.16-08.03.19:333][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_056_Ceiling.SM_Sector_056_Ceiling being ready before playing
+[2026.12.16-08.03.19:348][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_057_Ceiling.SM_Sector_057_Ceiling being ready before playing
+[2026.12.16-08.03.19:365][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_058_Ceiling.SM_Sector_058_Ceiling being ready before playing
+[2026.12.16-08.03.19:381][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_058_Floor.SM_Sector_058_Floor being ready before playing
+[2026.12.16-08.03.19:396][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_059_Ceiling.SM_Sector_059_Ceiling being ready before playing
+[2026.12.16-08.03.19:412][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_063_Floor.SM_Sector_063_Floor being ready before playing
+[2026.12.16-08.03.19:428][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_064_Floor.SM_Sector_064_Floor being ready before playing
+[2026.12.16-08.03.19:443][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_065_Floor.SM_Sector_065_Floor being ready before playing
+[2026.12.16-08.03.19:458][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_066_Floor.SM_Sector_066_Floor being ready before playing
+[2026.12.16-08.03.19:474][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_067_Floor.SM_Sector_067_Floor being ready before playing
+[2026.12.16-08.03.19:489][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_072_Floor.SM_Sector_072_Floor being ready before playing
+[2026.12.16-08.03.19:505][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_073_Floor.SM_Sector_073_Floor being ready before playing
+[2026.12.16-08.03.19:522][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_074_Floor.SM_Sector_074_Floor being ready before playing
+[2026.12.16-08.03.19:538][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_076_Floor.SM_Sector_076_Floor being ready before playing
+[2026.12.16-08.03.19:552][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_077_Floor.SM_Sector_077_Floor being ready before playing
+[2026.12.16-08.03.19:568][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_090_Floor.SM_Sector_090_Floor being ready before playing
+[2026.12.16-08.03.19:584][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_091_Ceiling.SM_Sector_091_Ceiling being ready before playing
+[2026.12.16-08.03.19:596][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_092_Ceiling.SM_Sector_092_Ceiling being ready before playing
+[2026.12.16-08.03.19:608][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_093_Ceiling.SM_Sector_093_Ceiling being ready before playing
+[2026.12.16-08.03.19:619][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_102_Ceiling.SM_Sector_102_Ceiling being ready before playing
+[2026.12.16-08.03.19:631][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_102_Floor.SM_Sector_102_Floor being ready before playing
+[2026.12.16-08.03.19:643][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_107_Ceiling.SM_Sector_107_Ceiling being ready before playing
+[2026.12.16-08.03.19:655][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_107_Floor.SM_Sector_107_Floor being ready before playing
+[2026.12.16-08.03.19:667][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_108_Ceiling.SM_Sector_108_Ceiling being ready before playing
+[2026.12.16-08.03.19:680][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_108_Floor.SM_Sector_108_Floor being ready before playing
+[2026.12.16-08.03.19:692][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_109_Ceiling.SM_Sector_109_Ceiling being ready before playing
+[2026.12.16-08.03.19:704][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_109_Floor.SM_Sector_109_Floor being ready before playing
+[2026.12.16-08.03.19:715][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_111_Ceiling.SM_Sector_111_Ceiling being ready before playing
+[2026.12.16-08.03.19:727][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_111_Floor.SM_Sector_111_Floor being ready before playing
+[2026.12.16-08.03.19:739][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_112_Ceiling.SM_Sector_112_Ceiling being ready before playing
+[2026.12.16-08.03.19:751][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_112_Floor.SM_Sector_112_Floor being ready before playing
+[2026.12.16-08.03.19:763][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_113_Floor.SM_Sector_113_Floor being ready before playing
+[2026.12.16-08.03.19:775][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_114_Ceiling.SM_Sector_114_Ceiling being ready before playing
+[2026.12.16-08.03.19:787][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_114_Floor.SM_Sector_114_Floor being ready before playing
+[2026.12.16-08.03.19:799][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Wall_Opaque.SM_Wall_Opaque being ready before playing
+[2026.12.16-08.03.19:811][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_001_Floor.SM_Sector_001_Floor being ready before playing
+[2026.12.16-08.03.19:823][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_002_Floor.SM_Sector_002_Floor being ready before playing
+[2026.12.16-08.03.19:835][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_034_Floor.SM_Sector_034_Floor being ready before playing
+[2026.12.16-08.03.19:847][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_041_Floor.SM_Sector_041_Floor being ready before playing
+[2026.12.16-08.03.19:859][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_042_Floor.SM_Sector_042_Floor being ready before playing
+[2026.12.16-08.03.19:871][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_043_Floor.SM_Sector_043_Floor being ready before playing
+[2026.12.16-08.03.19:883][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_044_Floor.SM_Sector_044_Floor being ready before playing
+[2026.12.16-08.03.19:895][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_045_Floor.SM_Sector_045_Floor being ready before playing
+[2026.12.16-08.03.19:907][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_059_Floor.SM_Sector_059_Floor being ready before playing
+[2026.12.16-08.03.19:918][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_047_Floor.SM_Sector_047_Floor being ready before playing
+[2026.12.16-08.03.19:930][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_048_Floor.SM_Sector_048_Floor being ready before playing
+[2026.12.16-08.03.19:942][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_049_Floor.SM_Sector_049_Floor being ready before playing
+[2026.12.16-08.03.19:954][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_050_Floor.SM_Sector_050_Floor being ready before playing
+[2026.12.16-08.03.19:966][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_051_Floor.SM_Sector_051_Floor being ready before playing
+[2026.12.16-08.03.19:978][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_052_Floor.SM_Sector_052_Floor being ready before playing
+[2026.12.16-08.03.19:990][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_053_Floor.SM_Sector_053_Floor being ready before playing
+[2026.12.16-08.03.20:002][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_054_Floor.SM_Sector_054_Floor being ready before playing
+[2026.12.16-08.03.20:014][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_055_Floor.SM_Sector_055_Floor being ready before playing
+[2026.12.16-08.03.20:026][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_056_Floor.SM_Sector_056_Floor being ready before playing
+[2026.12.16-08.03.20:038][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_057_Floor.SM_Sector_057_Floor being ready before playing
+[2026.12.16-08.03.20:050][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_091_Floor.SM_Sector_091_Floor being ready before playing
+[2026.12.16-08.03.20:062][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_092_Floor.SM_Sector_092_Floor being ready before playing
+[2026.12.16-08.03.20:074][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_093_Floor.SM_Sector_093_Floor being ready before playing
+[2026.12.16-08.03.20:086][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_060_Ceiling.SM_Sector_060_Ceiling being ready before playing
+[2026.12.16-08.03.20:098][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_061_Ceiling.SM_Sector_061_Ceiling being ready before playing
+[2026.12.16-08.03.20:109][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_062_Ceiling.SM_Sector_062_Ceiling being ready before playing
+[2026.12.16-08.03.20:121][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_063_Ceiling.SM_Sector_063_Ceiling being ready before playing
+[2026.12.16-08.03.20:133][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_064_Ceiling.SM_Sector_064_Ceiling being ready before playing
+[2026.12.16-08.03.20:145][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_065_Ceiling.SM_Sector_065_Ceiling being ready before playing
+[2026.12.16-08.03.20:157][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_066_Ceiling.SM_Sector_066_Ceiling being ready before playing
+[2026.12.16-08.03.20:169][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_067_Ceiling.SM_Sector_067_Ceiling being ready before playing
+[2026.12.16-08.03.20:181][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_068_Ceiling.SM_Sector_068_Ceiling being ready before playing
+[2026.12.16-08.03.20:193][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_069_Ceiling.SM_Sector_069_Ceiling being ready before playing
+[2026.12.16-08.03.20:205][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_070_Ceiling.SM_Sector_070_Ceiling being ready before playing
+[2026.12.16-08.03.20:217][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_071_Ceiling.SM_Sector_071_Ceiling being ready before playing
+[2026.12.16-08.03.20:229][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_075_Ceiling.SM_Sector_075_Ceiling being ready before playing
+[2026.12.16-08.03.20:241][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_076_Ceiling.SM_Sector_076_Ceiling being ready before playing
+[2026.12.16-08.03.20:253][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_077_Ceiling.SM_Sector_077_Ceiling being ready before playing
+[2026.12.16-08.03.20:265][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_078_Ceiling.SM_Sector_078_Ceiling being ready before playing
+[2026.12.16-08.03.20:277][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_079_Ceiling.SM_Sector_079_Ceiling being ready before playing
+[2026.12.16-08.03.20:289][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_080_Ceiling.SM_Sector_080_Ceiling being ready before playing
+[2026.12.16-08.03.20:301][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_081_Ceiling.SM_Sector_081_Ceiling being ready before playing
+[2026.12.16-08.03.20:312][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_082_Ceiling.SM_Sector_082_Ceiling being ready before playing
+[2026.12.16-08.03.20:324][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_083_Ceiling.SM_Sector_083_Ceiling being ready before playing
+[2026.12.16-08.03.20:336][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_084_Ceiling.SM_Sector_084_Ceiling being ready before playing
+[2026.12.16-08.03.20:348][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_085_Ceiling.SM_Sector_085_Ceiling being ready before playing
+[2026.12.16-08.03.20:360][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_086_Ceiling.SM_Sector_086_Ceiling being ready before playing
+[2026.12.16-08.03.20:372][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_087_Ceiling.SM_Sector_087_Ceiling being ready before playing
+[2026.12.16-08.03.20:384][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_088_Ceiling.SM_Sector_088_Ceiling being ready before playing
+[2026.12.16-08.03.20:396][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_089_Ceiling.SM_Sector_089_Ceiling being ready before playing
+[2026.12.16-08.03.20:408][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_090_Ceiling.SM_Sector_090_Ceiling being ready before playing
+[2026.12.16-08.03.20:420][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_094_Ceiling.SM_Sector_094_Ceiling being ready before playing
+[2026.12.16-08.03.20:432][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_095_Ceiling.SM_Sector_095_Ceiling being ready before playing
+[2026.12.16-08.03.20:444][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_098_Ceiling.SM_Sector_098_Ceiling being ready before playing
+[2026.12.16-08.03.20:456][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_099_Ceiling.SM_Sector_099_Ceiling being ready before playing
+[2026.12.16-08.03.20:468][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_100_Ceiling.SM_Sector_100_Ceiling being ready before playing
+[2026.12.16-08.03.20:480][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_101_Ceiling.SM_Sector_101_Ceiling being ready before playing
+[2026.12.16-08.03.20:492][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_113_Ceiling.SM_Sector_113_Ceiling being ready before playing
+[2026.12.16-08.03.20:504][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_060_Floor.SM_Sector_060_Floor being ready before playing
+[2026.12.16-08.03.20:515][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_061_Floor.SM_Sector_061_Floor being ready before playing
+[2026.12.16-08.03.20:527][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_062_Floor.SM_Sector_062_Floor being ready before playing
+[2026.12.16-08.03.20:539][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_068_Floor.SM_Sector_068_Floor being ready before playing
+[2026.12.16-08.03.20:551][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_069_Floor.SM_Sector_069_Floor being ready before playing
+[2026.12.16-08.03.20:563][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_070_Floor.SM_Sector_070_Floor being ready before playing
+[2026.12.16-08.03.20:575][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_071_Floor.SM_Sector_071_Floor being ready before playing
+[2026.12.16-08.03.20:587][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_075_Floor.SM_Sector_075_Floor being ready before playing
+[2026.12.16-08.03.20:599][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_078_Floor.SM_Sector_078_Floor being ready before playing
+[2026.12.16-08.03.20:611][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_079_Floor.SM_Sector_079_Floor being ready before playing
+[2026.12.16-08.03.20:623][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_080_Floor.SM_Sector_080_Floor being ready before playing
+[2026.12.16-08.03.20:635][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_081_Floor.SM_Sector_081_Floor being ready before playing
+[2026.12.16-08.03.20:647][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_082_Floor.SM_Sector_082_Floor being ready before playing
+[2026.12.16-08.03.20:659][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_083_Floor.SM_Sector_083_Floor being ready before playing
+[2026.12.16-08.03.20:671][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_084_Floor.SM_Sector_084_Floor being ready before playing
+[2026.12.16-08.03.20:683][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_085_Floor.SM_Sector_085_Floor being ready before playing
+[2026.12.16-08.03.20:695][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_086_Floor.SM_Sector_086_Floor being ready before playing
+[2026.12.16-08.03.20:707][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_087_Floor.SM_Sector_087_Floor being ready before playing
+[2026.12.16-08.03.20:718][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_088_Floor.SM_Sector_088_Floor being ready before playing
+[2026.12.16-08.03.20:730][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_089_Floor.SM_Sector_089_Floor being ready before playing
+[2026.12.16-08.03.20:742][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_094_Floor.SM_Sector_094_Floor being ready before playing
+[2026.12.16-08.03.20:754][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_095_Floor.SM_Sector_095_Floor being ready before playing
+[2026.12.16-08.03.20:766][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_096_Floor.SM_Sector_096_Floor being ready before playing
+[2026.12.16-08.03.20:778][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_098_Floor.SM_Sector_098_Floor being ready before playing
+[2026.12.16-08.03.20:790][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_099_Floor.SM_Sector_099_Floor being ready before playing
+[2026.12.16-08.03.20:802][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_100_Floor.SM_Sector_100_Floor being ready before playing
+[2026.12.16-08.03.20:814][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_101_Floor.SM_Sector_101_Floor being ready before playing
+[2026.12.16-08.03.20:826][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_072_Ceiling.SM_Sector_072_Ceiling being ready before playing
+[2026.12.16-08.03.20:838][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_073_Ceiling.SM_Sector_073_Ceiling being ready before playing
+[2026.12.16-08.03.20:850][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_074_Ceiling.SM_Sector_074_Ceiling being ready before playing
+[2026.12.16-08.03.20:862][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_096_Ceiling.SM_Sector_096_Ceiling being ready before playing
+[2026.12.16-08.03.20:874][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_097_Ceiling.SM_Sector_097_Ceiling being ready before playing
+[2026.12.16-08.03.20:886][  0]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Maps/L44_Assets/Meshes/SM_Sector_097_Floor.SM_Sector_097_Floor being ready before playing
+[2026.12.16-08.03.20:898][  0]LogWorld: Bringing World /Game/Maps/L44.L44 up for play (max tick rate 0) at 2026.12.16-02.03.17
+[2026.12.16-08.03.20:910][  0]LogWorld: Bringing up level for play took: 0.053006
+[2026.12.16-08.03.20:921][  0]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.16-08.03.20:933][  0]LogLoad: Took 0.588069 seconds to LoadMap(/Game/Maps/L44)
+[2026.12.16-08.03.20:945][  0]LogGlobalStatus: UEngine::LoadMap Load map complete /Game/Maps/L44
+[2026.12.16-08.03.20:957][  0]LogAssetRegistry: Display: No AssetDiscovery cache present at F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityRound-Priest-L44-Fast03/Intermediate/CachedAssetRegistryDiscovery.bin. AssetRegistry discovery of files will be uncached.
+[2026.12.16-08.03.20:969][  0]LogAssetRegistry: Display: Triggering cache save on discovery complete
+[2026.12.16-08.03.20:981][  0]LogAssetRegistry: Display: AssetDataGatherer spent 0.000s loading caches F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityRound-Priest-L44-Fast03/Intermediate/CachedAssetRegistry_*.bin.
+[2026.12.16-08.03.20:992][  0]LogAssetRegistry: AssetRegistryGather time 1.4005s: AssetDataDiscovery 0.0000s, AssetDataGather 1.0577s, StoreResults 0.3428s. Wall time 8.0590s.
+	NumCachedDirectories 0. NumUncachedDirectories 2980. NumCachedFiles 0. NumUncachedFiles 27741.
+	BackgroundTickInterruptions 0.
+[2026.12.16-08.03.21:006][  0]LogInit: Display: Engine is initialized. Leaving FEngineLoop::Init()
+[2026.12.16-08.03.21:017][  0]LogLoad: (Engine Initialization) Total time: 15.80 seconds
+[2026.12.16-08.03.21:029][  0]LogTemp: Display: Initialized cached source support for44 authored pickups from31 solid scenery records.
+[2026.12.16-08.03.21:041][  0]LogAutomationController: Ignoring very large delta of 16854783.02 seconds in calls to FAutomationControllerManager::Tick() and not penalizing unresponsive tests
+[2026.12.16-08.03.21:053][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.16-08.03.21:065][  0]LogPython: Display: Running start-up script M:/Games/UE_5.6/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.12.16-08.03.21:077][  0]LogPython: registering <class 'ControlRigWorkflows.workflow_deformation_rig_preset.provider'>
+
+[2026.12.16-08.03.21:100][  0]LogPython: Display: Running start-up script M:/Games/UE_5.6/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 1.48 sec
+[2026.12.16-08.03.21:112][  1]LogTemp: Display: Enabled named controller tactics for an isolated earned-checkpoint diagnostic only; this run does not prove campaign continuity.
+[2026.12.16-08.03.21:124][  1]LogWindows: WindowsPlatformFeatures enabled
+[2026.12.16-08.03.21:136][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L44.
+[2026.12.16-08.03.21:552][147]LogTemp: Display: L44 Walk 5 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 76 at 299.1 units; continuing the original route between casts, no kill claimed. HP 3369, MP 5900.
+[2026.12.16-08.03.21:554][148]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.21:566][152]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.21:578][156]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.21:689][193]LogTemp: Display: L44 Walk 5 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 75 at 316.4 units; continuing the original route between casts, no kill claimed. HP 3271, MP 5800.
+[2026.12.16-08.03.21:698][195]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.21:710][199]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.21:722][202]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.21:831][241]LogTemp: Display: L44 Walk 6 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 74 at 316.5 units; continuing the original route between casts, no kill claimed. HP 3271, MP 5700.
+[2026.12.16-08.03.21:834][242]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.21:846][246]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.21:858][250]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.22:158][359]LogTemp: Display: L44 Walk 7 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 76 at 317.2 units; continuing the original route between casts, no kill claimed. HP 3276, MP 5943.
+[2026.12.16-08.03.22:161][360]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.22:173][365]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.22:185][369]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.25:199][385]LogTemp: Display: L44 Walk 15 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 173 at 995.9 units; continuing the original route between casts, no kill claimed. HP 3186, MP 6150.
+[2026.12.16-08.03.25:205][386]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.25:218][390]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.25:254][401]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.25:347][430]LogTemp: Display: L44 Walk 15 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 48 at 901.3 units; continuing the original route between casts, no kill claimed. HP 3186, MP 6050.
+[2026.12.16-08.03.25:352][431]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.25:364][434]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.25:400][445]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.25:493][475]LogTemp: Display: L44 Walk 15 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 47 at 790.7 units; continuing the original route between casts, no kill claimed. HP 3092, MP 6150.
+[2026.12.16-08.03.25:498][476]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.25:510][480]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.25:522][484]LogViewport: Display: Viewport MouseCaptureMode Changed, NoCapture -> CaptureDuringMouseDown
+[2026.12.16-08.03.25:534][487]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-08.03.25:546][491]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-08.03.25:558][494]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.16-08.03.25:570][498]LogTemp: Display: Used WAD flight item 805 for 57.14 seconds.
+[2026.12.16-08.03.25:582][502]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.25:939][617]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.16-08.03.25:941][617]LogTemp: Display: Cast Frost Coat for 1000 mana.
+[2026.12.16-08.03.26:658][851]LogTemp: Display: WAD spell feedback sound9102 volume255 area1 bytes12987.
+[2026.12.16-08.03.26:726][873]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.16-08.03.26:732][874]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.16-08.03.26:744][878]LogTemp: Display: Cast Insulate for 1000 mana.
+[2026.12.16-08.03.26:937][940]LogTemp: Display: WAD spell feedback sound9102 volume255 area1 bytes12987.
+[2026.12.16-08.03.27:124][  1]LogTemp: Display: Verified L44's first potion reaches the high stairway.
+[2026.12.16-08.03.27:216][ 33]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-08.03.27:227][ 37]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-08.03.27:239][ 40]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-08.03.27:251][ 43]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-08.03.27:263][ 46]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.16-08.03.27:275][ 49]LogTemp: Display: Used WAD item 801. Health 2269 -> 4450, food 177 -> 177.
+[2026.12.16-08.03.27:333][ 66]LogTemp: Display: WAD spell feedback sound9102 volume255 area1 bytes12987.
+[2026.12.16-08.03.27:423][ 94]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.27:574][144]LogTemp: Display: WAD spell feedback sound9102 volume255 area1 bytes12987.
+[2026.12.16-08.03.27:586][148]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 34 at 136.9 units; continuing the original route between casts, no kill claimed. HP 4080, MP 3692.
+[2026.12.16-08.03.27:597][150]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.27:609][153]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.27:621][157]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 4080, distance 170.6. Player V(X=-273.67, Y=651.63, Z=572.58), boss V(X=-266.68, Y=481.14, Z=549.45), ready item 0, weapon -1.
+[2026.12.16-08.03.27:632][160]LogTemp: Display: Combat aim is blocked by None on None. Strafe 0.
+[2026.12.16-08.03.27:643][163]LogTemp: Display: Campaign combat resources: map 44, point 24, mana 3592, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.27:655][166]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-08.03.27:667][169]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-08.03.27:679][173]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-08.03.27:691][176]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-08.03.27:703][180]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.27:714][184]LogTemp: Display: WAD melee hit: raw damage 150, critical=0.
+[2026.12.16-08.03.27:745][192]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 50 at 70.7 units; continuing the original route between casts, no kill claimed. HP 4084, MP 3934.
+[2026.12.16-08.03.27:750][194]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.27:762][197]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.27:774][200]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.27:861][224]LogTemp: Display: WAD melee hit: raw damage 188, critical=0.
+[2026.12.16-08.03.27:906][237]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 35 at 131.0 units; continuing the original route between casts, no kill claimed. HP 4084, MP 3834.
+[2026.12.16-08.03.27:917][240]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.27:929][244]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.27:941][247]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.28:039][276]LogTemp: Display: WAD melee hit: raw damage 181, critical=0.
+[2026.12.16-08.03.28:060][283]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 49 at 47.4 units; continuing the original route between casts, no kill claimed. HP 4084, MP 3734.
+[2026.12.16-08.03.28:064][284]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.28:076][287]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.28:088][291]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.28:207][327]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 34 at 29.9 units; continuing the original route between casts, no kill claimed. HP 4084, MP 3634.
+[2026.12.16-08.03.28:210][328]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.28:222][331]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.28:234][334]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.28:246][337]LogTemp: Display: WAD melee hit: raw damage 174, critical=0.
+[2026.12.16-08.03.28:378][372]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 50 at 38.3 units; continuing the original route between casts, no kill claimed. HP 4084, MP 3534.
+[2026.12.16-08.03.28:390][375]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.28:402][379]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.28:414][382]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.28:426][385]LogTemp: Display: WAD melee hit: raw damage 264, critical=0.
+[2026.12.16-08.03.28:569][432]LogTemp: Display: WAD melee hit: raw damage 152, critical=0.
+[2026.12.16-08.03.28:618][448]LogTemp: Display: Electric Skeleton combat: boss health 2097, player health 4084, distance 52.6. Player V(X=-288.32, Y=698.35, Z=523.02), boss V(X=-297.69, Y=646.59, Z=549.45), ready item 201, weapon 201.
+[2026.12.16-08.03.28:626][451]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_7. Strafe 0.
+[2026.12.16-08.03.28:638][455]LogTemp: Display: Campaign combat resources: map 44, point 24, mana 3434, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.28:746][484]LogTemp: Display: WAD melee hit: raw damage 214, critical=0.
+[2026.12.16-08.03.28:831][507]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 34 at 36.8 units; continuing the original route between casts, no kill claimed. HP 4084, MP 3434.
+[2026.12.16-08.03.28:838][509]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.28:850][512]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.28:862][516]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.28:933][536]LogTemp: Display: WAD melee hit: raw damage 165, critical=0.
+[2026.12.16-08.03.29:106][588]LogTemp: Display: WAD melee hit: raw damage 374, critical=1.
+[2026.12.16-08.03.29:257][640]LogTemp: Display: WAD melee hit: raw damage 268, critical=0.
+[2026.12.16-08.03.29:437][687]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 34 at 27.1 units; continuing the original route between casts, no kill claimed. HP 3500, MP 3676.
+[2026.12.16-08.03.29:445][690]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.29:457][693]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.29:469][696]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.29:481][700]LogTemp: Display: WAD melee hit: raw damage 580, critical=1.
+[2026.12.16-08.03.29:609][732]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 35 at 29.4 units; continuing the original route between casts, no kill claimed. HP 3500, MP 3576.
+[2026.12.16-08.03.29:615][734]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.29:626][737]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.29:638][741]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.29:650][744]LogTemp: Display: WAD melee hit: raw damage 187, critical=0.
+[2026.12.16-08.03.29:666][748]LogTemp: Display: Electric Skeleton combat: boss health 2817, player health 3500, distance 29.6. Player V(X=-323.38, Y=746.28, Z=523.02), boss V(X=-302.22, Y=725.63, Z=549.45), ready item 201, weapon 201.
+[2026.12.16-08.03.29:674][751]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.16-08.03.29:686][754]LogTemp: Display: Campaign combat resources: map 44, point 24, mana 3476, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.29:833][796]LogTemp: Display: WAD melee hit: raw damage 152, critical=0.
+[2026.12.16-08.03.29:854][802]LogTemp: Display: WAD spell feedback sound9102 volume255 area1 bytes12987.
+[2026.12.16-08.03.30:022][848]LogTemp: Display: WAD melee hit: raw damage 256, critical=0.
+[2026.12.16-08.03.30:090][867]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 34 at 29.9 units; continuing the original route between casts, no kill claimed. HP 3206, MP 3476.
+[2026.12.16-08.03.30:095][869]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.30:107][872]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.30:119][875]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.30:218][900]LogTemp: Display: WAD melee hit: raw damage 238, critical=0.
+[2026.12.16-08.03.30:364][936]LogTemp: Display: WAD spell feedback sound9102 volume255 area1 bytes12987.
+[2026.12.16-08.03.30:439][952]LogTemp: Display: WAD melee hit: raw damage 155, critical=0.
+[2026.12.16-08.03.30:654][  4]LogTemp: Display: WAD melee hit: raw damage 169, critical=0.
+[2026.12.16-08.03.30:825][ 47]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 34 at 29.1 units; continuing the original route between casts, no kill claimed. HP 2622, MP 3718.
+[2026.12.16-08.03.30:837][ 51]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.30:849][ 55]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.30:861][ 58]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.30:873][ 61]LogTemp: Display: Electric Skeleton combat: boss health 2700, player health 2622, distance 29.1. Player V(X=-326.89, Y=749.66, Z=523.02), boss V(X=-305.19, Y=730.34, Z=549.45), ready item 201, weapon 201.
+[2026.12.16-08.03.30:885][ 64]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.16-08.03.30:897][ 68]LogTemp: Display: Campaign combat resources: map 44, point 24, mana 3618, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.30:909][ 71]LogTemp: Display: WAD melee hit: raw damage 332, critical=1.
+[2026.12.16-08.03.30:921][ 74]LogTemp: Display: WAD spell feedback sound9102 volume255 area1 bytes12987.
+[2026.12.16-08.03.30:989][ 92]LogTemp: Display: L44 Walk 24 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 35 at 29.7 units; continuing the original route between casts, no kill claimed. HP 2622, MP 3618.
+[2026.12.16-08.03.30:999][ 95]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.31:011][ 98]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.31:023][101]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.31:056][109]LogTemp: Display: WAD melee hit: raw damage 190, critical=0.
+[2026.12.16-08.03.31:268][161]LogTemp: Display: WAD melee hit: raw damage 255, critical=0.
+[2026.12.16-08.03.31:498][213]LogTemp: Display: WAD melee hit: raw damage 237, critical=0.
+[2026.12.16-08.03.31:690][265]LogTemp: Display: WAD melee hit: raw damage 289, critical=0.
+[2026.12.16-08.03.31:881][317]LogTemp: Display: WAD melee hit: raw damage 287, critical=0.
+[2026.12.16-08.03.32:005][348]LogTemp: Display: Electric Skeleton combat: boss health 2290, player health 2626, distance 28.9. Player V(X=-326.63, Y=749.67, Z=523.02), boss V(X=-305.19, Y=730.34, Z=549.45), ready item 201, weapon 201.
+[2026.12.16-08.03.32:012][351]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.16-08.03.32:024][354]LogTemp: Display: Campaign combat resources: map 44, point 24, mana 3860, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.32:093][370]LogTemp: Display: WAD melee hit: raw damage 274, critical=0.
+[2026.12.16-08.03.32:299][422]LogTemp: Display: WAD melee hit: raw damage 246, critical=0.
+[2026.12.16-08.03.32:521][474]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.16-08.03.32:531][477]LogTemp: Display: WAD melee hit: raw damage 428, critical=1.
+[2026.12.16-08.03.32:586][491]LogTemp: Display: WAD spell feedback sound9102 volume255 area1 bytes12987.
+[2026.12.16-08.03.32:750][526]LogTemp: Display: WAD melee hit: raw damage 214, critical=0.
+[2026.12.16-08.03.32:958][578]LogTemp: Display: WAD melee hit: raw damage 261, critical=0.
+[2026.12.16-08.03.33:028][594]LogTemp: Display: WAD spell feedback sound9102 volume255 area1 bytes12987.
+[2026.12.16-08.03.33:184][630]LogTemp: Display: WAD melee hit: raw damage 226, critical=0.
+[2026.12.16-08.03.33:260][648]LogTemp: Display: Electric Skeleton combat: boss health 151, player health 2630, distance 83.3. Player V(X=-330.49, Y=728.87, Z=523.02), boss V(X=-296.76, Y=652.73, Z=549.45), ready item 201, weapon 201.
+[2026.12.16-08.03.33:271][651]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_7. Strafe 0.
+[2026.12.16-08.03.33:283][655]LogTemp: Display: Campaign combat resources: map 44, point 24, mana 4201, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.33:416][682]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.16-08.03.33:427][685]LogTemp: Display: WAD melee hit: raw damage 181, critical=0.
+[2026.12.16-08.03.33:439][689]LogTemp: Display: Verified L44's high stairway guard approach.
+[2026.12.16-08.03.33:451][692]LogTemp: Display: Verified L44's western guard approach.
+[2026.12.16-08.03.33:571][734]LogTemp: Display: WAD melee hit: raw damage 208, critical=0.
+[2026.12.16-08.03.33:715][786]LogTemp: Display: WAD melee hit: raw damage 257, critical=0.
+[2026.12.16-08.03.33:855][838]LogTemp: Display: WAD melee hit: raw damage 285, critical=0.
+[2026.12.16-08.03.33:986][890]LogTemp: Display: WAD melee hit: raw damage 222, critical=0.
+[2026.12.16-08.03.34:123][942]LogTemp: Display: WAD melee hit: raw damage 207, critical=0.
+[2026.12.16-08.03.34:139][948]LogTemp: Display: Electric Skeleton combat: boss health 1181, player health 2630, distance 25.3. Player V(X=-330.49, Y=728.87, Z=523.02), boss V(X=-305.19, Y=730.34, Z=549.45), ready item 201, weapon 201.
+[2026.12.16-08.03.34:148][952]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.16-08.03.34:160][957]LogTemp: Display: Campaign combat resources: map 44, point 26, mana 4201, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.34:260][994]LogTemp: Display: WAD melee hit: raw damage 165, critical=0.
+[2026.12.16-08.03.34:416][ 46]LogTemp: Display: WAD melee hit: raw damage 207, critical=0.
+[2026.12.16-08.03.34:534][ 88]LogTemp: Display: WAD spell feedback sound9102 volume255 area1 bytes12987.
+[2026.12.16-08.03.34:573][ 98]LogTemp: Display: WAD melee hit: raw damage 292, critical=0.
+[2026.12.16-08.03.34:756][150]LogTemp: Display: WAD melee hit: raw damage 245, critical=0.
+[2026.12.16-08.03.34:910][195]LogTemp: Display: WAD spell feedback sound9102 volume255 area1 bytes12987.
+[2026.12.16-08.03.34:922][199]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.16-08.03.34:934][202]LogTemp: Display: Verified L44's eastern guard approach.
+[2026.12.16-08.03.34:964][210]LogTemp: Display: Ran imported WAD script activity 4.
+[2026.12.16-08.03.35:000][218]LogTemp: Display: L44 Walk 27 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 49 at 158.4 units; continuing the original route between casts, no kill claimed. HP 2438, MP 4542.
+[2026.12.16-08.03.35:002][219]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.35:014][222]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.35:025][226]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.35:108][248]LogTemp: Display: Elymas combat: boss health 10000, player health 2438, distance 127.1. Player V(X=-259.59, Y=868.25, Z=541.97), boss V(X=-297.97, Y=989.38, Z=592.08), ready item 201, weapon 201.
+[2026.12.16-08.03.35:115][250]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_25. Strafe 0.
+[2026.12.16-08.03.35:127][254]LogTemp: Display: Campaign combat resources: map 44, point 27, mana 4442, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.35:139][257]LogTemp: Display: L44 combat holds at V(X=-262.85, Y=880.15, Z=543.18): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.16-08.03.35:198][272]LogTemp: Display: WAD melee hit: raw damage 296, critical=0.
+[2026.12.16-08.03.35:390][324]LogTemp: Display: WAD melee hit: raw damage 578, critical=1.
+[2026.12.16-08.03.35:563][376]LogTemp: Display: WAD melee hit: raw damage 173, critical=0.
+[2026.12.16-08.03.35:630][399]LogTemp: Display: L44 Walk 27 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 49 at 128.5 units; continuing the original route between casts, no kill claimed. HP 2442, MP 4783.
+[2026.12.16-08.03.35:636][400]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.35:649][404]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.35:661][408]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.35:731][428]LogTemp: Display: WAD melee hit: raw damage 249, critical=0.
+[2026.12.16-08.03.35:770][439]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-08.03.35:773][440]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-08.03.35:785][443]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-08.03.35:797][447]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-08.03.35:809][450]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.16-08.03.35:821][453]LogTemp: Display: Used WAD item 801. Health 2042 -> 4450, food 170 -> 170.
+[2026.12.16-08.03.35:832][456]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-08.03.35:844][460]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-08.03.35:856][463]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-08.03.35:868][466]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-08.03.35:914][480]LogTemp: Display: WAD melee hit: raw damage 264, critical=0.
+[2026.12.16-08.03.36:087][532]LogTemp: Display: WAD melee hit: raw damage 264, critical=0.
+[2026.12.16-08.03.36:139][548]LogTemp: Display: Elymas combat: boss health 8230, player health 4450, distance 67.9. Player V(X=-203.76, Y=800.64, Z=539.02), boss V(X=-235.30, Y=860.79, Z=562.07), ready item 201, weapon 201.
+[2026.12.16-08.03.36:146][551]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_25. Strafe 0.
+[2026.12.16-08.03.36:158][554]LogTemp: Display: Campaign combat resources: map 44, point 27, mana 4683, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.36:261][584]LogTemp: Display: WAD melee hit: raw damage 225, critical=0.
+[2026.12.16-08.03.36:398][621]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.16-08.03.36:403][622]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.16-08.03.36:415][626]LogTemp: Display: Cast Frost Coat for 1000 mana.
+[2026.12.16-08.03.36:447][636]LogTemp: Display: WAD melee hit: raw damage 166, critical=0.
+[2026.12.16-08.03.36:605][688]LogTemp: Display: WAD melee hit: raw damage 420, critical=1.
+[2026.12.16-08.03.36:760][740]LogTemp: Display: WAD melee hit: raw damage 150, critical=0.
+[2026.12.16-08.03.36:917][792]LogTemp: Display: WAD melee hit: raw damage 251, critical=0.
+[2026.12.16-08.03.37:057][828]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.37:125][844]LogTemp: Display: WAD melee hit: raw damage 173, critical=0.
+[2026.12.16-08.03.37:140][848]LogTemp: Display: Elymas combat: boss health 6903, player health 4450, distance 58.6. Player V(X=-169.51, Y=734.60, Z=523.02), boss V(X=-196.51, Y=786.61, Z=562.07), ready item 201, weapon 201.
+[2026.12.16-08.03.37:152][851]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_25. Strafe 0.
+[2026.12.16-08.03.37:164][854]LogTemp: Display: Campaign combat resources: map 44, point 27, mana 3449, runes [189], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.37:176][857]LogTemp: Display: L44 combat holds at V(X=-167.35, Y=730.44, Z=523.02): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.16-08.03.37:345][896]LogTemp: Display: WAD melee hit: raw damage 263, critical=0.
+[2026.12.16-08.03.37:558][948]LogTemp: Display: WAD melee hit: raw damage 277, critical=0.
+[2026.12.16-08.03.37:753][  0]LogTemp: Display: WAD melee hit: raw damage 186, critical=0.
+[2026.12.16-08.03.37:910][ 47]LogTemp: Display: L44 Walk 27 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 49 at 181.0 units; continuing the original route between casts, no kill claimed. HP 4054, MP 3740.
+[2026.12.16-08.03.37:914][ 48]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.37:926][ 51]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.37:938][ 54]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.37:950][ 57]LogTemp: Display: WAD melee hit: raw damage 285, critical=0.
+[2026.12.16-08.03.38:121][108]LogTemp: Display: WAD melee hit: raw damage 296, critical=0.
+[2026.12.16-08.03.38:256][148]LogTemp: Display: Elymas combat: boss health 5654, player health 4054, distance 71.5. Player V(X=-206.79, Y=511.62, Z=525.15), boss V(X=-193.03, Y=581.78, Z=546.07), ready item 201, weapon 201.
+[2026.12.16-08.03.38:259][149]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_25. Strafe 0.
+[2026.12.16-08.03.38:271][152]LogTemp: Display: Campaign combat resources: map 44, point 27, mana 3640, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.38:305][160]LogTemp: Display: WAD melee hit: raw damage 462, critical=1.
+[2026.12.16-08.03.38:466][204]LogTemp: Display: L44 combat holds at V(X=-215.51, Y=467.13, Z=525.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.16-08.03.38:494][212]LogTemp: Display: WAD melee hit: raw damage 241, critical=0.
+[2026.12.16-08.03.38:664][264]LogTemp: Display: WAD melee hit: raw damage 158, critical=0.
+[2026.12.16-08.03.38:832][316]LogTemp: Display: WAD melee hit: raw damage 228, critical=0.
+[2026.12.16-08.03.38:998][368]LogTemp: Display: WAD melee hit: raw damage 173, critical=0.
+[2026.12.16-08.03.39:160][420]LogTemp: Display: WAD melee hit: raw damage 282, critical=0.
+[2026.12.16-08.03.39:238][448]LogTemp: Display: Elymas combat: boss health 4168, player health 4058, distance 72.8. Player V(X=-265.31, Y=288.89, Z=525.15), boss V(X=-247.14, Y=359.38, Z=546.07), ready item 201, weapon 201.
+[2026.12.16-08.03.39:243][450]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_25. Strafe 0.
+[2026.12.16-08.03.39:255][454]LogTemp: Display: Campaign combat resources: map 44, point 27, mana 3980, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.39:324][472]LogTemp: Display: WAD melee hit: raw damage 174, critical=0.
+[2026.12.16-08.03.39:460][508]LogTemp: Display: L44 combat holds at V(X=-295.40, Y=267.39, Z=525.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.16-08.03.39:512][524]LogTemp: Display: WAD melee hit: raw damage 224, critical=0.
+[2026.12.16-08.03.39:697][576]LogTemp: Display: WAD melee hit: raw damage 205, critical=0.
+[2026.12.16-08.03.39:851][628]LogTemp: Display: WAD melee hit: raw damage 184, critical=0.
+[2026.12.16-08.03.40:001][680]LogTemp: Display: WAD melee hit: raw damage 230, critical=0.
+[2026.12.16-08.03.40:138][732]LogTemp: Display: WAD melee hit: raw damage 298, critical=0.
+[2026.12.16-08.03.40:175][748]LogTemp: Display: Elymas combat: boss health 2911, player health 3658, distance 59.3. Player V(X=-293.55, Y=265.46, Z=525.15), boss V(X=-262.85, Y=316.24, Z=546.07), ready item 201, weapon 201.
+[2026.12.16-08.03.40:178][750]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_25. Strafe 0.
+[2026.12.16-08.03.40:190][756]LogTemp: Display: Campaign combat resources: map 44, point 27, mana 3980, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.40:287][784]LogTemp: Display: WAD melee hit: raw damage 180, critical=0.
+[2026.12.16-08.03.40:395][810]LogTemp: Display: L44 combat holds at V(X=-294.45, Y=265.63, Z=525.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.16-08.03.40:483][836]LogTemp: Display: WAD melee hit: raw damage 289, critical=0.
+[2026.12.16-08.03.40:663][885]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.40:674][888]LogTemp: Display: WAD melee hit: raw damage 251, critical=0.
+[2026.12.16-08.03.40:733][903]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.40:768][913]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.40:814][925]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.40:849][934]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.40:873][940]LogTemp: Display: WAD melee hit: raw damage 208, critical=0.
+[2026.12.16-08.03.40:895][946]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.40:928][956]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.40:962][967]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.40:998][977]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.41:039][989]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.41:049][992]LogTemp: Display: WAD melee hit: raw damage 222, critical=0.
+[2026.12.16-08.03.41:069][998]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.41:109][ 10]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.41:142][ 20]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.41:218][ 41]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.41:232][ 44]LogTemp: Display: WAD melee hit: raw damage 200, critical=0.
+[2026.12.16-08.03.41:249][ 48]LogTemp: Display: Elymas combat: boss health 1621, player health 2462, distance 59.5. Player V(X=-292.38, Y=262.62, Z=525.15), boss V(X=-263.73, Y=314.77, Z=546.07), ready item 201, weapon 201.
+[2026.12.16-08.03.41:259][ 52]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_25. Strafe 0.
+[2026.12.16-08.03.41:271][ 55]LogTemp: Display: Campaign combat resources: map 44, point 27, mana 4320, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.41:405][ 85]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-08.03.41:415][ 88]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-08.03.41:431][ 92]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-08.03.41:439][ 94]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-08.03.41:451][ 97]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.16-08.03.41:463][100]LogTemp: Display: Used WAD item 801. Health 2062 -> 4450, food 166 -> 166.
+[2026.12.16-08.03.41:475][103]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-08.03.41:487][107]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-08.03.41:499][110]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-08.03.41:511][114]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-08.03.41:523][117]LogTemp: Display: WAD melee hit: raw damage 546, critical=1.
+[2026.12.16-08.03.41:534][120]LogTemp: Display: L44 combat holds at V(X=-292.80, Y=262.40, Z=525.15): combined movement or drift lacks safe support/headroom; continuing normal attacks and healing.
+[2026.12.16-08.03.41:649][149]LogTemp: Display: WAD melee hit: raw damage 548, critical=1.
+[2026.12.16-08.03.41:814][201]LogTemp: Display: WAD melee hit: raw damage 193, critical=0.
+[2026.12.16-08.03.41:893][224]LogTemp: Display: WAD spell feedback sound9102 volume255 area1 bytes12987.
+[2026.12.16-08.03.41:943][238]LogTemp: Display: L44 Walk 27 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 49 at 343.9 units; continuing the original route between casts, no kill claimed. HP 3854, MP 4660.
+[2026.12.16-08.03.41:954][241]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.41:966][245]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.41:978][248]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.41:990][251]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.42:002][256]LogTemp: Display: WAD melee hit: raw damage 202, critical=0.
+[2026.12.16-08.03.42:137][301]LogTemp: Display: WAD spell feedback sound9102 volume255 area1 bytes12987.
+[2026.12.16-08.03.42:151][305]LogStreaming: Display: FlushAsyncLoading(175): 1 QueuedPackages, 0 AsyncPackages
+[2026.12.16-08.03.42:158][307]LogTemp: Display: Released source creature treasure: type 417, ammo -1, quantity 0, auxiliary -1, life 0.
+[2026.12.16-08.03.42:170][310]LogTemp: Display: Defeated the authored Elymas.
+[2026.12.16-08.03.42:182][314]LogTemp: Display: WAD melee hit: raw damage 270, critical=0.
+[2026.12.16-08.03.42:198][321]LogTemp: Display: Collected WAD item type 380. Count 1.
+[2026.12.16-08.03.42:206][324]LogTemp: Display: Verified Elymas drops the authored quest item 380 on defeat.
+[2026.12.16-08.03.42:218][329]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-08.03.42:229][334]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-08.03.42:241][339]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-08.03.42:253][343]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-08.03.42:265][348]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.16-08.03.42:277][352]LogTemp: Display: Used WAD flight item 805 for 57.14 seconds.
+[2026.12.16-08.03.42:431][400]LogTemp: Display: Ran imported WAD script activity 4.
+[2026.12.16-08.03.42:479][417]LogTemp: Display: Ran imported WAD script activity 12.
+[2026.12.16-08.03.42:530][434]LogTemp: Display: L44 Walk 30 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 49 at 461.9 units; continuing the original route between casts, no kill claimed. HP 3310, MP 4560.
+[2026.12.16-08.03.42:533][435]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.42:545][439]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.42:557][443]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.42:599][457]LogTemp: Display: Ran imported WAD script activity 4.
+[2026.12.16-08.03.42:728][505]LogTemp: Display: Ran imported WAD script activity 12.
+[2026.12.16-08.03.42:801][539]LogTemp: Display: Ran imported WAD script activity 4.
+[2026.12.16-08.03.42:839][554]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-08.03.43:177][673]LogTemp: Display: Ran imported WAD script activity 10.
+[2026.12.16-08.03.43:725][858]LogTemp: Display: Ran imported WAD script activity 11.
+[2026.12.16-08.03.43:757][868]LogTemp: Display: L44 Walk 34 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 49 at 962.9 units; continuing the original route between casts, no kill claimed. HP 2640, MP 5140.
+[2026.12.16-08.03.43:763][870]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-08.03.43:775][875]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-08.03.43:805][885]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-08.03.43:907][920]LogTemp: Display: Verified L44 three pressure plates raise gate 68.
+[2026.12.16-08.03.46:028][628]LogTemp: Display: L44 key approach step 50 reached V(X=-600.00, Y=3090.00, Z=64.00) at V(X=-597.01, Y=3086.70, Z=58.74), actual flight 1, movement mode 5.
+[2026.12.16-08.03.46:082][645]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-08.03.46:087][647]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-08.03.46:099][651]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-08.03.46:111][655]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-08.03.46:123][659]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.16-08.03.46:135][663]LogTemp: Display: Used WAD item 801. Health 2213 -> 4450, food 161 -> 161.
+[2026.12.16-08.03.46:153][668]LogTemp: Display: L44 key approach step 51 reached V(X=-714.00, Y=3090.00, Z=80.00) at V(X=-709.19, Y=3089.92, Z=61.43), actual flight 1, movement mode 5.
+[2026.12.16-08.03.46:159][670]LogTemp: Display: Collected WAD item type 259. Count 1.
+[2026.12.16-08.03.46:171][674]LogTemp: Display: Verified the original L44 Key 3.
+[2026.12.16-08.03.46:244][699]LogTemp: Display: L44 key approach step 53 reached V(X=-600.00, Y=3090.00, Z=64.00) at V(X=-603.95, Y=3090.00, Z=54.66), actual flight 1, movement mode 5.
+[2026.12.16-08.03.46:435][753]LogTemp: Display: Verified L44's Key 3 vault door on the way back.
+[2026.12.16-08.03.46:822][868]LogTemp: Display: Verified L44 timed gate crossing.
+[2026.12.16-08.03.47:912][177]LogTemp: Display: L44 key door 42 defends against visible close guard NativeWadGuardian_20 before normal E; no route objective advanced.
+[2026.12.16-08.03.47:921][179]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 2598, distance 113.2. Player V(X=381.26, Y=3092.05, Z=83.43), boss V(X=387.28, Y=2978.96, Z=53.30), ready item 0, weapon 201.
+[2026.12.16-08.03.47:932][183]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_20. Strafe 0.
+[2026.12.16-08.03.47:944][186]LogTemp: Display: Campaign combat resources: map 44, point 62, mana 6057, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.47:956][190]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-08.03.47:968][193]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-08.03.47:980][197]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-08.03.47:991][200]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-08.03.48:003][203]LogTemp: Display: WAD melee hit: raw damage 206, critical=0.
+[2026.12.16-08.03.48:136][244]LogTemp: Display: WAD melee hit: raw damage 205, critical=0.
+[2026.12.16-08.03.48:304][296]LogTemp: Display: WAD melee hit: raw damage 414, critical=1.
+[2026.12.16-08.03.48:335][305]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-08.03.48:342][307]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-08.03.48:354][311]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-08.03.48:366][314]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-08.03.48:378][317]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.16-08.03.48:390][320]LogTemp: Display: Used WAD item 801. Health 2014 -> 4450, food 159 -> 159.
+[2026.12.16-08.03.48:401][323]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-08.03.48:412][326]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-08.03.48:424][330]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-08.03.48:436][333]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-08.03.48:484][348]LogTemp: Display: WAD melee hit: raw damage 257, critical=0.
+[2026.12.16-08.03.48:651][400]LogTemp: Display: WAD melee hit: raw damage 210, critical=0.
+[2026.12.16-08.03.48:818][452]LogTemp: Display: WAD melee hit: raw damage 232, critical=0.
+[2026.12.16-08.03.48:890][477]LogTemp: Display: Electric Skeleton combat: boss health 1509, player health 4450, distance 29.6. Player V(X=330.34, Y=3093.74, Z=27.67), boss V(X=357.42, Y=3081.67, Z=53.30), ready item 201, weapon 201.
+[2026.12.16-08.03.48:901][481]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_20. Strafe 0.
+[2026.12.16-08.03.48:913][485]LogTemp: Display: Campaign combat resources: map 44, point 62, mana 6150, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.48:970][504]LogTemp: Display: WAD melee hit: raw damage 238, critical=0.
+[2026.12.16-08.03.49:142][556]LogTemp: Display: WAD melee hit: raw damage 206, critical=0.
+[2026.12.16-08.03.49:304][608]LogTemp: Display: WAD melee hit: raw damage 177, critical=0.
+[2026.12.16-08.03.49:474][660]LogTemp: Display: WAD melee hit: raw damage 237, critical=0.
+[2026.12.16-08.03.49:616][712]LogTemp: Display: WAD melee hit: raw damage 167, critical=0.
+[2026.12.16-08.03.49:760][764]LogTemp: Display: WAD melee hit: raw damage 257, critical=0.
+[2026.12.16-08.03.49:797][777]LogTemp: Display: Electric Skeleton combat: boss health 263, player health 3278, distance 29.6. Player V(X=330.34, Y=3093.74, Z=27.08), boss V(X=357.42, Y=3081.67, Z=53.30), ready item 201, weapon 201.
+[2026.12.16-08.03.49:804][780]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_20. Strafe 0.
+[2026.12.16-08.03.49:816][786]LogTemp: Display: Campaign combat resources: map 44, point 62, mana 6150, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-08.03.49:896][816]LogTemp: Display: WAD melee hit: raw damage 201, critical=0.
+[2026.12.16-08.03.50:060][868]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.16-08.03.50:069][871]LogTemp: Display: WAD melee hit: raw damage 185, critical=0.
+[2026.12.16-08.03.55:170][668]LogTemp: Error: Campaign door interaction said: ^014You feel gravity once again take hold..
+[2026.12.16-08.03.55:174][670]LogTemp: Error: Native WAD walk review failed at stage 0, point 62 (X=330.344 Y=3093.736 Z=29.150): L44 step 62 timed out waiting for action 24 toward V(X=384.00, Y=3104.00, Z=66.00)
+[2026.12.16-08.03.55:186][674]LogTemp: Display: Native WAD port review finished
+[2026.12.16-08.03.55:198][675]LogExit: Display: **** TestExit: Native WAD port review finished ****
+[2026.12.16-08.03.55:210][675]LogWindows: FPlatformMisc::RequestExit(1, FEngineLoop::Tick.GScopedTestExit)
+[2026.12.16-08.03.55:222][675]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)
+[2026.12.16-08.03.55:234][675]LogCore: Engine exit requested (reason: Win RequestExit)

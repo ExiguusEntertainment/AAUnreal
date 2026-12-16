@@ -1,0 +1,5 @@
+{
+  "kind": "Runner staging refusal before native launch; not a test failure or successful reload.",
+  "reason": "Stable runtime already running PID47596; no files overwritten and no process stopped.",
+  "native_process_launched": false
+}

@@ -1,0 +1,796 @@
+{
+  "files": [
+    {
+      "source": "Saved\\Logs\\ParityRound-Paladin-CompatibilityReload01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-CompatibilityReload01\\Native.log",
+      "sha256": "14396C9CB798A7B1003DD28DB5510CBA07DD4AEB46744B8755448A8FAB4BBAC8",
+      "bytes": 79807
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Paladin-CompatibilityReload01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-CompatibilityReload01\\FinalCharacter0.sav",
+      "sha256": "B8E8F22F95B2FA8506784737E1CE59AD4AF9FAF6D71D7CC40DA2EF10D4E72B4C",
+      "bytes": 1097953
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Paladin-FinalEditorReload01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-FinalEditorReload01\\Native.log",
+      "sha256": "D4D31939A4F68338BAE040229E07636B419600CBC6F1C909CD127D96B896323C",
+      "bytes": 80087
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Paladin-FinalEditorReload01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-FinalEditorReload01\\FinalCharacter0.sav",
+      "sha256": "34C094709350EDE43292CF737CD88E0F3EA6809C554C124C1EFA4E3A59C333FC",
+      "bytes": 1097953
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Paladin-FinalPackagedReload01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-FinalPackagedReload01\\Native.log",
+      "sha256": "B6EAD89BF020611962AEB477523705A1D107D853DBAC4FAB5C1EEAC21D7971E5",
+      "bytes": 67439
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Paladin-FinalPackagedReload01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-FinalPackagedReload01\\FinalCharacter0.sav",
+      "sha256": "4BC90C3280430B3F9C6384BAF697D747119E14A02CA0BB035F92D1F2A7D8C457",
+      "bytes": 1097913
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Paladin-L12-Fast01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L12-Fast01\\Native.log",
+      "sha256": "4E0409565A36E769344C7C20FBEFA12788E01F67CE7691FF3FD3CBA7AA8F1812",
+      "bytes": 272944
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Paladin-L12-Fast02.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L12-Fast02\\Native.log",
+      "sha256": "56DC167018CBFCC0B79CE8649866710EE021222A0F53042CB7BBC671383336A5",
+      "bytes": 310856
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Paladin-L12-Fast02\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L12-Fast02\\FinalCharacter0.sav",
+      "sha256": "F9D7AC7FD0317635B337978B4E833C21C4BBEA1AFE36922C98C0D72AA249925E",
+      "bytes": 631908
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Paladin-L12-Fast03.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L12-Fast03\\Native.log",
+      "sha256": "E97A6921BC7B4F075659886D4F9FD86FDABBECE24C286DF737E11D246637572C",
+      "bytes": 307710
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Paladin-L12-Fast03\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L12-Fast03\\FinalCharacter0.sav",
+      "sha256": "46EB12BBC70A868F656F90B86D4D8FF2008C17224909BFBB4972EF7D3510D68B",
+      "bytes": 632841
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Paladin-L12-Fast05.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L12-Fast05\\Native.log",
+      "sha256": "B87324286990C40CEC03A8B36A8E4CB4D8371E8A3649EFFB17F023C669ECFAF4",
+      "bytes": 325002
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Paladin-L12-Fast05\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L12-Fast05\\FinalCharacter0.sav",
+      "sha256": "75D93E5CB9C5A7DBB48ACB9129554B82C4A2F50DFB95FFFEB61DC33E1E92924E",
+      "bytes": 634860
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Paladin-L12-Rendered04.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L12-Rendered04\\Native.log",
+      "sha256": "C4BC3A7479C1136B3B1049A20A6F97573954E181C7E5F4F477C35B83E5B41CC8",
+      "bytes": 191270
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Paladin-L12-Rendered04\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L12-Rendered04\\FinalCharacter0.sav",
+      "sha256": "9102A4EC12E84648A6B56FC2CF4951669FFDCC4C779E25789642AD027AFEC8C4",
+      "bytes": 634765
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Paladin-L34-Fast01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L34-Fast01\\Native.log",
+      "sha256": "213C0EA9D5C13CB540EBA0A391FDF4B17FBD4C6F31600AB2867C10E7B774B630",
+      "bytes": 282090
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Paladin-L34-Fast01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L34-Fast01\\FinalCharacter0.sav",
+      "sha256": "D362E870066CB886752683EF0153F13127C51978494441AC630585058982DB54",
+      "bytes": 641940
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Paladin-L34-Fast02.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L34-Fast02\\Native.log",
+      "sha256": "D68116F2F84C3804CF8D7BCBAC082C64DDDEC41C97D8286DE3D3B9984E688D74",
+      "bytes": 230060
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Paladin-L34-Fast03.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L34-Fast03\\Native.log",
+      "sha256": "44652337B2DADD122424C6937BAA0FF853F2AF95C371F317626DD2A67D3C8A5A",
+      "bytes": 277085
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Paladin-L34-Fast03\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L34-Fast03\\FinalCharacter0.sav",
+      "sha256": "A5BC5BCC92E2E7CCC8321B5458ADD9FAF471DEBF5C93D09B197A36C3DC114D0A",
+      "bytes": 642096
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Paladin-L44-Fast01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L44-Fast01\\Native.log",
+      "sha256": "D4669F1A31F6DFFCC69C24AC2040B8073434CB8DB2D6A03DB771D41BD631D3AE",
+      "bytes": 227352
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Paladin-L44-Fast01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L44-Fast01\\FinalCharacter0.sav",
+      "sha256": "8E85A3168796DADEDD44D9EDD88461CAB572E6B3AFF718BA99B3964A09F1DD36",
+      "bytes": 813130
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Paladin-L44-Rendered01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L44-Rendered01\\Native.log",
+      "sha256": "B5436A4EDEB7974E6CF24D7ED39C01F8F61A709B75D0E779F383357C79D164A2",
+      "bytes": 176384
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Paladin-L44-Rendered01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-L44-Rendered01\\FinalCharacter0.sav",
+      "sha256": "55FB15173E1F28201A94DC7DFBC96081C4E0C7DE3B77930ADC4C75E53F0E255D",
+      "bytes": 813300
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Paladin-PackagedReload01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-PackagedReload01\\Native.log",
+      "sha256": "4889CF7C71AC45BD49670342FF08660E8AB885F28910AE9BF30C56D416428F8E",
+      "bytes": 52897
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Paladin-PackagedReload01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Paladin-PackagedReload01\\FinalCharacter0.sav",
+      "sha256": "4BC90C3280430B3F9C6384BAF697D747119E14A02CA0BB035F92D1F2A7D8C457",
+      "bytes": 1097913
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-CompatibilityReload01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-CompatibilityReload01\\Native.log",
+      "sha256": "F22C6C481F427EF473812EB153BBB2E582E26263F1435F0A162E85EB841B425E",
+      "bytes": 79585
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-CompatibilityReload01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-CompatibilityReload01\\FinalCharacter0.sav",
+      "sha256": "FD0EBE9F5460241B4FC0732BB4F3BA6263BF970AA08D8F16B00859BC4C62EB58",
+      "bytes": 1081399
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-FinalEditorReload01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-FinalEditorReload01\\Native.log",
+      "sha256": "AD9F8C58357CC2FE14870C41754BB71F86CB648B1239370DAD2A940BF54EBD74",
+      "bytes": 80249
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-FinalEditorReload01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-FinalEditorReload01\\FinalCharacter0.sav",
+      "sha256": "370A15643C6BA8947A962B6CE1A774560C16C94014605D5C6D01B17CBCE834F7",
+      "bytes": 1081399
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-FinalPackagedReload01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-FinalPackagedReload01\\Native.log",
+      "sha256": "C9AE4741C1FDE8E19CA8C35B057ABD5962268435828271DB462FF5A8A74CBEC0",
+      "bytes": 67417
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-FinalPackagedReload01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-FinalPackagedReload01\\FinalCharacter0.sav",
+      "sha256": "EE34A008211B9C0E38CA4D121FDCD030FF2F52C9D9DA4BADD4383464E9D533C3",
+      "bytes": 1081359
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-L12-Fast01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L12-Fast01\\Native.log",
+      "sha256": "D89EAA9B4AFA566BFBD867F26E45D0A2968E854020E82F4A0E10C848D4B2C020",
+      "bytes": 256199
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-L12-Fast02.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L12-Fast02\\Native.log",
+      "sha256": "ACAEA734B3FA2A99AACA36B45D6959D624262562EF0F6A19BC1882B3599431F7",
+      "bytes": 265226
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-L12-Fast03.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L12-Fast03\\Native.log",
+      "sha256": "E606DA08EC7BD4B73A699193152308FB8DBC0EA752A123CD91A8EEC170112456",
+      "bytes": 247880
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-L12-Fast04.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L12-Fast04\\Native.log",
+      "sha256": "62B76A3C6EC67B530BB828F70EBD90FDA07D3590C9F2E56FB8FE7EBE784BE80A",
+      "bytes": 265136
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-L12-Rendered05.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L12-Rendered05\\Native.log",
+      "sha256": "0771FC70303F15A59ADDD0F174CE53297FBF05C34F6C50C0182B8B050380D818",
+      "bytes": 136607
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-L34-Fast01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L34-Fast01\\Native.log",
+      "sha256": "93D02A9304AFAFA8E28147AF04F07A762735E95BB6DA7C4B8058A6C8EDDD3A33",
+      "bytes": 312239
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-L34-Fast01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L34-Fast01\\FinalCharacter0.sav",
+      "sha256": "7D48C16C96575FCE8ABA8CBB54C5D59DC8FD96B0DEE946D75D0BD4E427AB2A7A",
+      "bytes": 391155
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-L34-Fast02.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L34-Fast02\\Native.log",
+      "sha256": "9DC1F25B72C3D832F279DBC2CECB11D096E6F5A4EC607B5982CC72698EC4B94B",
+      "bytes": 338902
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-L34-Fast02\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L34-Fast02\\FinalCharacter0.sav",
+      "sha256": "C24925D57AAE135949276E2EC96D4531263825D1308D98BDE76476FAD74BB9FF",
+      "bytes": 391231
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-L34-Rendered01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L34-Rendered01\\Native.log",
+      "sha256": "3924999F5E1D713A00D0DF074D1DC2EB2B01FF9B8C45082149BF38E488E87C37",
+      "bytes": 201431
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-L34-Rendered01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L34-Rendered01\\FinalCharacter0.sav",
+      "sha256": "D2D23391008ADECEED1436C8917949779C72E3AFECA508E2CA699D2A9DA43E9F",
+      "bytes": 391144
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-L44-Fast01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L44-Fast01\\Native.log",
+      "sha256": "D9245FA7F9276BCB8568F9FEF32A70440336544AFA756DA0CA40BD4D9554CAB3",
+      "bytes": 242940
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-L44-Fast01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L44-Fast01\\FinalCharacter0.sav",
+      "sha256": "F1990395563DD1626121E5CD37E25B57FE2C822F0F5BAD20B584D61F1374193F",
+      "bytes": 795642
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-L44-Fast02.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L44-Fast02\\Native.log",
+      "sha256": "4F6A15855409B0242BE86066E37E5E5E3302381FC57C39F64E4A7494BDE72544",
+      "bytes": 163560
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-L44-Fast03.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L44-Fast03\\Native.log",
+      "sha256": "CBF09AD9EC5654B2340F6CEB7B456029E396185B6F6B5F0678EEC2B2F18AD19E",
+      "bytes": 168030
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-L44-Fast04.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L44-Fast04\\Native.log",
+      "sha256": "6132852C19E700921985DCDC37E6A144BACAB5806363232E9B61681D7AB4E903",
+      "bytes": 254228
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-L44-Fast04\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L44-Fast04\\FinalCharacter0.sav",
+      "sha256": "B5DA05DEBEA21363616A8E6892567039510B90A15EC928D712DB0FF9E13B08AC",
+      "bytes": 795524
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-L44-Rendered01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L44-Rendered01\\Native.log",
+      "sha256": "BFE07DE66348DCB6C3CC62AE4E16139D33BF7B807CE980D2E72E9DC05E318FEF",
+      "bytes": 131727
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-L44-Rendered02.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L44-Rendered02\\Native.log",
+      "sha256": "B0937C14BFC7CDF1142395DA56CB9D24942CBDB2663D285DD377A95A389A6CFA",
+      "bytes": 108809
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-L44-Rendered03.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L44-Rendered03\\Native.log",
+      "sha256": "F58776DAF958561B539AC406814AFF2EFE4D6A4FD2B9DF4E9BC95C36D0628D15",
+      "bytes": 207746
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-L44-Rendered03\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-L44-Rendered03\\FinalCharacter0.sav",
+      "sha256": "C644F7B65BE982A1D46A7E0A133C18713AD7912EF9C78B6CC494FD15AA7F290B",
+      "bytes": 795429
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-PackagedReload02.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-PackagedReload02\\Native.log",
+      "sha256": "35565718F1F881AB67BC7A31D974CD453D0F01D22DA4416B4CF3561E49964BD5",
+      "bytes": 52935
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-PackagedReload02\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-PackagedReload02\\FinalCharacter0.sav",
+      "sha256": "EE34A008211B9C0E38CA4D121FDCD030FF2F52C9D9DA4BADD4383464E9D533C3",
+      "bytes": 1081359
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-Throw-Editor01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-Throw-Editor01\\Native.log",
+      "sha256": "77B6B7B6FB2B8CE8520F9BD42EB045ABF0493EE96CEEF5CA6BEAD3CCC7D7F128",
+      "bytes": 156368
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-UI-Editor04\\Saved\\ParityUI-held-witness.json",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-Throw-Editor01\\ParityUI-held-witness.json",
+      "sha256": "1747172AE8C25E0321236BB7A131AB5D9486F4292A8E9C6BCDC1896B89424ED4",
+      "bytes": 2048
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-UI-Editor04\\Saved\\ParityUI-throw-witness.json",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-Throw-Editor01\\ParityUI-throw-witness.json",
+      "sha256": "D991B13056C90E041E9CF1A8B5F02CF60C2BFA4475F1C59FAA162C2D68BE4F7C",
+      "bytes": 723
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-UI-Editor04\\Saved\\SaveGames\\NativeWadParityUIHeld.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-Throw-Editor01\\NativeWadParityUIHeld.sav",
+      "sha256": "E611783AD5095E28B00A149CB24704D240DA0D6F6DEF159D903A76A53696B42C",
+      "bytes": 2039837
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-UI-Editor04\\Saved\\SaveGames\\NativeWadParityUIThrown.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-Throw-Editor01\\NativeWadParityUIThrown.sav",
+      "sha256": "60FACE6A5A9238933D256B8F4B33072F70260726F909483D5CB589F2A38E232F",
+      "bytes": 2040430
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-Throw-EditorReload01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-Throw-EditorReload01\\Native.log",
+      "sha256": "6E8758F88FE33A430AC65AC1268D35714BD6169C7CE4DD4C5D59150F6A62C025",
+      "bytes": 156215
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-UI-Editor04\\Saved\\ParityUI-held-witness.json",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-Throw-EditorReload01\\ParityUI-held-witness.json",
+      "sha256": "1747172AE8C25E0321236BB7A131AB5D9486F4292A8E9C6BCDC1896B89424ED4",
+      "bytes": 2048
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-UI-Editor04\\Saved\\ParityUI-throw-witness.json",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-Throw-EditorReload01\\ParityUI-throw-witness.json",
+      "sha256": "D991B13056C90E041E9CF1A8B5F02CF60C2BFA4475F1C59FAA162C2D68BE4F7C",
+      "bytes": 723
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-UI-Editor04\\Saved\\SaveGames\\NativeWadParityUIHeld.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-Throw-EditorReload01\\NativeWadParityUIHeld.sav",
+      "sha256": "E611783AD5095E28B00A149CB24704D240DA0D6F6DEF159D903A76A53696B42C",
+      "bytes": 2039837
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-UI-Editor04\\Saved\\SaveGames\\NativeWadParityUIThrown.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-Throw-EditorReload01\\NativeWadParityUIThrown.sav",
+      "sha256": "60FACE6A5A9238933D256B8F4B33072F70260726F909483D5CB589F2A38E232F",
+      "bytes": 2040430
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-UI-Editor01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-UI-Editor01\\Native.log",
+      "sha256": "DE3C7272E3A7B3C6F3E1D849D05CD8B5B8DB3B06C756ECF6B4879BE29AE19320",
+      "bytes": 564694
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-UI-Editor02.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-UI-Editor02\\Native.log",
+      "sha256": "39F0D5583B954B7B7D961AD4F3F13DA6AB6F142F981E068C2B306266D2A7EF35",
+      "bytes": 278317
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-UI-Editor03.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-UI-Editor03\\Native.log",
+      "sha256": "68834AEF8EDFE35F1C2988A16B89544C83D505C939A8278D07CF45AA22834834",
+      "bytes": 272800
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-UI-Editor04.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-UI-Editor04\\Native.log",
+      "sha256": "31DF1E5B3EF4B2D277AB9AA09E7B7541B40BE55C190ED4B6754A8A675BCD4C4B",
+      "bytes": 279172
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-UI-Editor04\\Saved\\ParityUI-held-witness.json",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-UI-Editor04\\ParityUI-held-witness.json",
+      "sha256": "1747172AE8C25E0321236BB7A131AB5D9486F4292A8E9C6BCDC1896B89424ED4",
+      "bytes": 2048
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-UI-Editor04\\Saved\\ParityUI-throw-witness.json",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-UI-Editor04\\ParityUI-throw-witness.json",
+      "sha256": "D991B13056C90E041E9CF1A8B5F02CF60C2BFA4475F1C59FAA162C2D68BE4F7C",
+      "bytes": 723
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-UI-Editor04\\Saved\\SaveGames\\NativeWadParityUIHeld.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-UI-Editor04\\NativeWadParityUIHeld.sav",
+      "sha256": "E611783AD5095E28B00A149CB24704D240DA0D6F6DEF159D903A76A53696B42C",
+      "bytes": 2039837
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-UI-Editor04\\Saved\\SaveGames\\NativeWadParityUIThrown.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-UI-Editor04\\NativeWadParityUIThrown.sav",
+      "sha256": "60FACE6A5A9238933D256B8F4B33072F70260726F909483D5CB589F2A38E232F",
+      "bytes": 2040430
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-Priest-UI-EditorReload01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-UI-EditorReload01\\Native.log",
+      "sha256": "4AC39122E6BD89813D1BD2A0575581791C4E152B8F915674D9DC98E03F8E6F85",
+      "bytes": 156469
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-UI-Editor04\\Saved\\ParityUI-held-witness.json",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-UI-EditorReload01\\ParityUI-held-witness.json",
+      "sha256": "1747172AE8C25E0321236BB7A131AB5D9486F4292A8E9C6BCDC1896B89424ED4",
+      "bytes": 2048
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-UI-Editor04\\Saved\\ParityUI-throw-witness.json",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-UI-EditorReload01\\ParityUI-throw-witness.json",
+      "sha256": "D991B13056C90E041E9CF1A8B5F02CF60C2BFA4475F1C59FAA162C2D68BE4F7C",
+      "bytes": 723
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-UI-Editor04\\Saved\\SaveGames\\NativeWadParityUIHeld.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-UI-EditorReload01\\NativeWadParityUIHeld.sav",
+      "sha256": "E611783AD5095E28B00A149CB24704D240DA0D6F6DEF159D903A76A53696B42C",
+      "bytes": 2039837
+    },
+    {
+      "source": "Saved\\Loop13-ParityRound-Priest-UI-Editor04\\Saved\\SaveGames\\NativeWadParityUIThrown.sav",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\Priest-UI-EditorReload01\\NativeWadParityUIThrown.sav",
+      "sha256": "60FACE6A5A9238933D256B8F4B33072F70260726F909483D5CB589F2A38E232F",
+      "bytes": 2040430
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Automation01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Automation01.log",
+      "sha256": "34C3881697412B8794187309F7D50FADCB96841EB95B69633E6F4E70D18DC4B2",
+      "bytes": 770486
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Automation02.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Automation02.log",
+      "sha256": "06CC26527B3271A2530C69585F21AE819D5F14DB7836C7BFD5375A4289239A1E",
+      "bytes": 750925
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Automation03.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Automation03.log",
+      "sha256": "B45EF63967AE31EAC63FEC287B306FCEFAF588114F6440D6F17C3CDC0747309C",
+      "bytes": 744584
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Automation04.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Automation04.log",
+      "sha256": "1A783233968AF4552185796FE3E98EA1D8F6AC831F203A865EDA5B8822A90AD1",
+      "bytes": 746359
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Automation05.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Automation05.log",
+      "sha256": "0A6360715C6C6E83B6549ABF73CEA8B373445F35B3ED82B4D0F566B6F7494821",
+      "bytes": 747136
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Automation06.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Automation06.log",
+      "sha256": "78EFA07C09FAEB8DD193121A58441F8EB30356C4BDFC45997DD9F23C3226DE29",
+      "bytes": 746459
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Automation07.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Automation07.log",
+      "sha256": "F825293D336FC264AAF53A27A23EFDDF19BA9A9F1DC0AFAF1FF2EB4FB265BA0F",
+      "bytes": 747016
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Automation08.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Automation08.log",
+      "sha256": "5E4DA07F3F27FBC701F5824B22FB1E0122CCF42C6182674D5DA03E8EB15F0ED9",
+      "bytes": 754644
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Automation09.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Automation09.log",
+      "sha256": "27CB3411C348A782170ADFE60FD11CAF0E36BE37194EB517BA93CD748E46DD45",
+      "bytes": 756095
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Automation10.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Automation10.log",
+      "sha256": "703C75A68FAAED3445FF7D3E9B2E453A44F67C4B292A7144788847A448459708",
+      "bytes": 95200
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Automation11.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Automation11.log",
+      "sha256": "EFCF45889A53017EE51E33DE644662BEA682BD503149715F83CDCAFF49B46A74",
+      "bytes": 93972
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Automation12.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Automation12.log",
+      "sha256": "47E51DA145F46EFE435B9811520418BD36E9A0DF58A5A861F8EBC70C84522EE0",
+      "bytes": 755254
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Automation13.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Automation13.log",
+      "sha256": "169E6B72267B6ABAF96031090D214170A643C88CE9E0CF1F73158FF6A2D187BA",
+      "bytes": 755445
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Automation14.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Automation14.log",
+      "sha256": "23297470B551B610DC6C21EDAFF1FE1823020683F426C06CC5E2B59049170FD4",
+      "bytes": 755446
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Commit01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Commit01.log",
+      "sha256": "7E18B038821B80EFB6FD4EF67A03B971B5BA8D63132D52D2F39A2B2FEAE8042B",
+      "bytes": 48980
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild01.log",
+      "sha256": "D727D3B9C45410E4F3839996B22AC86524F7E59B8BBD831853FFF4C33B3E6598",
+      "bytes": 16662
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild02.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild02.log",
+      "sha256": "672747898BAF136211490F2A60694D61EFE7AFA3B05AD0E8CFB5C017835775D5",
+      "bytes": 27354
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild03.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild03.log",
+      "sha256": "57294AE33BE58E153AB061BB4715E77AAA6449A9C64198E50381C98E1677BF31",
+      "bytes": 13216
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild04.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild04.log",
+      "sha256": "46EC8C7A364ECA59292EB7CD151266A174BA18D709498A6A299EB712ADB0CD1E",
+      "bytes": 5982
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild05.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild05.log",
+      "sha256": "05ADC68694D9EC40247059F0574396266423A292CB9862A859B89C18D816D88B",
+      "bytes": 121390
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild06.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild06.log",
+      "sha256": "2C07ACBB857483CDC606AF0055D2DBCAEAB02110857713F37825CE070978BA4C",
+      "bytes": 5876
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild07.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild07.log",
+      "sha256": "82D13D69D5ECF6702F16BFA035EA6A8AA83859CFB20C28CBF7D6660C96543980",
+      "bytes": 12078
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild08.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild08.log",
+      "sha256": "DF506F555AB67AC80A0176991D3CACD33C35698DC69E9702A214E80405548AD2",
+      "bytes": 5774
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild09.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild09.log",
+      "sha256": "8CDB7F29E0F94883D2F585F47C52A2DC86F6D2B6D0C22D09813A11B2A9BC8176",
+      "bytes": 136608
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild10.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild10.log",
+      "sha256": "ED7CB073C9720A877C29F7CB2A5DDBF566CB78F012EF8282BB46C65F58AA4493",
+      "bytes": 4882
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild11.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild11.log",
+      "sha256": "2D88F70FF40D44B9DAB8BD79966053019C21C29D28A6A4B354E4309C703500E4",
+      "bytes": 4738
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild12.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild12.log",
+      "sha256": "9B2C23B495C71916680D2501B1A87CBC4935D25CD66CEBC81C40A668E39005D2",
+      "bytes": 4872
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild13.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild13.log",
+      "sha256": "29D52A9C567B31372168B9A01CD3B99C90DE41073BC7FEE17C8A2361D51035EF",
+      "bytes": 4116
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild14.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild14.log",
+      "sha256": "C89733C4694036B33F3093A0B35ED43C4CEC8C5AE9CB4241568D29AA60087933",
+      "bytes": 10272
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild15.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild15.log",
+      "sha256": "3D542A558FE8C32A6B2EAC40652FBB54FBE6642ABE672D72392FC0C63ECB4F63",
+      "bytes": 3722
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild16.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild16.log",
+      "sha256": "9967CC7069CEB9732EA2D59C04048D2711FEBCD3E215DE0E3842295165D9819F",
+      "bytes": 5312
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild17.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild17.log",
+      "sha256": "C244BD38F1B644B68B0F9D54CAC3702491A6E6AAFC2415F2D2F86FAABAEE22A6",
+      "bytes": 3768
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild18.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild18.log",
+      "sha256": "71596D5F3A8E404B85C9ED6DEDBAC2B492DD40C9479EF3F1DEF64A50BE4F8CC4",
+      "bytes": 3768
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild19.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild19.log",
+      "sha256": "1D0EEA6FA443FA22F1620520F95EED05E3B65DF8C0C90ECC532E4D8F0B4895DD",
+      "bytes": 3724
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-EditorBuild20.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-EditorBuild20.log",
+      "sha256": "97F15503A71E649A4854BB4DC41B18C0DE0BDDF8023263C359E5293D94A08FD1",
+      "bytes": 3160
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-GameBuild01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-GameBuild01.log",
+      "sha256": "1794AD73A8902D469DA8FFB3B31BD2F0E5A14DE534938457BBFE7F8238A42A97",
+      "bytes": 13520
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-GameBuild02.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-GameBuild02.log",
+      "sha256": "D8E54C2676B962DD0E99E7D8B38ED34129F9B8D7536F21053B3447F262D3078F",
+      "bytes": 4638
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-GameBuild03.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-GameBuild03.log",
+      "sha256": "8C4BE0E63A3032E50CB8DC05C8B5EB2A6CDA8B1AF9CED1E7FCCC7A0715EFDA9C",
+      "bytes": 11894
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-GameBuild04.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-GameBuild04.log",
+      "sha256": "3AE7A40B1FB5EA02E01E7A4B81644FAF9A5F2D4DD59C5784DA9FFDBB562C83A9",
+      "bytes": 3888
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-GameBuild05.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-GameBuild05.log",
+      "sha256": "FB28E0BD99092F3CECFA217995D339640249BA35BEEEAFC9BAE66A326E6A3F4A",
+      "bytes": 3832
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-GameBuild06.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-GameBuild06.log",
+      "sha256": "1E87FC0F63649DA01616E602F567FB23792441D45EA57C65479F79674E7CCCE3",
+      "bytes": 7256
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-GameBuild07.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-GameBuild07.log",
+      "sha256": "341CC86C37969478425622D0968FCDC498A258C199310BD88EFB708C9C1F26FF",
+      "bytes": 3134
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-GameBuild08.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-GameBuild08.log",
+      "sha256": "96B4C59B19247CB3E397E0E5E1D746AE73CFE05AB53F8295DD760AE87D90A442",
+      "bytes": 3004
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-MapFresh01-console.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-MapFresh01-console.log",
+      "sha256": "25D8DB873AB63C5410CE35647CA49D453E2955F35F294B72DC8D6612671CE10B",
+      "bytes": 33814
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-MapFresh01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-MapFresh01.log",
+      "sha256": "388355CC7F845F8DFA35BC6C28C937C9D1972CF8B396162A7984D0232D4927F4",
+      "bytes": 96280
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Refresh01-console.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Refresh01-console.log",
+      "sha256": "F849B7864E77F00EC3BBBEFCF662FFB7660F98DA3C6F2952EC7EC2F67903646C",
+      "bytes": 211230
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Refresh01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Refresh01.log",
+      "sha256": "FD82B46045DF5B0DD6C8F77414E22022873852ABA2D4640D29D1BFE6958F1C07",
+      "bytes": 279780
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Refresh02-console.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Refresh02-console.log",
+      "sha256": "0B8F42713AD6BA18C7EA41674179BF365B84446B1E10F50DEF5B6C3D53DA6702",
+      "bytes": 40224
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Refresh02.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Refresh02.log",
+      "sha256": "504C0AB8F3FCB5C9C689ED6483BB82030B40F651FBF8EFF723F2DA4841AD35BD",
+      "bytes": 97628
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Refresh03-console.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Refresh03-console.log",
+      "sha256": "8A4D0A53103F2A25F429AED46154D0F0B1C2FE040D66EA0B359CBC7A46EB25F9",
+      "bytes": 1004608
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-Refresh03.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-Refresh03.log",
+      "sha256": "697A6EECB3A633BF42A8CF3A57C54AAFCB6EF1354149D46CFB33CB42C8A67919",
+      "bytes": 1293914
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-StageUAT01.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-StageUAT01.log",
+      "sha256": "50CC318CA2D7CD145481477B85B7855A1F8AC37523F29BBE154D47746BAEB6F2",
+      "bytes": 3572102
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-StageUAT02.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-StageUAT02.log",
+      "sha256": "E0DB3F038CEFDF33CAA8BEFE465922E751CB22B28974900DB2FC0C11BAB6DC73",
+      "bytes": 52536
+    },
+    {
+      "source": "Saved\\Logs\\ParityRound-20261215-StageUAT03.log",
+      "archive": "ReviewArtifacts\\ParityRound-20261215\\BuildLogs\\ParityRound-20261215-StageUAT03.log",
+      "sha256": "80D444BA4076D6AB22125643F5FA4688E95FB5273C08F0BF9B3B25A9AF6DACB6",
+      "bytes": 52850
+    }
+  ]
+}

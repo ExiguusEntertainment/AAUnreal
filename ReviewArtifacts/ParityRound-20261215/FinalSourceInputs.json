@@ -1,7 +1,7 @@
 {
-  "scope": "Final compiled source inputs after controlled native stair and creature-ledge corrections. Earlier cases retain their own candidate/module identities.",
+  "scope": "Final Game08/Editor20 source inputs, including bounded door-defense/rejoin and checked L34 tangent review controls.",
   "base_commit": "c477d97316db7515b54e71d466a6aeeabd52325d",
-  "source_head": "120a517d73c840de2c7320cdd6532174658eeebd",
+  "source_head": "176583745864cec646814b7458207fbdfc2ba40d",
   "files": [
     {
       "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/AAOriginalModule.cpp",
@@ -71,9 +71,9 @@
     },
     {
       "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
-      "bytes": 1224425,
-      "sha256": "18C9E8A2AEFCBB42314B9B9EAB4A2BA2EAB7D6639A4906ABD8FC14E4698C037C",
-      "git_blob": "6a1d0b4e842eec3262595347116730708670e9b6"
+      "bytes": 1228724,
+      "sha256": "65F32BC49CA622F9F367D39EFAAF68F6C80C01F94FA57304DAF6F44C8466C275",
+      "git_blob": "3967f9b46c6277e5759b92b41b6e016b74384c76"
     },
     {
       "path": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadHud.cpp",
@@ -376,14 +376,14 @@
       "git_blob": "f0200c0cd49e09dd11ae8ede13e47f0278badad0"
     }
   ],
-  "editor_module_sha256": "028DA7714F8525D9CC7EFF6E0D0F1EA9B9D2AB879D4E9B18BE009D5BBBDB8123",
-  "test_module_sha256": "7612AC1E4E46D3B157B040534C7E7173ED3F1018C6F909D6C19943391DA9933C",
-  "game_executable_sha256": "9181164A1D5701AF3DFB177A591BAE627C85C246587DFAEF8EF484F73BFB3CAD",
+  "editor_module_sha256": "05ECA91099513141AE770D38282B9BF4150108261E886595626E3937A9DD0F8A",
+  "test_module_sha256": "BDFD4C7D8BB9F80AACBDB0B346FDD5E12DE3393613982551B66C440221E5E7E4",
+  "game_executable_sha256": "68F698A6DA4ADC65C4695C6887E0F7160E5B4DD0C252DE612C657402AA5CAF75",
   "builds": {
-    "editor": "EditorBuild18",
-    "game": "GameBuild06",
+    "editor": "EditorBuild20",
+    "game": "GameBuild08",
     "cook": "StageUAT01",
-    "stage": "StageUAT02"
+    "stage": "StageUAT03"
   },
   "cook_scope": "Final code uses the unchanged asset bytes fully cooked in StageUAT01. These movement-only corrections add no serialized asset data or resources.",
   "engine_version": {

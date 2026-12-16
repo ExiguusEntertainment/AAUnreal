@@ -1,0 +1,954 @@
+{
+  "scope": "Focused integrated parity checks, not a new full campaign or release.",
+  "cases": [
+    {
+      "name": "Paladin-CompatibilityReload01",
+      "mode": "loop13reload",
+      "passed": true,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "32F4A771C3990D9042A395E6D9B55816DD4948041A124ADA4FDCD50B5E410542",
+      "completion_events": [
+        "[2026.12.16-06.52.57:563][967]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Paladin-FinalEditorReload01",
+      "mode": "loop13reload",
+      "passed": true,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "05ECA91099513141AE770D38282B9BF4150108261E886595626E3937A9DD0F8A",
+      "completion_events": [
+        "[2026.12.16-08.13.56:009][876]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Paladin-FinalPackagedReload01",
+      "mode": "loop13reload",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "05ECA91099513141AE770D38282B9BF4150108261E886595626E3937A9DD0F8A",
+      "completion_events": [
+        "[2026.12.16-08.17.57:078][ 72]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 44816,
+        "exitCode": 0,
+        "observedUtc": "2026-12-16T08:17:57.3997978Z"
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Paladin-L12-Fast01",
+      "mode": "campaignl12chain",
+      "passed": false,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "B4A1F65F957A8787861F19D4B4C64B1090CD7CD83D7CCA81AFDF7461B6CB5DDD",
+      "completion_events": [
+        "[2026.12.16-06.21.47:783][588]LogTemp: Error: Native WAD walk review failed at stage 0, point 103 (X=-3682.403 Y=3495.145 Z=-506.850): the campaign replay lost the player or travel state",
+        "[2026.12.16-06.21.47:788][590]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Paladin-L12-Fast02",
+      "mode": "campaignl12chain",
+      "passed": true,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "E6BDCB11B9973ABEB3704F895C0285DC32A1A73610A9F4939072A96346B3E017",
+      "completion_events": [
+        "[2026.12.16-06.47.36:523][ 77]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.",
+        "[2026.12.16-06.47.36:534][ 78]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Paladin-L12-Fast03",
+      "mode": "campaignl12chain",
+      "passed": true,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "32F4A771C3990D9042A395E6D9B55816DD4948041A124ADA4FDCD50B5E410542",
+      "completion_events": [
+        "[2026.12.16-06.52.34:706][ 79]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.",
+        "[2026.12.16-06.52.34:718][ 80]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Paladin-L12-Fast05",
+      "mode": "campaignl12chain",
+      "passed": true,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "DD34FFA82E1E2FC7A26ED74B97A40166D3AEEF6D492FC350E6A71B8B32E38875",
+      "completion_events": [
+        "[2026.12.16-08.06.47:993][768]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience.",
+        "[2026.12.16-08.06.48:041][796]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Paladin-L12-Rendered04",
+      "mode": "campaignl12chain",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "D02C30A888B327999064AFC4D5DD964FFB87E8F2A82CFB2A732D6CA60607CC3E",
+      "completion_events": [
+        "[2026.12.16-07.10.50:311][283]LogTemp: Display: Verified campaign quest 3 turn-in: 50 gold, 0 experience."
+      ],
+      "native_log_exit_zero": false,
+      "termination_limit": "Native route completion report, actual turn-in log and saved result exist, but process exit status was not retained. Do not infer status zero.",
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Paladin-L34-Fast01",
+      "mode": "campaignl34",
+      "passed": true,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "B15C27EF3A18D607631FBE2C2515AAAF2C4543DAC58CC4953ED2BAAF0C03172F",
+      "completion_events": [
+        "[2026.12.16-06.43.25:492][460]LogTemp: Display: Verified campaign arrival at L151.",
+        "[2026.12.16-06.43.25:495][461]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Paladin-L34-Fast02",
+      "mode": "campaignl34",
+      "passed": false,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "028DA7714F8525D9CC7EFF6E0D0F1EA9B9D2AB879D4E9B18BE009D5BBBDB8123",
+      "completion_events": [
+        "[2026.12.16-07.54.18:639][804]LogTemp: Error: Native WAD walk review failed at stage 0, point 110 (X=473.610 Y=-3361.072 Z=29.150): campaign Walk combat and retrace exceeded five minutes",
+        "[2026.12.16-07.54.18:687][809]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Paladin-L34-Fast03",
+      "mode": "campaignl34",
+      "passed": true,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "DD34FFA82E1E2FC7A26ED74B97A40166D3AEEF6D492FC350E6A71B8B32E38875",
+      "completion_events": [
+        "[2026.12.16-08.05.37:140][619]LogTemp: Display: Verified campaign arrival at L151.",
+        "[2026.12.16-08.05.37:216][629]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Paladin-L44-Fast01",
+      "mode": "campaignl44chain",
+      "passed": true,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "B15C27EF3A18D607631FBE2C2515AAAF2C4543DAC58CC4953ED2BAAF0C03172F",
+      "completion_events": [
+        "[2026.12.16-06.43.02:568][492]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.",
+        "[2026.12.16-06.43.02:568][493]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Paladin-L44-Rendered01",
+      "mode": "campaignl44chain",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "028DA7714F8525D9CC7EFF6E0D0F1EA9B9D2AB879D4E9B18BE009D5BBBDB8123",
+      "completion_events": [
+        "[2026.12.16-07.57.07:894][158]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.",
+        "[2026.12.16-07.57.07:942][160]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 45716,
+        "exitCode": 0,
+        "observedUtc": "2026-12-16T07:57:08.3047048Z",
+        "scope": "Native process handle retained independently of review result."
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Paladin-PackagedReload01",
+      "mode": "loop13reload",
+      "passed": true,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "D02C30A888B327999064AFC4D5DD964FFB87E8F2A82CFB2A732D6CA60607CC3E",
+      "completion_events": [
+        "[2026.12.16-07.01.54:840][ 18]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-CompatibilityReload01",
+      "mode": "loop13reload",
+      "passed": true,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "32F4A771C3990D9042A395E6D9B55816DD4948041A124ADA4FDCD50B5E410542",
+      "completion_events": [
+        "[2026.12.16-06.52.57:269][989]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-FinalEditorReload01",
+      "mode": "loop13reload",
+      "passed": true,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "05ECA91099513141AE770D38282B9BF4150108261E886595626E3937A9DD0F8A",
+      "completion_events": [
+        "[2026.12.16-08.13.55:724][841]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-FinalPackagedReload01",
+      "mode": "loop13reload",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "05ECA91099513141AE770D38282B9BF4150108261E886595626E3937A9DD0F8A",
+      "completion_events": [
+        "[2026.12.16-08.16.47:587][ 73]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 33952,
+        "exitCode": 0,
+        "observedUtc": "2026-12-16T08:16:47.8978846Z"
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L12-Fast01",
+      "mode": "campaignl12chain",
+      "passed": false,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "B4A1F65F957A8787861F19D4B4C64B1090CD7CD83D7CCA81AFDF7461B6CB5DDD",
+      "completion_events": [
+        "[2026.12.16-06.21.33:500][769]LogTemp: Error: Native WAD walk review failed at stage 0, point 103 (X=-3719.650 Y=3445.715 Z=-570.850): L12 step 103 timed out waiting for action 9 toward V(0)",
+        "[2026.12.16-06.21.33:505][771]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L12-Fast02",
+      "mode": "campaignl12chain",
+      "passed": false,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "B15C27EF3A18D607631FBE2C2515AAAF2C4543DAC58CC4953ED2BAAF0C03172F",
+      "completion_events": [
+        "[2026.12.16-06.39.42:871][769]LogTemp: Error: Native WAD walk review failed at stage 0, point 103 (X=-3719.649 Y=3445.727 Z=-570.850): L12 step 103 timed out waiting for action 9 toward V(0)",
+        "[2026.12.16-06.39.42:872][770]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L12-Fast03",
+      "mode": "campaignl12chain",
+      "passed": false,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "E6BDCB11B9973ABEB3704F895C0285DC32A1A73610A9F4939072A96346B3E017",
+      "completion_events": [
+        "[2026.12.16-06.47.54:394][769]LogTemp: Error: Native WAD walk review failed at stage 0, point 103 (X=-3719.650 Y=3445.715 Z=-570.850): L12 step 103 timed out waiting for action 9 toward V(0)",
+        "[2026.12.16-06.47.54:394][770]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L12-Fast04",
+      "mode": "campaignl12chain",
+      "passed": false,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "32F4A771C3990D9042A395E6D9B55816DD4948041A124ADA4FDCD50B5E410542",
+      "completion_events": [
+        "[2026.12.16-06.52.38:114][438]LogTemp: Error: Native WAD walk review failed at stage 0, point 103 (X=-3719.650 Y=3754.300 Z=-570.850): the campaign replay lost the player or travel state",
+        "[2026.12.16-06.52.38:118][440]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L12-Rendered05",
+      "mode": "campaignl12chain",
+      "passed": false,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "32F4A771C3990D9042A395E6D9B55816DD4948041A124ADA4FDCD50B5E410542",
+      "completion_events": [
+        "[2026.12.16-07.03.39:894][  7]LogTemp: Error: Native WAD walk review failed at stage 0, point 101 (X=-3655.694 Y=3635.965 Z=-522.850): campaign Walk retrace made no progress for ten seconds",
+        "[2026.12.16-07.03.39:894][  8]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L34-Fast01",
+      "mode": "campaignl34",
+      "passed": true,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "B15C27EF3A18D607631FBE2C2515AAAF2C4543DAC58CC4953ED2BAAF0C03172F",
+      "completion_events": [
+        "[2026.12.16-06.42.58:487][167]LogTemp: Display: Verified campaign arrival at L151.",
+        "[2026.12.16-06.42.58:490][168]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L34-Fast02",
+      "mode": "campaignl34",
+      "passed": true,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "DD34FFA82E1E2FC7A26ED74B97A40166D3AEEF6D492FC350E6A71B8B32E38875",
+      "completion_events": [
+        "[2026.12.16-08.06.12:258][880]LogTemp: Display: Verified campaign arrival at L151.",
+        "[2026.12.16-08.06.12:306][889]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L34-Rendered01",
+      "mode": "campaignl34",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "D02C30A888B327999064AFC4D5DD964FFB87E8F2A82CFB2A732D6CA60607CC3E",
+      "completion_events": [
+        "[2026.12.16-07.26.31:552][238]LogTemp: Display: Verified campaign arrival at L151.",
+        "[2026.12.16-07.26.31:600][239]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 50432,
+        "exitCode": 0,
+        "observedUtc": "2026-12-16T07:26:32.1002383Z",
+        "scope": "Native process handle retained during this case; status independent of route result."
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L44-Fast01",
+      "mode": "campaignl44chain",
+      "passed": true,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "B15C27EF3A18D607631FBE2C2515AAAF2C4543DAC58CC4953ED2BAAF0C03172F",
+      "completion_events": [
+        "[2026.12.16-06.42.21:295][679]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.",
+        "[2026.12.16-06.42.21:297][680]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L44-Fast02",
+      "mode": "campaignl44chain",
+      "passed": false,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "028DA7714F8525D9CC7EFF6E0D0F1EA9B9D2AB879D4E9B18BE009D5BBBDB8123",
+      "completion_events": [
+        "[2026.12.16-07.51.53:804][692]LogTemp: Error: Native WAD walk review failed at stage 0, point 62 (X=437.650 Y=3093.666 Z=27.033): the campaign replay lost the player or travel state",
+        "[2026.12.16-07.51.53:852][697]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L44-Fast03",
+      "mode": "campaignl44chain",
+      "passed": false,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "DD34FFA82E1E2FC7A26ED74B97A40166D3AEEF6D492FC350E6A71B8B32E38875",
+      "completion_events": [
+        "[2026.12.16-08.03.55:174][670]LogTemp: Error: Native WAD walk review failed at stage 0, point 62 (X=330.344 Y=3093.736 Z=29.150): L44 step 62 timed out waiting for action 24 toward V(X=384.00, Y=3104.00, Z=66.00)",
+        "[2026.12.16-08.03.55:222][675]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L44-Fast04",
+      "mode": "campaignl44chain",
+      "passed": true,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "05ECA91099513141AE770D38282B9BF4150108261E886595626E3937A9DD0F8A",
+      "completion_events": [
+        "[2026.12.16-08.10.37:783][137]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.",
+        "[2026.12.16-08.10.37:831][163]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L44-Rendered01",
+      "mode": "campaignl44chain",
+      "passed": false,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "D02C30A888B327999064AFC4D5DD964FFB87E8F2A82CFB2A732D6CA60607CC3E",
+      "completion_events": [
+        "[2026.12.16-07.17.47:726][ 34]LogTemp: Error: Native WAD walk review failed at stage 0, point 27 (X=-257.739 Y=381.784 Z=525.150): L44 step 27 timed out waiting for action 9 toward V(0)",
+        "[2026.12.16-07.17.47:770][ 36]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 34244,
+        "exitCode": 0,
+        "observedUtc": "2026-12-16T07:17:48.1755819Z",
+        "scope": "Native process handle retained during this case; status observed independently of the review result."
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L44-Rendered02",
+      "mode": "campaignl44chain",
+      "passed": false,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "028DA7714F8525D9CC7EFF6E0D0F1EA9B9D2AB879D4E9B18BE009D5BBBDB8123",
+      "completion_events": [
+        "[2026.12.16-07.49.43:700][472]LogTemp: Error: Native WAD walk review failed at stage 0, point 62 (X=437.708 Y=3093.500 Z=27.036): the campaign replay lost the player or travel state",
+        "[2026.12.16-07.49.43:748][474]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 34264,
+        "exitCode": 0,
+        "observedUtc": "2026-12-16T07:49:44.1193645Z",
+        "scope": "Native process handle retained independently of review result."
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-L44-Rendered03",
+      "mode": "campaignl44chain",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "05ECA91099513141AE770D38282B9BF4150108261E886595626E3937A9DD0F8A",
+      "completion_events": [
+        "[2026.12.16-08.16.03:981][695]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.",
+        "[2026.12.16-08.16.04:028][696]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "observed_process_exit": {
+        "pid": 52208,
+        "exitCode": 0,
+        "observedUtc": "2026-12-16T08:16:04.3842194Z",
+        "scope": "Final Game08 native process handle retained independently of route result."
+      },
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-PackagedReload02",
+      "mode": "loop13reload",
+      "passed": true,
+      "rendered": false,
+      "realtime": false,
+      "module_sha256": "D02C30A888B327999064AFC4D5DD964FFB87E8F2A82CFB2A732D6CA60607CC3E",
+      "completion_events": [
+        "[2026.12.16-07.01.53:380][982]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-Throw-Editor01",
+      "mode": "paritythrow",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "32F4A771C3990D9042A395E6D9B55816DD4948041A124ADA4FDCD50B5E410542",
+      "completion_events": [
+        "[2026.12.16-06.51.38:168][ 33]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-Throw-EditorReload01",
+      "mode": "paritythrowreload",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "32F4A771C3990D9042A395E6D9B55816DD4948041A124ADA4FDCD50B5E410542",
+      "completion_events": [
+        "[2026.12.16-06.52.02:397][ 33]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-UI-Editor01",
+      "mode": "parityui",
+      "passed": false,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "B4A1F65F957A8787861F19D4B4C64B1090CD7CD83D7CCA81AFDF7461B6CB5DDD",
+      "completion_events": [
+        "[2026.12.16-06.21.21:134][ 23]LogTemp: Error: Parity UI failed at 33: Normal key capture or duplicate clearing did not match source rules",
+        "[2026.12.16-06.21.21:135][ 24]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-UI-Editor02",
+      "mode": "parityui",
+      "passed": false,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "B15C27EF3A18D607631FBE2C2515AAAF2C4543DAC58CC4953ED2BAAF0C03172F",
+      "completion_events": [
+        "[2026.12.16-06.38.14:835][ 60]LogTemp: Error: Parity UI failed at 11: Held-page disk checkpoint/witness failed",
+        "[2026.12.16-06.38.14:835][ 61]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-UI-Editor03",
+      "mode": "parityui",
+      "passed": false,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "E6BDCB11B9973ABEB3704F895C0285DC32A1A73610A9F4939072A96346B3E017",
+      "completion_events": [
+        "[2026.12.16-06.47.29:168][ 23]LogTemp: Error: Parity UI failed at 10: Bounded UI journey timeout",
+        "[2026.12.16-06.47.29:184][ 25]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-UI-Editor04",
+      "mode": "parityui",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "32F4A771C3990D9042A395E6D9B55816DD4948041A124ADA4FDCD50B5E410542",
+      "completion_events": [
+        "[2026.12.16-06.50.30:521][ 94]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    },
+    {
+      "name": "Priest-UI-EditorReload01",
+      "mode": "parityuireload",
+      "passed": true,
+      "rendered": true,
+      "realtime": true,
+      "module_sha256": "32F4A771C3990D9042A395E6D9B55816DD4948041A124ADA4FDCD50B5E410542",
+      "completion_events": [
+        "[2026.12.16-06.50.57:666][ 33]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "native_log_exit_zero": true,
+      "original_and_clone_seed_match": true
+    }
+  ],
+  "prelaunch_failures": [
+    {
+      "name": "Priest-PackagedReload01",
+      "report": {
+        "kind": "Runner staging refusal before native launch; not a test failure or successful reload.",
+        "reason": "Stable runtime already running PID47596; no files overwritten and no process stopped.",
+        "native_process_launched": false
+      },
+      "native_run_started": false
+    }
+  ],
+  "builds": [
+    {
+      "name": "ParityRound-20261215-Automation01",
+      "kind": "automation",
+      "success": 320,
+      "failure": 8,
+      "drained": true
+    },
+    {
+      "name": "ParityRound-20261215-Automation02",
+      "kind": "automation",
+      "success": 327,
+      "failure": 1,
+      "drained": true
+    },
+    {
+      "name": "ParityRound-20261215-Automation03",
+      "kind": "automation",
+      "success": 328,
+      "failure": 0,
+      "drained": true
+    },
+    {
+      "name": "ParityRound-20261215-Automation04",
+      "kind": "automation",
+      "success": 328,
+      "failure": 1,
+      "drained": true
+    },
+    {
+      "name": "ParityRound-20261215-Automation05",
+      "kind": "automation",
+      "success": 328,
+      "failure": 1,
+      "drained": true
+    },
+    {
+      "name": "ParityRound-20261215-Automation06",
+      "kind": "automation",
+      "success": 328,
+      "failure": 1,
+      "drained": true
+    },
+    {
+      "name": "ParityRound-20261215-Automation07",
+      "kind": "automation",
+      "success": 329,
+      "failure": 0,
+      "drained": true
+    },
+    {
+      "name": "ParityRound-20261215-Automation08",
+      "kind": "automation",
+      "success": 329,
+      "failure": 2,
+      "drained": true
+    },
+    {
+      "name": "ParityRound-20261215-Automation09",
+      "kind": "automation",
+      "success": 330,
+      "failure": 1,
+      "drained": true
+    },
+    {
+      "name": "ParityRound-20261215-Automation10",
+      "kind": "automation",
+      "success": 0,
+      "failure": 1,
+      "drained": true
+    },
+    {
+      "name": "ParityRound-20261215-Automation11",
+      "kind": "automation",
+      "success": 1,
+      "failure": 0,
+      "drained": true
+    },
+    {
+      "name": "ParityRound-20261215-Automation12",
+      "kind": "automation",
+      "success": 331,
+      "failure": 0,
+      "drained": true
+    },
+    {
+      "name": "ParityRound-20261215-Automation13",
+      "kind": "automation",
+      "success": 331,
+      "failure": 0,
+      "drained": true
+    },
+    {
+      "name": "ParityRound-20261215-Automation14",
+      "kind": "automation",
+      "success": 331,
+      "failure": 0,
+      "drained": true
+    },
+    {
+      "name": "ParityRound-20261215-Commit01",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild01",
+      "kind": "compile",
+      "succeeded": false
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild02",
+      "kind": "compile",
+      "succeeded": false
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild03",
+      "kind": "compile",
+      "succeeded": false
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild04",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild05",
+      "kind": "compile",
+      "succeeded": false
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild06",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild07",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild08",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild09",
+      "kind": "compile",
+      "succeeded": false
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild10",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild11",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild12",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild13",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild14",
+      "kind": "compile",
+      "succeeded": false
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild15",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild16",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild17",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild18",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild19",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-EditorBuild20",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-GameBuild01",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-GameBuild02",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-GameBuild03",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-GameBuild04",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-GameBuild05",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-GameBuild06",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-GameBuild07",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-GameBuild08",
+      "kind": "compile",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-MapFresh01-console",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityRound-20261215-MapFresh01",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityRound-20261215-Refresh01-console",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityRound-20261215-Refresh01",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityRound-20261215-Refresh02-console",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityRound-20261215-Refresh02",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityRound-20261215-Refresh03-console",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityRound-20261215-Refresh03",
+      "kind": "asset or operational log",
+      "validation": "See implementation and asset refresh reports; generic build markers do not determine this log result."
+    },
+    {
+      "name": "ParityRound-20261215-StageUAT01",
+      "kind": "package",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-StageUAT02",
+      "kind": "package",
+      "succeeded": true
+    },
+    {
+      "name": "ParityRound-20261215-StageUAT03",
+      "kind": "package",
+      "succeeded": true
+    }
+  ],
+  "original_packages": [
+    {
+      "name": "Loop13-Fresh-20261211-18",
+      "original_executable_and_five_content_files_unchanged": true
+    },
+    {
+      "name": "Loop13-Paladin-Full-20261214-12",
+      "original_executable_and_five_content_files_unchanged": true
+    }
+  ],
+  "final_automation": {
+    "editor": "EditorBuild20",
+    "suite": "Automation14",
+    "passed": 331,
+    "failed": 0,
+    "queue_drained": true,
+    "observed_exit": 0
+  },
+  "final_game_build": "GameBuild08",
+  "final_package_stage": "StageUAT03",
+  "active_plan": {
+    "complete": 11,
+    "total": 12,
+    "remaining": "Full Priest L12 post-fix replay after the five-attempt bound; controlled physical obstruction is corrected and verified."
+  },
+  "required_passed_checks": [
+    "Priest-L44-Fast04",
+    "Priest-L44-Rendered03",
+    "Paladin-L12-Fast05",
+    "Priest-L34-Fast02",
+    "Paladin-L34-Fast03",
+    "Priest-FinalEditorReload01",
+    "Paladin-FinalEditorReload01",
+    "Priest-FinalPackagedReload01",
+    "Paladin-FinalPackagedReload01"
+  ],
+  "not_a_new_full_campaign": true,
+  "open_full_route_checks": [
+    "Priest L12 after controlled movement correction; five full attempts already consumed."
+  ],
+  "final_code_checks": {
+    "automation": "Automation14: 331 passed, 0 failed, queue drained and exit 0",
+    "game": "GameBuild08 and StageUAT03 succeeded",
+    "temple": "Priest-L44-Rendered03 actual quest return, 35 gold and 200000 XP, exit 0",
+    "restart": [
+      "Priest-FinalPackagedReload01",
+      "Paladin-FinalPackagedReload01"
+    ],
+    "all_owned_test_processes_ended": true
+  }
+}

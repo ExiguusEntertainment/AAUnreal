@@ -13,3 +13,5 @@ The controlled test now passes in the complete 331-test Editor 18 suite (`Automa
 Remaining native approximations include clearing momentum instead of restoring every original fixed-point movement field, nondefault terrain masks outside the tested boss/default case, horizontal external impulse handling, and broader facing/turning/step cadence. The existing dipper liquid movement guard remains separate.
 
 The footprint uses the existing native encounter radius and contact geometry. Full original object dimensions, fixed-point contact and motion ordering remain broader physics work. Multiplayer restoration must place step acceptance and rollback on authoritative creature movement and replicate the accepted state to clients.
+
+Final runtime evidence: `Priest-L44-Rendered03` loads the existing L44 asset in Game 08, defeats Elymas on the high platform with retreat and regeneration active, completes the plates/key and guarded return door, and receives exactly 35 gold and 200,000 XP. Its process handle independently records exit 0. The earlier failed run is preserved rather than replaced.

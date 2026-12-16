@@ -1,0 +1,1190 @@
+﻿Log file open, 12/16/26 01:00:31
+LogAssetRegistry: Premade AssetRegistry loaded from '../../../UnrealAA/AssetRegistry.bin'
+LogConfig: No local boot hotfix file found at: [F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ParityRound-Priest-L12-Rendered05/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+LogPluginManager: Mounting Project plugin AmuletsAndArmorPort
+LogPluginManager: Mounting Engine plugin Paper2D
+LogPluginManager: Mounting Engine plugin AISupport
+LogPluginManager: Mounting Engine plugin EnvironmentQueryEditor
+LogPluginManager: Mounting Engine plugin ACLPlugin
+LogPluginManager: Mounting Engine plugin AnimationData
+LogPluginManager: Mounting Engine plugin ControlRigModules
+LogPluginManager: Mounting Engine plugin ControlRigSpline
+LogPluginManager: Mounting Engine plugin ControlRig
+LogPluginManager: Mounting Engine plugin DeformerGraph
+LogPluginManager: Mounting Engine plugin IKRig
+LogPluginManager: Mounting Engine plugin RigLogic
+LogPluginManager: Mounting Engine plugin SkeletalMeshModelingTools
+LogPluginManager: Mounting Engine plugin TweeningUtils
+LogPluginManager: Mounting Engine plugin Bridge
+LogPluginManager: Mounting Engine plugin CameraShakePreviewer
+LogPluginManager: Mounting Engine plugin EngineCameras
+LogPluginManager: Mounting Engine plugin GameplayCameras
+LogPluginManager: Mounting Engine plugin ChaosCloth
+LogPluginManager: Mounting Engine plugin ChaosVD
+LogPluginManager: Mounting Engine plugin OodleNetwork
+LogPluginManager: Mounting Engine plugin AnimationSharing
+LogPluginManager: Mounting Engine plugin DumpGPUServices
+LogPluginManager: Mounting Engine plugin NamingTokens
+LogPluginManager: Mounting Engine plugin PixWinPlugin
+LogPluginManager: Mounting Engine plugin PluginUtils
+LogPluginManager: Mounting Engine plugin RenderDocPlugin
+LogPluginManager: Mounting Engine plugin UObjectPlugin
+LogPluginManager: Mounting Engine plugin AssetManagerEditor
+LogPluginManager: Mounting Engine plugin BlueprintHeaderView
+LogPluginManager: Mounting Engine plugin ColorGrading
+LogPluginManager: Mounting Engine plugin ContentBrowserAssetDataSource
+LogPluginManager: Mounting Engine plugin CurveEditorTools
+LogPluginManager: Mounting Engine plugin DataValidation
+LogPluginManager: Mounting Engine plugin EditorScriptingUtilities
+LogPluginManager: Mounting Engine plugin EngineAssetDefinitions
+LogPluginManager: Mounting Engine plugin FacialAnimation
+LogPluginManager: Mounting Engine plugin GeometryMode
+LogPluginManager: Mounting Engine plugin LightMixer
+LogPluginManager: Mounting Engine plugin ObjectMixer
+LogPluginManager: Mounting Engine plugin SequencerAnimTools
+LogPluginManager: Mounting Engine plugin SpeedTreeImporter
+LogPluginManager: Mounting Engine plugin UMGWidgetPreview
+LogPluginManager: Mounting Engine plugin UVEditor
+LogPluginManager: Mounting Engine plugin EnhancedInput
+LogPluginManager: Mounting Engine plugin DatasmithContent
+LogPluginManager: Mounting Engine plugin GLTFExporter
+LogPluginManager: Mounting Engine plugin VariantManagerContent
+LogPluginManager: Mounting Engine plugin VariantManager
+LogPluginManager: Mounting Engine plugin AutomationUtils
+LogPluginManager: Mounting Engine plugin BackChannel
+LogPluginManager: Mounting Engine plugin ChaosCaching
+LogPluginManager: Mounting Engine plugin ChaosEditor
+LogPluginManager: Mounting Engine plugin ChaosNiagara
+LogPluginManager: Mounting Engine plugin ChaosSolverPlugin
+LogPluginManager: Mounting Engine plugin ChaosUserDataPT
+LogPluginManager: Mounting Engine plugin CharacterAI
+LogPluginManager: Mounting Engine plugin CompositeCore
+LogPluginManager: Mounting Engine plugin Dataflow
+LogPluginManager: Mounting Engine plugin EditorDataStorageFeatures
+LogPluginManager: Mounting Engine plugin EditorDataStorage
+LogPluginManager: Mounting Engine plugin Fracture
+LogPluginManager: Mounting Engine plugin FullBodyIK
+LogPluginManager: Mounting Engine plugin GeometryCollectionPlugin
+LogPluginManager: Mounting Engine plugin GeometryDataflow
+LogPluginManager: Mounting Engine plugin LevelSequenceNavigatorBridge
+LogPluginManager: Mounting Engine plugin LocalizableMessage
+LogPluginManager: Mounting Engine plugin NFORDenoise
+LogPluginManager: Mounting Engine plugin PlatformCrypto
+LogPluginManager: Mounting Engine plugin PythonScriptPlugin
+LogPluginManager: Mounting Engine plugin RuntimeTelemetry
+LogPluginManager: Mounting Engine plugin ToolPresets
+LogPluginManager: Mounting Engine plugin Cascade
+LogPluginManager: Mounting Engine plugin NiagaraSimCaching
+LogPluginManager: Mounting Engine plugin Niagara
+LogPluginManager: Mounting Engine plugin Fab
+LogPluginManager: Mounting Engine plugin AlembicImporter
+LogPluginManager: Mounting Engine plugin InterchangeAssets
+LogPluginManager: Mounting Engine plugin InterchangeEditor
+LogPluginManager: Mounting Engine plugin Interchange
+LogPluginManager: Mounting Engine plugin AvfMedia
+LogPluginManager: Mounting Engine plugin ImgMedia
+LogPluginManager: Mounting Engine plugin MediaCompositing
+LogPluginManager: Mounting Engine plugin MediaPlate
+LogPluginManager: Mounting Engine plugin WebMMedia
+LogPluginManager: Mounting Engine plugin WmfMedia
+LogPluginManager: Mounting Engine plugin MeshPainting
+LogPluginManager: Mounting Engine plugin TcpMessaging
+LogPluginManager: Mounting Engine plugin UdpMessaging
+LogPluginManager: Mounting Engine plugin MetaHumanSDK
+LogPluginManager: Mounting Engine plugin ActorSequence
+LogPluginManager: Mounting Engine plugin LevelSequenceEditor
+LogPluginManager: Mounting Engine plugin SequencerScripting
+LogPluginManager: Mounting Engine plugin TemplateSequence
+LogPluginManager: Mounting Engine plugin NNEDenoiser
+LogPluginManager: Mounting Engine plugin NNERuntimeORT
+LogPluginManager: Mounting Engine plugin OnlineBase
+LogPluginManager: Mounting Engine plugin OnlineServices
+LogPluginManager: Mounting Engine plugin OnlineSubsystemNull
+LogPluginManager: Mounting Engine plugin OnlineSubsystemUtils
+LogPluginManager: Mounting Engine plugin OnlineSubsystem
+LogPluginManager: Mounting Engine plugin LauncherChunkInstaller
+LogPluginManager: Mounting Engine plugin ActorLayerUtilities
+LogPluginManager: Mounting Engine plugin AndroidFileServer
+LogPluginManager: Mounting Engine plugin AndroidPermission
+LogPluginManager: Mounting Engine plugin AppleImageUtils
+LogPluginManager: Mounting Engine plugin ArchVisCharacter
+LogPluginManager: Mounting Engine plugin AssetTags
+LogPluginManager: Mounting Engine plugin AudioCapture
+LogPluginManager: Mounting Engine plugin AudioSynesthesia
+LogPluginManager: Mounting Engine plugin AudioWidgets
+LogPluginManager: Mounting Engine plugin CableComponent
+LogPluginManager: Mounting Engine plugin ChunkDownloader
+LogPluginManager: Mounting Engine plugin ComputeFramework
+LogPluginManager: Mounting Engine plugin CustomMeshComponent
+LogPluginManager: Mounting Engine plugin ExampleDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin GeometryCache
+LogPluginManager: Mounting Engine plugin GeometryProcessing
+LogPluginManager: Mounting Engine plugin GooglePAD
+LogPluginManager: Mounting Engine plugin HairStrands
+LogPluginManager: Mounting Engine plugin InputDebugging
+LogPluginManager: Mounting Engine plugin LocationServicesBPLibrary
+LogPluginManager: Mounting Engine plugin Metasound
+LogPluginManager: Mounting Engine plugin MobilePatchingUtils
+LogPluginManager: Mounting Engine plugin MsQuic
+LogPluginManager: Mounting Engine plugin ProceduralMeshComponent
+LogPluginManager: Mounting Engine plugin PropertyAccessEditor
+LogPluginManager: Mounting Engine plugin PropertyBindingUtils
+LogPluginManager: Mounting Engine plugin ResonanceAudio
+LogPluginManager: Mounting Engine plugin RigVM
+LogPluginManager: Mounting Engine plugin SignificanceManager
+LogPluginManager: Mounting Engine plugin SoundFields
+LogPluginManager: Mounting Engine plugin StateTree
+LogPluginManager: Mounting Engine plugin Synthesis
+LogPluginManager: Mounting Engine plugin WaveTable
+LogPluginManager: Mounting Engine plugin WebMMoviePlayer
+LogPluginManager: Mounting Engine plugin WindowsDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin WindowsMoviePlayer
+LogPluginManager: Mounting Engine plugin XInputDevice
+LogPluginManager: Mounting Engine plugin InterchangeTests
+LogPluginManager: Mounting Engine plugin TraceUtilities
+LogPluginManager: Mounting Engine plugin CameraCalibrationCore
+LogPluginManager: Mounting Engine plugin Takes
+LogPluginManager: Mounting Engine plugin WorldMetrics
+LogWindows: Failed to load 'WinPixGpuCapturer.dll' (GetLastError=126)
+LogWindows: File 'WinPixGpuCapturer.dll' does not exist
+PixWinPlugin: PIX capture plugin failed to initialize! Check that the process is launched from PIX.
+LogConfig: Applying CVar settings from Section [/Script/RenderDocPlugin.RenderDocPluginSettings] File [Engine]
+RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+LogConfig: Applying CVar settings from Section [/Script/CompositeCore.CompositeCorePluginSettings] File [Engine]
+LogNFORDenoise: NFORDenoise function starting up
+LogStudioTelemetry: Started StudioTelemetry Session
+LogInit: Using libcurl 8.12.1
+LogInit:  - built for Windows
+LogInit:  - supports SSL with OpenSSL/1.1.1t
+LogInit:  - supports HTTP deflate (compression) using libz 1.3
+LogInit:  - other features:
+LogInit:      CURL_VERSION_SSL
+LogInit:      CURL_VERSION_LIBZ
+LogInit:      CURL_VERSION_IPV6
+LogInit:      CURL_VERSION_ASYNCHDNS
+LogInit:      CURL_VERSION_LARGEFILE
+LogInit:      CURL_VERSION_TLSAUTH_SRP
+LogInit:      CURL_VERSION_HTTP2
+LogInit:  CurlRequestOptions (configurable via config and command line):
+LogInit:  - bVerifyPeer = true  - Libcurl will verify peer certificate
+LogInit:  - bUseHttpProxy = false  - Libcurl will NOT use HTTP proxy
+LogInit:  - bDontReuseConnections = false  - Libcurl will reuse connections
+LogInit:  - MaxHostConnections = 16  - Libcurl will limit the number of connections to a host
+LogInit:  - LocalHostAddr = Default
+LogInit:  - BufferSize = 65536
+LogInit: CreateHttpThread using FCurlMultiPollEventLoopHttpThread
+LogInit: Creating http thread with maximum 256 concurrent requests
+LogInit: WinSock: version 1.1 (2.2), MaxSocks=32767, MaxUdp=65467
+LogOnline: OSS: Created online subsystem instance for: NULL
+LogOnline: OSS: TryLoadSubsystemAndSetDefault: Loaded subsystem for type [NULL]
+LogInit: ExecutableName: UnrealAA.exe
+LogInit: Build: ++UE5+Release-5.6-CL-44394996
+LogInit: Platform=Windows
+LogInit: MachineId=24b7fb494bd85273b9307592fb8767bc
+LogInit: DeviceId=
+LogInit: Engine Version: 5.6.1-44394996+++UE5+Release-5.6
+LogInit: Compatible Engine Version: 5.6.0-43139311+++UE5+Release-5.6
+LogInit: Net CL: 43139311
+LogInit: OS: Windows 11 (26H2) [10.0.26300.10251] (), CPU: AMD Ryzen 9 3900X 12-Core Processor            , GPU: NVIDIA GeForce RTX 3080
+LogInit: Compiled (64-bit): Jul 28 2025 21:02:46
+LogInit: Architecture: x64
+LogInit: Compiled with Visual C++: 19.38.33130.00
+LogInit: Build Configuration: Development
+LogInit: Branch Name: ++UE5+Release-5.6
+LogInit: Command Line:  /Game/Maps/L12?WadLoad=NativeWadCampaignL12Review -game -unattended -nosound -NoEOS -ddc=InstalledNoZenLocalFallback -WadReviewLogicalTownViewport -WadReviewFireWand -WadReviewNamedTactics -FixedSeed -ResX=800 -ResY=500 -UserDir=F:\lshields\UnrealAA\UnrealAA\Saved\Loop13-ParityRound-Priest-L12-Rendered05 -abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/ParityRound-Priest-L12-Rendered05.log -TestExit="Native WAD port review finished" -ExecCmds="t.MaxFPS 60,AA.ExportNativeWadPortReview campaignl12chain F:\lshields\UnrealAA\UnrealAA\ReviewArtifacts\ParityRound-20261215\Priest-L12-Rendered05/Review.png 512" -RenderOffscreen -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False -UDPMESSAGING_TRANSPORT_ENABLE=0 -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False -ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False -ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False
+LogInit: Base Directory: C:/Users/lysle/AppData/Local/AAUnreal/ReviewRuntime/Windows/UnrealAA/Binaries/Win64/
+LogInit: Allocator: Binned2
+LogInit: Installed Engine Build: 0
+LogInit: This binary is optimized with LTO: no, PGO: no, instrumented for PGO data collection: no
+LogDevObjectVersion: Number of dev versions registered: 42
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 10
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 4
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 40
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 37
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 3
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 20
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 49
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 13
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 3
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogDevObjectVersion:   Private-Geometry (6EACA3D4-40EC-4CC1-B786-8BED09428FC5): 3
+LogDevObjectVersion:   Dev-AnimPhys (29E575DD-E0A3-4627-9D10-D276232CDCEA): 17
+LogDevObjectVersion:   Dev-Anim (AF43A65D-7FD3-4947-9873-3E8ED9C1BB05): 15
+LogDevObjectVersion:   Dev-ReflectionCapture (6B266CEC-1EC7-4B8F-A30B-E4D90942FC07): 1
+LogDevObjectVersion:   Dev-Automation (0DF73D61-A23F-47EA-B727-89E90C41499A): 1
+LogDevObjectVersion:   FortniteMain (601D1886-AC64-4F84-AA16-D3DE0DEAC7D6): 207
+LogDevObjectVersion:   FortniteValkyrie (8DBC2C5B-54A7-43E0-A768-FCBB7DA29060): 8
+LogDevObjectVersion:   FortniteSeason (5B4C06B7-2463-4AF8-805B-BF70CDF5D0DD): 13
+LogDevObjectVersion:   FortniteRelease (E7086368-6B23-4C58-8439-1B7016265E91): 17
+LogDevObjectVersion:   Dev-Enterprise (9DFFBCD6-494F-0158-E221-12823C92A888): 11
+LogDevObjectVersion:   Dev-Niagara (F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC): 1
+LogDevObjectVersion:   Dev-Destruction (174F1F0B-B4C6-45A5-B13F-2EE8D0FB917D): 10
+LogDevObjectVersion:   Dev-Physics-Ext (35F94A83-E258-406C-A318-09F59610247C): 41
+LogDevObjectVersion:   Dev-PhysicsMaterial-Chaos (B68FC16E-8B1B-42E2-B453-215C058844FE): 1
+LogDevObjectVersion:   Dev-CineCamera (B2E18506-4273-CFC2-A54E-F4BB758BBA07): 1
+LogDevObjectVersion:   Dev-VirtualProduction (64F58936-FD1B-42BA-BA96-7289D5D0FA4E): 1
+LogDevObjectVersion:   UE5-Main (697DD581-E64F-41AB-AA4A-51ECBEB7B628): 121
+LogDevObjectVersion:   UE5-Release (D89B5E42-24BD-4D46-8412-ACA8DF641779): 56
+LogDevObjectVersion:   UE5-SpecialProject (59DA5D52-1232-4948-B878-597870B8E98B): 9
+LogDevObjectVersion:   Dev-MediaFramework (6F0ED827-A609-4895-9C91-998D90180EA4): 2
+LogDevObjectVersion:   Dev-NaniteResearch (30D58BE3-95EA-4282-A6E3-B159D8EBB06A): 1
+LogDevObjectVersion:   Dev-RigVM (DC49959B-53C0-4DE7-9156-EA885E7C5D39): 18
+LogDevObjectVersion:   Dev-ControlRig (A7820CFB-20A7-4359-8C54-2C149623CF50): 38
+LogDevObjectVersion:   Dev-IKRig (F6DFBB78-BB50-A0E4-4018-B84D60CBAF23): 6
+LogDevObjectVersion:   Dev-ComputeFramework (6304A3E7-0059-4F59-8CFC-21BD7721FD4E): 0
+LogDevObjectVersion:   Dev-Optimus (93EDE1AA-10CA-7375-4DF9-8A2849B157A0): 14
+LogDevObjectVersion:   LensFileVersion (8652A554-966A-466C-9FD7-1C6DD61B1ADB): 1
+LogDevObjectVersion:   FN-Main-InterchangePipeline (B69D2E47-E2A8-4003-BF77-18A492C4D899): 1
+LogInit: Presizing for max 2097152 objects, including 1 objects not considered by GC.
+LogInit: Object subsystem initialized
+LogConfig: Set CVar [[con.DebugEarlyDefault:1]]
+LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+LogConfig: Set CVar [[r.setres:1280x720]]
+LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+LogConfig: Set CVar [[fx.NiagaraAllowRuntimeScalabilityChanges:1]]
+LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+LogConfig: Set CVar [[r.Nanite.Streaming.ReservedResources:1]]
+LogConfig: Set CVar [[D3D12.Bindless.ResourceDescriptorHeapSize:32768]]
+LogConfig: Set CVar [[D3D12.Bindless.SamplerDescriptorHeapSize:2048]]
+LogConfig: Set CVar [[r.PSOPrecache.GlobalShaders:1]]
+LogConfig: Set CVar [[r.VRS.EnableSoftware:1]]
+LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
+LogConfig: Set CVar [[r.EyeAdaptationQuality:0]]
+LogConfig: Set CVar [[r.LocalExposure:0]]
+[2026.12.16-07.00.31:772][  0]LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+[2026.12.16-07.00.31:772][  0]LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+[2026.12.16-07.00.31:772][  0]LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+[2026.12.16-07.00.31:772][  0]LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+[2026.12.16-07.00.31:772][  0]LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+[2026.12.16-07.00.31:772][  0]LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+[2026.12.16-07.00.31:772][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererSettings] File [Engine]
+[2026.12.16-07.00.31:772][  0]LogConfig: CVar [[VisualizeCalibrationColorMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationColor.PPM_DefaultCalibrationColor]] deferred - dummy variable created
+[2026.12.16-07.00.31:772][  0]LogConfig: CVar [[VisualizeCalibrationGrayscaleMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationGrayscale.PPM_DefaultCalibrationGrayscale]] deferred - dummy variable created
+[2026.12.16-07.00.31:772][  0]LogConfig: Set CVar [[r.GPUCrashDebugging:0]]
+[2026.12.16-07.00.31:772][  0]LogConfig: CVar [[MaxSkinBones:(Default=65536,PerPlatform=(("Mobile", 256)))]] deferred - dummy variable created
+[2026.12.16-07.00.31:772][  0]LogConfig: Set CVar [[r.Shaders.RemoveUnusedInterpolators:1]]
+[2026.12.16-07.00.31:772][  0]LogConfig: Set CVar [[r.Shadow.DetectVertexShaderLayerAtRuntime:1]]
+[2026.12.16-07.00.31:772][  0]LogConfig: Set CVar [[r.CustomDepth:3]]
+[2026.12.16-07.00.31:772][  0]LogConfig: Set CVar [[r.AllowStaticLighting:0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.GenerateMeshDistanceFields:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.DynamicGlobalIlluminationMethod:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.ReflectionMethod:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.SkinCache.CompileShaders:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.RayTracing.RayTracingProxies.ProjectEnabled:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.Shadow.Virtual.Enable:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure.ExtendDefaultLuminanceRange:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure:0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure.Bias:0.0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.DefaultFeature.LocalExposure.HighlightContrastScale:1.0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.DefaultFeature.LocalExposure.ShadowContrastScale:1.0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererOverrideSettings] File [Engine]
+[2026.12.16-07.00.31:773][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.StreamingSettings] File [Engine]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[s.MinBulkDataSizeForAsyncLoading:131072]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[s.AsyncLoadingThreadEnabled:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[s.EventDrivenLoaderEnabled:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[s.WarnIfTimeLimitExceeded:0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[s.TimeLimitExceededMultiplier:1.5]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[s.TimeLimitExceededMinTime:0.005]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[s.UseBackgroundLevelStreaming:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[s.PriorityAsyncLoadingExtraTime:15.0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[s.LevelStreamingActorsUpdateTimeLimit:5.0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[s.PriorityLevelStreamingActorsUpdateExtraTime:5.0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsRegistrationGranularity:10]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[s.UnregisterComponentsTimeLimit:1.0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsUnregistrationGranularity:5]]
+[2026.12.16-07.00.31:773][  0]LogConfig: CVar [[s.MaxPackageSummarySize:16384]] deferred - dummy variable created
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[s.FlushStreamingOnExit:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__SoundBase]] deferred - dummy variable created
+[2026.12.16-07.00.31:773][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__MaterialInterface]] deferred - dummy variable created
+[2026.12.16-07.00.31:773][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__DeviceProfileManager]] deferred - dummy variable created
+[2026.12.16-07.00.31:773][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.GarbageCollectionSettings] File [Engine]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[gc.MaxObjectsNotConsideredByGC:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[gc.FlushStreamingOnGC:0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[gc.NumRetriesBeforeForcingGC:10]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[gc.AllowParallelGC:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[gc.TimeBetweenPurgingPendingKillObjects:61.1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[gc.MaxObjectsInEditor:25165824]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[gc.IncrementalBeginDestroyEnabled:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[gc.CreateGCClusters:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[gc.MinGCClusterSize:5]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[gc.AssetClustreringEnabled:0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[gc.ActorClusteringEnabled:0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[gc.VerifyUObjectsAreNotFGCObjects:0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[gc.GarbageEliminationEnabled:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.NetworkSettings] File [Engine]
+[2026.12.16-07.00.31:773][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Average",ToolTip="Simulates average internet conditions")]] deferred - dummy variable created
+[2026.12.16-07.00.31:773][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Bad",ToolTip="Simulates laggy internet conditions")]] deferred - dummy variable created
+[2026.12.16-07.00.31:773][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="800"
+[2026.12.16-07.00.31:773][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="500"
+[2026.12.16-07.00.31:773][  0]LogConfig: Applying CVar settings from Section [ViewDistanceQuality@3] File [Scalability]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.SkeletalMeshLODBias:0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.ViewDistanceScale:1.0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Applying CVar settings from Section [AntiAliasingQuality@3] File [Scalability]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.FXAA.Quality:4]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.TemporalAA.Quality:2]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.TSR.History.R11G11B10:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.TSR.History.ScreenPercentage:200]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.TSR.History.UpdateQuality:3]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.TSR.ShadingRejection.Flickering:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.TSR.RejectionAntiAliasingQuality:2]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.TSR.ReprojectionField:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.TSR.Resurrection:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Applying CVar settings from Section [ShadowQuality@3] File [Scalability]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.LightFunctionQuality:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.ShadowQuality:5]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:10]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.Shadow.MaxResolution:2048]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.Shadow.MaxCSMResolution:2048]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.01]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.Shadow.DistanceScale:1.0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:1.0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:1.0]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.DistanceFieldShadowing:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.VolumetricFog:1]]
+[2026.12.16-07.00.31:773][  0]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:8]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:128]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.VolumetricFog.HistoryMissSupersampleCount:4]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.LightMaxDrawDistanceScale:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.CapsuleShadows:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:4096]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:-1.5]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:-1.5]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocal:0.0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocalMoving:1.0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountDirectional:8]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayDirectional:4]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:8]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayLocal:4]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DistanceFieldAO:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SkylightIntensityMultiplier:1.0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.AOQuality:2]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.DiffuseIndirect.Allow:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:8]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:32]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:64]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:4]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:4]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:32]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget:100]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:16]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:8]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TracingOctahedronResolution:8]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.FullResolutionJitterWidth:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ScreenTraces.HZBTraversal.FullResDepth:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HardwareRayTracing:0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:32]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TracingOctahedronResolution:3]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.ProbeResolution:8]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.NumProbesToTraceBudget:70]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.RayTracing.Scene.BuildMode:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SSR.Quality:3]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.Reflections.Allow:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.4]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.8]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:5]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Enable:0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.MotionBlurQuality:4]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.MotionBlur.HalfResGather:0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.4]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.AmbientOcclusionMaxQuality:100]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.AmbientOcclusionLevels:-1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DepthOfFieldQuality:2]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.RenderTargetPoolMin:400]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.LensFlareQuality:2]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SceneColorFringeQuality:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.BloomQuality:5]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Bloom.ScreenPercentage:50.000]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.FastBlurThreshold:100]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Upscale.Quality:3]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.LightShaftQuality:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Filter.SizeScale:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Tonemapper.Quality:5]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DOF.Gather.ResolutionDivisor:2         ; lower gathering resolution]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:1        ; higher gathering accumulator quality]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:1          ; Median3x3 postfilering method]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DOF.Gather.EnableBokehSettings:0       ; no bokeh simulation when gathering]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DOF.Gather.RingCount:4                 ; medium number of samples when gathering]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DOF.Scatter.ForegroundCompositing:1    ; additive foreground scattering]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:2    ; additive background scattering]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:1      ; bokeh simulation when scattering]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.1         ; only a maximum of 10% of scattered bokeh]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DOF.Recombine.Quality:1                ; cheap slight out of focus]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DOF.Recombine.EnableBokehSettings:0    ; no bokeh simulation on slight out of focus]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:1                ; more stable temporal accumulation]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.025]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.025]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Applying CVar settings from Section [TextureQuality@3] File [Scalability]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Streaming.MipBias:0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Streaming.AmortizeCPUToGPUCopy:0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Streaming.MaxNumTexturesToStreamPerFrame:0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Streaming.Boost:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.MaxAnisotropy:8]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.VT.MaxAnisotropy:8]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Streaming.LimitPoolSizeToVRAM:0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Streaming.PoolSize:1000]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Streaming.MaxEffectiveScreenSize:0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolumeDim:64]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.RefractionQuality:2]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SceneColorFormat:4]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.DetailMode:3]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.TranslucencyVolumeBlur:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.MaterialQualityLevel:1 ; High quality]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SSS.Scale:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SSS.SampleSet:2]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SSS.Quality:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SSS.HalfRes:0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SSGI.Quality:3]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.EmitterSpawnRateScale:1.0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.ParticleLightQuality:2]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.FastApplyOnOpaque:1 ; Always have FastSkyLUT 1 in this case to avoid wrong sky]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:4]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.DepthResolution:16.0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMin:4.0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:128.0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMin:4.0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:128.0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.UseSmallFormat:0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.SampleCount:10.0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.SkyAtmosphere.MultiScatteringLUT.SampleCount:15.0]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[fx.Niagara.QualityLevel:3]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.Refraction.OffsetQuality:1]]
+[2026.12.16-07.00.31:774][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.DownsampleFactor:2]]
+[2026.12.16-07.00.31:775][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:256]]
+[2026.12.16-07.00.31:775][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Resolution:256]]
+[2026.12.16-07.00.31:775][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.MaxSampleCount:8]]
+[2026.12.16-07.00.31:775][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.UseExistenceMask:0]]
+[2026.12.16-07.00.31:775][  0]LogConfig: Applying CVar settings from Section [FoliageQuality@3] File [Scalability]
+[2026.12.16-07.00.31:775][  0]LogConfig: Set CVar [[foliage.DensityScale:1.0]]
+[2026.12.16-07.00.31:775][  0]LogConfig: Set CVar [[grass.DensityScale:1.0]]
+[2026.12.16-07.00.31:775][  0]LogConfig: Applying CVar settings from Section [ShadingQuality@3] File [Scalability]
+[2026.12.16-07.00.31:775][  0]LogConfig: Set CVar [[r.HairStrands.SkyLighting.IntegrationType:2]]
+[2026.12.16-07.00.31:775][  0]LogConfig: Set CVar [[r.HairStrands.SkyAO.SampleCount:4]]
+[2026.12.16-07.00.31:775][  0]LogConfig: Set CVar [[r.HairStrands.Visibility.MSAA.SamplePerPixel:4]]
+[2026.12.16-07.00.31:775][  0]LogConfig: Set CVar [[r.AnisotropicMaterials:1]]
+[2026.12.16-07.00.31:775][  0]LogConfig: Applying CVar settings from Section [LandscapeQuality@3] File [Scalability]
+[2026.12.16-07.00.31:792][  0]LogRHI: Using Default RHI: D3D12
+[2026.12.16-07.00.31:792][  0]LogRHI: Using Highest Feature Level of D3D12: SM6
+[2026.12.16-07.00.31:792][  0]LogRHI: Loading RHI module D3D12RHI
+[2026.12.16-07.00.31:792][  0]LogD3D12RHI: Loading WinPixEventRuntime.dll for PIX profiling (from ../../../Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64).
+[2026.12.16-07.00.31:792][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM6 is supported by your system.
+[2026.12.16-07.00.32:405][  0]LogD3D12RHI: Found D3D12 adapter 0: NVIDIA GeForce RTX 3080 (VendorId: 10de, DeviceId: 2206, SubSysId: 161219da, Revision: 00a1
+[2026.12.16-07.00.32:405][  0]LogD3D12RHI:   Max supported Feature Level 12_2, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.12.16-07.00.32:405][  0]LogD3D12RHI:   Adapter has 10053MB of dedicated video memory, 0MB of dedicated system memory, and 49056MB of shared system memory, 2 output[s], UMA:false
+[2026.12.16-07.00.32:405][  0]LogD3D12RHI:   Driver Version: 610.88 (internal:32.0.16.1088, unified:610.88)
+[2026.12.16-07.00.32:405][  0]LogD3D12RHI:      Driver Date: 7-22-2026
+[2026.12.16-07.00.32:415][  0]LogD3D12RHI: Found D3D12 adapter 1: Microsoft Basic Render Driver (VendorId: 1414, DeviceId: 008c, SubSysId: 0000, Revision: 0000
+[2026.12.16-07.00.32:416][  0]LogD3D12RHI:   Max supported Feature Level 12_1, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.12.16-07.00.32:416][  0]LogD3D12RHI:   Adapter has 0MB of dedicated video memory, 0MB of dedicated system memory, and 49056MB of shared system memory, 0 output[s], UMA:true
+[2026.12.16-07.00.32:733][  0]LogD3D12RHI: Found D3D12 adapter 2: NVIDIA GeForce RTX 3080 (VendorId: 10de, DeviceId: 2206, SubSysId: 161219da, Revision: 00a1
+[2026.12.16-07.00.32:733][  0]LogD3D12RHI:   Max supported Feature Level 12_2, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.12.16-07.00.32:733][  0]LogD3D12RHI:   Adapter has 10053MB of dedicated video memory, 0MB of dedicated system memory, and 49056MB of shared system memory, 0 output[s], UMA:false
+[2026.12.16-07.00.32:733][  0]LogD3D12RHI:   Driver Version: 610.88 (internal:32.0.16.1088, unified:610.88)
+[2026.12.16-07.00.32:733][  0]LogD3D12RHI:      Driver Date: 7-22-2026
+[2026.12.16-07.00.32:733][  0]LogD3D12RHI: DirectX Agility SDK runtime found.
+[2026.12.16-07.00.32:733][  0]LogD3D12RHI: Chosen D3D12 Adapter Id = 0
+[2026.12.16-07.00.32:733][  0]LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.
+[2026.12.16-07.00.32:733][  0]LogInit: Selected Device Profile: [Windows]
+[2026.12.16-07.00.32:733][  0]LogHAL: Display: Platform has ~ 64 GB [68619513856 / 68719476736 / 64], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.12.16-07.00.32:733][  0]LogDeviceProfileManager: Going up to parent DeviceProfile []
+[2026.12.16-07.00.32:733][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.RasterizationMode:Bitmap -> Msdf]]
+[2026.12.16-07.00.32:733][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.ResolutionLevel:2 -> 2]]
+[2026.12.16-07.00.32:733][  0]LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
+[2026.12.16-07.00.32:734][  0]LogConfig: Set CVar [[r.DumpShaderDebugInfo:2]]
+[2026.12.16-07.00.32:734][  0]LogConfig: Set CVar [[p.chaos.AllowCreatePhysxBodies:1]]
+[2026.12.16-07.00.32:734][  0]LogConfig: Set CVar [[fx.SkipVectorVMBackendOptimizations:1]]
+[2026.12.16-07.00.32:734][  0]LogConfig: CVar [[ds.CADTranslator.Meshing.ActivateThinZoneMeshing:0]] deferred - dummy variable created
+[2026.12.16-07.00.32:734][  0]LogConfig: CVar [[ds.CADTranslator.Stitching.RemoveThinFaces:0]] deferred - dummy variable created
+[2026.12.16-07.00.32:734][  0]LogConfig: Applying CVar settings from Section [Startup_Windows] File [../../../Engine/Config/ConsoleVariables.ini]
+[2026.12.16-07.00.32:734][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
+[2026.12.16-07.00.32:734][  0]LogInit: Computer: MORNINGSTAR
+[2026.12.16-07.00.32:734][  0]LogInit: User: lysle
+[2026.12.16-07.00.32:734][  0]LogInit: CPU Page size=4096, Cores=12
+[2026.12.16-07.00.32:734][  0]LogInit: High frequency timer resolution =10.000000 MHz
+[2026.12.16-07.00.32:734][  0]LogMemory: Process is running as part of a Windows Job with separate resource limits
+[2026.12.16-07.00.32:734][  0]LogMemory: Memory total: Physical=63.9GB (64GB approx) Virtual=77.4GB
+[2026.12.16-07.00.32:734][  0]LogMemory: Platform Memory Stats for Windows
+[2026.12.16-07.00.32:734][  0]LogMemory: Process Physical Memory: 241.46 MB used, 367.13 MB peak
+[2026.12.16-07.00.32:734][  0]LogMemory: Process Virtual Memory: 199.41 MB used, 200.17 MB peak
+[2026.12.16-07.00.32:734][  0]LogMemory: Physical Memory: 28396.11 MB used,  37044.56 MB free, 65440.67 MB total
+[2026.12.16-07.00.32:734][  0]LogMemory: Virtual Memory: 40524.14 MB used,  38740.52 MB free, 79264.67 MB total
+[2026.12.16-07.00.32:734][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.12.16-07.00.32:740][  0]LogWindows: WindowsPlatformFeatures enabled
+[2026.12.16-07.00.32:741][  0]LogChaosDD: Chaos Debug Draw Startup
+[2026.12.16-07.00.32:741][  0]LogInit: Physics initialised using underlying interface: Chaos
+[2026.12.16-07.00.32:749][  0]LogInit: Using OS detected language (en-US).
+[2026.12.16-07.00.32:749][  0]LogInit: Using OS detected locale (en-US).
+[2026.12.16-07.00.32:750][  0]LogTextLocalizationManager: No specific localization for 'en-US' exists, so 'en' will be used for the language.
+[2026.12.16-07.00.32:806][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.12.16-07.00.32:807][  0]LogSlate: New Slate User Created. Platform User Id 0, User Index 0, Is Virtual User: 0
+[2026.12.16-07.00.32:807][  0]LogSlate: Slate User Registered.  User Index 0, Is Virtual User: 0
+[2026.12.16-07.00.32:828][  0]LogRHI: Using Default RHI: D3D12
+[2026.12.16-07.00.32:828][  0]LogRHI: Using Highest Feature Level of D3D12: SM6
+[2026.12.16-07.00.32:828][  0]LogRHI: Loading RHI module D3D12RHI
+[2026.12.16-07.00.32:828][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM6 is supported by your system.
+[2026.12.16-07.00.32:828][  0]LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.
+[2026.12.16-07.00.32:828][  0]LogD3D12RHI: Integrated GPU (iGPU): false
+[2026.12.16-07.00.32:828][  0]LogD3D12RHI: Display: Creating D3D12 RHI with Max Feature Level SM6
+[2026.12.16-07.00.32:828][  0]LogWindows: Attached monitors:
+[2026.12.16-07.00.32:828][  0]LogWindows:     resolution: 2560x1440, work area: (0, 0) -> (2560, 1392), device: '\\.\DISPLAY1' [PRIMARY]
+[2026.12.16-07.00.32:828][  0]LogWindows:     resolution: 1280x720, work area: (0, -720) -> (1280, 0), device: '\\.\DISPLAY2'
+[2026.12.16-07.00.32:828][  0]LogWindows: Found 2 attached monitors.
+[2026.12.16-07.00.32:828][  0]LogWindows: Gathering driver information using Windows Setup API
+[2026.12.16-07.00.32:829][  0]LogRHI: RHI Adapter Info:
+[2026.12.16-07.00.32:829][  0]LogRHI:             Name: NVIDIA GeForce RTX 3080
+[2026.12.16-07.00.32:829][  0]LogRHI:   Driver Version: 610.88 (internal:32.0.16.1088, unified:610.88)
+[2026.12.16-07.00.32:829][  0]LogRHI:      Driver Date: 7-22-2026
+[2026.12.16-07.00.32:829][  0]LogD3D12RHI:     GPU DeviceId: 0x2206 (for the marketing name, search the web for "GPU Device Id")
+[2026.12.16-07.00.32:829][  0]LogD3D12RHI: InitD3DDevice: -D3DDebug = off -D3D12GPUValidation = off
+[2026.12.16-07.00.33:049][  0]LogNvidiaAftermath: Aftermath initialized
+[2026.12.16-07.00.33:049][  0]LogD3D12RHI: Emitting draw events for PIX profiling.
+[2026.12.16-07.00.33:162][  0]LogNvidiaAftermath: Aftermath enabled. Active feature flags: 
+[2026.12.16-07.00.33:162][  0]LogNvidiaAftermath:  - Feature: EnableResourceTracking
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: ID3D12Device1 is supported.
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: ID3D12Device2 is supported.
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: ID3D12Device3 is supported.
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: ID3D12Device4 is supported.
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: ID3D12Device5 is supported.
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: ID3D12Device6 is supported.
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: ID3D12Device7 is supported.
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: ID3D12Device8 is supported.
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: ID3D12Device9 is supported.
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: ID3D12Device10 is supported.
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: ID3D12Device11 is supported.
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: ID3D12Device12 is supported.
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: Bindless resources are supported
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: Stencil ref from pixel shader is not supported
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: Raster order views are supported
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: Wave Operations are supported (wave size: min=32 max=32).
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: D3D12 ray tracing tier 1.1 and bindless resources are supported.
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: Mesh shader tier 1.0 is supported
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: AtomicInt64OnTypedResource is supported
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: AtomicInt64OnGroupShared is supported
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: AtomicInt64OnDescriptorHeapResource is supported
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: Shader Model 6.6 atomic64 is supported
+[2026.12.16-07.00.33:162][  0]LogD3D12RHI: Work Graphs are supported
+[2026.12.16-07.00.33:251][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x000001F2A07250C0)
+[2026.12.16-07.00.33:251][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x000001F2A0725380)
+[2026.12.16-07.00.33:251][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x000001F2A0725640)
+[2026.12.16-07.00.33:251][  0]LogD3D12RHI: Display: Not using pipeline state disk cache per r.D3D12.PSO.DiskCache=0
+[2026.12.16-07.00.33:251][  0]LogD3D12RHI: Display: Not using driver-optimized pipeline state disk cache per r.D3D12.PSO.DriverOptimizedDiskCache=0
+[2026.12.16-07.00.33:351][  0]LogD3D12RHI: NVIDIA Shader Execution Reordering NOT supported!
+[2026.12.16-07.00.33:351][  0]LogD3D12RHI: Display: Batched command list execution is disabled for async queues due to known bugs in the current driver.
+[2026.12.16-07.00.33:351][  0]LogRHI: Texture pool is 5849 MB (70% of 8356 MB)
+[2026.12.16-07.00.33:351][  0]LogD3D12RHI: Async texture creation enabled
+[2026.12.16-07.00.33:351][  0]LogD3D12RHI: RHI has support for 64 bit atomics
+[2026.12.16-07.00.33:372][  0]LogVRS: Current RHI supports per-draw and screenspace Variable Rate Shading
+[2026.12.16-07.00.33:375][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="D3D12"
+[2026.12.16-07.00.33:375][  0]LogCsvProfiler: Display: Metadata set : rhiname="D3D12"
+[2026.12.16-07.00.33:375][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+[2026.12.16-07.00.33:375][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+[2026.12.16-07.00.33:375][  0]LogInit: Initializing FReadOnlyCVARCache
+[2026.12.16-07.00.33:383][  0]LogRendererCore: Ray tracing is disabled. Reason: disabled through project setting (r.RayTracing=0).
+[2026.12.16-07.00.33:384][  0]LogShaderLibrary: Display: Using IoDispatcher for shader code library Global. Total 8022 unique shaders.
+[2026.12.16-07.00.33:384][  0]LogShaderLibrary: Display: Cooked Context: Using Shared Shader Library Global
+[2026.12.16-07.00.33:384][  0]LogShaderLibrary: Display: Logical shader library 'Global' has been created as a monolithic library
+[2026.12.16-07.00.33:384][  0]LogTemp: Display: Clearing the OS Cache
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: --- StereoAspects begin ---
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: Platform=PCD3D_SM6 (49)
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: bInstancedStereo = 0
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: bMobilePlatform = 0
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: bMobilePostprocessing = 1
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: bMobileMultiView = 0
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: bMultiViewportCapable = 1
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: bInstancedStereoNative = 0
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: ---
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: bMobileMultiViewCoreSupport = 0
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: bMobileMultiViewNative = 0
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: bMobileMultiViewFallback = 0
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: ---
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: bInstancedMultiViewportEnabled = 0
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: bInstancedStereoEnabled = 0
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: bMobileMultiViewEnabled = 0
+[2026.12.16-07.00.33:394][  0]LogInit: FStereoShaderAspects: --- StereoAspects end ---
+[2026.12.16-07.00.33:407][  0]LogInit: XR: Instanced Stereo Rendering is Disabled
+[2026.12.16-07.00.33:407][  0]LogInit: XR: MultiViewport is Disabled
+[2026.12.16-07.00.33:407][  0]LogInit: XR: Mobile Multiview is Disabled
+[2026.12.16-07.00.33:424][  0]LogSlate: Using FreeType 2.10.0
+[2026.12.16-07.00.33:425][  0]LogSlate: SlateFontServices - WITH_FREETYPE: 1, WITH_HARFBUZZ: 1
+[2026.12.16-07.00.33:463][  0]LogShaderLibrary: Display: Using IoDispatcher for shader code library UnrealAA. Total 1796 unique shaders.
+[2026.12.16-07.00.33:463][  0]LogShaderLibrary: Display: Cooked Context: Using Shared Shader Library UnrealAA
+[2026.12.16-07.00.33:463][  0]LogShaderLibrary: Display: Logical shader library 'UnrealAA' has been created as a monolithic library
+[2026.12.16-07.00.33:463][  0]LogRHI: Could not open FPipelineCacheFile: ../../../UnrealAA/Content/PipelineCaches/Windows/UnrealAA_PCD3D_SM6.stable.upipelinecache
+[2026.12.16-07.00.33:463][  0]LogRHI: Could not open FPipelineCacheFile: ../../../UnrealAA/Content/PipelineCaches/Windows/UnrealAA_PCD3D_SM6.stable.upipelinecache
+[2026.12.16-07.00.33:463][  0]LogShaderLibrary: Display: Tried to open again shader library 'UnrealAA', but could not find new components for it (existing components: 1).
+[2026.12.16-07.00.33:463][  0]LogRHI: Could not open FPipelineCacheFile: ../../../UnrealAA/Content/PipelineCaches/Windows/UnrealAA_PCD3D_SM6.stable.upipelinecache
+[2026.12.16-07.00.33:463][  0]LogInit: Using OS detected language (en-US).
+[2026.12.16-07.00.33:463][  0]LogInit: Using OS detected locale (en-US).
+[2026.12.16-07.00.33:463][  0]LogTextLocalizationManager: No localization for 'en-US' exists, so 'en' will be used for the language.
+[2026.12.16-07.00.33:463][  0]LogTextLocalizationManager: No localization for 'en-US' exists, so 'en' will be used for the locale.
+[2026.12.16-07.00.33:464][  0]LogSlate: FontCache flush requested. Reason: Culture for localization was changed
+[2026.12.16-07.00.33:464][  0]LogSlate: FontCache flush requested. Reason: Culture for localization was changed
+[2026.12.16-07.00.33:464][  0]LogAssetRegistry: FAssetRegistry took 0.0002 seconds to start up
+[2026.12.16-07.00.33:689][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+[2026.12.16-07.00.33:692][  0]LogFilePackageStore: Updated: NewPackages=19396, OldPackages=0, TotalPackages=19396
+[2026.12.16-07.00.33:697][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.12.16-07.00.33:697][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.12.16-07.00.33:700][  0]LogDeviceProfileManager: Active device profile: [00007FF417FF18D0][000001F2E0D89250 66] Windows
+[2026.12.16-07.00.33:700][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="Windows"
+[2026.12.16-07.00.33:855][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.16-07.00.33:864][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.12.16-07.00.33:867][  0]LogPackageLocalizationCache: Processed 62 localized package path(s) for 1 prioritized culture(s) in 0.000253 seconds
+[2026.12.16-07.00.33:871][  0]LogStats: UGameplayTagsManager::InitializeManager -  0.000 s
+[2026.12.16-07.00.33:919][  0]LogConfig: Applying CVar settings from Section [/Script/NNEDenoiser.NNEDenoiserSettings] File [Engine]
+[2026.12.16-07.00.33:925][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.16-07.00.33:940][  0]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: NetActorFactory name: NetActorFactory id: 0
+[2026.12.16-07.00.33:940][  0]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: NetSubObjectFactory name: NetSubObjectFactory id: 1
+[2026.12.16-07.00.33:943][  0]LogMoviePlayer: Initializing movie player
+[2026.12.16-07.00.33:949][  0]LogNiagaraDebuggerClient: Niagara Debugger Client Initialized | Session: AF7C330B3FA64CBF8000000000005C00 | Instance: 6B47B11B4BD76C81938D729B1A7AAE41 (MORNINGSTAR-47596).
+[2026.12.16-07.00.34:040][  0]LogNNERuntimeORT: Available graphics and compute adapters:
+[2026.12.16-07.00.34:040][  0]LogNNERuntimeORT: Selecting NPU adapter: NVIDIA GeForce RTX 3080
+[2026.12.16-07.00.34:040][  0]LogNNERuntimeORT: MakeRuntimeORTDml:
+[2026.12.16-07.00.34:040][  0]LogNNERuntimeORT:   DirectML:  yes
+[2026.12.16-07.00.34:040][  0]LogNNERuntimeORT:   RHI D3D12: yes
+[2026.12.16-07.00.34:040][  0]LogNNERuntimeORT:   D3D12:     yes
+[2026.12.16-07.00.34:040][  0]LogNNERuntimeORT:   NPU:       yes
+[2026.12.16-07.00.34:040][  0]LogNNERuntimeORT: Interface availability:
+[2026.12.16-07.00.34:040][  0]LogNNERuntimeORT:   GPU: yes
+[2026.12.16-07.00.34:040][  0]LogNNERuntimeORT:   RDG: yes
+[2026.12.16-07.00.34:040][  0]LogNNERuntimeORT:   NPU: yes
+[2026.12.16-07.00.34:040][  0]LogNNERuntimeORT: Available graphics and compute adapters:
+[2026.12.16-07.00.34:040][  0]LogNNERuntimeORT: Selecting NPU adapter: NVIDIA GeForce RTX 3080
+[2026.12.16-07.00.34:062][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.12.16-07.00.34:063][  0]LogMetaSound: MetaSound Engine Initialized
+[2026.12.16-07.00.34:073][  0]LogAndroidPermission: UAndroidPermissionCallbackProxy::GetInstance
+[2026.12.16-07.00.34:087][  0]LogUObjectArray: 29796 objects as part of root set at end of initial load.
+[2026.12.16-07.00.34:087][  0]LogUObjectArray: 4 objects are not in the root set, but can never be destroyed because they are in the DisregardForGC set.
+[2026.12.16-07.00.34:087][  0]LogUObjectArray: CloseDisregardForGC: 29796/29796 objects in disregard for GC pool
+[2026.12.16-07.00.34:351][  0]LogEngine: Initializing Engine...
+[2026.12.16-07.00.34:375][  0]LogNetVersion: Set ProjectVersion to 0.03. Version Checksum will be recalculated on next use.
+[2026.12.16-07.00.34:375][  0]LogInit: Texture streaming: Enabled
+[2026.12.16-07.00.34:376][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.12.16-07.00.35:030][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world Untitled
+[2026.12.16-07.00.35:035][  0]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.12.16-07.00.35:035][  0]LogInit: Display: Game Engine Initialized.
+[2026.12.16-07.00.35:036][  0]LogNNEDenoiser: Ray Tracing is not enabled, therefore NNEDenoiser is not registered!
+[2026.12.16-07.00.35:043][  0]LogInit: Display: Starting Game.
+[2026.12.16-07.00.35:043][  0]LogGlobalStatus: UEngine::Browse Started Browse: "/Game/Maps/L12?Name=Player?WadLoad=NativeWadCampaignL12Review"
+[2026.12.16-07.00.35:043][  0]LogNet: Browse: /Game/Maps/L12?Name=Player?WadLoad=NativeWadCampaignL12Review
+[2026.12.16-07.00.35:043][  0]LogLoad: LoadMap: /Game/Maps/L12?Name=Player?WadLoad=NativeWadCampaignL12Review
+[2026.12.16-07.00.35:043][  0]LogWorld: BeginTearingDown for /Temp/Untitled_0
+[2026.12.16-07.00.35:043][  0]LogWorld: UWorld::CleanupWorld for Untitled, bSessionEnded=true, bCleanupResources=true
+[2026.12.16-07.00.35:044][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.16-07.00.35:049][  0]LogUObjectHash: Compacting FUObjectHashTables data took   0.70ms
+[2026.12.16-07.00.35:235][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world L12
+[2026.12.16-07.00.35:238][  0]LogLoad: Game class is 'NativeWadGameMode'
+[2026.12.16-07.00.35:318][  0]LogWorld: Bringing World /Game/Maps/L12.L12 up for play (max tick rate 0) at 2026.12.16-01.00.35
+[2026.12.16-07.00.35:322][  0]LogWorld: Bringing up level for play took: 0.083811
+[2026.12.16-07.00.35:329][  0]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.16-07.00.35:333][  0]LogLoad: Took 0.290573 seconds to LoadMap(/Game/Maps/L12)
+[2026.12.16-07.00.35:334][  0]LogGlobalStatus: UEngine::LoadMap Load map complete /Game/Maps/L12
+[2026.12.16-07.00.35:354][  0]LogSlate: Took 0.000624 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' (155K)
+[2026.12.16-07.00.35:355][  0]LogRHI: Display: ShaderPipelineCache: Paused Batching. 1
+[2026.12.16-07.00.35:355][  0]LogPakFile: AllPaks IndexSizes: DirectoryHashSize=32, PathHashSize=16, EntriesSize=32752, DirTreeIndexSize=174432, TotalSize=207232
+[2026.12.16-07.00.35:355][  0]LogRHI: Display: ShaderPipelineCache: Resumed Batching. 0
+[2026.12.16-07.00.35:355][  0]LogRHI: Display: ShaderPipelineCache: Batching Resumed.
+[2026.12.16-07.00.35:401][  0]LogInit: Display: Engine is initialized. Leaving FEngineLoop::Init()
+[2026.12.16-07.00.35:401][  0]LogLoad: (Engine Initialization) Total time: 4.29 seconds
+[2026.12.16-07.00.35:401][  0]LogInit: Adding external input plugin.
+[2026.12.16-07.00.35:407][  0]LogTemp: Display: Initialized cached source support for117 authored pickups from263 solid scenery records.
+[2026.12.16-07.00.35:409][  0]LogContentStreaming: Texture pool size now 1000 MB
+[2026.12.16-07.00.35:409][  0]LogCsvProfiler: Display: Metadata set : streamingpoolsizemb="1000"
+[2026.12.16-07.00.35:412][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.16-07.00.35:515][  0]LogRHI: Display: Encountered a new graphics PSO: 160219027
+[2026.12.16-07.00.35:515][  0]LogRHI: Display: Encountered a new graphics PSO: 705690822
+[2026.12.16-07.00.35:515][  0]LogRHI: Display: Encountered a new graphics PSO: 4244327328
+[2026.12.16-07.00.35:515][  0]LogRHI: Display: Encountered a new graphics PSO: 1813214286
+[2026.12.16-07.00.35:516][  0]LogRHI: Display: Encountered a new graphics PSO: 2658227933
+[2026.12.16-07.00.35:516][  0]LogRHI: Display: Encountered a new graphics PSO: 3824476886
+[2026.12.16-07.00.35:516][  0]LogRHI: Display: Encountered a new graphics PSO: 3283202619
+[2026.12.16-07.00.35:516][  0]LogRHI: Display: Encountered a new graphics PSO: 834665915
+[2026.12.16-07.00.35:516][  0]LogRHI: Display: Encountered a new graphics PSO: 1638372711
+[2026.12.16-07.00.35:516][  0]LogRHI: Display: Encountered a new graphics PSO: 3998340595
+[2026.12.16-07.00.35:516][  0]LogRHI: Display: Encountered a new graphics PSO: 2681323088
+[2026.12.16-07.00.35:516][  0]LogRHI: Display: Encountered a new graphics PSO: 4208628807
+[2026.12.16-07.00.35:517][  0]LogRHI: Display: Encountered a new graphics PSO: 2110643698
+[2026.12.16-07.00.35:517][  0]LogRHI: Display: Encountered a new graphics PSO: 147391968
+[2026.12.16-07.00.35:517][  0]LogRHI: Display: Encountered a new graphics PSO: 2336378202
+[2026.12.16-07.00.35:517][  0]LogRHI: Display: Encountered a new graphics PSO: 4087366115
+[2026.12.16-07.00.35:517][  0]LogRHI: Display: Encountered a new graphics PSO: 1004208946
+[2026.12.16-07.00.35:518][  0]LogRHI: Display: Encountered a new graphics PSO: 3540805760
+[2026.12.16-07.00.35:518][  0]LogRHI: Display: Encountered a new graphics PSO: 482174781
+[2026.12.16-07.00.35:519][  0]LogRHI: Display: Encountered a new graphics PSO: 2917786177
+[2026.12.16-07.00.35:519][  0]LogRHI: Display: Encountered a new graphics PSO: 877799743
+[2026.12.16-07.00.35:519][  0]LogRHI: Display: Encountered a new graphics PSO: 4109891773
+[2026.12.16-07.00.35:520][  0]LogRHI: Display: Encountered a new graphics PSO: 4251240980
+[2026.12.16-07.00.35:520][  0]LogRHI: Display: Encountered a new graphics PSO: 845140217
+[2026.12.16-07.00.35:520][  0]LogRHI: Display: Encountered a new graphics PSO: 2567597411
+[2026.12.16-07.00.35:521][  0]LogRHI: Display: Encountered a new graphics PSO: 3642771862
+[2026.12.16-07.00.35:522][  0]LogRHI: Display: Encountered a new graphics PSO: 951714545
+[2026.12.16-07.00.35:588][  0]LogRHI: Display: Encountered a new graphics PSO: 1159554010
+[2026.12.16-07.00.36:183][  0]LogSlate: Slate font cache was flushed
+[2026.12.16-07.00.36:183][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.16-07.00.36:184][  0]t.MaxFPS = "60"
+[2026.12.16-07.00.36:184][  0]LogTemp: Display: Enabled named controller tactics for an isolated earned-checkpoint diagnostic only; this run does not prove campaign continuity.
+[2026.12.16-07.00.36:186][  0]LogTrace: Display: Control listening on port 1985
+[2026.12.16-07.00.36:207][  1]LogTemp: Display: Restored WAD checkpoint in /Game/Maps/L12.
+[2026.12.16-07.00.36:256][  1]LogSlate: Took 0.000492 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' (155K)
+[2026.12.16-07.00.36:261][  1]LogTemp: Display: Verified L12's original fifty summon owners; 0 released and all remaining owners valid.
+[2026.12.16-07.00.36:274][  2]LogRHI: Display: Encountered a new graphics PSO: 870707484
+[2026.12.16-07.00.36:274][  2]LogRHI: Display: Encountered a new graphics PSO: 980861877
+[2026.12.16-07.00.36:274][  2]LogRHI: Display: Encountered a new graphics PSO: 4115519832
+[2026.12.16-07.00.36:274][  2]LogRHI: Display: Encountered a new graphics PSO: 1578656962
+[2026.12.16-07.00.36:274][  2]LogRHI: Display: Encountered a new graphics PSO: 4138595354
+[2026.12.16-07.00.36:274][  2]LogRHI: Display: Encountered a new graphics PSO: 4241033875
+[2026.12.16-07.00.36:274][  2]LogRHI: Display: Encountered a new graphics PSO: 337535265
+[2026.12.16-07.00.36:274][  2]LogRHI: Display: Encountered a new graphics PSO: 3685707420
+[2026.12.16-07.00.36:274][  2]LogRHI: Display: Encountered a new graphics PSO: 1794894816
+[2026.12.16-07.00.36:274][  2]LogRHI: Display: Encountered a new graphics PSO: 4081066142
+[2026.12.16-07.00.37:595][ 79]LogRHI: Display: Encountered a new graphics PSO: 2128705413
+[2026.12.16-07.00.55:543][155]LogTemp: Display: L12 Walk 6 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 499 at 138.2 units; continuing the original route between casts, no kill claimed. HP 3950, MP 5518.
+[2026.12.16-07.00.55:556][156]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.00.55:556][156]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.00.55:557][156]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.00.55:569][157]LogRHI: Display: Encountered a new graphics PSO: 1063930896
+[2026.12.16-07.00.55:570][157]LogRHI: Display: Encountered a new graphics PSO: 700642516
+[2026.12.16-07.00.58:810][351]LogTemp: Display: L12 Walk 7 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 499 at 389.5 units; continuing the original route between casts, no kill claimed. HP 3950, MP 5418.
+[2026.12.16-07.00.58:823][352]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.00.58:823][352]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.00.58:923][358]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.01.12:424][168]LogTemp: Display: Collected WAD item type 317. Count 1.
+[2026.12.16-07.01.12:429][168]LogTemp: Display: Verified the original L12 Cleric Rune 9.
+[2026.12.16-07.01.16:343][403]LogTemp: Display: WAD activity changed mana from 5570 to 5270 (authored drain 300).
+[2026.12.16-07.01.17:675][483]LogTemp: Display: Collected WAD item type 257. Count 1.
+[2026.12.16-07.01.17:681][483]LogTemp: Display: Verified the original L12 key.
+[2026.12.16-07.01.30:885][275]LogTemp: Display: L12 Walk 37 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 497 at 996.2 units; continuing the original route between casts, no kill claimed. HP 3680, MP 5570.
+[2026.12.16-07.01.30:895][276]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.01.30:895][276]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.01.31:163][292]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.01.32:165][352]LogTemp: Display: L12 Walk 37 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 498 at 189.8 units; continuing the original route between casts, no kill claimed. HP 3680, MP 5470.
+[2026.12.16-07.01.32:178][353]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.01.32:178][353]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.01.32:212][355]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.01.33:882][455]LogTemp: Display: L12 Walk 37 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 497 at 473.2 units; continuing the original route between casts, no kill claimed. HP 3386, MP 5370.
+[2026.12.16-07.01.33:895][456]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.01.33:895][456]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.01.34:014][463]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.01.35:816][571]LogTemp: Display: L12 Walk 38 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 498 at 627.4 units; continuing the original route between casts, no kill claimed. HP 3138, MP 5570.
+[2026.12.16-07.01.35:830][572]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.01.35:830][572]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.01.35:996][582]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.01.36:883][635]LogTemp: Display: L12 Walk 38 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 497 at 216.7 units; continuing the original route between casts, no kill claimed. HP 2942, MP 5470.
+[2026.12.16-07.01.36:896][636]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.01.36:896][636]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.01.36:947][639]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.01.40:419][847]LogTemp: Display: L12 Walk 41 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 496 at 405.5 units; continuing the original route between casts, no kill claimed. HP 2942, MP 5370.
+[2026.12.16-07.01.40:431][848]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.01.40:431][848]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.01.40:532][854]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.01.42:102][948]LogTemp: Display: L12 Walk 43 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 495 at 204.8 units; continuing the original route between casts, no kill claimed. HP 2750, MP 5570.
+[2026.12.16-07.01.42:114][949]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.01.42:114][949]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.01.42:165][952]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.01.42:530][974]LogTemp: Display: Collected WAD item type 801. Count 7.
+[2026.12.16-07.01.42:535][974]LogTemp: Display: Verified L12's healing potion before the key door.
+[2026.12.16-07.01.45:112][127]LogTemp: Display: L12 Walk 49 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 495 at 109.4 units; continuing the original route between casts, no kill claimed. HP 2162, MP 5470.
+[2026.12.16-07.01.45:130][128]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.01.45:130][128]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.01.45:148][129]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.01.45:909][171]LogTemp: Display: Ran imported WAD script activity 1.
+[2026.12.16-07.01.46:911][231]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.16-07.01.46:916][231]LogTemp: Display: Verified L12's timed plate raises the passage floor.
+[2026.12.16-07.01.51:436][502]LogTemp: Display: Ran imported WAD script activity 7.
+[2026.12.16-07.01.56:919][831]LogTemp: Display: Ran imported WAD script activity 0.
+[2026.12.16-07.01.59:121][963]LogTemp: Display: Ran imported WAD script activity 5.
+[2026.12.16-07.02.02:124][143]LogTemp: Display: Verified L12's lower corridor opens the descent.
+[2026.12.16-07.02.17:525][ 67]LogTemp: Display: Ran imported WAD script activity 12.
+[2026.12.16-07.02.19:025][157]LogTemp: Display: Launched WAD script missile 4005 from X=-2727.000 Y=3606.000 Z=-550.000.
+[2026.12.16-07.02.19:358][177]LogTemp: Display: WAD spell feedback sound9102 volume255 area1 bytes12987.
+[2026.12.16-07.02.25:891][569]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.16-07.02.25:907][570]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.16-07.02.25:924][571]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.16-07.02.25:924][571]LogTemp: Display: Cast Insulate for 1000 mana.
+[2026.12.16-07.02.28:441][722]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.16-07.02.28:442][722]LogTemp: Display: Cast Rejuvenate. Mana 3445 -> 2445, health 1060 -> 1560.
+[2026.12.16-07.02.28:458][723]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.16-07.02.28:458][723]LogTemp: Display: Cast Rejuvenate. Mana 2445 -> 1445, health 1560 -> 2060.
+[2026.12.16-07.02.28:514][726]LogTemp: Display: L12 Walk 97 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 969.1 units; continuing the original route between casts, no kill claimed. HP 2060, MP 1395.
+[2026.12.16-07.02.28:526][727]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.28:526][727]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.28:777][742]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.30:394][839]LogTemp: Display: Ran imported WAD script activity 11.
+[2026.12.16-07.02.30:395][839]LogTemp: Display: Launched WAD script missile 4016 from X=-3450.000 Y=3607.000 Z=-630.000.
+[2026.12.16-07.02.30:697][857]LogTemp: Display: L12 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 581 at 76.0 units; continuing the original route between casts, no kill claimed. HP 2068, MP 1624.
+[2026.12.16-07.02.30:710][858]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.30:710][858]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.30:713][858]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.31:448][902]LogTemp: Display: L12 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 580 at 114.8 units; continuing the original route between casts, no kill claimed. HP 2068, MP 1524.
+[2026.12.16-07.02.31:460][903]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.31:460][903]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.31:478][904]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.31:897][929]LogTemp: Display: Launched WAD script missile 4005 from X=-2802.000 Y=3686.000 Z=-630.000.
+[2026.12.16-07.02.31:897][929]LogTemp: Display: Launched WAD script missile 4005 from X=-2802.000 Y=3523.000 Z=-630.000.
+[2026.12.16-07.02.31:931][931]LogTemp: Display: Exiguus combat: boss health 10000, player health 2068, distance 127.3. Player V(X=-3359.26, Y=3603.06, Z=-570.85), boss V(X=-3486.52, Y=3602.03, Z=-537.74), ready item 0, weapon -1.
+[2026.12.16-07.02.31:931][931]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.16-07.02.31:931][931]LogTemp: Display: Campaign combat resources: map 12, point 98, mana 1424, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-07.02.31:933][931]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3423.264 Y=3603.063.
+[2026.12.16-07.02.31:933][931]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.02.31:933][931]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.02.31:933][931]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.02.31:933][931]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.02.31:933][931]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.02.31:933][931]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.02.31:933][931]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.02.31:949][932]LogTemp: Display: L12 Walk 98 retraces 1 recorded grounded combat samples from V(X=-3359.82, Y=3603.06, Z=-570.85) toward V(X=-3359.26, Y=3603.06, Z=-570.85); pending goal V(X=-3520.00, Y=3600.00).
+[2026.12.16-07.02.32:199][947]LogTemp: Display: L12 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 75.6 units; continuing the original route between casts, no kill claimed. HP 2068, MP 1424.
+[2026.12.16-07.02.32:210][948]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.32:210][948]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.32:212][948]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.32:215][948]LogTemp: Display: L12 Walk 98 retraces 14 recorded grounded combat samples from V(X=-3394.70, Y=3603.06, Z=-570.85) toward V(X=-3394.70, Y=3603.06, Z=-570.85); pending goal V(X=-3520.00, Y=3600.00).
+[2026.12.16-07.02.32:947][992]LogTemp: Display: L12 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 80 at 393.4 units; continuing the original route between casts, no kill claimed. HP 2068, MP 1324.
+[2026.12.16-07.02.32:960][993]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.32:960][993]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.33:061][999]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.33:196][  7]LogTemp: Display: WAD melee hit: raw damage 251, critical=0.
+[2026.12.16-07.02.33:548][ 28]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3359.826 Y=3603.239.
+[2026.12.16-07.02.33:697][ 37]LogTemp: Display: L12 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 581 at 30.1 units; continuing the original route between casts, no kill claimed. HP 2068, MP 1224.
+[2026.12.16-07.02.33:709][ 38]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.33:710][ 38]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.33:712][ 38]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.33:882][ 48]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3381.779 Y=3603.167.
+[2026.12.16-07.02.34:095][ 61]LogTemp: Display: WAD melee hit: raw damage 278, critical=1.
+[2026.12.16-07.02.34:448][ 82]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3401.043 Y=3603.106.
+[2026.12.16-07.02.34:814][104]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3426.165 Y=3602.969.
+[2026.12.16-07.02.34:996][115]LogTemp: Display: WAD melee hit: raw damage 133, critical=0.
+[2026.12.16-07.02.35:331][135]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3442.854 Y=3602.914.
+[2026.12.16-07.02.35:698][157]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3467.963 Y=3602.722.
+[2026.12.16-07.02.35:781][162]LogTemp: Display: L12 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 78.5 units; continuing the original route between casts, no kill claimed. HP 2076, MP 1453.
+[2026.12.16-07.02.35:793][163]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.35:794][163]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.35:795][163]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.35:799][163]LogTemp: Display: L12 Walk 98 retraces 52 recorded grounded combat samples from V(X=-3458.35, Y=3602.72, Z=-570.85) toward V(X=-3458.35, Y=3602.72, Z=-570.85); pending goal V(X=-3520.00, Y=3600.00).
+[2026.12.16-07.02.35:896][169]LogTemp: Display: WAD melee hit: raw damage 255, critical=0.
+[2026.12.16-07.02.35:933][171]LogTemp: Display: L12 Walk 98 return collision: from V(X=-3456.07, Y=3602.74, Z=-570.85) tail V(X=-3445.40, Y=3602.82, Z=-570.85) distance 10.67; hit NativeWadGuardian_24 component CollisionCylinder at V(X=-3443.34, Y=3602.89, Z=-566.24), hit distance 2.73, velocity V(0), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.16-07.02.35:933][171]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(0), capsule 10.00/27.00.
+[2026.12.16-07.02.35:933][171]LogTemp: Display: Return full tail to V(X=-3445.40, Y=3602.82, Z=-570.85): hit NativeWadGuardian_24 component CollisionCylinder distance 2.733 penetrating 0 depth 0.000, point V(X=-3443.34, Y=3602.89, Z=-566.24) normal V(X=-1.00, Y=-0.01), center V(X=-3428.34, Y=3603.08, Z=-560.00) extent V(X=18.27, Y=18.27, Z=38.00).
+[2026.12.16-07.02.35:933][171]LogTemp: Display: Return full ahead to V(X=-3424.07, Y=3603.00, Z=-570.85): hit NativeWadGuardian_24 component CollisionCylinder distance 2.733 penetrating 0 depth 0.000, point V(X=-3443.34, Y=3602.89, Z=-566.24) normal V(X=-1.00, Y=-0.01), center V(X=-3428.34, Y=3603.08, Z=-560.00) extent V(X=18.27, Y=18.27, Z=38.00).
+[2026.12.16-07.02.35:933][171]LogTemp: Display: Return full goal to V(X=-3520.00, Y=3600.00, Z=-570.85): hit NativeWadLevel_0 component BoxComponent_100 distance 7.688 penetrating 0 depth 0.000, point V(X=-3473.75, Y=3602.41, Z=-584.00) normal V(X=1.00, Y=0.00), center V(X=-3474.00, Y=3600.00, Z=-592.00) extent V(X=0.25, Y=48.00, Z=8.00).
+[2026.12.16-07.02.35:933][171]LogTemp: Display: L12 Walk 98 fights physically blocking return creature NativeWadGuardian_24, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.16-07.02.35:933][171]LogTemp: Display: L12 Walk 98 retrace interrupted by actual close attacker NativeWadGuardian_24; recording its walked branch.
+[2026.12.16-07.02.36:698][217]LogTemp: Display: L12 Walk 98 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 581 at 52.9 units; continuing the original route between casts, no kill claimed. HP 2076, MP 1353.
+[2026.12.16-07.02.36:711][218]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.36:711][218]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.36:713][218]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.36:715][218]LogTemp: Display: L12 Walk 98 safely rejoins the same pending goal from V(X=-3514.58, Y=3590.79, Z=-554.95); discarding 70 combat samples without advancing the objective.
+[2026.12.16-07.02.36:796][223]LogTemp: Display: WAD melee hit: raw damage 184, critical=0.
+[2026.12.16-07.02.37:081][240]LogTemp: Display: Exiguus combat: boss health 9154, player health 2076, distance 72.8. Player V(X=-3532.10, Y=3597.42, Z=-540.60), boss V(X=-3604.70, Y=3602.82, Z=-506.10), ready item 201, weapon 201.
+[2026.12.16-07.02.37:081][241]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_0. Strafe 0.
+[2026.12.16-07.02.37:082][241]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 1253, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-07.02.37:100][241]LogTemp: Display: L12 Walk 99 retraces 1 recorded grounded combat samples from V(X=-3532.18, Y=3597.45, Z=-540.60) toward V(X=-3532.10, Y=3597.42, Z=-540.60); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.16-07.02.37:182][246]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3548.184 Y=3597.452.
+[2026.12.16-07.02.37:650][274]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3578.707 Y=3597.809.
+[2026.12.16-07.02.37:696][277]LogTemp: Display: WAD melee hit: raw damage 158, critical=0.
+[2026.12.16-07.02.38:068][299]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3590.135 Y=3597.826.
+[2026.12.16-07.02.38:299][313]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 79 at 452.4 units; continuing the original route between casts, no kill claimed. HP 2076, MP 1253.
+[2026.12.16-07.02.38:311][314]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.38:311][314]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.38:329][315]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.38:532][327]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3620.788 Y=3598.381.
+[2026.12.16-07.02.38:597][331]LogTemp: Display: WAD melee hit: raw damage 205, critical=0.
+[2026.12.16-07.02.38:950][352]LogTemp: Display: L12 pursuit follows 1 checked walking points around the blocked melee line, next X=-3632.218 Y=3598.406.
+[2026.12.16-07.02.39:166][365]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.02.39:167][365]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.02.39:167][365]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.02.39:167][365]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.02.39:167][365]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.02.39:167][365]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.02.39:167][365]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.02.39:167][365]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.02.39:194][367]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.16-07.02.39:194][367]LogTemp: Display: Used WAD item 801. Health 1880 -> 3950, food 357 -> 357.
+[2026.12.16-07.02.39:199][367]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.02.39:199][368]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.02.39:199][368]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.02.39:199][368]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.02.39:384][378]LogTemp: Display: L12 Walk 99 retraces 42 recorded grounded combat samples from V(X=-3628.32, Y=3598.43, Z=-522.88) toward V(X=-3628.32, Y=3598.43, Z=-522.88); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.16-07.02.39:496][385]LogTemp: Display: WAD melee hit: raw damage 360, critical=1.
+[2026.12.16-07.02.39:728][399]LogTemp: Display: WAD generator 1000 released Electric Skeleton (1/50).
+[2026.12.16-07.02.41:784][522]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 0 at 25.3 units; continuing the original route between casts, no kill claimed. HP 3950, MP 1482.
+[2026.12.16-07.02.41:795][523]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.41:795][523]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.41:797][523]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.42:016][536]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3582.03, Y=3597.89, Z=-538.85) tail V(X=-3571.32, Y=3597.83, Z=-538.95) distance 10.71; hit NativeWadGuardian_24 component CollisionCylinder at V(X=-3569.04, Y=3597.79, Z=-534.20), hit distance 2.99, velocity V(0), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.16-07.02.42:016][536]LogTemp: Display: Return movement support Sector_017_Floor on NativeWadLevel_0, friction 2, max speed 190.00, acceleration V(0), capsule 10.00/27.00.
+[2026.12.16-07.02.42:016][536]LogTemp: Display: Return full tail to V(X=-3571.32, Y=3597.83, Z=-538.85): hit NativeWadGuardian_24 component CollisionCylinder distance 2.988 penetrating 0 depth 0.000, point V(X=-3569.04, Y=3597.79, Z=-534.18) normal V(X=-1.00, Y=0.01), center V(X=-3554.04, Y=3597.66, Z=-527.87) extent V(X=19.89, Y=19.89, Z=38.00).
+[2026.12.16-07.02.42:016][536]LogTemp: Display: Return full ahead to V(X=-3550.03, Y=3597.71, Z=-538.85): hit NativeWadGuardian_24 component CollisionCylinder distance 2.988 penetrating 0 depth 0.000, point V(X=-3569.04, Y=3597.79, Z=-534.18) normal V(X=-1.00, Y=0.01), center V(X=-3554.04, Y=3597.66, Z=-527.87) extent V(X=19.89, Y=19.89, Z=38.00).
+[2026.12.16-07.02.42:016][536]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-538.85): hit NativeWadGuardian_112 component CollisionCylinder distance 0.121 penetrating 0 depth 0.000, point V(X=-3592.12, Y=3598.53, Z=-527.37) normal V(X=1.00, Y=-0.06), center V(X=-3607.10, Y=3599.40, Z=-511.85) extent V(X=18.38, Y=18.38, Z=38.00).
+[2026.12.16-07.02.42:016][536]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_24, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.16-07.02.42:016][536]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_24; recording its walked branch.
+[2026.12.16-07.02.42:083][540]LogTemp: Display: Electric Skeleton combat: boss health 2429, player health 3950, distance 28.1. Player V(X=-3582.13, Y=3597.87, Z=-538.85), boss V(X=-3554.04, Y=3597.66, Z=-514.57), ready item 201, weapon 201.
+[2026.12.16-07.02.42:083][540]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_24. Strafe 0.
+[2026.12.16-07.02.42:083][540]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 1382, runes [25], inventory open 0, blocking enemy NativeWadGuardian_24.
+[2026.12.16-07.02.42:164][545]LogTemp: Display: WAD melee hit: raw damage 151, critical=0.
+[2026.12.16-07.02.42:532][567]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 79 at 449.5 units; continuing the original route between casts, no kill claimed. HP 3950, MP 1382.
+[2026.12.16-07.02.42:544][568]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.42:545][568]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.42:562][569]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.43:064][599]LogTemp: Display: WAD melee hit: raw damage 246, critical=0.
+[2026.12.16-07.02.43:283][612]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 174.5 units; continuing the original route between casts, no kill claimed. HP 3950, MP 1282.
+[2026.12.16-07.02.43:295][613]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.43:295][613]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.43:297][613]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.43:963][653]LogTemp: Display: WAD melee hit: raw damage 141, critical=0.
+[2026.12.16-07.02.44:864][707]LogTemp: Display: WAD melee hit: raw damage 168, critical=0.
+[2026.12.16-07.02.45:764][761]LogTemp: Display: WAD melee hit: raw damage 188, critical=0.
+[2026.12.16-07.02.46:129][783]LogTemp: Display: WAD generator 1000 released Electric Skeleton (2/50).
+[2026.12.16-07.02.46:665][815]LogTemp: Display: WAD melee hit: raw damage 326, critical=1.
+[2026.12.16-07.02.47:085][840]LogTemp: Display: Electric Skeleton combat: boss health 1244, player health 3264, distance 43.9. Player V(X=-3593.25, Y=3577.99, Z=-527.72), boss V(X=-3554.04, Y=3597.66, Z=-514.57), ready item 201, weapon 201.
+[2026.12.16-07.02.47:085][840]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_24. Strafe 0.
+[2026.12.16-07.02.47:085][840]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 1182, runes [25], inventory open 0, blocking enemy NativeWadGuardian_24.
+[2026.12.16-07.02.47:565][869]LogTemp: Display: WAD melee hit: raw damage 149, critical=0.
+[2026.12.16-07.02.47:783][882]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 0 at 25.4 units; continuing the original route between casts, no kill claimed. HP 2978, MP 1511.
+[2026.12.16-07.02.47:796][883]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.47:796][883]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.47:798][883]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.48:465][923]LogTemp: Display: WAD melee hit: raw damage 242, critical=0.
+[2026.12.16-07.02.48:535][927]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 581 at 51.6 units; continuing the original route between casts, no kill claimed. HP 2978, MP 1411.
+[2026.12.16-07.02.48:547][928]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.48:547][928]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.48:549][928]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.48:552][928]LogTemp: Display: L12 Walk 99 retraces 48 recorded grounded combat samples from V(X=-3634.81, Y=3556.63, Z=-523.08) toward V(X=-3633.92, Y=3557.72, Z=-523.08); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.16-07.02.48:833][945]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3631.45, Y=3558.51, Z=-523.08) tail V(X=-3622.76, Y=3563.18, Z=-523.08) distance 9.87; hit NativeWadGuardian_112 component CollisionCylinder at V(X=-3625.67, Y=3567.24, Z=-518.31), hit distance 0.54, velocity V(0), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.16-07.02.48:833][945]LogTemp: Display: Return movement support Sector_018_Floor on NativeWadLevel_0, friction 2, max speed 190.00, acceleration V(0), capsule 10.00/27.00.
+[2026.12.16-07.02.48:833][945]LogTemp: Display: Return full tail to V(X=-3622.76, Y=3563.18, Z=-523.08): hit NativeWadGuardian_112 component CollisionCylinder distance 0.537 penetrating 0 depth 0.000, point V(X=-3625.67, Y=3567.24, Z=-518.31) normal V(X=-0.53, Y=-0.85), center V(X=-3617.71, Y=3579.96, Z=-511.85) extent V(X=20.07, Y=20.07, Z=38.00).
+[2026.12.16-07.02.48:833][945]LogTemp: Display: Return full ahead to V(X=-3603.27, Y=3573.67, Z=-523.08): hit NativeWadGuardian_112 component CollisionCylinder distance 0.537 penetrating 0 depth 0.000, point V(X=-3625.67, Y=3567.24, Z=-518.31) normal V(X=-0.53, Y=-0.85), center V(X=-3617.71, Y=3579.96, Z=-511.85) extent V(X=20.07, Y=20.07, Z=38.00).
+[2026.12.16-07.02.48:833][945]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-523.08): hit NativeWadGuardian_112 component CollisionCylinder distance 1.719 penetrating 0 depth 0.000, point V(X=-3626.61, Y=3567.88, Z=-518.31) normal V(X=-0.59, Y=-0.81), center V(X=-3617.71, Y=3579.96, Z=-511.85) extent V(X=20.07, Y=20.07, Z=38.00).
+[2026.12.16-07.02.48:833][945]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_112, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.16-07.02.48:834][945]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_112; recording its walked branch.
+[2026.12.16-07.02.49:284][972]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 1 at 265.6 units; continuing the original route between casts, no kill claimed. HP 2978, MP 1311.
+[2026.12.16-07.02.49:296][973]LogTemp: Display: WAD spell feedback sound2013 volume255 area0 bytes2249.
+[2026.12.16-07.02.49:366][977]LogTemp: Display: WAD melee hit: raw damage 374, critical=1.
+[2026.12.16-07.02.50:035][ 17]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Exiguus at 351.2 units; continuing the original route between casts, no kill claimed. HP 2684, MP 1261.
+[2026.12.16-07.02.50:047][ 18]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.50:047][ 18]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.50:115][ 22]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.50:266][ 31]LogTemp: Display: WAD melee hit: raw damage 235, critical=0.
+[2026.12.16-07.02.50:551][ 48]LogTemp: Display: L12 Walk 99 retraces 75 recorded grounded combat samples from V(X=-3620.88, Y=3495.03, Z=-523.08) toward V(X=-3620.88, Y=3495.03, Z=-523.08); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.16-07.02.51:000][ 75]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3626.59, Y=3499.30, Z=-523.08) tail V(X=-3635.74, Y=3506.46, Z=-523.08) distance 11.62; hit NativeWadGuardian_24 component CollisionCylinder at V(X=-3625.61, Y=3509.92, Z=-518.39), hit distance 1.34, velocity V(0), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.16-07.02.51:000][ 75]LogTemp: Display: Return movement support Sector_018_Floor on NativeWadLevel_0, friction 2, max speed 190.00, acceleration V(0), capsule 10.00/27.00.
+[2026.12.16-07.02.51:000][ 75]LogTemp: Display: Return full tail to V(X=-3635.74, Y=3506.46, Z=-523.08): hit NativeWadGuardian_24 component CollisionCylinder distance 1.338 penetrating 0 depth 0.000, point V(X=-3625.61, Y=3509.92, Z=-518.39) normal V(X=-0.20, Y=-0.98), center V(X=-3622.55, Y=3524.60, Z=-512.04) extent V(X=21.14, Y=21.14, Z=38.00).
+[2026.12.16-07.02.51:000][ 75]LogTemp: Display: Return full ahead to V(X=-3651.80, Y=3519.01, Z=-523.08): hit NativeWadGuardian_24 component CollisionCylinder distance 1.338 penetrating 0 depth 0.000, point V(X=-3625.61, Y=3509.92, Z=-518.39) normal V(X=-0.20, Y=-0.98), center V(X=-3622.55, Y=3524.60, Z=-512.04) extent V(X=21.14, Y=21.14, Z=38.00).
+[2026.12.16-07.02.51:000][ 75]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-523.08): hit NativeWadGuardian_24 component CollisionCylinder distance 0.802 penetrating 0 depth 0.000, point V(X=-3625.22, Y=3509.84, Z=-518.39) normal V(X=-0.18, Y=-0.98), center V(X=-3622.55, Y=3524.60, Z=-512.04) extent V(X=21.14, Y=21.14, Z=38.00).
+[2026.12.16-07.02.51:000][ 75]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_24, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.16-07.02.51:000][ 75]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_24; recording its walked branch.
+[2026.12.16-07.02.51:166][ 85]LogTemp: Display: WAD melee hit: raw damage 213, critical=0.
+[2026.12.16-07.02.52:066][139]LogTemp: Display: WAD melee hit: raw damage 138, critical=0.
+[2026.12.16-07.02.52:086][140]LogTemp: Display: Electric Skeleton combat: boss health 537, player health 2684, distance 38.0. Player V(X=-3588.59, Y=3456.05, Z=-544.93), boss V(X=-3609.72, Y=3487.59, Z=-498.74), ready item 201, weapon 201.
+[2026.12.16-07.02.52:086][140]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_24. Strafe 0.
+[2026.12.16-07.02.52:086][140]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 1161, runes [25], inventory open 0, blocking enemy NativeWadGuardian_24.
+[2026.12.16-07.02.52:102][141]LogTemp: Display: L12 Walk 99 retraces 93 recorded grounded combat samples from V(X=-3586.65, Y=3453.55, Z=-570.85) toward V(X=-3586.65, Y=3453.55, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.16-07.02.52:252][150]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_24; recording its walked branch.
+[2026.12.16-07.02.52:335][155]LogTemp: Display: L12 Walk 99 retraces 93 recorded grounded combat samples from V(X=-3588.06, Y=3454.43, Z=-570.85) toward V(X=-3588.06, Y=3454.43, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.16-07.02.52:435][161]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_24; recording its walked branch.
+[2026.12.16-07.02.52:520][166]LogTemp: Display: L12 Walk 99 retraces 93 recorded grounded combat samples from V(X=-3588.12, Y=3454.00, Z=-570.85) toward V(X=-3588.12, Y=3454.00, Z=-570.85); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.16-07.02.53:118][202]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3587.55, Y=3455.93, Z=-570.85) tail V(X=-3593.85, Y=3462.35, Z=-526.72) distance 8.99; hit NativeWadLevel_0 component BoxComponent_103 at V(X=-3594.63, Y=3463.02, Z=-568.00), hit distance 0.09, velocity V(X=0.36, Y=0.36), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.16-07.02.53:118][202]LogTemp: Display: Return movement support Sector_022_Floor on NativeWadLevel_0, friction 12, max speed 190.00, acceleration V(X=-1449.21, Y=1447.10), capsule 10.00/27.00.
+[2026.12.16-07.02.53:118][202]LogTemp: Display: Return full tail to V(X=-3593.85, Y=3462.35, Z=-570.85): hit NativeWadLevel_0 component BoxComponent_103 distance 0.019 penetrating 0 depth 0.000, point V(X=-3594.63, Y=3463.02, Z=-568.00) normal V(X=0.71, Y=-0.71), center V(X=-3570.00, Y=3488.00, Z=-584.00) extent V(X=32.18, Y=32.18, Z=16.00).
+[2026.12.16-07.02.53:118][202]LogTemp: Display: Return full ahead to V(X=-3609.97, Y=3478.76, Z=-570.85): hit NativeWadLevel_0 component BoxComponent_103 distance 0.019 penetrating 0 depth 0.000, point V(X=-3594.63, Y=3463.02, Z=-568.00) normal V(X=0.71, Y=-0.71), center V(X=-3570.00, Y=3488.00, Z=-584.00) extent V(X=32.18, Y=32.18, Z=16.00).
+[2026.12.16-07.02.53:118][202]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-570.85): hit NativeWadLevel_0 component BoxComponent_103 distance 0.019 penetrating 0 depth 0.000, point V(X=-3594.63, Y=3463.02, Z=-568.00) normal V(X=0.71, Y=-0.71), center V(X=-3570.00, Y=3488.00, Z=-584.00) extent V(X=32.18, Y=32.18, Z=16.00).
+[2026.12.16-07.02.53:235][209]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_24; recording its walked branch.
+[2026.12.16-07.02.53:252][210]LogTemp: Display: L12 Walk 99 retraces 90 recorded grounded combat samples from V(X=-3587.83, Y=3456.28, Z=-545.97) toward V(X=-3587.68, Y=3456.12, Z=-547.46); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.16-07.02.53:382][218]LogTemp: Display: WAD melee hit: raw damage 152, critical=0.
+[2026.12.16-07.02.53:417][220]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_24; recording its walked branch.
+[2026.12.16-07.02.53:784][242]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 581 at 42.4 units; continuing the original route between casts, no kill claimed. HP 2594, MP 1490.
+[2026.12.16-07.02.53:797][243]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.53:797][243]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.53:801][243]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.53:805][243]LogTemp: Display: L12 Walk 99 retraces 95 recorded grounded combat samples from V(X=-3602.18, Y=3472.96, Z=-523.08) toward V(X=-3602.12, Y=3472.89, Z=-523.08); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.16-07.02.54:534][287]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 1 at 341.3 units; continuing the original route between casts, no kill claimed. HP 2594, MP 1390.
+[2026.12.16-07.02.54:547][288]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.54:547][288]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.54:548][288]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.55:018][316]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_112; recording its walked branch.
+[2026.12.16-07.02.55:166][325]LogTemp: Display: WAD melee hit: raw damage 153, critical=0.
+[2026.12.16-07.02.55:285][332]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 0 at 36.3 units; continuing the original route between casts, no kill claimed. HP 2594, MP 1290.
+[2026.12.16-07.02.55:297][333]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.55:297][333]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.55:299][333]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.02.55:303][333]LogTemp: Display: L12 Walk 99 retraces 84 recorded grounded combat samples from V(X=-3597.26, Y=3465.76, Z=-523.91) toward V(X=-3598.25, Y=3466.75, Z=-523.48); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.16-07.02.55:552][348]LogTemp: Display: L12 Walk 99 return collision: from V(X=-3599.59, Y=3468.25, Z=-523.30) tail V(X=-3611.53, Y=3480.93, Z=-522.85) distance 17.42; hit NativeWadGuardian_112 component CollisionCylinder at V(X=-3610.75, Y=3482.38, Z=-518.31), hit distance 8.06, velocity V(0), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.16-07.02.55:552][348]LogTemp: Display: Return movement support BoxComponent_104 on NativeWadLevel_0, friction 2, max speed 190.00, acceleration V(0), capsule 10.00/27.00.
+[2026.12.16-07.02.55:552][348]LogTemp: Display: Return full tail to V(X=-3611.53, Y=3480.93, Z=-523.30): hit NativeWadGuardian_112 component CollisionCylinder distance 8.055 penetrating 0 depth 0.000, point V(X=-3610.75, Y=3482.38, Z=-518.44) normal V(X=0.56, Y=-0.83), center V(X=-3619.20, Y=3494.77, Z=-511.85) extent V(X=18.19, Y=18.19, Z=38.00).
+[2026.12.16-07.02.55:552][348]LogTemp: Display: Return full ahead to V(X=-3621.52, Y=3491.55, Z=-523.30): hit NativeWadGuardian_112 component CollisionCylinder distance 8.055 penetrating 0 depth 0.000, point V(X=-3610.75, Y=3482.38, Z=-518.44) normal V(X=0.56, Y=-0.83), center V(X=-3619.20, Y=3494.77, Z=-511.85) extent V(X=18.19, Y=18.19, Z=38.00).
+[2026.12.16-07.02.55:552][348]LogTemp: Display: Return full goal to V(X=-3724.00, Y=3670.00, Z=-523.30): hit NativeWadGuardian_112 component CollisionCylinder distance 8.017 penetrating 0 depth 0.000, point V(X=-3609.96, Y=3482.95, Z=-518.44) normal V(X=0.62, Y=-0.79), center V(X=-3619.20, Y=3494.77, Z=-511.85) extent V(X=18.19, Y=18.19, Z=38.00).
+[2026.12.16-07.02.55:552][348]LogTemp: Display: L12 Walk 99 fights physically blocking return creature NativeWadGuardian_112, source type 1025, through ordinary attack inputs; acquisition/optional status does not remove its capsule.
+[2026.12.16-07.02.55:552][348]LogTemp: Display: L12 Walk 99 retrace interrupted by actual close attacker NativeWadGuardian_112; recording its walked branch.
+[2026.12.16-07.02.56:067][379]LogTemp: Display: WAD melee hit: raw damage 380, critical=1.
+[2026.12.16-07.02.56:967][433]LogTemp: Display: WAD melee hit: raw damage 492, critical=1.
+[2026.12.16-07.02.57:086][440]LogTemp: Display: Electric Skeleton combat: boss health 1085, player health 2594, distance 33.1. Player V(X=-3599.60, Y=3468.11, Z=-523.30), boss V(X=-3619.20, Y=3494.77, Z=-498.55), ready item 201, weapon 201.
+[2026.12.16-07.02.57:086][440]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_112. Strafe 0.
+[2026.12.16-07.02.57:086][440]LogTemp: Display: Campaign combat resources: map 12, point 99, mana 1190, runes [25], inventory open 0, blocking enemy NativeWadGuardian_112.
+[2026.12.16-07.02.57:867][487]LogTemp: Display: WAD melee hit: raw damage 140, critical=0.
+[2026.12.16-07.02.58:767][541]LogTemp: Display: WAD melee hit: raw damage 222, critical=0.
+[2026.12.16-07.02.59:668][595]LogTemp: Display: WAD melee hit: raw damage 161, critical=0.
+[2026.12.16-07.02.59:785][602]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 581 at 25.0 units; continuing the original route between casts, no kill claimed. HP 2602, MP 1519.
+[2026.12.16-07.02.59:798][603]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.02.59:798][603]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.02.59:801][603]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.03.00:568][649]LogTemp: Display: WAD melee hit: raw damage 150, critical=0.
+[2026.12.16-07.03.01:468][703]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.16-07.03.01:468][703]LogTemp: Display: WAD melee hit: raw damage 496, critical=1.
+[2026.12.16-07.03.01:470][703]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 1 at 340.0 units; continuing the original route between casts, no kill claimed. HP 2602, MP 1419.
+[2026.12.16-07.03.01:482][704]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.03.01:482][704]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.03.01:484][704]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.03.01:488][704]LogTemp: Display: L12 Walk 99 retraces 80 recorded grounded combat samples from V(X=-3599.60, Y=3468.11, Z=-523.30) toward V(X=-3599.59, Y=3468.25, Z=-523.30); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.16-07.03.03:987][854]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 80 at 564.9 units; continuing the original route between casts, no kill claimed. HP 2602, MP 1319.
+[2026.12.16-07.03.04:000][855]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.03.04:000][855]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.03.04:050][858]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.03.04:738][899]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 1 at 273.0 units; continuing the original route between casts, no kill claimed. HP 2602, MP 1219.
+[2026.12.16-07.03.04:750][900]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.03.04:750][900]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.03.04:817][904]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.03.06:054][978]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 79 at 440.3 units; continuing the original route between casts, no kill claimed. HP 2610, MP 1447.
+[2026.12.16-07.03.06:067][979]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.03.06:067][979]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.03.06:184][986]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.03.06:488][  4]LogTemp: Display: L12 Walk 99 retraces 44 recorded grounded combat samples from V(X=-3635.98, Y=3550.82, Z=-523.04) toward V(X=-3631.45, Y=3558.51, Z=-523.08); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.16-07.03.06:805][ 23]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 581 at 114.4 units; continuing the original route between casts, no kill claimed. HP 2610, MP 1347.
+[2026.12.16-07.03.06:817][ 24]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.03.06:817][ 24]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.03.06:834][ 25]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.03.07:555][ 68]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 80 at 505.4 units; continuing the original route between casts, no kill claimed. HP 2610, MP 1247.
+[2026.12.16-07.03.07:567][ 69]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.03.07:567][ 69]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.03.07:701][ 77]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.03.11:487][304]LogTemp: Display: L12 Walk 99 retraces 7 recorded grounded combat samples from V(X=-3553.68, Y=3597.44, Z=-538.85) toward V(X=-3546.20, Y=3597.48, Z=-538.95); pending goal V(X=-3724.00, Y=3670.00).
+[2026.12.16-07.03.11:788][322]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Exiguus Summon 1 at 336.3 units; continuing the original route between casts, no kill claimed. HP 2520, MP 1475.
+[2026.12.16-07.03.11:801][323]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.03.11:801][323]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.03.11:886][328]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.03.12:822][384]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 80 at 445.4 units; continuing the original route between casts, no kill claimed. HP 2520, MP 1375.
+[2026.12.16-07.03.12:834][385]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.03.12:834][385]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.03.12:852][386]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.03.13:572][429]LogTemp: Display: L12 Walk 99 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 79 at 528.0 units; continuing the original route between casts, no kill claimed. HP 2520, MP 1275.
+[2026.12.16-07.03.13:584][430]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.03.13:584][430]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.03.13:718][438]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.03.13:834][445]LogTemp: Display: WAD generator 1000 released Electric Skeleton (3/50).
+[2026.12.16-07.03.15:038][517]LogTemp: Display: Electric Skeleton combat: boss health 3000, player health 2520, distance 84.3. Player V(X=-3795.44, Y=3671.02, Z=-499.06), boss V(X=-3879.17, Y=3661.57, Z=-450.55), ready item 201, weapon 201.
+[2026.12.16-07.03.15:038][517]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_113. Strafe 0.
+[2026.12.16-07.03.15:038][517]LogTemp: Display: Campaign combat resources: map 12, point 101, mana 1175, runes [25], inventory open 0, blocking enemy None.
+[2026.12.16-07.03.15:055][518]LogTemp: Display: L12 Walk 101 retraces 1 recorded grounded combat samples from V(X=-3795.97, Y=3671.02, Z=-499.06) toward V(X=-3795.44, Y=3671.02, Z=-499.06); pending goal V(X=-3895.00, Y=3671.00).
+[2026.12.16-07.03.15:186][526]LogTemp: Display: WAD melee hit: raw damage 240, critical=0.
+[2026.12.16-07.03.16:001][575]LogTemp: Display: WAD spell feedback sound2015 volume255 area1 bytes10955.
+[2026.12.16-07.03.16:001][575]LogTemp: Display: Cast Insulate for 1000 mana.
+[2026.12.16-07.03.16:153][584]LogTemp: Display: WAD melee hit: raw damage 171, critical=0.
+[2026.12.16-07.03.16:889][628]LogTemp: Display: L12 Walk 101 retraces 1 recorded grounded combat samples from V(X=-3796.52, Y=3670.96, Z=-499.06) toward V(X=-3796.52, Y=3670.96, Z=-499.06); pending goal V(X=-3895.00, Y=3671.00).
+[2026.12.16-07.03.17:053][638]LogTemp: Display: WAD melee hit: raw damage 404, critical=1.
+[2026.12.16-07.03.17:954][692]LogTemp: Display: WAD melee hit: raw damage 221, critical=0.
+[2026.12.16-07.03.18:853][746]LogTemp: Display: WAD melee hit: raw damage 233, critical=0.
+[2026.12.16-07.03.19:754][800]LogTemp: Display: WAD melee hit: raw damage 272, critical=1.
+[2026.12.16-07.03.20:040][817]LogTemp: Display: Electric Skeleton combat: boss health 1891, player health 2430, distance 72.9. Player V(X=-3627.92, Y=3626.10, Z=-522.85), boss V(X=-3698.36, Y=3644.84, Z=-482.33), ready item 201, weapon 201.
+[2026.12.16-07.03.20:040][817]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_114. Strafe 0.
+[2026.12.16-07.03.20:040][817]LogTemp: Display: Campaign combat resources: map 12, point 101, mana 428, runes [589], inventory open 0, blocking enemy NativeWadGuardian_114.
+[2026.12.16-07.03.20:290][832]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.03.20:290][832]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.03.20:290][832]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.03.20:290][832]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.03.20:290][832]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.03.20:290][832]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.03.20:290][832]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.03.20:290][832]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.03.20:318][834]LogTemp: Display: WAD spell feedback sound2012 volume128 area0 bytes16365.
+[2026.12.16-07.03.20:318][834]LogTemp: Display: Used WAD item 362. Health 2332 -> 2332, food 350 -> 350.
+[2026.12.16-07.03.20:375][837]LogTemp: Display: L12 Walk 101 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 581 at 30.0 units; continuing the original route between casts, no kill claimed. HP 2038, MP 2378.
+[2026.12.16-07.03.20:386][838]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.03.20:386][838]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.03.20:387][838]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.03.20:391][838]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.16-07.03.20:391][838]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.16-07.03.20:391][838]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2026.12.16-07.03.20:391][839]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently_IncludingInitialMouseDown
+[2026.12.16-07.03.20:654][854]LogTemp: Display: WAD melee hit: raw damage 462, critical=1.
+[2026.12.16-07.03.21:122][882]LogTemp: Display: L12 Walk 101 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 80 at 453.7 units; continuing the original route between casts, no kill claimed. HP 2038, MP 2278.
+[2026.12.16-07.03.21:135][883]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.03.21:135][883]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.03.21:253][890]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.03.21:554][908]LogTemp: Display: WAD melee hit: raw damage 162, critical=0.
+[2026.12.16-07.03.22:454][962]LogTemp: Display: WAD melee hit: raw damage 132, critical=0.
+[2026.12.16-07.03.23:355][ 16]LogTemp: Display: WAD melee hit: raw damage 195, critical=0.
+[2026.12.16-07.03.24:256][ 70]LogTemp: Display: WAD melee hit: raw damage 189, critical=0.
+[2026.12.16-07.03.25:040][117]LogTemp: Display: Electric Skeleton combat: boss health 786, player health 2046, distance 72.3. Player V(X=-3606.53, Y=3620.41, Z=-522.85), boss V(X=-3676.41, Y=3639.00, Z=-482.33), ready item 201, weapon 201.
+[2026.12.16-07.03.25:040][118]LogTemp: Display: Combat aim is blocked by CollisionCylinder on NativeWadGuardian_114. Strafe 0.
+[2026.12.16-07.03.25:040][118]LogTemp: Display: Campaign combat resources: map 12, point 101, mana 2506, runes [25], inventory open 0, blocking enemy NativeWadGuardian_114.
+[2026.12.16-07.03.25:155][124]LogTemp: Display: WAD melee hit: raw damage 225, critical=0.
+[2026.12.16-07.03.26:057][178]LogTemp: Display: WAD melee hit: raw damage 334, critical=1.
+[2026.12.16-07.03.26:955][232]LogTemp: Display: Defeated the authored Electric Skeleton.
+[2026.12.16-07.03.26:955][232]LogTemp: Display: WAD melee hit: raw damage 496, critical=1.
+[2026.12.16-07.03.26:957][232]LogTemp: Display: L12 Walk 101 retraces 78 recorded grounded combat samples from V(X=-3606.53, Y=3620.41, Z=-522.85) toward V(X=-3606.62, Y=3620.43, Z=-522.85); pending goal V(X=-3895.00, Y=3671.00).
+[2026.12.16-07.03.29:692][396]LogTemp: Display: L12 Walk 101 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 80 at 472.5 units; continuing the original route between casts, no kill claimed. HP 2046, MP 2506.
+[2026.12.16-07.03.29:705][397]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.03.29:705][397]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.03.29:821][404]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.03.30:375][437]LogTemp: Display: L12 Walk 101 return collision: from V(X=-3655.69, Y=3636.30, Z=-522.85) tail V(X=-3665.13, Y=3636.00, Z=-506.85) distance 9.44; hit NativeWadLevel_0 component BoxComponent_105 at V(X=-3665.75, Y=3636.30, Z=-536.00), hit distance 0.11, velocity V(X=-0.00, Y=-0.40), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.16-07.03.30:375][437]LogTemp: Display: Return movement support Sector_018_Floor on NativeWadLevel_0, friction 2, max speed 190.00, acceleration V(X=-2047.18, Y=-58.01), capsule 10.00/27.00.
+[2026.12.16-07.03.30:375][437]LogTemp: Display: Return full tail to V(X=-3665.13, Y=3636.00, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.056 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3636.30, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.30:375][437]LogTemp: Display: Return full ahead to V(X=-3687.68, Y=3635.28, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.056 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3636.30, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.30:375][437]LogTemp: Display: Return full goal to V(X=-3895.00, Y=3671.00, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.057 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3636.31, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.31:958][532]LogTemp: Display: L12 Walk 101 retraces 54 recorded grounded combat samples from V(X=-3655.69, Y=3635.96, Z=-522.85) toward V(X=-3665.13, Y=3636.00, Z=-506.85); pending goal V(X=-3895.00, Y=3671.00).
+[2026.12.16-07.03.32:375][557]LogTemp: Display: L12 Walk 101 return collision: from V(X=-3655.69, Y=3635.96, Z=-522.85) tail V(X=-3665.13, Y=3636.00, Z=-506.85) distance 9.44; hit NativeWadLevel_0 component BoxComponent_105 at V(X=-3665.75, Y=3635.96, Z=-536.00), hit distance 0.11, velocity V(0), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.16-07.03.32:375][557]LogTemp: Display: Return movement support Sector_018_Floor on NativeWadLevel_0, friction 2, max speed 190.00, acceleration V(X=-2047.98, Y=8.01), capsule 10.00/27.00.
+[2026.12.16-07.03.32:376][557]LogTemp: Display: Return full tail to V(X=-3665.13, Y=3636.00, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.056 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3635.96, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.32:376][557]LogTemp: Display: Return full ahead to V(X=-3687.69, Y=3636.09, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.056 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3635.96, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.32:376][557]LogTemp: Display: Return full goal to V(X=-3895.00, Y=3671.00, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.057 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3635.97, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.32:691][576]LogTemp: Display: L12 Walk 101 uses ordinary Cleric Confuse 25 against optional WAD Creature Thing 80 at 471.0 units; continuing the original route between casts, no kill claimed. HP 2054, MP 2734.
+[2026.12.16-07.03.32:705][577]LogTemp: Display: WAD spell feedback sound1009 volume255 area1 bytes9020.
+[2026.12.16-07.03.32:705][577]LogTemp: Display: Cast Confuse for 100 mana.
+[2026.12.16-07.03.32:822][584]LogTemp: Display: WAD spell feedback sound9111 volume255 area1 bytes9720.
+[2026.12.16-07.03.34:376][677]LogTemp: Display: L12 Walk 101 return collision: from V(X=-3655.69, Y=3635.96, Z=-522.85) tail V(X=-3665.13, Y=3636.00, Z=-506.85) distance 9.44; hit NativeWadLevel_0 component BoxComponent_105 at V(X=-3665.75, Y=3635.96, Z=-536.00), hit distance 0.11, velocity V(0), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.16-07.03.34:376][677]LogTemp: Display: Return movement support Sector_018_Floor on NativeWadLevel_0, friction 2, max speed 190.00, acceleration V(X=-2047.98, Y=8.01), capsule 10.00/27.00.
+[2026.12.16-07.03.34:376][677]LogTemp: Display: Return full tail to V(X=-3665.13, Y=3636.00, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.056 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3635.96, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.34:376][677]LogTemp: Display: Return full ahead to V(X=-3687.69, Y=3636.09, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.056 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3635.96, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.34:376][677]LogTemp: Display: Return full goal to V(X=-3895.00, Y=3671.00, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.057 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3635.97, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.36:376][797]LogTemp: Display: L12 Walk 101 return collision: from V(X=-3655.69, Y=3635.96, Z=-522.85) tail V(X=-3665.13, Y=3636.00, Z=-506.85) distance 9.44; hit NativeWadLevel_0 component BoxComponent_105 at V(X=-3665.75, Y=3635.96, Z=-536.00), hit distance 0.11, velocity V(0), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.16-07.03.36:376][797]LogTemp: Display: Return movement support Sector_018_Floor on NativeWadLevel_0, friction 2, max speed 190.00, acceleration V(X=-2047.98, Y=8.01), capsule 10.00/27.00.
+[2026.12.16-07.03.36:376][797]LogTemp: Display: Return full tail to V(X=-3665.13, Y=3636.00, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.056 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3635.96, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.36:376][797]LogTemp: Display: Return full ahead to V(X=-3687.69, Y=3636.09, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.056 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3635.96, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.36:376][797]LogTemp: Display: Return full goal to V(X=-3895.00, Y=3671.00, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.057 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3635.97, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.36:960][832]LogTemp: Display: L12 Walk 101 retraces 54 recorded grounded combat samples from V(X=-3655.69, Y=3635.96, Z=-522.85) toward V(X=-3665.13, Y=3636.00, Z=-506.85); pending goal V(X=-3895.00, Y=3671.00).
+[2026.12.16-07.03.38:379][917]LogTemp: Display: L12 Walk 101 return collision: from V(X=-3655.69, Y=3635.96, Z=-522.85) tail V(X=-3665.13, Y=3636.00, Z=-506.85) distance 9.44; hit NativeWadLevel_0 component BoxComponent_105 at V(X=-3665.75, Y=3635.96, Z=-536.00), hit distance 0.11, velocity V(0), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.16-07.03.38:379][917]LogTemp: Display: Return movement support Sector_018_Floor on NativeWadLevel_0, friction 2, max speed 190.00, acceleration V(X=-2047.98, Y=8.01), capsule 10.00/27.00.
+[2026.12.16-07.03.38:379][917]LogTemp: Display: Return full tail to V(X=-3665.13, Y=3636.00, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.056 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3635.96, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.38:379][917]LogTemp: Display: Return full ahead to V(X=-3687.69, Y=3636.09, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.056 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3635.96, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.38:379][917]LogTemp: Display: Return full goal to V(X=-3895.00, Y=3671.00, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.057 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3635.97, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.39:878][  7]LogTemp: Display: L12 Walk 101 return collision: from V(X=-3655.69, Y=3635.96, Z=-522.85) tail V(X=-3665.13, Y=3636.00, Z=-506.85) distance 9.44; hit NativeWadLevel_0 component BoxComponent_105 at V(X=-3665.75, Y=3635.96, Z=-536.00), hit distance 0.11, velocity V(0), actual W 0 A 0 S 0 D 0, cached walking 0 backing 0 strafe 0, inventory 0 paralysis 0 mode 1 pending V(0).
+[2026.12.16-07.03.39:878][  7]LogTemp: Display: Return movement support Sector_018_Floor on NativeWadLevel_0, friction 2, max speed 190.00, acceleration V(X=-2047.98, Y=8.01), capsule 10.00/27.00.
+[2026.12.16-07.03.39:878][  7]LogTemp: Display: Return full tail to V(X=-3665.13, Y=3636.00, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.056 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3635.96, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.39:878][  7]LogTemp: Display: Return full ahead to V(X=-3687.69, Y=3636.09, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.056 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3635.96, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.39:878][  7]LogTemp: Display: Return full goal to V(X=-3895.00, Y=3671.00, Z=-522.85): hit NativeWadLevel_0 component BoxComponent_105 distance 0.057 penetrating 0 depth 0.000, point V(X=-3665.75, Y=3635.97, Z=-536.00) normal V(X=1.00, Y=-0.00), center V(X=-3666.00, Y=3600.00, Z=-544.00) extent V(X=0.25, Y=112.00, Z=8.00).
+[2026.12.16-07.03.39:894][  7]LogTemp: Error: Native WAD walk review failed at stage 0, point 101 (X=-3655.694 Y=3635.965 Z=-522.850): campaign Walk retrace made no progress for ten seconds
+[2026.12.16-07.03.39:894][  7]LogTemp: Display: Native WAD port review finished
+[2026.12.16-07.03.39:894][  8]LogExit: Display: **** TestExit: Native WAD port review finished ****
+[2026.12.16-07.03.39:894][  8]LogWindows: FPlatformMisc::RequestExit(1, FEngineLoop::Tick.GScopedTestExit)
+[2026.12.16-07.03.39:894][  8]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)
+[2026.12.16-07.03.39:894][  8]LogCore: Engine exit requested (reason: Win RequestExit)

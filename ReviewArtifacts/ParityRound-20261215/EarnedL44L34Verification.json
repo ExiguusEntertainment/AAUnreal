@@ -1,0 +1,62 @@
+{
+  "kind": "Derived index of four isolated earned-save continuations; native logs and invocation files remain unchanged.",
+  "passed": true,
+  "cases": [
+    {
+      "name": "Priest-L44-Fast01",
+      "passed": true,
+      "scope": "Earned L44 quest turn-in",
+      "module_sha256": "B15C27EF3A18D607631FBE2C2515AAAF2C4543DAC58CC4953ED2BAAF0C03172F",
+      "native_events": [
+        "[2026.12.16-06.42.21:295][679]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.",
+        "[2026.12.16-06.42.21:297][680]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "seed_sha256": "52FE4B40F9E0F6E46527D8D850DFAFFE04B2E62D851C276B3F2ACD6173391592",
+      "original_and_copied_seed_match": true,
+      "native_log_sha256": "D9245FA7F9276BCB8568F9FEF32A70440336544AFA756DA0CA40BD4D9554CAB3",
+      "pid": 46216
+    },
+    {
+      "name": "Paladin-L44-Fast01",
+      "passed": true,
+      "scope": "Earned L44 quest turn-in",
+      "module_sha256": "B15C27EF3A18D607631FBE2C2515AAAF2C4543DAC58CC4953ED2BAAF0C03172F",
+      "native_events": [
+        "[2026.12.16-06.43.02:568][492]LogTemp: Display: Verified campaign quest 4 turn-in: 35 gold, 200000 experience.",
+        "[2026.12.16-06.43.02:568][493]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "seed_sha256": "87673FC2765C6859B5F11EEA20E2871662B0391E66DABFF7F5A5407CDACB135F",
+      "original_and_copied_seed_match": true,
+      "native_log_sha256": "D4669F1A31F6DFFCC69C24AC2040B8073434CB8DB2D6A03DB771D41BD631D3AE",
+      "pid": 49156
+    },
+    {
+      "name": "Priest-L34-Fast01",
+      "passed": true,
+      "scope": "Earned L34 to L151 arrival only, not full Orb quest",
+      "module_sha256": "B15C27EF3A18D607631FBE2C2515AAAF2C4543DAC58CC4953ED2BAAF0C03172F",
+      "native_events": [
+        "[2026.12.16-06.42.58:487][167]LogTemp: Display: Verified campaign arrival at L151.",
+        "[2026.12.16-06.42.58:490][168]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "seed_sha256": "A78D11269048FA845EE0D7221FE7E6F3227EA85C133D78F9C08E4132A9F44B27",
+      "original_and_copied_seed_match": true,
+      "native_log_sha256": "93D02A9304AFAFA8E28147AF04F07A762735E95BB6DA7C4B8058A6C8EDDD3A33",
+      "pid": 13328
+    },
+    {
+      "name": "Paladin-L34-Fast01",
+      "passed": true,
+      "scope": "Earned L34 to L151 arrival only, not full Orb quest",
+      "module_sha256": "B15C27EF3A18D607631FBE2C2515AAAF2C4543DAC58CC4953ED2BAAF0C03172F",
+      "native_events": [
+        "[2026.12.16-06.43.25:492][460]LogTemp: Display: Verified campaign arrival at L151.",
+        "[2026.12.16-06.43.25:495][461]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, FEngineLoop::Tick.GScopedTestExit)"
+      ],
+      "seed_sha256": "CE191EAB4980186200F80AADECE79C386C6C38D75FE137AF74F3507C25C1A40A",
+      "original_and_copied_seed_match": true,
+      "native_log_sha256": "213C0EA9D5C13CB540EBA0A391FDF4B17FBD4C6F31600AB2867C10E7B774B630",
+      "pid": 10424
+    }
+  ]
+}

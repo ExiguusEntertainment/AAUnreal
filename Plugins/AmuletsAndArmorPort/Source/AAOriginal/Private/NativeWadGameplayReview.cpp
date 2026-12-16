@@ -2520,6 +2520,10 @@ namespace
         TArray<FVector2D> L12PursuitPath;
         FVector2D L12PursuitEnemy=FVector2D::ZeroVector;
         double L12PursuitReplanAt=0;
+        TWeakObjectPtr<ANativeWadGuardian> L44DoorThreat;
+        double L44DoorDefenseStarted=-1.0;
+        FVector2D L44DoorApproach=FVector2D::ZeroVector;
+        bool bL44DoorRejoining=false;
         double L12OrbApproachLogAt = 0.0;
         double LastCampaignJumpTime = -1.0;
         double CampaignNextUseTime = 0.0;
@@ -2811,6 +2815,8 @@ namespace
             L41LiftWardPreparation={};L41LiftPreparationStarted=-1.0;bL41LiftPrepared=false;
             L41LiftEntryPoint=L41LiftExitPoint=INDEX_NONE;
             L44KeyFlightWaitAt=-1.0;bL44KeyFlightExpiryObserved=false;
+            L44DoorThreat.Reset();L44DoorDefenseStarted=-1.0;
+            bL44DoorRejoining=false;
             L75FlightReserveWaitAt=-1.0;
             L52RestDefensePoint=INDEX_NONE;L52RestDefenseStarted=-1.0;
             bL72WandVerified=false;
@@ -7187,7 +7193,7 @@ namespace
                 bAdvance = false; bBack = false; Strafe = 0;
             }
             TOptional<double> L34FallVelocity;
-            if (CampaignRoute && CampaignRoute->Map == 44 && NextPoint >= 24 && NextPoint <= 29
+            if (CampaignRoute && (CampaignRoute->Map == 34 || (CampaignRoute->Map == 44 && NextPoint >= 24 && NextPoint <= 29))
                 && !SafeCampaignCombatMovement(Player, Target, bAdvance, bBack, Strafe))
             {
                 // A checked tangent can remain open when retreat reaches
@@ -9713,7 +9719,13 @@ namespace
                 const double Now = Level.GetWorld()->GetTimeSeconds();
                 if (!bCampaignActionStarted || Now >= CampaignNextUseTime)
                 {
-                    Aim(Player, Step.Target);
+                    FVector Face=Step.Target;
+                    // Flight may expire during legitimate door-side combat.
+                    // A grounded player looks horizontally at the same door
+                    // instead of retaining the flight-only downward angle.
+                    if(CampaignRoute&&CampaignRoute->Map==44&&Step.Index==42&&!Player.CanFly())
+                    { Face.Z=FMath::Min(Face.Z,Player.GetPawnViewLocation().Z); }
+                    Aim(Player, Face);
                     Press(Player, EKeys::E);
                     CampaignNextUseTime = Now + 0.4;
                     bCampaignActionStarted = true;
@@ -11523,6 +11535,57 @@ namespace
                 return Finish(&Player, *FString::Printf(TEXT("L%d step %d timed out waiting for action %d toward %s"), CampaignRoute->Map,
                     NextPoint, int32(Step.Action), *Step.Target.ToCompactString()));
             }
+            // A live guard can intercept the key-door interaction after flight
+            // descends. Keep ordinary defense inputs across equipment frames;
+            // repeatedly pressing E alone leaves the player taking free hits.
+            if(CampaignRoute->Map==44&&Step.Action==ECampaignAction::UseLockedDoor&&Step.Index==42)
+            {
+                if(L44DoorDefenseStarted>=0&&Now-L44DoorDefenseStarted>90.0)
+                { return Finish(&Player,TEXT("L44 key-door defense and rejoin exceeded ninety seconds")); }
+                const auto VisibleClose=[&](ANativeWadGuardian* Enemy,double Radius)
+                {
+                    if(!Enemy||Enemy->IsDefeated()||Enemy->IsHidden()||Enemy->GetWorld()!=Player.GetWorld()
+                        ||FVector::DistSquared2D(Enemy->GetActorLocation(),Player.GetActorLocation())>FMath::Square(Radius)
+                        ||FMath::Abs(Enemy->GetActorLocation().Z-Player.GetActorLocation().Z)>45.0) { return false; }
+                    const auto& Profile=Enemy->GetEncounterProfile();
+                    if(Profile.MeleeDamage<=0&&Profile.BoltDamage<=0) { return false; }
+                    const FVector Body=Enemy->GetActorLocation()+FVector::UpVector*Enemy->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.35;
+                    FHitResult Hit;
+                    return Player.GetWorld()->LineTraceSingleByChannel(Hit,Player.GetPawnViewLocation(),Body,ECC_Visibility,
+                        FCollisionQueryParams(SCENE_QUERY_STAT(L44KeyDoorThreat),false,&Player))&&Hit.GetActor()==Enemy;
+                };
+                auto* Threat=L44DoorThreat.Get();
+                if(!VisibleClose(Threat,160.0))
+                {
+                    Threat=nullptr;L44DoorThreat.Reset();
+                    for(TActorIterator<ANativeWadGuardian> Enemy(Player.GetWorld());Enemy;++Enemy)
+                    { if(VisibleClose(*Enemy,128.0)&&Enemy->CanSeePlayer(Player)) { Threat=*Enemy;L44DoorThreat=Threat;break; } }
+                }
+                if(Threat)
+                {
+                    if(L44DoorDefenseStarted<0)
+                    {
+                        L44DoorDefenseStarted=Now;
+                        L44DoorApproach=FVector2D(Player.GetActorLocation());
+                        UE_LOG(LogTemp,Display,TEXT("L44 key door 42 defends against visible close guard %s before normal E; no route objective advanced."),*Threat->GetName());
+                    }
+                    if(Now-L44DoorDefenseStarted>90.0) { return Finish(&Player,TEXT("L44 key-door defense exceeded ninety seconds")); }
+                    CampaignStepTime=-1.0;bCampaignActionStarted=false;
+                    bL44DoorRejoining=true;
+                    FightCampaignEncounter(Player,*Threat);
+                    return true;
+                }
+                if(bL44DoorRejoining)
+                {
+                    if(HeldKey) { SendKey(Player,HeldKey.GetValue(),IE_Released);HeldKey.Reset(); }
+                    ClearCampaignCombatMovement(Player);SetFlightThrust(Player,false);
+                    CampaignStepTime=-1.0;
+                    if(!WalkTo(Player,L44DoorApproach)) { return true; }
+                    bL44DoorRejoining=false;bCampaignActionStarted=false;
+                    UE_LOG(LogTemp,Display,TEXT("L44 key door 42 safely rejoined its original approach after normal defense; resuming E."));
+                }
+            }
+            else { L44DoorThreat.Reset();L44DoorDefenseStarted=-1.0;bL44DoorRejoining=false; }
             // Preserve held combat input only while this action is fighting.
             // A cached walk target has to still physically block the current path.
             const bool bCombatAction = Step.Action == ECampaignAction::Defeat || Step.Action == ECampaignAction::DefeatCreature;

@@ -1,0 +1,44 @@
+{
+  "kind": "Derived independent older-final-save compatibility checks on Editor20; not a fresh campaign or packaged reload on this build.",
+  "passed": true,
+  "cases": [
+    {
+      "name": "Priest-FinalEditorReload01",
+      "assertions": {
+        "passed": true,
+        "complete": true,
+        "all_30_worlds_deep_equal": true,
+        "final_alias_matches_continuous_witness": true,
+        "normal_result_dismissal_no_extra_reward": true,
+        "recorded_retries_validated": true
+      },
+      "native_exit_status": 0,
+      "seed_sha256": "0A1CEF171259311FD6CFFE553D82C345FF73F1E88234C5546AADEC5CB0F6CDF6",
+      "original_and_copied_seed_match": true,
+      "original_witness_sha256": "7D72288653FC206ED6275D140E2209FF436D5827B74C5B02AB82BF5DD5155E3C",
+      "copied_witness_unchanged": true,
+      "module_sha256": "05ECA91099513141AE770D38282B9BF4150108261E886595626E3937A9DD0F8A",
+      "native_log_sha256": "AD9F8C58357CC2FE14870C41754BB71F86CB648B1239370DAD2A940BF54EBD74",
+      "pid": 39376
+    },
+    {
+      "name": "Paladin-FinalEditorReload01",
+      "assertions": {
+        "passed": true,
+        "complete": true,
+        "all_30_worlds_deep_equal": true,
+        "final_alias_matches_continuous_witness": true,
+        "normal_result_dismissal_no_extra_reward": true,
+        "recorded_retries_validated": true
+      },
+      "native_exit_status": 0,
+      "seed_sha256": "D082F2FD553EA410DBBFDBC48DE6E9B800A27F7DFD05B169436152249CACA765",
+      "original_and_copied_seed_match": true,
+      "original_witness_sha256": "0584E25FC42A4048B2FC5A1D92FA00FB580F9BFFA50F85C80EECA8913456AE84",
+      "copied_witness_unchanged": true,
+      "module_sha256": "05ECA91099513141AE770D38282B9BF4150108261E886595626E3937A9DD0F8A",
+      "native_log_sha256": "D4D31939A4F68338BAE040229E07636B419600CBC6F1C909CD127D96B896323C",
+      "pid": 23744
+    }
+  ]
+}
