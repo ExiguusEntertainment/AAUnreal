@@ -46,7 +46,7 @@ This is the current execution order for the known remaining work. The completed 
 
 Single-player completion:
 
-1. **Set the final fidelity boundary.** Identify remaining observable defects versus acceptable native approximations. Preserve the accepted native RGB/50% cloud transparency, saved evolving RNG and client/server direction. Exact indexed rendering and bit-for-bit old fixed-point simulation are not blanket release requirements.
+1. **Complete: set the final fidelity boundary.** [Single-player acceptance contract](docs/SinglePlayerAcceptance.md) defines observable source-rule, class/campaign, art/audio, persistence, performance and Shipping release gates. Preserve accepted native RGB/50% cloud transparency, saved evolving RNG and client/server direction. Exact indexed rendering and bit-for-bit old fixed-point simulation are not blanket release requirements; human reviews and missing-source dispositions remain explicit dependencies.
 2. **Finish demonstrated contact/terrain gaps.** Review remaining NPC crush/death behavior, non-scenery solid-object coverage, stacking, NPC friction/current/gravity and moving-surface contacts. Fix reproducible gameplay differences; retain the verified support, door and ceiling rules.
 3. **Finish movement/AI polish.** Review remaining flying facing delays, obstacle turns and movement cadence where they affect play. Preserve source horizontal/vertical improvements and Hydra fixes; do not reopen accepted native movement solely for numerical equality.
 4. **Finish defeat and status timing.** Compare remaining paralysis, revival timing and terrain/drop combinations. The original defeat-drop setting is already restored; retain normal recovery, ownership and no-duplicate persistence.
