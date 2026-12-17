@@ -4,6 +4,7 @@
 #include "NativeWadArt.h"
 #include "NativeWadLevel.h"
 #include "NativeWadNightVision.h"
+#include "NativeWadHudData.h"
 #include "NativeWadShaderReadiness.h"
 #include "NativeWadImport.h"
 #include "Engine/World.h"
@@ -46,6 +47,7 @@ struct FReview
  TArray<FColor> LodZeroFull,LodFull,LodDark,LodOffset;
  TArray<TSharedPtr<FJsonValue>> LodRows;
  bool SawDifferentAuthoredMip=false;
+ double FrozenMaterialWorldTime=-1;
  TSharedPtr<FJsonObject> Report=MakeShared<FJsonObject>();
  bool Finish(const FString& Error=FString())
  {
@@ -63,6 +65,41 @@ struct FReview
  bool Read(bool Vision,TArray<FColor>& Pixels,const TCHAR* Name)
  {
   auto* A=Vision?NightCamera.Get():Camera.Get();auto* C=A?A->GetCaptureComponent2D():nullptr;if(!C){return false;}
+  auto* MID=Vision?NightMID.Get():ViewMID.Get();float Power=-1,Mode=-1;
+  if(MID){MID->GetScalarParameterValue(FMaterialParameterInfo(NativeWadNightVision::PowerParameter),Power);MID->GetScalarParameterValue(FMaterialParameterInfo(NativeWadNightVision::SourceSpriteModeParameter),Mode);}
+  auto State=MakeShared<FJsonObject>();
+  const double GameTime=World->GetTimeSeconds();if(FrozenMaterialWorldTime<0){FrozenMaterialWorldTime=GameTime;}
+  State->SetBoolField(TEXT("actual_world_paused"),UGameplayStatics::IsGamePaused(World.Get()));
+  State->SetNumberField(TEXT("world_game_time_seconds"),GameTime);State->SetNumberField(TEXT("world_real_time_seconds"),World->GetRealTimeSeconds());
+  State->SetNumberField(TEXT("game_time_difference_from_first_capture"),GameTime-FrozenMaterialWorldTime);
+  State->SetBoolField(TEXT("temporal_aa_enabled"),C->ShowFlags.TemporalAA);
+  State->SetBoolField(TEXT("global_illumination_enabled"),C->ShowFlags.GlobalIllumination);
+  State->SetBoolField(TEXT("bloom_enabled"),C->ShowFlags.Bloom);State->SetBoolField(TEXT("local_exposure_enabled"),C->ShowFlags.LocalExposure);
+  State->SetNumberField(TEXT("bloom_intensity"),C->PostProcessSettings.BloomIntensity);
+  State->SetNumberField(TEXT("lens_flare_intensity"),C->PostProcessSettings.LensFlareIntensity);
+  State->SetNumberField(TEXT("scene_fringe_intensity"),C->PostProcessSettings.SceneFringeIntensity);
+  if(!UGameplayStatics::IsGamePaused(World.Get())||FMath::Abs(GameTime-FrozenMaterialWorldTime)>0.000001)
+  {Report->SetObjectField(FString(TEXT("capture_state_"))+Name,State);Report->SetStringField(TEXT("material_clock_error"),TEXT("Paused GameTime is not identical across paired captures"));return false;}
+  State->SetNumberField(TEXT("postprocess_blend_weight"),C->PostProcessBlendWeight);
+  State->SetNumberField(TEXT("postprocess_attached_blendables"),C->PostProcessSettings.WeightedBlendables.Array.Num());
+  State->SetNumberField(TEXT("vision_power"),Power);State->SetNumberField(TEXT("source_sprite_mode"),Mode);
+  State->SetBoolField(TEXT("private_mid_owned_by_capture"),MID&&MID->GetOuter()==C);
+  State->SetBoolField(TEXT("postprocess_shader_ready"),MID&&NativeWadShaderReadiness::IsGameThreadReady(*MID));
+  State->SetBoolField(TEXT("main_custom_depth"),Face->bRenderCustomDepth);State->SetNumberField(TEXT("main_stencil"),Face->CustomDepthStencilValue);
+  State->SetBoolField(TEXT("companion_custom_depth"),Depth->bRenderCustomDepth);State->SetNumberField(TEXT("companion_stencil"),Depth->CustomDepthStencilValue);
+  const auto& CPD=Face->GetCustomPrimitiveData().Data;
+  State->SetNumberField(TEXT("main_cpd4"),CPD.IsValidIndex(4)?CPD[4]:-1);State->SetNumberField(TEXT("main_cpd5"),CPD.IsValidIndex(5)?CPD[5]:-1);State->SetNumberField(TEXT("main_cpd6"),CPD.IsValidIndex(6)?CPD[6]:-1);
+  if(Wall.IsValid())
+  {
+   const auto* P=Cast<UStaticMeshComponent>(Wall->GetRootComponent());
+   State->SetBoolField(TEXT("foreground_visible"),P&&P->IsVisible()&&!P->bHiddenInGame);
+   State->SetBoolField(TEXT("foreground_main_pass"),P&&P->bRenderInMainPass);
+   State->SetBoolField(TEXT("foreground_custom_depth"),P&&P->bRenderCustomDepth);
+   State->SetBoolField(TEXT("companion_visible"),Depth->IsVisible()&&!Depth->bHiddenInGame);
+   State->SetBoolField(TEXT("foreground_in_capture_show_only"),P&&C->ShowOnlyComponents.Contains(P));
+  }
+  Report->SetObjectField(FString(TEXT("capture_state_"))+Name,State);
+  UE_LOG(LogTemp,Display,TEXT("Reserved palette capture %s blend %.2f power %.1f mode %.1f main depth %d stencil %d companion depth %d stencil %d PP ready %d"),Name,C->PostProcessBlendWeight,Power,Mode,int32(Face->bRenderCustomDepth),Face->CustomDepthStencilValue,int32(Depth->bRenderCustomDepth),Depth->CustomDepthStencilValue,int32(MID&&NativeWadShaderReadiness::IsGameThreadReady(*MID)));
   C->CaptureScene();FlushRenderingCommands();auto* Resource=C->TextureTarget->GameThread_GetRenderTargetResource();
   if(!Resource||!Resource->ReadPixels(Pixels)||Pixels.Num()!=W*H){return false;}
   TArray64<uint8> PNG;FImageUtils::PNGCompressImageArray(W,H,Pixels,PNG);
@@ -74,12 +111,34 @@ struct FReview
   auto* A=World->SpawnActor<ASceneCapture2D>();if(!A){return nullptr;}
   A->SetActorLocation(Fixture->GetActorLocation()+FVector(0,0,100));A->SetActorRotation(FRotator(-90,-90,0));
   auto* C=A->GetCaptureComponent2D();auto* RT=NewObject<UTextureRenderTarget2D>(C);RT->InitCustomFormat(W,H,PF_B8G8R8A8,false);RT->ClearColor=FLinearColor::Black;RT->UpdateResourceImmediate(true);
-  C->TextureTarget=RT;C->bCaptureEveryFrame=false;C->bCaptureOnMovement=false;C->bAlwaysPersistRenderingState=true;
-  C->ProjectionType=ECameraProjectionMode::Orthographic;C->OrthoWidth=float(W)/Scale;C->CaptureSource=SCS_FinalColorLDR;
+  C->TextureTarget=RT;C->PostProcessBlendWeight=1.f;C->bCaptureEveryFrame=false;C->bCaptureOnMovement=false;C->bAlwaysPersistRenderingState=true;
+  const bool Perspective=World->URL.HasOption(TEXT("WadReservedPalettePerspective"));
+  C->ProjectionType=Perspective?ECameraProjectionMode::Perspective:ECameraProjectionMode::Orthographic;
+  C->OrthoWidth=float(W)/Scale;C->FOVAngle=FMath::RadiansToDegrees(2.f*FMath::Atan(C->OrthoWidth/200.f));
+  Report->SetStringField(TEXT("capture_projection"),Perspective?TEXT("perspective; front-parallel plane exactly fills the same texel-aligned view"):TEXT("orthographic"));
+  C->CaptureSource=SCS_FinalColorLDR;
   C->PrimitiveRenderMode=ESceneCapturePrimitiveRenderMode::PRM_UseShowOnlyList;C->ShowOnlyComponents.Add(Face.Get());C->ShowOnlyComponents.Add(Depth.Get());
+  // Match the established sprite-render review: isolate the actual material
+  // from temporal neighbor bleed and lighting histories when changing CPD.
+  C->ShowFlags.SetTemporalAA(false);C->ShowFlags.SetMotionBlur(false);C->ShowFlags.SetEyeAdaptation(false);
+  C->ShowFlags.SetAtmosphere(false);C->ShowFlags.SetFog(false);C->ShowFlags.SetVolumetricFog(false);
+  C->ShowFlags.SetSkyLighting(false);C->ShowFlags.SetGlobalIllumination(false);C->ShowFlags.SetReflectionEnvironment(false);
+  // Spatial lens effects mix neighboring ordinary colors into a reserved
+  // source texel. Isolate the material while retaining tonemapping and the
+  // FINAL per-view source-stencil/Night Vision composition under test.
+  C->ShowFlags.SetBloom(false);C->ShowFlags.SetLocalExposure(false);
+  C->ShowFlags.SetLensFlares(false);C->ShowFlags.SetSceneColorFringe(false);
+  // Lens/fringe show flags are fixed on in Shipping; supported intensity
+  // overrides are therefore required as well as diagnostic show flags.
+  C->PostProcessSettings.bOverride_BloomIntensity=true;C->PostProcessSettings.BloomIntensity=0;
+  C->PostProcessSettings.bOverride_LensFlareIntensity=true;C->PostProcessSettings.LensFlareIntensity=0;
+  C->PostProcessSettings.bOverride_SceneFringeIntensity=true;C->PostProcessSettings.SceneFringeIntensity=0;
+  Report->SetStringField(TEXT("spatial_postprocess_isolation"),TEXT("Bloom, lens flare, chromatic fringe and local exposure excluded only in capture views; native material graph, source mask/custom-depth and final per-view postprocess remain active. Shipping-supported lens/fringe intensity overrides are zero."));
   ConfigureWadExposure(C->PostProcessSettings);C->PostProcessSettings.bOverride_MotionBlurAmount=true;C->PostProcessSettings.MotionBlurAmount=0;
   auto* MID=NativeWadNightVision::ConfigureView(C->PostProcessSettings,*C,nullptr,Vision?127:0,true);
-  if(Vision){NightMID=MID;}else{ViewMID=MID;}return A;
+  if(Vision){NightMID=MID;}else{ViewMID=MID;}
+  Report->SetBoolField(Vision?TEXT("night_postprocess_actual_shader_ready"):TEXT("normal_postprocess_actual_shader_ready"),MID&&NativeWadShaderReadiness::IsGameThreadReady(*MID));
+  return A;
  }
  void SetShade(int32 Shade)
  {
@@ -179,12 +238,17 @@ struct FReview
    {
     const auto& B=Pair.Value;if(B.bSprite==Surface||!B.Color||B.ReservedLevelZeroBits.IsEmpty()){continue;}
     const auto* S=NativeWadArt::GetSource(*B.Color);if(!S||S->OriginalSize.X<8||S->OriginalSize.Y<8||S->OriginalSize.X>256||S->OriginalSize.Y>256){continue;}
+    // Declared representative source: real colored reserved texels, rather
+    // than the highest-count black index-224 Dragon frame. No fallback or
+    // variant remapping can silently substitute a different witness.
+    if(!Surface&&(!S->ResourcePath.Equals(TEXT("OBJS/BRAFIR/BRAFIR1.CPC"),ESearchCase::IgnoreCase)||!S->ColorTable.IsEmpty())){continue;}
     int64 Count=0;for(uint8 Bits:B.ReservedLevelZeroBits){for(int32 K=0;K<8;++K){Count+=(Bits>>K)&1;}}
     if(Count>Best){auto* M=LoadObject<UMaterialInterface>(nullptr,*Pair.Key);if(M&&NativeWadReservedPalette::Binding(*M)){Best=Count;Binding=B;Material=M;}}
    }
    if(!Material||Best<2){return Finish(TEXT("No exact migrated original binding with visible reserved texels"));}
    const auto* S=NativeWadArt::GetSource(*Binding.Color);W=S->OriginalSize.X*Scale;H=S->OriginalSize.Y*Scale;
    Report->SetStringField(TEXT("material"),Material->GetPathName());Report->SetStringField(TEXT("source"),S->ResourcePath);Report->SetStringField(TEXT("entry"),S->ArchiveEntry);
+   Report->SetStringField(TEXT("candidate_selection"),Surface?TEXT("largest actual bound surface reserved mask"):TEXT("explicit unremapped original BRAFIR1 colored reserved witness; no black-only substitute"));
    Report->SetStringField(TEXT("source_sha1"),Binding.SourceSHA1);Report->SetStringField(TEXT("variant_sha1"),Binding.VariantSHA1);Report->SetBoolField(TEXT("surface"),Surface);
    TArray<TSharedPtr<FJsonValue>> Hashes;for(const auto& Hash:Binding.MaskMipSHA1){Hashes.Add(MakeShared<FJsonValueString>(Hash));}Report->SetArrayField(TEXT("authored_mask_mip_sha1"),Hashes);
    Fixture=World->SpawnActor<AActor>();if(!Fixture.IsValid()){return Finish(TEXT("Fixture actor failed"));}
@@ -202,13 +266,30 @@ struct FReview
    if(!C){return true;}Depth=C;
    if(C->GetCollisionEnabled()!=ECollisionEnabled::NoCollision||C->bRenderInMainPass||C->CastShadow||C->bAffectDistanceFieldLighting||C->bVisibleInRayTracing){return Finish(TEXT("Companion has forbidden physical/main-pass/shadow/GI/ray-tracing flags"));}
    Report->SetNumberField(TEXT("runtime_companion_count"),System->GetCompanionCount());
+   const auto* Catalog=UNativeWadHudData::LoadCatalog();auto* Parent=Catalog?Catalog->NightVisionPostProcess.Get():nullptr;
+   if(!Parent){return Finish(TEXT("Actual catalog per-view postprocess parent is missing"));}
+   // ConfigureView may return an MID before it can attach a blendable. Match
+   // the established GPU fixture's async readiness lifecycle before setup.
+   NativeWadNightVision::PrimeRendering(*Parent);
+   if(!NativeWadNightVision::IsRenderingReady(*Parent)){return true;}
    if(!NativeWadShaderReadiness::Prepare(*Face->GetMaterial(0))||!NativeWadShaderReadiness::Prepare(*Depth->GetMaterial(0))){return Finish(TEXT("Actual material shaders not ready"));}
-   WasPaused=UGameplayStatics::IsGamePaused(World.Get());UGameplayStatics::SetGamePaused(World.Get(),true);Paused=true;
+   WasPaused=UGameplayStatics::IsGamePaused(World.Get());const bool PauseAccepted=UGameplayStatics::SetGamePaused(World.Get(),true);Paused=true;
+   Report->SetBoolField(TEXT("pause_request_accepted"),PauseAccepted);Report->SetBoolField(TEXT("actual_world_paused_after_request"),UGameplayStatics::IsGamePaused(World.Get()));
+   Report->SetStringField(TEXT("material_clock_policy"),TEXT("Native RGB Time node uses paused GameTime; every actual read verifies identical World game time. No Shipping-excluded material-time override cvar is used."));
+   if(!UGameplayStatics::IsGamePaused(World.Get())){return Finish(TEXT("Fixture could not freeze the shared native material GameTime"));}
    Camera=MakeCamera(false);NightCamera=MakeCamera(true);
    if(!Camera.IsValid()||!NightCamera.IsValid()||!ViewMID.IsValid()||!NightMID.IsValid()||ViewMID==NightMID){return Finish(TEXT("Independent per-view postprocess setup failed"));}
+   if(Camera->GetCaptureComponent2D()->PostProcessSettings.WeightedBlendables.Array.Num()!=1
+    ||NightCamera->GetCaptureComponent2D()->PostProcessSettings.WeightedBlendables.Array.Num()!=1)
+   {return Finish(TEXT("Ready private per-view postprocess MIDs were not attached exactly once"));}
    Stage=2;Frames=0;return true;
   }
-  if(++Frames<3){return true;}Frames=0;
+  // Persistent capture histories advance on real captures, not on game ticks.
+  // Geometry, visibility, shade and UV changes each require the same bounded
+  // settling used by the established per-view sprite GPU fixture.
+  if(Camera.IsValid()){Camera->GetCaptureComponent2D()->CaptureScene();}
+  if(NightCamera.IsValid()){NightCamera->GetCaptureComponent2D()->CaptureScene();}
+  if(++Frames<12){return true;}Frames=0;
   if(Stage==2){if(!Read(false,Full,TEXT("full"))){return Finish(TEXT("Full capture failed"));}SetShade(0);Stage=3;return true;}
   if(Stage==3){if(!Read(false,Dark,TEXT("zero-shade"))||!Read(true,Night,TEXT("private-night"))){return Finish(TEXT("Dark/two-view capture failed"));}Stage=4;return true;}
   if(Stage==4)
@@ -228,9 +309,15 @@ struct FReview
    Report->SetNumberField(TEXT("ordinary_full_mean"),O?OrdFull/O:0);Report->SetNumberField(TEXT("ordinary_zero_mean"),O?OrdDark/O:0);
    if(N<2||MaxReserved>4./255||MaxNight>4./255||(!Surface&&(O<2||OrdDark>=OrdFull*.1))){return Finish(TEXT("Original source texel shade exemption / private views comparison failed"));}
    Wall=World->SpawnActor<AActor>();auto* Plane=NewObject<UStaticMeshComponent>(Wall.Get());Wall->SetRootComponent(Plane);Plane->SetStaticMesh(Face->GetStaticMesh());
-   auto* Parent=LoadObject<UMaterialInterface>(nullptr,NativeWadNightVision::SwatchMaterialPath);auto* Mat=Parent?UMaterialInstanceDynamic::Create(Parent,Plane):nullptr;if(!Mat){return Finish(TEXT("Native opaque foreground swatch unavailable"));}
+   auto* Parent=LoadObject<UMaterialInterface>(nullptr,NativeWadNightVision::SwatchMaterialPath);
+   if(!Parent||Parent->GetBlendMode()!=BLEND_Opaque||!NativeWadShaderReadiness::Prepare(*Parent))
+   {return Finish(TEXT("Actual opaque foreground swatch shader unavailable"));}
+   auto* Mat=UMaterialInstanceDynamic::Create(Parent,Plane);if(!Mat){return Finish(TEXT("Native opaque foreground swatch unavailable"));}
    Mat->SetVectorParameterValue(TEXT("SwatchColor"),FLinearColor(.02f,.02f,.02f));Plane->SetMaterial(0,Mat);Plane->SetCollisionEnabled(ECollisionEnabled::NoCollision);Plane->SetCastShadow(false);
    Plane->SetWorldLocation(Face->GetComponentLocation()+FVector(0,0,.1));Plane->SetWorldScale3D(Face->GetComponentScale());Plane->RegisterComponent();
+   if(!NativeWadShaderReadiness::Prepare(*Mat)||!Plane->IsVisible()||Plane->bHiddenInGame||!Plane->bRenderInMainPass||Plane->bRenderCustomDepth)
+   {return Finish(TEXT("Actual opaque foreground shader/visibility state is invalid"));}
+   Report->SetBoolField(TEXT("foreground_actual_shader_ready"),true);Report->SetNumberField(TEXT("foreground_gap_units"),FVector::DotProduct(Plane->GetComponentLocation()-Face->GetComponentLocation(),Face->GetUpVector()));
    Camera->GetCaptureComponent2D()->ShowOnlyComponents.Add(Plane);NightCamera->GetCaptureComponent2D()->ShowOnlyComponents.Add(Plane);Stage=5;return true;
   }
   if(Stage==5){if(!Read(true,Occluded,TEXT("foreground-night"))){return Finish(TEXT("Foreground capture failed"));}Depth->SetVisibility(false);Stage=6;return true;}

@@ -1,0 +1,13 @@
+{
+	"mode": "loop13reload",
+	"passed": false,
+	"failure": "native Shipping rehearsal could not start",
+	"configuration": "Shipping",
+	"used_startup_console_commands": false,
+	"injected_advancement": false,
+	"map": "WadTown",
+	"class": 4,
+	"level": 1,
+	"health": 2200,
+	"restored_checkpoint": false
+}

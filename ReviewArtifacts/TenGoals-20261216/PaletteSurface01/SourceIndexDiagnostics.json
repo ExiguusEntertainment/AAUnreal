@@ -1,0 +1,399 @@
+{
+  "source": "PICS.RES/CHCHWAL2",
+  "source_entry_sha1": "DBDCE83F03EECDFA91F4E70E4DBD930BEF96B04C",
+  "image_sha1": {
+    "Review-full.png": "5E5239A74950780F7B6817DDDE927C17575DBEF1",
+    "Review-zero-shade.png": "435249A72538C8401CC4C906438604EEFD9E7533",
+    "Review-private-night.png": "F5429BC10154E7A037825CE959282D0A898E5F38"
+  },
+  "source_texel_sampling": "4*x+2,4*y+2, matching unchanged fixture",
+  "groups": {
+    "255": {
+      "role": "static white",
+      "count": 89,
+      "max_full_zero_byte_error": 1,
+      "above_4_byte_error": 0,
+      "max_zero_night_byte_error": 0,
+      "worst_texels": [
+        {
+          "source_texel": [
+            93,
+            62
+          ],
+          "full": [
+            239,
+            239,
+            239
+          ],
+          "zero": [
+            238,
+            238,
+            238
+          ],
+          "night": [
+            238,
+            238,
+            238
+          ],
+          "full_zero_max_byte_error": 1,
+          "zero_night_max_byte_error": 0
+        },
+        {
+          "source_texel": [
+            143,
+            62
+          ],
+          "full": [
+            240,
+            240,
+            240
+          ],
+          "zero": [
+            240,
+            239,
+            240
+          ],
+          "night": [
+            240,
+            239,
+            240
+          ],
+          "full_zero_max_byte_error": 1,
+          "zero_night_max_byte_error": 0
+        },
+        {
+          "source_texel": [
+            144,
+            62
+          ],
+          "full": [
+            240,
+            240,
+            240
+          ],
+          "zero": [
+            239,
+            239,
+            239
+          ],
+          "night": [
+            239,
+            239,
+            239
+          ],
+          "full_zero_max_byte_error": 1,
+          "zero_night_max_byte_error": 0
+        },
+        {
+          "source_texel": [
+            105,
+            72
+          ],
+          "full": [
+            240,
+            240,
+            240
+          ],
+          "zero": [
+            239,
+            239,
+            239
+          ],
+          "night": [
+            239,
+            239,
+            239
+          ],
+          "full_zero_max_byte_error": 1,
+          "zero_night_max_byte_error": 0
+        },
+        {
+          "source_texel": [
+            114,
+            72
+          ],
+          "full": [
+            240,
+            240,
+            240
+          ],
+          "zero": [
+            239,
+            239,
+            239
+          ],
+          "night": [
+            239,
+            239,
+            239
+          ],
+          "full_zero_max_byte_error": 1,
+          "zero_night_max_byte_error": 0
+        },
+        {
+          "source_texel": [
+            167,
+            72
+          ],
+          "full": [
+            238,
+            238,
+            239
+          ],
+          "zero": [
+            238,
+            238,
+            238
+          ],
+          "night": [
+            238,
+            238,
+            238
+          ],
+          "full_zero_max_byte_error": 1,
+          "zero_night_max_byte_error": 0
+        },
+        {
+          "source_texel": [
+            168,
+            72
+          ],
+          "full": [
+            239,
+            238,
+            239
+          ],
+          "zero": [
+            238,
+            238,
+            239
+          ],
+          "night": [
+            238,
+            238,
+            239
+          ],
+          "full_zero_max_byte_error": 1,
+          "zero_night_max_byte_error": 0
+        },
+        {
+          "source_texel": [
+            171,
+            72
+          ],
+          "full": [
+            238,
+            238,
+            239
+          ],
+          "zero": [
+            238,
+            238,
+            238
+          ],
+          "night": [
+            238,
+            238,
+            238
+          ],
+          "full_zero_max_byte_error": 1,
+          "zero_night_max_byte_error": 0
+        }
+      ]
+    },
+    "254": {
+      "role": "animated blue channel",
+      "count": 31,
+      "max_full_zero_byte_error": 13,
+      "above_4_byte_error": 3,
+      "max_zero_night_byte_error": 0,
+      "worst_texels": [
+        {
+          "source_texel": [
+            170,
+            108
+          ],
+          "full": [
+            13,
+            0,
+            101
+          ],
+          "zero": [
+            0,
+            0,
+            96
+          ],
+          "night": [
+            0,
+            0,
+            96
+          ],
+          "full_zero_max_byte_error": 13,
+          "zero_night_max_byte_error": 0
+        },
+        {
+          "source_texel": [
+            170,
+            51
+          ],
+          "full": [
+            0,
+            0,
+            104
+          ],
+          "zero": [
+            0,
+            0,
+            98
+          ],
+          "night": [
+            0,
+            0,
+            98
+          ],
+          "full_zero_max_byte_error": 6,
+          "zero_night_max_byte_error": 0
+        },
+        {
+          "source_texel": [
+            170,
+            109
+          ],
+          "full": [
+            0,
+            0,
+            101
+          ],
+          "zero": [
+            0,
+            0,
+            96
+          ],
+          "night": [
+            0,
+            0,
+            96
+          ],
+          "full_zero_max_byte_error": 5,
+          "zero_night_max_byte_error": 0
+        },
+        {
+          "source_texel": [
+            170,
+            39
+          ],
+          "full": [
+            0,
+            0,
+            102
+          ],
+          "zero": [
+            0,
+            0,
+            98
+          ],
+          "night": [
+            0,
+            0,
+            98
+          ],
+          "full_zero_max_byte_error": 4,
+          "zero_night_max_byte_error": 0
+        },
+        {
+          "source_texel": [
+            170,
+            40
+          ],
+          "full": [
+            0,
+            0,
+            102
+          ],
+          "zero": [
+            0,
+            0,
+            98
+          ],
+          "night": [
+            0,
+            0,
+            98
+          ],
+          "full_zero_max_byte_error": 4,
+          "zero_night_max_byte_error": 0
+        },
+        {
+          "source_texel": [
+            170,
+            41
+          ],
+          "full": [
+            0,
+            0,
+            102
+          ],
+          "zero": [
+            0,
+            0,
+            98
+          ],
+          "night": [
+            0,
+            0,
+            98
+          ],
+          "full_zero_max_byte_error": 4,
+          "zero_night_max_byte_error": 0
+        },
+        {
+          "source_texel": [
+            170,
+            44
+          ],
+          "full": [
+            0,
+            0,
+            102
+          ],
+          "zero": [
+            0,
+            0,
+            98
+          ],
+          "night": [
+            0,
+            0,
+            98
+          ],
+          "full_zero_max_byte_error": 4,
+          "zero_night_max_byte_error": 0
+        },
+        {
+          "source_texel": [
+            170,
+            45
+          ],
+          "full": [
+            0,
+            0,
+            102
+          ],
+          "zero": [
+            0,
+            0,
+            98
+          ],
+          "night": [
+            0,
+            0,
+            98
+          ],
+          "full_zero_max_byte_error": 4,
+          "zero_night_max_byte_error": 0
+        }
+      ]
+    }
+  },
+  "interpretation": "Static white passes; only three blue-channel source texels exceed strict tolerance. Red13 on a blue-only source texel is evidence of temporal neighbor/history contamination when ordinary CPD changes. The fixture presently leaves temporal AA and lighting histories enabled; proposed patch matches the established isolated render fixture flags and records actual pause/game-time values without changing production material math."
+}

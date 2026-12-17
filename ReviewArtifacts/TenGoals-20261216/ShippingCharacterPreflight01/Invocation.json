@@ -1,0 +1,27 @@
+{
+    "pid":  55932,
+    "mode":  "characterpath",
+    "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ShippingRehearsal-ShippingCharacterPreflight01",
+    "sourceExecutable":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "sha256":  "204D704817EE55F630D615290B650358AF169E21F9302CF56C72B17DA98C92C2",
+    "launchRecord":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\TenGoals-ShippingCharacterPreflight01-dd867962f7274d4e9314f7b2d8a68df7.json",
+    "arguments":  [
+                      "/Game/Maps/WadTown",
+                      "-unattended",
+                      "-nosound",
+                      "-NoEOS",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-WadReviewLogicalTownViewport",
+                      "-ResX=800",
+                      "-ResY=500",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ShippingRehearsal-ShippingCharacterPreflight01",
+                      "-WadShippingRehearsal=characterpath",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False",
+                      "-RenderOffscreen"
+                  ],
+    "startedUtc":  "2026-12-17T01:02:06.0883450Z"
+}

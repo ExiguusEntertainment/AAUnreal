@@ -1,0 +1,27 @@
+{
+    "pid":  48048,
+    "mode":  "loop13reload",
+    "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ShippingRehearsal-ShippingPriestPreflight02",
+    "sourceExecutable":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "sha256":  "76017CE269588B5FE731F010F3AB666D61B7C12A26D0D9CD0CAB5F475C4EAF79",
+    "launchRecord":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\TenGoals-ShippingPriestPreflight02-b97b6f9ddf9c42b7a3ad4f2ee0898b0a.json",
+    "arguments":  [
+                      "/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown6Review?WadCampaignVerification",
+                      "-unattended",
+                      "-nosound",
+                      "-NoEOS",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-WadReviewLogicalTownViewport",
+                      "-ResX=800",
+                      "-ResY=500",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ShippingRehearsal-ShippingPriestPreflight02",
+                      "-WadShippingRehearsal=loop13reload",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False",
+                      "-nullrhi"
+                  ],
+    "startedUtc":  "2026-12-17T01:09:55.4748860Z"
+}

@@ -1,0 +1,186 @@
+{
+  "passed": true,
+  "maps": [
+    {
+      "map": "/Game/Maps/L30",
+      "affected": 0,
+      "installed": 58,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L301",
+      "affected": 0,
+      "installed": 58,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L531",
+      "affected": 0,
+      "installed": 58,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L31",
+      "affected": 0,
+      "installed": 62,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L22",
+      "affected": 0,
+      "installed": 62,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L25",
+      "affected": 0,
+      "installed": 63,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L20",
+      "affected": 0,
+      "installed": 62,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L60",
+      "affected": 0,
+      "installed": 69,
+      "preserved": 1
+    },
+    {
+      "map": "/Game/Maps/L64",
+      "affected": 0,
+      "installed": 66,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L65",
+      "affected": 0,
+      "installed": 62,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L34",
+      "affected": 0,
+      "installed": 63,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L151",
+      "affected": 0,
+      "installed": 58,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L152",
+      "affected": 0,
+      "installed": 62,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L153",
+      "affected": 0,
+      "installed": 63,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L231",
+      "affected": 0,
+      "installed": 62,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L75",
+      "affected": 0,
+      "installed": 68,
+      "preserved": 1
+    },
+    {
+      "map": "/Game/Maps/L10",
+      "affected": 0,
+      "installed": 67,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L12",
+      "affected": 0,
+      "installed": 64,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L51",
+      "affected": 0,
+      "installed": 66,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L52",
+      "affected": 0,
+      "installed": 63,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L41",
+      "affected": 0,
+      "installed": 67,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L44",
+      "affected": 0,
+      "installed": 70,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L74",
+      "affected": 0,
+      "installed": 62,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L73",
+      "affected": 0,
+      "installed": 70,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L72",
+      "affected": 0,
+      "installed": 58,
+      "preserved": 3
+    },
+    {
+      "map": "/Game/Maps/L32",
+      "affected": 0,
+      "installed": 67,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L71",
+      "affected": 0,
+      "installed": 76,
+      "preserved": 1
+    },
+    {
+      "map": "/Game/Maps/L70",
+      "affected": 0,
+      "installed": 74,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L61",
+      "affected": 0,
+      "installed": 67,
+      "preserved": 2
+    },
+    {
+      "map": "/Game/Maps/L40",
+      "affected": 0,
+      "installed": 67,
+      "preserved": 2
+    }
+  ],
+  "scope": "Source-index materials only; original color textures and map geometry remain unchanged."
+}

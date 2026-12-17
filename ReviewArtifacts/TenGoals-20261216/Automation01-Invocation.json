@@ -1,0 +1,30 @@
+{
+    "pid":  54444,
+    "startedUtc":  "2026-12-17T00:01:30.0574362Z",
+    "executable":  "M:/Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "/Game/Maps/WadTown",
+                      "-unattended",
+                      "-nop4",
+                      "-nosplash",
+                      "-NoEOS",
+                      "-nosound",
+                      "-nullrhi",
+                      "-FixedSeed",
+                      "-FORCELOGFLUSH",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-TenGoals-20261216-01",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/TenGoals-20261216-Automation01.log",
+                      "-TestExit=Automation Test Queue Empty",
+                      "-ExecCmds=Automation RunTests AAOriginal.WAD",
+                      "-WadRngWitness=F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/TenGoals-20261216/RngResume",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "source":  "b42bb6d45f680d70429abaaca6aa9619ad8a4541",
+    "moduleSha256":  "2B65FFB6765AF0FED3885474E3583EE261137415A96E682F967AB2F45AF1F5FB",
+    "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/TenGoals-20261216-Automation01.log"
+}

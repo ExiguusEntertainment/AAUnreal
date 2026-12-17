@@ -1,4 +1,12 @@
-#define AppName "Amulets & Armor"
+#ifdef Rehearsal
+  #define AppName "Amulets & Armor Rehearsal"
+  #define AppIdValue "{{182E1992-BFE7-40EA-9398-F97E772EE1BB}"
+  #define InstallFolder "AmuletsAndArmorRehearsal"
+#else
+  #define AppName "Amulets & Armor"
+  #define AppIdValue "{{5D4C82C4-2116-4307-81A7-1CF8048C7781}"
+  #define InstallFolder "AmuletsAndArmor"
+#endif
 #ifndef AppVersion
   #define AppVersion "0.02"
 #endif
@@ -11,12 +19,12 @@
 #endif
 
 [Setup]
-AppId={{5D4C82C4-2116-4307-81A7-1CF8048C7781}
+AppId={#AppIdValue}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher=Exiguus Entertainment
-DefaultDirName={localappdata}\Programs\AmuletsAndArmor
+DefaultDirName={localappdata}\Programs\{#InstallFolder}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest

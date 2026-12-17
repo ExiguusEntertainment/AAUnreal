@@ -25,6 +25,7 @@ namespace NativeWadShippingReview
         FString Mode;
         bool Active = false;
         bool Started = false;
+        bool TravelRequested = false;
         double Deadline = 0;
     }
     bool IsActive() { return Active; }
@@ -52,7 +53,9 @@ namespace NativeWadShippingReview
             Report->SetNumberField(TEXT("level"), Player->GetCharacterLevel());
             Report->SetNumberField(TEXT("health"), Player->GetHealth());
             Report->SetBoolField(TEXT("restored_checkpoint"), Player->HasRestoredWadCheckpoint());
+            Report->SetStringField(TEXT("world_url"),Player->GetWorld()->URL.ToString());
         }
+        Report->SetBoolField(TEXT("explicit_review_travel"),TravelRequested);
         FString Json;
         FJsonSerializer::Serialize(Report, TJsonWriterFactory<>::Create(&Json));
         const bool Saved = FFileHelper::SaveStringToFile(Json, *(FPaths::ProjectSavedDir()/TEXT("ShippingRehearsal.json")));
@@ -75,6 +78,7 @@ namespace NativeWadShippingReview
         }
         Active = true;
         Started = false;
+        TravelRequested = false;
         Deadline = FPlatformTime::Seconds() + 240;
         Handle = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([](float)
         {
@@ -91,6 +95,30 @@ namespace NativeWadShippingReview
                 if (!World || !World->IsGameWorld() || !World->HasBegunPlay()) { continue; }
                 auto* Player = Cast<ANativeWadPlayer>(UGameplayStatics::GetPlayerPawn(World, 0));
                 if (!Player || !Player->GetController()) { continue; }
+                // Shipping intentionally ignores a positional startup URL.
+                // Route only these fixed, isolated rehearsal scenarios through
+                // the same OpenLevel API used by ordinary quest/save travel.
+                if(Mode!=TEXT("characterpath")&&!World->URL.HasOption(TEXT("WadShippingRouted")))
+                {
+                    if(!TravelRequested)
+                    {
+                        FString Map=TEXT("/Game/Maps/L30"),Options;
+                        if(Mode==TEXT("characterreload")){Options=TEXT("WadLoad=NativeWadCharacterReview");}
+                        else if(Mode==TEXT("loop13reload"))
+                        {Map=TEXT("/Game/Maps/WadTown");Options=TEXT("WadLoad=NativeWadCampaignTown6Review?WadCampaignVerification");}
+                        else if(Mode==TEXT("reservedpalette"))
+                        {
+                            Options=TEXT("WadReservedPaletteFixture");
+                            if(FParse::Param(FCommandLine::Get(),TEXT("WadShippingSurface"))){Options+=TEXT("?WadReservedPaletteSurface");}
+                            if(FParse::Param(FCommandLine::Get(),TEXT("WadShippingPerspective"))){Options+=TEXT("?WadReservedPalettePerspective");}
+                        }
+                        else if(Mode==TEXT("sourcepicking"))
+                        {Options=TEXT("WadPickingFixture?WadPickingFrontType=32968?WadClass=8?WadItems=?WadReady=-1?WadCreated=1?WadRuneRules=1");}
+                        if(!Options.IsEmpty()){Options+=TEXT("?");}Options+=TEXT("WadShippingRouted");
+                        TravelRequested=true;UGameplayStatics::OpenLevel(World,*Map,true,Options);
+                    }
+                    return true;
+                }
                 if (Mode == TEXT("characterpath") && (World->URL.HasOption(TEXT("WadXP=")) || World->URL.HasOption(TEXT("WadItems=")) || World->URL.HasOption(TEXT("WadLoad="))))
                 {
                     Complete(Player, TEXT("character creation rehearsal refuses supplied advancement/inventory/checkpoints"));

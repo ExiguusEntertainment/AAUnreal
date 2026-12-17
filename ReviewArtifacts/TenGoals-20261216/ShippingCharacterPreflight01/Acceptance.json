@@ -1,0 +1,13 @@
+{
+	"mode": "characterpath",
+	"passed": true,
+	"failure": "",
+	"configuration": "Shipping",
+	"used_startup_console_commands": false,
+	"injected_advancement": false,
+	"map": "L30",
+	"class": 2,
+	"level": 1,
+	"health": 1700,
+	"restored_checkpoint": false
+}

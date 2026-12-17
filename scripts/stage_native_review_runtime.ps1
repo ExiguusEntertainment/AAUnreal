@@ -1,5 +1,6 @@
 param(
-    [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$PackageRoot
+    [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$PackageRoot,
+    [ValidateSet('Development','Shipping')][string]$Configuration='Development'
 )
 $ErrorActionPreference = 'Stop'
 $callerNativeExitCode = $global:LASTEXITCODE
@@ -25,11 +26,12 @@ if ([string]::Equals($sourceRoot,$runtimeRoot,[StringComparison]::OrdinalIgnoreC
 }
 $nativeRelative = 'UnrealAA/Binaries/Win64/UnrealAA.exe'
 $sourceExe = Join-Path $sourceRoot $nativeRelative
+if ($Configuration -eq 'Shipping') { $sourceExe = Join-Path $sourceRoot 'UnrealAA/Binaries/Win64/UnrealAA-Win64-Shipping.exe' }
 $runtimeExe = Join-Path $runtimeRoot $nativeRelative
 $sourcePaks = Join-Path $sourceRoot 'UnrealAA/Content/Paks'
 $runtimePaks = Join-Path $runtimeRoot 'UnrealAA/Content/Paks'
 if (!(Test-Path -LiteralPath $sourceExe -PathType Leaf) -or !(Test-Path -LiteralPath $sourcePaks -PathType Container)) {
-    throw 'Source must be a packaged Windows root containing the native UnrealAA.exe and UnrealAA/Content/Paks.'
+    throw "Source must contain the native $Configuration executable and UnrealAA/Content/Paks."
 }
 foreach ($process in @(Get-Process)) {
     $processPath = $null
@@ -93,6 +95,7 @@ foreach ($archive in $archives) {
     SourceExecutable=$sourceExe;Executable=$runtimeExe;SourceExecutableSha256=$sourceExeHash;ExecutableSha256=$runtimeExeHash
     SourceArchiveFiles=$archives;ArchiveFiles=$runtimeArchives;Bootstrap=$bootstrapWitness
     SourceHashesUnchanged=$true;NormalCopiesOnly=$true;FirewallChanged=$false;GameLaunched=$false
+    Configuration=$Configuration
     RobocopyExitCode=$copyCode;ScriptSha256=[string](Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash
 } | ConvertTo-Json -Depth 7 | Set-Content -LiteralPath (Join-Path $evidenceParent 'Staging-manifest.json') -Encoding UTF8
 # Robocopy success includes nonzero codes 1 through 7. Do not leak those

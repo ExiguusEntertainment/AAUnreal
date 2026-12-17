@@ -1,0 +1,22 @@
+{
+	"material": "/Game/Maps/L71_Assets/Things/M_DRAGON_Attack.M_DRAGON_Attack",
+	"source": "OBJS/DRAGON/DATF.CPC",
+	"entry": "",
+	"source_sha1": "AF14707BF583DE7EFC9711073F0B8C6774BA06FC",
+	"variant_sha1": "",
+	"surface": false,
+	"authored_mask_mip_sha1": [
+		"7BCB6ABD9F5B29631471D2838814D13F1160A9FC"
+	],
+	"runtime_companion_count": 3,
+	"reserved_source_texels_measured": 136,
+	"ordinary_source_texels_measured": 8917,
+	"reserved_zero_full_max_error": 0,
+	"reserved_private_views_max_error": 0,
+	"ordinary_full_mean": 0.15323114180815442,
+	"ordinary_zero_mean": 0.15323114180815442,
+	"error": "Original source texel shade exemption / private views comparison failed",
+	"passed": false,
+	"complete": true,
+	"scope": "Declared isolated original-art clone fixture; actual runtime mask companion, final per-view postprocess and original authored mask provenance. No campaign progress, source assets or saved maps changed. RGB animation roles are native approximations."
+}

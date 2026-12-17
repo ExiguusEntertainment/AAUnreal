@@ -31,12 +31,12 @@ namespace
 struct FImpactReview
 {
     FName Context;FString Output;int32 Size=256,Index=0,Wait=0,Phase=0;double Started=FPlatformTime::Seconds();
-    TWeakObjectPtr<AActor> Wall;TWeakObjectPtr<ASceneCapture2D> Camera;
+    TWeakObjectPtr<AActor> Wall;TWeakObjectPtr<ASceneCapture2D> Camera;TWeakObjectPtr<ANativeWadImpact> Explosion;
     TArray<TWeakObjectPtr<ANativeWadImpact>> Impacts;TArray<TSharedPtr<FJsonValue>> Rows;
     TSharedPtr<FJsonObject> Row;
     constexpr static int32 Types[]={4002,4015,4004,4006,4000,4003};
     UWorld* World()const{for(const auto& C:GEngine->GetWorldContexts()){if(C.ContextHandle==Context){return C.World();}}return nullptr;}
-    void Clear(){for(auto I:Impacts){if(I.IsValid()){I->Destroy();}}Impacts.Reset();if(Wall.IsValid()){Wall->Destroy();}if(Camera.IsValid()){Camera->Destroy();}Wall.Reset();Camera.Reset();}
+    void Clear(){for(auto I:Impacts){if(I.IsValid()){I->Destroy();}}Impacts.Reset();Explosion.Reset();if(Wall.IsValid()){Wall->Destroy();}if(Camera.IsValid()){Camera->Destroy();}Wall.Reset();Camera.Reset();}
     bool Finish(const FString& Error=FString())
     {
         Clear();auto Report=MakeShared<FJsonObject>();Report->SetBoolField(TEXT("passed"),Error.IsEmpty()&&Rows.Num()==6);Report->SetBoolField(TEXT("complete"),Error.IsEmpty()&&Rows.Num()==6);Report->SetStringField(TEXT("error"),Error);Report->SetArrayField(TEXT("impacts"),Rows);
@@ -77,7 +77,7 @@ struct FImpactReview
             for(TActorIterator<ANativeWadImpact> I(W);I;++I)
             {
                 if(Existing.Contains(*I)||I->IsActorBeingDestroyed()){continue;}Impacts.Add(*I);I->SetActorTickEnabled(false);auto* Sprite=I->FindComponentByClass<UStaticMeshComponent>();
-                if(Sprite&&Sprite->GetMaterial(0)==Art->Frames[0].Views[0].Material){Main=Sprite;if(FMath::Abs(I->GetActorLocation().Z-Origin.Z-Mapping.ZOffset)>.001){return Finish(TEXT("Actual collision Z offset differs from source"));}}
+                if(Sprite&&Sprite->GetMaterial(0)==Art->Frames[0].Views[0].Material){Main=Sprite;Explosion=*I;if(FMath::Abs(I->GetActorLocation().Z-Origin.Z-Mapping.ZOffset)>.001){return Finish(TEXT("Actual collision Z offset differs from source"));}}
             }
             if(!Main||Impacts.Num()!=(Mapping.ObjectType==98?4:1)){return Finish(TEXT("Actual collision effect/flame count differs from source"));}
             Main->SetWorldRotation(FRotator(0,90,90));Main->UpdateBounds();const FVector Center=Main->Bounds.Origin,Normal=Main->GetComponentTransform().TransformVectorNoScale(FVector::UpVector).GetSafeNormal();
@@ -92,13 +92,33 @@ struct FImpactReview
         if(Phase==1)
         {
             if(!Capture(TEXT("first"))){return Finish(TEXT("Actual collision first frame GPU capture failed"));}
-            for(auto I:Impacts){auto* S=I->FindComponentByClass<UStaticMeshComponent>();const bool Explosion=S&&S->GetMaterial(0)==Art->Frames[0].Views[0].Material;I->Tick(Art->FrameTicks/70.f+.0001f);if(S){S->SetWorldRotation(FRotator(0,90,90));}if(Explosion&&I->GetFrame()!=1){return Finish(TEXT("Actual native impact frame cadence differs"));}}
+            for(auto I:Impacts){auto* S=I->FindComponentByClass<UStaticMeshComponent>();const bool IsExplosion=S&&S->GetMaterial(0)==Art->Frames[0].Views[0].Material;I->Tick(Art->FrameTicks/70.f+.0001f);if(S){S->SetWorldRotation(FRotator(0,90,90));}if(IsExplosion&&I->GetFrame()!=1){return Finish(TEXT("Actual native impact frame cadence differs"));}}
             Phase=2;return true;
         }
         if(Phase==2)
         {
             if(!Capture(TEXT("next"))){return Finish(TEXT("Actual collision next frame GPU capture failed"));}
-            for(auto I:Impacts){auto* Actor=I.Get();if(!Actor){return Finish(TEXT("Impact disappeared before lifetime check"));}Actor->Tick(FMath::Max(2.0,Art->Frames.Num()*Art->FrameTicks/70.0+.1));if(!Actor->IsActorBeingDestroyed()){return Finish(TEXT("Actual impact or fire flame exceeded native lifetime"));}}
+            const double AlreadyAdvanced=Art->FrameTicks/70.f+.0001f;
+            int32 SurvivingFlames=0;
+            for(auto I:Impacts)
+            {
+                auto* Actor=I.Get();if(!Actor){return Finish(TEXT("Impact disappeared before lifetime check"));}
+                const bool IsExplosion=Actor==Explosion.Get();
+                const double Lifetime=IsExplosion?Art->Frames.Num()*FMath::Max(1,Art->FrameTicks)/70.0:80.0/70.0;
+                Actor->Tick(float(FMath::Max(0.0,Lifetime-AlreadyAdvanced-.001)));
+                if(Actor->IsActorBeingDestroyed()){return Finish(TEXT("Actual impact or fire flame expired before its complete native lifetime"));}
+                if(IsExplosion)
+                {
+                    if(Actor->GetFrame()!=Art->Frames.Num()-1){return Finish(TEXT("Actual saved explosion did not reach its original final frame"));}
+                    Row->SetNumberField(TEXT("actual_last_frame"),Actor->GetFrame());
+                    Row->SetNumberField(TEXT("explosion_lifetime_seconds"),Lifetime);
+                }
+                else{++SurvivingFlames;}
+                Actor->Tick(.002f);
+                if(!Actor->IsActorBeingDestroyed()){return Finish(TEXT("Actual impact or fire flame exceeded native lifetime"));}
+            }
+            if(SurvivingFlames!=(Mapping.ObjectType==98?3:0)){return Finish(TEXT("Fire flames did not independently retain their full native lifetime"));}
+            Row->SetNumberField(TEXT("flames_surviving_until_tick_80"),SurvivingFlames);
             Row->SetBoolField(TEXT("actual_collision"),true);Row->SetBoolField(TEXT("animation_and_lifetime_passed"),true);Rows.Add(MakeShared<FJsonValueObject>(Row));Clear();if(++Index==6){return Finish();}Phase=0;return true;
         }
         return Finish(TEXT("Unexpected impact fixture phase"));

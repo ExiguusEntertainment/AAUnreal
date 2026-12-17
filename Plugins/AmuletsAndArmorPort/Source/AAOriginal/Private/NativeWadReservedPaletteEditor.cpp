@@ -17,6 +17,10 @@
 #include "Materials/MaterialExpressionTime.h"
 #include "Materials/MaterialExpressionConstant.h"
 #include "Materials/MaterialExpressionCameraVectorWS.h"
+#include "Materials/MaterialExpressionCameraPositionWS.h"
+#include "Materials/MaterialExpressionWorldPosition.h"
+#include "Materials/MaterialExpressionSubtract.h"
+#include "Materials/MaterialExpressionNormalize.h"
 #include "Materials/MaterialExpressionMultiply.h"
 #include "Materials/MaterialExpressionLinearInterpolate.h"
 #include "Materials/MaterialExpressionScalarParameter.h"
@@ -124,7 +128,7 @@ namespace
  {
   auto* Sample=ColorSample(M,Color,Sprite);if(!Sample){return false;}
   auto* Old=M.GetEditorOnlyData()->EmissiveColor.Expression;if(!Old){return false;}
-  auto* C=NewObject<UMaterialExpressionCustom>(&M);C->Description=TEXT("WAD reserved native RGB v1");C->Code=NativeWadReservedPalette::RGBCode();C->OutputType=CMOT_Float3;
+  auto* C=NewObject<UMaterialExpressionCustom>(&M);C->Description=TEXT("WAD reserved native RGB v1");C->Code=NativeWadReservedPalette::RGBCode();C->OutputType=CMOT_Float3;C->Inputs.Reset();
   auto* MaskNode=MaskSample(M,*Sample,Mask);auto* Clock=NewObject<UMaterialExpressionTime>(&M);
   auto* Strength=NewObject<UMaterialExpressionConstant>(&M);Strength->R=Sprite?.35f:.975f;
   const FName Names[]={TEXT("Shaded"),TEXT("Color"),TEXT("Mask"),TEXT("Clock"),TEXT("Strength")};
@@ -136,22 +140,30 @@ namespace
   if(!Sprite&&M.GetEditorOnlyData()->BaseColor.Expression)
   {
    auto* Base=NewObject<UMaterialExpressionCustom>(&M);Base->Description=TEXT("WAD reserved native base v1");
-   Base->Code=TEXT("return Base*(1-Mask.r);");Base->OutputType=CMOT_Float3;
+   Base->Code=TEXT("return Base*(1-Mask.r);");Base->OutputType=CMOT_Float3;Base->Inputs.Reset();
    FCustomInput B;B.InputName=TEXT("Base");B.Input=M.GetEditorOnlyData()->BaseColor;Base->Inputs.Add(B);
    FCustomInput K;K.InputName=TEXT("Mask");K.Input.Connect(0,MaskNode);Base->Inputs.Add(K);
    M.GetExpressionCollection().AddExpression(Base);M.GetEditorOnlyData()->BaseColor.Connect(0,Base);
   }
   M.PostEditChange();return true;
  }
+ UMaterialExpressionNormalize* CameraDirection(UMaterial& M)
+ {
+  auto* Camera=NewObject<UMaterialExpressionCameraPositionWS>(&M);
+  auto* Position=NewObject<UMaterialExpressionWorldPosition>(&M);Position->WorldPositionShaderOffset=WPT_ExcludeAllShaderOffsets;
+  auto* Delta=NewObject<UMaterialExpressionSubtract>(&M);Delta->A.Connect(0,Camera);Delta->B.Connect(0,Position);
+  auto* Unit=NewObject<UMaterialExpressionNormalize>(&M);Unit->VectorInput.Connect(0,Delta);
+  auto& E=M.GetExpressionCollection();E.AddExpression(Camera);E.AddExpression(Position);E.AddExpression(Delta);E.AddExpression(Unit);return Unit;
+ }
  UMaterial* MakeCompanion(UMaterial& Patched,UTexture2D& Color,UTexture2D& Mask,bool Sprite,const FString& Name)
  {
   auto* M=CopyMaterial(Patched,TEXT("M_Depth_")+Name);if(!M){return nullptr;}
   auto* Sample=ColorSample(*M,Color,Sprite);if(!Sample){return nullptr;}
   auto* MaskNode=MaskSample(*M,*Sample,Mask);auto* Alpha=NewObject<UMaterialExpressionCustom>(M);
-  Alpha->Description=TEXT("WAD reserved coverage v1");Alpha->Code=TEXT("return Mask.r;");Alpha->OutputType=CMOT_Float1;
+  Alpha->Description=TEXT("WAD reserved coverage v1");Alpha->Code=TEXT("return Mask.r;");Alpha->OutputType=CMOT_Float1;Alpha->Inputs.Reset();
   FCustomInput I;I.InputName=TEXT("Mask");I.Input.Connect(0,MaskNode);Alpha->Inputs.Add(I);
-  auto* Camera=NewObject<UMaterialExpressionCameraVectorWS>(M);auto* Bias=NewObject<UMaterialExpressionMultiply>(M);Bias->A.Connect(0,Camera);Bias->ConstB=.005f;
-  M->GetExpressionCollection().AddExpression(Alpha);M->GetExpressionCollection().AddExpression(Camera);M->GetExpressionCollection().AddExpression(Bias);
+  auto* Unit=CameraDirection(*M);auto* Bias=NewObject<UMaterialExpressionMultiply>(M);Bias->A.Connect(0,Unit);Bias->ConstB=.005f;
+  M->GetExpressionCollection().AddExpression(Alpha);M->GetExpressionCollection().AddExpression(Bias);
   // Disconnected legacy graph is retained only to preserve all UV/mip inputs.
   M->GetEditorOnlyData()->BaseColor.Expression=nullptr;M->GetEditorOnlyData()->EmissiveColor.Expression=nullptr;
   M->GetEditorOnlyData()->Opacity.Expression=nullptr;M->GetEditorOnlyData()->OpacityMask.Connect(0,Alpha);M->GetEditorOnlyData()->WorldPositionOffset.Connect(0,Bias);
@@ -165,6 +177,97 @@ namespace
   M->GetExpressionCollection().Empty();auto* Zero=NewObject<UMaterialExpressionConstant>(M);Zero->R=0;
   M->GetExpressionCollection().AddExpression(Zero);M->GetEditorOnlyData()->OpacityMask.Connect(0,Zero);M->PostEditChange();return Save(*M)?M:nullptr;
  }
+}
+// Shared by the bounded saved-asset repair and its graph regression fixture.
+// No source texture or arbitrary artist graph is rewritten.
+namespace NativeWadReservedPalette
+{
+AAORIGINAL_API bool RepairGeneratedMaterial(UMaterial& M,const FWadReservedPaletteBinding& B,
+ bool Companion,bool Apply,int32& Changes,FString& Error)
+{
+ Changes=0;Error.Reset();
+ if(!B.Color||!B.Mask||M.GetEditorOnlyData()->PixelDepthOffset.Expression){Error=TEXT("Unknown generated graph inputs");return false;}
+ TArray<TPair<UMaterialExpressionCustom*,int32>> Fixes;
+ int32 RGBCount=0,AlphaCount=0;UMaterialExpressionCustom* RGB=nullptr;UMaterialExpressionCustom* Alpha=nullptr;
+ for(const auto& Entry:M.GetExpressionCollection().Expressions)
+ {
+  auto* C=Cast<UMaterialExpressionCustom>(Entry);if(!C){continue;}
+  if(C->Description==TEXT("WAD reserved native RGB v1"))
+  {
+   ++RGBCount;RGB=C;
+   const bool Bad=C->Inputs.Num()==6&&C->Inputs[0].InputName.IsNone();
+   if(C->Code!=RGBCode()||C->OutputType!=CMOT_Float3||(!Bad&&C->Inputs.Num()!=5)){Error=TEXT("Changed reserved RGB custom graph preserved");return false;}
+   const FName Names[]={TEXT("Shaded"),TEXT("Color"),TEXT("Mask"),TEXT("Clock"),TEXT("Strength")};
+   for(int32 I=0;I<5;++I){if(C->Inputs[I+(Bad?1:0)].InputName!=Names[I]){Error=TEXT("Changed reserved RGB input names preserved");return false;}}
+   auto* Shaded=Cast<UMaterialExpressionMultiply>(C->Inputs[0].Input.Expression);
+   auto* Color=Cast<UMaterialExpressionTextureSample>(C->Inputs[1].Input.Expression);
+   auto* Mask=Cast<UMaterialExpressionTextureSample>(C->Inputs[2].Input.Expression);
+   auto* Clock=Cast<UMaterialExpressionTime>(C->Inputs[3].Input.Expression);
+   auto* Strength=Cast<UMaterialExpressionConstant>(C->Inputs[4].Input.Expression);
+   auto* Parameter=Cast<UMaterialExpressionTextureSampleParameter2D>(Color);
+   const bool ColorMatches=Color&&(B.bSprite?Color->Texture==B.Color:Parameter&&Parameter->ParameterName==TEXT("SurfaceTexture"));
+   if(!Shaded||!ColorMatches||Shaded->A.Expression!=Color||!Mask||Mask->Texture!=B.Mask||!Clock||!Strength
+    ||Strength->R!=(B.bSprite?.35f:.975f)||(Bad&&C->Inputs[5].Input.Expression))
+   {Error=TEXT("Changed reserved RGB connections preserved");return false;}
+   if(Bad){Fixes.Add({C,1});}
+  }
+  else if(C->Description==TEXT("WAD reserved native base v1"))
+  {
+   const bool Bad=C->Inputs.Num()==3&&C->Inputs[0].InputName.IsNone()&&!C->Inputs[0].Input.Expression;
+   const int32 Offset=Bad?1:0;
+   if(C->Code!=TEXT("return Base*(1-Mask.r);")||C->OutputType!=CMOT_Float3||(!Bad&&C->Inputs.Num()!=2)
+    ||C->Inputs[Offset].InputName!=TEXT("Base")||C->Inputs[Offset+1].InputName!=TEXT("Mask")
+    ||!C->Inputs[Offset].Input.Expression)
+   {Error=TEXT("Changed reserved base graph preserved");return false;}
+   auto* Mask=Cast<UMaterialExpressionTextureSample>(C->Inputs[Offset+1].Input.Expression);
+   if(!Mask||Mask->Texture!=B.Mask){Error=TEXT("Changed reserved base mask preserved");return false;}
+   if(Bad){Fixes.Add({C,2});}
+  }
+  else if(C->Description==TEXT("WAD reserved coverage v1"))
+  {
+   ++AlphaCount;Alpha=C;
+   const bool Bad=C->Inputs.Num()==2&&C->Inputs[0].InputName.IsNone()&&!C->Inputs[0].Input.Expression;
+   const int32 Offset=Bad?1:0;
+   if(C->Code!=TEXT("return Mask.r;")||C->OutputType!=CMOT_Float1||(!Bad&&C->Inputs.Num()!=1)||C->Inputs[Offset].InputName!=TEXT("Mask"))
+   {Error=TEXT("Changed reserved coverage graph preserved");return false;}
+   auto* Mask=Cast<UMaterialExpressionTextureSample>(C->Inputs[Offset].Input.Expression);
+   if(!Mask||Mask->Texture!=B.Mask){Error=TEXT("Changed reserved coverage mask preserved");return false;}
+   if(Bad){Fixes.Add({C,2});}
+  }
+ }
+ if(RGBCount!=1||(!Companion&&M.GetEditorOnlyData()->EmissiveColor.Expression!=RGB)
+  ||(Companion&&(AlphaCount!=1||M.GetEditorOnlyData()->OpacityMask.Expression!=Alpha||M.BlendMode!=BLEND_Masked||M.OpacityMaskClipValue!=.5f)))
+ {Error=TEXT("Changed generated material outputs preserved");return false;}
+ if(Companion&&(M.GetEditorOnlyData()->EmissiveColor.Expression||M.GetEditorOnlyData()->BaseColor.Expression||M.GetEditorOnlyData()->Opacity.Expression))
+ {Error=TEXT("Artist companion main-pass outputs preserved");return false;}
+ UMaterialExpressionMultiply* Bias=nullptr;bool RepairBias=false;
+ if(Companion)
+ {
+  Bias=Cast<UMaterialExpressionMultiply>(M.GetEditorOnlyData()->WorldPositionOffset.Expression);
+  if(!Bias||Bias->B.Expression||Bias->ConstB!=.005f){Error=TEXT("Changed companion bias preserved");return false;}
+  RepairBias=Cast<UMaterialExpressionCameraVectorWS>(Bias->A.Expression)!=nullptr;
+  if(!RepairBias)
+  {
+   auto* Unit=Cast<UMaterialExpressionNormalize>(Bias->A.Expression);auto* Delta=Unit?Cast<UMaterialExpressionSubtract>(Unit->VectorInput.Expression):nullptr;
+   auto* Camera=Delta?Cast<UMaterialExpressionCameraPositionWS>(Delta->A.Expression):nullptr;
+   auto* Position=Delta?Cast<UMaterialExpressionWorldPosition>(Delta->B.Expression):nullptr;
+   if(!Camera||!Position||Position->WorldPositionShaderOffset!=WPT_ExcludeAllShaderOffsets)
+   {Error=TEXT("Changed companion camera-position bias preserved");return false;}
+  }
+ }
+ else if(M.GetEditorOnlyData()->WorldPositionOffset.Expression){Error=TEXT("Artist WPO preserved");return false;}
+ Changes=Fixes.Num()+int32(RepairBias);
+ if(!Apply||Changes==0){return true;}M.Modify();
+ for(const auto& Fix:Fixes)
+ {
+  auto* C=Fix.Key;
+  if(Fix.Value==1)
+  {const FName Names[]={TEXT("Shaded"),TEXT("Color"),TEXT("Mask"),TEXT("Clock"),TEXT("Strength")};for(int32 I=0;I<5;++I){C->Inputs[I].InputName=Names[I];}C->Inputs.RemoveAt(5);}
+  else {C->Inputs.RemoveAt(0);}
+ }
+ if(RepairBias){Bias->A.Connect(0,CameraDirection(M));}
+ M.PostEditChange();return true;
+}
 }
 bool NativeWadReservedPalette::Refresh(const FString& Package,const FString& ReportPath,bool Apply,FOutputDevice& Output)
 {
@@ -180,14 +283,43 @@ bool NativeWadReservedPalette::Refresh(const FString& Package,const FString& Rep
   for(const auto& P:Hud->WandProjectileMaterials){if(P.Value){Materials.Add(P.Value);}}
   for(const auto& P:Hud->ProjectileImpactArt){for(const auto& F:P.Value.Frames){for(const auto& V:F.Views){if(V.Material){Materials.Add(V.Material);}}}}
  }
+ bool DataChanged=false;
  auto* Data=LoadObject<UNativeWadReservedPaletteData>(nullptr,UNativeWadReservedPaletteData::ObjectPath,nullptr,LOAD_NoWarn|LOAD_Quiet);
- if(Apply&&!Data){auto* P=CreatePackage(TEXT("/Game/WadInterface/Metadata/WorldReservedPalette"));Data=NewObject<UNativeWadReservedPaletteData>(P,TEXT("WorldReservedPalette"),RF_Public|RF_Standalone);FAssetRegistryModule::AssetCreated(Data);}
- if(Apply&&!Data->EmptyCompanion){Data->EmptyCompanion=EmptyCompanion();if(!Data->EmptyCompanion){return false;}}
- TArray<TSharedPtr<FJsonValue>> Rows;int32 Affected=0,Preserved=0,Installed=0;int64 MaskBytes=0;
+ if(Apply&&!Data){auto* P=CreatePackage(TEXT("/Game/WadInterface/Metadata/WorldReservedPalette"));Data=NewObject<UNativeWadReservedPaletteData>(P,TEXT("WorldReservedPalette"),RF_Public|RF_Standalone);FAssetRegistryModule::AssetCreated(Data);DataChanged=true;}
+ if(Apply&&!Data->EmptyCompanion){Data->EmptyCompanion=EmptyCompanion();DataChanged=true;if(!Data->EmptyCompanion){return false;}}
+ TArray<TSharedPtr<FJsonValue>> Rows;int32 Affected=0,Preserved=0,Installed=0,Repaired=0;int64 MaskBytes=0;
  for(auto* Interface:Materials)
  {
   auto Row=MakeShared<FJsonObject>();Row->SetStringField(TEXT("material"),Interface->GetPathName());Rows.Add(MakeShared<FJsonValueObject>(Row));
-  if(Data){if(const auto* Existing=Data->Materials.Find(Interface->GetPathName());Existing&&Binding(*Interface)){Row->SetStringField(TEXT("status"),TEXT("already bound"));++Installed;continue;}}
+  if(Data)
+  {
+   if(auto* Existing=Data->Materials.Find(Interface->GetPathName());Existing&&Binding(*Interface))
+   {
+    auto* Main=Interface->GetMaterial();auto* Companion=Existing->Companion?Existing->Companion->GetMaterial():nullptr;
+    const bool MainOwned=Existing->bSprite||Main->GetPathName().StartsWith(ReservedMaskAssetRoot+TEXT("/M_RGB_"));
+    const bool DepthOwned=Companion&&Companion->GetPathName().StartsWith(ReservedMaskAssetRoot+TEXT("/M_Depth_"));
+    Row->SetStringField(TEXT("binding_material_state_before"),Existing->MaterialState.ToString());Row->SetStringField(TEXT("companion"),Existing->Companion->GetPathName());
+    int32 MainFixes=0,DepthFixes=0;FString Reason;
+    // Validate BOTH materials before mutating either. Unknown changes stay intact.
+    if(!MainOwned||!DepthOwned||!RepairGeneratedMaterial(*Main,*Existing,false,false,MainFixes,Reason)
+      ||!RepairGeneratedMaterial(*Companion,*Existing,true,false,DepthFixes,Reason))
+    {Row->SetStringField(TEXT("status"),TEXT("modified generated graph preserved"));Row->SetStringField(TEXT("reason"),Reason);++Preserved;continue;}
+    Row->SetNumberField(TEXT("main_graph_fixes"),MainFixes);Row->SetNumberField(TEXT("companion_graph_fixes"),DepthFixes);
+    if(MainFixes+DepthFixes>0)
+    {
+     if(Apply)
+     {
+      if(!RepairGeneratedMaterial(*Main,*Existing,false,true,MainFixes,Reason)||!RepairGeneratedMaterial(*Companion,*Existing,true,true,DepthFixes,Reason)
+        ||(MainFixes&&!Save(*Main))||(DepthFixes&&!Save(*Companion))){Output.Log(TEXT("Generated reserved palette graph repair failed"));return false;}
+      Existing->MaterialState=Main->StateId;DataChanged=true;
+     }
+     ++Repaired;Row->SetStringField(TEXT("status"),Apply?TEXT("repaired exact generated shader graph"):TEXT("planned exact generated shader repair"));
+    }
+    else {Row->SetStringField(TEXT("status"),TEXT("already bound; generated shader graph valid"));}
+    Row->SetStringField(TEXT("binding_material_state_after"),Existing->MaterialState.ToString());
+    ++Installed;continue;
+   }
+  }
   UTexture2D* Color=nullptr;auto* M=Interface->GetMaterial();auto* MI=Cast<UMaterialInstanceConstant>(Interface);
   const bool Sprite=MI==nullptr;
   if(Sprite){Color=NativeWadArt::PickingTexture(*Interface);}
@@ -225,12 +357,12 @@ bool NativeWadReservedPalette::Refresh(const FString& Package,const FString& Rep
   B.VariantSHA1=S->ColorTable.IsEmpty()?FString():NativeWadArt::SHA1(S->ColorTable);B.ColorMipSHA1=S->MipSHA1;B.ReservedPixels=Count;B.bSprite=Sprite;B.MaterialState=Patched->StateId;
   for(const auto& Pixels:Masks){B.MaskMipSHA1.Add(HashPixels(Pixels));}
   B.ReservedLevelZeroBits.SetNumZeroed((Masks[0].Num()+7)/8);for(int32 I=0;I<Masks[0].Num();++I){if(Masks[0][I].R){B.ReservedLevelZeroBits[I/8]|=uint8(1u<<(I%8));}}
-  Data->Materials.Add(Interface->GetPathName(),B);++Installed;Row->SetStringField(TEXT("status"),TEXT("installed"));
+  Data->Materials.Add(Interface->GetPathName(),B);DataChanged=true;++Installed;Row->SetStringField(TEXT("status"),TEXT("installed"));
  }
- if(Apply){if(!Save(*Data)){return false;}InstallCache(*Data);FAssetCompilingManager::Get().FinishAllCompilation();}
+ if(Apply){if(DataChanged&&!Save(*Data)){return false;}InstallCache(*Data);FAssetCompilingManager::Get().FinishAllCompilation();}
  auto Report=MakeShared<FJsonObject>();Report->SetStringField(TEXT("map"),Package);Report->SetBoolField(TEXT("apply"),Apply);
  Report->SetStringField(TEXT("semantics"),TEXT("Source index masks; RGB cycle/flicker/spark/channel approximations; no DAC, palette lookup, TRANSLUC or gameplay RNG emulation"));
- Report->SetNumberField(TEXT("affected_materials"),Affected);Report->SetNumberField(TEXT("installed_or_existing_bindings"),Installed);Report->SetNumberField(TEXT("preserved_materials"),Preserved);
+ Report->SetNumberField(TEXT("affected_materials"),Affected);Report->SetNumberField(TEXT("installed_or_existing_bindings"),Installed);Report->SetNumberField(TEXT("preserved_materials"),Preserved);Report->SetNumberField(TEXT("repaired_generated_bindings"),Repaired);Report->SetBoolField(TEXT("binding_library_saved"),Apply&&DataChanged);
  Report->SetNumberField(TEXT("uncompressed_mask_bytes"),double(MaskBytes));Report->SetBoolField(TEXT("original_color_textures_unchanged"),true);Report->SetBoolField(TEXT("map_not_saved"),true);
  Report->SetArrayField(TEXT("materials"),Rows);Report->SetBoolField(TEXT("passed"),true);
  FString Text;return FJsonSerializer::Serialize(Report,TJsonWriterFactory<>::Create(&Text))&&IFileManager::Get().MakeDirectory(*FPaths::GetPath(ReportPath),true)&&FFileHelper::SaveStringToFile(Text,*ReportPath);

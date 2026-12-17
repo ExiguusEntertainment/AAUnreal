@@ -1,0 +1,3677 @@
+{
+  "map": "/Game/Maps/L73",
+  "apply": true,
+  "semantics": "Source index masks; RGB cycle/flicker/spark/channel approximations; no DAC, palette lookup, TRANSLUC or gameplay RNG emulation",
+  "affected_materials": 12,
+  "installed_or_existing_bindings": 70,
+  "preserved_materials": 2,
+  "uncompressed_mask_bytes": 384000,
+  "original_color_textures_unchanged": true,
+  "map_not_saved": true,
+  "materials": [
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_2_DGITEX06.MI_2_DGITEX06",
+      "reserved_pixels": 0,
+      "source_sha1": "9123A07C214F5AB9D99C5B672B3B49BDFC739F93",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_WATER_01.MI_0_WATER_01",
+      "reserved_pixels": 0,
+      "source_sha1": "BDD664D52BE2B0854614BDBEC059351EC307585A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_WALL5.MI_0_WALL5",
+      "reserved_pixels": 0,
+      "source_sha1": "41286AE890FDC6FEB0CE8AF6F2EF0F7227DC31F8",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_T67.MI_0_T67",
+      "reserved_pixels": 0,
+      "source_sha1": "2485943E993569EC7729551E9C85A15631F87B02",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_T65.MI_0_T65",
+      "reserved_pixels": 0,
+      "source_sha1": "FCD2D7DB451B8E8C3FC68A449D312F13CAB2C60B",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_T62.MI_0_T62",
+      "reserved_pixels": 0,
+      "source_sha1": "261F68FE5770563AE49D944BF4B3A92B865D473F",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_T60.MI_0_T60",
+      "reserved_pixels": 0,
+      "source_sha1": "E1E8679867C87A8F537A5160625B5FA34B9EDD92",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_T50.MI_0_T50",
+      "reserved_pixels": 0,
+      "source_sha1": "DDDB54176F7EA0D51DF3977729AA4E9DEDABFAB6",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_T20.MI_0_T20",
+      "reserved_pixels": 0,
+      "source_sha1": "C60F03B3020954984A8FEBC787E1F8E717532CF9",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_T00104.MI_0_T00104",
+      "reserved_pixels": 0,
+      "source_sha1": "B17B9A95914B1FAB8B439C7D228B22E724FFA07E",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_STONEWL3.MI_0_STONEWL3",
+      "reserved_pixels": 0,
+      "source_sha1": "6D1D4AA45B12045BC5505C81A5C262A93C7DF041",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_STONE2.MI_0_STONE2",
+      "reserved_pixels": 0,
+      "source_sha1": "C262995C1F05A9F3DC2CFA5ADF09D55D52D46974",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_STONE05.MI_0_STONE05",
+      "reserved_pixels": 0,
+      "source_sha1": "E18A09214DFC4990DE07FBAAD144781F1FFED532",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_GRASS.MI_0_GRASS",
+      "reserved_pixels": 0,
+      "source_sha1": "1EA176953106B0FE7C8A2E4699F3865F7D761B2E",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_FLORR3.MI_0_FLORR3",
+      "reserved_pixels": 0,
+      "source_sha1": "B0FA05249DF7BCBD2C679774DEC275B97058D49C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_FLAT5_1.MI_0_FLAT5_1",
+      "reserved_pixels": 0,
+      "source_sha1": "131A686F691673A33C8033887AF4AF77BA0C7B30",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_FINAL22.MI_0_FINAL22",
+      "reserved_pixels": 0,
+      "source_sha1": "E96A2D5BB3C359CCD22C3FD5842FF02082D14FD8",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_FART3.MI_0_FART3",
+      "reserved_pixels": 0,
+      "source_sha1": "908AEF48EC611A2CEA1BDBA771D029B5845C179A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_DRK42.MI_0_DRK42",
+      "reserved_pixels": 0,
+      "source_sha1": "27211F7885363BADF55B1D989E2FC8657BC8ECB7",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_DGITEX42.MI_0_DGITEX42",
+      "reserved_pixels": 0,
+      "source_sha1": "3D0D6AA6645B25DACAE867AF4D0996B7AA7A9DB2",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_CRYPFCCD.MI_0_CRYPFCCD",
+      "reserved_pixels": 0,
+      "source_sha1": "8945BFAA271B2B92CF68892AB75AF9FDA795B3D2",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_BONEDOOR.MI_0_BONEDOOR",
+      "reserved_pixels": 0,
+      "source_sha1": "9672D7BFC6510483FE5F0B504DA6FC92576C9A6F",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_ANUTHWL.MI_0_ANUTHWL",
+      "reserved_pixels": 0,
+      "source_sha1": "AA840D30C02C2A7096680C70158DF75F33E48CB3",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_ANUTHWAL.MI_0_ANUTHWAL",
+      "reserved_pixels": 0,
+      "source_sha1": "B851B370F8D9E576591B6A8AC8861C1DC0033651",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Materials/MI_0_ALTWATR.MI_0_ALTWATR",
+      "reserved_pixels": 0,
+      "source_sha1": "BCA2FEC33B84C4BE4C2780498356CAF51AEE725A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Sky/M_2BACK01.M_2BACK01",
+      "status": "noncanonical or artist material preserved"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_TROPHY_3.M_Scenery_TROPHY_3",
+      "reserved_pixels": 192,
+      "source_sha1": "8E5B960B601AE41EA36CC4C31593C9E0D2695529",
+      "variant_sha1": "",
+      "status": "installed"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_TROPHY_2.M_Scenery_TROPHY_2",
+      "reserved_pixels": 102,
+      "source_sha1": "01A6215F24E17C93868E1238D81FDA0AF548AECF",
+      "variant_sha1": "",
+      "status": "installed"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_TROPHY_1.M_Scenery_TROPHY_1",
+      "reserved_pixels": 103,
+      "source_sha1": "D846644E2A075DD2AA2E71292BAFFF9F4D0E4E07",
+      "variant_sha1": "",
+      "status": "installed"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_TROPHY_0.M_Scenery_TROPHY_0",
+      "reserved_pixels": 148,
+      "source_sha1": "984ABEB920158ABF2306C8DD6383AB4A09AFD79A",
+      "variant_sha1": "",
+      "status": "installed"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_TORCH1_3.M_Scenery_TORCH1_3",
+      "reserved_pixels": 0,
+      "source_sha1": "97266FF5BFBDE414B7A3D60ED89E3E7527DD8A6F",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_TORCH1_2.M_Scenery_TORCH1_2",
+      "reserved_pixels": 0,
+      "source_sha1": "7EADCC5751428C8D10CE38CD74060324FABEAAF6",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_TORCH1_1.M_Scenery_TORCH1_1",
+      "reserved_pixels": 0,
+      "source_sha1": "02C9F04C157A78F442670DBA9303F097BC482451",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_TORCH1_0.M_Scenery_TORCH1_0",
+      "reserved_pixels": 0,
+      "source_sha1": "88EA1CEC03213DBAC320EEE7A0AB56AE68693C5E",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_TABLE01_2.M_Scenery_TABLE01_2",
+      "reserved_pixels": 0,
+      "source_sha1": "5B568A5A62A445BFA3522186605D13D2821D0118",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_TABLE01_1.M_Scenery_TABLE01_1",
+      "reserved_pixels": 0,
+      "source_sha1": "97C052ED51058FBACCEBA67255944AAB12748CFF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_SKULL_0.M_Scenery_SKULL_0",
+      "reserved_pixels": 0,
+      "source_sha1": "1CE30BF698B4B658F970EAE66D89739ACECA6967",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_RKWG6_1.M_Scenery_RKWG6_1",
+      "reserved_pixels": 0,
+      "source_sha1": "C755AE21DA0E8595B52F2EC229D921039EA82651",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_RKWG5_1.M_Scenery_RKWG5_1",
+      "reserved_pixels": 0,
+      "source_sha1": "92F76E49383091BEEB70E9828DB2A0AA6FF5D962",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_RKWG4_1.M_Scenery_RKWG4_1",
+      "reserved_pixels": 0,
+      "source_sha1": "A23CB00D72149E217751054EAC3A00C451E3A8DB",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_RKWG3_1.M_Scenery_RKWG3_1",
+      "reserved_pixels": 0,
+      "source_sha1": "67D8447926E2CA36BC47D75BDD094A3AA4AFCD33",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_PRTGRN4_1.M_Scenery_PRTGRN4_1",
+      "reserved_pixels": 0,
+      "source_sha1": "70F9079D84D9BF5D28D5B3308FC6ABD6D83BF8F9",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_PRTGRN3_1.M_Scenery_PRTGRN3_1",
+      "reserved_pixels": 0,
+      "source_sha1": "ECBFE6394AAEE5F0F6771A46CCC893333C812F4C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_PLNT9_1.M_Scenery_PLNT9_1",
+      "reserved_pixels": 0,
+      "source_sha1": "5868EEAE2B60580F18208CBAA0850A8CEEFA6F2F",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_PLNT1_1.M_Scenery_PLNT1_1",
+      "reserved_pixels": 0,
+      "source_sha1": "5FE33B157654773D61610B8B20BD0AAE704527DF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_GONG_0.M_Scenery_GONG_0",
+      "reserved_pixels": 0,
+      "source_sha1": "FEF345A9AA825737CA83E819FD0CB8CA0E329487",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_GLOWER_3.M_Scenery_GLOWER_3",
+      "reserved_pixels": 0,
+      "source_sha1": "25B994D4764089F184F1DB1E008D88210E535ACA",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_GLOWER_2.M_Scenery_GLOWER_2",
+      "reserved_pixels": 0,
+      "source_sha1": "F5239B1694D8DFB1FC2393E3BF4D8157E41DD456",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_GLOWER_1.M_Scenery_GLOWER_1",
+      "reserved_pixels": 0,
+      "source_sha1": "FA7E15448059FD02D13439FDC3B639FA10F7CB39",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_GLOWER_0.M_Scenery_GLOWER_0",
+      "reserved_pixels": 0,
+      "source_sha1": "DF29A1178B4096A2FBF6CC72759139DD87AEADCE",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_DEDTRE_1.M_Scenery_DEDTRE_1",
+      "reserved_pixels": 0,
+      "source_sha1": "C73874F8E3DEFD719176D1617F7AA71D86177094",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_DEDTRE2_1.M_Scenery_DEDTRE2_1",
+      "reserved_pixels": 0,
+      "source_sha1": "C9981401F8B8304CA05C93D471EBF4EFC6847052",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_DEADBLU_1.M_Scenery_DEADBLU_1",
+      "reserved_pixels": 0,
+      "source_sha1": "C7FF01CD58F2A665314FD970850336436E99AF63",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_CHAIR01_5.M_Scenery_CHAIR01_5",
+      "reserved_pixels": 0,
+      "source_sha1": "2307992009310B16E655C0B224564F170158DE2E",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_CHAIR01_4.M_Scenery_CHAIR01_4",
+      "reserved_pixels": 0,
+      "source_sha1": "2C3410843CCA0526D147266439D09E22F83D1555",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_CHAIR01_3.M_Scenery_CHAIR01_3",
+      "reserved_pixels": 0,
+      "source_sha1": "4E756AD280EC8F37A0977E0BE70C85135E3C4996",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_CHAIR01_2.M_Scenery_CHAIR01_2",
+      "reserved_pixels": 0,
+      "source_sha1": "104595D75503FE950FE031F808810CF5363EBAB4",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_CHAIR01_1.M_Scenery_CHAIR01_1",
+      "reserved_pixels": 0,
+      "source_sha1": "615289A6DFC05F878D3557DFE63AD050BF2DB5A8",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_BRAFIR_3.M_Scenery_BRAFIR_3",
+      "reserved_pixels": 10,
+      "source_sha1": "8BDCB09EC88ADE953C280E84FB41398F9E8A7065",
+      "variant_sha1": "",
+      "status": "installed"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_BRAFIR_2.M_Scenery_BRAFIR_2",
+      "reserved_pixels": 23,
+      "source_sha1": "474DC5F94A640B7BE8F3C16714A6F36127EB872D",
+      "variant_sha1": "",
+      "status": "installed"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_BRAFIR_1.M_Scenery_BRAFIR_1",
+      "reserved_pixels": 9,
+      "source_sha1": "D9B40DF32CDC8C18AF167CB7A5EC1DA0DA931D74",
+      "variant_sha1": "",
+      "status": "installed"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_BRAFIR_0.M_Scenery_BRAFIR_0",
+      "reserved_pixels": 52,
+      "source_sha1": "E7490F466452A816B311EB91A6A8D30F3C7D4BF2",
+      "variant_sha1": "",
+      "status": "installed"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_BIFFLAM_3.M_Scenery_BIFFLAM_3",
+      "reserved_pixels": 251,
+      "source_sha1": "C5C76D6903A269EE39D0BC2AFEABABE21D8DEA85",
+      "variant_sha1": "",
+      "status": "installed"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_BIFFLAM_2.M_Scenery_BIFFLAM_2",
+      "reserved_pixels": 215,
+      "source_sha1": "A586C8E15F27896DDE43E5C132A4945782595126",
+      "variant_sha1": "",
+      "status": "installed"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_BIFFLAM_1.M_Scenery_BIFFLAM_1",
+      "reserved_pixels": 175,
+      "source_sha1": "4CE2AB0AE30C445682CC696E6FCD89E92A4739E9",
+      "variant_sha1": "",
+      "status": "installed"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_BIFFLAM_0.M_Scenery_BIFFLAM_0",
+      "reserved_pixels": 135,
+      "source_sha1": "938170A227C1E0AB17CB2AA8C62AA331358D1181",
+      "variant_sha1": "",
+      "status": "installed"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Scenery_BARREL1_0.M_Scenery_BARREL1_0",
+      "reserved_pixels": 0,
+      "source_sha1": "F0FCD6168C73E54909584B0DBF6E49E0CCCE5B14",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_ROMAN_Hurt.M_ROMAN_Hurt",
+      "reserved_pixels": 0,
+      "source_sha1": "E840E4C0BCB960109FC39702A4B85066F54D4F10",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_ROMAN_Down.M_ROMAN_Down",
+      "reserved_pixels": 0,
+      "source_sha1": "0D5E2B19EB1F8855D241ABD315AAE1FE87B8DE20",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_ROMAN_Attack.M_ROMAN_Attack",
+      "reserved_pixels": 0,
+      "source_sha1": "C77670028CBEC72C8D7C2700E9FDAE98C71F4836",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_ROMAN.M_ROMAN",
+      "reserved_pixels": 0,
+      "source_sha1": "B7EC474B0C119FDA1701C4D93F6EDCF6AE63A187",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_NEWSKEL_Hurt.M_NEWSKEL_Hurt",
+      "reserved_pixels": 0,
+      "source_sha1": "C51466D4FCB1563EC417ACE7740C40E118536B9C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_NEWSKEL_Down.M_NEWSKEL_Down",
+      "reserved_pixels": 0,
+      "source_sha1": "2184FA6CC5818FE7949BF412A7DDF5438F7EE51C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_NEWSKEL_Attack.M_NEWSKEL_Attack",
+      "reserved_pixels": 0,
+      "source_sha1": "A10A5A3B4460A7197D7FF9DCAB8C0048AC7B764C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_NEWSKEL.M_NEWSKEL",
+      "reserved_pixels": 0,
+      "source_sha1": "B14332534E85295AD056847501FDAC8F5EE495EA",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_Missile4004.M_Missile4004",
+      "reserved_pixels": 0,
+      "source_sha1": "1E7D8A6B51F36F87079F714EDDD84CA1851B86EF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_MagicDart.M_MagicDart",
+      "reserved_pixels": 0,
+      "source_sha1": "A8B19EB2E70DCCC82EFE81334BEBDC4A78005160",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_LICH_Hurt.M_LICH_Hurt",
+      "reserved_pixels": 0,
+      "source_sha1": "3A208ED1E520165679EC1796C9CF95661A2679AA",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_LICH_Down.M_LICH_Down",
+      "reserved_pixels": 0,
+      "source_sha1": "5B4E2277DD62C27075DD1AEEB6355FB3C17DCAA5",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_LICH_Bolt.M_LICH_Bolt",
+      "reserved_pixels": 0,
+      "source_sha1": "2509D02F47EDAFA5866DDFC95ED4AF03458FE9A0",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_LICH_Attack.M_LICH_Attack",
+      "reserved_pixels": 0,
+      "source_sha1": "47C36C1B9DEB2E658659DD7091BF6989E225A8B0",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_LICH.M_LICH",
+      "reserved_pixels": 0,
+      "source_sha1": "55E786640B27C152D825A58FA6B0F1F9CCCDACFB",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_BOULDER_Hurt.M_BOULDER_Hurt",
+      "reserved_pixels": 0,
+      "source_sha1": "9A3D520E86650F290E980DB03C4D7FFC39F09C4C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_BOULDER_Down.M_BOULDER_Down",
+      "reserved_pixels": 0,
+      "source_sha1": "9A3D520E86650F290E980DB03C4D7FFC39F09C4C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_BOULDER_Attack.M_BOULDER_Attack",
+      "reserved_pixels": 0,
+      "source_sha1": "9A3D520E86650F290E980DB03C4D7FFC39F09C4C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L73_Assets/Things/M_BOULDER.M_BOULDER",
+      "reserved_pixels": 0,
+      "source_sha1": "9A3D520E86650F290E980DB03C4D7FFC39F09C4C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Ammo886.M_Ammo886",
+      "reserved_pixels": 0,
+      "source_sha1": "9E6E4A0BFEAAFE6B3F43B8ADD0C04F83D49E0C08",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Ammo887.M_Ammo887",
+      "reserved_pixels": 0,
+      "source_sha1": "DC5939BD40333F00AE59F614BE1560BD280FB07B",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Ammo888.M_Ammo888",
+      "reserved_pixels": 0,
+      "source_sha1": "E7EFD6897793261985A050BD1D71549D5EA76172",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Ammo889.M_Ammo889",
+      "reserved_pixels": 0,
+      "source_sha1": "77F03E37FDFCE3F01A58D52C4050AF0CF2F5D185",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Ammo890.M_Ammo890",
+      "reserved_pixels": 0,
+      "source_sha1": "25B8D83F3884E6B9941D454E0940B131E2BD88F5",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Ammo891.M_Ammo891",
+      "reserved_pixels": 0,
+      "source_sha1": "1805A56363542FB23EAB3E9440828A84196E5597",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Ammo892.M_Ammo892",
+      "reserved_pixels": 0,
+      "source_sha1": "9E6E4A0BFEAAFE6B3F43B8ADD0C04F83D49E0C08",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PlasmaProjectile.M_PlasmaProjectile",
+      "reserved_pixels": 0,
+      "source_sha1": "CC72EF92A90C077D9F825331BB73437C496BCCA8",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand31.M_Wand31",
+      "reserved_pixels": 0,
+      "source_sha1": "1E6E17748435AAD080C5DD44EB6BBC525A2A61A0",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4000.M_Wand4000",
+      "reserved_pixels": 0,
+      "source_sha1": "343A8941F5703035CEB3ED5092A68E63486A3DC7",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4001.M_Wand4001",
+      "reserved_pixels": 0,
+      "source_sha1": "2509D02F47EDAFA5866DDFC95ED4AF03458FE9A0",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4002.M_Wand4002",
+      "reserved_pixels": 0,
+      "source_sha1": "E238ACCF65B8F9E9FB398ECB1CA3790506264EAC",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4003.M_Wand4003",
+      "reserved_pixels": 0,
+      "source_sha1": "8EFE0FAEF1B265F89C9A6603770CE42F2585F07F",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4004.M_Wand4004",
+      "reserved_pixels": 0,
+      "source_sha1": "1E7D8A6B51F36F87079F714EDDD84CA1851B86EF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4005.M_Wand4005",
+      "reserved_pixels": 0,
+      "source_sha1": "9011DBEC32C3BA63F68E3C9DEE08C6FE2E6E8EEC",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4006.M_Wand4006",
+      "reserved_pixels": 0,
+      "source_sha1": "05ECA075F3F91C7D08D5E9EAEA182F1427348705",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4007.M_Wand4007",
+      "reserved_pixels": 0,
+      "source_sha1": "32716FC68AB4BD0BB34CE616264456E0534B051E",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4008.M_Wand4008",
+      "reserved_pixels": 0,
+      "source_sha1": "BD918FCA6D47F977FEAA173FAD09EBAD1B959F35",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4009.M_Wand4009",
+      "reserved_pixels": 0,
+      "source_sha1": "BA23BABEEAF5361153959F441E1EDBFAEBC202B2",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4010.M_Wand4010",
+      "reserved_pixels": 0,
+      "source_sha1": "5D04BE70FB9E6A9F14A0A69883F02BCF2F6C225B",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4011.M_Wand4011",
+      "reserved_pixels": 0,
+      "source_sha1": "A8B19EB2E70DCCC82EFE81334BEBDC4A78005160",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4012.M_Wand4012",
+      "reserved_pixels": 0,
+      "source_sha1": "EB8AB2822FFB2AD43D4C9CC25DAC868DA7FED743",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4013.M_Wand4013",
+      "reserved_pixels": 0,
+      "source_sha1": "1003B679757F88373C3C45187AAC4D0B38B8EF08",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4014.M_Wand4014",
+      "reserved_pixels": 0,
+      "source_sha1": "D41F205C57573C10C5155D08B5A57ACD9E5754CF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4015.M_Wand4015",
+      "reserved_pixels": 0,
+      "source_sha1": "94A34E29042C9A1B36E44EF1006B3DB68C15E090",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4018.M_Wand4018",
+      "reserved_pixels": 0,
+      "source_sha1": "A8B19EB2E70DCCC82EFE81334BEBDC4A78005160",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4019.M_Wand4019",
+      "reserved_pixels": 0,
+      "source_sha1": "1E7D8A6B51F36F87079F714EDDD84CA1851B86EF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_Wand4020.M_Wand4020",
+      "reserved_pixels": 0,
+      "source_sha1": "9011DBEC32C3BA63F68E3C9DEE08C6FE2E6E8EEC",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET00_AMULET00.M_AMULET00_AMULET00",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET02_AMULET02.M_AMULET02_AMULET02",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET03_AMULET03.M_AMULET03_AMULET03",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET04_AMULET04.M_AMULET04_AMULET04",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET05_AMULET05.M_AMULET05_AMULET05",
+      "reserved_pixels": 0,
+      "source_sha1": "6C816069E63A91997F59D2AFDC7AADF10E3ABA4D",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET06_AMULET06.M_AMULET06_AMULET06",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET07_AMULET07.M_AMULET07_AMULET07",
+      "reserved_pixels": 0,
+      "source_sha1": "F5FEDBD4FDA131D61D66AF748E543E5879FFB910",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET08_AMULET08.M_AMULET08_AMULET08",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET09_AMULET09.M_AMULET09_AMULET09",
+      "reserved_pixels": 0,
+      "source_sha1": "FBE867EB972152B87B3354F697C17E91D142596A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET10_AMULET10.M_AMULET10_AMULET10",
+      "reserved_pixels": 0,
+      "source_sha1": "1BF186DF91C94A1DF05200CA7D93E0B423B15050",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET11_AMULET11.M_AMULET11_AMULET11",
+      "reserved_pixels": 0,
+      "source_sha1": "C683030BA614F93A05F88BBEDC8256B408DB0B62",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET12_AMULET12.M_AMULET12_AMULET12",
+      "reserved_pixels": 0,
+      "source_sha1": "53276010AB505C821368341ABEA3E99AD2A00924",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET13_AMULET13.M_AMULET13_AMULET13",
+      "reserved_pixels": 0,
+      "source_sha1": "E54231798E0FF0CDCC14F7D780086673102FE1F7",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET14_AMULET14.M_AMULET14_AMULET14",
+      "reserved_pixels": 0,
+      "source_sha1": "9B2EF681C3ED5B9438BC92641D0DC0046B38379C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET15_AMULET15.M_AMULET15_AMULET15",
+      "reserved_pixels": 0,
+      "source_sha1": "9C7DFCF55BF04D9176CFCDB194585B78DAB0FD1D",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET16_AMULET16.M_AMULET16_AMULET16",
+      "reserved_pixels": 0,
+      "source_sha1": "6DEAD134D5FB19FD736A6FEBB411063CC528943E",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET17_AMULET17.M_AMULET17_AMULET17",
+      "reserved_pixels": 0,
+      "source_sha1": "6E6454F98BFA986ECE8E5E2957963A0A6DCEEF4A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET18_AMULET18.M_AMULET18_AMULET18",
+      "reserved_pixels": 0,
+      "source_sha1": "B9927C0ABFCFDDE4FA0FEB9E8EDF6C8CBDB8D46F",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AMULET19_AMULET19.M_AMULET19_AMULET19",
+      "reserved_pixels": 0,
+      "source_sha1": "07C91BC3AB6CAC5D19C78F8736307E726A0967F3",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AXEAC_AXEAC.M_AXEAC_AXEAC",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AXEPOW_AXEPOW.M_AXEPOW_AXEPOW",
+      "reserved_pixels": 0,
+      "source_sha1": "96BD297626AD8E0169FD74B9839B4C81EC3F2D3F",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AXE_AXE.M_AXE_AXE",
+      "reserved_pixels": 0,
+      "source_sha1": "E21C63C013D8E8736761ECA5EB6F80FBB1AD9EFD",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AXE_AXE_Color01.M_AXE_AXE_Color01",
+      "reserved_pixels": 0,
+      "source_sha1": "E21C63C013D8E8736761ECA5EB6F80FBB1AD9EFD",
+      "variant_sha1": "5DC9354AFF8CD2BC6F4FEB9AE70A3912EFE07BE5",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AXE_AXE_Color02.M_AXE_AXE_Color02",
+      "reserved_pixels": 0,
+      "source_sha1": "E21C63C013D8E8736761ECA5EB6F80FBB1AD9EFD",
+      "variant_sha1": "DFF5CB62B285EAAD3B07E268925139C9B8C4056F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AXE_AXE_Color03.M_AXE_AXE_Color03",
+      "reserved_pixels": 0,
+      "source_sha1": "E21C63C013D8E8736761ECA5EB6F80FBB1AD9EFD",
+      "variant_sha1": "A0A90D7FFFB9937AE711E1CF01AB904556A333C7",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AXE_AXE_Color05.M_AXE_AXE_Color05",
+      "reserved_pixels": 0,
+      "source_sha1": "E21C63C013D8E8736761ECA5EB6F80FBB1AD9EFD",
+      "variant_sha1": "9A21420F0939C0526202CFACA0AA623F78D36E5A",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AXE_AXE_Color06.M_AXE_AXE_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "E21C63C013D8E8736761ECA5EB6F80FBB1AD9EFD",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AXE_AXE_Color07.M_AXE_AXE_Color07",
+      "reserved_pixels": 0,
+      "source_sha1": "E21C63C013D8E8736761ECA5EB6F80FBB1AD9EFD",
+      "variant_sha1": "8F95F1BDC4F8221610216A6CF0F1DACD40BE177F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AXE_AXE_Color08.M_AXE_AXE_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "E21C63C013D8E8736761ECA5EB6F80FBB1AD9EFD",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_AXE_AXE_Color09.M_AXE_AXE_Color09",
+      "reserved_pixels": 0,
+      "source_sha1": "E21C63C013D8E8736761ECA5EB6F80FBB1AD9EFD",
+      "variant_sha1": "8B65F161692B97BBFE65B224C34A2590434F79C5",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BERI_BERI.M_BERI_BERI",
+      "reserved_pixels": 0,
+      "source_sha1": "7ACE048D96ED5EC7E5B41E8869BABC7673B54161",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BGVASE_BGVASE.M_BGVASE_BGVASE",
+      "reserved_pixels": 0,
+      "source_sha1": "5F1F98103E6DE8BFD8FEB728598EE1A7F931E49E",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BOLTPIR_4.M_BOLTPIR_4",
+      "reserved_pixels": 0,
+      "source_sha1": "EE71CF7B475D3248D61180C9CCAF161CDAD483F2",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BOLTPOI_1.M_BOLTPOI_1",
+      "reserved_pixels": 0,
+      "source_sha1": "DC5939BD40333F00AE59F614BE1560BD280FB07B",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BOLTWHT_1.M_BOLTWHT_1",
+      "reserved_pixels": 0,
+      "source_sha1": "E7EFD6897793261985A050BD1D71549D5EA76172",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BONESA_BONESA.M_BONESA_BONESA",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BONESB_BONESB.M_BONESB_BONESB",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BONESC_BONESC.M_BONESC_BONESC",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BONESD_BONESD.M_BONESD_BONESD",
+      "reserved_pixels": 0,
+      "source_sha1": "505139F635FBFC68C93A1B3FD2CD5037377FDA64",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BOOK_BOOK.M_BOOK_BOOK",
+      "reserved_pixels": 0,
+      "source_sha1": "F965F0B5D6864C630206FFBF9BA777632231CC65",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BOTTLEEM_BOTTLEEM.M_BOTTLEEM_BOTTLEEM",
+      "reserved_pixels": 0,
+      "source_sha1": "CA36BCE957E62FD152CB05B28DD6DB6E705DE8BF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BRKPOT1_BRKPOT1.M_BRKPOT1_BRKPOT1",
+      "reserved_pixels": 0,
+      "source_sha1": "D1470BBA9374E3A165C250529593BDE2038EBE31",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BRKPOT2_BRKPOT2.M_BRKPOT2_BRKPOT2",
+      "reserved_pixels": 0,
+      "source_sha1": "68CD2E084DA30193454C67CC66BC641C88663163",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BRKPOT3_BRKPOT3.M_BRKPOT3_BRKPOT3",
+      "reserved_pixels": 0,
+      "source_sha1": "DCB15736F7621E086CCA318047A9FF5765BF74DB",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BRKPOT4_BRKPOT4.M_BRKPOT4_BRKPOT4",
+      "reserved_pixels": 0,
+      "source_sha1": "1C996950E5D3925B306255C696C05104C5670B66",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BRKPOT6_BRKPOT6.M_BRKPOT6_BRKPOT6",
+      "reserved_pixels": 0,
+      "source_sha1": "1B214EC1109700F94BD9E7AB382C65AEF0EE851B",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BRKPOT7_BRKPOT7.M_BRKPOT7_BRKPOT7",
+      "reserved_pixels": 0,
+      "source_sha1": "AA8E876A2EB48799E03EE331BA777708C8FF36EF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BRKPOT8_BRKPOT8.M_BRKPOT8_BRKPOT8",
+      "reserved_pixels": 0,
+      "source_sha1": "47AF98679FA612A0152730FFD647485EE68D6A4E",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_BUCKET_BUCKET.M_BUCKET_BUCKET",
+      "reserved_pixels": 0,
+      "source_sha1": "8E66CBBE4816E1D291E0855E9B364E611939BAEE",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_CART_CART.M_CART_CART",
+      "reserved_pixels": 0,
+      "source_sha1": "5867A4FCCC4B74228EC42DA01A8926665A998F26",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_CCOIN1_CCOIN1.M_CCOIN1_CCOIN1",
+      "reserved_pixels": 0,
+      "source_sha1": "E0B49BAF2B63E2BB3EC3BE938A6879BA21F45082",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_CCOIN5_CCOIN5.M_CCOIN5_CCOIN5",
+      "reserved_pixels": 0,
+      "source_sha1": "AA74EAB0A38658C7982B8C291A5F1F3B9CC9E90C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_CHEST_CHEST.M_CHEST_CHEST",
+      "reserved_pixels": 0,
+      "source_sha1": "B1D1595DE3D20955C42090BE145E643F1C611699",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_CHRI_CHRI.M_CHRI_CHRI",
+      "reserved_pixels": 0,
+      "source_sha1": "6920226BE950DD2045672E912721FCED7E55364D",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_CLOTHLEG_LEGCLOTH.M_CLOTHLEG_LEGCLOTH",
+      "reserved_pixels": 0,
+      "source_sha1": "7C76F64ABD396D41EBD9B72ED9BAD8B1CA37E04F",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_CLOTHLEG_LEGCLOTH_Color05.M_CLOTHLEG_LEGCLOTH_Color05",
+      "reserved_pixels": 0,
+      "source_sha1": "7C76F64ABD396D41EBD9B72ED9BAD8B1CA37E04F",
+      "variant_sha1": "9A21420F0939C0526202CFACA0AA623F78D36E5A",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_CLOTHLEG_LEGCLOTH_Color06.M_CLOTHLEG_LEGCLOTH_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "7C76F64ABD396D41EBD9B72ED9BAD8B1CA37E04F",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_CLOTHLEG_LEGCLOTH_Color08.M_CLOTHLEG_LEGCLOTH_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "7C76F64ABD396D41EBD9B72ED9BAD8B1CA37E04F",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_DAGACC_DAGACC.M_DAGACC_DAGACC",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_DAGACID_DAGACID.M_DAGACID_DAGACID",
+      "reserved_pixels": 0,
+      "source_sha1": "D943303BD843EC75471100395802E70D74B1FD3F",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_DAGGER_DAGGER.M_DAGGER_DAGGER",
+      "reserved_pixels": 0,
+      "source_sha1": "0CAE184100EBE40713BA81A46421D23EE5E5C87D",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_DAGGER_DAGGER_Color03.M_DAGGER_DAGGER_Color03",
+      "reserved_pixels": 0,
+      "source_sha1": "0CAE184100EBE40713BA81A46421D23EE5E5C87D",
+      "variant_sha1": "A0A90D7FFFB9937AE711E1CF01AB904556A333C7",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_DAGGER_DAGGER_Color05.M_DAGGER_DAGGER_Color05",
+      "reserved_pixels": 0,
+      "source_sha1": "0CAE184100EBE40713BA81A46421D23EE5E5C87D",
+      "variant_sha1": "9A21420F0939C0526202CFACA0AA623F78D36E5A",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_DAGGER_DAGGER_Color06.M_DAGGER_DAGGER_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "0CAE184100EBE40713BA81A46421D23EE5E5C87D",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_DAGGER_DAGGER_Color07.M_DAGGER_DAGGER_Color07",
+      "reserved_pixels": 0,
+      "source_sha1": "0CAE184100EBE40713BA81A46421D23EE5E5C87D",
+      "variant_sha1": "8F95F1BDC4F8221610216A6CF0F1DACD40BE177F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_DAGGER_DAGGER_Color08.M_DAGGER_DAGGER_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "0CAE184100EBE40713BA81A46421D23EE5E5C87D",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_DAGGER_DAGGER_Color09.M_DAGGER_DAGGER_Color09",
+      "reserved_pixels": 0,
+      "source_sha1": "0CAE184100EBE40713BA81A46421D23EE5E5C87D",
+      "variant_sha1": "8B65F161692B97BBFE65B224C34A2590434F79C5",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_DAGGER_DAGGER_Color10.M_DAGGER_DAGGER_Color10",
+      "reserved_pixels": 0,
+      "source_sha1": "0CAE184100EBE40713BA81A46421D23EE5E5C87D",
+      "variant_sha1": "56C541F7EA00FE9EF9338E07F923D1DB806DB620",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_DAGGER_DAGGER_Color11.M_DAGGER_DAGGER_Color11",
+      "reserved_pixels": 0,
+      "source_sha1": "0CAE184100EBE40713BA81A46421D23EE5E5C87D",
+      "variant_sha1": "D140EFC8F244C924A6248606D2A29658B9EE6409",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_DAGPIR_DAGPIR.M_DAGPIR_DAGPIR",
+      "reserved_pixels": 0,
+      "source_sha1": "7E120E4F07CD6C6320029010A726532E226DBEC8",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_DAGPOI_DAGPOI.M_DAGPOI_DAGPOI",
+      "reserved_pixels": 0,
+      "source_sha1": "C77595364828263CB579574F395DD0C2213C9775",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_DAGSLI_DAGSLI.M_DAGSLI_DAGSLI",
+      "reserved_pixels": 0,
+      "source_sha1": "BCDBEA59BE0E878994927E1547B84DF1CABC2203",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_DAGSPE_DAGSPE.M_DAGSPE_DAGSPE",
+      "reserved_pixels": 0,
+      "source_sha1": "32995700EE013414B79FC0BB2F61FC965A02B65F",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_DAGSTRI_DAGSTRI.M_DAGSTRI_DAGSTRI",
+      "reserved_pixels": 0,
+      "source_sha1": "DEF4D59D72D0C838D2EAF9BB9D433383DD0FF3D1",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_FLASK_FLASK.M_FLASK_FLASK",
+      "reserved_pixels": 0,
+      "source_sha1": "E2362BAFF4DE3617045B8A9023F01831E41B8E06",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_GCOIN1_GCOIN1.M_GCOIN1_GCOIN1",
+      "reserved_pixels": 0,
+      "source_sha1": "6122853D6A6B393E7EFC1CA87522085357CB4E48",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_GCOIN5_GCOIN5.M_GCOIN5_GCOIN5",
+      "reserved_pixels": 0,
+      "source_sha1": "48321D5029238890599A0765892626049DDC9786",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_GEM1_1.M_GEM1_1",
+      "reserved_pixels": 0,
+      "source_sha1": "A9DE623890735BB357263DC61DAE8D8BB9DE7BAD",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_GEM2_1.M_GEM2_1",
+      "reserved_pixels": 0,
+      "source_sha1": "EF3AA490C9D4D4B5792C982CB3D17B25EEF0A950",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_GEM3_1.M_GEM3_1",
+      "reserved_pixels": 0,
+      "source_sha1": "A149D5D738953568378C58EF8954066A8AF240CB",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_GEM4_1.M_GEM4_1",
+      "reserved_pixels": 0,
+      "source_sha1": "3454D189A72A2EDAB2D25A946556D8A7217A493C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_GLASS_GLASS.M_GLASS_GLASS",
+      "reserved_pixels": 0,
+      "source_sha1": "34089AF27EBCBCF13641B29E1B63A47E5E860CEE",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_GRD_GRD.M_GRD_GRD",
+      "reserved_pixels": 0,
+      "source_sha1": "D8374235C05BAC7BC5FAB65526750BD9CFCF6F34",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_GREENAPP_GAPPLE.M_GREENAPP_GAPPLE",
+      "reserved_pixels": 0,
+      "source_sha1": "355781D19175A5DD208D8DA736A140D0136164FF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_GRPE_GRPE.M_GRPE_GRPE",
+      "reserved_pixels": 0,
+      "source_sha1": "DEA283F34D17DE47205B08B87A399D6162EA8F2B",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_HOLYPOT_HOLYPOT.M_HOLYPOT_HOLYPOT",
+      "reserved_pixels": 0,
+      "source_sha1": "8E36BB73DEE96EB3C7A810E017D66D352A5B989A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_ITEM12_ITEM12.M_ITEM12_ITEM12",
+      "reserved_pixels": 0,
+      "source_sha1": "C0ED54AD682E32EACF11D9ACD5B75DB98002B557",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_ITEM13_ITEM13.M_ITEM13_ITEM13",
+      "reserved_pixels": 0,
+      "source_sha1": "5980F57273CC60338A30D87824A8E028605F13E1",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_ITEM14_ITEM14.M_ITEM14_ITEM14",
+      "reserved_pixels": 0,
+      "source_sha1": "4D4841B19297DE521CEDDA75EEE02245FE412701",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_ITEM1_ITEM1.M_ITEM1_ITEM1",
+      "reserved_pixels": 0,
+      "source_sha1": "E615BDAD9EA38B2BAE60979DB58290136C105BFF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_ITEM2_ITEM2.M_ITEM2_ITEM2",
+      "reserved_pixels": 0,
+      "source_sha1": "FD89811D0323EDAC2CFF2E86FA6CF6B28AF578A6",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_ITEM3_ITEM3.M_ITEM3_ITEM3",
+      "reserved_pixels": 0,
+      "source_sha1": "E3519CB9EA04A94D83920ED375A8997DB095FCF6",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_ITEM4_ITEM4.M_ITEM4_ITEM4",
+      "reserved_pixels": 0,
+      "source_sha1": "2B03ED2050031AED0118038DA40CD7541A98FC67",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_ITEM5_ITEM5.M_ITEM5_ITEM5",
+      "reserved_pixels": 0,
+      "source_sha1": "3316D9AF1313959AA88CCF06B3E68099C295B9B6",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_ITEM6_ITEM6.M_ITEM6_ITEM6",
+      "reserved_pixels": 0,
+      "source_sha1": "C30A93CF5BDA613FCE6D849FB24325C1BFBF9B1C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_ITEM7_ITEM7.M_ITEM7_ITEM7",
+      "reserved_pixels": 0,
+      "source_sha1": "54A1AE1BB2C30E9B653EC6EDBC909A8CC7E6CE13",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_ITEM9_ITEM9.M_ITEM9_ITEM9",
+      "reserved_pixels": 0,
+      "source_sha1": "6C813E9379FF0DBF7D89674D436C8B748B7D8D66",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_JAW_JAW.M_JAW_JAW",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_KEY1_KEY1.M_KEY1_KEY1",
+      "reserved_pixels": 0,
+      "source_sha1": "EEC0008823F9371CB09EB274B2E88A3442E604F7",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_KEY2_KEY2.M_KEY2_KEY2",
+      "reserved_pixels": 0,
+      "source_sha1": "9D75DE3F2FE8EC5A2D8D2519048BB0EC7D6823D1",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_KEY3_KEY3.M_KEY3_KEY3",
+      "reserved_pixels": 0,
+      "source_sha1": "9BBE189AD8358F96CF18AEDE09AA93E0EB799D62",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_KEY4_KEY4.M_KEY4_KEY4",
+      "reserved_pixels": 0,
+      "source_sha1": "500954A1CE5677569AE2C92E7A2A2B1D60D74FA0",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_KEY5_KEY5.M_KEY5_KEY5",
+      "reserved_pixels": 0,
+      "source_sha1": "BD649BC1473B27439CC3892D16080066DDC65B19",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_KEY6_KEY6.M_KEY6_KEY6",
+      "reserved_pixels": 0,
+      "source_sha1": "2840B90D802FF84ABE80D02D228BE5AE3D7B5DB7",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_KEY8_KEY8.M_KEY8_KEY8",
+      "reserved_pixels": 0,
+      "source_sha1": "046B66ED294F6ECBD055EA706C17FD02475EDD59",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_KEY9_KEY9.M_KEY9_KEY9",
+      "reserved_pixels": 0,
+      "source_sha1": "A47C2CF14BA1C53C660254AFE7DFE487F123C1EF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_KFC_KFC.M_KFC_KFC",
+      "reserved_pixels": 0,
+      "source_sha1": "A90582A089182A5E91A0B8DE1D525255F6FCA06F",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_LGSWDSPE_LGSWDSPE.M_LGSWDSPE_LGSWDSPE",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_LGSWD_LGSWD.M_LGSWD_LGSWD",
+      "reserved_pixels": 0,
+      "source_sha1": "A5A2AB0C836A1304172E46343647F7E158E562D4",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_LGSWD_LGSWD_Color01.M_LGSWD_LGSWD_Color01",
+      "reserved_pixels": 0,
+      "source_sha1": "A5A2AB0C836A1304172E46343647F7E158E562D4",
+      "variant_sha1": "5DC9354AFF8CD2BC6F4FEB9AE70A3912EFE07BE5",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_LGSWD_LGSWD_Color02.M_LGSWD_LGSWD_Color02",
+      "reserved_pixels": 0,
+      "source_sha1": "A5A2AB0C836A1304172E46343647F7E158E562D4",
+      "variant_sha1": "DFF5CB62B285EAAD3B07E268925139C9B8C4056F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_LGSWD_LGSWD_Color03.M_LGSWD_LGSWD_Color03",
+      "reserved_pixels": 0,
+      "source_sha1": "A5A2AB0C836A1304172E46343647F7E158E562D4",
+      "variant_sha1": "A0A90D7FFFB9937AE711E1CF01AB904556A333C7",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_LGSWD_LGSWD_Color05.M_LGSWD_LGSWD_Color05",
+      "reserved_pixels": 0,
+      "source_sha1": "A5A2AB0C836A1304172E46343647F7E158E562D4",
+      "variant_sha1": "9A21420F0939C0526202CFACA0AA623F78D36E5A",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_LGSWD_LGSWD_Color06.M_LGSWD_LGSWD_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "A5A2AB0C836A1304172E46343647F7E158E562D4",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_LGSWD_LGSWD_Color07.M_LGSWD_LGSWD_Color07",
+      "reserved_pixels": 0,
+      "source_sha1": "A5A2AB0C836A1304172E46343647F7E158E562D4",
+      "variant_sha1": "8F95F1BDC4F8221610216A6CF0F1DACD40BE177F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_LGSWD_LGSWD_Color08.M_LGSWD_LGSWD_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "A5A2AB0C836A1304172E46343647F7E158E562D4",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_LGSWD_LGSWD_Color09.M_LGSWD_LGSWD_Color09",
+      "reserved_pixels": 0,
+      "source_sha1": "A5A2AB0C836A1304172E46343647F7E158E562D4",
+      "variant_sha1": "8B65F161692B97BBFE65B224C34A2590434F79C5",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_LGSWD_LGSWD_Color10.M_LGSWD_LGSWD_Color10",
+      "reserved_pixels": 0,
+      "source_sha1": "A5A2AB0C836A1304172E46343647F7E158E562D4",
+      "variant_sha1": "56C541F7EA00FE9EF9338E07F923D1DB806DB620",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_LGSWD_LGSWD_Color11.M_LGSWD_LGSWD_Color11",
+      "reserved_pixels": 0,
+      "source_sha1": "A5A2AB0C836A1304172E46343647F7E158E562D4",
+      "variant_sha1": "D140EFC8F244C924A6248606D2A29658B9EE6409",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_LGSWSTRI_LGSWSTRI.M_LGSWSTRI_LGSWSTRI",
+      "reserved_pixels": 0,
+      "source_sha1": "E15132D191562F0E88492A6BFF7E6605E7DB2DC4",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_LOAF_LOAF.M_LOAF_LOAF",
+      "reserved_pixels": 0,
+      "source_sha1": "D5038DBDE007C4E4B592BC0E035397EED2636485",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MACEELEC_MACEELEC.M_MACEELEC_MACEELEC",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MACEPOI_MACEPOI.M_MACEPOI_MACEPOI",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MACESPE_MACESPE.M_MACESPE_MACESPE",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MACE_MACE.M_MACE_MACE",
+      "reserved_pixels": 0,
+      "source_sha1": "52FAE47A5F1811F50717158AFEAD1B17B767E89D",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MACE_MACE_Color05.M_MACE_MACE_Color05",
+      "reserved_pixels": 0,
+      "source_sha1": "52FAE47A5F1811F50717158AFEAD1B17B767E89D",
+      "variant_sha1": "9A21420F0939C0526202CFACA0AA623F78D36E5A",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MACE_MACE_Color06.M_MACE_MACE_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "52FAE47A5F1811F50717158AFEAD1B17B767E89D",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MACE_MACE_Color07.M_MACE_MACE_Color07",
+      "reserved_pixels": 0,
+      "source_sha1": "52FAE47A5F1811F50717158AFEAD1B17B767E89D",
+      "variant_sha1": "8F95F1BDC4F8221610216A6CF0F1DACD40BE177F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MACE_MACE_Color08.M_MACE_MACE_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "52FAE47A5F1811F50717158AFEAD1B17B767E89D",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MACE_MACE_Color09.M_MACE_MACE_Color09",
+      "reserved_pixels": 0,
+      "source_sha1": "52FAE47A5F1811F50717158AFEAD1B17B767E89D",
+      "variant_sha1": "8B65F161692B97BBFE65B224C34A2590434F79C5",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MACE_MACE_Color10.M_MACE_MACE_Color10",
+      "reserved_pixels": 0,
+      "source_sha1": "52FAE47A5F1811F50717158AFEAD1B17B767E89D",
+      "variant_sha1": "56C541F7EA00FE9EF9338E07F923D1DB806DB620",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MACE_MACE_Color11.M_MACE_MACE_Color11",
+      "reserved_pixels": 0,
+      "source_sha1": "52FAE47A5F1811F50717158AFEAD1B17B767E89D",
+      "variant_sha1": "D140EFC8F244C924A6248606D2A29658B9EE6409",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILCHST_CHAINCHE.M_MAILCHST_CHAINCHE",
+      "reserved_pixels": 0,
+      "source_sha1": "02B37E69F8085B325C622C8DDAEB328FE7A5F432",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILCHST_CHAINCHE_Color02.M_MAILCHST_CHAINCHE_Color02",
+      "reserved_pixels": 0,
+      "source_sha1": "02B37E69F8085B325C622C8DDAEB328FE7A5F432",
+      "variant_sha1": "DFF5CB62B285EAAD3B07E268925139C9B8C4056F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILCHST_CHAINCHE_Color05.M_MAILCHST_CHAINCHE_Color05",
+      "reserved_pixels": 0,
+      "source_sha1": "02B37E69F8085B325C622C8DDAEB328FE7A5F432",
+      "variant_sha1": "9A21420F0939C0526202CFACA0AA623F78D36E5A",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILCHST_CHAINCHE_Color06.M_MAILCHST_CHAINCHE_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "02B37E69F8085B325C622C8DDAEB328FE7A5F432",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILCHST_CHAINCHE_Color07.M_MAILCHST_CHAINCHE_Color07",
+      "reserved_pixels": 0,
+      "source_sha1": "02B37E69F8085B325C622C8DDAEB328FE7A5F432",
+      "variant_sha1": "8F95F1BDC4F8221610216A6CF0F1DACD40BE177F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILCHST_CHAINCHE_Color08.M_MAILCHST_CHAINCHE_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "02B37E69F8085B325C622C8DDAEB328FE7A5F432",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILCHST_CHAINCHE_Color09.M_MAILCHST_CHAINCHE_Color09",
+      "reserved_pixels": 0,
+      "source_sha1": "02B37E69F8085B325C622C8DDAEB328FE7A5F432",
+      "variant_sha1": "8B65F161692B97BBFE65B224C34A2590434F79C5",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILHEAD_CHAINCOI.M_MAILHEAD_CHAINCOI",
+      "reserved_pixels": 0,
+      "source_sha1": "00FFB6BC6B10B68959A448829AA72527B0972788",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILHEAD_CHAINCOI_Color02.M_MAILHEAD_CHAINCOI_Color02",
+      "reserved_pixels": 0,
+      "source_sha1": "00FFB6BC6B10B68959A448829AA72527B0972788",
+      "variant_sha1": "DFF5CB62B285EAAD3B07E268925139C9B8C4056F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILHEAD_CHAINCOI_Color05.M_MAILHEAD_CHAINCOI_Color05",
+      "reserved_pixels": 0,
+      "source_sha1": "00FFB6BC6B10B68959A448829AA72527B0972788",
+      "variant_sha1": "9A21420F0939C0526202CFACA0AA623F78D36E5A",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILHEAD_CHAINCOI_Color06.M_MAILHEAD_CHAINCOI_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "00FFB6BC6B10B68959A448829AA72527B0972788",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILHEAD_CHAINCOI_Color07.M_MAILHEAD_CHAINCOI_Color07",
+      "reserved_pixels": 0,
+      "source_sha1": "00FFB6BC6B10B68959A448829AA72527B0972788",
+      "variant_sha1": "8F95F1BDC4F8221610216A6CF0F1DACD40BE177F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILHEAD_CHAINCOI_Color08.M_MAILHEAD_CHAINCOI_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "00FFB6BC6B10B68959A448829AA72527B0972788",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILHEAD_CHAINCOI_Color09.M_MAILHEAD_CHAINCOI_Color09",
+      "reserved_pixels": 0,
+      "source_sha1": "00FFB6BC6B10B68959A448829AA72527B0972788",
+      "variant_sha1": "8B65F161692B97BBFE65B224C34A2590434F79C5",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILLEGS_CHAINLEG.M_MAILLEGS_CHAINLEG",
+      "reserved_pixels": 0,
+      "source_sha1": "18454DF5D2347ACD6212061975F0B9CF8E8A24D0",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILLEGS_CHAINLEG_Color02.M_MAILLEGS_CHAINLEG_Color02",
+      "reserved_pixels": 0,
+      "source_sha1": "18454DF5D2347ACD6212061975F0B9CF8E8A24D0",
+      "variant_sha1": "DFF5CB62B285EAAD3B07E268925139C9B8C4056F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILLEGS_CHAINLEG_Color05.M_MAILLEGS_CHAINLEG_Color05",
+      "reserved_pixels": 0,
+      "source_sha1": "18454DF5D2347ACD6212061975F0B9CF8E8A24D0",
+      "variant_sha1": "9A21420F0939C0526202CFACA0AA623F78D36E5A",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILLEGS_CHAINLEG_Color06.M_MAILLEGS_CHAINLEG_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "18454DF5D2347ACD6212061975F0B9CF8E8A24D0",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILLEGS_CHAINLEG_Color07.M_MAILLEGS_CHAINLEG_Color07",
+      "reserved_pixels": 0,
+      "source_sha1": "18454DF5D2347ACD6212061975F0B9CF8E8A24D0",
+      "variant_sha1": "8F95F1BDC4F8221610216A6CF0F1DACD40BE177F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILLEGS_CHAINLEG_Color08.M_MAILLEGS_CHAINLEG_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "18454DF5D2347ACD6212061975F0B9CF8E8A24D0",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILLEGS_CHAINLEG_Color09.M_MAILLEGS_CHAINLEG_Color09",
+      "reserved_pixels": 0,
+      "source_sha1": "18454DF5D2347ACD6212061975F0B9CF8E8A24D0",
+      "variant_sha1": "8B65F161692B97BBFE65B224C34A2590434F79C5",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILRARM_ARMCHAIN.M_MAILRARM_ARMCHAIN",
+      "reserved_pixels": 0,
+      "source_sha1": "E6ED1FC4CCD9E12E70BD649A57FE2D870F4B4D9A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILRARM_ARMCHAIN_Color05.M_MAILRARM_ARMCHAIN_Color05",
+      "reserved_pixels": 0,
+      "source_sha1": "E6ED1FC4CCD9E12E70BD649A57FE2D870F4B4D9A",
+      "variant_sha1": "9A21420F0939C0526202CFACA0AA623F78D36E5A",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILRARM_ARMCHAIN_Color06.M_MAILRARM_ARMCHAIN_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "E6ED1FC4CCD9E12E70BD649A57FE2D870F4B4D9A",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILRARM_ARMCHAIN_Color07.M_MAILRARM_ARMCHAIN_Color07",
+      "reserved_pixels": 0,
+      "source_sha1": "E6ED1FC4CCD9E12E70BD649A57FE2D870F4B4D9A",
+      "variant_sha1": "8F95F1BDC4F8221610216A6CF0F1DACD40BE177F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILRARM_ARMCHAIN_Color08.M_MAILRARM_ARMCHAIN_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "E6ED1FC4CCD9E12E70BD649A57FE2D870F4B4D9A",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_MAILRARM_ARMCHAIN_Color09.M_MAILRARM_ARMCHAIN_Color09",
+      "reserved_pixels": 0,
+      "source_sha1": "E6ED1FC4CCD9E12E70BD649A57FE2D870F4B4D9A",
+      "variant_sha1": "8B65F161692B97BBFE65B224C34A2590434F79C5",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_NANA_NANA.M_NANA_NANA",
+      "reserved_pixels": 0,
+      "source_sha1": "05E19FE0A30011C381AA05A8D5D6CB16CCA72192",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_NECKLACE_NECKLACE.M_NECKLACE_NECKLACE",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_ORB5_ORB5.M_ORB5_ORB5",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_ORB7_ORB7.M_ORB7_ORB7",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PCOIN1_PCOIN1.M_PCOIN1_PCOIN1",
+      "reserved_pixels": 0,
+      "source_sha1": "E9569769C109A65BF2C393DAF05FA257F5C7F81D",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PCOIN5_PCOIN5.M_PCOIN5_PCOIN5",
+      "reserved_pixels": 0,
+      "source_sha1": "722BAB6E94E9DC066D95D1E602710EC35A1AD155",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PKAX1_PKAX.M_PKAX1_PKAX",
+      "reserved_pixels": 0,
+      "source_sha1": "9F0881671C41FF2C2170FDEE059B05A877A14EAA",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PKAX_PKAX.M_PKAX_PKAX",
+      "reserved_pixels": 0,
+      "source_sha1": "FBC8AB59D7A986315C8194020D3F7B9EE61282A3",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATCHST_PLATCHES.M_PLATCHST_PLATCHES",
+      "reserved_pixels": 0,
+      "source_sha1": "57F8133FB75A102515AC0C34CF2972C3A3289ED2",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATCHST_PLATCHES_Color02.M_PLATCHST_PLATCHES_Color02",
+      "reserved_pixels": 0,
+      "source_sha1": "57F8133FB75A102515AC0C34CF2972C3A3289ED2",
+      "variant_sha1": "DFF5CB62B285EAAD3B07E268925139C9B8C4056F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATCHST_PLATCHES_Color03.M_PLATCHST_PLATCHES_Color03",
+      "reserved_pixels": 0,
+      "source_sha1": "57F8133FB75A102515AC0C34CF2972C3A3289ED2",
+      "variant_sha1": "A0A90D7FFFB9937AE711E1CF01AB904556A333C7",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATCHST_PLATCHES_Color05.M_PLATCHST_PLATCHES_Color05",
+      "reserved_pixels": 0,
+      "source_sha1": "57F8133FB75A102515AC0C34CF2972C3A3289ED2",
+      "variant_sha1": "9A21420F0939C0526202CFACA0AA623F78D36E5A",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATCHST_PLATCHES_Color06.M_PLATCHST_PLATCHES_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "57F8133FB75A102515AC0C34CF2972C3A3289ED2",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATCHST_PLATCHES_Color07.M_PLATCHST_PLATCHES_Color07",
+      "reserved_pixels": 0,
+      "source_sha1": "57F8133FB75A102515AC0C34CF2972C3A3289ED2",
+      "variant_sha1": "8F95F1BDC4F8221610216A6CF0F1DACD40BE177F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATCHST_PLATCHES_Color08.M_PLATCHST_PLATCHES_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "57F8133FB75A102515AC0C34CF2972C3A3289ED2",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATCHST_PLATCHES_Color09.M_PLATCHST_PLATCHES_Color09",
+      "reserved_pixels": 0,
+      "source_sha1": "57F8133FB75A102515AC0C34CF2972C3A3289ED2",
+      "variant_sha1": "8B65F161692B97BBFE65B224C34A2590434F79C5",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATCHST_PLATCHES_Color10.M_PLATCHST_PLATCHES_Color10",
+      "reserved_pixels": 0,
+      "source_sha1": "57F8133FB75A102515AC0C34CF2972C3A3289ED2",
+      "variant_sha1": "56C541F7EA00FE9EF9338E07F923D1DB806DB620",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATCHST_PLATCHES_Color11.M_PLATCHST_PLATCHES_Color11",
+      "reserved_pixels": 0,
+      "source_sha1": "57F8133FB75A102515AC0C34CF2972C3A3289ED2",
+      "variant_sha1": "D140EFC8F244C924A6248606D2A29658B9EE6409",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATHELM_PLATHELM.M_PLATHELM_PLATHELM",
+      "reserved_pixels": 0,
+      "source_sha1": "526AE0D19ADB71B407028074F1C0A59D1C3F22C9",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATHELM_PLATHELM_Color02.M_PLATHELM_PLATHELM_Color02",
+      "reserved_pixels": 0,
+      "source_sha1": "526AE0D19ADB71B407028074F1C0A59D1C3F22C9",
+      "variant_sha1": "DFF5CB62B285EAAD3B07E268925139C9B8C4056F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATHELM_PLATHELM_Color03.M_PLATHELM_PLATHELM_Color03",
+      "reserved_pixels": 0,
+      "source_sha1": "526AE0D19ADB71B407028074F1C0A59D1C3F22C9",
+      "variant_sha1": "A0A90D7FFFB9937AE711E1CF01AB904556A333C7",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATHELM_PLATHELM_Color05.M_PLATHELM_PLATHELM_Color05",
+      "reserved_pixels": 0,
+      "source_sha1": "526AE0D19ADB71B407028074F1C0A59D1C3F22C9",
+      "variant_sha1": "9A21420F0939C0526202CFACA0AA623F78D36E5A",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATHELM_PLATHELM_Color06.M_PLATHELM_PLATHELM_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "526AE0D19ADB71B407028074F1C0A59D1C3F22C9",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATHELM_PLATHELM_Color07.M_PLATHELM_PLATHELM_Color07",
+      "reserved_pixels": 0,
+      "source_sha1": "526AE0D19ADB71B407028074F1C0A59D1C3F22C9",
+      "variant_sha1": "8F95F1BDC4F8221610216A6CF0F1DACD40BE177F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATHELM_PLATHELM_Color08.M_PLATHELM_PLATHELM_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "526AE0D19ADB71B407028074F1C0A59D1C3F22C9",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATHELM_PLATHELM_Color09.M_PLATHELM_PLATHELM_Color09",
+      "reserved_pixels": 0,
+      "source_sha1": "526AE0D19ADB71B407028074F1C0A59D1C3F22C9",
+      "variant_sha1": "8B65F161692B97BBFE65B224C34A2590434F79C5",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATHELM_PLATHELM_Color10.M_PLATHELM_PLATHELM_Color10",
+      "reserved_pixels": 0,
+      "source_sha1": "526AE0D19ADB71B407028074F1C0A59D1C3F22C9",
+      "variant_sha1": "56C541F7EA00FE9EF9338E07F923D1DB806DB620",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATHELM_PLATHELM_Color11.M_PLATHELM_PLATHELM_Color11",
+      "reserved_pixels": 0,
+      "source_sha1": "526AE0D19ADB71B407028074F1C0A59D1C3F22C9",
+      "variant_sha1": "D140EFC8F244C924A6248606D2A29658B9EE6409",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATLEGS_PLATLEG.M_PLATLEGS_PLATLEG",
+      "reserved_pixels": 0,
+      "source_sha1": "DBE3D337838F6B3CE6F3C7B22097C96491628AA3",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATLEGS_PLATLEG_Color02.M_PLATLEGS_PLATLEG_Color02",
+      "reserved_pixels": 0,
+      "source_sha1": "DBE3D337838F6B3CE6F3C7B22097C96491628AA3",
+      "variant_sha1": "DFF5CB62B285EAAD3B07E268925139C9B8C4056F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATLEGS_PLATLEG_Color03.M_PLATLEGS_PLATLEG_Color03",
+      "reserved_pixels": 0,
+      "source_sha1": "DBE3D337838F6B3CE6F3C7B22097C96491628AA3",
+      "variant_sha1": "A0A90D7FFFB9937AE711E1CF01AB904556A333C7",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATLEGS_PLATLEG_Color05.M_PLATLEGS_PLATLEG_Color05",
+      "reserved_pixels": 0,
+      "source_sha1": "DBE3D337838F6B3CE6F3C7B22097C96491628AA3",
+      "variant_sha1": "9A21420F0939C0526202CFACA0AA623F78D36E5A",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATLEGS_PLATLEG_Color06.M_PLATLEGS_PLATLEG_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "DBE3D337838F6B3CE6F3C7B22097C96491628AA3",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATLEGS_PLATLEG_Color07.M_PLATLEGS_PLATLEG_Color07",
+      "reserved_pixels": 0,
+      "source_sha1": "DBE3D337838F6B3CE6F3C7B22097C96491628AA3",
+      "variant_sha1": "8F95F1BDC4F8221610216A6CF0F1DACD40BE177F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATLEGS_PLATLEG_Color08.M_PLATLEGS_PLATLEG_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "DBE3D337838F6B3CE6F3C7B22097C96491628AA3",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATLEGS_PLATLEG_Color09.M_PLATLEGS_PLATLEG_Color09",
+      "reserved_pixels": 0,
+      "source_sha1": "DBE3D337838F6B3CE6F3C7B22097C96491628AA3",
+      "variant_sha1": "8B65F161692B97BBFE65B224C34A2590434F79C5",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATLEGS_PLATLEG_Color10.M_PLATLEGS_PLATLEG_Color10",
+      "reserved_pixels": 0,
+      "source_sha1": "DBE3D337838F6B3CE6F3C7B22097C96491628AA3",
+      "variant_sha1": "56C541F7EA00FE9EF9338E07F923D1DB806DB620",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATLEGS_PLATLEG_Color11.M_PLATLEGS_PLATLEG_Color11",
+      "reserved_pixels": 0,
+      "source_sha1": "DBE3D337838F6B3CE6F3C7B22097C96491628AA3",
+      "variant_sha1": "D140EFC8F244C924A6248606D2A29658B9EE6409",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATRARM_ARMPLAT2.M_PLATRARM_ARMPLAT2",
+      "reserved_pixels": 0,
+      "source_sha1": "E58C52A8AB5EB169B1A4E441EDA375B4566B199A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATRARM_ARMPLAT2_Color02.M_PLATRARM_ARMPLAT2_Color02",
+      "reserved_pixels": 0,
+      "source_sha1": "E58C52A8AB5EB169B1A4E441EDA375B4566B199A",
+      "variant_sha1": "DFF5CB62B285EAAD3B07E268925139C9B8C4056F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATRARM_ARMPLAT2_Color03.M_PLATRARM_ARMPLAT2_Color03",
+      "reserved_pixels": 0,
+      "source_sha1": "E58C52A8AB5EB169B1A4E441EDA375B4566B199A",
+      "variant_sha1": "A0A90D7FFFB9937AE711E1CF01AB904556A333C7",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATRARM_ARMPLAT2_Color05.M_PLATRARM_ARMPLAT2_Color05",
+      "reserved_pixels": 0,
+      "source_sha1": "E58C52A8AB5EB169B1A4E441EDA375B4566B199A",
+      "variant_sha1": "9A21420F0939C0526202CFACA0AA623F78D36E5A",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATRARM_ARMPLAT2_Color06.M_PLATRARM_ARMPLAT2_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "E58C52A8AB5EB169B1A4E441EDA375B4566B199A",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATRARM_ARMPLAT2_Color07.M_PLATRARM_ARMPLAT2_Color07",
+      "reserved_pixels": 0,
+      "source_sha1": "E58C52A8AB5EB169B1A4E441EDA375B4566B199A",
+      "variant_sha1": "8F95F1BDC4F8221610216A6CF0F1DACD40BE177F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATRARM_ARMPLAT2_Color08.M_PLATRARM_ARMPLAT2_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "E58C52A8AB5EB169B1A4E441EDA375B4566B199A",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATRARM_ARMPLAT2_Color09.M_PLATRARM_ARMPLAT2_Color09",
+      "reserved_pixels": 0,
+      "source_sha1": "E58C52A8AB5EB169B1A4E441EDA375B4566B199A",
+      "variant_sha1": "8B65F161692B97BBFE65B224C34A2590434F79C5",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATRARM_ARMPLAT2_Color10.M_PLATRARM_ARMPLAT2_Color10",
+      "reserved_pixels": 0,
+      "source_sha1": "E58C52A8AB5EB169B1A4E441EDA375B4566B199A",
+      "variant_sha1": "56C541F7EA00FE9EF9338E07F923D1DB806DB620",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PLATRARM_ARMPLAT2_Color11.M_PLATRARM_ARMPLAT2_Color11",
+      "reserved_pixels": 0,
+      "source_sha1": "E58C52A8AB5EB169B1A4E441EDA375B4566B199A",
+      "variant_sha1": "D140EFC8F244C924A6248606D2A29658B9EE6409",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_PNAPLE_PNAPL.M_PNAPLE_PNAPL",
+      "reserved_pixels": 0,
+      "source_sha1": "21D25F6A6B93C8C64220D8B29DA3C450DD03AC11",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POBOT_POBOT.M_POBOT_POBOT",
+      "reserved_pixels": 0,
+      "source_sha1": "4A648953C93679D1EEFBA4B4316299F6E708AD4B",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION00_POTION00.M_POTION00_POTION00",
+      "reserved_pixels": 0,
+      "source_sha1": "615F9A80C08AA223433213D54030F234F05E6868",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION01_POTION01.M_POTION01_POTION01",
+      "reserved_pixels": 0,
+      "source_sha1": "8E36BB73DEE96EB3C7A810E017D66D352A5B989A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION02_POTION02.M_POTION02_POTION02",
+      "reserved_pixels": 0,
+      "source_sha1": "9A33DBBF83309632498504B652BF04A014CF0662",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION03_POTION03.M_POTION03_POTION03",
+      "reserved_pixels": 0,
+      "source_sha1": "D753F52200E586B80F7D79C3AA694E392FD33A12",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION04_POTION04.M_POTION04_POTION04",
+      "reserved_pixels": 0,
+      "source_sha1": "3D6BA819A126F56B33A0552FAFFCDE75C2FFBD13",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION05_POTION05.M_POTION05_POTION05",
+      "reserved_pixels": 0,
+      "source_sha1": "CAA9E8CD474962F9EBB9C880FB779946B7D36F0B",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION06_POTION06.M_POTION06_POTION06",
+      "reserved_pixels": 0,
+      "source_sha1": "BD6BE6E27980FF1FC2AAD2BCF6EE1C7479E58805",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION07_POTION07.M_POTION07_POTION07",
+      "reserved_pixels": 0,
+      "source_sha1": "9D16D3A44BE93741C0FD63913FD9AD52451C9BD0",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION08_POT08B.M_POTION08_POT08B",
+      "reserved_pixels": 0,
+      "source_sha1": "D6A1ABBB668FC9EA9B981B7DE0BB67B7403CC262",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION09_POTION09.M_POTION09_POTION09",
+      "reserved_pixels": 0,
+      "source_sha1": "FE816842FAC337B16EFB6BD71D15F25B8E124E1C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION10_POTION10.M_POTION10_POTION10",
+      "reserved_pixels": 0,
+      "source_sha1": "8D66A372A8E20036DB0D62AF508B32050F916522",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION11_POTION11.M_POTION11_POTION11",
+      "reserved_pixels": 0,
+      "source_sha1": "F88DE8E515613901D3720A90286DB1DB1A1B869A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION12_POTION12.M_POTION12_POTION12",
+      "reserved_pixels": 0,
+      "source_sha1": "2CC79F0C345E30DE0500A436F5ED37F65E868FB5",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION13_POTION13.M_POTION13_POTION13",
+      "reserved_pixels": 0,
+      "source_sha1": "946841901B851833AC3C2E5AB89D3102A82C163C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION14_POTION14.M_POTION14_POTION14",
+      "reserved_pixels": 0,
+      "source_sha1": "6603400C24CDD94E656DD14FA08FED5CAADC3ED0",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION15_POTION15.M_POTION15_POTION15",
+      "reserved_pixels": 0,
+      "source_sha1": "189987ADC86A3BB9E45B3EA05D16F1CCDAE8FC03",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION16_POTION16.M_POTION16_POTION16",
+      "reserved_pixels": 0,
+      "source_sha1": "B5C4BEE1AED75850B7E8467E5F331A7DAED79082",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION17_POTION17.M_POTION17_POTION17",
+      "reserved_pixels": 0,
+      "source_sha1": "49318FA25AAA4606A208C0E4116380DA683474B1",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION18_POTION18.M_POTION18_POTION18",
+      "reserved_pixels": 0,
+      "source_sha1": "FB1FF933049981CD1D30C3F3F32F21E0971ADE97",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION19_POTION19.M_POTION19_POTION19",
+      "reserved_pixels": 0,
+      "source_sha1": "7123AD739FECF5759A5FFB319D43B1C14C92F6BC",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION20_POTION20.M_POTION20_POTION20",
+      "reserved_pixels": 0,
+      "source_sha1": "DC8AC29465EC13D02BDE26BDB020C007E5889E57",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION21_POTION21.M_POTION21_POTION21",
+      "reserved_pixels": 0,
+      "source_sha1": "14FF1F96374FE4DCCA37E847DF1AC77856279012",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION22_POTION22.M_POTION22_POTION22",
+      "reserved_pixels": 0,
+      "source_sha1": "1D8C9AC7D9C7CB12D002E8401C7D599D07F82092",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION23_POTION23.M_POTION23_POTION23",
+      "reserved_pixels": 0,
+      "source_sha1": "09091D9665CF2676A4334B211F5B54EA48DE54FA",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION24_POTION24.M_POTION24_POTION24",
+      "reserved_pixels": 0,
+      "source_sha1": "BF8CB45930309D9D824F53E44517BB22B8A0F6DC",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION25_POTION25.M_POTION25_POTION25",
+      "reserved_pixels": 0,
+      "source_sha1": "BB9B2F395733EB49C57F102EC674BD5206B6AB28",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION26_POTION26.M_POTION26_POTION26",
+      "reserved_pixels": 0,
+      "source_sha1": "056469E22EB81E7B3864348BE9CF3EEF70111F86",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTION27_POTION27.M_POTION27_POTION27",
+      "reserved_pixels": 0,
+      "source_sha1": "5E2F9A97C5E93EC746B04C34071C24A6F52A6056",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTN2_POTN2.M_POTN2_POTN2",
+      "reserved_pixels": 0,
+      "source_sha1": "F0E4ABD43A29C863CC9675FB185B99B207984CBE",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POTN4_POTN4.M_POTN4_POTN4",
+      "reserved_pixels": 0,
+      "source_sha1": "06127E94C32163D88E3F92B453875DAB7E385890",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_POUCH_POUCH.M_POUCH_POUCH",
+      "reserved_pixels": 0,
+      "source_sha1": "E6E92170538B0A6AAF929F0DE85FAFF058FD6EF6",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_QUIVAC_QUIVAC.M_QUIVAC_QUIVAC",
+      "reserved_pixels": 0,
+      "source_sha1": "28F981F483C56ED58DE29371A235B2B124B23647",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_QUIVEL_QUIVEL.M_QUIVEL_QUIVEL",
+      "reserved_pixels": 0,
+      "source_sha1": "549863E4FDB47F035CF0148669CC4035EEB18349",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_QUIVER_QUIVER.M_QUIVER_QUIVER",
+      "reserved_pixels": 0,
+      "source_sha1": "2B95D825400CF6D6E3F2CBA24B5A26A385AD0228",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_QUIVFI_QUIVFI.M_QUIVFI_QUIVFI",
+      "reserved_pixels": 0,
+      "source_sha1": "4E15BA3031FF8D4E5EB93D4348B2625207EE7B69",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_QUIVMD_QUIVMD.M_QUIVMD_QUIVMD",
+      "reserved_pixels": 0,
+      "source_sha1": "5D7798EB279D58C5CCA6856A5EE1B3A44C626C42",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_QUIVPI_QUIVPI.M_QUIVPI_QUIVPI",
+      "reserved_pixels": 0,
+      "source_sha1": "F4EAA1AE31B927BC244B41F1268D59EB47CB5624",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_QUIVPO_QUIVPO.M_QUIVPO_QUIVPO",
+      "reserved_pixels": 0,
+      "source_sha1": "E84DC32621F042907211017F12333BCA8FDD0859",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RARM_ARMLEATH.M_RARM_ARMLEATH",
+      "reserved_pixels": 0,
+      "source_sha1": "F67D230A1E61117FCD7E9DE22190B074C4A455ED",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RARM_ARMLEATH_Color05.M_RARM_ARMLEATH_Color05",
+      "reserved_pixels": 0,
+      "source_sha1": "F67D230A1E61117FCD7E9DE22190B074C4A455ED",
+      "variant_sha1": "9A21420F0939C0526202CFACA0AA623F78D36E5A",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RARM_ARMLEATH_Color06.M_RARM_ARMLEATH_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "F67D230A1E61117FCD7E9DE22190B074C4A455ED",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RARM_ARMLEATH_Color08.M_RARM_ARMLEATH_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "F67D230A1E61117FCD7E9DE22190B074C4A455ED",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RBALL1_RBALL1.M_RBALL1_RBALL1",
+      "reserved_pixels": 0,
+      "source_sha1": "CB33788AA8103F29F4C23CEE53471773BE0C42B0",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RCHEST_SHIRT.M_RCHEST_SHIRT",
+      "reserved_pixels": 0,
+      "source_sha1": "54F1D98BD00C4AFEFE29F6CA14426DFB9E35053A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RCHEST_SHIRT_Color05.M_RCHEST_SHIRT_Color05",
+      "reserved_pixels": 0,
+      "source_sha1": "54F1D98BD00C4AFEFE29F6CA14426DFB9E35053A",
+      "variant_sha1": "9A21420F0939C0526202CFACA0AA623F78D36E5A",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RCHEST_SHIRT_Color06.M_RCHEST_SHIRT_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "54F1D98BD00C4AFEFE29F6CA14426DFB9E35053A",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RCHEST_SHIRT_Color08.M_RCHEST_SHIRT_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "54F1D98BD00C4AFEFE29F6CA14426DFB9E35053A",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING00_RING00.M_RING00_RING00",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING01_RING01.M_RING01_RING01",
+      "reserved_pixels": 0,
+      "source_sha1": "B0E843BBA294D6A14F06D73A9233E47183E06FCC",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING02_RING02.M_RING02_RING02",
+      "reserved_pixels": 0,
+      "source_sha1": "6366B95C358A4D26DD80D05C12CA6605A1B2F2FF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING05_RING05.M_RING05_RING05",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING06_RING06.M_RING06_RING06",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING07_RING07.M_RING07_RING07",
+      "reserved_pixels": 0,
+      "source_sha1": "582836D28F9A536FE6238DC2ADD3AC6444DE1142",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING08_RING08.M_RING08_RING08",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING11_RING11.M_RING11_RING11",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING12_RING12.M_RING12_RING12",
+      "reserved_pixels": 0,
+      "source_sha1": "757A75D2AD2C455B2345714DFD348CDACD321B3A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING15_RING15.M_RING15_RING15",
+      "reserved_pixels": 0,
+      "source_sha1": "34DC13BB7A481FD80FDADBEFE3D5CDBA42946118",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING16_RING16.M_RING16_RING16",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING17_RING17.M_RING17_RING17",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING18_RING18.M_RING18_RING18",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING19_RING19.M_RING19_RING19",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING20_RING20.M_RING20_RING20",
+      "reserved_pixels": 0,
+      "source_sha1": "F9A8BDF6E0657BE5F3FB9D5CE8D98F9FD329252F",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING21_RING21.M_RING21_RING21",
+      "reserved_pixels": 0,
+      "source_sha1": "ACDE5729098456E6B3E7E9D6D5DA7B3396DFFC00",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING26_RING26.M_RING26_RING26",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING27_RING27.M_RING27_RING27",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING29_RING29.M_RING29_RING29",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING30_RING30.M_RING30_RING30",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING32_RING32.M_RING32_RING32",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING34_RING34.M_RING34_RING34",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING35_RING35.M_RING35_RING35",
+      "reserved_pixels": 0,
+      "source_sha1": "D46EF47CB5BD6823A66E6882BA2589A28EB245AF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RING38_RING38.M_RING38_RING38",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RTOOLS_TOOLS.M_RTOOLS_TOOLS",
+      "reserved_pixels": 0,
+      "source_sha1": "1049B93D3A98296E46EBD357AD087EAB97E62569",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE00_RUNE00.M_RUNE00_RUNE00",
+      "reserved_pixels": 0,
+      "source_sha1": "097CDC1665D7A8B8FC9290584194358FF6C456B7",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE01_RUNE01.M_RUNE01_RUNE01",
+      "reserved_pixels": 0,
+      "source_sha1": "36A11340A24B19B1715DBB846EAEDCCD3A189CB7",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE02_RUNE02.M_RUNE02_RUNE02",
+      "reserved_pixels": 0,
+      "source_sha1": "12897B57527B26A9969A33CC60BCABBB7AB01E0B",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE03_RUNE03.M_RUNE03_RUNE03",
+      "reserved_pixels": 0,
+      "source_sha1": "3DAF0B27292EFFCC8DBDD40EFC99EFAAAA36A856",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE04_RUNE04.M_RUNE04_RUNE04",
+      "reserved_pixels": 0,
+      "source_sha1": "0FDC7B058C243F6BB9904036F2CEC13D9BA419F7",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE05_RUNE05.M_RUNE05_RUNE05",
+      "reserved_pixels": 0,
+      "source_sha1": "7FC006A955BE8985FCF10DE2D34F9EF21ECA92B0",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE06_RUNE06.M_RUNE06_RUNE06",
+      "reserved_pixels": 0,
+      "source_sha1": "699FEAF9B1EE589D6856F6E653D7496FAA5EBAE4",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE07_RUNE07.M_RUNE07_RUNE07",
+      "reserved_pixels": 0,
+      "source_sha1": "12BF801660B5E9EB214B5E8B26D33F11578EDA1F",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE08_RUNE08.M_RUNE08_RUNE08",
+      "reserved_pixels": 0,
+      "source_sha1": "EF756B68164A8579D87B8D1519C28105F724ECD1",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE09_RUNE09.M_RUNE09_RUNE09",
+      "reserved_pixels": 0,
+      "source_sha1": "5AB6D7F01247E34DBBFD0DDD47ACC67874CA013A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE10_RUNE10.M_RUNE10_RUNE10",
+      "reserved_pixels": 0,
+      "source_sha1": "CF908A169DDD1C6793354A3080329F3EEB12ECA5",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE11_RUNE11.M_RUNE11_RUNE11",
+      "reserved_pixels": 0,
+      "source_sha1": "91B85E441106701DECF1535E97E4AC0AC845839A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE12_RUNE12.M_RUNE12_RUNE12",
+      "reserved_pixels": 0,
+      "source_sha1": "786678D2D9D29369D51FD21FE52D141D5A2D1D87",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE13_RUNE13.M_RUNE13_RUNE13",
+      "reserved_pixels": 0,
+      "source_sha1": "4E550D667D78D3068FECCA1820305FFF40F86837",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE14_RUNE14.M_RUNE14_RUNE14",
+      "reserved_pixels": 0,
+      "source_sha1": "748CD9E5A3598CCBABAF91943039C311ED14A548",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE15_RUNE15.M_RUNE15_RUNE15",
+      "reserved_pixels": 0,
+      "source_sha1": "719F171D9A4B2BAC6FE75A6BEA527FB55B599D77",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE16_RUNE16.M_RUNE16_RUNE16",
+      "reserved_pixels": 0,
+      "source_sha1": "8FE1133F8DA5D9B96312586ECA17A25B04E7E4DD",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_RUNE17_RUNE17.M_RUNE17_RUNE17",
+      "reserved_pixels": 0,
+      "source_sha1": "5E44B7657DB9C31F07F8FC797845511277F25D37",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCOIN1_SCOIN1.M_SCOIN1_SCOIN1",
+      "reserved_pixels": 0,
+      "source_sha1": "598EDA72FF5BF4EBB63756C663F7E06366D6B750",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCOIN5_SCOIN5.M_SCOIN5_SCOIN5",
+      "reserved_pixels": 0,
+      "source_sha1": "37FADECA5273BB3DA6510A4F267F4D6A822E7462",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCRL1_SCRL1.M_SCRL1_SCRL1",
+      "reserved_pixels": 0,
+      "source_sha1": "8825EB3B5F9A999A65DBE5FFA4E2AF2B9804211C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCRL6_SCRL6.M_SCRL6_SCRL6",
+      "reserved_pixels": 0,
+      "source_sha1": "E58BD844EEE9F9CC6FA0616F830CB7E98FBD08D1",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL00_SCROLL00.M_SCROLL00_SCROLL00",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL01_SCROLL01.M_SCROLL01_SCROLL01",
+      "reserved_pixels": 0,
+      "source_sha1": "E5240B384BCCE3E901D42D296A998E12AAB7BCAA",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL02_SCROLL02.M_SCROLL02_SCROLL02",
+      "reserved_pixels": 0,
+      "source_sha1": "66F0E5866C7B13477187EC5555D2D3F3F0E15E6B",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL03_SCROLL03.M_SCROLL03_SCROLL03",
+      "reserved_pixels": 0,
+      "source_sha1": "C6E51BDB7E4C1F53E44B9C4D52EA633EE574B1CA",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL04_SCROLL04.M_SCROLL04_SCROLL04",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL05_SCROLL05.M_SCROLL05_SCROLL05",
+      "reserved_pixels": 0,
+      "source_sha1": "3C75F7646AD30ABE8645B3034DC7E9D28F150699",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL06_SCROLL06.M_SCROLL06_SCROLL06",
+      "reserved_pixels": 0,
+      "source_sha1": "2E0FEA3C270D4E7663864DAA0A9734F63BCA1EE9",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL07_SCROLL07.M_SCROLL07_SCROLL07",
+      "reserved_pixels": 0,
+      "source_sha1": "73900BF98556A8AA44612AFD03250084C3BF111A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL08_SCROLL08.M_SCROLL08_SCROLL08",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL09_SCROLL09.M_SCROLL09_SCROLL09",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL10_SCROLL10.M_SCROLL10_SCROLL10",
+      "reserved_pixels": 0,
+      "source_sha1": "A9916178E4373D573A2D00E92229AADC87341F88",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL11_SCROLL11.M_SCROLL11_SCROLL11",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL12_SCROLL12.M_SCROLL12_SCROLL12",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL13_SCROLL13.M_SCROLL13_SCROLL13",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL14_SCROLL14.M_SCROLL14_SCROLL14",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL15_SCROLL15.M_SCROLL15_SCROLL15",
+      "reserved_pixels": 0,
+      "source_sha1": "BF103054752B956D6B053487D39FE31EF7547771",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL16_SCROLL16.M_SCROLL16_SCROLL16",
+      "reserved_pixels": 0,
+      "source_sha1": "93C833A256DC1B555C41A675CC9F05C1862058AB",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL17_SCROLL17.M_SCROLL17_SCROLL17",
+      "reserved_pixels": 0,
+      "source_sha1": "4FE65D8ED0BDA8E5DD87DFF2B27D56B8BB77570A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL18_SCROLL18.M_SCROLL18_SCROLL18",
+      "reserved_pixels": 0,
+      "source_sha1": "15F353212893CFFA43EAF120B5BCD58E0CAE1BB9",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL19_SCROLL19.M_SCROLL19_SCROLL19",
+      "reserved_pixels": 0,
+      "source_sha1": "7C2A90EC25B919C4E0DD381913972F6C2BCBDD11",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL20_SCROLL20.M_SCROLL20_SCROLL20",
+      "reserved_pixels": 0,
+      "source_sha1": "9B980039E813515427BA5B02E67F99F50A0B7760",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL21_SCROLL21.M_SCROLL21_SCROLL21",
+      "reserved_pixels": 0,
+      "source_sha1": "A13F6895EC8140C3F370C9FDC2D52839BE11709A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL22_SCROLL22.M_SCROLL22_SCROLL22",
+      "reserved_pixels": 0,
+      "source_sha1": "72EE3BFEBE9B851D835870D78134EB936734CCB8",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SCROLL23_SCROLL09.M_SCROLL23_SCROLL09",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SHIELD02_PLH01.M_SHIELD02_PLH01",
+      "reserved_pixels": 0,
+      "source_sha1": "2A4F678B2C496EB5C7F022A525035D1089EDB3F9",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SHIELD02_PLH02.M_SHIELD02_PLH02",
+      "status": "noncanonical or artist material preserved"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SHROOM_SHROOM.M_SHROOM_SHROOM",
+      "reserved_pixels": 0,
+      "source_sha1": "D1FA19195BF4E4D30DBE436287B8187B54964AD5",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SKULLFRG_SKULLFRG.M_SKULLFRG_SKULLFRG",
+      "reserved_pixels": 0,
+      "source_sha1": "3D999FC18D052A97BED8EF32AD1E90F0FB019D0D",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SKULL_SKULL.M_SKULL_SKULL",
+      "reserved_pixels": 0,
+      "source_sha1": "1CE30BF698B4B658F970EAE66D89739ACECA6967",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SMVASE_SMVASE.M_SMVASE_SMVASE",
+      "reserved_pixels": 0,
+      "source_sha1": "5952626E48A48CF126C98BF5687396EB66932BF0",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STAFFPOI_GRNSTAF.M_STAFFPOI_GRNSTAF",
+      "reserved_pixels": 0,
+      "source_sha1": "1B1DD3CD51D38F28F37C085F0E56F3D9C4A3873C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STAFFPOW_STAFFPOW.M_STAFFPOW_STAFFPOW",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STAFFSPE_STAFFSPE.M_STAFFSPE_STAFFSPE",
+      "reserved_pixels": 0,
+      "source_sha1": "297E7F9E7F55E32E2A77CEE3BAA41DEC3B2EDE0E",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STAFF_STAFF2.M_STAFF_STAFF2",
+      "reserved_pixels": 0,
+      "source_sha1": "2A25F5D565B9F0EB0B7A6DDEF827A7EA673F61E6",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STAFF_STAFF2_Color06.M_STAFF_STAFF2_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "2A25F5D565B9F0EB0B7A6DDEF827A7EA673F61E6",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STAFF_STAFF2_Color07.M_STAFF_STAFF2_Color07",
+      "reserved_pixels": 0,
+      "source_sha1": "2A25F5D565B9F0EB0B7A6DDEF827A7EA673F61E6",
+      "variant_sha1": "8F95F1BDC4F8221610216A6CF0F1DACD40BE177F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STAFF_STAFF2_Color08.M_STAFF_STAFF2_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "2A25F5D565B9F0EB0B7A6DDEF827A7EA673F61E6",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STAFF_STAFF2_Color09.M_STAFF_STAFF2_Color09",
+      "reserved_pixels": 0,
+      "source_sha1": "2A25F5D565B9F0EB0B7A6DDEF827A7EA673F61E6",
+      "variant_sha1": "8B65F161692B97BBFE65B224C34A2590434F79C5",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STONE_STONE.M_STONE_STONE",
+      "reserved_pixels": 0,
+      "source_sha1": "DCEE02F578C734DE3C7B86B514886D3157E75F6F",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STSWDPIR_STSWDPIR.M_STSWDPIR_STSWDPIR",
+      "reserved_pixels": 0,
+      "source_sha1": "5521381A73335AC90B2C597A4C96A6467C96BA0B",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STSWDPOI_STSWDPOI.M_STSWDPOI_STSWDPOI",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STSWD_STSWD.M_STSWD_STSWD",
+      "reserved_pixels": 0,
+      "source_sha1": "0608EDAB735CE1B7DBE42C7BACAEC4131358FFF1",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STSWD_STSWD_Color02.M_STSWD_STSWD_Color02",
+      "reserved_pixels": 0,
+      "source_sha1": "0608EDAB735CE1B7DBE42C7BACAEC4131358FFF1",
+      "variant_sha1": "DFF5CB62B285EAAD3B07E268925139C9B8C4056F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STSWD_STSWD_Color05.M_STSWD_STSWD_Color05",
+      "reserved_pixels": 0,
+      "source_sha1": "0608EDAB735CE1B7DBE42C7BACAEC4131358FFF1",
+      "variant_sha1": "9A21420F0939C0526202CFACA0AA623F78D36E5A",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STSWD_STSWD_Color06.M_STSWD_STSWD_Color06",
+      "reserved_pixels": 0,
+      "source_sha1": "0608EDAB735CE1B7DBE42C7BACAEC4131358FFF1",
+      "variant_sha1": "DF07809D47252F17BE1A2543017F96B3E47987B6",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STSWD_STSWD_Color07.M_STSWD_STSWD_Color07",
+      "reserved_pixels": 0,
+      "source_sha1": "0608EDAB735CE1B7DBE42C7BACAEC4131358FFF1",
+      "variant_sha1": "8F95F1BDC4F8221610216A6CF0F1DACD40BE177F",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STSWD_STSWD_Color08.M_STSWD_STSWD_Color08",
+      "reserved_pixels": 0,
+      "source_sha1": "0608EDAB735CE1B7DBE42C7BACAEC4131358FFF1",
+      "variant_sha1": "EF24A28707160154CCF20EF61E9C660EABBAE2BD",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STSWD_STSWD_Color09.M_STSWD_STSWD_Color09",
+      "reserved_pixels": 0,
+      "source_sha1": "0608EDAB735CE1B7DBE42C7BACAEC4131358FFF1",
+      "variant_sha1": "8B65F161692B97BBFE65B224C34A2590434F79C5",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STSWD_STSWD_Color10.M_STSWD_STSWD_Color10",
+      "reserved_pixels": 0,
+      "source_sha1": "0608EDAB735CE1B7DBE42C7BACAEC4131358FFF1",
+      "variant_sha1": "56C541F7EA00FE9EF9338E07F923D1DB806DB620",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_STSWSTRI_STSWSTRI.M_STSWSTRI_STSWSTRI",
+      "reserved_pixels": 0,
+      "source_sha1": "1792EA7122317B2B2161A50C46EBEE212AD62848",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_SWPPLT01_SWPPLT01.M_SWPPLT01_SWPPLT01",
+      "reserved_pixels": 0,
+      "source_sha1": "815F25D64AE6925A6822A6E94E517C67D1265ACA",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_USA_USA.M_USA_USA",
+      "reserved_pixels": 0,
+      "source_sha1": "C6A8E07413D9ACA984BE92E2D16A45F3475481D7",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND00_WAND00.M_WAND00_WAND00",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND01_WAND01.M_WAND01_WAND01",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND02_WAND02.M_WAND02_WAND02",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND03_WAND03.M_WAND03_WAND03",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND04_WAND04.M_WAND04_WAND04",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND05_WAND05.M_WAND05_WAND05",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND06_WAND06.M_WAND06_WAND06",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND07_WAND07.M_WAND07_WAND07",
+      "reserved_pixels": 0,
+      "source_sha1": "F277AE92941836470C19A968E83D04AED2367096",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND08_WAND08.M_WAND08_WAND08",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND09_WAND09.M_WAND09_WAND09",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND10_WAND10.M_WAND10_WAND10",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND11_WAND11.M_WAND11_WAND11",
+      "reserved_pixels": 0,
+      "source_sha1": "FBFF72DCB0FBF0889FBD61B68E6170C43BEDC99A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND12_WAND12.M_WAND12_WAND12",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND13_WAND13.M_WAND13_WAND13",
+      "reserved_pixels": 0,
+      "source_sha1": "EF5E398D40A49D90F2E047ADA32125AEABF1133A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND14_WAND14.M_WAND14_WAND14",
+      "reserved_pixels": 0,
+      "source_sha1": "A1E0C241A9B6FE479F6CDD4694E244114A22F889",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND15_WAND15.M_WAND15_WAND15",
+      "reserved_pixels": 0,
+      "source_sha1": "34AEC28F290594C90CA624E985E25391A5501867",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND16_WAND16.M_WAND16_WAND16",
+      "reserved_pixels": 0,
+      "source_sha1": "BE5DC4E67289412C5309147F56D2B10E56F4259C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND17_WAND17.M_WAND17_WAND17",
+      "reserved_pixels": 0,
+      "source_sha1": "44C348BA7162075FCF14509893DFF523163A2635",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND18_WAND18.M_WAND18_WAND18",
+      "reserved_pixels": 0,
+      "source_sha1": "5C5CA013302EA0E6F94D0F14A1F85723560CD28B",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND19_WAND19.M_WAND19_WAND19",
+      "reserved_pixels": 0,
+      "source_sha1": "02D310AB31170D90F63882CC1E45D897B9B59CB4",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_WAND20_WAND20.M_WAND20_WAND20",
+      "status": "already bound"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_XBOWBOLT_BOLT0.M_XBOWBOLT_BOLT0",
+      "reserved_pixels": 0,
+      "source_sha1": "9E6E4A0BFEAAFE6B3F43B8ADD0C04F83D49E0C08",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/WadInterface/Inventory/Things/M_XBOW_SMBOW2.M_XBOW_SMBOW2",
+      "reserved_pixels": 0,
+      "source_sha1": "8B099708CA773EA5391CCF4851305534EC9E8698",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXA_1.M_Scenery_EFXA_1",
+      "reserved_pixels": 0,
+      "source_sha1": "3A75C578D9AF473B125C290F6D461D53CBDAED18",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXA_2.M_Scenery_EFXA_2",
+      "reserved_pixels": 0,
+      "source_sha1": "1DDF676891231A4F43407A4DE01737FFE3EDA50F",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXA_3.M_Scenery_EFXA_3",
+      "reserved_pixels": 0,
+      "source_sha1": "F5E96E1B5847AC5EDB3A9D1C9ABE4C4AC3C652CF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXA_4.M_Scenery_EFXA_4",
+      "reserved_pixels": 0,
+      "source_sha1": "2CCFCAE0FD40727DA3C0A2CD32E8C5823529B136",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXA_5.M_Scenery_EFXA_5",
+      "reserved_pixels": 0,
+      "source_sha1": "E16294935876897BEA110B581A56666A7EE6B51C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXA_6.M_Scenery_EFXA_6",
+      "reserved_pixels": 0,
+      "source_sha1": "E0018E0CCF42D43E5D97E9628995667248F61179",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXA_7.M_Scenery_EFXA_7",
+      "reserved_pixels": 0,
+      "source_sha1": "49380E17F90327658FC5B83622F07CB68FF77864",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXA_8.M_Scenery_EFXA_8",
+      "reserved_pixels": 0,
+      "source_sha1": "CBA18AE233AEC3747391BAF03FA62E35B343D0F8",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXA_9.M_Scenery_EFXA_9",
+      "reserved_pixels": 0,
+      "source_sha1": "E1CF2C51FBBF04E2F79587E1E341F9DCD545DE16",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXB_1.M_Scenery_EFXB_1",
+      "reserved_pixels": 0,
+      "source_sha1": "84B6B4CBB3AD27A4CCB55B2FD35376BC138265FA",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXB_2.M_Scenery_EFXB_2",
+      "reserved_pixels": 0,
+      "source_sha1": "192344BD9BFFD3F2C13866693EDE4DE91F3CD399",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXB_3.M_Scenery_EFXB_3",
+      "reserved_pixels": 0,
+      "source_sha1": "9DBAF50646A1649AC40CFB0C6A935AF52C2B8276",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXB_4.M_Scenery_EFXB_4",
+      "reserved_pixels": 0,
+      "source_sha1": "BD2EBA619B166E9B59E7B0A600E9C916F915606C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXB_5.M_Scenery_EFXB_5",
+      "reserved_pixels": 0,
+      "source_sha1": "A0228DBF94AC89EC6812B0571944B3312B42FBFF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXB_6.M_Scenery_EFXB_6",
+      "reserved_pixels": 0,
+      "source_sha1": "1D876B980FE2B8CF3CE281B88881943CF9CFAF23",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXB_7.M_Scenery_EFXB_7",
+      "reserved_pixels": 0,
+      "source_sha1": "24DBE18AF6CC09BFED5DCF002BB33C713D11F870",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXB_8.M_Scenery_EFXB_8",
+      "reserved_pixels": 0,
+      "source_sha1": "8759C4917B1DC5E3F34C88E6DDAD07CEFFA54C09",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXD_1.M_Scenery_EFXD_1",
+      "reserved_pixels": 0,
+      "source_sha1": "EEE9D5DFBF8065C219E89966688936FE6060434E",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXD_2.M_Scenery_EFXD_2",
+      "reserved_pixels": 0,
+      "source_sha1": "B8163DC9607D24C6129E6E5229A1BF793C277F58",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXD_3.M_Scenery_EFXD_3",
+      "reserved_pixels": 0,
+      "source_sha1": "862C868351CCF7C696C1C334A4FF55E403C44A1C",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXD_4.M_Scenery_EFXD_4",
+      "reserved_pixels": 0,
+      "source_sha1": "CF5D057934249E529AB54E3C7C5C09B31DD1E6F4",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXD_5.M_Scenery_EFXD_5",
+      "reserved_pixels": 0,
+      "source_sha1": "31DC8E76ABF8D9AB3D8912E7C2F4A2273E89607D",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXD_6.M_Scenery_EFXD_6",
+      "reserved_pixels": 0,
+      "source_sha1": "4C52952AE8E75EDB7ABA074083823AFADCE664BB",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXD_7.M_Scenery_EFXD_7",
+      "reserved_pixels": 0,
+      "source_sha1": "3265965A1A8AD00C883CC2DB3C355A845B302893",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXD_8.M_Scenery_EFXD_8",
+      "reserved_pixels": 0,
+      "source_sha1": "EE19D02EF45310493F15E20BDE4533E4B7643DC1",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXE_1.M_Scenery_EFXE_1",
+      "reserved_pixels": 0,
+      "source_sha1": "FE4000A64A270F5C0D1AF39A270C31772D37E309",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXE_2.M_Scenery_EFXE_2",
+      "reserved_pixels": 0,
+      "source_sha1": "70EDB37BA6F2D878748F096B67685C898C3532A3",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXE_3.M_Scenery_EFXE_3",
+      "reserved_pixels": 0,
+      "source_sha1": "940881D6BE707F15B6EC2508256DF839BD5C8E36",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXE_4.M_Scenery_EFXE_4",
+      "reserved_pixels": 0,
+      "source_sha1": "45BA56C31B9B7D07BFE7091F4458EF2D3D7173F5",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXE_5.M_Scenery_EFXE_5",
+      "reserved_pixels": 0,
+      "source_sha1": "7C87475914FA9E5450F0CCF3CFD2472D3DF4670A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXE_6.M_Scenery_EFXE_6",
+      "reserved_pixels": 0,
+      "source_sha1": "AAEF5D8C63B9DE792610DB8C0CB1FA8C98783F97",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXE_7.M_Scenery_EFXE_7",
+      "reserved_pixels": 0,
+      "source_sha1": "51BF0B1E97090F42EB5897BB4CB71393201DB732",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXE_8.M_Scenery_EFXE_8",
+      "reserved_pixels": 0,
+      "source_sha1": "20575DD24AD3AADF4FF20613631D726532F2A2FF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXF_1.M_Scenery_EFXF_1",
+      "reserved_pixels": 0,
+      "source_sha1": "B45260A9392A55E1C66BC988A35605BC9620FF55",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXF_2.M_Scenery_EFXF_2",
+      "reserved_pixels": 0,
+      "source_sha1": "2F1339A41FC4C110296FEE327A0ECE53733313F0",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXF_3.M_Scenery_EFXF_3",
+      "reserved_pixels": 0,
+      "source_sha1": "9A78CBE2A47F8E0473D17736DBD19AEDE8EA6698",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXF_4.M_Scenery_EFXF_4",
+      "reserved_pixels": 0,
+      "source_sha1": "6F345F025907E8C4F7002F014E5B34EF85CFEF49",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXF_5.M_Scenery_EFXF_5",
+      "reserved_pixels": 0,
+      "source_sha1": "AFE3BC137EEB03625F2ABD8810C062D67C550941",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXF_6.M_Scenery_EFXF_6",
+      "reserved_pixels": 0,
+      "source_sha1": "1891E4E57FEFDB3DE98686B69E6F7001DB5CFC03",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXF_7.M_Scenery_EFXF_7",
+      "reserved_pixels": 0,
+      "source_sha1": "A014595D38BF692ED04B2215EC0B2DAC9CF60FCB",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXF_8.M_Scenery_EFXF_8",
+      "reserved_pixels": 0,
+      "source_sha1": "16CD0B379DFB7A91A97A60D77253CFA4E55B25B7",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXN_1.M_Scenery_EFXN_1",
+      "reserved_pixels": 0,
+      "source_sha1": "3A53DC8DB2FF7EACDCA5AC3EBE80664168388D6A",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXN_2.M_Scenery_EFXN_2",
+      "reserved_pixels": 0,
+      "source_sha1": "4FFEFE645700B7C729A61C143C6083E9CAE3C755",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXN_3.M_Scenery_EFXN_3",
+      "reserved_pixels": 0,
+      "source_sha1": "71AC49F16B795D40C0F2991B9C81F6461FB6857B",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXN_4.M_Scenery_EFXN_4",
+      "reserved_pixels": 0,
+      "source_sha1": "3B23DEC40BA7A995E02A269C4D89B3207A3AC68D",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXN_5.M_Scenery_EFXN_5",
+      "reserved_pixels": 0,
+      "source_sha1": "B92662CE70223E1C1799481FFF4E72186556A9AF",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXN_6.M_Scenery_EFXN_6",
+      "reserved_pixels": 0,
+      "source_sha1": "8B77B112B31D31EF4D458FEEFE9696D0E7E26F83",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXN_7.M_Scenery_EFXN_7",
+      "reserved_pixels": 0,
+      "source_sha1": "2702EEE829050C8CB1D3A5FB7476C047506C1B89",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXN_8.M_Scenery_EFXN_8",
+      "reserved_pixels": 0,
+      "source_sha1": "854D3D4976DC8C85BDCE668FFA13F496BC3DBFC3",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXO_1.M_Scenery_EFXO_1",
+      "reserved_pixels": 0,
+      "source_sha1": "3128721782EA0CAB250B8518A61277BA549EF578",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXO_2.M_Scenery_EFXO_2",
+      "reserved_pixels": 0,
+      "source_sha1": "3D8211CF93B8D838884AB1931AFF4B246D3747C0",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXO_3.M_Scenery_EFXO_3",
+      "reserved_pixels": 0,
+      "source_sha1": "DD81480EFD5649EB95D77FBD323E2F6EEC24E662",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXO_4.M_Scenery_EFXO_4",
+      "reserved_pixels": 0,
+      "source_sha1": "C53C31A7328E8A9A1A3D5E377238151BB697BD56",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXO_5.M_Scenery_EFXO_5",
+      "reserved_pixels": 0,
+      "source_sha1": "FCECD012759136126D3DAB0CA0B747BDCA7B6395",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXO_6.M_Scenery_EFXO_6",
+      "reserved_pixels": 0,
+      "source_sha1": "184240D0DCFEB376B64313766AD29CF82D3166DE",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXO_7.M_Scenery_EFXO_7",
+      "reserved_pixels": 0,
+      "source_sha1": "D51711325AEE42A423C11865784C5D38D2B0EB54",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    },
+    {
+      "material": "/Game/Maps/L30_Assets/Things/M_Scenery_EFXO_8.M_Scenery_EFXO_8",
+      "reserved_pixels": 0,
+      "source_sha1": "97358A48FAE58074FB7C331FE646DBD8966BE7F7",
+      "variant_sha1": "",
+      "status": "unaffected; no material or component added"
+    }
+  ],
+  "passed": true
+}

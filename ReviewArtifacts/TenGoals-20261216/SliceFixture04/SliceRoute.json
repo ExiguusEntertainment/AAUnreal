@@ -1,0 +1,13 @@
+{
+	"passed": true,
+	"failure": "",
+	"point": 0,
+	"health": 1672,
+	"xp": 7388,
+	"observed_exact_guardian_bolt": true,
+	"observed_guardian_raw_damage": 300,
+	"observed_guardian_resolved_damage": 300,
+	"map": "L301",
+	"position": "X=3440.000 Y=2944.000 Z=101.000",
+	"scope": "Declared Paladin Slice fixture; normal movement, input, resources and combat. No earned campaign or empty-profile character creation claim."
+}

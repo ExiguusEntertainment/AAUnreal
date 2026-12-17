@@ -1,0 +1,1935 @@
+{
+  "complete": true,
+  "passed": true,
+  "success": 385,
+  "failure": 0,
+  "native_crash": false,
+  "log_sha256": "fff5b2fafdedb5f8a37e044c880f48e052f142ac105ebba3374fd923e2fbcc87",
+  "tests": [
+    {
+      "result": "Success",
+      "name": "AllStoredSourceBodies",
+      "path": "AAOriginal.WAD.Activities.AllStoredSourceBodies"
+    },
+    {
+      "result": "Success",
+      "name": "GeneratedGraphRepair",
+      "path": "AAOriginal.WAD.Art.ReservedPalette.GeneratedGraphRepair"
+    },
+    {
+      "result": "Success",
+      "name": "SourceMasks",
+      "path": "AAOriginal.WAD.Art.ReservedPalette.SourceMasks"
+    },
+    {
+      "result": "Success",
+      "name": "SourceRoles",
+      "path": "AAOriginal.WAD.Art.ReservedPalette.SourceRoles"
+    },
+    {
+      "result": "Success",
+      "name": "AuthoredMipCodec",
+      "path": "AAOriginal.WAD.Art.AuthoredMipCodec"
+    },
+    {
+      "result": "Success",
+      "name": "ExactImporterRequestManifest",
+      "path": "AAOriginal.WAD.Art.ExactImporterRequestManifest"
+    },
+    {
+      "result": "Success",
+      "name": "ExactWorldMipUpload",
+      "path": "AAOriginal.WAD.Art.ExactWorldMipUpload"
+    },
+    {
+      "result": "Success",
+      "name": "ExplicitRouteDomains",
+      "path": "AAOriginal.WAD.Art.ExplicitRouteDomains"
+    },
+    {
+      "result": "Success",
+      "name": "FullIdentityProvenance",
+      "path": "AAOriginal.WAD.Art.FullIdentityProvenance"
+    },
+    {
+      "result": "Success",
+      "name": "FullTypeItemPalettes",
+      "path": "AAOriginal.WAD.Art.FullTypeItemPalettes"
+    },
+    {
+      "result": "Success",
+      "name": "MaterialLodPreservesOutputs",
+      "path": "AAOriginal.WAD.Art.MaterialLodPreservesOutputs"
+    },
+    {
+      "result": "Success",
+      "name": "NativeTranslucentEffects",
+      "path": "AAOriginal.WAD.Art.NativeTranslucentEffects"
+    },
+    {
+      "result": "Success",
+      "name": "OriginalSurfaceMips",
+      "path": "AAOriginal.WAD.Art.OriginalSurfaceMips"
+    },
+    {
+      "result": "Success",
+      "name": "PaletteDomains",
+      "path": "AAOriginal.WAD.Art.PaletteDomains"
+    },
+    {
+      "result": "Success",
+      "name": "SharedCreatureSourceRecipes",
+      "path": "AAOriginal.WAD.Art.SharedCreatureSourceRecipes"
+    },
+    {
+      "result": "Success",
+      "name": "SourceMipDecisions",
+      "path": "AAOriginal.WAD.Art.SourceMipDecisions"
+    },
+    {
+      "result": "Success",
+      "name": "SourceProvenance",
+      "path": "AAOriginal.WAD.Art.SourceProvenance"
+    },
+    {
+      "result": "Success",
+      "name": "SurfaceRouteProvenance",
+      "path": "AAOriginal.WAD.Art.SurfaceRouteProvenance"
+    },
+    {
+      "result": "Success",
+      "name": "CreateGrowShrinkExactBytes",
+      "path": "AAOriginal.WAD.AtomicFile.CreateGrowShrinkExactBytes"
+    },
+    {
+      "result": "Success",
+      "name": "IndependentDenyDeleteReaderReleasedAfter600ms",
+      "path": "AAOriginal.WAD.AtomicFile.IndependentDenyDeleteReaderReleasedAfter600ms"
+    },
+    {
+      "result": "Success",
+      "name": "OpenReaderRetainsOldGenerationDuringReplace",
+      "path": "AAOriginal.WAD.AtomicFile.OpenReaderRetainsOldGenerationDuringReplace"
+    },
+    {
+      "result": "Success",
+      "name": "PersistentDenyDeletePreservesOldGeneration",
+      "path": "AAOriginal.WAD.AtomicFile.PersistentDenyDeletePreservesOldGeneration"
+    },
+    {
+      "result": "Success",
+      "name": "AmbientMarkerSource",
+      "path": "AAOriginal.WAD.Audio.AmbientMarkerSource"
+    },
+    {
+      "result": "Success",
+      "name": "AmbientMigration",
+      "path": "AAOriginal.WAD.Audio.AmbientMigration"
+    },
+    {
+      "result": "Success",
+      "name": "AmbientMutedPlayback",
+      "path": "AAOriginal.WAD.Audio.AmbientMutedPlayback"
+    },
+    {
+      "result": "Success",
+      "name": "AmbientSpatialGroups",
+      "path": "AAOriginal.WAD.Audio.AmbientSpatialGroups"
+    },
+    {
+      "result": "Success",
+      "name": "ScriptAreaGain",
+      "path": "AAOriginal.WAD.Audio.ScriptAreaGain"
+    },
+    {
+      "result": "Success",
+      "name": "ScriptAreaSource",
+      "path": "AAOriginal.WAD.Audio.ScriptAreaSource"
+    },
+    {
+      "result": "Success",
+      "name": "WeaponAudioCatalog",
+      "path": "AAOriginal.WAD.Audio.WeaponAudioCatalog"
+    },
+    {
+      "result": "Success",
+      "name": "WeaponAudioInput",
+      "path": "AAOriginal.WAD.Audio.WeaponAudioInput"
+    },
+    {
+      "result": "Success",
+      "name": "WeaponAudioSource",
+      "path": "AAOriginal.WAD.Audio.WeaponAudioSource"
+    },
+    {
+      "result": "Success",
+      "name": "BoundedPreparationPolicy",
+      "path": "AAOriginal.WAD.Campaign.BoundedPreparationPolicy"
+    },
+    {
+      "result": "Success",
+      "name": "CombatPursuitSteps",
+      "path": "AAOriginal.WAD.Campaign.CombatPursuitSteps"
+    },
+    {
+      "result": "Success",
+      "name": "ConcealmentReserveSelection",
+      "path": "AAOriginal.WAD.Campaign.ConcealmentReserveSelection"
+    },
+    {
+      "result": "Success",
+      "name": "OwnedNourishmentSelection",
+      "path": "AAOriginal.WAD.Campaign.OwnedNourishmentSelection"
+    },
+    {
+      "result": "Success",
+      "name": "PoisonRecoveryConservation",
+      "path": "AAOriginal.WAD.Campaign.PoisonRecoveryConservation"
+    },
+    {
+      "result": "Success",
+      "name": "PreparationBankDenominations",
+      "path": "AAOriginal.WAD.Campaign.PreparationBankDenominations"
+    },
+    {
+      "result": "Success",
+      "name": "PreparationElmoreSupplies",
+      "path": "AAOriginal.WAD.Campaign.PreparationElmoreSupplies"
+    },
+    {
+      "result": "Success",
+      "name": "PreparationLostCitySupplies",
+      "path": "AAOriginal.WAD.Campaign.PreparationLostCitySupplies"
+    },
+    {
+      "result": "Success",
+      "name": "PreparationMinimumBaskets",
+      "path": "AAOriginal.WAD.Campaign.PreparationMinimumBaskets"
+    },
+    {
+      "result": "Success",
+      "name": "PreparationSourcePrerequisites",
+      "path": "AAOriginal.WAD.Campaign.PreparationSourcePrerequisites"
+    },
+    {
+      "result": "Success",
+      "name": "PreparationTempleSupplies",
+      "path": "AAOriginal.WAD.Campaign.PreparationTempleSupplies"
+    },
+    {
+      "result": "Success",
+      "name": "QuestFailureRecovery",
+      "path": "AAOriginal.WAD.Campaign.QuestFailureRecovery"
+    },
+    {
+      "result": "Success",
+      "name": "QuestRewardSingleArrival",
+      "path": "AAOriginal.WAD.Campaign.QuestRewardSingleArrival"
+    },
+    {
+      "result": "Success",
+      "name": "RecoveryDoor134Runtime",
+      "path": "AAOriginal.WAD.Campaign.RecoveryDoor134Runtime"
+    },
+    {
+      "result": "Success",
+      "name": "RecoveryDoorBounds",
+      "path": "AAOriginal.WAD.Campaign.RecoveryDoorBounds"
+    },
+    {
+      "result": "Success",
+      "name": "RecoveryDoorContactTopology",
+      "path": "AAOriginal.WAD.Campaign.RecoveryDoorContactTopology"
+    },
+    {
+      "result": "Success",
+      "name": "RecoveryDoorGuard",
+      "path": "AAOriginal.WAD.Campaign.RecoveryDoorGuard"
+    },
+    {
+      "result": "Success",
+      "name": "RecoveryDoorHistory",
+      "path": "AAOriginal.WAD.Campaign.RecoveryDoorHistory"
+    },
+    {
+      "result": "Success",
+      "name": "RecoveryTrailGeometryGuards",
+      "path": "AAOriginal.WAD.Campaign.RecoveryTrailGeometryGuards"
+    },
+    {
+      "result": "Success",
+      "name": "RecoveryTrailNativePace",
+      "path": "AAOriginal.WAD.Campaign.RecoveryTrailNativePace"
+    },
+    {
+      "result": "Success",
+      "name": "RecoveryTrailPhysicalCorner",
+      "path": "AAOriginal.WAD.Campaign.RecoveryTrailPhysicalCorner"
+    },
+    {
+      "result": "Success",
+      "name": "RecoveryTrailReachedProgress",
+      "path": "AAOriginal.WAD.Campaign.RecoveryTrailReachedProgress"
+    },
+    {
+      "result": "Success",
+      "name": "RecoveryTrailRuntimeNegatives",
+      "path": "AAOriginal.WAD.Campaign.RecoveryTrailRuntimeNegatives"
+    },
+    {
+      "result": "Success",
+      "name": "RepeatedRunProvenance",
+      "path": "AAOriginal.WAD.Campaign.RepeatedRunProvenance"
+    },
+    {
+      "result": "Success",
+      "name": "RetryAuditJson",
+      "path": "AAOriginal.WAD.Campaign.RetryAuditJson"
+    },
+    {
+      "result": "Success",
+      "name": "RetryLifecycle",
+      "path": "AAOriginal.WAD.Campaign.RetryLifecycle"
+    },
+    {
+      "result": "Success",
+      "name": "RetryLimitsAndContinuity",
+      "path": "AAOriginal.WAD.Campaign.RetryLimitsAndContinuity"
+    },
+    {
+      "result": "Success",
+      "name": "RetryNormalSpaceRuntime",
+      "path": "AAOriginal.WAD.Campaign.RetryNormalSpaceRuntime"
+    },
+    {
+      "result": "Success",
+      "name": "RetryOwnership",
+      "path": "AAOriginal.WAD.Campaign.RetryOwnership"
+    },
+    {
+      "result": "Success",
+      "name": "StairPartialCheckpoint",
+      "path": "AAOriginal.WAD.Campaign.StairPartialCheckpoint"
+    },
+    {
+      "result": "Success",
+      "name": "StairRetraceController",
+      "path": "AAOriginal.WAD.Campaign.StairRetraceController"
+    },
+    {
+      "result": "Success",
+      "name": "TimedDoorCrossingGuard",
+      "path": "AAOriginal.WAD.Campaign.TimedDoorCrossingGuard"
+    },
+    {
+      "result": "Success",
+      "name": "TownTransactionLedger",
+      "path": "AAOriginal.WAD.Campaign.TownTransactionLedger"
+    },
+    {
+      "result": "Success",
+      "name": "MiniatureEquipment",
+      "path": "AAOriginal.WAD.Characters.MiniatureEquipment"
+    },
+    {
+      "result": "Success",
+      "name": "MiniatureSavedPixels",
+      "path": "AAOriginal.WAD.Characters.MiniatureSavedPixels"
+    },
+    {
+      "result": "Success",
+      "name": "MiniatureSource",
+      "path": "AAOriginal.WAD.Characters.MiniatureSource"
+    },
+    {
+      "result": "Success",
+      "name": "DiskRevisitPendingState",
+      "path": "AAOriginal.WAD.Checkpoint.DiskRevisitPendingState"
+    },
+    {
+      "result": "Success",
+      "name": "PlayerAndWorldDiskRestore",
+      "path": "AAOriginal.WAD.Checkpoint.PlayerAndWorldDiskRestore"
+    },
+    {
+      "result": "Success",
+      "name": "ReplacementCapture",
+      "path": "AAOriginal.WAD.Checkpoint.ReplacementCapture"
+    },
+    {
+      "result": "Success",
+      "name": "AllProjectileImpactCollisions",
+      "path": "AAOriginal.WAD.Combat.AllProjectileImpactCollisions"
+    },
+    {
+      "result": "Success",
+      "name": "FireImpactShrapnel",
+      "path": "AAOriginal.WAD.Combat.FireImpactShrapnel"
+    },
+    {
+      "result": "Success",
+      "name": "FlightHorizontalIndependentOfTargetHeight",
+      "path": "AAOriginal.WAD.Combat.FlightHorizontalIndependentOfTargetHeight"
+    },
+    {
+      "result": "Success",
+      "name": "FlightOriginalProfileCensus",
+      "path": "AAOriginal.WAD.Combat.FlightOriginalProfileCensus"
+    },
+    {
+      "result": "Success",
+      "name": "FlightSourceBoundsAndPhysicalSweep",
+      "path": "AAOriginal.WAD.Combat.FlightSourceBoundsAndPhysicalSweep"
+    },
+    {
+      "result": "Success",
+      "name": "HydraSourceSquareTerrain",
+      "path": "AAOriginal.WAD.Combat.HydraSourceSquareTerrain"
+    },
+    {
+      "result": "Success",
+      "name": "LegacyColorPiercing",
+      "path": "AAOriginal.WAD.Combat.LegacyColorPiercing"
+    },
+    {
+      "result": "Success",
+      "name": "ProjectileImpactAnimation",
+      "path": "AAOriginal.WAD.Combat.ProjectileImpactAnimation"
+    },
+    {
+      "result": "Success",
+      "name": "ProjectileImpactSource",
+      "path": "AAOriginal.WAD.Combat.ProjectileImpactSource"
+    },
+    {
+      "result": "Success",
+      "name": "SavedImpactArtAndPCM",
+      "path": "AAOriginal.WAD.Combat.SavedImpactArtAndPCM"
+    },
+    {
+      "result": "Success",
+      "name": "SourceCreatureLedge",
+      "path": "AAOriginal.WAD.Combat.SourceCreatureLedge"
+    },
+    {
+      "result": "Success",
+      "name": "SourceFlightGuidanceRules",
+      "path": "AAOriginal.WAD.Combat.SourceFlightGuidanceRules"
+    },
+    {
+      "result": "Success",
+      "name": "ActualL73ExitPosesDoNotRewind",
+      "path": "AAOriginal.WAD.DoorTraversalReview.ActualL73ExitPosesDoNotRewind"
+    },
+    {
+      "result": "Success",
+      "name": "InclusiveEightUnitPlaneAndMirroredDirection",
+      "path": "AAOriginal.WAD.DoorTraversalReview.InclusiveEightUnitPlaneAndMirroredDirection"
+    },
+    {
+      "result": "Success",
+      "name": "InvalidGeometryCannotDeclareAnExit",
+      "path": "AAOriginal.WAD.DoorTraversalReview.InvalidGeometryCannotDeclareAnExit"
+    },
+    {
+      "result": "Success",
+      "name": "AcidCounterProtection",
+      "path": "AAOriginal.WAD.Gameplay.AcidCounterProtection"
+    },
+    {
+      "result": "Success",
+      "name": "AcidEquipmentDestruction",
+      "path": "AAOriginal.WAD.Gameplay.AcidEquipmentDestruction"
+    },
+    {
+      "result": "Success",
+      "name": "AcidPersistence",
+      "path": "AAOriginal.WAD.Gameplay.AcidPersistence"
+    },
+    {
+      "result": "Success",
+      "name": "AcidProtection",
+      "path": "AAOriginal.WAD.Gameplay.AcidProtection"
+    },
+    {
+      "result": "Success",
+      "name": "AcidStandingAndWalking",
+      "path": "AAOriginal.WAD.Gameplay.AcidStandingAndWalking"
+    },
+    {
+      "result": "Success",
+      "name": "AcidStoredDestruction",
+      "path": "AAOriginal.WAD.Gameplay.AcidStoredDestruction"
+    },
+    {
+      "result": "Success",
+      "name": "AcidTerrainSource",
+      "path": "AAOriginal.WAD.Gameplay.AcidTerrainSource"
+    },
+    {
+      "result": "Success",
+      "name": "AliveZeroControls",
+      "path": "AAOriginal.WAD.Gameplay.AliveZeroControls"
+    },
+    {
+      "result": "Success",
+      "name": "BankPassiveEffects",
+      "path": "AAOriginal.WAD.Gameplay.BankPassiveEffects"
+    },
+    {
+      "result": "Success",
+      "name": "BansheeScream",
+      "path": "AAOriginal.WAD.Gameplay.BansheeScream"
+    },
+    {
+      "result": "Success",
+      "name": "BerserkTarget",
+      "path": "AAOriginal.WAD.Gameplay.BerserkTarget"
+    },
+    {
+      "result": "Success",
+      "name": "BossActualCreatureTargeting",
+      "path": "AAOriginal.WAD.Gameplay.BossActualCreatureTargeting"
+    },
+    {
+      "result": "Success",
+      "name": "BossActualRegeneration",
+      "path": "AAOriginal.WAD.Gameplay.BossActualRegeneration"
+    },
+    {
+      "result": "Success",
+      "name": "BossActualTypedResistance",
+      "path": "AAOriginal.WAD.Gameplay.BossActualTypedResistance"
+    },
+    {
+      "result": "Success",
+      "name": "BossIncomingPriestPaladinDamage",
+      "path": "AAOriginal.WAD.Gameplay.BossIncomingPriestPaladinDamage"
+    },
+    {
+      "result": "Success",
+      "name": "BossSourceBehavior",
+      "path": "AAOriginal.WAD.Gameplay.BossSourceBehavior"
+    },
+    {
+      "result": "Success",
+      "name": "BossSourceCombatMasks",
+      "path": "AAOriginal.WAD.Gameplay.BossSourceCombatMasks"
+    },
+    {
+      "result": "Success",
+      "name": "CameraNearPlane",
+      "path": "AAOriginal.WAD.Gameplay.CameraNearPlane"
+    },
+    {
+      "result": "Success",
+      "name": "CharacterBeginDestination",
+      "path": "AAOriginal.WAD.Gameplay.CharacterBeginDestination"
+    },
+    {
+      "result": "Success",
+      "name": "CharacterFrontendDelete",
+      "path": "AAOriginal.WAD.Gameplay.CharacterFrontendDelete"
+    },
+    {
+      "result": "Success",
+      "name": "CharacterFrontendEdit",
+      "path": "AAOriginal.WAD.Gameplay.CharacterFrontendEdit"
+    },
+    {
+      "result": "Success",
+      "name": "CharacterFrontendLegacy",
+      "path": "AAOriginal.WAD.Gameplay.CharacterFrontendLegacy"
+    },
+    {
+      "result": "Success",
+      "name": "CharacterLegacyAndDeletion",
+      "path": "AAOriginal.WAD.Gameplay.CharacterLegacyAndDeletion"
+    },
+    {
+      "result": "Success",
+      "name": "CharacterLegacyInitialization",
+      "path": "AAOriginal.WAD.Gameplay.CharacterLegacyInitialization"
+    },
+    {
+      "result": "Success",
+      "name": "CharacterProgressionCapsRestart",
+      "path": "AAOriginal.WAD.Gameplay.CharacterProgressionCapsRestart"
+    },
+    {
+      "result": "Success",
+      "name": "CharacterRosterRules",
+      "path": "AAOriginal.WAD.Gameplay.CharacterRosterRules"
+    },
+    {
+      "result": "Success",
+      "name": "CharacterSignedExperience",
+      "path": "AAOriginal.WAD.Gameplay.CharacterSignedExperience"
+    },
+    {
+      "result": "Success",
+      "name": "CharacterSlotIsolation",
+      "path": "AAOriginal.WAD.Gameplay.CharacterSlotIsolation"
+    },
+    {
+      "result": "Success",
+      "name": "CharacterSourceGrowth",
+      "path": "AAOriginal.WAD.Gameplay.CharacterSourceGrowth"
+    },
+    {
+      "result": "Success",
+      "name": "CloudRuntime",
+      "path": "AAOriginal.WAD.Gameplay.CloudRuntime"
+    },
+    {
+      "result": "Success",
+      "name": "CloudSourceArea",
+      "path": "AAOriginal.WAD.Gameplay.CloudSourceArea"
+    },
+    {
+      "result": "Success",
+      "name": "CompiledConsumableLifecycle",
+      "path": "AAOriginal.WAD.Gameplay.CompiledConsumableLifecycle"
+    },
+    {
+      "result": "Success",
+      "name": "CompiledConsumablePermissions",
+      "path": "AAOriginal.WAD.Gameplay.CompiledConsumablePermissions"
+    },
+    {
+      "result": "Success",
+      "name": "ConservationItems",
+      "path": "AAOriginal.WAD.Gameplay.ConservationItems"
+    },
+    {
+      "result": "Success",
+      "name": "ConsumableStopFeedback",
+      "path": "AAOriginal.WAD.Gameplay.ConsumableStopFeedback"
+    },
+    {
+      "result": "Success",
+      "name": "CreationHandPersistence",
+      "path": "AAOriginal.WAD.Gameplay.CreationHandPersistence"
+    },
+    {
+      "result": "Success",
+      "name": "CreationRuneSpells",
+      "path": "AAOriginal.WAD.Gameplay.CreationRuneSpells"
+    },
+    {
+      "result": "Success",
+      "name": "CreatureActualCrusherDamage",
+      "path": "AAOriginal.WAD.Gameplay.CreatureActualCrusherDamage"
+    },
+    {
+      "result": "Success",
+      "name": "CreatureCrusherSlowFleeTiming",
+      "path": "AAOriginal.WAD.Gameplay.CreatureCrusherSlowFleeTiming"
+    },
+    {
+      "result": "Success",
+      "name": "CreatureTreasure",
+      "path": "AAOriginal.WAD.Gameplay.CreatureTreasure"
+    },
+    {
+      "result": "Success",
+      "name": "CreatureTreasureSourceCoverage",
+      "path": "AAOriginal.WAD.Gameplay.CreatureTreasureSourceCoverage"
+    },
+    {
+      "result": "Success",
+      "name": "CrossbowSelectedAmmo",
+      "path": "AAOriginal.WAD.Gameplay.CrossbowSelectedAmmo"
+    },
+    {
+      "result": "Success",
+      "name": "CrushedFloorClamp",
+      "path": "AAOriginal.WAD.Gameplay.CrushedFloorClamp"
+    },
+    {
+      "result": "Success",
+      "name": "CrushNoAboveEjection",
+      "path": "AAOriginal.WAD.Gameplay.CrushNoAboveEjection"
+    },
+    {
+      "result": "Success",
+      "name": "CrushSourceIntegerBoundary",
+      "path": "AAOriginal.WAD.Gameplay.CrushSourceIntegerBoundary"
+    },
+    {
+      "result": "Success",
+      "name": "DangerousItemOwnership",
+      "path": "AAOriginal.WAD.Gameplay.DangerousItemOwnership"
+    },
+    {
+      "result": "Success",
+      "name": "DangerousItemSource",
+      "path": "AAOriginal.WAD.Gameplay.DangerousItemSource"
+    },
+    {
+      "result": "Success",
+      "name": "DangerousPotionUse",
+      "path": "AAOriginal.WAD.Gameplay.DangerousPotionUse"
+    },
+    {
+      "result": "Success",
+      "name": "DayNightArrivalPersistence",
+      "path": "AAOriginal.WAD.Gameplay.DayNightArrivalPersistence"
+    },
+    {
+      "result": "Success",
+      "name": "DayNightSourceClock",
+      "path": "AAOriginal.WAD.Gameplay.DayNightSourceClock"
+    },
+    {
+      "result": "Success",
+      "name": "DeathCheckpointTimingMigration",
+      "path": "AAOriginal.WAD.Gameplay.DeathCheckpointTimingMigration"
+    },
+    {
+      "result": "Success",
+      "name": "DeathWardDamage",
+      "path": "AAOriginal.WAD.Gameplay.DeathWardDamage"
+    },
+    {
+      "result": "Success",
+      "name": "DeathWardLifecycle",
+      "path": "AAOriginal.WAD.Gameplay.DeathWardLifecycle"
+    },
+    {
+      "result": "Success",
+      "name": "DeathWardPersistence",
+      "path": "AAOriginal.WAD.Gameplay.DeathWardPersistence"
+    },
+    {
+      "result": "Success",
+      "name": "DefeatedEffectClock",
+      "path": "AAOriginal.WAD.Gameplay.DefeatedEffectClock"
+    },
+    {
+      "result": "Success",
+      "name": "DefenseOrbEffects",
+      "path": "AAOriginal.WAD.Gameplay.DefenseOrbEffects"
+    },
+    {
+      "result": "Success",
+      "name": "DestructionCreatures",
+      "path": "AAOriginal.WAD.Gameplay.DestructionCreatures"
+    },
+    {
+      "result": "Success",
+      "name": "DestructionOrbUse",
+      "path": "AAOriginal.WAD.Gameplay.DestructionOrbUse"
+    },
+    {
+      "result": "Success",
+      "name": "DoorEdgeReliefPhysics",
+      "path": "AAOriginal.WAD.Gameplay.DoorEdgeReliefPhysics"
+    },
+    {
+      "result": "Success",
+      "name": "DoorMagicStrength",
+      "path": "AAOriginal.WAD.Gameplay.DoorMagicStrength"
+    },
+    {
+      "result": "Success",
+      "name": "DoorSourceHeadClearance",
+      "path": "AAOriginal.WAD.Gameplay.DoorSourceHeadClearance"
+    },
+    {
+      "result": "Success",
+      "name": "DormantCreatureBeginPlay",
+      "path": "AAOriginal.WAD.Gameplay.DormantCreatureBeginPlay"
+    },
+    {
+      "result": "Success",
+      "name": "EarlyCreatureCombat",
+      "path": "AAOriginal.WAD.Gameplay.EarlyCreatureCombat"
+    },
+    {
+      "result": "Success",
+      "name": "EffectOwnerPersistence",
+      "path": "AAOriginal.WAD.Gameplay.EffectOwnerPersistence"
+    },
+    {
+      "result": "Success",
+      "name": "EffectOwners",
+      "path": "AAOriginal.WAD.Gameplay.EffectOwners"
+    },
+    {
+      "result": "Success",
+      "name": "ElementalDamage",
+      "path": "AAOriginal.WAD.Gameplay.ElementalDamage"
+    },
+    {
+      "result": "Success",
+      "name": "EnchantedArmor",
+      "path": "AAOriginal.WAD.Gameplay.EnchantedArmor"
+    },
+    {
+      "result": "Success",
+      "name": "EvilKnightPlateArmor",
+      "path": "AAOriginal.WAD.Gameplay.EvilKnightPlateArmor"
+    },
+    {
+      "result": "Success",
+      "name": "ExiguusActualRetreatBoundary",
+      "path": "AAOriginal.WAD.Gameplay.ExiguusActualRetreatBoundary"
+    },
+    {
+      "result": "Success",
+      "name": "FallMovementEffects",
+      "path": "AAOriginal.WAD.Gameplay.FallMovementEffects"
+    },
+    {
+      "result": "Success",
+      "name": "FlightEquipmentOwners",
+      "path": "AAOriginal.WAD.Gameplay.FlightEquipmentOwners"
+    },
+    {
+      "result": "Success",
+      "name": "FlightOwnerCodec",
+      "path": "AAOriginal.WAD.Gameplay.FlightOwnerCodec"
+    },
+    {
+      "result": "Success",
+      "name": "FlightOwnerPersistence",
+      "path": "AAOriginal.WAD.Gameplay.FlightOwnerPersistence"
+    },
+    {
+      "result": "Success",
+      "name": "FlightTemporaryOwners",
+      "path": "AAOriginal.WAD.Gameplay.FlightTemporaryOwners"
+    },
+    {
+      "result": "Success",
+      "name": "FloorStackPush",
+      "path": "AAOriginal.WAD.Gameplay.FloorStackPush"
+    },
+    {
+      "result": "Success",
+      "name": "FloorStackRuntime",
+      "path": "AAOriginal.WAD.Gameplay.FloorStackRuntime"
+    },
+    {
+      "result": "Success",
+      "name": "FlyingCreature",
+      "path": "AAOriginal.WAD.Gameplay.FlyingCreature"
+    },
+    {
+      "result": "Success",
+      "name": "GameplayRngCaches",
+      "path": "AAOriginal.WAD.Gameplay.GameplayRngCaches"
+    },
+    {
+      "result": "Success",
+      "name": "GameplayRngPersistence",
+      "path": "AAOriginal.WAD.Gameplay.GameplayRngPersistence"
+    },
+    {
+      "result": "Success",
+      "name": "GameplayRngState",
+      "path": "AAOriginal.WAD.Gameplay.GameplayRngState"
+    },
+    {
+      "result": "Success",
+      "name": "GoldPouchGet",
+      "path": "AAOriginal.WAD.Gameplay.GoldPouchGet"
+    },
+    {
+      "result": "Success",
+      "name": "HydraDipper",
+      "path": "AAOriginal.WAD.Gameplay.HydraDipper"
+    },
+    {
+      "result": "Success",
+      "name": "IdentificationRuneScopes",
+      "path": "AAOriginal.WAD.Gameplay.IdentificationRuneScopes"
+    },
+    {
+      "result": "Success",
+      "name": "IdentificationUse",
+      "path": "AAOriginal.WAD.Gameplay.IdentificationUse"
+    },
+    {
+      "result": "Success",
+      "name": "InvulnerabilityDamageOrder",
+      "path": "AAOriginal.WAD.Gameplay.InvulnerabilityDamageOrder"
+    },
+    {
+      "result": "Success",
+      "name": "InvulnerabilityPersistence",
+      "path": "AAOriginal.WAD.Gameplay.InvulnerabilityPersistence"
+    },
+    {
+      "result": "Success",
+      "name": "InvulnerabilityRuneSpell",
+      "path": "AAOriginal.WAD.Gameplay.InvulnerabilityRuneSpell"
+    },
+    {
+      "result": "Success",
+      "name": "ItemKnowledge",
+      "path": "AAOriginal.WAD.Gameplay.ItemKnowledge"
+    },
+    {
+      "result": "Success",
+      "name": "JournalPickupGet",
+      "path": "AAOriginal.WAD.Gameplay.JournalPickupGet"
+    },
+    {
+      "result": "Success",
+      "name": "L151CheckpointIdentity",
+      "path": "AAOriginal.WAD.Gameplay.L151CheckpointIdentity"
+    },
+    {
+      "result": "Success",
+      "name": "L151CombatFamilies",
+      "path": "AAOriginal.WAD.Gameplay.L151CombatFamilies"
+    },
+    {
+      "result": "Success",
+      "name": "LavaTypedDamage",
+      "path": "AAOriginal.WAD.Gameplay.LavaTypedDamage"
+    },
+    {
+      "result": "Success",
+      "name": "LegacyBooleanDoorPolicy",
+      "path": "AAOriginal.WAD.Gameplay.LegacyBooleanDoorPolicy"
+    },
+    {
+      "result": "Success",
+      "name": "LightningWandReady",
+      "path": "AAOriginal.WAD.Gameplay.LightningWandReady"
+    },
+    {
+      "result": "Success",
+      "name": "LiquidWalkCrossEffects",
+      "path": "AAOriginal.WAD.Gameplay.LiquidWalkCrossEffects"
+    },
+    {
+      "result": "Success",
+      "name": "MagicMapOwners",
+      "path": "AAOriginal.WAD.Gameplay.MagicMapOwners"
+    },
+    {
+      "result": "Success",
+      "name": "MagicMapRunes",
+      "path": "AAOriginal.WAD.Gameplay.MagicMapRunes"
+    },
+    {
+      "result": "Success",
+      "name": "MagicMapSourceMarkers",
+      "path": "AAOriginal.WAD.Gameplay.MagicMapSourceMarkers"
+    },
+    {
+      "result": "Success",
+      "name": "MixedActorRisingFloorSupport",
+      "path": "AAOriginal.WAD.Gameplay.MixedActorRisingFloorSupport"
+    },
+    {
+      "result": "Success",
+      "name": "MouseHandBagPage",
+      "path": "AAOriginal.WAD.Gameplay.MouseHandBagPage"
+    },
+    {
+      "result": "Success",
+      "name": "MouseHandRestore",
+      "path": "AAOriginal.WAD.Gameplay.MouseHandRestore"
+    },
+    {
+      "result": "Success",
+      "name": "MovementRuneSpells",
+      "path": "AAOriginal.WAD.Gameplay.MovementRuneSpells"
+    },
+    {
+      "result": "Success",
+      "name": "NiceCeilingCrush",
+      "path": "AAOriginal.WAD.Gameplay.NiceCeilingCrush"
+    },
+    {
+      "result": "Success",
+      "name": "NiceFloorCrush",
+      "path": "AAOriginal.WAD.Gameplay.NiceFloorCrush"
+    },
+    {
+      "result": "Success",
+      "name": "NightVisionOwners",
+      "path": "AAOriginal.WAD.Gameplay.NightVisionOwners"
+    },
+    {
+      "result": "Success",
+      "name": "NightVisionPersistence",
+      "path": "AAOriginal.WAD.Gameplay.NightVisionPersistence"
+    },
+    {
+      "result": "Success",
+      "name": "NightVisionRunes",
+      "path": "AAOriginal.WAD.Gameplay.NightVisionRunes"
+    },
+    {
+      "result": "Success",
+      "name": "NPCCrushCadenceAndWorldRestore",
+      "path": "AAOriginal.WAD.Gameplay.NPCCrushCadenceAndWorldRestore"
+    },
+    {
+      "result": "Success",
+      "name": "ObjectSupportRules",
+      "path": "AAOriginal.WAD.Gameplay.ObjectSupportRules"
+    },
+    {
+      "result": "Success",
+      "name": "ObjectSupportRuntime",
+      "path": "AAOriginal.WAD.Gameplay.ObjectSupportRuntime"
+    },
+    {
+      "result": "Success",
+      "name": "ObjectSupportRuntimeStrict",
+      "path": "AAOriginal.WAD.Gameplay.ObjectSupportRuntimeStrict"
+    },
+    {
+      "result": "Success",
+      "name": "OrangeWizardJournalLife",
+      "path": "AAOriginal.WAD.Gameplay.OrangeWizardJournalLife"
+    },
+    {
+      "result": "Success",
+      "name": "OrdinarySceneryCollision",
+      "path": "AAOriginal.WAD.Gameplay.OrdinarySceneryCollision"
+    },
+    {
+      "result": "Success",
+      "name": "OrdinarySceneryRefresh",
+      "path": "AAOriginal.WAD.Gameplay.OrdinarySceneryRefresh"
+    },
+    {
+      "result": "Success",
+      "name": "OrdinaryTreasureCollection",
+      "path": "AAOriginal.WAD.Gameplay.OrdinaryTreasureCollection"
+    },
+    {
+      "result": "Success",
+      "name": "OrdinaryTreasureLives",
+      "path": "AAOriginal.WAD.Gameplay.OrdinaryTreasureLives"
+    },
+    {
+      "result": "Success",
+      "name": "OrdinaryTreasureTables",
+      "path": "AAOriginal.WAD.Gameplay.OrdinaryTreasureTables"
+    },
+    {
+      "result": "Success",
+      "name": "OwnedStatusRuneSpells",
+      "path": "AAOriginal.WAD.Gameplay.OwnedStatusRuneSpells"
+    },
+    {
+      "result": "Success",
+      "name": "PackedDipperCheckpoint",
+      "path": "AAOriginal.WAD.Gameplay.PackedDipperCheckpoint"
+    },
+    {
+      "result": "Success",
+      "name": "PackedDruidCombat",
+      "path": "AAOriginal.WAD.Gameplay.PackedDruidCombat"
+    },
+    {
+      "result": "Success",
+      "name": "PackedDruidSource",
+      "path": "AAOriginal.WAD.Gameplay.PackedDruidSource"
+    },
+    {
+      "result": "Success",
+      "name": "PackedDruidTreasureCheckpoint",
+      "path": "AAOriginal.WAD.Gameplay.PackedDruidTreasureCheckpoint"
+    },
+    {
+      "result": "Success",
+      "name": "PackedEncounterMissiles",
+      "path": "AAOriginal.WAD.Gameplay.PackedEncounterMissiles"
+    },
+    {
+      "result": "Success",
+      "name": "PackedEncounterSource",
+      "path": "AAOriginal.WAD.Gameplay.PackedEncounterSource"
+    },
+    {
+      "result": "Success",
+      "name": "PackedEncounterTreasure",
+      "path": "AAOriginal.WAD.Gameplay.PackedEncounterTreasure"
+    },
+    {
+      "result": "Success",
+      "name": "PackedEncounterTypedDamage",
+      "path": "AAOriginal.WAD.Gameplay.PackedEncounterTypedDamage"
+    },
+    {
+      "result": "Success",
+      "name": "ParalysisCrossEffects",
+      "path": "AAOriginal.WAD.Gameplay.ParalysisCrossEffects"
+    },
+    {
+      "result": "Success",
+      "name": "PhysicalFallDamage",
+      "path": "AAOriginal.WAD.Gameplay.PhysicalFallDamage"
+    },
+    {
+      "result": "Success",
+      "name": "PickupAuxiliarySave",
+      "path": "AAOriginal.WAD.Gameplay.PickupAuxiliarySave"
+    },
+    {
+      "result": "Success",
+      "name": "PlayerElementalDamage",
+      "path": "AAOriginal.WAD.Gameplay.PlayerElementalDamage"
+    },
+    {
+      "result": "Success",
+      "name": "PoisonCures",
+      "path": "AAOriginal.WAD.Gameplay.PoisonCures"
+    },
+    {
+      "result": "Success",
+      "name": "PriestAirborneClimb",
+      "path": "AAOriginal.WAD.Gameplay.PriestAirborneClimb"
+    },
+    {
+      "result": "Success",
+      "name": "RejuvenateOutcomes",
+      "path": "AAOriginal.WAD.Gameplay.RejuvenateOutcomes"
+    },
+    {
+      "result": "Success",
+      "name": "ReliefDoesNotHideOtherCrush",
+      "path": "AAOriginal.WAD.Gameplay.ReliefDoesNotHideOtherCrush"
+    },
+    {
+      "result": "Success",
+      "name": "RemainingSourceTreasure",
+      "path": "AAOriginal.WAD.Gameplay.RemainingSourceTreasure"
+    },
+    {
+      "result": "Success",
+      "name": "RetainedMouseHand",
+      "path": "AAOriginal.WAD.Gameplay.RetainedMouseHand"
+    },
+    {
+      "result": "Success",
+      "name": "RevivalCollision",
+      "path": "AAOriginal.WAD.Gameplay.RevivalCollision"
+    },
+    {
+      "result": "Success",
+      "name": "RuneEntryEconomy",
+      "path": "AAOriginal.WAD.Gameplay.RuneEntryEconomy"
+    },
+    {
+      "result": "Success",
+      "name": "SceneryFloorCrush",
+      "path": "AAOriginal.WAD.Gameplay.SceneryFloorCrush"
+    },
+    {
+      "result": "Success",
+      "name": "ShippedPotion826Authority",
+      "path": "AAOriginal.WAD.Gameplay.ShippedPotion826Authority"
+    },
+    {
+      "result": "Success",
+      "name": "ShockAbsorption",
+      "path": "AAOriginal.WAD.Gameplay.ShockAbsorption"
+    },
+    {
+      "result": "Success",
+      "name": "ShopPriceCatalog",
+      "path": "AAOriginal.WAD.Gameplay.ShopPriceCatalog"
+    },
+    {
+      "result": "Success",
+      "name": "ShopPriceSource",
+      "path": "AAOriginal.WAD.Gameplay.ShopPriceSource"
+    },
+    {
+      "result": "Success",
+      "name": "ShopPriceWords",
+      "path": "AAOriginal.WAD.Gameplay.ShopPriceWords"
+    },
+    {
+      "result": "Success",
+      "name": "SkeletonKnightLifecycle",
+      "path": "AAOriginal.WAD.Gameplay.SkeletonKnightLifecycle"
+    },
+    {
+      "result": "Success",
+      "name": "SkeletonKnightSource",
+      "path": "AAOriginal.WAD.Gameplay.SkeletonKnightSource"
+    },
+    {
+      "result": "Success",
+      "name": "SourceAttributeRules",
+      "path": "AAOriginal.WAD.Gameplay.SourceAttributeRules"
+    },
+    {
+      "result": "Success",
+      "name": "SourceCeilingLimit",
+      "path": "AAOriginal.WAD.Gameplay.SourceCeilingLimit"
+    },
+    {
+      "result": "Success",
+      "name": "SourceCrushDamage",
+      "path": "AAOriginal.WAD.Gameplay.SourceCrushDamage"
+    },
+    {
+      "result": "Success",
+      "name": "SourceFallFormula",
+      "path": "AAOriginal.WAD.Gameplay.SourceFallFormula"
+    },
+    {
+      "result": "Success",
+      "name": "SourceJumpArc",
+      "path": "AAOriginal.WAD.Gameplay.SourceJumpArc"
+    },
+    {
+      "result": "Success",
+      "name": "SourceJumpMovement",
+      "path": "AAOriginal.WAD.Gameplay.SourceJumpMovement"
+    },
+    {
+      "result": "Success",
+      "name": "SourceRevivalRelease",
+      "path": "AAOriginal.WAD.Gameplay.SourceRevivalRelease"
+    },
+    {
+      "result": "Success",
+      "name": "SourceStatusSpells",
+      "path": "AAOriginal.WAD.Gameplay.SourceStatusSpells"
+    },
+    {
+      "result": "Success",
+      "name": "SpellFeedbackCues",
+      "path": "AAOriginal.WAD.Gameplay.SpellFeedbackCues"
+    },
+    {
+      "result": "Success",
+      "name": "SpellFeedbackSource",
+      "path": "AAOriginal.WAD.Gameplay.SpellFeedbackSource"
+    },
+    {
+      "result": "Success",
+      "name": "SpellStopFeedback",
+      "path": "AAOriginal.WAD.Gameplay.SpellStopFeedback"
+    },
+    {
+      "result": "Success",
+      "name": "StarterIdentification",
+      "path": "AAOriginal.WAD.Gameplay.StarterIdentification"
+    },
+    {
+      "result": "Success",
+      "name": "StoredDoorUnlock",
+      "path": "AAOriginal.WAD.Gameplay.StoredDoorUnlock"
+    },
+    {
+      "result": "Success",
+      "name": "SustenanceSpell",
+      "path": "AAOriginal.WAD.Gameplay.SustenanceSpell"
+    },
+    {
+      "result": "Success",
+      "name": "SweptBlink",
+      "path": "AAOriginal.WAD.Gameplay.SweptBlink"
+    },
+    {
+      "result": "Success",
+      "name": "TerrainFrictionLaw",
+      "path": "AAOriginal.WAD.Gameplay.TerrainFrictionLaw"
+    },
+    {
+      "result": "Success",
+      "name": "ThievingCreature",
+      "path": "AAOriginal.WAD.Gameplay.ThievingCreature"
+    },
+    {
+      "result": "Success",
+      "name": "ThievingDoors",
+      "path": "AAOriginal.WAD.Gameplay.ThievingDoors"
+    },
+    {
+      "result": "Success",
+      "name": "ThievingSourceRules",
+      "path": "AAOriginal.WAD.Gameplay.ThievingSourceRules"
+    },
+    {
+      "result": "Success",
+      "name": "TownPauseEffectClock",
+      "path": "AAOriginal.WAD.Gameplay.TownPauseEffectClock"
+    },
+    {
+      "result": "Success",
+      "name": "TractionFlowAndAir",
+      "path": "AAOriginal.WAD.Gameplay.TractionFlowAndAir"
+    },
+    {
+      "result": "Success",
+      "name": "TractionRingPersistence",
+      "path": "AAOriginal.WAD.Gameplay.TractionRingPersistence"
+    },
+    {
+      "result": "Success",
+      "name": "TractionRuneSpells",
+      "path": "AAOriginal.WAD.Gameplay.TractionRuneSpells"
+    },
+    {
+      "result": "Success",
+      "name": "UtilityRuneSpells",
+      "path": "AAOriginal.WAD.Gameplay.UtilityRuneSpells"
+    },
+    {
+      "result": "Success",
+      "name": "UtilityScrollUse",
+      "path": "AAOriginal.WAD.Gameplay.UtilityScrollUse"
+    },
+    {
+      "result": "Success",
+      "name": "WallPenetrationRecovery",
+      "path": "AAOriginal.WAD.Gameplay.WallPenetrationRecovery"
+    },
+    {
+      "result": "Success",
+      "name": "WaterBreathingOwner",
+      "path": "AAOriginal.WAD.Gameplay.WaterBreathingOwner"
+    },
+    {
+      "result": "Success",
+      "name": "WornJewelry",
+      "path": "AAOriginal.WAD.Gameplay.WornJewelry"
+    },
+    {
+      "result": "Success",
+      "name": "MagicMapObserver",
+      "path": "AAOriginal.WAD.Geometry.MagicMapObserver"
+    },
+    {
+      "result": "Success",
+      "name": "MagicMapRaster",
+      "path": "AAOriginal.WAD.Geometry.MagicMapRaster"
+    },
+    {
+      "result": "Success",
+      "name": "EffectIconSavedArt",
+      "path": "AAOriginal.WAD.Import.EffectIconSavedArt"
+    },
+    {
+      "result": "Success",
+      "name": "ItemInitialFrameAuthoredItems",
+      "path": "AAOriginal.WAD.Import.ItemInitialFrameAuthoredItems"
+    },
+    {
+      "result": "Success",
+      "name": "ItemInitialFrameBounds",
+      "path": "AAOriginal.WAD.Import.ItemInitialFrameBounds"
+    },
+    {
+      "result": "Success",
+      "name": "ItemInitialFrameSource",
+      "path": "AAOriginal.WAD.Import.ItemInitialFrameSource"
+    },
+    {
+      "result": "Success",
+      "name": "Journal378Bindings",
+      "path": "AAOriginal.WAD.Import.Journal378Bindings"
+    },
+    {
+      "result": "Success",
+      "name": "L151AuthoredEncounters",
+      "path": "AAOriginal.WAD.Import.L151AuthoredEncounters"
+    },
+    {
+      "result": "Success",
+      "name": "L41ScriptMissileArt",
+      "path": "AAOriginal.WAD.Import.L41ScriptMissileArt"
+    },
+    {
+      "result": "Success",
+      "name": "OrdinarySceneryOriginalMount",
+      "path": "AAOriginal.WAD.Import.OrdinarySceneryOriginalMount"
+    },
+    {
+      "result": "Success",
+      "name": "OrdinaryScenerySource",
+      "path": "AAOriginal.WAD.Import.OrdinaryScenerySource"
+    },
+    {
+      "result": "Success",
+      "name": "PackedDruidArtAndCounts",
+      "path": "AAOriginal.WAD.Import.PackedDruidArtAndCounts"
+    },
+    {
+      "result": "Success",
+      "name": "PackedEncounterArtAndCounts",
+      "path": "AAOriginal.WAD.Import.PackedEncounterArtAndCounts"
+    },
+    {
+      "result": "Success",
+      "name": "ShieldFrameBindings",
+      "path": "AAOriginal.WAD.Import.ShieldFrameBindings"
+    },
+    {
+      "result": "Success",
+      "name": "ShieldFrameSourceGuards",
+      "path": "AAOriginal.WAD.Import.ShieldFrameSourceGuards"
+    },
+    {
+      "result": "Success",
+      "name": "AudioOptionsWriteRetry",
+      "path": "AAOriginal.WAD.Interface.AudioOptionsWriteRetry"
+    },
+    {
+      "result": "Success",
+      "name": "CameraBobComposition",
+      "path": "AAOriginal.WAD.Interface.CameraBobComposition"
+    },
+    {
+      "result": "Success",
+      "name": "ClassicAudioOptions",
+      "path": "AAOriginal.WAD.Interface.ClassicAudioOptions"
+    },
+    {
+      "result": "Success",
+      "name": "ColorFlashModel",
+      "path": "AAOriginal.WAD.Interface.ColorFlashModel"
+    },
+    {
+      "result": "Success",
+      "name": "CookedPickingCoverage",
+      "path": "AAOriginal.WAD.Interface.CookedPickingCoverage"
+    },
+    {
+      "result": "Success",
+      "name": "CreatureLook",
+      "path": "AAOriginal.WAD.Interface.CreatureLook"
+    },
+    {
+      "result": "Success",
+      "name": "CreatureLookIdentity",
+      "path": "AAOriginal.WAD.Interface.CreatureLookIdentity"
+    },
+    {
+      "result": "Success",
+      "name": "EffectIconLayout",
+      "path": "AAOriginal.WAD.Interface.EffectIconLayout"
+    },
+    {
+      "result": "Success",
+      "name": "EffectIconOwners",
+      "path": "AAOriginal.WAD.Interface.EffectIconOwners"
+    },
+    {
+      "result": "Success",
+      "name": "EffectIconSourcePixels",
+      "path": "AAOriginal.WAD.Interface.EffectIconSourcePixels"
+    },
+    {
+      "result": "Success",
+      "name": "EquipmentLivePresentation",
+      "path": "AAOriginal.WAD.Interface.EquipmentLivePresentation"
+    },
+    {
+      "result": "Success",
+      "name": "GameplayKeyBindings",
+      "path": "AAOriginal.WAD.Interface.GameplayKeyBindings"
+    },
+    {
+      "result": "Success",
+      "name": "GameplayPreferences",
+      "path": "AAOriginal.WAD.Interface.GameplayPreferences"
+    },
+    {
+      "result": "Success",
+      "name": "MouseHandThrow",
+      "path": "AAOriginal.WAD.Interface.MouseHandThrow"
+    },
+    {
+      "result": "Success",
+      "name": "NightVisionPendingLifecycle",
+      "path": "AAOriginal.WAD.Interface.NightVisionPendingLifecycle"
+    },
+    {
+      "result": "Success",
+      "name": "NightVisionPrivateViews",
+      "path": "AAOriginal.WAD.Interface.NightVisionPrivateViews"
+    },
+    {
+      "result": "Success",
+      "name": "OpaqueScenePicking",
+      "path": "AAOriginal.WAD.Interface.OpaqueScenePicking"
+    },
+    {
+      "result": "Success",
+      "name": "PhysicalJournalTransfer",
+      "path": "AAOriginal.WAD.Interface.PhysicalJournalTransfer"
+    },
+    {
+      "result": "Success",
+      "name": "PickingEffectiveMaterialCoverage",
+      "path": "AAOriginal.WAD.Interface.PickingEffectiveMaterialCoverage"
+    },
+    {
+      "result": "Success",
+      "name": "PlayerNotes",
+      "path": "AAOriginal.WAD.Interface.PlayerNotes"
+    },
+    {
+      "result": "Success",
+      "name": "SharedJournalCatalog",
+      "path": "AAOriginal.WAD.Interface.SharedJournalCatalog"
+    },
+    {
+      "result": "Success",
+      "name": "SourceControlArchiveArt",
+      "path": "AAOriginal.WAD.Interface.SourceControlArchiveArt"
+    },
+    {
+      "result": "Success",
+      "name": "SourceControlModifierGroups",
+      "path": "AAOriginal.WAD.Interface.SourceControlModifierGroups"
+    },
+    {
+      "result": "Success",
+      "name": "SourceControlsLayout",
+      "path": "AAOriginal.WAD.Interface.SourceControlsLayout"
+    },
+    {
+      "result": "Success",
+      "name": "SourceGrabMutualHeight",
+      "path": "AAOriginal.WAD.Interface.SourceGrabMutualHeight"
+    },
+    {
+      "result": "Success",
+      "name": "SourceKeyboardMotion",
+      "path": "AAOriginal.WAD.Interface.SourceKeyboardMotion"
+    },
+    {
+      "result": "Success",
+      "name": "SourceManaFeedback",
+      "path": "AAOriginal.WAD.Interface.SourceManaFeedback"
+    },
+    {
+      "result": "Success",
+      "name": "SourcePickingProjection",
+      "path": "AAOriginal.WAD.Interface.SourcePickingProjection"
+    },
+    {
+      "result": "Success",
+      "name": "TextPaletteArithmetic",
+      "path": "AAOriginal.WAD.Interface.TextPaletteArithmetic"
+    },
+    {
+      "result": "Success",
+      "name": "TextPaletteClockIsolation",
+      "path": "AAOriginal.WAD.Interface.TextPaletteClockIsolation"
+    },
+    {
+      "result": "Success",
+      "name": "BagCapacityAndCodec",
+      "path": "AAOriginal.WAD.Inventory.BagCapacityAndCodec"
+    },
+    {
+      "result": "Success",
+      "name": "BagCheckpointAtomicity",
+      "path": "AAOriginal.WAD.Inventory.BagCheckpointAtomicity"
+    },
+    {
+      "result": "Success",
+      "name": "BagEdgesAndTraversal",
+      "path": "AAOriginal.WAD.Inventory.BagEdgesAndTraversal"
+    },
+    {
+      "result": "Success",
+      "name": "BagNativeCapacity",
+      "path": "AAOriginal.WAD.Inventory.BagNativeCapacity"
+    },
+    {
+      "result": "Success",
+      "name": "BagNativeCheckpoint",
+      "path": "AAOriginal.WAD.Inventory.BagNativeCheckpoint"
+    },
+    {
+      "result": "Success",
+      "name": "BagSourceBitmaps",
+      "path": "AAOriginal.WAD.Inventory.BagSourceBitmaps"
+    },
+    {
+      "result": "Success",
+      "name": "BagSourceGeometry",
+      "path": "AAOriginal.WAD.Inventory.BagSourceGeometry"
+    },
+    {
+      "result": "Success",
+      "name": "BagStacksAndOwners",
+      "path": "AAOriginal.WAD.Inventory.BagStacksAndOwners"
+    },
+    {
+      "result": "Success",
+      "name": "CarriedMetadataPersistence",
+      "path": "AAOriginal.WAD.Inventory.CarriedMetadataPersistence"
+    },
+    {
+      "result": "Success",
+      "name": "CarriedMetadataPreflight",
+      "path": "AAOriginal.WAD.Inventory.CarriedMetadataPreflight"
+    },
+    {
+      "result": "Success",
+      "name": "CarriedMetadataRuntime",
+      "path": "AAOriginal.WAD.Inventory.CarriedMetadataRuntime"
+    },
+    {
+      "result": "Success",
+      "name": "CarriedMetadataTown",
+      "path": "AAOriginal.WAD.Inventory.CarriedMetadataTown"
+    },
+    {
+      "result": "Success",
+      "name": "CarriedMetadataWorld",
+      "path": "AAOriginal.WAD.Inventory.CarriedMetadataWorld"
+    },
+    {
+      "result": "Success",
+      "name": "CarriedObjectCodec",
+      "path": "AAOriginal.WAD.Inventory.CarriedObjectCodec"
+    },
+    {
+      "result": "Success",
+      "name": "CarriedObjectData",
+      "path": "AAOriginal.WAD.Inventory.CarriedObjectData"
+    },
+    {
+      "result": "Success",
+      "name": "CarriedObjectLimits",
+      "path": "AAOriginal.WAD.Inventory.CarriedObjectLimits"
+    },
+    {
+      "result": "Success",
+      "name": "DeathDropPersistence",
+      "path": "AAOriginal.WAD.Inventory.DeathDropPersistence"
+    },
+    {
+      "result": "Success",
+      "name": "DeathDropPlacementFailure",
+      "path": "AAOriginal.WAD.Inventory.DeathDropPlacementFailure"
+    },
+    {
+      "result": "Success",
+      "name": "DeathDropPlan",
+      "path": "AAOriginal.WAD.Inventory.DeathDropPlan"
+    },
+    {
+      "result": "Success",
+      "name": "DeathDropRowRollback",
+      "path": "AAOriginal.WAD.Inventory.DeathDropRowRollback"
+    },
+    {
+      "result": "Success",
+      "name": "DeathDropRuntime",
+      "path": "AAOriginal.WAD.Inventory.DeathDropRuntime"
+    },
+    {
+      "result": "Success",
+      "name": "MerchantFootprints",
+      "path": "AAOriginal.WAD.Inventory.MerchantFootprints"
+    },
+    {
+      "result": "Success",
+      "name": "ModernBagPreflight",
+      "path": "AAOriginal.WAD.Inventory.ModernBagPreflight"
+    },
+    {
+      "result": "Success",
+      "name": "SourceBagQuickUse",
+      "path": "AAOriginal.WAD.Inventory.SourceBagQuickUse"
+    },
+    {
+      "result": "Success",
+      "name": "FeedbackCatalog",
+      "path": "AAOriginal.WAD.Items.FeedbackCatalog"
+    },
+    {
+      "result": "Success",
+      "name": "FeedbackNormalUse",
+      "path": "AAOriginal.WAD.Items.FeedbackNormalUse"
+    },
+    {
+      "result": "Success",
+      "name": "FeedbackSource",
+      "path": "AAOriginal.WAD.Items.FeedbackSource"
+    },
+    {
+      "result": "Success",
+      "name": "FeedbackUseOrdering",
+      "path": "AAOriginal.WAD.Items.FeedbackUseOrdering"
+    },
+    {
+      "result": "Success",
+      "name": "UtilitySource",
+      "path": "AAOriginal.WAD.Items.UtilitySource"
+    },
+    {
+      "result": "Success",
+      "name": "BoundaryAreaCoverage",
+      "path": "AAOriginal.WAD.L30.BoundaryAreaCoverage"
+    },
+    {
+      "result": "Success",
+      "name": "FixedWalls",
+      "path": "AAOriginal.WAD.L30.FixedWalls"
+    },
+    {
+      "result": "Success",
+      "name": "Footprints",
+      "path": "AAOriginal.WAD.L30.Footprints"
+    },
+    {
+      "result": "Success",
+      "name": "MapData",
+      "path": "AAOriginal.WAD.L30.MapData"
+    },
+    {
+      "result": "Success",
+      "name": "SectorCoverage",
+      "path": "AAOriginal.WAD.L30.SectorCoverage"
+    },
+    {
+      "result": "Success",
+      "name": "SectorMotion",
+      "path": "AAOriginal.WAD.L30.SectorMotion"
+    },
+    {
+      "result": "Success",
+      "name": "Textures",
+      "path": "AAOriginal.WAD.L30.Textures"
+    },
+    {
+      "result": "Success",
+      "name": "OverlappingBoundary",
+      "path": "AAOriginal.WAD.L52.OverlappingBoundary"
+    },
+    {
+      "result": "Success",
+      "name": "CrossedBoundary",
+      "path": "AAOriginal.WAD.L73.CrossedBoundary"
+    },
+    {
+      "result": "Success",
+      "name": "SourceFeedbackArithmetic",
+      "path": "AAOriginal.WAD.Lighting.SourceFeedbackArithmetic"
+    },
+    {
+      "result": "Success",
+      "name": "SourceFeedbackCheckpointStrictness",
+      "path": "AAOriginal.WAD.Lighting.SourceFeedbackCheckpointStrictness"
+    },
+    {
+      "result": "Success",
+      "name": "SourceFeedbackClockAndPresentation",
+      "path": "AAOriginal.WAD.Lighting.SourceFeedbackClockAndPresentation"
+    },
+    {
+      "result": "Success",
+      "name": "SourceFeedbackCookedCenters",
+      "path": "AAOriginal.WAD.Lighting.SourceFeedbackCookedCenters"
+    },
+    {
+      "result": "Success",
+      "name": "SourceMetadataAll30",
+      "path": "AAOriginal.WAD.Lighting.SourceMetadataAll30"
+    },
+    {
+      "result": "Success",
+      "name": "SourceMetadataLeavesLegacyMode",
+      "path": "AAOriginal.WAD.Lighting.SourceMetadataLeavesLegacyMode"
+    },
+    {
+      "result": "Success",
+      "name": "SourceMetadataPreflight",
+      "path": "AAOriginal.WAD.Lighting.SourceMetadataPreflight"
+    },
+    {
+      "result": "Success",
+      "name": "ExclusiveReaderThenActualWriteAndReadback",
+      "path": "AAOriginal.WAD.PersistenceRetry.ExclusiveReaderThenActualWriteAndReadback"
+    },
+    {
+      "result": "Success",
+      "name": "FirstWriteHasNoBackoff",
+      "path": "AAOriginal.WAD.PersistenceRetry.FirstWriteHasNoBackoff"
+    },
+    {
+      "result": "Success",
+      "name": "PersistentFailurePreservesFailureAndCapturesErrors",
+      "path": "AAOriginal.WAD.PersistenceRetry.PersistentFailurePreservesFailureAndCapturesErrors"
+    },
+    {
+      "result": "Success",
+      "name": "ProductionSaveGameSlotRoundtrip",
+      "path": "AAOriginal.WAD.PersistenceRetry.ProductionSaveGameSlotRoundtrip"
+    },
+    {
+      "result": "Success",
+      "name": "ProductionSlotGrowthAndShrinkExactReadback",
+      "path": "AAOriginal.WAD.PersistenceRetry.ProductionSlotGrowthAndShrinkExactReadback"
+    },
+    {
+      "result": "Success",
+      "name": "ProductionSlotRecoversAfterIndependentLongReader",
+      "path": "AAOriginal.WAD.PersistenceRetry.ProductionSlotRecoversAfterIndependentLongReader"
+    },
+    {
+      "result": "Success",
+      "name": "UnicodeProvenanceTextRoundtrip",
+      "path": "AAOriginal.WAD.PersistenceRetry.UnicodeProvenanceTextRoundtrip"
+    },
+    {
+      "result": "Success",
+      "name": "L25SkyCoverage",
+      "path": "AAOriginal.WAD.Presentation.L25SkyCoverage"
+    },
+    {
+      "result": "Success",
+      "name": "MessageHistory",
+      "path": "AAOriginal.WAD.Presentation.MessageHistory"
+    },
+    {
+      "result": "Success",
+      "name": "MessageHistoryInputAndIsolation",
+      "path": "AAOriginal.WAD.Presentation.MessageHistoryInputAndIsolation"
+    },
+    {
+      "result": "Success",
+      "name": "PlayerVoiceSource",
+      "path": "AAOriginal.WAD.Presentation.PlayerVoiceSource"
+    },
+    {
+      "result": "Success",
+      "name": "SpritePromotionConflict",
+      "path": "AAOriginal.WAD.Presentation.SpritePromotionConflict"
+    },
+    {
+      "result": "Success",
+      "name": "SpriteShadeRules",
+      "path": "AAOriginal.WAD.Presentation.SpriteShadeRules"
+    },
+    {
+      "result": "Success",
+      "name": "SpriteShadeRuntime",
+      "path": "AAOriginal.WAD.Presentation.SpriteShadeRuntime"
+    },
+    {
+      "result": "Success",
+      "name": "SpriteSourceFlagsMetadata",
+      "path": "AAOriginal.WAD.Presentation.SpriteSourceFlagsMetadata"
+    },
+    {
+      "result": "Success",
+      "name": "FixedExposure",
+      "path": "AAOriginal.WAD.Rendering.FixedExposure"
+    },
+    {
+      "result": "Success",
+      "name": "HealingRestBounds",
+      "path": "AAOriginal.WAD.Review.HealingRestBounds"
+    },
+    {
+      "result": "Success",
+      "name": "HealingRestProgress",
+      "path": "AAOriginal.WAD.Review.HealingRestProgress"
+    },
+    {
+      "result": "Success",
+      "name": "HealingRestValidation",
+      "path": "AAOriginal.WAD.Review.HealingRestValidation"
+    },
+    {
+      "result": "Success",
+      "name": "RestIntegerRecovery",
+      "path": "AAOriginal.WAD.Review.RestIntegerRecovery"
+    },
+    {
+      "result": "Success",
+      "name": "RestProgressBounds",
+      "path": "AAOriginal.WAD.Review.RestProgressBounds"
+    },
+    {
+      "result": "Success",
+      "name": "RestUnattainable",
+      "path": "AAOriginal.WAD.Review.RestUnattainable"
+    },
+    {
+      "result": "Success",
+      "name": "ColorFlashDispatch",
+      "path": "AAOriginal.WAD.Scripts.ColorFlashDispatch"
+    },
+    {
+      "result": "Success",
+      "name": "ColorFlashLostContext",
+      "path": "AAOriginal.WAD.Scripts.ColorFlashLostContext"
+    },
+    {
+      "result": "Success",
+      "name": "ColorFlashMigration",
+      "path": "AAOriginal.WAD.Scripts.ColorFlashMigration"
+    },
+    {
+      "result": "Success",
+      "name": "ColorFlashSource",
+      "path": "AAOriginal.WAD.Scripts.ColorFlashSource"
+    },
+    {
+      "result": "Success",
+      "name": "L41MissileCheckpoint",
+      "path": "AAOriginal.WAD.Scripts.L41MissileCheckpoint"
+    },
+    {
+      "result": "Success",
+      "name": "L41MissileImpacts",
+      "path": "AAOriginal.WAD.Scripts.L41MissileImpacts"
+    },
+    {
+      "result": "Success",
+      "name": "L41MissileSource",
+      "path": "AAOriginal.WAD.Scripts.L41MissileSource"
+    },
+    {
+      "result": "Success",
+      "name": "AttemptAndWholeActionLimitsWithReadyPrecedence",
+      "path": "AAOriginal.WAD.SpellRetryReview.AttemptAndWholeActionLimitsWithReadyPrecedence"
+    },
+    {
+      "result": "Success",
+      "name": "ClockCapacityAndCastPhaseGuards",
+      "path": "AAOriginal.WAD.SpellRetryReview.ClockCapacityAndCastPhaseGuards"
+    },
+    {
+      "result": "Success",
+      "name": "NoRegenerationAndNoProgressStopWithoutBudgetRefresh",
+      "path": "AAOriginal.WAD.SpellRetryReview.NoRegenerationAndNoProgressStopWithoutBudgetRefresh"
+    },
+    {
+      "result": "Success",
+      "name": "SixSourceFizzlesRecoverThroughOrdinaryRegeneration",
+      "path": "AAOriginal.WAD.SpellRetryReview.SixSourceFizzlesRecoverThroughOrdinaryRegeneration"
+    },
+    {
+      "result": "Success",
+      "name": "SourceMissingPictureFallback",
+      "path": "AAOriginal.WAD.Textures.SourceMissingPictureFallback"
+    },
+    {
+      "result": "Success",
+      "name": "PaidInnLedger",
+      "path": "AAOriginal.WAD.Town.PaidInnLedger"
+    },
+    {
+      "result": "Success",
+      "name": "LoadBasic",
+      "path": "AAOriginal.WAD.LoadBasic"
+    }
+  ]
+}

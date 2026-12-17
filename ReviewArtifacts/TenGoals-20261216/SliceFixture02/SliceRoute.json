@@ -1,0 +1,13 @@
+{
+	"passed": false,
+	"failure": "the playable slice lost its native level or player",
+	"point": 68,
+	"health": 2920,
+	"xp": 2932,
+	"observed_exact_guardian_bolt": true,
+	"observed_guardian_raw_damage": 300,
+	"observed_guardian_resolved_damage": 300,
+	"map": "L30",
+	"position": "X=13.571 Y=790.627 Z=29.150",
+	"scope": "Declared Paladin Slice fixture; normal movement, input, resources and combat. No earned campaign or empty-profile character creation claim."
+}

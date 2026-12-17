@@ -1,0 +1,24 @@
+{
+    "pid":  52264,
+    "startedUtc":  "2026-12-17T00:21:05.0067113Z",
+    "executable":  "M:/Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "-run=pythonscript",
+                      "-script=F:/lshields/UnrealAA/UnrealAA/Saved/AgentWork/refresh_ten_palette.py",
+                      "-unattended",
+                      "-nop4",
+                      "-nosound",
+                      "-NoEOS",
+                      "-nullrhi",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAssetsTenPalette01",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/TenGoals-AssetTenPalette01.log",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "moduleSha256":  "A181B481828E922F912E71EED5DF3537D7CB2337CF4785B68E5B2CF0D68A4D43",
+    "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/TenGoals-AssetTenPalette01.log"
+}

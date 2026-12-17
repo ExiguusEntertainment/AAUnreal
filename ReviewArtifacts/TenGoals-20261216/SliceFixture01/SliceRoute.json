@@ -1,0 +1,10 @@
+{
+	"passed": false,
+	"failure": "the player did not reach the next slice checkpoint",
+	"point": 7,
+	"health": 2263,
+	"xp": 1280,
+	"map": "L30",
+	"position": "X=1412.712 Y=1336.616 Z=36.557",
+	"scope": "Declared Paladin Slice fixture; normal movement, input, resources and combat. No earned campaign or empty-profile character creation claim."
+}

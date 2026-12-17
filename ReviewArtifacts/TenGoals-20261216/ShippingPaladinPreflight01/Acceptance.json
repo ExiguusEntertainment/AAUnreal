@@ -1,0 +1,15 @@
+{
+	"mode": "loop13reload",
+	"passed": true,
+	"failure": "",
+	"configuration": "Shipping",
+	"used_startup_console_commands": false,
+	"injected_advancement": false,
+	"map": "WadTown",
+	"class": 8,
+	"level": 9,
+	"health": 2047,
+	"restored_checkpoint": true,
+	"world_url": "/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown6Review?WadCampaignVerification?WadShippingRouted",
+	"explicit_review_travel": true
+}

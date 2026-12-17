@@ -1,15 +1,17 @@
 param(
     [Parameter(Mandatory)][string]$Executable,
-    [Parameter(Mandatory)][string]$LogPath
+    [Parameter(Mandatory)][string]$LogPath,
+    [ValidateSet('Development','Shipping')][string]$Configuration='Development'
 )
 $ErrorActionPreference = 'Stop'
 $sourceExecutable = Get-Item -LiteralPath $Executable
-if ($sourceExecutable.Name -ne 'UnrealAA.exe' -or $sourceExecutable.Directory.Name -ne 'Win64' -or
+$expectedName = if ($Configuration -eq 'Shipping') {'UnrealAA-Win64-Shipping.exe'} else {'UnrealAA.exe'}
+if ($sourceExecutable.Name -ne $expectedName -or $sourceExecutable.Directory.Name -ne 'Win64' -or
     $sourceExecutable.Directory.Parent.Name -ne 'Binaries' -or $sourceExecutable.Directory.Parent.Parent.Name -ne 'UnrealAA') {
     throw 'Review staging requires the native UnrealAA/Binaries/Win64/UnrealAA.exe.'
 }
 $packageRoot = $sourceExecutable.Directory.Parent.Parent.Parent.FullName
-$runtime = & (Join-Path $PSScriptRoot 'stage_native_review_runtime.ps1') -PackageRoot $packageRoot
+$runtime = & (Join-Path $PSScriptRoot 'stage_native_review_runtime.ps1') -PackageRoot $packageRoot -Configuration $Configuration
 $networkArguments = @(& (Join-Path $PSScriptRoot 'native_review_network_arguments.ps1'))
 $records = Join-Path (Split-Path -Parent $PSScriptRoot) 'ReviewArtifacts/LaunchRecords'
 New-Item -ItemType Directory -Path $records -Force | Out-Null

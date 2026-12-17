@@ -1,0 +1,27 @@
+{
+    "pid":  7572,
+    "mode":  "sourcepicking",
+    "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ShippingRehearsal-ShippingSourcePickingPreflight01",
+    "sourceExecutable":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "sha256":  "F151F4683056169772D35CDD3C772DA7C03B80138B652329611FDAA77E736B26",
+    "launchRecord":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\TenGoals-ShippingSourcePickingPreflight01-dabcfe6ccc354cbb959fa606cf970e99.json",
+    "arguments":  [
+                      "/Game/Maps/L30?WadPickingFixture",
+                      "-unattended",
+                      "-nosound",
+                      "-NoEOS",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-WadReviewLogicalTownViewport",
+                      "-ResX=800",
+                      "-ResY=500",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ShippingRehearsal-ShippingSourcePickingPreflight01",
+                      "-WadShippingRehearsal=sourcepicking",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False",
+                      "-RenderOffscreen"
+                  ],
+    "startedUtc":  "2026-12-17T01:39:46.6270846Z"
+}

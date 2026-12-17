@@ -2168,6 +2168,10 @@ namespace
         int32 ManaBeforeCast = INDEX_NONE;
         int32 FoodBeforeBerry = INDEX_NONE;
         int32 SliceStartingBerries = 0;
+        bool bSliceTravelOwnershipRecorded=false;
+        TArray<int32> SliceTravelItems,SliceTravelWorn,SliceTravelJewelry;
+        TArray<uint8> SliceTravelRunes;
+        int32 SliceTravelReady=INDEX_NONE,SliceTravelHand=INDEX_NONE,SliceTravelWater=0,SliceTravelPoison=0;
         int32 ExperienceBeforeTravel = INDEX_NONE;
         int32 HealthBeforeTravel = INDEX_NONE;
         int32 ManaBeforeTravel = INDEX_NONE;
@@ -2190,6 +2194,14 @@ namespace
         bool bSlice = false;
         bool bSliceTimedPassagePassed = false;
         bool bDeclaredSliceFixture = false;
+        int32 PreviousSliceHealth = INDEX_NONE;
+        bool bSliceObservedRangedHit = false;
+        int32 SliceObservedRangedRaw = 0;
+        int32 SliceObservedRangedResolved = 0;
+        bool bSliceTimedSequenceActive = false;
+        bool bSlicePreparedTimedSequence = false;
+        double SlicePreparationStarted = -1;
+        double SlicePreparationLogAt = 0;
         bool bSecondMap = false;
         bool bCampaign = false;
         bool bFreshCampaign = false;
@@ -2664,6 +2676,9 @@ namespace
                 Report->SetNumberField(TEXT("point"),NextPoint);
                 Report->SetNumberField(TEXT("health"),Player->GetHealth());
                 Report->SetNumberField(TEXT("xp"),Player->GetExperience());
+                Report->SetBoolField(TEXT("observed_exact_guardian_bolt"),bSliceObservedRangedHit);
+                Report->SetNumberField(TEXT("observed_guardian_raw_damage"),SliceObservedRangedRaw);
+                Report->SetNumberField(TEXT("observed_guardian_resolved_damage"),SliceObservedRangedResolved);
                 Report->SetStringField(TEXT("map"),Player->GetWorld()->GetMapName());
                 Report->SetStringField(TEXT("position"),Player->GetActorLocation().ToString());
                 Report->SetStringField(TEXT("scope"),TEXT("Declared Paladin Slice fixture; normal movement, input, resources and combat. No earned campaign or empty-profile character creation claim."));
@@ -13199,10 +13214,32 @@ namespace
         bool TickSlice(UWorld& Current, ANativeWadPlayer& Player)
         {
             using namespace NativeWadRules;
+            if (bDeclaredSliceFixture)
+            {
+                // A shot may land during the door screenshot; ordinary needs
+                // regeneration can already change health by the later Ranged
+                // step. Observe the exact real damage transition every frame
+                // rather than requiring stale post-hit health to persist.
+                if (!bSliceObservedRangedHit && PreviousSliceHealth > Player.GetHealth())
+                {
+                    const TActorIterator<ANativeWadGuardian> Guardian(&Current);
+                    if (Guardian && Guardian->GetBoltsFired() > 0)
+                    {
+                        const int32 Raw=Guardian->GetEncounterProfile().BoltDamage;
+                        const int32 Expected=ResolvePlayerDamage(Raw,NormalDamage,Player.GetResistanceMask(),0,Player.GetArmorRating()).Health;
+                        if (PreviousSliceHealth-Player.GetHealth()==Expected)
+                        {
+                            bSliceObservedRangedHit=true;SliceObservedRangedRaw=Raw;SliceObservedRangedResolved=Expected;
+                            UE_LOG(LogTemp,Display,TEXT("Observed original Guardian bolt: raw %d, resolved %d, health %d -> %d during Slice point %d."),Raw,Expected,PreviousSliceHealth,Player.GetHealth(),NextPoint);
+                        }
+                    }
+                }
+                PreviousSliceHealth=Player.GetHealth();
+            }
             const TActorIterator<ANativeWadLevel> Level(&Current);
             if (!Level || Player.IsDefeated() || Player.GetHealth() == 0)
             {
-                return Finish(&Player, TEXT("the playable slice lost its native level or player"));
+                return Finish(&Player, Player.IsDefeated()?TEXT("the declared Slice player was defeated in ordinary combat"):TEXT("the playable slice lost its native level or player"));
             }
             if (NextPoint == 0)
             {
@@ -13226,19 +13263,20 @@ namespace
                 SendKey(Player, HeldKey.GetValue(), IE_Released);
                 HeldKey.Reset();
             }
-            // The declared legacy Slice still demonstrates its timed passage
-            // without pausing in the closing corridor. Once clear, respond to
-            // ordinary acquired enemies using the same legal combat/retrace
-            // policy as the campaign, rather than walking through their blows.
-            const bool bSliceCombat = bSliceTimedPassagePassed && Current.URL.HasOption(TEXT("WadSliceFixture"));
-            if ((bNamedCampaign||bSliceCombat)&&!bSecondMap&&NextPoint>20&&HandleNamedQuestCombat(Current,Player))
-            { SliceProgressTime=Current.GetTimeSeconds();return true; }
             const TConstArrayView<FSliceStep> Route = bSecondMap ? MakeArrayView(L151Route) : MakeArrayView(SliceRoute);
             if (!Route.IsValidIndex(NextPoint))
             {
                 return Finish(&Player, TEXT("no route steps remain before travel"));
             }
             const FSliceStep& Step = Route[NextPoint];
+            // Respond to threats and recover along ordinary walking segments.
+            // Keep the switch timing / narrow closing corridor uninterrupted;
+            // resume combat immediately at its safely cleared northern end.
+            const bool SafeSliceAction=Step.Action==EAction::Walk||Step.Action==EAction::TimedClosed
+                ||Step.Action==EAction::PressureOpen||(Step.Action==EAction::Ceiling&&Step.Sector==162&&Step.Height==140);
+            const bool bSliceCombat=bDeclaredSliceFixture&&!bSliceTimedSequenceActive&&SafeSliceAction;
+            if ((bNamedCampaign||bSliceCombat)&&!bSecondMap&&NextPoint>20&&HandleNamedQuestCombat(Current,Player))
+            { SliceProgressTime=Current.GetTimeSeconds();return true; }
             if (bNamedCampaign&&(Step.Action==EAction::TrapStart||Step.Action==EAction::TrapCycle))
             {
                 // The extra repeated-volley demonstration is an independent
@@ -13296,10 +13334,11 @@ namespace
                 {
                     const int32 Raw=Guardian->GetEncounterProfile().BoltDamage;
                     const int32 Expected=ResolvePlayerDamage(Raw,NormalDamage,Player.GetResistanceMask(),0,Player.GetArmorRating()).Health;
-                    bDone = Guardian->GetBoltsFired() > 0 && Player.GetHealth() == Player.GetMaxHealth() - Expected;
+                    bDone = bDeclaredSliceFixture ? bSliceObservedRangedHit
+                        : Guardian->GetBoltsFired() > 0 && Player.GetHealth() == Player.GetMaxHealth() - Expected;
                     if (bDone)
                     {
-                        UE_LOG(LogTemp, Display, TEXT("Verified original Guardian bolt raw%d, armor%d, resolved%d, health%d."),Raw,Player.GetArmorRating(),Expected,Player.GetHealth());
+                        UE_LOG(LogTemp, Display, TEXT("Verified original Guardian bolt: raw %d, armor %d, resolved %d, current health %d."),Raw,Player.GetArmorRating(),Expected,Player.GetHealth());
                     }
                     break;
                 }
@@ -13523,11 +13562,35 @@ namespace
                 }
                 break;
             case EAction::TimedClosed:
+                if(bDeclaredSliceFixture&&!bSlicePreparedTimedSequence)
+                {
+                    Stop(Player);SetCombatStrafe(Player,0);
+                    if(SlicePreparationStarted<0){SlicePreparationStarted=Current.GetTimeSeconds();}
+                    if(Current.GetTimeSeconds()-SlicePreparationStarted>420)
+                    {return Finish(&Player,TEXT("bounded normal recovery before the timed passage was insufficient"));}
+                    // This quiet approach is outside the sealed gate and the
+                    // trap blast. Let the ordinary six-second needs clock
+                    // refill health/mana and clear poison; never grant vitals,
+                    // supplies, effects or experience to the fixture.
+                    if(Player.GetHealth()<Player.GetMaxHealth()||Player.GetMana()<=2*RejuvenateCost||Player.GetPoisonLevel()>0)
+                    {
+                        if(Current.GetTimeSeconds()>=SlicePreparationLogAt)
+                        {
+                            UE_LOG(LogTemp,Display,TEXT("Slice normal recovery at the sealed-gate approach: HP %d/%d, MP %d/%d, poison %d, elapsed %.1f seconds."),
+                                Player.GetHealth(),Player.GetMaxHealth(),Player.GetMana(),Player.GetMaxMana(),Player.GetPoisonLevel(),Current.GetTimeSeconds()-SlicePreparationStarted);
+                            SlicePreparationLogAt=Current.GetTimeSeconds()+15;
+                        }
+                        SliceProgressTime=Current.GetTimeSeconds();return true;
+                    }
+                    bSlicePreparedTimedSequence=true;
+                    UE_LOG(LogTemp,Display,TEXT("Slice prepared through normal regeneration in %.1f seconds; HP %d, MP %d."),Current.GetTimeSeconds()-SlicePreparationStarted,Player.GetHealth(),Player.GetMana());
+                }
                 if (!TimedDoorBlocks(Current, Player))
                 {
                     return Finish(&Player, TEXT("the closed timed door did not block the player capsule"));
                 }
                 bDone = true;
+                if(bDeclaredSliceFixture){bSliceTimedSequenceActive=true;}
                 break;
             case EAction::TimedReset:
             {
@@ -13665,6 +13728,7 @@ namespace
             }
             case EAction::Travel:
                 if (RestNamedCharacter(Current,Player)) { SliceProgressTime=Current.GetTimeSeconds();return true; }
+                if(bDeclaredSliceFixture){RecordSliceTravelOwnership(Player);}
                 ExperienceBeforeTravel = Player.GetExperience();
                 NamedCastsBeforeTravel=Player.GetSuccessfulCasts();
                 NamedWeaponBeforeTravel=Player.GetEquippedWeapon();
@@ -13688,6 +13752,12 @@ namespace
             }
             if (bDone)
             {
+                if(bDeclaredSliceFixture)
+                {
+                    if(Step.Action==EAction::Walk&&FVector2D(Step.Target).Equals(FVector2D(8,792),.1))
+                    {bSliceTimedSequenceActive=false;bSliceTimedPassagePassed=true;}
+                    UE_LOG(LogTemp,Display,TEXT("Slice checkpoint %d completed: HP %d, MP %d, poison %d, position %s."),NextPoint,Player.GetHealth(),Player.GetMana(),Player.GetPoisonLevel(),*Player.GetActorLocation().ToCompactString());
+                }
                 ++NextPoint;
                 SliceProgressTime = Current.GetTimeSeconds();
             }
@@ -13789,8 +13859,33 @@ namespace
                 || Finish(&Player, bSaved ? nullptr : TEXT("could not save the restored checkpoint frame"));
         }
 
+        void RecordSliceTravelOwnership(const ANativeWadPlayer& Player)
+        {
+            SliceTravelItems=Player.GetCarriedItems();SliceTravelReady=Player.GetReadySlot();SliceTravelHand=Player.GetMouseHandSlot();
+            SliceTravelWater=Player.GetWater();SliceTravelPoison=Player.GetPoisonLevel();
+            SliceTravelWorn.Reset();SliceTravelJewelry.Reset();SliceTravelRunes.Reset();
+            for(int32 I=0;I<NativeWadRules::EquipmentSlotCount;++I){SliceTravelWorn.Add(Player.GetWornSlot(I));}
+            for(int32 I=0;I<NativeWadRules::JewelrySlotCount;++I){SliceTravelJewelry.Add(Player.GetJewelryInventorySlot(I));}
+            // Rune ownership travels as physical carried items. The transient
+            // partially entered casting string intentionally resets on travel.
+            for(int32 I=1;I<=9;++I){SliceTravelRunes.Add(Player.HasRune(I)?1:0);}
+            bSliceTravelOwnershipRecorded=true;
+        }
+        bool MatchesSliceTravelOwnership(const ANativeWadPlayer& Player) const
+        {
+            if(!bSliceTravelOwnershipRecorded||SliceTravelItems!=Player.GetCarriedItems()||SliceTravelReady!=Player.GetReadySlot()
+                ||SliceTravelHand!=Player.GetMouseHandSlot()||SliceTravelWater!=Player.GetWater()||SliceTravelPoison!=Player.GetPoisonLevel()
+                ||SliceTravelWorn.Num()!=NativeWadRules::EquipmentSlotCount||SliceTravelJewelry.Num()!=NativeWadRules::JewelrySlotCount
+                ||SliceTravelRunes.Num()!=9){return false;}
+            for(int32 I=0;I<SliceTravelWorn.Num();++I){if(SliceTravelWorn[I]!=Player.GetWornSlot(I)){return false;}}
+            for(int32 I=0;I<SliceTravelJewelry.Num();++I){if(SliceTravelJewelry[I]!=Player.GetJewelryInventorySlot(I)){return false;}}
+            for(int32 I=1;I<=9;++I){if(SliceTravelRunes[I-1]!=(Player.HasRune(I)?1:0)){return false;}}
+            return true;
+        }
+
         int32 ExpectedTravelWeapon(const ANativeWadPlayer& Player) const
         {
+            if(bDeclaredSliceFixture){return NamedWeaponBeforeTravel;}
             if (bNamedCampaign)
             {
                 return NamedWeaponBeforeTravel > 0 ? NamedWeaponBeforeTravel : BestReviewMeleeWeapon(Player);
@@ -19333,7 +19428,7 @@ namespace
             const double Now = FPlatformTime::Seconds();
             if (Now - StartTime > (bWholeCampaign ? WholeCampaignTimeout : bFreshCampaign || CampaignRoute || CampaignLaunch ? 900.0
                 : bRiverReview || bRavineReview || TownReview == ETownReview::Tour || TownReview == ETownReview::Failure
-                ? 270.0 : bSlice ? 180.0 : 120.0))
+                ? 270.0 : bDeclaredSliceFixture ? 900.0 : bSlice ? 180.0 : 120.0))
             {
                 return Finish(Player, TEXT("the review timed out"));
             }
@@ -19752,10 +19847,17 @@ namespace
                     {
                         return Finish(Player, TEXT("travel did not arrive at the source L301 player start"));
                     }
+                    if(bDeclaredSliceFixture&&!MatchesSliceTravelOwnership(*Player))
+                    {
+                        UE_LOG(LogTemp,Error,TEXT("Slice carried ownership mismatch: items%d/%d ready%d/%d hand%d/%d water%d/%d poison%d/%d, rune/worn/jewelry slots checked exactly."),
+                            Player->GetCarriedItems().Num(),SliceTravelItems.Num(),Player->GetReadySlot(),SliceTravelReady,Player->GetMouseHandSlot(),SliceTravelHand,
+                            Player->GetWater(),SliceTravelWater,Player->GetPoisonLevel(),SliceTravelPoison);
+                        return Finish(Player,TEXT("actual pretravel Slice inventory, rune ownership or equipment did not carry into L301"));
+                    }
                     if (bSlice && (Player->GetItemCount(NativeWadRules::Berry) != SliceStartingBerries
                         || Player->GetItemCount(NativeWadRules::IronDagger) != 1
                         || Player->GetEquippedWeapon() != ExpectedTravelWeapon(*Player)
-                        || Player->GetSuccessfulCasts() != (bNamedCampaign?NamedCastsBeforeTravel:1)
+                        || Player->GetSuccessfulCasts() != NamedCastsBeforeTravel
                         || Player->GetExperience() != ExperienceBeforeTravel || Player->GetMana() != ManaBeforeTravel
                         || Player->GetFood() != FoodBeforeTravel || Player->GetHealth() != HealthBeforeTravel
                         || Player->GetCharacterLevel() != LevelBeforeTravel || Player->GetExperienceNeeded() != ThresholdBeforeTravel
@@ -19767,7 +19869,7 @@ namespace
                     {
                         UE_LOG(LogTemp,Error,TEXT("Slice travel actual/expected: HP%d/%d MP%d/%d XP%d/%d food%d/%d casts%d/%d, berry%d/%d dagger%d, weapon%d."),
                             Player->GetHealth(),HealthBeforeTravel,Player->GetMana(),ManaBeforeTravel,Player->GetExperience(),ExperienceBeforeTravel,
-                            Player->GetFood(),FoodBeforeTravel,Player->GetSuccessfulCasts(),bNamedCampaign?NamedCastsBeforeTravel:1,
+                            Player->GetFood(),FoodBeforeTravel,Player->GetSuccessfulCasts(),NamedCastsBeforeTravel,
                             Player->GetItemCount(NativeWadRules::Berry),SliceStartingBerries,Player->GetItemCount(NativeWadRules::IronDagger),Player->GetEquippedWeapon());
                         return Finish(Player, TEXT("the gameplay state did not carry into L301"));
                     }
