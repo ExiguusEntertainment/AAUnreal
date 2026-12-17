@@ -1,0 +1,8 @@
+{
+  "version": "0.04",
+  "existing_release": "https://github.com/ExiguusEntertainment/AAUnreal/releases/tag/v0.03",
+  "existing_published_utc": "2026-12-13T03:15:46Z",
+  "existing_release_target": "35c413451b0017a1df5123d619e6a5902d222f7b",
+  "aborted_attempt": "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC01",
+  "reason": "Preserve existing published v0.03; interrupted owned build before cook/package and selected new v0.04. No existing release/tag/installer replaced."
+}

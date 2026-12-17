@@ -8,7 +8,7 @@
   #define InstallFolder "AmuletsAndArmor"
 #endif
 #ifndef AppVersion
-  #define AppVersion "0.02"
+  #define AppVersion "0.04"
 #endif
 
 #ifndef StageDir

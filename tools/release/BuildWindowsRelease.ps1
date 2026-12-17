@@ -1,7 +1,7 @@
 param(
     [string]$EngineRoot = 'M:\Games\UE_5.6',
     [ValidatePattern('^\d+\.\d+$')]
-    [string]$Version = '0.03',
+    [string]$Version = '0.04',
     [string]$OutputRoot,
     [switch]$Rehearsal
 )
