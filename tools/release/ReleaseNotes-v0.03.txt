@@ -1,9 +1,26 @@
 Amulets & Armor - Unreal Port v0.03
 Windows preview - Unreal Engine 5.6
 
-This package includes all 30 campaign maps and Town Hall. The source
-milestone includes a continuous Priest campaign and a separate restart
-that verified all 30 saved worlds in the Development build.
+All 30 campaign maps and the original Town, HUD, inventory, Store and
+Bank are included. This milestone restores source terrain/contact and
+corpse behavior, saved AI steering, status/equipment feedback, original
+sector lighting, and source positional sound rules.
+
+All 11 classes have focused creation/equipment/rune/progression/save
+coverage. The native WAD suite passes 414 tests. Seven music tracks use
+exact supplied runtime PCM; L1 uses audited original instrument banks
+with native OPL synthesis. Rendering uses native RGB effects.
+
+Campaign, installer and review evidence is tracked separately in the
+repository under ReviewArtifacts/SinglePlayer-20261217. Earlier saves
+and fresh-campaign verification are distinct acceptance cases.
+
+Known original resources remain unavailable: textures MARBGRAY,
+AASHITTY, MARBLE1, ASHWALL2, STARTAN3, BLOOD3, CEIL3_2 and FLOOR4_8;
+sounds 5, 15, 1508, 1510, 1514, 1036 and 9032; and MSG00012. Existing
+fallbacks/missing-sound behavior remain explicit. No invented replacement
+originals are included. Corpses retain the native static downed pose and
+capsule shape rather than exact original death-animation timing.
 
 Controls
 - Tab toggles mouse-look mode.
@@ -12,5 +29,6 @@ Controls
 - Use the numeric keypad to enter owned runes. Backspace clears them.
 - F5 saves and F9 loads the active character. Alt+N opens the Town roster.
 
-The installer uses the same per-user application identity as v0.02.
-Character saves are stored separately from the installation.
+The primary installer uses the same per-user application identity as
+v0.02. Character saves are stored separately from the installation.
+Multiplayer and HighRes PBR reinterpretation remain separate work.
