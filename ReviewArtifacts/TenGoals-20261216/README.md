@@ -21,6 +21,10 @@ The active checklist is in `PLAN.md`. This round preserves earlier campaign prof
 
 ## Shipping boundary
 
-Initial Shipping package/installer construction succeeded. Diagnostic earned Priest and Paladin save reloads, impact captures and source picking pass. The cooked palette comparison and final coherent installed-payload verification remain pending; earlier probes must not be described as the final installer. A fresh Shipping character path is distinct from a new full Shipping campaign playthrough.
+Initial Shipping package/installer construction succeeded. Diagnostic earned Priest and Paladin save reloads, impact captures and source picking pass. `ShippingPaletteSurfacePreflight03` and `ShippingPaletteSpritePreflight02` also pass: 120 surface and 52 sprite reserved texels have zero full/zero-light and private-view error. All five authored surface mips/UV offsets and near-foreground occlusion pass. These explicit probes combine unchanged rehearsal-01 cooked assets with Shipping07 review code; they are not the final coherent installer.
+
+UE 5.6 uses `r.BackbufferQuantizationDitheringOverride`; the former `r.Tonemapper.GrainQuantization` control is absent. Shipping per-view random dither caused the failed earlier comparisons, despite identical paused material GameTime. The capture-only 24-bit noise override, no-AA/no-film-grain controls and spatial isolation retain all original thresholds; renderer CVars are verified restored. No production materials, clock or lighting were changed to obtain these results. `Editor18-SourceInputs.json` binds this fixture-only change; production sources are identical to the 385-test Editor16 inputs.
+
+Final coherent installed-payload verification remains pending. A fresh Shipping character path is distinct from a new full Shipping campaign playthrough.
 
 `Reproduction/README.md` describes the retained local harness snapshots, dependencies, fresh-profile requirements and commands. Failed investigation attempts remain visible in their own immutable directories.

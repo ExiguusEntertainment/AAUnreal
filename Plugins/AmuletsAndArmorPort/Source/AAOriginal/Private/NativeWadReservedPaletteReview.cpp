@@ -49,12 +49,15 @@ struct FReview
  bool SawDifferentAuthoredMip=false;
  double FrozenMaterialWorldTime=-1;
  TSharedPtr<FJsonObject> Report=MakeShared<FJsonObject>();
- bool Finish(const FString& Error=FString())
+ bool Finish(FString Error=FString())
  {
   if(Fixture.IsValid()){Fixture->Destroy();}if(Wall.IsValid()){Wall->Destroy();}
   if(Camera.IsValid()){Camera->Destroy();}if(NightCamera.IsValid()){NightCamera->Destroy();}
   if(Paused&&World.IsValid()){UGameplayStatics::SetGamePaused(World.Get(),WasPaused);}
-  for(const auto& P:PriorCVars){if(auto* C=IConsoleManager::Get().FindConsoleVariable(*P.Key)){C->Set(P.Value,ECVF_SetByCode);}}
+  bool CVarsRestored=true;
+  for(const auto& P:PriorCVars){if(auto* C=IConsoleManager::Get().FindConsoleVariable(*P.Key)){C->Set(P.Value,ECVF_SetByCode);CVarsRestored&=C->GetInt()==P.Value;}else{CVarsRestored=false;}}
+  Report->SetBoolField(TEXT("capture_renderer_cvars_restored_exactly"),CVarsRestored);
+  if(!CVarsRestored&&Error.IsEmpty()){Error=TEXT("Fixture renderer cvars did not restore exactly");}
   Report->SetStringField(TEXT("error"),Error);Report->SetBoolField(TEXT("passed"),Error.IsEmpty());Report->SetBoolField(TEXT("complete"),true);
   Report->SetStringField(TEXT("scope"),TEXT("Declared isolated original-art clone fixture; actual runtime mask companion, final per-view postprocess and original authored mask provenance. No campaign progress, source assets or saved maps changed. RGB animation roles are native approximations."));
   FString Text;FJsonSerializer::Serialize(Report.ToSharedRef(),TJsonWriterFactory<>::Create(&Text));IFileManager::Get().MakeDirectory(*FPaths::GetPath(Output),true);FFileHelper::SaveStringToFile(Text,*FPaths::ChangeExtension(Output,TEXT("json")));
@@ -72,8 +75,13 @@ struct FReview
   State->SetBoolField(TEXT("actual_world_paused"),UGameplayStatics::IsGamePaused(World.Get()));
   State->SetNumberField(TEXT("world_game_time_seconds"),GameTime);State->SetNumberField(TEXT("world_real_time_seconds"),World->GetRealTimeSeconds());
   State->SetNumberField(TEXT("game_time_difference_from_first_capture"),GameTime-FrozenMaterialWorldTime);
+  State->SetBoolField(TEXT("anti_aliasing_enabled"),C->ShowFlags.AntiAliasing);
   State->SetBoolField(TEXT("temporal_aa_enabled"),C->ShowFlags.TemporalAA);
   State->SetBoolField(TEXT("global_illumination_enabled"),C->ShowFlags.GlobalIllumination);
+  const auto* Dither=IConsoleManager::Get().FindConsoleVariable(TEXT("r.BackbufferQuantizationDitheringOverride"));
+  State->SetNumberField(TEXT("backbuffer_quantization_dither_override_bits"),Dither?Dither->GetInt():-1);
+  State->SetNumberField(TEXT("film_grain_intensity"),C->PostProcessSettings.FilmGrainIntensity);
+  if(!Dither||Dither->GetInt()!=24){Report->SetObjectField(FString(TEXT("capture_state_"))+Name,State);Report->SetStringField(TEXT("capture_dither_error"),TEXT("Shipping-supported 24-bit quantization noise isolation was not applied"));return false;}
   State->SetBoolField(TEXT("bloom_enabled"),C->ShowFlags.Bloom);State->SetBoolField(TEXT("local_exposure_enabled"),C->ShowFlags.LocalExposure);
   State->SetNumberField(TEXT("bloom_intensity"),C->PostProcessSettings.BloomIntensity);
   State->SetNumberField(TEXT("lens_flare_intensity"),C->PostProcessSettings.LensFlareIntensity);
@@ -120,7 +128,9 @@ struct FReview
   C->PrimitiveRenderMode=ESceneCapturePrimitiveRenderMode::PRM_UseShowOnlyList;C->ShowOnlyComponents.Add(Face.Get());C->ShowOnlyComponents.Add(Depth.Get());
   // Match the established sprite-render review: isolate the actual material
   // from temporal neighbor bleed and lighting histories when changing CPD.
-  C->ShowFlags.SetTemporalAA(false);C->ShowFlags.SetMotionBlur(false);C->ShowFlags.SetEyeAdaptation(false);
+  // TemporalAA=false alone selects FXAA in UE5.6; disable ALL capture AA
+  // so neighboring ordinary colors cannot enter a reserved source texel.
+  C->ShowFlags.SetAntiAliasing(false);C->ShowFlags.SetTemporalAA(false);C->ShowFlags.SetMotionBlur(false);C->ShowFlags.SetEyeAdaptation(false);
   C->ShowFlags.SetAtmosphere(false);C->ShowFlags.SetFog(false);C->ShowFlags.SetVolumetricFog(false);
   C->ShowFlags.SetSkyLighting(false);C->ShowFlags.SetGlobalIllumination(false);C->ShowFlags.SetReflectionEnvironment(false);
   // Spatial lens effects mix neighboring ordinary colors into a reserved
@@ -130,6 +140,7 @@ struct FReview
   C->ShowFlags.SetLensFlares(false);C->ShowFlags.SetSceneColorFringe(false);
   // Lens/fringe show flags are fixed on in Shipping; supported intensity
   // overrides are therefore required as well as diagnostic show flags.
+  C->PostProcessSettings.bOverride_FilmGrainIntensity=true;C->PostProcessSettings.FilmGrainIntensity=0;
   C->PostProcessSettings.bOverride_BloomIntensity=true;C->PostProcessSettings.BloomIntensity=0;
   C->PostProcessSettings.bOverride_LensFlareIntensity=true;C->PostProcessSettings.LensFlareIntensity=0;
   C->PostProcessSettings.bOverride_SceneFringeIntensity=true;C->PostProcessSettings.SceneFringeIntensity=0;
@@ -256,8 +267,10 @@ struct FReview
    M->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Plane.Plane")));M->SetMaterial(0,Material);M->SetCollisionEnabled(ECollisionEnabled::NoCollision);M->SetCastShadow(false);M->SetAffectDistanceFieldLighting(false);M->SetVisibleInRayTracing(false);
    M->SetWorldLocation(FVector(0,0,10000));M->SetWorldScale3D(FVector(S->OriginalSize.X/100.f,S->OriginalSize.Y/100.f,1));M->RegisterComponent();Face=M;
    M->SetCustomPrimitiveDataVector4(0,FVector4(1,1,0,0));SetShade(63);
-   for(const auto& P:TArray<TPair<const TCHAR*,int32>>{{TEXT("r.CustomDepth"),3},{TEXT("r.Test.FreezeTemporalSequences"),1},{TEXT("r.Tonemapper.GrainQuantization"),0}})
+   for(const auto& P:TArray<TPair<const TCHAR*,int32>>{{TEXT("r.CustomDepth"),3},{TEXT("r.Test.FreezeTemporalSequences"),1},{TEXT("r.BackbufferQuantizationDitheringOverride"),24}})
    {if(auto* C=IConsoleManager::Get().FindConsoleVariable(P.Key)){PriorCVars.Add(P.Key,C->GetInt());C->Set(P.Value,ECVF_SetByCode);}}
+   Report->SetStringField(TEXT("capture_quantization_policy"),TEXT("Shipping-supported r.BackbufferQuantizationDitheringOverride=24 isolates per-view random backbuffer noise; original value is restored. Tone mapping and final source/private view composition remain active; no material clock override or production change."));
+   if(const auto* Prior=PriorCVars.Find(TEXT("r.BackbufferQuantizationDitheringOverride"))){Report->SetNumberField(TEXT("backbuffer_quantization_override_before_fixture"),*Prior);}
    Stage=1;return true;
   }
   if(Stage==1)

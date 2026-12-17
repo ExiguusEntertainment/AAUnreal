@@ -1,0 +1,28 @@
+{
+    "pid":  37712,
+    "mode":  "reservedpalette",
+    "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ShippingRehearsal-ShippingPaletteSurfacePreflight03",
+    "sourceExecutable":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "sha256":  "24E9F0F50FACF37FE84A3CB8A4FD0CD488BECC3DCC2D83D000535A8788E90C48",
+    "launchRecord":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\TenGoals-ShippingPaletteSurfacePreflight03-9287e34335cc466eaf1d54b50546fd73.json",
+    "arguments":  [
+                      "/Game/Maps/L30?WadReservedPaletteFixture?WadReservedPaletteSurface",
+                      "-unattended",
+                      "-nosound",
+                      "-NoEOS",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-WadReviewLogicalTownViewport",
+                      "-ResX=800",
+                      "-ResY=500",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ShippingRehearsal-ShippingPaletteSurfacePreflight03",
+                      "-WadShippingRehearsal=reservedpalette",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False",
+                      "-WadShippingSurface",
+                      "-RenderOffscreen"
+                  ],
+    "startedUtc":  "2026-12-17T01:47:33.0191773Z"
+}
