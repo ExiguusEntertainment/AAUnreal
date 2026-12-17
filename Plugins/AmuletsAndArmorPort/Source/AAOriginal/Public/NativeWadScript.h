@@ -151,6 +151,6 @@ AAORIGINAL_API bool ImportWadScriptActivities(const FString& Filename, TConstArr
     int32 SideCount, TArray<FWadScriptActivity>& Out, FOutputDevice& Output);
 bool ImportWadSounds(const FString& Filename, const TArray<FWadScriptActivity>& Activities,
     TMap<int32, FWadSoundSample>& Sounds, FOutputDevice& Output, TConstArrayView<int32> UnavailableSounds = {});
-bool ImportWadSoundSamples(const FString& Filename, TSet<int32> Required,
+AAORIGINAL_API bool ImportWadSoundSamples(const FString& Filename, TSet<int32> Required,
     TMap<int32, FWadSoundSample>& Sounds, FOutputDevice& Output, TConstArrayView<int32> UnavailableSounds = {});
 #endif

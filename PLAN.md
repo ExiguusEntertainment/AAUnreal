@@ -20,7 +20,7 @@ User-confirmed direction: exact indexed-framebuffer rendering, original DAC comp
 
 The reserved upper palette region (indices 224 through 255) still matters for authored special colors. Audit both sprites and surface textures, including walls, floors and ceilings. Determine the actual behavior of each used index from the original source; do not treat the entire upper range as emissive. Preserve index-derived masks before discarding indexed data, respecting original color-table remapping, and use native shaders for the identified unshaded/emissive colors, animated colors or other source effects. Do not infer these masks from expanded RGB colors.
 
-For surface textures, keep mask sampling aligned with the original UVs, texture offsets, scrolling, animation frames and mip behavior. Keep world materials and interface art separate, preserve original files, and retain independent player/view effect state where appropriate for future multiplayer. Verify representative affected sprites and surface textures in the Editor and cooked game. This is planned shader/mask work, not a claim that the reserved-color audit or implementation is complete.
+For surface textures, keep mask sampling aligned with the original UVs, texture offsets, scrolling, animation frames and mip behavior. Keep world materials and interface art separate, preserve original files, and retain independent player/view effect state where appropriate for future multiplayer. Verify representative affected sprites and surface textures in the Editor and cooked game. The source-index census is complete. Shader asset promotion and rendered/cooked acceptance are tracked separately in the active ten-item round.
 
 ## Networking and saved randomness direction
 
@@ -44,16 +44,18 @@ Campaign verification must allow legitimate quest repetition, backtracking and s
 
 User authorized all ten recommendations. Preserve prior campaign packages/profiles and original art, append status to LOG.md, and commit/push verified milestones. Networking implementation, exact indexed rendering and original lockstep RNG are not part of this round. Test runtime changes centrally after source writers release; use native rendered and fresh-process checks where relevant. Missing original assets and outside approvals remain explicit limitations.
 
-- [ ] 1. Fix closed-door boundary contact/crushing with real movement and opening/closing regressions.
+- [x] 1. Fix closed-door boundary contact/crushing with real movement and opening/closing regressions.
 - [ ] 2. Finish the unattended Slice route using normal combat/navigation/resources and original opaque-pixel pickup.
-- [ ] 3. Implement authoritative gameplay RNG state save/resume, repeatable legacy migration and new-process outcome tests.
+- [x] 3. Implement authoritative gameplay RNG state save/resume, repeatable legacy migration and new-process outcome tests.
 - [x] 4. Audit reserved palette indices in original sprites and surface textures, including source-defined effects and authored mips. Source census: 12,693 CPC resources / 1,294 affected; 507 five-mip surface resources / 12 affected. FIRE/GAS/ELMARK have no reserved pixels. Evidence: [source census](ReviewArtifacts/TenGoals-20261216/ReservedPaletteSourceCensus.json) and [translucent audit](ReviewArtifacts/TenGoals-20261216/TranslucentReservedAudit.json). Runtime shader/rendering acceptance remains item 5.
 - [ ] 5. Implement native RGB masks/shaders with preserved UV offsets, scrolling, animation and original assets; verify rendered and cooked output.
-- [ ] 6. Restore ordinary weapon swing/hit/war-cry audio and source refusal/cooldown behavior.
+- [x] 6. Restore ordinary weapon swing/hit/war-cry audio and source refusal/cooldown behavior.
 - [ ] 7. Finish wand impact visuals and sound behavior using native effects and available original resources.
-- [ ] 8. Correct demonstrated crusher/NPC and object support/displacement behavior, retaining safe actor/world ownership.
-- [ ] 9. Improve demonstrated flying-creature acceleration/facing/obstacle behavior without requiring exact fixed-point emulation.
+- [x] 8. Correct demonstrated crusher/NPC and object support/displacement behavior, retaining safe actor/world ownership.
+- [x] 9. Improve demonstrated flying-creature acceleration/facing/obstacle behavior without requiring exact fixed-point emulation.
 - [ ] 10. Run a Shipping rehearsal: build/package/installer, character creation/gameplay, save/reload and existing-save compatibility.
+
+Core acceptance: Editor07 compiles and all 384 WAD tests pass. [Automation results](ReviewArtifacts/TenGoals-20261216/Automation03-Results.json) and the [separate-process RNG witness](ReviewArtifacts/TenGoals-20261216/RngResume-Acceptance.json) bind the tested source/module snapshot. The door check uses real blocked movement/opening, support/crush tests use initialized NPCs and production restoration, and audio checks use original PCM and normal input. Flight now separates source horizontal acceleration from swept, bounded vertical guidance; exact original 45-degree turn memory/facing delays remain a fidelity limitation. Mask asset promotion/rendered proof, the complete legacy Slice and Shipping rehearsal remain open below their unchecked items.
 
 ### Next half-backlog round (December 16)
 

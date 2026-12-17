@@ -74,3 +74,102 @@ bool FAAOriginalFireImpactShrapnel::RunTest(const FString&)
     Flame->Tick(.4f);TestTrue(TEXT("Flame group expires after source eighty ticks"),Flame->IsActorBeingDestroyed());
     World->DestroyWorld(false);Catalog->ProjectileImpactArt=Original;return true;
 }
+
+#include "NativeWadArt.h"
+#include "NativeWadScript.h"
+#include "NativeWadPlayer.h"
+#include "Engine/Texture2D.h"
+#include "Engine/StaticMesh.h"
+#include "Materials/MaterialInterface.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/GameInstance.h"
+#include "GameFramework/PlayerController.h"
+#include "Engine/Engine.h"
+#include "Misc/DefaultValueHelper.h"
+#include "Sound/SoundWaveProcedural.h"
+#include "UObject/UObjectIterator.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalSavedImpactArt,"AAOriginal.WAD.Combat.SavedImpactArtAndPCM",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalSavedImpactArt::RunTest(const FString&)
+{
+    const auto* Catalog=LoadObject<UNativeWadHudData>(nullptr,UNativeWadHudData::ObjectPath);if(!TestNotNull(TEXT("Actual saved impact catalog"),Catalog)){return false;}
+    const FString Base=FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor");
+    const TMap<int32,FString> Families={{82,TEXT("EFXA")},{83,TEXT("EFXB")},{85,TEXT("EFXD")},{86,TEXT("EFXE")},{87,TEXT("EFXF")},{97,TEXT("EFXN")},{98,TEXT("EFXO")}};
+    int32 Frames=0,Views=0;
+    for(const auto& Family:Families)
+    {
+        const auto* Art=Catalog->ProjectileImpactArt.Find(Family.Key);if(!TestNotNull(TEXT("Saved source effect family"),Art)){return false;}
+        const FString Dir=Base/TEXT("Resources/ArtFinal/OBJS")/Family.Value;
+        TArray<FString> Lines;TArray<int32> Values;
+        if(!FFileHelper::LoadFileToStringArray(Lines,*(Dir/(Family.Value+TEXT(".INF"))))){return false;}
+        for(auto Line:Lines){int32 Comment=Line.Find(TEXT(";"));if(Comment!=INDEX_NONE){Line=Line.Left(Comment);}Line.TrimStartAndEndInline();if(Line.IsEmpty()){continue;}int32 Value;if(!FDefaultValueHelper::ParseInt(Line,Value)){return false;}Values.Add(Value);}
+        if(Values.Num()<12){return false;}
+        TestEqual(TEXT("Saved frame cadence equals original INF"),Art->FrameTicks,Values[9]);
+        if(!TestEqual(TEXT("Saved frame count equals original INF"),Art->Frames.Num(),Values[8])){return false;}
+        TestEqual(TEXT("Saved original attributes retained"),int32(Art->SourceAttributes),Values[2]);
+        TMap<int32,FString> Pictures;
+        if(!FFileHelper::LoadFileToStringArray(Lines,*(Dir/(Family.Value+TEXT(".FL"))))){return false;}
+        for(const auto& Line:Lines)
+        {
+            TArray<FString> Words;Line.ParseIntoArrayWS(Words);
+            if(Words.Num()>=2&&FPaths::GetExtension(Words[0]).Equals(TEXT("CPC"),ESearchCase::IgnoreCase)&&Words[1].IsNumeric())
+            {Pictures.Add(FCString::Atoi(*Words[1]),Words[0].ToUpper());}
+        }
+        int32 PictureOffset=12+4*Values[8];
+        for(int32 Frame=0;Frame<Art->Frames.Num();++Frame)
+        {
+            ++Frames;if(!Values.IsValidIndex(12+4*Frame)||!TestEqual(TEXT("Every original frame view count retained"),Art->Frames[Frame].Views.Num(),Values[12+4*Frame])){return false;}
+            for(const auto& View:Art->Frames[Frame].Views)
+            {
+                if(!Values.IsValidIndex(PictureOffset)){AddError(TEXT("Source INF frame picture list is truncated"));return false;}
+                const int32 SignedPicture=Values[PictureOffset++];
+                const auto* OriginalFile=Pictures.Find(FMath::Abs(SignedPicture));
+                if(!TestNotNull(TEXT("Original INF picture ID resolves through its actual FL file"),OriginalFile)){return false;}
+                ++Views;auto* Texture=View.Material?NativeWadArt::PickingTexture(*View.Material):nullptr;
+                if(!TestNotNull(TEXT("Actual effect material resolves its saved source texture"),Texture)){return false;}
+                const auto* Provenance=NativeWadArt::GetSource(*Texture);if(!TestNotNull(TEXT("Saved GameWorld provenance"),Provenance)){return false;}
+                TestTrue(TEXT("World sprite palette and encoding are retained"),Provenance->Palette==EWadArtPalette::WorldStandard&&Provenance->Encoding==EWadArtEncoding::Sprite);
+                TestEqual(TEXT("Frame view dimensions equal actual source provenance"),View.Size,Provenance->OriginalSize);
+                TestEqual(TEXT("Every saved frame/view preserves exact original INF to FL picture ordering"),Provenance->ResourcePath,TEXT("OBJS/")+Family.Value+TEXT("/")+*OriginalFile);
+                TestEqual(TEXT("Every saved view preserves signed original picture mirroring"),View.bMirrored,SignedPicture<0);
+                TArray<uint8> Bytes;FWadIndexedMipChain Decoded;
+                if(!FFileHelper::LoadFileToArray(Bytes,*(Base/TEXT("Resources/ArtFinal")/Provenance->ResourcePath))||!NativeWadArt::DecodeSpriteIndices(Bytes,Decoded)){return false;}
+                TestEqual(TEXT("Actual source CPC dimensions"),View.Size,Decoded.OriginalSize);
+                TestEqual(TEXT("Saved frame identifies exact original CPC bytes"),Provenance->SourceSHA1,NativeWadArt::SHA1(Bytes));
+            }
+        }
+    }
+    TSet<int32> Ids;for(int32 Id=9100;Id<=9113;++Id){Ids.Add(Id);}TMap<int32,FWadSoundSample> Source;
+    if(!ImportWadSoundSamples(Base/TEXT("Exe/SOUNDS.RES"),Ids,Source,*GLog)){return false;}
+    for(int32 Id:Ids){const auto* Saved=Catalog->SpellFeedbackSounds.Find(Id);if(!TestNotNull(TEXT("Saved original projectile death sample"),Saved)){return false;}TestTrue(TEXT("Saved death PCM matches original archive exactly"),!Saved->UnsignedSamples.IsEmpty()&&Saved->UnsignedSamples==Source.FindChecked(Id).UnsignedSamples);}
+    AddInfo(FString::Printf(TEXT("Validated 7 saved families, %d frames, %d views, and 14 original PCM samples."),Frames,Views));return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalActualImpactCollisions,"AAOriginal.WAD.Combat.AllProjectileImpactCollisions",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalActualImpactCollisions::RunTest(const FString&)
+{
+    const auto* Catalog=LoadObject<UNativeWadHudData>(nullptr,UNativeWadHudData::ObjectPath);if(!Catalog){return false;}
+    auto* Instance=NewObject<UGameInstance>(GEngine);Instance->InitializeStandalone();auto* World=Instance->GetWorld();if(!World){Instance->Shutdown();return false;}
+    auto* Player=World->SpawnActor<ANativeWadPlayer>(FVector(-500,0,0),FRotator::ZeroRotator);auto* Controller=World->SpawnActor<APlayerController>();World->AddController(Controller);Controller->Possess(Player);
+    auto* Wall=World->SpawnActor<AActor>();auto* Box=NewObject<UBoxComponent>(Wall);Wall->SetRootComponent(Box);Box->SetBoxExtent(FVector(1,100,100));Box->SetCollisionProfileName(TEXT("BlockAll"));Box->RegisterComponent();Wall->SetActorLocation(FVector(50,0,0));
+    const auto Sounds=[](){int32 Count=0;for(TObjectIterator<USoundWaveProcedural> I;I;++I){if(!I->HasAnyFlags(RF_ClassDefaultObject)){++Count;}}return Count;};
+    auto* Plane=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Plane.Plane"));
+    for(int32 Type=4000;Type<=4020;++Type)
+    {
+        const auto Mapping=GetWadProjectileImpact(Type);const auto* Art=Catalog->ProjectileImpactArt.Find(Mapping.ObjectType);if(!Art||Art->Frames.IsEmpty()){AddError(TEXT("Saved impact art missing"));break;}
+        const int32 Before=Sounds();auto* Bolt=World->SpawnActor<ANativeWadBolt>();Bolt->Launch(Plane,Art->Frames[0].Views[0].Material,FVector(1000,0,0),0);Bolt->SetSourceProjectileType(Type);Bolt->Tick(.1f);
+        TestTrue(TEXT("Actual wall collision consumes projectile"),Bolt->IsActorBeingDestroyed());TestEqual(TEXT("Actual impact queues exactly one source death PCM"),Sounds()-Before,1);
+        int32 Count=0,Explosions=0;TArray<ANativeWadImpact*> Impacts;
+        for(TActorIterator<ANativeWadImpact> I(World);I;++I)
+        {
+            if(I->IsActorBeingDestroyed()){continue;}++Count;Impacts.Add(*I);auto* Sprite=I->FindComponentByClass<UStaticMeshComponent>();
+            if(Sprite&&Sprite->GetMaterial(0)==Art->Frames[0].Views[0].Material)
+            {++Explosions;TestEqual(TEXT("Collision impact applies original Z offset"),I->GetActorLocation().Z,double(Mapping.ZOffset));TestEqual(TEXT("Actual saved first frame bound"),I->GetFrame(),0);}
+        }
+        TestEqual(TEXT("Exactly one original explosion"),Explosions,1);TestEqual(TEXT("Only fire adds three native flames"),Count,Mapping.ObjectType==98?4:1);
+        for(auto* Impact:Impacts){Impact->Destroy();}
+    }
+    Instance->Shutdown();GEngine->DestroyWorldContext(World);World->DestroyWorld(false);return true;
+}

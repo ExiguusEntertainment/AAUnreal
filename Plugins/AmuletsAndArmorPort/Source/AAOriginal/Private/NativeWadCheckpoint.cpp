@@ -25,6 +25,7 @@
 #include "TimerManager.h"
 #include "Sound/SoundWave.h"
 #include "UObject/Package.h"
+#include "Misc/ScopeExit.h"
 
 namespace
 {
@@ -32,10 +33,27 @@ namespace
     {
         return FPackageName::GetLongPackagePath(World.GetOutermost()->GetName()) / World.RemovePIEPrefix(World.GetMapName());
     }
+    FString LegacyLevelRngIdentity(const FWadLevelCheckpoint& Save,const FString& Map)
+    {
+        // Frozen v1 migration inputs: no reflection field order, pointers,
+        // clocks, process names or newly added checkpoint fields.
+        FString Key=Map+TEXT("|vars:");for(int32 V:Save.Variables){Key+=FString::FromInt(V)+TEXT(",");}
+        Key+=TEXT("|flags:");for(uint8 V:Save.Flags){Key+=FString::FromInt(V)+TEXT(",");}
+        TArray<FName> Tags;Save.Encounters.GetKeys(Tags);Tags.Sort([](FName A,FName B){return A.LexicalLess(B);});
+        for(FName Tag:Tags){const auto& E=Save.Encounters.FindChecked(Tag);Key+=FString::Printf(TEXT("|%s:%d:%d"),*Tag.ToString(),E.Health,E.CreatureLife);}
+        Tags=Save.RemainingPickups;Tags.Sort([](FName A,FName B){return A.LexicalLess(B);});for(FName Tag:Tags){Key+=TEXT("|pickup:")+Tag.ToString();}
+        return Key;
+    }
 
     bool IsValidCheckpoint(const UNativeWadCheckpoint* Save)
     {
         if (!Save || Save->Version < 1 || Save->Version > UNativeWadCheckpoint::CurrentVersion) { return false; }
+        if(!Save->TownGameplayRng.IsValid()||(!Save->bTown&&!Save->Level.GameplayRng.IsValid())){return false;}
+        if(Save->Version>=5&&(Save->bTown?Save->TownGameplayRng.Version:Save->Level.GameplayRng.Version)!=UNativeWadGameplayRng::CurrentVersion){return false;}
+        if(Save->GameplayRngCacheVersion<0||Save->GameplayRngCacheVersion>1||!FMath::IsFinite(Save->GameplayConcealmentWait)
+            ||Save->GameplayConcealmentWait<0||Save->GameplayConcealmentWait>3
+            ||(Save->Version>=5&&Save->GameplayRngCacheVersion!=1)){return false;}
+        for(const auto& P:Save->VisitedLevels){if(!P.Value.GameplayRng.IsValid()){return false;}}
         const FURL URL(nullptr, *(Save->LevelPackage + TEXT("?") + Save->PlayerOptions), TRAVEL_Absolute);
         if (const TCHAR* Defeated = URL.GetOption(TEXT("WadDefeated="), nullptr);
             Defeated && FCString::Strcmp(Defeated, TEXT("0")) != 0 && FCString::Strcmp(Defeated, TEXT("1")) != 0) { return false; }
@@ -232,15 +250,20 @@ bool ANativeWadLevel::WriteCheckpoint(FWadLevelCheckpoint& OutCheckpoint, bool b
             Checkpoint.Encounters.Add(Encounter->Tags[0], {Encounter->GetActorTransform(), Encounter->GetEncounterHealth(),
                 Encounter->GetPoisonLevel(), Encounter->GetPoisonTime(), Encounter->GetSlowSeconds(), Encounter->GetEarthboundSeconds(),
                 Encounter->GetCreatureLife(), TargetTag, Encounter->GetBerserkSeconds(), Encounter->GetBerserkTargetLife(),
-                Encounter->HasBeenStolenFrom()});
+                Encounter->HasBeenStolenFrom(),1,Encounter->GetGameplayRngLogicTime(),Encounter->HasAcquiredTarget()});
         }
     }
+    Checkpoint.GameplayRng=NativeWadGameplayRng::Capture(this);
+    if(Checkpoint.GameplayRng.Version!=UNativeWadGameplayRng::CurrentVersion||!Checkpoint.GameplayRng.IsValid()){return false;}
     OutCheckpoint = MoveTemp(Checkpoint);
     return true;
 }
 
 bool ANativeWadLevel::RestoreCheckpoint(const FWadLevelCheckpoint& Checkpoint)
 {
+    if(!NativeWadGameplayRng::HasAuthority(this)||!Checkpoint.GameplayRng.IsValid()){return false;}
+    for(const auto& P:Checkpoint.Encounters)
+    {const auto& E=P.Value;if(E.RngPhaseVersion<0||E.RngPhaseVersion>1||!FMath::IsFinite(E.RngLogicTime)||E.RngLogicTime<0||E.RngLogicTime>30){return false;}}
     FString LightingError;
     // Validate before geometry, script, encounter or other checkpoint mutation.
     if(!ValidateSourceLightCheckpoint(Checkpoint.SourceLighting,LightingError)){return false;}
@@ -370,6 +393,10 @@ bool ANativeWadLevel::RestoreCheckpoint(const FWadLevelCheckpoint& Checkpoint)
             return false;
         }
     }
+    FString LegacyIdentity;
+    if(Checkpoint.GameplayRng.Version==0){LegacyIdentity=LegacyLevelRngIdentity(Checkpoint,GetWorld()->URL.Map);}
+    NativeWadGameplayRng::FRestoreTransaction RngRestore(this,Checkpoint.GameplayRng,LegacyIdentity);
+    if(!RngRestore.IsValid()){return false;}
     RestoreSourceDayNightSelection(Checkpoint);
     // Restore recorded geometry before actor state; transient current actors
     // must not clamp or recursively displace the saved floor during this replay.
@@ -550,12 +577,15 @@ bool ANativeWadLevel::RestoreCheckpoint(const FWadLevelCheckpoint& Checkpoint)
     {
         const FWadSavedEncounter& State = Checkpoint.Encounters.FindChecked(Tag);
         Encounter->RestoreBerserkTarget(RestoredEncounters.FindRef(State.BerserkTarget), State.BerserkSeconds, State.BerserkTargetLife);
+        if(State.RngPhaseVersion==1){Encounter->RestoreGameplayRngPhase(State.RngLogicTime,State.bRngHadTarget);}
     }
+    RngRestore.Commit();
     return true;
 }
 
 UNativeWadCheckpoint* ANativeWadPlayer::CaptureWadCheckpoint() const
 {
+    if(!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return nullptr;}
     if(!HasValidCarriedObjectData()){return nullptr;}
     const auto& CheckedBag=GetBagLayout();const auto CheckedItems=GetBagItems();
     if(!CheckedBag.Validate(CheckedItems)||CheckedBag.Encode(CheckedItems).IsEmpty()){return nullptr;}
@@ -573,12 +603,14 @@ UNativeWadCheckpoint* ANativeWadPlayer::CaptureWadCheckpoint() const
     Save->View = GetControlRotation();
     Save->NeedsTime = NeedsTime;
     Save->PlayerOptions = MakeTravelOptions();
+    Save->GameplayRngCacheVersion=1;Save->bGameplayConcealed=bConcealed;
+    Save->GameplayConcealmentWait=Save->bTown?3.0:FMath::Clamp(NextConcealmentRoll-GetWorld()->GetTimeSeconds(),0.0,3.0);
     const FURL SavedOptions(nullptr,*(Save->LevelPackage+TEXT("?")+Save->PlayerOptions),TRAVEL_Absolute);
     if(!NativeWadCarriedObjectState::ValidateOptions(SavedOptions)){return nullptr;}
     if(!NativeWadBagState::ValidateOptions(SavedOptions,NativeWadBagState::CatalogRule)){return nullptr;}
     Save->bItemIdentificationRecorded = bItemIdentificationInitialized;
     Save->IdentifiedItemTypes = IdentifiedItemTypes;
-    if (const UNativeWadTravelState* Travel = GetGameInstance()->GetSubsystem<UNativeWadTravelState>())
+    if (UNativeWadTravelState* Travel = GetGameInstance()->GetSubsystem<UNativeWadTravelState>())
     {
         Save->VisitedLevels = Travel->VisitedLevels;
         Save->CompletedLevels = Travel->CompletedLevels;
@@ -586,7 +618,10 @@ UNativeWadCheckpoint* ANativeWadPlayer::CaptureWadCheckpoint() const
         if (!Save->bTown) { Save->QuestStartCheckpoint = Travel->QuestStartCheckpoint; }
         Save->JournalPages = Travel->JournalPages;
         Save->PlayerNotes = Travel->PlayerNotes.Left(999);
+        Save->TownGameplayRng=Save->bTown?NativeWadGameplayRng::Capture(this):Travel->TownGameplayRng;
+        if(Save->bTown){Travel->TownGameplayRng=Save->TownGameplayRng;}
     }
+    if(Save->bTown){Save->TownGameplayRng=NativeWadGameplayRng::Capture(this);}
     return Save;
 }
 
@@ -684,18 +719,27 @@ void ANativeWadPlayer::RestoreWadCheckpoint()
     }
     else if (!bAborting && !bCharacterSlot) { Save=ReadCheckpoint(Requested); }
     ANativeWadLevel* Level = NativeLevel.Get();
-    if (!Save || Save->LevelPackage != CheckpointMap(*GetWorld()) || Save->bTown != IsInWadTown()
+    if (!Save || !IsValidCheckpoint(Save) || Save->LevelPackage != CheckpointMap(*GetWorld()) || Save->bTown != IsInWadTown()
         || Save->Position.ContainsNaN() || Save->View.ContainsNaN()
         || (!Save->bTown && (!Level || !Level->RestoreCheckpoint(Save->Level))))
     {
         UE_LOG(LogTemp, Error, TEXT("No compatible WAD checkpoint for this map."));
         return;
     }
+    if(Save->bTown&&!NativeWadGameplayRng::Restore(this,Save->TownGameplayRng,Save->LevelPackage+TEXT("|")+Save->PlayerOptions)){return;}
     const FURL SavedURL(nullptr, *(Save->LevelPackage + TEXT("?") + Save->PlayerOptions), TRAVEL_Absolute);
     CarriedItems.Reset();
     CarriedObjectData=FWadCarriedObjectState();
     bCarriedObjectDataInitialized=false;bCarriedObjectDataValid=true;
     ReadTravelOptions(SavedURL);
+    if(Save->GameplayRngCacheVersion==1)
+    {bConcealed=Save->bGameplayConcealed;NextConcealmentRoll=GetWorld()->GetTimeSeconds()+Save->GameplayConcealmentWait;}
+    else
+    {
+        const int32 Threshold=NativeWadRules::ConcealmentThreshold(GetEffectiveAttribute(NativeWadRules::StealthAttribute),GetStatusPower(NativeWadRules::InvisibleStatus)!=0,GetStatusPower(NativeWadRules::TranslucentStatus)!=0);
+        bConcealed=uint32(UNativeWadGameplayRng::StableSeed(TEXT("LegacyConcealment:v1|")+Save->PlayerOptions))%200<uint32(Threshold);
+        NextConcealmentRoll=GetWorld()->GetTimeSeconds()+3.0;
+    }
     if(!SavedURL.GetOption(TEXT("WadDeathTiming="),nullptr)&&bDefeated&&Health==0)
     {
         // Older native defeated checkpoints stored zero before revival primed
@@ -721,6 +765,10 @@ void ANativeWadPlayer::RestoreWadCheckpoint()
     if (Travel)
     {
         Travel->VisitedLevels = Save->VisitedLevels;
+        Travel->TownGameplayRng=Save->bTown?NativeWadGameplayRng::Capture(this):Save->TownGameplayRng;
+        if(Travel->TownGameplayRng.Version==0)
+        {Travel->TownGameplayRng.Version=UNativeWadGameplayRng::CurrentVersion;
+            Travel->TownGameplayRng.RootSeed=UNativeWadGameplayRng::StableSeed(TEXT("NativeWadLegacyRng:v1:Town|")+Save->LevelPackage+TEXT("|")+Save->PlayerOptions);}
         Travel->CompletedLevels = Save->CompletedLevels;
         Travel->Quest = Save->Quest;
         Travel->QuestStartCheckpoint = Save->QuestStartCheckpoint;

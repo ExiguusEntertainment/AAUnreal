@@ -1,4 +1,5 @@
 #include "NativeWadPlayer.h"
+#include "NativeWadGameplayRng.h"
 #include "NativeWadEncounter.h"
 #include "NativeWadLevel.h"
 #include "NativeWadRules.h"
@@ -15,7 +16,7 @@ bool ANativeWadGuardian::StealTreasure(ANativeWadPlayer& Player)
         Player.ShowInteractionMessage(TEXT("Nothing to steal!"));
         return true;
     }
-    const int32 Item = ResolveWadStolenTreasure(GetLookSourceType(), uint16(FMath::Rand32()));
+    const int32 Item = ResolveWadStolenTreasure(GetLookSourceType(), uint16(NativeWadGameplayRng::Draw(this,EWadGameplayRng::Loot)));
     if (Item == 0)
     {
         bWasStolenFrom = true; // The source also records a successful empty search.
@@ -98,8 +99,8 @@ bool ANativeWadPlayer::TryWadThieving()
             return false;
         }
         LastWadThievingTime = Now;
-        if (FMath::RandRange(0, 99) < Skill) { return Victim->StealTreasure(*this); }
-        if (FMath::RandRange(0, 99) * 4 < 120 - Skill)
+        if (NativeWadGameplayRng::Range(this,EWadGameplayRng::Combat,0,99) < Skill) { return Victim->StealTreasure(*this); }
+        if (NativeWadGameplayRng::Range(this,EWadGameplayRng::Combat,0,99) * 4 < 120 - Skill)
         {
             for (TActorIterator<ANativeWadGuardian> Enemy(GetWorld()); Enemy; ++Enemy)
             {
@@ -130,12 +131,12 @@ bool ANativeWadPlayer::TryWadThieving()
         return false;
     }
     LastWadThievingTime = Now;
-    if (FMath::RandRange(0, 99) >= Skill)
+    if (NativeWadGameplayRng::Range(this,EWadGameplayRng::Combat,0,99) >= Skill)
     {
         ShowInteractionMessage(TEXT("You failed to pick the lock"));
         return false;
     }
-    if (Lock == AbsoluteDoorLock && FMath::RandRange(0, 99) != 0)
+    if (Lock == AbsoluteDoorLock && NativeWadGameplayRng::Range(this,EWadGameplayRng::Combat,0,99) != 0)
     {
         ShowInteractionMessage(TEXT("Door appears to have a superior lock"));
         return false;

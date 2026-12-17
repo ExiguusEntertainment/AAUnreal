@@ -1,4 +1,5 @@
 #include "NativeWadReviewPicking.h"
+#include "NativeWadShippingReview.h"
 #include "CoreMinimal.h"
 #include "NativeWadReview.h"
 #include "NativeWadReviewRecoveryPolicy.h"
@@ -2187,6 +2188,8 @@ namespace
         int32 TrapBlockedBefore = 0;
         bool bLevelLink = false;
         bool bSlice = false;
+        bool bSliceTimedPassagePassed = false;
+        bool bDeclaredSliceFixture = false;
         bool bSecondMap = false;
         bool bCampaign = false;
         bool bFreshCampaign = false;
@@ -2651,6 +2654,21 @@ namespace
                 const FString Location = Player ? Player->GetActorLocation().ToString() : TEXT("no player");
                 UE_LOG(LogTemp, Error, TEXT("Native WAD walk review failed at stage %d, point %d (%s): %s"),
                     int32(Stage), NextPoint, *Location, Failure);
+            }
+            NativeWadShippingReview::Complete(Player, Failure);
+            if (bDeclaredSliceFixture && Player)
+            {
+                auto Report=MakeShared<FJsonObject>();
+                Report->SetBoolField(TEXT("passed"),Failure==nullptr);
+                Report->SetStringField(TEXT("failure"),Failure?Failure:TEXT(""));
+                Report->SetNumberField(TEXT("point"),NextPoint);
+                Report->SetNumberField(TEXT("health"),Player->GetHealth());
+                Report->SetNumberField(TEXT("xp"),Player->GetExperience());
+                Report->SetStringField(TEXT("map"),Player->GetWorld()->GetMapName());
+                Report->SetStringField(TEXT("position"),Player->GetActorLocation().ToString());
+                Report->SetStringField(TEXT("scope"),TEXT("Declared Paladin Slice fixture; normal movement, input, resources and combat. No earned campaign or empty-profile character creation claim."));
+                FString Text;FJsonSerializer::Serialize(Report,TJsonWriterFactory<>::Create(&Text));
+                NativeWadPersistenceRetry::SaveText(Text,FPaths::GetPath(Output)/TEXT("SliceRoute.json"));
             }
             UE_LOG(LogTemp, Display, TEXT("Native WAD port review finished"));
             return false;
@@ -13208,7 +13226,12 @@ namespace
                 SendKey(Player, HeldKey.GetValue(), IE_Released);
                 HeldKey.Reset();
             }
-            if (bNamedCampaign&&!bSecondMap&&NextPoint>20&&HandleNamedQuestCombat(Current,Player))
+            // The declared legacy Slice still demonstrates its timed passage
+            // without pausing in the closing corridor. Once clear, respond to
+            // ordinary acquired enemies using the same legal combat/retrace
+            // policy as the campaign, rather than walking through their blows.
+            const bool bSliceCombat = bSliceTimedPassagePassed && Current.URL.HasOption(TEXT("WadSliceFixture"));
+            if ((bNamedCampaign||bSliceCombat)&&!bSecondMap&&NextPoint>20&&HandleNamedQuestCombat(Current,Player))
             { SliceProgressTime=Current.GetTimeSeconds();return true; }
             const TConstArrayView<FSliceStep> Route = bSecondMap ? MakeArrayView(L151Route) : MakeArrayView(SliceRoute);
             if (!Route.IsValidIndex(NextPoint))
@@ -13575,6 +13598,7 @@ namespace
                     return Finish(&Player, TEXT("the opened timed door still blocked the player capsule"));
                 }
                 UE_LOG(LogTemp, Display, TEXT("Verified the imported pressure plate holds all three doors open with clear collision."));
+                bSliceTimedPassagePassed = true;
                 bDone = true;
                 break;
             case EAction::GateOpen:
@@ -15451,7 +15475,8 @@ namespace
             if (bCharacterReload)
             {
                 if (!Player.HasRestoredWadCheckpoint()) { return true; }
-                if (Player.GetCharacterClass() != Mage || Player.GetCharacterLevel() != 2 || !Player.HasFeatherfall())
+                const int32 ExpectedLevel = NativeWadShippingReview::IsActive() ? 1 : 2;
+                if (Player.GetCharacterClass() != Mage || Player.GetCharacterLevel() != ExpectedLevel || !Player.HasFeatherfall())
                 {
                     return Finish(&Player, TEXT("the Mage, level, or active spell failed to reload"));
                 }
@@ -15569,16 +15594,17 @@ namespace
                     if (!CaptureTownFrame(TEXT("mage-active-feather-fall"),Saved)) { return true; }
                     if (!Saved) { return Finish(&Player,TEXT("original Mage spell HUD could not be captured")); }
                 }
-                Player.AwardExperience(FirstLevelThreshold);
+                if (!NativeWadShippingReview::IsActive()) { Player.AwardExperience(FirstLevelThreshold); }
                 ++NextPoint;
                 return true;
             case 12:
                 if (!Player.GetCharacterMovement()->IsMovingOnGround()) { return true; }
-                if (Player.GetCharacterLevel() != 2 || !Player.SaveWadCheckpoint(Slot))
+                if (Player.GetCharacterLevel() != (NativeWadShippingReview::IsActive()?1:2) || !Player.SaveWadCheckpoint(Slot))
                 {
                     return Finish(&Player, TEXT("Mage advancement failed to save"));
                 }
-                UE_LOG(LogTemp, Display, TEXT("Verified named Mage selection, quest arrival and Feather Fall; advancement here is a controlled supplied-threshold fixture."));
+                UE_LOG(LogTemp, Display, TEXT("Verified named Mage selection, quest arrival and Feather Fall; %s."),
+                    NativeWadShippingReview::IsActive()?TEXT("Shipping rehearsal preserves the earned level"):TEXT("advancement here is a controlled supplied-threshold fixture"));
                 return Finish(&Player);
             }
             ++NextPoint;
@@ -20003,6 +20029,7 @@ bool StartNativeWadWalkReview(UWorld* World, const FString& OutputPath, int32 Im
     Review->StartTime = FPlatformTime::Seconds();
     Review->Size = ImageSize;
     Review->bLevelLink = bLevelLink;
+    Review->bDeclaredSliceFixture = bSlice;
     Review->bSlice = bSlice || bSecondMap || bCampaign;
     Review->bSecondMap = bSecondMap;
     Review->bCampaign = bCampaign;

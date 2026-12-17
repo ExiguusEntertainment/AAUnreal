@@ -3,6 +3,7 @@
 #include "NativeWadAmbient.h"
 #include "NativeWadArt.h"
 #include "NativeWadArtEditor.h"
+#include "NativeWadReservedPalette.h"
 #include "NativeWadSpriteLighting.h"
 #include "Misc/OutputDevice.h"
 #include "UObject/Linker.h"
@@ -115,7 +116,9 @@ struct FAAWadNativeImport;
 bool ConfigureNativeWadEffectTranslucency(UMaterial& Material,bool& bChanged,bool bApply)
 {
     bChanged=false;
-    auto* Emissive=Cast<UMaterialExpressionMultiply>(Material.GetEditorOnlyData()->EmissiveColor.Expression);
+    auto* Emission=Material.GetEditorOnlyData()->EmissiveColor.Expression;UTexture2D* ReservedColor=nullptr;
+    if(NativeWadReservedPalette::IsKnownGraph(Material,ReservedColor)){Emission=CastChecked<UMaterialExpressionCustom>(Emission)->Inputs[0].Input.Expression;}
+    auto* Emissive=Cast<UMaterialExpressionMultiply>(Emission);
     auto* Sample=Emissive?Cast<UMaterialExpressionTextureSample>(Emissive->A.Expression):nullptr;
     if(!Sample||Material.GetShadingModels()!=FMaterialShadingModelField(MSM_Unlit)||!Material.TwoSided){return false;}
     if(Material.BlendMode==BLEND_Translucent)

@@ -1,4 +1,5 @@
 #include "NativeWadTown.h"
+#include "NativeWadGameplayRng.h"
 #include "NativeWadTextPalette.h"
 #include "NativeWadTownLedger.h"
 #include "Misc/CommandLine.h"
@@ -527,6 +528,7 @@ bool ANativeWadPlayer::CanChooseWadClass() const
 
 bool ANativeWadPlayer::ChooseWadClass(int32 Index)
 {
+    if(!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return false;}
     using namespace NativeWadRules;
     if (Index < 0 || Index >= UE_ARRAY_COUNT(CharacterClasses) || !CanChooseWadClass())
     {
@@ -542,7 +544,7 @@ bool ANativeWadPlayer::ChooseWadClass(int32 Index)
     TArray<int32> StarterItems=Catalog->StartingEquipment[Index].Items;
     StarterItems.Add(StartingWaterGourd);
     for(int32 FoodIndex=0;FoodIndex<5;++FoodIndex)
-    {StarterItems.Add(StartingFoods[FMath::RandHelper(UE_ARRAY_COUNT(StartingFoods))]);}
+    {StarterItems.Add(StartingFoods[NativeWadGameplayRng::Range(this,EWadGameplayRng::Character,0,UE_ARRAY_COUNT(StartingFoods)-1)]);}
     StarterItems.Add(NativeWadIdentification::AllScroll);
     FWadCarriedObjectState StarterData=CarriedObjectData;
     for(int32 Type:StarterItems){if(!StarterData.Append(Type)){return false;}}

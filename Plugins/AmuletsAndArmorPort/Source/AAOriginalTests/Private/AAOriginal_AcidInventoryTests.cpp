@@ -1,4 +1,5 @@
 #include "Misc/AutomationTest.h"
+#include "NativeWadGameplayRngFixture.h"
 #include "Misc/ScopeExit.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
@@ -21,9 +22,9 @@ namespace
     };
     int32 BranchSeed(bool Equipped)
     {
-        for(int32 Seed=1;Seed<1000;++Seed)
-        { FMath::RandInit(Seed);const int32 ChanceDraw=FMath::Rand();(void)ChanceDraw;if((FMath::Rand()%2==1)==Equipped) { return Seed; } }
-        return 0;
+        // V1 seed 1: chance25, stored; seed3: chance34, equipped.
+        // Both damage fixtures guarantee chance100. No gameplay retry/search.
+        return Equipped?3:1;
     }
 }
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalAcidStoredDestruction,"AAOriginal.WAD.Gameplay.AcidStoredDestruction",
@@ -32,7 +33,7 @@ bool FAAOriginalAcidStoredDestruction::RunTest(const FString&)
 {
     FAcidInventoryFixture F;if(!F.Player) { return false; }
     TestTrue(TEXT("A physical page may be held independently of its stack"),F.Player->TakeInventoryItem(4));
-    FMath::RandInit(BranchSeed(false));
+    if(!TestTrue(TEXT("Select actual Combat stream for deterministic branch fixture"),NativeWadGameplayRngFixture::Seed(*F.Player,EWadGameplayRng::Combat,BranchSeed(false)))){return false;}
     F.Player->ReceiveTypedHit(5000,NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Acid));
     const auto& Items=F.Player->GetCarriedItems();
     TestEqual(TEXT("Guaranteed source acid chance destroys exactly one physical stack unit"),Items.Num(),4);
@@ -48,12 +49,12 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalAcidEquipmentDestruction,"AAOriginal
 bool FAAOriginalAcidEquipmentDestruction::RunTest(const FString&)
 {
     FAcidInventoryFixture F(TEXT("200,800"),0);if(!F.Player) { return false; }
-    FMath::RandInit(BranchSeed(true));
+    if(!TestTrue(TEXT("Select actual Combat stream for deterministic branch fixture"),NativeWadGameplayRngFixture::Seed(*F.Player,EWadGameplayRng::Combat,BranchSeed(true)))){return false;}
     F.Player->ReceiveTypedHit(5000,NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Acid));
     TestEqual(TEXT("Equipped branch destroys the ready item"),F.Player->GetReadyItem(),0);
     TestEqual(TEXT("An unrelated stored unit survives equipped destruction"),F.Player->GetCarriedItems().Num(),1);
     TestEqual(TEXT("Survivor is the original potion"),F.Player->GetCarriedItems()[0],800);
-    FAcidInventoryFixture Empty(TEXT("800"));FMath::RandInit(BranchSeed(true));
+    FAcidInventoryFixture Empty(TEXT("800"));if(!TestTrue(TEXT("Select actual Combat stream for deterministic branch fixture"),NativeWadGameplayRngFixture::Seed(*Empty.Player,EWadGameplayRng::Combat,BranchSeed(true)))){return false;}
     Empty.Player->ReceiveTypedHit(5000,NativeWadRules::DamageFlag(NativeWadRules::EProjectileDamage::Acid));
     TestEqual(TEXT("Empty chosen equipment branch never falls back to stored inventory"),Empty.Player->GetCarriedItems().Num(),1);
     return true;

@@ -1,4 +1,6 @@
 #include "NativeWadSpriteLighting.h"
+#include "NativeWadGameplayRng.h"
+#include "NativeWadCreatureFlight.h"
 #include "NativeWadForces.h"
 #include "NativeWadImpact.h"
 #include "NativeWadSpellFeedback.h"
@@ -348,6 +350,7 @@ void FWadEncounterProfile::ApplySourceRules()
 void ANativeWadGuardian::Configure(UStaticMesh* Plane, UMaterialInterface* Standing, UMaterialInterface* Downed,
     UMaterialInterface* Attacking, UMaterialInterface* Hurt, UMaterialInterface* Bolt, const FWadEncounterProfile& InProfile)
 {
+    NativeWadCreatureFlight::ResetMovement(*GetCharacterMovement());
     SetSprite(*Sprite, Plane, Standing, 0.58);
     StandingMaterial = Standing;
     DownedMaterial = Downed;
@@ -365,6 +368,7 @@ void ANativeWadGuardian::Configure(UStaticMesh* Plane, UMaterialInterface* Stand
     }
     GetCharacterMovement()->MaxWalkSpeed = Profile.WalkSpeed;
     GetCharacterMovement()->MaxFlySpeed = SourceFlightSpeed(Profile);
+    NativeWadCreatureFlight::ConfigureMovement(*GetCharacterMovement(),Profile,SlowSeconds>0,EarthboundSeconds>0,Health<Profile.RetreatHealth);
     if (Profile.bCanFly) { GetCharacterMovement()->SetMovementMode(MOVE_Flying); }
     else if (Profile.SourceType==33787 || Profile.SourceType==46075 || Profile.SourceType==16368 || Profile.SourceType==24560
         || Profile.SourceType==33803 || Profile.SourceType==37886 || Profile.SourceType==54268) { GetCharacterMovement()->SetMovementMode(MOVE_Walking); }
@@ -386,6 +390,7 @@ void ANativeWadGuardian::BeginPlay()
     GetCharacterMovement()->MaxWalkSpeed = Profile.WalkSpeed;
     GetCharacterMovement()->MaxFlySpeed = SourceFlightSpeed(Profile);
     Health = Profile.MaxHealth;
+    NativeWadCreatureFlight::ConfigureMovement(*GetCharacterMovement(),Profile,SlowSeconds>0,EarthboundSeconds>0,Health<Profile.RetreatHealth);
     if (Profile.bCanFly) { GetCharacterMovement()->SetMovementMode(MOVE_Flying); }
     else if (Profile.SourceType==33787 || Profile.SourceType==46075 || Profile.SourceType==16368 || Profile.SourceType==24560
         || Profile.SourceType==33803 || Profile.SourceType==37886 || Profile.SourceType==54268) { GetCharacterMovement()->SetMovementMode(MOVE_Walking); }
@@ -478,6 +483,7 @@ void ANativeWadGuardian::Tick(float DeltaSeconds)
     Super::Tick(DeltaSeconds);
     FacePlayer(*Sprite);
     NativeWadSpriteLighting::Apply(*Sprite,GetLookSourceType());
+    if(!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return;}
     if (Profile.RailStart != Profile.RailEnd)
     {
         TickRailHazard(DeltaSeconds);
@@ -538,7 +544,7 @@ void ANativeWadGuardian::Tick(float DeltaSeconds)
     BerserkSeconds = FMath::Max(0.0, BerserkSeconds - DeltaSeconds);
     ANativeWadGuardian* Enemy = BerserkTarget.Get();
     if (Enemy && (Enemy->IsDefeated() || Enemy->IsHidden() || Enemy->GetCreatureLife() != BerserkTargetLife
-        || (BerserkSeconds == 0.0 && Updates > 0 && FMath::RandRange(0, 65535) % 100 >= Profile.ChanceContinueAttack)))
+        || (BerserkSeconds == 0.0 && Updates > 0 && NativeWadGameplayRng::Range(this,EWadGameplayRng::AI,0,65535) % 100 >= Profile.ChanceContinueAttack)))
     {
         ClearBerserkTarget();
         Enemy = nullptr;
@@ -611,7 +617,8 @@ void ANativeWadGuardian::Tick(float DeltaSeconds)
     {
         const FVector Direction = bRetreat || bCloseRetreat ? -TowardPlayer : TowardPlayer;
         if ((!Profile.bDipper || CanMoveOnLiquid(Direction, DeltaSeconds))
-            &&CanTakeSourceGroundStep(GetActorLocation(),GetActorLocation()+Direction*FMath::Max(1.0f,Profile.WalkSpeed*DeltaSeconds))) { AddMovementInput(Direction, 1.0f, true); }
+            &&CanTakeSourceGroundStep(GetActorLocation(),GetActorLocation()+Direction*FMath::Max(1.0f,Profile.WalkSpeed*DeltaSeconds)))
+        {if(!NativeWadCreatureFlight::Move(*this,*Target,Direction,Updates,SlowSeconds>0,bRetreat||bCloseRetreat).Guided){AddMovementInput(Direction,1.0f,true);}}
         else { GetCharacterMovement()->StopMovementImmediately(); ConsumeMovementInputVector(); }
     }
     if (Updates == 0)
@@ -783,6 +790,7 @@ bool ANativeWadGuardian::TakeMeleeHit(ANativeWadPlayer& Player, int32 Damage)
 
 bool ANativeWadGuardian::TakeHit(int32 Damage, ANativeWadPlayer* Credit, uint8 DamageMask)
 {
+    if(!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return false;}
     if (IsDefeated() || Damage <= 0 || DamageMask == 0 || Profile.RailStart != Profile.RailEnd)
     {
         return false;
@@ -806,7 +814,7 @@ bool ANativeWadGuardian::TakeHit(int32 Damage, ANativeWadPlayer* Credit, uint8 D
                 && (!CanSeeTarget(*Previous) || Distance < FVector::DistSquared2D(GetActorLocation(), Previous->GetActorLocation()))));
             bHasTarget = false;
             HitTime = 0.0;
-            if (bCandidatePreferred && FMath::RandRange(0, 65535) % 100 < Profile.ChanceAttackCreature)
+            if (bCandidatePreferred && NativeWadGameplayRng::Range(this,EWadGameplayRng::AI,0,65535) % 100 < Profile.ChanceAttackCreature)
             { RestoreBerserkTarget(Closest, 10.0, Closest->GetCreatureLife()); }
             else if (BerserkTarget.IsValid()) { BerserkSeconds = 10.0; }
             return true;
@@ -815,7 +823,7 @@ bool ANativeWadGuardian::TakeHit(int32 Damage, ANativeWadPlayer* Credit, uint8 D
             || (DamageMask == SpecialDamageFlag(ESpecialDamage::Earthbind) && Profile.bCanFly))
         {
             // CRELOGIC.C uses an absolute deadline; CLIENT.C resets SyncTime to 1 when loading a map.
-            const double Remaining = FMath::Max(0.0, (FMath::RandRange(0, 65535) + 2100.0) / TicksPerSecond - GetWorld()->GetTimeSeconds());
+            const double Remaining = FMath::Max(0.0, (NativeWadGameplayRng::Range(this,EWadGameplayRng::AI,0,65535) + 2100.0) / TicksPerSecond - GetWorld()->GetTimeSeconds());
             if (DamageMask == SpecialDamageFlag(ESpecialDamage::Slow)) { SlowSeconds = Remaining; }
             else { EarthboundSeconds = Remaining; }
             ApplyControlMovement();
@@ -827,7 +835,7 @@ bool ANativeWadGuardian::TakeHit(int32 Damage, ANativeWadPlayer* Credit, uint8 D
             ClearBerserkTarget();
             bHasTarget = false;
             HitTime = 0.0;
-            SetActorRotation(FRotator(0.0, FMath::FRand() * 360.0, 0.0));
+            SetActorRotation(FRotator(0.0, NativeWadGameplayRng::Range(this,EWadGameplayRng::AI,0,65535) * (360.0/65536.0), 0.0));
             GetCharacterMovement()->StopMovementImmediately();
             ConsumeMovementInputVector();
             return true;
@@ -900,9 +908,9 @@ void ANativeWadGuardian::DropDefeatTreasure()
     const TActorIterator<ANativeWadLevel> Level(GetWorld());
     if (!Level) { return; } // Isolated combat fixtures can run without a native map.
     const UNativeWadHudData* Catalog = UNativeWadHudData::LoadCatalog();
-    const int32 OffsetX = uint16(FMath::Rand32()) % 6 - 3;
-    const int32 OffsetY = uint16(FMath::Rand32()) % 6 - 3;
-    const uint16 TreasureRoll = uint16(FMath::Rand32());
+    const int32 OffsetX = uint16(NativeWadGameplayRng::Draw(this,EWadGameplayRng::Loot)) % 6 - 3;
+    const int32 OffsetY = uint16(NativeWadGameplayRng::Draw(this,EWadGameplayRng::Loot)) % 6 - 3;
+    const uint16 TreasureRoll = uint16(NativeWadGameplayRng::Draw(this,EWadGameplayRng::Loot));
     const TArray<FWadCreatureTreasure> Drops = bWasStolenFrom ? ResolveWadTreasureAfterTheft(SourceType)
         : ResolveWadUnstolenTreasure(SourceType,TreasureRoll);
     for (const auto& DropData : Drops)
@@ -974,6 +982,7 @@ void ANativeWadGuardian::ApplyControlMovement()
         if (EarthboundSeconds == 0.0 && !Movement->IsFlying()) { Movement->SetMovementMode(MOVE_Flying); }
         else if (EarthboundSeconds > 0.0 && Movement->IsFlying()) { Movement->SetMovementMode(MOVE_Falling); }
     }
+    NativeWadCreatureFlight::ConfigureMovement(*Movement,Profile,SlowSeconds>0,EarthboundSeconds>0,Health<Profile.RetreatHealth);
 }
 
 void ANativeWadGuardian::RestoreControlEffects(double Slow, double Earthbound)
@@ -989,6 +998,11 @@ void ANativeWadGuardian::ClearBerserkTarget()
     BerserkSeconds = 0.0;
     BerserkTargetLife = 0;
     HitTime = 0.0;
+}
+
+void ANativeWadGuardian::RestoreGameplayRngPhase(double Phase,bool HadTarget)
+{
+    LogicTime=Phase;bHasTarget=HadTarget;
 }
 
 void ANativeWadGuardian::RestoreBerserkTarget(ANativeWadGuardian* Target, double Seconds, int32 TargetLife)
@@ -1028,6 +1042,7 @@ void ANativeWadGuardian::ResetForGenerator()
     SlowSeconds = EarthboundSeconds = 0.0;
     GetCharacterMovement()->MaxWalkSpeed = Profile.WalkSpeed;
     GetCharacterMovement()->MaxFlySpeed = SourceFlightSpeed(Profile);
+    NativeWadCreatureFlight::ConfigureMovement(*GetCharacterMovement(),Profile,false,false,false);
     MeleeDelay = BoltDelay = 5;
     HitTime = HurtUntil = AttackPoseUntil = LogicTime = 0.0;
     DipperTime = 0.0;

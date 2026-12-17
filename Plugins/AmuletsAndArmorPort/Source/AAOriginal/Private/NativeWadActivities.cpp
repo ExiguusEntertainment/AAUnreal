@@ -1,4 +1,5 @@
 #include "NativeWadLevel.h"
+#include "NativeWadGameplayRng.h"
 #include "NativeWadAmbient.h"
 #include "NativeWadAreaSound.h"
 
@@ -421,7 +422,7 @@ void ANativeWadLevel::ActivateCreatureGenerator(int32 Id)
         FWadCreatureGeneratorState* State = CreatureGeneratorStates.Find(Id);
         if (!State)
         {
-            const float Delay = Generator->Interval + FMath::RandHelper(Generator->RandomInterval);
+            const float Delay = Generator->Interval + NativeWadGameplayRng::Range(this,EWadGameplayRng::World,FString::Printf(TEXT("Generator:%d"),Id),0,FMath::Max(0,Generator->RandomInterval-1));
             State = &CreatureGeneratorStates.Add(Id, {0, Delay});
         }
         State->bPaused = false;
@@ -477,7 +478,7 @@ void ANativeWadLevel::TickCreatureGenerators(float DeltaSeconds)
         {
             continue;
         }
-        State.Remaining = Generator.Interval + FMath::RandHelper(Generator.RandomInterval);
+        State.Remaining = Generator.Interval + NativeWadGameplayRng::Range(this,EWadGameplayRng::World,FString::Printf(TEXT("Generator:%d"),Id),0,FMath::Max(0,Generator.RandomInterval-1));
         if (Generator.Pickups.IsValidIndex(State.Released))
         {
             int32 Active = 0;

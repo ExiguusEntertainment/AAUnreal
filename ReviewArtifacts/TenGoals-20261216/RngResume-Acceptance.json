@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "scope": "Independent native process restores immutable versioned gameplay stream state and repeats actual melee damage/critical, Confuse heading and death loot despite 1000 cosmetic draws.",
+  "save_sha256": "1cbda7b35871d83de4d2878ab859686ce44332f96dfb142ab1fbf1c140b3cf57",
+  "expected": "damage:169|critical:0|ai:-69.51599121|loot:102/0/121.0000/0.0000",
+  "replay_log_sha256": "cabd37c46370b16d81ab531f5ed472a3e282a1b831952d0a8679b59ac415162e",
+  "test": "AAOriginal.WAD.Gameplay.GameplayRngPersistence"
+}

@@ -1485,6 +1485,17 @@ bool FAAOriginalFlyingCreature::RunTest(const FString& Parameters)
     UWorld* World = UWorld::CreateWorld(EWorldType::Game, false);
     if (!TestNotNull(TEXT("World for flying creature pursuit"), World)) { return false; }
     ON_SCOPE_EXIT { World->DestroyWorld(false); };
+    // Flying height guidance now sweeps independently of horizontal input and
+    // requires the same source floor/ceiling bounds as a real imported world.
+    auto* Level=World->SpawnActor<ANativeWadLevel>();
+    if(!TestNotNull(TEXT("Source level for real flying height guidance"),Level)){return false;}
+    auto* Sectors=FindFProperty<FArrayProperty>(ANativeWadLevel::StaticClass(),TEXT("Sectors"));
+    if(!TestNotNull(TEXT("Source sector metadata"),Sectors)){return false;}
+    auto& Sector=Sectors->ContainerPtrToValuePtr<TArray<FAAWadNativeSector>>(Level)->AddDefaulted_GetRef();
+    Sector.RepairedBoundaryPoints={{-1000,-1000},{1000,-1000},{1000,-1000},{1000,1000},{1000,1000},{-1000,1000},{-1000,1000},{-1000,-1000}};
+    Sector.Floor=NewObject<UStaticMeshComponent>(Level);Sector.Ceiling=NewObject<UStaticMeshComponent>(Level);
+    for(auto* Surface:{Sector.Floor.Get(),Sector.Ceiling.Get()}){Surface->SetupAttachment(Level->GetRootComponent());Surface->RegisterComponent();}
+    Sector.Ceiling->SetRelativeLocation(FVector(0,0,500));Level->SetSectorFloorZ(0,-100);
     ANativeWadPlayer* Player = World->SpawnActor<ANativeWadPlayer>(FVector(300, 0, 200), FRotator::ZeroRotator);
     APlayerController* Controller = World->SpawnActor<APlayerController>();
     ANativeWadGuardian* Creature = World->SpawnActor<ANativeWadGuardian>();
@@ -1494,6 +1505,7 @@ bool FAAOriginalFlyingCreature::RunTest(const FString& Parameters)
     Controller->Possess(Player);
     FWadEncounterProfile Profile;
     Profile.SourceType = 1023;
+    Profile.UpdateTicks = 7;
     Profile.MaxHealth = 5000;
     Profile.WalkSpeed = 105;
     Profile.BoltDamage = 0;

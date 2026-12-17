@@ -1,4 +1,5 @@
 #include "Misc/AutomationTest.h"
+#include "NativeWadGameplayRngFixture.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Misc/ScopeExit.h"
@@ -182,19 +183,19 @@ bool FAAOriginalBossCreatureTargeting::RunTest(const FString&)
             auto* Boss = SpawnBoss(*World,Type,Legacy); if (!Boss) { return false; }
             const auto Profile = Boss->GetEncounterProfile();
             // Declared deterministic branch fixtures; no claim about original
-            // global RNG interleaving. Each expected draw is replayed unchanged.
+            // cosmetic RNG interleaving. Replay the authoritative actor AI seed.
             int32 Acquired=0, Refused=0, Continued=0, Released=0;
             for (int32 Seed=1;Seed<=64;++Seed)
             {
                 Boss->RestoreBerserkTarget(nullptr,0,0);
-                FMath::RandInit(Seed); const int32 Draw=FMath::RandRange(0,65535)%100;
-                FMath::RandInit(Seed);
+                FRandomStream ExpectedRoll(Seed); const int32 Draw=NativeWadGameplayRngFixture::ReferenceRange(ExpectedRoll,0,65535)%100;
+                if(!TestTrue(TEXT("Select actual AI stream for deterministic branch fixture"),NativeWadGameplayRngFixture::Seed(*Boss,EWadGameplayRng::AI,Seed))){return false;}
                 Boss->TakeHit(1,nullptr,NativeWadRules::SpecialDamageFlag(NativeWadRules::ESpecialDamage::Berserk));
                 const bool Expected=Draw<Profile.ChanceAttackCreature;
                 TestEqual(TEXT("Real berserk application uses source acquisition threshold"),Boss->GetBerserkTarget()==Target,Expected);
                 Acquired+=Expected;Refused+=!Expected;
                 Boss->RestoreBerserkTarget(Target,0,Target->GetCreatureLife());
-                FMath::RandInit(Seed);
+                if(!TestTrue(TEXT("Select actual AI stream for deterministic branch fixture"),NativeWadGameplayRngFixture::Seed(*Boss,EWadGameplayRng::AI,Seed))){return false;}
                 Boss->Tick(float(Profile.UpdateTicks+(Profile.UpdateTicks>>1))/70.0f+0.00001f);
                 const bool Keep=Draw<Profile.ChanceContinueAttack;
                 TestEqual(TEXT("Real expired berserk uses source continuation threshold"),Boss->GetBerserkTarget()==Target,Keep);

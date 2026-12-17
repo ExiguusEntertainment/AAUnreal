@@ -1,4 +1,5 @@
 #include "NativeWadArt.h"
+#include "NativeWadReservedPalette.h"
 #include "Engine/Texture2D.h"
 #include "TextureResource.h"
 #include "Misc/FileHelper.h"
@@ -90,11 +91,14 @@ namespace NativeWadArt
         if(!Data||!Material->GetShadingModels().HasOnlyShadingModel(MSM_Unlit)
             ||Data->WorldPositionOffset.Expression||Data->PixelDepthOffset.Expression){return nullptr;}
         for(const auto& UV:Data->CustomizedUVs){if(UV.Expression){return nullptr;}}
+        UTexture2D* ReservedColor=nullptr;
+        const bool KnownReserved=NativeWadReservedPalette::IsKnownGraph(*Material,ReservedColor);
         UMaterialExpressionTextureSample* Sample=nullptr;
         for(const auto& E:Material->GetExpressionCollection().Expressions)
         {
             auto* Candidate=Cast<UMaterialExpressionTextureSample>(E);
             if(!Candidate){continue;}
+            if(KnownReserved&&Candidate->Texture!=ReservedColor){continue;}
             if(Sample||Candidate->IsA<UMaterialExpressionTextureSampleParameter2D>()){return nullptr;}
             Sample=Candidate;
         }
@@ -142,6 +146,57 @@ namespace NativeWadArt
         if(!FFileHelper::LoadFileToArray(Game,*(Root/TEXT("GAME.PAL")))){return false;}
         if(Domain==EWadArtPalette::WorldStandard&&!FFileHelper::LoadFileToArray(View,*(Root/TEXT("VIEW00.PAL")))){return false;}
         return DecodePalette(Game,View,Domain,Out);
+    }
+    bool DecodeSpriteIndices(TConstArrayView<uint8> Resource,FWadIndexedMipChain& Out)
+    {
+        if(Resource.Num()<4){return false;}
+        const FIntPoint Size(Word(Resource,2),Word(Resource,0));
+        const int64 Start=4+int64(Size.X)*4;
+        if(Size.X<1||Size.X>4096||Size.Y<1||Size.Y>256||Start>Resource.Num()){return false;}
+        FWadIndexedMipChain Parsed;Parsed.OriginalSize=Size;
+        auto& Mip=Parsed.Mips.AddDefaulted_GetRef();Mip.Size=Size;Mip.Indices.SetNumZeroed(Size.X*Size.Y);
+        for(int32 X=0;X<Size.X;++X)
+        {
+            const int32 At=4+X*4,Top=Resource[At+2],Bottom=Resource[At+3];
+            if(Top==255&&Bottom==255){continue;}
+            const int32 Offset=Word(Resource,At);
+            if(Top>Bottom||Bottom>=Size.Y||Offset<Start||int64(Offset)+Bottom-Top>=Resource.Num()){return false;}
+            for(int32 Y=Top;Y<=Bottom;++Y){Mip.Indices[Y*Size.X+X]=Resource[Offset+Y-Top];}
+        }
+        Out=MoveTemp(Parsed);return true;
+    }
+    FColor ReservedMaskPixel(uint8 Raw,bool Zero,TConstArrayView<uint8> Table)
+    {
+        if((!Table.IsEmpty()&&Table.Num()!=256)||(Zero&&Raw==0)){return FColor(0,0,0,0);}
+        const uint8 I=Table.IsEmpty()?Raw:Table[Raw];
+        if(I<224){return FColor(0,0,0,255);}
+        uint8 Role=0,Phase=0;
+        if(I>=226&&I<=233){Role=1;Phase=I-226;}
+        else if(I>=234&&I<=236){Role=2;Phase=I-234;}
+        else if(I>=237&&I<=238){Role=3;Phase=I-237;}
+        else if(I>=239&&I<=240){Role=4;Phase=I-239;}
+        else if(I==241){Role=5;}
+        else if(I==242){Role=6;}
+        else if(I==243){Role=7;}
+        else if(I>=244&&I<=246){Role=I==245?9:8;Phase=I-244;}
+        else if(I>=247&&I<=254){Role=10+I-247;}
+        return FColor(255,Role,Phase,255);
+    }
+    bool BuildReservedMasks(const FWadIndexedMipChain& Source,bool Zero,TConstArrayView<uint8> Table,
+        TArray<TArray<FColor>>& Out,int64& ReservedPixels)
+    {
+        if(Source.Mips.IsEmpty()||Source.Mips.Num()>AuthoredMipLevels||Source.OriginalSize.X<1||Source.OriginalSize.Y<1
+            ||Source.OriginalSize.X>4096||Source.OriginalSize.Y>4096||(!Table.IsEmpty()&&Table.Num()!=256)){return false;}
+        TArray<TArray<FColor>> Parsed;int64 Count=0;
+        for(int32 L=0;L<Source.UploadMipCount();++L)
+        {
+            const auto& Mip=Source.Mips[L];
+            if(Mip.Size!=FIntPoint(Source.OriginalSize.X>>L,Source.OriginalSize.Y>>L)
+                ||int64(Mip.Size.X)*Mip.Size.Y!=Mip.Indices.Num()){return false;}
+            auto& Pixels=Parsed.AddDefaulted_GetRef();Pixels.Reserve(Mip.Indices.Num());
+            for(uint8 I:Mip.Indices){const auto P=ReservedMaskPixel(I,Zero,Table);Pixels.Add(P);Count+=P.R!=0;}
+        }
+        if(Parsed.IsEmpty()){return false;}Out=MoveTemp(Parsed);ReservedPixels=Count;return true;
     }
     bool DecodeSurfaceMips(TConstArrayView<uint8> Resource,FWadIndexedMipChain& Out)
     {

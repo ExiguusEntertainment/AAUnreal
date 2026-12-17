@@ -1,4 +1,5 @@
 #include "NativeWadSourcePickingReview.h"
+#include "NativeWadShippingReview.h"
 #include "NativeWadPicking.h"
 #include "NativeWadArt.h"
 #include "NativeWadBillboard.h"
@@ -125,6 +126,7 @@ struct FPickingReview
         Proof->SetBoolField(TEXT("passed"),EndingError.IsEmpty());Proof->SetStringField(TEXT("error"),EndingError);
         Proof->SetStringField(TEXT("scope"),TEXT("Declared isolated original-CPC fixture. Temporary sprites, wall, visibility/collision/ticking and camera are restored/removed; collected fixture ownership is removed. No earned campaign proof or save writes."));
         FString Text;FJsonSerializer::Serialize(Proof.ToSharedRef(),TJsonWriterFactory<>::Create(&Text));FFileHelper::SaveStringToFile(Text,*FPaths::ChangeExtension(Output,TEXT("json")));
+        NativeWadShippingReview::Complete(Player.Get(),EndingError.IsEmpty()?nullptr:*EndingError);
         if(!EndingError.IsEmpty()){UE_LOG(LogTemp,Error,TEXT("Source picking review failed at %d: %s"),Step,*EndingError);}UE_LOG(LogTemp,Display,TEXT("Native WAD port review finished"));return false;
     }
     void Point(const TCHAR* Name,FVector2D P)

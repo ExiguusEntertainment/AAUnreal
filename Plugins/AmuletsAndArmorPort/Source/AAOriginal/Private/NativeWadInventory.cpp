@@ -2,6 +2,7 @@
 #include "NativeWadItemFeedback.h"
 #include "NativeWadDeathDrops.h"
 #include "NativeWadPlayer.h"
+#include "NativeWadWeaponAudio.h"
 
 #include "Algo/Find.h"
 #include "Engine/Canvas.h"
@@ -737,6 +738,7 @@ void ANativeWadPlayer::FireCrossbow()
     Bolt->SetDamageType(Ammo.Effect);
     const int32 FrameSpeed = 40000 + FMath::Clamp(GetEffectiveAttribute(SpeedAttribute), 0, 100) * 1100;
     NextMeleeTime = Now + FMath::DivideAndRoundUp(CrossbowFrames * 65536, FrameSpeed) / TicksPerSecond;
+    NativeWadWeaponAudio::AttackStarted(*this);
     ShowInteractionMessage(TEXT("Fired a crossbow bolt."));
     UE_LOG(LogTemp, Display, TEXT("Fired WAD crossbow missile %d. %s bolts remaining: %d."),
         Ammo.Missile, Ammo.Name, GetAmmoCount(SelectedAmmo));

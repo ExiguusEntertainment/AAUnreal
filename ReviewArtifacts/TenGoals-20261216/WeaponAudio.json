@@ -1,0 +1,244 @@
+{
+  "passed": true,
+  "applied": true,
+  "other_catalog_fields_exact": true,
+  "saved": true,
+  "required": 29,
+  "missing_before": 29,
+  "artist_overrides_preserved": 0,
+  "samples": [
+    {
+      "sound": 4000,
+      "source_pcm_sha1": "07CF97AE77F166F31EFD95B1FFD6865E2917E577",
+      "saved_pcm_sha1": "07CF97AE77F166F31EFD95B1FFD6865E2917E577",
+      "source_bytes": 3653,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4001,
+      "source_pcm_sha1": "ED41F98558D7764B751220A07C33EF1B5D5FBA71",
+      "saved_pcm_sha1": "ED41F98558D7764B751220A07C33EF1B5D5FBA71",
+      "source_bytes": 3886,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4002,
+      "source_pcm_sha1": "11BEA414DA30D1B570D024A2090340B19A980B8E",
+      "saved_pcm_sha1": "11BEA414DA30D1B570D024A2090340B19A980B8E",
+      "source_bytes": 4163,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4003,
+      "source_pcm_sha1": "24DCF16A58DE71F8EE94B12709E7474AE42C7DC3",
+      "saved_pcm_sha1": "24DCF16A58DE71F8EE94B12709E7474AE42C7DC3",
+      "source_bytes": 4803,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4004,
+      "source_pcm_sha1": "C2BED39D48CF8BAB6ACAD966EBC4240C9510A327",
+      "saved_pcm_sha1": "C2BED39D48CF8BAB6ACAD966EBC4240C9510A327",
+      "source_bytes": 5236,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4005,
+      "source_pcm_sha1": "F8D880C829B39D4FFFC7877BBF8EF89F82F53C12",
+      "saved_pcm_sha1": "F8D880C829B39D4FFFC7877BBF8EF89F82F53C12",
+      "source_bytes": 4749,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4006,
+      "source_pcm_sha1": "593B4F8EF115266F10CD612472A4C8E3B15AA829",
+      "saved_pcm_sha1": "593B4F8EF115266F10CD612472A4C8E3B15AA829",
+      "source_bytes": 1988,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4007,
+      "source_pcm_sha1": "D0B0E48B1C6C76E8A540EF1AE0E0F1C19BCF3662",
+      "saved_pcm_sha1": "D0B0E48B1C6C76E8A540EF1AE0E0F1C19BCF3662",
+      "source_bytes": 2033,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4008,
+      "source_pcm_sha1": "6D37521DAC96B9BDF09B784BB576CACCC4CFAE4B",
+      "saved_pcm_sha1": "6D37521DAC96B9BDF09B784BB576CACCC4CFAE4B",
+      "source_bytes": 2060,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4012,
+      "source_pcm_sha1": "4446E13A132849F14870C9F3CF955CD6166F0A00",
+      "saved_pcm_sha1": "4446E13A132849F14870C9F3CF955CD6166F0A00",
+      "source_bytes": 3928,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4013,
+      "source_pcm_sha1": "8CB101592F2944B7AA3E8E05CB7C45AF83B4848C",
+      "saved_pcm_sha1": "8CB101592F2944B7AA3E8E05CB7C45AF83B4848C",
+      "source_bytes": 3928,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4014,
+      "source_pcm_sha1": "C292C9733F71ADA2DBD60C5779B47D7F90E5D0FB",
+      "saved_pcm_sha1": "C292C9733F71ADA2DBD60C5779B47D7F90E5D0FB",
+      "source_bytes": 4182,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4015,
+      "source_pcm_sha1": "1DB97DF1E138182021346200B6883FB1E513E272",
+      "saved_pcm_sha1": "1DB97DF1E138182021346200B6883FB1E513E272",
+      "source_bytes": 3819,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4016,
+      "source_pcm_sha1": "25A7C533E7ACD90C11DA735ECC086E3917E2C1A5",
+      "saved_pcm_sha1": "25A7C533E7ACD90C11DA735ECC086E3917E2C1A5",
+      "source_bytes": 3285,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4017,
+      "source_pcm_sha1": "4369728F45FAEC29D734456F5B386689818FE3BF",
+      "saved_pcm_sha1": "4369728F45FAEC29D734456F5B386689818FE3BF",
+      "source_bytes": 2389,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4018,
+      "source_pcm_sha1": "92B571811BAD32F7D222E86E68E85F1D9C9FBDFE",
+      "saved_pcm_sha1": "92B571811BAD32F7D222E86E68E85F1D9C9FBDFE",
+      "source_bytes": 1667,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4019,
+      "source_pcm_sha1": "17B8BDB213F41407EC28558F25B13E46B4B79E74",
+      "saved_pcm_sha1": "17B8BDB213F41407EC28558F25B13E46B4B79E74",
+      "source_bytes": 2794,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4020,
+      "source_pcm_sha1": "BF169A9B837389D64FC8721B763322237AB46D32",
+      "saved_pcm_sha1": "BF169A9B837389D64FC8721B763322237AB46D32",
+      "source_bytes": 2067,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4021,
+      "source_pcm_sha1": "E9150660E9C417C9315EC47FDB7DA39BCDBC0F73",
+      "saved_pcm_sha1": "E9150660E9C417C9315EC47FDB7DA39BCDBC0F73",
+      "source_bytes": 1817,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4022,
+      "source_pcm_sha1": "BBCF6168E9141128A69E43852EBFD4DF98E6BFA3",
+      "saved_pcm_sha1": "BBCF6168E9141128A69E43852EBFD4DF98E6BFA3",
+      "source_bytes": 7933,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4042,
+      "source_pcm_sha1": "208E27D77ECB57A51D2B4083A3140D01D5CC35C2",
+      "saved_pcm_sha1": "208E27D77ECB57A51D2B4083A3140D01D5CC35C2",
+      "source_bytes": 2557,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4043,
+      "source_pcm_sha1": "171B2063A47286643B95AD50A0F1E65D80AFAEDD",
+      "saved_pcm_sha1": "171B2063A47286643B95AD50A0F1E65D80AFAEDD",
+      "source_bytes": 2557,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4044,
+      "source_pcm_sha1": "194EB95B3FF7EABE00BAED134C2571F27570D40C",
+      "saved_pcm_sha1": "194EB95B3FF7EABE00BAED134C2571F27570D40C",
+      "source_bytes": 1970,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4045,
+      "source_pcm_sha1": "C9E7D04E157B6AF238F1D16618D118437415B7DE",
+      "saved_pcm_sha1": "C9E7D04E157B6AF238F1D16618D118437415B7DE",
+      "source_bytes": 4930,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4046,
+      "source_pcm_sha1": "163EA18A7912767F9D359B3D11094D006EFFF697",
+      "saved_pcm_sha1": "163EA18A7912767F9D359B3D11094D006EFFF697",
+      "source_bytes": 4085,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 4047,
+      "source_pcm_sha1": "EC095F932E52981746313F6F9443C2C8123115C7",
+      "saved_pcm_sha1": "EC095F932E52981746313F6F9443C2C8123115C7",
+      "source_bytes": 3762,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 9000,
+      "source_pcm_sha1": "0E586A6678619734DA652139E01767267322EBC1",
+      "saved_pcm_sha1": "0E586A6678619734DA652139E01767267322EBC1",
+      "source_bytes": 7558,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 9001,
+      "source_pcm_sha1": "33A1EB21F8335E0FF9386D8DB146A3DD0477B259",
+      "saved_pcm_sha1": "33A1EB21F8335E0FF9386D8DB146A3DD0477B259",
+      "source_bytes": 4682,
+      "artist_override_preserved": false,
+      "present": true
+    },
+    {
+      "sound": 9002,
+      "source_pcm_sha1": "6AA4AE26028AFFAF11177852B0AAD8B5B45DB3A3",
+      "saved_pcm_sha1": "6AA4AE26028AFFAF11177852B0AAD8B5B45DB3A3",
+      "source_bytes": 5823,
+      "artist_override_preserved": false,
+      "present": true
+    }
+  ],
+  "error": ""
+}

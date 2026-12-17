@@ -1,4 +1,5 @@
 #include "NativeWadLevel.h"
+#include "NativeWadGameplayRng.h"
 #include "Components/AudioComponent.h"
 #include "Dom/JsonObject.h"
 #include "Dom/JsonValue.h"
@@ -265,6 +266,7 @@ int32 ANativeWadLevel::FindDoorFromView(const FVector& Position, const FVector& 
 void ANativeWadLevel::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    if(!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return;}
     if (bRunDayClock)
     {
         // The source phase wraps after 524,288 simulation ticks at 70 Hz.

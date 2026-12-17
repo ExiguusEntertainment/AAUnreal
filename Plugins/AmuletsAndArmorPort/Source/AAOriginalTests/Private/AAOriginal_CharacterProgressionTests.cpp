@@ -1,4 +1,5 @@
 #include "Misc/AutomationTest.h"
+#include "NativeWadGameplayRngFixture.h"
 #include "Misc/ScopeExit.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
@@ -82,12 +83,12 @@ bool FAAOriginalCharacterSourceGrowth::RunTest(const FString& Parameters)
         int32 Expected[6];
         for (int32 Attribute = 0; Attribute < 6; ++Attribute) { Expected[Attribute] = SourceBases[Class][Attribute] + 2; }
         const int32 Seed = 471 + Class;
-        FMath::RandInit(Seed);
+        FRandomStream ExpectedGrowth(Seed);
         for (int32 Point = 0; Point < 6; ++Point)
         {
             // The source uses rand()%13 and <=0, so bucket0 has its deliberate
             // extra boundary value. Do not silently normalize the twelve weights.
-            const int32 Roll = FMath::RandRange(0,12);
+            const int32 Roll=NativeWadGameplayRngFixture::ReferenceRange(ExpectedGrowth,0,12);
             int32 Upper = 0;
             for (int32 Attribute = 0; Attribute < 6; ++Attribute)
             {
@@ -95,7 +96,7 @@ bool FAAOriginalCharacterSourceGrowth::RunTest(const FString& Parameters)
                 if (Roll <= Upper) { ++Expected[Attribute]; break; }
             }
         }
-        FMath::RandInit(Seed);
+        if(!TestTrue(TEXT("Select actual Character stream for deterministic branch fixture"),NativeWadGameplayRngFixture::Seed(*Player,EWadGameplayRng::Character,Seed))){return false;}
         Player->AwardExperience(1);
         TestEqual(TEXT("Exact threshold advances the character once"), Player->GetCharacterLevel(), 2);
         TestEqual(TEXT("Source level2 threshold is36000"), Player->GetExperienceNeeded(), 36000);

@@ -1,4 +1,5 @@
 #include "Misc/AutomationTest.h"
+#include "NativeWadGameplayRngFixture.h"
 #include "Misc/ScopeExit.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -271,11 +272,12 @@ bool FAAOriginalLightningWandReady::RunTest(const FString& Parameters)
     if (!Plate.Player->CollectItem(907)) { return false; }
     // Fix the existing random armor-location roll on both the expected and real
     // typed paths. No world tick occurs during this normal take/ready action.
-    FMath::RandInit(471);
-    const int32 ArmorClass=Plate.Player->GetArmorClass(FMath::RandRange(0,EquipmentSlotCount-1));
+    if(!TestTrue(TEXT("Select actual Combat stream for deterministic branch fixture"),NativeWadGameplayRngFixture::Seed(*Plate.Player,EWadGameplayRng::Combat,471))){return false;}
+    FRandomStream ArmorRoll(471);
+    const int32 ArmorClass=Plate.Player->GetArmorClass(NativeWadGameplayRngFixture::ReferenceRange(ArmorRoll,0,EquipmentSlotCount-1));
     const auto PlateHit=ResolvePlayerDamage(200,DamageFlag(EProjectileDamage::Electricity),0,ArmorClass,Plate.Player->GetArmorRating());
     const int32 PlateH=Plate.Player->GetHealth();
-    FMath::RandInit(471);
+    if(!TestTrue(TEXT("Select actual Combat stream for deterministic branch fixture"),NativeWadGameplayRngFixture::Seed(*Plate.Player,EWadGameplayRng::Combat,471))){return false;}
     if (!Plate.Ready(907)) { return false; }
     TestEqual(TEXT("READY electricity uses the real randomly selected armor class"),Plate.Player->GetHealth(),PlateH-PlateHit.Health);
 

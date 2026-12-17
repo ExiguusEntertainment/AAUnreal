@@ -1,4 +1,5 @@
 #include "Misc/AutomationTest.h"
+#include "NativeWadGameplayRngFixture.h"
 #include "Misc/ScopeExit.h"
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -122,13 +123,9 @@ namespace
 
     int32 SeedForPick(bool bAbsoluteSuccess)
     {
-        for (int32 Seed = 0; Seed < 10000; ++Seed)
-        {
-            FMath::RandInit(Seed);
-            (void)FMath::RandRange(0, 99); // Skill100 always passes the first roll.
-            if ((FMath::RandRange(0, 99) == 0) == bAbsoluteSuccess) { return Seed; }
-        }
-        return INDEX_NONE;
+        // V1 seed19 draws 7 then0; seed1 draws25 then31. Skill100
+        // passes the first roll; only the second controls the absolute lock.
+        return bAbsoluteSuccess?19:1;
     }
 }
 
@@ -210,12 +207,12 @@ bool FAAOriginalThievingDoors::RunTest(const FString& Parameters)
     TestEqual(TEXT("Numeric unlock persists without inventing an item-key owner"), Restored.Level->GetDoorLockStrength(0), 0);
     FThievingFixture Absolute(RogueClass, true, AbsoluteDoorLock);
     if (!Absolute.Valid()) { return false; }
-    FMath::RandInit(SeedForPick(false));
+    if(!TestTrue(TEXT("Select actual Combat stream for deterministic branch fixture"),NativeWadGameplayRngFixture::Seed(*Absolute.Player,EWadGameplayRng::Combat,SeedForPick(false)))){return false;}
     Absolute.Use();
     TestEqual(TEXT("The normal rare-roll failure preserves an absolute key lock"), Absolute.Level->GetDoorLockStrength(0), AbsoluteDoorLock);
     TestEqual(TEXT("Absolute lock refuses with its source feedback"), Absolute.Player->GetInteractionMessage(), FString(TEXT("Door appears to have a superior lock")));
     Absolute.World->TimeSeconds += 2.1;
-    FMath::RandInit(SeedForPick(true));
+    if(!TestTrue(TEXT("Select actual Combat stream for deterministic branch fixture"),NativeWadGameplayRngFixture::Seed(*Absolute.Player,EWadGameplayRng::Combat,SeedForPick(true)))){return false;}
     Absolute.Use();
     TestEqual(TEXT("The original one-percent breakthrough unlocks without a granted key"), Absolute.Level->GetDoorLockStrength(0), 0);
     TestEqual(TEXT("The rare opening reports original source text"), Absolute.Player->GetInteractionMessage(), FString(TEXT("Door jimmied open without key!")));
@@ -244,16 +241,11 @@ bool FAAOriginalThievingSourceRules::RunTest(const FString& Parameters)
     TestEqual(TEXT("Jugurtha retains only the authored mace after losing its ring"), ResolveWadTreasureAfterTheft(46075)[0].ItemType, 234);
     TestEqual(TEXT("Mighty Hunter retains its two original note pages"), ResolveWadTreasureAfterTheft(1015).Num(), 3);
 
-    int32 HalfFailureSeed = 0;
-    for (;; ++HalfFailureSeed)
-    {
-        FMath::RandInit(HalfFailureSeed);
-        if (FMath::RandRange(0,99) >= 50) { break; }
-    }
+    constexpr int32 HalfFailureSeed=7; // V1 first mapped percentile is53, above half Stealth100.
     FThievingFixture Magician(MagicianClass);
     auto* Target = Magician.Valid() ? Magician.Enemy() : nullptr;
     if (!Target) { return false; }
-    FMath::RandInit(HalfFailureSeed);
+    if(!TestTrue(TEXT("Select actual Combat stream for deterministic branch fixture"),NativeWadGameplayRngFixture::Seed(*Magician.Player,EWadGameplayRng::Combat,HalfFailureSeed))){return false;}
     Magician.Use();
     TestFalse(TEXT("Magician uses half of the source Stealth100 rather than the Rogue's guaranteed roll"), Target->HasBeenStolenFrom());
     TestEqual(TEXT("Failure cannot create stolen inventory"), Magician.Player->GetItemCount(100), 0);

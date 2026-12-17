@@ -1,4 +1,5 @@
 #include "NativeWadSpriteLighting.h"
+#include "NativeWadReservedPalette.h"
 #if WITH_EDITOR
 #include "NativeWadLevel.h"
 #include "NativeWadScenery.h"
@@ -61,7 +62,9 @@ namespace
 bool NativeWadSpriteLighting::UpgradeMaterial(UMaterial& Material,FString& Reason,bool& Changed)
 {
  Changed=false;
- auto* Multiply=Cast<UMaterialExpressionMultiply>(Material.GetEditorOnlyData()->EmissiveColor.Expression);
+ auto* Emission=Material.GetEditorOnlyData()->EmissiveColor.Expression;UTexture2D* ReservedColor=nullptr;
+ if(NativeWadReservedPalette::IsKnownGraph(Material,ReservedColor)){Emission=CastChecked<UMaterialExpressionCustom>(Emission)->Inputs[0].Input.Expression;}
+ auto* Multiply=Cast<UMaterialExpressionMultiply>(Emission);
  auto* Sample=Multiply?Cast<UMaterialExpressionTextureSample>(Multiply->A.Expression):nullptr;
  if(!Multiply||!Sample||Material.GetShadingModels()!=FMaterialShadingModelField(MSM_Unlit)||Material.BlendMode!=BLEND_Masked
    ||Material.GetEditorOnlyData()->OpacityMask.Expression!=Sample||Material.GetEditorOnlyData()->OpacityMask.OutputIndex!=4)

@@ -108,13 +108,39 @@ bool ANativeWadLevel::IsWadCharacterCrushed(const ACharacter& Character) const
         FVector2D SurfaceHeights;
         // OBJECT.C ObjectIsBeingCrushed uses strict head > ceiling. Merely
         // touching a ceiling pauses a nice slider but does not injure a player.
-        if(GetSectorSurfaceHeights(Sector,SurfaceHeights)&&Head>FMath::FloorToDouble(SurfaceHeights.Y)) { return true; }
+        if(!GetSectorSurfaceHeights(Sector,SurfaceHeights)||Head<=FMath::FloorToDouble(SurfaceHeights.Y)){continue;}
+        // Native capsule contact can overlap a sealed door's source footprint
+        // by less than a unit while its center remains outside the doorway.
+        // That is lateral wall contact, not occupation below its ceiling. Do
+        // not change radii or discard genuine nonsealed overhang compression.
+        const FVector2D Center(Map.InverseTransformPosition(Character.GetActorLocation()));
+        if(SurfaceHeights.Y<=GetWalkingHeight(Sector)&&!ContainsSectorPoint(Sector,Center)){continue;}
+        // Original box collision prevented that exterior state; native capsule
+        // integration must allow a ceiling moving away to relieve it. Evaluate
+        // per sector so a different actual crusher still causes normal damage.
+        bool Relieving=ActivitySlides.ContainsByPredicate([&](const auto& Slide)
+            {return Slide.Sector==Sector&&Slide.bCeiling&&Slide.To>SurfaceHeights.Y&&Slide.To>Slide.From;});
+        if(const int32* Index=DoorBySector.Find(Sector);Index&&Doors.IsValidIndex(*Index))
+        {
+            const auto* Door=ActiveDoors.Find(*Index);
+            Relieving|=Door&&Door->Phase==EDoorPhase::Opening&&Doors[*Index].OpenZ>SurfaceHeights.Y;
+        }
+        if(Relieving){continue;}
+        return true;
     }
     return false;
 }
 
 bool ANativeWadLevel::IsActivityCrushObstructed(int32 Sector,double NewHeight,bool bCeiling) const
 {
+    FVector2D Current;
+    if(GetSectorSurfaceHeights(Sector,Current)&&((bCeiling&&NewHeight>=Current.Y)||(!bCeiling&&NewHeight<=Current.X)))
+    {
+        // A nice slider pauses a squeeze, never a move which creates space.
+        // This bounded native integration correction avoids an opening door
+        // deadlocking on the capsule's exterior contact with its source edge.
+        return false;
+    }
     const FTransform Map=GetActorTransform();
     const double RadiusScale=FMath::Max(Map.InverseTransformVector(FVector(1,0,0)).Size(),
         Map.InverseTransformVector(FVector(0,1,0)).Size());

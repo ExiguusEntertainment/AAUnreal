@@ -1,9 +1,11 @@
 #include "NativeWadPlayer.h"
+#include "NativeWadGameplayRng.h"
 #include "NativeWadItemFeedback.h"
 #include "NativeWadSpellFeedback.h"
 
 void ANativeWadPlayer::ApplyAcidInventoryDamage(int32 Amount,uint8 Mask)
 {
+    if(!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return;}
     using namespace NativeWadRules;
     if(!(Mask&DamageFlag(EProjectileDamage::Acid))||(GetResistanceMask()&DamageFlag(EProjectileDamage::Acid))) { return; }
     // STATS.C handles Fire before Acid, and Poison/Electricity afterward.
@@ -15,8 +17,8 @@ void ANativeWadPlayer::ApplyAcidInventoryDamage(int32 Amount,uint8 Mask)
     const int32 Chance=AcidDamageCount/50;
     if(Chance==0) { return; }
     AcidDamageCount=0;
-    if(FMath::Rand()%100>=Chance||!EnsureCarriedObjectData()) { return; }
-    const bool Equipped=(FMath::Rand()%2)==1;
+    if(NativeWadGameplayRng::Range(this,EWadGameplayRng::Combat,0,99)>=Chance||!EnsureCarriedObjectData()) { return; }
+    const bool Equipped=(NativeWadGameplayRng::Range(this,EWadGameplayRng::Combat,0,1))==1;
     TArray<int32> Candidates;
     if(Equipped)
     {
@@ -41,7 +43,7 @@ void ANativeWadPlayer::ApplyAcidInventoryDamage(int32 Amount,uint8 Mask)
     }
     // EFFECT.C chooses one branch only; an empty branch has no fallback.
     if(Candidates.IsEmpty()) { return; }
-    const int32 Slot=Candidates[FMath::Rand()%Candidates.Num()];
+    const int32 Slot=Candidates[NativeWadGameplayRng::Range(this,EWadGameplayRng::Combat,0,Candidates.Num()-1)];
     const int32 Type=CarriedItems[Slot];
     const auto Cues=NativeWadItemFeedback::Capture(*this,Type,Equipped?NativeWadItemFeedback::ETrigger::Unready:NativeWadItemFeedback::ETrigger::Drop);
     // Each native carried slot owns one physical unit. Removing a stored stack

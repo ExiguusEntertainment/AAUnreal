@@ -6,6 +6,11 @@
 #include "NativeWadControlsReview.h"
 #include "NativeWadControlsArtEditor.h"
 #include "NativeWadItemFeedback.h"
+#include "NativeWadWeaponAudio.h"
+#include "NativeWadShippingReview.h"
+#include "NativeWadReservedPalette.h"
+#include "NativeWadReservedPaletteReview.h"
+#include "NativeWadImpactReview.h"
 #include "NativeWadTranslucentEffectReview.h"
 #include "NativeWadSavePolicyReview.h"
 #include "NativeWadSourcePickingReview.h"
@@ -60,6 +65,7 @@ class FAAOriginalModule : public IModuleInterface, public FSelfRegisteringExec
 public:
     virtual void StartupModule() override
     {
+        NativeWadShippingReview::Start();
         if (GEngine && GEngine->ViewExtensions.IsValid()) { RegisterExposureViewExtension(); }
         else { FCoreDelegates::OnPostEngineInit.AddRaw(this, &FAAOriginalModule::RegisterExposureViewExtension); }
 #if WITH_EDITOR
@@ -72,6 +78,7 @@ public:
 
     virtual void ShutdownModule() override
     {
+        NativeWadShippingReview::Stop();
         FCoreDelegates::OnPostEngineInit.RemoveAll(this);
         ExposureViewExtension.Reset();
 #if WITH_EDITOR
@@ -1271,6 +1278,22 @@ public:
             if(!NativeWadSpriteLighting::Promote(Package,Wad,Report,Ar)){UE_LOG(LogTemp,Error,TEXT("Source lighting promotion failed"));}
             return true;
         }
+        else if (FParse::Command(&Cmd, TEXT("AA.REFRESHWADWEAPONAUDIO")))
+        {
+            const FString Report=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            const bool Apply=FParse::Token(Cmd,false).Equals(TEXT("Apply"),ESearchCase::IgnoreCase);
+            if(!NativeWadWeaponAudio::RefreshCatalog(Report,Apply,Ar)){UE_LOG(LogTemp,Error,TEXT("Bounded weapon audio refresh failed"));}
+            return true;
+        }
+        else if (FParse::Command(&Cmd, TEXT("AA.REFRESHNATIVERESERVEDPALETTE")))
+        {
+            const FString Package=FParse::Token(Cmd,false);
+            const FString Report=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            const bool Apply=FParse::Token(Cmd,false).Equals(TEXT("Apply"),ESearchCase::IgnoreCase);
+            if(!NativeWadReservedPalette::Refresh(Package,Report,Apply,Ar))
+            {UE_LOG(LogTemp,Error,TEXT("Bounded reserved palette refresh failed"));}
+            return true;
+        }
         else if (FParse::Command(&Cmd, TEXT("AA.REFRESHWADCROSSBOWDING")))
         {
             const FString Report=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
@@ -1486,6 +1509,14 @@ public:
                 {
                     extern bool StartNativeWadQuestAbortReview(UWorld*);
                     bStarted=StartNativeWadQuestAbortReview(InWorld);
+                }
+                else if (Review==TEXT("wandimpacts"))
+                {
+                    bStarted=StartNativeWadImpactReview(InWorld,Output,ImageSize);
+                }
+                else if (Review==TEXT("reservedpalette"))
+                {
+                    bStarted=StartNativeWadReservedPaletteReview(InWorld,Output);
                 }
                 else if (Review==TEXT("loop13campaign")||Review==TEXT("loop13reload"))
                 {

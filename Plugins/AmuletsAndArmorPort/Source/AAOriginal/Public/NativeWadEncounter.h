@@ -135,7 +135,7 @@ struct FWadEncounterProfile
 {
     GENERATED_BODY()
 
-    void ApplySourceRules();
+    AAORIGINAL_API void ApplySourceRules();
 
     UPROPERTY()
     FString Name = TEXT("Elf Guardian");
@@ -271,6 +271,8 @@ public:
     UFUNCTION(BlueprintPure, Category="WAD|Creature")
     int32 GetSourceType() const { return Profile.SourceType; }
     const FWadEncounterProfile& GetEncounterProfile() const { return Profile; }
+    double GetGameplayRngLogicTime() const { return LogicTime; }
+    void RestoreGameplayRngPhase(double Phase,bool HadTarget);
     double GetMagicMapRadius() const { return Profile.CollisionRadius; }
 
 private:

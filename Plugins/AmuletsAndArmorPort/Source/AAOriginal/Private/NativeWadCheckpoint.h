@@ -4,6 +4,7 @@
 #include "GameFramework/SaveGame.h"
 #include "NativeWadScript.h"
 #include "NativeWadLightRules.h"
+#include "NativeWadGameplayRng.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "NativeWadCheckpoint.generated.h"
 
@@ -38,6 +39,9 @@ struct FWadSavedEncounter
     int32 BerserkTargetLife = 0;
     UPROPERTY()
     bool bWasStolenFrom = false;
+    UPROPERTY() int32 RngPhaseVersion=0;
+    UPROPERTY() double RngLogicTime=0;
+    UPROPERTY() bool bRngHadTarget=false;
 };
 
 USTRUCT()
@@ -122,6 +126,7 @@ USTRUCT()
 struct FWadLevelCheckpoint
 {
     GENERATED_BODY()
+    UPROPERTY() FWadGameplayRngState GameplayRng;
 
     static constexpr int32 AndrewNecklaceRevision = 1;
     static constexpr int32 ElmoreKeysRevision = 2;
@@ -253,7 +258,7 @@ class UNativeWadCheckpoint : public USaveGame
     GENERATED_BODY()
 
 public:
-    static constexpr int32 CurrentVersion = 4;
+    static constexpr int32 CurrentVersion = 5;
     static constexpr const TCHAR* Slot = TEXT("NativeWadCheckpoint");
 
     UPROPERTY()
@@ -266,6 +271,10 @@ public:
 
     UPROPERTY()
     FString PlayerOptions;
+    UPROPERTY() FWadGameplayRngState TownGameplayRng;
+    UPROPERTY() int32 GameplayRngCacheVersion=0;
+    UPROPERTY() bool bGameplayConcealed=false;
+    UPROPERTY() double GameplayConcealmentWait=0;
 
     UPROPERTY()
     FVector Position = FVector::ZeroVector;
@@ -314,6 +323,7 @@ class UNativeWadTravelState : public UGameInstanceSubsystem
 
 public:
     void UpdateBackgroundMusic(UWorld& World);
+    FWadGameplayRngState TownGameplayRng;
     bool IsBackgroundMusicPlaying() const;
     FName BackgroundMusicName() const;
     TMap<FString, FWadLevelCheckpoint> VisitedLevels;

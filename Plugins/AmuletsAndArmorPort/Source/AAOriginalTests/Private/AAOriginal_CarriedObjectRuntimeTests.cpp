@@ -191,7 +191,8 @@ bool FAAOriginalCarriedMetadataPersistence::RunTest(const FString& Parameters)
     if(!TestTrue(TEXT("The production checkpoint writes exact carried metadata"),P->SaveWadCheckpoint(Slot))){return false;}
     auto* Save=static_cast<UNativeWadCheckpoint*>(UGameplayStatics::LoadGameFromSlot(Slot,0));
     if(!TestNotNull(TEXT("Read the actual saved checkpoint"),Save)){return false;}
-    TestEqual(TEXT("Per-object persistence uses version4 to prevent downgrade data loss"),Save->Version,4);
+    TestEqual(TEXT("Per-object persistence uses the current writer schema"),Save->Version,UNativeWadCheckpoint::CurrentVersion);
+    TestTrue(TEXT("Writer retains the per-object metadata protection introduced in version 4"),Save->Version>=4);
     const FString Original=Save->PlayerOptions;
     const FURL URL(nullptr,*(Save->LevelPackage+TEXT("?")+Original),TRAVEL_Absolute);
     TestTrue(TEXT("Production shared metadata preflight accepts this travel/checkpoint payload"),NativeWadCarriedObjectState::ValidateOptions(URL));
@@ -230,16 +231,23 @@ bool FAAOriginalCarriedMetadataPersistence::RunTest(const FString& Parameters)
     TestEqual(TEXT("The deserialization class default stays stable for untagged legacy files"),
         static_cast<const UNativeWadCheckpoint*>(Save->GetClass()->GetDefaultObject())->Version,1);
     Save->Version=1;
+    // A genuine pre-RNG legacy fixture cannot contain the new nested Version
+    // property either. Keep the legacy gameplay/ownership payload untouched.
+    Save->TownGameplayRng={};Save->GameplayRngCacheVersion=0;
+    Save->bGameplayConcealed=false;Save->GameplayConcealmentWait=0;
     TArray<uint8> Untagged;
     if(!UGameplayStatics::SaveGameToMemory(Save,Untagged)){return false;}
     const ANSICHAR VersionTag[]="Version";const int32 VersionTagSize=UE_ARRAY_COUNT(VersionTag);bool bTagged=false;
     for(int32 At=0;At+VersionTagSize<=Untagged.Num();++At)
-    {if(FMemory::Memcmp(Untagged.GetData()+At,VersionTag,VersionTagSize)==0){bTagged=true;break;}}
+    {
+        int32 NameLength=0;if(At>=int32(sizeof(NameLength))){FMemory::Memcpy(&NameLength,Untagged.GetData()+At-sizeof(NameLength),sizeof(NameLength));}
+        if(NameLength==VersionTagSize&&FMemory::Memcmp(Untagged.GetData()+At,VersionTag,VersionTagSize)==0){bTagged=true;break;}
+    }
     TestFalse(TEXT("This regression fixture really omits the default-valued Version property tag"),bTagged);
     if(!UGameplayStatics::SaveGameToSlot(Save,Slot,0)){return false;}
     F.Player->Destroy();F.World->URL=FURL(nullptr,*LegacyLoad,TRAVEL_Absolute);F.SpawnPlayer();
     if(!F.Valid()){return false;}F.Player->Tick(0.0f);
-    TestTrue(TEXT("The production reader migrates an actual untagged legacy save instead of treating it as version4"),
+    TestTrue(TEXT("The production reader migrates an actual untagged legacy save instead of treating it as the current writer version"),
         F.Player->HasRestoredWadCheckpoint()&&F.Data(0,373,false,0)
         &&F.Data(F.Player->GetReadySlot(),373,false,0)&&F.Data(F.Player->GetMouseHandSlot(),37569,false,0));
     return true;

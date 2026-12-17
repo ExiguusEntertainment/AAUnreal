@@ -90,6 +90,13 @@ namespace NativeWadArt
     AAORIGINAL_API bool DecodePalette(TConstArrayView<uint8> Game,TConstArrayView<uint8> View,
         EWadArtPalette Domain,TArray<FColor>& Out);
     AAORIGINAL_API bool LoadPalette(EWadArtPalette Domain,TArray<FColor>& Out);
+    // CPC column decoder retains source indices, including opaque remapped zero.
+    AAORIGINAL_API bool DecodeSpriteIndices(TConstArrayView<uint8> Resource,FWadIndexedMipChain& Out);
+    // R: shade exemption; G: native semantic role; B: role phase; A: RAW source opacity.
+    // No RGB inference, palette table emulation, or gameplay RNG is involved.
+    AAORIGINAL_API FColor ReservedMaskPixel(uint8 RawIndex,bool bZeroTransparent,TConstArrayView<uint8> ColorTable={});
+    AAORIGINAL_API bool BuildReservedMasks(const FWadIndexedMipChain& Source,bool bZeroTransparent,
+        TConstArrayView<uint8> ColorTable,TArray<TArray<FColor>>& Out,int64& ReservedPixels);
     AAORIGINAL_API bool DecodeSurfaceMips(TConstArrayView<uint8> Resource,FWadIndexedMipChain& Out);
     AAORIGINAL_API bool ExpandPixels(TConstArrayView<uint8> Indices,TConstArrayView<FColor> Palette,
         bool bZeroTransparent,TConstArrayView<uint8> ColorTable,TArray<FColor>& Out);

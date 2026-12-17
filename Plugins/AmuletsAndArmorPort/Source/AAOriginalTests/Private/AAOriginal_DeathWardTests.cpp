@@ -1,4 +1,5 @@
 #include "Misc/AutomationTest.h"
+#include "NativeWadGameplayRngFixture.h"
 #include "Algo/Find.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -272,10 +273,11 @@ bool FAAOriginalAliveZeroControls::RunTest(const FString& Parameters)
     // BeginPlay now initializes source stealth before creatures tick. This
     // high-stealth fixture must explicitly roll visible: the assertion below
     // tests zero-health liveness, not whether concealment blocks acquisition.
-    int32 VisibleSeed = 0;
+    constexpr int32 VisibleSeed=17; // V1 first mapped 0..199 draw is197.
     const int32 Threshold = ConcealmentThreshold(Player->GetEffectiveAttribute(StealthAttribute), false, false);
-    do { FMath::RandInit(VisibleSeed++); } while (FMath::RandRange(0, 199) < Threshold);
-    FMath::RandInit(VisibleSeed - 1);
+    FRandomStream ExpectedVisibility(VisibleSeed);
+    TestTrue(TEXT("Declared fixture draw is visible at the real threshold"),NativeWadGameplayRngFixture::ReferenceRange(ExpectedVisibility,0,199)>=Threshold);
+    if(!TestTrue(TEXT("Select actual AI stream for deterministic branch fixture"),NativeWadGameplayRngFixture::Seed(*Player,EWadGameplayRng::AI,VisibleSeed))){return false;}
     Fixture.World->TimeSeconds += 3.1;
     Player->Tick(0.0f);
     TestFalse(TEXT("The alive-zero acquisition fixture is visibly exposed"), Player->IsConcealed());

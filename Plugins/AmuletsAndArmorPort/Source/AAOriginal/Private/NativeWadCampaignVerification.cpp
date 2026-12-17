@@ -1,4 +1,5 @@
 #include "NativeWadCampaignVerification.h"
+#include "NativeWadShippingReview.h"
 #include "NativeWadPlayer.h"
 #include "NativeWadPlayerEffects.h"
 #include "NativeWadCheckpoint.h"
@@ -166,7 +167,7 @@ namespace WadCampaignVerification
             return NativeWadPersistenceRetry::SaveText(Text, Path);
         }
         bool Finish(const FString& Error)
-        {Write(false,Error);UE_LOG(LogTemp,Error,TEXT("Loop 13 campaign verification failed: %s"),*Error);UE_LOG(LogTemp,Display,TEXT("Native WAD port review finished"));return false;}
+        {Write(false,Error);NativeWadShippingReview::Complete(nullptr,*Error);UE_LOG(LogTemp,Error,TEXT("Loop 13 campaign verification failed: %s"),*Error);UE_LOG(LogTemp,Display,TEXT("Native WAD port review finished"));return false;}
         void Key(APlayerController& PC,EInputEvent E)
         {PC.InputKey(FInputKeyEventArgs(nullptr,IPlatformInputDeviceMapper::Get().GetDefaultInputDevice(),EKeys::Enter,E,FPlatformTime::Cycles64()));}
         bool Observe(UWorld& W,ANativeWadPlayer& P,UNativeWadTravelState& T)
@@ -389,6 +390,7 @@ namespace WadCampaignVerification
                 }
                 Report->SetBoolField(TEXT("rendered"),!FParse::Param(FCommandLine::Get(),TEXT("nullrhi")));
                 if(!Write(true)){return Finish(TEXT("reload result report could not save"));}
+                NativeWadShippingReview::Complete(&P,nullptr);
                 UE_LOG(LogTemp,Display,TEXT("Loop 13 final restart verified exact named advancement, ownership, all 30 archived worlds and no duplicate rewards."));
                 UE_LOG(LogTemp,Display,TEXT("Native WAD port review finished"));return false;
             }

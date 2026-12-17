@@ -1,4 +1,6 @@
 #include "NativeWadOptions.h"
+#include "NativeWadGameplayRng.h"
+#include "NativeWadWeaponAudio.h"
 #include "NativeWadControls.h"
 #include "NativeWadEffectClock.h"
 #include "NativeWadItemFeedback.h"
@@ -746,6 +748,7 @@ void ANativeWadPlayer::AttackPressed()
         return FMath::DivideAndRoundUp(Frame * 65536, FrameSpeed) / TicksPerSecond;
     };
     NextMeleeTime = Now + SecondsToFrame(SwingFrames);
+    NativeWadWeaponAudio::AttackStarted(*this);
     FTimerHandle HitTimer;
     GetWorldTimerManager().SetTimer(HitTimer, FTimerDelegate::CreateWeakLambda(this, [this, Damage]
         { ResolveMeleeHit(Damage); }), SecondsToFrame(HitFrame), false);
@@ -753,6 +756,7 @@ void ANativeWadPlayer::AttackPressed()
 
 void ANativeWadPlayer::ResolveMeleeHit(int32 Damage)
 {
+    if(!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return;}
     LastMeleeRawDamage = 0;
     bLastMeleeCritical = false;
     if (IsDefeated())
@@ -767,12 +771,13 @@ void ANativeWadPlayer::ResolveMeleeHit(int32 Damage)
     {
         if (ANativeWadGuardian* Guardian = Cast<ANativeWadGuardian>(Hit.GetActor()))
         {
-            const int32 DamageRoll = FMath::Rand();
-            const int32 CriticalRoll = FMath::Rand() % 200;
+            const int32 DamageRoll = int32(NativeWadGameplayRng::Draw(this,EWadGameplayRng::Combat)&MAX_int32);
+            const int32 CriticalRoll = NativeWadGameplayRng::Range(this,EWadGameplayRng::Combat,0,199);
             const FWadMeleeRoll Roll = ResolveMeleeRoll(Damage, GetEffectiveAttribute(AccuracyAttribute), DamageRoll, CriticalRoll);
             LastMeleeRawDamage = Roll.Damage;
             bLastMeleeCritical = Roll.bCritical;
             Guardian->TakeMeleeHit(*this, Roll.Damage);
+            NativeWadWeaponAudio::MeleeContact(*this);
             UE_LOG(LogTemp, Display, TEXT("WAD melee hit: raw damage %d, critical=%d."), Roll.Damage, Roll.bCritical);
         }
     }
@@ -901,6 +906,7 @@ void ANativeWadPlayer::ReceivePhysicalHit(int32 Damage)
 
 void ANativeWadPlayer::ReceiveTypedHit(int32 Damage, uint8 DamageMask)
 {
+    if(!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return;}
     if (IsDefeated() || Damage <= 0) { return; }
     if (DamageMask & SpecialDamage)
     {
@@ -913,7 +919,7 @@ void ANativeWadPlayer::ReceiveTypedHit(int32 Damage, uint8 DamageMask)
         if (DamageMask == SpecialDamageFlag(ESpecialDamage::Dispel))
         {
             // EFFECT.C removes one random temporary effect after excluding equipped effects.
-            if (TimedEffects.Num() > 0) { TimedEffects.Dispel(FMath::RandRange(0, TimedEffects.Num() - 1)); }
+            if (TimedEffects.Num() > 0) { TimedEffects.Dispel(NativeWadGameplayRng::Range(this,EWadGameplayRng::Combat,0,TimedEffects.Num()-1)); }
             RefreshTimedEffectCache();
             ReadyMagicMapRing(); // Source Dispel restores equipped READY effects after removing temporary magic.
             // EFFECT.C restores equipped READY effects after choosing a
@@ -942,7 +948,7 @@ void ANativeWadPlayer::ReceiveTypedHit(int32 Damage, uint8 DamageMask)
         {
             // EFFECT_REORIENT turns left by rand() in the original 16-bit angle space.
             FRotator Rotation = GetController()->GetControlRotation();
-            Rotation.Yaw -= FMath::RandRange(0, 32767) * (360.0 / 65536.0);
+            Rotation.Yaw -= NativeWadGameplayRng::Range(this,EWadGameplayRng::Combat,0,32767) * (360.0 / 65536.0);
             GetController()->SetControlRotation(Rotation);
             ShowInteractionMessage(TEXT("You feel dizzy"));
         }
@@ -955,7 +961,7 @@ void ANativeWadPlayer::ReceiveTypedHit(int32 Damage, uint8 DamageMask)
     ApplyAcidInventoryDamage(Damage,DamageMask);
     // The source rolls one of the six armor locations for electricity, including the shield hand.
     const int32 ArmorClass = DamageMask & DamageFlag(EProjectileDamage::Electricity)
-        ? GetArmorClass(FMath::RandRange(0, EquipmentSlotCount - 1)) : 0;
+        ? GetArmorClass(NativeWadGameplayRng::Range(this,EWadGameplayRng::Combat,0,EquipmentSlotCount-1)) : 0;
     const FWadPlayerDamage Hit = ResolvePlayerDamage(Damage, DamageMask, GetResistanceMask(), ArmorClass, GetArmorRating());
     if (Hit.Poison > 0)
     {
@@ -1080,9 +1086,10 @@ void ANativeWadPlayer::TickItemStatuses(float DeltaSeconds)
     GetCharacterMovement()->MaxFlySpeed = 600.0f * SpeedRatio * ControlScale;
     const int32 Concealment = ConcealmentThreshold(GetEffectiveAttribute(StealthAttribute),
         GetStatusPower(InvisibleStatus) != 0, GetStatusPower(TranslucentStatus) != 0);
-    if (const double Now = GetWorld()->GetTimeSeconds(); Now >= NextConcealmentRoll)
+    if (const double Now = GetWorld()->GetTimeSeconds(); NativeWadGameplayRng::HasAuthority(this)
+        &&!NativeWadGameplayRng::IsRestorePending(this)&&Now >= NextConcealmentRoll)
     {
-        bConcealed = FMath::RandRange(0, 199) < Concealment;
+        bConcealed = NativeWadGameplayRng::Range(this,EWadGameplayRng::AI,0,199) < Concealment;
         NextConcealmentRoll = Now + (GetVelocity().IsNearlyZero() ? 3.0 : 1.0);
     }
 }
@@ -1248,6 +1255,7 @@ void ANativeWadPlayer::RestoreWadVital(int32 Effect, int32 Amount)
 
 void ANativeWadPlayer::AwardExperience(int32 Amount)
 {
+    if(!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return;}
     // STATS.C accepts signed XP changes. Loss clamps to zero but never removes
     // an earned level or recalculates its threshold, attributes, or vitals.
     // Use a widened addition so the largest negative command cannot overflow.
@@ -1269,7 +1277,7 @@ void ANativeWadPlayer::AwardExperience(int32 Amount)
         }
         for (int32 Point = 0; Point < AttributeCount; ++Point)
         {
-            int32 Roll = FMath::RandRange(0, 12);
+            int32 Roll = NativeWadGameplayRng::Range(this,EWadGameplayRng::Character,0,12);
             for (int32 Index = 0; Index < AttributeCount; ++Index)
             {
                 Roll -= CharacterClasses[CharacterClass].Advancement[Index];
@@ -1307,6 +1315,7 @@ void ANativeWadPlayer::EnterRuneKey(FKey Key)
 
 void ANativeWadPlayer::CastRejuvenate()
 {
+    if(!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return;}
     using namespace NativeWadSpellFeedback;
     if (UGameplayStatics::IsGamePaused(this)) { Present(*this, CastResult(ECastResult::Paused)); return; }
     if (IsDefeated()) { Present(*this, CastResult(ECastResult::Defeated)); return; }
@@ -1335,7 +1344,7 @@ void ANativeWadPlayer::CastRejuvenate()
                 Present(*this, CastResult(ECastResult::Exhausted));
                 return;
             }
-            if (!SpellRollSucceeds(GetEffectiveAttribute(MagicAttribute), Spell.Hardness, CharacterLevel, FMath::RandRange(0, 99)))
+            if (!SpellRollSucceeds(GetEffectiveAttribute(MagicAttribute), Spell.Hardness, CharacterLevel, NativeWadGameplayRng::Range(this,EWadGameplayRng::Combat,0,99)))
             {
                 Mana -= Spell.Mana / 2;
                 Present(*this, CastResult(ECastResult::Fizzle));
@@ -1402,7 +1411,7 @@ void ANativeWadPlayer::CastRejuvenate()
     const int32 ManaBefore = Mana;
     const int32 HealthBefore = Health;
     const ERejuvenateResult Result = ResolveRejuvenate(Health, Mana, MaxHealth, GetEffectiveAttribute(MagicAttribute), CharacterLevel,
-        FMath::RandRange(0, 99));
+        NativeWadGameplayRng::Range(this,EWadGameplayRng::Combat,0,99));
     if (Result == ERejuvenateResult::InsufficientMana)
     {
         Present(*this, CastResult(ECastResult::Exhausted));
