@@ -1,0 +1,24 @@
+{
+    "pid":  58184,
+    "startedUtc":  "2026-12-16T23:59:22.6891827Z",
+    "executable":  "M:/Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "-run=pythonscript",
+                      "-script=F:/lshields/UnrealAA/UnrealAA/Saved/AgentWork/refresh_ten_audio.py",
+                      "-unattended",
+                      "-nop4",
+                      "-nosound",
+                      "-NoEOS",
+                      "-nullrhi",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAssetsTenAudio01",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/TenGoals-AssetTenAudio01.log",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "moduleSha256":  "2B65FFB6765AF0FED3885474E3583EE261137415A96E682F967AB2F45AF1F5FB",
+    "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/TenGoals-AssetTenAudio01.log"
+}
