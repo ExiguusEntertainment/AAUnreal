@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-17T10:11:28.343184+00:00",
+  "original_profile_unchanged": true,
+  "files": [
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-01ShippingRehearsalProfile\\Saved\\ShippingRehearsal.json",
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-01\\PreservedFailure\\Saved\\ShippingRehearsal.json",
+      "size": 1793,
+      "sha256": "c86ff4ddd2b1899b69aa3dc535f439a86db4235717a8aa615af80e3e1d1e7bd2"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-01ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-01\\PreservedFailure\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "size": 22572,
+      "sha256": "e907ccd928b9639e7567dbb6011a68c53b756920ce2e7a65a7699b843d199a01"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-01ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-01\\PreservedFailure\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "size": 64344,
+      "sha256": "4bd81c58b23ae149497b6ba0a98d9d20fc059fe6f7f32ecf89d7304eea180bfe"
+    }
+  ]
+}

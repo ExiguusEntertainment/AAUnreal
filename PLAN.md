@@ -1037,7 +1037,7 @@ Source audit follow-up: `CREDATA.H` marks Shadow (1003), Apollo (1010), Griffon 
 ### Asset follow-ups
 
 - A&A source texture PNGs are available at `G:\lshields\Projects\AAPRG\LatestAssets\A&A Assets\textures`. Use these as references for the separate high resolution PBR texture set; preserve the original imported textures and plan a later mode swap.
-- [ ] Locate supplied-archive missing sounds 5,15,1508,1510,1514 (nine authored script calls), crossbow latch 1036 and player death 9032, canned MSG00012, and frontend TITLE music. Their source references/no-op behavior are preserved without substitute content; see ReviewArtifacts/Loop11-audio-audit.json. Keep any valid embedded legacy sound on reimport as already documented below.
+- [ ] Locate supplied-archive missing sounds 5, 15, 1508, 1510, 1514 (nine authored script calls), crossbow latch 1036, player death 9032 and legacy tomato feedback MSG00012. Their source references/no-op behavior are preserved without substitute content; see [the current disposition](ReviewArtifacts/SinglePlayer-20261217/MissingResourceDisposition/DispositionReview.md). TITLE has been recovered and verified. Keep any valid embedded legacy sound on reimport as already documented below.
 
 - [ ] Find the original `MARBGRAY` texture and restore it to the L30 import. The supplied `PICS.RES` lacks it, so the affected lower wall bands use the default material when exposed. Check a raised floor at sector 147 after restoring the art.
 - [ ] Restore `MARBGRAY` and `AASHITTY` in L31 when the source textures are available. The L31 importer uses the default material for those surfaces.

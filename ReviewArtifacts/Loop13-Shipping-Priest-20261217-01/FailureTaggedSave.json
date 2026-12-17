@@ -1,0 +1,74 @@
+{
+  "file": "Saved\\Loop13-Shipping-Priest-20261217-01ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+  "sha256": "4bd81c58b23ae149497b6ba0a98d9d20fc059fe6f7f32ecf89d7304eea180bfe",
+  "bytes": 64344,
+  "scope": "Read-only UE5 complete-type tagged property inspection. Original save remains unchanged.",
+  "LevelPackage": {
+    "type": {
+      "name": "StrProperty",
+      "children": []
+    },
+    "size": 19,
+    "flags": 0,
+    "offset": 1761,
+    "value": "/Game/Maps/L30"
+  },
+  "PlayerOptions": {
+    "type": {
+      "name": "StrProperty",
+      "children": []
+    },
+    "size": 1533,
+    "flags": 0,
+    "offset": 1822,
+    "value": "WadHealth=1548?WadMana=2918?WadFood=1995?WadWater=1995?WadXP=0?WadReady=12?WadCasts=1?WadLevel=1?WadNextXP=2000?WadMaxHealth=2200?WadMaxMana=3500?WadPoison=0?WadParalysis=0.000000?WadAttributes=15,20,35,15,20,25?WadDefeated=0?WadDeathTiming=1?WadClass=4?WadNameHex=4C6F6F7039205072696573743F?WadCharacterSlot=0?WadFlightOwners=1?WadObjectData=1;26;800:0:0,800:0:0,800:0:0,807:0:0,807:0:0,807:0:0,309:0:0,310:0:0,311:0:0,312:0:0,313:0:0,314:0:0,201:0:0,701:0:0,702:0:0,702:0:0,703:0:0,246:0:0,243:0:0,249:0:0,248:0:0,245:0:0,244:0:0,362:0:0,362:0:0,362:0:0?WadBagLayout=1,5,0,27~800,0,0,0,0,0~800,-1,-1,-1,0,-1~800,-1,-1,-1,0,-1~807,0,1,0,3,3~807,-1,-1,-1,3,-1~807,-1,-1,-1,3,-1~309,-1,-1,-1,-1,6~310,-1,-1,-1,-1,7~311,-1,-1,-1,-1,8~312,-1,-1,-1,-1,9~313,-1,-1,-1,-1,10~314,-1,-1,-1,-1,11~201,-1,-1,-1,-1,12~701,-1,-1,-1,-1,13~702,-1,-1,-1,-1,14~702,-1,-1,-1,-1,15~703,-1,-1,-1,-1,16~246,0,4,2,17,17~243,0,0,3,18,18~249,0,1,3,19,19~248,0,2,3,20,20~245,0,0,4,21,21~244,0,1,4,22,22~362,0,4,6,23,24~362,-1,-1,-1,23,-1~362,-1,-1,-1,23,-1?WadBagPage=0?WadOwnedEffects=1?WadMagicMap=1,0,72,0,1,8192~L30,1186,3DEBF700,75,76,86,256,406,596,606,611,616,629,633,634,635,637,641,672,673,674,676,678,695,697,699,705,706,712,721,722,727,729,730,731,790,792,809,856,858,860,876,911,914,949,951,1029?WadHour=14.100296026?WadItems=800,800,800,807,807,807,309,310,311,312,313,314,201,701,702,702,703,246,243,249,248,245,244,362,362,362?WadWorn=-1,15,14,16,13,-1?WadJewelry=-1,-1,-1,-1,-1?WadCreated=1?WadRuneRules=1?WadMouseHand=-1?WadAcidCount=0"
+  },
+  "Position": {
+    "type": {
+      "name": "StructProperty",
+      "children": [
+        {
+          "name": "Vector",
+          "children": [
+            {
+              "name": "/Script/CoreUObject",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "size": 24,
+    "flags": 8,
+    "offset": 3901,
+    "value": [
+      1763.6745108796667,
+      1323.2560700627882,
+      37.12825774732255
+    ]
+  },
+  "View": {
+    "type": {
+      "name": "StructProperty",
+      "children": [
+        {
+          "name": "Rotator",
+          "children": [
+            {
+              "name": "/Script/CoreUObject",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "size": 24,
+    "flags": 8,
+    "offset": 4009,
+    "value": [
+      0.0,
+      -3.3879702113599635,
+      0.0
+    ]
+  }
+}

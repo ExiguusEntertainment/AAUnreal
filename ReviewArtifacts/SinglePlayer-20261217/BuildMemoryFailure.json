@@ -1,0 +1,103 @@
+{
+  "length": 64,
+  "load": 65,
+  "totalPhysical": 68619513856,
+  "availablePhysical": 23851425792,
+  "totalCommitLimit": 111234260992,
+  "availableCommit": 1255587840,
+  "totalVirtual": 140737488224256,
+  "availableVirtual": 140733078867968,
+  "availableExtendedVirtual": 0,
+  "largest_private_processes": [
+    {
+      "pid": 34944,
+      "name": "GoogleDriveFS.exe",
+      "privateBytes": 72221196288,
+      "residentBytes": 23035478016
+    },
+    {
+      "pid": 30184,
+      "name": "Everything.exe",
+      "privateBytes": 1564123136,
+      "residentBytes": 843571200
+    },
+    {
+      "pid": 16124,
+      "name": "chrome.exe",
+      "privateBytes": 1215545344,
+      "residentBytes": 81162240
+    },
+    {
+      "pid": 48712,
+      "name": "elegoo-slicer.exe",
+      "privateBytes": 1191374848,
+      "residentBytes": 31842304
+    },
+    {
+      "pid": 42348,
+      "name": "chrome.exe",
+      "privateBytes": 717959168,
+      "residentBytes": 497766400
+    },
+    {
+      "pid": 7808,
+      "name": "MsMpEng.exe",
+      "privateBytes": 710352896,
+      "residentBytes": 569839616
+    },
+    {
+      "pid": 47368,
+      "name": "codex.exe",
+      "privateBytes": 700182528,
+      "residentBytes": 636407808
+    },
+    {
+      "pid": 55016,
+      "name": "Discord.exe",
+      "privateBytes": 637353984,
+      "residentBytes": 164605952
+    },
+    {
+      "pid": 39956,
+      "name": "Acrobat.exe",
+      "privateBytes": 577187840,
+      "residentBytes": 25722880
+    },
+    {
+      "pid": 18988,
+      "name": "ChatGPT.exe",
+      "privateBytes": 551485440,
+      "residentBytes": 432926720
+    },
+    {
+      "pid": 30076,
+      "name": "msedgewebview2.exe",
+      "privateBytes": 517734400,
+      "residentBytes": 416358400
+    },
+    {
+      "pid": 10416,
+      "name": "msedgewebview2.exe",
+      "privateBytes": 509206528,
+      "residentBytes": 32321536
+    },
+    {
+      "pid": 36988,
+      "name": "Dropbox.exe",
+      "privateBytes": 478302208,
+      "residentBytes": 253026304
+    },
+    {
+      "pid": 32164,
+      "name": "ChatGPT.exe",
+      "privateBytes": 447205376,
+      "residentBytes": 40390656
+    },
+    {
+      "pid": 3428,
+      "name": "chrome.exe",
+      "privateBytes": 409292800,
+      "residentBytes": 340234240
+    }
+  ]
+}

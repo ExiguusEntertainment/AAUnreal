@@ -1,0 +1,3095 @@
+{
+  "prepared_date": "2026-12-17",
+  "scope": "Read-only exact canonical30map/descriptor/script reference census, reusing completed archive search. No new archive scans, UE launch, asset changes, generation or human approval.",
+  "release_candidate_context": "Root reports core b3000942 pushed and RC02 source d82021af building; this manifest does not certify build, installer, fresh campaign or release acceptance.",
+  "status": "pending human release disposition",
+  "human_approval_recorded": false,
+  "decision_choices": [
+    "Accept current documented fallback/silence/no-op for v0.04 while keeping recovery follow-ups open",
+    "Hold release until an additional identity-verifiable original is supplied"
+  ],
+  "search_evidence": {
+    "report": "Saved/AgentWork/December17-original-candidates.json",
+    "sha1": "604B5F261CFA4FDDF79E64D076BA5397690CD21E",
+    "supplied_archives": 2077,
+    "unique_valid_res_wad_payloads": 752,
+    "extraction_failures": 0,
+    "scope_paths": [
+      "G:/lshields/Projects/AAPRG",
+      "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor",
+      "G:/lshields/Projects/AAPRG/LatestAssets/A&A Assets/textures"
+    ],
+    "limits": "Only supplied/audited sources; not a claim that originals do not exist elsewhere."
+  },
+  "resource_counts": {
+    "textures": 8,
+    "sounds": 7,
+    "messages": 1
+  },
+  "textures": [
+    {
+      "id": "AASHITTY",
+      "kind": "texture",
+      "original_found": false,
+      "classification": "authored canonical campaign map reference",
+      "maps": {
+        "L25": 1,
+        "L31": 1,
+        "L34": 1,
+        "L52": 2,
+        "L61": 9,
+        "L64": 5,
+        "L71": 5,
+        "L74": 2
+      },
+      "source_references": [
+        {
+          "map": "L25",
+          "lump": "SIDEDEFS",
+          "index": 1388,
+          "band": "lower",
+          "sector": 158,
+          "linedefs": [
+            855
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 607,
+          "band": "lower",
+          "sector": 91,
+          "linedefs": [
+            408
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L34",
+          "lump": "SIDEDEFS",
+          "index": 1143,
+          "band": "upper",
+          "sector": 177,
+          "linedefs": [
+            867
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L52",
+          "lump": "SIDEDEFS",
+          "index": 948,
+          "band": "lower",
+          "sector": 147,
+          "linedefs": [
+            656
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L52",
+          "lump": "SIDEDEFS",
+          "index": 1046,
+          "band": "lower",
+          "sector": 147,
+          "linedefs": [
+            718
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L61",
+          "lump": "SIDEDEFS",
+          "index": 467,
+          "band": "upper",
+          "sector": 87,
+          "linedefs": [
+            318
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L61",
+          "lump": "SIDEDEFS",
+          "index": 1088,
+          "band": "upper",
+          "sector": 83,
+          "linedefs": [
+            742
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L61",
+          "lump": "SIDEDEFS",
+          "index": 1090,
+          "band": "upper",
+          "sector": 83,
+          "linedefs": [
+            741
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L61",
+          "lump": "SIDEDEFS",
+          "index": 1092,
+          "band": "upper",
+          "sector": 83,
+          "linedefs": [
+            740
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L61",
+          "lump": "SIDEDEFS",
+          "index": 1094,
+          "band": "upper",
+          "sector": 83,
+          "linedefs": [
+            739
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L61",
+          "lump": "SIDEDEFS",
+          "index": 1096,
+          "band": "upper",
+          "sector": 83,
+          "linedefs": [
+            746
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L61",
+          "lump": "SIDEDEFS",
+          "index": 1098,
+          "band": "upper",
+          "sector": 83,
+          "linedefs": [
+            745
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L61",
+          "lump": "SIDEDEFS",
+          "index": 1100,
+          "band": "upper",
+          "sector": 83,
+          "linedefs": [
+            744
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L61",
+          "lump": "SIDEDEFS",
+          "index": 1102,
+          "band": "upper",
+          "sector": 83,
+          "linedefs": [
+            743
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L64",
+          "lump": "SIDEDEFS",
+          "index": 2198,
+          "band": "lower",
+          "sector": 32,
+          "linedefs": [
+            1565
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L64",
+          "lump": "SIDEDEFS",
+          "index": 2202,
+          "band": "lower",
+          "sector": 32,
+          "linedefs": [
+            1567
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L64",
+          "lump": "SIDEDEFS",
+          "index": 2211,
+          "band": "upper",
+          "sector": 299,
+          "linedefs": [
+            1575
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L64",
+          "lump": "SIDEDEFS",
+          "index": 2214,
+          "band": "upper",
+          "sector": 299,
+          "linedefs": [
+            1572
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L64",
+          "lump": "SIDEDEFS",
+          "index": 2228,
+          "band": "upper",
+          "sector": 300,
+          "linedefs": [
+            1569
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L71",
+          "lump": "SIDEDEFS",
+          "index": 214,
+          "band": "lower",
+          "sector": 112,
+          "linedefs": [
+            130
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L71",
+          "lump": "SIDEDEFS",
+          "index": 819,
+          "band": "lower",
+          "sector": 112,
+          "linedefs": [
+            602
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L71",
+          "lump": "SIDEDEFS",
+          "index": 821,
+          "band": "lower",
+          "sector": 112,
+          "linedefs": [
+            603
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L71",
+          "lump": "SIDEDEFS",
+          "index": 866,
+          "band": "upper",
+          "sector": 97,
+          "linedefs": [
+            633
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L71",
+          "lump": "SIDEDEFS",
+          "index": 869,
+          "band": "upper",
+          "sector": 121,
+          "linedefs": [
+            634
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L74",
+          "lump": "SIDEDEFS",
+          "index": 1217,
+          "band": "lower",
+          "sector": 22,
+          "linedefs": [
+            844
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L74",
+          "lump": "SIDEDEFS",
+          "index": 1357,
+          "band": "lower",
+          "sector": 175,
+          "linedefs": [
+            945
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        }
+      ],
+      "reference_visibility_limit": "Authored slot is not proof it is visible at every floor/ceiling state. Hidden lower/upper bands remain authored; L30 MARBGRAY lower bands can be exposed by raised geometry.",
+      "current_behavior": "Existing default surface material where missing original is requested; original geometry, band, UV offsets and script rules are retained. No replacement generated.",
+      "human_decision": null,
+      "decision_status": "pending explicit release disposition"
+    },
+    {
+      "id": "ASHWALL2",
+      "kind": "texture",
+      "original_found": false,
+      "classification": "authored canonical campaign map reference",
+      "maps": {
+        "L64": 6
+      },
+      "source_references": [
+        {
+          "map": "L64",
+          "lump": "SIDEDEFS",
+          "index": 2213,
+          "band": "upper",
+          "sector": 299,
+          "linedefs": [
+            1573
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L64",
+          "lump": "SIDEDEFS",
+          "index": 2227,
+          "band": "upper",
+          "sector": 300,
+          "linedefs": [
+            1398
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L64",
+          "lump": "SIDEDEFS",
+          "index": 2229,
+          "band": "upper",
+          "sector": 300,
+          "linedefs": [
+            1568
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L64",
+          "lump": "SIDEDEFS",
+          "index": 2295,
+          "band": "lower",
+          "sector": 303,
+          "linedefs": [
+            1609
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L64",
+          "lump": "SIDEDEFS",
+          "index": 2299,
+          "band": "lower",
+          "sector": 304,
+          "linedefs": [
+            1612
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L64",
+          "lump": "SIDEDEFS",
+          "index": 2345,
+          "band": "lower",
+          "sector": 303,
+          "linedefs": [
+            1636
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        }
+      ],
+      "reference_visibility_limit": "Authored slot is not proof it is visible at every floor/ceiling state. Hidden lower/upper bands remain authored; L30 MARBGRAY lower bands can be exposed by raised geometry.",
+      "current_behavior": "Existing default surface material where missing original is requested; original geometry, band, UV offsets and script rules are retained. No replacement generated.",
+      "human_decision": null,
+      "decision_status": "pending explicit release disposition"
+    },
+    {
+      "id": "BLOOD3",
+      "kind": "texture",
+      "original_found": false,
+      "classification": "authored canonical campaign map reference",
+      "maps": {
+        "L51": 1
+      },
+      "source_references": [
+        {
+          "map": "L51",
+          "lump": "SECTORS",
+          "index": 125,
+          "band": "ceiling"
+        }
+      ],
+      "reference_visibility_limit": "Authored slot is not proof it is visible at every floor/ceiling state. Hidden lower/upper bands remain authored; L30 MARBGRAY lower bands can be exposed by raised geometry.",
+      "current_behavior": "Existing default surface material where missing original is requested; original geometry, band, UV offsets and script rules are retained. No replacement generated.",
+      "human_decision": null,
+      "decision_status": "pending explicit release disposition"
+    },
+    {
+      "id": "CEIL3_2",
+      "kind": "texture",
+      "original_found": false,
+      "classification": "authored canonical campaign map reference",
+      "maps": {
+        "L74": 4
+      },
+      "source_references": [
+        {
+          "map": "L74",
+          "lump": "SECTORS",
+          "index": 172,
+          "band": "ceiling"
+        },
+        {
+          "map": "L74",
+          "lump": "SECTORS",
+          "index": 173,
+          "band": "ceiling"
+        },
+        {
+          "map": "L74",
+          "lump": "SECTORS",
+          "index": 174,
+          "band": "ceiling"
+        },
+        {
+          "map": "L74",
+          "lump": "SECTORS",
+          "index": 175,
+          "band": "ceiling"
+        }
+      ],
+      "reference_visibility_limit": "Authored slot is not proof it is visible at every floor/ceiling state. Hidden lower/upper bands remain authored; L30 MARBGRAY lower bands can be exposed by raised geometry.",
+      "current_behavior": "Existing default surface material where missing original is requested; original geometry, band, UV offsets and script rules are retained. No replacement generated.",
+      "human_decision": null,
+      "decision_status": "pending explicit release disposition"
+    },
+    {
+      "id": "FLOOR4_8",
+      "kind": "texture",
+      "original_found": false,
+      "classification": "authored canonical campaign map reference",
+      "maps": {
+        "L10": 4,
+        "L152": 1,
+        "L32": 8,
+        "L61": 1,
+        "L72": 5
+      },
+      "source_references": [
+        {
+          "map": "L10",
+          "lump": "SECTORS",
+          "index": 182,
+          "band": "floor"
+        },
+        {
+          "map": "L10",
+          "lump": "SECTORS",
+          "index": 184,
+          "band": "floor"
+        },
+        {
+          "map": "L10",
+          "lump": "SECTORS",
+          "index": 195,
+          "band": "floor"
+        },
+        {
+          "map": "L10",
+          "lump": "SECTORS",
+          "index": 196,
+          "band": "floor"
+        },
+        {
+          "map": "L152",
+          "lump": "SECTORS",
+          "index": 67,
+          "band": "floor"
+        },
+        {
+          "map": "L32",
+          "lump": "SECTORS",
+          "index": 132,
+          "band": "floor"
+        },
+        {
+          "map": "L32",
+          "lump": "SECTORS",
+          "index": 142,
+          "band": "floor"
+        },
+        {
+          "map": "L32",
+          "lump": "SECTORS",
+          "index": 143,
+          "band": "floor"
+        },
+        {
+          "map": "L32",
+          "lump": "SECTORS",
+          "index": 145,
+          "band": "floor"
+        },
+        {
+          "map": "L32",
+          "lump": "SECTORS",
+          "index": 227,
+          "band": "floor"
+        },
+        {
+          "map": "L32",
+          "lump": "SECTORS",
+          "index": 229,
+          "band": "floor"
+        },
+        {
+          "map": "L32",
+          "lump": "SECTORS",
+          "index": 230,
+          "band": "floor"
+        },
+        {
+          "map": "L32",
+          "lump": "SECTORS",
+          "index": 234,
+          "band": "floor"
+        },
+        {
+          "map": "L61",
+          "lump": "SECTORS",
+          "index": 181,
+          "band": "floor"
+        },
+        {
+          "map": "L72",
+          "lump": "SECTORS",
+          "index": 327,
+          "band": "floor"
+        },
+        {
+          "map": "L72",
+          "lump": "SECTORS",
+          "index": 328,
+          "band": "floor"
+        },
+        {
+          "map": "L72",
+          "lump": "SECTORS",
+          "index": 329,
+          "band": "floor"
+        },
+        {
+          "map": "L72",
+          "lump": "SECTORS",
+          "index": 330,
+          "band": "floor"
+        },
+        {
+          "map": "L72",
+          "lump": "SECTORS",
+          "index": 335,
+          "band": "floor"
+        }
+      ],
+      "reference_visibility_limit": "Authored slot is not proof it is visible at every floor/ceiling state. Hidden lower/upper bands remain authored; L30 MARBGRAY lower bands can be exposed by raised geometry.",
+      "current_behavior": "Existing default surface material where missing original is requested; original geometry, band, UV offsets and script rules are retained. No replacement generated.",
+      "human_decision": null,
+      "decision_status": "pending explicit release disposition"
+    },
+    {
+      "id": "MARBGRAY",
+      "kind": "texture",
+      "original_found": false,
+      "classification": "authored canonical campaign map reference",
+      "maps": {
+        "L12": 2,
+        "L22": 8,
+        "L30": 14,
+        "L31": 16,
+        "L32": 5,
+        "L40": 28,
+        "L41": 2,
+        "L44": 13,
+        "L51": 9,
+        "L52": 8,
+        "L60": 9,
+        "L65": 11,
+        "L72": 2
+      },
+      "source_references": [
+        {
+          "map": "L12",
+          "lump": "SIDEDEFS",
+          "index": 1954,
+          "band": "upper",
+          "sector": 87,
+          "linedefs": [],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L12",
+          "lump": "SIDEDEFS",
+          "index": 1954,
+          "band": "lower",
+          "sector": 87,
+          "linedefs": [],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L22",
+          "lump": "SIDEDEFS",
+          "index": 1027,
+          "band": "upper",
+          "sector": 170,
+          "linedefs": [
+            710
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L22",
+          "lump": "SIDEDEFS",
+          "index": 1029,
+          "band": "upper",
+          "sector": 171,
+          "linedefs": [
+            711
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L22",
+          "lump": "SIDEDEFS",
+          "index": 1039,
+          "band": "upper",
+          "sector": 172,
+          "linedefs": [
+            716
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L22",
+          "lump": "SIDEDEFS",
+          "index": 1040,
+          "band": "upper",
+          "sector": 169,
+          "linedefs": [
+            717
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L22",
+          "lump": "SIDEDEFS",
+          "index": 1050,
+          "band": "upper",
+          "sector": 164,
+          "linedefs": [
+            722
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L22",
+          "lump": "SIDEDEFS",
+          "index": 1053,
+          "band": "upper",
+          "sector": 175,
+          "linedefs": [
+            723
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L22",
+          "lump": "SIDEDEFS",
+          "index": 1082,
+          "band": "upper",
+          "sector": 166,
+          "linedefs": [
+            738
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L22",
+          "lump": "SIDEDEFS",
+          "index": 1085,
+          "band": "upper",
+          "sector": 179,
+          "linedefs": [
+            739
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L30",
+          "lump": "SIDEDEFS",
+          "index": 968,
+          "band": "lower",
+          "sector": 109,
+          "linedefs": [
+            677
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L30",
+          "lump": "SIDEDEFS",
+          "index": 1000,
+          "band": "lower",
+          "sector": 114,
+          "linedefs": [
+            698
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L30",
+          "lump": "SIDEDEFS",
+          "index": 1336,
+          "band": "lower",
+          "sector": 115,
+          "linedefs": [
+            955
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L30",
+          "lump": "SIDEDEFS",
+          "index": 1355,
+          "band": "lower",
+          "sector": 100,
+          "linedefs": [
+            973
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L30",
+          "lump": "SIDEDEFS",
+          "index": 1369,
+          "band": "lower",
+          "sector": 146,
+          "linedefs": [
+            985
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L30",
+          "lump": "SIDEDEFS",
+          "index": 1372,
+          "band": "lower",
+          "sector": 14,
+          "linedefs": [
+            988
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L30",
+          "lump": "SIDEDEFS",
+          "index": 1380,
+          "band": "lower",
+          "sector": 148,
+          "linedefs": [
+            994
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L30",
+          "lump": "SIDEDEFS",
+          "index": 1392,
+          "band": "lower",
+          "sector": 45,
+          "linedefs": [
+            1006
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L30",
+          "lump": "SIDEDEFS",
+          "index": 1401,
+          "band": "lower",
+          "sector": 150,
+          "linedefs": [
+            1013
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L30",
+          "lump": "SIDEDEFS",
+          "index": 1404,
+          "band": "lower",
+          "sector": 62,
+          "linedefs": [
+            1016
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L30",
+          "lump": "SIDEDEFS",
+          "index": 1409,
+          "band": "lower",
+          "sector": 152,
+          "linedefs": [
+            1019
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L30",
+          "lump": "SIDEDEFS",
+          "index": 1417,
+          "band": "lower",
+          "sector": 153,
+          "linedefs": [
+            1026
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L30",
+          "lump": "SIDEDEFS",
+          "index": 1421,
+          "band": "lower",
+          "sector": 154,
+          "linedefs": [
+            1029
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L30",
+          "lump": "SIDEDEFS",
+          "index": 1424,
+          "band": "lower",
+          "sector": 40,
+          "linedefs": [
+            1032
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 128,
+          "band": "upper",
+          "sector": 21,
+          "linedefs": [
+            100
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 788,
+          "band": "upper",
+          "sector": 118,
+          "linedefs": [
+            532
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 791,
+          "band": "upper",
+          "sector": 121,
+          "linedefs": [
+            533
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 825,
+          "band": "upper",
+          "sector": 122,
+          "linedefs": [
+            550
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 826,
+          "band": "upper",
+          "sector": 113,
+          "linedefs": [
+            551
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 829,
+          "band": "upper",
+          "sector": 124,
+          "linedefs": [
+            552
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 830,
+          "band": "upper",
+          "sector": 114,
+          "linedefs": [
+            553
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 832,
+          "band": "upper",
+          "sector": 116,
+          "linedefs": [
+            554
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 835,
+          "band": "upper",
+          "sector": 127,
+          "linedefs": [
+            555
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 837,
+          "band": "upper",
+          "sector": 128,
+          "linedefs": [
+            556
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 838,
+          "band": "upper",
+          "sector": 115,
+          "linedefs": [
+            557
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 848,
+          "band": "upper",
+          "sector": 117,
+          "linedefs": [
+            562
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 850,
+          "band": "upper",
+          "sector": 130,
+          "linedefs": [
+            563
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 890,
+          "band": "upper",
+          "sector": 136,
+          "linedefs": [
+            587
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 898,
+          "band": "upper",
+          "sector": 139,
+          "linedefs": [
+            582
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L31",
+          "lump": "SIDEDEFS",
+          "index": 1119,
+          "band": "lower",
+          "sector": 152,
+          "linedefs": [
+            721
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L32",
+          "lump": "SIDEDEFS",
+          "index": 644,
+          "band": "lower",
+          "sector": 80,
+          "linedefs": [
+            435
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L32",
+          "lump": "SIDEDEFS",
+          "index": 654,
+          "band": "lower",
+          "sector": 68,
+          "linedefs": [
+            444
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L32",
+          "lump": "SIDEDEFS",
+          "index": 1528,
+          "band": "upper",
+          "sector": 23,
+          "linedefs": [
+            982
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L32",
+          "lump": "SIDEDEFS",
+          "index": 1530,
+          "band": "upper",
+          "sector": 23,
+          "linedefs": [
+            980
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L32",
+          "lump": "SIDEDEFS",
+          "index": 1533,
+          "band": "upper",
+          "sector": 23,
+          "linedefs": [
+            978
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 98,
+          "band": "upper",
+          "sector": 57,
+          "linedefs": [
+            81
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 100,
+          "band": "upper",
+          "sector": 8,
+          "linedefs": [
+            79
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 171,
+          "band": "upper",
+          "sector": 20,
+          "linedefs": [
+            118
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 344,
+          "band": "lower",
+          "sector": 41,
+          "linedefs": [
+            230
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 349,
+          "band": "lower",
+          "sector": 41,
+          "linedefs": [
+            233
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 410,
+          "band": "upper",
+          "sector": 8,
+          "linedefs": [
+            274
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 412,
+          "band": "upper",
+          "sector": 57,
+          "linedefs": [
+            275
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 764,
+          "band": "upper",
+          "sector": 96,
+          "linedefs": [
+            502
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 784,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            544
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 786,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            543
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 788,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            542
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 790,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            541
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 792,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            540
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 794,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            539
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 796,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            538
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 798,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            537
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 800,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            536
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 802,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            535
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 804,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            534
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 806,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            533
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 808,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            532
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 810,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            531
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 812,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            530
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 814,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            529
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 816,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            528
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 818,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            527
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 820,
+          "band": "upper",
+          "sector": 92,
+          "linedefs": [
+            526
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L40",
+          "lump": "SIDEDEFS",
+          "index": 834,
+          "band": "upper",
+          "sector": 96,
+          "linedefs": [
+            553
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L41",
+          "lump": "SIDEDEFS",
+          "index": 506,
+          "band": "upper",
+          "sector": 102,
+          "linedefs": [
+            374
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L41",
+          "lump": "SIDEDEFS",
+          "index": 518,
+          "band": "upper",
+          "sector": 105,
+          "linedefs": [
+            379
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L44",
+          "lump": "SIDEDEFS",
+          "index": 202,
+          "band": "upper",
+          "sector": 33,
+          "linedefs": [
+            103
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L44",
+          "lump": "SIDEDEFS",
+          "index": 205,
+          "band": "upper",
+          "sector": 33,
+          "linedefs": [
+            104
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L44",
+          "lump": "SIDEDEFS",
+          "index": 206,
+          "band": "upper",
+          "sector": 33,
+          "linedefs": [
+            105
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L44",
+          "lump": "SIDEDEFS",
+          "index": 214,
+          "band": "upper",
+          "sector": 33,
+          "linedefs": [
+            109
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L44",
+          "lump": "SIDEDEFS",
+          "index": 284,
+          "band": "upper",
+          "sector": 33,
+          "linedefs": [
+            154
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L44",
+          "lump": "SIDEDEFS",
+          "index": 587,
+          "band": "upper",
+          "sector": 81,
+          "linedefs": [
+            368
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L44",
+          "lump": "SIDEDEFS",
+          "index": 668,
+          "band": "lower",
+          "sector": 102,
+          "linedefs": [
+            441
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L44",
+          "lump": "SIDEDEFS",
+          "index": 670,
+          "band": "lower",
+          "sector": 102,
+          "linedefs": [
+            440
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L44",
+          "lump": "SIDEDEFS",
+          "index": 672,
+          "band": "lower",
+          "sector": 102,
+          "linedefs": [
+            439
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L44",
+          "lump": "SIDEDEFS",
+          "index": 710,
+          "band": "lower",
+          "sector": 113,
+          "linedefs": [
+            461
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L44",
+          "lump": "SIDEDEFS",
+          "index": 712,
+          "band": "lower",
+          "sector": 113,
+          "linedefs": [
+            460
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L44",
+          "lump": "SIDEDEFS",
+          "index": 714,
+          "band": "lower",
+          "sector": 113,
+          "linedefs": [
+            459
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L44",
+          "lump": "SIDEDEFS",
+          "index": 716,
+          "band": "lower",
+          "sector": 113,
+          "linedefs": [
+            458
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L51",
+          "lump": "SIDEDEFS",
+          "index": 777,
+          "band": "lower",
+          "sector": 115,
+          "linedefs": [
+            567
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L51",
+          "lump": "SIDEDEFS",
+          "index": 826,
+          "band": "lower",
+          "sector": 125,
+          "linedefs": [
+            604
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L51",
+          "lump": "SIDEDEFS",
+          "index": 828,
+          "band": "lower",
+          "sector": 125,
+          "linedefs": [
+            605
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L51",
+          "lump": "SIDEDEFS",
+          "index": 830,
+          "band": "lower",
+          "sector": 125,
+          "linedefs": [
+            606
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L51",
+          "lump": "SIDEDEFS",
+          "index": 832,
+          "band": "lower",
+          "sector": 125,
+          "linedefs": [
+            607
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L51",
+          "lump": "SIDEDEFS",
+          "index": 834,
+          "band": "lower",
+          "sector": 125,
+          "linedefs": [
+            608
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L51",
+          "lump": "SIDEDEFS",
+          "index": 836,
+          "band": "lower",
+          "sector": 125,
+          "linedefs": [
+            609
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L51",
+          "lump": "SIDEDEFS",
+          "index": 838,
+          "band": "lower",
+          "sector": 125,
+          "linedefs": [
+            610
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L51",
+          "lump": "SIDEDEFS",
+          "index": 840,
+          "band": "lower",
+          "sector": 125,
+          "linedefs": [
+            611
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L52",
+          "lump": "SIDEDEFS",
+          "index": 946,
+          "band": "upper",
+          "sector": 147,
+          "linedefs": [
+            321
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L52",
+          "lump": "SIDEDEFS",
+          "index": 949,
+          "band": "upper",
+          "sector": 147,
+          "linedefs": [
+            654
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L52",
+          "lump": "SIDEDEFS",
+          "index": 976,
+          "band": "lower",
+          "sector": 121,
+          "linedefs": [
+            679
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L52",
+          "lump": "SIDEDEFS",
+          "index": 982,
+          "band": "lower",
+          "sector": 151,
+          "linedefs": [
+            680
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L52",
+          "lump": "SIDEDEFS",
+          "index": 986,
+          "band": "lower",
+          "sector": 154,
+          "linedefs": [
+            683
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L52",
+          "lump": "SIDEDEFS",
+          "index": 988,
+          "band": "lower",
+          "sector": 152,
+          "linedefs": [
+            684
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L52",
+          "lump": "SIDEDEFS",
+          "index": 990,
+          "band": "lower",
+          "sector": 153,
+          "linedefs": [
+            685
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L52",
+          "lump": "SIDEDEFS",
+          "index": 1105,
+          "band": "lower",
+          "sector": 154,
+          "linedefs": [
+            755
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L60",
+          "lump": "SIDEDEFS",
+          "index": 1735,
+          "band": "upper",
+          "sector": 137,
+          "linedefs": [
+            1137
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L60",
+          "lump": "SIDEDEFS",
+          "index": 1737,
+          "band": "upper",
+          "sector": 137,
+          "linedefs": [
+            1136
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L60",
+          "lump": "SIDEDEFS",
+          "index": 1739,
+          "band": "upper",
+          "sector": 137,
+          "linedefs": [
+            1134
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L60",
+          "lump": "SIDEDEFS",
+          "index": 1741,
+          "band": "upper",
+          "sector": 137,
+          "linedefs": [
+            1138
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L60",
+          "lump": "SIDEDEFS",
+          "index": 1743,
+          "band": "upper",
+          "sector": 137,
+          "linedefs": [
+            1139
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L60",
+          "lump": "SIDEDEFS",
+          "index": 1745,
+          "band": "upper",
+          "sector": 137,
+          "linedefs": [
+            1140
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L60",
+          "lump": "SIDEDEFS",
+          "index": 1747,
+          "band": "upper",
+          "sector": 137,
+          "linedefs": [
+            1141
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L60",
+          "lump": "SIDEDEFS",
+          "index": 1749,
+          "band": "upper",
+          "sector": 137,
+          "linedefs": [
+            1142
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L60",
+          "lump": "SIDEDEFS",
+          "index": 1751,
+          "band": "upper",
+          "sector": 137,
+          "linedefs": [
+            1143
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L65",
+          "lump": "SIDEDEFS",
+          "index": 220,
+          "band": "lower",
+          "sector": 31,
+          "linedefs": [
+            162
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L65",
+          "lump": "SIDEDEFS",
+          "index": 221,
+          "band": "lower",
+          "sector": 31,
+          "linedefs": [
+            163
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L65",
+          "lump": "SIDEDEFS",
+          "index": 222,
+          "band": "lower",
+          "sector": 31,
+          "linedefs": [
+            164
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L65",
+          "lump": "SIDEDEFS",
+          "index": 223,
+          "band": "lower",
+          "sector": 31,
+          "linedefs": [
+            165
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L65",
+          "lump": "SIDEDEFS",
+          "index": 224,
+          "band": "lower",
+          "sector": 31,
+          "linedefs": [
+            166
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L65",
+          "lump": "SIDEDEFS",
+          "index": 233,
+          "band": "lower",
+          "sector": 31,
+          "linedefs": [
+            175
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L65",
+          "lump": "SIDEDEFS",
+          "index": 234,
+          "band": "lower",
+          "sector": 31,
+          "linedefs": [
+            176
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L65",
+          "lump": "SIDEDEFS",
+          "index": 235,
+          "band": "lower",
+          "sector": 31,
+          "linedefs": [
+            177
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L65",
+          "lump": "SIDEDEFS",
+          "index": 242,
+          "band": "lower",
+          "sector": 33,
+          "linedefs": [
+            183
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L65",
+          "lump": "SIDEDEFS",
+          "index": 1150,
+          "band": "lower",
+          "sector": 31,
+          "linedefs": [
+            804
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L65",
+          "lump": "SIDEDEFS",
+          "index": 1193,
+          "band": "upper",
+          "sector": 30,
+          "linedefs": [
+            826
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L72",
+          "lump": "SIDEDEFS",
+          "index": 2648,
+          "band": "upper",
+          "sector": 325,
+          "linedefs": [],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L72",
+          "lump": "SIDEDEFS",
+          "index": 2648,
+          "band": "lower",
+          "sector": 325,
+          "linedefs": [],
+          "x_offset": 0,
+          "y_offset": 0
+        }
+      ],
+      "reference_visibility_limit": "Authored slot is not proof it is visible at every floor/ceiling state. Hidden lower/upper bands remain authored; L30 MARBGRAY lower bands can be exposed by raised geometry.",
+      "current_behavior": "Existing default surface material where missing original is requested; original geometry, band, UV offsets and script rules are retained. No replacement generated.",
+      "human_decision": null,
+      "decision_status": "pending explicit release disposition"
+    },
+    {
+      "id": "MARBLE1",
+      "kind": "texture",
+      "original_found": false,
+      "classification": "authored canonical campaign map reference",
+      "maps": {
+        "L10": 2,
+        "L60": 6,
+        "L71": 1,
+        "L72": 1
+      },
+      "source_references": [
+        {
+          "map": "L10",
+          "lump": "SIDEDEFS",
+          "index": 1560,
+          "band": "middle",
+          "sector": 238,
+          "linedefs": [],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L10",
+          "lump": "SIDEDEFS",
+          "index": 1562,
+          "band": "middle",
+          "sector": 238,
+          "linedefs": [],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L60",
+          "lump": "SIDEDEFS",
+          "index": 1642,
+          "band": "middle",
+          "sector": 205,
+          "linedefs": [
+            1072
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L60",
+          "lump": "SIDEDEFS",
+          "index": 1644,
+          "band": "middle",
+          "sector": 205,
+          "linedefs": [
+            1070
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L60",
+          "lump": "SIDEDEFS",
+          "index": 1649,
+          "band": "middle",
+          "sector": 206,
+          "linedefs": [
+            1076
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L60",
+          "lump": "SIDEDEFS",
+          "index": 1651,
+          "band": "middle",
+          "sector": 206,
+          "linedefs": [
+            1074
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L60",
+          "lump": "SIDEDEFS",
+          "index": 1852,
+          "band": "middle",
+          "sector": 240,
+          "linedefs": [
+            1212
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L60",
+          "lump": "SIDEDEFS",
+          "index": 1854,
+          "band": "middle",
+          "sector": 240,
+          "linedefs": [
+            1214
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L71",
+          "lump": "SIDEDEFS",
+          "index": 700,
+          "band": "middle",
+          "sector": 92,
+          "linedefs": [],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L72",
+          "lump": "SIDEDEFS",
+          "index": 2653,
+          "band": "middle",
+          "sector": 325,
+          "linedefs": [],
+          "x_offset": 0,
+          "y_offset": 0
+        }
+      ],
+      "reference_visibility_limit": "Authored slot is not proof it is visible at every floor/ceiling state. Hidden lower/upper bands remain authored; L30 MARBGRAY lower bands can be exposed by raised geometry.",
+      "current_behavior": "Existing default surface material where missing original is requested; original geometry, band, UV offsets and script rules are retained. No replacement generated.",
+      "human_decision": null,
+      "decision_status": "pending explicit release disposition"
+    },
+    {
+      "id": "STARTAN3",
+      "kind": "texture",
+      "original_found": false,
+      "classification": "authored canonical campaign map reference",
+      "maps": {
+        "L34": 2
+      },
+      "source_references": [
+        {
+          "map": "L34",
+          "lump": "SIDEDEFS",
+          "index": 714,
+          "band": "lower",
+          "sector": 13,
+          "linedefs": [
+            560
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        },
+        {
+          "map": "L34",
+          "lump": "SIDEDEFS",
+          "index": 719,
+          "band": "lower",
+          "sector": 13,
+          "linedefs": [
+            562
+          ],
+          "x_offset": 0,
+          "y_offset": 0
+        }
+      ],
+      "reference_visibility_limit": "Authored slot is not proof it is visible at every floor/ceiling state. Hidden lower/upper bands remain authored; L30 MARBGRAY lower bands can be exposed by raised geometry.",
+      "current_behavior": "Existing default surface material where missing original is requested; original geometry, band, UV offsets and script rules are retained. No replacement generated.",
+      "human_decision": null,
+      "decision_status": "pending explicit release disposition"
+    }
+  ],
+  "sounds": [
+    {
+      "id": 5,
+      "kind": "sound",
+      "original_found": false,
+      "classification": "authored canonical campaign script AreaSound opcode 19",
+      "source_references": [
+        {
+          "script": "S64.SRP",
+          "activities": [
+            1
+          ],
+          "sound": 5,
+          "code_offset": 68,
+          "map": "L64",
+          "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/S64.SRP",
+          "source_sha1": "9B769CFA28C3FBE09BFFE8EB6FD6BDE86204B910",
+          "opcode": 19,
+          "source_file_byte_offset": 132,
+          "source_xy": [
+            -128,
+            -1960
+          ],
+          "radius": 500,
+          "max_volume": 128,
+          "direct_map_trigger_references": {
+            "1": {
+              "sector_types": [
+                278
+              ],
+              "line_specials": []
+            }
+          },
+          "event_table_entry_offsets_matching_activity": {
+            "1": []
+          },
+          "reachability_limit": "Exact authored body/entry/trigger references only. This census does not claim every call executes on every campaign route."
+        },
+        {
+          "script": "S64.SRP",
+          "activities": [
+            2
+          ],
+          "sound": 5,
+          "code_offset": 191,
+          "map": "L64",
+          "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/S64.SRP",
+          "source_sha1": "9B769CFA28C3FBE09BFFE8EB6FD6BDE86204B910",
+          "opcode": 19,
+          "source_file_byte_offset": 255,
+          "source_xy": [
+            -170,
+            -2000
+          ],
+          "radius": 500,
+          "max_volume": 128,
+          "direct_map_trigger_references": {
+            "2": {
+              "sector_types": [],
+              "line_specials": [
+                1829,
+                1831
+              ]
+            }
+          },
+          "event_table_entry_offsets_matching_activity": {
+            "2": []
+          },
+          "reachability_limit": "Exact authored body/entry/trigger references only. This census does not claim every call executes on every campaign route."
+        }
+      ],
+      "current_behavior": "Missing original is skipped, without a guessed replacement. Valid existing embedded native samples remain authoritative on reimport; L151 sample 1514 has an explicit existing-lift preservation path.",
+      "human_decision": null,
+      "decision_status": "pending explicit release disposition"
+    },
+    {
+      "id": 15,
+      "kind": "sound",
+      "original_found": false,
+      "classification": "authored canonical campaign script AreaSound opcode 19",
+      "source_references": [
+        {
+          "script": "S153.SRP",
+          "activities": [
+            1
+          ],
+          "sound": 15,
+          "code_offset": 195,
+          "map": "L153",
+          "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/S153.SRP",
+          "source_sha1": "49DE52C612C1AC381242A0C5EBFD0FD341B2A669",
+          "opcode": 19,
+          "source_file_byte_offset": 259,
+          "source_xy": [
+            584,
+            -23
+          ],
+          "radius": 400,
+          "max_volume": 255,
+          "direct_map_trigger_references": {
+            "1": {
+              "sector_types": [
+                64,
+                65
+              ],
+              "line_specials": []
+            }
+          },
+          "event_table_entry_offsets_matching_activity": {
+            "1": []
+          },
+          "reachability_limit": "Exact authored body/entry/trigger references only. This census does not claim every call executes on every campaign route."
+        }
+      ],
+      "current_behavior": "Missing original is skipped, without a guessed replacement. Valid existing embedded native samples remain authoritative on reimport; L151 sample 1514 has an explicit existing-lift preservation path.",
+      "human_decision": null,
+      "decision_status": "pending explicit release disposition"
+    },
+    {
+      "id": 1508,
+      "kind": "sound",
+      "original_found": false,
+      "classification": "authored canonical campaign script AreaSound opcode 19",
+      "source_references": [
+        {
+          "script": "S64.SRP",
+          "activities": [
+            1
+          ],
+          "sound": 1508,
+          "code_offset": 83,
+          "map": "L64",
+          "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/S64.SRP",
+          "source_sha1": "9B769CFA28C3FBE09BFFE8EB6FD6BDE86204B910",
+          "opcode": 19,
+          "source_file_byte_offset": 147,
+          "source_xy": [
+            -128,
+            -1960
+          ],
+          "radius": 2000,
+          "max_volume": 255,
+          "direct_map_trigger_references": {
+            "1": {
+              "sector_types": [
+                278
+              ],
+              "line_specials": []
+            }
+          },
+          "event_table_entry_offsets_matching_activity": {
+            "1": []
+          },
+          "reachability_limit": "Exact authored body/entry/trigger references only. This census does not claim every call executes on every campaign route."
+        },
+        {
+          "script": "S64.SRP",
+          "activities": [
+            2
+          ],
+          "sound": 1508,
+          "code_offset": 206,
+          "map": "L64",
+          "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/S64.SRP",
+          "source_sha1": "9B769CFA28C3FBE09BFFE8EB6FD6BDE86204B910",
+          "opcode": 19,
+          "source_file_byte_offset": 270,
+          "source_xy": [
+            -128,
+            -1960
+          ],
+          "radius": 2000,
+          "max_volume": 200,
+          "direct_map_trigger_references": {
+            "2": {
+              "sector_types": [],
+              "line_specials": [
+                1829,
+                1831
+              ]
+            }
+          },
+          "event_table_entry_offsets_matching_activity": {
+            "2": []
+          },
+          "reachability_limit": "Exact authored body/entry/trigger references only. This census does not claim every call executes on every campaign route."
+        },
+        {
+          "script": "S65.SRP",
+          "activities": [
+            30
+          ],
+          "sound": 1508,
+          "code_offset": 749,
+          "map": "L65",
+          "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/S65.SRP",
+          "source_sha1": "E1E5FC71BCA54755438D466513DCEB07E869E319",
+          "opcode": 19,
+          "source_file_byte_offset": 813,
+          "source_xy": [
+            352,
+            568
+          ],
+          "radius": 500,
+          "max_volume": 200,
+          "direct_map_trigger_references": {
+            "30": {
+              "sector_types": [],
+              "line_specials": []
+            }
+          },
+          "event_table_entry_offsets_matching_activity": {
+            "30": []
+          },
+          "reachability_limit": "Exact authored body/entry/trigger references only. This census does not claim every call executes on every campaign route.",
+          "conditional_incoming_authored_activity_edges": [
+            {
+              "from_activity": 7,
+              "opcode": 3,
+              "flag": 1,
+              "target_activity": 30,
+              "code_offset": 183,
+              "sector_type_references": [
+                88
+              ]
+            }
+          ],
+          "decoded_census_source": "Saved/AgentWork/ImportCompletenessData.json",
+          "decoded_census_sha1": "ECF982485D2F69913EE12C863791E46CBCB60E34"
+        },
+        {
+          "script": "S65.SRP",
+          "activities": [
+            30
+          ],
+          "sound": 1508,
+          "code_offset": 776,
+          "map": "L65",
+          "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/S65.SRP",
+          "source_sha1": "E1E5FC71BCA54755438D466513DCEB07E869E319",
+          "opcode": 19,
+          "source_file_byte_offset": 840,
+          "source_xy": [
+            1016,
+            1296
+          ],
+          "radius": 500,
+          "max_volume": 200,
+          "direct_map_trigger_references": {
+            "30": {
+              "sector_types": [],
+              "line_specials": []
+            }
+          },
+          "event_table_entry_offsets_matching_activity": {
+            "30": []
+          },
+          "reachability_limit": "Exact authored body/entry/trigger references only. This census does not claim every call executes on every campaign route.",
+          "conditional_incoming_authored_activity_edges": [
+            {
+              "from_activity": 7,
+              "opcode": 3,
+              "flag": 1,
+              "target_activity": 30,
+              "code_offset": 183,
+              "sector_type_references": [
+                88
+              ]
+            }
+          ],
+          "decoded_census_source": "Saved/AgentWork/ImportCompletenessData.json",
+          "decoded_census_sha1": "ECF982485D2F69913EE12C863791E46CBCB60E34"
+        }
+      ],
+      "current_behavior": "Missing original is skipped, without a guessed replacement. Valid existing embedded native samples remain authoritative on reimport; L151 sample 1514 has an explicit existing-lift preservation path.",
+      "human_decision": null,
+      "decision_status": "pending explicit release disposition"
+    },
+    {
+      "id": 1510,
+      "kind": "sound",
+      "original_found": false,
+      "classification": "authored canonical campaign script AreaSound opcode 19",
+      "source_references": [
+        {
+          "script": "S64.SRP",
+          "activities": [
+            201
+          ],
+          "sound": 1510,
+          "code_offset": 797,
+          "map": "L64",
+          "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/S64.SRP",
+          "source_sha1": "9B769CFA28C3FBE09BFFE8EB6FD6BDE86204B910",
+          "opcode": 19,
+          "source_file_byte_offset": 861,
+          "source_xy": [
+            -548,
+            -2146
+          ],
+          "radius": 750,
+          "max_volume": 200,
+          "direct_map_trigger_references": {
+            "201": {
+              "sector_types": [
+                348
+              ],
+              "line_specials": []
+            }
+          },
+          "event_table_entry_offsets_matching_activity": {
+            "201": []
+          },
+          "reachability_limit": "Exact authored body/entry/trigger references only. This census does not claim every call executes on every campaign route."
+        }
+      ],
+      "current_behavior": "Missing original is skipped, without a guessed replacement. Valid existing embedded native samples remain authoritative on reimport; L151 sample 1514 has an explicit existing-lift preservation path.",
+      "human_decision": null,
+      "decision_status": "pending explicit release disposition"
+    },
+    {
+      "id": 1514,
+      "kind": "sound",
+      "original_found": false,
+      "classification": "authored canonical campaign script AreaSound opcode 19",
+      "source_references": [
+        {
+          "script": "S151.SRP",
+          "activities": [
+            1
+          ],
+          "sound": 1514,
+          "code_offset": 5,
+          "map": "L151",
+          "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/S151.SRP",
+          "source_sha1": "37AC1AD5CB5497A237669A6F3D235008E9B5F1C8",
+          "opcode": 19,
+          "source_file_byte_offset": 69,
+          "source_xy": [
+            3104,
+            3702
+          ],
+          "radius": 1000,
+          "max_volume": 200,
+          "direct_map_trigger_references": {
+            "1": {
+              "sector_types": [
+                31
+              ],
+              "line_specials": []
+            }
+          },
+          "event_table_entry_offsets_matching_activity": {
+            "1": []
+          },
+          "reachability_limit": "Exact authored body/entry/trigger references only. This census does not claim every call executes on every campaign route."
+        }
+      ],
+      "current_behavior": "Missing original is skipped, without a guessed replacement. Valid existing embedded native samples remain authoritative on reimport; L151 sample 1514 has an explicit existing-lift preservation path.",
+      "human_decision": null,
+      "decision_status": "pending explicit release disposition"
+    },
+    {
+      "id": 1036,
+      "kind": "sound",
+      "original_found": false,
+      "classification": "live crossbow USE local feedback, not reference-only",
+      "source_references": [
+        {
+          "item_type": 28,
+          "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal/INVDESC/DES00028",
+          "source_sha1": "E88435000BB471B7595CFB4625EE3C4D3800075F",
+          "record_index": 3,
+          "trigger": 2,
+          "opcode": 25,
+          "data": [
+            1036,
+            255,
+            0
+          ],
+          "text_source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal/INVDESC/DES00028.TXT",
+          "text_sha1": "BDBD064CD404EBA66C048779B152BAED28FD4889",
+          "initial_campaign_thing_placements": [
+            {
+              "map": "L231",
+              "thing": 254,
+              "x": -880,
+              "y": 4440
+            },
+            {
+              "map": "L30",
+              "thing": 382,
+              "x": 2304,
+              "y": 3312
+            },
+            {
+              "map": "L301",
+              "thing": 282,
+              "x": -758,
+              "y": 958
+            },
+            {
+              "map": "L32",
+              "thing": 266,
+              "x": 216,
+              "y": 40
+            },
+            {
+              "map": "L51",
+              "thing": 50,
+              "x": -1192,
+              "y": 1350
+            },
+            {
+              "map": "L52",
+              "thing": 116,
+              "x": -1220,
+              "y": -1361
+            },
+            {
+              "map": "L75",
+              "thing": 455,
+              "x": 286,
+              "y": 965
+            }
+          ]
+        }
+      ],
+      "source_symbols": [
+        "Include/SOUNDS.H:78 SOUND_LATCH=1036",
+        "DES00028.TXT USE PLAY LOCAL SOUND data1036,255,0"
+      ],
+      "active_acquisition": {
+        "archer_starter": true,
+        "active_original_store_stock": true,
+        "initial_campaign_maps": [
+          "L231",
+          "L30",
+          "L301",
+          "L32",
+          "L51",
+          "L52",
+          "L75"
+        ]
+      },
+      "current_behavior": "Crossbow firing/ammo/projectile behavior remains active; only missing latch sample is silent. Existing crossbow art and other available attack samples remain.",
+      "false_positive_excluded": "Include/CREDATA.H Elmore object ID1036 is a creature type, not a sound sample reference.",
+      "human_decision": null,
+      "decision_status": "pending explicit release disposition"
+    },
+    {
+      "id": 9032,
+      "kind": "sound",
+      "original_found": false,
+      "classification": "live generic player death cue; applicable in any campaign map",
+      "campaign_maps": [
+        "L10",
+        "L12",
+        "L151",
+        "L152",
+        "L153",
+        "L20",
+        "L22",
+        "L231",
+        "L25",
+        "L30",
+        "L301",
+        "L31",
+        "L32",
+        "L34",
+        "L40",
+        "L41",
+        "L44",
+        "L51",
+        "L52",
+        "L531",
+        "L60",
+        "L61",
+        "L64",
+        "L65",
+        "L70",
+        "L71",
+        "L72",
+        "L73",
+        "L74",
+        "L75"
+      ],
+      "source_references": [
+        {
+          "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Include/SOUNDS.H",
+          "sha1": "CA2EE29B57308A3F21DE2DCE936379D5F9F11044",
+          "line": 58,
+          "symbol": "SOUND_PLAYER_DEAD"
+        },
+        {
+          "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Source/STATS.C",
+          "sha1": "3ADB32F6C49FFBABD49002DE80F31E179033F766",
+          "line": 757,
+          "statement": "PlayerMakeSoundLocal(SOUND_PLAYER_DEAD) inside actual zero-health death path"
+        }
+      ],
+      "current_behavior": "Death/revival and owned-item rules continue; missing original death voice is silent. No invented death sound.",
+      "human_decision": null,
+      "decision_status": "pending explicit release disposition"
+    }
+  ],
+  "messages": [
+    {
+      "id": "MSG00012",
+      "kind": "message",
+      "original_found": false,
+      "classification": "executable legacy tomato item USE descriptor; no initial campaign, starter or store placement found in this bounded census; global dynamic reachability not certified",
+      "source_references": [
+        {
+          "item_type": 12,
+          "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal/INVDESC/DES00012",
+          "source_sha1": "153FE9A317BD4DB69E3D968E35744BB015198F27",
+          "record_index": 1,
+          "trigger": 2,
+          "opcode": 23,
+          "data": [
+            12,
+            0,
+            0
+          ],
+          "text_source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal/INVDESC/DES00012.TXT",
+          "text_sha1": "1A7D34DAF9DE7172F05AE534F1129AEF1266E6E6",
+          "initial_campaign_thing_placements": []
+        }
+      ],
+      "source_symbols": [
+        "DES00012.TXT: TOMATO; USE DISPLAY CANNED MESSAGE12",
+        "Source/EFFECT.C:412-413 EFFECT_DISPLAY_CANNED_MESSAGE -> MessageDisplayMessage(subtype)",
+        "Source/MESSAGE.C:351 MESSAGES/MSG%05d.TXT; missing PictureExist means no text"
+      ],
+      "current_behavior": "If legacy item type12 is owned and used, native feedback preserves available munch sample6012, adds500food and consumption; only unavailable message text is a no-op. This census does not claim the item is normally acquired in the campaign.",
+      "acquisition_scope": {
+        "initial_campaign_thing_placements": [],
+        "active_original_store_stock": false,
+        "original_random_starter_food": false,
+        "starter_food_types": [
+          19,
+          243,
+          244,
+          245,
+          247,
+          248,
+          249,
+          251
+        ],
+        "store_source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Source/STORE.C",
+        "store_source_sha1": "5BD1CE5C9D52C8797CD521465EA6173FD595F2BE",
+        "limit": "Descriptor data are retained for source/legacy inventory compatibility. No claim that every dynamic script/loot/creation path is unreachable."
+      },
+      "human_decision": null,
+      "decision_status": "pending explicit release disposition"
+    }
+  ],
+  "recovered_music": {
+    "status": "all 8 music tracks restored; TITLE is no longer missing",
+    "exact_original_runtime_pcm": [
+      "MUSIC1",
+      "MUSIC2",
+      "MUSIC3",
+      "MUSIC4",
+      "MUSIC5",
+      "MUSIC6",
+      "TITLE"
+    ],
+    "native_source_bank_opl": [
+      "L1"
+    ],
+    "qualification": "L1 uses supplied HMI/MELODIC.BNK/DRUM.BNK with deterministic accepted native OPL synthesis, authored blanks and bank routing; not original SOS/device bit parity.",
+    "evidence": [
+      "ReviewArtifacts/SinglePlayer-20261217/MusicReload01/Report.json",
+      "ReviewArtifacts/SinglePlayer-20261217/L1MusicReload01/Report.json",
+      "ReviewArtifacts/SinglePlayer-20261217/L1-original-bank-candidate03.json",
+      "ReviewArtifacts/SinglePlayer-20261217/MusicTransport02/Captures/Report.json"
+    ]
+  },
+  "source_maps": {
+    "L10": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L10.MAP",
+      "sha1": "8C885858F1373C2EAD08CEB41E75AF33CFF5E5D8",
+      "campaign": true
+    },
+    "L12": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L12.MAP",
+      "sha1": "1D0357887F8574CE28268B982C131E65F526EF15",
+      "campaign": true
+    },
+    "L151": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L151.MAP",
+      "sha1": "92D67BEDAFBBBE0EA3291A438514A5F744485B38",
+      "campaign": true
+    },
+    "L152": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L152.MAP",
+      "sha1": "FF87D9ECA85A3268D1EDE1F297D89C2ECCC83A8E",
+      "campaign": true
+    },
+    "L153": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L153.MAP",
+      "sha1": "B93B096BC595C2F66822FA538B56107EE0E9C624",
+      "campaign": true
+    },
+    "L20": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L20.MAP",
+      "sha1": "0B60A1B574B213E893B7CCACBF501C0BC01C5672",
+      "campaign": true
+    },
+    "L22": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L22.MAP",
+      "sha1": "621FA36727A9C5C20536D34AC4EDBD64F3EBFF76",
+      "campaign": true
+    },
+    "L231": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L231.MAP",
+      "sha1": "9239AA476F15499C650BDA974FB20045E7D91818",
+      "campaign": true
+    },
+    "L25": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L25.MAP",
+      "sha1": "9FFC13A86E9CFFC2E2F3F7BAD141CBC3F7B4AEDD",
+      "campaign": true
+    },
+    "L30": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L30.MAP",
+      "sha1": "09BAAEA7439DC9542AC22132BA1BC1F154D89191",
+      "campaign": true
+    },
+    "L301": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L301.MAP",
+      "sha1": "9FDFF80E4FA256F26F55B08C0D23C4F951724293",
+      "campaign": true
+    },
+    "L31": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L31.MAP",
+      "sha1": "A78A9CE2ECF0672A329C1DA983641C5758B9AF81",
+      "campaign": true
+    },
+    "L32": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L32.MAP",
+      "sha1": "A4EF9F7C5FD401EE31AD767644AE8C9DFB86C5B5",
+      "campaign": true
+    },
+    "L34": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L34.MAP",
+      "sha1": "3502F6682E2159F26CE7868258AD640D543B4FE1",
+      "campaign": true
+    },
+    "L40": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L40.MAP",
+      "sha1": "BC7B6CAF20D00BAD1ED5E0F9DCED74F142684E91",
+      "campaign": true
+    },
+    "L41": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L41.MAP",
+      "sha1": "8D391F57E9A13B82A960BDC6048AA3251515FE33",
+      "campaign": true
+    },
+    "L44": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L44.MAP",
+      "sha1": "F061F4ACCF26A7518F20F9126802D9AB6A19940A",
+      "campaign": true
+    },
+    "L51": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L51.MAP",
+      "sha1": "56670E5938DA3DB87B44529E1C943A2283CB35D7",
+      "campaign": true
+    },
+    "L52": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L52.MAP",
+      "sha1": "CFE9769F443790A242675CAA43CD40873CF86539",
+      "campaign": true
+    },
+    "L531": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L531.MAP",
+      "sha1": "7D433835D73A495C614133914168689E0F26E03C",
+      "campaign": true
+    },
+    "L60": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L60.MAP",
+      "sha1": "73CA34D545F15940CC2AD39269B0F70AF3E1F9E8",
+      "campaign": true
+    },
+    "L61": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L61.MAP",
+      "sha1": "166305E8D74B75EB317DE9EFB12B0F83FD968F51",
+      "campaign": true
+    },
+    "L64": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L64.MAP",
+      "sha1": "A0D91B33992B24325D685D8001CE65F2AC299267",
+      "campaign": true
+    },
+    "L65": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L65.MAP",
+      "sha1": "C52E187F960FFD28FA2C52F3AE43B10941C919D3",
+      "campaign": true
+    },
+    "L70": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L70.MAP",
+      "sha1": "5752481FBF781886F167ACC187376E82376B2E04",
+      "campaign": true
+    },
+    "L71": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L71.MAP",
+      "sha1": "CF66BA24A20EA60A83F02E2AFE728AFDF3476D5F",
+      "campaign": true
+    },
+    "L72": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L72.MAP",
+      "sha1": "BFE4D2736B13B3E21517D2A681A42DA369612D1F",
+      "campaign": true
+    },
+    "L73": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L73.MAP",
+      "sha1": "E55CD8E5D0BA6F971C544A193528DBB51293AA27",
+      "campaign": true
+    },
+    "L74": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L74.MAP",
+      "sha1": "601B06CECE2ABC95D5ADBFD96BF0CD7350BC9CA8",
+      "campaign": true
+    },
+    "L75": {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/L75.MAP",
+      "sha1": "1DA0D3682D4E32AB14E3623D41B98811961C82E7",
+      "campaign": true
+    }
+  },
+  "qualifications": [
+    "Source-native RGB and 50% cloud transparency are accepted approximations; exact indexed/DAC/TRANSLUC emulation is not claimed.",
+    "Corpses use native static downed artwork/capsule shape; source frame-derived collision/destruction and physical continuation are tested, not original multi-frame death-animation/collision-height chronology.",
+    "Silent PCM/RMS/transport proof does not approve subjective mix or installed-device listening.",
+    "All missing-resource rows remain pending even when automatic tests pass; no decision is inferred from this report."
+  ]
+}

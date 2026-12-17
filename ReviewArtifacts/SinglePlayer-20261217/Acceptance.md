@@ -42,3 +42,13 @@ The supplied archive search still lacks textures MARBGRAY, AASHITTY, MARBLE1, AS
 Earlier failed fixtures, importer decoder ensures and the failed commandlet music measurement remain preserved. Import package bytes and fresh reloads pass; the music measurement passes in ordinary automation on the real silent renderer. A native exit code alone is never counted as success.
 
 Human visual/play/listening review, the interactive installer/upgrade check and approval to publish remain explicit gates. HighRes PBR texture generation and multiplayer steps 13-21 are separate work.
+
+## Fresh Shipping candidate status
+
+The v0.04 RC02 installer was built from source commit `d82021afde761ad4099931da03399021ca4f0330`. It is 421,172,428 bytes, SHA-256 `f4741415e38637bf9b7182a4b4aa97326e0118e1f6e825ad59089e8db8c549a4`. The existing published v0.03 release is preserved.
+
+[The first fresh Priest Shipping attempt](../Loop13-Shipping-Priest-20261217-01/PreservedFailure/Preservation.json) stopped at the initial L30 ranged-hit verifier. Its immutable failure save contains XP 0, health 1,548 and the expected early route position. The verifier required a later exact health snapshot even though normal regeneration or a second projectile can change it. A verifier-only correction records the actual resolved damage transition; it does not alter combat, resources or the campaign save. Compilation and a new fresh campaign remain pending.
+
+Editor19 compilation then failed during system commit exhaustion: [the measured memory report](BuildMemoryFailure.json) records about 1 GB of available commit and about 72 GB held privately by Google Drive. No user application was terminated or system setting changed. The user has been asked to restart Drive before further native builds.
+
+[The missing-original disposition](MissingResourceDisposition/DispositionReview.md) lists all eight textures, seven sounds and one message with exact source references. All sixteen human decisions remain pending in its manifest. This candidate has not been installed or published and does not close steps 8, 11 or 12.
