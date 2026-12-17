@@ -40,6 +40,21 @@ Campaign verification must allow legitimate quest repetition, backtracking and s
 
 ## Remaining Playable Loops
 
+### Active ten-item round (December 16)
+
+User authorized all ten recommendations. Preserve prior campaign packages/profiles and original art, append status to LOG.md, and commit/push verified milestones. Networking implementation, exact indexed rendering and original lockstep RNG are not part of this round. Test runtime changes centrally after source writers release; use native rendered and fresh-process checks where relevant. Missing original assets and outside approvals remain explicit limitations.
+
+- [ ] 1. Fix closed-door boundary contact/crushing with real movement and opening/closing regressions.
+- [ ] 2. Finish the unattended Slice route using normal combat/navigation/resources and original opaque-pixel pickup.
+- [ ] 3. Implement authoritative gameplay RNG state save/resume, repeatable legacy migration and new-process outcome tests.
+- [x] 4. Audit reserved palette indices in original sprites and surface textures, including source-defined effects and authored mips. Source census: 12,693 CPC resources / 1,294 affected; 507 five-mip surface resources / 12 affected. FIRE/GAS/ELMARK have no reserved pixels. Evidence: [source census](ReviewArtifacts/TenGoals-20261216/ReservedPaletteSourceCensus.json) and [translucent audit](ReviewArtifacts/TenGoals-20261216/TranslucentReservedAudit.json). Runtime shader/rendering acceptance remains item 5.
+- [ ] 5. Implement native RGB masks/shaders with preserved UV offsets, scrolling, animation and original assets; verify rendered and cooked output.
+- [ ] 6. Restore ordinary weapon swing/hit/war-cry audio and source refusal/cooldown behavior.
+- [ ] 7. Finish wand impact visuals and sound behavior using native effects and available original resources.
+- [ ] 8. Correct demonstrated crusher/NPC and object support/displacement behavior, retaining safe actor/world ownership.
+- [ ] 9. Improve demonstrated flying-creature acceleration/facing/obstacle behavior without requiring exact fixed-point emulation.
+- [ ] 10. Run a Shipping rehearsal: build/package/installer, character creation/gameplay, save/reload and existing-save compatibility.
+
 ### Next half-backlog round (December 16)
 
 User authorized roughly half the remaining plan. The previous raw count was 53 unchecked entries, including duplicate summaries, completed-but-stale descriptions, external asset requests and outside reviews. This round targets the following 18 distinct work packages; bookkeeping reconciliation is not counted as new implementation. Source comparisons may close an audit when the implementation is already correct, but remaining fidelity limitations must stay explicit. Missing original assets and outside listening/installer reviews do not become implementation successes merely because their absence was confirmed.
