@@ -39,7 +39,7 @@ if($Paladin){$options+='-WadReviewPaladin'}
 $quoted=($options|ForEach-Object {'"'+$_.Replace('"','\"')+'"'}) -join ' '
 $run=Start-Process $runtime.Executable -ArgumentList $quoted -WorkingDirectory (Split-Path $runtime.Executable) -WindowStyle Hidden -PassThru
 [ordered]@{pid=$run.Id;mode=$Mode;profile=$profile;sourceExecutable=$runtime.Executable;sha256=$runtime.ExecutableSha256;launchRecord=$runtime.RecordPath;arguments=$options;startedUtc=[DateTime]::UtcNow.ToString('o')}|ConvertTo-Json -Depth 5|Set-Content "$proof/Invocation.json"
-$run.WaitForExit();$code=$run.ExitCode
+$run.WaitForExit();$code=$run.ExitCode;$run.Dispose()
 [ordered]@{observedExitCode=$code;exitedUtc=[DateTime]::UtcNow.ToString('o')}|ConvertTo-Json|Set-Content "$proof/ProcessExit.json"
 if(!(Test-Path -LiteralPath $report)){throw "No native Shipping rehearsal report, process exit $code"}
 Copy-Item -LiteralPath $report -Destination "$proof/Acceptance.json"

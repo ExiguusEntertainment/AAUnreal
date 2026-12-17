@@ -25,6 +25,31 @@ Initial Shipping package/installer construction succeeded. Diagnostic earned Pri
 
 UE 5.6 uses `r.BackbufferQuantizationDitheringOverride`; the former `r.Tonemapper.GrainQuantization` control is absent. Shipping per-view random dither caused the failed earlier comparisons, despite identical paused material GameTime. The capture-only 24-bit noise override, no-AA/no-film-grain controls and spatial isolation retain all original thresholds; renderer CVars are verified restored. No production materials, clock or lighting were changed to obtain these results. `Editor18-SourceInputs.json` binds this fixture-only change; production sources are identical to the 385-test Editor16 inputs.
 
-Final coherent installed-payload verification remains pending. A fresh Shipping character path is distinct from a new full Shipping campaign playthrough.
+## Final installed Shipping rehearsal
+
+The fresh coherent build/cook/package/installer uses source commit `9848fe4adfc4a1bfd2a5ad5aec47cd909cb8d093`. `Installer/BuildRecord.json` binds its manifest, executable, actual UAT/Inno logs and hashes. The installer is retained locally at:
+
+`M:/CodexScratch/UnrealAA/TenGoals-ShippingFinal-20261216/Installer/AmuletsAndArmor-Setup-v0.03.exe`
+
+It is 389,537,929 bytes, SHA-256 `e260f1a6140983c2680193259e1664550ac0c92a0e1a00d9c5abdf41b341f290`. This is a separate rehearsal identity, not a newly published GitHub Release.
+
+`Installer/Acceptance.json` compares every installed payload file with that exact package and preserves the normal installation identity. `FinalShipping-Acceptance.json` hashes 166 inputs and accepts eight cases using those same executable/archive bytes:
+
+| Case | Actual scope |
+| --- | --- |
+| ShippingCharacterFinal01 | Normal level 1 Mage UI creation, first L30 entry, owned Feather Fall and save; no advancement injection. |
+| ShippingCharacterReloadFinal01 | Independent-process restore of that saved Mage and its active spell/attributes. |
+| ShippingPriestFinal02 | Earned level 9 Priest reload, native schema 3 deep comparison of all 30 saved worlds and campaign ownership/ledger state. |
+| ShippingPaladinFinal01 | Equivalent earned level 9 Paladin compatibility reload. |
+| ShippingPaletteSurfaceFinal01 | All 120 reserved texels, five authored mips, UV offsets, private views and near-foreground occlusion. |
+| ShippingPaletteSpriteFinal01 | All 52 colored reserved texels, ordinary-light suppression, private views and near-foreground occlusion. |
+| ShippingWandImpactsFinal01 | Six real impact families, first/next/final frame and native explosion/flame lifetimes. |
+| ShippingSourcePickingFinal01 | Original opaque/transparent pixels, packed source type, 199/200 range bounds and real wall/scenery refusal. |
+
+The prelaunch `ShippingPriestFinal01/Failure.json` is retained: Windows held an identical stable executable against a redundant rewrite. Staging now compares SHA-256 bytes, reuses identical generations, retries transient copy locks for changed generations and disposes native process handles after exit. The successful retry has a fresh identity; no native campaign test ran in the failed launch.
+
+After acceptance, the rehearsal was removed. `Installer/Uninstall-Acceptance.json` checks the native helper's completed/closed log, removed directory/registration and unchanged normal installation. Its immediate parent-exit observation is retained separately because the temporary uninstaller helper finishes shortly afterward. The original package, installer and isolated save profiles remain available; the primary installation and original campaign profiles were preserved.
+
+The fresh Mage checkpoint is retained in `Installer/NativeWadCharacterReview.sav` for future compatibility checks. A fresh Shipping character path and earned-save reloads are distinct from a new full Shipping campaign playthrough. Exact original remembered flight turns, indexed compositing and transient-effect persistence remain the bounded limitations described above.
 
 `Reproduction/README.md` describes the retained local harness snapshots, dependencies, fresh-profile requirements and commands. Failed investigation attempts remain visible in their own immutable directories.

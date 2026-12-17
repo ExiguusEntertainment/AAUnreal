@@ -1,0 +1,13 @@
+{
+    "passed":  true,
+    "observedExitCode":  0,
+    "verifiedTarget":  "M:\\CodexScratch\\UnrealAA\\TenGoals-Installed-20261216",
+    "uninstallerSha256":  "BB92916D587FA0EE04121931C65B409A667C9E599802F7962DCA7A83F297F97A",
+    "separateIdentityRemoved":  true,
+    "rehearsalDirectoryRemoved":  true,
+    "primaryInstallationUnchanged":  true,
+    "mainIdentityAfter":  "{\"DisplayName\":\"Amulets \\u0026 Armor 0.03\",\"DisplayVersion\":\"0.03\",\"InstallLocation\":\"F:\\\\lshields\\\\UnrealAA\\\\UnrealAA\\\\Saved\\\\Releases\\\\v0.01\\\\InstallVerification\\\\\"}",
+    "logSha256":  "AD8DBB8461F4A418D56DAD5A22F75C536222FE678D12CC258BAA9531CEC74297",
+    "immediateObservationSha256":  "118FED9B85539037B231CBCBB6B8F35FA3B2A4C12E88234B4AA6AF590546B989",
+    "scope":  "Final native helper completion and closed log, after the initial parent-process exit observation. No reinstall or second uninstall was performed."
+}

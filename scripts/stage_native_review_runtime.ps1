@@ -64,15 +64,33 @@ $copyLog = Join-Path $evidenceParent 'Staging-copy.log'
 & robocopy $sourceRoot $runtimeRoot /E /COPY:DAT /R:1 /W:1 /NFL /NDL /NP /NJH /NJS *> $copyLog
 $copyCode = $LASTEXITCODE
 if ($copyCode -ge 8) { throw "Stable runtime copy failed with robocopy exit code $copyCode. See $copyLog. No game was launched." }
-# Force the executable generations even when size/timestamps match. These are
-# real copies, never hardlinks, so later staging cannot mutate source builds.
-Copy-Item -LiteralPath $sourceExe -Destination $runtimeExe -Force
+# Compare bytes rather than timestamps. Reusing identical bytes avoids a
+# needless write while Windows is releasing a just-exited image section.
+# Changed generations are still real copies, never hardlinks.
+function Copy-VerifiedGeneration([string]$Source,[string]$Target,[string]$ExpectedHash) {
+    for ($attempt=0; $attempt -lt 8; ++$attempt) {
+        try {
+            if (!(Test-Path -LiteralPath $Target -PathType Leaf) -or
+                [string](Get-FileHash -LiteralPath $Target -Algorithm SHA256).Hash -ne $ExpectedHash) {
+                Copy-Item -LiteralPath $Source -Destination $Target -Force
+            }
+            if ([string](Get-FileHash -LiteralPath $Target -Algorithm SHA256).Hash -ne $ExpectedHash) {
+                throw [IO.IOException]::new('Staged generation differs from its source hash.')
+            }
+            return
+        } catch [IO.IOException] {
+            if ($attempt -eq 7) { throw }
+            Start-Sleep -Milliseconds 250
+        }
+    }
+}
+Copy-VerifiedGeneration $sourceExe $runtimeExe $sourceExeHash
 $bootstrap = Join-Path $sourceRoot 'UnrealAA.exe'
 $bootstrapWitness = $null
 if (Test-Path -LiteralPath $bootstrap -PathType Leaf) {
     $bootstrapHash = [string](Get-FileHash -LiteralPath $bootstrap -Algorithm SHA256).Hash
     $runtimeBootstrap = Join-Path $runtimeRoot 'UnrealAA.exe'
-    Copy-Item -LiteralPath $bootstrap -Destination $runtimeBootstrap -Force
+    Copy-VerifiedGeneration $bootstrap $runtimeBootstrap $bootstrapHash
     if ([string](Get-FileHash -LiteralPath $runtimeBootstrap -Algorithm SHA256).Hash -ne $bootstrapHash -or
         [string](Get-FileHash -LiteralPath $bootstrap -Algorithm SHA256).Hash -ne $bootstrapHash) { throw 'Bootstrap copy verification failed.' }
     $bootstrapWitness = [ordered]@{Source=$bootstrap;Runtime=$runtimeBootstrap;Sha256=$bootstrapHash}

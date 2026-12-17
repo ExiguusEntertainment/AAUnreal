@@ -1,0 +1,15 @@
+{
+	"mode": "sourcepicking",
+	"passed": true,
+	"failure": "",
+	"configuration": "Shipping",
+	"used_startup_console_commands": false,
+	"injected_advancement": false,
+	"map": "L30",
+	"class": 8,
+	"level": 1,
+	"health": 2500,
+	"restored_checkpoint": false,
+	"world_url": "/Game/Maps/L30?WadPickingFixture?WadPickingFrontType=32968?WadClass=8?WadItems=?WadReady=-1?WadCreated=1?WadRuneRules=1?WadShippingRouted",
+	"explicit_review_travel": true
+}

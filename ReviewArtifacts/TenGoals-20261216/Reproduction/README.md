@@ -95,3 +95,19 @@ powershell -NoProfile -File Saved/AgentWork/run_ten_assets.ps1 -Attempt ReproAud
 ```
 
 The copied historical drivers write fixed report locations such as `WeaponAudio.json`, `PaletteMigration/`, and `PaletteRepair02/`. Before using them for a new round, assign a fresh report namespace in a reviewable copy; otherwise they would overwrite prior evidence. Retain the existing `ProtectedContent-Acceptance.json`, `Idempotence-Acceptance.json`, and before manifests as the original round's evidence, not as automatically renewed proofs.
+
+## Final acceptance and cleanup
+
+`Automation05-Results.json` is the final full 385-test run, bound to Editor16. Editor18 changes only capture isolation; the production source hashes are unchanged. Final cooked/installed evidence is in the eight `Shipping*Final*` case directories and `FinalShipping-Acceptance.json`. The successful Priest case is `ShippingPriestFinal02`; the prelaunch failure under Final01 is retained explicitly.
+
+The additional snapshots `verify_ten_shipping_final.py`, `uninstall_ten_rehearsal.ps1` and `verify_ten_rehearsal_cleanup.ps1` verify this specific committed build/case set. The verifier reads UTF-8 or BOM-tagged UTF-16 build logs, checks source-scaled PNG sizes against the independent art census, and hashes native executables, archives, actual build/installer logs and all eight cases. It must run while the verified installation exists. It is not a generic acceptance command for an unrelated future release.
+
+The actual final verification command was:
+
+```powershell
+python Saved/AgentWork/verify_ten_shipping_final.py --build-record ReviewArtifacts/TenGoals-20261216/Installer/BuildRecord.json
+```
+
+After that successful verification, the separate rehearsal instance was uninstalled. The parent exit observation and final native helper/log closure are retained separately; `Installer/Uninstall-Acceptance.json` proves the final removed directory/registration and preserved normal installation. Re-running the final verifier now requires a deliberately fresh installation/review identity; removed installed paths are expected. Do not overwrite old evidence or reinstall over the primary game.
+
+The ordinary staging script now verifies generation hashes and reuses identical executable bytes; changed bytes are copied with bounded transient-file-lock retries. Native process handles are disposed after exit. These test-launch changes do not change the packaged game or its source-build commit.

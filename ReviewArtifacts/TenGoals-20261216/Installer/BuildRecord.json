@@ -1,0 +1,11 @@
+{
+    "source_commit":  "9848fe4adfc4a1bfd2a5ad5aec47cd909cb8d093",
+    "package_root":  "M:/CodexScratch/UnrealAA/TenGoals-ShippingFinal-20261216/Package-v0.03/Windows",
+    "native_executable_sha256":  "7DCE6ECD04BFEF9E17F088EE7EBB80B51565F0F28AACDB8385A669933AC6CB6B",
+    "build_log":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\TenGoals-20261216\\Installer\\Build-UAT.log",
+    "inno_log":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\TenGoals-20261216\\Installer\\Build-Installer.log",
+    "build_log_sha256":  "EBF2B5A2301A6FE02E427C726FB453DC1EA2EF2997D9EDFC671FADACEA09EF31",
+    "inno_log_sha256":  "C2D6D83C5EEF99579956605A54E3BBB1BB93BE85C3DF6DAC3AE6EC6BC11F3C43",
+    "rehearsal":  true,
+    "scope":  "Fresh coherent Shipping build/cook/stage/installer from committed source; separate rehearsal installation identity."
+}

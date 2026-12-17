@@ -1,0 +1,11 @@
+{
+    "passed":  true,
+    "observedExitCode":  0,
+    "verifiedTarget":  "M:\\CodexScratch\\UnrealAA\\TenGoals-Installed-20261216",
+    "uninstallerSha256":  "BB92916D587FA0EE04121931C65B409A667C9E599802F7962DCA7A83F297F97A",
+    "separateIdentityRemoved":  true,
+    "rehearsalGameRemoved":  true,
+    "primaryInstallationUnchanged":  true,
+    "mainIdentityAfter":  "{\"DisplayName\":\"Amulets \\u0026 Armor 0.03\",\"DisplayVersion\":\"0.03\",\"InstallLocation\":\"F:\\\\lshields\\\\UnrealAA\\\\UnrealAA\\\\Saved\\\\Releases\\\\v0.01\\\\InstallVerification\\\\\"}",
+    "logSha256":  null
+}

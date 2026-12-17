@@ -1,0 +1,9 @@
+{
+	"mode": "wandimpacts",
+	"passed": true,
+	"failure": "",
+	"configuration": "Shipping",
+	"used_startup_console_commands": false,
+	"injected_advancement": false,
+	"explicit_review_travel": true
+}

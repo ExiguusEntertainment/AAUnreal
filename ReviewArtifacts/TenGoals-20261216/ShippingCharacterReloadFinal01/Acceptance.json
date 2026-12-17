@@ -1,0 +1,15 @@
+{
+	"mode": "characterreload",
+	"passed": true,
+	"failure": "",
+	"configuration": "Shipping",
+	"used_startup_console_commands": false,
+	"injected_advancement": false,
+	"map": "L30",
+	"class": 2,
+	"level": 1,
+	"health": 1700,
+	"restored_checkpoint": true,
+	"world_url": "/Game/Maps/L30?WadLoad=NativeWadCharacterReview?WadShippingRouted",
+	"explicit_review_travel": true
+}

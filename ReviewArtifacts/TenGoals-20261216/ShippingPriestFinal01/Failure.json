@@ -1,0 +1,7 @@
+{
+    "passed":  false,
+    "gameLaunched":  false,
+    "scope":  "Prelaunch staging failure; no native campaign review ran. Retained unchanged; final native case uses fresh ShippingPriestFinal02.",
+    "failure":  "Windows temporarily held the identical stable UnrealAA.exe image against a redundant overwrite after character reload. Native source/package bytes remained unchanged.",
+    "remedy":  "Dispose native Process handles after exit; verify identical executable hashes without rewriting; bounded IOException retry for changed generations."
+}
