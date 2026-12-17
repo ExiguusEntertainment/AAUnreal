@@ -1,0 +1,19 @@
+{
+	"asset": "/Game/WadInterface/Music/L1.L1",
+	"source_wave": "F:/lshields/UnrealAA/UnrealAA/Saved/AgentWork/L1-original-bank-candidate03.wav",
+	"source_kind": "Supplied source-bank native OPL reinterpretation, not original SOS/device bit-parity",
+	"source_wav_sha1": "5D5A71A4718A4492A42EF2C8BDE5BE5AF31B272D",
+	"original_pcm_sha1": "0E75EBAB5FD3FBB5C18E15CF6AFF708C6704E5F9",
+	"stored_wav_sha1": "5D5A71A4718A4492A42EF2C8BDE5BE5AF31B272D",
+	"stored_pcm_sha1": "0E75EBAB5FD3FBB5C18E15CF6AFF708C6704E5F9",
+	"stored_pcm_byte_exact": true,
+	"channels": 2,
+	"rate": 44100,
+	"frames": 2523136,
+	"duration_seconds": 57.213968253968254,
+	"get_imported_data_byte_exact": true,
+	"get_imported_pcm_sha1": "0E75EBAB5FD3FBB5C18E15CF6AFF708C6704E5F9",
+	"proof_path": "Stored RawData default payload plus independent public GetImportedSoundWaveData; NOT the transformation/cue exporter. No sample tolerance, normalization or asset mutation. Verifies a separately accepted native OPL render; no original runtime PCM claim.",
+	"passed": true,
+	"error": ""
+}

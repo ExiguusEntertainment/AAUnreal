@@ -308,3 +308,11 @@ double NativeWadObjectSupport::ClampCrushedFloor(const ANativeWadLevel& Level,in
         { Check(**It,It->GetActorLocation().Z-D->SpriteSize.Y*0.5,D->SpriteSize.Y,D->WorldRadius); } } }
     return Floor;
 }
+
+void NativeWadObjectSupport::MoveCeilingObjects(ANativeWadLevel& Level, int32 Sector)
+{
+    for (TActorIterator<ANativeWadScenery> Scene(Level.GetWorld()); Scene; ++Scene)
+    {
+        Scene->RefreshSourceCeilingMount(Level, Sector);
+    }
+}

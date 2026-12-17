@@ -3,6 +3,7 @@
 #include "NativeWadDeathDrops.h"
 #include "NativeWadPlayer.h"
 #include "NativeWadWeaponAudio.h"
+#include "NativeWadEquipmentFeedback.h"
 
 #include "Algo/Find.h"
 #include "Engine/Canvas.h"
@@ -206,6 +207,8 @@ bool ANativeWadPlayer::RemoveInventorySlot(int32 Slot)
     {
         return false;
     }
+    if(!(bApplyingDefenseOrbReady&&Slot==ReadySlot&&GetReadyItem()==OrbOfDefense))
+    {NativeWadEquipmentFeedback::PresentUnready(*this,MakeArrayView(&Slot,1),SuppressedFlightEquipment);}
     EnsureBagLayout();
     BagLayout.RemoveAt(Slot);
     RemoveCarriedObjectAt(Slot);
@@ -329,6 +332,7 @@ void ANativeWadPlayer::EquipArmor(int32 Slot, const FWadInventoryDetails& Detail
     {
         if (Worn == Slot)
         {
+            NativeWadEquipmentFeedback::PresentUnready(*this,MakeArrayView(&Slot,1),SuppressedFlightEquipment);
             Worn = INDEX_NONE;
             ShowInteractionMessage(FString::Printf(TEXT("Removed %s"), *GetInventoryItemDescription(CarriedItems[Slot])));
             return;
@@ -345,6 +349,8 @@ void ANativeWadPlayer::EquipArmor(int32 Slot, const FWadInventoryDetails& Detail
     }
     EnsureBagLayout();
     BagLayout.Detach(Slot);
+    const int32 Previous=WornSlots[Location];
+    NativeWadEquipmentFeedback::PresentUnready(*this,MakeArrayView(&Previous,1),SuppressedFlightEquipment);
     WornSlots[Location] = Slot;
     if (ReadySlot == Slot)
     {
@@ -365,6 +371,7 @@ bool ANativeWadPlayer::EquipJewelry(int32 Slot, const FWadInventoryDetails& Deta
     }
     if (Existing != INDEX_NONE && (Location == INDEX_NONE || Location == Existing))
     {
+        NativeWadEquipmentFeedback::PresentUnready(*this,MakeArrayView(&Slot,1),SuppressedFlightEquipment);
         JewelrySlots[Existing] = INDEX_NONE;
         PruneFlightEquipmentOwners();
         SynchronizeMagicMapOwners();
@@ -386,6 +393,8 @@ bool ANativeWadPlayer::EquipJewelry(int32 Slot, const FWadInventoryDetails& Deta
         }
     }
     if (Location < 0 || Location >= JewelrySlotCount || (Location == NeckSlot) != (Details.JewelrySlot == NeckSlot)) { return false; }
+    const int32 Removed[]={Existing!=INDEX_NONE?Slot:INDEX_NONE,JewelrySlots[Location]};
+    NativeWadEquipmentFeedback::PresentUnready(*this,Removed,SuppressedFlightEquipment);
     if (Existing != INDEX_NONE) { JewelrySlots[Existing] = INDEX_NONE; }
     EnsureBagLayout();
     BagLayout.Detach(Slot);
@@ -467,6 +476,8 @@ bool ANativeWadPlayer::SwapMouseAndReady()
             { ShowInteractionMessage(TEXT("This item won't fit in your ready hand.")); return false; }
         }
     }
+    const int32 OldReady=ReadySlot;
+    NativeWadEquipmentFeedback::PresentUnready(*this,MakeArrayView(&OldReady,1),SuppressedFlightEquipment);
     Swap(SelectedInventorySlot, ReadySlot);
     ActivateFlightEquipmentOwner(ReadySlot);
     ApplyReadiedDefenseOrbEffect();
@@ -535,6 +546,7 @@ void ANativeWadPlayer::ClickArmorSlot(int32 Location)
     const int32 Previous = WornSlots[Location];
     if (!CarriedItems.IsValidIndex(SelectedInventorySlot))
     {
+        NativeWadEquipmentFeedback::PresentUnready(*this,MakeArrayView(&Previous,1),SuppressedFlightEquipment);
         SelectedInventorySlot = Previous;
         WornSlots[Location] = INDEX_NONE;
         return;
@@ -550,6 +562,7 @@ void ANativeWadPlayer::ClickArmorSlot(int32 Location)
     }
     if (Details->ArmorSlot != Location && !(Location == RightArmSlot && Details->ArmorSlot == LeftArmSlot)) { return; }
     if (!CanUseWadItem(Type)) { ShowInteractionMessage(TEXT("Your class can't equip this item.")); return; }
+    NativeWadEquipmentFeedback::PresentUnready(*this,MakeArrayView(&Previous,1),SuppressedFlightEquipment);
     WornSlots[Location] = SelectedInventorySlot;
     SelectedInventorySlot = Previous;
     if (!NativeWadItemFeedback::Present(*this,Type,NativeWadItemFeedback::ETrigger::Ready))

@@ -1,0 +1,31 @@
+{
+    "pid":  58132,
+    "startedUtc":  "2026-12-17T09:26:08.0412106Z",
+    "kind":  "Assets",
+    "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-SinglePlayer-ObjectMetadataVerify02",
+    "executable":  "M:/Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "-unattended",
+                      "-NoEOS",
+                      "-nosound",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-FORCELOGFLUSH",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-SinglePlayer-ObjectMetadataVerify02",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/SinglePlayer-20261217-ObjectMetadataVerify02.log",
+                      "-run=pythonscript",
+                      "-script=F:/lshields/UnrealAA/UnrealAA/Saved/AgentWork/refresh_roadmap_object_metadata.py",
+                      "-nullrhi",
+                      "-WadObjectMetadataAttempt=02",
+                      "-WadObjectMetadataVerify",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "sourceCommit":  "cdf5d8477d659b98056ebf812bcad219affdb34a",
+    "moduleSha256":  "EDCD7784E83963A5C0E4CC7233AA12474FA896F05C58DB5C24BD338600AF966C",
+    "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/SinglePlayer-20261217-ObjectMetadataVerify02.log",
+    "scope":  "Explicit isolated native automation, asset commandlet or controlled fixture; not an earned campaign unless separately specified."
+}

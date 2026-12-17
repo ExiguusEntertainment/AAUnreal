@@ -6,6 +6,9 @@ class UCharacterMovementComponent;
 struct FWadEncounterProfile;
 namespace NativeWadCreatureFlight
 {
+    AAORIGINAL_API int32 ProjectileIdentity(int32 SourceType,int32 ExplicitProjectile);
+    AAORIGINAL_API int32 FacingDelay(int32 SourceType);
+    AAORIGINAL_API bool ValidSteeringState(int32 SourceType,const FIntVector& Counters,bool Initialized);
     struct FRules {int32 Acceleration=0,MaxVelocity=0,Step=0;};
     AAORIGINAL_API FRules Rules(int32 SourceType);
     AAORIGINAL_API double UpdateSeconds(int32 UpdateTicks,bool Slowed,bool Retreat);

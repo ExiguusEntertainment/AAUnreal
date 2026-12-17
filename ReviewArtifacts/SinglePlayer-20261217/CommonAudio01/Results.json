@@ -1,0 +1,20 @@
+{
+  "complete": true,
+  "passed": true,
+  "success": 2,
+  "failure": 0,
+  "native_crash": false,
+  "log_sha256": "39b34a179a27d3b4471e70c122a9624e2a96aecea3390b8ab6f68b6bf75d37cb",
+  "tests": [
+    {
+      "result": "Success",
+      "name": "OneShotPitchCallbacks",
+      "path": "AAOriginal.WAD.Audio.OneShotPitchCallbacks"
+    },
+    {
+      "result": "Success",
+      "name": "CommonAreaAudio",
+      "path": "AAOriginalObjective.CommonAreaAudio"
+    }
+  ]
+}

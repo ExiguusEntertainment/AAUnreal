@@ -1,3 +1,4 @@
+#include "NativeWadCreatureFlight.h"
 #include "NativeWadMapHazard.h"
 #include "NativeWadCheckpoint.h"
 #include "NativeWadCharacters.h"
@@ -53,7 +54,10 @@ namespace
         if(Save->GameplayRngCacheVersion<0||Save->GameplayRngCacheVersion>1||!FMath::IsFinite(Save->GameplayConcealmentWait)
             ||Save->GameplayConcealmentWait<0||Save->GameplayConcealmentWait>3
             ||(Save->Version>=5&&Save->GameplayRngCacheVersion!=1)){return false;}
-        for(const auto& P:Save->VisitedLevels){if(!P.Value.GameplayRng.IsValid()){return false;}}
+        const auto ValidDeaths=[](const FWadLevelCheckpoint& L)
+        {for(const auto& E:L.Encounters){if(!NativeWadCreatureDeath::Validate(E.Value.SourceDeath,E.Value.Health==0)){return false;}}return true;};
+        if(!ValidDeaths(Save->Level)){return false;}
+        for(const auto& P:Save->VisitedLevels){if(!P.Value.GameplayRng.IsValid()||!ValidDeaths(P.Value)){return false;}}
         const FURL URL(nullptr, *(Save->LevelPackage + TEXT("?") + Save->PlayerOptions), TRAVEL_Absolute);
         if (const TCHAR* Defeated = URL.GetOption(TEXT("WadDefeated="), nullptr);
             Defeated && FCString::Strcmp(Defeated, TEXT("0")) != 0 && FCString::Strcmp(Defeated, TEXT("1")) != 0) { return false; }
@@ -94,7 +98,14 @@ void UNativeWadTravelState::UpdateBackgroundMusic(UWorld& World)
 {
     const UNativeWadHudData* Catalog = UNativeWadHudData::LoadCatalog();
     const FName Map(*UGameplayStatics::GetCurrentLevelName(&World, true));
-    const FSoftObjectPath Path = Catalog ? Catalog->MusicByMap.FindRef(Map).ToSoftObjectPath() : FSoftObjectPath();
+    FSoftObjectPath Path = Catalog ? Catalog->MusicByMap.FindRef(Map).ToSoftObjectPath() : FSoftObjectPath();
+    if (Map == FName(TEXT("WadTown")) && !Path.IsValid())
+    {
+        // UPDATE.C starts TITLE once at client initialization. TownUI and
+        // MapUnload do not replace an already playing adventure cue.
+        if (RequestedMusic.IsValid()) { return; }
+        Path = FSoftObjectPath(TEXT("/Game/WadInterface/Music/TITLE.TITLE"));
+    }
     if (Path == RequestedMusic)
     {
         return;
@@ -241,16 +252,15 @@ bool ANativeWadLevel::WriteCheckpoint(FWadLevelCheckpoint& OutCheckpoint, bool b
     {
         // A source Hydra disappears after its sink death; retain that defeated
         // life so restoring the map cannot bring the hidden corpse back alive.
-        if ((!Encounter->IsHidden() || (Encounter->IsDefeated()
-            && (Encounter->GetEncounterProfile().bDipper || Encounter->GetSourceType() == 1012)))
-            && !Encounter->Tags.IsEmpty())
+        if ((!Encounter->IsHidden()||Encounter->IsDefeated())&&!Encounter->Tags.IsEmpty())
         {
             const ANativeWadGuardian* Target = Encounter->GetBerserkTarget();
             const FName TargetTag = Target && !Target->Tags.IsEmpty() ? Target->Tags[0] : NAME_None;
             Checkpoint.Encounters.Add(Encounter->Tags[0], {Encounter->GetActorTransform(), Encounter->GetEncounterHealth(),
                 Encounter->GetPoisonLevel(), Encounter->GetPoisonTime(), Encounter->GetSlowSeconds(), Encounter->GetEarthboundSeconds(),
                 Encounter->GetCreatureLife(), TargetTag, Encounter->GetBerserkSeconds(), Encounter->GetBerserkTargetLife(),
-                Encounter->HasBeenStolenFrom(),1,Encounter->GetGameplayRngLogicTime(),Encounter->HasAcquiredTarget()});
+                Encounter->HasBeenStolenFrom(),1,Encounter->GetGameplayRngLogicTime(),Encounter->HasAcquiredTarget(),
+                1,Encounter->GetSourceSteeringCounters(),Encounter->HasSourceSteeringHeading(),Encounter->GetSourceDeathState()});
         }
     }
     Checkpoint.GameplayRng=NativeWadGameplayRng::Capture(this);
@@ -262,8 +272,25 @@ bool ANativeWadLevel::WriteCheckpoint(FWadLevelCheckpoint& OutCheckpoint, bool b
 bool ANativeWadLevel::RestoreCheckpoint(const FWadLevelCheckpoint& Checkpoint)
 {
     if(!NativeWadGameplayRng::HasAuthority(this)||!Checkpoint.GameplayRng.IsValid()){return false;}
+    TMap<FName,int32> SteeringOwners;
+    for(TActorIterator<ANativeWadGuardian> Creature(GetWorld());Creature;++Creature)
+    {if(!Creature->Tags.IsEmpty()){SteeringOwners.Add(Creature->Tags[0],Creature->GetLookSourceType());}}
     for(const auto& P:Checkpoint.Encounters)
-    {const auto& E=P.Value;if(E.RngPhaseVersion<0||E.RngPhaseVersion>1||!FMath::IsFinite(E.RngLogicTime)||E.RngLogicTime<0||E.RngLogicTime>30){return false;}}
+    {
+        const auto& E=P.Value;
+        if(E.RngPhaseVersion<0||E.RngPhaseVersion>1||!FMath::IsFinite(E.RngLogicTime)||E.RngLogicTime<0||E.RngLogicTime>30){return false;}
+        if(E.SourceSteeringVersion<0||E.SourceSteeringVersion>1||E.Transform.ContainsNaN()){return false;}
+        if(!NativeWadCreatureDeath::Validate(E.SourceDeath,E.Health==0)){return false;}
+        if(E.SourceSteeringVersion==0)
+        {if(E.SourceSteeringCounters!=FIntVector::ZeroValue||E.bSourceSteeringInitialized){return false;}}
+        else
+        {
+            // Unknown retired owners are ignored later, but still receive the
+            // largest supported bound. Live owners must match their own delay.
+            const int32* Type=SteeringOwners.Find(P.Key);
+            if(!NativeWadCreatureFlight::ValidSteeringState(Type?*Type:1010,E.SourceSteeringCounters,E.bSourceSteeringInitialized)){return false;}
+        }
+    }
     FString LightingError;
     // Validate before geometry, script, encounter or other checkpoint mutation.
     if(!ValidateSourceLightCheckpoint(Checkpoint.SourceLighting,LightingError)){return false;}
@@ -568,6 +595,7 @@ bool ANativeWadLevel::RestoreCheckpoint(const FWadLevelCheckpoint& Checkpoint)
                 Encounter->RestoreControlEffects(State->SlowSeconds, State->EarthboundSeconds);
                 Encounter->RestoreCreatureLife(State->CreatureLife);
                 Encounter->RestoreStolenFrom(State->bWasStolenFrom);
+                Encounter->RestoreSourceDeathState(State->SourceDeath); // Already fully prevalidated before any mutation.
                 RestoredEncounters.Add(Encounter->Tags[0], *Encounter);
             }
         }
@@ -578,6 +606,8 @@ bool ANativeWadLevel::RestoreCheckpoint(const FWadLevelCheckpoint& Checkpoint)
         const FWadSavedEncounter& State = Checkpoint.Encounters.FindChecked(Tag);
         Encounter->RestoreBerserkTarget(RestoredEncounters.FindRef(State.BerserkTarget), State.BerserkSeconds, State.BerserkTargetLife);
         if(State.RngPhaseVersion==1){Encounter->RestoreGameplayRngPhase(State.RngLogicTime,State.bRngHadTarget);}
+        if(State.SourceSteeringVersion==1){Encounter->RestoreSourceSteering(State.SourceSteeringCounters,State.bSourceSteeringInitialized);}
+        else{Encounter->ResetSourceSteering();}
     }
     RngRestore.Commit();
     return true;

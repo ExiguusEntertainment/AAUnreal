@@ -71,7 +71,7 @@ bool FAAOriginalWeaponAudioCatalog::RunTest(const FString&)
     auto* Catalog=LoadObject<UNativeWadHudData>(nullptr,TEXT("/Game/WadInterface/Graphics/ClassicHud.ClassicHud"));
     if(!TestNotNull(TEXT("Actual cooked HUD audio catalog"),Catalog)){return false;}
     TMap<int32,FWadSoundSample> Original;const auto Required=NativeWadWeaponAudio::Samples();
-    TestEqual(TEXT("All ordinary attack/hit/cry families require 29 unique samples"),Required.Num(),29);
+    TestEqual(TEXT("Ordinary attack/hit/cry and source READY sheath cues require 32 unique samples"),Required.Num(),32);
     if(!ImportWadSoundSamples(FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/SOUNDS.RES"),Required,Original,*GLog)){return false;}
     for(int32 Id:Required)
     {

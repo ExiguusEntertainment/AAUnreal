@@ -1,0 +1,42 @@
+{
+	"passed": true,
+	"complete": true,
+	"rendered": true,
+	"day_clock": true,
+	"scope": "Controlled lighting fixture; exact source light assertions after 40 ordinary world frames, without forced kernel advancement.",
+	"failure": "",
+	"shots": [
+		{
+			"name": "noon",
+			"input": 12,
+			"settled_frames": 40,
+			"expected_sector_light": 255,
+			"actual_sector_light": 255,
+			"expected_door_light": 0,
+			"actual_door_light": 0,
+			"protected_sector_light": 0,
+			"protected_sector_matches": true,
+			"actual_hour": 12.002671376174135,
+			"image": "F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/SkyDayNight02/Review-noon.png",
+			"image_saved": true,
+			"passed": true
+		},
+		{
+			"name": "midnight",
+			"input": 0,
+			"settled_frames": 40,
+			"expected_sector_light": 35,
+			"actual_sector_light": 35,
+			"expected_door_light": 0,
+			"actual_door_light": 0,
+			"protected_sector_light": 0,
+			"protected_sector_matches": true,
+			"actual_hour": 0.0020831964121725832,
+			"image": "F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/SkyDayNight02/Review-midnight.png",
+			"image_saved": true,
+			"passed": true
+		}
+	],
+	"map": "L151",
+	"source_feedback": true
+}

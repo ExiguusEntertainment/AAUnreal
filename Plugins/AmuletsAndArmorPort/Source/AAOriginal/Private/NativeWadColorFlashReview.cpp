@@ -40,6 +40,8 @@ namespace AAOriginalColorFlashReview
         TArray<FColor> Before;
         TArray<FColor> Ring;
         FIntPoint RingSize=FIntPoint::ZeroValue;
+        FVector2D CursorPosition=FVector2D::ZeroVector;
+        TSharedPtr<FJsonObject> Proof=MakeShared<FJsonObject>();
         UWorld* World() const
         {
             if (GEngine) { for (const auto& C:GEngine->GetWorldContexts()) { if (C.ContextHandle==WorldHandle) { return C.World(); } } }
@@ -55,6 +57,21 @@ namespace AAOriginalColorFlashReview
         void Pause(UWorld& Current,bool bPause) { UGameplayStatics::SetGamePaused(&Current,bPause);bPaused=bPause; }
         bool Finish(ANativeWadPlayer* Player,const TCHAR* Failure=nullptr)
         {
+            FString FinalError=Failure?Failure:TEXT("");
+            Proof->SetNumberField(TEXT("phase"),Phase);Proof->SetNumberField(TEXT("width"),Width);Proof->SetNumberField(TEXT("height"),Height);
+            Proof->SetNumberField(TEXT("cursor_x"),CursorPosition.X);Proof->SetNumberField(TEXT("cursor_y"),CursorPosition.Y);
+            bool ImagesReady=true;
+            for(const TCHAR* Name:{TEXT("source-before"),TEXT("source-flash"),TEXT("source-decayed")})
+            {const FString File=Filename(Name);const bool Exists=IFileManager::Get().FileSize(*File)>0;Proof->SetStringField(Name,File);Proof->SetBoolField(FString(Name)+TEXT("_exists"),Exists);ImagesReady&=Exists;}
+            bool ChecksReady=true;
+            for(const TCHAR* Name:{TEXT("cursor_before_passed"),TEXT("cursor_flash_passed"),TEXT("cursor_decayed_passed"),TEXT("hud_flash_passed"),TEXT("hud_decayed_passed"),TEXT("world_flash_passed"),TEXT("source_entry_observed"),TEXT("source_decay_observed"),TEXT("source_once_observed"),TEXT("independent_view_preserved")})
+            {bool Value=false;ChecksReady&=Proof->TryGetBoolField(Name,Value)&&Value;}
+            if(FinalError.IsEmpty()&&(!ChecksReady||!ImagesReady)){FinalError=TEXT("strict ColorFlash evidence is incomplete");}
+            Proof->SetBoolField(TEXT("passed"),FinalError.IsEmpty());Proof->SetBoolField(TEXT("complete"),FinalError.IsEmpty());Proof->SetStringField(TEXT("error"),FinalError);
+            Proof->SetStringField(TEXT("scope"),TEXT("Declared L41 normal-input pressure-plate fixture; exact original held bitmap at even integer HUD scale and owner-local final viewport composition, not indexed renderer or campaign progress."));
+            FString Json;const bool Written=FJsonSerializer::Serialize(Proof.ToSharedRef(),TJsonWriterFactory<>::Create(&Json))&&FFileHelper::SaveStringToFile(Json,*FPaths::ChangeExtension(Output,TEXT("json")));
+            if(!Written){FinalError=TEXT("could not write strict ColorFlash report");}
+            Failure=FinalError.IsEmpty()?nullptr:*FinalError;
             if (Player) { for (FKey Key:Held) { Input(*Player,Key,IE_Released); } }
             if (auto* Current=World();Current&&bPaused) { Pause(*Current,false); }
             if (Other.IsValid()) { Other->Destroy(); }
@@ -106,15 +123,15 @@ namespace AAOriginalColorFlashReview
         bool CursorProof(const TArray<FColor>& Pixels,bool bFlashed) const
         {
             const double Scale=FMath::Min(Width/320.0,Height/200.0);
-            const double OX=(Width-320*Scale)/2,OY=(Height-200*Scale)/2;
-            const FIntPoint Min=At(180-RingSize.X/2.0,105-RingSize.Y/2.0),Max=At(180+RingSize.X/2.0,105+RingSize.Y/2.0);
+            const FIntPoint Min(FMath::FloorToInt(CursorPosition.X-RingSize.X*Scale/2),FMath::FloorToInt(CursorPosition.Y-RingSize.Y*Scale/2));
+            const FIntPoint Max(FMath::FloorToInt(CursorPosition.X+RingSize.X*Scale/2),FMath::FloorToInt(CursorPosition.Y+RingSize.Y*Scale/2));
             int32 Opaque=0,Matched=0,SourceOpaque=0;
             for (const auto C:Ring) { SourceOpaque+=C.A!=0; }
             for (int32 Y=Min.Y;Y<Max.Y;++Y)
             { for (int32 X=Min.X;X<Max.X;++X)
                 {
-                    const int32 SX=FMath::FloorToInt((X+0.5-OX)/Scale-180+RingSize.X/2.0);
-                    const int32 SY=FMath::FloorToInt((Y+0.5-OY)/Scale-105+RingSize.Y/2.0);
+                    const int32 SX=FMath::FloorToInt((X+0.5-CursorPosition.X)/Scale+RingSize.X/2.0);
+                    const int32 SY=FMath::FloorToInt((Y+0.5-CursorPosition.Y)/Scale+RingSize.Y/2.0);
                     if (SX<0||SY<0||SX>=RingSize.X||SY>=RingSize.Y) { continue; }
                     const FColor Original=Ring[SY*RingSize.X+SX];if (!Original.A) { continue; }
                     if (X<0||Y<0||X>=Width||Y>=Height) { return false; }
@@ -127,7 +144,10 @@ namespace AAOriginalColorFlashReview
                     }
                 } }
             UE_LOG(LogTemp,Display,TEXT("ColorFlash held original RING17 mask: %d/%d viewport pixels %s, %d source texels, scale%.3f"),Matched,Opaque,bFlashed?TEXT("brightened"):TEXT("exact"),SourceOpaque,Scale);
-            return SourceOpaque==24&&Opaque>=24&&Matched==Opaque;
+            const bool Passed=SourceOpaque==24&&Opaque==SourceOpaque*FMath::RoundToInt(Scale)*FMath::RoundToInt(Scale)&&Matched==Opaque;
+            const FString Name=Phase==2?TEXT("cursor_before"):bFlashed?TEXT("cursor_flash"):TEXT("cursor_decayed");
+            Proof->SetNumberField(Name+TEXT("_opaque_pixels"),Opaque);Proof->SetNumberField(Name+TEXT("_matched_pixels"),Matched);Proof->SetNumberField(Name+TEXT("_source_texels"),SourceOpaque);Proof->SetBoolField(Name+TEXT("_passed"),Passed);
+            return Passed;
         }
         bool CompareHUD(const TArray<FColor>& Pixels,bool bFlashed) const
         {
@@ -145,7 +165,8 @@ namespace AAOriginalColorFlashReview
                     }
                 } }
             UE_LOG(LogTemp,Display,TEXT("ColorFlash static original HUD: %d/%d pixels %s"),Matched,Count,bFlashed?TEXT("brightened"):TEXT("restored"));
-            return Count>=1000 && (bFlashed?Matched>=Count*0.98:Matched==Count);
+            const bool Passed=Count>=1000&&(bFlashed?Matched>=Count*0.98:Matched==Count);const FString Name=bFlashed?TEXT("hud_flash"):TEXT("hud_decayed");
+            Proof->SetNumberField(Name+TEXT("_pixels"),Count);Proof->SetNumberField(Name+TEXT("_matched_pixels"),Matched);Proof->SetBoolField(Name+TEXT("_passed"),Passed);return Passed;
         }
         bool CompareWorld(const TArray<FColor>& Pixels) const
         {
@@ -155,6 +176,7 @@ namespace AAOriginalColorFlashReview
                 { const auto C=Before[Y*Width+X],D=Pixels[Y*Width+X];A+=C.R+C.G+C.B;B+=D.R+D.G+D.B;++Count; } }
             if (!Count) { return false; }A/=3*Count;B/=3*Count;
             UE_LOG(LogTemp,Display,TEXT("ColorFlash actual L41 world mean: %.2f -> %.2f over%d pixels (camera moved through source plate)."),A,B,Count);
+            Proof->SetNumberField(TEXT("world_before_mean"),A);Proof->SetNumberField(TEXT("world_flash_mean"),B);Proof->SetNumberField(TEXT("world_pixels"),Count);Proof->SetBoolField(TEXT("world_flash_passed"),B>A+25);
             return B>A+25;
         }
         bool Tick()
@@ -216,6 +238,10 @@ namespace AAOriginalColorFlashReview
                 Player->SetActorLocation(Level->GetActorLocation()+FVector(XY,Level->GetWalkingHeight(113)+Player->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()+2),false,nullptr,ETeleportType::TeleportPhysics);
                 PC->SetControlRotation(FRotator(0,180,0));
                 PC->GetViewportSize(Width,Height);
+                const double HudScale=FMath::Min(Width/320.0,Height/200.0);const int32 IntegerScale=FMath::RoundToInt(HudScale);
+                if(IntegerScale<2||!FMath::IsNearlyEqual(HudScale,double(IntegerScale),1.e-9)||(IntegerScale&1))
+                {return Finish(Player,TEXT("exact held-bitmap proof requires an even integer HUD scale: use640x400 or1280x800; fractional/odd scaling is valid rendering but has ambiguous nearest-sample boundaries"));}
+                Proof->SetNumberField(TEXT("hud_scale"),HudScale);
                 const FIntPoint Cursor=At(180,105);PC->SetMouseLocation(Cursor.X,Cursor.Y);
                 FActorSpawnParameters Spawn;Spawn.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
                 Other=Current->SpawnActor<ANativeWadPlayer>(FVector(-10000,-10000,5000),FRotator::ZeroRotator,Spawn);
@@ -227,6 +253,11 @@ namespace AAOriginalColorFlashReview
             if (Phase==1)
             {
                 if (++Frames<30) { return true; }
+                if(!PC->GetMousePosition(CursorPosition.X,CursorPosition.Y)
+                    ||!FMath::IsNearlyEqual(CursorPosition.X,double(FMath::RoundToInt(CursorPosition.X)),1.e-9)
+                    ||!FMath::IsNearlyEqual(CursorPosition.Y,double(FMath::RoundToInt(CursorPosition.Y)),1.e-9))
+                {return Finish(Player,TEXT("actual held-bitmap cursor position is unavailable or not pixel-aligned"));}
+                UE_LOG(LogTemp,Display,TEXT("ColorFlash exact held-bitmap contract: viewport %dx%d, actual cursor %.1f,%.1f, even integer scale %.1f."),Width,Height,CursorPosition.X,CursorPosition.Y,FMath::Min(Width/320.0,Height/200.0));
                 Pause(*Current,true);Phase=2;return true;
             }
             if (Phase==2)
@@ -244,6 +275,7 @@ namespace AAOriginalColorFlashReview
                     if(Level->FindWadSector(FVector2D(Player->GetActorLocation()))!=350)
                     {return Finish(Player,TEXT("source flash occurred without actual entry into plate sector350"));}
                     if (RGB.X!=RGB.Y||RGB.X!=RGB.Z||RGB.X>50||RGB.X<30) { return Finish(Player,TEXT("normal plate did not produce the authored white50 flash in time")); }
+                    Proof->SetBoolField(TEXT("source_entry_observed"),true);
                     Peak=RGB.X;PeakTick=uint32(FMath::FloorToDouble(Current->GetTimeSeconds()*70+1.e-7));
                     Pause(*Current,true);Phase=4;return true;
                 }
@@ -267,6 +299,7 @@ namespace AAOriginalColorFlashReview
                 { return Finish(Player,TEXT("live flash decay does not follow the source70Hz clock")); }
                 if (RGB.X>0) { return true; }
                 UE_LOG(LogTemp,Display,TEXT("ColorFlash live source timing: initial%d, elapsed%u ticks, all channels returned0."),Peak,Now-PeakTick);
+                Proof->SetBoolField(TEXT("source_decay_observed"),true);
                 Pause(*Current,true);Phase=6;return true;
             }
             if (Phase==6)
@@ -317,6 +350,7 @@ namespace AAOriginalColorFlashReview
                 if (++Frames<3) { return true; }
                 if (RGB!=FIntVector::ZeroValue||Player->GetReadyItem()!=201||Player->GetMouseHandItem()!=417||!Other.IsValid()||Other->GetWadColorFlash().IsActive())
                 { return Finish(Player,TEXT("once flag, inventory ownership or independent-view state diverged")); }
+                Proof->SetBoolField(TEXT("source_once_observed"),true);Proof->SetBoolField(TEXT("independent_view_preserved"),true);
                 return Finish(Player);
             }
             return true;

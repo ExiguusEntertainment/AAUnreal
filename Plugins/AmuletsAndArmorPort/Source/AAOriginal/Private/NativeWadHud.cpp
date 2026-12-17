@@ -1003,7 +1003,8 @@ void ANativeWadHUD::DrawHUD()
     {
         // Final owner composition includes classic art, early-return forms and
         // the source held cursor drawn by the later guard below.
-        DrawWadColorFlash(*Canvas,Player->GetWadColorFlash());
+        const auto Composite=FWadDamageView::ComposeFlash(Player->GetWadColorFlash(),Player->IsDefeated());
+        DrawWadColorFlash(*Canvas,Composite);
     };
     if (!ClassicData || ClassicData->Palette.Num() != 256)
     {

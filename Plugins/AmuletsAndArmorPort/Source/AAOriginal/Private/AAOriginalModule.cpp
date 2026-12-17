@@ -1,6 +1,9 @@
 #include "NativeWadQuestReturnReview.h"
 #include "NativeWadSpriteLightingReview.h"
 #include "NativeWadSpriteLighting.h"
+#include "NativeWadOriginalMusic.h"
+#include "NativeWadMusicTransportReview.h"
+#include "NativeWadVisualSurfaceReview.h"
 #include "NativeWadThrowReview.h"
 #include "NativeWadParityUIReview.h"
 #include "NativeWadControlsReview.h"
@@ -11,6 +14,7 @@
 #include "NativeWadReservedPalette.h"
 #include "NativeWadReservedPaletteReview.h"
 #include "NativeWadImpactReview.h"
+#include "NativeWadTransitionReview.h"
 #include "NativeWadTranslucentEffectReview.h"
 #include "NativeWadSavePolicyReview.h"
 #include "NativeWadSourcePickingReview.h"
@@ -1278,6 +1282,35 @@ public:
             if(!NativeWadSpriteLighting::Promote(Package,Wad,Report,Ar)){UE_LOG(LogTemp,Error,TEXT("Source lighting promotion failed"));}
             return true;
         }
+        else if (FParse::Command(&Cmd, TEXT("AA.VERIFYNATIVEMUSICTRANSPORT")))
+        {
+            const FString Report=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            if(!ReviewNativeWadMusicTransport(Report,Ar)){UE_LOG(LogTemp,Error,TEXT("Native music transport review failed"));}
+            return true;
+        }
+        else if (FParse::Command(&Cmd, TEXT("AA.VERIFYRENDEREDMUSICPCM")))
+        {
+            const FString Asset=FParse::Token(Cmd,false);
+            const FString Source=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            const FString Report=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            if(!VerifyNativeRenderedMusicPCM(Asset,Source,Report,Ar)){UE_LOG(LogTemp,Error,TEXT("Rendered source-bank music PCM verification failed"));}
+            return true;
+        }
+        else if (FParse::Command(&Cmd, TEXT("AA.VERIFYORIGINALMUSICPCM")))
+        {
+            const FString Asset=FParse::Token(Cmd,false);
+            const FString Source=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            const FString Report=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            if(!VerifyNativeOriginalMusicPCM(Asset,Source,Report,Ar)){UE_LOG(LogTemp,Error,TEXT("Original music stored PCM verification failed"));}
+            return true;
+        }
+        else if (FParse::Command(&Cmd, TEXT("AA.REFRESHWADOBJECTMETADATA")))
+        {
+            const FString Report=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
+            const bool Apply=FParse::Token(Cmd,false).Equals(TEXT("Apply"),ESearchCase::IgnoreCase);
+            if(!NativeWadSpriteLighting::RefreshObjectMetadata(Report,Apply,Ar)){UE_LOG(LogTemp,Error,TEXT("Shared object metadata refresh failed"));}
+            return true;
+        }
         else if (FParse::Command(&Cmd, TEXT("AA.REFRESHWADWEAPONAUDIO")))
         {
             const FString Report=ResolvePathOrProjectRelative(FParse::Token(Cmd,false));
@@ -1514,6 +1547,10 @@ public:
                 {
                     bStarted=StartNativeWadImpactReview(InWorld,Output,ImageSize);
                 }
+                else if(Review==TEXT("visualsurface"))
+                {bStarted=StartNativeWadVisualSurfaceReview(InWorld,Output,ImageSize);}
+                else if(Review==TEXT("transitionmemory"))
+                {bStarted=StartNativeWadTransitionMemoryReview(InWorld,Output);}
                 else if (Review==TEXT("reservedpalette"))
                 {
                     bStarted=StartNativeWadReservedPaletteReview(InWorld,Output);

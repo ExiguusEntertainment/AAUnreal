@@ -24,6 +24,8 @@ public class AAOriginalTests : ModuleRules
             "Json",
             "RHI",
             "RenderCore",
+            "AudioMixer",
+            "NonRealtimeAudioRenderer",
             "ProceduralMeshComponent"
         });
 

@@ -1,0 +1,517 @@
+{
+  "scope": "Read-only source/music audit with optional WAV framing only; no normalization, resampling, synthesis, playback, native process or Content changes.",
+  "tracks": [
+    {
+      "track": "MUSIC1",
+      "native_import_planned": true,
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\AAMUSIC\\MUSIC1.MUS",
+      "source_pcm_sha1": "242566AD615BE972064B4C3F20247DAFA189662D",
+      "source_bytes": 4824474,
+      "format": "signed little-endian 16-bit PCM, mono, 22050 Hz; SOUND.C1015-1019",
+      "frames": 2412237,
+      "duration_seconds": 109.39850340136054,
+      "peak": 32768,
+      "rms": 4961.950393685645,
+      "clipped_sample_count": 3,
+      "wav": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\OriginalMusic\\MUSIC1.wav",
+      "wrapped_wav_sha1": "7AFCB213F86BA64992E06CEE7DA420789750DF07",
+      "wrapped_payload_sha1": "242566AD615BE972064B4C3F20247DAFA189662D",
+      "lossless_payload_verified": true,
+      "prior_native_asset": "Content\\WadInterface\\Music\\MUSIC1.uasset",
+      "prior_native_asset_sha1": "FFEF6D3810AA5A802D2BCF1C16011ECFBDCF6841"
+    },
+    {
+      "track": "MUSIC2",
+      "native_import_planned": true,
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\AAMUSIC\\MUSIC2.MUS",
+      "source_pcm_sha1": "1E7FED4D17ADA760FBEFA1E76D9A7C07EF56A077",
+      "source_bytes": 8972272,
+      "format": "signed little-endian 16-bit PCM, mono, 22050 Hz; SOUND.C1015-1019",
+      "frames": 4486136,
+      "duration_seconds": 203.4528798185941,
+      "peak": 32768,
+      "rms": 4176.560722156574,
+      "clipped_sample_count": 7,
+      "wav": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\OriginalMusic\\MUSIC2.wav",
+      "wrapped_wav_sha1": "E5930EFAACA2CFD0CDFFBFF6EBB025F1151DABBF",
+      "wrapped_payload_sha1": "1E7FED4D17ADA760FBEFA1E76D9A7C07EF56A077",
+      "lossless_payload_verified": true,
+      "prior_native_asset": "Content\\WadInterface\\Music\\MUSIC2.uasset",
+      "prior_native_asset_sha1": "FA3DEB7470686A9969BC3BC6D685F25ACA998E1F"
+    },
+    {
+      "track": "MUSIC3",
+      "native_import_planned": true,
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\AAMUSIC\\MUSIC3.MUS",
+      "source_pcm_sha1": "4CE962CB1B67B4005204A49EAF178AC6422712BE",
+      "source_bytes": 9735328,
+      "format": "signed little-endian 16-bit PCM, mono, 22050 Hz; SOUND.C1015-1019",
+      "frames": 4867664,
+      "duration_seconds": 220.75573696145125,
+      "peak": 32768,
+      "rms": 4285.2049699974905,
+      "clipped_sample_count": 267,
+      "wav": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\OriginalMusic\\MUSIC3.wav",
+      "wrapped_wav_sha1": "8EBB1FB441C47E11219C2F3FBEB85BA826296341",
+      "wrapped_payload_sha1": "4CE962CB1B67B4005204A49EAF178AC6422712BE",
+      "lossless_payload_verified": true,
+      "prior_native_asset": "Content\\WadInterface\\Music\\MUSIC3.uasset",
+      "prior_native_asset_sha1": "5E26FB16E22BBA79F642E3F56E34A1A65BCCBB17"
+    },
+    {
+      "track": "MUSIC4",
+      "native_import_planned": true,
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\AAMUSIC\\MUSIC4.MUS",
+      "source_pcm_sha1": "F76FAF165A3A60EA1E30CB7717BEAA2A2DE144BF",
+      "source_bytes": 8395656,
+      "format": "signed little-endian 16-bit PCM, mono, 22050 Hz; SOUND.C1015-1019",
+      "frames": 4197828,
+      "duration_seconds": 190.37768707482994,
+      "peak": 32768,
+      "rms": 5111.21352803603,
+      "clipped_sample_count": 9,
+      "wav": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\OriginalMusic\\MUSIC4.wav",
+      "wrapped_wav_sha1": "863D77C059A01F40A2B8911BADC8CF375898D373",
+      "wrapped_payload_sha1": "F76FAF165A3A60EA1E30CB7717BEAA2A2DE144BF",
+      "lossless_payload_verified": true,
+      "prior_native_asset": "Content\\WadInterface\\Music\\MUSIC4.uasset",
+      "prior_native_asset_sha1": "613D418076B621A028322AA1953E4401FF998E74"
+    },
+    {
+      "track": "MUSIC5",
+      "native_import_planned": true,
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\AAMUSIC\\MUSIC5.MUS",
+      "source_pcm_sha1": "60F0EE066EBC304553D1C733DA3315A326AADAEA",
+      "source_bytes": 8891950,
+      "format": "signed little-endian 16-bit PCM, mono, 22050 Hz; SOUND.C1015-1019",
+      "frames": 4445975,
+      "duration_seconds": 201.63151927437642,
+      "peak": 32768,
+      "rms": 3878.6212849744743,
+      "clipped_sample_count": 4,
+      "wav": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\OriginalMusic\\MUSIC5.wav",
+      "wrapped_wav_sha1": "4561C08053B1AF0E759200B4D50BBA8D4D793213",
+      "wrapped_payload_sha1": "60F0EE066EBC304553D1C733DA3315A326AADAEA",
+      "lossless_payload_verified": true,
+      "prior_native_asset": "Content\\WadInterface\\Music\\MUSIC5.uasset",
+      "prior_native_asset_sha1": "165293C1A5809DDB1D3EB02C88BE035A3E987A42"
+    },
+    {
+      "track": "MUSIC6",
+      "native_import_planned": true,
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\AAMUSIC\\MUSIC6.MUS",
+      "source_pcm_sha1": "FEC85924E109F56F843976BC85C27EE7949A50F7",
+      "source_bytes": 10106736,
+      "format": "signed little-endian 16-bit PCM, mono, 22050 Hz; SOUND.C1015-1019",
+      "frames": 5053368,
+      "duration_seconds": 229.17768707482992,
+      "peak": 32767,
+      "rms": 3740.7758650492538,
+      "clipped_sample_count": 0,
+      "wav": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\OriginalMusic\\MUSIC6.wav",
+      "wrapped_wav_sha1": "2A3D3ABF6CF839C48817ADD0C4B25FF0E4D2044C",
+      "wrapped_payload_sha1": "FEC85924E109F56F843976BC85C27EE7949A50F7",
+      "lossless_payload_verified": true,
+      "prior_native_asset": "Content\\WadInterface\\Music\\MUSIC6.uasset",
+      "prior_native_asset_sha1": "8FA06AC4EEFF4E235A8CA0EE923FA86275235473"
+    },
+    {
+      "track": "TITLE",
+      "native_import_planned": true,
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\AAMUSIC\\TITLE.MUS",
+      "source_pcm_sha1": "DE7CEE776C1AB7BB3713F4C9FFDEE7E130BD0F78",
+      "source_bytes": 5535554,
+      "format": "signed little-endian 16-bit PCM, mono, 22050 Hz; SOUND.C1015-1019",
+      "frames": 2767777,
+      "duration_seconds": 125.52276643990929,
+      "peak": 32768,
+      "rms": 5637.633425150283,
+      "clipped_sample_count": 109,
+      "wav": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\OriginalMusic\\TITLE.wav",
+      "wrapped_wav_sha1": "1C03943B5619795C9CF75787022E06B8D757308D",
+      "wrapped_payload_sha1": "DE7CEE776C1AB7BB3713F4C9FFDEE7E130BD0F78",
+      "lossless_payload_verified": true,
+      "prior_native_asset": "Content\\WadInterface\\Music\\TITLE.uasset",
+      "prior_native_asset_sha1": null
+    },
+    {
+      "track": "DANCE",
+      "native_import_planned": false,
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\AAMUSIC\\DANCE.MUS",
+      "source_pcm_sha1": "3B8505B228296965FF5565ED40D894C822556D4A",
+      "source_bytes": 9243364,
+      "format": "signed little-endian 16-bit PCM, mono, 22050 Hz; SOUND.C1015-1019",
+      "frames": 4621682,
+      "duration_seconds": 209.60009070294785,
+      "peak": 32766,
+      "rms": 4389.407202737343,
+      "clipped_sample_count": 0,
+      "wav": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\OriginalMusic\\DANCE.wav",
+      "prior_native_asset": "Content\\WadInterface\\Music\\DANCE.uasset",
+      "prior_native_asset_sha1": null
+    },
+    {
+      "track": "EGG",
+      "native_import_planned": false,
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\AAMUSIC\\EGG.MUS",
+      "source_pcm_sha1": "F896E8C57ACF623A42AF7E415C983F80CC31F7B4",
+      "source_bytes": 7965758,
+      "format": "signed little-endian 16-bit PCM, mono, 22050 Hz; SOUND.C1015-1019",
+      "frames": 3982879,
+      "duration_seconds": 180.62943310657596,
+      "peak": 32767,
+      "rms": 3869.7725053340046,
+      "clipped_sample_count": 0,
+      "wav": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\OriginalMusic\\EGG.wav",
+      "prior_native_asset": "Content\\WadInterface\\Music\\EGG.uasset",
+      "prior_native_asset_sha1": null
+    }
+  ],
+  "map_assignments": [
+    {
+      "map": "L10",
+      "track": "MUSIC4",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L10.I",
+      "source_sha1": "3EBFC8BA0E2414369AE635B72F17C5573606B222"
+    },
+    {
+      "map": "L12",
+      "track": "MUSIC5",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L12.I",
+      "source_sha1": "EDF0C9F650DE91C071B225B5C123A6F68A408064"
+    },
+    {
+      "map": "L151",
+      "track": "MUSIC5",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L151.I",
+      "source_sha1": "E4D09348BC9417A929BA6E5DA36FCE6198B5B5A0"
+    },
+    {
+      "map": "L152",
+      "track": "MUSIC6",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L152.I",
+      "source_sha1": "E2F0A4ECF6D02756B4EFD8854883D6B2F9A4D59F"
+    },
+    {
+      "map": "L153",
+      "track": "MUSIC1",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L153.I",
+      "source_sha1": "1FBD9A0734B9C3173C6054BBD93750946E4C7A9F"
+    },
+    {
+      "map": "L20",
+      "track": "MUSIC3",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L20.I",
+      "source_sha1": "6AF769A672507FB3764DD15763647FAAAA7BFD43"
+    },
+    {
+      "map": "L22",
+      "track": "MUSIC6",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L22.I",
+      "source_sha1": "E2F0A4ECF6D02756B4EFD8854883D6B2F9A4D59F"
+    },
+    {
+      "map": "L231",
+      "track": "MUSIC2",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L231.I",
+      "source_sha1": "7D0E84CBD205D3F7197B33AF71A368D11FF2DE23"
+    },
+    {
+      "map": "L25",
+      "track": "MUSIC2",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L25.I",
+      "source_sha1": "7D0E84CBD205D3F7197B33AF71A368D11FF2DE23"
+    },
+    {
+      "map": "L30",
+      "track": "MUSIC2",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L30.I",
+      "source_sha1": "7D0E84CBD205D3F7197B33AF71A368D11FF2DE23"
+    },
+    {
+      "map": "L301",
+      "track": "MUSIC3",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L301.I",
+      "source_sha1": "ADA77986D7E2A43110F11C954C05F80FEF5A5F83"
+    },
+    {
+      "map": "L31",
+      "track": "MUSIC5",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L31.I",
+      "source_sha1": "E4D09348BC9417A929BA6E5DA36FCE6198B5B5A0"
+    },
+    {
+      "map": "L32",
+      "track": "MUSIC2",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L32.I",
+      "source_sha1": "7D0E84CBD205D3F7197B33AF71A368D11FF2DE23"
+    },
+    {
+      "map": "L34",
+      "track": "MUSIC4",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L34.I",
+      "source_sha1": "BBBC36891EEC751737BAD42281A71D4376C46F7D"
+    },
+    {
+      "map": "L40",
+      "track": "MUSIC6",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L40.I",
+      "source_sha1": "E2F0A4ECF6D02756B4EFD8854883D6B2F9A4D59F"
+    },
+    {
+      "map": "L41",
+      "track": "MUSIC4",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L41.I",
+      "source_sha1": "BBBC36891EEC751737BAD42281A71D4376C46F7D"
+    },
+    {
+      "map": "L44",
+      "track": "MUSIC5",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L44.I",
+      "source_sha1": "EDF0C9F650DE91C071B225B5C123A6F68A408064"
+    },
+    {
+      "map": "L51",
+      "track": "MUSIC2",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L51.I",
+      "source_sha1": "7D0E84CBD205D3F7197B33AF71A368D11FF2DE23"
+    },
+    {
+      "map": "L52",
+      "track": "MUSIC3",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L52.I",
+      "source_sha1": "6AF769A672507FB3764DD15763647FAAAA7BFD43"
+    },
+    {
+      "map": "L531",
+      "track": "MUSIC4",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L531.I",
+      "source_sha1": "6E79F203DF2DEBC650A773ED134FF4E93A07160B"
+    },
+    {
+      "map": "L60",
+      "track": "MUSIC4",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L60.I",
+      "source_sha1": "BBBC36891EEC751737BAD42281A71D4376C46F7D"
+    },
+    {
+      "map": "L61",
+      "track": "L1",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L61.I",
+      "source_sha1": "14FBB20223E3D51D900052CEA84B7F71E3903331"
+    },
+    {
+      "map": "L64",
+      "track": "MUSIC2",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L64.I",
+      "source_sha1": "7D0E84CBD205D3F7197B33AF71A368D11FF2DE23"
+    },
+    {
+      "map": "L65",
+      "track": "MUSIC3",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L65.I",
+      "source_sha1": "6AF769A672507FB3764DD15763647FAAAA7BFD43"
+    },
+    {
+      "map": "L70",
+      "track": "MUSIC4",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L70.I",
+      "source_sha1": "3EBFC8BA0E2414369AE635B72F17C5573606B222"
+    },
+    {
+      "map": "L71",
+      "track": "MUSIC3",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L71.I",
+      "source_sha1": "6AF769A672507FB3764DD15763647FAAAA7BFD43"
+    },
+    {
+      "map": "L72",
+      "track": "MUSIC4",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L72.I",
+      "source_sha1": "BBBC36891EEC751737BAD42281A71D4376C46F7D"
+    },
+    {
+      "map": "L73",
+      "track": "MUSIC3",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L73.I",
+      "source_sha1": "6AF769A672507FB3764DD15763647FAAAA7BFD43"
+    },
+    {
+      "map": "L74",
+      "track": "MUSIC2",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L74.I",
+      "source_sha1": "7D0E84CBD205D3F7197B33AF71A368D11FF2DE23"
+    },
+    {
+      "map": "L75",
+      "track": "MUSIC3",
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L75.I",
+      "source_sha1": "6AF769A672507FB3764DD15763647FAAAA7BFD43"
+    }
+  ],
+  "banks": [
+    {
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\MELODIC.BNK",
+      "sha1": "C6268E3E38EAF99D0035908EE3BF14C4D52DFF50",
+      "bytes": 5404,
+      "actual_name_slots": 128,
+      "nonblank_slots": [
+        {
+          "slot": 29,
+          "record": 29,
+          "pitch_or_name_flag": 10,
+          "name": "TCOVRDGT"
+        },
+        {
+          "slot": 38,
+          "record": 38,
+          "pitch_or_name_flag": 10,
+          "name": "SYNBASS1"
+        },
+        {
+          "slot": 48,
+          "record": 48,
+          "pitch_or_name_flag": 10,
+          "name": "STRINGS"
+        },
+        {
+          "slot": 49,
+          "record": 49,
+          "pitch_or_name_flag": 10,
+          "name": "SLOWSTR"
+        },
+        {
+          "slot": 51,
+          "record": 51,
+          "pitch_or_name_flag": 10,
+          "name": "SYNSTR2"
+        },
+        {
+          "slot": 52,
+          "record": 52,
+          "pitch_or_name_flag": 10,
+          "name": "CHOIR"
+        },
+        {
+          "slot": 62,
+          "record": 62,
+          "pitch_or_name_flag": 10,
+          "name": "SYNBRAS1"
+        },
+        {
+          "slot": 93,
+          "record": 93,
+          "pitch_or_name_flag": 10,
+          "name": "METALPAD"
+        },
+        {
+          "slot": 95,
+          "record": 95,
+          "pitch_or_name_flag": 10,
+          "name": "SWEEPPAD"
+        },
+        {
+          "slot": 103,
+          "record": 103,
+          "pitch_or_name_flag": 10,
+          "name": "STARTHEM"
+        }
+      ],
+      "note": "Current existing WAVs used libADLMIDI embedded bank2, not these byte-specific banks. Supplied runtime PCM avoids a new OPL timbre guess for six map tracks and TITLE."
+    },
+    {
+      "source": "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\DRUM.BNK",
+      "sha1": "97EB48F79220AA8957A25BAB5A3076380DD3791F",
+      "bytes": 5404,
+      "actual_name_slots": 128,
+      "nonblank_slots": [
+        {
+          "slot": 36,
+          "record": 36,
+          "pitch_or_name_flag": 35,
+          "name": "Kick"
+        },
+        {
+          "slot": 38,
+          "record": 38,
+          "pitch_or_name_flag": 60,
+          "name": "Snare"
+        },
+        {
+          "slot": 42,
+          "record": 42,
+          "pitch_or_name_flag": 97,
+          "name": "clshat97"
+        },
+        {
+          "slot": 45,
+          "record": 45,
+          "pitch_or_name_flag": 48,
+          "name": "Toms"
+        },
+        {
+          "slot": 46,
+          "record": 46,
+          "pitch_or_name_flag": 96,
+          "name": "Opnhat96"
+        },
+        {
+          "slot": 47,
+          "record": 47,
+          "pitch_or_name_flag": 51,
+          "name": "Toms"
+        },
+        {
+          "slot": 48,
+          "record": 48,
+          "pitch_or_name_flag": 54,
+          "name": "Toms"
+        },
+        {
+          "slot": 49,
+          "record": 49,
+          "pitch_or_name_flag": 40,
+          "name": "Crashcym"
+        },
+        {
+          "slot": 52,
+          "record": 52,
+          "pitch_or_name_flag": 40,
+          "name": "Crashcym"
+        },
+        {
+          "slot": 55,
+          "record": 55,
+          "pitch_or_name_flag": 40,
+          "name": "Crashcym"
+        },
+        {
+          "slot": 57,
+          "record": 57,
+          "pitch_or_name_flag": 40,
+          "name": "Crashcym"
+        }
+      ],
+      "note": "Current existing WAVs used libADLMIDI embedded bank2, not these byte-specific banks. Supplied runtime PCM avoids a new OPL timbre guess for six map tracks and TITLE."
+    }
+  ],
+  "title_hmi_sha1": "54C4D8E605034F7A274EB13B0FECA7A8B186B5A2",
+  "title_hmi_matches_artfinal_myne2": true,
+  "prior_music_asset_sha1": {
+    "Content\\WadInterface\\Music\\L1.uasset": "D1EDBB1CAE5094ED722BE466EAFB106484F871C6",
+    "Content\\WadInterface\\Music\\MUSIC1.uasset": "FFEF6D3810AA5A802D2BCF1C16011ECFBDCF6841",
+    "Content\\WadInterface\\Music\\MUSIC2.uasset": "FA3DEB7470686A9969BC3BC6D685F25ACA998E1F",
+    "Content\\WadInterface\\Music\\MUSIC3.uasset": "5E26FB16E22BBA79F642E3F56E34A1A65BCCBB17",
+    "Content\\WadInterface\\Music\\MUSIC4.uasset": "613D418076B621A028322AA1953E4401FF998E74",
+    "Content\\WadInterface\\Music\\MUSIC5.uasset": "165293C1A5809DDB1D3EB02C88BE035A3E987A42",
+    "Content\\WadInterface\\Music\\MUSIC6.uasset": "8FA06AC4EEFF4E235A8CA0EE923FA86275235473"
+  },
+  "prior_catalog_assets": {
+    "Content\\WadInterface\\Graphics\\ClassicHud.uasset": "E04F819C80F8E62DB4762FE3D3911F03B650FA57"
+  },
+  "unresolved": {
+    "L1": "L61 .I requests L1. Original L1.HMI exists (13125 bytes), but no supplied L1.MUS/raw runtime PCM located. Preserve current L1 asset and label its bank2 synthesis approximation separately."
+  },
+  "town_frontend_source_policy": "UPDATE.C168 starts TITLE at client init; MAP.C156 stops old music and298 starts authored L*.I cue; no TownUI/MapUnload replacement cue. Proposed native fresh Town TITLE / existing Town cue retention is a separate code patch.",
+  "converted": true
+}

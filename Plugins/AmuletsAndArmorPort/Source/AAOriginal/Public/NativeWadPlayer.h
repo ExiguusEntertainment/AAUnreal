@@ -9,6 +9,7 @@
 #include "NativeWadBagLayout.h"
 #include "NativeWadCarriedObjectData.h"
 #include "NativeWadColorFlash.h"
+#include "NativeWadDamageView.h"
 #include "NativeWadEffectIcons.h"
 #include "NativeWadMessageHistory.h"
 #include "NativeWadPlayer.generated.h"
@@ -83,6 +84,7 @@ public:
     void ForgetDeletedWadCharacter(int32 Slot);
     void AddWadColorFlash(FIntVector RGB) { ColorFlash.AddGlobalRGB(RGB); }
     const FWadColorFlash& GetWadColorFlash() const { return ColorFlash; }
+    const FWadDamageView& GetWadDamageView() const { return DamageView; }
     const FWadPlayerEffects& GetOwnedEffects() const { return TimedEffects; }
     void NotifyWadRuneEntry(bool Accepted) { ManaFeedback.Notify(Accepted); }
     FColor GetWadManaBackColor() const { return ManaFeedback.GetColor(); }
@@ -372,6 +374,7 @@ private:
     FString Runes;
     bool bClearRunesOnNextEntry = false;
     FWadColorFlash ColorFlash;
+    FWadDamageView DamageView;
     FWadManaFeedback ManaFeedback;
     FString CharacterName;
     int32 CharacterSlot = INDEX_NONE;

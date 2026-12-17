@@ -1,0 +1,6683 @@
+{
+  "status": "source_bank_audit_only",
+  "mapping_reference": "https://github.com/Wohlstand/libADLMIDI/blob/master/utils/gen_adldata/file_formats/load_bnk.h",
+  "banks": [
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\MELODIC.BNK",
+      "sha1": "c6268e3e38eaf99d0035908ee3bf14c4d52dff50",
+      "used": 127,
+      "total": 127,
+      "physical_slots": 128,
+      "rows": [
+        {
+          "slot": 0,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 1,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 2,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 3,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 4,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 5,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 6,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 7,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 8,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 9,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 10,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 11,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 12,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 13,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 14,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 15,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 16,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 17,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 18,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 19,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 20,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 21,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 22,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 23,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 24,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 25,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 26,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 27,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 28,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 29,
+          "name": "TCOVRDGT",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              32,
+              6,
+              145,
+              152,
+              2
+            ],
+            [
+              37,
+              6,
+              177,
+              89,
+              1
+            ]
+          ],
+          "raw_sha1": "f9216c783c9245a2d32c2bd8781cef23736ea95d"
+        },
+        {
+          "slot": 30,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 31,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 32,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 33,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 34,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 35,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 36,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 37,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 38,
+          "name": "SYNBASS1",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 8,
+          "operators": [
+            [
+              1,
+              8,
+              248,
+              102,
+              0
+            ],
+            [
+              33,
+              6,
+              245,
+              246,
+              1
+            ]
+          ],
+          "raw_sha1": "6dbfd5150ce8544b9a55a2b3f319dfdc79176ec7"
+        },
+        {
+          "slot": 39,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 40,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 41,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 42,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 43,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 44,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 45,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 46,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 47,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 48,
+          "name": "STRINGS",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 14,
+          "operators": [
+            [
+              225,
+              35,
+              246,
+              4,
+              1
+            ],
+            [
+              225,
+              5,
+              112,
+              38,
+              1
+            ]
+          ],
+          "raw_sha1": "b9ca93bf36eb3296b5df150570bf456374d7dc51"
+        },
+        {
+          "slot": 49,
+          "name": "SLOWSTR",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 14,
+          "operators": [
+            [
+              226,
+              39,
+              192,
+              214,
+              2
+            ],
+            [
+              225,
+              9,
+              48,
+              85,
+              1
+            ]
+          ],
+          "raw_sha1": "b367ca151c17a0cc531514627f8b182c04e8ea22"
+        },
+        {
+          "slot": 50,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 51,
+          "name": "SYNSTR2",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 14,
+          "operators": [
+            [
+              33,
+              32,
+              242,
+              19,
+              1
+            ],
+            [
+              33,
+              9,
+              81,
+              5,
+              0
+            ]
+          ],
+          "raw_sha1": "111de5b038451e9f5da7d1c8d1bc9827403e8990"
+        },
+        {
+          "slot": 52,
+          "name": "CHOIR",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 6,
+          "operators": [
+            [
+              225,
+              202,
+              211,
+              1,
+              0
+            ],
+            [
+              98,
+              131,
+              98,
+              57,
+              0
+            ]
+          ],
+          "raw_sha1": "a2113a753f994e704808a8acd7cdcbb5b2cbeaeb"
+        },
+        {
+          "slot": 53,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 54,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 55,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 56,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 57,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 58,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 59,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 60,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 61,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 62,
+          "name": "SYNBRAS1",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 14,
+          "operators": [
+            [
+              33,
+              26,
+              114,
+              53,
+              0
+            ],
+            [
+              34,
+              130,
+              130,
+              55,
+              0
+            ]
+          ],
+          "raw_sha1": "9f81f5738f24f36fb0d8d7d981fe1d978d6d3c17"
+        },
+        {
+          "slot": 63,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 64,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 65,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 66,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 67,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 68,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 69,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 70,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 71,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 72,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 73,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 74,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 75,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 76,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 77,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 78,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 79,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 80,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 81,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 82,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 83,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 84,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 85,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 86,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 87,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 88,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 89,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 90,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 91,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 92,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 93,
+          "name": "METALPAD",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 12,
+          "operators": [
+            [
+              34,
+              25,
+              114,
+              131,
+              0
+            ],
+            [
+              33,
+              5,
+              82,
+              5,
+              1
+            ]
+          ],
+          "raw_sha1": "9dfea0271b619463b932919536313797b1b4d219"
+        },
+        {
+          "slot": 94,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 95,
+          "name": "SWEEPPAD",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 14,
+          "operators": [
+            [
+              161,
+              37,
+              83,
+              5,
+              0
+            ],
+            [
+              33,
+              0,
+              50,
+              244,
+              0
+            ]
+          ],
+          "raw_sha1": "033ed010ffa1dc40687aa3ba6b67fab86b5fa8db"
+        },
+        {
+          "slot": 96,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 97,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 98,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 99,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 100,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 101,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 102,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 103,
+          "name": "STARTHEM",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              228,
+              37,
+              115,
+              100,
+              0
+            ],
+            [
+              225,
+              8,
+              72,
+              5,
+              1
+            ]
+          ],
+          "raw_sha1": "8da944c53c78ec8fc0d89226fb53fd61c4598c19"
+        },
+        {
+          "slot": 104,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 105,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 106,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 107,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 108,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 109,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 110,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 111,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 112,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 113,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 114,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 115,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 116,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 117,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 118,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 119,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 120,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 121,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 122,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 123,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 124,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 125,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 126,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 127,
+          "name": "Blank",
+          "within_declared_used": false,
+          "percussion_key": 0,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        }
+      ]
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\DRUM.BNK",
+      "sha1": "97eb48f79220aa8957a25bab5a3076380dd3791f",
+      "used": 127,
+      "total": 127,
+      "physical_slots": 128,
+      "rows": [
+        {
+          "slot": 0,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 1,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 2,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 3,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 4,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 5,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 6,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 7,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 8,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 9,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 10,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 11,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 12,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 13,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 14,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 15,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 16,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 17,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 18,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 19,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 20,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 21,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 22,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 23,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 24,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 25,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 26,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 27,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 28,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 29,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 30,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 31,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 32,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 33,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 34,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 35,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 36,
+          "name": "Kick",
+          "within_declared_used": true,
+          "percussion_key": 35,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              0,
+              8,
+              247,
+              249,
+              0
+            ],
+            [
+              1,
+              0,
+              134,
+              202,
+              0
+            ]
+          ],
+          "raw_sha1": "25873c5700e085fe7d76e7825e1d7bded9b05b76"
+        },
+        {
+          "slot": 37,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 38,
+          "name": "Snare",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 14,
+          "operators": [
+            [
+              38,
+              0,
+              255,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              248,
+              167,
+              0
+            ]
+          ],
+          "raw_sha1": "cb6c403c5753f72351c2d5d875aae917c1998071"
+        },
+        {
+          "slot": 39,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 40,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 41,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 42,
+          "name": "clshat97",
+          "within_declared_used": true,
+          "percussion_key": 97,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              46,
+              5,
+              245,
+              241,
+              0
+            ],
+            [
+              6,
+              2,
+              153,
+              249,
+              3
+            ]
+          ],
+          "raw_sha1": "678e99ad74c0b3dd1d04adccb79e84e3551e54b2"
+        },
+        {
+          "slot": 43,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 44,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 45,
+          "name": "Toms",
+          "within_declared_used": true,
+          "percussion_key": 48,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 15,
+          "operators": [
+            [
+              6,
+              10,
+              250,
+              31,
+              0
+            ],
+            [
+              17,
+              0,
+              245,
+              245,
+              0
+            ]
+          ],
+          "raw_sha1": "30d70d2e6ab03d543af2c66ccacf7cdb9db79e08"
+        },
+        {
+          "slot": 46,
+          "name": "Opnhat96",
+          "within_declared_used": true,
+          "percussion_key": 96,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 8,
+          "operators": [
+            [
+              39,
+              0,
+              146,
+              248,
+              0
+            ],
+            [
+              10,
+              3,
+              117,
+              216,
+              3
+            ]
+          ],
+          "raw_sha1": "7e052dc8b997a3469bc2f82fe3bfd902e7479781"
+        },
+        {
+          "slot": 47,
+          "name": "Toms",
+          "within_declared_used": true,
+          "percussion_key": 51,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 15,
+          "operators": [
+            [
+              6,
+              10,
+              250,
+              31,
+              0
+            ],
+            [
+              17,
+              0,
+              245,
+              245,
+              0
+            ]
+          ],
+          "raw_sha1": "30d70d2e6ab03d543af2c66ccacf7cdb9db79e08"
+        },
+        {
+          "slot": 48,
+          "name": "Toms",
+          "within_declared_used": true,
+          "percussion_key": 54,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 15,
+          "operators": [
+            [
+              6,
+              10,
+              250,
+              31,
+              0
+            ],
+            [
+              17,
+              0,
+              245,
+              245,
+              0
+            ]
+          ],
+          "raw_sha1": "30d70d2e6ab03d543af2c66ccacf7cdb9db79e08"
+        },
+        {
+          "slot": 49,
+          "name": "Crashcym",
+          "within_declared_used": true,
+          "percussion_key": 40,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 14,
+          "operators": [
+            [
+              44,
+              0,
+              159,
+              0,
+              2
+            ],
+            [
+              14,
+              9,
+              197,
+              164,
+              3
+            ]
+          ],
+          "raw_sha1": "b891232b90eb49334249b90f4e5fc5f4316b971c"
+        },
+        {
+          "slot": 50,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 51,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 52,
+          "name": "Crashcym",
+          "within_declared_used": true,
+          "percussion_key": 40,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 14,
+          "operators": [
+            [
+              44,
+              0,
+              159,
+              0,
+              2
+            ],
+            [
+              14,
+              9,
+              197,
+              164,
+              3
+            ]
+          ],
+          "raw_sha1": "b891232b90eb49334249b90f4e5fc5f4316b971c"
+        },
+        {
+          "slot": 53,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 54,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 55,
+          "name": "Crashcym",
+          "within_declared_used": true,
+          "percussion_key": 40,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 14,
+          "operators": [
+            [
+              44,
+              0,
+              159,
+              0,
+              2
+            ],
+            [
+              14,
+              9,
+              197,
+              164,
+              3
+            ]
+          ],
+          "raw_sha1": "b891232b90eb49334249b90f4e5fc5f4316b971c"
+        },
+        {
+          "slot": 56,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 57,
+          "name": "Crashcym",
+          "within_declared_used": true,
+          "percussion_key": 40,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 14,
+          "operators": [
+            [
+              44,
+              0,
+              159,
+              0,
+              2
+            ],
+            [
+              14,
+              9,
+              197,
+              164,
+              3
+            ]
+          ],
+          "raw_sha1": "b891232b90eb49334249b90f4e5fc5f4316b971c"
+        },
+        {
+          "slot": 58,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 59,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 60,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 61,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 62,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 63,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 64,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 65,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 66,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 67,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 68,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 69,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 70,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 71,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 72,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 73,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 74,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 75,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 76,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 77,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 78,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 79,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 70,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 80,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 90,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 81,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 82,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 83,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 84,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 85,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 86,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 87,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 88,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 89,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 90,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 91,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 92,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 93,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 94,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 95,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 96,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 97,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 98,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 99,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 70,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 100,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 90,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 101,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 102,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 103,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 104,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 105,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 106,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 107,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 108,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 109,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 70,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 110,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 90,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 111,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 112,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 113,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 114,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 115,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 116,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 117,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 118,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 119,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 120,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 121,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 122,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 123,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 124,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 125,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 126,
+          "name": "Blank",
+          "within_declared_used": true,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        },
+        {
+          "slot": 127,
+          "name": "Blank",
+          "within_declared_used": false,
+          "percussion_key": 60,
+          "mode": 0,
+          "voice": 0,
+          "feedback_connection": 0,
+          "operators": [
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ],
+            [
+              16,
+              63,
+              0,
+              240,
+              0
+            ]
+          ],
+          "raw_sha1": "487de2687d09b94c500d36eb19396b32ad4b0086"
+        }
+      ]
+    }
+  ],
+  "rendered": false,
+  "not_exact_original_sos_driver_emulation": true,
+  "slot127_policy": "preserved physical slot, header declares127; original SOS semantics need independent note/program trace"
+}

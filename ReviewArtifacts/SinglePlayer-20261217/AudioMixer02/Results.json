@@ -1,0 +1,20 @@
+{
+  "complete": true,
+  "passed": true,
+  "success": 2,
+  "failure": 0,
+  "native_crash": false,
+  "log_sha256": "f414983ab64671ca824c3356ee7ccd9f894fa9fc53b0fe630234952665c52a07",
+  "tests": [
+    {
+      "result": "Success",
+      "name": "SourceAudioChannels",
+      "path": "AAOriginal.WAD.Audio.SourceAudioChannels"
+    },
+    {
+      "result": "Success",
+      "name": "SourceAudioMixer",
+      "path": "AAOriginalObjective.SourceAudioMixer"
+    }
+  ]
+}

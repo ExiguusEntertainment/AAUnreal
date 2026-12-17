@@ -1,4 +1,8 @@
 #include "NativeWadSpellFeedback.h"
+#include "NativeWadSourceAudio.h"
+#include "NativeWadAreaSound.h"
+#include "NativeWadLevel.h"
+#include "EngineUtils.h"
 
 #include "Components/AudioComponent.h"
 #include "Engine/World.h"
@@ -11,6 +15,61 @@
 #include "Sound/SoundAttenuation.h"
 #include "Sound/SoundWaveProcedural.h"
 #include "TimerManager.h"
+
+namespace
+{
+ // CSYNCPCK.C PLAYER_ACTION_AREA_SOUND: ONCE at integer source XY,
+ // supplied radius, max255. CRELOGIC.C impact voices use radius800.
+ void PresentSourceArea(ANativeWadPlayer& Receiver,const FWadSoundSample& Sample,
+     const NativeWadSpellFeedback::FCue& Cue,const FVector& Position,float Pitch)
+ {
+  struct FAreaVoice
+  {
+   TWeakObjectPtr<ANativeWadPlayer> Listener;TWeakObjectPtr<ANativeWadLevel> Level;
+   TWeakObjectPtr<UWorld> World;TWeakObjectPtr<UAudioComponent> Audio;
+   FTransform FallbackFrame=FTransform::Identity;FIntPoint Source;
+   FWadSoundSample PendingSample;FTimerHandle Update;int32 Radius=0,Volume=255;
+   float Pitch=1;bool bStarted=false,bFinished=false;
+  };
+  auto Voice=MakeShared<FAreaVoice>();Voice->Listener=&Receiver;Voice->World=Receiver.GetWorld();
+  for(TActorIterator<ANativeWadLevel> It(Receiver.GetWorld());It;++It)
+  {
+   if(!Voice->Level.IsValid()){Voice->Level=*It;}
+   const FVector Local=It->GetActorTransform().InverseTransformPosition(Receiver.GetActorLocation());
+   if(It->FindWadSector(FVector2D(Local))!=INDEX_NONE){Voice->Level=*It;break;}
+  }
+  if(const auto* Level=Voice->Level.Get()){Voice->FallbackFrame=Level->GetActorTransform();}
+  const FVector LocalPosition=Voice->FallbackFrame.InverseTransformPosition(Position);
+  Voice->Source={int16(FMath::FloorToInt(LocalPosition.X)),int16(FMath::FloorToInt(LocalPosition.Y))};
+  Voice->PendingSample=Sample;Voice->Radius=Cue.AreaRadius;Voice->Volume=Cue.Volume;Voice->Pitch=Pitch;
+  const auto Update=[Voice]()
+  {
+   auto* World=Voice->World.Get();auto* Listener=Voice->Listener.Get();auto* Audio=Voice->Audio.Get();if(!World){return;}
+   const auto Finish=[&](){Voice->bFinished=true;Voice->PendingSample.UnsignedSamples.Reset();if(Audio){Audio->Stop();}World->GetTimerManager().ClearTimer(Voice->Update);};
+   if(!Listener||(Voice->bStarted&&(!Audio||!Audio->IsPlaying()))){Finish();return;}
+   const FTransform Frame=Voice->Level.IsValid()?Voice->Level->GetActorTransform():Voice->FallbackFrame;
+   const int32 Gain=NativeWadAreaSound::Volume(Voice->Source,Voice->Radius,Voice->Volume,Frame.InverseTransformPosition(Listener->GetActorLocation()));
+   if(Voice->bStarted&&Gain==0){Finish();return;}
+   if(!Voice->bStarted)
+   {
+    // Original unassigned zero-volume area waits without occupying a channel.
+    if(Gain==0){return;}
+    auto* Wave=NativeWadSourceAudio::Make(Voice->PendingSample,false,NativeWadSourceAudio::ForListener(Voice->Source,Frame,*Listener));
+    if(!Wave){Finish();return;}
+    Audio=UGameplayStatics::SpawnSound2D(World,Wave,NativeWadOptions::EffectiveVolume(NativeWadOptions::EAudioChannel::Effects,Gain/255.f),Voice->Pitch);
+    Voice->Audio=Audio;Voice->bStarted=true;Voice->PendingSample.UnsignedSamples.Reset();
+    if(!Audio){Finish();return;}
+    NativeWadOptions::TrackAudio(Audio,NativeWadOptions::EAudioChannel::Effects,Gain/255.f);
+    if(!Audio->IsPlaying()){Finish();return;} // Source failed ONCE admission is destroyed.
+    FTimerHandle Stop;World->GetTimerManager().SetTimer(Stop,FTimerDelegate::CreateUObject(Audio,&UAudioComponent::Stop),Wave->Duration/Voice->Pitch+.05f,false);
+   }
+   NativeWadSourceAudio::Update(Audio,Voice->Source,Frame,*Listener);
+   NativeWadOptions::TrackAudio(Audio,NativeWadOptions::EAudioChannel::Effects,Gain/255.f);
+  };
+  Update();
+  if(!Voice->bFinished){Receiver.GetWorldTimerManager().SetTimer(Voice->Update,FTimerDelegate::CreateLambda(Update),.05f,true);}
+ }
+}
 
 namespace NativeWadSpellFeedback
 {
@@ -191,7 +250,8 @@ namespace NativeWadSpellFeedback
     }
 
     void PresentRemovedSpellEffects(ANativeWadPlayer& Player,
-        TConstArrayView<FWadTimedPlayerEffect> Before, TConstArrayView<FWadTimedPlayerEffect> After)
+        TConstArrayView<FWadTimedPlayerEffect> Before, TConstArrayView<FWadTimedPlayerEffect> After,
+        bool bEquippedEffectsUnready)
     {
         using namespace NativeWadRules;
         TArray<FWadTimedPlayerEffect> Removed;
@@ -207,7 +267,7 @@ namespace NativeWadSpellFeedback
             const int32 Type = SourcePlayerEffectType(Effect);
             if (Type == INDEX_NONE || Totals.Contains(Type)) { continue; }
             int32 Remaining = 0;
-            if (Effect.Kind == EWadTimedEffectKind::Status)
+            if (Effect.Kind == EWadTimedEffectKind::Status&&!bEquippedEffectsUnready)
             { Remaining = Player.GetStatusPower(EItemStatus(Effect.Status)); }
             else
             {
@@ -216,9 +276,15 @@ namespace NativeWadSpellFeedback
                 // For these boolean source guards any remaining equipped owner
                 // suffices to suppress a last-owner message. Active flight honors
                 // per-object Earthbind suppression rather than mere item ownership.
-                if (Type == 2 && Player.CanFly()) { Remaining = FMath::Max(Remaining, 1); }
-                if (Type == 4 && Player.HasEquippedItem(WaterWalkRing)) { Remaining = FMath::Max(Remaining, 1); }
-                if (Type == 5 && Player.HasFeatherfall()) { Remaining = FMath::Max(Remaining, 1); }
+                // Dispel invokes this between source UNREADY and reREADY.
+                // Derived native equipment is still owned, but must not count
+                // during this precise presentation phase. Ordinary expiry keeps it.
+                if(!bEquippedEffectsUnready)
+                {
+                    if (Type == 2 && Player.CanFly()) { Remaining = FMath::Max(Remaining, 1); }
+                    if (Type == 4 && Player.HasEquippedItem(WaterWalkRing)) { Remaining = FMath::Max(Remaining, 1); }
+                    if (Type == 5 && Player.HasFeatherfall()) { Remaining = FMath::Max(Remaining, 1); }
+                }
             }
             for (const auto& Entry : Removed)
             { if (SourcePlayerEffectType(Entry) == Type) { Remaining += Entry.Power; } }
@@ -255,9 +321,16 @@ namespace NativeWadSpellFeedback
             if (!Sample || Sample->UnsignedSamples.IsEmpty())
             {
                 if(Cue.Sound==1036)
-                {UE_LOG(LogTemp, Display, TEXT("Original descriptor sound1036 has no shipped PCM; no substitute played."));}
+                {UE_LOG(LogTemp, Display, TEXT("Original descriptor sound 1036 has no shipped PCM; no substitute played."));}
                 else
-                {UE_LOG(LogTemp, Warning, TEXT("Missing original spell feedback sample%d; no substitute played."), Cue.Sound);}
+                {UE_LOG(LogTemp, Warning, TEXT("Missing original spell feedback sample %d; no substitute played."), Cue.Sound);}
+                continue;
+            }
+            // Only this common ONCE-area route changes; local weapon/item/voice paths retain their routing.
+            if(Cue.bAreaSound)
+            {
+                FRandomStream Cosmetic(FGuid::NewGuid().A);
+                PresentSourceArea(Player,*Sample,Cue,Position,NativeWadSourceAudio::Pitch(Cosmetic.GetUnsignedInt(),false));
                 continue;
             }
             // Same original unsigned8 mono/11000Hz conversion as script audio.
@@ -269,26 +342,21 @@ namespace NativeWadSpellFeedback
             PCM.Reserve(Sample->UnsignedSamples.Num());
             for (uint8 Byte : Sample->UnsignedSamples) { PCM.Add(int16((int32(Byte) - 128) * 256)); }
             Wave->QueueAudio(reinterpret_cast<const uint8*>(PCM.GetData()), PCM.Num() * sizeof(int16));
+            // SOUND.C default frequency shift applies to all one-shots. This
+            // independent cosmetic stream never touches saved gameplay RNG.
+            FRandomStream Cosmetic(FGuid::NewGuid().A);
+            const float Pitch=NativeWadSourceAudio::Pitch(Cosmetic.GetUnsignedInt(),false);
             const float AuthoredVolume = Cue.Volume / 255.0f;
             const float Volume = NativeWadOptions::EffectiveVolume(NativeWadOptions::EAudioChannel::Effects, AuthoredVolume);
-            UAudioComponent* Audio = nullptr;
-            if (Cue.bAreaSound)
-            {
-                USoundAttenuation* Attenuation = NewObject<USoundAttenuation>();
-                Attenuation->Attenuation.AttenuationShapeExtents = FVector::ZeroVector;
-                Attenuation->Attenuation.FalloffDistance = float(FMath::Max(0,Cue.AreaRadius));
-                Audio = UGameplayStatics::SpawnSoundAtLocation(&Player, Wave, Position, FRotator::ZeroRotator,
-                    Volume, 1.0f, 0.0f, Attenuation);
-            }
-            else { Audio = UGameplayStatics::SpawnSound2D(&Player, Wave, Volume); }
+            UAudioComponent* Audio=UGameplayStatics::SpawnSound2D(&Player,Wave,Volume,Pitch);
             if (Audio)
             {
                 NativeWadOptions::TrackAudio(Audio, NativeWadOptions::EAudioChannel::Effects, AuthoredVolume);
                 FTimerHandle Handle;
                 Player.GetWorldTimerManager().SetTimer(Handle, FTimerDelegate::CreateUObject(Audio, &UAudioComponent::Stop),
-                    Wave->Duration + 0.05f, false);
+                    Wave->Duration / Pitch + 0.05f, false);
             }
-            UE_LOG(LogTemp, Display, TEXT("WAD spell feedback sound%d volume%d area%d bytes%d."),
+            UE_LOG(LogTemp, Display, TEXT("WAD spell feedback sound %d volume %d area %d bytes %d."),
                 Cue.Sound, Cue.Volume, Cue.bAreaSound, Sample->UnsignedSamples.Num());
         }
         if (!Messages.IsEmpty()) { Player.ShowInteractionMessage(FString::Join(Messages, TEXT("\n"))); }

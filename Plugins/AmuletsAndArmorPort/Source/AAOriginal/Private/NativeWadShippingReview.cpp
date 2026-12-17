@@ -2,6 +2,7 @@
 #include "NativeWadReview.h"
 #include "NativeWadReservedPaletteReview.h"
 #include "NativeWadImpactReview.h"
+#include "NativeWadTransitionReview.h"
 #include "NativeWadSourcePickingReview.h"
 #include "NativeWadPlayer.h"
 #include "Containers/Ticker.h"
@@ -26,12 +27,29 @@ namespace NativeWadShippingReview
         bool Active = false;
         bool Started = false;
         bool TravelRequested = false;
+        bool PendingCampaignComplete = false;
+        TWeakObjectPtr<ANativeWadPlayer> PendingPlayer;
         double Deadline = 0;
+        bool CampaignObserved()
+        {
+            FString Text;TSharedPtr<FJsonObject> Data;
+            const FString Path=FPaths::ProjectSavedDir()/TEXT("ShippingRehearsal/Loop13-campaign-state.json");
+            if(!FFileHelper::LoadFileToString(Text,*Path)
+                ||!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Data)||!Data){return false;}
+            bool Passed=false,Complete=false;
+            return Data->TryGetBoolField(TEXT("passed"),Passed)&&Passed
+                &&Data->TryGetBoolField(TEXT("complete"),Complete)&&Complete;
+        }
     }
     bool IsActive() { return Active; }
     void Complete(ANativeWadPlayer* Player, const TCHAR* Failure)
     {
         if (!Active) { return; }
+        // The input driver and independent economy/map observer finish on
+        // separate ticker callbacks. Require both; never exit on a merely
+        // successful route before its final provenance has been committed.
+        if(!Failure&&Mode==TEXT("campaign")&&!CampaignObserved())
+        {PendingCampaignComplete=true;PendingPlayer=Player;return;}
         Active = false;
         const auto Report = MakeShared<FJsonObject>();
         Report->SetStringField(TEXT("mode"), Mode);
@@ -46,6 +64,11 @@ namespace NativeWadShippingReview
         );
         Report->SetBoolField(TEXT("used_startup_console_commands"), false);
         Report->SetBoolField(TEXT("injected_advancement"), false);
+        if(Mode==TEXT("campaign"))
+        {
+            Report->SetBoolField(TEXT("route_driver_completed"),Failure==nullptr);
+            Report->SetBoolField(TEXT("independent_observer_completed"),CampaignObserved());
+        }
         if (Player)
         {
             Report->SetStringField(TEXT("map"), Player->GetWorld()->GetMapName());
@@ -64,6 +87,9 @@ namespace NativeWadShippingReview
     void Start()
     {
         if (!FParse::Value(FCommandLine::Get(), TEXT("WadShippingRehearsal="), Mode)) { return; }
+        FString StartupCommands;
+        if(FParse::Value(FCommandLine::Get(),TEXT("ExecCmds="),StartupCommands))
+        {FPlatformMisc::RequestExitWithStatus(false,2);return;}
         FString UserDir;
         FParse::Value(FCommandLine::Get(), TEXT("UserDir="), UserDir);
         FPaths::NormalizeDirectoryName(UserDir);
@@ -71,7 +97,7 @@ namespace NativeWadShippingReview
         // scenario URLs that supply character advancement or inventory.
         if (!FPaths::GetCleanFilename(UserDir).Contains(TEXT("ShippingRehearsal"))
             || !(Mode == TEXT("characterpath") || Mode == TEXT("characterreload") || Mode == TEXT("loop13reload")
-                || Mode==TEXT("reservedpalette") || Mode==TEXT("wandimpacts") || Mode==TEXT("sourcepicking")))
+                || Mode==TEXT("reservedpalette") || Mode==TEXT("wandimpacts") || Mode==TEXT("sourcepicking")||Mode==TEXT("campaign")||Mode==TEXT("transitionmemory")))
         {
             FPlatformMisc::RequestExitWithStatus(false, 2);
             return;
@@ -79,7 +105,16 @@ namespace NativeWadShippingReview
         Active = true;
         Started = false;
         TravelRequested = false;
-        Deadline = FPlatformTime::Seconds() + 240;
+        PendingCampaignComplete=false;PendingPlayer.Reset();
+        if(Mode==TEXT("campaign"))
+        {
+            TArray<FString> Existing;
+            IFileManager::Get().FindFilesRecursive(Existing,*(FPaths::ProjectSavedDir()/TEXT("SaveGames")),TEXT("*.sav"),true,false);
+            if(!Existing.IsEmpty()||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13-")))
+            {Complete(nullptr,TEXT("fresh Shipping campaign requires an empty isolated Loop13 profile"));return;}
+        }
+        Deadline = FPlatformTime::Seconds() + (Mode==TEXT("campaign")
+            ?(FParse::Param(FCommandLine::Get(),TEXT("WadReviewPaladin"))?11040.0:3840.0):Mode==TEXT("transitionmemory")?660.0:240.0);
         Handle = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([](float)
         {
             if (!Active) { return false; }
@@ -88,6 +123,8 @@ namespace NativeWadShippingReview
                 Complete(nullptr, TEXT("bounded Shipping rehearsal timed out"));
                 return false;
             }
+            if(PendingCampaignComplete&&CampaignObserved())
+            {Complete(PendingPlayer.Get(),nullptr);return false;}
             if (Started || !GEngine) { return true; }
             for (const FWorldContext& Context : GEngine->GetWorldContexts())
             {
@@ -106,6 +143,9 @@ namespace NativeWadShippingReview
                         if(Mode==TEXT("characterreload")){Options=TEXT("WadLoad=NativeWadCharacterReview");}
                         else if(Mode==TEXT("loop13reload"))
                         {Map=TEXT("/Game/Maps/WadTown");Options=TEXT("WadLoad=NativeWadCampaignTown6Review?WadCampaignVerification");}
+                        else if(Mode==TEXT("campaign"))
+                        {Map=TEXT("/Game/Maps/WadTown");Options=TEXT("WadCampaignVerification");}
+                        else if(Mode==TEXT("transitionmemory")){Options=TEXT("WadTransitionMemoryReview");}
                         else if(Mode==TEXT("reservedpalette"))
                         {
                             Options=TEXT("WadReservedPaletteFixture");
@@ -119,7 +159,7 @@ namespace NativeWadShippingReview
                     }
                     return true;
                 }
-                if (Mode == TEXT("characterpath") && (World->URL.HasOption(TEXT("WadXP=")) || World->URL.HasOption(TEXT("WadItems=")) || World->URL.HasOption(TEXT("WadLoad="))))
+                if ((Mode == TEXT("characterpath")||Mode==TEXT("campaign")) && (World->URL.HasOption(TEXT("WadXP=")) || World->URL.HasOption(TEXT("WadItems=")) || World->URL.HasOption(TEXT("WadLoad="))))
                 {
                     Complete(Player, TEXT("character creation rehearsal refuses supplied advancement/inventory/checkpoints"));
                     return false;
@@ -127,8 +167,14 @@ namespace NativeWadShippingReview
                 const FString Folder = FPaths::ProjectSavedDir()/TEXT("ShippingRehearsal");
                 IFileManager::Get().MakeDirectory(*Folder, true);
                 if(Mode==TEXT("loop13reload")) {Started=StartNativeWadCampaignVerification(World,Folder/TEXT("Review.png"),TEXT("reload"));}
+                else if(Mode==TEXT("campaign"))
+                {
+                    Started=StartNativeWadCampaignVerification(World,Folder/TEXT("Review.png"),TEXT("observe"));
+                    if(Started){Started=StartNativeWadExtensionReview(World,Folder/TEXT("Review.png"),512,TEXT("namedcampaignchain"));}
+                }
                 else if(Mode==TEXT("reservedpalette")) {Started=StartNativeWadReservedPaletteReview(World,Folder/TEXT("Review.png"));}
                 else if(Mode==TEXT("wandimpacts")) {Started=StartNativeWadImpactReview(World,Folder/TEXT("Review.png"),512);}
+                else if(Mode==TEXT("transitionmemory")){Started=StartNativeWadTransitionMemoryReview(World,Folder/TEXT("Review.png"));}
                 else if(Mode==TEXT("sourcepicking")) {Started=StartNativeWadSourcePickingReview(World,Folder/TEXT("Review.png"));}
                 else {Started=StartNativeWadExtensionReview(World,Folder/TEXT("Review.png"),512,Mode);}
                 if (!Started) { Complete(Player, TEXT("native Shipping rehearsal could not start")); }

@@ -5,6 +5,7 @@
 #include "NativeWadScript.h"
 #include "NativeWadLightRules.h"
 #include "NativeWadGameplayRng.h"
+#include "NativeWadCreatureDeath.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "NativeWadCheckpoint.generated.h"
 
@@ -42,6 +43,11 @@ struct FWadSavedEncounter
     UPROPERTY() int32 RngPhaseVersion=0;
     UPROPERTY() double RngLogicTime=0;
     UPROPERTY() bool bRngHadTarget=false;
+    // Version zero is the safe default for older tagged SaveGame payloads.
+    UPROPERTY() int32 SourceSteeringVersion=0;
+    UPROPERTY() FIntVector SourceSteeringCounters=FIntVector::ZeroValue;
+    UPROPERTY() bool bSourceSteeringInitialized=false;
+    UPROPERTY() FWadSourceCreatureDeathState SourceDeath;
 };
 
 USTRUCT()

@@ -1,0 +1,25 @@
+{
+  "complete": true,
+  "passed": true,
+  "success": 3,
+  "failure": 0,
+  "native_crash": false,
+  "log_sha256": "b54684b59f197b11a03870afcef6a983f8055e569248fe01344c0e331845c7f9",
+  "tests": [
+    {
+      "result": "Success",
+      "name": "SourceAudioPrivateViews",
+      "path": "AAOriginal.WAD.Audio.SourceAudioPrivateViews"
+    },
+    {
+      "result": "Success",
+      "name": "SourceDeathCheckpoint",
+      "path": "AAOriginal.WAD.Checkpoint.SourceDeathCheckpoint"
+    },
+    {
+      "result": "Success",
+      "name": "CeilingMountedSourceObstacleImmediate",
+      "path": "AAOriginal.WAD.Gameplay.CeilingMountedSourceObstacleImmediate"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "status": "measurement_only_not_listening_acceptance",
+  "wav": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\AudioMixer02\\Captures\\group_other_max.wav",
+  "wav_sha1": "d207f61b9be844a90f0ed34a9805aadbeba67d92",
+  "pcm_sha1": "b292a6c18cbf1d735fbce74d55200d90ee589ead",
+  "sample_rate": 48000,
+  "channels": 2,
+  "bits": 16,
+  "frames": 33792,
+  "duration_seconds": 0.704,
+  "window_first_frame": 0,
+  "window_last_frame_exclusive": 33792,
+  "left": {
+    "rms": 0.016168479699717495,
+    "rms_dbfs": -35.826616285933994,
+    "peak": 0.105377197265625,
+    "dc": -0.002224587129824089,
+    "rail_samples": 0,
+    "zero_crossings": 1063
+  },
+  "right": {
+    "rms": 0.016182484366830084,
+    "rms_dbfs": -35.81909607724369,
+    "peak": 0.10540771484375,
+    "dc": -0.002226126916480787,
+    "rail_samples": 0,
+    "zero_crossings": 1063
+  },
+  "left_minus_right_rms_db": -0.0075202086903021145,
+  "stereo_correlation": 0.999999480034988,
+  "nonzero": true,
+  "rail_count_is_not_automatically_clipping": true,
+  "pitch_not_inferred_from_noisy_original_sample": true
+}

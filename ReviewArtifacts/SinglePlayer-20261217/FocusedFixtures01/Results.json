@@ -1,0 +1,25 @@
+{
+  "complete": true,
+  "passed": true,
+  "success": 3,
+  "failure": 0,
+  "native_crash": false,
+  "log_sha256": "09519b3b490bf1d42a5dfaf1c7daeaa11708acef80bf0e25dccc44cba4af6dfa",
+  "tests": [
+    {
+      "result": "Success",
+      "name": "CreatureProjectileActualLaunchIdentity",
+      "path": "AAOriginal.WAD.Combat.CreatureProjectileActualLaunchIdentity"
+    },
+    {
+      "result": "Success",
+      "name": "NPCActualSourceFlowAndOwnership",
+      "path": "AAOriginal.WAD.Combat.NPCActualSourceFlowAndOwnership"
+    },
+    {
+      "result": "Success",
+      "name": "ClassLifecycleMatrix",
+      "path": "AAOriginal.WAD.Gameplay.ClassLifecycleMatrix"
+    }
+  ]
+}

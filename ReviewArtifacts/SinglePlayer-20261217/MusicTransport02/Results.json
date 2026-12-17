@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "passed": true,
+  "success": 1,
+  "failure": 0,
+  "native_crash": false,
+  "log_sha256": "35404c0ef0bb819e47201aa80beab8b808e377631b666159d1813a3e9726e49e",
+  "tests": [
+    {
+      "result": "Success",
+      "name": "MusicTransport",
+      "path": "AAOriginalObjective.MusicTransport"
+    }
+  ]
+}

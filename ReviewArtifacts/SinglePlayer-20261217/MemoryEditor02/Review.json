@@ -1,0 +1,101 @@
+{
+	"passed": true,
+	"complete": true,
+	"error": "",
+	"samples": [
+		{
+			"index": 0,
+			"map": "L30",
+			"settled_real_seconds": 3.0140404999256134,
+			"dedicated_capacity_bytes": 10541334528,
+			"texture_pool_bytes": 1048576000,
+			"rhi_streaming_texture_bytes": 84824064,
+			"rhi_nonstreaming_texture_bytes": 1482883072,
+			"rhi_texture_bytes": 1567707136
+		},
+		{
+			"index": 1,
+			"map": "L44",
+			"settled_real_seconds": 3.0163718014955521,
+			"dedicated_capacity_bytes": 10541334528,
+			"texture_pool_bytes": 1048576000,
+			"rhi_streaming_texture_bytes": 81899520,
+			"rhi_nonstreaming_texture_bytes": 1482424320,
+			"rhi_texture_bytes": 1564323840
+		},
+		{
+			"index": 2,
+			"map": "L73",
+			"settled_real_seconds": 3.0209218002855778,
+			"dedicated_capacity_bytes": 10541334528,
+			"texture_pool_bytes": 1048576000,
+			"rhi_streaming_texture_bytes": 83206144,
+			"rhi_nonstreaming_texture_bytes": 1482424320,
+			"rhi_texture_bytes": 1565630464
+		},
+		{
+			"index": 3,
+			"map": "L40",
+			"settled_real_seconds": 3.0086883008480072,
+			"dedicated_capacity_bytes": 10541334528,
+			"texture_pool_bytes": 1048576000,
+			"rhi_streaming_texture_bytes": 82669568,
+			"rhi_nonstreaming_texture_bytes": 1465647104,
+			"rhi_texture_bytes": 1548316672
+		},
+		{
+			"index": 4,
+			"map": "L30",
+			"settled_real_seconds": 3.0214532017707825,
+			"dedicated_capacity_bytes": 10541334528,
+			"texture_pool_bytes": 1048576000,
+			"rhi_streaming_texture_bytes": 84824064,
+			"rhi_nonstreaming_texture_bytes": 1482424320,
+			"rhi_texture_bytes": 1567248384
+		},
+		{
+			"index": 5,
+			"map": "L44",
+			"settled_real_seconds": 3.0114251971244812,
+			"dedicated_capacity_bytes": 10541334528,
+			"texture_pool_bytes": 1048576000,
+			"rhi_streaming_texture_bytes": 81899520,
+			"rhi_nonstreaming_texture_bytes": 1482424320,
+			"rhi_texture_bytes": 1564323840
+		},
+		{
+			"index": 6,
+			"map": "L73",
+			"settled_real_seconds": 3.0098986998200417,
+			"dedicated_capacity_bytes": 10541334528,
+			"texture_pool_bytes": 1048576000,
+			"rhi_streaming_texture_bytes": 83206144,
+			"rhi_nonstreaming_texture_bytes": 1482424320,
+			"rhi_texture_bytes": 1565630464
+		},
+		{
+			"index": 7,
+			"map": "L40",
+			"settled_real_seconds": 3.017689798027277,
+			"dedicated_capacity_bytes": 10541334528,
+			"texture_pool_bytes": 1048576000,
+			"rhi_streaming_texture_bytes": 82669568,
+			"rhi_nonstreaming_texture_bytes": 1465647104,
+			"rhi_texture_bytes": 1548316672
+		},
+		{
+			"index": 8,
+			"map": "L30",
+			"settled_real_seconds": 3.0176103971898556,
+			"dedicated_capacity_bytes": 10541334528,
+			"texture_pool_bytes": 1048576000,
+			"rhi_streaming_texture_bytes": 84824064,
+			"rhi_nonstreaming_texture_bytes": 1482424320,
+			"rhi_texture_bytes": 1567248384
+		}
+	],
+	"scope": "Controlled real-RHI map-load measurement. Fresh isolated preview profile, no save writes; worlds paused after arrival. Streaming/nonstreaming texture allocations are this RHI's counters, not total GPU process memory. Host per-PID GPU counters and external-load baseline must accompany conclusions. Not a normal traversal FPS test.",
+	"first_return_texture_bytes": 1567248384,
+	"second_return_texture_bytes": 1567248384,
+	"repeat_cycle_texture_growth_bytes": 0
+}

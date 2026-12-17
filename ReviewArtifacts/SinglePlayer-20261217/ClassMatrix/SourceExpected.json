@@ -1,0 +1,829 @@
+{
+  "scope": "Full-version original STATS/INVENTOR source snapshot, with shareware-only grants excluded. Expected data are independent of native rules/catalog. Probe grants and XP in the proposed integration test are declared controlled fixtures, never earned campaign claims.",
+  "source_files": {
+    "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Source/STATS.C": "3ADB32F6C49FFBABD49002DE80F31E179033F766",
+    "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Source/INVENTOR.C": "782B8DFFBB76E7CFBE0CA67B903ED1FC733FCFBA",
+    "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Source/BANNER.C": "64FF01806F4047C5E807CC5D635D4DCCB5D9A32A",
+    "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Source/SPELLS.C": "C1431F3BC6D37BD000D65F2C8CC47CC7D66D7463",
+    "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal/INVDESC/DES00028.TXT": "BDBD064CD404EBA66C048779B152BAED28FD4889",
+    "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal/INVDESC/DES00200.TXT": "3FECB40C3ADE4C2BAB9A1F03A92581601DCC1018",
+    "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal/INVDESC/DES00201.TXT": "7149479F6A45E3864C1DD2105EE3ED7FCF620E5D",
+    "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal/INVDESC/DES00204.TXT": "102BF4A189688192436652F73EE517431830D150",
+    "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal/INVDESC/DES00233.TXT": "BB81B8EC38710DF92A9F758EC7DD60B3D21473A7"
+  },
+  "references": {
+    "bases": "STATS.C G_statsCharacterAttributes",
+    "growth": "STATS.C G_statsCharacterAdvancements and level-up routine",
+    "vitals": "STATS.C StatsCalcClassStats",
+    "school": "STATS.C spell-system switch",
+    "starters": "INVENTOR.C InventorySetDefaultInventoryForClass",
+    "rune_grid": "BANNER/INVENTOR school-specific rune identities",
+    "refusal": "INVENTOR weapon proficiency plus DES00233 explicit Mage/Magician/Warlock useable list"
+  },
+  "classes": [
+    {
+      "class": 0,
+      "name": "Citizen",
+      "school": "Arcane",
+      "base_attributes": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "advancement_weights": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "initial_health": 2200,
+      "initial_mana": 2500,
+      "fixed_item_counts": {
+        "800": 2,
+        "203": 1,
+        "701": 1,
+        "702": 2,
+        "703": 1,
+        "246": 1,
+        "351": 1
+      },
+      "random_food_count": 5,
+      "random_food_types": [
+        19,
+        243,
+        244,
+        245,
+        247,
+        248,
+        249,
+        251
+      ],
+      "wallet_copper": 400,
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_ready_weapon": 203,
+      "refused_ready_probe": 233,
+      "rune_item_types": [
+        300,
+        301,
+        302,
+        303,
+        309,
+        310,
+        311,
+        312,
+        313
+      ],
+      "starter_owned_runes": []
+    },
+    {
+      "class": 1,
+      "name": "Knight",
+      "school": "Arcane",
+      "base_attributes": [
+        35,
+        15,
+        10,
+        20,
+        15,
+        35
+      ],
+      "advancement_weights": [
+        3,
+        2,
+        1,
+        2,
+        1,
+        3
+      ],
+      "initial_health": 2700,
+      "initial_mana": 1000,
+      "fixed_item_counts": {
+        "800": 3,
+        "204": 1,
+        "704": 1,
+        "705": 1,
+        "706": 2,
+        "707": 1,
+        "246": 1,
+        "351": 1
+      },
+      "random_food_count": 5,
+      "random_food_types": [
+        19,
+        243,
+        244,
+        245,
+        247,
+        248,
+        249,
+        251
+      ],
+      "wallet_copper": 400,
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_ready_weapon": 204,
+      "refused_ready_probe": 233,
+      "rune_item_types": [
+        300,
+        301,
+        302,
+        303,
+        309,
+        310,
+        311,
+        312,
+        313
+      ],
+      "starter_owned_runes": []
+    },
+    {
+      "class": 2,
+      "name": "Mage",
+      "school": "Mage",
+      "base_attributes": [
+        10,
+        25,
+        35,
+        25,
+        20,
+        15
+      ],
+      "advancement_weights": [
+        1,
+        2,
+        3,
+        3,
+        2,
+        1
+      ],
+      "initial_health": 1700,
+      "initial_mana": 3500,
+      "fixed_item_counts": {
+        "809": 3,
+        "362": 3,
+        "814": 3,
+        "300": 1,
+        "301": 1,
+        "302": 1,
+        "303": 1,
+        "304": 1,
+        "305": 1,
+        "200": 1,
+        "701": 1,
+        "702": 2,
+        "703": 1,
+        "246": 1,
+        "351": 1
+      },
+      "random_food_count": 5,
+      "random_food_types": [
+        19,
+        243,
+        244,
+        245,
+        247,
+        248,
+        249,
+        251
+      ],
+      "wallet_copper": 400,
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_ready_weapon": 200,
+      "refused_ready_probe": 201,
+      "rune_item_types": [
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308
+      ],
+      "starter_owned_runes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "class": 3,
+      "name": "Warlock",
+      "school": "Mage",
+      "base_attributes": [
+        25,
+        20,
+        30,
+        20,
+        15,
+        20
+      ],
+      "advancement_weights": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "initial_health": 2000,
+      "initial_mana": 3000,
+      "fixed_item_counts": {
+        "362": 1,
+        "800": 2,
+        "300": 1,
+        "301": 1,
+        "302": 1,
+        "303": 1,
+        "203": 1,
+        "701": 1,
+        "702": 2,
+        "703": 1,
+        "246": 1,
+        "351": 1
+      },
+      "random_food_count": 5,
+      "random_food_types": [
+        19,
+        243,
+        244,
+        245,
+        247,
+        248,
+        249,
+        251
+      ],
+      "wallet_copper": 400,
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_ready_weapon": 203,
+      "refused_ready_probe": 28,
+      "rune_item_types": [
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308
+      ],
+      "starter_owned_runes": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "class": 4,
+      "name": "Priest",
+      "school": "Cleric",
+      "base_attributes": [
+        15,
+        20,
+        35,
+        15,
+        20,
+        25
+      ],
+      "advancement_weights": [
+        2,
+        1,
+        3,
+        2,
+        2,
+        2
+      ],
+      "initial_health": 2200,
+      "initial_mana": 3500,
+      "fixed_item_counts": {
+        "800": 3,
+        "807": 3,
+        "309": 1,
+        "310": 1,
+        "311": 1,
+        "312": 1,
+        "313": 1,
+        "314": 1,
+        "201": 1,
+        "701": 1,
+        "702": 2,
+        "703": 1,
+        "246": 1,
+        "351": 1
+      },
+      "random_food_count": 5,
+      "random_food_types": [
+        19,
+        243,
+        244,
+        245,
+        247,
+        248,
+        249,
+        251
+      ],
+      "wallet_copper": 400,
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_ready_weapon": 201,
+      "refused_ready_probe": 200,
+      "rune_item_types": [
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317
+      ],
+      "starter_owned_runes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "class": 5,
+      "name": "Rogue",
+      "school": "Arcane",
+      "base_attributes": [
+        15,
+        30,
+        15,
+        25,
+        30,
+        15
+      ],
+      "advancement_weights": [
+        2,
+        2,
+        1,
+        2,
+        3,
+        2
+      ],
+      "initial_health": 1700,
+      "initial_mana": 1500,
+      "fixed_item_counts": {
+        "814": 2,
+        "800": 2,
+        "143": 1,
+        "200": 1,
+        "701": 1,
+        "702": 2,
+        "703": 1,
+        "246": 1,
+        "351": 1
+      },
+      "random_food_count": 5,
+      "random_food_types": [
+        19,
+        243,
+        244,
+        245,
+        247,
+        248,
+        249,
+        251
+      ],
+      "wallet_copper": 400,
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_ready_weapon": 200,
+      "refused_ready_probe": 204,
+      "rune_item_types": [
+        300,
+        301,
+        302,
+        303,
+        309,
+        310,
+        311,
+        312,
+        313
+      ],
+      "starter_owned_runes": []
+    },
+    {
+      "class": 6,
+      "name": "Archer",
+      "school": "Arcane",
+      "base_attributes": [
+        20,
+        20,
+        15,
+        35,
+        20,
+        20
+      ],
+      "advancement_weights": [
+        2,
+        2,
+        2,
+        3,
+        1,
+        2
+      ],
+      "initial_health": 2000,
+      "initial_mana": 1500,
+      "fixed_item_counts": {
+        "28": 1,
+        "203": 1,
+        "800": 2,
+        "701": 1,
+        "702": 2,
+        "703": 1,
+        "246": 1,
+        "351": 1
+      },
+      "random_food_count": 5,
+      "random_food_types": [
+        19,
+        243,
+        244,
+        245,
+        247,
+        248,
+        249,
+        251
+      ],
+      "wallet_copper": 400,
+      "ammo": [
+        80,
+        24,
+        0,
+        24,
+        0,
+        0,
+        0
+      ],
+      "first_ready_weapon": 28,
+      "refused_ready_probe": 233,
+      "rune_item_types": [
+        300,
+        301,
+        302,
+        303,
+        309,
+        310,
+        311,
+        312,
+        313
+      ],
+      "starter_owned_runes": []
+    },
+    {
+      "class": 7,
+      "name": "Sailor",
+      "school": "Arcane",
+      "base_attributes": [
+        25,
+        25,
+        10,
+        20,
+        15,
+        35
+      ],
+      "advancement_weights": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        3
+      ],
+      "initial_health": 2700,
+      "initial_mana": 1000,
+      "fixed_item_counts": {
+        "818": 2,
+        "800": 2,
+        "701": 1,
+        "702": 2,
+        "703": 1,
+        "204": 1,
+        "246": 1,
+        "351": 1
+      },
+      "random_food_count": 5,
+      "random_food_types": [
+        19,
+        243,
+        244,
+        245,
+        247,
+        248,
+        249,
+        251
+      ],
+      "wallet_copper": 400,
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_ready_weapon": 204,
+      "refused_ready_probe": 233,
+      "rune_item_types": [
+        300,
+        301,
+        302,
+        303,
+        309,
+        310,
+        311,
+        312,
+        313
+      ],
+      "starter_owned_runes": []
+    },
+    {
+      "class": 8,
+      "name": "Paladin",
+      "school": "Cleric",
+      "base_attributes": [
+        30,
+        20,
+        25,
+        15,
+        10,
+        30
+      ],
+      "advancement_weights": [
+        3,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "initial_health": 2500,
+      "initial_mana": 2500,
+      "fixed_item_counts": {
+        "800": 2,
+        "309": 1,
+        "310": 1,
+        "311": 1,
+        "312": 1,
+        "204": 1,
+        "701": 1,
+        "702": 2,
+        "703": 1,
+        "246": 1,
+        "351": 1
+      },
+      "random_food_count": 5,
+      "random_food_types": [
+        19,
+        243,
+        244,
+        245,
+        247,
+        248,
+        249,
+        251
+      ],
+      "wallet_copper": 400,
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_ready_weapon": 204,
+      "refused_ready_probe": 233,
+      "rune_item_types": [
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317
+      ],
+      "starter_owned_runes": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "class": 9,
+      "name": "Mercenary",
+      "school": "Arcane",
+      "base_attributes": [
+        30,
+        20,
+        10,
+        25,
+        20,
+        25
+      ],
+      "advancement_weights": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "initial_health": 2200,
+      "initial_mana": 1000,
+      "fixed_item_counts": {
+        "143": 1,
+        "205": 1,
+        "818": 2,
+        "701": 1,
+        "702": 2,
+        "703": 1,
+        "246": 1,
+        "351": 1
+      },
+      "random_food_count": 5,
+      "random_food_types": [
+        19,
+        243,
+        244,
+        245,
+        247,
+        248,
+        249,
+        251
+      ],
+      "wallet_copper": 400,
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_ready_weapon": 205,
+      "refused_ready_probe": 233,
+      "rune_item_types": [
+        300,
+        301,
+        302,
+        303,
+        309,
+        310,
+        311,
+        312,
+        313
+      ],
+      "starter_owned_runes": []
+    },
+    {
+      "class": 10,
+      "name": "Magician",
+      "school": "Mage",
+      "base_attributes": [
+        15,
+        30,
+        30,
+        20,
+        20,
+        15
+      ],
+      "advancement_weights": [
+        1,
+        3,
+        3,
+        2,
+        1,
+        2
+      ],
+      "initial_health": 1700,
+      "initial_mana": 3000,
+      "fixed_item_counts": {
+        "814": 1,
+        "800": 2,
+        "362": 2,
+        "300": 1,
+        "301": 1,
+        "302": 1,
+        "303": 1,
+        "143": 1,
+        "200": 1,
+        "701": 1,
+        "702": 2,
+        "703": 1,
+        "246": 1,
+        "351": 1
+      },
+      "random_food_count": 5,
+      "random_food_types": [
+        19,
+        243,
+        244,
+        245,
+        247,
+        248,
+        249,
+        251
+      ],
+      "wallet_copper": 400,
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_ready_weapon": 200,
+      "refused_ready_probe": 201,
+      "rune_item_types": [
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308
+      ],
+      "starter_owned_runes": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "status": "pending native test execution"
+}

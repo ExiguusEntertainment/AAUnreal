@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "candidate_report": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\L1-original-bank-candidate03.json",
+  "candidate_report_sha1": "7A543F7A47E8FB622C76D5B210C0F0E81E38DE94",
+  "wav": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\L1-original-bank-candidate03.wav",
+  "wav_sha1": "5D5A71A4718A4492A42EF2C8BDE5BE5AF31B272D",
+  "pcm_sha1": "0E75EBAB5FD3FBB5C18E15CF6AFF708C6704E5F9",
+  "frames": 2523136,
+  "duration_seconds": 57.213968253968254,
+  "source_inputs_sha1": {
+    "Saved\\AgentWork\\L1-original-bank-candidate03.json": "7A543F7A47E8FB622C76D5B210C0F0E81E38DE94",
+    "Saved/AgentWork/L1-authored-routing-audit.json": "A6018C80A6B66FE2C7B6CC1E36FBB46BDBFAB79C",
+    "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Resources\\ArtFinal\\MUSIC\\L1.HMI": "30FDC0F7BFB84C848150C8570A34714E73C27C60",
+    "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\MELODIC.BNK": "C6268E3E38EAF99D0035908EE3BF14C4D52DFF50",
+    "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\DRUM.BNK": "97EB48F79220AA8957A25BAB5A3076380DD3791F"
+  },
+  "prior_native_asset": "Content/WadInterface/Music/L1.uasset",
+  "prior_native_asset_sha1": "D1EDBB1CAE5094ED722BE466EAFB106484F871C6",
+  "prior_backup": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\L1OriginalBankImport\\Before\\L1.uasset",
+  "protected_assets": {
+    "Content\\WadInterface\\Graphics\\ClassicHud.uasset": "270A646E00F2AA1AD1B7A2AA5C2CD0F3E8FEDC64",
+    "Content\\WadInterface\\Music\\MUSIC1.uasset": "457689B756962CAE09FDF15B1B30679636755A50",
+    "Content\\WadInterface\\Music\\MUSIC2.uasset": "DEAC39A364EA02E2291E07956694702405388916",
+    "Content\\WadInterface\\Music\\MUSIC3.uasset": "1A821B193B78C80E60D8B68364EFD720491B1F83",
+    "Content\\WadInterface\\Music\\MUSIC4.uasset": "DEB2EC23E61DA8BD7B3C82C00AE735D1885FD424",
+    "Content\\WadInterface\\Music\\MUSIC5.uasset": "A2C936B7717ECAD7623D1C657314F64A5C6AED66",
+    "Content\\WadInterface\\Music\\MUSIC6.uasset": "23C647E8971D687967735BD3D1905BB8E4EA29BC",
+    "Content\\WadInterface\\Music\\TITLE.uasset": "2F6C11992219F963EA21CD72E5D602EEF038E5FD"
+  },
+  "scope": "Only L1 native OPL source-bank reinterpretation. Exact supplied7 runtime PCM and refreshed32-sample ClassicHud protected. Not original SOS/device bit-parity or subjective listening acceptance."
+}

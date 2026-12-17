@@ -1,0 +1,44 @@
+# Single-player roadmap acceptance, December 17
+
+Steps 1-7, 9 and 10 have bounded native evidence. Step 8 still needs a missing-original release disposition. Fresh Shipping campaigns (11) and installer/player/release acceptance (12) remain separate gates; the older campaigns and the earlier installer rehearsal do not satisfy them.
+
+## Native code and saved content
+
+- [Acceptance contract](../../docs/SinglePlayerAcceptance.md) defines original gameplay rules and the accepted native RGB, transparency, continuous-physics and evolving-RNG boundary.
+- [Automation05](Automation05/Results.json) passes all 414 WAD tests after corpse metadata refresh and the final shared area-audio correction. [Separate real-device cases](CommonAudio01/Results.json) verify the audio callbacks that intentionally require a NonRealtime device.
+- [Editor18 source/module snapshot](Editor18-SourceInputs.json) binds the final native inputs used by the current verification.
+- [All-class lifecycle](ClassMatrix/NativeEvidence.json) covers eleven frontend-created classes, actual equipment/rune ownership, progression and independent-world disk restoration. Controlled probes are not earned campaign resources.
+- [Existing Exiguus archive review](ExistingExiguusArchive-Review.json) records boss health samples, skeleton pressure and resource use without launching another standalone fight.
+- [Metadata Apply02](ObjectMetadata/Apply02.json) and [fresh Verify02](ObjectMetadata/Verify02.json) check 542 original descriptors plus death-frame attributes; preservation reports protect every other Content file.
+
+Ground destination masks, source facing delays/blocked turns, saved steering state, NPC friction/current/gravity, synchronous hanging-ceiling mounts, corpse gravity/support/current/collision, death phases, status/revival rules and ordered equipment/Dispel feedback have actual actor/checkpoint regressions. Unknown/custom corpse fallback remains disabled rather than being forced into unsupported falling.
+
+## Rendered source checks
+
+- [L301 source/final/river proof](VisualL301-01/Review.json): original purple sky and brown/gray cliff pixels, identical-view source albedo versus saved material, temporal water UVs and height-gated southwest current.
+- [L30 exact Y 23 strip](VisualL30-03/Review.json): original HLYGY2 lower band is canonically hidden, exposed only with the declared temporary neighboring-floor fixture, sampled from the textured face, and restored. No authored texture offset/material is changed.
+- [Natural day/night settling](SkyDayNight02/Review.json): original 255/35 outdoor levels after normal feedback ticks, with noon/midnight PNGs.
+- [Final viewport flash](ColorFlash03/Review.json): actual W entry into source sector 350/activity 211, source timing/once/private-view behavior, all 96 ring pixels and 8,600 HUD pixels, world composition and decay. Exact bitmap proof uses an even integer HUD scale; fractional rendering is supported separately.
+- [Transition GPU memory](TransitionMemory-Acceptance.json): two repeated real-RHI map cycles, zero repeat-cycle texture growth, valid per-PID dedicated/shared measurements. No accumulating or over-budget condition reproduced; no speculative fix applied. This is not a full traversal FPS benchmark.
+
+## Original audio and silent real mixer
+
+[AudioMixer02](AudioMixer02/Results.json) passes the real NonRealtime device proof and actual 32-voice admission/reuse test. [Capture measurements](AudioMixer02/Captures/Report.json) cover source integer XY gain/yaw pan, left/right/front/rear, height, group ownership, options and two loop seams. No hardware audio was played.
+
+[CommonAudio01](CommonAudio01/Results.json) passes actual shared item/weapon/spell/impact callback pitch and the source common-area mixer path. [Common-area captures](CommonAudio01/Captures/Report.json) include source radius/volume, pending zero-gain admission and the same voice following a moving/turning listener. Cosmetic audio randomness does not consume saved gameplay RNG.
+
+Seven tracks now use the exact supplied runtime signed-16 mono 22,050 Hz PCM: MUSIC1-6 and TITLE. [Fresh reload proof](MusicReload01/Report.json) verifies stored RawData and public imported PCM byte-for-byte. [L1 source-bank routing](L1-authored-routing-audit.json), [deterministic render acceptance](L1-original-bank-candidate03.json), and [fresh L1 reload](L1MusicReload01/Report.json) preserve source instrument banks, authored blank notes and the seven original PCM packages/catalog. L1 is a declared native OPL reinterpretation, not original SOS/device bit parity.
+
+[MusicTransport02](MusicTransport02/Captures/Report.json) passes sixteen real-mixer cases: fresh Town TITLE, all seven adventure cues, the SAME component retained on return to Town, and actual L1 output after its full first loop. Every capture has nonzero PCM. Subjective mix and installed-device listening remain outside review.
+
+## Declared limits and release gates
+
+The original fixed-point navigation/mixer and exact indexed renderer are not reproduced bit-for-bit. Corpses retain the existing static native downed pose/capsule shape; source death-frame collision/destruction and physical continuation are restored, while original multi-frame death-animation/capsule-height chronology is not claimed.
+
+Source-only census finds no canonical damaging wall-animation state or authored nondefault sector gravity/Z-flow to implement speculatively. Full original navigation-package numerical equality is outside the agreed boundary.
+
+The supplied archive search still lacks textures MARBGRAY, AASHITTY, MARBLE1, ASHWALL2, STARTAN3, BLOOD3, CEIL3_2 and FLOOR4_8; sounds 5, 15, 1508, 1510, 1514, 1036 and 9032; and MSG00012. Retaining existing documented fallbacks/missing-sound behavior for this release needs explicit disposition. TITLE was recovered and is no longer missing.
+
+Earlier failed fixtures, importer decoder ensures and the failed commandlet music measurement remain preserved. Import package bytes and fresh reloads pass; the music measurement passes in ordinary automation on the real silent renderer. A native exit code alone is never counted as success.
+
+Human visual/play/listening review, the interactive installer/upgrade check and approval to publish remain explicit gates. HighRes PBR texture generation and multiplayer steps 13-21 are separate work.

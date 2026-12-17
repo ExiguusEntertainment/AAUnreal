@@ -18,7 +18,7 @@ public class AAOriginal : ModuleRules
         if (Target.bBuildEditor)
         {
             PrivateDependencyModuleNames.AddRange(new[] { "UnrealEd", "MeshDescription", "StaticMeshDescription", "AssetRegistry",
-                "PropertyEditor", "ToolMenus", "ToolWidgets" });
+                "PropertyEditor", "ToolMenus", "ToolWidgets", "AudioMixer", "NonRealtimeAudioRenderer" });
         }
 
         PublicIncludePaths.Add(Path.Combine(ModuleDirectory, "Public"));

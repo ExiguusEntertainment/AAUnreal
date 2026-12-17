@@ -55,7 +55,7 @@ TArray<NativeWadSpellFeedback::FCue> Hit(int32 Kind,int32 Variation)
 }
 TSet<int32> Samples()
 {
-    TSet<int32> Out{4021,4022};
+    TSet<int32> Out{4021,4022,4009,4010,4011}; // Original short/long/dagger sheath READY cues.
     for(int32 I=0;I<3;++I){for(int32 Base:{4000,4003,4006,4045,4012,4015,4018,4042,9000}){Out.Add(Base+I);}}
     return Out;
 }

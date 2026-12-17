@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Actual native class lifecycle evidence",
+  "type": "object",
+  "required": [
+    "passed",
+    "classes",
+    "rows",
+    "scope"
+  ],
+  "properties": {
+    "passed": {
+      "type": "boolean"
+    },
+    "classes": {
+      "const": 11
+    },
+    "scope": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "items": {
+        "type": "object",
+        "required": [
+          "class",
+          "name",
+          "source_school",
+          "passed"
+        ],
+        "properties": {
+          "class": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "name": {
+            "type": "string"
+          },
+          "source_school": {
+            "enum": [
+              "Arcane",
+              "Mage",
+              "Cleric"
+            ]
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "canonical_disk_sha1_before_restore": {
+            "type": "string",
+            "pattern": "^[0-9A-F]{40}$"
+          },
+          "canonical_disk_sha1_after_restore": {
+            "type": "string",
+            "pattern": "^[0-9A-F]{40}$"
+          },
+          "frontend_source_creation": {
+            "type": "boolean"
+          },
+          "independent_world_disk_restore": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

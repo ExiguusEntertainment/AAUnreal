@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "scope": "Controlled original source pressure plate using real W movement, strict final HUD/cursor/world RGB proof at integer2x scale; not campaign progress. Original native review predates structured report enhancement.",
+  "original_opaque_ring_pixels": 96,
+  "before_exact": 96,
+  "flashed_brightened": 96,
+  "decayed_exact": 96,
+  "native_log": "Native.log.gz",
+  "expected_images": [
+    "Review-source-before.png",
+    "Review-source-flash.png",
+    "Review-source-decayed.png"
+  ],
+  "source_activity": 211,
+  "source_sector": 350,
+  "viewport": [
+    640,
+    400
+  ]
+}

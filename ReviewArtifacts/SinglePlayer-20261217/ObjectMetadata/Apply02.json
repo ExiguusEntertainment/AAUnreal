@@ -1,0 +1,9 @@
+{
+	"passed": true,
+	"applied": true,
+	"death_descriptor_version": 1,
+	"source_object_descriptors": 542,
+	"original_attributes_unchanged": true,
+	"no_maps_materials_or_geometry_saved": true,
+	"scope": "Only original radius/attribute/movement/header descriptors in the existing shared metadata asset; source flags are preserved. Reopen in a fresh process and Verify."
+}

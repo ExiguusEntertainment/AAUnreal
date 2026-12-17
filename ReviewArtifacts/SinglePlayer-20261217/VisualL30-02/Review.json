@@ -1,0 +1,52 @@
+{
+	"passed": false,
+	"complete": true,
+	"error": "Actual final material is not visibly sampled by the RHI view.",
+	"map": "L30",
+	"scope": "Declared controlled same-view isolated ACTUAL saved components/materials versus transient source-sample unlit albedo projection. Geometry, original UV graph, parameter overrides and CPD retained. Final RGB tonemapping remains native; not original indexed renderer parity, an earned route or player-current motion proof. No asset saves or canonical material mutation.",
+	"controlled_offset_exposure":
+	{
+		"side": 1513,
+		"line": 1102,
+		"owner_sector": 66,
+		"neighbor_sector": 159,
+		"original_neighbor_floor": -340,
+		"owner_floor": -300,
+		"initial_band_visible": false,
+		"controlled_neighbor_floor": -260,
+		"exposed_band_visible": true,
+		"scope": "Declared transient geometry fixture, matching existing source-wall automation. The canonical hidden startup band is exposed without changing source offsets/materials; not an earned route or claim that this surface is initially visible.",
+		"original_floor_restored": true
+	},
+	"asset_saves_performed": false,
+	"captures": [
+		{
+			"name": "actual-final",
+			"image": "F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/VisualL30-02/Review-actual-final.png",
+			"nonblack_pixels": 0,
+			"distinct_nonblack_colors": 0,
+			"image_saved": true,
+			"game_time": 1.348099811875727,
+			"camera_location": [ -1209, 2812, -280 ],
+			"camera_rotation": [ 0, 0, 0 ]
+		}
+	],
+	"targets": [
+		{
+			"role": "lower-offset-strip",
+			"actual_component": "/Game/Maps/L30.L30:PersistentLevel.NativeWadLevel_0.Side_1513_0",
+			"actual_material": "/Game/Maps/L30_Assets/Materials/MI_0_HLYGY2.MI_0_HLYGY2",
+			"actual_texture": "/Game/Maps/L30_Assets/Textures/T_HLYGY2.T_HLYGY2",
+			"source_resource": "PICS.RES",
+			"source_entry": "HLYGY2",
+			"source_sha1": "7C65F8D8073BF55C03F2F5BD88585F225B7CC817",
+			"saved_mips_match_source": true,
+			"uv_primitive_data": [ 0.25, 0.3125, 0, 0.4921875, 0.90029406547546387 ],
+			"component_location": [ -1140, 2796, -300 ],
+			"side": 1513,
+			"authored_offset_y": 23,
+			"expected_uv_y": 0.4921875,
+			"actual_uv_y": 0.4921875
+		}
+	]
+}

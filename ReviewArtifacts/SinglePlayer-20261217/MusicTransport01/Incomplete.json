@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "native_crash": true,
+  "scope": "Editor-only commandlet measurement helper, not game playback/campaign",
+  "reason": "Zero submix samples reached UE WAV serialization (44-byte header array overrun). No positive proof. Strict nonempty guard and ordinary automation wrapper required."
+}

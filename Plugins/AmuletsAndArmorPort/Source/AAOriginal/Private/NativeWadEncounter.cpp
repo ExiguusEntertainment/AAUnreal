@@ -1,6 +1,7 @@
 #include "NativeWadSpriteLighting.h"
 #include "NativeWadGameplayRng.h"
 #include "NativeWadCreatureFlight.h"
+#include "NativeWadMovement.h"
 #include "NativeWadForces.h"
 #include "NativeWadImpact.h"
 #include "NativeWadSpellFeedback.h"
@@ -74,7 +75,8 @@ namespace
     }
 }
 
-ANativeWadGuardian::ANativeWadGuardian()
+ANativeWadGuardian::ANativeWadGuardian(const FObjectInitializer& ObjectInitializer)
+    : Super(ObjectInitializer.SetDefaultSubobjectClass<UNativeWadMovement>(ACharacter::CharacterMovementComponentName))
 {
     PrimaryActorTick.bCanEverTick = true;
     AutoPossessAI = EAutoPossessAI::Disabled;
@@ -351,6 +353,8 @@ void ANativeWadGuardian::Configure(UStaticMesh* Plane, UMaterialInterface* Stand
     UMaterialInterface* Attacking, UMaterialInterface* Hurt, UMaterialInterface* Bolt, const FWadEncounterProfile& InProfile)
 {
     NativeWadCreatureFlight::ResetMovement(*GetCharacterMovement());
+    RestoreSourceLivingCollision();
+    SourceDeathState=FWadSourceCreatureDeathState::Alive();
     SetSprite(*Sprite, Plane, Standing, 0.58);
     StandingMaterial = Standing;
     DownedMaterial = Downed;
@@ -358,6 +362,7 @@ void ANativeWadGuardian::Configure(UStaticMesh* Plane, UMaterialInterface* Stand
     HurtMaterial = Hurt;
     BoltMaterial = Bolt;
     ExternalGroundMotionSeconds=0;
+    ResetSourceSteering();
     Profile = InProfile;
     Profile.ApplySourceRules();
     GetCapsuleComponent()->SetCapsuleSize(Profile.CollisionRadius, Profile.CollisionHalfHeight);
@@ -383,6 +388,7 @@ void ANativeWadGuardian::Configure(UStaticMesh* Plane, UMaterialInterface* Stand
 
 void ANativeWadGuardian::BeginPlay()
 {
+    ResetSourceSteering();
     OnCharacterMovementUpdated.AddUniqueDynamic(this,&ANativeWadGuardian::CheckSourceGroundMovement);
     Super::BeginPlay();
     Profile.ApplySourceRules();
@@ -390,6 +396,7 @@ void ANativeWadGuardian::BeginPlay()
     GetCharacterMovement()->MaxWalkSpeed = Profile.WalkSpeed;
     GetCharacterMovement()->MaxFlySpeed = SourceFlightSpeed(Profile);
     Health = Profile.MaxHealth;
+    SourceDeathState=FWadSourceCreatureDeathState::Alive();
     NativeWadCreatureFlight::ConfigureMovement(*GetCharacterMovement(),Profile,SlowSeconds>0,EarthboundSeconds>0,Health<Profile.RetreatHealth);
     if (Profile.bCanFly) { GetCharacterMovement()->SetMovementMode(MOVE_Flying); }
     else if (Profile.SourceType==33787 || Profile.SourceType==46075 || Profile.SourceType==16368 || Profile.SourceType==24560
@@ -505,7 +512,7 @@ void ANativeWadGuardian::Tick(float DeltaSeconds)
     ANativeWadPlayer* Player = Cast<ANativeWadPlayer>(UGameplayStatics::GetPlayerCharacter(this, 0));
     if (IsDefeated())
     {
-        if (Profile.bDipper || Profile.SourceType == 1012) { TickDipper(DeltaSeconds, false); }
+        TickSourceDeath(DeltaSeconds);
         return;
     }
 
@@ -615,7 +622,8 @@ void ANativeWadGuardian::Tick(float DeltaSeconds)
     if (bRetreat || bCloseRetreat || (!bMelee && (Profile.bApproachWhileFiring || Profile.bDipper || !bHasMissile
         || Distance > Profile.BoltRange || Distance <= Profile.MinBoltRange)))
     {
-        const FVector Direction = bRetreat || bCloseRetreat ? -TowardPlayer : TowardPlayer;
+        const FVector Desired = bRetreat || bCloseRetreat ? -TowardPlayer : TowardPlayer;
+        const FVector Direction=SourceMoveDirection(*Target,Desired,Updates,DeltaSeconds);
         if ((!Profile.bDipper || CanMoveOnLiquid(Direction, DeltaSeconds))
             &&CanTakeSourceGroundStep(GetActorLocation(),GetActorLocation()+Direction*FMath::Max(1.0f,Profile.WalkSpeed*DeltaSeconds)))
         {if(!NativeWadCreatureFlight::Move(*this,*Target,Direction,Updates,SlowSeconds>0,bRetreat||bCloseRetreat).Guided){AddMovementInput(Direction,1.0f,true);}}
@@ -889,7 +897,10 @@ bool ANativeWadGuardian::TakeHit(int32 Damage, ANativeWadPlayer* Credit, uint8 D
     if (IsDefeated())
     {
         DropDefeatTreasure();
+        const FVector DeathVelocity=GetCharacterMovement()->Velocity;
         RestoreEncounterHealth(0);
+        if(HasConfiguredSourceCorpsePhysics())
+        {GetCharacterMovement()->Velocity=DeathVelocity;}
         if (Credit)
         {
             Credit->ShowInteractionMessage(Profile.Name + TEXT(" defeated"));
@@ -940,16 +951,20 @@ void ANativeWadGuardian::DropDefeatTreasure()
 
 void ANativeWadGuardian::RestoreEncounterHealth(int32 SavedHealth)
 {
+    ResetSourceSteering();
     ExternalGroundMotionSeconds=0;GetCharacterMovement()->ClearAccumulatedForces();GetCharacterMovement()->StopMovementImmediately();
     Health = FMath::Clamp(SavedHealth, 0, Profile.MaxHealth);
+    if(!IsDefeated()){SourceDeathState=FWadSourceCreatureDeathState::Alive();}
+    else if(SourceDeathState.Version==0||SourceDeathState.Phase==EWadSourceDeathPhase::Alive)
+    {SourceDeathState=FWadSourceCreatureDeathState::Alive();SourceDeathState.Phase=EWadSourceDeathPhase::Dying;}
     // Reopening a defeated life never rerolls treasure; its existing pickup is restored by the level checkpoint.
     bDefeatTreasureHandled = IsDefeated();
     if (IsDefeated())
     {
-        GetCharacterMovement()->DisableMovement();
-        GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         Sprite->SetMaterial(0, DownedMaterial);
-        if (Profile.bDipper || Profile.SourceType == 1012) { TickDipper(0.0f, false); }
+        ConfigureSourceCorpsePhysics();
+        if (Profile.bDipper || Profile.SourceType == 1012)
+        {TickDipper(0.0f,false);if(IsHidden()){SourceDeathState.Phase=EWadSourceDeathPhase::Removed;}}
     }
     if (IsValid(DefeatPickup))
     {
@@ -1033,10 +1048,13 @@ void ANativeWadGuardian::SetSpawned(bool bSpawned)
 
 void ANativeWadGuardian::ResetForGenerator()
 {
+    RestoreSourceLivingCollision();
+    ResetSourceSteering();
     ExternalGroundMotionSeconds=0;GetCharacterMovement()->ClearAccumulatedForces();
     CreatureLife = CreatureLife == MAX_int32 ? MAX_int32 : CreatureLife + 1;
     ClearBerserkTarget();
     Health = Profile.MaxHealth;
+    SourceDeathState=FWadSourceCreatureDeathState::Alive();
     PoisonLevel = BoltsFired = MeleeHits = ScreamsFired = RegeneratedHealth = 0;
     PoisonTime = 5.0;
     SlowSeconds = EarthboundSeconds = 0.0;
@@ -1066,7 +1084,7 @@ void ANativeWadGuardian::FireBolt(AActor& Target)
     if (ANativeWadBolt* Bolt = GetWorld()->SpawnActor<ANativeWadBolt>(Start, Direction.Rotation(), Parameters))
     {
         Bolt->Launch(Sprite->GetStaticMesh(), BoltMaterial, Direction * (30 * TicksPerSecond), Profile.BoltDamage);
-        Bolt->SetSourceProjectileType(Profile.SourceMissileType);
+        Bolt->SetSourceProjectileType(NativeWadCreatureFlight::ProjectileIdentity(GetLookSourceType(),Profile.SourceMissileType));
         Bolt->SetDamageType(EProjectileDamage(Profile.BoltElement));
         if (Profile.SourceMissileType == 886)
         {

@@ -5,6 +5,8 @@
 #include "Misc/Paths.h"
 #include "HAL/FileManager.h"
 #include "NativeWadScript.h"
+#include "NativeWadEquipmentFeedback.h"
+#include "NativeWadWeaponAudio.h"
 #if WITH_EDITOR
 #include "NativeWadArt.h"
 #include "Dom/JsonObject.h"
@@ -45,10 +47,13 @@ namespace NativeWadItemFeedback
             const int32 Power=int16(uint16(R.Data.Z));
             switch(R.Opcode)
             {
+            case 1:
+                if(const int32 Sound=NativeWadEquipmentFeedback::SheathSound(Context.WeaponSubtype,R.Data.Y,Context.bRebuildingEquipment))
+                {Result.Add({FString(),FIntVector::ZeroValue,Sound});}break;
             case 23: // MessageDisplayMessage deliberately does nothing for missing resources.
                 if(const auto* Text=Messages.Find(R.Data.X)){Result.Add({*Text});}break;
             case 24: { FCue Cue;Cue.Sound=R.Data.X;Cue.bAreaSound=true;Cue.AreaRadius=R.Data.Y;Result.Add(Cue);break; }
-            case 25: { FCue Cue;Cue.Sound=R.Data.X;Cue.Volume=uint8(R.Data.Y);Cue.bAreaSound=false;Result.Add(Cue);break; }
+            case 25: { if(!Context.bRebuildingEquipment){FCue Cue;Cue.Sound=R.Data.X;Cue.Volume=uint8(R.Data.Y);Cue.bAreaSound=false;Result.Add(Cue);}break; }
             case 52:
                 Result.Add({FString(),{FWadColorFlash::SignedScriptByte(R.Data.X),FWadColorFlash::SignedScriptByte(R.Data.Y),FWadColorFlash::SignedScriptByte(R.Data.Z)}});break;
             case 9: // STATS.C positive health feedback occurs even at maximum health.
@@ -63,7 +68,7 @@ namespace NativeWadItemFeedback
             case 13:
                 if(Power==0&&Context.Poison>0){Result.Add({TEXT("^009Your body is cleansed of all poison."),{25,25,25},2001});}
                 Context.Poison=uint8(Power);break;
-            case 5: Result.Append(PlayerEffectStarted(R.Data.X,R.Data.Z));break;
+            case 5: if(!Context.bRebuildingEquipment){Result.Append(PlayerEffectStarted(R.Data.X,R.Data.Z));}break;
             }
         }
         return Result;
@@ -110,7 +115,8 @@ namespace NativeWadItemFeedback
         // Creation installs starter equipment silently; native load/travel reconstructs
         // ownership without replaying READY. This is not the user's sound preference.
         if(Player.CanChooseWadClass()){return {};}
-        return Resolve(*Descriptor,Catalog->CannedMessages,Trigger,{Player.GetMana(),Player.GetMaxMana(),Player.GetPoisonLevel()});
+        return Resolve(*Descriptor,Catalog->CannedMessages,Trigger,{Player.GetMana(),Player.GetMaxMana(),Player.GetPoisonLevel(),
+            NativeWadWeaponAudio::Subtype(Type),NativeWadEquipmentFeedback::IsRebuilding(Player)});
     }
 
     bool Present(ANativeWadPlayer& Player,int32 Type,ETrigger Trigger)

@@ -2,6 +2,7 @@
 
 #include "GameFramework/Character.h"
 #include "NativeWadRules.h"
+#include "NativeWadCreatureDeath.h"
 #include "NativeWadEncounter.generated.h"
 
 class ANativeWadPlayer;
@@ -216,10 +217,11 @@ class AAORIGINAL_API ANativeWadGuardian : public ACharacter
     GENERATED_BODY()
 
 public:
-    ANativeWadGuardian();
+    explicit ANativeWadGuardian(const FObjectInitializer& ObjectInitializer);
     virtual void LaunchCharacter(FVector LaunchVelocity,bool bXYOverride,bool bZOverride) override;
     void ApplySourceExternalImpulse(FVector Impulse,bool bVelocityChange);
     bool HasSourceExternalGroundMotion() const { return ExternalGroundMotionSeconds>0; }
+    void MarkSourceFlowMotion(double Speed,double DeltaSeconds);
     bool CanTakeSourceGroundStep(const FVector& From,const FVector& To) const;
     UFUNCTION() void CheckSourceGroundMovement(float DeltaSeconds,FVector OldLocation,FVector OldVelocity);
     virtual void BeginPlay() override;
@@ -271,9 +273,17 @@ public:
     UFUNCTION(BlueprintPure, Category="WAD|Creature")
     int32 GetSourceType() const { return Profile.SourceType; }
     const FWadEncounterProfile& GetEncounterProfile() const { return Profile; }
+    FIntVector GetSourceSteeringCounters() const { return SourceSteeringCounters; }
+    bool HasSourceSteeringHeading() const { return bSourceSteeringInitialized; }
+    bool RestoreSourceSteering(const FIntVector& Counters,bool Initialized);
+    void ResetSourceSteering();
+    FVector SourceMoveDirection(const AActor& Target,const FVector& Desired,int32 Updates,float DeltaSeconds);
     double GetGameplayRngLogicTime() const { return LogicTime; }
     void RestoreGameplayRngPhase(double Phase,bool HadTarget);
     double GetMagicMapRadius() const { return Profile.CollisionRadius; }
+    FWadSourceCreatureDeathState GetSourceDeathState()const;
+    bool HasSourceCreatureState()const;
+    bool RestoreSourceDeathState(const FWadSourceCreatureDeathState& Saved);
 
 private:
     friend struct FAAWadNativeImport; // Preserve existing packed-encounter art during bounded editor refresh.
@@ -313,6 +323,13 @@ private:
     void FireBolt(AActor& Target);
     void DropDefeatTreasure();
     bool bDefeatTreasureHandled = false;
+    void TickSourceDeath(float DeltaSeconds);
+    void ConfigureSourceCorpsePhysics();
+    bool HasConfiguredSourceCorpsePhysics()const;
+    void RestoreSourceLivingCollision();
+    FCollisionResponseContainer SourceLivingCollision;
+    bool bSourceLivingCollisionSaved=false;
+    UPROPERTY(Transient) FWadSourceCreatureDeathState SourceDeathState=FWadSourceCreatureDeathState::Alive();
     bool bWasStolenFrom = false;
     bool TickDipper(float DeltaSeconds, bool bRise);
     bool CanMoveOnLiquid(const FVector& Direction, float DeltaSeconds) const;
@@ -335,6 +352,10 @@ private:
     double HurtUntil = 0.0;
     double AttackPoseUntil = 0.0;
     double LogicTime = 0.0;
+    // Actor yaw is the remembered heading. Runtime counters are serialized by
+    // the explicit world checkpoint rather than baked back into map assets.
+    UPROPERTY(Transient) FIntVector SourceSteeringCounters=FIntVector::ZeroValue;
+    UPROPERTY(Transient) bool bSourceSteeringInitialized=false;
 };
 
 UCLASS()
@@ -349,6 +370,7 @@ public:
     void SetHomingTarget(AActor* Target) { HomingTarget = Target; }
     void SetBlastRadius(float Radius) { BlastRadius = Radius; }
     void SetSourceProjectileType(int32 Type) { SourceProjectileType=Type; }
+    int32 GetSourceProjectileType() const { return SourceProjectileType; }
     void SetDamageType(NativeWadRules::EProjectileDamage Element)
     {
         SetDamageMask(NativeWadRules::NormalDamage | NativeWadRules::DamageFlag(Element));

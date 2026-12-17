@@ -97,6 +97,24 @@ uint16 NativeWadSpriteLighting::Attributes(int32 Type)
  }
  return 0;
 }
+const FWadSourceObjectDescriptor* NativeWadObjectMetadata::Find(int32 Type)
+{
+ if(Type<=0||Type>MAX_uint16){return nullptr;}
+ // Reuse the same strong once-loaded cache; marker/physics queries also work
+ // in legacy lighting mode and never trigger one package load per actor tick.
+ NativeWadSpriteLighting::Attributes(Type);
+ if(const auto* Data=Metadata.Get();Data&&Data->ObjectDescriptorVersion==1)
+ {
+  if(const auto* Entry=Data->ObjectDescriptors.Find(Type)){return Entry;}
+  return Data->ObjectDescriptors.Find(Type&0x0fff);
+ }
+ return nullptr;
+}
+const FWadSourceObjectDescriptor* NativeWadObjectMetadata::FindDeath(int32 Type)
+{
+ const auto* Descriptor=Find(Type);
+ return Descriptor&&Metadata.IsValid()&&Metadata->DeathDescriptorVersion==1?Descriptor:nullptr;
+}
 bool NativeWadSpriteLighting::Apply(UPrimitiveComponent& Primitive,const ANativeWadLevel& Level,const FVector& Position,uint16 Flags,int32 AuthoredSector)
 {
  const auto& Before=Primitive.GetCustomPrimitiveData().Data;

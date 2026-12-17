@@ -106,6 +106,7 @@ public:
     double GetSourceUnstackedMount() const;
     double GetSourceSupportTop() const;
     void SetSourceBottom(double WorldBottom);
+    void RefreshSourceCeilingMount(const ANativeWadLevel& Level, int32 ChangedSector);
     void SetPickupSupportLift(double Lift);
     double GetPickupSupportLift() const { return PickupSupportLift; }
     int32 GetMagicMapRadius() const { return Definition.Radius; }

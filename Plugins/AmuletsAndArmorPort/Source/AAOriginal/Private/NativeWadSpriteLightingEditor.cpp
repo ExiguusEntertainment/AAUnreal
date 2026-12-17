@@ -1,4 +1,5 @@
 #include "NativeWadSpriteLighting.h"
+#include "NativeWadCorpseMetadata.h"
 #include "NativeWadReservedPalette.h"
 #if WITH_EDITOR
 #include "NativeWadLevel.h"
@@ -39,7 +40,7 @@ namespace
  {
   const FString Root=FPaths::ProjectDir()/TEXT("Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Resources/ArtFinal/OBJS");
   FString List;if(!FFileHelper::LoadFileToString(List,*(Root/TEXT("OBJS.FL")))){Error=TEXT("Missing original OBJS.FL");return false;}
-  TMap<int32,int32> Flags;TArray<FString> Lines;List.ParseIntoArrayLines(Lines);
+  TMap<int32,int32> Flags;TMap<int32,FWadSourceObjectDescriptor> Descriptors;TArray<FString> Lines;List.ParseIntoArrayLines(Lines);
   for(const FString& Row:Lines)
   {
    TArray<FString> Words;Row.ParseIntoArrayWS(Words);
@@ -50,14 +51,48 @@ namespace
    if(!FFileHelper::LoadFileToString(Text,*(Root/Resource/(Name+TEXT(".INF"))))) { Error=FString::Printf(TEXT("Missing original object header: %s/%s.INF"),*Resource,*Name);return false; }
    Text.ParseIntoArrayLines(Values);TArray<int32> Header;
    for(const FString& Line:Values)
-   {FString Value=Line.Left(Line.Find(TEXT(";"))==INDEX_NONE?Line.Len():Line.Find(TEXT(";"))).TrimStartAndEnd();if(Value.IsEmpty()){continue;}if(!Value.IsNumeric()){break;}Header.Add(FCString::Atoi(*Value));if(Header.Num()==3){break;}}
-   if(Header.Num()!=3||Header[2]<0||Header[2]>MAX_uint16){Error=TEXT("Malformed original object header: ")+Resource;return false;}
+   {FString Value=Line.Left(Line.Find(TEXT(";"))==INDEX_NONE?Line.Len():Line.Find(TEXT(";"))).TrimStartAndEnd();if(Value.IsEmpty()){continue;}if(!Value.IsNumeric()){break;}Header.Add(FCString::Atoi(*Value));if(Header.Num()==8){break;}}
+   if(Header.Num()!=8||Header[1]<0||Header[1]>MAX_uint16||Header[2]<0||Header[2]>MAX_uint16||Header[7]<0||Header[7]>MAX_uint16){Error=TEXT("Malformed original object header: ")+Resource;return false;}
    const int32 Type=FCString::Atoi(*Words[1]);if(Flags.Contains(Type)&&Flags[Type]!=Header[2]){Error=TEXT("Conflicting original object flags");return false;}Flags.Add(Type,Header[2]);
+   FWadSourceObjectDescriptor Descriptor;Descriptor.Radius=Header[1];Descriptor.Attributes=uint16(Header[2]);Descriptor.MoveAttributes=uint16(Header[7]);
+   Descriptor.HeaderPath=TEXT("OBJS/")+Resource+TEXT("/")+Name+TEXT(".INF");
+   FString FrameList;
+   if(!FFileHelper::LoadFileToString(FrameList,*(Root/Resource/(Name+TEXT(".FL"))))||!NativeWadCorpseMetadata::Populate(Type,Text,FrameList,Descriptor,Error)){return false;}
+   TArray<uint8> OriginalHeader;if(!FFileHelper::LoadFileToArray(OriginalHeader,*(Root/Resource/(Name+TEXT(".INF"))))){Error=TEXT("Cannot hash original object header");return false;}
+   FSHAHash HeaderHash;FSHA1::HashBuffer(OriginalHeader.GetData(),OriginalHeader.Num(),HeaderHash.Hash);Descriptor.HeaderSha1=HeaderHash.ToString();
+   if(const auto* Existing=Descriptors.Find(Type);Existing&&(Existing->Radius!=Descriptor.Radius||Existing->Attributes!=Descriptor.Attributes||Existing->MoveAttributes!=Descriptor.MoveAttributes||Existing->HeaderSha1!=Descriptor.HeaderSha1))
+   {Error=TEXT("Conflicting original object descriptor");return false;}
+   Descriptors.Add(Type,Descriptor);
   }
   if(Flags.IsEmpty()){Error=TEXT("No original object header flags resolved");return false;}
   FTCHARToUTF8 Bytes(*List);FSHAHash Hash;FSHA1::HashBuffer(Bytes.Get(),Bytes.Length(),Hash.Hash);
-  Data.Modify();Data.ObjectAttributes=MoveTemp(Flags);Data.ObjectListSha1=Hash.ToString();Data.MarkPackageDirty();return true;
+  Data.Modify();Data.ObjectAttributes=MoveTemp(Flags);Data.ObjectDescriptorVersion=1;Data.DeathDescriptorVersion=1;Data.ObjectDescriptors=MoveTemp(Descriptors);Data.ObjectListSha1=Hash.ToString();Data.MarkPackageDirty();return true;
  }
+}
+bool NativeWadSpriteLighting::RefreshObjectMetadata(const FString& Path,bool Apply,FOutputDevice& Output)
+{
+ auto* Expected=NewObject<UNativeWadSpriteLightingData>();FString Error;
+ if(!LoadFlags(*Expected,Error)){Output.Log(*Error);return false;}
+ auto* Data=LoadObject<UNativeWadSpriteLightingData>(nullptr,UNativeWadSpriteLightingData::ObjectPath);
+ if(!Data){Output.Log(TEXT("Existing shared object metadata asset is required"));return false;}
+ const bool AttributesUnchanged=Data->ObjectAttributes.OrderIndependentCompareEqual(Expected->ObjectAttributes);
+ if(!AttributesUnchanged){Output.Log(TEXT("Original attribute table differs; no automatic overwrite"));return false;}
+ if(Apply)
+ {
+  Data->Modify();Data->ObjectDescriptorVersion=1;Data->DeathDescriptorVersion=1;Data->ObjectDescriptors=Expected->ObjectDescriptors;
+  Data->MarkPackageDirty();if(!Save(*Data)){return false;}InstallMetadataCache(*Data);
+ }
+ bool Exact=Data->ObjectDescriptorVersion==1&&Data->DeathDescriptorVersion==1&&Data->ObjectDescriptors.Num()==Expected->ObjectDescriptors.Num();
+ for(const auto& Pair:Expected->ObjectDescriptors)
+ {
+  const auto* Value=Data->ObjectDescriptors.Find(Pair.Key);const auto& Want=Pair.Value;
+  Exact&=Value&&Value->Radius==Want.Radius&&Value->Attributes==Want.Attributes&&Value->MoveAttributes==Want.MoveAttributes&&Value->HeaderPath==Want.HeaderPath&&Value->HeaderSha1==Want.HeaderSha1;
+  Exact&=Value&&Value->bHasDeathFrames==Want.bHasDeathFrames&&Value->DeathFinalAttributes==Want.DeathFinalAttributes&&Value->FrameListSha1==Want.FrameListSha1&&Value->DeathPictureAttributes.OrderIndependentCompareEqual(Want.DeathPictureAttributes);
+ }
+ auto Report=MakeShared<FJsonObject>();Report->SetBoolField(TEXT("passed"),Exact);Report->SetBoolField(TEXT("applied"),Apply);
+ Report->SetNumberField(TEXT("death_descriptor_version"),Data->DeathDescriptorVersion);Report->SetNumberField(TEXT("source_object_descriptors"),Expected->ObjectDescriptors.Num());Report->SetBoolField(TEXT("original_attributes_unchanged"),AttributesUnchanged);
+ Report->SetBoolField(TEXT("no_maps_materials_or_geometry_saved"),true);Report->SetStringField(TEXT("scope"),TEXT("Only original radius/attribute/movement/header descriptors in the existing shared metadata asset; source flags are preserved. Reopen in a fresh process and Verify."));
+ return Write(Report,Path)&&Exact;
 }
 bool NativeWadSpriteLighting::UpgradeMaterial(UMaterial& Material,FString& Reason,bool& Changed)
 {

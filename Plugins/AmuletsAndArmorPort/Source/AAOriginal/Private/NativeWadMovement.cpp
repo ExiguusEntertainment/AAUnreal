@@ -6,6 +6,8 @@
 #include "Engine/World.h"
 #include "Engine/ScopedMovementUpdate.h"
 #include "NativeWadLevel.h"
+#include "NativeWadEncounter.h"
+#include "NativeWadCreaturePhysics.h"
 #include "NativeWadPlayer.h"
 #include "EngineUtils.h"
 
@@ -142,6 +144,32 @@ bool UNativeWadMovement::TrySourceAirborneClimb(float DeltaTime)
 
 void UNativeWadMovement::CalcVelocity(float DeltaTime, float Friction, bool bFluid, float BrakingDeceleration)
 {
+    if(auto* Creature=Cast<ANativeWadGuardian>(CharacterOwner);Creature&&HasValidData()&&DeltaTime>=MIN_TICK_TIME&&!HasAnimRootMotion()
+        &&!(CharacterOwner->GetLocalRole()==ROLE_SimulatedProxy&&!bWasSimulatingRootMotion))
+    {
+        NativeWadCreaturePhysics::FEnvironment Environment;
+        if(NativeWadCreaturePhysics::Query(*Creature,Environment))
+        {
+            const bool Passive=Acceleration.IsNearlyZero();const bool External=Creature->HasSourceExternalGroundMotion();
+            if(IsMovingOnGround()&&Passive)
+            {
+                // Source discrete walking steps do not scale with terrain
+                // friction. Only residual/coasting velocity uses this damping;
+                // preserve normal native acceleration/caps for voluntary AI.
+                const double Retention=(Environment.MoveAttributes&0x0004)?1.0:NativeWadRules::SourceGroundRetention(Environment.SourceFriction,DeltaTime);
+                Velocity.X*=Retention;Velocity.Y*=Retention;
+                const float SavedBrakingFriction=BrakingFriction;BrakingFriction=0;
+                Super::CalcVelocity(DeltaTime,0,false,0);BrakingFriction=SavedBrakingFriction;
+            }
+            else{Super::CalcVelocity(DeltaTime,Friction,bFluid,BrakingDeceleration);}
+            // One movement owner integrates current once per physics substep;
+            // no Tick/input duplicate and no invented Z flow in this campaign.
+            Velocity+=Environment.FlowAcceleration*DeltaTime;
+            if(!Environment.FlowAcceleration.IsNearlyZero()||(External&&Passive&&Velocity.Size2D()>.1))
+            {Creature->MarkSourceFlowMotion(Velocity.Size2D(),DeltaTime);}
+            return;
+        }
+    }
     const auto* Player = Cast<ANativeWadPlayer>(CharacterOwner);
     if (!Player || !HasValidData() || !IsMovingOnGround() || DeltaTime < MIN_TICK_TIME || HasAnimRootMotion()
         || (CharacterOwner->GetLocalRole() == ROLE_SimulatedProxy && !bWasSimulatingRootMotion))
@@ -167,6 +195,16 @@ void UNativeWadMovement::CalcVelocity(float DeltaTime, float Friction, bool bFlu
 
 float UNativeWadMovement::GetGravityZ() const
 {
+    if(const auto* Creature=Cast<ANativeWadGuardian>(CharacterOwner))
+    {
+        NativeWadCreaturePhysics::FEnvironment Environment;
+        if(!NativeWadCreaturePhysics::Query(*Creature,Environment)){return Super::GetGravityZ();}
+        // Earthbind explicitly restores gravity even for an object whose
+        // authored movement flags ignore it (e.g. Orange Dragon).
+        if((Environment.MoveAttributes&0x0008)&&Creature->GetEarthboundSeconds()<=0){return 0;}
+        const double Factor=(Environment.MoveAttributes&0x8000)?.5:1;
+        return float(-NativeWadRules::SourceGravityAcceleration(NativeWadRules::SourceNormalGravity)*Factor);
+    }
     const auto* Player = Cast<ANativeWadPlayer>(CharacterOwner);
     const double Multiplier = Player && Player->HasLowGravity() ? 0.5 : 1.0;
     // Source sector gravity defaults to 1024. Custom sector gravity import and

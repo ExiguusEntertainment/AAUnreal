@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "repeat_cycles": 2,
+  "maps": [
+    "L30",
+    "L44",
+    "L73",
+    "L40",
+    "L30",
+    "L44",
+    "L73",
+    "L40",
+    "L30"
+  ],
+  "repeat_cycle_texture_growth_bytes": 0,
+  "peak_dedicated_process_bytes": 2189627392,
+  "peak_shared_process_bytes": 280461312,
+  "dedicated_capacity_bytes": 10541334528,
+  "host_samples": 32,
+  "native_report": "MemoryEditor03/Review.json",
+  "per_pid_report": "MemoryEditor03/HostGPU.json",
+  "earlier_native_confirmations": [
+    "MemoryEditor01/Review.json",
+    "MemoryEditor02/Review.json"
+  ],
+  "conclusion": "No accumulating texture allocation or GPU capacity problem reproduced in the controlled repeated map-load tour. No speculative memory fix applied.",
+  "limits": "Paused settled map loads with real RHI, not full traversal FPS or proof of all driver allocations. Failed first two host-monitor attempts remain recorded; final host monitor passed. Editor startup stall investigation stays closed."
+}

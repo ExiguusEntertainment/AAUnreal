@@ -704,6 +704,8 @@ void ANativeWadLevel::SetSectorHeight(int32 Sector, double Z, bool bCeiling)
     }
     if (!bRestoringCheckpointGeometry && !bCeiling && NewHeight > PreviousHeight)
     { NativeWadObjectSupport::PushFloorObjects(*this, Sector, NewHeight); }
+    if (!bRestoringCheckpointGeometry && bCeiling)
+    { NativeWadObjectSupport::MoveCeilingObjects(*this, Sector); }
     for (const int32 Line : LinesBySector[Sector])
     {
         UpdateLine(Line, false);

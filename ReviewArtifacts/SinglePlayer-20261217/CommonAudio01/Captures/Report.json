@@ -1,0 +1,130 @@
+{
+	"passed": true,
+	"platform": "NonRealtime",
+	"watchdog_aborted": false,
+	"source_sound": 2010,
+	"cases": [
+		{
+			"case": "left",
+			"expected_source_integer_gain": 183,
+			"actual_component_gain": 0.71764707565307617,
+			"pitch": 1.0287272930145264,
+			"left_rms": 0.11175309838663515,
+			"right_rms": 0.037255357933956276,
+			"peak": 0.30066868662834167,
+			"recorded_samples": 32768,
+			"wav_saved": true
+		},
+		{
+			"case": "right",
+			"expected_source_integer_gain": 183,
+			"actual_component_gain": 0.71764707565307617,
+			"pitch": 0.96536362171173096,
+			"left_rms": 0.036758873802494124,
+			"right_rms": 0.11031539981056339,
+			"peak": 0.30068418383598328,
+			"recorded_samples": 32768,
+			"wav_saved": true
+		},
+		{
+			"case": "near",
+			"expected_source_integer_gain": 204,
+			"actual_component_gain": 0.80000007152557373,
+			"pitch": 0.962363600730896,
+			"left_rms": 0.081933123335030805,
+			"right_rms": 0.081947525598393509,
+			"peak": 0.22345931828022003,
+			"recorded_samples": 32768,
+			"wav_saved": true
+		},
+		{
+			"case": "far",
+			"expected_source_integer_gain": 127,
+			"actual_component_gain": 0.49803924560546875,
+			"pitch": 1.0470908880233765,
+			"left_rms": 0.051666101163565931,
+			"right_rms": 0.051675109737969384,
+			"peak": 0.13911436498165131,
+			"recorded_samples": 32768,
+			"wav_saved": true
+		},
+		{
+			"case": "height",
+			"expected_source_integer_gain": 204,
+			"actual_component_gain": 0.80000007152557373,
+			"pitch": 0.95990908145904541,
+			"left_rms": 0.08124568524806336,
+			"right_rms": 0.08126016937788276,
+			"peak": 0.22345931828022003,
+			"recorded_samples": 34816,
+			"wav_saved": true
+		},
+		{
+			"case": "source_radius_800",
+			"expected_source_integer_gain": 127,
+			"actual_component_gain": 0.49803924560546875,
+			"pitch": 1.0301817655563354,
+			"left_rms": 0.051234367297430153,
+			"right_rms": 0.051243403747717783,
+			"peak": 0.13911436498165131,
+			"recorded_samples": 34816,
+			"wav_saved": true
+		},
+		{
+			"case": "source_volume_180",
+			"expected_source_integer_gain": 90,
+			"actual_component_gain": 0.35294118523597717,
+			"pitch": 1.0201817750930786,
+			"left_rms": 0.035363328643134399,
+			"right_rms": 0.035369697403769579,
+			"peak": 0.098584987223148346,
+			"recorded_samples": 32768,
+			"wav_saved": true
+		},
+		{
+			"case": "exact_radius_minimum_once",
+			"expected_source_integer_gain": 10,
+			"actual_component_gain": 0.039215687662363052,
+			"pitch": 1.0080000162124634,
+			"left_rms": 0.0040490669151883396,
+			"right_rms": 0.004049776711089941,
+			"peak": 0.010953886434435844,
+			"recorded_samples": 32768,
+			"wav_saved": true
+		},
+		{
+			"case": "far_outside_minimum_once",
+			"expected_source_integer_gain": 10,
+			"actual_component_gain": 0.039215687662363052,
+			"pitch": 0.95763635635375977,
+			"left_rms": 0.0039770418999571103,
+			"right_rms": 0.0039777489459512988,
+			"peak": 0.010953886434435844,
+			"recorded_samples": 32768,
+			"wav_saved": true
+		},
+		{
+			"case": "initial_zero_pending_becomes_audible",
+			"expected_source_integer_gain": 127,
+			"actual_component_gain": 0.49803924560546875,
+			"pitch": 0.98218178749084473,
+			"left_rms": 0.050704137134085815,
+			"right_rms": 0.050713168456771977,
+			"peak": 0.13911436498165131,
+			"recorded_samples": 34816,
+			"wav_saved": true
+		},
+		{
+			"case": "same_voice_moved_and_turned",
+			"expected_source_integer_gain": 127,
+			"actual_component_gain": 0.49803924560546875,
+			"pitch": 0.98690909147262573,
+			"left_rms": 0.12214552722397339,
+			"right_rms": 0,
+			"peak": 0.3525959849357605,
+			"recorded_samples": 32768,
+			"wav_saved": true
+		}
+	],
+	"scope": "Actual unchanged original2010 catalog PCM through production common PresentAt area path and silent mixer. Declared isolated translated source frame and normal game-thread timers. Source integer gain, XY/yaw stereo, radius/volume, height, pending0 and moving receiver; local callbacks unchanged. Cosmetic one-shot pitch intentionally independent per cue."
+}

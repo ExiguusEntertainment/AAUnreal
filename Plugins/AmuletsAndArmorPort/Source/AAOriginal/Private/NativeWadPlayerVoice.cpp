@@ -1,4 +1,5 @@
 #include "NativeWadPlayer.h"
+#include "NativeWadSourceAudio.h"
 #include "Components/AudioComponent.h"
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
@@ -26,13 +27,15 @@ bool ANativeWadPlayer::MakeWadVoiceSound(int32 Sound)
     Wave->QueueAudio(reinterpret_cast<const uint8*>(PCM.GetData()),PCM.Num()*sizeof(int16));
     // CSYNCPCK.C dispatches the emitting player's global voice through the
     // same local full-volume channel. Network delivery belongs to multiplayer.
+    FRandomStream Cosmetic(FGuid::NewGuid().A);
+    const float Pitch=NativeWadSourceAudio::Pitch(Cosmetic.GetUnsignedInt(),false);
     auto* Audio=UGameplayStatics::SpawnSound2D(this,Wave,
-        NativeWadOptions::EffectiveVolume(NativeWadOptions::EAudioChannel::Effects,1.0f));
+        NativeWadOptions::EffectiveVolume(NativeWadOptions::EAudioChannel::Effects,1.0f),Pitch);
     if(!Audio){return false;}
     WadVoice=Audio;
     NativeWadOptions::TrackAudio(Audio,NativeWadOptions::EAudioChannel::Effects,1.0f);
     FTimerHandle Timer;
-    GetWorldTimerManager().SetTimer(Timer,FTimerDelegate::CreateUObject(Audio,&UAudioComponent::Stop),Wave->Duration+0.05f,false);
+    GetWorldTimerManager().SetTimer(Timer,FTimerDelegate::CreateUObject(Audio,&UAudioComponent::Stop),Wave->Duration/Pitch+0.05f,false);
     UE_LOG(LogTemp,Display,TEXT("WAD player voice%d bytes%d (single-player local voice channel)."),Sound,Sample->UnsignedSamples.Num());
     return true;
 }

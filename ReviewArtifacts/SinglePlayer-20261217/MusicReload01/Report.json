@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "scope": "Fresh-process source RawData and GetImportedSoundWaveData exact reload; no reimport/save/playback, no export conversion; protected current ClassicHud32 and L1 package hashes unchanged. Runtime cooked audio output is a separate proof.",
+  "tracks": [
+    {
+      "track": "MUSIC1",
+      "asset": "/Game/WadInterface/Music/MUSIC1.MUSIC1",
+      "saved_asset_sha1": "457689B756962CAE09FDF15B1B30679636755A50",
+      "source_pcm_sha1": "242566AD615BE972064B4C3F20247DAFA189662D",
+      "native_proof": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\OriginalMusicReload\\MUSIC1-stored-pcm.json",
+      "stored_pcm_byte_exact": true,
+      "get_imported_data_byte_exact": true,
+      "looping": true,
+      "compression": "PCM"
+    },
+    {
+      "track": "MUSIC2",
+      "asset": "/Game/WadInterface/Music/MUSIC2.MUSIC2",
+      "saved_asset_sha1": "DEAC39A364EA02E2291E07956694702405388916",
+      "source_pcm_sha1": "1E7FED4D17ADA760FBEFA1E76D9A7C07EF56A077",
+      "native_proof": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\OriginalMusicReload\\MUSIC2-stored-pcm.json",
+      "stored_pcm_byte_exact": true,
+      "get_imported_data_byte_exact": true,
+      "looping": true,
+      "compression": "PCM"
+    },
+    {
+      "track": "MUSIC3",
+      "asset": "/Game/WadInterface/Music/MUSIC3.MUSIC3",
+      "saved_asset_sha1": "1A821B193B78C80E60D8B68364EFD720491B1F83",
+      "source_pcm_sha1": "4CE962CB1B67B4005204A49EAF178AC6422712BE",
+      "native_proof": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\OriginalMusicReload\\MUSIC3-stored-pcm.json",
+      "stored_pcm_byte_exact": true,
+      "get_imported_data_byte_exact": true,
+      "looping": true,
+      "compression": "PCM"
+    },
+    {
+      "track": "MUSIC4",
+      "asset": "/Game/WadInterface/Music/MUSIC4.MUSIC4",
+      "saved_asset_sha1": "DEB2EC23E61DA8BD7B3C82C00AE735D1885FD424",
+      "source_pcm_sha1": "F76FAF165A3A60EA1E30CB7717BEAA2A2DE144BF",
+      "native_proof": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\OriginalMusicReload\\MUSIC4-stored-pcm.json",
+      "stored_pcm_byte_exact": true,
+      "get_imported_data_byte_exact": true,
+      "looping": true,
+      "compression": "PCM"
+    },
+    {
+      "track": "MUSIC5",
+      "asset": "/Game/WadInterface/Music/MUSIC5.MUSIC5",
+      "saved_asset_sha1": "A2C936B7717ECAD7623D1C657314F64A5C6AED66",
+      "source_pcm_sha1": "60F0EE066EBC304553D1C733DA3315A326AADAEA",
+      "native_proof": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\OriginalMusicReload\\MUSIC5-stored-pcm.json",
+      "stored_pcm_byte_exact": true,
+      "get_imported_data_byte_exact": true,
+      "looping": true,
+      "compression": "PCM"
+    },
+    {
+      "track": "MUSIC6",
+      "asset": "/Game/WadInterface/Music/MUSIC6.MUSIC6",
+      "saved_asset_sha1": "23C647E8971D687967735BD3D1905BB8E4EA29BC",
+      "source_pcm_sha1": "FEC85924E109F56F843976BC85C27EE7949A50F7",
+      "native_proof": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\OriginalMusicReload\\MUSIC6-stored-pcm.json",
+      "stored_pcm_byte_exact": true,
+      "get_imported_data_byte_exact": true,
+      "looping": true,
+      "compression": "PCM"
+    },
+    {
+      "track": "TITLE",
+      "asset": "/Game/WadInterface/Music/TITLE.TITLE",
+      "saved_asset_sha1": "2F6C11992219F963EA21CD72E5D602EEF038E5FD",
+      "source_pcm_sha1": "DE7CEE776C1AB7BB3713F4C9FFDEE7E130BD0F78",
+      "native_proof": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\OriginalMusicReload\\TITLE-stored-pcm.json",
+      "stored_pcm_byte_exact": true,
+      "get_imported_data_byte_exact": true,
+      "looping": true,
+      "compression": "PCM"
+    }
+  ],
+  "protected_assets_unchanged": {
+    "Content\\WadInterface\\Graphics\\ClassicHud.uasset": "270A646E00F2AA1AD1B7A2AA5C2CD0F3E8FEDC64",
+    "Content\\WadInterface\\Music\\L1.uasset": "D1EDBB1CAE5094ED722BE466EAFB106484F871C6"
+  },
+  "fresh_process_required_by_launcher": true
+}

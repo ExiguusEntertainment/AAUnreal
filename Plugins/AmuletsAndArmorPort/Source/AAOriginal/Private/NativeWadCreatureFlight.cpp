@@ -1,4 +1,5 @@
 #include "NativeWadCreatureFlight.h"
+#include "NativeWadGameplayRng.h"
 #include "NativeWadCreatureTerrain.h"
 #include "NativeWadEncounter.h"
 #include "NativeWadPlayer.h"
@@ -10,6 +11,47 @@
 
 namespace NativeWadCreatureFlight
 {
+int32 ProjectileIdentity(int32 Type,int32 Explicit)
+{
+    if(Explicit!=0){return Explicit;}
+    // Source CREDATA missileType, used only as missing presentation/metadata
+    // identity. Do not overwrite custom IDs, damage amounts or payload rules.
+    switch(Type)
+    {
+    case 1002:case 1005:return 4004;
+    case 1006:case 50158:return 4020;
+    case 1008:return 888;
+    case 1009:case 1018:return 886;
+    case 1010:return 4017;
+    case 1014:return 890;
+    case 1015:return 4006;
+    case 1016:case 1025:case 3001:case 3002:case 4090:return 4011;
+    case 1019:return 4018;
+    case 1020:case 54268:return 4001;
+    case 1021:case 1037:return 4005;
+    case 1022:case 33787:case 37883:case 46075:return 4015;
+    case 37866:return 4009;
+    case 37886:return 4002;
+    default:return 0;
+    }
+}
+int32 FacingDelay(int32 Type)
+{
+    switch(Type)
+    {
+    case 1002:case 1017:case 37866:return 4;
+    case 1011:case 3000:return 8;
+    case 3003:return 12;
+    case 1010:return 20;
+    default:return 6;
+    }
+}
+bool ValidSteeringState(int32 Type,const FIntVector& Counters,bool Initialized)
+{
+    if(!Initialized){return Counters==FIntVector::ZeroValue;}
+    return Counters.X>=0&&Counters.X<FacingDelay(Type)&&Counters.Y>=0&&Counters.Y<5
+        &&(Counters.Y==0?Counters.Z==0:(Counters.Z==-1||Counters.Z==1));
+}
 FRules Rules(int32 Type)
 {
     // Original CREDATA.H: flat acceleration, velocity cap, independent Z step.
@@ -95,4 +137,74 @@ FStepResult Move(ANativeWadGuardian& Creature,const AActor& Target,const FVector
     Result.AppliedZ=Creature.GetActorLocation().Z-Position.Z;Result.WorldBlocked=Hit.bBlockingHit;
     return Result;
 }
+}
+
+void ANativeWadGuardian::ResetSourceSteering()
+{SourceSteeringCounters=FIntVector::ZeroValue;bSourceSteeringInitialized=false;}
+bool ANativeWadGuardian::RestoreSourceSteering(const FIntVector& Counters,bool Initialized)
+{
+    if(!NativeWadCreatureFlight::ValidSteeringState(GetLookSourceType(),Counters,Initialized)){return false;}
+    SourceSteeringCounters=Counters;bSourceSteeringInitialized=Initialized;return true;
+}
+FVector ANativeWadGuardian::SourceMoveDirection(const AActor& Target,const FVector& Desired,int32 Updates,float DeltaSeconds)
+{
+    const int32 Type=GetLookSourceType();
+    if(Type<=0||Desired.ContainsNaN()||Desired.IsNearlyZero()){return Desired.GetSafeNormal();}
+    const int32 Delay=NativeWadCreatureFlight::FacingDelay(Type);
+    if(!bSourceSteeringInitialized)
+    {
+        // First approach chooses its real target. Later frames retain the
+        // heading until the source AI update counter permits another facing.
+        const double Yaw=FMath::FloorToDouble((Desired.Rotation().Yaw+22.5)/45.0)*45.0;
+        SetActorRotation(FRotator(0,Yaw,0));bSourceSteeringInitialized=true;
+    }
+    FVector Heading=GetActorForwardVector().GetSafeNormal2D();
+    if(Updates<=0){return Heading;}
+    auto* Capsule=GetCapsuleComponent();auto* Movement=GetCharacterMovement();
+    const double Ahead=FMath::Max(1.0,double(FMath::Max(Profile.WalkSpeed,float(Movement->Velocity.Size2D())))*FMath::Clamp(double(DeltaSeconds),0.0,.25));
+    const FVector Next=GetActorLocation()+Heading*Ahead;
+    FHitResult Hit;FCollisionQueryParams Query(SCENE_QUERY_STAT(WadCreatureBlockedSteering),false,this);Query.AddIgnoredActor(&Target);
+    const FCollisionResponseParams Response(Capsule->GetCollisionResponseToChannels());
+    bool Physical=GetWorld()->SweepSingleByChannel(Hit,GetActorLocation(),Next,Capsule->GetComponentQuat(),Capsule->GetCollisionObjectType(),Capsule->GetCollisionShape(),Query,Response)
+        &&Hit.bBlockingHit&&!Movement->IsWalkable(Hit);
+    if(Physical&&Movement->IsMovingOnGround()&&Hit.GetComponent()&&Hit.GetComponent()->CanCharacterStepUp(this)&&Movement->MaxStepHeight>0)
+    {
+        // A forward capsule hit is not a navigation obstruction when ordinary
+        // movement can climb its riser. Probe support and the same body without
+        // moving the actor; actual StepUp/collision remains the movement owner's.
+        const FVector Start=GetActorLocation();const double Feet=Start.Z-Capsule->GetScaledCapsuleHalfHeight();
+        const FVector Support=Hit.ImpactPoint+Heading*(Capsule->GetScaledCapsuleRadius()+1.0);
+        FHitResult FloorHit;
+        if(GetWorld()->LineTraceSingleByChannel(FloorHit,FVector(Support.X,Support.Y,Feet+Movement->MaxStepHeight+.1),
+            FVector(Support.X,Support.Y,Feet+.1),Capsule->GetCollisionObjectType(),Query,Response)
+            &&!FloorHit.bStartPenetrating&&Movement->IsWalkable(FloorHit))
+        {
+            const double Rise=FloorHit.ImpactPoint.Z-Feet;
+            const FVector Raised=Start+FVector(0,0,Rise+.2);
+            if(Rise>0&&Rise<=Movement->MaxStepHeight
+                &&!GetWorld()->SweepTestByChannel(Start,Raised,Capsule->GetComponentQuat(),Capsule->GetCollisionObjectType(),Capsule->GetCollisionShape(),Query,Response)
+                &&!GetWorld()->SweepTestByChannel(Raised,Raised+Heading*Ahead,Capsule->GetComponentQuat(),Capsule->GetCollisionObjectType(),Capsule->GetCollisionShape(),Query,Response))
+            {Physical=false;}
+        }
+    }
+    const bool Blocked=Physical||!CanTakeSourceGroundStep(GetActorLocation(),Next)
+        ||(Profile.bDipper&&!CanMoveOnLiquid(Heading,DeltaSeconds));
+    if(Blocked||SourceSteeringCounters.Y>0)
+    {
+        // IHandleBlockedMove remembers one side for five AI updates and turns
+        // 45 degrees on its first two updates. Collision still owns all motion.
+        if(SourceSteeringCounters.Z==0)
+        {SourceSteeringCounters.Z=(NativeWadGameplayRng::Range(this,EWadGameplayRng::AI,0,65535)&1)?1:-1;}
+        if(SourceSteeringCounters.Y<=1)
+        {SetActorRotation(FRotator(0,GetActorRotation().Yaw+45.0*SourceSteeringCounters.Z,0));}
+        ++SourceSteeringCounters.Y;
+        if(SourceSteeringCounters.Y>=5){SourceSteeringCounters.Y=SourceSteeringCounters.Z=0;}
+    }
+    else
+    {
+        if(SourceSteeringCounters.X==0||SourceSteeringCounters.X+Updates>Delay)
+        {SetActorRotation(FRotator(0,FMath::FloorToDouble((Desired.Rotation().Yaw+22.5)/45.0)*45.0,0));}
+        SourceSteeringCounters.X=(SourceSteeringCounters.X+Updates)%Delay;
+    }
+    return GetActorForwardVector().GetSafeNormal2D();
 }

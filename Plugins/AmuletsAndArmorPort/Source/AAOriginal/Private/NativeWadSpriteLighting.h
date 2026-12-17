@@ -6,12 +6,34 @@ class ANativeWadLevel;
 class UPrimitiveComponent;
 class UMaterial;
 class UWorld;
+USTRUCT()
+struct AAORIGINAL_API FWadSourceObjectDescriptor
+{
+ GENERATED_BODY()
+ UPROPERTY() int32 Radius=0;
+ UPROPERTY() uint16 Attributes=0;
+ UPROPERTY() uint16 MoveAttributes=0;
+ UPROPERTY() FString HeaderPath;
+ UPROPERTY() FString HeaderSha1;
+ UPROPERTY() bool bHasDeathFrames=false;
+ UPROPERTY() uint16 DeathFinalAttributes=0;
+ UPROPERTY() TMap<FString,int32> DeathPictureAttributes;
+ UPROPERTY() FString FrameListSha1;
+};
+namespace NativeWadObjectMetadata
+{
+ AAORIGINAL_API const FWadSourceObjectDescriptor* Find(int32 FullType);
+ AAORIGINAL_API const FWadSourceObjectDescriptor* FindDeath(int32 FullType);
+}
 UCLASS()
 class AAORIGINAL_API UNativeWadSpriteLightingData : public UDataAsset
 {
  GENERATED_BODY()
 public:
  UPROPERTY() TMap<int32,int32> ObjectAttributes;
+ UPROPERTY() int32 ObjectDescriptorVersion=0;
+ UPROPERTY() int32 DeathDescriptorVersion=0;
+ UPROPERTY() TMap<int32,FWadSourceObjectDescriptor> ObjectDescriptors;
  UPROPERTY() FString ObjectListSha1;
  static constexpr const TCHAR* ObjectPath=TEXT("/Game/WadInterface/Metadata/WorldSpriteLighting.WorldSpriteLighting");
 };
@@ -31,6 +53,7 @@ namespace NativeWadSpriteLighting
  AAORIGINAL_API bool Apply(UPrimitiveComponent& Primitive,const ANativeWadLevel& Level,const FVector& Position,uint16 ObjectAttributes,int32 AuthoredSector=INDEX_NONE);
  AAORIGINAL_API bool Apply(UPrimitiveComponent& Primitive,int32 FullType,TOptional<uint16> ExplicitAttributes={},int32 AuthoredSector=INDEX_NONE);
 #if WITH_EDITOR
+ AAORIGINAL_API bool RefreshObjectMetadata(const FString& OutputPath,bool Apply,FOutputDevice& Output);
  // Preflight and migrate only canonical world-sprite graphs. Artist overrides
  // are retained and reported. Legacy maps retain fixed0.35 emission.
  AAORIGINAL_API void InstallMetadataCache(UNativeWadSpriteLightingData& Data);

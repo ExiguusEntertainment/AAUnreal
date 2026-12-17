@@ -66,7 +66,10 @@ bool FAAOriginalSourceCreatureLedge::RunTest(const FString&)
         TestTrue(TEXT("Already spanning drop retains original escape exception"),Enemy->CanTakeSourceGroundStep(To,To+FVector(30,0,0)));
         Enemy->SetActorLocation(To);Enemy->OnCharacterMovementUpdated.Broadcast(.016f,From,FVector(0,0,100));
         TestEqual(TEXT("External vertical air movement is not rewound as walking"),Enemy->GetActorLocation(),To);
-        Sectors[0].bLava=true;TestTrue(TEXT("Existing unsuitable lava allows source escape"),Enemy->CanTakeSourceGroundStep(From,To));Sectors[0].bLava=false;
+        Sectors[0].bLava=true;
+        TestFalse(TEXT("Source escape still refuses a destination footprint touching forbidden lava"),Enemy->CanTakeSourceGroundStep(From,To));
+        TestTrue(TEXT("Existing unsuitable lava permits complete escape onto allowed dry ground despite the drop"),Enemy->CanTakeSourceGroundStep(From,To+FVector(30,0,0)));
+        Sectors[0].bLava=false;
         Level->SetSectorFloorZ(1,429);
         TestFalse(TEXT("Exact source object-height drop is rejected by <= boundary"),Enemy->CanTakeSourceGroundStep(From,To));
         Level->SetSectorFloorZ(1,430);

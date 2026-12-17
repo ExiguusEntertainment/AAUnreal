@@ -267,8 +267,14 @@ bool FAAOriginalSpellStopFeedback::RunTest(const FString&)
     Equipped.Player->ReceiveTypedHit(1, SpecialDamageFlag(ESpecialDamage::Dispel));
     TestEqual(TEXT("Dispel removes the one spell owner"), Equipped.Player->GetOwnedEffectCount(), 0);
     TestTrue(TEXT("Dispel retains actual equipment"), Equipped.Player->HasEquippedItem(WaterWalkRing));
-    TestEqual(TEXT("Dispel does not announce loss of the still-equipped effect"), Equipped.Player->GetInteractionMessage(),
-        FString(TEXT("Dispel preserves worn owner")));
+    // Source temporarily UNREADYs the ring before removing the spell, so
+    // that spell is the last active WaterWalk owner at its stop callback.
+    // Silent reREADY then restores the still-owned ring without startup text.
+    TestEqual(TEXT("Dispel announces the source middle-phase last-owner stop before silent ring reREADY"), Equipped.Player->GetInteractionMessage(),
+        FString(TEXT("^014Your feet no longer feel warm.")));
+    int32 Stops=0;for(const auto& Message:Equipped.Player->GetMessageHistory())
+    {if(Message==TEXT("^014Your feet no longer feel warm.")){++Stops;}}
+    TestEqual(TEXT("Dispel produces exactly one middle-phase stop, not ring plus spell duplicates"),Stops,1);
     return true;
 }
 

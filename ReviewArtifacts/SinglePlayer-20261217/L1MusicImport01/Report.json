@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "scope": "Only L1 native OPL source-bank reinterpretation. Exact supplied7 runtime PCM and refreshed32-sample ClassicHud protected. Not original SOS/device bit-parity or subjective listening acceptance.",
+  "asset": "/Game/WadInterface/Music/L1.L1",
+  "manifest_sha1": "4FDE8A415279CB3273F006658A7E5BBF813F33A4",
+  "prior_asset_sha1": "D1EDBB1CAE5094ED722BE466EAFB106484F871C6",
+  "saved_asset_sha1": "60860987CD95A8C2CB262F068490AC4F7B95B6DB",
+  "pcm_sha1": "0E75EBAB5FD3FBB5C18E15CF6AFF708C6704E5F9",
+  "native_proof": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\L1OriginalBankImport\\L1-stored-pcm.json",
+  "protected_settings": {
+    "volume": "1.0",
+    "pitch": "1.0",
+    "sound_group": "<SoundGroup.SOUNDGROUP_DEFAULT: 0>",
+    "virtualization_mode": "<VirtualizationMode.RESTART: 2>",
+    "loading_behavior": "<SoundWaveLoadingBehavior.INHERITED: 0>",
+    "compression_quality": "80",
+    "sound_class_object": "None"
+  },
+  "protected_settings_retained": true,
+  "protected_assets_unchanged": {
+    "Content\\WadInterface\\Graphics\\ClassicHud.uasset": "270A646E00F2AA1AD1B7A2AA5C2CD0F3E8FEDC64",
+    "Content\\WadInterface\\Music\\MUSIC1.uasset": "457689B756962CAE09FDF15B1B30679636755A50",
+    "Content\\WadInterface\\Music\\MUSIC2.uasset": "DEAC39A364EA02E2291E07956694702405388916",
+    "Content\\WadInterface\\Music\\MUSIC3.uasset": "1A821B193B78C80E60D8B68364EFD720491B1F83",
+    "Content\\WadInterface\\Music\\MUSIC4.uasset": "DEB2EC23E61DA8BD7B3C82C00AE735D1885FD424",
+    "Content\\WadInterface\\Music\\MUSIC5.uasset": "A2C936B7717ECAD7623D1C657314F64A5C6AED66",
+    "Content\\WadInterface\\Music\\MUSIC6.uasset": "23C647E8971D687967735BD3D1905BB8E4EA29BC",
+    "Content\\WadInterface\\Music\\TITLE.uasset": "2F6C11992219F963EA21CD72E5D602EEF038E5FD"
+  }
+}

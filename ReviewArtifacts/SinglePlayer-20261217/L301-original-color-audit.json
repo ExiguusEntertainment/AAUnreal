@@ -1,0 +1,265 @@
+[
+  {
+    "name": "FART3",
+    "size": [
+      256,
+      128
+    ],
+    "source_sha1": "908AEF48EC611A2CEA1BDBA771D029B5845C179A",
+    "backup_png": "G:\\lshields\\Projects\\AAPRG\\LatestAssets\\A&A Assets\\textures\\FART3.png",
+    "backup_png_sha1": "BA92F6355C19ED1AF71068043C37A341CC857C69",
+    "backup_png_error": "",
+    "backup_png_mode": "P",
+    "backup_png_indices_identical": false,
+    "dominant_standard_world_rgb": [
+      [
+        [
+          28,
+          28,
+          28
+        ],
+        3753
+      ],
+      [
+        [
+          24,
+          16,
+          0
+        ],
+        3379
+      ],
+      [
+        [
+          12,
+          12,
+          12
+        ],
+        2362
+      ],
+      [
+        [
+          56,
+          24,
+          8
+        ],
+        2298
+      ],
+      [
+        [
+          44,
+          16,
+          4
+        ],
+        2230
+      ],
+      [
+        [
+          93,
+          56,
+          36
+        ],
+        1962
+      ]
+    ]
+  },
+  {
+    "name": "GRASS",
+    "size": [
+      64,
+      64
+    ],
+    "source_sha1": "1EA176953106B0FE7C8A2E4699F3865F7D761B2E",
+    "backup_png": "G:\\lshields\\Projects\\AAPRG\\LatestAssets\\A&A Assets\\textures\\GRASS.png",
+    "backup_png_sha1": "C7C9FA0BA8140D435BE14A0B2ED5ED04F08ECD03",
+    "backup_png_error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\GRASS.png'",
+    "backup_png_mode": null,
+    "backup_png_indices_identical": false,
+    "dominant_standard_world_rgb": [
+      [
+        [
+          8,
+          8,
+          8
+        ],
+        849
+      ],
+      [
+        [
+          48,
+          20,
+          4
+        ],
+        468
+      ],
+      [
+        [
+          12,
+          12,
+          12
+        ],
+        464
+      ],
+      [
+        [
+          20,
+          20,
+          20
+        ],
+        359
+      ],
+      [
+        [
+          20,
+          60,
+          0
+        ],
+        326
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        278
+      ]
+    ]
+  },
+  {
+    "name": "GRASS2",
+    "size": [
+      64,
+      64
+    ],
+    "source_sha1": "1EA176953106B0FE7C8A2E4699F3865F7D761B2E",
+    "backup_png": "G:\\lshields\\Projects\\AAPRG\\LatestAssets\\A&A Assets\\textures\\GRASS2.png",
+    "backup_png_sha1": "34B83A8A59BBE27470B57584E40791C910AF0DAC",
+    "backup_png_error": "",
+    "backup_png_mode": "P",
+    "backup_png_indices_identical": false,
+    "dominant_standard_world_rgb": [
+      [
+        [
+          8,
+          8,
+          8
+        ],
+        849
+      ],
+      [
+        [
+          48,
+          20,
+          4
+        ],
+        468
+      ],
+      [
+        [
+          12,
+          12,
+          12
+        ],
+        464
+      ],
+      [
+        [
+          20,
+          20,
+          20
+        ],
+        359
+      ],
+      [
+        [
+          20,
+          60,
+          0
+        ],
+        326
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        278
+      ]
+    ]
+  },
+  {
+    "name": "2BACK01.PIC",
+    "size": [
+      320,
+      200
+    ],
+    "source_sha1": "7E67DE6FC6B142850A85FA50A0A1E6B316B5A6E6",
+    "dominant_standard_world_rgb": [
+      [
+        [
+          72,
+          20,
+          76
+        ],
+        12752
+      ],
+      [
+        [
+          97,
+          36,
+          101
+        ],
+        11429
+      ],
+      [
+        [
+          85,
+          28,
+          89
+        ],
+        9141
+      ],
+      [
+        [
+          105,
+          48,
+          113
+        ],
+        8899
+      ],
+      [
+        [
+          64,
+          12,
+          68
+        ],
+        7355
+      ],
+      [
+        [
+          20,
+          0,
+          20
+        ],
+        6690
+      ],
+      [
+        [
+          117,
+          60,
+          125
+        ],
+        3144
+      ],
+      [
+        [
+          12,
+          0,
+          12
+        ],
+        2978
+      ]
+    ]
+  }
+]

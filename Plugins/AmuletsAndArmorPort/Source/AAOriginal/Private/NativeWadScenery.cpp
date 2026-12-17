@@ -240,6 +240,18 @@ void ANativeWadScenery::SetSourceBottom(double WorldBottom)
     LastMountedZ=Anchor;bHasMountedZ=true;
 }
 
+void ANativeWadScenery::RefreshSourceCeilingMount(const ANativeWadLevel& Level, int32 ChangedSector)
+{
+    // MAP.C MapSetCeilingHeight moves ceiling-stuck objects synchronously.
+    // Reuse mount ownership/artist-offset handling without advancing animation,
+    // visibility, sprite lighting, RNG or unrelated actors' tick state.
+    if (WadLevel == &Level && Sector == ChangedSector && Definition.bHanging
+        && !Definition.Frames.IsEmpty() && !Definition.Frames[0].Views.IsEmpty())
+    {
+        UpdateElevation();
+    }
+}
+
 void ANativeWadScenery::SetPickupSupportLift(double Lift)
 {
     PickupSupportLift=FMath::IsFinite(Lift)?FMath::Max(0.0,Lift):0.0;

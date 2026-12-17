@@ -1,0 +1,22 @@
+{
+  "scope": "Review existing earned-arrival L12 archive before new fights; no new fight launched by this audit. Fresh Shipping campaign remains separate.",
+  "source_report": "ReviewArtifacts/L12-Focused-20261205/Review.json",
+  "source_sha256": "8a750cbcbc5c2e646041ae1f2472599162c90d2794b1e08f4dea3874494b0cd3",
+  "attempts_used": 1,
+  "exiguus_health_samples": [
+    10000,
+    9118,
+    7910,
+    6564,
+    5186,
+    3882,
+    2244,
+    1236
+  ],
+  "actual_boss_defeat": true,
+  "electric_skeletons_defeated": 3,
+  "greater_healing_used": 2,
+  "insulate_casts": 3,
+  "targeting_pressure_qualification": "Two Electric Skeleton blockers were defeated before the sustained boss finish, and one afterward. This is a successful current-build level replay, not proof of optimal uninterrupted boss contact or fresh campaign completion.",
+  "design": "Earlier quests and current quests may be repeated for earned resources; no grants or encounter removal are used to manufacture campaign success."
+}

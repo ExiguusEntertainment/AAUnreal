@@ -1,0 +1,17 @@
+{
+	"asset": "/Game/WadInterface/Music/MUSIC4.MUSIC4",
+	"original_pcm": "F:/lshields/UnrealAA/UnrealAA/Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Exe/AAMUSIC/MUSIC4.MUS",
+	"original_pcm_sha1": "F76FAF165A3A60EA1E30CB7717BEAA2A2DE144BF",
+	"stored_wav_sha1": "863D77C059A01F40A2B8911BADC8CF375898D373",
+	"stored_pcm_sha1": "F76FAF165A3A60EA1E30CB7717BEAA2A2DE144BF",
+	"stored_pcm_byte_exact": true,
+	"channels": 1,
+	"rate": 22050,
+	"frames": 4197828,
+	"duration_seconds": 190.37768707482994,
+	"get_imported_data_byte_exact": true,
+	"get_imported_pcm_sha1": "F76FAF165A3A60EA1E30CB7717BEAA2A2DE144BF",
+	"proof_path": "Stored RawData default payload plus independent public GetImportedSoundWaveData; NOT the transformation/cue exporter. No sample tolerance, normalization, synthesis or asset mutation.",
+	"passed": true,
+	"error": ""
+}

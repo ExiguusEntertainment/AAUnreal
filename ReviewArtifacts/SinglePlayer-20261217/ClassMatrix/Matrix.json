@@ -1,0 +1,190 @@
+{
+  "scope": "December17 step9 acceptance mapping; no test has been run by the preparing agent.",
+  "new_test": "AAOriginal.WAD.Gameplay.ClassLifecycleMatrix",
+  "new_patch": "Saved/AgentWork/class_lifecycle_matrix.patch",
+  "expected_data": "SourceExpected.json",
+  "existing_test_links": {
+    "all_class_exact_progression": [
+      "AAOriginal.WAD.Gameplay.CharacterSourceGrowth",
+      "AAOriginal.WAD.Gameplay.CharacterSignedExperience",
+      "AAOriginal.WAD.Gameplay.CharacterProgressionCapsRestart"
+    ],
+    "frontend_and_canonical_safety": [
+      "AAOriginal.WAD.Gameplay.CharacterFrontendEdit",
+      "AAOriginal.WAD.Gameplay.CharacterFrontendDelete",
+      "AAOriginal.WAD.Gameplay.CharacterFrontendLegacy",
+      "AAOriginal.WAD.Gameplay.CharacterRosterRules",
+      "AAOriginal.WAD.Gameplay.CharacterSlotIsolation",
+      "AAOriginal.WAD.Gameplay.CharacterLegacyAndDeletion",
+      "AAOriginal.WAD.Gameplay.CharacterBeginDestination"
+    ],
+    "starter_knowledge": [
+      "AAOriginal.WAD.Gameplay.StarterIdentification"
+    ],
+    "actual_source_school_casting_controlled_fixtures": [
+      "AAOriginal.WAD.Gameplay.MovementRuneSpells",
+      "AAOriginal.WAD.Gameplay.CreationRuneSpells",
+      "AAOriginal.WAD.Gameplay.NightVisionRunes",
+      "AAOriginal.WAD.Gameplay.RuneEntryEconomy",
+      "AAOriginal.WAD.Gameplay.SpellFeedbackSource"
+    ]
+  },
+  "rows": [
+    {
+      "class": 0,
+      "name": "Citizen",
+      "school": "Arcane",
+      "starter_owned_runes": [],
+      "ready_weapon": 203,
+      "controlled_refused_probe": 233,
+      "native_lifecycle_status": "pending central compile/run",
+      "rendered_class_specific_status": "not claimed by this headless matrix",
+      "earned_campaign_status": "prior Priest/Paladin campaigns remain separate; no new earned campaign claim"
+    },
+    {
+      "class": 1,
+      "name": "Knight",
+      "school": "Arcane",
+      "starter_owned_runes": [],
+      "ready_weapon": 204,
+      "controlled_refused_probe": 233,
+      "native_lifecycle_status": "pending central compile/run",
+      "rendered_class_specific_status": "not claimed by this headless matrix",
+      "earned_campaign_status": "prior Priest/Paladin campaigns remain separate; no new earned campaign claim"
+    },
+    {
+      "class": 2,
+      "name": "Mage",
+      "school": "Mage",
+      "starter_owned_runes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "ready_weapon": 200,
+      "controlled_refused_probe": 201,
+      "native_lifecycle_status": "pending central compile/run",
+      "rendered_class_specific_status": "not claimed by this headless matrix",
+      "earned_campaign_status": "prior Priest/Paladin campaigns remain separate; no new earned campaign claim"
+    },
+    {
+      "class": 3,
+      "name": "Warlock",
+      "school": "Mage",
+      "starter_owned_runes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "ready_weapon": 203,
+      "controlled_refused_probe": 28,
+      "native_lifecycle_status": "pending central compile/run",
+      "rendered_class_specific_status": "not claimed by this headless matrix",
+      "earned_campaign_status": "prior Priest/Paladin campaigns remain separate; no new earned campaign claim"
+    },
+    {
+      "class": 4,
+      "name": "Priest",
+      "school": "Cleric",
+      "starter_owned_runes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "ready_weapon": 201,
+      "controlled_refused_probe": 200,
+      "native_lifecycle_status": "pending central compile/run",
+      "rendered_class_specific_status": "not claimed by this headless matrix",
+      "earned_campaign_status": "prior Priest/Paladin campaigns remain separate; no new earned campaign claim"
+    },
+    {
+      "class": 5,
+      "name": "Rogue",
+      "school": "Arcane",
+      "starter_owned_runes": [],
+      "ready_weapon": 200,
+      "controlled_refused_probe": 204,
+      "native_lifecycle_status": "pending central compile/run",
+      "rendered_class_specific_status": "not claimed by this headless matrix",
+      "earned_campaign_status": "prior Priest/Paladin campaigns remain separate; no new earned campaign claim"
+    },
+    {
+      "class": 6,
+      "name": "Archer",
+      "school": "Arcane",
+      "starter_owned_runes": [],
+      "ready_weapon": 28,
+      "controlled_refused_probe": 233,
+      "native_lifecycle_status": "pending central compile/run",
+      "rendered_class_specific_status": "not claimed by this headless matrix",
+      "earned_campaign_status": "prior Priest/Paladin campaigns remain separate; no new earned campaign claim"
+    },
+    {
+      "class": 7,
+      "name": "Sailor",
+      "school": "Arcane",
+      "starter_owned_runes": [],
+      "ready_weapon": 204,
+      "controlled_refused_probe": 233,
+      "native_lifecycle_status": "pending central compile/run",
+      "rendered_class_specific_status": "not claimed by this headless matrix",
+      "earned_campaign_status": "prior Priest/Paladin campaigns remain separate; no new earned campaign claim"
+    },
+    {
+      "class": 8,
+      "name": "Paladin",
+      "school": "Cleric",
+      "starter_owned_runes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "ready_weapon": 204,
+      "controlled_refused_probe": 233,
+      "native_lifecycle_status": "pending central compile/run",
+      "rendered_class_specific_status": "not claimed by this headless matrix",
+      "earned_campaign_status": "prior Priest/Paladin campaigns remain separate; no new earned campaign claim"
+    },
+    {
+      "class": 9,
+      "name": "Mercenary",
+      "school": "Arcane",
+      "starter_owned_runes": [],
+      "ready_weapon": 205,
+      "controlled_refused_probe": 233,
+      "native_lifecycle_status": "pending central compile/run",
+      "rendered_class_specific_status": "not claimed by this headless matrix",
+      "earned_campaign_status": "prior Priest/Paladin campaigns remain separate; no new earned campaign claim"
+    },
+    {
+      "class": 10,
+      "name": "Magician",
+      "school": "Mage",
+      "starter_owned_runes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "ready_weapon": 200,
+      "controlled_refused_probe": 201,
+      "native_lifecycle_status": "pending central compile/run",
+      "rendered_class_specific_status": "not claimed by this headless matrix",
+      "earned_campaign_status": "prior Priest/Paladin campaigns remain separate; no new earned campaign claim"
+    }
+  ],
+  "pending": [
+    "Central Editor compile and focused new test",
+    "Fresh relevant existing regression tests on the integrated build",
+    "Any desired rendered all-class portrait/layout sampling is separate from source-rule/data acceptance",
+    "Final Shipping campaigns remain their own task"
+  ]
+}

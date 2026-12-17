@@ -6,6 +6,8 @@
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "NativeWadEncounter.h"
+#include "NativeWadMagicMapActors.h"
+#include "NativeWadCreatureDeath.h"
 #include "NativeWadLevel.h"
 #include "NativeWadScenery.h"
 #include "Misc/Crc.h"
@@ -128,7 +130,14 @@ TArray<FWadMagicMap::FMarker> ANativeWadPlayer::GetMagicMapMarkers() const
     for(TActorIterator<ANativeWadGuardian> It(GetWorld());It;++It)
     {
         if(It->IsHidden()){continue;}
-        Markers.Add({FVector2D(It->GetActorLocation()-Origin),It->GetMagicMapRadius(),true,false,true});
+        FWadMagicMap::FMarker Marker;
+        if(NativeWadMagicMapActors::MakeMarker(It->GetLookSourceType(),It->GetActorLocation(),Origin,true,It->HasSourceCreatureState(),Marker)){Markers.Add(Marker);}
+    }
+    for(TActorIterator<ANativeWadBolt> It(GetWorld());It;++It)
+    {
+        if(It->IsHidden()||It->IsActorBeingDestroyed()){continue;}
+        FWadMagicMap::FMarker Marker;const int32 Type=It->GetSourceProjectileType();
+        if(NativeWadMagicMapActors::MakeMarker(Type,It->GetActorLocation(),Origin,true,NativeWadCreatureDeath::Rules(Type).Registered,Marker)){Markers.Add(Marker);}
     }
     return Markers;
 }

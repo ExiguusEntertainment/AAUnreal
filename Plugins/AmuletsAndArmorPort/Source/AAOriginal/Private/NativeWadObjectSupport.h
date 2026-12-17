@@ -38,5 +38,6 @@ namespace NativeWadObjectSupport
     // square footprints; passable objects can be lifted but cannot push others.
     AAORIGINAL_API void PushFloorStack(TArray<FStackObject>& Objects, double Floor);
     AAORIGINAL_API void PushFloorObjects(ANativeWadLevel& Level, int32 Sector, double Floor);
+    AAORIGINAL_API void MoveCeilingObjects(ANativeWadLevel& Level, int32 Sector);
     AAORIGINAL_API double ClampCrushedFloor(const ANativeWadLevel& Level,int32 Sector,double Floor);
 }

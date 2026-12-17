@@ -104,9 +104,40 @@ namespace
         int32 Index = 0;
         bool bOutdoor = false;
         bool bDayClock = false;
+        double Started = FPlatformTime::Seconds();
+        TArray<TSharedPtr<FJsonValue>> Results;
+        FString Failure;
+
+        bool WriteResult(bool bSuccess)
+        {
+            auto Report = MakeShared<FJsonObject>();
+            Report->SetBoolField(TEXT("passed"), bSuccess);
+            Report->SetBoolField(TEXT("complete"), Index == Shots.Num());
+            Report->SetBoolField(TEXT("rendered"), true);
+            Report->SetBoolField(TEXT("day_clock"), bDayClock);
+            Report->SetStringField(TEXT("scope"), TEXT("Controlled lighting fixture; exact source light assertions after 40 ordinary world frames, without forced kernel advancement."));
+            Report->SetStringField(TEXT("failure"), Failure);
+            Report->SetArrayField(TEXT("shots"), Results);
+            if (const ANativeWadLevel* Map = Level.Get())
+            {
+                Report->SetStringField(TEXT("map"), Map->GetWorld()->GetMapName());
+                Report->SetBoolField(TEXT("source_feedback"), Map->IsSourceLightFeedbackEnabled());
+            }
+            FString Json;
+            const FString Path = FPaths::ChangeExtension(Output, TEXT("json"));
+            IFileManager::Get().MakeDirectory(*FPaths::GetPath(Path), true);
+            if (!FJsonSerializer::Serialize(Report, TJsonWriterFactory<>::Create(&Json))
+                || !FFileHelper::SaveStringToFile(Json, *Path))
+            {
+                UE_LOG(LogTemp, Error, TEXT("Native WAD lighting review could not save result %s."), *Path);
+                return false;
+            }
+            return true;
+        }
 
         bool Finish(bool bSuccess)
         {
+            if (!WriteResult(bSuccess)) { bSuccess = false; }
             if (ANativeWadLevel* Map = Level.Get())
             {
                 if (Map->HasDaySky() && bOutdoor)
@@ -140,8 +171,9 @@ namespace
         {
             ANativeWadLevel* Map = Level.Get();
             ASceneCapture2D* Actor = Camera.Get();
-            if (!Map || !Actor)
+            if (!Map || !Actor || FPlatformTime::Seconds() - Started > 180.0)
             {
+                Failure = TEXT("Missing fixture actor or bounded 180 second timeout.");
                 return Finish(false);
             }
             const FLightingShot& Shot = Shots[Index];
@@ -170,23 +202,42 @@ namespace
                     Map->ClearSectorLightOverride(DarkApproach);
                     Map->SetSectorCeilingZ(Door, Shot.Input);
                 }
-                const int32 Actual = Map->GetSectorLightLevel(bOutdoor ? 52 : DarkApproach);
-                const int32 DoorLevel = Map->GetSectorLightLevel(bOutdoor ? 48 : Door);
-                UE_LOG(LogTemp, Display, TEXT("Lighting %s produced sector level %d and door level %d."), Shot.Name, Actual, DoorLevel);
-                if (Actual != Shot.ApproachLight || DoorLevel != Shot.DoorLight
-                    || (!bOutdoor && Index < 4 && Map->GetSectorLightLevel(146) != 190)
-                    || (bOutdoor && Map->GetSectorLightLevel(49) != 0))
-                {
-                    return Finish(false);
-                }
+
             }
             Capture.CaptureScene();
             if (++Frame < 40)
             {
                 return true;
             }
-            if (!SaveWadReviewFrame(Capture, Output, Shot.Name, Size))
+            // SetTimeOfDayHours publishes the requested time, while promoted source
+            // feedback advances on the normal level tick. Sample only after settling.
+            const int32 Actual = Map->GetSectorLightLevel(bOutdoor ? 52 : DarkApproach);
+            const int32 DoorLevel = Map->GetSectorLightLevel(bOutdoor ? 48 : Door);
+            const int32 Protected = Map->GetSectorLightLevel(bOutdoor ? 49 : 146);
+            const bool bProtectedMatches = bOutdoor ? Protected == 0 : Index >= 4 || Protected == 190;
+            const bool bLightsMatch = Actual == Shot.ApproachLight && DoorLevel == Shot.DoorLight && bProtectedMatches;
+            auto Row = MakeShared<FJsonObject>();
+            Row->SetStringField(TEXT("name"), Shot.Name);
+            Row->SetNumberField(TEXT("input"), Shot.Input);
+            Row->SetNumberField(TEXT("settled_frames"), Frame);
+            Row->SetNumberField(TEXT("expected_sector_light"), Shot.ApproachLight);
+            Row->SetNumberField(TEXT("actual_sector_light"), Actual);
+            Row->SetNumberField(TEXT("expected_door_light"), Shot.DoorLight);
+            Row->SetNumberField(TEXT("actual_door_light"), DoorLevel);
+            Row->SetNumberField(TEXT("protected_sector_light"), Protected);
+            Row->SetBoolField(TEXT("protected_sector_matches"), bProtectedMatches);
+            Row->SetNumberField(TEXT("actual_hour"), Map->GetTimeOfDayHours());
+            const FString Image = FPaths::GetPath(Output) / (FPaths::GetBaseFilename(Output) + TEXT("-") + Shot.Name + TEXT(".png"));
+            Row->SetStringField(TEXT("image"), Image);
+            const bool bSaved = SaveWadReviewFrame(Capture, Output, Shot.Name, Size);
+            const bool bImageExists = bSaved && IFileManager::Get().FileSize(*Image) > 0;
+            Row->SetBoolField(TEXT("image_saved"), bImageExists);
+            Row->SetBoolField(TEXT("passed"), bLightsMatch && bImageExists);
+            Results.Add(MakeShared<FJsonValueObject>(Row));
+            UE_LOG(LogTemp, Display, TEXT("Lighting %s after %d frames produced sector level %d and door level %d."), Shot.Name, Frame, Actual, DoorLevel);
+            if (!bLightsMatch || !bImageExists)
             {
+                Failure = TEXT("Settled exact source light assertion or rendered PNG save failed.");
                 return Finish(false);
             }
             Frame = 0;

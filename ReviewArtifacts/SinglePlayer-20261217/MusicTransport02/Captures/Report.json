@@ -1,0 +1,250 @@
+{
+	"source_cue_bindings": [
+		{
+			"map": "L153",
+			"catalog_music_path": "/Game/WadInterface/Music/MUSIC1.MUSIC1",
+			"expected_source_path": "/Game/WadInterface/Music/MUSIC1.MUSIC1"
+		},
+		{
+			"map": "L30",
+			"catalog_music_path": "/Game/WadInterface/Music/MUSIC2.MUSIC2",
+			"expected_source_path": "/Game/WadInterface/Music/MUSIC2.MUSIC2"
+		},
+		{
+			"map": "L301",
+			"catalog_music_path": "/Game/WadInterface/Music/MUSIC3.MUSIC3",
+			"expected_source_path": "/Game/WadInterface/Music/MUSIC3.MUSIC3"
+		},
+		{
+			"map": "L10",
+			"catalog_music_path": "/Game/WadInterface/Music/MUSIC4.MUSIC4",
+			"expected_source_path": "/Game/WadInterface/Music/MUSIC4.MUSIC4"
+		},
+		{
+			"map": "L12",
+			"catalog_music_path": "/Game/WadInterface/Music/MUSIC5.MUSIC5",
+			"expected_source_path": "/Game/WadInterface/Music/MUSIC5.MUSIC5"
+		},
+		{
+			"map": "L22",
+			"catalog_music_path": "/Game/WadInterface/Music/MUSIC6.MUSIC6",
+			"expected_source_path": "/Game/WadInterface/Music/MUSIC6.MUSIC6"
+		},
+		{
+			"map": "L61",
+			"catalog_music_path": "/Game/WadInterface/Music/L1.L1",
+			"expected_source_path": "/Game/WadInterface/Music/L1.L1"
+		}
+	],
+	"platform_initialized": true,
+	"platform": "NonRealtime",
+	"watchdog_aborted": false,
+	"source_asset_count": 8,
+	"streamable_delegate_delay_fixture": 0,
+	"passed": true,
+	"cases": [
+		{
+			"case": "fresh_town_TITLE",
+			"playing_track": "TITLE",
+			"rms": 0.014731807105527369,
+			"peak": 0.056508380919694901,
+			"rail_samples": 0,
+			"recorded_samples": 67584,
+			"rate": 48000,
+			"wav": "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-MusicTransport02/Saved/NativeMusicTransport/fresh_town_TITLE.wav",
+			"wav_saved": true,
+			"component_playing": true
+		},
+		{
+			"case": "map_L153_MUSIC1",
+			"playing_track": "MUSIC1",
+			"rms": 0.017712132160821049,
+			"peak": 0.10460177809000015,
+			"rail_samples": 0,
+			"recorded_samples": 65536,
+			"rate": 48000,
+			"wav": "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-MusicTransport02/Saved/NativeMusicTransport/map_L153_MUSIC1.wav",
+			"wav_saved": true,
+			"component_playing": true,
+			"town_retained_same_component": true
+		},
+		{
+			"case": "town_retained_MUSIC1",
+			"playing_track": "MUSIC1",
+			"rms": 0.016093365823609738,
+			"peak": 0.098564602434635162,
+			"rail_samples": 0,
+			"recorded_samples": 32768,
+			"rate": 48000,
+			"wav": "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-MusicTransport02/Saved/NativeMusicTransport/town_retained_MUSIC1.wav",
+			"wav_saved": true,
+			"component_playing": true
+		},
+		{
+			"case": "map_L30_MUSIC2",
+			"playing_track": "MUSIC2",
+			"rms": 0.0072764605684178278,
+			"peak": 0.036050822585821152,
+			"rail_samples": 0,
+			"recorded_samples": 67584,
+			"rate": 48000,
+			"wav": "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-MusicTransport02/Saved/NativeMusicTransport/map_L30_MUSIC2.wav",
+			"wav_saved": true,
+			"component_playing": true,
+			"town_retained_same_component": true
+		},
+		{
+			"case": "town_retained_MUSIC2",
+			"playing_track": "MUSIC2",
+			"rms": 0.0080387350320189257,
+			"peak": 0.030491115525364876,
+			"rail_samples": 0,
+			"recorded_samples": 32768,
+			"rate": 48000,
+			"wav": "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-MusicTransport02/Saved/NativeMusicTransport/town_retained_MUSIC2.wav",
+			"wav_saved": true,
+			"component_playing": true
+		},
+		{
+			"case": "map_L301_MUSIC3",
+			"playing_track": "MUSIC3",
+			"rms": 0.019684659120094927,
+			"peak": 0.092487066984176636,
+			"rail_samples": 0,
+			"recorded_samples": 67584,
+			"rate": 48000,
+			"wav": "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-MusicTransport02/Saved/NativeMusicTransport/map_L301_MUSIC3.wav",
+			"wav_saved": true,
+			"component_playing": true,
+			"town_retained_same_component": true
+		},
+		{
+			"case": "town_retained_MUSIC3",
+			"playing_track": "MUSIC3",
+			"rms": 0.011586423338571458,
+			"peak": 0.045187473297119141,
+			"rail_samples": 0,
+			"recorded_samples": 32768,
+			"rate": 48000,
+			"wav": "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-MusicTransport02/Saved/NativeMusicTransport/town_retained_MUSIC3.wav",
+			"wav_saved": true,
+			"component_playing": true
+		},
+		{
+			"case": "map_L10_MUSIC4",
+			"playing_track": "MUSIC4",
+			"rms": 0.0048339816565886717,
+			"peak": 0.023073408752679825,
+			"rail_samples": 0,
+			"recorded_samples": 65536,
+			"rate": 48000,
+			"wav": "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-MusicTransport02/Saved/NativeMusicTransport/map_L10_MUSIC4.wav",
+			"wav_saved": true,
+			"component_playing": true,
+			"town_retained_same_component": true
+		},
+		{
+			"case": "town_retained_MUSIC4",
+			"playing_track": "MUSIC4",
+			"rms": 0.016308884817518816,
+			"peak": 0.043479587882757187,
+			"rail_samples": 0,
+			"recorded_samples": 34816,
+			"rate": 48000,
+			"wav": "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-MusicTransport02/Saved/NativeMusicTransport/town_retained_MUSIC4.wav",
+			"wav_saved": true,
+			"component_playing": true
+		},
+		{
+			"case": "map_L12_MUSIC5",
+			"playing_track": "MUSIC5",
+			"rms": 0.015447046323171983,
+			"peak": 0.064500533044338226,
+			"rail_samples": 0,
+			"recorded_samples": 67584,
+			"rate": 48000,
+			"wav": "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-MusicTransport02/Saved/NativeMusicTransport/map_L12_MUSIC5.wav",
+			"wav_saved": true,
+			"component_playing": true,
+			"town_retained_same_component": true
+		},
+		{
+			"case": "town_retained_MUSIC5",
+			"playing_track": "MUSIC5",
+			"rms": 0.017538953063637085,
+			"peak": 0.061988264322280884,
+			"rail_samples": 0,
+			"recorded_samples": 32768,
+			"rate": 48000,
+			"wav": "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-MusicTransport02/Saved/NativeMusicTransport/town_retained_MUSIC5.wav",
+			"wav_saved": true,
+			"component_playing": true
+		},
+		{
+			"case": "map_L22_MUSIC6",
+			"playing_track": "MUSIC6",
+			"rms": 0.002283162899076807,
+			"peak": 0.010526719503104687,
+			"rail_samples": 0,
+			"recorded_samples": 67584,
+			"rate": 48000,
+			"wav": "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-MusicTransport02/Saved/NativeMusicTransport/map_L22_MUSIC6.wav",
+			"wav_saved": true,
+			"component_playing": true,
+			"town_retained_same_component": true
+		},
+		{
+			"case": "town_retained_MUSIC6",
+			"playing_track": "MUSIC6",
+			"rms": 0.0028773152074711094,
+			"peak": 0.010876700282096863,
+			"rail_samples": 0,
+			"recorded_samples": 32768,
+			"rate": 48000,
+			"wav": "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-MusicTransport02/Saved/NativeMusicTransport/town_retained_MUSIC6.wav",
+			"wav_saved": true,
+			"component_playing": true
+		},
+		{
+			"case": "map_L61_L1",
+			"playing_track": "L1",
+			"rms": 0.0011087099378896321,
+			"peak": 0.0068147610872983932,
+			"rail_samples": 0,
+			"recorded_samples": 67584,
+			"rate": 48000,
+			"wav": "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-MusicTransport02/Saved/NativeMusicTransport/map_L61_L1.wav",
+			"wav_saved": true,
+			"component_playing": true,
+			"town_retained_same_component": true
+		},
+		{
+			"case": "town_retained_L1",
+			"playing_track": "L1",
+			"rms": 0.0010948688360116262,
+			"peak": 0.0066465935669839382,
+			"rail_samples": 0,
+			"recorded_samples": 34816,
+			"rate": 48000,
+			"wav": "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-MusicTransport02/Saved/NativeMusicTransport/town_retained_L1.wav",
+			"wav_saved": true,
+			"component_playing": true
+		},
+		{
+			"case": "L1_after_full_loop",
+			"playing_track": "L1",
+			"rms": 0.0011373474210801043,
+			"peak": 0.0071543799713253975,
+			"rail_samples": 0,
+			"recorded_samples": 77824,
+			"rate": 48000,
+			"wav": "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-MusicTransport02/Saved/NativeMusicTransport/L1_after_full_loop.wav",
+			"wav_saved": true,
+			"component_playing": true,
+			"source_duration_seconds": 57.213966369628906,
+			"same_component_after_full_loop": true
+		}
+	],
+	"errors": [],
+	"scope": "Declared isolated cue-runtime/real silent mixer fixture, not an earned campaign. Actual supplied six runtime PCM tracks + TITLE and source-bank native OPL L1. No subjective listening or original SOS device bit-parity claim."
+}

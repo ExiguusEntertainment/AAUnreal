@@ -1,0 +1,10 @@
+{
+	"passed": false,
+	"complete": true,
+	"error": "Required actual authored component selection failed.",
+	"map": "L30",
+	"scope": "Declared controlled same-view isolated ACTUAL saved components/materials versus transient source-sample unlit albedo projection. Geometry, original UV graph, parameter overrides and CPD retained. Final RGB tonemapping remains native; not original indexed renderer parity, an earned route or player-current motion proof. No asset saves or canonical material mutation.",
+	"asset_saves_performed": false,
+	"captures": [],
+	"targets": []
+}

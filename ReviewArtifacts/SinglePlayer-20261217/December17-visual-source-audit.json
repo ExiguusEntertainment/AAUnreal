@@ -1,0 +1,6466 @@
+{
+  "scope": "Byte-backed source facts for December17 visual route; no new rendered pass claimed. Native RGB lighting and dynamic palette approximations remain accepted.",
+  "maps": [
+    {
+      "map": "L30",
+      "map_sha1": "09BAAEA7439DC9542AC22132BA1BC1F154D89191",
+      "music": "MUSIC2",
+      "backdrop": "2BACK01.PIC",
+      "special_flag": 0,
+      "sidedef_texture_counts": {
+        "FART3": 250,
+        "T17": 124,
+        "GRASS2": 5,
+        "DGITEX30": 51,
+        "DGITEX08": 15,
+        "DGITEX21": 90,
+        "T75": 86,
+        "T71": 18,
+        "T19": 3,
+        "TSLATE02": 7,
+        "T33": 26,
+        "T00103": 28,
+        "T00114": 133,
+        "BLODRIP4": 9,
+        "TUNNL2": 11,
+        "GRDGLW": 6,
+        "WATER_01": 7,
+        "TRPWTR02": 17,
+        "TUNNL3": 29,
+        "T68": 32,
+        "WALL1003": 18,
+        "T67": 16,
+        "GRASS": 16,
+        "T39": 62,
+        "T62": 25,
+        "T00138": 12,
+        "WCOLOR3": 26,
+        "MARBGRAY": 14,
+        "DGITEX12": 4,
+        "DGITEX06": 10,
+        "T59": 26,
+        "FINAL04": 12,
+        "DGITEX45": 4,
+        "T23": 4,
+        "HLYGY2": 2,
+        "CRYPT4": 25,
+        "RSTTIL": 8,
+        "AUTOP1": 6,
+        "FLORR4": 8,
+        "ANUTHWL2": 9,
+        "SWIT1D": 4,
+        "PULPIT1": 12,
+        "FINAL23": 12,
+        "FINAL27": 3
+      },
+      "nonzero_offset_sides": [
+        {
+          "side": 1513,
+          "x": 0,
+          "y": 23,
+          "textures": [
+            "-",
+            "HLYGY2",
+            "-"
+          ]
+        }
+      ],
+      "surface_environment_markers": {
+        "1537": 3,
+        "1505": 16,
+        "1525": 10,
+        "1524": 3,
+        "1523": 1,
+        "1542": 1,
+        "1541": 22
+      }
+    },
+    {
+      "map": "L301",
+      "map_sha1": "9FDFF80E4FA256F26F55B08C0D23C4F951724293",
+      "music": "MUSIC3",
+      "backdrop": "2BACK01.PIC",
+      "special_flag": 1,
+      "sidedef_texture_counts": {
+        "FART3": 78,
+        "TUNNL1": 111,
+        "WATER_01": 10,
+        "GRASS": 3
+      },
+      "nonzero_offset_sides": [],
+      "surface_environment_markers": {
+        "1505": 9,
+        "1525": 8,
+        "1542": 9,
+        "1541": 4
+      }
+    },
+    {
+      "map": "L531",
+      "map_sha1": "7D433835D73A495C614133914168689E0F26E03C",
+      "music": "MUSIC4",
+      "backdrop": "2BACK01.PIC",
+      "special_flag": 1,
+      "sidedef_texture_counts": {
+        "FART3": 45,
+        "WALL3": 73,
+        "BIGDOOR6": 17
+      },
+      "nonzero_offset_sides": [],
+      "surface_environment_markers": {
+        "1521": 1
+      }
+    }
+  ],
+  "reference_art": [
+    {
+      "name": "FART3",
+      "size": [
+        256,
+        128
+      ],
+      "source_sha1": "908AEF48EC611A2CEA1BDBA771D029B5845C179A",
+      "native_standard_palette_dominant_rgb": [
+        [
+          [
+            28,
+            28,
+            28
+          ],
+          3753
+        ],
+        [
+          [
+            24,
+            16,
+            0
+          ],
+          3379
+        ],
+        [
+          [
+            12,
+            12,
+            12
+          ],
+          2362
+        ],
+        [
+          [
+            56,
+            24,
+            8
+          ],
+          2298
+        ],
+        [
+          [
+            44,
+            16,
+            4
+          ],
+          2230
+        ],
+        [
+          [
+            93,
+            56,
+            36
+          ],
+          1962
+        ],
+        [
+          [
+            8,
+            24,
+            0
+          ],
+          1892
+        ],
+        [
+          [
+            68,
+            32,
+            12
+          ],
+          1873
+        ]
+      ]
+    },
+    {
+      "name": "GRASS",
+      "size": [
+        64,
+        64
+      ],
+      "source_sha1": "1EA176953106B0FE7C8A2E4699F3865F7D761B2E",
+      "native_standard_palette_dominant_rgb": [
+        [
+          [
+            8,
+            8,
+            8
+          ],
+          849
+        ],
+        [
+          [
+            48,
+            20,
+            4
+          ],
+          468
+        ],
+        [
+          [
+            12,
+            12,
+            12
+          ],
+          464
+        ],
+        [
+          [
+            20,
+            20,
+            20
+          ],
+          359
+        ],
+        [
+          [
+            20,
+            60,
+            0
+          ],
+          326
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          278
+        ],
+        [
+          [
+            12,
+            36,
+            0
+          ],
+          268
+        ],
+        [
+          [
+            72,
+            40,
+            20
+          ],
+          256
+        ]
+      ]
+    },
+    {
+      "name": "GRASS2",
+      "size": [
+        64,
+        64
+      ],
+      "source_sha1": "1EA176953106B0FE7C8A2E4699F3865F7D761B2E",
+      "native_standard_palette_dominant_rgb": [
+        [
+          [
+            8,
+            8,
+            8
+          ],
+          849
+        ],
+        [
+          [
+            48,
+            20,
+            4
+          ],
+          468
+        ],
+        [
+          [
+            12,
+            12,
+            12
+          ],
+          464
+        ],
+        [
+          [
+            20,
+            20,
+            20
+          ],
+          359
+        ],
+        [
+          [
+            20,
+            60,
+            0
+          ],
+          326
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          278
+        ],
+        [
+          [
+            12,
+            36,
+            0
+          ],
+          268
+        ],
+        [
+          [
+            72,
+            40,
+            20
+          ],
+          256
+        ]
+      ]
+    },
+    {
+      "name": "2BACK01.PIC",
+      "size": [
+        320,
+        200
+      ],
+      "source_sha1": "7E67DE6FC6B142850A85FA50A0A1E6B316B5A6E6",
+      "native_standard_palette_dominant_rgb": [
+        [
+          [
+            72,
+            20,
+            76
+          ],
+          12752
+        ],
+        [
+          [
+            97,
+            36,
+            101
+          ],
+          11429
+        ],
+        [
+          [
+            85,
+            28,
+            89
+          ],
+          9141
+        ],
+        [
+          [
+            105,
+            48,
+            113
+          ],
+          8899
+        ],
+        [
+          [
+            64,
+            12,
+            68
+          ],
+          7355
+        ],
+        [
+          [
+            20,
+            0,
+            20
+          ],
+          6690
+        ],
+        [
+          [
+            117,
+            60,
+            125
+          ],
+          3144
+        ],
+        [
+          [
+            12,
+            0,
+            12
+          ],
+          2978
+        ]
+      ]
+    }
+  ],
+  "png_backup_count": 544,
+  "png_backup_valid": 525,
+  "png_backup_invalid": [
+    {
+      "file": "F_SKY1.png",
+      "sha1": "F33A30BCE06848B1CEC85043A3104C173A043884",
+      "bytes": 1161,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\F_SKY1.png'"
+    },
+    {
+      "file": "GRASS.png",
+      "sha1": "C7C9FA0BA8140D435BE14A0B2ED5ED04F08ECD03",
+      "bytes": 22517,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\GRASS.png'"
+    },
+    {
+      "file": "SKYBROWN.png",
+      "sha1": "7D0DF60224A30C75ABDB7875C32C23445F7C6149",
+      "bytes": 42893,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYBROWN.png'"
+    },
+    {
+      "file": "SKYDARKB.png",
+      "sha1": "A48D91FD77B94CFE9B1C13707F532172FD2394A0",
+      "bytes": 40797,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYDARKB.png'"
+    },
+    {
+      "file": "SKYGRAY.png",
+      "sha1": "D5E99CD737BCF4085D0DE77E305CD09C8F424A5C",
+      "bytes": 35357,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYGRAY.png'"
+    },
+    {
+      "file": "SKYLINE.png",
+      "sha1": "2986A970DBB6D31A22D0136218CC6314C71FC6F2",
+      "bytes": 3886,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYLINE.png'"
+    },
+    {
+      "file": "SKYLINE2.png",
+      "sha1": "2DAFDF7CC17AF6CE5D0FC6D989BDFDAC58EC6383",
+      "bytes": 3095,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYLINE2.png'"
+    },
+    {
+      "file": "SKYMOON.png",
+      "sha1": "A1B6CBD5331C8B394CFA1453147594C3089CBA7A",
+      "bytes": 24442,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYMOON.png'"
+    },
+    {
+      "file": "SKYORANG.png",
+      "sha1": "D4D0AA721A7D27200C9B21763D57FCB1DE4258CD",
+      "bytes": 41150,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYORANG.png'"
+    },
+    {
+      "file": "SKYPURPL.png",
+      "sha1": "DBF0614894037DDB9D2075C4ADDAEA05E0635EAF",
+      "bytes": 19859,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYPURPL.png'"
+    },
+    {
+      "file": "SKYRED.png",
+      "sha1": "8CC7050CC18276EBFC07F418F5F139E3FF759259",
+      "bytes": 52358,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYRED.png'"
+    },
+    {
+      "file": "SKYYELLO.png",
+      "sha1": "020902807E0D64435DAECD000A38DFDDA58532BD",
+      "bytes": 61228,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYYELLO.png'"
+    },
+    {
+      "file": "TLS6.png",
+      "sha1": "BF29AC1A106BE7EB75FC1DC20A03E96E208F0C7E",
+      "bytes": 2832,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\TLS6.png'"
+    },
+    {
+      "file": "WCOLB.png",
+      "sha1": "5A12606CB9F70E40CD7ECB5ED928776147396950",
+      "bytes": 2214,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\WCOLB.png'"
+    },
+    {
+      "file": "WCOLC.png",
+      "sha1": "0F6C30B3A6F029ED02944F718F4888A67925849E",
+      "bytes": 2199,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\WCOLC.png'"
+    },
+    {
+      "file": "WCOLG.png",
+      "sha1": "19BB02AF6CA5BBB6AD7C77D07F2BB3FD6C41DFA9",
+      "bytes": 2209,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\WCOLG.png'"
+    },
+    {
+      "file": "WCOLN.png",
+      "sha1": "A512291BF32A53A63ECE16442A3D76E1B1EFA972",
+      "bytes": 2195,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\WCOLN.png'"
+    },
+    {
+      "file": "WCOLR.png",
+      "sha1": "D54B91D85CCE4B62B27D000093E32560F35AA82A",
+      "bytes": 2190,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\WCOLR.png'"
+    },
+    {
+      "file": "WCOLY.png",
+      "sha1": "FFE68E934202A09989FF6B08C4CBF8E4E9A5119D",
+      "bytes": 2193,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\WCOLY.png'"
+    }
+  ],
+  "png_backups": [
+    {
+      "file": "3SLATE02.png",
+      "sha1": "56749A8FCCD18CDE106DBF934FAFBF091D4E5DD7",
+      "bytes": 2127,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "AAVERT1.png",
+      "sha1": "DB5294302FDFBA583874B16AD699C85369EAE6BD",
+      "bytes": 3063,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        128
+      ]
+    },
+    {
+      "file": "AAVERT2.png",
+      "sha1": "F73F7BC4CCD66522B7297E922C65CE958E57162B",
+      "bytes": 3894,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "AAVERT3.png",
+      "sha1": "1623D8FC40DCAD4872F60781824B52AD5167A79C",
+      "bytes": 3388,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        64
+      ]
+    },
+    {
+      "file": "AAVERT4.png",
+      "sha1": "905E72C5046FB2BDEB4434F4C917257E4CD16C5C",
+      "bytes": 4618,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "AAVERT5.png",
+      "sha1": "79E9FA7DF462FB66E09E6C740F2C77E1F11F0BF4",
+      "bytes": 2580,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "ALTLAVA.png",
+      "sha1": "D3F570ED693A22039A5B83269A97E10A4688258D",
+      "bytes": 6234,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "ALTWATR.png",
+      "sha1": "3E33CEA76EF1AD71166D1F762550C09CFE04E030",
+      "bytes": 3865,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "ANUTHWAL.png",
+      "sha1": "690A82F55514505874499629E17D7AE6EB2B9603",
+      "bytes": 5944,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "ANUTHWL.png",
+      "sha1": "7937019D6777D2A9F845BCD1B687DCAD8CE33BF3",
+      "bytes": 4303,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "ANUTHWL2.png",
+      "sha1": "8DE18E4A80E865B29220D1ABCB8AF8E3719B2C32",
+      "bytes": 7739,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "ARROWS2.png",
+      "sha1": "C4D89C110E71D222EC27DFE4ECE58FE89C4ADBC5",
+      "bytes": 10960,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        256
+      ]
+    },
+    {
+      "file": "AUTOP.png",
+      "sha1": "2415865B5E1672C609F2666E31BE8387A35E3174",
+      "bytes": 17404,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "AUTOP1.png",
+      "sha1": "41DACEAB3721C4D3BBBFAE892A205B70CA972CF9",
+      "bytes": 7975,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "BIGDOOR1.png",
+      "sha1": "66D6308608D548B8300E9BFA47C5EE910DD55FCC",
+      "bytes": 2014,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BIGDOOR2.png",
+      "sha1": "3CD3D4E656A1A267924609E8CD87CCA7BF9E7831",
+      "bytes": 2670,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BIGDOOR3.png",
+      "sha1": "7AC38A39071007506ECB37CB4784443B5D1CF554",
+      "bytes": 2088,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BIGDOOR4.png",
+      "sha1": "0571A12918AD004A873E6C4654B2AF59DCBDDF5E",
+      "bytes": 4242,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "BIGDOOR5.png",
+      "sha1": "89010EE13D7AD0B1E5A186953D5EBF933829EB44",
+      "bytes": 2666,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BIGDOOR6.png",
+      "sha1": "B65F09BCDC75565F54BA5E63BA0F5F32A8B25012",
+      "bytes": 2610,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BIGDOOR7.png",
+      "sha1": "2FC9DF25C175075C22AFBF263D6045263EDD2205",
+      "bytes": 2458,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BLACK.png",
+      "sha1": "7DCCABBAFF349C2557215CC75380856EB287C26C",
+      "bytes": 1173,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BLADE.png",
+      "sha1": "3CE779B4E6B6EED481983D5DB8CB8540E55FC57D",
+      "bytes": 1458,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "BLDCLY.png",
+      "sha1": "3BF0A819DA375E12139D5036F3F3B83D1477BDBB",
+      "bytes": 5715,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "BLDSTP.png",
+      "sha1": "012F04D645B4533ED58B76A05063F072F33BDD3D",
+      "bytes": 5875,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "BLDWAL.png",
+      "sha1": "EA98C328B036F3AC1A64C4357B01CF3A099F2BC3",
+      "bytes": 6055,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "BLDWAL2.png",
+      "sha1": "4284AF2CC6F9774D018DEF0CD65A9BD6D0B891CC",
+      "bytes": 8000,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "BLDWAL3.png",
+      "sha1": "A006CFCCCDE72AC9FBD925135118CFAE6D71886E",
+      "bytes": 7857,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "BLFL64.png",
+      "sha1": "73D4D52809F76E722E4E1B8FE9B10007069C90CA",
+      "bytes": 1881,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BLFLR.png",
+      "sha1": "08C4D09596FD2138E7D95C2EF24E954269C2D08E",
+      "bytes": 3895,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "BLODGRA.png",
+      "sha1": "0DFEDF866C5CB9560A4A17957E06EC7640307B63",
+      "bytes": 2876,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BLODGRB.png",
+      "sha1": "E2AF0DF7A6C615C7E13C4724342897C5900745C5",
+      "bytes": 2936,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BLODGRC.png",
+      "sha1": "305A7EBF0A9509A619B0ED2A94127A6322BF3671",
+      "bytes": 1124,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BLODGRD.png",
+      "sha1": "001D8B96A2C216C05AA2FAC9336888B64FB194FF",
+      "bytes": 2649,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BLORDIP1.png",
+      "sha1": "E1D70A0C140CEB99E9840F33694C5FDB40503310",
+      "bytes": 2385,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BLORDIP2.png",
+      "sha1": "8A57CBA7B4273016238BB4B9D4746DCFCA354E6F",
+      "bytes": 2574,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BLORDIP3.png",
+      "sha1": "A0985BCD80680139E0CDD0255B5119264D905B01",
+      "bytes": 1454,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BLORDIP4.png",
+      "sha1": "2519976C410644B9A977CC585A375CB51257578C",
+      "bytes": 8276,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "BLU64.png",
+      "sha1": "9402E4AED27F763B90BCC577D9E4A944665CA1D2",
+      "bytes": 1444,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BLUE.png",
+      "sha1": "91A39AE02E9718E5F6949ABCCE45F7B490C2228F",
+      "bytes": 989,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BOKWAL1.png",
+      "sha1": "45FE3D246238814D9F63DAC0E494E4CEC4D59FEF",
+      "bytes": 9261,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "BOKWAL2.png",
+      "sha1": "C546003BB0366CE8A2D5C32D98F4243BCFDB2AF4",
+      "bytes": 9164,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "BONEDOOR.png",
+      "sha1": "596E20F41CAD20A530ADE95168094E39D8132C1A",
+      "bytes": 8107,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "BOOKS.png",
+      "sha1": "15B63A89222AF652B98C1A53A7C1DC7021D26219",
+      "bytes": 7442,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        64
+      ]
+    },
+    {
+      "file": "BRNSTN.png",
+      "sha1": "1023C8DABAE2ABD1CC42C4E2690AF08DC10D636B",
+      "bytes": 8569,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "BRNTIL.png",
+      "sha1": "57F539DF2462496AEAEF62E994FEA0F90245A6F3",
+      "bytes": 2363,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BRWNWAL.png",
+      "sha1": "9402E4AED27F763B90BCC577D9E4A944665CA1D2",
+      "bytes": 1444,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "BTRCHK.png",
+      "sha1": "CD61EC65905FE02C57F0576F484C0527EACB7FC5",
+      "bytes": 2088,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "CANDLWAL.png",
+      "sha1": "934CCC069EDE0BCABB3ABD3DE94B8404492A1337",
+      "bytes": 10254,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "CANDLWBL.png",
+      "sha1": "C3596C8CA22FEEBB05D2A2DE3D48E89904C3F3EA",
+      "bytes": 10407,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "CAVE1.png",
+      "sha1": "E8CE29056FC5214FE26CE6759517DA82E0B7B9E3",
+      "bytes": 5307,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "CAVE2.png",
+      "sha1": "7908CF3C937C5537AE5FAEB43525CC660CDDD1D2",
+      "bytes": 6542,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "CHCHWAL1.png",
+      "sha1": "1F08DE246E294A8CF26EAD570CB23D2C61AB8CB3",
+      "bytes": 11056,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "CHCHWAL2.png",
+      "sha1": "D1423A2CB01786F1F5048C1EB3E22CA80F39ACB6",
+      "bytes": 17376,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "CHIKTIL.png",
+      "sha1": "B1933DFD1CB28204AC3153707BBC6E5C5D380A86",
+      "bytes": 2129,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "CHUCHWAL.png",
+      "sha1": "262B4C33CC344EC6A9344F4C6092E46FBFE2685E",
+      "bytes": 17245,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "CLAWDOOR.png",
+      "sha1": "0B01AC3C3A9D625881318D9ADA81B9F0FF89A57C",
+      "bytes": 8623,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "CLNWD.png",
+      "sha1": "0E33A085919FF48DE09586844CAC79E9AD729F2F",
+      "bytes": 5290,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "CLYCL.png",
+      "sha1": "9BC50EA08FCD5E9F718BF30BE177D118C4F95F71",
+      "bytes": 6342,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "CLYWL.png",
+      "sha1": "E0763664FCCAE1018422251FB80ED5BDE760AF7E",
+      "bytes": 5650,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "COLUM1.png",
+      "sha1": "81DCD0B608789366B55B2171057117F681B5F090",
+      "bytes": 4192,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "COLUM2.png",
+      "sha1": "72B7AD9D1128B814F74208E573601B569737EDC5",
+      "bytes": 2501,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        64
+      ]
+    },
+    {
+      "file": "COOL.png",
+      "sha1": "F633529F9983D14A5AA810C58E2ACCABF021FF01",
+      "bytes": 6968,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "CRKLWAL.png",
+      "sha1": "9943291A5A10A7F9ECD5E1863AC3B3C965A48ABE",
+      "bytes": 11942,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "CRYPFCCD.png",
+      "sha1": "547D3878394B3B33CE897D9826DC11A59D6DB8DD",
+      "bytes": 17012,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "CRYPGRND.png",
+      "sha1": "46FC1B0B42EDBF31FDC68F6C39040E2FB6F537E9",
+      "bytes": 13037,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "CRYPOTSD.png",
+      "sha1": "9F363936FC78C714633EE53A35C75A0B854BC7C1",
+      "bytes": 10625,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "CRYPT1.png",
+      "sha1": "AADFB072B08B2232F87404FDDCF75641C26B8284",
+      "bytes": 1598,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        32
+      ]
+    },
+    {
+      "file": "CRYPT2.png",
+      "sha1": "F225E18DF2107E2CD6B30F5CAEF6DFC2F920B17A",
+      "bytes": 2192,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        32
+      ]
+    },
+    {
+      "file": "CRYPT3.png",
+      "sha1": "BA16E14C39E98A859BB243B075FA0E3AED238D01",
+      "bytes": 11885,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "CRYPT4.png",
+      "sha1": "D41281DDCCB01099281ACAFDF19AC6E0B64A8D75",
+      "bytes": 7436,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "CRYPTDR.png",
+      "sha1": "79458B483CFB33FF60AC6A75438475BDEF433C39",
+      "bytes": 9152,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "CUR10.png",
+      "sha1": "F752F4DEE63A3B288142D3F8FF5CE9A35B40898E",
+      "bytes": 3988,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DARKLEAF.png",
+      "sha1": "2EAF6899FDD2D22DC680F4F51E87F01E6D1C7560",
+      "bytes": 2247,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DDOOR.png",
+      "sha1": "11AC73FE7016AC924A39774B76DFD2CA7FAE5C55",
+      "bytes": 8024,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DECODR.png",
+      "sha1": "7EC7A6EBB3DFE9C2DD158B0073712E0F6C06FD3E",
+      "bytes": 2593,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DECWAL.png",
+      "sha1": "2242B55FADB620C20F06416DA9A2414FE6FBFC65",
+      "bytes": 8602,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DEDSTEP.png",
+      "sha1": "2C944ADEC10036BB3D09404D95D82B81B7D4DDBF",
+      "bytes": 3785,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DEDWAL.png",
+      "sha1": "16A0472F4441943B0FD99D2B9BE2890E7D9038EE",
+      "bytes": 5707,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DGITEX01.png",
+      "sha1": "A224EBE50AA05838DF76A19F5406FF9AE327DBF9",
+      "bytes": 2853,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX02.png",
+      "sha1": "9123D04489C4BBDC92CBF60C1C15DB5F897FAE53",
+      "bytes": 2436,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX03.png",
+      "sha1": "84A822EAB9B6626320213AF838959B9B3E952B3A",
+      "bytes": 1737,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX04.png",
+      "sha1": "35E015881F6A8C4BDA1CA328CF35473582BAA3D2",
+      "bytes": 3130,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX05.png",
+      "sha1": "729CD76D8EB059394B3AFD0FE6A5F421018AB73C",
+      "bytes": 2574,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX06.png",
+      "sha1": "970523A57887DD49F06F2648A88950424E45BA06",
+      "bytes": 2310,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX07.png",
+      "sha1": "FFB6DE974F7311EEC3D8D68566EF14D8628EFA85",
+      "bytes": 2401,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX08.png",
+      "sha1": "66640B976760B42DE7B3A7370AA35D6AD2E4DDD8",
+      "bytes": 2889,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX09.png",
+      "sha1": "45271CE811EE870872BBDEA8D4FCAA653E68C0C1",
+      "bytes": 2376,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX10.png",
+      "sha1": "6ADCAA7B27F7FE2E292844B8251D2EBEB85DDFCB",
+      "bytes": 1986,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX11.png",
+      "sha1": "6CF5846C3C9A36563BC2066E0A1925C5C85A7FC6",
+      "bytes": 3002,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX12.png",
+      "sha1": "DA4EB7BCF77544702337384F1F645D8BB27DACCD",
+      "bytes": 3039,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX13.png",
+      "sha1": "CAD8F7D3A16F3D444FB62343C1F5AC7A4D6EB196",
+      "bytes": 3477,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX14.png",
+      "sha1": "669DAEA5E7E767F59CB120D935DD2D9DC4266089",
+      "bytes": 3110,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX15.png",
+      "sha1": "B48DD0D300BCC7A439ABD62A8E6CF8BF9C06D315",
+      "bytes": 2673,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX16.png",
+      "sha1": "9460BE137FFF734A5A41503431B86BA5B7D1A52B",
+      "bytes": 1819,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX17.png",
+      "sha1": "9BC6D485B05EF7D64B9FF79CD4669B6138CFC6D1",
+      "bytes": 2593,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX18.png",
+      "sha1": "48EEA162EA902A84046BC001B4A82F2A832E9395",
+      "bytes": 2712,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX19.png",
+      "sha1": "7945200E6E6CEB5FC1872C748A7DA138115E9C40",
+      "bytes": 2148,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX20.png",
+      "sha1": "83B4CF07C45862BA0D48A5C126A45B7ED8F99E89",
+      "bytes": 2262,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX21.png",
+      "sha1": "21AEF6FB95BBDAC4B8FEA74F9E55C87332B60DAA",
+      "bytes": 2388,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX22.png",
+      "sha1": "662E44CE1324770DBDB86B8CEC9DD734404F0E17",
+      "bytes": 2425,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX23.png",
+      "sha1": "961F76E7BD7AC21DB0E44D23EC9D0959D5759F63",
+      "bytes": 2554,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX24.png",
+      "sha1": "633FB01FD2B84E30DADE3BF6D92726EDD670B529",
+      "bytes": 3163,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX25.png",
+      "sha1": "161DEA0D00E6ECA753E7D3BD6414B9A91E296DCD",
+      "bytes": 2093,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX26.png",
+      "sha1": "D2A623D5255DF8D772F27A4732EC556F3C7CE1C3",
+      "bytes": 1920,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX27.png",
+      "sha1": "8D2C553E4FE58EF1D87980F6A1DDA98DD2CE1B53",
+      "bytes": 1986,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX28.png",
+      "sha1": "065866156099549DA4A0214D9AFAF0A13D09A8C2",
+      "bytes": 2683,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX29.png",
+      "sha1": "64399681D9423C5852F6BDC2DE675F14A82F6DC7",
+      "bytes": 2735,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX30.png",
+      "sha1": "8609A1BED661CB29305ECA09CDB0B8127963B8AE",
+      "bytes": 2272,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX31.png",
+      "sha1": "198C45DBC425C049A0DCA6E30268D52C5F71E5D9",
+      "bytes": 2881,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX32.png",
+      "sha1": "78B912E72D147FFF1C6ECC3B3544EF034E16A680",
+      "bytes": 1944,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX33.png",
+      "sha1": "376233510930E36523B8ECDEDA8765505AF21F05",
+      "bytes": 1977,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX34.png",
+      "sha1": "499203F0C243953DA4189B91E323A6260B4AD477",
+      "bytes": 2781,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX35.png",
+      "sha1": "87C32A0C90659F42E0C94817E0B8EAB8D2919832",
+      "bytes": 2856,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX36.png",
+      "sha1": "6C4A0AC12240EEB2D8F976819680DFD907687F45",
+      "bytes": 3191,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX37.png",
+      "sha1": "F87705D2FA274DA025F98DF29E5C6A7CD8FAF984",
+      "bytes": 2829,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX38.png",
+      "sha1": "8EE04F6734199FD0F60E6513F35BF83A073CE3A0",
+      "bytes": 2903,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX39.png",
+      "sha1": "437DAC4A30F3A507DA02D8BB98C546BA58160099",
+      "bytes": 1880,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX40.png",
+      "sha1": "18AB93734E12BC152AC1E4A96DD604C8B13AEB28",
+      "bytes": 2414,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX41.png",
+      "sha1": "B5955CFA3A86B08FE8F4B8F4308BA64926740999",
+      "bytes": 2827,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX42.png",
+      "sha1": "D1C52F172D8802F5E836F1A015D10015CC45607A",
+      "bytes": 2690,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX43.png",
+      "sha1": "9ED1A2910932D15E93AC8997DBD3F8CCDBAF561D",
+      "bytes": 2448,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX44.png",
+      "sha1": "5A9054D7846A2F91791339E61562C55720858EA5",
+      "bytes": 3082,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX45.png",
+      "sha1": "10F3AEA55B9334CC63D3A61F02B77A0B21CF9C3A",
+      "bytes": 2109,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX46.png",
+      "sha1": "E7E7D24C3FF6A8B1AAA4E0D26ADA0C3E61C0706F",
+      "bytes": 7065,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DGITEX47.png",
+      "sha1": "585A09D431884CD099254543910766CCA77588A2",
+      "bytes": 2711,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX48.png",
+      "sha1": "C97F26759A726AB52D256854E36C733FAED978EB",
+      "bytes": 2290,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX49.png",
+      "sha1": "68EB6526B41315CF3AC5EE6E0CD64AD75FCD2794",
+      "bytes": 3041,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX50.png",
+      "sha1": "F255641EA163CE3BA6A31CE56A4B65D836FD8BE4",
+      "bytes": 2654,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX51.png",
+      "sha1": "1C75D6A09F4603399FA213AB465D466C6FCE575A",
+      "bytes": 2453,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX6A.png",
+      "sha1": "F5358B2F3147BFA814AA020D7EF4C41F898C2388",
+      "bytes": 2390,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DGITEX6B.png",
+      "sha1": "3986C8E914476C9F109A154B70A4AAEFAA5D6FDB",
+      "bytes": 2338,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DNARROW.png",
+      "sha1": "F7560595AE79EAE01B1B0975D7BDA3DA75976D27",
+      "bytes": 7984,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DNGRDR.png",
+      "sha1": "0BB8B2FF546A9F14D4107228AF8470EF61C31EB1",
+      "bytes": 9999,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DNGRWAL.png",
+      "sha1": "89D302B526D869D6AEDB0628C2FEAC7C61319988",
+      "bytes": 8766,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DOOR2.png",
+      "sha1": "D45369EBB41BF518FF96667CC2203AB1E527393A",
+      "bytes": 6815,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DOORBIFF.png",
+      "sha1": "D122327AA86DEF4C358C89B2D28F57A3D4D34947",
+      "bytes": 5379,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DRANT1.png",
+      "sha1": "D26DADF0330EA4344FF865E1B5C6E97D59959554",
+      "bytes": 10939,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "DRK42.png",
+      "sha1": "10020B0EBB8547E429E49E27F6E99B43AB7A4DFD",
+      "bytes": 2112,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "DRKWOOD.png",
+      "sha1": "85EF128E9DE78A14FA5277D6BC911CA189C221C5",
+      "bytes": 2450,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DRKWOOD2.png",
+      "sha1": "AAA0A6E0F2AE8597056D3CA5450208E530802551",
+      "bytes": 5437,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DW1.png",
+      "sha1": "05A1FF3B80B995CD97FCEC63F5946ADD877D39DB",
+      "bytes": 5705,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DW2.png",
+      "sha1": "18D6F73CFC78CDC543C5AA18E8921314DE5E19D7",
+      "bytes": 5440,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DW3.png",
+      "sha1": "BF56EE38D23A3646F1DDECD85893DFE38473BDD4",
+      "bytes": 5417,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DW4.png",
+      "sha1": "9F04D22B06874CF56AF03393A94F9CD5A38E2BFE",
+      "bytes": 5348,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "DW5.png",
+      "sha1": "893C26BB65C646E6BF10C8301098919A2B061BAB",
+      "bytes": 6239,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "ERIC1.png",
+      "sha1": "17A445DF0F91E7D39AC09CCB2373E5F4ACEED041",
+      "bytes": 6438,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "ETSTONE.png",
+      "sha1": "1C609CE3B07017AF3A20080936853197C1FE034B",
+      "bytes": 5146,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "F_SKY1.png",
+      "sha1": "F33A30BCE06848B1CEC85043A3104C173A043884",
+      "bytes": 1161,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\F_SKY1.png'"
+    },
+    {
+      "file": "FART.png",
+      "sha1": "D7826BF9A154A367ED620B8B2EAE3872AC7F6E4B",
+      "bytes": 12104,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "FART2.png",
+      "sha1": "4192E23D4482AB1F63184EEFED39158AC84503DD",
+      "bytes": 9492,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "FART3.png",
+      "sha1": "BA92F6355C19ED1AF71068043C37A341CC857C69",
+      "bytes": 20081,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "FATASS.png",
+      "sha1": "07B8A43A6601881979C5B41E8C5FDAFDE72298F7",
+      "bytes": 7547,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "FCEWAL.png",
+      "sha1": "5BDBBA4E30264A16D9C4C6A6E3D9C1ADC7E67703",
+      "bytes": 9440,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL01.png",
+      "sha1": "137195111816EC72FC6BF3054179207791A0ADE7",
+      "bytes": 9153,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL02.png",
+      "sha1": "0B623F71123806617FE950ECAF93D8A9EFF184B4",
+      "bytes": 8624,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL04.png",
+      "sha1": "03F012F00A83C572F4A5026391547546BD9F5D02",
+      "bytes": 8626,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL05.png",
+      "sha1": "9C609BBB39DEC22515E0FC49833CD11B4DC0D849",
+      "bytes": 8514,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL06.png",
+      "sha1": "888530E65ECC10034E21F2E0539670742FA7F2DE",
+      "bytes": 9385,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL06B.png",
+      "sha1": "DC8A11AC937725FE5989ED459B08CF2B763F5644",
+      "bytes": 9011,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL07.png",
+      "sha1": "88A3F7361D7E7C18370EF69670404BD713371A7D",
+      "bytes": 7381,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL08.png",
+      "sha1": "6398590122457CFD14A3F38E75FDCD83A84F0D51",
+      "bytes": 7200,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL09.png",
+      "sha1": "F7E195243D7206CAF553EA6CE2EE222B170B5C22",
+      "bytes": 8372,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL10.png",
+      "sha1": "20AD7C156A6E4E06424DD12A3B4C016DD42D3718",
+      "bytes": 8354,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL11.png",
+      "sha1": "E1503C1762C689523EDCA5AB7E70720F732FA7B6",
+      "bytes": 7094,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL13.png",
+      "sha1": "119B1DC940A45C0348C62D005CA40B574A19F73D",
+      "bytes": 7607,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL14.png",
+      "sha1": "A93D7B6C4E12EC4DDB42970A619AA8200D2E870A",
+      "bytes": 8734,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL15.png",
+      "sha1": "590A2C59592D8B13FA045DA281C86F09E04E228A",
+      "bytes": 8363,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL16.png",
+      "sha1": "5AA14B3B1D72FDFEDD260C1D3778FA36EFDC9070",
+      "bytes": 7261,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL17.png",
+      "sha1": "6CC595FD0C04423B44D9F23B6DE771AF787AC628",
+      "bytes": 9379,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL18.png",
+      "sha1": "05BEE22873B2ACB1E1406C19E5AFA7A978DF0AF8",
+      "bytes": 9772,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL19.png",
+      "sha1": "C7D63A60534D12285802CEA7C7449AF23AEA599D",
+      "bytes": 8448,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL20.png",
+      "sha1": "34E6B24B403209EB311D91E7B08E320C01F902CE",
+      "bytes": 4318,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL21.png",
+      "sha1": "CCA72B9CFA064F29DC532576829AE1C1FA8A39CA",
+      "bytes": 6863,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL22.png",
+      "sha1": "720873538A7536FE28CF464CD227E73793D81E63",
+      "bytes": 8695,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL23.png",
+      "sha1": "C45DCF70D4C7B6886F261BB7E4E8ECABF94C7078",
+      "bytes": 8316,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL24.png",
+      "sha1": "DF510A2E555B292626546CD412913A4CE538B584",
+      "bytes": 6370,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL25.png",
+      "sha1": "61DED92B74E0607AEF2B2EA19A64A25E4977C869",
+      "bytes": 5826,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL26.png",
+      "sha1": "A1C37B7E68A35D1FAA4097CBBE2A5F93DA516F02",
+      "bytes": 7805,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL27.png",
+      "sha1": "DFC2A4BFBFA2D2B2EACE27A3A72E22BBA2194CC2",
+      "bytes": 5989,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL28.png",
+      "sha1": "FADE036621F7C2C6DB24B086BABE6578AA1AE8EE",
+      "bytes": 5765,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL29.png",
+      "sha1": "CD61FAC63981B54F76D5448663F89EFDAA15DD30",
+      "bytes": 6055,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL30.png",
+      "sha1": "A50D24A0418C1D97EEF0181E1F5C24E56925F020",
+      "bytes": 5651,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL31.png",
+      "sha1": "05B276CBAADDE12994D3B8D02A6A583991A31D70",
+      "bytes": 5514,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL32.png",
+      "sha1": "7AD071F45C78B149293559D7D2D905F87C11D0FE",
+      "bytes": 8731,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL33.png",
+      "sha1": "69D3C682B04FAC4E0F18CE29BAB56035EDFCE922",
+      "bytes": 6775,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL34.png",
+      "sha1": "90AEB4E27116280B57F9741E71F9CD6EA2A93DA6",
+      "bytes": 4634,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL35.png",
+      "sha1": "5A5BB856ACD595E994C9C5E9A8826E1A79668F8F",
+      "bytes": 5245,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL36.png",
+      "sha1": "8C56814882FD683C832481858A03F269AE2EB813",
+      "bytes": 5081,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FINAL37.png",
+      "sha1": "9B17F30250F1EC2E6DAD923E810193CEAA7E02B9",
+      "bytes": 5439,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FLAT1.png",
+      "sha1": "66D6308608D548B8300E9BFA47C5EE910DD55FCC",
+      "bytes": 2014,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLAT10.png",
+      "sha1": "27DF5A2EDF46D6DD68089C6DFB96E7795011260E",
+      "bytes": 2469,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLAT14.png",
+      "sha1": "CDA035981B2F7033555891A20FC108FF2E660EF4",
+      "bytes": 3052,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLAT17.png",
+      "sha1": "A7B8D083FA4934E81E0766B5F23F607A23135283",
+      "bytes": 1948,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLAT18.png",
+      "sha1": "F46FD4124BE415C0406114EE4FDD71D1FCEF0059",
+      "bytes": 2582,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLAT18old.png",
+      "sha1": "CE14954CADD565B2502E9C161FBDB3A405BC0646",
+      "bytes": 1828,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLAT19.png",
+      "sha1": "9E1B63FD9ACE3C15D8ECB4CDE66945AD85EDEE52",
+      "bytes": 2823,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLAT1_1.png",
+      "sha1": "93B7509D4CF3CB4F51F037821DB47A12E8C7D217",
+      "bytes": 2415,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLAT1_2.png",
+      "sha1": "15ABD093C943C694D7639C919D7E76E5A9218F7E",
+      "bytes": 1960,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLAT1_3.png",
+      "sha1": "65868754D2F3D48F0986BFFEE420F231FA246E67",
+      "bytes": 1555,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLAT2.png",
+      "sha1": "30B2F6AB547B81AEE08E70A42ED8AFE3ED867BDD",
+      "bytes": 2715,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLAT20.png",
+      "sha1": "41BA1A9C4E7B2BDC56B05C2CB93C167906C69147",
+      "bytes": 2453,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLAT22.png",
+      "sha1": "640520004A580299BDCE737BF00DD83BA7160796",
+      "bytes": 2110,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLAT23.png",
+      "sha1": "001D8B96A2C216C05AA2FAC9336888B64FB194FF",
+      "bytes": 2649,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLAT3.png",
+      "sha1": "2FC9DF25C175075C22AFBF263D6045263EDD2205",
+      "bytes": 2458,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLAT4.png",
+      "sha1": "93D61FD25D73C4B652AC03B31B6E6B75783EE65E",
+      "bytes": 5604,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FLAT5.png",
+      "sha1": "7543C7939E703EBA2332809AE44BE89D435D74E4",
+      "bytes": 3200,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLAT5_1.png",
+      "sha1": "2519976C410644B9A977CC585A375CB51257578C",
+      "bytes": 8276,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FLAT5_2.png",
+      "sha1": "292BCAA61DA9BBE814721E1CFF6AE2A6E5D8C42B",
+      "bytes": 1239,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        16,
+        128
+      ]
+    },
+    {
+      "file": "FLAVVO.png",
+      "sha1": "65C8D9FD508FEED4D051E65EDFA517B242C5DC25",
+      "bytes": 9273,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FLOOR0_3.png",
+      "sha1": "5BF2A4A10A70C3CDAD27E4CCF5434701F079019F",
+      "bytes": 1803,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLOOR0_3old.png",
+      "sha1": "0D0D1F0C962BB72DEC00CB9957E6E7E98EC3D0F5",
+      "bytes": 2248,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLOOR1_1.png",
+      "sha1": "C1C189F93BE07658546B95468F14B480C6A934A6",
+      "bytes": 2050,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "FLORR.png",
+      "sha1": "E779425482FBF3AFCFF232B5D30815FE930F4987",
+      "bytes": 3177,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "FLORR2.png",
+      "sha1": "087C9084515F27ABE4DABA37BF7CB7008543E2E1",
+      "bytes": 5211,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FLORR3.png",
+      "sha1": "7504852D7637D7BBB0103BB0B66033AAFC825CBB",
+      "bytes": 7347,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FLORR4.png",
+      "sha1": "36775AAEBC02F2468D32DB617D22B636978E4BC0",
+      "bytes": 7795,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FLORR5.png",
+      "sha1": "2760101EAE5C11C7878A6A00F52CE1F753833FA2",
+      "bytes": 8380,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FNKYWL.png",
+      "sha1": "A21E57D9F7CC7D1EA66470595C56BD347626A2B5",
+      "bytes": 5333,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FSHWAL.png",
+      "sha1": "01434C8AF3D4B9A02537220E75D598FC2F4A21B7",
+      "bytes": 7216,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FUNKWAL.png",
+      "sha1": "FD11B98CC78C2CCFA9C4AA03B1EB9A48841D332B",
+      "bytes": 4545,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "FWATER1.png",
+      "sha1": "CE14954CADD565B2502E9C161FBDB3A405BC0646",
+      "bytes": 1828,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "GNDGRS.png",
+      "sha1": "BA973ACB12D9AD982185C8541F7FD39A288C115F",
+      "bytes": 8881,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "GRASS.png",
+      "sha1": "C7C9FA0BA8140D435BE14A0B2ED5ED04F08ECD03",
+      "bytes": 22517,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\GRASS.png'"
+    },
+    {
+      "file": "GRASS2.png",
+      "sha1": "34B83A8A59BBE27470B57584E40791C910AF0DAC",
+      "bytes": 2888,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "GRASS3.png",
+      "sha1": "F6CD8E0C6424F88DD6494EB80BD8388A83A76235",
+      "bytes": 1949,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "GRAY1.png",
+      "sha1": "7543C7939E703EBA2332809AE44BE89D435D74E4",
+      "bytes": 3200,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "GRAY2.png",
+      "sha1": "292BCAA61DA9BBE814721E1CFF6AE2A6E5D8C42B",
+      "bytes": 1239,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        16,
+        128
+      ]
+    },
+    {
+      "file": "GRAY4.png",
+      "sha1": "D8CA4A38BE5D29D0BBF6570E852907D47FDF736A",
+      "bytes": 4847,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "GRAY7.png",
+      "sha1": "D6E33452C276DA033ACD8AB5163E56E53271EEB3",
+      "bytes": 3047,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "GRDGLW.png",
+      "sha1": "7BE09A4438C04983094B88E1A5B25F4A2B4F3520",
+      "bytes": 9691,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "GRNYWAL.png",
+      "sha1": "98ECB295623B887B707B481992F24977A333AA60",
+      "bytes": 7769,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "GROUND.png",
+      "sha1": "4C4F740C5F03A467B930E0337F983251AAE633F6",
+      "bytes": 8166,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "GRSSA.png",
+      "sha1": "D122327AA86DEF4C358C89B2D28F57A3D4D34947",
+      "bytes": 5379,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "GRTGRSS.png",
+      "sha1": "038A37305A6AFB664F70D070E172520485066150",
+      "bytes": 9280,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "GRTVIN.png",
+      "sha1": "F04FABA38D6FBDBFA81F6EDBCCA2AEB50D5D6B27",
+      "bytes": 9326,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        126
+      ]
+    },
+    {
+      "file": "GRYSTN.png",
+      "sha1": "1023C8DABAE2ABD1CC42C4E2690AF08DC10D636B",
+      "bytes": 8569,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "GSTONE1.png",
+      "sha1": "37CD4C9B6D1137E26F36BE55EE4A9C916CE3D49A",
+      "bytes": 2979,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "HEART_1.png",
+      "sha1": "13F0D94BE86E2C4F14F5ABCE89FAF4F9B9545614",
+      "bytes": 1205,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        38,
+        37
+      ]
+    },
+    {
+      "file": "HEART_2.png",
+      "sha1": "220A4DEF6A4F9A45F298D3BA8440FA80E3AD1C44",
+      "bytes": 1147,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        38,
+        37
+      ]
+    },
+    {
+      "file": "HLYGY.png",
+      "sha1": "07DB0279A96A5BFBA7E4687FCCF0D611C1D80EDE",
+      "bytes": 8127,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "HLYGY2.png",
+      "sha1": "FA7F72CBAF0CA20244E5AD0F95E6636C19766B3A",
+      "bytes": 7672,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "HLYHED.png",
+      "sha1": "95A3241656E07C47D98BFA4D2F7DD8433AB8BEE5",
+      "bytes": 8041,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "HOLD.png",
+      "sha1": "FA3936B8F7F880F0EFB9C89FB1771E94A8F83EAA",
+      "bytes": 7298,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "Ice1.png",
+      "sha1": "F3F7A49E84A1B2A3426EFB2FDFECE7A3E029965A",
+      "bytes": 2109,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "ICKWALL2.png",
+      "sha1": "547F23928AD8D3660DD492F083481BF14EDE9C66",
+      "bytes": 952,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        16,
+        8
+      ]
+    },
+    {
+      "file": "IICON_1.png",
+      "sha1": "01F89FD0804E9FC1467CAFC737A935774B75945D",
+      "bytes": 1033,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        13,
+        17
+      ]
+    },
+    {
+      "file": "IICON_2.png",
+      "sha1": "31599F4796972D8D1636D0AFBD617C692D80D6D5",
+      "bytes": 1033,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        13,
+        16
+      ]
+    },
+    {
+      "file": "IICON_3.png",
+      "sha1": "F73A085CB2D19C635D5DF09ED29D87E3188D5F4E",
+      "bytes": 1028,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        13,
+        16
+      ]
+    },
+    {
+      "file": "IICON_4.png",
+      "sha1": "FB206E21C3D5F8319EF9E3974F95500D5BD7192C",
+      "bytes": 1032,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        13,
+        16
+      ]
+    },
+    {
+      "file": "IICON_5.png",
+      "sha1": "9103D75ACC93E09E6BA0E8918F5B65D4A4C02CF0",
+      "bytes": 1033,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        13,
+        16
+      ]
+    },
+    {
+      "file": "IICON_6.png",
+      "sha1": "7C3F52D35946A07AC9334DD6F57AA92C3A6E4296",
+      "bytes": 1030,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        13,
+        16
+      ]
+    },
+    {
+      "file": "LAVA1.png",
+      "sha1": "AB374DEF95563B0B5312D81B2D21F34DFDBDAA1A",
+      "bytes": 1449,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "LAVA2.png",
+      "sha1": "CE14954CADD565B2502E9C161FBDB3A405BC0646",
+      "bytes": 1828,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "LAVAL.png",
+      "sha1": "2D78D9CCED6695C4C7F87A01C6BB575072946EA7",
+      "bytes": 8130,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "LAVFLR.png",
+      "sha1": "E92370577A3659D5F6BD95CB1EDBD77DF123E7E0",
+      "bytes": 4842,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "LAVWAL.png",
+      "sha1": "0B518B468CF25239E02674FDAC60387B7766E9C1",
+      "bytes": 8092,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "LAWN1.png",
+      "sha1": "F66EB9EA6ABAEBDF46F9F6D4846E66D8F8903334",
+      "bytes": 19495,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "LAWN2.png",
+      "sha1": "B2237D72317C34CAAC0E79FA0F0D07E2DEC1D0F8",
+      "bytes": 15908,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "LAWN3.png",
+      "sha1": "A276802142534E27C1B6A53F3390E2DF8783936A",
+      "bytes": 10883,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "LITE2.png",
+      "sha1": "4DD5DA629D16CBFF5F3CE8ECF631894E1E9EEF22",
+      "bytes": 6708,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "LYNHD.png",
+      "sha1": "B3002AE250B7A13F3DE0726290A43D2AC07B4994",
+      "bytes": 10474,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "M.png",
+      "sha1": "5414A40651C533376EB74D14A8C8C0A4DECC002C",
+      "bytes": 18237,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "MARBL01.png",
+      "sha1": "B0F6DA705BE44E1714BEDCE7921707147BFE1EB4",
+      "bytes": 3226,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "MARBL02.png",
+      "sha1": "1AB54C4B1F96259C1B1783456A0F30A0DF387BBE",
+      "bytes": 2544,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "MARBLE2.png",
+      "sha1": "18B935EAC567F59B999E137472464FB99D61ECB8",
+      "bytes": 1753,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "MARBLE3.png",
+      "sha1": "363D9E57A3C03B6A43C16CBC31E26F234A4F9AD6",
+      "bytes": 1802,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "ME.png",
+      "sha1": "8BF27E0B17BBB5F764818694E9CD3410EF703FBB",
+      "bytes": 4555,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "ME2.png",
+      "sha1": "78AD3D775F4158394FE174D00A2CE05BADC78759",
+      "bytes": 6479,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "METDOR.png",
+      "sha1": "0747F382B7963D2CACAE011E7B8C03683D9ECCD0",
+      "bytes": 7292,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "MFLR8_2.png",
+      "sha1": "37CD4C9B6D1137E26F36BE55EE4A9C916CE3D49A",
+      "bytes": 2979,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "MIKEDOOR.png",
+      "sha1": "59C7818FEA90506D44BBDE31E69E81FFF198299B",
+      "bytes": 5978,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "MONOLITH.png",
+      "sha1": "082D066F3378DF7C0F8CC328A7DC7DAEB4A6535C",
+      "bytes": 994,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "MOUTDR1.png",
+      "sha1": "161F9D70BB97EA4CC570727E2A8A18EF5C200D9D",
+      "bytes": 8281,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "MOUTDR2.png",
+      "sha1": "FE3EC33368A042D09046030133000AF206221A66",
+      "bytes": 7316,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "MOUTDR3.png",
+      "sha1": "B1AAB3789CE795CC16D68F7D8D01CA0AF3285027",
+      "bytes": 5903,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "MRBL1.png",
+      "sha1": "803E39AB33DF3DC67D53F238251D0F1B956FBB83",
+      "bytes": 5137,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "MRP16.png",
+      "sha1": "5414A40651C533376EB74D14A8C8C0A4DECC002C",
+      "bytes": 18237,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "MSSTIL.png",
+      "sha1": "EFB4D147BBBE3963FEB4046F34F0DF1ED18B03BE",
+      "bytes": 2415,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "MSSWAL.png",
+      "sha1": "A2808ACC9B0A5BB79F8B33706BAF648F3C71EC34",
+      "bytes": 2627,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "MTLSTN.png",
+      "sha1": "0E66D3D3EF6457000D116F765DBF4B2D44F2170F",
+      "bytes": 6052,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "MUCHO.png",
+      "sha1": "4A937861DFB8F40882AAF8A7F4EE6487E1C200FC",
+      "bytes": 11512,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "MURAL1A.png",
+      "sha1": "DFB6E640A9B4430E572474EB6CBF6CC2948B42A9",
+      "bytes": 13427,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        256
+      ]
+    },
+    {
+      "file": "MURAL2A.png",
+      "sha1": "94E057DBCFB0D918B4654F7411EB84C363249732",
+      "bytes": 14510,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        256
+      ]
+    },
+    {
+      "file": "MURAL3A.png",
+      "sha1": "B9415D804FA7C421971395E131C59437E9386798",
+      "bytes": 14032,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        256
+      ]
+    },
+    {
+      "file": "NFTYDOR.png",
+      "sha1": "334096AA3817B82C4C35D57BE0B40F6FED656C92",
+      "bytes": 5866,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "NFTYWAL.png",
+      "sha1": "C62722DDD7E8F1E15DE3E34D9724EF09305BA1A5",
+      "bytes": 6644,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "NUCEL.png",
+      "sha1": "239B5F73882AC46D02D822E9EDBA1C3D9C068F54",
+      "bytes": 4854,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "NUTHWAL.png",
+      "sha1": "1202DE307923DDCBF7BB09E7CE8F01343A38A48B",
+      "bytes": 6407,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "NUTHWAL2.png",
+      "sha1": "BFE7062ACBCEB0CECD2EA1F9C80A5F5AD9B13492",
+      "bytes": 9191,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "OFCOLR01.png",
+      "sha1": "E91BC342913DABC98F70C70C3DF1DF9618706251",
+      "bytes": 2118,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "OFCOLR02.png",
+      "sha1": "931136FC0F484F3D1A0FB1F92C3952996886D033",
+      "bytes": 2032,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "OFCOLR03.png",
+      "sha1": "605461BAFE29AB01D4258E451BC4659E742A1263",
+      "bytes": 1842,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "PIZWAL.png",
+      "sha1": "CCBB5ED4A1C878CB47A7CBD7C4BDE888878DB050",
+      "bytes": 7026,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "PLNK.png",
+      "sha1": "FDC4D4E2FBAE1D93CBE503B7A49688DA23972347",
+      "bytes": 6072,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "POSHCLYN.png",
+      "sha1": "44A708E3B7FFFAEF2C5B4CA709D419D8F2DDE943",
+      "bytes": 8248,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "POSHFLOR.png",
+      "sha1": "5E2ECBE905E69052F39D126E781D8B684F81C413",
+      "bytes": 5800,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "PULPIT1.png",
+      "sha1": "1D431713D74D40F8C1EA67DF12C0CAE53ACDB59E",
+      "bytes": 4119,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "PULPIT2.png",
+      "sha1": "4C852C34BDA45F6548A84AB8BE4BCF70484C3E3A",
+      "bytes": 4659,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "PUSS.png",
+      "sha1": "5A87E539D2B07A0CC726F1097DA8668981F97D1D",
+      "bytes": 2471,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "RSTFNK.png",
+      "sha1": "B8150AB5611BF619F0021B1845CCAEFB2DD5FEB4",
+      "bytes": 2225,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "RSTTIL.png",
+      "sha1": "3E9480C319B72A957B0EE8FECBBD8AC52DC747F4",
+      "bytes": 2101,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "RSTTIL2.png",
+      "sha1": "82CC3B29A45B06F109992E990C2837395498C072",
+      "bytes": 2235,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "SCLWAL.png",
+      "sha1": "2B2D592F5A2D0217A80C423FBD08CB75F68A5ABF",
+      "bytes": 14227,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "SCLWAL2.png",
+      "sha1": "7EBF25F8CB524E6D3E670AD92ED659A53F4DB53D",
+      "bytes": 14978,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "SCRTWAL.png",
+      "sha1": "2F6F785EA2949BE52D3F23DF9EDBFA5F8D89A451",
+      "bytes": 5975,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "SKUL.png",
+      "sha1": "0F6147DAA0063713FC92AA6A6BD2B42A174E1FAB",
+      "bytes": 7516,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "SKYBLUE.png",
+      "sha1": "192F88B7477C8FE14D6D48F8F94D7DEE82DC607A",
+      "bytes": 29365,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        1024,
+        256
+      ]
+    },
+    {
+      "file": "SKYBROWN.png",
+      "sha1": "7D0DF60224A30C75ABDB7875C32C23445F7C6149",
+      "bytes": 42893,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYBROWN.png'"
+    },
+    {
+      "file": "SKYDARKB.png",
+      "sha1": "A48D91FD77B94CFE9B1C13707F532172FD2394A0",
+      "bytes": 40797,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYDARKB.png'"
+    },
+    {
+      "file": "SKYGRAY.png",
+      "sha1": "D5E99CD737BCF4085D0DE77E305CD09C8F424A5C",
+      "bytes": 35357,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYGRAY.png'"
+    },
+    {
+      "file": "SKYLINE.png",
+      "sha1": "2986A970DBB6D31A22D0136218CC6314C71FC6F2",
+      "bytes": 3886,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYLINE.png'"
+    },
+    {
+      "file": "SKYLINE2.png",
+      "sha1": "2DAFDF7CC17AF6CE5D0FC6D989BDFDAC58EC6383",
+      "bytes": 3095,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYLINE2.png'"
+    },
+    {
+      "file": "SKYMOON.png",
+      "sha1": "A1B6CBD5331C8B394CFA1453147594C3089CBA7A",
+      "bytes": 24442,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYMOON.png'"
+    },
+    {
+      "file": "SKYORANG.png",
+      "sha1": "D4D0AA721A7D27200C9B21763D57FCB1DE4258CD",
+      "bytes": 41150,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYORANG.png'"
+    },
+    {
+      "file": "SKYPURPL.png",
+      "sha1": "DBF0614894037DDB9D2075C4ADDAEA05E0635EAF",
+      "bytes": 19859,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYPURPL.png'"
+    },
+    {
+      "file": "SKYRED.png",
+      "sha1": "8CC7050CC18276EBFC07F418F5F139E3FF759259",
+      "bytes": 52358,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYRED.png'"
+    },
+    {
+      "file": "SKYYELLO.png",
+      "sha1": "020902807E0D64435DAECD000A38DFDDA58532BD",
+      "bytes": 61228,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\SKYYELLO.png'"
+    },
+    {
+      "file": "Snow1.png",
+      "sha1": "99BFDE449639B976FE43008435A85BAFA46774DC",
+      "bytes": 2960,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "SPEW.png",
+      "sha1": "52D9C8C39F0115C24863554032A322002D92136C",
+      "bytes": 4648,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "SPEW2.png",
+      "sha1": "C7A459579178F5BB537E8916A81A2C7792DE5269",
+      "bytes": 4703,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "SPNGWAL.png",
+      "sha1": "83E6B909685B643CC2F06AE8466408DD4A5E1182",
+      "bytes": 5046,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "SPPRTSTN.png",
+      "sha1": "27DC0A9B7C2AEA4E1A9DFD84D45AD21E3163AA0A",
+      "bytes": 10455,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "SPTTIL.png",
+      "sha1": "F17CC5C89488B4DB3281449407E15C0F0494A8B4",
+      "bytes": 1974,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "STAINWAL.png",
+      "sha1": "9EA696D4B3374815520FCBE6E840F9A39D22FC15",
+      "bytes": 9658,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "STONE04.png",
+      "sha1": "1880BAC042D3E7289198EE8099373D5E6C0506ED",
+      "bytes": 2618,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "STONE05.png",
+      "sha1": "6209644B884FB63F03DBE7945340AC58B184EDB8",
+      "bytes": 2542,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "STONE2.png",
+      "sha1": "AA0F606D0185C79F4AFC5C059A0F6CB826777970",
+      "bytes": 2385,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "STONEM.png",
+      "sha1": "FBCABB45B170CE4AD566B211D9B8D89820A8FAD5",
+      "bytes": 2051,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "STONEWL2.png",
+      "sha1": "FB1B8A6A2F74626186885F3E435A62E62880610A",
+      "bytes": 2145,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "STONEWL3.png",
+      "sha1": "BCDC0E8F7E3336A6D85DC5509958F0A37B78253C",
+      "bytes": 2511,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "STRNGDR.png",
+      "sha1": "9CBF74BC7D4A708E005E7B689D18B23ADCB227CF",
+      "bytes": 8703,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "STRNWAL.png",
+      "sha1": "3C761AC301545EE5AA2FC8632522A42EF2950BEC",
+      "bytes": 8399,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "STUCCO05.png",
+      "sha1": "8CFAB7994D942E98EA1DC0FB501BF4B85507202E",
+      "bytes": 3025,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "SW2BRN1.png",
+      "sha1": "941421BA5A81C9B5DB4482F3C074E45E156D8787",
+      "bytes": 1307,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "SW2BRN2.png",
+      "sha1": "8DA175A3AA599E6C76E09A814B85496665AD7D3F",
+      "bytes": 1293,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "SWIT1D.png",
+      "sha1": "2A834D61127C429367FBB82BCAD86552A927D4A3",
+      "bytes": 2487,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "SWIT1U.png",
+      "sha1": "A1E8DE498D241F31CDCDCA193836AB3FA224656C",
+      "bytes": 2504,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T00100.png",
+      "sha1": "00C3D76E25FE16D091CF78F6AAFDAAE9EAECF54A",
+      "bytes": 3543,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        128
+      ]
+    },
+    {
+      "file": "T00101.png",
+      "sha1": "4FDE15EBECECB961C5D270CE8EF1226357842165",
+      "bytes": 7808,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00102.png",
+      "sha1": "ACAA7D5A30963458B22D21C558282F0A6F452981",
+      "bytes": 10889,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00103.png",
+      "sha1": "935C6A7CA750566DA2DD7DA87C18F4C7BBF69896",
+      "bytes": 5937,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00104.png",
+      "sha1": "8BDA306612264CAAD490CBD67C2A48503439EC5C",
+      "bytes": 7733,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00105.png",
+      "sha1": "33332C2223FEF51EF891FFB997DC78E598CFE107",
+      "bytes": 5478,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00106.png",
+      "sha1": "8A932C8A00D0FCC46B91F06F219F45BA7E775AD8",
+      "bytes": 6183,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00107.png",
+      "sha1": "1746FB85C0B7679689486B38A7DDC55EE6B580D2",
+      "bytes": 4576,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00108.png",
+      "sha1": "6A979EE1963D97646497191E49743E62A5285C93",
+      "bytes": 7128,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00109.png",
+      "sha1": "C5C1CDED7E4DF2B4118E2CE8BF4A71F83ECA3FA9",
+      "bytes": 8274,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00110.png",
+      "sha1": "4C056DD523FDC528567D6D43B53EC4308EFFBD7E",
+      "bytes": 4855,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00111.png",
+      "sha1": "88B0C8FEC743530A7D70084021B1045BE19737A3",
+      "bytes": 8422,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00112.png",
+      "sha1": "411191F55F5327D1700796315E671C583B42DB31",
+      "bytes": 6859,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00113.png",
+      "sha1": "A81B4A7FBB6D3DEE06DED278B379A5D42D740D85",
+      "bytes": 7686,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00114.png",
+      "sha1": "3C007F447919AC03714351E060AD17B119AC79D6",
+      "bytes": 7444,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00115.png",
+      "sha1": "A02C9CC407BB5FCE093ECAD974E1F4868969376C",
+      "bytes": 10790,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00116.png",
+      "sha1": "AD94217B8A576737DB210E57C2CCFDFEADC6BEC7",
+      "bytes": 10113,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00117.png",
+      "sha1": "9D65B1F5275FED8787488288BEDECF61147EAB28",
+      "bytes": 10648,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00118.png",
+      "sha1": "B46CBCDF8B62C2BD226101C1B38BF14218379814",
+      "bytes": 8044,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00119.png",
+      "sha1": "A2250E4CD15CEC79FE3412806641585BCF354E4E",
+      "bytes": 10072,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00120.png",
+      "sha1": "A2250E4CD15CEC79FE3412806641585BCF354E4E",
+      "bytes": 10072,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00121.png",
+      "sha1": "CA73672C15315B522BEAE818F0B812E6063564C0",
+      "bytes": 8916,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00122.png",
+      "sha1": "CEBC704E8A880B64C3C97F36F02C569680CF5B4E",
+      "bytes": 9724,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00123.png",
+      "sha1": "7C51B3D29AD1E2776907EC108C646768BEFB9BCD",
+      "bytes": 8905,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00124.png",
+      "sha1": "1FD20D2E571385AC1F7FC5223A51EA63FF784809",
+      "bytes": 6795,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00125.png",
+      "sha1": "C0DFDEC102722970A191BC113FA40544EF8A547F",
+      "bytes": 9157,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00126.png",
+      "sha1": "D09C218846CE3259E48F414FCF06E5B66F3E3B0E",
+      "bytes": 9564,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00127.png",
+      "sha1": "6D46A4E86F4E51E2F1BCFF65221D169896D85640",
+      "bytes": 10302,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00133.png",
+      "sha1": "263DBBB459D9FC11ED5AC90C34B5C4B3BD04F314",
+      "bytes": 2389,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T00134.png",
+      "sha1": "9DAF7D728C5E612DDF1B6CC724758A2B88EFEF6C",
+      "bytes": 2711,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T00135.png",
+      "sha1": "5DD3FA4FC65B67986B42C1E1B5E09257042E3D0B",
+      "bytes": 2301,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T00136.png",
+      "sha1": "B95E55DD738A1276466FC159287C6947EBA008AF",
+      "bytes": 2515,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T00137.png",
+      "sha1": "F726688768532EA262EB743E97CEE3E33199565F",
+      "bytes": 2607,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T00138.png",
+      "sha1": "DA0D1BA4D767DF7680F824CA416D6130E0BD7745",
+      "bytes": 2333,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T00139.png",
+      "sha1": "AA273BD73E7212D33298C0503356BD9870133564",
+      "bytes": 2332,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T00140.png",
+      "sha1": "76571FD3634B99F2D4A3544C579E0907159D234B",
+      "bytes": 2179,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T00141.png",
+      "sha1": "6986B11C3D23AA04EEAD2CA60E6A48A4E35EC3F0",
+      "bytes": 2175,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T00142.png",
+      "sha1": "63C9F2AB2478A751B329726EDD4C3EE374348016",
+      "bytes": 1946,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T00143.png",
+      "sha1": "E3E81776102CD3CDDF2C204E3200362D0B737BD7",
+      "bytes": 2049,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T00144.png",
+      "sha1": "EAD0236E8DF2F274C9D36F480EC71C2BDD6023AA",
+      "bytes": 2407,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T00145.png",
+      "sha1": "EE7AFB8C42B7455E8831B936DA443F66A79CCCEB",
+      "bytes": 5851,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T00146.png",
+      "sha1": "E958FE540C66E8B581EFD66A2884A9769A8318DE",
+      "bytes": 5326,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T1.png",
+      "sha1": "FBD7C7D25629016DB54D049E65A95A2B0E0B9DF8",
+      "bytes": 3564,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T10.png",
+      "sha1": "5BB9CAACA61386C1B0C11A686627FEAB44E4CB71",
+      "bytes": 3377,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T11.png",
+      "sha1": "9FDC77B38222A2B758A6639EBAE58B1354817BFB",
+      "bytes": 2875,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T12.png",
+      "sha1": "891BDC61CDDCD21DFA84BEAA790892BE2FADBDF4",
+      "bytes": 2365,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T13.png",
+      "sha1": "4B3AA124B8DD22B356C0ACD929AD9E7999269EA5",
+      "bytes": 3436,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T14.png",
+      "sha1": "CD58E94F971014F3E772ADD8F2136BED3D3BC9CF",
+      "bytes": 1773,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T15.png",
+      "sha1": "2E79D14ACD2D62E62055CA61AB0D194A81C6DB6A",
+      "bytes": 3422,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T16.png",
+      "sha1": "CC2E2FA5FBD6DA4F29745453BE7F3E3E8391ECFB",
+      "bytes": 2817,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T17.png",
+      "sha1": "C7CE7A20DDBF4C77AF8A979BBF21782480112CC6",
+      "bytes": 2153,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T18.png",
+      "sha1": "17621A2A70E6703DC49F62E8EAE079A9ADBC3732",
+      "bytes": 2722,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T19.png",
+      "sha1": "C0618DDD90B5C3991C17C46FE5FD6930D4CEA62B",
+      "bytes": 2458,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T2.png",
+      "sha1": "4B9BA2EB3ACB4B56F7EE0FD6EF21965B0466CC31",
+      "bytes": 3618,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T20.png",
+      "sha1": "620E24383835D15BB44CCF79A26F53CE43F966CC",
+      "bytes": 1947,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T21.png",
+      "sha1": "EB089B0A131AD69B3E4A3CDD15CA474C241562D7",
+      "bytes": 3338,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T22.png",
+      "sha1": "9F63C7706328A0BE3F202DB1B1DD54C8BE3BFA1A",
+      "bytes": 3031,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T23.png",
+      "sha1": "1538FBC8125C2527FFE0901599BCA5D2682E0130",
+      "bytes": 2330,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T24.png",
+      "sha1": "C3895D66F301D7DFD84E46E82264FD7335C8EA76",
+      "bytes": 2605,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T25.png",
+      "sha1": "16AC459EE02821B4AC0BD04CF1353EDFDC8AF5AF",
+      "bytes": 3157,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T26.png",
+      "sha1": "6F195EAEFF192E9AB4F8CE5BBBAB4800C5D8016C",
+      "bytes": 3275,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T27.png",
+      "sha1": "73FE073AE482969C4FCF0B56A89D722DAAA4F55D",
+      "bytes": 2954,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T28.png",
+      "sha1": "3E3C523E30871DD374781075C1AAFC4D755B6FBB",
+      "bytes": 2292,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T29.png",
+      "sha1": "D0D784A3E9BF94975341FB4FA879DFC51F86B86B",
+      "bytes": 1620,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T3.png",
+      "sha1": "724478B772115677D193B189A7D216A6449E7182",
+      "bytes": 3240,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T30.png",
+      "sha1": "E29331CE16AE9CCF768280F71DD226975251CE22",
+      "bytes": 1985,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T31.png",
+      "sha1": "649F7DD2C511B2AE458760C77CE0E250FAEB982F",
+      "bytes": 2302,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T32.png",
+      "sha1": "2052C5F4A701A22526DF468230D8761832EA0EF8",
+      "bytes": 2288,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T33.png",
+      "sha1": "9A22AA91E135BA3BF8DE38845047E53A94EC7F53",
+      "bytes": 2122,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T34.png",
+      "sha1": "39C7827D6DB4454C55A44F37038257DDA1E68FC1",
+      "bytes": 2582,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T35.png",
+      "sha1": "7DA73482927A27E7FE2F7636C7AA9D634D020E2E",
+      "bytes": 2536,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T36.png",
+      "sha1": "2BDE86227AC69A67AF6B261E67EC0F1DBE018C49",
+      "bytes": 2725,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T37.png",
+      "sha1": "F9C12FD5B20DB6B67D2427B2FB5A1255C43D6502",
+      "bytes": 2683,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T38.png",
+      "sha1": "EED912692F13E0103490C598C770E415A965E330",
+      "bytes": 1732,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T39.png",
+      "sha1": "20098E342EF27D11D552C1319F9476A74EE8375C",
+      "bytes": 2181,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T4.png",
+      "sha1": "CAEC1BAF43F8C654DA9042E9E98DA2F108E10911",
+      "bytes": 2041,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T40.png",
+      "sha1": "4F3795C335507BE4BE2091544CF29F0728AC95CA",
+      "bytes": 3419,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T41.png",
+      "sha1": "E81253B31C1E559A1BFDEB7F8685C4E3DB4C8F7E",
+      "bytes": 2007,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T42.png",
+      "sha1": "F727147C9080B76412736AEC69FA74059481F9E4",
+      "bytes": 2053,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T43.png",
+      "sha1": "F55F2A2A1A3AC38C8AF6468C5DEC32F7FE8C7078",
+      "bytes": 3008,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T44.png",
+      "sha1": "9FC2B2E46E567943DD8B288579CA415CA949D8C6",
+      "bytes": 3242,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T45.png",
+      "sha1": "1055DD36CD513BD9BE9F52BAB60177D49A597513",
+      "bytes": 2924,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T46.png",
+      "sha1": "F148462FD224F509EE5F1872A7D787BDBB323DA6",
+      "bytes": 2492,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T47.png",
+      "sha1": "B44941AE940E95CF2F6727A19FB9CFCFEDB0E3AF",
+      "bytes": 3104,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T48.png",
+      "sha1": "84D0D6E591020D4DAE3A2E890208BE139C15E922",
+      "bytes": 3445,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T49.png",
+      "sha1": "63DEBFCCCFED491304AE3EBB1D93E2BA20D624AC",
+      "bytes": 3178,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T5.png",
+      "sha1": "8CE81B24E9DFB67658E1D67033B80317A89D310E",
+      "bytes": 3044,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T50.png",
+      "sha1": "0BFF848EB7AD8DFCDC6B97B3B6DB8484E2A06F90",
+      "bytes": 3310,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T51.png",
+      "sha1": "882672BF4CF5764109D794459BF7150662FB1AE4",
+      "bytes": 3249,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T52.png",
+      "sha1": "54BFD96ADB43B1734916D0250398A00F9DEC533F",
+      "bytes": 1555,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T53.png",
+      "sha1": "28F3FA70B8536398E86C03E33B2F87BCE79B4E1F",
+      "bytes": 2670,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T54.png",
+      "sha1": "5427CA5879B6897F55F6CC87AD3C5E75D1A37025",
+      "bytes": 3023,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T55.png",
+      "sha1": "9A1FE8EBCA57E9255C670E3D58FB6E0FE01CF5EB",
+      "bytes": 2910,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T56.png",
+      "sha1": "00C69EF40A61C4820DAB49CB815CB7661D6EC54D",
+      "bytes": 2711,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T57.png",
+      "sha1": "093DE561C328881CFE3E758839E9305DFA346B2A",
+      "bytes": 3015,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T58.png",
+      "sha1": "C77A75717C40AF58375C4ADCAB4ABFABD7277B3F",
+      "bytes": 3059,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T59.png",
+      "sha1": "8ACD62E392E61791AD5C15B692B3FEB089499CCC",
+      "bytes": 2649,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T6.png",
+      "sha1": "B4BA5C77EAFFC0A6CBCF3C87D86C2BBE140FA561",
+      "bytes": 2119,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T60.png",
+      "sha1": "78B8C7BF6F14D4E407C6EE3F0311DB8B267234AC",
+      "bytes": 7382,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T61.png",
+      "sha1": "228F427E93A3C9DC601B0A695398019E81098F91",
+      "bytes": 2320,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T62.png",
+      "sha1": "E5468A5A4E928FC93C5BDE7ADB494DAFA2804184",
+      "bytes": 2557,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T63.png",
+      "sha1": "896EBF4DC03522F06274F72E4F2484B384F94EC0",
+      "bytes": 2874,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T64.png",
+      "sha1": "896EBF4DC03522F06274F72E4F2484B384F94EC0",
+      "bytes": 2874,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T65.png",
+      "sha1": "3E69540E4188D403DA5A210915CEA66A5B5562B0",
+      "bytes": 5298,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T66.png",
+      "sha1": "FBE6D9B2593912CE1960B9C9CF25D54B50E54785",
+      "bytes": 7744,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T67.png",
+      "sha1": "BFF011B3D0F13E25B3F430BB5194D287E983AD9A",
+      "bytes": 9680,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T68.png",
+      "sha1": "3E83A9558AD5CD24ECD86C3A4502D6AFA26341E6",
+      "bytes": 8448,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T69.png",
+      "sha1": "26D55BE0E8E56643DAA881EDA6B2900E13589140",
+      "bytes": 9760,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T7.png",
+      "sha1": "B0CBC457F8291CABB4C47CACBD78AE5F5C5026B2",
+      "bytes": 3593,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T70.png",
+      "sha1": "93CAE7DE82EC36295E99BFBB730BA739073655A3",
+      "bytes": 9142,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T71.png",
+      "sha1": "4DCDD878541EBAB4E24D3599B506D20642F6C26A",
+      "bytes": 9438,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T72.png",
+      "sha1": "ACF615EB45CCCC7BD9AF79BAFF02337E3D24ACB8",
+      "bytes": 11426,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T73.png",
+      "sha1": "425CF455F60503D84D00013922B7EBB98425B251",
+      "bytes": 3678,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T74.png",
+      "sha1": "DAE1A25171409716034A1E1BC3A60DEC95702552",
+      "bytes": 1940,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T75.png",
+      "sha1": "25C70299DCFB216C1E63174EFF1574E7652B4173",
+      "bytes": 8386,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "T8.png",
+      "sha1": "0E676D6605F198B40A6A145B5EAF8F1C036ED427",
+      "bytes": 3489,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "T9.png",
+      "sha1": "AEAE0E3550DB2E153D89CE698662F534B81C045C",
+      "bytes": 2970,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "TALKBLOCK.png",
+      "sha1": "1178355DC3C4A536841B805F0D8936D4ABB70ED1",
+      "bytes": 2415,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        43,
+        98
+      ]
+    },
+    {
+      "file": "TILE1.png",
+      "sha1": "4EDB381671B750D6BEF4A994FCEAAF7B71017E42",
+      "bytes": 8372,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "TILE1LIP.png",
+      "sha1": "3C5C7FD43B95CAFAC7A6B4BD9B00398357023C4B",
+      "bytes": 2326,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        32
+      ]
+    },
+    {
+      "file": "TILE2.png",
+      "sha1": "B822BEC3CF6DD5C592DA83B4C8725085E42148C0",
+      "bytes": 6219,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "TILE3.png",
+      "sha1": "CB1D19C8C8202D63ABF6196E9C71D32A17F1C7AA",
+      "bytes": 7346,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "TILE3A.png",
+      "sha1": "4DA455022A1DC89DAF71E265E79A4298A2973B48",
+      "bytes": 6634,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "TILE4.png",
+      "sha1": "D83429E8DD109165DEF9C19D09A60183902950D9",
+      "bytes": 6267,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "TILE5.png",
+      "sha1": "09E288E30C014CF71AB7D94DEE8ED3107367833A",
+      "bytes": 8246,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "TILE6.png",
+      "sha1": "2B43A0450A877AAE9C0DD95E127762D3FF71303F",
+      "bytes": 10097,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "TLS6.png",
+      "sha1": "BF29AC1A106BE7EB75FC1DC20A03E96E208F0C7E",
+      "bytes": 2832,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\TLS6.png'"
+    },
+    {
+      "file": "TOMB.png",
+      "sha1": "45271CE811EE870872BBDEA8D4FCAA653E68C0C1",
+      "bytes": 2376,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "TOMB1.png",
+      "sha1": "F28F722EC06990BFA133CD5BDC8B7516283BD90A",
+      "bytes": 1712,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        32,
+        64
+      ]
+    },
+    {
+      "file": "TOMB2.png",
+      "sha1": "14F54F5535736930FABCD93F1D79F29BE66AFC0C",
+      "bytes": 1726,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        32,
+        64
+      ]
+    },
+    {
+      "file": "TOMB3.png",
+      "sha1": "ADDE24F3140C7CFC1A273ED326D88FD02D406FAB",
+      "bytes": 1694,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        32,
+        64
+      ]
+    },
+    {
+      "file": "TOMB4.png",
+      "sha1": "F08F7E95F8F5863785BB0AA48DE7890DAEAF8BA6",
+      "bytes": 1696,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        32,
+        64
+      ]
+    },
+    {
+      "file": "TOMB5.png",
+      "sha1": "FEA6CA321C45D3557529CE1E3C6A4B884EEAB302",
+      "bytes": 1665,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        32,
+        64
+      ]
+    },
+    {
+      "file": "TOMB6.png",
+      "sha1": "B1BE0D7E29F30532C8F495F12E7DE9C3DCE6F961",
+      "bytes": 1707,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        32,
+        64
+      ]
+    },
+    {
+      "file": "TOOMFLR1.png",
+      "sha1": "7714851E60B0778C6FAEC31DD6054127A5A2B18C",
+      "bytes": 14528,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "TREEZ.png",
+      "sha1": "CCABB29488A4B6A41F076DEEDA0F61327416DC99",
+      "bytes": 15243,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "TRPWTR01.png",
+      "sha1": "E56133B959B35F5764C456CAAEDD22C4B65B9691",
+      "bytes": 2185,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "TRPWTR02.png",
+      "sha1": "2FF962A0F40C2EC2DC0E3769BECE9C2DDFE212C0",
+      "bytes": 2247,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "TRPWTR03.png",
+      "sha1": "86325B5FDB81AE210B4143FCFF5EC362C2A1D6D0",
+      "bytes": 2159,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "TRPWTR04.png",
+      "sha1": "2101AAB12B9B5C3FD8FB2AEAFCFA8C530BE96D36",
+      "bytes": 2163,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "TRPWTR05.png",
+      "sha1": "B59B51513F4CBB9C93B098362B47111B0A9DC92C",
+      "bytes": 2158,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "TSLATE02.png",
+      "sha1": "84D781652E44753156A332320835985B45B26691",
+      "bytes": 2110,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "TSTONE02.png",
+      "sha1": "812CD4FE3FD91EF919259011F76F067DFA82F791",
+      "bytes": 2382,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "TUNNL1.png",
+      "sha1": "D06BC688B017253D2E669690A16850CB32158CFA",
+      "bytes": 7089,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "TUNNL2.png",
+      "sha1": "6DDB190141B950EC72E21A73405609C2B337BF55",
+      "bytes": 8555,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "TUNNL3.png",
+      "sha1": "DB879ED7802F3F062D0D5DBAE757A1CD2DEEFBF6",
+      "bytes": 13676,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "TUNNL4.png",
+      "sha1": "7071595481B59146A1D47A2F1618168A83C0B5B8",
+      "bytes": 7769,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "UPARROW.png",
+      "sha1": "0FD739BFE41AD9F3C5DFC427AF95A77961B98E6E",
+      "bytes": 8013,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "UR.png",
+      "sha1": "E65D1CBE6026EF6D83EA07E08D9E1325371150BC",
+      "bytes": 9641,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "URMAJ.png",
+      "sha1": "F59ED0B67B5BF159CC9F9A58F52ADA2404C20F5C",
+      "bytes": 7513,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "VARIOUS.png",
+      "sha1": "87AFBEE88457E5A2B89381E6FB9F5BFDAB5A7D81",
+      "bytes": 2540,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "VARWAL1.png",
+      "sha1": "00D9FCAC187DC5F24BB77B8D050F83806DC7E38B",
+      "bytes": 1898,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "VARWAL2.png",
+      "sha1": "AB9105CE421B5098E993907EB149C9BF52EA7AB3",
+      "bytes": 2071,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "VNEWAL.png",
+      "sha1": "C3BC8CE66F0BD8DBB51B601AA95A5DE2073E2C1B",
+      "bytes": 8783,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WAL72.png",
+      "sha1": "53D939A878E1A89BD933CADC66F8F2364A32C67F",
+      "bytes": 5336,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WALCEL.png",
+      "sha1": "497E03F517C09A175D939347C67623A6A56172F3",
+      "bytes": 3957,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WALDCO.png",
+      "sha1": "31B2EE3FB0A08F8891BFA939A86EE59BC19CB621",
+      "bytes": 5845,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WALDIP.png",
+      "sha1": "19F43887BB1EB1E23F6394315181D48286F91839",
+      "bytes": 4355,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WALDIP2.png",
+      "sha1": "14EF950B84A7CAD120936DD048ADD660C7841008",
+      "bytes": 3660,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WALFNK.png",
+      "sha1": "A51E2D0B317B0BCEEFCBBC72B5B8B03DD3BF4672",
+      "bytes": 5719,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WALINST.png",
+      "sha1": "0EED5FE575DD459184DB9C44E852ED7F786549F7",
+      "bytes": 6243,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WALINST2.png",
+      "sha1": "4C59F070E4FFD5A6E5A4553ABDF18B1CFE791AA2",
+      "bytes": 7213,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WALL1.png",
+      "sha1": "AE8789408A1029F2CF9D0406687512054C3FF087",
+      "bytes": 9261,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "WALL1001.png",
+      "sha1": "89FCCF4F50B25CC4DCFB080358A13323A15A0A40",
+      "bytes": 3021,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WALL1002.png",
+      "sha1": "6FE64EA71E85F5934CCCF9E52F7CFDA3228021D2",
+      "bytes": 2950,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WALL1003.png",
+      "sha1": "AFC52224C697C1338480495D52D541E98EBB1612",
+      "bytes": 2788,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WALL1004.png",
+      "sha1": "BC8904E5792E8BE6B28300BF048B1DFEC92F4714",
+      "bytes": 2674,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WALL1005.png",
+      "sha1": "C5E93EDB57FC43E283B46B6E4230D897972DA26B",
+      "bytes": 2295,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WALL1006.png",
+      "sha1": "2268645CE1683DB211CF7F1C5BF50AB08D6F8B54",
+      "bytes": 2806,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WALL1007.png",
+      "sha1": "7FB329E05563D99C605B0F7DC606291338CFE56E",
+      "bytes": 2699,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WALL1008.png",
+      "sha1": "73BCE5FF0C5B8B1475C4A2346A3ADC20EC887EE9",
+      "bytes": 3055,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WALL3.png",
+      "sha1": "734911BE2516EE4D3E33A28ABCEC7579C8F2AB59",
+      "bytes": 17537,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "WALL4.png",
+      "sha1": "0F92426B03464E563E3385D032CBF9EB68F0EA60",
+      "bytes": 2543,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WALL5.png",
+      "sha1": "1974DE4E651FA1D0C0AE97F11153165A4526ECA0",
+      "bytes": 4845,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "WALL6.png",
+      "sha1": "3FB040E04EC407991F35EC42E558E69906486A23",
+      "bytes": 5062,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "WALLX.png",
+      "sha1": "AB6497864D8FEADF74923F806D314191E4BFAA6C",
+      "bytes": 10810,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        256
+      ]
+    },
+    {
+      "file": "WALSTN.png",
+      "sha1": "F89A9A3753D9091D6B3B5D58C963AD3556060772",
+      "bytes": 6051,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WATER_01.png",
+      "sha1": "FEB93680363D47FFE3D97340B55F258D349214F1",
+      "bytes": 1740,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WATER_02.png",
+      "sha1": "4A5DFC4F167BCAA4CB3F4789B59D7AA8EEAF7E4B",
+      "bytes": 1539,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WATER_03.png",
+      "sha1": "EA7D033EFCC527F7309830A2985CE251F14C540C",
+      "bytes": 1283,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WATER_04.png",
+      "sha1": "FDDDE208007FD1601E8D8A6B01C34FD7A5A96E80",
+      "bytes": 1298,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WATER_05.png",
+      "sha1": "735897FBC03D35D8AC714BE2264CC9341C213D28",
+      "bytes": 1341,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WATRHOLE.png",
+      "sha1": "DFE159ADBAF18CFF3E06A06AA006F3C21215AE60",
+      "bytes": 4912,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WCOLB.png",
+      "sha1": "5A12606CB9F70E40CD7ECB5ED928776147396950",
+      "bytes": 2214,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\WCOLB.png'"
+    },
+    {
+      "file": "WCOLC.png",
+      "sha1": "0F6C30B3A6F029ED02944F718F4888A67925849E",
+      "bytes": 2199,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\WCOLC.png'"
+    },
+    {
+      "file": "WCOLG.png",
+      "sha1": "19BB02AF6CA5BBB6AD7C77D07F2BB3FD6C41DFA9",
+      "bytes": 2209,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\WCOLG.png'"
+    },
+    {
+      "file": "WCOLN.png",
+      "sha1": "A512291BF32A53A63ECE16442A3D76E1B1EFA972",
+      "bytes": 2195,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\WCOLN.png'"
+    },
+    {
+      "file": "WCOLOR1.png",
+      "sha1": "81992D4C46690D44033DF0619F26C467A5447695",
+      "bytes": 2590,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WCOLOR2.png",
+      "sha1": "991F7072CBF466A86FB69DAD17AB1C09A6E54C02",
+      "bytes": 2374,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WCOLOR3.png",
+      "sha1": "EC8F049A14493282BDBBA39734A3E39F9D73AC7D",
+      "bytes": 2221,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WCOLOR4.png",
+      "sha1": "846AD451F9D60C44620D013FA4E31438F927EE9C",
+      "bytes": 2547,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WCOLOR5.png",
+      "sha1": "7E9D1A68949B3DE22F25E2C7DC4034B04507312A",
+      "bytes": 2644,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WCOLR.png",
+      "sha1": "D54B91D85CCE4B62B27D000093E32560F35AA82A",
+      "bytes": 2190,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\WCOLR.png'"
+    },
+    {
+      "file": "WCOLY.png",
+      "sha1": "FFE68E934202A09989FF6B08C4CBF8E4E9A5119D",
+      "bytes": 2193,
+      "valid": false,
+      "error": "cannot identify image file 'G:\\\\lshields\\\\Projects\\\\AAPRG\\\\LatestAssets\\\\A&A Assets\\\\textures\\\\WCOLY.png'"
+    },
+    {
+      "file": "WDDN2.png",
+      "sha1": "F921F31619755008F1BCA22C1C63F78070DD5479",
+      "bytes": 4021,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WDFLOR.png",
+      "sha1": "BCB772CC94494E9F78821D117165AF9189456510",
+      "bytes": 9406,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "WDSPPRT.png",
+      "sha1": "4DB4EF3D6B8381B35A4C6CC445298EB399AB6AA9",
+      "bytes": 5558,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WEBTEXT.png",
+      "sha1": "DE1B433FA17D7F3BC3CF373DF8FCC5771653FC0A",
+      "bytes": 2702,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WINDOW1.png",
+      "sha1": "2EC16EDC5BF69CA3EE100AF8B6F6A1160C6C7940",
+      "bytes": 5519,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WLKGY.png",
+      "sha1": "719A185FC578201855A23FDFBF620946CF07E5FD",
+      "bytes": 11264,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WODDR.png",
+      "sha1": "0C60A3E1A33FCAE3430DF7FB69B0DCA3DE4A9CB6",
+      "bytes": 4999,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WODDR2.png",
+      "sha1": "9EA5FC05CDF02262848636DC0A35AAD5400CB6C1",
+      "bytes": 4282,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "WODDR3.png",
+      "sha1": "C515572D14726807086C3F152939C6662C84E0AE",
+      "bytes": 15744,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "WODDR4.png",
+      "sha1": "8A3F6B25822CE10091730E3EF1EC254262FA69EF",
+      "bytes": 12423,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "file": "WOOD1.png",
+      "sha1": "78FA8EDC48D5F57A8DFBFF28325AE45714AEE042",
+      "bytes": 1426,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "WOOD5.png",
+      "sha1": "C9E43A1E89543C299026F2ACAD91C7765BE4A437",
+      "bytes": 1651,
+      "valid": true,
+      "mode": "P",
+      "size": [
+        64,
+        64
+      ]
+    }
+  ],
+  "findings": [
+    "L301 and L531 explicitly name purple/magenta 2BACK01.PIC; do not replace it with a guessed blue sky.",
+    "L301 cliffs use FART3 (78 sidedef slots), whose source standard-palette colors are brown/gray, not magenta. A magenta FINAL cliff therefore needs albedo-versus-native-lighting isolation rather than changing its original pixels.",
+    "L301 authored sidedef offsets are all zero; use L30 nonzero-offset strips for offset acceptance and L301 markers for scroll/current acceptance.",
+    "The .I special flag1 selects load-time day/night creature ownership. It is distinct from sky brightness/day-clock behavior."
+  ]
+}

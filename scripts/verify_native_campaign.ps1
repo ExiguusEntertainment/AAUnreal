@@ -3,6 +3,7 @@ param(
     [string]$Name = ('Loop13-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss')),
     [ValidateSet('Campaign','Reload')][string]$Phase = 'Campaign',
     [switch]$Render,
+    [switch]$Shipping,
     [ValidateSet('Priest','Paladin')][string]$CharacterClass = 'Priest',
     [ValidateRange(1,180)][int]$TimeoutMinutes=30
 )
@@ -11,12 +12,13 @@ $ErrorActionPreference = 'Stop'
 if ($CharacterClass -eq 'Paladin' -and !$PSBoundParameters.ContainsKey('TimeoutMinutes')) {
     $TimeoutMinutes = 180
 }
+if ($Shipping -and $CharacterClass -eq 'Priest' -and !$PSBoundParameters.ContainsKey('TimeoutMinutes')) {$TimeoutMinutes=66}
 $taskRoot = Split-Path -Parent $PSScriptRoot
 if ($Name -notmatch '^Loop13-[A-Za-z0-9-]+$') { throw 'Use a unique Loop13- name.' }
 $packagePath = (Resolve-Path -LiteralPath $PackageRoot).Path
-$executable = Join-Path $packagePath 'UnrealAA/Binaries/Win64/UnrealAA.exe'
+$executable = Join-Path $packagePath $(if($Shipping){'UnrealAA/Binaries/Win64/UnrealAA-Win64-Shipping.exe'}else{'UnrealAA/Binaries/Win64/UnrealAA.exe'})
 if (!(Test-Path -LiteralPath $executable -PathType Leaf)) { throw "Missing packaged executable: $executable" }
-$profile = Join-Path $taskRoot "Saved/${Name}Profile"
+$profile = Join-Path $taskRoot $(if($Shipping){"Saved/${Name}ShippingRehearsalProfile"}else{"Saved/${Name}Profile"})
 $evidence = Join-Path $taskRoot "ReviewArtifacts/$Name"
 $manifestPath = Join-Path $evidence 'Invocation.json'
 if ($Phase -eq 'Campaign') {
@@ -27,7 +29,7 @@ if ($Phase -eq 'Campaign') {
         sourceCommit = (& git -C $taskRoot rev-parse HEAD).Trim()
         runnerSha256 = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash
         executable = $executable; executableSha256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash
-        configuration = 'Development'; startedUtc = [DateTime]::UtcNow.ToString('o'); characterClass = $CharacterClass
+        configuration = $(if($Shipping){'Shipping'}else{'Development'}); startedUtc = [DateTime]::UtcNow.ToString('o'); characterClass = $CharacterClass
         maximumCampaignAttempts=1; timeoutMinutes=$TimeoutMinutes
         archiveFiles = @(Get-ChildItem -LiteralPath (Join-Path $packagePath 'UnrealAA/Content/Paks') -File |
             Get-FileHash -Algorithm SHA256 | Select-Object Path,Hash)
@@ -36,6 +38,8 @@ if ($Phase -eq 'Campaign') {
 } else {
     if (!(Test-Path -LiteralPath $manifestPath -PathType Leaf)) { throw 'Missing original campaign invocation.' }
     $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+    if ([IO.Path]::GetFullPath([string]$manifest.profile) -ne [IO.Path]::GetFullPath($profile)) { throw 'Reload profile differs from the original campaign.' }
+    if(($manifest.configuration -eq 'Shipping') -ne [bool]$Shipping){throw 'Reload configuration must match original campaign.'}
     $campaignClass = if ($manifest.characterClass) { $manifest.characterClass } else { 'Priest' }
     if ($campaignClass -ne $CharacterClass) { throw 'Reload must use the same character class as the campaign run.' }
     if ((Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash -ne $manifest.executableSha256) {
@@ -73,6 +77,7 @@ $log = Join-Path $taskRoot "Saved/Logs/$Name-$Phase.log"
 $output = Join-Path $evidence "$Phase.png"
 if ($Phase -eq 'Reload') {
     $reloadResultPath = Join-Path $evidence 'Reload.json'
+    if($Shipping -and (Test-Path -LiteralPath (Join-Path $evidence 'Reload-process.json'))){throw 'Shipping reload attempt already exists; keep its evidence immutable.'}
     if (Test-Path -LiteralPath $reloadResultPath -PathType Leaf) {
         Remove-Item -LiteralPath $reloadResultPath -Force
     }
@@ -93,14 +98,31 @@ if ($Phase -eq 'Campaign') { $options += '-WadReviewFireWand' }
 if ($CharacterClass -eq 'Paladin') { $options += '-WadReviewPaladin' }
 # Windows GUI executables need an explicit process wait. Each argument is quoted
 # because Start-Process joins ArgumentList into the native command line.
+if($Shipping){
+    $options=@($options|Where-Object {$_ -notlike '-ExecCmds=*' -and $_ -notlike '-TestExit=*'})
+    $options+="-WadShippingRehearsal=$(if($Phase -eq 'Campaign'){'campaign'}else{'loop13reload'})"
+}
 $nativeArguments = ($options | ForEach-Object { '"' + $_.Replace('"','\"') + '"' }) -join ' '
-$reviewRuntime = & (Join-Path $PSScriptRoot 'get_native_review_launch.ps1') -Executable $executable -LogPath $log
+$configuration=if($Shipping){'Shipping'}else{'Development'}
+$reviewRuntime = & (Join-Path $PSScriptRoot 'get_native_review_launch.ps1') -Executable $executable -LogPath $log -Configuration $configuration
 $nativeArguments += ' ' + (($reviewRuntime.Arguments | ForEach-Object { '"' + $_.Replace('"','\"') + '"' }) -join ' ')
+# Remove only per-process completion outputs. Keep the continuous observer
+# witness and all actual earned save aliases immutable for reload validation.
+if ($Shipping) {
+    foreach ($relative in @('Saved/ShippingRehearsal.json','Saved/ShippingRehearsal/Review.json','Saved/ShippingRehearsal/Review.png')) {
+        $nativeOutput = Join-Path $profile $relative
+        if(Test-Path -LiteralPath $nativeOutput -PathType Leaf){
+            $prior=Join-Path $evidence ('Before'+$Phase+'-'+[IO.Path]::GetFileName($nativeOutput))
+            if(Test-Path -LiteralPath $prior){throw 'Prior native completion archive already exists.'}
+            Move-Item -LiteralPath $nativeOutput -Destination $prior
+        }
+    }
+}
 $game = Start-Process -FilePath $reviewRuntime.Executable -ArgumentList $nativeArguments -WorkingDirectory (Split-Path -Parent $reviewRuntime.Executable) `
     -WindowStyle Hidden -PassThru -RedirectStandardOutput ($log + '.stdout') -RedirectStandardError ($log + '.stderr')
 $null = $game.Handle
 $processRecord = [ordered]@{phase=$Phase; processId=$game.Id; startedUtc=[DateTime]::UtcNow.ToString('o'); fixedSimulationHz=60; benchmarkUncapped=$true
-    launchExecutable=$reviewRuntime.Executable;launchExecutableSha256=$reviewRuntime.ExecutableSha256;launchRecord=$reviewRuntime.RecordPath}
+    launchArguments=@($options)+@($reviewRuntime.Arguments);launchExecutable=$reviewRuntime.Executable;launchExecutableSha256=$reviewRuntime.ExecutableSha256;launchRecord=$reviewRuntime.RecordPath}
 if ($Phase -eq 'Reload') {
     # The campaign manifest remains immutable. Record both runner revisions
     # because acceptance can be hardened after the campaign was launched.
@@ -116,19 +138,39 @@ try {
     $gameExit = $game.ExitCode
 } finally {
     if (!$game.HasExited) { Stop-Process -Id $game.Id -Force }
+    $game.Dispose()
 }
 $text = if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Raw }
-    else { Get-Content -LiteralPath ($log + '.stdout') -Raw }
+    elseif(Test-Path -LiteralPath ($log+'.stdout')) {Get-Content -LiteralPath ($log+'.stdout') -Raw} else {''}
 if ($gameExit -ne 0 -or $text -match '(?i)review failed|Fatal error|verification failed') {
     throw "$Phase failed; see $log"
 }
-if ($text -notmatch 'Native WAD port review finished') { throw 'No explicit review completion.' }
+if($Shipping){
+    $shippingFolder=Join-Path $profile 'Saved/ShippingRehearsal'
+    $nativeReport=Get-Content -LiteralPath (Join-Path $profile 'Saved/ShippingRehearsal.json') -Raw|ConvertFrom-Json
+    $expectedMode=if($Phase -eq 'Campaign'){'campaign'}else{'loop13reload'}
+    $expectedClass=if($CharacterClass -eq 'Paladin'){8}else{4}
+    if($nativeReport.passed -isnot [bool] -or !$nativeReport.passed -or $nativeReport.configuration -ne 'Shipping' -or
+        $nativeReport.mode -ne $expectedMode -or $nativeReport.class -ne $expectedClass -or
+        $nativeReport.injected_advancement -isnot [bool] -or $nativeReport.injected_advancement -or
+        $nativeReport.used_startup_console_commands -isnot [bool] -or $nativeReport.used_startup_console_commands){throw 'Native Shipping completion identity/contract did not pass.'}
+    Copy-Item -LiteralPath (Join-Path $profile 'Saved/ShippingRehearsal.json') -Destination (Join-Path $evidence "$Phase-shipping.json")
+    Copy-Item -Path "$shippingFolder/*" -Destination $evidence -Recurse -Force
+    if($Phase -eq 'Reload') {
+        # The native Shipping bridge deliberately uses one fixed Review stem.
+        # Normalize its freshly produced outputs to the established phase schema.
+        Copy-Item -LiteralPath (Join-Path $shippingFolder 'Review.json') -Destination $reloadResultPath
+        if($Render){Copy-Item -LiteralPath (Join-Path $shippingFolder 'Review.png') -Destination $output}
+    }
+}
+if (!$Shipping -and $text -notmatch 'Native WAD port review finished') { throw 'No explicit review completion.' }
 if ($Phase -eq 'Campaign') {
     # Create/Begin normally reloads its just-created canonical slot in Town.
     # The in-game observer permits that bootstrap only, before the first L30.
     $state = Get-Content -LiteralPath (Join-Path $evidence 'Loop13-campaign-state.json') -Raw | ConvertFrom-Json
     if (!$state.passed -or !$state.complete) { throw "Continuous observer did not pass: $($state.error)" }
-    if ($CharacterClass -eq 'Paladin' -and $state.character_class -ne 8) { throw 'The observer did not verify a Paladin.' }
+    $expectedClass=if($CharacterClass -eq 'Paladin'){8}else{4}
+    if ($state.character_class -ne $expectedClass) { throw 'The observer verified a different character class.' }
     if ($state.schema -ne 3) { throw 'Missing transaction/retry campaign provenance schema 3.' }
     if (!$state.town_transactions -or $state.town_transactions.row_count -ne @($state.town_transactions.rows).Count) {
         throw 'Missing complete Town transaction ledger.'
@@ -184,12 +226,14 @@ if ($Phase -eq 'Campaign') {
         throw 'Campaign did not finish with the successful final quest return.'
     }
 
+    if(!$Shipping){
     if ($text -notmatch 'turned in the journal for ten gold') { throw 'The first quest did not complete.' }
     foreach ($quest in 1..6) {
         if ($text -notmatch "Verified campaign quest $quest turn-in:") { throw "Missing quest $quest result." }
     }
     if ($text -notmatch 'Verified the L72 wand dealt 1000 damage to the fire-resistant Apollo') {
         throw 'The Lost City wand shot was not verified.'
+    }
     }
 } else {
     if (!(Test-Path -LiteralPath $reloadResultPath -PathType Leaf)) {
@@ -210,6 +254,6 @@ if ($Phase -eq 'Campaign') {
         throw 'Rendered final restart did not produce a new Reload.png.'
     }
 }
-Select-String -LiteralPath $log -Pattern 'Verified campaign quest|turned in the journal|Loop 13|verification' |
-    Select-Object -Last 20 | ForEach-Object Line
+if(Test-Path -LiteralPath $log){Select-String -LiteralPath $log -Pattern 'Verified campaign quest|turned in the journal|Loop 13|verification' |
+    Select-Object -Last 20 | ForEach-Object Line}
 Write-Output "Completed $Phase in $profile. Evidence: $evidence"

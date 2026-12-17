@@ -2,6 +2,7 @@
 #include "NativeWadGameplayRng.h"
 #include "NativeWadAmbient.h"
 #include "NativeWadAreaSound.h"
+#include "NativeWadSourceAudio.h"
 
 #include "Components/AudioComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -701,32 +702,31 @@ void ANativeWadLevel::PlayActivitySound(const FWadScriptCommand& Command)
     {
         return;
     }
-    USoundWaveProcedural* Wave = MakeWadSound(*Sample, false);
     const bool bArea=Command.Operation==EWadScriptOperation::PlayAreaSound;
     const FIntPoint SourcePosition(int16(Command.Position.X),int16(Command.Position.Y));
     const APawn* Listener=UGameplayStatics::GetPlayerPawn(this,0);
     const FVector LocalListener=Listener?GetActorTransform().InverseTransformPosition(Listener->GetActorLocation()):FVector::ZeroVector;
     const int32 SourceVolume=bArea?NativeWadAreaSound::Volume(SourcePosition,Command.Ticks,Command.Value,LocalListener):255;
+    USoundWaveProcedural* Wave = bArea?NativeWadSourceAudio::Make(*Sample,false,Listener?
+        NativeWadSourceAudio::ForListener(SourcePosition,GetActorTransform(),*Listener):32768):MakeWadSound(*Sample,false);
+    if(!Wave){return;}
+    FRandomStream Cosmetic(FGuid::NewGuid().A); // Separate from authority/save gameplay RNG.
+    const float Pitch=NativeWadSourceAudio::Pitch(Cosmetic.GetUnsignedInt(),false);
     const float Volume = SourceVolume / 255.0f;
     const float PlaybackVolume = NativeWadOptions::EffectiveVolume(NativeWadOptions::EAudioChannel::Effects, Volume);
     UAudioComponent* Audio = nullptr;
     if (bArea)
     {
-        USoundAttenuation* Attenuation = NewObject<USoundAttenuation>();
-        Attenuation->Attenuation.bAttenuate=false; // Source gain is horizontal/integer, not engine3D distance.
-        Attenuation->Attenuation.bSpatialize=true; // Native stereo approximation remains explicit.
-        Wave->VirtualizationMode=EVirtualizationMode::PlayWhenSilent; // Options mute must not discard the voice.
-        const FVector Position = GetActorTransform().TransformPosition(FVector(SourcePosition.X,SourcePosition.Y,0));
-        Audio = UGameplayStatics::SpawnSoundAtLocation(this, Wave, Position, FRotator::ZeroRotator,
-            PlaybackVolume, 1.0f, 0.0f, Attenuation);
+        Audio=UGameplayStatics::SpawnSound2D(this,Wave,PlaybackVolume,Pitch);
     }
     else
     {
-        Audio = UGameplayStatics::SpawnSound2D(this, Wave, PlaybackVolume);
+        Audio = UGameplayStatics::SpawnSound2D(this, Wave, PlaybackVolume,Pitch);
     }
     if (Audio)
     {
         NativeWadOptions::TrackAudio(Audio, NativeWadOptions::EAudioChannel::Effects, Volume);
+        if(!Audio->IsPlaying()){return;} // Original exhausted one-shot is discarded; never queue a new gameplay event.
         if(bArea)
         {
             FScriptAreaVoice& Voice=PlayingScriptAreaSounds.AddDefaulted_GetRef();
@@ -736,7 +736,7 @@ void ANativeWadLevel::PlayActivitySound(const FWadScriptCommand& Command)
         }
         FTimerHandle Handle;
         GetWorldTimerManager().SetTimer(Handle, FTimerDelegate::CreateUObject(Audio, &UAudioComponent::Stop),
-            Wave->Duration + 0.05f, false);
+            Wave->Duration / Pitch + 0.05f, false);
         UE_LOG(LogTemp, Display, TEXT("Played WAD script sound %d."), Command.Target);
     }
 }
@@ -785,14 +785,20 @@ void ANativeWadLevel::TickAmbientEmitters(float DeltaSeconds)
             Component->Stop();
             It.RemoveCurrent();
         }
-    }
-    for (const auto& [Index, Volume] : Volumes)
-    {
-        if (UAudioComponent* Component = PlayingEmitters.FindRef(Index))
+        else
         {
-            NativeWadOptions::TrackAudio(Component, NativeWadOptions::EAudioChannel::Effects, Volume);
-            continue;
+            // Source updates EVERY active voice before trying inactive admission.
+            const int32 Index=It.Key();
+            NativeWadSourceAudio::Update(Component,FIntPoint(AmbientEmitters[Index].Position.X,AmbientEmitters[Index].Position.Y),GetActorTransform(),*Listener);
+            NativeWadOptions::TrackAudio(Component,NativeWadOptions::EAudioChannel::Effects,SourceVolumes[Index]/255.f);
         }
+    }
+    TArray<int32> Priority;Volumes.GetKeys(Priority);
+    Priority.Sort([&SourceVolumes](int32 A,int32 B){return SourceVolumes[A]==SourceVolumes[B]?A>B:SourceVolumes[A]>SourceVolumes[B];});
+    for (int32 Index : Priority)
+    {
+        const float Volume=Volumes[Index];
+        if (PlayingEmitters.Contains(Index)){continue;}
         if(CompletedAmbientOneShots.Contains(Index)){continue;}
         const FWadAmbientEmitter& Emitter = AmbientEmitters[Index];
         const FWadSoundSample* Sample = AmbientSamples.Find(Emitter.Sound);
@@ -800,17 +806,33 @@ void ANativeWadLevel::TickAmbientEmitters(float DeltaSeconds)
         {
             continue;
         }
-        USoundAttenuation* Attenuation = NewObject<USoundAttenuation>();
-        Attenuation->Attenuation.bAttenuate = false; // The source's horizontal linear falloff is applied above.
-        Attenuation->Attenuation.bSpatialize = true;
-        const FVector Position = GetActorTransform().TransformPosition(Emitter.Position);
-        if (UAudioComponent* Component = UGameplayStatics::SpawnSoundAtLocation(this, MakeWadSound(*Sample, Emitter.bLoop),
-                Position, FRotator::ZeroRotator,
-                NativeWadOptions::EffectiveVolume(NativeWadOptions::EAudioChannel::Effects, Volume), 1.0f, 0.0f, Attenuation))
+        const FIntPoint Position(int16(Emitter.Position.X),int16(Emitter.Position.Y));
+        auto* Wave=NativeWadSourceAudio::Make(*Sample,Emitter.bLoop,NativeWadSourceAudio::ForListener(Position,GetActorTransform(),*Listener));
+        if(!Wave){continue;}
+        FRandomStream Cosmetic(FGuid::NewGuid().A);
+        const float Pitch=NativeWadSourceAudio::Pitch(Cosmetic.GetUnsignedInt(),Emitter.bLoop);
+        if (UAudioComponent* Component = UGameplayStatics::SpawnSound2D(this,Wave,
+                NativeWadOptions::EffectiveVolume(NativeWadOptions::EAudioChannel::Effects, Volume),Pitch))
         {
             NativeWadOptions::TrackAudio(Component, NativeWadOptions::EAudioChannel::Effects, Volume);
+            if(!Component->IsPlaying())
+            {
+                // AREASND.C failure invokes Done: ONCE is destroyed, LOOP remains
+                // unassigned. Stop this update's priority admission immediately.
+                if(!Emitter.bLoop){CompletedAmbientOneShots.Add(Index);}
+                break;
+            }
             PlayingEmitters.Add(Index, Component);
+            if(!Emitter.bLoop)
+            {
+                CompletedAmbientOneShots.Add(Index);FTimerHandle Stop;
+                GetWorldTimerManager().SetTimer(Stop,FTimerDelegate::CreateUObject(Component,&UAudioComponent::Stop),Wave->Duration/Pitch+0.05f,false);
+            }
+        }
+        else
+        {
             if(!Emitter.bLoop){CompletedAmbientOneShots.Add(Index);}
+            break;
         }
     }
 }
@@ -826,6 +848,7 @@ void ANativeWadLevel::TickScriptAreaSounds()
         if(!Listener){continue;}
         Voice.SourceVolume=NativeWadAreaSound::Volume(Voice.Position,Voice.Radius,Voice.MaxVolume,Local);
         if(Voice.SourceVolume==0){Audio->Stop();PlayingScriptAreaSounds.RemoveAt(Index);continue;}
+        NativeWadSourceAudio::Update(Audio,Voice.Position,GetActorTransform(),*Listener);
         NativeWadOptions::TrackAudio(Audio,NativeWadOptions::EAudioChannel::Effects,Voice.SourceVolume/255.0f);
     }
 }

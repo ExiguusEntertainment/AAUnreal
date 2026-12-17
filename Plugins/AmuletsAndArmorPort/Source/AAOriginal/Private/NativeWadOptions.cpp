@@ -1,3 +1,4 @@
+#include "NativeWadSourceAudio.h"
 #include "NativeWadOptions.h"
 #include "NativeWadControls.h"
 
@@ -217,6 +218,7 @@ namespace NativeWadOptions
     void TrackAudio(UAudioComponent* Audio, EAudioChannel Channel, float AuthoredVolume)
     {
         if (!IsValid(Audio)) { return; }
+        if(Channel==EAudioChannel::Effects&&!NativeWadSourceAudio::AdmitTrackedVoice(Audio)){return;}
         for (auto It = Playing.CreateIterator(); It; ++It) { if (!It.Key().IsValid()) { It.RemoveCurrent(); } }
         Playing.Add(Audio, {Channel, FMath::Max(0.0f, AuthoredVolume)});
         Audio->SetVolumeMultiplier(EffectiveVolume(Channel, AuthoredVolume));

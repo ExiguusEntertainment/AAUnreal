@@ -5,6 +5,8 @@
 #include "NativeWadEffectClock.h"
 #include "NativeWadItemFeedback.h"
 #include "NativeWadPlayer.h"
+#include "NativeWadEquipmentFeedback.h"
+#include "NativeWadDamageFeedback.h"
 #include "NativeWadPicking.h"
 #include "NativeWadPlayerVoice.h"
 
@@ -67,6 +69,8 @@ void ANativeWadPlayer::CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult)
 {
     UpdateNightVisionRendering();
     Super::CalcCamera(DeltaTime, OutResult);
+    // VIEW.C's pending smack changes this rendered view only, once per frame.
+    OutResult.Rotation.Yaw+=FWadDamageView::Degrees(DamageView.ConsumeForView(GFrameCounter,GetWorld()&&GetWorld()->IsPaused()));
     OutResult.PerspectiveNearClipPlane = 1.0f;
 }
 
@@ -104,6 +108,7 @@ void ANativeWadPlayer::ReadTravelOptions(const FURL& URL)
     Runes.Reset();
     bClearRunesOnNextEntry=false;
     ColorFlash.Reset();
+    DamageView.Reset();
     ManaFeedback.Reset();
     ColorFlash.UpdateClock(GetWorld()->GetTimeSeconds());
     ManaFeedback.UpdateClock(GetWorld()->GetTimeSeconds());
@@ -918,9 +923,16 @@ void ANativeWadPlayer::ReceiveTypedHit(int32 Damage, uint8 DamageMask)
         const TArray<FWadTimedPlayerEffect> EffectsBefore = TimedEffects.GetEffects();
         if (DamageMask == SpecialDamageFlag(ESpecialDamage::Dispel))
         {
-            // EFFECT.C removes one random temporary effect after excluding equipped effects.
+            // INVENTOR.C emits unconditional UNREADY stop messages first.
+            // Equipped owners are computed separately and are not dispel candidates.
+            const auto Equipped=NativeWadEquipmentFeedback::EquippedSlots(*this);
+            NativeWadEquipmentFeedback::PresentUnready(*this,Equipped,SuppressedFlightEquipment);
             if (TimedEffects.Num() > 0) { TimedEffects.Dispel(NativeWadGameplayRng::Range(this,EWadGameplayRng::Combat,0,TimedEffects.Num()-1)); }
             RefreshTimedEffectCache();
+            NativeWadSpellFeedback::PresentRemovedSpellEffects(*this,EffectsBefore,TimedEffects.GetEffects(),true);
+            // Only source-gated startup/sheath/local-sound handlers are silent;
+            // raw health charges and their ordinary consequences still occur.
+            NativeWadEquipmentFeedback::FRebuildScope QuietReReady(*this);
             ReadyMagicMapRing(); // Source Dispel restores equipped READY effects after removing temporary magic.
             // EFFECT.C restores equipped READY effects after choosing a
             // temporary owner; the defense orb's health cost precedes its buff.
@@ -952,7 +964,8 @@ void ANativeWadPlayer::ReceiveTypedHit(int32 Damage, uint8 DamageMask)
             GetController()->SetControlRotation(Rotation);
             ShowInteractionMessage(TEXT("You feel dizzy"));
         }
-        NativeWadSpellFeedback::PresentRemovedSpellEffects(*this, EffectsBefore, TimedEffects.GetEffects());
+        if(DamageMask!=SpecialDamageFlag(ESpecialDamage::Dispel))
+        {NativeWadSpellFeedback::PresentRemovedSpellEffects(*this,EffectsBefore,TimedEffects.GetEffects());}
         return;
     }
     // STATS.C handles special controls before invulnerability, but blocks all
@@ -965,11 +978,15 @@ void ANativeWadPlayer::ReceiveTypedHit(int32 Damage, uint8 DamageMask)
     const FWadPlayerDamage Hit = ResolvePlayerDamage(Damage, DamageMask, GetResistanceMask(), ArmorClass, GetArmorRating());
     if (Hit.Poison > 0)
     {
+        // STATS.C warns only on the transition from unpoisoned to poisoned,
+        // before the poison count changes. Additional hits do not spam it.
+        if(PoisonLevel==0){ShowInteractionMessage(TEXT("^034You've been poisoned!!!"));}
         PoisonLevel = FMath::Min(MAX_int16, PoisonLevel + Hit.Poison);
-        ShowInteractionMessage(TEXT("Poisoned"));
     }
     if (Hit.Mana > 0) { RestoreWadVital(10, -Hit.Mana); }
     ReceiveEncounterHit(Hit.Health);
+    DamageView.NotifyHit(Hit.Health,Health);
+    NativeWadDamageFeedback::Present(*this,Hit.Health,DamageMask);
 }
 
 void ANativeWadPlayer::ReceiveTrapPoison(int32 Damage)
@@ -981,7 +998,7 @@ void ANativeWadPlayer::ReceiveTrapParalysis()
 {
     MakeWadVoiceSound(9033);
     if (IsDefeated()) { return; }
-    // Share the source incoming owner with Slow, while retaining the established freeze behavior.
+    // Share the source incoming owner with Slow; the saved legacy kind contributes SPEED_MOD -120, clamped to effective speed10.
     ApplyTimedEffect(FWadPlayerEffects::IncomingControlOwner, EWadTimedEffectKind::Paralysis, INDEX_NONE, 1, 10.0);
 
     ShowInteractionMessage(TEXT("Paralyzed"));

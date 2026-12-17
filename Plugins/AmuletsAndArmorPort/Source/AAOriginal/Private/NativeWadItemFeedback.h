@@ -6,7 +6,7 @@
 namespace NativeWadItemFeedback
 {
     enum class ETrigger : uint8 { Get=1, Use=2, Ready=3, Unready=4, Drop=5 };
-    struct FContext { int32 Mana=0; int32 MaxMana=0; int32 Poison=0; };
+    struct FContext { int32 Mana=0; int32 MaxMana=0; int32 Poison=0; int32 WeaponSubtype=0; bool bRebuildingEquipment=false; };
     enum class EUseBarrier : uint8 { None, Experience, TypedDamage, RawHealthDamage };
     struct FPhasedCues
     {

@@ -1,0 +1,117 @@
+{
+	"passed": true,
+	"complete": true,
+	"error": "",
+	"map": "L301",
+	"scope": "Declared controlled same-view isolated ACTUAL saved components/materials versus transient source-sample unlit albedo projection. Geometry, original UV graph, parameter overrides and CPD retained. Final RGB tonemapping remains native; not original indexed renderer parity, an earned route or player-current motion proof. No asset saves or canonical material mutation.",
+	"asset_saves_performed": false,
+	"captures": [
+		{
+			"name": "actual-final",
+			"image": "F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/VisualL301-01/Review-actual-final.png",
+			"nonblack_pixels": 188026,
+			"distinct_nonblack_colors": 1732,
+			"image_saved": true,
+			"game_time": 1.4860643138526939,
+			"camera_location": [ 2574.3851215159239, 3319.7684844915357, 148 ],
+			"camera_rotation": [ 0, 124.14542411520161, 0 ]
+		},
+		{
+			"name": "source-albedo",
+			"image": "F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/VisualL301-01/Review-source-albedo.png",
+			"nonblack_pixels": 188153,
+			"distinct_nonblack_colors": 1599,
+			"image_saved": true,
+			"game_time": 2.0329480124055408,
+			"camera_location": [ 2574.3851215159239, 3319.7684844915357, 148 ],
+			"camera_rotation": [ 0, 124.14542411520161, 0 ]
+		},
+		{
+			"name": "target-0-visibility",
+			"image": "F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/VisualL301-01/Review-target-0-visibility.png",
+			"nonblack_pixels": 67098,
+			"distinct_nonblack_colors": 745,
+			"image_saved": true,
+			"game_time": 2.5654520159005187,
+			"camera_location": [ 2574.3851215159239, 3319.7684844915357, 148 ],
+			"camera_rotation": [ 0, 124.14542411520161, 0 ]
+		},
+		{
+			"name": "target-1-sky-visibility",
+			"image": "F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/VisualL301-01/Review-target-1-sky-visibility.png",
+			"nonblack_pixels": 204197,
+			"distinct_nonblack_colors": 531,
+			"image_saved": true,
+			"game_time": 3.0961297144531272,
+			"camera_location": [ 2574.3851215159239, 3319.7684844915357, 148 ],
+			"camera_rotation": [ 0, 124.14542411520161, 0 ]
+		},
+		{
+			"name": "river-first",
+			"image": "F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/VisualL301-01/Review-river-first.png",
+			"nonblack_pixels": 114861,
+			"distinct_nonblack_colors": 167,
+			"image_saved": true,
+			"game_time": 3.6754320142208599,
+			"camera_location": [ 2256, 3168, 192 ],
+			"camera_rotation": [ -90, 0, 0 ]
+		},
+		{
+			"name": "river-next",
+			"image": "F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/VisualL301-01/Review-river-next.png",
+			"nonblack_pixels": 114861,
+			"distinct_nonblack_colors": 154,
+			"image_saved": true,
+			"game_time": 5.1995718133985065,
+			"camera_location": [ 2256, 3168, 192 ],
+			"camera_rotation": [ -90, 0, 0 ]
+		}
+	],
+	"targets": [
+		{
+			"role": "cliff",
+			"actual_component": "/Game/Maps/L301.L301:PersistentLevel.NativeWadLevel_0.Side_0278_1",
+			"actual_material": "/Game/Maps/L301_Assets/Materials/MI_0_FART3.MI_0_FART3",
+			"actual_texture": "/Game/Maps/L301_Assets/Textures/T_FART3.T_FART3",
+			"source_resource": "PICS.RES",
+			"source_entry": "FART3",
+			"source_sha1": "908AEF48EC611A2CEA1BDBA771D029B5845C179A",
+			"saved_mips_match_source": true,
+			"uv_primitive_data": [ 2.3174631595611572, 1.6875, 0, -0.3125, 0.97499996423721313 ],
+			"component_location": [ 2188, 3361, 40 ],
+			"side": 278,
+			"authored_offset_y": 0
+		},
+		{
+			"role": "sky",
+			"actual_component": "/Game/Maps/L301.L301:PersistentLevel.NativeWadLevel_0.AuthoredBackdrop",
+			"actual_material": "/Game/Maps/L301.L301:PersistentLevel.NativeWadLevel_0.AuthoredBackdrop.MID_M_2BACK01_0",
+			"actual_texture": "/Game/Maps/L301_Assets/Sky/T_2BACK01.T_2BACK01",
+			"source_resource": "BACKDROP/2BACK01.PIC",
+			"source_entry": "",
+			"source_sha1": "7E67DE6FC6B142850A85FA50A0A1E6B316B5A6E6",
+			"saved_mips_match_source": true,
+			"uv_primitive_data": [],
+			"component_location": [ 0, 0, 0 ]
+		},
+		{
+			"role": "river",
+			"actual_component": "/Game/Maps/L301.L301:PersistentLevel.NativeWadLevel_0.Sector_037_Floor",
+			"actual_material": "/Game/Maps/L301_Assets/Materials/MI_0_WATER_01.MI_0_WATER_01",
+			"actual_texture": "/Game/Maps/L301_Assets/Textures/T_WATER_01.T_WATER_01",
+			"source_resource": "PICS.RES",
+			"source_entry": "WATER_01",
+			"source_sha1": "BDD664D52BE2B0854614BDBEC059351EC307585A",
+			"saved_mips_match_source": true,
+			"uv_primitive_data": [ 1, 1, 0.23230625689029694, 0.23230625689029694, 0.97499996423721313 ],
+			"component_location": [ 2022, 3099.5, 32 ],
+			"temporal_seconds": 1.5241397991776466,
+			"first_uv": [ 1, 1, 0.024321112781763077, 0.024321112781763077, 0.97499996423721313 ],
+			"next_uv": [ 1, 1, 0.10810599476099014, 0.10810599476099014, 0.97499996423721313 ],
+			"uv_rate_matches_source": true,
+			"changed_rendered_pixels": 70540,
+			"below_surface_current_input": [ -0.38, -0.38, 0 ],
+			"above_surface_current_input": [ 0, 0, 0 ]
+		}
+	]
+}

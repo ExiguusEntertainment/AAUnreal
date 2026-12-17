@@ -33,7 +33,8 @@ namespace NativeWadSpellFeedback
     AAORIGINAL_API void Present(ANativeWadPlayer& Player, TConstArrayView<FCue> Cues);
     AAORIGINAL_API void PresentAt(ANativeWadPlayer& Player,TConstArrayView<FCue> Cues,const FVector& Position);
     AAORIGINAL_API void PresentRemovedSpellEffects(ANativeWadPlayer& Player,
-        TConstArrayView<FWadTimedPlayerEffect> Before, TConstArrayView<FWadTimedPlayerEffect> After);
+        TConstArrayView<FWadTimedPlayerEffect> Before, TConstArrayView<FWadTimedPlayerEffect> After,
+        bool bEquippedEffectsUnready=false);
 #if WITH_EDITOR
     AAORIGINAL_API bool ImportCatalogSamples(UNativeWadHudData& Catalog, FOutputDevice& Output);
 #endif

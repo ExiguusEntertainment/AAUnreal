@@ -17,7 +17,9 @@ void NativeWadCreatureTerrain::GetSquareSectors(const ANativeWadLevel& Level,con
 {
     const FVector2D Center(Level.GetActorTransform().InverseTransformPosition(World));
     const auto& Sectors=Level.GetSectors();const int32 Middle=Level.FindWadSector(FVector2D(World));
-    for(int32 I=0;I<Sectors.Num();++I)
+    TArray<int32> Candidates;Level.GetOverlappingWadSectors(World,Radius*FMath::Sqrt(2.0),Candidates);
+    if(Middle!=INDEX_NONE){Candidates.AddUnique(Middle);}
+    for(int32 I:Candidates)
     {
         bool Touches=I==Middle;
         const auto Test=[&](const auto& Edges)
@@ -26,6 +28,14 @@ void NativeWadCreatureTerrain::GetSquareSectors(const ANativeWadLevel& Level,con
         else { Test(Sectors[I].RepairedBoundary); }
         if(Touches) { Result.Add(I); }
     }
+}
+bool NativeWadCreatureTerrain::AllowsGroundSector(int32 SourceType,const FAAWadNativeSector& Sector)
+{
+    // CRELOGIC.C default: DIRT|ICE|WATER|MUD. CREDATA adds LAVA only
+    // for Eastern Archer; both Hydra identities are WATER|LAVA only.
+    if(Sector.bAcid){return false;}
+    if(SourceType==1022||SourceType==37886){return Sector.bWater||Sector.bLava;}
+    return !Sector.bLava||SourceType==1014;
 }
 bool NativeWadCreatureTerrain::CanTakeLiquidStep(const ANativeWadLevel& Level,const FVector& FromFeet,const FVector& ToFeet,double Radius,double Height)
 {

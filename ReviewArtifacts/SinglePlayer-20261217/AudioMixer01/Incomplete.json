@@ -1,0 +1,5 @@
+{
+    "passed":  false,
+    "reason":  "Objective silent mixer fixture blocked waiting for source-manager queue before pumping its own NonRealtime render; isolated native process terminated after repeated unchanged timeout diagnostics.",
+    "pid":  2512
+}
