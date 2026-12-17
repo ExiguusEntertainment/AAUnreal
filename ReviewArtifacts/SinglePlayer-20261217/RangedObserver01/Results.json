@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "passed": true,
+  "success": 1,
+  "failure": 0,
+  "native_crash": false,
+  "log_sha256": "d49e418e74e4bb5eea6070d4e001833e6288d62ab9fbb24c294ce1b9104248d0",
+  "tests": [
+    {
+      "result": "Success",
+      "name": "SliceRangedDamageTransition",
+      "path": "AAOriginal.WAD.Review.SliceRangedDamageTransition"
+    }
+  ]
+}

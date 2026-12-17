@@ -1,3 +1,4 @@
+#include "NativeWadSliceRangedObservation.h"
 #include "NativeWadReviewPicking.h"
 #include "NativeWadShippingReview.h"
 #include "CoreMinimal.h"
@@ -2718,7 +2719,9 @@ namespace
                 UE_LOG(LogTemp, Error, TEXT("Native WAD walk review failed at stage %d, point %d (%s): %s"),
                     int32(Stage), NextPoint, *Location, Failure);
             }
-            NativeWadShippingReview::Complete(Player, Failure);
+            const auto DiagnosticRoute=bSecondMap?MakeArrayView(L151Route):MakeArrayView(SliceRoute);
+            const int32 DiagnosticAction=bSlice&&DiagnosticRoute.IsValidIndex(NextPoint)?int32(DiagnosticRoute[NextPoint].Action):INDEX_NONE;
+            NativeWadShippingReview::Complete(Player, Failure,int32(Stage),NextPoint,DiagnosticAction);
             if (bDeclaredSliceFixture && Player)
             {
                 auto Report=MakeShared<FJsonObject>();
@@ -13265,20 +13268,23 @@ namespace
         bool TickSlice(UWorld& Current, ANativeWadPlayer& Player)
         {
             using namespace NativeWadRules;
-            if (bDeclaredSliceFixture)
+            if ((bDeclaredSliceFixture||bNamedCampaign)&&!bSecondMap)
             {
                 // A shot may land during the door screenshot; ordinary needs
                 // regeneration can already change health by the later Ranged
                 // step. Observe the exact real damage transition every frame
                 // rather than requiring stale post-hit health to persist.
-                if (!bSliceObservedRangedHit && PreviousSliceHealth > Player.GetHealth())
+                int32 InitialRangedPoint=INDEX_NONE;
+                for(int32 I=0;I<UE_ARRAY_COUNT(SliceRoute);++I)
+                {if(SliceRoute[I].Action==EAction::Ranged){InitialRangedPoint=I;break;}}
+                if (!bSliceObservedRangedHit && NextPoint<=InitialRangedPoint && PreviousSliceHealth > Player.GetHealth())
                 {
                     const TActorIterator<ANativeWadGuardian> Guardian(&Current);
                     if (Guardian && Guardian->GetBoltsFired() > 0)
                     {
                         const int32 Raw=Guardian->GetEncounterProfile().BoltDamage;
                         const int32 Expected=ResolvePlayerDamage(Raw,NormalDamage,Player.GetResistanceMask(),0,Player.GetArmorRating()).Health;
-                        if (PreviousSliceHealth-Player.GetHealth()==Expected)
+                        if (NativeWadSliceRangedObservation::ExactTransition(PreviousSliceHealth,Player.GetHealth(),Raw,Expected,Guardian->GetBoltsFired()))
                         {
                             bSliceObservedRangedHit=true;SliceObservedRangedRaw=Raw;SliceObservedRangedResolved=Expected;
                             UE_LOG(LogTemp,Display,TEXT("Observed original Guardian bolt: raw %d, resolved %d, health %d -> %d during Slice point %d."),Raw,Expected,PreviousSliceHealth,Player.GetHealth(),NextPoint);
@@ -13385,7 +13391,7 @@ namespace
                 {
                     const int32 Raw=Guardian->GetEncounterProfile().BoltDamage;
                     const int32 Expected=ResolvePlayerDamage(Raw,NormalDamage,Player.GetResistanceMask(),0,Player.GetArmorRating()).Health;
-                    bDone = bDeclaredSliceFixture ? bSliceObservedRangedHit
+                    bDone = (bDeclaredSliceFixture||bNamedCampaign) ? bSliceObservedRangedHit
                         : Guardian->GetBoltsFired() > 0 && Player.GetHealth() == Player.GetMaxHealth() - Expected;
                     if (bDone)
                     {

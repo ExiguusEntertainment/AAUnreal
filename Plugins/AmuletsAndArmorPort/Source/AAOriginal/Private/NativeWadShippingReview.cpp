@@ -42,7 +42,7 @@ namespace NativeWadShippingReview
         }
     }
     bool IsActive() { return Active; }
-    void Complete(ANativeWadPlayer* Player, const TCHAR* Failure)
+    void Complete(ANativeWadPlayer* Player, const TCHAR* Failure, int32 DriverStage, int32 DriverPoint, int32 DriverAction)
     {
         if (!Active) { return; }
         // The input driver and independent economy/map observer finish on
@@ -55,6 +55,10 @@ namespace NativeWadShippingReview
         Report->SetStringField(TEXT("mode"), Mode);
         Report->SetBoolField(TEXT("passed"), Failure == nullptr);
         Report->SetStringField(TEXT("failure"), Failure ? Failure : TEXT(""));
+        Report->SetBoolField(TEXT("has_driver_context"),DriverStage!=INDEX_NONE);
+        Report->SetNumberField(TEXT("driver_stage"),DriverStage);
+        Report->SetNumberField(TEXT("driver_point"),DriverPoint);
+        Report->SetNumberField(TEXT("driver_slice_action"),DriverAction);
         Report->SetStringField(TEXT("configuration"),
 #if UE_BUILD_SHIPPING
             TEXT("Shipping")
@@ -75,6 +79,16 @@ namespace NativeWadShippingReview
             Report->SetNumberField(TEXT("class"), Player->GetCharacterClass());
             Report->SetNumberField(TEXT("level"), Player->GetCharacterLevel());
             Report->SetNumberField(TEXT("health"), Player->GetHealth());
+            Report->SetNumberField(TEXT("max_health"),Player->GetMaxHealth());
+            Report->SetNumberField(TEXT("mana"),Player->GetMana());
+            Report->SetNumberField(TEXT("xp"),Player->GetExperience());
+            Report->SetNumberField(TEXT("successful_casts"),Player->GetSuccessfulCasts());
+            const auto Position=MakeShared<FJsonObject>();const FVector P=Player->GetActorLocation();
+            Position->SetNumberField(TEXT("x"),P.X);Position->SetNumberField(TEXT("y"),P.Y);Position->SetNumberField(TEXT("z"),P.Z);
+            Report->SetObjectField(TEXT("position"),Position);
+            const auto View=MakeShared<FJsonObject>();const FRotator R=Player->GetViewRotation();
+            View->SetNumberField(TEXT("yaw"),R.Yaw);View->SetNumberField(TEXT("pitch"),R.Pitch);View->SetNumberField(TEXT("roll"),R.Roll);
+            Report->SetObjectField(TEXT("view_rotation"),View);
             Report->SetBoolField(TEXT("restored_checkpoint"), Player->HasRestoredWadCheckpoint());
             Report->SetStringField(TEXT("world_url"),Player->GetWorld()->URL.ToString());
         }

@@ -7,5 +7,5 @@ namespace NativeWadShippingReview
     void Start();
     void Stop();
     bool IsActive();
-    void Complete(ANativeWadPlayer* Player, const TCHAR* Failure);
+    void Complete(ANativeWadPlayer* Player, const TCHAR* Failure, int32 DriverStage=INDEX_NONE, int32 DriverPoint=INDEX_NONE, int32 DriverAction=INDEX_NONE);
 }

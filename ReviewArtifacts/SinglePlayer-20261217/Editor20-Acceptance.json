@@ -1,0 +1,11 @@
+{
+  "recordedUtc": "2026-12-17T17:00:37.666132+00:00",
+  "editorBuildSucceeded": true,
+  "focusedRegressionPassed": true,
+  "newShippingPackageBuilt": false,
+  "freshShippingCampaignCompleted": false,
+  "buildLog": "Editor20.log.gz",
+  "sourceSnapshot": "Editor20-SourceInputs.json",
+  "testResults": "RangedObserver01/Results.json",
+  "scope": "Verifier and Shipping failure diagnostics only; no combat/resource/content changes. Memory blocker cleared."
+}

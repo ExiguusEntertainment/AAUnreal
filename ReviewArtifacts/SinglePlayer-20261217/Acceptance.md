@@ -51,4 +51,6 @@ The v0.04 RC02 installer was built from source commit `d82021afde761ad4099931da0
 
 Editor19 compilation then failed during system commit exhaustion: [the measured memory report](BuildMemoryFailure.json) records about 1 GB of available commit and about 72 GB held privately by Google Drive. No user application was terminated or system setting changed. The user has been asked to restart Drive before further native builds.
 
+The memory blocker subsequently cleared: available commit recovered to about 53 GiB and Google Drive private memory fell to about 1.2 GiB. [Editor20 acceptance](Editor20-Acceptance.json) records the successful four-worker Editor rebuild (120.91 seconds) and [the focused ranged-transition regression](RangedObserver01/Results.json), one passing test with native exit 0. The source/module snapshot and compressed build/test logs preserve the exact inputs. This verifies compilation and the bounded transition rule; a new Shipping package and fresh campaign remain pending.
+
 [The missing-original disposition](MissingResourceDisposition/DispositionReview.md) lists all eight textures, seven sounds and one message with exact source references. All sixteen human decisions remain pending in its manifest. This candidate has not been installed or published and does not close steps 8, 11 or 12.
