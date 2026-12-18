@@ -1,0 +1,75 @@
+{
+	"schema": 1,
+	"scope": "Opt-in review telemetry only; no screenshot, rendered completion, grants, reset or automatic resume claim.",
+	"utc": "2026-12-18T12:56:46.346Z",
+	"map": "L22",
+	"context": "L22|0|6|0|94|-1",
+	"real_monotonic_seconds": 16857554.980227102,
+	"world_seconds": 17.733334258198738,
+	"seconds_without_progress": 6.0138306021690369,
+	"position":
+	{
+		"x": -1785.7497974201649,
+		"y": 2063.2297639506128,
+		"z": 225.14999960733104
+	},
+	"velocity":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"pending_input":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"last_input":
+	{
+		"x": 0.99689401424609425,
+		"y": 0.078754837059752392,
+		"z": 0
+	},
+	"actor_yaw": 4.516997325287349,
+	"health": 239,
+	"mana": 2436,
+	"max_health": 2590,
+	"max_mana": 3980,
+	"food": 1566,
+	"water": 1961,
+	"poison": 90,
+	"level": 2,
+	"xp": 33287,
+	"class": 4,
+	"defeated": false,
+	"inventory_open": false,
+	"paralyzed": false,
+	"stage": 0,
+	"named_stage": 6,
+	"river_stage": 0,
+	"next_point": 94,
+	"campaign_route_map": -1,
+	"named_combat_returning": false,
+	"named_combat_trail_count": 0,
+	"walking": false,
+	"backing": false,
+	"strafe": 0,
+	"held_key": "None",
+	"movement_mode": 1,
+	"grounded": true,
+	"control_yaw": 4.5169973252873472,
+	"key_w": false,
+	"key_a": false,
+	"key_s": false,
+	"key_d": false,
+	"key_attack": false,
+	"has_named_combat_target": false,
+	"ready_slot": 6,
+	"ready_item": 201,
+	"mouse_hand_slot": -1,
+	"inventory_types": [ 309, 310, 311, 312, 313, 314, 201, 701, 702, 702, 703, 249, 248, 245, 244, 200, 243, 957 ],
+	"owned_rune_indices": [ 1, 2, 3, 4, 5, 6 ],
+	"entered_runes": "25",
+	"stall_checkpoint_attempts": []
+}

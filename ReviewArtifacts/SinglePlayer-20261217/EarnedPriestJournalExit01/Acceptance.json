@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "originalSavesPreserved": true,
+  "nativeExitCode": 0,
+  "scope": "Unchanged earned Journal replay completed the normal return; does not replace failed fresh Priest09.",
+  "sourceAliasSha256": "92715264e1f426fd6556680aab425809ea408f54b464870847e245203bf2f945",
+  "sourceSnapshot": "PostRC10Editor-SourceInputs.json",
+  "files": [
+    {
+      "archive": "NativeLog.log.gz",
+      "sha256": "1cee01005ce3c2c5f98aa23e757c67d852fc01acce129f3b85b05a937c0aba39"
+    },
+    {
+      "archive": "NativeWadCampaignTown0Review.sav.gz",
+      "sha256": "b3e3d3ffc29d8b64935f7915c2f3703a26e5b01d736997f100c0637c31822f10"
+    }
+  ]
+}

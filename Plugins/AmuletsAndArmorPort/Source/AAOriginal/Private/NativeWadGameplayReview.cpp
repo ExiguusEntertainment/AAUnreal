@@ -2349,6 +2349,7 @@ namespace
         int32 PaladinExitHealBefore=INDEX_NONE;
         double PaladinExitHealTime=0.0;
         bool bPaladinExitHealCollected=false;
+        FVector2D NamedExitHealRejoin={-1152,2008};
         int32 PaladinExitCacheStep=INDEX_NONE;
         int32 PaladinExitCacheBefore=INDEX_NONE;
         double PaladinExitCacheTime=0.0;
@@ -3415,7 +3416,7 @@ namespace
             {
                 static const FVector2D Approach[]={{-1176,1972},{-1176,1972},{-1128,2016},{-1152,2008}};
                 if (Current.GetTimeSeconds()-PaladinExitHealTime>30.0)
-                { return Finish(&Player,TEXT("the Paladin's original L22 Greater Healing pickup approach stalled")); }
+                { return Finish(&Player,TEXT("the original L22 Greater Healing pickup approach stalled")); }
                 bool bSupplyDone=false;
                 if (PaladinExitHealStep==1)
                 {
@@ -3431,9 +3432,9 @@ namespace
                         }
                         CampaignNextUseTime=Current.GetTimeSeconds()+0.4;
                     }
-                    if (bSupplyDone) { UE_LOG(LogTemp,Display,TEXT("Paladin collected original L22 Thing 91 Greater Healing, retaining an exit-fight reserve.")); }
+                    if (bSupplyDone) { UE_LOG(LogTemp,Display,TEXT("Collected original L22 Thing 91 Greater Healing, retaining an exit-fight reserve.")); }
                 }
-                else { bSupplyDone=WalkTo(Player,Approach[PaladinExitHealStep],3.0); }
+                else { bSupplyDone=WalkTo(Player,PaladinExitHealStep==UE_ARRAY_COUNT(Approach)-1?NamedExitHealRejoin:Approach[PaladinExitHealStep],3.0); }
                 if (bSupplyDone)
                 {
                     ++PaladinExitHealStep;PaladinExitHealTime=Current.GetTimeSeconds();
@@ -3446,14 +3447,14 @@ namespace
                 static const FVector2D Detour[]={{-1776,2064},{-1776,2008},{-1604,2008},{-1604,2032},
                     {-1604,2032},{-1604,2008},{-1776,2008},{-1776,2064},{-1776,2112}};
                 if (Current.GetTimeSeconds()-PaladinJournalSupplyTime>30.0)
-                { return Finish(&Player,TEXT("the Paladin's original L22 full-cure pickup detour stalled")); }
+                { return Finish(&Player,TEXT("the original L22 full-cure pickup detour stalled")); }
                 if (PaladinJournalSupplyStep==4)
                 {
                     if (PaladinJournalCuresBefore==INDEX_NONE) { PaladinJournalCuresBefore=Player.GetItemCount(807); }
                     if (Player.GetItemCount(807)>PaladinJournalCuresBefore)
                     {
                         ++PaladinJournalSupplyStep;PaladinJournalSupplyTime=Current.GetTimeSeconds();
-                        UE_LOG(LogTemp,Display,TEXT("Paladin collected original L22 Thing 93 full poison cure through ordinary E before the Journal."));
+                        UE_LOG(LogTemp,Display,TEXT("Collected original L22 Thing 93 full poison cure through ordinary E."));
                     }
                 }
                 const int32 Cure=Player.GetItemCount(807)>0&&CanSpendFullPoisonCure(Player)?807:
@@ -3653,6 +3654,11 @@ namespace
                             FCollisionQueryParams(SCENE_QUERY_STAT(L22PhysicalDruidBlocker),false,&Player));
                         if(Sight.GetActor()==Enemy)
                         {
+                            // Free rim escape still skips optional pursuit. An
+                            // actual blocking body can force combat, so retain
+                            // poison-specific emergency inputs before fighting.
+                            if(bLeavePlateRim&&ControlNamedL22Survival(Current,Player))
+                            {RiverProgressTime=FPlatformTime::Seconds();return true;}
                             if (Player.GetCharacterClass()==NativeWadRules::PaladinClass&&!Player.HasRune(5)
                                 &&Player.GetItemCount(NativeWadRules::JugurthaJournal)==1&&Enemy->GetSourceType()==33787
                                 &&Player.HasRune(4)&&Player.HasRune(3)&&Player.GetMana()>375)
@@ -3797,16 +3803,29 @@ namespace
                     PaladinExitCacheStep=0;PaladinExitCacheBefore=INDEX_NONE;bPaladinExitCacheRested=false;
                     PaladinExitCacheTime=Current.GetTimeSeconds();Stop(Player);
                 }
-                if (bNamedCampaign&&Player.GetCharacterClass()==NativeWadRules::PaladinClass&&!Player.HasRune(5)
-                    &&!bPaladinExitHealCollected&&Step.Action==EL22Action::Walk&&FVector2D(Step.Target).Equals({-1152,2008},1.0)
-                    &&Player.GetItemCount(NativeWadRules::JugurthaJournal)==0)
+                const bool LegacyPaladinSupply=Player.GetCharacterClass()==NativeWadRules::PaladinClass&&!Player.HasRune(5)
+                    &&Player.GetItemCount(NativeWadRules::JugurthaJournal)==0;
+                const bool ReturningCleric=NativeWadRules::SchoolForClass(Player.GetCharacterClass())==NativeWadRules::ESpellSchool::Cleric
+                    &&Player.GetItemCount(NativeWadRules::JugurthaJournal)==1;
+                const auto OriginalSupplyAvailable=[&](int32 Type,const FVector2D& Location)
+                {
+                    for(TActorIterator<ANativeWadPickup> Item(&Current);Item;++Item)
+                    {if(Item->GetItemType()==Type&&Item->IsAvailable()&&FVector2D(Item->GetActorLocation()).Equals(Location,1.0)){return true;}}
+                    return false;
+                };
+                const bool HealAnchor=LegacyPaladinSupply&&FVector2D(Step.Target).Equals({-1152,2008},1.0)
+                    ||ReturningCleric&&Player.GetItemCount(800)==0&&Player.GetItemCount(801)==0
+                        &&FVector2D(Step.Target).Equals({-1128,2016},1.0);
+                if (bNamedCampaign&&!bPaladinExitHealCollected&&Step.Action==EL22Action::Walk&&HealAnchor
+                    &&OriginalSupplyAvailable(801,{-1212,1970}))
                 {
                     PaladinExitHealStep=0;PaladinExitHealBefore=INDEX_NONE;
+                    NamedExitHealRejoin=FVector2D(Step.Target);
                     PaladinExitHealTime=Current.GetTimeSeconds();Stop(Player);
                 }
-                if (bNamedCampaign&&Player.GetCharacterClass()==NativeWadRules::PaladinClass&&!Player.HasRune(5)
+                if (bNamedCampaign&&LegacyPaladinSupply
                     &&!bPaladinJournalSupplyDone&&Step.Action==EL22Action::Walk&&FVector2D(Step.Target).Equals({-1776,2112},1.0)
-                    &&Player.GetItemCount(NativeWadRules::JugurthaJournal)==0)
+                    &&OriginalSupplyAvailable(807,{-1604,2064}))
                 {
                     PaladinJournalSupplyStep=0;PaladinJournalCuresBefore=INDEX_NONE;
                     PaladinJournalSupplyTime=Current.GetTimeSeconds();Stop(Player);

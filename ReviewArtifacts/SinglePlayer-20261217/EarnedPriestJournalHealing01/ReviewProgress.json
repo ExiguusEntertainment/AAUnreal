@@ -1,0 +1,75 @@
+{
+	"schema": 1,
+	"scope": "Opt-in review telemetry only; no screenshot, rendered completion, grants, reset or automatic resume claim.",
+	"utc": "2026-12-18T13:03:49.980Z",
+	"map": "WadTown",
+	"context": "WadTown|0|6|0|0|-1",
+	"real_monotonic_seconds": 16857978.613482799,
+	"world_seconds": 0.10000000521540642,
+	"seconds_without_progress": 0,
+	"position":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"velocity":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"pending_input":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"last_input":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"actor_yaw": 0,
+	"health": 2492,
+	"mana": 2980,
+	"max_health": 2590,
+	"max_mana": 3980,
+	"food": 1502,
+	"water": 1897,
+	"poison": 0,
+	"level": 2,
+	"xp": 35016,
+	"class": 4,
+	"defeated": false,
+	"inventory_open": false,
+	"paralyzed": false,
+	"stage": 0,
+	"named_stage": 6,
+	"river_stage": 0,
+	"next_point": 0,
+	"campaign_route_map": -1,
+	"named_combat_returning": false,
+	"named_combat_trail_count": 0,
+	"walking": false,
+	"backing": false,
+	"strafe": 0,
+	"held_key": "None",
+	"movement_mode": 0,
+	"grounded": false,
+	"control_yaw": 0,
+	"key_w": false,
+	"key_a": false,
+	"key_s": false,
+	"key_d": false,
+	"key_attack": false,
+	"has_named_combat_target": false,
+	"ready_slot": 6,
+	"ready_item": 201,
+	"mouse_hand_slot": -1,
+	"inventory_types": [ 309, 310, 311, 312, 313, 314, 201, 701, 702, 702, 703, 249, 248, 245, 244, 200, 243, 801 ],
+	"owned_rune_indices": [ 1, 2, 3, 4, 5, 6 ],
+	"entered_runes": "",
+	"stall_checkpoint_attempts": []
+}

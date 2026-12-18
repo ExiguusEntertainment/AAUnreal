@@ -1,0 +1,14 @@
+{
+  "passed": false,
+  "originalSavesPreserved": true,
+  "nativeExitCode": 0,
+  "scope": "Rejected return-time cure backtrack; actual blocking melee killed the character before pickup. Not acceptance.",
+  "sourceAliasSha256": "92715264e1f426fd6556680aab425809ea408f54b464870847e245203bf2f945",
+  "sourceSnapshot": "Editor58-SourceInputs.json",
+  "files": [
+    {
+      "archive": "NativeLog.log.gz",
+      "sha256": "f5f08a8f2736d1e793013a97a8e347eda3117acb35e32a7a5bfb3a59d8aaef22"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "scope": "Earned Journal checkpoint pickup/rejoin/Town-return regression; not fresh campaign acceptance.",
+  "originalSavesPreserved": true,
+  "sourceAliasSha256": "92715264e1f426fd6556680aab425809ea408f54b464870847e245203bf2f945",
+  "sourceSnapshot": "../Editor59-SourceInputs.json",
+  "nativeOriginalGreaterHealingCollected": true,
+  "greaterHealingRetainedInTown": true,
+  "journalConsumedOnReturn": true,
+  "limitation": "Unchanged baseline also returned successfully. This verifies the ordinary supply strategy, not that the unused potion alone prevents the earlier fresh-run defeat.",
+  "files": [
+    {
+      "archive": "NativeLog.log.gz",
+      "sha256": "b6fe636552300717c672a0d0b76397c9d543895f2b6a361fb430763652926ee2"
+    },
+    {
+      "archive": "NativeWadCampaignTown0Review.sav.gz",
+      "sha256": "15bfc841b29a28748ee801547c5c19a0042e609530c874e698afaaa5ffa3c79f"
+    }
+  ]
+}

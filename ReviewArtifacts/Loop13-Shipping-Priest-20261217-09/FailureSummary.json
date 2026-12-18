@@ -1,0 +1,96 @@
+{
+  "passed": false,
+  "complete": false,
+  "failure": "Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.",
+  "map": "L22",
+  "routePoint": 131,
+  "successfulQuests": [],
+  "observedDefeats": [
+    {
+      "quest": 0,
+      "run": 0,
+      "map": 22,
+      "revived": false,
+      "xp": 39131,
+      "wallet_after_defeat": 0,
+      "bank": 0
+    }
+  ],
+  "originalProfileUnchanged": true,
+  "failureAliasPresent": false,
+  "scope": "Incomplete fresh RC10 Priest campaign; not acceptance. All saved aliases retain their actual earned contents.",
+  "files": [
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-09ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\GateObservation.json",
+      "archive": "Archive\\ShippingRehearsal\\GateObservation.json.gz",
+      "sha256": "c5fa027c802306f311a3d6b5888086e4a8c67b215f8819d52ba7d322f639c68c",
+      "bytes": 660
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-09ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "archive": "Archive\\ShippingRehearsal\\Loop13-campaign-state.json.gz",
+      "sha256": "b78d611d87c89bb48786b5fbfd568bb2cb8a3613b7ba201499a0555b0d8c3677",
+      "bytes": 23122
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-09ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\ReviewProgress.json",
+      "archive": "Archive\\ShippingRehearsal\\ReviewProgress.json.gz",
+      "sha256": "ddb2576066bb7cc4ff3ddb55818748f0abe166380fe68d5ed9bb0ad5e69e25b2",
+      "bytes": 1644
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-09ShippingRehearsalProfile\\Saved\\ShippingRehearsal.json",
+      "archive": "Archive\\ShippingRehearsal.json.gz",
+      "sha256": "cb678d4205208df5184c91b5afa7c46a24d30bdfa704af44a7b3d49e289914ea",
+      "bytes": 4552
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-09ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "Archive\\SaveGames\\NativeWadCharacter0.sav.gz",
+      "sha256": "92715264e1f426fd6556680aab425809ea408f54b464870847e245203bf2f945",
+      "bytes": 236768
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-09ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+      "archive": "Archive\\SaveGames\\NativeWadCharacterRoster.sav.gz",
+      "sha256": "ae25cf90008635733f232bbc8b8c557c8d23dd6b1533f6cf9b712f3354749dd1",
+      "bytes": 2965
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-09ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+      "archive": "Archive\\SaveGames\\NativeWadCheckpointReview.sav.gz",
+      "sha256": "918e80ad14b48dca36f6419d486743b03dddfae94d250042b81437233a54289f",
+      "bytes": 66499
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-09ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadDoorReview.sav",
+      "archive": "Archive\\SaveGames\\NativeWadDoorReview.sav.gz",
+      "sha256": "8de93b263392cb5e2e6499d0875911965f0d4d828194ce981ba1ce0ff3616857",
+      "bytes": 176847
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-09ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+      "archive": "Archive\\SaveGames\\NativeWadNamedL22JournalReview.sav.gz",
+      "sha256": "92715264e1f426fd6556680aab425809ea408f54b464870847e245203bf2f945",
+      "bytes": 236768
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-09ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+      "archive": "Archive\\SaveGames\\NativeWadNamedL22Review.sav.gz",
+      "sha256": "ae7b30d720528f18490438593f9eb39b2c1b73c07df9610e3916dcffe95c3dd2",
+      "bytes": 229488
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-09ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+      "archive": "Archive\\SaveGames\\NativeWadNamedL31Review.sav.gz",
+      "sha256": "6360f284d60d74904a13db13cea50d22757623efc5c3bcaa3d0dc0f8c09bccc8",
+      "bytes": 176463
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-09ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL531Review.sav",
+      "archive": "Archive\\SaveGames\\NativeWadNamedL531Review.sav.gz",
+      "sha256": "e511fea094a4fa63f4b54b8a82f98611a0f80082e969e1d46afc413e8e82ee61",
+      "bytes": 127034
+    }
+  ]
+}
