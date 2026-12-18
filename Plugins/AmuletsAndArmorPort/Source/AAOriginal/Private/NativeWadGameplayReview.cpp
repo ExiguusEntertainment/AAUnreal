@@ -3488,11 +3488,53 @@ namespace
                         { if(AimReviewAtVisiblePickupPixel(Player,**Item)){Press(Player,EKeys::E);}break; }
                     }
                 }
-                else if (WalkTo(Player,Detour[PaladinJournalSupplyStep],3.0))
+                else
                 {
-                    ++PaladinJournalSupplyStep;PaladinJournalSupplyTime=Current.GetTimeSeconds();
-                    if (PaladinJournalSupplyStep==UE_ARRAY_COUNT(Detour))
-                    { PaladinJournalSupplyStep=INDEX_NONE;bPaladinJournalSupplyDone=true; }
+                    // This early-return detour owns movement, so the main route's
+                    // physical-body handling cannot protect it. Respond only to
+                    // an actual swept obstruction with a clear ordinary aim ray.
+                    const FVector Goal(Detour[PaladinJournalSupplyStep],0.0);FHitResult Body;
+                    auto* Enemy=SweepCampaignWalkObstacle(Player,{ECampaignAction::Walk,Goal},Body)
+                        ?Cast<ANativeWadGuardian>(Body.GetActor()):nullptr;
+                    if(Enemy&&!Enemy->IsDefeated()&&!Enemy->IsHidden())
+                    {
+                        FHitResult Sight;const FVector View=Player.GetPawnViewLocation();
+                        const FVector Target=Enemy->GetActorLocation()+FVector::UpVector*Enemy->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.65;
+                        Current.LineTraceSingleByChannel(Sight,View,View+(Target-View).GetClampedToMaxSize(110.0),ECC_Visibility,
+                            FCollisionQueryParams(SCENE_QUERY_STAT(L22CureDetourBody),false,&Player));
+                        if(Sight.GetActor()==Enemy)
+                        {
+                            if(Player.GetCharacterClass()==NativeWadRules::PaladinClass
+                                &&Enemy->GetSourceType()==46075&&Player.HasRune(4)&&Player.HasRune(3)&&Player.GetMana()>375)
+                            {
+                                if(Current.GetTimeSeconds()>=PaladinRoutePushAt)
+                                {
+                                    Stop(Player);ClearCampaignCombatMovement(Player);Aim(Player,Target);
+                                    if(Player.IsInventoryOpen()){Press(Player,EKeys::I);}
+                                    else if(Player.GetRunes().IsEmpty()){Press(Player,EKeys::NumPadFour);}
+                                    else if(Player.GetRunes()==TEXT("4")){Press(Player,EKeys::NumPadThree);}
+                                    else if(Player.GetRunes()==TEXT("43"))
+                                    {
+                                        if(++PaladinRoutePushAttempts>8)
+                                        {return Finish(&Player,TEXT("Paladin exhausted eight owned Push attempts against actual L22 blockers"));}
+                                        Press(Player,EKeys::RightMouseButton);PaladinRoutePushAt=Current.GetTimeSeconds()+0.75;
+                                        UE_LOG(LogTemp,Display,TEXT("Paladin uses owned Push on actual cure-detour blocker %s, leg %d, attempt %d; HP %d MP %d, preserving goal %s."),
+                                            *Enemy->GetName(),PaladinJournalSupplyStep,PaladinRoutePushAttempts,Player.GetHealth(),Player.GetMana(),*Goal.ToCompactString());
+                                    }
+                                    else{Press(Player,EKeys::BackSpace);}
+                                    RiverProgressTime=FPlatformTime::Seconds();return true;
+                                }
+                            }
+                            else
+                            {FightCampaignEncounter(Player,*Enemy);RiverProgressTime=FPlatformTime::Seconds();return true;}
+                        }
+                    }
+                    if(WalkTo(Player,Detour[PaladinJournalSupplyStep],3.0))
+                    {
+                        ++PaladinJournalSupplyStep;PaladinJournalSupplyTime=Current.GetTimeSeconds();
+                        if(PaladinJournalSupplyStep==UE_ARRAY_COUNT(Detour))
+                        {PaladinJournalSupplyStep=INDEX_NONE;bPaladinJournalSupplyDone=true;}
+                    }
                 }
                 RiverProgressTime=FPlatformTime::Seconds();return true;
             }

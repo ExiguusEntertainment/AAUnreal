@@ -1,0 +1,24 @@
+{
+  "passed": false,
+  "complete": false,
+  "scope": "Incomplete earned replay, not fresh campaign acceptance. Actual body response and Journal pickup observed; Town return not completed within time limit.",
+  "timedOut": true,
+  "originalSavesPreserved": true,
+  "ordinaryPushRequests": 2,
+  "actualPushCasts": 1,
+  "wolfSpeedAttempts": 10,
+  "wolfSpeedSucceededOnLastAttempt": true,
+  "lastRoutePoint": 124,
+  "files": [
+    {
+      "source": "Saved\\Logs\\SinglePlayer-20261217-EarnedPaladinL22BodyPush01.log",
+      "archive": "NativeLog.log.gz",
+      "sha256": "86d804b1205dbc2b3287affed9a2ab63a2572f3df31cfee6329639bc996edffa"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22BodyPush01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+      "archive": "NativeWadNamedL22JournalReview.sav.gz",
+      "sha256": "a1b6d3195305e2fa53e83eedf506cc8d239ce5823b1e0d1fbaa7c5f0ccc90a4a"
+    }
+  ]
+}

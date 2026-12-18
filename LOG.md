@@ -1855,3 +1855,9 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-18 - Preserved failed attempt Loop13-Shipping-Paladin-20261217-03: Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.. Native route point 85, action -1, map L22; XP 46184, health 3410. Kept original profile unchanged and explicitly recorded whether its normal failure-save guard produced an alias. No unbounded retry.
 
 2026-12-18T13:52:57.898732+00:00 - RC12 all 33 package hashes and installer verified. Fresh Paladin03 failed L22 cure detour; originals and portable failure archive preserved. Actual earned baseline reproduced Thing 64 melee defeat after real cure pickup and owned Greater Healing use (1282 to 3410). Working on actual blocking-body input handling; no game rule changes or campaign acceptance.
+
+2026-12-18T14:07:17.647219+00:00 - Editor61 actual body-response replay cleared the original Jugurtha obstruction using two ordinary Push requests/one successful cast, picked up Journal, and remained undefeated. Wolf Speed failed nine times, succeeded on ten, then the 12-minute wrapper limit stopped at point124. Preserved explicitly incomplete; no Town/full-campaign acceptance. Full WAD regressions started.
+
+2026-12-18T14:11:46.863329+00:00 - All 429 WAD tests PASS on Editor61 with no native crash. The graphics-free Journal diagnostic failed the unsupported no-viewport pickup and remains failed. Started separately isolated real-RHI Journal continuation with 20-minute bound from the exact actually earned Journal alias; no resource or world changes.
+
+2026-12-18 - Committing the locally verified actual Paladin cure-detour body response and all 429 passing regressions. The rendered prefix remains incomplete at its external bound; separate earned Town return and final coherent fresh Shipping campaigns remain open. No rule changes or grants.

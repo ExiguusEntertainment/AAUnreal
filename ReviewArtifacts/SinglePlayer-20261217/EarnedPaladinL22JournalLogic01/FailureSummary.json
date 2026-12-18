@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "scope": "Unsupported graphics-free earned continuation; not game defect or campaign acceptance.",
+  "failure": "Optional Jugurtha mace source-pixel pickup requires a real or explicitly supported logical viewport. This named continuation mode is not in the logical viewport allowlist.",
+  "nativeExitCode": 0,
+  "nativeSemanticFailure": true,
+  "originalSavesPreserved": true,
+  "logSha256": "8bb824fbe506105ab52bf0f087009bd1229b3f31e9d4c91d6dcfd55b63584294"
+}
