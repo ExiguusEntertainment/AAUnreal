@@ -1,0 +1,59 @@
+{
+  "recordedUtc": "2026-12-18T05:11:32.910080+00:00",
+  "originalProfileUnchanged": true,
+  "nativeFailure": {
+    "mode": "campaign",
+    "passed": false,
+    "failure": "the player did not reach the next slice checkpoint",
+    "has_driver_context": true,
+    "driver_stage": 0,
+    "driver_point": 14,
+    "driver_slice_action": 6,
+    "configuration": "Shipping",
+    "used_startup_console_commands": false,
+    "injected_advancement": false,
+    "route_driver_completed": false,
+    "independent_observer_completed": false,
+    "map": "L30",
+    "class": 4,
+    "level": 1,
+    "health": 1548,
+    "max_health": 2200,
+    "mana": 2918,
+    "xp": 0,
+    "successful_casts": 1,
+    "position": {
+      "x": 1763.6745108796667,
+      "y": 1323.2560700627882,
+      "z": 37.12825774732255
+    },
+    "view_rotation": {
+      "yaw": -3.3879702113599635,
+      "pitch": 0,
+      "roll": 0
+    },
+    "restored_checkpoint": false,
+    "world_url": "/Game/Maps/L30?WadHealth=2200?WadMana=3500?WadFood=2000?WadWater=2000?WadXP=0?WadReady=12?WadCasts=0?WadLevel=1?WadNextXP=2000?WadMaxHealth=2200?WadMaxMana=3500?WadPoison=0?WadParalysis=0.000000?WadAttributes=15,20,35,15,20,25?WadDefeated=0?WadDeathTiming=1?WadClass=4?WadNameHex=4C6F6F7039205072696573743F?WadCharacterSlot=0?WadFlightOwners=1?WadObjectData=1;26;800:0:0,800:0:0,800:0:0,807:0:0,807:0:0,807:0:0,309:0:0,310:0:0,311:0:0,312:0:0,313:0:0,314:0:0,201:0:0,701:0:0,702:0:0,702:0:0,703:0:0,246:0:0,243:0:0,249:0:0,248:0:0,245:0:0,244:0:0,362:0:0,362:0:0,362:0:0?WadBagLayout=1,5,0,27~800,0,0,0,0,0~800,-1,-1,-1,0,-1~800,-1,-1,-1,0,-1~807,0,1,0,3,3~807,-1,-1,-1,3,-1~807,-1,-1,-1,3,-1~309,-1,-1,-1,-1,6~310,-1,-1,-1,-1,7~311,-1,-1,-1,-1,8~312,-1,-1,-1,-1,9~313,-1,-1,-1,-1,10~314,-1,-1,-1,-1,11~201,-1,-1,-1,-1,12~701,-1,-1,-1,-1,13~702,-1,-1,-1,-1,14~702,-1,-1,-1,-1,15~703,-1,-1,-1,-1,16~246,0,4,2,17,17~243,0,0,3,18,18~249,0,1,3,19,19~248,0,2,3,20,20~245,0,0,4,21,21~244,0,1,4,22,22~362,0,4,6,23,24~362,-1,-1,-1,23,-1~362,-1,-1,-1,23,-1?WadBagPage=0?WadOwnedEffects=1?WadMagicMap=1,0,72,0,1,8192?WadHour=14.000000000?WadItems=800,800,800,807,807,807,309,310,311,312,313,314,201,701,702,702,703,246,243,249,248,245,244,362,362,362?WadWorn=-1,15,14,16,13,-1?WadJewelry=-1,-1,-1,-1,-1?WadCreated=1?WadRuneRules=1?WadMouseHand=-1?WadAcidCount=0",
+    "explicit_review_travel": true
+  },
+  "files": [
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-02ShippingRehearsalProfile\\Saved\\ShippingRehearsal.json",
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-02\\PreservedFailure\\Saved\\ShippingRehearsal.json",
+      "sha256": "c20f640473315cf285f6fac25bcf7a42a50e7c061a50028b1b6d56a7a358fda5"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-02ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-02\\PreservedFailure\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "sha256": "8955370619a69f26daaa9a373b1d44228c0af0b2889387d7d4dc1a89f4425ea3"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-02ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-02\\PreservedFailure\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "sha256": "4bd81c58b23ae149497b6ba0a98d9d20fc059fe6f7f32ecf89d7304eea180bfe"
+    }
+  ],
+  "cause": "NullRHI launch has no rendered viewport. Slice point 14 is Pickup, not Ranged. AimReviewAtVisiblePickupPixel returns false before selection/Use when viewport size is zero.",
+  "correction": "Use existing RenderOffscreen mode with same RC03 payload and a new fresh campaign identity. No C++/collision/resource change.",
+  "source": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadReviewPicking.cpp"
+}

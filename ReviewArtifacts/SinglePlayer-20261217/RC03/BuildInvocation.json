@@ -1,0 +1,7 @@
+﻿{
+    "startedUtc":  "2026-12-18T04:57:23.7788031Z",
+    "sourceCommit":  "1d21b796e73945ac8d887ad3be677ce9c41f6ee3",
+    "version":  "0.04",
+    "outputRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC03",
+    "purpose":  "Fresh Shipping candidate with verified ranged-hit observer fix; not installed or published."
+}
