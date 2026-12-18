@@ -281,3 +281,19 @@ Other reviewed fixes buy affordable tier-zero mana reserves, use owned supplies 
 ### RC15 build and installer verified; fresh class pair active
 
 [RC15 payload](RC15/PayloadVerification.json) verifies all 33 hashes, exact file set and installer checksum from source 1ca2f92a. Full cook/archive passes all 20,295 packages. Installer: 421,458,580 bytes, SHA-256 3e4a424317519bdebfada76fef105b2b8cb254c0baafb68b34aa92ac0f637947. Shipping executable: d9adfb7a0f46f81dfedfa8d90d8f2fd6d295418228c9f40215b861cf3c3c8b61. Uninstalled/unpublished. [Final regressions](L60ControlRegression01/Results.json) pass all 429 tests without a native crash. New Paladin06 is active; Priest13 must follow on the same immutable payload. Neither fresh class is accepted yet.
+
+
+### RC15 fresh failures and source-bound earned corrections
+
+[Paladin06](../Loop13-Shipping-Paladin-20261217-06/FailureSummary.json) completed Q0 and reached L60 without defeat, then stopped alive at optional Rune 7 preparation after sixteen cast inputs. Its source-eligible Lavawalk chance is 21 percent; individual roll outcomes were not exported. This is not a crash, accepted campaign or proven sequence of sixteen fizzle outcomes. [Priest13](../Loop13-Shipping-Priest-20261217-13/FailureSummary.json) completed quests 0-3, including legitimate paid funding repeats, and reached 20 unique maps without defeat. It stopped alive 6.11 units from an L52 waypoint; source current exactly matched the residual movement input. Original profiles and native failures remain preserved.
+
+[Earned L60 deferred continuation](EarnedPaladinL60Deferred01/Acceptance.json) restores the actual Paladin failure checkpoint and resumes only the original physical return Walk. It completes all main quest checks and normal Town turn-in alive at 2671 HP, XP 62563, purse 56 to 2056, with Rune 7 still missing. Its exact consumed Editor73 source is hash-bound separately. The native guarded resume log proves the branch; the unrelated gate report was absent and no numeric counter or new sixteen-cast claim is fabricated.
+
+[Earned L52 leg](EarnedPriestL52Current01/L52ScopedAcceptance.json) restores the actual Priest L52 entrance and passes the three source plates, both gate knights, timed crossing and old stall through normal bounded input that counters measured current. Arrival and runtime physics remain unchanged. The actual alive L41 entry retains archived L52 gate 94 reset to [0,0]. The continuation then completed L41 but stopped at L44 mana recovery while optional Frost renewal consumed progress; whole-Q4 acceptance remains false. Safe-cover recovery is now being extended from Paladin-only admission to both Cleric classes, retaining all measured hazard/support/enemy/bolt guards. New full regressions, package and fresh class pair remain outstanding.
+
+
+### Final controller inputs verified before RC16
+
+[Final regressions](OptionalCurrentCoverRegression01/Results.json) pass all 429 tests without a native crash on exact Editor76 source inputs; Editor and Shipping compile. [Earned L44 cover recovery](EarnedPriestL44Cover01/Acceptance.json) completes normal Q4 turn-in from the actual L44 entry: notes consumed, purse 2366 to 5866 (+3500), handoff XP 347007 to final 547007 (+200000), alive at 4163 HP. The direct pre-ward rest timeline was not sampled and is explicitly qualified; required source control flow and actual saves are bound.
+
+[Owned Rune 7 revisit](EarnedPriestL60OwnedRune01/Acceptance.json) records one skipped optional-room revisit, zero deferrals, no new Rune 7 pickup or Lavawalk attempt, all original main objectives and normal Town return. Rune ownership is retained; purse 4516 to 6516, alive at 2303 HP. Both are earned remainders, not whole-Q4, whole-Q1 or fresh-campaign acceptance. RC16 packaging and both fresh final classes remain required.

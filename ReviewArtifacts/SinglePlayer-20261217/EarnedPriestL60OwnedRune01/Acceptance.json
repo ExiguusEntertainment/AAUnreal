@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "passed": true,
+  "complete": true,
+  "name": "EarnedPriestL60OwnedRune01",
+  "scope": "Actual earned Priest13 L60-ready checkpoint revisit retains its already owned Rune7, physically walks the original return anchor and completes required statues/relic/normal Q1 Town return. Logical-only, not a whole Q1 start, fresh campaign, Rune7 acquisition or rendered proof.",
+  "originalSavesPreserved": true,
+  "nativeExitCode": 0,
+  "rendered": false,
+  "logicalViewport": true,
+  "logicalViewportReport": {
+    "logical_viewport": true,
+    "rendered_frame_proof": false,
+    "original_viewport_restored": true,
+    "rhi_initializations": 0,
+    "no_draw_path": true,
+    "rendering_flag_restored": true,
+    "ownership_checks": 10919,
+    "error": ""
+  },
+  "prelaunchLoadedAliasSha256": "8ebddb6f64ca442e58119f797c91b0699e478c40d51b79082a561d320653ddc2",
+  "sourceAliasSha256": "8ebddb6f64ca442e58119f797c91b0699e478c40d51b79082a561d320653ddc2",
+  "sourceModuleSha256": "1d2e8bbef2714c23fd94e651a1b0f9e160fec8023c67366c612ddd6288e0b10f",
+  "sourceSnapshotSha256": "03622c90ea3c0a50cf5a95c8f2b3ce937c6d83299b7f9c89e8fc8eb34c41f7c1",
+  "checkoutCommit": "0ae3e1051b27449ab4a3b5e74a68368f96d3a112",
+  "initial": {
+    "level_package": "/Game/Maps/L60",
+    "wallet_copper": 4516,
+    "wallet_serialization": {
+      "gold_present": true,
+      "copper_present": true,
+      "omitted_money_default": 0
+    },
+    "health": 2086,
+    "mana": 3052,
+    "xp": 92572,
+    "class": 4,
+    "level": 3,
+    "name": "Loop9 Priest?",
+    "slot": 0,
+    "object_types": [
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      201,
+      701,
+      702,
+      702,
+      703,
+      249,
+      248,
+      245,
+      244,
+      200,
+      243,
+      800,
+      315,
+      316,
+      801,
+      315,
+      316,
+      801,
+      801,
+      362
+    ]
+  },
+  "final": {
+    "level_package": "/Game/Maps/WadTown",
+    "wallet_copper": 6516,
+    "wallet_serialization": {
+      "gold_present": true,
+      "copper_present": true,
+      "omitted_money_default": 0
+    },
+    "health": 2303,
+    "mana": 2090,
+    "xp": 98815,
+    "class": 4,
+    "level": 4,
+    "name": "Loop9 Priest?",
+    "slot": 0,
+    "object_types": [
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      201,
+      701,
+      702,
+      702,
+      703,
+      249,
+      248,
+      245,
+      244,
+      200,
+      243,
+      800,
+      315,
+      316,
+      801,
+      315,
+      316,
+      801,
+      801,
+      362,
+      316,
+      801,
+      801
+    ]
+  },
+  "reward_gold": 20,
+  "reward_xp": 0,
+  "post_run_clone_ready_sha256": "610cb30c668c2feca5b59a99b5204234ed35ab9fa28eed0f6070e4b1e8daf112",
+  "post_run_clone_note": "The normal campaign route saves the same L60Ready slot at initial action2 (GameplayReview748). Its post-run hash is not a launch-copy hash. Stable class/XP/purse/objects match the pinned immutable source; restore then resave is independently logged.",
+  "objectiveProof": "Actual normal Necklace pickup958 count1, followed by native quest1 turn-in and Necklace-free final inventory; source/final saves both lack958, matching consumption after pickup.",
+  "provenanceLimit": "Invocation recorded the prelaunch loaded alias hash, which matches the pinned immutable original. Normal route resaves the same Ready alias; post-run clone hash is not the prelaunch hash.",
+  "nativeMarkers": [
+    "Verified L60's five statues raise the original crossing.",
+    "Verified L60 exposed crossing return.",
+    "Collected WAD item type 958. Count 1.",
+    "Verified campaign quest 1 turn-in: 20 gold, 0 experience.",
+    "L60 retains actually owned Rune 7 and walks original return anchor 58 instead of repeating its optional lava room; all main quest checks remain."
+  ],
+  "optionalDetours": {
+    "route_passed": true,
+    "l60_optional_rune7_deferrals": 0,
+    "l60_owned_rune7_detours_skipped": 1,
+    "resumed_archived_deferral": false,
+    "scope": "Review navigation decisions only; missing runes remain missing and original quest checks remain required."
+  },
+  "rune7OwnedBeforeAndAfter": true,
+  "newRune7Pickups": 0,
+  "newLavawalkAttempts": 0,
+  "freshCampaignClaimed": false,
+  "files": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\SinglePlayer-20261217-EarnedPriestL60OwnedRune01.log",
+      "archive": "NativeLog.log.gz",
+      "bytes": 262266,
+      "sha256": "0297093cdcbaf34b2325ee5bf4e3cdf8888ab05da0375e69243c588b94230a67",
+      "archiveSha256": "0c1f7002d132ed5c944ae34e0e2e7ff7ef68338ea6342d4b6d70891c0915f6e5"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-13ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+      "archive": "NativeWadCampaignL60ReadyReview.sav.gz",
+      "bytes": 745143,
+      "sha256": "8ebddb6f64ca442e58119f797c91b0699e478c40d51b79082a561d320653ddc2",
+      "archiveSha256": "7bb103a122ab3081bcbf7a30bdddc88f8081e2317f147f21d249784dc6c3971c"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL60OwnedRune01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+      "archive": "NativeWadCampaignTown1Review.sav.gz",
+      "bytes": 378160,
+      "sha256": "ca34de256e71bb9d9db8742d7694e4df4d89afab847a26f8b95ec9f433dc4c61",
+      "archiveSha256": "a3e7e0cbeab3c59c04f391f914afc7d6417ad15a4c0df5f5d125718067a6fe02"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPriestL60OwnedRune01\\Invocation.json",
+      "archive": "Invocation.json.gz",
+      "bytes": 15774,
+      "sha256": "f39770ff5141c91972deb95077564f6c7270f84f498e166da9a23aed979fe282",
+      "archiveSha256": "3f939df3f497a5462f6fc23f2c42e8f895ce26aeb3bf9eea829209ac7ca4d9aa"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPriestL60OwnedRune01\\ProcessExit.json",
+      "archive": "ProcessExit.json.gz",
+      "bytes": 150,
+      "sha256": "a258dab2772a0351069d47abef3b48962dde0c2965f598a5cfbf55782fe1e8ed",
+      "archiveSha256": "31c798ba08aadd62b622e4c3190a8abcb7f7aefcb18d8efe64f0c5abdb4b11e8"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\Editor76-SourceInputs.json",
+      "archive": "Editor76-SourceInputs.json.gz",
+      "bytes": 69245,
+      "sha256": "03622c90ea3c0a50cf5a95c8f2b3ce937c6d83299b7f9c89e8fc8eb34c41f7c1",
+      "archiveSha256": "c20d03c256b5e445822ae99806cc7968c44be57e6fcd9e62c8cf53cad04806b5"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL60OwnedRune01-ShippingRehearsal\\Saved\\LogicalCampaignViewport.json",
+      "archive": "LogicalCampaignViewport.json.gz",
+      "bytes": 233,
+      "sha256": "6a0978082dc38ef053a4fefdb8cac0f3dab523956142ef56844ec657ce6486ef",
+      "archiveSha256": "d7e799b4688c20b9b0b31d5aebfaafdb41d232449c90b6a1265b5dc043fc1dd2"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPriestL60OwnedRune01\\OptionalDetours.json",
+      "archive": "OptionalDetours.json.gz",
+      "bytes": 262,
+      "sha256": "3665e22fb69eb5946a4150021a01b644296f3c65b7340aedccd392b2c71bdae6",
+      "archiveSha256": "230475ec7b5b52c54b6422c4622ed758274ef69a55bf3862ff4f4f50a15f5e46"
+    }
+  ]
+}

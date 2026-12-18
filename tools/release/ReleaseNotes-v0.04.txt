@@ -7,7 +7,7 @@ corpse behavior, saved AI steering, status/equipment feedback, original
 sector lighting, and source positional sound rules.
 
 All 11 classes have focused creation/equipment/rune/progression/save
-coverage. The native WAD suite passes 414 tests. Seven music tracks use
+coverage. The native WAD suite passes 429 tests. Seven music tracks use
 exact supplied runtime PCM; L1 uses audited original instrument banks
 with native OPL synthesis. Rendering uses native RGB effects.
 

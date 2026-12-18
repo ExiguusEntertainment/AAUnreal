@@ -1,0 +1,190 @@
+{
+    "pid":  49440,
+    "startedUtc":  "2026-12-18T17:34:05.0551578Z",
+    "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedPriestL44Cover01-ShippingRehearsal",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "/Game/Maps/L44?WadLoad=NativeWadCampaignL44Review",
+                      "-game",
+                      "-unattended",
+                      "-NoEOS",
+                      "-nosound",
+                      "-NoZenAutoLaunch",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-benchmark",
+                      "-UseFixedTimeStep",
+                      "-FPS=60",
+                      "-ResX=640",
+                      "-ResY=400",
+                      "-nullrhi",
+                      "-WadReviewLogicalCampaignViewport",
+                      "-WadReviewLogicalTownViewport",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedPriestL44Cover01-ShippingRehearsal",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/SinglePlayer-20261217-EarnedPriestL44Cover01.log",
+                      "-TestExit=Native WAD port review finished",
+                      "-ExecCmds=t.MaxFPS 0,AA.ExportNativeWadPortReview campaignl44chain F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/EarnedPriestL44Cover01/Review.png 512",
+                      "-WadReviewNamedTactics",
+                      "-WadReviewProgress",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "originalSaveHashes":  [
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+                                   "Hash":  "68E02047DE77949E4AA93A3A84D8589674636F30807C01524A587659C585D5E9"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL10Review.sav",
+                                   "Hash":  "F239D0B28EF27A97C93105CB9C960AA3D661A182C5B53F81208757011FF4BC02"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL12Review.sav",
+                                   "Hash":  "F574F0FECBD4905F71EE5E64F6C188F9473FA11169398A6E8060FBBE5AF85AB5"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL151Review.sav",
+                                   "Hash":  "AA79C20F317CBAB6066AC30394652A4EA8A1F80FF72D17AC3263CB191B7EE5CF"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL152Review.sav",
+                                   "Hash":  "87D8A3B5DCC747F1CD752B020FBEE39A1843A9A673EA3B599DE232515FD25B6E"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL153Review.sav",
+                                   "Hash":  "F3FCADA992561E6D6696F3CC317597F2FD2163889F908B28A534958F292234F4"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL20RestedReview.sav",
+                                   "Hash":  "5BAE6B55121B4AA1AF7305A2D00043906A20A0B079972094E5BCDAA7774B9053"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL20ReturnReview.sav",
+                                   "Hash":  "AE20CDBFC7B81E9EC3D45ACA847987886AD70497AB1185B8B6B927E0249A4C93"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL20Review.sav",
+                                   "Hash":  "FC63B3914F247F02ABEB25ECDC2486C1F27978059581DA9CAFDE8B910B52FFD9"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL231Review.sav",
+                                   "Hash":  "8383EFC2A5D4ED3C44951674A470FB0D6E99C8B98A70185C8ED72329EE9C963D"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL25Review.sav",
+                                   "Hash":  "1E3A3787F27C715359745D33A5503DF9659A7D2203CAC94425CF288512488341"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL34ReturnReview.sav",
+                                   "Hash":  "79705399AF503E90A9C1FB01D482AC51782FB58A8A7D8A6A0C44DBA164F9F684"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL34Review.sav",
+                                   "Hash":  "C7DAA05AAC78CA2E8A1498A4082695881ACDC86A84433161583A9958D13A5613"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL41Review.sav",
+                                   "Hash":  "7E9E6A1739778C0A0B662BC399C09173400F625E43BCC6DDA25EBDA29D95F000"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL44Review.sav",
+                                   "Hash":  "3A237648B6B17A003EF3BB40278169B9C329F9954E55912FDCEBDDC303496908"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL51Review.sav",
+                                   "Hash":  "F869494F8E93E159D9293CC633BEF1BD5E0F09B0ECD7E62E502FD3647A5AC2D4"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL52Review.sav",
+                                   "Hash":  "2FC0C7292E6887C6D071F98EAC42813A366895C0C47C870481A8101F4CB7DF26"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+                                   "Hash":  "8EBDDB6F64CA442E58119F797C91B0699E478C40D51B79082A561D320653DDC2"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL60Review.sav",
+                                   "Hash":  "D4D263C9987E57285DAA726662DB59F91BAC5EC74236477972F399FB2DB217B8"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL64RestedReview.sav",
+                                   "Hash":  "86186FABA7CE9A9275D618AD51C6EA7519D4B2B4EDBB3FF3286EF076F60BF727"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL64Review.sav",
+                                   "Hash":  "30F4E2751E69BA0B3A9B0D76A3E3DFB72894CD6463806363A8AE59D324ED2FBD"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL65Review.sav",
+                                   "Hash":  "2D1E9B8FD85D4815DD7A3348D54FD582BEEC2EEA522D19C36CE4252F9B0080B0"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL75Review.sav",
+                                   "Hash":  "E62D71B72F703B3F7FDD9650EE60FADD9F44B0545EDE8071B8381240A4A4E6BB"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown0Review.sav",
+                                   "Hash":  "6C872F77D0395871F0BF3E7C6C91B4BEC65F41A3C15ADF0DC26D9C20152B9F11"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+                                   "Hash":  "7DA15C40745EA2691B44BCAF866321BF9EE6D19E68311355C9E6277FB74AF4CA"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown2Review.sav",
+                                   "Hash":  "B65942B45EB562E2683570261AC718DF19C642741B2E647DFCAB1FF0DB52D2EB"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown3Review.sav",
+                                   "Hash":  "6E785DE551131C8E6D811CD9005F8F1923E0422831E7A9B48DF0543E011BFEB4"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+                                   "Hash":  "3A237648B6B17A003EF3BB40278169B9C329F9954E55912FDCEBDDC303496908"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+                                   "Hash":  "92CC002A27E8170AE630455F16757B23482DC33EC5E4B1B6309E69BFE0B417EA"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+                                   "Hash":  "470FEA2867CD7D72B167F77ED59E39F026E755B11248A85933D96DFCA2B00FB3"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadDoorReview.sav",
+                                   "Hash":  "3C1279DD9587785E7E35A79B08E245D8AB6024D8799D2003337E2BE52EA65130"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadFreshCampaignTown0.sav",
+                                   "Hash":  "F5826A3FD3A25A59058761792047FECC79E37F197A6FF9EC1D67512A184D903C"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadL34CornerApproachReview.sav",
+                                   "Hash":  "5E2D60FFDB52E89F40BEDE17AE59CF8D3C3B42D2E9984EBD882DB58A4FCB8C58"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+                                   "Hash":  "00A8A5648B09AF33259BCF9062213DE6343D14460EFA3329920B1F8304ADB933"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+                                   "Hash":  "BB5A1C49E186222CBFB754C1EB554B988E697B85B63CA484A658562E4458B53E"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+                                   "Hash":  "09A200D148D6F2ABA33367127D32798CD4531A7D6B3A5AB7C425C0055F24D4AB"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL52Current01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL531Review.sav",
+                                   "Hash":  "90A855323539180D70E7747918EB62F8E57C41EB904DC553B0099E2199D6508C"
+                               }
+                           ],
+    "loadedAlias":  "NativeWadCampaignL44Review",
+    "loadedAliasInitialSha256":  "3A237648B6B17A003EF3BB40278169B9C329F9954E55912FDCEBDDC303496908",
+    "scope":  "Bounded earned checkpoint remainder preflight; not a fresh Shipping campaign.",
+    "logical":  true,
+    "sourceCommit":  "0ae3e1051b27449ab4a3b5e74a68368f96d3a112",
+    "moduleSha256":  "1D2E8BBEF2714C23FD94E651A1B0F9E160FEC8023C67366C612DDD6288E0B10F"
+}

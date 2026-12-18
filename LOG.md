@@ -1953,3 +1953,31 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-06: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
 
 2026-12-18 - RC15 Shipping package and installer passed all 33 payload hashes and exact file set, source 1ca2f92a6db6b838ce3f8ba996b1465ca7591a55. Installer bytes 421458580, SHA256 3e4a424317519bdebfada76fef105b2b8cb254c0baafb68b34aa92ac0f637947; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-06: 6 unique maps / 6 visits, last L25, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-06: 7 unique maps / 7 visits, last L20, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-06: 8 unique maps / 8 visits, last L60, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Preserved failed attempt Loop13-Shipping-Paladin-20261217-06: L60 Lavawalk preparation stopped after 16 cast inputs: Spell preparation exhausted sixteen ordinary cast attempts.; mana 2435/3260.. Native route point 30, action -1, map L60; XP 59513, health 3410. Kept original profile unchanged and explicitly recorded whether its normal failure-save guard produced an alias. No unbounded retry.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-13: 4 unique maps / 4 visits, last L31, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-13: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-13: 8 unique maps / 8 visits, last L60, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-13: 8 unique maps / 9 visits, last L25, 2 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-13: 13 unique maps / 19 visits, last L152, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-13: 16 unique maps / 22 visits, last L75, 5 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-13: 20 unique maps / 26 visits, last L52, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Preserved failed attempt Loop13-Shipping-Priest-20261217-13: L52 step 30 timed out waiting for action 1 toward V(X=-2568.00, Y=432.00). Native route point 30, action -1, map L52; XP 323742, health 3674. Kept original profile unchanged and explicitly recorded whether its normal failure-save guard produced an alias. No unbounded retry.
+
+2026-12-18 - RC15 final fresh attempts remain failed: Paladin06 stopped alive after sixteen permitted Lavawalk inputs at optional Rune 7 preparation; source eligible chance is 21 percent, individual roll outcomes were not exported. Priest13 completed quests 0/1/2/3 and 20 unique maps with no defeats, then close-walk stalled 6.11 units from an L52 target under authored current. All actual profiles archived. Earned Editor73 L60 navigation continuation from the actual Paladin failure returns normally, missing Rune 7 retained, HP 2671 / XP 62563, purse 56 -> 2056; exact loaded source/hash and logical cleanup verified. Editor75 and Shipping75 compile PASS. L52 close steering now counters measured source current via normal bounded input without changing arrival or physics; actual earned L52 plates/crossing/old stall/exit pass and continuation is progressing through L41. Final 429 regressions and coherent same-payload fresh pair remain outstanding.
+
+2026-12-18 - Editor 76 and Shipping 76 compile PASS; final WAD regression suite 429/429 PASS with no native crash and exact frozen source hashes. Independently verified earned L44 Priest return: notes consumed, purse 2366 -> 5866 (+3500), turn-in XP 347007 -> 547007 (+200000), HP 4163. Owned Rune 7 L60 revisit also verifies: one optional-room skip, no new Rune 7 or Lavawalk attempts, purse 4516 -> 6516, HP 2303. Both are scoped earned remainders; final fresh class pair still required.

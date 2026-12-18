@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "passed": true,
+  "complete": true,
+  "name": "EarnedPaladinL60Deferred01",
+  "scope": "Actual RC15 Paladin06 failed-checkpoint L60 remainder resumes only the existing physical Walk58, defers optional Rune7, and completes normal mainquest/Town1 via logical Engine viewport. Not whole Q1, fresh campaign, rendered acceptance, sixteen new cast attempts or Rune7 acquisition; source failed campaign remains failed.",
+  "originalSavesPreserved": true,
+  "nativeExitCode": 0,
+  "rendered": false,
+  "logicalViewport": true,
+  "logicalViewportReport": {
+    "logical_viewport": true,
+    "rendered_frame_proof": false,
+    "original_viewport_restored": true,
+    "rhi_initializations": 0,
+    "no_draw_path": true,
+    "rendering_flag_restored": true,
+    "ownership_checks": 19267,
+    "error": ""
+  },
+  "prelaunchLoadedAliasSha256": "2c0541e236834e271954d9cf70fc18c3273ed81cd0fdddc61de899f824699e67",
+  "sourceAliasSha256": "2c0541e236834e271954d9cf70fc18c3273ed81cd0fdddc61de899f824699e67",
+  "sourceModuleSha256": "26bf7baf53c0955acf9b0f98382153ba6ec51209a2265615a01d496e55bb5bc2",
+  "sourceSnapshotSha256": "5f713b8ad0bc93e6c95ba864c0f4d2353f14a73e6dad4f4f580b3462fbf8187e",
+  "guardedBranchSource": "Plugins/AmuletsAndArmorPort/Source/AAOriginal/Private/NativeWadGameplayReview.cpp",
+  "guardedBranchSourceSha256": "cf132efdeb2a2540b84f9dadd295a96f74b6a1e0d58f2eeea2df2acc02acc13d",
+  "checkoutCommit": "0ae3e1051b27449ab4a3b5e74a68368f96d3a112",
+  "moduleIdentityBasis": "Recorded loaded-module hash in this invocation matches immutable Editor73 source-input snapshot; no claim that a later relinked installed DLL still has that hash.",
+  "initial": {
+    "level_package": "/Game/Maps/L60",
+    "wallet_copper": 56,
+    "wallet_serialization": {
+      "gold_present": false,
+      "copper_present": true,
+      "omitted_money_default": 0
+    },
+    "health": 3410,
+    "mana": 2435,
+    "xp": 59513,
+    "class": 8,
+    "level": 3,
+    "name": "Campaign Paladin",
+    "slot": 0,
+    "object_types": [
+      309,
+      310,
+      311,
+      312,
+      204,
+      701,
+      702,
+      702,
+      703,
+      248,
+      19,
+      245,
+      200,
+      806,
+      234,
+      362,
+      313
+    ]
+  },
+  "final": {
+    "level_package": "/Game/Maps/WadTown",
+    "wallet_copper": 2056,
+    "wallet_serialization": {
+      "gold_present": true,
+      "copper_present": true,
+      "omitted_money_default": 0
+    },
+    "health": 2671,
+    "mana": 1417,
+    "xp": 62563,
+    "class": 8,
+    "level": 3,
+    "name": "Campaign Paladin",
+    "slot": 0,
+    "object_types": [
+      309,
+      310,
+      311,
+      312,
+      204,
+      701,
+      702,
+      702,
+      703,
+      248,
+      245,
+      200,
+      806,
+      234,
+      362,
+      313,
+      316,
+      801,
+      801
+    ]
+  },
+  "reward_gold": 20,
+  "reward_xp": 0,
+  "post_run_clone_ready_sha256": "2c0541e236834e271954d9cf70fc18c3273ed81cd0fdddc61de899f824699e67",
+  "post_run_clone_note": "The actual loaded failure alias remains byte-identical to its recorded prelaunch hash. Only QA navigation index resumes; the source failed campaign remains failed.",
+  "objectiveProof": "Actual normal Necklace pickup958 count1, followed by native quest1 turn-in and Necklace-free final inventory; source/final saves both lack958, matching consumption after pickup.",
+  "provenanceLimit": "Invocation recorded the prelaunch loaded failure-alias hash, independently matched to the protected original and unchanged post-run clone.",
+  "nativeMarkers": [
+    "Verified L60's five statues raise the original crossing.",
+    "Verified L60 exposed crossing return.",
+    "Collected WAD item type 958. Count 1.",
+    "Verified campaign quest 1 turn-in: 20 gold, 0 experience.",
+    "Earned L60 continuation resumes only physical Walk 58 after the archived sixteen-input optional Rune 7 failure; no supplies, rune, healing or completed objective granted."
+  ],
+  "nativeGateObservation": null,
+  "numericDeferralCounterClaimed": false,
+  "gateReportQualification": "No GateObservation report: Editor73 gates that report on the unrelated L30 observer. Exact guarded Walk58 resume log, pinned source/current alias and Editor73 source snapshot establish the actual branch; no numeric counter report or sixteen new casts are claimed.",
+  "newLavawalkInputs": 0,
+  "rune7StillMissing": true,
+  "freshCampaignClaimed": false,
+  "files": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\SinglePlayer-20261217-EarnedPaladinL60Deferred01.log",
+      "archive": "NativeLog.log.gz",
+      "bytes": 236500,
+      "sha256": "77116e75ff6888899f4d4783a1b6a8f601f3060aaf21972491a28dee0fbf331e",
+      "archiveSha256": "56d78234197cea40e99919908c6390f0c7ed2bb9e8913e88addf96d5ccf1a151"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-06ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "archive": "NativeWadCampaignFailureReview.sav.gz",
+      "bytes": 612057,
+      "sha256": "2c0541e236834e271954d9cf70fc18c3273ed81cd0fdddc61de899f824699e67",
+      "archiveSha256": "70bf222899ce78becbb1c35cdc54109f7601a95900d900fc29b683b376727570"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL60Deferred01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+      "archive": "NativeWadCampaignTown1Review.sav.gz",
+      "bytes": 376618,
+      "sha256": "ed7e54f9a9685f7ffd11c45dfb945a3632170452a97dd606acfc644ca67655e5",
+      "archiveSha256": "7bed4b7d8e6808237cf845d29baeab6d34a14fdbc33743f55f9f0cf723ebbf1d"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL60Deferred01\\Invocation.json",
+      "archive": "Invocation.json.gz",
+      "bytes": 10563,
+      "sha256": "6616082d970c19b98102d19e0fc8bef3dcf757732ffc27cca14fdeb41a3e4f74",
+      "archiveSha256": "44a47bdc388f7b10274e79d9c2a8b10fcece30d7ede3622dd31ec387f0d61610"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL60Deferred01\\ProcessExit.json",
+      "archive": "ProcessExit.json.gz",
+      "bytes": 150,
+      "sha256": "617937e61b8109fbe9b700367f41989459f053b8436e7ac74ff5ab0687ee3268",
+      "archiveSha256": "731a26d99e80e943807bf9f9af736ffb47dd39eb68bd551948db3e844538bc9e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\Editor73-SourceInputs.json",
+      "archive": "Editor73-SourceInputs.json.gz",
+      "bytes": 69245,
+      "sha256": "5f713b8ad0bc93e6c95ba864c0f4d2353f14a73e6dad4f4f580b3462fbf8187e",
+      "archiveSha256": "8a424033e5a0f6481fe4565a69d40811d5900ef8d4b7c4a6935812198d9d070e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL60Deferred01-ShippingRehearsal\\Saved\\LogicalCampaignViewport.json",
+      "archive": "LogicalCampaignViewport.json.gz",
+      "bytes": 233,
+      "sha256": "e91e080819aff9d0b2d710683cac7eca5c171df39f1c15909e67d95f04e84375",
+      "archiveSha256": "32b825fbd9cbc5a7719b8eee0bc77504de69c461a58a1ec8f4d50b5d192d3ad2"
+    }
+  ]
+}

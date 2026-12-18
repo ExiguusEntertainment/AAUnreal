@@ -1,0 +1,84 @@
+{
+	"schema": 1,
+	"scope": "Opt-in review telemetry only; no screenshot, rendered completion, grants, reset or automatic resume claim.",
+	"utc": "2026-12-18T17:23:14.022Z",
+	"map": "L60",
+	"context": "L60|0|6|0|157|60",
+	"real_monotonic_seconds": 16873542.6491988,
+	"world_seconds": 318.33334993571043,
+	"seconds_without_progress": 0,
+	"position":
+	{
+		"x": 3690.126312460879,
+		"y": 3515.1170314511755,
+		"z": 317.14999788190232
+	},
+	"velocity":
+	{
+		"x": -67.135796323732293,
+		"y": 102.24914708090628,
+		"z": 0
+	},
+	"pending_input":
+	{
+		"x": -0.54885524812623798,
+		"y": 0.83591741015741872,
+		"z": 0
+	},
+	"last_input":
+	{
+		"x": -0.54885524812623798,
+		"y": 0.83591741015741872,
+		"z": 0
+	},
+	"actor_yaw": 123.28851455899434,
+	"health": 2671,
+	"mana": 1517,
+	"max_health": 3410,
+	"max_mana": 3260,
+	"food": 1438,
+	"water": 1950,
+	"poison": 0,
+	"level": 3,
+	"xp": 62563,
+	"class": 8,
+	"defeated": false,
+	"inventory_open": false,
+	"paralyzed": false,
+	"stage": 0,
+	"named_stage": 6,
+	"river_stage": 0,
+	"next_point": 157,
+	"campaign_route_map": 60,
+	"named_combat_returning": false,
+	"named_combat_trail_count": 0,
+	"walking": true,
+	"backing": false,
+	"strafe": 0,
+	"held_key": "None",
+	"movement_mode": 1,
+	"grounded": true,
+	"control_yaw": 123.28851455899436,
+	"key_w": true,
+	"key_a": false,
+	"key_s": false,
+	"key_d": false,
+	"key_attack": false,
+	"has_named_combat_target": false,
+	"ready_slot": 4,
+	"ready_item": 204,
+	"mouse_hand_slot": -1,
+	"inventory_types": [ 309, 310, 311, 312, 204, 701, 702, 702, 703, 248, 245, 200, 806, 234, 362, 313, 316, 801, 801, 958 ],
+	"owned_rune_indices": [ 1, 2, 3, 4, 5, 8 ],
+	"entered_runes": "25",
+	"stall_checkpoint_attempts": [
+		{
+			"context": "L60|0|6|0|145|60",
+			"slot": "NativeWadProgress_BD6580D24C7B75D44920478EE1352398_0001",
+			"path": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedPaladinL60Deferred01-ShippingRehearsal/Saved/SaveGames/NativeWadProgress_BD6580D24C7B75D44920478EE1352398_0001.sav",
+			"saved": true,
+			"file_exists": true,
+			"real_monotonic_seconds": 16873522.625186302
+		}
+	]
+}

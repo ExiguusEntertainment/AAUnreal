@@ -1,0 +1,31 @@
+{
+  "recordedUtc": "2026-12-18T17:11:50.975854+00:00",
+  "originalProfileUnchanged": true,
+  "failure": "L60 Lavawalk preparation stopped after 16 cast inputs: Spell preparation exhausted sixteen ordinary cast attempts.; mana 2435/3260.",
+  "files": [
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-06ShippingRehearsalProfile\\Saved\\ShippingRehearsal.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-06\\PreservedFailure\\Saved\\ShippingRehearsal.json",
+      "sha256": "42fdab25b9b35eb32d3df354ef0c38b7d921ce4b0de585c6ceb107542a2cab13"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-06ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-06\\PreservedFailure\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "sha256": "c384d1f30285c1e949c2ee6a2165c0b25dd871ae8a7fe9c63f6c458e4269d28b"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-06ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\GateObservation.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-06\\PreservedFailure\\Saved\\ShippingRehearsal\\GateObservation.json",
+      "sha256": "3da866de544010c27f03a67b3af513d7f6cc768ce3ed222c644a498df552706c"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-06ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-06\\PreservedFailure\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "sha256": "2c0541e236834e271954d9cf70fc18c3273ed81cd0fdddc61de899f824699e67"
+    }
+  ]
+}

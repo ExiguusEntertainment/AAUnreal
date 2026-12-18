@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "scope": "Independent exact-byte binding of the archived consumed Editor73 source; original acceptance and inputs remain unchanged.",
+  "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL60Deferred01\\LoadedSource\\NativeWadGameplayReview.cpp",
+  "sourceSha256": "cf132efdeb2a2540b84f9dadd295a96f74b6a1e0d58f2eeea2df2acc02acc13d",
+  "snapshot": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\Editor73-SourceInputs.json",
+  "snapshotSha256": "5f713b8ad0bc93e6c95ba864c0f4d2353f14a73e6dad4f4f580b3462fbf8187e",
+  "acceptanceSha256": "1f98df6d8cd564f3326e6d0cdfdeed9587ebef767815f419bf7e1b4f97951315",
+  "archive": "LoadedGameplayReview.cpp.gz",
+  "archiveSha256": "e761b3d17cbfd9b658775aca09b698fab36c5bc9ffbeaca2f70f58eaf281243e",
+  "matchesPrelaunchSourceSnapshot": true,
+  "workspaceSourceUsedForBinding": false,
+  "qualification": "This source archive matches the exact recorded Editor73 prelaunch SHA. It is not a changed input or a claim that current Editor75 workspace source was consumed by the completed run."
+}

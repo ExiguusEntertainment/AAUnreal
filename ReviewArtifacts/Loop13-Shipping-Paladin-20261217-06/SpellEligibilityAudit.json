@@ -1,0 +1,37 @@
+{
+  "records": [
+    {
+      "file": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-06ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+      "sha256": "ddaffb0a8cb5ecf8c62fa977f03e6dd6a318fdcfcf1c86ba3b861ced02e1ba37",
+      "attributes": "40,25,29,21,14,37",
+      "magic_base": 29,
+      "level": 3,
+      "class": "8",
+      "mana": "3011",
+      "successful_casts": "15",
+      "owned_effects": "1",
+      "status_tokens": {},
+      "threshold_without_magic_modifier": 20,
+      "success_probability_without_magic_modifier": 0.21,
+      "sixteen_independent_failures_probability": 0.023016191410961034,
+      "expected_attempts": 4.761904761904762
+    },
+    {
+      "file": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-06ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadProgress_84D984A440A257CDB5C9F0B73EAD86CC_0001.sav",
+      "sha256": "20d248611babb22cbcedc0ac33ec3052e9c637c56278e5207c6a7a5959394293",
+      "attributes": "40,25,29,21,14,37",
+      "magic_base": 29,
+      "level": 3,
+      "class": "8",
+      "mana": "2122",
+      "successful_casts": "24",
+      "owned_effects": "1",
+      "status_tokens": {},
+      "threshold_without_magic_modifier": 20,
+      "success_probability_without_magic_modifier": 0.21,
+      "sixteen_independent_failures_probability": 0.023016191410961034,
+      "expected_attempts": 4.761904761904762
+    }
+  ],
+  "qualification": "Source eligibility arithmetic only. Observed failure reports sixteen cast inputs without sufficient Lavawalk effect, not independently exported RNG outcomes."
+}

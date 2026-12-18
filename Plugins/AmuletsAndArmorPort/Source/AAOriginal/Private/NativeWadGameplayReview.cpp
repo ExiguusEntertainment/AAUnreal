@@ -2618,6 +2618,8 @@ namespace
         int32 CampaignNourishmentType=0;
         double CampaignNourishmentStarted=0.0;
         NativeWadSpellRetryReview::FRetry L60LavaRetry;
+        int32 L60Rune7Deferrals = 0;
+        int32 L60OwnedRune7DetoursSkipped = 0;
         TWeakObjectPtr<UWorld> L60LavaRetryWorld;
         int32 L60LavaRetryPoint = INDEX_NONE;
         double L60LavaRetryLogAt = 0.0;
@@ -2775,11 +2777,24 @@ namespace
             }
             const auto DiagnosticRoute=bSecondMap?MakeArrayView(L151Route):MakeArrayView(SliceRoute);
             const int32 DiagnosticAction=bSlice&&DiagnosticRoute.IsValidIndex(NextPoint)?int32(DiagnosticRoute[NextPoint].Action):INDEX_NONE;
+            if (L60Rune7Deferrals>0 || L60OwnedRune7DetoursSkipped>0)
+            {
+                auto Report=MakeShared<FJsonObject>();
+                Report->SetBoolField(TEXT("route_passed"),Failure==nullptr);
+                Report->SetNumberField(TEXT("l60_optional_rune7_deferrals"),L60Rune7Deferrals);
+                Report->SetNumberField(TEXT("l60_owned_rune7_detours_skipped"),L60OwnedRune7DetoursSkipped);
+                Report->SetBoolField(TEXT("resumed_archived_deferral"),FParse::Param(FCommandLine::Get(),TEXT("WadReviewL60Rune7DeferredResume")));
+                Report->SetStringField(TEXT("scope"),TEXT("Review navigation decisions only; missing runes remain missing and original quest checks remain required."));
+                FString Json;FJsonSerializer::Serialize(Report,TJsonWriterFactory<>::Create(&Json));
+                FFileHelper::SaveStringToFile(Json,*(FPaths::GetPath(Output)/TEXT("OptionalDetours.json")));
+            }
             if(GateObservation.IsArmed())
             {
                 auto GateReport=MakeShared<FJsonObject>();
                 GateReport->SetBoolField(TEXT("route_passed"),Failure==nullptr);
                 GateReport->SetStringField(TEXT("route_failure"),Failure?Failure:TEXT(""));
+                GateReport->SetNumberField(TEXT("l60_optional_rune7_deferrals"),L60Rune7Deferrals);
+                GateReport->SetNumberField(TEXT("l60_owned_rune7_detours_skipped"),L60OwnedRune7DetoursSkipped);
                 GateReport->SetNumberField(TEXT("driver_stage"),int32(Stage));GateReport->SetNumberField(TEXT("driver_point"),NextPoint);
                 GateReport->SetNumberField(TEXT("actual_normal_use_time"),GateObservation.Origin);
                 GateReport->SetNumberField(TEXT("source_floor_start_age"),GateObservation.FloorStarted);
@@ -3113,8 +3128,22 @@ namespace
                 const FVector2D Error=Desired-FVector2D(Player.GetVelocity());
                 const double Acceleration=FMath::Max(1.0,double(Movement->GetMaxAcceleration())
                     *FMath::Max(0.001f,Player.GetWorld()->GetDeltaSeconds()));
+                FVector2D Input=Error.GetSafeNormal()*FMath::Min(1.0,Error.Size()/Acceleration);
+                if (CampaignRoute && CampaignRoute->Map==52)
+                {
+                    // Source current is added separately by Player::Tick.
+                    // Counter it with ordinary bounded input instead of settling
+                    // just outside the unchanged close-arrival tolerance.
+                    const TActorIterator<ANativeWadLevel> Level(Player.GetWorld());
+                    if (Level)
+                    {
+                        const FVector Feet=Player.GetActorLocation()-FVector(0,0,Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+                        Input-=(*Level)->GetCurrentInput(Feet,Player.IsWaterWalking(),false);
+                    }
+                }
+                Input=Input.GetClampedToMaxSize(1.0);
                 Player.GetController()->SetControlRotation(FVector(Offset,0).Rotation());
-                Player.AddMovementInput(FVector(Error.GetSafeNormal(),0),FMath::Min(1.0,Error.Size()/Acceleration));
+                Player.AddMovementInput(FVector(Input.GetSafeNormal(),0),Input.Size());
                 return false;
             }
             if (Player.CanFly() && CampaignRoute && (CampaignRoute->Map == 40
@@ -8446,9 +8475,10 @@ namespace
                 && Player.HasRune(2) && Player.HasRune(5);
         }
 
-        bool IsSafePaladinCampaignRest(ANativeWadLevel& Level, ANativeWadPlayer& Player, const FCampaignAction& Step)
+        bool IsSafeClericCampaignRest(ANativeWadLevel& Level, ANativeWadPlayer& Player, const FCampaignAction& Step)
         {
-            if (!bNamedCampaign || Player.GetCharacterClass()!=NativeWadRules::PaladinClass
+            if (!bNamedCampaign
+                || NativeWadRules::SchoolForClass(Player.GetCharacterClass())!=NativeWadRules::ESpellSchool::Cleric
                 || (Step.Action!=ECampaignAction::ManaAtLeast && Step.Action!=ECampaignAction::Rejuvenate)) { return false; }
             const auto Unsafe=[&](const FString& Reason)
             {
@@ -8538,7 +8568,7 @@ namespace
             // it is not cover for a long mana recovery. Prepare in the previous
             // region, while retaining a measured threat/support check each tick.
             const FCampaignAction Rest{ECampaignAction::ManaAtLeast,{0,0,double(Player.GetMaxMana())}};
-            if (!IsSafePaladinCampaignRest(Level,Player,Rest))
+            if (!IsSafeClericCampaignRest(Level,Player,Rest))
             { return Finish(&Player,TEXT("L41 pre-foyer preparation lost measured safe support or cover")); }
             if (!Player.GetCharacterMovement()->IsMovingOnGround())
             { return Finish(&Player,TEXT("L41 lift preparation lost its measured grounded approach")); }
@@ -9211,6 +9241,31 @@ namespace
                     *GetNameSafe(Blocked.GetComponent()), *Blocked.ImpactPoint.ToCompactString());
             }
             return ERecentDoorRecovery::Waiting;
+        }
+
+        TPair<int32,int32> L60OptionalRune7Detour() const
+        {
+            if (!bNamedCampaign || !CampaignRoute || CampaignRoute->Map != 60) { return {INDEX_NONE,INDEX_NONE}; }
+            const auto Actions=CampaignRoute->Actions;
+            int32 Begin=INDEX_NONE,Pickup=INDEX_NONE;
+            for (int32 I=1;I<Actions.Num();++I)
+            {
+                if (Begin==INDEX_NONE && Actions[I].Action==ECampaignAction::LavaWalk
+                    && Actions[I-1].Action==ECampaignAction::ManaAtLeast) { Begin=I-1; }
+                if (Begin!=INDEX_NONE && Actions[I].Action==ECampaignAction::Pickup && Actions[I].Index==315)
+                { Pickup=I;break; }
+            }
+            if (Pickup==INDEX_NONE) { return {INDEX_NONE,INDEX_NONE}; }
+            // Rejoin by WALKING the branch's existing return anchor. Never
+            // advance past the main route's statues, relic or exit checks.
+            for (int32 I=Pickup+1;I<Actions.Num();++I)
+            {
+                if (Actions[I].Action==ECampaignAction::Walk && FVector2D(Actions[I].Target).Equals({2509,-960},1.0))
+                { return {Begin,I}; }
+                if (Actions[I].Action!=ECampaignAction::Walk && Actions[I].Action!=ECampaignAction::Use
+                    && Actions[I].Action!=ECampaignAction::OpenDoor) { break; }
+            }
+            return {INDEX_NONE,INDEX_NONE};
         }
 
         bool TickCampaignAction(ANativeWadLevel& Level, ANativeWadPlayer& Player, const FCampaignAction& Step)
@@ -10251,6 +10306,16 @@ namespace
                         Player.GetManaRegeneration(), EffectReady);
                     if (Decision == NativeWadSpellRetryReview::EDecision::Stop)
                     {
+                        const auto Detour=L60OptionalRune7Detour();
+                        if (Detour.Key!=INDEX_NONE && NextPoint==Detour.Key+1
+                            && L60LavaRetry.Attempts>=NativeWadSpellRetryReview::FRetry::MaximumAttempts)
+                        {
+                            ++L60Rune7Deferrals;
+                            UE_LOG(LogTemp,Display,TEXT("L60 defers the optional Rune 7 room after %d bounded Lavawalk inputs; no rune acquired or spell rule changed. Walking original return anchor %d before continuing required statues/relic/exit. HP %d MP %d."),
+                                L60LavaRetry.Attempts,Detour.Value,Player.GetHealth(),Player.GetMana());
+                            NextPoint=Detour.Value-1; // The normal action completion advances to the physical Walk.
+                            return true;
+                        }
                         return Finish(&Player, *FString::Printf(TEXT("L60 Lavawalk preparation stopped after %d cast inputs: %s; mana %d/%d."),
                             L60LavaRetry.Attempts, *L60LavaRetry.StopReason, Player.GetMana(), Player.GetMaxMana()));
                     }
@@ -11026,7 +11091,7 @@ namespace
                 // Keep both Paladin final-flight doses throughout the earlier
                 // phases. A cleared supported rest need not spend concealment.
                 const bool CoveredRest=CampaignRoute->Actions.IsValidIndex(NextPoint)
-                    && IsSafePaladinCampaignRest(**Level,Player,CampaignRoute->Actions[NextPoint]);
+                    && IsSafeClericCampaignRest(**Level,Player,CampaignRoute->Actions[NextPoint]);
                 const bool CanSpendConcealment=NativeWadReviewRecoveryPolicy::CanSpendConcealmentReserve(
                     Player.GetItemCount(361),ReservedInvisibility,
                     Player.GetCharacterClass()==NativeWadRules::PaladinClass,CoveredRest);
@@ -11080,6 +11145,25 @@ namespace
                 return true;
             }
             TConstArrayView<FCampaignAction> Actions = CampaignRoute->Actions;
+            if (FParse::Param(FCommandLine::Get(),TEXT("WadReviewL60Rune7DeferredResume"))
+                && CampaignRoute->Map==60 && NextPoint==0)
+            {
+                const auto Detour=L60OptionalRune7Detour();
+                const FString Loaded=Current.URL.GetOption(TEXT("WadLoad="),TEXT(""));
+                // Explicit earned diagnostic for the archived RC15 sixteen-input
+                // failure. Resume navigation only; retain every character/world
+                // value and require the original physical return Walk.
+                if (!bNamedCampaign || !Player.HasRestoredWadCheckpoint() || Detour.Key==INDEX_NONE
+                    || Loaded!=TEXT("NativeWadCampaignFailureReview") || Player.HasRune(7)
+                    || Player.GetCharacterClass()!=NativeWadRules::PaladinClass || Player.GetCharacterLevel()!=3
+                    || Player.GetExperience()!=59513 || Player.IsDefeated()
+                    || FVector::Dist2D(Player.GetActorLocation(),FVector(2653.566,-201.745,0))>16.0)
+                { return Finish(&Player,TEXT("L60 optional-rune continuation requires the actual archived RC15 Paladin failure checkpoint")); }
+                L60Rune7Deferrals=1;NextPoint=Detour.Value;CampaignStepTime=-1.0;
+                Stop(Player);ClearCampaignWalkPath();ClearCampaignCombatMovement(Player);
+                UE_LOG(LogTemp,Display,TEXT("Earned L60 continuation resumes only physical Walk %d after the archived sixteen-input optional Rune 7 failure; no supplies, rune, healing or completed objective granted."),NextPoint);
+                return true;
+            }
             if (bNamedCampaign && CampaignRoute->Map==12)
             {
                 int32 Released=0;
@@ -11473,6 +11557,16 @@ namespace
                 CampaignStepTime=-1.0;return true;
             }
             const FCampaignAction& Step = Actions[NextPoint];
+            const auto Rune7Detour=L60OptionalRune7Detour();
+            if (Player.HasRune(7) && Rune7Detour.Key!=INDEX_NONE
+                && (NextPoint==Rune7Detour.Key || NextPoint==Rune7Detour.Key+1))
+            {
+                ++L60OwnedRune7DetoursSkipped;
+                Stop(Player);ClearCampaignWalkPath();ClearCampaignCombatMovement(Player);
+                NextPoint=Rune7Detour.Value;bCampaignActionStarted=false;CampaignStepTime=-1.0;
+                UE_LOG(LogTemp,Display,TEXT("L60 retains actually owned Rune 7 and walks original return anchor %d instead of repeating its optional lava room; all main quest checks remain."),NextPoint);
+                return true;
+            }
             if (bNamedCampaign && CampaignRoute->Map==20 && !Player.HasRune(5)
                 && Player.GetCharacterClass()==NativeWadRules::PaladinClass && Step.Action==ECampaignAction::Walk)
             {
@@ -11653,7 +11747,7 @@ namespace
             const bool bBelowPlatformGuard=IsL44GuardBelowPlatform(Player,Step);
             const bool bPaladinTerrainPreparation=bNamedCampaign&&Player.GetCharacterClass()==NativeWadRules::PaladinClass
                 &&Step.Action==ECampaignAction::LavaWalk;
-            if(!bPaladinTerrainPreparation&&!bBelowPlatformGuard&&!bLiftWindow&&!bTimedGateWindow&&!IsSafePaladinCampaignRest(**Level,Player,Step)
+            if(!bPaladinTerrainPreparation&&!bBelowPlatformGuard&&!bLiftWindow&&!bTimedGateWindow&&!IsSafeClericCampaignRest(**Level,Player,Step)
                 &&ProtectCampaignFromElements(Player)){return true;}
             if (Step.Action == ECampaignAction::Walk && LighthouseTarget.IsValid()
                 && IsOptionalCampaignWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
@@ -20801,6 +20895,12 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     const auto* CampaignLaunch = Algo::FindByPredicate(CampaignQuests,
         [&CampaignMode,bIntegratedPreparation,PreparationReviewTarget](const FCampaignTurnIn& Quest) { return bIntegratedPreparation?Quest.Quest==PreparationReviewTarget:CampaignMode == FString::Printf(TEXT("campaigntown%d"), Quest.Quest); });
     const bool bNamedTacticsDiagnostic = FParse::Param(FCommandLine::Get(), TEXT("WadReviewNamedTactics"));
+    if (FParse::Param(FCommandLine::Get(),TEXT("WadReviewL60Rune7DeferredResume"))
+        && (Mode!=TEXT("campaignl60chain") || !bNamedTacticsDiagnostic))
+    {
+        UE_LOG(LogTemp,Error,TEXT("L60 optional-rune continuation requires the explicit earned campaignl60chain diagnostic."));
+        return false;
+    }
     if (bNamedTacticsDiagnostic)
     {
         FString UserDirectory;

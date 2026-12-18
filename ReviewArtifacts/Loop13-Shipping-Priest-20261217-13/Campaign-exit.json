@@ -1,0 +1,18 @@
+﻿{
+    "phase":  "Campaign",
+    "processId":  30996,
+    "finishedUtc":  "2026-12-18T17:19:49.6362926Z",
+    "observedExitCode":  0,
+    "timedOut":  false,
+    "forcedStop":  false,
+    "semanticAcceptancePending":  true,
+    "progressCollection":  {
+                               "history":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Shipping-Priest-20261217-13\\Campaign-progress.jsonl",
+                               "snapshots":  235,
+                               "complete":  true,
+                               "partialReads":  0,
+                               "errors":  [
+
+                                          ]
+                           }
+}
