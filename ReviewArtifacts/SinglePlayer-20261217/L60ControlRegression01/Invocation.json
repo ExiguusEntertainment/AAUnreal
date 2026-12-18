@@ -1,0 +1,31 @@
+{
+    "pid":  34172,
+    "startedUtc":  "2026-12-18T16:54:36.4629319Z",
+    "kind":  "Automation",
+    "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-L60ControlRegression01",
+    "executable":  "M:/Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "-unattended",
+                      "-NoEOS",
+                      "-nosound",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-FORCELOGFLUSH",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-L60ControlRegression01",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/SinglePlayer-20261217-L60ControlRegression01.log",
+                      "/Game/Maps/WadTown",
+                      "-TestExit=Automation Test Queue Empty",
+                      "-ExecCmds=Automation RunTests AAOriginal.WAD",
+                      "-nullrhi",
+                      "-NoZenAutoLaunch",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "sourceCommit":  "efff4d42ec728144313898bb1e36ba59758d5f03",
+    "moduleSha256":  "5139BD5B172776531394E3F17A0B2040C1ED3FBE5106F6F56B774D87BC58BC75",
+    "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/SinglePlayer-20261217-L60ControlRegression01.log",
+    "scope":  "Explicit isolated native automation, asset commandlet or controlled fixture; not an earned campaign unless separately specified."
+}

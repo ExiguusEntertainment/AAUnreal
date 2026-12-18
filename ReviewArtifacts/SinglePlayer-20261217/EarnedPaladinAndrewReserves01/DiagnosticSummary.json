@@ -1,0 +1,15 @@
+{
+  "passed": false,
+  "complete": false,
+  "scope": "Incomplete earned paid-preparation diagnostic; not fresh campaign acceptance.",
+  "reason": "Alive L20 Walk57 stopped at its existing 300-simulated-second walk/retrace budget after cleared-cover health recovery. Rest did not pause/restart that clock; no new geometry defect is asserted.",
+  "nativeExitCode": 0,
+  "originalSavesPreserved": true,
+  "logSha256": "ae955393dc5d7e6433fe82412346c477cd529583bf9ad0af99a6e575a5c2a096",
+  "files": [
+    {
+      "archive": "NativeWadCampaignFailureReview.sav.gz",
+      "sha256": "c4591d7ba05d836ff0759f327a92f903a5e54dfddff8a234b492aadc2e25557d"
+    }
+  ]
+}

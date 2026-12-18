@@ -132,21 +132,52 @@ bool FWadCampaignPreparationMinimumBaskets::RunTest(const FString& Parameters)
     TestEqual(TEXT("Lost City needs only its two source reserve types"),B.Missing.Num(),2);
     Item(Items,801).Count=1;Item(Items,800).Count=1;
     B=BuildBasket(1,NativeWadRules::PriestClass,6,true,Items);
-    TestEqual(TEXT("Andrew accepts two existing basic-or-better heals"),B.CostCopper,int64(0));
+    TestEqual(TEXT("Andrew keeps two owned heals and buys two source mana reserves"),B.CostCopper,int64(300));
     Item(Items,800).Count=0;
     B=BuildBasket(1,NativeWadRules::PriestClass,6,true,Items);
-    TestTrue(TEXT("Andrew buys just one basic potion rather than Greater stock"),B.Missing.Num()==1&&B.Missing[0].Type==800&&B.CostCopper==150);
+    TestTrue(TEXT("Andrew supplements one owned heal with one basic and two mana reserves"),B.Missing.Num()==2&&B.CostCopper==450
+        &&B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==800&&N.Count==1;})
+        &&B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==362&&N.Count==2;}));
     B=BuildBasket(1,NativeWadRules::PaladinClass,1,false,Items);
-    TestEqual(TEXT("Pre-Rune-5 Paladin supplements one earned Greater with one Greater, Armor and water"),B.CostCopper,int64(610));
+    TestEqual(TEXT("Pre-Rune-5 Paladin supplements one Greater with armor, water and one mana reserve"),B.CostCopper,int64(760));
+    TestTrue(TEXT("Early reserve uses permitted tier-zero mana stock without requesting Rune 5"),B.bStockAvailable
+        &&B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==362&&N.Count==1;})
+        &&!B.Missing.ContainsByPredicate([](const FNeed& N){return N.Type==313;}));
     TestTrue(TEXT("Original first-quest reward funds the Paladin basket"),Decision(B,1116).Decision==NativeWadPreparationPolicy::EDecision::Ready);
     Item(Items,801).Count=0;
-    TestEqual(TEXT("Even with no remaining Greater the source basket costs only 910 copper"),
-        BuildBasket(1,NativeWadRules::PaladinClass,1,false,Items).CostCopper,int64(910));
+    TestEqual(TEXT("Even with no Greater the source basket fits the actual first-quest purse"),
+        BuildBasket(1,NativeWadRules::PaladinClass,1,false,Items).CostCopper,int64(1060));
     B=BuildBasket(1,NativeWadRules::PaladinClass,1,true,Items);
-    TestEqual(TEXT("After obtaining Rune 5 the Paladin uses two heals and a water reserve"),B.CostCopper,int64(310));
+    TestEqual(TEXT("After Rune 5 the Paladin supplements two heals, water and two mana reserves"),B.CostCopper,int64(610));
     Item(Items,246).Count=1;
     TestEqual(TEXT("An owned gourd is kept without buying another"),
-        BuildBasket(1,NativeWadRules::PaladinClass,1,true,Items).CostCopper,int64(300));
+        BuildBasket(1,NativeWadRules::PaladinClass,1,true,Items).CostCopper,int64(600));
+    auto Early=Catalog();Item(Early,801).Count=0;
+    auto EarlyPaladin=BuildBasket(1,NativeWadRules::PaladinClass,1,false,Early);
+    TestTrue(TEXT("The complete pre-rune basket leaves 56 copper from the actual earned purse"),
+        EarlyPaladin.CostCopper==1060&&Decision(EarlyPaladin,1116).Decision==NativeWadPreparationPolicy::EDecision::Ready);
+    TestEqual(TEXT("A Rune-5 Priest can afford both healing and mana from the earned purse"),
+        BuildBasket(1,NativeWadRules::PriestClass,1,true,Early).CostCopper,int64(600));
+    Item(Early,801).Count=2;Item(Early,362).Count=1;
+    auto Refill=BuildBasket(1,NativeWadRules::PriestClass,1,true,Early);
+    TestTrue(TEXT("A repeat with two owned heals buys only its single missing mana dose"),
+        Refill.CostCopper==150&&Refill.Missing.Num()==1&&Refill.Missing[0].Type==362&&Refill.Missing[0].Count==1);
+    Item(Early,362).Count=2;
+    TestTrue(TEXT("An already carried repeat basket is neither duplicated nor charged"),
+        BuildBasket(1,NativeWadRules::PriestClass,1,true,Early).Missing.IsEmpty());
+    Item(Early,362).Count=0;Item(Early,362).bPermitted=false;
+    TestTrue(TEXT("A class-refused missing mana reserve stops instead of being supplied"),
+        Decision(BuildBasket(1,NativeWadRules::PriestClass,1,true,Early),1116).Decision==NativeWadPreparationPolicy::EDecision::StopMissingPrerequisite);
+    NativeWadPreparationPolicy::FAssessment ReserveFundingAssessment;
+    ReserveFundingAssessment.WalletCopper=4666;ReserveFundingAssessment.MissingItemCostCopper=6300;ReserveFundingAssessment.CompletedReplays=1;
+    ReserveFundingAssessment.PreviousDeficitCopper=2734;ReserveFundingAssessment.bPreviousReplaySucceeded=true;
+    ReserveFundingAssessment.bPrerequisitesReady=true;ReserveFundingAssessment.bRequiredStockAvailable=true;
+    const auto ReserveProgress=NativeWadPreparationPolicy::Evaluate(ReserveFundingAssessment);
+    TestTrue(TEXT("Paid reserve consumption still measures the actual improved outer deficit"),
+        ReserveProgress.Decision==NativeWadPreparationPolicy::EDecision::ReplayEarlierQuest&&ReserveProgress.DeficitCopper==1634);
+    ReserveFundingAssessment.bPreviousReplaySucceeded=false;
+    TestTrue(TEXT("More cash without a successful native replay is still rejected"),
+        NativeWadPreparationPolicy::Evaluate(ReserveFundingAssessment).Decision==NativeWadPreparationPolicy::EDecision::StopNoProgress);
     Item(Items,801).Count=4;Item(Items,801).Price=299;
     B=BuildBasket(4,NativeWadRules::PriestClass,6,true,Items);
     TestEqual(TEXT("sixteen potions at 299 copper plus four mana scrolls at 150 cost 5384 copper"),B.CostCopper,int64(5384));

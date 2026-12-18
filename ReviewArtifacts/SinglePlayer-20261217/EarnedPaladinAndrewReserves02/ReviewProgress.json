@@ -1,0 +1,92 @@
+{
+	"schema": 1,
+	"scope": "Opt-in review telemetry only; no screenshot, rendered completion, grants, reset or automatic resume claim.",
+	"utc": "2026-12-18T16:24:27.118Z",
+	"map": "L20",
+	"context": "L20|0|6|0|47|20",
+	"real_monotonic_seconds": 16870015.744484,
+	"world_seconds": 610.00003181397915,
+	"seconds_without_progress": 6.0057674013078213,
+	"position":
+	{
+		"x": -1318.6349336505921,
+		"y": 2675.5657200580581,
+		"z": 13.150001518264375
+	},
+	"velocity":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"pending_input":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"last_input":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"actor_yaw": -120.9107675726182,
+	"health": 2422,
+	"mana": 3260,
+	"max_health": 3410,
+	"max_mana": 3260,
+	"food": 1023,
+	"water": 1907,
+	"poison": 0,
+	"level": 3,
+	"xp": 54756,
+	"class": 8,
+	"defeated": false,
+	"inventory_open": false,
+	"paralyzed": false,
+	"stage": 0,
+	"named_stage": 6,
+	"river_stage": 0,
+	"next_point": 47,
+	"campaign_route_map": 20,
+	"named_combat_returning": false,
+	"named_combat_trail_count": 0,
+	"walking": false,
+	"backing": false,
+	"strafe": 0,
+	"held_key": "None",
+	"movement_mode": 1,
+	"grounded": true,
+	"control_yaw": -120.91076757261817,
+	"key_w": false,
+	"key_a": false,
+	"key_s": false,
+	"key_d": false,
+	"key_attack": false,
+	"has_named_combat_target": false,
+	"ready_slot": 4,
+	"ready_item": 204,
+	"mouse_hand_slot": -1,
+	"inventory_types": [ 309, 310, 311, 312, 204, 701, 702, 702, 703, 19, 248, 19, 245, 200, 806, 234, 362 ],
+	"owned_rune_indices": [ 1, 2, 3, 4 ],
+	"entered_runes": "",
+	"stall_checkpoint_attempts": [
+		{
+			"context": "L25|0|6|0|0|25",
+			"slot": "NativeWadProgress_AE6AA0EA48135C684FB7D3AB7DABDB8B_0001",
+			"path": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedPaladinAndrewReserves02-ShippingRehearsal/Saved/SaveGames/NativeWadProgress_AE6AA0EA48135C684FB7D3AB7DABDB8B_0001.sav",
+			"saved": true,
+			"file_exists": true,
+			"real_monotonic_seconds": 16869841.560417902
+		},
+		{
+			"context": "L20|0|6|0|0|20",
+			"slot": "NativeWadProgress_AE6AA0EA48135C684FB7D3AB7DABDB8B_0002",
+			"path": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedPaladinAndrewReserves02-ShippingRehearsal/Saved/SaveGames/NativeWadProgress_AE6AA0EA48135C684FB7D3AB7DABDB8B_0002.sav",
+			"saved": true,
+			"file_exists": true,
+			"real_monotonic_seconds": 16869925.658114702
+		}
+	]
+}

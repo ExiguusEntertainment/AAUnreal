@@ -1,0 +1,5 @@
+{
+    "stoppedUtc":  "2026-12-18T16:24:27.2885040Z",
+    "processId":  51172,
+    "reason":  "Stop incomplete comparison before correcting proven simulated-time recovery/watchdog accounting. No quest or viewport-cleanup acceptance."
+}

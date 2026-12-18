@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "nativeSemanticFailure": true,
+  "scope": "Failed earned Town0 Andrew preparation-to-return diagnostic; no successful quest return or fresh campaign acceptance.",
+  "processExitCode": 0,
+  "timedOut": false,
+  "originalSavesPreserved": true,
+  "recordedModuleSha256": "827441996397f1efd90bd9dfa7e7cb00dfe301c8f8bd022c455fe3169f3c9f53",
+  "moduleSnapshot": "Editor70-SourceInputs.json",
+  "failure": {
+    "map": "L60",
+    "point": 138,
+    "owner": "WAD Knight Thing 225",
+    "rawDamage": 300,
+    "resolvedHealthDamage": 294,
+    "position": [
+      3146.98,
+      3067.04,
+      189.11
+    ],
+    "poison": 0,
+    "damageMask": null,
+    "provenanceLimit": "Lethal native log does not expose DamageMask. Script activity202/888 entries are not proof of their impact on this player."
+  },
+  "lastActualTelemetry": {
+    "utc": "2026-12-18T16:37:24.601Z",
+    "point": 134,
+    "health": 660,
+    "mana": 438,
+    "food": 1267,
+    "water": 1989,
+    "inventory_types": [
+      309,
+      310,
+      311,
+      312,
+      204,
+      701,
+      702,
+      702,
+      703,
+      248,
+      19,
+      245,
+      200,
+      806,
+      234,
+      313,
+      315
+    ]
+  },
+  "actualMilestones": [
+    "1060-copper source Store reserve basket paid",
+    "Original Rune5 pickup",
+    "Actual normal item362 use",
+    "Original L25 and L20 progression",
+    "Five-statue crossing completed",
+    "Checked exposed crossing return"
+  ],
+  "lastSaveLimit": "Archived aliases/checkpoint are actual pre-defeat saves, not a fabricated post-death save. No Town1 successful return alias exists in this diagnostic.",
+  "sourceProtectedHashCount": 17,
+  "successVerifierExecuted": false,
+  "files": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\SinglePlayer-20261217-EarnedPaladinAndrewReserves03.log",
+      "archive": "NativeLog.log.gz",
+      "bytes": 441771,
+      "sha256": "c267d3f08c50f00e3c8cbfd84d9ee87a331a61cc8d7d7dad7721c0dd41572029",
+      "archiveSha256": "6c0b23c1779e17e3e49196b57c950a991c67df604de9b2924de6a8169a4269d0"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinAndrewReserves03\\Invocation.json",
+      "archive": "Invocation.json.gz",
+      "bytes": 8957,
+      "sha256": "d1925aa46023716275694378cc3629fa4f622e50d567dd625db80419f6ce927e",
+      "archiveSha256": "2a3d8aa838ceb763942b9ea3718a17faaf9565ef6e8c5e2ebacc794bf0a064af"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinAndrewReserves03\\ProcessExit.json",
+      "archive": "ProcessExit.json.gz",
+      "bytes": 150,
+      "sha256": "ef2d2048c0bfa505fda0fac996a18c11ac02171fe2e8067245f66a13c22fbb1d",
+      "archiveSha256": "3aa07e60a70e96fe51e5e87fedbd1af548c2b2ce85ef6762fffec227325b4a73"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\Editor70-SourceInputs.json",
+      "archive": "Editor70-SourceInputs.json.gz",
+      "bytes": 69245,
+      "sha256": "4cbc8c3c9d36454b2126c041448ff7a56acba3d63b143820ab5b559786636c4a",
+      "archiveSha256": "aebcb73385389628a98837e9473d84d4effad5e582fffffe594123a7574cbf79"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\AndrewReserves03-L60-Protection-Audit.json",
+      "archive": "ProtectionAudit.json.gz",
+      "bytes": 5375,
+      "sha256": "f35aa49a0637b4d23618b4f6985cce847d34f32943588278c3a282cda342d23f",
+      "archiveSha256": "eba4b77be6a260218db3045c06b5179c73a2d994eff62267e0a83932a53b6416"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\L60-Reserves03-SourceAudit.txt",
+      "archive": "MapSourceAudit.txt.gz",
+      "bytes": 14008,
+      "sha256": "6ed1b7cdc230dcb6c7594bb76fff6a307ca8b0a868f126e0dfba1c2380ab9ee7",
+      "archiveSha256": "3e0d94aaaeb89460369209506ae568a9db7f2ad2eeef7311245b1ca987a0366c"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\audit_l60_reserves03_source.py",
+      "archive": "MapSourceAudit-producer.py.gz",
+      "bytes": 1636,
+      "sha256": "f8ab21689bd2af57dde6a88cdfe153135f7229d1d5059ca4194dfb429d3864a9",
+      "archiveSha256": "902c2467312e41fb90e3bd634a1c060311ca740189a0df4e9c105b47b8ec6fad"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinAndrewReserves03\\ReviewProgress.json",
+      "archive": "ReviewProgress.json.gz",
+      "bytes": 2905,
+      "sha256": "b980b47da9c6c860af899fbdeae987f052cc31a5221255e17f5389f8a2430ac9",
+      "archiveSha256": "520b0f6a7b570ecfb54c891c79f29c2603d7e5551f1ebc1089bf54fb2f1d5c6f"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinAndrewReserves03\\LogicalCampaignViewport.json",
+      "archive": "LogicalCampaignViewport.json.gz",
+      "bytes": 234,
+      "sha256": "cbafecb46a23c12bce344bca94e7b8b617959f5d278f03d9780e88d1850d97c2",
+      "archiveSha256": "26fc444a3e62adbc38d9f9de85592d85795e9703a3848a6c7472131818978bfa"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinAndrewReserves03\\Campaign-preparation.json",
+      "archive": "Campaign-preparation.json.gz",
+      "bytes": 1110,
+      "sha256": "f0fc1d992d35aa131f967217f04e9d691099d11969ddfd1a6a99a1b05a543d3e",
+      "archiveSha256": "efab0f8865553fe68575d59bfceed7892df50764ecf7083a600e683cd48867b7"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinAndrewReserves03-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL20ReturnReview.sav",
+      "archive": "NativeWadCampaignL20ReturnReview.sav.gz",
+      "bytes": 550961,
+      "sha256": "35f18981d7696d587de6b062801507117985fb7ceceef50ba1996e265bf4d38e",
+      "archiveSha256": "6e9f35ce331e267a6b719eb8efec5d1204ab66508153c350460220ecf7043890"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinAndrewReserves03-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL60Review.sav",
+      "archive": "NativeWadCampaignL60Review.sav.gz",
+      "bytes": 611958,
+      "sha256": "7655c3b769b7214b36cc9e29f45379e5ae7144f54e28cfc4cbc9a7cb2fb18fe1",
+      "archiveSha256": "eb641507fd0f8058b9111fa50c6a062d817324f1820b499b7308c674b6de23ff"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinAndrewReserves03-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+      "archive": "NativeWadCampaignL60ReadyReview.sav.gz",
+      "bytes": 612033,
+      "sha256": "9ad1eb1bf93d393e36d1f6413a965f7aad80b4e0f3909184d2a7923f35cb88fc",
+      "archiveSha256": "1a56d2b3c6ea7b41973fac1a51e17bf23d1aaf932f63d3cc331d2a3668849e1b"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinAndrewReserves03-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "NativeWadCharacter0.sav.gz",
+      "bytes": 612033,
+      "sha256": "9ad1eb1bf93d393e36d1f6413a965f7aad80b4e0f3909184d2a7923f35cb88fc",
+      "archiveSha256": "1a56d2b3c6ea7b41973fac1a51e17bf23d1aaf932f63d3cc331d2a3668849e1b"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinAndrewReserves03-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_301AD7524A1EBE45F9787A8F6FDD7BCA_0003.sav",
+      "archive": "NativeWadProgress_301AD7524A1EBE45F9787A8F6FDD7BCA_0003.sav.gz",
+      "bytes": 612033,
+      "sha256": "23c591275a1f4d953e83521efe6e7e3e02eaf9aa6d87be473db04f942f2948b0",
+      "archiveSha256": "cfac6bef8dc5c440eae41c3ba8a9e6c51c4d232eababd55c38addc1158e3e4aa"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-05ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignTown0Review.sav",
+      "archive": "OriginalSource-Town0.sav.gz",
+      "bytes": 240617,
+      "sha256": "103a192d170c057a1f681dc0a68b97039e5f27df9ade2193a01ca9eba4bb833f",
+      "archiveSha256": "e29c7a29041967f3cffbc68de95b47b29191bf9ff602392e55b1b4c23d1310d4"
+    }
+  ]
+}

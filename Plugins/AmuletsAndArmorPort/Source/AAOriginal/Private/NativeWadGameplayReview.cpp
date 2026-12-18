@@ -8187,6 +8187,25 @@ namespace
             // Replacing terrain damage with repeated healing exhausts mana.
             if(bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==70
                 &&Player.HasRune(1)&&Player.HasRune(2)&&Player.HasRune(5)&&Player.GetMana()<=3700){return;}
+            if(bNamedCampaign&&Player.GetMana()<NativeWadRules::RejuvenateCost)
+            {
+                const int32 Missing=Player.GetMaxHealth()-Player.GetHealth();
+                const int32 Supply=Missing>=1000&&Player.GetItemCount(HealingPotion)>0?HealingPotion
+                    :Missing>=2000&&Player.GetItemCount(GreaterHealingPotion)>0?GreaterHealingPotion
+                    :OwnedReviewManaSupply(Player);
+                if(Supply)
+                {
+                    Stop(Player);ClearCampaignCombatMovement(Player);
+                    if(Player.GetReadyItem()!=Supply||Player.IsInventoryOpen()){ReadyCampaignItem(Player,Supply);}
+                    else
+                    {
+                        UE_LOG(LogTemp,Display,TEXT("Campaign recovery uses owned source supply %d before Rejuvenate; HP %d MP %d."),
+                            Supply,Player.GetHealth(),Player.GetMana());
+                        Press(Player,EKeys::LeftControl);
+                    }
+                }
+                return;
+            }
             // Rune entry and casting ignore input while the bag has focus.
             // Close it through the normal input path before choosing a rune.
             if (Player.IsInventoryOpen())
@@ -8411,9 +8430,9 @@ namespace
                     < 2944.0 + Enemy.GetCapsuleComponent()->GetScaledCapsuleRadius()) { return false; }
             }
             const int32 LookType=Enemy.GetLookSourceType();
-            // Both Andrew approach maps use these optional source Knights;
+            // Andrew approach and relic maps use these optional source Knights;
             // puzzle/quest actions do not require their defeat.
-            const bool ChurchKnight=CampaignRoute&&(CampaignRoute->Map==25||CampaignRoute->Map==20)&&(LookType==1008||LookType==1009);
+            const bool ChurchKnight=CampaignRoute&&(CampaignRoute->Map==25||CampaignRoute->Map==20||CampaignRoute->Map==60)&&(LookType==1008||LookType==1009);
             const bool UndeadApproach=CampaignRoute&&CampaignRoute->Map==12&&(LookType==1032||LookType==1025);
             const bool TempleGuard=CampaignRoute&&CampaignRoute->Quest==4
                 &&(LookType==1002||LookType==1003||LookType==1006||LookType==1007||LookType==1020
@@ -8676,8 +8695,8 @@ namespace
                 && (Player.GetItemCount(GreaterHealingPotion) > 0 || Player.GetItemCount(HealingPotion) > 0))
             { return false; }
             // Confuse changes acquisition, not solidity. A Knight actually
-            // blocking this L20 walk still goes through ordinary melee inputs.
-            if(CampaignRoute&&CampaignRoute->Map==20&&Step.Action==ECampaignAction::Walk
+            // blocking an Andrew walk still goes through ordinary melee inputs.
+            if(CampaignRoute&&(CampaignRoute->Map==20||CampaignRoute->Map==60)&&Step.Action==ECampaignAction::Walk
                 &&CloseCampaignMeleePathBlocker(Player,Step)){return false;}
             const double Now = Player.GetWorld()->GetTimeSeconds();
             const bool ControlledAction=CampaignRoute&&CampaignRoute->Map==72
@@ -8689,7 +8708,7 @@ namespace
                     ||Step.Action==ECampaignAction::OpenDoor||Step.Action==ECampaignAction::Floor
                     ||Step.Action==ECampaignAction::Ceiling||Step.Action==ECampaignAction::TouchSector))
                 ||(CampaignRoute&&CampaignRoute->Map==61&&(Step.Action==ECampaignAction::ManaAtLeast||Step.Action==ECampaignAction::Rejuvenate));
-            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Quest != 3 && CampaignRoute->Quest != 4 && CampaignRoute->Map != 25 && CampaignRoute->Map != 20 && CampaignRoute->Map != 61 && CampaignRoute->Map != 72)
+            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Quest != 3 && CampaignRoute->Quest != 4 && CampaignRoute->Map != 25 && CampaignRoute->Map != 20 && CampaignRoute->Map != 60 && CampaignRoute->Map != 61 && CampaignRoute->Map != 72)
                 || (Step.Action != ECampaignAction::Walk&&!ControlledAction)
                 || Now < CampaignWalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
             if (bNamedCampaign&&CampaignRoute->Map==72&&!bL72WandVerified
@@ -8726,7 +8745,7 @@ namespace
             // Keep enough earned mana to renew the owned elemental ward.
             if(ReserveWard&&Player.GetMana()<=((CampaignRoute->Map==41||CampaignRoute->Map==44)?2075:1200)){return false;}
             ANativeWadGuardian* Nearest = nullptr;
-            const bool Church=CampaignRoute->Map==25||CampaignRoute->Map==20;
+            const bool Church=CampaignRoute->Map==25||CampaignRoute->Map==20||CampaignRoute->Map==60;
             const bool Undead=CampaignRoute->Map==12;
             const bool Temple=CampaignRoute->Quest==4;
             const bool Forest=CampaignRoute->Map==61;
@@ -8990,9 +9009,9 @@ namespace
             // starting a retrace between each pair of inputs.
             if (auto* Active = RouteCombatTarget.Get(); Active
                 && Active->GetWorld() == Player.GetWorld() && !Active->IsDefeated() && !Active->IsHidden()
-                // An optional L20 Knight can back away after a real body
+                // An optional Andrew Knight can back away after a real body
                 // interception. Retrace normally instead of renewing a chase.
-                && !(CampaignRoute->Map==20&&IsOptionalCampaignWalkEncounter(Player,*Active)
+                && !((CampaignRoute->Map==20||CampaignRoute->Map==60)&&IsOptionalCampaignWalkEncounter(Player,*Active)
                     &&CloseCampaignMeleePathBlocker(Player,Step)!=Active)
                 && !((CampaignRoute->Map == 72 || CampaignRoute->Map == 73) && Player.CanFly())
                 && !((CampaignRoute->Map == 70 || CampaignRoute->Map == 61)
@@ -10686,8 +10705,10 @@ namespace
                     {return Finish(&Player,TEXT("automatic preparation cannot launch an unproductive or unbounded earlier-quest replay"));}
                     PreparationPreviousDeficit=Prepared.DeficitCopper;bPreparationPreviousSucceeded=false;
                     PendingPreparationQuest=PreparationTarget;CampaignLaunch=&CampaignQuests[0];
-                    // Replay Andrew with the earned carried loadout, keeping the target's supplies.
-                    bCampaignBoughtSupplies=true;CampaignRoute=nullptr;BeginCampaignMap(Current,Player);
+                    // Recheck Andrew's affordable minimum through the normal
+                    // Store before replaying; carried future supplies still count.
+                    // PendingPreparationQuest retains the original funding target.
+                    bCampaignBoughtSupplies=false;CampaignRoute=nullptr;BeginCampaignMap(Current,Player);
                     UE_LOG(LogTemp,Display,TEXT("Automatic preparation: quest %d needs %lld more copper; replaying Andrew, attempt %d of 3."),
                         PendingPreparationQuest,Prepared.DeficitCopper,PreparationReplays+1);
                     return true;
@@ -10765,7 +10786,7 @@ namespace
                             IntegratedPreparationTarget==6?TEXT("Destruction"):TEXT("Lost City and Destruction"));
                         return Finish(&Player);
                     }
-                    if (bIntegratedPreparationReview && (IntegratedPreparationTarget == 2 || IntegratedPreparationTarget == 3 || IntegratedPreparationTarget == 4)
+                    if (bIntegratedPreparationReview && IntegratedPreparationTarget>=1 && IntegratedPreparationTarget<=4
                         && Reward->Quest == IntegratedPreparationTarget)
                     {
                         auto Proof = MakeShared<FJsonObject>();
@@ -10773,15 +10794,17 @@ namespace
                         if (!NativeWadTownLedger::ValidateJson(*Ledger, Error)) { return Finish(&Player, *Error); }
                         Proof->SetBoolField(TEXT("passed"), true); Proof->SetBoolField(TEXT("complete"), true);
                         Proof->SetObjectField(TEXT("town_transactions"), Ledger);
+                        Proof->SetNumberField(TEXT("target_quest"),IntegratedPreparationTarget);
                         FString Text; FJsonSerializer::Serialize(Proof, TJsonWriterFactory<>::Create(&Text));
-                        const TCHAR* ReportName = IntegratedPreparationTarget == 2 ? TEXT("ElmorePreparation-journey.json")
+                        const TCHAR* ReportName = IntegratedPreparationTarget == 1 ? TEXT("AndrewPreparation-journey.json")
+                            : IntegratedPreparationTarget == 2 ? TEXT("ElmorePreparation-journey.json")
                             : IntegratedPreparationTarget == 3 ? TEXT("UndeadPreparation-journey.json") : TEXT("TemplePreparation-journey.json");
                         if (!NativeWadPersistenceRetry::SaveText(Text, FPaths::GetPath(Output) / ReportName))
                         { return Finish(&Player, TEXT("could not persist the actual preparation transactions")); }
                         UE_LOG(LogTemp, Display, TEXT("Prepared %s journey completed through original Store purchases and all %s maps; stopping after %s Town return."),
-                            IntegratedPreparationTarget == 2 ? TEXT("Elmore") : IntegratedPreparationTarget == 3 ? TEXT("Undead") : TEXT("Temple"),
-                            IntegratedPreparationTarget == 2 ? TEXT("six") : TEXT("four"),
-                            IntegratedPreparationTarget == 2 ? TEXT("Elmore") : IntegratedPreparationTarget == 3 ? TEXT("Undead") : TEXT("Astarte"));
+                            IntegratedPreparationTarget == 1 ? TEXT("Andrew") : IntegratedPreparationTarget == 2 ? TEXT("Elmore") : IntegratedPreparationTarget == 3 ? TEXT("Undead") : TEXT("Temple"),
+                            IntegratedPreparationTarget == 1 ? TEXT("three") : IntegratedPreparationTarget == 2 ? TEXT("six") : TEXT("four"),
+                            IntegratedPreparationTarget == 1 ? TEXT("Andrew") : IntegratedPreparationTarget == 2 ? TEXT("Elmore") : IntegratedPreparationTarget == 3 ? TEXT("Undead") : TEXT("Astarte"));
                         return Finish(&Player);
                     }
                     if (bWholeCampaign && Reward->Quest < UE_ARRAY_COUNT(CampaignQuests))
@@ -13094,6 +13117,11 @@ namespace
                     return false;
                 }
             }
+            // Cleared-cover recovery owns input until it yields. Do not charge
+            // that interval to an existing walk combat/retrace watchdog; its
+            // normal five-minute activity budget resumes with the actual walk.
+            if(CampaignWalkPathWorld.Get()==&Current&&CampaignWalkPathPoint==NextPoint)
+            {CampaignWalkPathStarted=Current.GetTimeSeconds();CampaignWalkReturnProgress=Current.GetTimeSeconds();}
             Stop(Player);SetCombatStrafe(Player,0);
             if (bCombatBacking) { SendKey(Player,EKeys::S,IE_Released);bCombatBacking=false; }
             const int32 Nourishment=NativeWadReviewRecoveryPolicy::SelectOwnedNourishment(

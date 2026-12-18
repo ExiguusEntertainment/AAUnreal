@@ -1,0 +1,84 @@
+{
+	"schema": 1,
+	"scope": "Opt-in review telemetry only; no screenshot, rendered completion, grants, reset or automatic resume claim.",
+	"utc": "2026-12-18T16:54:19.047Z",
+	"map": "L60",
+	"context": "L60|0|6|0|157|60",
+	"real_monotonic_seconds": 16871807.674210101,
+	"world_seconds": 1151.31672671251,
+	"seconds_without_progress": 0,
+	"position":
+	{
+		"x": 3793.2892703604343,
+		"y": 3609.7805360082484,
+		"z": 317.1500008555991
+	},
+	"velocity":
+	{
+		"x": -189.7343229825992,
+		"y": 10.044236274100799,
+		"z": 0
+	},
+	"pending_input":
+	{
+		"x": -0.99957438769158047,
+		"y": -0.029172649365492912,
+		"z": 0
+	},
+	"last_input":
+	{
+		"x": -0.99967748086805663,
+		"y": -0.025395555620938783,
+		"z": 0
+	},
+	"actor_yaw": -178.32829452247017,
+	"health": 2258,
+	"mana": 1647,
+	"max_health": 3410,
+	"max_mana": 3260,
+	"food": 1100,
+	"water": 1947,
+	"poison": 0,
+	"level": 3,
+	"xp": 63936,
+	"class": 8,
+	"defeated": false,
+	"inventory_open": false,
+	"paralyzed": false,
+	"stage": 0,
+	"named_stage": 6,
+	"river_stage": 0,
+	"next_point": 157,
+	"campaign_route_map": 60,
+	"named_combat_returning": false,
+	"named_combat_trail_count": 0,
+	"walking": true,
+	"backing": false,
+	"strafe": 0,
+	"held_key": "None",
+	"movement_mode": 1,
+	"grounded": true,
+	"control_yaw": -178.32829452247015,
+	"key_w": true,
+	"key_a": false,
+	"key_s": false,
+	"key_d": false,
+	"key_attack": false,
+	"has_named_combat_target": false,
+	"ready_slot": 4,
+	"ready_item": 204,
+	"mouse_hand_slot": -1,
+	"inventory_types": [ 309, 310, 311, 312, 204, 701, 702, 702, 703, 248, 19, 245, 200, 806, 234, 313, 315, 316, 801, 801, 958 ],
+	"owned_rune_indices": [ 1, 2, 3, 4, 5, 7, 8 ],
+	"entered_runes": "25",
+	"stall_checkpoint_attempts": [
+		{
+			"context": "L60|0|6|0|30|60",
+			"slot": "NativeWadProgress_22A55D594C1B3CAD22FF4BBDF8E3FC1B_0001",
+			"path": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedPaladinL60Control01-ShippingRehearsal/Saved/SaveGames/NativeWadProgress_22A55D594C1B3CAD22FF4BBDF8E3FC1B_0001.sav",
+			"saved": true,
+			"file_exists": true,
+			"real_monotonic_seconds": 16871515.2297877
+		}
+	]
+}

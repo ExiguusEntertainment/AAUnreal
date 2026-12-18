@@ -62,6 +62,12 @@ namespace NativeWadCampaignPreparation
             const int32 Missing=int32(FMath::Max<int64>(0,2-Healing));if(Missing){Need(800,Count(800)+Missing);}
         }
         else{Need(801,Quest==4?20:Quest==2||Quest==5?12:Quest==3?6:1);}
+        if(Quest==1&&NativeWadRules::SchoolForClass(Class)==NativeWadRules::ESpellSchool::Cleric)
+        {
+            // Preserve one affordable dose until the Paladin finds Rune 5;
+            // active Clerics carry two for healing and the L60 traversal.
+            Need(362,Class==NativeWadRules::PaladinClass&&!LavaRunes?1:2);
+        }
         // Elmore spans six maps and its Normal-immune namesake needs the
         // original electric attack counter. Buy only missing permitted stock.
         if(Quest==2||Quest==4||Quest==5)

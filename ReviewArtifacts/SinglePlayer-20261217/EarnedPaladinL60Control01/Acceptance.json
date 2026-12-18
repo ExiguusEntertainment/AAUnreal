@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "passed": true,
+  "complete": true,
+  "name": "EarnedPaladinL60Control01",
+  "scope": "Actual earned Paladin AndrewReserves03 L60-ready checkpoint remainder through normal Q1 Town return using logical Engine viewport/NullRHI. Not whole Q1, fresh campaign or rendered acceptance; failed source03 remains failed.",
+  "originalSavesPreserved": true,
+  "nativeExitCode": 0,
+  "rendered": false,
+  "logicalViewport": true,
+  "logicalViewportReport": {
+    "logical_viewport": true,
+    "rendered_frame_proof": false,
+    "original_viewport_restored": true,
+    "rhi_initializations": 0,
+    "no_draw_path": true,
+    "rendering_flag_restored": true,
+    "ownership_checks": 69298,
+    "error": ""
+  },
+  "prelaunchLoadedAliasSha256": "9ad1eb1bf93d393e36d1f6413a965f7aad80b4e0f3909184d2a7923f35cb88fc",
+  "sourceAliasSha256": "9ad1eb1bf93d393e36d1f6413a965f7aad80b4e0f3909184d2a7923f35cb88fc",
+  "sourceModuleSha256": "5139bd5b172776531394e3f17a0b2040c1ed3fbe5106f6f56b774d87bc58bc75",
+  "sourceSnapshotSha256": "4606cecd9ce2b732a17da84b73df81cb56f81e34b852c01fd3d1a432e60f39d5",
+  "checkoutCommit": "efff4d42ec728144313898bb1e36ba59758d5f03",
+  "initial": {
+    "level_package": "/Game/Maps/L60",
+    "wallet_copper": 56,
+    "wallet_serialization": {
+      "gold_present": false,
+      "copper_present": true,
+      "omitted_money_default": 0
+    },
+    "health": 3410,
+    "mana": 3047,
+    "xp": 60886,
+    "class": 8,
+    "level": 3,
+    "name": "Campaign Paladin",
+    "slot": 0,
+    "object_types": [
+      309,
+      310,
+      311,
+      312,
+      204,
+      701,
+      702,
+      702,
+      703,
+      248,
+      19,
+      245,
+      200,
+      806,
+      234,
+      313
+    ]
+  },
+  "final": {
+    "level_package": "/Game/Maps/WadTown",
+    "wallet_copper": 2056,
+    "wallet_serialization": {
+      "gold_present": true,
+      "copper_present": true,
+      "omitted_money_default": 0
+    },
+    "health": 1984,
+    "mana": 1603,
+    "xp": 63936,
+    "class": 8,
+    "level": 3,
+    "name": "Campaign Paladin",
+    "slot": 0,
+    "object_types": [
+      309,
+      310,
+      311,
+      312,
+      204,
+      701,
+      702,
+      702,
+      703,
+      248,
+      19,
+      245,
+      200,
+      806,
+      234,
+      313,
+      315,
+      316,
+      801,
+      801
+    ]
+  },
+  "reward_gold": 20,
+  "reward_xp": 0,
+  "post_run_clone_ready_sha256": "edf0de7fa5676477ce44e876bc6281337b82d1da05ed7facd9f457ee9abbb4eb",
+  "post_run_clone_note": "The normal campaign route saves the same L60Ready slot at initial action2 (GameplayReview748). Its post-run hash is not a launch-copy hash. Stable class/XP/purse/objects match the pinned immutable source; restore then resave is independently logged.",
+  "objectiveProof": "Actual normal Necklace pickup958 count1, followed by native quest1 turn-in and Necklace-free final inventory; source/final saves both lack958, matching consumption after pickup.",
+  "provenanceLimit": "Invocation recorded the prelaunch loaded alias hash, which matches the pinned immutable original. Normal route resaves the same Ready alias; post-run clone hash is not the prelaunch hash.",
+  "nativeMarkers": [
+    "Verified L60's five statues raise the original crossing.",
+    "Verified L60 exposed crossing return.",
+    "Collected WAD item type 958. Count 1.",
+    "Verified campaign quest 1 turn-in: 20 gold, 0 experience."
+  ],
+  "freshCampaignClaimed": false,
+  "files": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\SinglePlayer-20261217-EarnedPaladinL60Control01.log",
+      "archive": "NativeLog.log.gz",
+      "bytes": 250506,
+      "sha256": "af944ce4704e6c69e685038e2a3740314e50f0992447a627ec21b386b4af7d46",
+      "archiveSha256": "f6e2412ffe4d1f2eb68878c97bfae76b781ad68506d5a9ad58dbc1cba694748f"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinAndrewReserves03-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+      "archive": "NativeWadCampaignL60ReadyReview.sav.gz",
+      "bytes": 612033,
+      "sha256": "9ad1eb1bf93d393e36d1f6413a965f7aad80b4e0f3909184d2a7923f35cb88fc",
+      "archiveSha256": "1a56d2b3c6ea7b41973fac1a51e17bf23d1aaf932f63d3cc331d2a3668849e1b"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL60Control01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+      "archive": "NativeWadCampaignTown1Review.sav.gz",
+      "bytes": 377823,
+      "sha256": "8c38b03babcc76495ef6877252f66da5def82e3634f35101b4dc59bc4c9ea681",
+      "archiveSha256": "99daf2d38e92eec32da0572aef9e7d0495cd77c349b6feb88a5dee23a6b5c342"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL60Control01\\Invocation.json",
+      "archive": "Invocation.json.gz",
+      "bytes": 10827,
+      "sha256": "c87258f9179ce92e2eebdbcda005968ba8aa523d8c5b77f67a9dfe7e6073ffca",
+      "archiveSha256": "9f3b3c601a8b90a204556d3b1376fc8061ad40cad88724cc270033afaef2487b"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL60Control01\\ProcessExit.json",
+      "archive": "ProcessExit.json.gz",
+      "bytes": 150,
+      "sha256": "c1b1ed1f4df9bd3c751c6a7a9e3b23908b320f1dedba267f4e79a19339182ebe",
+      "archiveSha256": "6f3b7c5aeed1e91af488e4b44732d2ecb4d9c4dfa8f7c89f4532da1054a20875"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\Editor71-SourceInputs.json",
+      "archive": "Editor71-SourceInputs.json.gz",
+      "bytes": 69245,
+      "sha256": "4606cecd9ce2b732a17da84b73df81cb56f81e34b852c01fd3d1a432e60f39d5",
+      "archiveSha256": "b5c3db5d5eeda1f47659ceb6ec008f9a43c31da2293cfb2f687ad9ef9c2cde3c"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL60Control01-ShippingRehearsal\\Saved\\LogicalCampaignViewport.json",
+      "archive": "LogicalCampaignViewport.json.gz",
+      "bytes": 233,
+      "sha256": "94a5fef3477d3bcace39123ece91eda5df791c98c320ae88cecdec1d33b5b4a1",
+      "archiveSha256": "b2f3274eb76d8609a1a69c6e5d294f34efc1df99ccbed369b7e69d99695f0d30"
+    }
+  ]
+}
