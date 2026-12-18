@@ -5,6 +5,7 @@ param(
     [switch]$Render,
     [switch]$FunctionalRendering,
     [switch]$LogicalViewport,
+    [switch]$ProgressReporting,
     [switch]$Shipping,
     [ValidateSet('Priest','Paladin')][string]$CharacterClass = 'Priest',
     [ValidateRange(1,180)][int]$TimeoutMinutes=30
@@ -52,6 +53,7 @@ if ($Phase -eq 'Campaign') {
         maximumCampaignAttempts=1; timeoutMinutes=$TimeoutMinutes
         functionalRendering=[bool]$FunctionalRendering
         logicalViewport=[bool]$LogicalViewport
+        progressReporting=[bool]$ProgressReporting
         archiveFiles = @(Get-ChildItem -LiteralPath (Join-Path $packagePath 'UnrealAA/Content/Paks') -File |
             Get-FileHash -Algorithm SHA256 | Select-Object Path,Hash)
     }
@@ -119,6 +121,7 @@ $options = @($map, '-unattended', '-nop4', '-nosplash', '-NoEOS', '-nosound', $r
 if ($Phase -eq 'Campaign') { $options += '-WadReviewFireWand' }
 if ($CharacterClass -eq 'Paladin') { $options += '-WadReviewPaladin' }
 if($LogicalViewport){$options+='-WadReviewLogicalCampaignViewport'}
+if($ProgressReporting){$options+='-WadReviewProgress'}
 if($FunctionalRendering){
     # Keep real viewport/projection, source opacity, normal input and game
     # rules. These process-only lighting settings reduce the functional run's
@@ -162,13 +165,24 @@ if ($Phase -eq 'Reload') {
 }
 $processRecord | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $evidence "$Phase-process.json") -Encoding UTF8
 $deadline = [DateTime]::UtcNow.AddMinutes($TimeoutMinutes)
+$gameExit = $null
+$timedOut = $false
 try {
     while (!$game.WaitForExit(1000)) {
-        if ([DateTime]::UtcNow -gt $deadline) { throw 'Campaign process exceeded its bounded verification window.' }
+        if ([DateTime]::UtcNow -gt $deadline) {
+            $timedOut = $true
+            throw 'Campaign process exceeded its bounded verification window.'
+        }
     }
     $gameExit = $game.ExitCode
 } finally {
-    if (!$game.HasExited) { Stop-Process -Id $game.Id -Force }
+    $forcedStop = !$game.HasExited
+    if ($forcedStop) { Stop-Process -Id $game.Id -Force; $game.WaitForExit() }
+    [ordered]@{
+        phase = $Phase; processId = $game.Id; finishedUtc = [DateTime]::UtcNow.ToString('o')
+        observedExitCode = $game.ExitCode; timedOut = $timedOut; forcedStop = $forcedStop
+        semanticAcceptancePending = $true
+    } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $evidence "$Phase-exit.json") -Encoding UTF8
     $game.Dispose()
 }
 $text = if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Raw }

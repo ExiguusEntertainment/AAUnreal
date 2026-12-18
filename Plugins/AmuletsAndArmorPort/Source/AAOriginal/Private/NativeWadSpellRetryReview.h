@@ -29,7 +29,8 @@ namespace NativeWadSpellRetryReview
             if (!bBegun) { StopReason = TEXT("Spell preparation began with an invalid clock or mana reserve."); }
         }
 
-        EDecision Observe(double Now, int32 Mana, int32 MaxMana, int32 Regeneration, bool bEffectReady)
+        EDecision Observe(double Now, int32 Mana, int32 MaxMana, int32 Regeneration, bool bEffectReady,
+            int32 RemainingReserve = INDEX_NONE)
         {
             if (!bBegun || !FMath::IsFinite(Now) || Now < LastObserved)
             { return Stop(TEXT("Spell preparation clock is invalid or moved backwards.")); }
@@ -42,9 +43,12 @@ namespace NativeWadSpellRetryReview
             { return Stop(TEXT("Spell preparation exceeded its whole-action 1800-second budget.")); }
             if (Attempts >= MaximumAttempts)
             { return Stop(TEXT("Spell preparation exhausted sixteen ordinary cast attempts.")); }
+            const int32 Reserve = RemainingReserve == INDEX_NONE ? RequiredManaThreshold : RemainingReserve;
+            if (Reserve <= 0 || Reserve > RequiredManaThreshold)
+            { return Stop(TEXT("Spell preparation has an invalid remaining rune-entry reserve.")); }
             if (MaxMana <= RequiredManaThreshold || Mana < 0 || Mana > MaxMana)
             { return Stop(TEXT("Spell preparation has invalid mana or insufficient maximum capacity.")); }
-            if (!bResting && Mana > RequiredManaThreshold) { return EDecision::Prepare; }
+            if (!bResting && Mana > Reserve) { return EDecision::Prepare; }
 
             const auto Result = bResting ? ManaWait.Observe(Now, Mana, MaxMana, Regeneration)
                 : ManaWait.Begin(Now, Mana, MaxMana, MaxMana, Regeneration);

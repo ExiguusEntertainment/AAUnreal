@@ -1,0 +1,35 @@
+{
+  "complete": true,
+  "passed": true,
+  "success": 5,
+  "failure": 0,
+  "native_crash": false,
+  "log_sha256": "2af626f558adfaa8ca505d82c5c375c2cc3f61498dcd07aaf3511da6637a6bc4",
+  "tests": [
+    {
+      "result": "Success",
+      "name": "AttemptAndWholeActionLimitsWithReadyPrecedence",
+      "path": "AAOriginal.WAD.SpellRetryReview.AttemptAndWholeActionLimitsWithReadyPrecedence"
+    },
+    {
+      "result": "Success",
+      "name": "ClockCapacityAndCastPhaseGuards",
+      "path": "AAOriginal.WAD.SpellRetryReview.ClockCapacityAndCastPhaseGuards"
+    },
+    {
+      "result": "Success",
+      "name": "NoRegenerationAndNoProgressStopWithoutBudgetRefresh",
+      "path": "AAOriginal.WAD.SpellRetryReview.NoRegenerationAndNoProgressStopWithoutBudgetRefresh"
+    },
+    {
+      "result": "Success",
+      "name": "SixSourceFizzlesRecoverThroughOrdinaryRegeneration",
+      "path": "AAOriginal.WAD.SpellRetryReview.SixSourceFizzlesRecoverThroughOrdinaryRegeneration"
+    },
+    {
+      "result": "Success",
+      "name": "WolfSpeedPaidRunesKeepOneRetryBudget",
+      "path": "AAOriginal.WAD.SpellRetryReview.WolfSpeedPaidRunesKeepOneRetryBudget"
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "scope": "Read-only original L20 trap, action46 corridor and source ordinary-drop audit. No native launch, source change, profile mutation or lethal-hit identity claim.",
+  "source_scripts": {
+    "4": {
+      "activity": 4,
+      "commands": [
+        {
+          "opcode": 60,
+          "args": [
+            4
+          ],
+          "offset": 249
+        },
+        {
+          "opcode": 19,
+          "args": [
+            5000,
+            -802,
+            2282,
+            700,
+            255
+          ],
+          "offset": 253
+        },
+        {
+          "opcode": 23,
+          "args": [
+            18,
+            0,
+            112,
+            240,
+            -1
+          ],
+          "offset": 269
+        },
+        {
+          "opcode": 21,
+          "args": [
+            450
+          ],
+          "offset": 281
+        },
+        {
+          "opcode": 19,
+          "args": [
+            5000,
+            -802,
+            2282,
+            700,
+            255
+          ],
+          "offset": 285
+        },
+        {
+          "opcode": 64,
+          "args": [
+            18,
+            0,
+            -16,
+            240,
+            -1
+          ],
+          "offset": 301
+        },
+        {
+          "opcode": 21,
+          "args": [
+            240
+          ],
+          "offset": 313
+        },
+        {
+          "opcode": 61,
+          "args": [
+            4
+          ],
+          "offset": 317
+        }
+      ]
+    },
+    "6": {
+      "activity": 6,
+      "commands": [
+        {
+          "opcode": 60,
+          "args": [
+            6
+          ],
+          "offset": 383
+        },
+        {
+          "opcode": 19,
+          "args": [
+            6007,
+            1,
+            2323,
+            300,
+            255
+          ],
+          "offset": 387
+        },
+        {
+          "opcode": 13,
+          "args": [
+            799,
+            "SWIT1U"
+          ],
+          "offset": 402
+        },
+        {
+          "opcode": 19,
+          "args": [
+            5000,
+            -802,
+            2282,
+            700,
+            255
+          ],
+          "offset": 414
+        },
+        {
+          "opcode": 23,
+          "args": [
+            18,
+            0,
+            112,
+            210,
+            -1
+          ],
+          "offset": 430
+        }
+      ]
+    },
+    "7": {
+      "activity": 7,
+      "commands": [
+        {
+          "opcode": 54,
+          "args": [
+            888,
+            -1472,
+            2660,
+            20,
+            -1300,
+            2660,
+            20,
+            50
+          ],
+          "offset": 443
+        }
+      ]
+    }
+  },
+  "trap": {
+    "activity": 7,
+    "sector": 41,
+    "bounds": [
+      -1489,
+      2624,
+      -1295,
+      2688
+    ],
+    "floor": -16,
+    "ceiling": 104,
+    "projectile_type": 888,
+    "source_identity": "Piercing Effect Bolt / White piercing bolt",
+    "source_projectile_damage": 300,
+    "speed_parameter": 50,
+    "native_speed_units_per_second": 3500,
+    "source_start": [
+      -1472,
+      2660,
+      20
+    ],
+    "source_target": [
+      -1300,
+      2660,
+      20
+    ],
+    "script_parameter_basis": "SCRIPT.C ICommandGenerateMissile reads final parameter initSpeed; CREDATA.H projectile888 has piercing damage300.",
+    "no_initial_delay_or_disable": true
+  },
+  "failed_action46": {
+    "from": [
+      -1256,
+      2704
+    ],
+    "to": [
+      -1304,
+      2704
+    ],
+    "actual_defeat_pose": [
+      -1251.283,
+      2701.185,
+      21.145
+    ],
+    "pose_source_sector": 24,
+    "source_floor": -8,
+    "authored_leg_enters_trap_sector": false,
+    "authored_leg_center_north_of_trap_by": 16,
+    "radius10_remaining_north_clearance": 6,
+    "conclusion": "This authored Walk does not require standing in the y2660 bolt lane. Pursuit/displacement and prior crossings can trigger activity7, but exact lethal source is not established."
+  },
+  "following_leg": {
+    "from": [
+      -1304,
+      2704
+    ],
+    "to": [
+      -1392,
+      2552
+    ],
+    "does_cross_trap_sector": true,
+    "source_step_changes": [
+      0,
+      -16,
+      -24
+    ],
+    "side_walls_one_sided": true,
+    "candidate_tactic_only": "Cross near west/launcher side to let the fast bolt pass east before entering its y2660 lane; requires actual controlled proof if lethal-hit evidence makes this necessary. Not proposed as an already demonstrated fix."
+  },
+  "timed_sector18": {
+    "bounds": [
+      -864,
+      2279,
+      -736,
+      2287
+    ],
+    "floor": -16,
+    "initial_ceiling": -16,
+    "activity": 0,
+    "has_centered_door_marker1500": false,
+    "controller": "Source scripts4 and6 control its ceiling. Imported-door-only recovery does not automatically know this timed scripted gate.",
+    "outside_normal_use": [
+      -800,
+      2279,
+      38
+    ],
+    "inside_normal_use": [
+      3,
+      2320,
+      53
+    ]
+  },
+  "ordinary_prefix_drop": {
+    "from_action": 30,
+    "to_action": 31,
+    "from": [
+      -832,
+      2104
+    ],
+    "to": [
+      -800,
+      2240
+    ],
+    "center_crossing_approx": [
+      -815,
+      2176
+    ],
+    "floor_from": 80,
+    "floor_to": -8,
+    "destination_sector": 102,
+    "drop": 88,
+    "conclusion": "Ordinary source walking can cause falling before explicit returnJump. This plausibly invalidates the permanent ground-only recovery trail, but actual first invalidation is not recorded in Shipping."
+  },
+  "decision": "No production or route fix justified solely by this source audit. Preserve the actual defeat and use native hit/pose chronology before changing a successful authored trap crossing. Recovery recorder needs actual reason diagnostics to distinguish the known ordinary drop from other causes.",
+  "inputs_sha256": {
+    "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L20.MAP": "3bc7dea5c40aef190ef4c43345ee1b76b376c7e08a379d64375f286483d70efe",
+    "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Source\\SCRIPT.C": "5d3422c0d603dedd4b57ab89ed75f16a9658a594629a27a473bb3b4d2ce725f5",
+    "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Include\\CREDATA.H": "2e5ac2c478e4801fa4d9b187b112cc2e840a4226474d6b573f50a9908745b031",
+    "Plugins\\AmuletsAndArmorPort\\Source\\AAOriginal\\Private\\NativeWadActivities.cpp": "5ad8ffd4888fb169fa5e8a72362796f850c25333b3f6edd739d4865bc956ad27",
+    "Plugins\\AmuletsAndArmorPort\\Source\\AAOriginal\\Public\\NativeWadRules.h": "fc17011ff56e6b05928f7a4fba58a9f512e7073c25300fc67a5e3c06844686a0",
+    "Saved\\AgentWork\\L20-Pre46-Walk-Chords-SourceAudit.json": "606b8878b159f92cb423de56a490bb99c3904004e26544583d366ddfdb85276c"
+  }
+}

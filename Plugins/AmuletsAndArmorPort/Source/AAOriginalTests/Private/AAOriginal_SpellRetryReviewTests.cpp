@@ -1,4 +1,5 @@
 #include "Misc/AutomationTest.h"
+#include "Algo/Find.h"
 #include "../../AAOriginal/Private/NativeWadSpellRetryReview.h"
 #include "NativeWadRules.h"
 
@@ -147,6 +148,32 @@ bool FWadSpellRetryInvalidInputs::RunTest(const FString& Parameters)
     Phase.RecordCast();
     TestEqual(TEXT("A cast cannot be counted while waiting for real recovery"), Phase.Attempts, 0);
     TestTrue(TEXT("Out-of-phase casting is a refusal, not a rest reset"), Phase.Observe(1.0, 1000, 6000, 50, false) == EDecision::Stop);
+    return true;
+}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FWadSpellRetryPaidWolfRunes,
+    "AAOriginal.WAD.SpellRetryReview.WolfSpeedPaidRunesKeepOneRetryBudget",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FWadSpellRetryPaidWolfRunes::RunTest(const FString& Parameters)
+{
+    using namespace NativeWadSpellRetryReview;
+    const auto* Wolf=Algo::FindByPredicate(NativeWadRules::SupportedSpells,[](const NativeWadRules::FWadSpell& Spell)
+        {return Spell.School==NativeWadRules::ESpellSchool::Cleric&&FCString::Strcmp(Spell.Runes,TEXT("432"))==0;});
+    if(!TestNotNull(TEXT("Use the original Cleric Wolf Speed cost"),Wolf)){return false;}
+    FRetry Retry;Retry.Begin(0.0,Wolf->Mana+75);
+    // The real rune input handler debits 25 per cell. This boundary previously
+    // admitted the first key, then discarded it without a refund on the next tick.
+    for(int32 PaidCells=0;PaidCells<=3;++PaidCells)
+    {
+        TestTrue(TEXT("Each already-paid rune leaves the remaining entry and cast affordable"),
+            Retry.Observe(PaidCells, Wolf->Mana+76-25*PaidCells,2870,20,false,
+                Wolf->Mana+75-25*PaidCells)==EDecision::Prepare);
+    }
+    Retry.RecordCast();TestEqual(TEXT("Rune entry counts as one cast, not four retries"),Retry.Attempts,1);
+    TestTrue(TEXT("Partial entry cannot reset the whole-action deadline"),
+        Retry.Observe(FRetry::MaximumDuration,2800,2870,20,false,Wolf->Mana)==EDecision::Stop);
+    FRetry Invalid;Invalid.Begin(0.0);
+    TestTrue(TEXT("A remaining reserve cannot exceed the original full preparation reserve"),
+        Invalid.Observe(0.0,2800,2870,20,false,1576)==EDecision::Stop);
     return true;
 }
 #endif

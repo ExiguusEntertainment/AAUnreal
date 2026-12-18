@@ -1,0 +1,85 @@
+{
+	"schema": 1,
+	"scope": "Opt-in review telemetry only; no screenshot, rendered completion, grants, reset or automatic resume claim.",
+	"utc": "2026-12-18T12:09:53.491Z",
+	"map": "L301",
+	"context": "L301|0|6|0|0|-1",
+	"real_monotonic_seconds": 16854742.135166701,
+	"world_seconds": 710.28337037749588,
+	"seconds_without_progress": 290.49076490104198,
+	"position":
+	{
+		"x": 3440,
+		"y": 2944,
+		"z": 101
+	},
+	"velocity":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"pending_input":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"last_input":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"actor_yaw": 0,
+	"health": 2940,
+	"mana": 1569,
+	"xp": 8087,
+	"class": 8,
+	"defeated": false,
+	"inventory_open": false,
+	"paralyzed": false,
+	"stage": 0,
+	"named_stage": 6,
+	"river_stage": 0,
+	"next_point": 0,
+	"campaign_route_map": -1,
+	"named_combat_returning": false,
+	"named_combat_trail_count": 0,
+	"walking": false,
+	"backing": false,
+	"strafe": 0,
+	"held_key": "None",
+	"movement_mode": 1,
+	"grounded": true,
+	"control_yaw": 0,
+	"key_w": false,
+	"key_a": false,
+	"key_s": false,
+	"key_d": false,
+	"has_named_combat_target": false,
+	"ready_slot": 4,
+	"ready_item": 204,
+	"mouse_hand_slot": -1,
+	"inventory_types": [ 309, 310, 311, 312, 204, 701, 702, 702, 703, 246, 19, 244, 248, 19, 245, 800, 200 ],
+	"owned_rune_indices": [ 1, 2, 3, 4 ],
+	"entered_runes": "",
+	"stall_checkpoint_attempts": [
+		{
+			"context": "L30|0|6|0|99|-1",
+			"slot": "NativeWadProgress_402A900C4EBCFBDF235E7FA945A30699_0001",
+			"path": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-SinglePlayer-PaladinL301Progress01/Saved/SaveGames/NativeWadProgress_402A900C4EBCFBDF235E7FA945A30699_0001.sav",
+			"saved": true,
+			"file_exists": true,
+			"real_monotonic_seconds": 16854421.568765499
+		},
+		{
+			"context": "L301|0|6|0|0|-1",
+			"slot": "NativeWadProgress_402A900C4EBCFBDF235E7FA945A30699_0002",
+			"path": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-SinglePlayer-PaladinL301Progress01/Saved/SaveGames/NativeWadProgress_402A900C4EBCFBDF235E7FA945A30699_0002.sav",
+			"saved": true,
+			"file_exists": true,
+			"real_monotonic_seconds": 16854511.740652502
+		}
+	]
+}

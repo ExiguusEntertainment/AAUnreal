@@ -1,4 +1,5 @@
 #include "NativeWadGeometryReview.h"
+#include "NativeWadReviewProgress.h"
 #include "NativeWadTriggerRetreatReview.h"
 #include "NativeWadLogicalCampaignViewport.h"
 #include "NativeWadReviewMovementDiagnostics.h"
@@ -2273,6 +2274,7 @@ namespace
         TArray<int32> AttributesBeforeTravel;
         double CoverStart = 0.0;
         NativeWadGateObservation::FObservation GateObservation;
+        NativeWadReviewProgress::FHeartbeat ReviewProgress;
         double TimedDoorStarted = 0.0;
         double TrapStarted = 0.0;
         int32 TrapMissilesBefore = 0;
@@ -2326,7 +2328,9 @@ namespace
         double NamedDoorRetryAt=0;
         int32 NamedCastsBeforeTravel=0;
         int32 NamedWeaponBeforeTravel=0;
-        int32 PaladinRiverSpeedAttempts=0;
+        NativeWadSpellRetryReview::FRetry PaladinRiverSpeedRetry;
+        TWeakObjectPtr<UWorld> PaladinRiverSpeedWorld;
+        double PaladinRiverSpeedLogAt=0.0;
         bool bPaladinRavineArrivalSaved=false;
         int32 PaladinRune5Step=INDEX_NONE;
         double PaladinRune5StepTime=0.0;
@@ -2414,6 +2418,7 @@ namespace
         bool bCheckpointVerified = false;
         bool bRiverReview = false;
         bool bRiverReload = false;
+        bool bNamedRiverSpawnResume=false,bNamedRiverOnly=false;
         ERiverStage RiverStage = ERiverStage::Spawn;
         FVector DriftStart = FVector::ZeroVector;
         FVector ProjectileTargetStart = FVector::ZeroVector;
@@ -14277,11 +14282,27 @@ namespace
                     RiverProgressTime = FPlatformTime::Seconds();
                     if (!Player.HasRune(4) || !Player.HasRune(3) || !Player.HasRune(2))
                     { return Finish(&Player, TEXT("the Paladin river approach requires its owned Wolf Speed runes")); }
-                    if (PaladinRiverSpeedAttempts >= 12)
+                    if(PaladinRiverSpeedWorld.Get()!=&Current)
+                    {PaladinRiverSpeedRetry.Begin(Current.GetTimeSeconds());PaladinRiverSpeedWorld=&Current;}
+                    if (PaladinRiverSpeedRetry.Attempts >= 12)
                     { return Finish(&Player, TEXT("the Paladin exhausted twelve ordinary Wolf Speed cast attempts")); }
-                    if (Player.GetMana() <= 1575)
+                    const FString Pattern=TEXT("432"),Runes=Player.GetRunes();
+                    // Rune entry has already paid 25 mana per accepted cell.
+                    // Requiring the original full reserve after each cell used
+                    // to clear that paid prefix forever near 1575 mana.
+                    const bool ValidPrefix=Pattern.StartsWith(Runes);
+                    const int32 RemainingReserve=1500+25*(Pattern.Len()-(ValidPrefix?Runes.Len():0));
+                    const auto Preparation=PaladinRiverSpeedRetry.Observe(Current.GetTimeSeconds(),Player.GetMana(),
+                        Player.GetMaxMana(),Player.GetManaRegeneration(),false,RemainingReserve);
+                    if(Preparation==NativeWadSpellRetryReview::EDecision::Stop)
+                    {return Finish(&Player,*(TEXT("Paladin Wolf Speed preparation: ")+PaladinRiverSpeedRetry.StopReason));}
+                    if (Preparation==NativeWadSpellRetryReview::EDecision::Rest)
                     {
-                        if (!Player.GetRunes().IsEmpty()) { Press(Player, EKeys::BackSpace); }
+                        if (!Runes.IsEmpty()&&!ValidPrefix) { Press(Player, EKeys::BackSpace); }
+                        if(Current.GetTimeSeconds()>=PaladinRiverSpeedLogAt)
+                        {UE_LOG(LogTemp,Display,TEXT("Paladin Wolf Speed rests through ordinary mana regeneration: %d/%d, remaining rune reserve %d, attempts %d; paid prefix [%s] retained."),
+                            Player.GetMana(),Player.GetMaxMana(),RemainingReserve,PaladinRiverSpeedRetry.Attempts,*Runes);
+                            PaladinRiverSpeedLogAt=Current.GetTimeSeconds()+20.0;}
                         break;
                     }
                     if (Player.GetRunes().IsEmpty()) { Press(Player, EKeys::NumPadFour); }
@@ -14290,9 +14311,9 @@ namespace
                     else if (Player.GetRunes() == TEXT("432"))
                     {
                         Press(Player, EKeys::RightMouseButton);
-                        ++PaladinRiverSpeedAttempts;
+                        PaladinRiverSpeedRetry.RecordCast();
                         UE_LOG(LogTemp, Display, TEXT("Paladin casts owned Wolf Speed before the river, attempt %d, mana %d."),
-                            PaladinRiverSpeedAttempts, Player.GetMana());
+                            PaladinRiverSpeedRetry.Attempts, Player.GetMana());
                     }
                     else { Press(Player, EKeys::BackSpace); }
                     break;
@@ -14475,6 +14496,15 @@ namespace
                 }
                 break;
             case ERiverStage::Arrival:
+                if(bNamedRiverOnly)
+                {
+                    Stop(Player);
+                    if(!Player.SaveWadCheckpoint(TEXT("NativeWadPaladinRiverVerifiedReview")))
+                    {return Finish(&Player,TEXT("could not preserve the actual earned Paladin L531 arrival"));}
+                    UE_LOG(LogTemp,Display,TEXT("Verified earned Paladin L301 spawn continuation: ordinary Wolf Speed, river crossing and jump reached original L531 entrance; %d cast requests, HP %d MP %d XP %d. No placement, grants or fixture teleport."),
+                        PaladinRiverSpeedRetry.Attempts,Player.GetHealth(),Player.GetMana(),Player.GetExperience());
+                    return Finish(&Player);
+                }
                 if (bFreshCampaign)
                 {
                     BeginCampaignMap(Current, Player);
@@ -19735,6 +19765,34 @@ namespace
             {
                 return true;
             }
+            if(bNamedRiverSpawnResume)
+            {
+                if(!Player->HasRestoredWadCheckpoint()){return true;}
+                const auto* Travel=Current->GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
+                const FString Slot=Current->URL.GetOption(TEXT("WadLoad="),TEXT(""));
+                if(!Current->GetMapName().EndsWith(TEXT("L301"))||!Slot.StartsWith(TEXT("NativeWadProgress_"))
+                    ||Player->GetCharacterClass()!=NativeWadRules::PaladinClass||Player->GetCharacterSlot()!=0
+                    ||Player->GetCharacterName()!=TEXT("Campaign Paladin")||Player->IsDefeated()
+                    ||!FVector2D(Player->GetActorLocation()).Equals({3440,2944},3.0)
+                    ||FMath::Abs(Player->GetActorLocation().Z-101.0)>3.0
+                    ||!Travel||Travel->Quest.Active!=0||Travel->Quest.ResumeMaps.FindRef(0)!=301
+                    ||!Travel->VisitedLevels.Contains(TEXT("/Game/Maps/L30")))
+                {return Finish(Player,TEXT("Paladin river continuation requires its actual earned L301 spawn diagnostic checkpoint"));}
+                RecordTownCharacter(*Player);bNamedRiverSpawnResume=false;
+                UE_LOG(LogTemp,Display,TEXT("Resumed actual earned Paladin L301 spawn: HP %d MP %d XP %d; no position, inventory or resource changes. Bounded river diagnostic only."),
+                    Player->GetHealth(),Player->GetMana(),Player->GetExperience());
+            }
+            if (bNamedCampaign || bWholeCampaign)
+            {
+                NativeWadReviewProgress::FDriver Progress;
+                Progress.Stage=int32(Stage);Progress.NamedStage=NamedStage;Progress.RiverStage=int32(RiverStage);
+                Progress.NextPoint=NextPoint;Progress.RouteMap=CampaignRoute?CampaignRoute->Map:INDEX_NONE;
+                Progress.Target=NamedCombatTarget.Get();Progress.bReturning=bNamedCombatReturning;
+                Progress.TrailCount=NamedCombatWalk.Num();Progress.bWalking=bWalking;
+                Progress.bBacking=bCombatBacking;Progress.Strafe=CombatStrafe;
+                Progress.HeldKey=HeldKey?HeldKey.GetValue().ToString():TEXT("None");
+                ReviewProgress.Tick(*Player,Progress,Output);
+            }
             if(!NativeWadLogicalCampaignViewport::Check(*Current)){return Finish(Player,TEXT("logical campaign viewport ownership/render guard failed"));}
             if(bIntegratedPreparationReview&&Current->URL.HasOption(TEXT("WadLoad"))&&!Player->HasRestoredWadCheckpoint())
             {return true;}
@@ -20472,6 +20530,14 @@ bool StartNativeWadRiverReview(UWorld* World, const FString& OutputPath, int32 I
     Review->Size = ImageSize;
     Review->bRiverReview = true;
     Review->bRiverReload = bReload;
+    if(FParse::Param(FCommandLine::Get(),TEXT("WadReviewNamedTactics")))
+    {
+        FString User;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),User);FPaths::NormalizeDirectoryName(User);
+        if(bReload||!FParse::Param(FCommandLine::Get(),TEXT("WadReviewPaladin"))
+            ||!FPaths::GetCleanFilename(User).StartsWith(TEXT("Loop13-"))){return false;}
+        Review->bNamedCampaign=true;Review->bFreshCampaign=true;Review->NamedStage=6;
+        Review->bNamedRiverSpawnResume=true;Review->bNamedRiverOnly=true;
+    }
     FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Review](float) { return Review->Tick(); }));
     return true;
 }

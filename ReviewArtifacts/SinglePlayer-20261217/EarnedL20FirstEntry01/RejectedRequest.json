@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "driverStarted": false,
+  "reason": "Requested logical viewport did not allow this isolated campaignl20 mode. Export rejected before route start; process exit 0 is not acceptance. Rendered diagnostic uses a separate identity."
+}

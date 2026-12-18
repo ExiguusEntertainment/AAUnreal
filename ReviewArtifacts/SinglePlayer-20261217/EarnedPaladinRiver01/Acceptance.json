@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "scope": "Earned checkpoint regression through actual L531 arrival; not a fresh Shipping campaign.",
+  "sourceAliasSha256": "5b129130ee47928f8153e05fd6bce891008c90fdedcd2a6f378775bdcadc8830",
+  "originalSavesPreserved": true,
+  "nativeMarkers": [
+    "Resumed actual earned Paladin L301 spawn:",
+    "Cast Wolf Speed for 1500 mana.",
+    "Verified a jump from L301 sector 16 to the raised bank in sector 47.",
+    "Verified L301 thing 304 travels to the original L531 spawn, with the same XP, health and ready starter weapon.",
+    "Verified earned Paladin L301 spawn continuation:",
+    "Native WAD port review finished"
+  ],
+  "castRequests": 2,
+  "health": 1733,
+  "mana": 941,
+  "xp": 10958,
+  "sourceModuleSha256": "AD0D2C0B4687ABD17528B496D24B29D6F9A4C283BD0161D4D3655FF4851A999E",
+  "sourceSnapshot": "../Editor56-SourceInputs.json",
+  "legacyFixtureTeleportReached": false,
+  "files": [
+    {
+      "source": "Saved\\Logs\\SinglePlayer-20261217-EarnedPaladinRiver01.log",
+      "archive": "NativeLog.log.gz",
+      "sha256": "623dad4c2a1116d45b6c73b90b2cb813aa0d92aa6513f5b33716deaf699b17a4"
+    },
+    {
+      "source": "Saved\\Loop13-EarnedPaladinRiver01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadPaladinRiverVerifiedReview.sav",
+      "archive": "NativeWadPaladinRiverVerifiedReview.sav.gz",
+      "sha256": "df06220c33487dc07661b4d2622190c3a972f825d6b7b816bb308e9c078abc9f"
+    }
+  ]
+}

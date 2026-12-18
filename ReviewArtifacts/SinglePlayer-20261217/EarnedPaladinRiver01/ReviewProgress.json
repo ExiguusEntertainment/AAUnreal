@@ -1,0 +1,84 @@
+{
+	"schema": 1,
+	"scope": "Opt-in review telemetry only; no screenshot, rendered completion, grants, reset or automatic resume claim.",
+	"utc": "2026-12-18T12:14:30.446Z",
+	"map": "L301",
+	"context": "L301|0|6|8|0|-1",
+	"real_monotonic_seconds": 16855019.0880326,
+	"world_seconds": 235.2166789341718,
+	"seconds_without_progress": 0,
+	"position":
+	{
+		"x": -135.51678633998961,
+		"y": -794.38143312966668,
+		"z": 29.149997765247008
+	},
+	"velocity":
+	{
+		"x": -68.650167934793345,
+		"y": -206.00529018456211,
+		"z": 0
+	},
+	"pending_input":
+	{
+		"x": -0.31590988168995343,
+		"y": -0.94878920032357017,
+		"z": 0
+	},
+	"last_input":
+	{
+		"x": -0.31590988168995343,
+		"y": -0.94878920032357017,
+		"z": 0
+	},
+	"actor_yaw": -108.41575209319493,
+	"health": 1831,
+	"mana": 941,
+	"max_health": 2940,
+	"max_mana": 2870,
+	"food": 1889,
+	"water": 1873,
+	"poison": 0,
+	"level": 2,
+	"xp": 10958,
+	"class": 8,
+	"defeated": false,
+	"inventory_open": false,
+	"paralyzed": false,
+	"stage": 0,
+	"named_stage": 6,
+	"river_stage": 8,
+	"next_point": 0,
+	"campaign_route_map": -1,
+	"named_combat_returning": false,
+	"named_combat_trail_count": 0,
+	"walking": true,
+	"backing": false,
+	"strafe": 0,
+	"held_key": "None",
+	"movement_mode": 1,
+	"grounded": true,
+	"control_yaw": -108.41575209319484,
+	"key_w": true,
+	"key_a": false,
+	"key_s": false,
+	"key_d": false,
+	"key_attack": false,
+	"has_named_combat_target": false,
+	"ready_slot": 4,
+	"ready_item": 204,
+	"mouse_hand_slot": -1,
+	"inventory_types": [ 309, 310, 311, 312, 204, 701, 702, 702, 703, 246, 19, 244, 248, 19, 245, 200 ],
+	"owned_rune_indices": [ 1, 2, 3, 4 ],
+	"entered_runes": "432",
+	"stall_checkpoint_attempts": [
+		{
+			"context": "L301|0|6|0|0|-1",
+			"slot": "NativeWadProgress_9A5002404A87585D71D68883D56BD0B9_0001",
+			"path": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedPaladinRiver01-ShippingRehearsal/Saved/SaveGames/NativeWadProgress_9A5002404A87585D71D68883D56BD0B9_0001.sav",
+			"saved": true,
+			"file_exists": true,
+			"real_monotonic_seconds": 16854981.022155099
+		}
+	]
+}

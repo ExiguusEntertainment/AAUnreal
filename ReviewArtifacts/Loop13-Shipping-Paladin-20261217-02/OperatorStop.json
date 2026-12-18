@@ -1,0 +1,17 @@
+{
+    "passed":  false,
+    "complete":  false,
+    "operatorStopped":  true,
+    "reason":  "No observed map transition after at least ten real minutes in L301; bounded operator stop to add missing exact driver/pose diagnostics. Not a native fatal-error or defeat claim.",
+    "stoppedUtc":  "2026-12-18T11:58:34.4185664Z",
+    "processId":  46812,
+    "lastObserverWriteUtc":  "2026-12-18T11:48:07.3303477Z",
+    "maps":  [
+                 30,
+                 301
+             ],
+    "observedDefeats":  [
+
+                        ],
+    "nativeCompletionReportPresent":  false
+}

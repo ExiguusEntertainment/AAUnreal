@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "scope": "Bounded earned L20 entrance replay through actual L60 arrival; not fresh Shipping campaign acceptance.",
+  "nativeCompletionMarkers": [
+    "Verified L20's timed entrance to the switch wing opens.",
+    "Verified L20's switch opens the exit approach.",
+    "Verified L20's inside switch reopens the timed entrance.",
+    "Verified the player jumps onto L20's return step.",
+    "Verified L20's pressure plate opens the original exit.",
+    "Verified campaign arrival at L60.",
+    "Native WAD port review finished"
+  ],
+  "originalSaveHashesPreserved": true,
+  "actualDefeats": 0,
+  "actorPlacementOrResourceGrants": false,
+  "renderedProcess": true,
+  "exportedFrameProof": false,
+  "runtimeModuleSha256": "6AB28D431829B22180245AE9472103F5F022CAC9E325E5A5F312E53A915D8C2F",
+  "files": [
+    {
+      "source": "Saved\\Logs\\SinglePlayer-20261217-EarnedL20FirstEntryRender01.log",
+      "archive": "NativeLog.log.gz",
+      "sha256": "a8d2642f3185fed2c0bb8b4fa8639fc714fb7f02fb15af1b6841f7c5467cb387",
+      "bytes": 351586
+    },
+    {
+      "source": "Saved\\Loop13-EarnedL20FirstEntryRender01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL60Review.sav",
+      "archive": "NativeWadCampaignL60Review.sav.gz",
+      "sha256": "d62b0ae9a1435297426199c5797561de43c2bcbe9c58c76f9e2e1963f0aa7a13",
+      "bytes": 606499
+    }
+  ],
+  "limitation": "Rendered replay success does not reproduce the original complete-run enemy/RNG history or identify its lethal hit."
+}

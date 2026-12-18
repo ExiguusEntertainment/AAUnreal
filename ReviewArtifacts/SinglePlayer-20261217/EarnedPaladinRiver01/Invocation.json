@@ -1,0 +1,60 @@
+{
+    "pid":  2664,
+    "startedUtc":  "2026-12-18T12:12:40.2819060Z",
+    "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedPaladinRiver01-ShippingRehearsal",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "/Game/Maps/L301?WadLoad=NativeWadProgress_402A900C4EBCFBDF235E7FA945A30699_0002",
+                      "-game",
+                      "-unattended",
+                      "-NoEOS",
+                      "-nosound",
+                      "-NoZenAutoLaunch",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-benchmark",
+                      "-UseFixedTimeStep",
+                      "-FPS=60",
+                      "-ResX=640",
+                      "-ResY=400",
+                      "-RenderOffscreen",
+                      "-WadReviewLogicalTownViewport",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedPaladinRiver01-ShippingRehearsal",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/SinglePlayer-20261217-EarnedPaladinRiver01.log",
+                      "-TestExit=Native WAD port review finished",
+                      "-ExecCmds=t.MaxFPS 0,AA.ExportNativeWadPortReview river F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/EarnedPaladinRiver01/Review.png 512",
+                      "-WadReviewNamedTactics",
+                      "-WadReviewPaladin",
+                      "-WadReviewProgress",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "originalSaveHashes":  [
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-SinglePlayer-PaladinL301Progress01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+                                   "Hash":  "5B129130EE47928F8153E05FD6BCE891008C90FDEDCD2A6F378775BDCADC8830"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-SinglePlayer-PaladinL301Progress01\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+                                   "Hash":  "581A0399D9AD775F1558C5526C7E4112F5C0C45C61FAAB7E7EE08E65CFD7DF0F"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-SinglePlayer-PaladinL301Progress01\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+                                   "Hash":  "7FC9813EA86B6D40FC0D9906CCF4B83D4F77BEACCA73BE1DC7B0E3A50A795E6E"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-SinglePlayer-PaladinL301Progress01\\Saved\\SaveGames\\NativeWadProgress_402A900C4EBCFBDF235E7FA945A30699_0001.sav",
+                                   "Hash":  "DD6E554707381739A4E8444F49DD9C9D0979A646B0D0E744101DBD5BADC29265"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-SinglePlayer-PaladinL301Progress01\\Saved\\SaveGames\\NativeWadProgress_402A900C4EBCFBDF235E7FA945A30699_0002.sav",
+                                   "Hash":  "5B129130EE47928F8153E05FD6BCE891008C90FDEDCD2A6F378775BDCADC8830"
+                               }
+                           ],
+    "scope":  "Bounded earned checkpoint remainder preflight; not a fresh Shipping campaign.",
+    "logical":  true,
+    "sourceCommit":  "4a85742133d7da4f9de27d9304cfa6d36aad9208",
+    "moduleSha256":  "AD0D2C0B4687ABD17528B496D24B29D6F9A4C283BD0161D4D3655FF4851A999E"
+}

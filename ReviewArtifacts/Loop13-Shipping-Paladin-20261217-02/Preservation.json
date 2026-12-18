@@ -1,0 +1,36 @@
+{
+  "passed": false,
+  "complete": false,
+  "operatorStopped": true,
+  "collectedRunnerExitCode": 1,
+  "nativeExitCode": null,
+  "nativeFailureOrDefeatClaimed": false,
+  "originalProfileUnchanged": true,
+  "scope": "Incomplete rendered campaign; preserved for diagnosis. No acceptance or recovered-state claim.",
+  "files": [
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-02ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "archive": "Archive\\ShippingRehearsal\\Loop13-campaign-state.json.gz",
+      "bytes": 18117,
+      "sha256": "a4c9622e7620dc280d13f9a035d31f5add85fa6f1ef8925f7336eb4b8429ab24"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-02ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "Archive\\SaveGames\\NativeWadCharacter0.sav.gz",
+      "bytes": 67282,
+      "sha256": "b5cebe59f7e2e1918c0165ffca036a110416c66f350223677d76e16ee4da766b"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-02ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+      "archive": "Archive\\SaveGames\\NativeWadCharacterRoster.sav.gz",
+      "bytes": 2968,
+      "sha256": "bc337a7f8298e986e390474d8037c4fba7ce7318dd6cd631887aa5ebc2762d40"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-02ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+      "archive": "Archive\\SaveGames\\NativeWadCheckpointReview.sav.gz",
+      "bytes": 67282,
+      "sha256": "b5cebe59f7e2e1918c0165ffca036a110416c66f350223677d76e16ee4da766b"
+    }
+  ]
+}
