@@ -1,0 +1,10 @@
+{
+    "passed":  true,
+    "finishedUtc":  "2026-12-18T14:56:50.1858941Z",
+    "installer":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC13\\Installer\\AmuletsAndArmor-Setup-v0.04.exe",
+    "bytes":  421353010,
+    "sha256":  "3C2E1A798ACD5D7E8282001E0DF2820BA9FD1B59A358FEB917285E812E829320",
+    "packageRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC13/Package-v0.04/Windows",
+    "installed":  false,
+    "published":  false
+}

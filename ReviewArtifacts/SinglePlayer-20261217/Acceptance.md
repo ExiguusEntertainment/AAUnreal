@@ -222,3 +222,10 @@ The final campaign verifier additionally binds the actual ObservedFinal save byt
 
 
 [All 429 final WAD regressions](L22OpenedExitRegression01/Results.json) pass with no native crash. Exact source/module hashes match Editor63 after the earned return, and both Editor and separate Shipping compilation succeed. These inputs are frozen for the next coherent RC13 candidate; final fresh campaigns remain required.
+
+
+### RC13 installer complete; fresh Paladin campaign active
+
+[RC13 payload verification](RC13/PayloadVerification.json) passes all 33 file hashes, exact file set and installer checksum. The full build/cook/archive passes from frozen source cc50b4d9; all 20,295 packages cooked. The installer is 421,353,010 bytes, SHA-256 3c2e1a798acd5d7e8282001e0df2820ba9fd1b59a358feb917285e812e829320. Shipping executable SHA-256 is 9f89b30386602b6767be775a6798eef446415579040e7c2b504481bf68258341. It remains uninstalled/unpublished.
+
+Fresh Paladin04 is using this exact immutable package with native progress reporting and an explicit logical Engine viewport, without a rendered-frame claim. It has visited L30/L301/L531/L31/L22 without defeat and reached the L22 cache after the former cure-detour failure. It is still running, not accepted; Priest11 remains pending and must use the same payload.
