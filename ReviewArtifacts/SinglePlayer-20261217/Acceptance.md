@@ -238,3 +238,16 @@ Fresh Paladin04 completed the original first quest. Its [preserved L20 failure](
 Actual Q1 preparation paid 910 copper for food, two Greater Healing potions and one shield scroll; it left 206 copper. Those reserves were used before the first defeat. Rune5 is not offered by the original shop at this stage; a premature stock unlock would be invalid. The existing original Thing113 pickup detour is enabled after Walk99, one waypoint beyond the later failure. Optional ranged Knight pursuit can interrupt every pre-Rune5 walk. A narrow pursuit filter is being tested, retaining the existing actual capsule/melee blocker override and the unchanged physical source-pickup path.
 
 Fresh Priest11 continues on unchanged RC13 and has completed quests 0/1 without defeat, followed by a legitimate funding replay. It is not yet complete. No fresh two-class acceptance is claimed.
+
+
+### Earned L20 traversal and L60 funding return verified
+
+Fresh [Priest11 remains failed](../Loop13-Shipping-Priest-20261217-11/FailureSummary.json): Q0/Q1 completed, then a funding replay died at the explicit L60 healing hold with insufficient mana. Original profiles and portable failure archives remain. Its entry had no remaining healing/mana supplies; legal reserves exist but the demonstrated hold would not itself consume them. No premature Rune5 shop access or reserve grants were added.
+
+The [actual rested Paladin entrance replay](EarnedPaladinL20Entrance01/L20Segment-Observation.json) passes L20, collects original Thing 113's fifth rune through the existing physical detour and arrives in L60 without new defeat. Only optional pre-Rune5 Knight pursuit is filtered, using legacy look-source provenance; an actual swept/melee blocker still overrides that filter. The depleted old-return test remains failed. The successful L20 segment was archived, then the extra L60 baseline was deliberately stopped during entrance mana rest; it is not whole-chain acceptance.
+
+After L60's actual five-statue crossing, the controller now takes the unchanged return passage instead of holding for two optional vital-reserve checks in the exposed corridor. All original puzzle, crossing, Rune 8/healing pickups, Necklace, exit mechanism and Town actions remain. The legacy L60 healing-failure diagnostic now finds the labelled physical return walk rather than falsely claiming the omitted healing threshold.
+
+[The exact earned Priest L60 replay](EarnedPriestL60Exit01/Acceptance.json) completes the normal twenty-gold return: actual source purse 2966 to final 4966 copper, Priest alive at 1095 HP, XP 72978, and Necklace 958 consumed after the original pickup. [The provenance addendum](EarnedPriestL60Exit01/ProvenanceAddendum.json) distinguishes the protected source alias from its normal in-run Ready checkpoint resave; no independent prelaunch clone checksum was recorded for this older helper invocation. Future helper launches now record that checksum before starting.
+
+[All 429 final WAD regressions](L20L60TraversalRegression01/Results.json) pass without native crash on the exact [Editor65 source/modules](Editor65-SourceInputs.json); both Editor and separate Shipping compilation succeed. These inputs are frozen for coherent RC14. Both fresh class campaigns must start again on that identical final payload.

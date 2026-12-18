@@ -1,0 +1,5 @@
+{
+    "stoppedUtc":  "2026-12-18T15:19:10.6870596Z",
+    "processId":  42712,
+    "reason":  "L20 segment completed and archived; deliberately stop additional L60 baseline during normal entrance mana rest. Full chain remains incomplete, not a crash or acceptance."
+}

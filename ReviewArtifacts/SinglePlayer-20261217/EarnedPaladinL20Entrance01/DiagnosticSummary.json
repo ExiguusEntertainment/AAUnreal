@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "complete": false,
+  "scope": "Deliberately stopped after verified earned L20 segment; not full chain or fresh campaign acceptance.",
+  "reason": "L20 original Rune5 pickup and L60 arrival were archived; extra L60 baseline stopped during entrance mana rest.",
+  "nativeExitCode": -1,
+  "forcedStop": true,
+  "externalStopRecord": "ExternalStop.json",
+  "segmentEvidence": "L20Segment-Observation.json",
+  "originalSavesPreserved": true,
+  "logSha256": "fb5c01fe7c9205a7f97a526a0b3244013a49974117c239d59d941652270d734b"
+}

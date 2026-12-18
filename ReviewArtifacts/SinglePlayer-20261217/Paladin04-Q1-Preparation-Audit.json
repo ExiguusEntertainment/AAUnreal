@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "scope": "Read-only RC13 fresh Paladin04 Q1 preparation and sampled L20 consumption audit. No gameplay, profile, purchase or preparation-target changes.",
+  "evidence": {
+    "profile": "Saved/Loop13-Shipping-Paladin-20261217-04ShippingRehearsalProfile",
+    "observer": "Saved/Loop13-Shipping-Paladin-20261217-04ShippingRehearsalProfile/Saved/ShippingRehearsal/Loop13-campaign-state.json",
+    "history": "ReviewArtifacts/Loop13-Shipping-Paladin-20261217-04/Campaign-progress.jsonl",
+    "decoded_saves_and_full_ledger": "Saved/AgentWork/Paladin04-Q1-Preparation-Raw.json",
+    "sampled_consumption_and_health": "Saved/AgentWork/Paladin04-L20-History.json"
+  },
+  "earned_q0_return": {
+    "quest": 0,
+    "reward_gold": 10,
+    "wallet_before_copper": 116,
+    "wallet_after_copper": 1116,
+    "xp": 52730,
+    "objective_before": 1,
+    "objective_after": 0
+  },
+  "town_transactions": {
+    "total_rows": 8,
+    "q0_rows": 4,
+    "q1_rows": 4,
+    "q1_purchases": [
+      {"type": 246, "quantity": 1, "unit_price_copper": 10},
+      {"type": 801, "quantity": 2, "unit_price_copper": 300},
+      {"type": 358, "quantity": 1, "unit_price_copper": 300}
+    ],
+    "q1_spent_copper": 910,
+    "remaining_wallet_copper": 206,
+    "bank_copper": 0,
+    "stock_tier": 1
+  },
+  "l20_rested_actual_loadout": {
+    "health": 3410,
+    "mana": 3260,
+    "xp": 52730,
+    "level": 3,
+    "ready_slot": 4,
+    "ready_type": 204,
+    "weapon_source_description": "Iron Long Sword [6 dmg]",
+    "other_owned_weapon": {"type": 234, "source_description": "Lightning Rod [5 elec dmg.]"},
+    "worn_types_by_saved_slot": [null, 702, 702, 703, 701, null],
+    "healing800": 1,
+    "greater_healing801": 2,
+    "reduce_poison806": 1,
+    "shielding_scroll358": 1,
+    "owned_cleric_runes": [1, 2, 3, 4],
+    "owned_rune_item_types": [309, 310, 311, 312]
+  },
+  "actual_l20_consumption": {
+    "358": {"observed_count_change": "1 to 0", "first_sample_without": {"point": 7, "world_seconds": 875.9333790168166}},
+    "800": {"observed_count_change": "1 to 0", "first_sample_without": {"point": 9, "world_seconds": 955.90004985407}},
+    "801_first": {"observed_count_change": "2 to 1", "first_sample_without": {"point": 10, "world_seconds": 991.6333850510418}},
+    "801_second": {"observed_count_change": "1 to 0", "first_sample_without": {"point": 27, "world_seconds": 1274.2000664547086}},
+    "first_defeat": {"pending_point": 27, "xp": 63696, "revived_and_recovered": true, "before_defeat_has_no800801358": true},
+    "return_alias": {"health": 2628, "mana": 3260, "xp": 72727, "has_no800801358": true},
+    "second_defeat": {"map": 20, "xp": 74187, "revived": false},
+    "interpretation": "All one basic heal, two Greater Healing and one shielding scroll were consumed before the first defeat. The recovery ledger independently confirms they were absent before defeat, rather than lost during recovery. Later return has full mana but lacks Rune 5 and paid healing reserves."
+  },
+  "sampled_combat_limits": {
+    "l20_snapshots": 84,
+    "attack_key_held_snapshots": 3,
+    "net_health_drop_intervals": 12,
+    "net_health_drop_sum": 10766,
+    "net_health_rise_sum": 11253,
+    "exact_attack_count": null,
+    "exact_damage_hit_count": null,
+    "exact_total_damage": null,
+    "reason": "Native telemetry is sampled every two real seconds, spanning many simulated seconds. Held-key snapshots are not attack counts, and health deltas net damage, healing, regeneration and revival. Shipping does not retain individual hit/attack logs."
+  },
+  "source_rules": {
+    "greater_healing801": {"health_power": 2500, "stock_tier": 1, "actual_price_copper": 300, "source": "Resources/ArtFinal/INVDESC/DES00801.TXT; original STORE.C 710-720"},
+    "shielding358": {"status": "SHIELD", "power": 40, "duration_source_ticks": 15000, "duration_seconds_at70hz": 214.28571428571428, "destroy_on_use": true, "actual_price_copper": 300, "source": "Resources/ArtFinal/INVDESC/DES00358.TXT"},
+    "regeneration803": {"stock_tier": 1, "health_regen_modifier": 300, "duration_source_ticks": 3000, "food_delta": -200, "water_delta": -200, "price_not_audited": true, "source": "Resources/ArtFinal/INVDESC/DES00803.TXT; original STORE.C 721-722"},
+    "rune5": {"type": 313, "stock_tier": 2, "cannot_buy_before_q1": true, "source": "Original STORE.C ADVENTURE_2 lines 668-691", "normal_l20_acquisition": "Thing 113 at (240,1328), review detour armed only after Walk(-64,1640), NativeWadGameplayReview.cpp 11411-11439 and 12032-12037"},
+    "class_restriction": "Paladin crossbow proficiency is refused by original-derived NativeWadItemSource.cpp 68-71; owning full mana does not confer missing Rune 5."
+  },
+  "funding_policy_scope": {
+    "generic_deficit_policy_allows_up_to_three_earned_replays": true,
+    "current_driver_supports_q0_funding_before_q1": false,
+    "evidence": "NativeWadGameplayReview.cpp 10684 rejects PreparationTarget<=1, and 10687 selects CampaignQuests[0], which is quest1 Andrew (2132-2133), not quest0 Jugurtha.",
+    "four801_cost_arithmetic_only": {"extra_cost_over_current_two": 600, "current_unspent_copper": 206, "additional_deficit_copper": 394, "normal_q0_reward_copper": 1000},
+    "limit": "One successful normal Q0 replay could cover the purchase-price deficit before replay expenses, but this driver does not currently implement that path; replay consumable expenses and surviving the actual route are not proven here. No four-potion target or funding change is proposed pending the narrowed optional-Knight tactic replay."
+  },
+  "next_scope": "Root is testing the actual earned Return alias with the bounded optional-Knight eligibility correction. Retain current preparation targets until that tactic result is known."
+}

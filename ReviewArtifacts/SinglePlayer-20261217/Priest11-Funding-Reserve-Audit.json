@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "scope": "Read-only actual RC13 Priest11 Q1 funding replay resource audit. No Source/profile changes or native runs; no victory claim for any reserve proposal.",
+  "raw_evidence": "Saved/AgentWork/Priest11-Funding-Reserves-Raw.json",
+  "profile": "Saved/Loop13-Shipping-Priest-20261217-11ShippingRehearsalProfile",
+  "completed_returns": [
+    {"quest": 0, "wallet_before": 116, "wallet_after": 1116, "gold_reward": 10, "xp": 44111},
+    {"quest": 1, "wallet_before": 966, "wallet_after": 2966, "gold_reward": 20, "xp": 57285}
+  ],
+  "actual_preparation": {
+    "q1_purchase": {"type": 800, "quantity": 1, "copper": 150},
+    "q2_missing_cost": 5700,
+    "wallet": 2966,
+    "bank": 0,
+    "deficit": 2734,
+    "q2_missing": [{"type":801,"quantity":10,"unit_copper":300},{"type":362,"quantity":7,"unit_copper":150},{"type":370,"quantity":1,"unit_copper":450},{"type":358,"quantity":4,"unit_copper":300}],
+    "funding_replay_purchases": 0,
+    "source_explanation": "NativeWadCampaignPreparation returns ReplayEarlierQuest without purchases when full target basket is unaffordable. GameplayReview 10684-10689 sets PendingPreparationQuest and bCampaignBoughtSupplies=true, launching Andrew Q1 directly without a separate funding-run reserve purchase. Current Q1 Cleric minimum itself is two basic-or-better healing items, not mana scrolls."
+  },
+  "actual_checkpoints": {
+    "repeat_l25_start": {"xp":57285,"health":1396,"mana":1925,"food":1417,"water":1953,"greater_healing801":2,"mana362":0},
+    "repeat_l20_return": {"xp":67373,"health":1714,"mana":4474,"food":1349,"water":1885,"healing800801":0,"mana362":0},
+    "repeat_l60_entry": {"xp":70492,"health":1718,"mana":3103,"food":1340,"water":1876,"healing800801":0,"mana362":0},
+    "repeat_l60_ready": {"xp":70492,"health":2318,"mana":3231,"food":1335,"water":1871,"healing800801":0,"mana362":0},
+    "point123_last_sample": {"xp":71667,"health":1846,"mana":1001,"food":1309,"water":1991,"poison":0,"entered_runes":"45","healing800801":0,"mana362":0},
+    "point126_last_sample": {"xp":72379,"health":348,"mana":751,"food":1306,"water":1988,"poison":0,"entered_runes":"45","healing800801":0,"mana362":0},
+    "observer_death": {"quest":1,"run":2,"map":60,"xp":72379,"revived":false},
+    "limits": "Snapshots are sampled, not an exact damage/cast timeline. No starvation or poison state appears in these final samples; paid healing and mana reserves are absent."
+  },
+  "source_reserve_options": [
+    {"type":362,"name":"Gain Mana Scroll 1","price_copper":150,"stock_tier":0,"power_mana":2000,"source":"INVDESC/DES00362.TXT; STORE.C809; actual ledger and Q2 preparation unit price", "normal_input_support":"OwnedReviewManaSupply scans positive-Mana permitted catalog items. FightCampaignEncounter7592-7598 normally readies/uses an owned mana item at low health and mana<=1000. However explicit Rejuvenate actions do not currently use this helper."},
+    {"type":800,"name":"Healing Potion 1","price_copper":150,"stock_tier":0,"power_health":1000,"source":"INVDESC/DES00800.TXT; STORE.C811; actual Q1 purchase", "normal_input_support":"Existing ReadyCampaignItem + LeftControl consumes actual owned items. In explicit Rejuvenate, potion fallback is only entered for named characters missing runes4/5."},
+    {"type":801,"name":"Greater Healing Potion","price_copper":300,"stock_tier":1,"power_health":2500,"source":"INVDESC/DES00801.TXT; STORE.C720; actual catalog preparation price", "normal_input_support":"Same normal ready/use item path. Higher healing per copper and no spell-fizzle roll, but not automatically selected by current Rune4/5 explicit Rejuvenate helper."}
+  ],
+  "specific_controller_gap": {
+    "code": "GameplayReview10319-10325 explicit Rejuvenate calls CastCampaignRejuvenate. With owned runes4/5, that helper reaches8196 and returns when mana<1000; it neither readies an owned positive-Mana scroll nor consumes an owned direct heal. ResolveRejuvenate additionally requires strictly more than1000 mana (NativeWadRules512).",
+    "source_spell": {"mana_cost":1000,"successful_health":500,"fizzle_mana_cost":500},
+    "consequence": "Buying reserves alone is not a complete remedy for the observed explicit low-mana healing wait. An actual owned reserve must be consumed through normal input before retrying the same health target. This is review-controller preparation/use, not a gameplay grant or source spell change."
+  },
+  "bounded_lawful_proposal": {
+    "cheapest_missing_mana_reserve": "Normally purchase one362 for150 copper before the funding replay, recording its actual Store row and preserving the remainder for Q2. At the explicit healing wait, use it through existing ready/attack input when owned and below the source mana threshold; only continue after actual mana rise/item decrease. One scroll provides at most two additional successful500HP Rejuvenates; fizzles and live incoming damage can consume the benefit.",
+    "direct_heal_alternative": "One800 costs the same150 and directly heals1000 without spell fizzles; one801 costs300 and directly heals2500. Actual point126 health348 would need more than one800 if the unchanged target exceeds1348. Choose against the map-agent action/cover diagnosis; do not assert any purchase guarantees success.",
+    "no_extra_funding_required_for_reserve_price": true,
+    "unspent_after_one362": 2816,
+    "no_early_rune_unlock_or_enemy_changes": true,
+    "verification_needed": "Root-owned bounded actual earned L60 replay must demonstrate normal Store acquisition/use and completion before another fresh whole-campaign claim. Geometry/target126 audit remains separate."
+  }
+}

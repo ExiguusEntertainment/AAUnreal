@@ -819,8 +819,9 @@ namespace
         {ECampaignAction::Walk, {3013, 2048, 0}}, {ECampaignAction::Walk, {2797, 2048, 0}},
         {ECampaignAction::Walk, {2789, 2000, 0}}, {ECampaignAction::Walk, {2741, 1872, 0}},
         {ECampaignAction::Walk, {2701, 1848, 0}}, {ECampaignAction::Walk, {2630, 1850, 0}},
-        {ECampaignAction::Rejuvenate, {0, 0, 2050}}, {ECampaignAction::ManaAtLeast, {0, 0, 3350}},
-        {ECampaignAction::Walk, {2301, 1864, 0}},
+        // The completed statue crossing remains exposed. Take the physical
+        // return passage instead of holding here for optional vital reserves.
+        {ECampaignAction::Walk, {2301, 1864, 0}, INDEX_NONE, TEXT("L60 exposed crossing return")},
         {ECampaignAction::Walk, {2277, 1888, 0}}, {ECampaignAction::Walk, {2293, 2264, 0}},
         {ECampaignAction::Walk, {2325, 2280, 0}}, {ECampaignAction::Walk, {3005, 2296, 0}},
         {ECampaignAction::Walk, {3029, 2320, 0}}, {ECampaignAction::Walk, {3013, 2704, 0}},
@@ -11071,9 +11072,15 @@ namespace
                 && ((CampaignRoute->Map==20 && FParse::Param(FCommandLine::Get(),TEXT("WadReviewL20HealingResume")))
                     || (CampaignRoute->Map==60 && FParse::Param(FCommandLine::Get(),TEXT("WadReviewL60HealingResume")))))
             {
-                const int32 SavedPoint=CampaignRoute->Map==20?85:126;
-                const auto* Healing=Actions.Num()>SavedPoint?&Actions[SavedPoint]:nullptr;
-                if (!Healing || Healing->Action!=ECampaignAction::Rejuvenate || Healing->Target.Z!=2050
+                // The legacy L60 healing-timeout alias now continues with the
+                // labelled physical exit walk; no removed vital target is claimed.
+                const FCampaignAction* Resume=CampaignRoute->Map==20?(Actions.Num()>85?&Actions[85]:nullptr)
+                    :Algo::FindByPredicate(Actions,[](const FCampaignAction& A)
+                    {return A.Action==ECampaignAction::Walk&&A.Label&&FCString::Strcmp(A.Label,TEXT("L60 exposed crossing return"))==0;});
+                const bool ExpectedAction=Resume&&(CampaignRoute->Map==20
+                    ?Resume->Action==ECampaignAction::Rejuvenate&&Resume->Target.Z==2050
+                    :FVector2D(Resume->Target).Equals({2301,1864},1.0));
+                if (!ExpectedAction
                     || !Player.HasRestoredWadCheckpoint() || Player.IsDefeated()
                     || Player.GetCharacterClass()!=NativeWadRules::PaladinClass || !Player.HasRune(5)
                     || FString(Current.URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadCampaignFailureReview")
@@ -11081,9 +11088,10 @@ namespace
                     || !FVector2D(Player.GetActorLocation()).Equals(CampaignRoute->Map==20
                         ? FVector2D(1.305,2357.876) : FVector2D(2630.536,1849.895),4.0))
                 { return Finish(&Player,TEXT("healing continuation requires its actual earned Paladin timeout checkpoint")); }
-                NextPoint=int32(Healing-Actions.GetData());
-                UE_LOG(LogTemp,Display,TEXT("Resumed actual L%d Paladin healing action %d at HP %d MP %d; no state or resources supplied."),
-                    CampaignRoute->Map,NextPoint,Player.GetHealth(),Player.GetMana());
+                NextPoint=int32(Resume-Actions.GetData());
+                UE_LOG(LogTemp,Display,TEXT("Resumed actual L%d Paladin recovery-failure continuation %d (%s) at HP %d MP %d; no state or resources supplied."),
+                    CampaignRoute->Map,NextPoint,CampaignRoute->Map==60?TEXT("physical exit walk; old vital waits omitted"):TEXT("saved healing action"),
+                    Player.GetHealth(),Player.GetMana());
             }
             if (bNamedCampaign && CampaignRoute->Map == 73 && NextPoint == 0 && !bCampaignArrivedInRun
                 && FParse::Param(FCommandLine::Get(), TEXT("WadReviewL73DoorResume")))
@@ -13318,6 +13326,12 @@ namespace
                 // Only an actual capsule obstruction in normal melee reach
                 // overrides those pursuit filters; fight it without moving it.
                 if (&Enemy==ReturnBlocker) { return true; }
+                // Before the real L20 fifth-rune pickup, keep the authored
+                // traversal instead of chasing optional ranged Knights. Their
+                // legacy importer uses name provenance for the source type.
+                // The actual capsule/melee obstruction above still wins.
+                if(Current.GetMapName().EndsWith(TEXT("L20"))&&Player.GetCharacterClass()==PaladinClass&&!Player.HasRune(5)
+                    &&(Enemy.GetLookSourceType()==1008||Enemy.GetLookSourceType()==1009)){return false;}
                 if (!Enemy.HasAcquiredTarget()||!Enemy.CanSeePlayer(Player)) { return false; }
                 if (Player.GetCharacterClass()==PaladinClass&&!Player.HasRune(5)&&Enemy.GetSourceType()==46075
                     &&!bPaladinJournalSupplyDone) { return false; } // Collect the original room cure before fighting Jugurtha.

@@ -1,0 +1,26 @@
+{
+  "segmentCompleted": true,
+  "chainStillRunning": false,
+  "scope": "Actual earned L20 entrance-to-L60 portion observed; not whole quest, fresh campaign or process-exit acceptance.",
+  "originalSavesPreserved": true,
+  "sourceAliasSha256": "0fc5f449e27a958087162d45c611b324cd6b7eae127e4cc64d0044b57e5a2cbe",
+  "loadedModuleSha256": "2baa622dd5348166b69f84ce017ab29596af9b8f4142036ee560789308e4e2d4",
+  "sourceSnapshot": "Editor64-SourceInputs.json",
+  "actualOriginalRune5Pickup": true,
+  "actualL60Arrival": true,
+  "noDefeatInObservedPrefix": true,
+  "files": [
+    {
+      "archive": "L20-NativePrefix.log.gz",
+      "sha256": "0fd5ac1704fb8f0fa6036a7e712a6fc9443a40832a52e34606312c73d2ae0ac4",
+      "bytes": 311998
+    },
+    {
+      "archive": "L20-ActualL60Arrival.sav.gz",
+      "sha256": "7e1ab3ae239204d9ab24efc3f34a329b5e72dcc50382f2dd3bb53c2d1153ea5f",
+      "bytes": 611029
+    }
+  ],
+  "chainDeliberatelyStoppedAfterSegment": true,
+  "externalStopRecord": "ExternalStop.json"
+}

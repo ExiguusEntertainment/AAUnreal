@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "acceptanceSha256": "c45f78e25e5580a7142bc7171313aa01202e5d4e96ad9e17b90047ebec5d0767",
+  "scope": "Provenance clarification and one noun correction; original exclusive Acceptance.json and archives remain unchanged.",
+  "noSeparatePrelaunchCloneHashRecorded": true,
+  "originalPinnedSaveDecodedState": {
+    "level_package": "/Game/Maps/L60",
+    "wallet_copper": 2966,
+    "health": 2318,
+    "mana": 3231,
+    "xp": 70492,
+    "class": 4,
+    "level": 3,
+    "object_types": [
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      201,
+      701,
+      702,
+      702,
+      703,
+      249,
+      248,
+      245,
+      244,
+      200,
+      243,
+      315,
+      316
+    ]
+  },
+  "normalPostRestoreCheckpointDecodedState": {
+    "level_package": "/Game/Maps/L60",
+    "wallet_copper": 2966,
+    "health": 2318,
+    "mana": 3231,
+    "xp": 70492,
+    "class": 4,
+    "level": 3,
+    "object_types": [
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      201,
+      701,
+      702,
+      702,
+      703,
+      249,
+      248,
+      245,
+      244,
+      200,
+      243,
+      315,
+      316
+    ]
+  },
+  "sourceActionEvidence": {
+    "source": "NativeWadGameplayReview.cpp",
+    "lines": [
+      745,
+      746,
+      747,
+      748
+    ],
+    "actions": [
+      "Rejuvenate minimum1800",
+      "ManaAtLeast3000",
+      "Checkpoint NativeWadCampaignL60ReadyReview"
+    ],
+    "snapshot": "Editor65-SourceInputs.json"
+  },
+  "nativeRestoreEvidence": "The native log states Restored WAD checkpoint in /Game/Maps/L60, followed by Saved WAD checkpoint in /Game/Maps/L60 before entrance progression. It does not separately print exact restored vitals.",
+  "lineageLimit": "Actual original HP2318 MP3231 XP70492 are decoded from the pinned protected source save. Invocation names that source slot/profile; stable class, XP, purse and owned objects also match the normal post-restore checkpoint. No unrecorded launch-copy hash or dedicated restored-vitals log is claimed.",
+  "objectiveProofCorrection": "The objective is Necklace of Andrew, type958. Acceptance objectiveProof accidentally says Journal-free; the independently checked type958 data and pickup/turn-in chronology are unchanged. Read it as Necklace-free final inventory.",
+  "freshCampaignClaimed": false
+}

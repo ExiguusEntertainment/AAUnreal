@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "complete": false,
+  "scope": "Actual depleted earned return replay; not campaign acceptance.",
+  "failure": "Passed former optional chase point98, then defeated by original Knight133 missile during Rune5 approach at point100.",
+  "sourceSuppliesWereAlreadyDepleted": true,
+  "originalSavesPreserved": true,
+  "nativeExitCode": 0,
+  "logSha256": "596d0d8e04765817362bca3437c37fe234ab21a0d3a5ecb033dafeefe6068256"
+}

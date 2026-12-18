@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "passed": true,
+  "complete": true,
+  "name": "EarnedPriestL60Exit01",
+  "scope": "Actual earned Priest11 funding-replay L60-ready checkpoint remainder through normal Q1 Town return. Not a fresh campaign; failed source Priest11 remains failed.",
+  "originalSavesPreserved": true,
+  "nativeExitCode": 0,
+  "rendered": true,
+  "sourceAliasSha256": "8f031f2f272d90c43470aea2725fdce48945fa8733d3684543b83c71b2d5df27",
+  "sourceModuleSha256": "be532b0470161ba9c072f22d7dbea010b098dbdfdb99eaf43ab24c6ade31dc79",
+  "sourceSnapshotSha256": "6735820dcb4d19baa6931e4f927211d4687ca2e4797140e5f1f315671f9da762",
+  "checkoutCommit": "5fc40ca4cc50a8add8be8f8ddfc3fa8e65e8b8bd",
+  "initial": {
+    "level_package": "/Game/Maps/L60",
+    "wallet_copper": 2966,
+    "health": 2318,
+    "mana": 3231,
+    "xp": 70492,
+    "class": 4,
+    "level": 3,
+    "object_types": [
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      201,
+      701,
+      702,
+      702,
+      703,
+      249,
+      248,
+      245,
+      244,
+      200,
+      243,
+      315,
+      316
+    ]
+  },
+  "final": {
+    "level_package": "/Game/Maps/WadTown",
+    "wallet_copper": 4966,
+    "health": 1095,
+    "mana": 2962,
+    "xp": 72978,
+    "class": 4,
+    "level": 3,
+    "object_types": [
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      201,
+      701,
+      702,
+      702,
+      703,
+      249,
+      248,
+      245,
+      244,
+      200,
+      243,
+      315,
+      316,
+      315,
+      316,
+      801,
+      801
+    ]
+  },
+  "reward_gold": 20,
+  "reward_xp": 0,
+  "post_run_clone_ready_sha256": "b9aee8a9ae24a9d8e90a41fe529077f5a06ede9375b122639396ddb0046d07d0",
+  "post_run_clone_note": "The normal campaign route saves the same L60Ready slot at initial action2 (GameplayReview748). Its post-run hash is not a launch-copy hash. Stable class/XP/purse/objects match the pinned immutable source; restore then resave is independently logged.",
+  "objectiveProof": "Actual normal pickup958 count1, followed by native quest1 turn-in and Journal-free final inventory; source/final saves both lack958, matching consumption after pickup.",
+  "nativeMarkers": [
+    "Verified L60's five statues raise the original crossing.",
+    "Verified L60 exposed crossing return.",
+    "Collected WAD item type 958. Count 1.",
+    "Verified campaign quest 1 turn-in: 20 gold, 0 experience."
+  ],
+  "freshCampaignClaimed": false,
+  "files": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\SinglePlayer-20261217-EarnedPriestL60Exit01.log",
+      "archive": "NativeLog.log.gz",
+      "bytes": 244479,
+      "sha256": "6ddc52a72174c26df3dae259d3ae7e2b7c5f3fdadb5be10f90b56fcff311aca2",
+      "archiveSha256": "eeba796edfb7091f16b2a68b1eea83da4d5e1b17d9da69257ad7a1edc55dc6f6"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-11ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+      "archive": "NativeWadCampaignL60ReadyReview.sav.gz",
+      "bytes": 744010,
+      "sha256": "8f031f2f272d90c43470aea2725fdce48945fa8733d3684543b83c71b2d5df27",
+      "archiveSha256": "d6c74e4a34db055b39a50d50e4ac48e8c6127894bedaa79afe7e265a2ce1aa14"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPriestL60Exit01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+      "archive": "NativeWadCampaignTown1Review.sav.gz",
+      "bytes": 376544,
+      "sha256": "b8e9f9750931a5ee5613f9ea2f093bd577d5380272e9f6dcbe2087a2bd1c6b19",
+      "archiveSha256": "9755f94bc4a5a37aa09a1d60f2aad9286f15a937c102649f2eabff2f8326709a"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPriestL60Exit01\\Invocation.json",
+      "archive": "Invocation.json.gz",
+      "bytes": 8692,
+      "sha256": "e46c854524b9d21654d4e405d0954446a4192bfcfe5b72104ebd60a34573c11b",
+      "archiveSha256": "c45e78bf24536d6386048b7ca956db8601915f5c18827c2c1f76d35322fd18d3"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPriestL60Exit01\\ProcessExit.json",
+      "archive": "ProcessExit.json.gz",
+      "bytes": 150,
+      "sha256": "7aeea779f17fe73bd1166001e5e372cfe3a81dd059831cf53b8ea3beb32a7858",
+      "archiveSha256": "7b69ea2ae32b1d7b8030cd47173d8983c65039d38326bdfee0025260c18066e7"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\Editor65-SourceInputs.json",
+      "archive": "Editor65-SourceInputs.json.gz",
+      "bytes": 69245,
+      "sha256": "6735820dcb4d19baa6931e4f927211d4687ca2e4797140e5f1f315671f9da762",
+      "archiveSha256": "9a7aeb5923b6767d58e688cf41c1a4f044f54981748d361742c0a2c2fd275812"
+    }
+  ]
+}
