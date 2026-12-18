@@ -1795,3 +1795,13 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-18 - Started RC09 full Shipping build, cook, package and installer after scoped earned route and shared raw-footprint verification. All prior candidates/profiles retained. Final fresh Priest and Paladin use one payload, sequential isolated profiles, explicit progress reporting and normal earned resources; no installation/publication.
 
 2026-12-18 - RC09 Shipping link failed because F: had zero free space (LNK1318 plus dependency-cache ENOSPC), not a C++ compilation failure. Preserved failed build log, partial PDB/dependency files and exact failed identity. Reversibly relocated only ignored Project/Plugin Intermediate trees to M: with verified-path junctions, preserving generated data and freeing 9.84 GiB on F:. Content, Source, profiles and evidence remain in place. Added existing-runner native progress history collection so later snapshots are retained without another background terminal; syntax passed, actual fresh-run collection remains to verify. Native source hashes still match the 429-test Editor56 snapshot. Retrying as a new immutable RC10 candidate.
+
+2026-12-18 - Started RC10 full Shipping build, cook, package and installer after scoped earned route and shared raw-footprint verification. All prior candidates/profiles retained. Final fresh Priest and Paladin use one payload, sequential isolated profiles, explicit progress reporting and normal earned resources; no installation/publication.
+
+2026-12-18 - RC10 package preflight passed all 33 payload hashes and exact file set, source 6673ff49c845d719a7265cb5fe96f076a0720d9f. Installer bytes pending, SHA256 pending; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-09: 2 unique maps / 2 visits, last L301, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-09: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - RC10 Shipping package and installer passed all 33 payload hashes and exact file set, source 6673ff49c845d719a7265cb5fe96f076a0720d9f. Installer bytes 421466085, SHA256 c23c0f71451e52828557110078da0e8bc8f845d928ac38e599fbb23e6d4e2255; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.

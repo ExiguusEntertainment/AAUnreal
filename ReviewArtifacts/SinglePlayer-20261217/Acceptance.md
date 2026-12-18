@@ -2,7 +2,13 @@
 
 Steps 1-7, 9 and 10 have bounded native evidence. Step 8 still needs a missing-original release disposition. Fresh Shipping campaigns (11) and installer/player/release acceptance (12) remain separate gates; the older campaigns and the earlier installer rehearsal do not satisfy them.
 
-## Current v0.04 candidate: RC08
+## Current v0.04 candidate: RC10
+
+[RC10 payload verification](RC10/PayloadVerification.json) passes all 33 file hashes, the exact package file set and the 421,466,085-byte installer checksum. Package source is `6673ff49`, including the verified Paladin river correction; no native source changed after the 429-test Editor56 run. The executable SHA256 is `5dbf4339af3b8d622af6de801e9cc1535f151f51116eff344c2ec91e7eb5586f`. The [installer](RC10/BuildResult.json) remains uninstalled and unpublished. Fresh rendered Priest09 is running with actual native progress history; fresh Paladin03 has not started. Neither class has final acceptance yet.
+
+RC09 failed at Shipping linking because F: was full; [failure evidence](RC09/BuildFailure.json) is retained. [Relocating only generated intermediates](GeneratedIntermediateRelocation01.json) to M: behind the original junction paths freed about 9.8 GiB without relocating source, content, profiles or evidence. The clean RC10 retry passed linking, cook, package and installer build. Installer review, final reloads and publication remain separate steps.
+
+### Earlier RC08 candidate
 
 [Payload verification](RC08/PayloadVerification.json) passes the exact package file set, all 33 file hashes and the 421,257,338-byte installer checksum. The package embeds runtime source commit `44025364`; [build results](RC08/BuildResult.json) record the immutable output. It has not been installed or published.
 
@@ -167,4 +173,4 @@ L74 now follows the source north stair arch with a collinear mid-stair point tha
 
 [Actual diagnostic telemetry](PaladinL301Progress01/StallWitness.json) reproduced the L301 entrance loop: two failed Wolf Speed casts left mana below the full 1,575 reserve. The old controller charged 25 mana for a rune, then reapplied the full reserve and cleared that paid rune without refund. The controller now requires only the remaining entry/cast cost, retains valid partial input, and uses one bounded regeneration/retry state. Source costs, failure rolls, regeneration and terrain are unchanged. Reporting is opt-in with `-WadReviewProgress`; it records actual controller/player state and may preserve a normal diagnostic save during a long unchanged action. Such a save is not a failure or automatic resume.
 
-[The exact earned checkpoint replay](EarnedPaladinRiver01/Acceptance.json) regenerates normally, casts Wolf Speed, crosses the river, jumps from sector 16 to 47 and reaches the real L531 entrance with 1,733 health. The saved input hash and original aliases are protected. Its guarded endpoint precedes the legacy fixture teleport. [Five focused tests](WolfSpeedFocused01/Results.json) and [all 429 WAD regressions](WolfSpeedFinalRegression01/Results.json) pass on [Editor56](Editor56-SourceInputs.json), with no native crash. The incomplete RC08 attempts remain incomplete; this verified correction requires a new coherent Shipping candidate and fresh runs for both classes.
+[The exact earned checkpoint replay](EarnedPaladinRiver01/Acceptance.json) regenerates normally, casts Wolf Speed, crosses the river, jumps from sector 16 to 47 and reaches the real L531 entrance with 1,733 health. The saved input hash and original aliases are protected. Its guarded endpoint precedes the legacy fixture teleport. [Five focused tests](WolfSpeedFocused01/Results.json) and [all 429 WAD regressions](WolfSpeedFinalRegression01/Results.json) pass on [Editor56](Editor56-SourceInputs.json), with no native crash. The incomplete RC08 attempts remain incomplete. RC10 now includes this verified correction; fresh runs for both classes remain required.
