@@ -23,7 +23,7 @@ bool WadReviewSegmentAvoidsSectors(const ANativeWadLevel& Level,FVector2D From,F
 }
 
 static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
-    const AActor& IgnoredTarget,const FVector& Target,double Reach,TArray<FVector2D>& Out,TConstArrayView<int32> AvoidSectors={},const FVector2D* DirectTo=nullptr)
+    const AActor& IgnoredTarget,const FVector& Target,double Reach,TArray<FVector2D>& Out,TConstArrayView<int32> AvoidSectors={},const FVector2D* DirectTo=nullptr,double MinimumSourceFloor=-DBL_MAX)
 {
     Out.Reset();
     const FVector2D Origin(Player.GetActorLocation()),Goal(Target);
@@ -47,6 +47,17 @@ static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlaye
     const auto Read=[&](FVector2D XY,FCell& C,bool CheckOccupancy=true,bool CurrentSupport=false)
     {
         if(!WadReviewSegmentAvoidsSectors(Level,XY,XY,Capsule->GetScaledCapsuleRadius(),AvoidSectors)){if(CurrentSupport){InitialReason=TEXT("avoided_footprint");}return false;}
+        if(MinimumSourceFloor>-DBL_MAX)
+        {
+            // Optional review tactic: retain the entire source-square footprint
+            // over the high arena. This is checked for origin, every candidate,
+            // connection samples and smoothing, never just at endpoint centers.
+            TArray<int32> PolicyFootprint;
+            NativeWadCreatureTerrain::GetSquareSectors(Level,FVector(XY,Player.GetActorLocation().Z),Capsule->GetScaledCapsuleRadius(),PolicyFootprint);
+            if(PolicyFootprint.IsEmpty()){if(CurrentSupport){InitialReason=TEXT("minimum_source_floor");}return false;}
+            for(int32 PolicySector:PolicyFootprint)
+            {if(Level.GetWalkingHeight(PolicySector)<MinimumSourceFloor){if(CurrentSupport){InitialReason=TEXT("minimum_source_floor");}return false;}}
+        }
         C.XY=XY;const int32 Sector=Level.FindWadSector(XY);FVector2D Heights;
         if(!Level.GetSectorSurfaceHeights(Sector,Heights)) { if(CurrentSupport){InitialReason=TEXT("missing_source_heights");InitialSector=Sector;}return false; }
         C.Floor=Level.GetActorLocation().Z+Level.GetWalkingHeight(Sector);
@@ -231,9 +242,9 @@ static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlaye
 }
 
 bool BuildWadCombatPursuitPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
-    const ANativeWadGuardian& Enemy,TArray<FVector2D>& Out,TConstArrayView<int32> AvoidSectors)
+    const ANativeWadGuardian& Enemy,TArray<FVector2D>& Out,TConstArrayView<int32> AvoidSectors,double MinimumSourceFloor)
 {
-    return BuildWadReachPath(Level,Player,Enemy,Enemy.GetActorLocation()+FVector(0,0,Enemy.GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.35),78.0,Out,AvoidSectors);
+    return BuildWadReachPath(Level,Player,Enemy,Enemy.GetActorLocation()+FVector(0,0,Enemy.GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.35),78.0,Out,AvoidSectors,nullptr,MinimumSourceFloor);
 }
 bool BuildWadPickupApproachPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
     const ANativeWadPickup& Pickup,TArray<FVector2D>& Out)
@@ -242,8 +253,8 @@ bool BuildWadPickupApproachPath(const ANativeWadLevel& Level,const ANativeWadPla
 }
 
 bool WadReviewGroundSegmentSafe(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
-    const AActor& IgnoredTarget,FVector2D To,TConstArrayView<int32> AvoidSectors)
+    const AActor& IgnoredTarget,FVector2D To,TConstArrayView<int32> AvoidSectors,double MinimumSourceFloor)
 {
     TArray<FVector2D> Segment;
-    return BuildWadReachPath(Level,Player,IgnoredTarget,Player.GetPawnViewLocation(),78,Segment,AvoidSectors,&To);
+    return BuildWadReachPath(Level,Player,IgnoredTarget,Player.GetPawnViewLocation(),78,Segment,AvoidSectors,&To,MinimumSourceFloor);
 }

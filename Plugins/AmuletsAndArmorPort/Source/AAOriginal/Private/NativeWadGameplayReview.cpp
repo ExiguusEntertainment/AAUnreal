@@ -2893,9 +2893,9 @@ namespace
                     Capsule->GetCollisionShape(),Query,Response);
         }
 
-        bool SafeCampaignCombatMovement(ANativeWadPlayer& Player, const FVector& Target, bool bForward, bool bBack, int32 Strafe,TConstArrayView<int32> AvoidSectors={},const AActor* IgnoredTarget=nullptr) const
+        bool SafeCampaignCombatMovement(ANativeWadPlayer& Player, const FVector& Target, bool bForward, bool bBack, int32 Strafe,TConstArrayView<int32> AvoidSectors={},const AActor* IgnoredTarget=nullptr,double MinimumSourceFloor=-DBL_MAX) const
         {
-            if(!AvoidSectors.IsEmpty())
+            if(!AvoidSectors.IsEmpty()||MinimumSourceFloor>-DBL_MAX)
             {
                 const TActorIterator<ANativeWadLevel> AvoidLevel(Player.GetWorld());if(!AvoidLevel){return false;}
                 const FVector2D Start(Player.GetActorLocation()),Forward=(FVector2D(Target)-Start).GetSafeNormal();
@@ -2909,7 +2909,7 @@ namespace
                 {
                     if(!WadReviewSegmentAvoidsSectors(**AvoidLevel,Start,End,Radius,AvoidSectors)){return false;}
                     if(Player.GetCharacterMovement()->IsMovingOnGround())
-                    {return WadReviewGroundSegmentSafe(**AvoidLevel,Player,IgnoredTarget?*IgnoredTarget:static_cast<const AActor&>(Player),End,AvoidSectors);}
+                    {return WadReviewGroundSegmentSafe(**AvoidLevel,Player,IgnoredTarget?*IgnoredTarget:static_cast<const AActor&>(Player),End,AvoidSectors,MinimumSourceFloor);}
                     // Existing flight/falling permits horizontal motion without
                     // invented ground support; retain actual swept capsule checks.
                     FCollisionQueryParams Q(SCENE_QUERY_STAT(L12AirPadAvoidance),false,&Player);if(IgnoredTarget){Q.AddIgnoredActor(IgnoredTarget);}
@@ -2923,6 +2923,10 @@ namespace
                 const double DriftDistance=Speed*FMath::Max(0.0,double(Player.GetWorld()->GetDeltaSeconds()))
                     +Speed*Speed/(2*FMath::Max(1.0,double(Movement->GetMaxBrakingDeceleration())));
                 if(!Velocity.IsNearlyZero()&&!DirectSafe(Start+Velocity.GetSafeNormal()*DriftDistance)){return false;}
+                // A checked grounded arena waypoint already has real capsule,
+                // source-square floor policy, step and headroom validation.
+                // Do not project another fixed 32 units beyond a close turn.
+                if(MinimumSourceFloor>-DBL_MAX){return true;}
             }
             const bool HighArena = CampaignRoute && CampaignRoute->Map == 44 && NextPoint >= 24 && NextPoint <= 29;
             if (!CampaignRoute || (CampaignRoute->Map != 34 && !HighArena)) { return true; }
@@ -7339,7 +7343,9 @@ namespace
             const bool AvoidLiveL12Pad=bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==12&&bExiguus&&!Boss.IsDefeated();
             const TConstArrayView<int32> CombatAvoidSectors=AvoidLiveL12Pad?MakeArrayView(&L12ReturnPadSector,1):TConstArrayView<int32>();
             TOptional<FVector2D> L12PursuitGoal;
-            if(bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==12&&bExiguus&&CombatLevel&&!bHoldPosition
+            const bool CheckedNamedBoss=bNamedCampaign&&CampaignRoute
+                &&((CampaignRoute->Map==12&&bExiguus)||(CampaignRoute->Map==44&&bElymas));
+            if(CheckedNamedBoss&&CombatLevel&&!bHoldPosition
                 &&Player.GetCharacterMovement()->IsMovingOnGround()&&!Player.CanFly()
                 &&(Distance<512.0||!L12PursuitPath.IsEmpty())
                 &&(Distance>Reach||Cast<ANativeWadLevel>(MeleeSight.GetActor())||!L12PursuitPath.IsEmpty()))
@@ -7347,10 +7353,10 @@ namespace
                 const double Time=Player.GetWorld()->GetTimeSeconds();
                 if(Time>=L12PursuitReplanAt||FVector2D::DistSquared(L12PursuitEnemy,FVector2D(Target))>FMath::Square(32.0))
                 {
-                    BuildWadCombatPursuitPath(**CombatLevel,Player,Boss,L12PursuitPath,CombatAvoidSectors);
+                    BuildWadCombatPursuitPath(**CombatLevel,Player,Boss,L12PursuitPath,CombatAvoidSectors,CampaignRoute->Map==44?480.0:-DBL_MAX);
                     L12PursuitEnemy=FVector2D(Target);L12PursuitReplanAt=Time+1.0;
                     if(!L12PursuitPath.IsEmpty())
-                    { UE_LOG(LogTemp,Display,TEXT("L12 pursuit follows %d checked walking points around the blocked melee line, next %s."),L12PursuitPath.Num(),*L12PursuitPath[0].ToString()); }
+                    { UE_LOG(LogTemp,Display,TEXT("L%d boss pursuit follows %d checked walking points around the blocked melee line, next %s."),CampaignRoute->Map,L12PursuitPath.Num(),*L12PursuitPath[0].ToString()); }
                 }
                 while(!L12PursuitPath.IsEmpty()&&FVector2D::DistSquared(FVector2D(Player.GetActorLocation()),L12PursuitPath[0])<FMath::Square(5.0))
                 { L12PursuitPath.RemoveAt(0); }
@@ -7396,22 +7402,24 @@ namespace
                 // center or displacing a physically constrained route anchor.
                 bAdvance = false; bBack = false; Strafe = 0;
             }
+            const bool CheckedL44Pursuit=CheckedNamedBoss&&CampaignRoute->Map==44&&L12PursuitGoal.IsSet()
+                &&Player.GetCharacterMovement()->IsMovingOnGround()&&!Player.CanFly();
             TOptional<double> L34FallVelocity;
             if (CampaignRoute && (CampaignRoute->Map == 34 || (CampaignRoute->Map == 44 && NextPoint >= 24 && NextPoint <= 29))
-                && !SafeCampaignCombatMovement(Player, L12PursuitGoal.IsSet()?FVector(L12PursuitGoal.GetValue(),Target.Z):Target, bAdvance, bBack, Strafe,CombatAvoidSectors,&Boss))
+                && !SafeCampaignCombatMovement(Player, L12PursuitGoal.IsSet()?FVector(L12PursuitGoal.GetValue(),Target.Z):Target, bAdvance, bBack, Strafe,CombatAvoidSectors,&Boss,CheckedL44Pursuit?480.0:-DBL_MAX))
             {
                 // A checked tangent can remain open when retreat reaches
                 // the arena edge. Unsafe existing drift still forces a brake.
                 for (const int32 Sign : {-1, 1})
                 {
-                    if (SafeCampaignCombatMovement(Player, L12PursuitGoal.IsSet()?FVector(L12PursuitGoal.GetValue(),Target.Z):Target, false, false, Sign,CombatAvoidSectors,&Boss))
+                    if (SafeCampaignCombatMovement(Player, L12PursuitGoal.IsSet()?FVector(L12PursuitGoal.GetValue(),Target.Z):Target, false, false, Sign,CombatAvoidSectors,&Boss,CheckedL44Pursuit?480.0:-DBL_MAX))
                     { bAdvance = false; bBack = false; Strafe = Sign; break; }
                 }
             }
-            if (!SafeCampaignCombatMovement(Player, L12PursuitGoal.IsSet()?FVector(L12PursuitGoal.GetValue(),Target.Z):Target, bAdvance, bBack, Strafe,CombatAvoidSectors,&Boss))
+            if (!SafeCampaignCombatMovement(Player, L12PursuitGoal.IsSet()?FVector(L12PursuitGoal.GetValue(),Target.Z):Target, bAdvance, bBack, Strafe,CombatAvoidSectors,&Boss,CheckedL44Pursuit?480.0:-DBL_MAX))
             {
                 FString RejectedMotion;
-                if(AvoidLiveL12Pad)
+                if(AvoidLiveL12Pad||CheckedL44Pursuit)
                 {
                     const auto* PC=Player.GetController<APlayerController>();const auto* Movement=Player.GetCharacterMovement();
                     RejectedMotion=FString::Printf(TEXT("position %s velocity %s acceleration %s pending %s requested forward%d back%d strafe%d waypoint %s path%d actualKeys W%d A%d S%d D%d maxSpeed %.3f braking %.3f dt %.5f"),
@@ -10775,6 +10783,26 @@ namespace
                 FVector2D Crusher;
                 if (Level->GetSectorSurfaceHeights(160,Crusher))
                 { L34CrusherObservedMinimum=FMath::Min(L34CrusherObservedMinimum,Crusher.Y); }
+            }
+            if(NextPoint==0&&CampaignRoute->Map==44&&!bCampaignArrivedInRun
+                &&FParse::Param(FCommandLine::Get(),TEXT("WadReviewL44BossResume")))
+            {
+                ANativeWadGuardian* Boss=nullptr;
+                for(TActorIterator<ANativeWadGuardian> Enemy(&Current);Enemy;++Enemy)
+                {if(Enemy->GetEncounterName()==TEXT("Elymas")){Boss=*Enemy;break;}}
+                const FVector Local=Level->GetActorTransform().InverseTransformPosition(Player.GetActorLocation());
+                const int32 Sector=Level->FindWadSector(FVector2D(Player.GetActorLocation()));
+                const auto* Action=Algo::FindByPredicate(CampaignRoute->Actions,[](const FCampaignAction& A)
+                {return A.Action==ECampaignAction::Defeat&&A.Index==NativeWadRules::ElymasNotes&&A.Label&&FCString::Strcmp(A.Label,TEXT("Elymas"))==0;});
+                if(!Player.HasRestoredWadCheckpoint()||!Boss||Boss->IsDefeated()||Boss->IsHidden()
+                    ||Player.GetItemCount(NativeWadRules::ElymasNotes)!=0||!Action
+                    ||!FVector2D(Local).Equals({-304,808.963},16.0)||Local.Z<520||Local.Z>580
+                    ||Level->GetWalkingHeight(Sector)<480)
+                {return Finish(&Player,TEXT("L44 boss continuation requires its actual live-boss crystal-approach failure checkpoint"));}
+                BeginCampaignMap(Current,Player);RecordTownCharacter(Player);
+                NextPoint=int32(Action-CampaignRoute->Actions.GetData());bCampaignArrivedInRun=true;
+                CampaignStepTime=-1.0;bCampaignActionStarted=false;CampaignPickupCount=INDEX_NONE;
+                UE_LOG(LogTemp,Display,TEXT("Resumed actual earned L44 crystal approach at required Elymas action %d; no position, supplies, health or enemy changes. Remaining L44 route continuation, not fresh campaign proof."),NextPoint);
             }
             if (NextPoint==0&&CampaignRoute->Map==41&&FParse::Param(FCommandLine::Get(),TEXT("WadReviewL41LiftResume")))
             {
@@ -20455,6 +20483,14 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
             ||!World||!World->GetMapName().EndsWith(TEXT("L41"))
             ||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13"))
             ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadPaladinL41LiftApproachReview")) { return false; }
+    }
+    if(FParse::Param(FCommandLine::Get(),TEXT("WadReviewL44BossResume")))
+    {
+        FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
+        if(Mode!=TEXT("campaignl44chain")||!FParse::Param(FCommandLine::Get(),TEXT("WadReviewNamedTactics"))
+            ||!World||!World->GetMapName().EndsWith(TEXT("L44"))
+            ||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13-"))
+            ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadCampaignFailureReview")){return false;}
     }
     if (FParse::Param(FCommandLine::Get(),TEXT("WadReviewL44ClosedGate"))
         ||FParse::Param(FCommandLine::Get(),TEXT("WadReviewL44KeyFlightExpiry")))

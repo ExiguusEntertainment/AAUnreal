@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "passed": true,
+  "success": 1,
+  "failure": 0,
+  "native_crash": false,
+  "log_sha256": "876f95f012aacf3141f82b66f72621d6907efe14fb6257c5666ee628772c42a5",
+  "tests": [
+    {
+      "result": "Success",
+      "name": "L44ActualCrystalBossApproach",
+      "path": "AAOriginal.WAD.Campaign.L44ActualCrystalBossApproach"
+    }
+  ]
+}

@@ -119,7 +119,7 @@ def validate_stage(audit, proof, predecessor):
  require('journey completed through original Store purchases' in text, 'Missing prepared-chain terminal marker')
  return {'mode':mode,'proof':str(proof),'source_commit':inv['sourceCommit'],'module_sha256':inv['moduleSha256'],'entry_alias':str(source[slot]),'entry_sha256':sha(source[slot]),'town_aliases':aliases,'town_ledger':ledger}, Path(aliases[-1]['path'])
 
-def evidence_bundle(audit, proof):
+def evidence_bundle(audit, proof, extra_review_flags=()):
  proof=Path(proof).resolve(); inv=audit.json(proof/'Invocation.json'); result=audit.json(proof/'ProcessExit.json')
  require(result.get('observedExitCode') == 0 and result.get('timedOut') is False and result.get('originalSavesPreserved') is True, 'Earned continuation process/immutability guard failed')
  source={}
@@ -130,7 +130,7 @@ def evidence_bundle(audit, proof):
  args=inv['arguments']; logs=[x[8:] for x in args if x.startswith('-abslog=')]
  for arg in args:
   if arg.lower().startswith('-wadreview'):
-   require(arg in ('-WadReviewLogicalCampaignViewport','-WadReviewLogicalTownViewport','-WadReviewNamedTactics'), 'Unexpected review/resource override in earned continuation')
+   require(arg in ('-WadReviewLogicalCampaignViewport','-WadReviewLogicalTownViewport','-WadReviewNamedTactics')+tuple(extra_review_flags), 'Unexpected review/resource override in earned continuation')
  require(len(logs)==1, 'Missing exact continuation log')
  text=audit.file(logs[0]).read_text(encoding='utf-8-sig',errors='replace')
  require('Native WAD port review finished' in text, 'Missing native finish marker')
@@ -169,17 +169,61 @@ def validate_q3_remainder(audit, partial, resume, seed):
  town=audit.file(rprofile/'Saved/SaveGames/NativeWadCampaignTown3Review.sav'); require(town.stat().st_size>0, 'Empty Town3 output')
  return {'mode':'earnedq3prefix+l12chain','prefix_proof':str(p),'prefix_failed':True,'prefix_failure':failure[0],'prefix_source_commit':inv['sourceCommit'],'prefix_module_sha256':inv['moduleSha256'],'prefix_supply_decision':ready[-1],'earned_l12_alias':str(earned),'earned_l12_sha256':sha(earned),'proof':str(r),'source_commit':rinv['sourceCommit'],'module_sha256':rinv['moduleSha256'],'town_aliases':[{'quest':3,'path':str(town),'sha256':sha(town)}],'limits':['Original failed attempt persisted its Ready/paid preparation decision, not its full Town transaction ledger. No independent row-level price/ownership audit is claimed for that prefix.','campaignl12chain has no dedicated journey completion JSON; exact native success/reward log plus new saved Town3 and protected earned alias lineage are used.']},town
 
+def validate_q4_remainder(audit, partial, resume, predecessor, contract_path):
+ contract=audit.json(contract_path)
+ # Read-only metadata pins actual evidence and exact supported native contract;
+ # callers cannot use a custom flag list to weaken the guarded resume rules.
+ require(contract.get('schema')==1 and contract.get('quest')==4 and contract.get('mode')=='campaignl44chain'
+  and contract.get('map')=='L44' and contract.get('entry_slot')=='NativeWadCampaignFailureReview'
+  and contract.get('required_flags')==['-WadReviewNamedTactics','-WadReviewL44BossResume'], 'Unsupported Q4 resume contract metadata')
+ p,inv,source,text,profile=evidence_bundle(audit,partial)
+ require(str(p)==str(Path(contract['prefix_proof']).resolve()), 'Q4 prefix differs from pinned evidence')
+ require(sha(audit.file(p/'Invocation.json'))==contract['prefix_invocation_sha256'], 'Q4 prefix invocation differs from pinned contract')
+ require('/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown3Review' in inv['arguments'], 'Q4 prefix did not start from Town3')
+ require(any('AA.ExportNativeWadPortReview templepreparedchain ' in x for x in inv['arguments']), 'Q4 prefix mode differs')
+ name='NativeWadCampaignTown3Review.sav'
+ require(name in source and sha(source[name])==sha(predecessor), 'Q4 prefix lacks exact predecessor Town3 lineage')
+ require(sha(audit.file(profile/'Saved/SaveGames'/name))==sha(predecessor), 'Q4 cloned Town3 changed')
+ for level in (51,52,41,44):require(f'Verified campaign arrival at L{level}.' in text, f'Q4 prefix missing native L{level} arrival')
+ failure=re.findall(r'Native WAD walk review failed[^\r\n]*',text)
+ require(len(failure)==1 and 'L44 step 27 ' in failure[0], 'Q4 prefix is not documented boss failure')
+ require('Campaign failure checkpoint saved under the normal settled-player save guard.' in text, 'No native failure checkpoint save witness')
+ decisions=audit.json(p/'Campaign-preparation.json')['decisions']
+ ready=[d for d in decisions if d.get('target_quest')==4 and d.get('state')==1 and d.get('deficit_copper')==0 and d.get('preparation',{}).get('decision')=='Ready']
+ require(ready and ready[-1]['preparation'].get('missing_items')==[] and ready[-1]['preparation'].get('paid_copper',-1)>=0, 'Missing actual paid Q4 preparation Ready decision')
+ earned=audit.file(profile/'Saved/SaveGames/NativeWadCampaignFailureReview.sav')
+ require(sha(earned)==contract['entry_sha256'], 'Original exact Q4 failure alias changed')
+ if earned.name in source:require(sha(earned)!=sha(source[earned.name]), 'Q4 failure alias was carried unchanged rather than newly saved')
+ r,rinv,rsource,rtext,rprofile=evidence_bundle(audit,resume,('-WadReviewL44BossResume',))
+ args=rinv['arguments']
+ require([x for x in args if x.startswith('/Game/')]==['/Game/Maps/L44?WadLoad=NativeWadCampaignFailureReview'], 'Q4 replay did not load exact failure alias/map')
+ require(all(args.count(f)==1 for f in contract['required_flags']), 'Missing exact guarded Q4 resume flag')
+ execs=[x for x in args if x.startswith('-ExecCmds=')]
+ match=re.fullmatch(r'-ExecCmds=t.MaxFPS 0,AA.ExportNativeWadPortReview campaignl44chain (.+)/Review.png 512',execs[0]) if len(execs)==1 else None
+ require(match is not None and Path(match[1]).resolve()==r, 'Unexpected Q4 continuation console mode/output')
+ require(earned.name in rsource and sha(rsource[earned.name])==sha(earned), 'Q4 replay lacks exact protected failure-entry lineage')
+ require(sha(audit.file(rprofile/'Saved/SaveGames'/earned.name))==sha(earned), 'Q4 replay entry alias changed')
+ require('Native WAD walk review failed' not in rtext and 'Verified campaign quest 4 turn-in: 35 gold, 200000 experience.' in rtext, 'Q4 replay did not complete exact native reward and turn-in')
+ require(re.search(r'LogTemp:\s+(?:Error|Fatal):',rtext) is None and 'Fatal error:' not in rtext, 'Native Q4 continuation logged an error')
+ require('NativeWadCampaignTown4Review.sav' not in rsource, 'Q4 replay carried old Town4 alias')
+ town=audit.file(rprofile/'Saved/SaveGames/NativeWadCampaignTown4Review.sav'); require(town.stat().st_size>0, 'Empty Q4 Town return alias')
+ return {'mode':'earnedq4prefix+l44bosschain','prefix_proof':str(p),'prefix_failed':True,'prefix_failure':failure[0],'prefix_source_commit':inv['sourceCommit'],'prefix_module_sha256':inv['moduleSha256'],'prefix_supply_decision':ready[-1],'earned_failure_alias':str(earned),'earned_failure_sha256':sha(earned),'proof':str(r),'source_commit':rinv['sourceCommit'],'module_sha256':rinv['moduleSha256'],'resume_contract':str(Path(contract_path).resolve()),'town_aliases':[{'quest':4,'path':str(town),'sha256':sha(town)}],'limits':['Failed Q4 prefix persisted its paid preparation Ready decision, not a complete Town transaction ledger; no independent row-level prefix price/ownership audit is claimed.','Guarded campaignl44chain emits no prepared journey JSON. Exact native reward/finish without route failure and newly produced Town4 establish bounded completion, with exact earned entry provenance.']},town
+
 def main():
- p=argparse.ArgumentParser(description=__doc__); p.add_argument('--seed-town2',type=Path,required=True); p.add_argument('--proof',type=Path,action='append',default=[]); p.add_argument('--q3-partial',type=Path); p.add_argument('--q3-resume',type=Path); p.add_argument('--output',type=Path,required=True); p.add_argument('--single',action='store_true',help='Audit one explicitly earned chain only; makes no Q3..Q6 completion claim')
+ p=argparse.ArgumentParser(description=__doc__); p.add_argument('--seed-town2',type=Path,required=True); p.add_argument('--proof',type=Path,action='append',default=[]); p.add_argument('--q3-partial',type=Path); p.add_argument('--q3-resume',type=Path); p.add_argument('--q4-partial',type=Path); p.add_argument('--q4-resume',type=Path); p.add_argument('--q4-contract',type=Path); p.add_argument('--output',type=Path,required=True); p.add_argument('--single',action='store_true',help='Audit one explicitly earned chain only; makes no Q3..Q6 completion claim')
  args=p.parse_args(); require(not args.output.exists(), 'Immutable acceptance output already exists')
  audit=Audit(); seed=audit.file(args.seed_town2); predecessor=seed; stages=[]
  require(bool(args.q3_partial)==bool(args.q3_resume), 'Both original Q3 prefix and successful L12 resume proof are required')
  if args.q3_partial:
   stage,predecessor=validate_q3_remainder(audit,args.q3_partial,args.q3_resume,seed); stages.append(stage)
+ require(bool(args.q4_partial)==bool(args.q4_resume)==bool(args.q4_contract), 'Q4 requires prefix, guarded resume and pinned read-only contract together')
+ if args.q4_partial:
+  stage,predecessor=validate_q4_remainder(audit,args.q4_partial,args.q4_resume,predecessor,args.q4_contract); stages.append(stage)
  for proof in args.proof:
   stage, predecessor=validate_stage(audit,proof,predecessor); stages.append(stage)
  if not args.single:
-  require([x['mode'] for x in stages] in (['undeadpreparedchain','templepreparedchain','lostcitypreparedchain'], ['earnedq3prefix+l12chain','templepreparedchain','lostcitypreparedchain']), 'Full remainder must be exact Q3 then Q4 then Q5/Q6 earned chain')
+  modes=[x['mode'] for x in stages]
+  require(len(modes)==3 and modes[0] in ('undeadpreparedchain','earnedq3prefix+l12chain') and modes[1] in ('templepreparedchain','earnedq4prefix+l44bosschain') and modes[2]=='lostcitypreparedchain', 'Full remainder must be exact Q3 then Q4 then Q5/Q6 earned chain')
  require(stages, 'No chain evidence supplied')
  output={'schema':1,'passed':True,'scope':'Earned isolated prepared-chain evidence; not a fresh Shipping campaign or human certification.','complete_q3_q6':not args.single,'seed_alias':str(seed),'seed_sha256':sha(seed),'stages':stages,'inputs_sha256':audit.inputs,'limits':['Original catalog prices/rewards are validated natively before completion JSON; Python independently checks ownership/cash arithmetic and exact native return markers.','Save lineage is exact bytes plus recorded native completion, not independent binary save semantic decoding.','Different source/module builds remain explicit per stage; no coherent final Shipping payload claim.']}
  args.output.parent.mkdir(parents=True,exist_ok=True)

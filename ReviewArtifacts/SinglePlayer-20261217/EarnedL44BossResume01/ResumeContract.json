@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "quest": 4,
+  "mode": "campaignl44chain",
+  "map": "L44",
+  "entry_slot": "NativeWadCampaignFailureReview",
+  "required_flags": [
+    "-WadReviewNamedTactics",
+    "-WadReviewL44BossResume"
+  ],
+  "prefix_proof": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedTemplePreflight01",
+  "entry_sha256": "73a25b7d4e509dfaf191910c9a590894a51cae76c3b6158a309d2d7a08e9e8d8",
+  "observed_alias": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedTemplePreflight01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+  "prefix_invocation_sha256": "1c65b8991c88c4007131793547e9e3c0901269f6bd0fdc2b04ccf716e07ac539",
+  "scope": "Pinned actual failed Q4 prefix entry and intended guarded replay contract. No native replay success claim."
+}

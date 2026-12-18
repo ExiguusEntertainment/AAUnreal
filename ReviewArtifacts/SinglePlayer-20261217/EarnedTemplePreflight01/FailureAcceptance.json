@@ -1,0 +1,18 @@
+{
+  "passed": false,
+  "reason": "L44 required Elymas fight timed out behind solid source CrystalBall; no damage to boss or player",
+  "bossHealth": 10000,
+  "playerHealth": 4420,
+  "sourceMapsCleared": [
+    51,
+    52,
+    41
+  ],
+  "failedMap": 44,
+  "action": 27,
+  "sourceSavesPreserved": true,
+  "aliases": {
+    "NativeWadCampaignFailureReview.sav": "73a25b7d4e509dfaf191910c9a590894a51cae76c3b6158a309d2d7a08e9e8d8",
+    "NativeWadCampaignL44Review.sav": "99359f5f402aee35f9368f8733972de25f5ee388e01246add465540174101d8b"
+  }
+}
