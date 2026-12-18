@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "Same actual earned L20 funding-repeat inside-switch checkpoint as failed rendered control; not a fresh full campaign",
+  "normalConfuseCasts": 13,
+  "realBlockerCombat": true,
+  "actualL60Travel": true,
+  "defeats": 0,
+  "originalSavesUnchanged": true,
+  "sourceAliasSha256": "a1dd3deae1fba6c9acec19bfd418f21d05fefcca29aeb67214a8823477fd708c",
+  "logSha256": "94c112969629a1230d15b8489a187dbe4f12addc30809eaeea70ba6ac32fd21c"
+}

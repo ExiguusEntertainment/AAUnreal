@@ -8244,7 +8244,9 @@ namespace
                     < 2944.0 + Enemy.GetCapsuleComponent()->GetScaledCapsuleRadius()) { return false; }
             }
             const int32 LookType=Enemy.GetLookSourceType();
-            const bool ChurchKnight=CampaignRoute&&CampaignRoute->Map==25&&(LookType==1008||LookType==1009);
+            // Both Andrew approach maps use these optional source Knights;
+            // puzzle/quest actions do not require their defeat.
+            const bool ChurchKnight=CampaignRoute&&(CampaignRoute->Map==25||CampaignRoute->Map==20)&&(LookType==1008||LookType==1009);
             const bool UndeadApproach=CampaignRoute&&CampaignRoute->Map==12&&(LookType==1032||LookType==1025);
             const bool TempleGuard=CampaignRoute&&CampaignRoute->Quest==4
                 &&(LookType==1002||LookType==1003||LookType==1006||LookType==1007||LookType==1020
@@ -8506,6 +8508,10 @@ namespace
                 && Player.GetHealth() < FMath::Min(2300, Player.GetMaxHealth() * 3 / 4)
                 && (Player.GetItemCount(GreaterHealingPotion) > 0 || Player.GetItemCount(HealingPotion) > 0))
             { return false; }
+            // Confuse changes acquisition, not solidity. A Knight actually
+            // blocking this L20 walk still goes through ordinary melee inputs.
+            if(CampaignRoute&&CampaignRoute->Map==20&&Step.Action==ECampaignAction::Walk
+                &&CloseCampaignMeleePathBlocker(Player,Step)){return false;}
             const double Now = Player.GetWorld()->GetTimeSeconds();
             const bool ControlledAction=CampaignRoute&&CampaignRoute->Map==72
                 &&(Step.Action==ECampaignAction::Fly||Step.Action==ECampaignAction::Teleport)
@@ -8516,7 +8522,7 @@ namespace
                     ||Step.Action==ECampaignAction::OpenDoor||Step.Action==ECampaignAction::Floor
                     ||Step.Action==ECampaignAction::Ceiling||Step.Action==ECampaignAction::TouchSector))
                 ||(CampaignRoute&&CampaignRoute->Map==61&&(Step.Action==ECampaignAction::ManaAtLeast||Step.Action==ECampaignAction::Rejuvenate));
-            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Quest != 3 && CampaignRoute->Quest != 4 && CampaignRoute->Map != 25 && CampaignRoute->Map != 61 && CampaignRoute->Map != 72)
+            if (!CampaignRoute || (CampaignRoute->Quest != 2 && CampaignRoute->Quest != 3 && CampaignRoute->Quest != 4 && CampaignRoute->Map != 25 && CampaignRoute->Map != 20 && CampaignRoute->Map != 61 && CampaignRoute->Map != 72)
                 || (Step.Action != ECampaignAction::Walk&&!ControlledAction)
                 || Now < CampaignWalkConfuseAt || Player.GetMana() <= 175 || Player.IsConcealed()) { return false; }
             if (bNamedCampaign&&CampaignRoute->Map==72&&!bL72WandVerified
@@ -8553,7 +8559,7 @@ namespace
             // Keep enough earned mana to renew the owned elemental ward.
             if(ReserveWard&&Player.GetMana()<=((CampaignRoute->Map==41||CampaignRoute->Map==44)?2075:1200)){return false;}
             ANativeWadGuardian* Nearest = nullptr;
-            const bool Church=CampaignRoute->Map==25;
+            const bool Church=CampaignRoute->Map==25||CampaignRoute->Map==20;
             const bool Undead=CampaignRoute->Map==12;
             const bool Temple=CampaignRoute->Quest==4;
             const bool Forest=CampaignRoute->Map==61;
@@ -8815,8 +8821,12 @@ namespace
             // equip and attack inputs. Let it retain that live encounter under
             // its own range/height rules instead of closing its inventory and
             // starting a retrace between each pair of inputs.
-            if (const auto* Active = RouteCombatTarget.Get(); Active
+            if (auto* Active = RouteCombatTarget.Get(); Active
                 && Active->GetWorld() == Player.GetWorld() && !Active->IsDefeated() && !Active->IsHidden()
+                // An optional L20 Knight can back away after a real body
+                // interception. Retrace normally instead of renewing a chase.
+                && !(CampaignRoute->Map==20&&IsOptionalCampaignWalkEncounter(Player,*Active)
+                    &&CloseCampaignMeleePathBlocker(Player,Step)!=Active)
                 && !((CampaignRoute->Map == 72 || CampaignRoute->Map == 73) && Player.CanFly())
                 && !((CampaignRoute->Map == 70 || CampaignRoute->Map == 61)
                     && Player.GetStatusPower(NativeWadRules::InvisibleStatus) > 0))
