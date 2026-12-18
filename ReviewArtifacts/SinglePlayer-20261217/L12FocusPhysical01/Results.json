@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "passed": true,
+  "success": 1,
+  "failure": 0,
+  "native_crash": false,
+  "log_sha256": "929d867687db13487d1d4534ecf0f70e79c9116227e67c33528516ec2f072ee4",
+  "tests": [
+    {
+      "result": "Success",
+      "name": "L12BossFocusPhysicalSummonDetour",
+      "path": "AAOriginal.WAD.Campaign.L12BossFocusPhysicalSummonDetour"
+    }
+  ]
+}

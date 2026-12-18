@@ -1,3 +1,4 @@
+#include "NativeWadCreatureTerrain.h"
 #include "NativeWadCombatPursuitReview.h"
 #include "NativeWadLevel.h"
 #include "NativeWadPlayer.h"
@@ -6,15 +7,31 @@
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
+bool WadReviewSegmentAvoidsSectors(const ANativeWadLevel& Level,FVector2D From,FVector2D To,
+    double Radius,TConstArrayView<int32> AvoidSectors)
+{
+    if(AvoidSectors.IsEmpty()){return true;}
+    if(From.ContainsNaN()||To.ContainsNaN()||!FMath::IsFinite(Radius)||Radius<0){return false;}
+    const int32 Samples=FMath::Max(1,FMath::CeilToInt(FVector2D::Distance(From,To)/4.0));
+    for(int32 I=0;I<=Samples;++I)
+    {
+        TArray<int32> Footprint;
+        NativeWadCreatureTerrain::GetSquareSectors(Level,FVector(FMath::Lerp(From,To,double(I)/Samples),0),Radius+8,Footprint);
+        for(int32 Sector:Footprint){if(AvoidSectors.Contains(Sector)){return false;}}
+    }
+    return true;
+}
+
 static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
-    const AActor& IgnoredTarget,const FVector& Target,double Reach,TArray<FVector2D>& Out)
+    const AActor& IgnoredTarget,const FVector& Target,double Reach,TArray<FVector2D>& Out,TConstArrayView<int32> AvoidSectors={},const FVector2D* DirectTo=nullptr)
 {
     Out.Reset();
     const FVector2D Origin(Player.GetActorLocation()),Goal(Target);
     const auto* Capsule=Player.GetCapsuleComponent();
     const double Half=Capsule->GetScaledCapsuleHalfHeight(),Step=Player.GetCharacterMovement()->MaxStepHeight;
     const int32 StandingSector=Level.FindWadSector(Origin);
-    if(StandingSector==INDEX_NONE) { return false; }
+    if(StandingSector==INDEX_NONE)
+    {UE_LOG(LogTemp,Display,TEXT("Pursuit origin reject: no source center sector at %s, mode %s."),*Player.GetActorLocation().ToString(),DirectTo?TEXT("direct"):TEXT("search"));return false;}
     const double Eye=Player.GetPawnViewLocation().Z-(Level.GetActorLocation().Z+Level.GetWalkingHeight(StandingSector));
     FCollisionQueryParams Query(SCENE_QUERY_STAT(WadReviewPursuit),false,&Player);Query.AddIgnoredActor(&IgnoredTarget);
     const FCollisionResponseParams Response(Capsule->GetCollisionResponseToChannels());
@@ -24,10 +41,14 @@ static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlaye
     struct FCell { FVector2D XY;double Floor=0,Ceiling=0,Cost=DBL_MAX;FIntPoint Parent;bool Valid=false,Closed=false; };
     TMap<FIntPoint,FCell> Cells;
     int32 RejectedSupport=0,BlockedPoses=0,RejectedSteps=0,BlockedSweeps=0,RejectedReach=0;
+    FString InitialReason;int32 InitialSector=INDEX_NONE,ProbeHits=0;double InitialMetadataFloor=0,ClosestProbeError=DBL_MAX;
+    TArray<int32> InitialFootprint;FHitResult ClosestProbe;
+
     const auto Read=[&](FVector2D XY,FCell& C,bool CheckOccupancy=true,bool CurrentSupport=false)
     {
+        if(!WadReviewSegmentAvoidsSectors(Level,XY,XY,Capsule->GetScaledCapsuleRadius(),AvoidSectors)){if(CurrentSupport){InitialReason=TEXT("avoided_footprint");}return false;}
         C.XY=XY;const int32 Sector=Level.FindWadSector(XY);FVector2D Heights;
-        if(!Level.GetSectorSurfaceHeights(Sector,Heights)) { return false; }
+        if(!Level.GetSectorSurfaceHeights(Sector,Heights)) { if(CurrentSupport){InitialReason=TEXT("missing_source_heights");InitialSector=Sector;}return false; }
         C.Floor=Level.GetActorLocation().Z+Level.GetWalkingHeight(Sector);
         C.Ceiling=Level.GetActorLocation().Z+Level.GetSourceMovementCeiling(Sector);
         TArray<int32> Footprint;
@@ -41,9 +62,10 @@ static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlaye
         // the lower sector. Test that pose at its highest supporting floor.
         // The search origin must retain the player's real support instead of
         // hypothetically starting on top of an adjacent unclimbable ledge.
+        if(CurrentSupport){InitialSector=Sector;InitialFootprint=Footprint;InitialMetadataFloor=C.Floor;}
         if(CurrentSupport)
         { C.Floor=FMath::Max(Level.GetActorLocation().Z+Level.GetWalkingHeight(Sector),FMath::FloorToDouble(Player.GetActorLocation().Z-Half)); }
-        if(C.Ceiling-C.Floor<60.0) { ++RejectedSupport;return false; }
+        if(C.Ceiling-C.Floor<60.0) { if(CurrentSupport){InitialReason=TEXT("source_headroom");}++RejectedSupport;return false; }
         bool PhysicalSupport=false;
         for(int32 Sample=0;Sample<25&&!PhysicalSupport;++Sample)
         {
@@ -54,17 +76,57 @@ static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlaye
             const FVector2D Square[]={{-R,-R},{0,-R},{R,-R},{R,0},{R,R},{0,R},{-R,R},{-R,0}};
             const FVector2D Offset=Sample==0?FVector2D::ZeroVector:Sample<17?FVector2D(FMath::Cos(Angle),FMath::Sin(Angle))*R:Square[Sample-17];
             FHitResult FloorHit;const FVector Probe(C.XY+Offset,C.Floor);
-            PhysicalSupport=Player.GetWorld()->LineTraceSingleByChannel(FloorHit,Probe+FVector(0,0,3),Probe-FVector(0,0,3),ECC_Pawn,Query)
-                &&Cast<ANativeWadLevel>(FloorHit.GetActor())&&FloorHit.GetComponent()&&FloorHit.GetComponent()->CanCharacterStepUp(const_cast<ANativeWadPlayer*>(&Player))
+            const bool ProbeHit=Player.GetWorld()->LineTraceSingleByChannel(FloorHit,Probe+FVector(0,0,3),Probe-FVector(0,0,3),ECC_Pawn,Query);
+            if(CurrentSupport&&ProbeHit)
+            {
+                ++ProbeHits;const double Error=FMath::Abs(FloorHit.ImpactPoint.Z-C.Floor);
+                if(Error<ClosestProbeError){ClosestProbeError=Error;ClosestProbe=FloorHit;}
+            }
+            PhysicalSupport=ProbeHit&&Cast<ANativeWadLevel>(FloorHit.GetActor())&&FloorHit.GetComponent()&&FloorHit.GetComponent()->CanCharacterStepUp(const_cast<ANativeWadPlayer*>(&Player))
                 &&FloorHit.ImpactNormal.Z>=Player.GetCharacterMovement()->GetWalkableFloorZ()
                 &&FMath::Abs(FloorHit.ImpactPoint.Z-C.Floor)<=2.5;
         }
-        if(!PhysicalSupport){++RejectedSupport;return false;}
+        if(!PhysicalSupport&&CurrentSupport)
+        {
+            // A rounded capsule may be standing partway across an actual
+            // small riser. Its feet-derived floor is not itself a horizontal
+            // source plane, so the candidate-pose flat rays can all miss.
+            // Validate ONLY this real current pose through a fresh native
+            // capsule floor query; never raise the modeled support to a
+            // hypothetical adjacent top or relax candidate-pose checks.
+            FFindFloorResult Actual;Player.GetCharacterMovement()->FindFloor(Player.GetActorLocation(),Actual,false);
+            bool SourceContact=false;
+            for(int32 SourceSector:Footprint)
+            {SourceContact|=FMath::Abs(Actual.HitResult.ImpactPoint.Z-(Level.GetActorLocation().Z+Level.GetWalkingHeight(SourceSector)))<=2.5;}
+            const auto* Component=Actual.HitResult.GetComponent();
+            // Native riser proxies have 0.25-unit half thickness. Their real
+            // walkable top can support a rounded capsule just outside the exact
+            // source polygon/circle footprint. For ONLY the actual grounded
+            // origin, trust fresh same-level native support within the engine's
+            // existing floor gap and normal step height. SourceContact remains
+            // diagnostic; every hypothetical pose still requires the unchanged
+            // metadata, flat support, headroom and physical segment checks.
+            PhysicalSupport=Player.GetCharacterMovement()->IsMovingOnGround()
+                &&Actual.IsWalkableFloor()&&Actual.HitResult.GetActor()==&Level&&Component
+                &&Component->CanCharacterStepUp(const_cast<ANativeWadPlayer*>(&Player))
+                &&Actual.GetDistanceToFloor()>=0&&Actual.GetDistanceToFloor()<=UCharacterMovementComponent::MAX_FLOOR_DIST+.1
+                &&FMath::Abs(Actual.HitResult.ImpactPoint.Z-(Player.GetActorLocation().Z-Half))<=Step+2.5;
+            static double NextContactLog=0;const double Now=Player.GetWorld()->GetTimeSeconds();
+            if(Now>=NextContactLog)
+            {
+                NextContactLog=Now+2;
+                UE_LOG(LogTemp,Display,TEXT("Pursuit actual support fallback: accepted %d origin %s modeledFloor %.3f metadataHighest %.3f sourceContact %d freshBlocking %d freshWalkable %d freshFloorDist %.3f freshLineDist %.3f lineTrace %d actor %s component %s hitZ %.3f normalZ %.3f stepUp %d; modeled pose unchanged."),
+                    PhysicalSupport,*Player.GetActorLocation().ToString(),C.Floor,InitialMetadataFloor,SourceContact,Actual.bBlockingHit,Actual.IsWalkableFloor(),Actual.FloorDist,Actual.LineDist,Actual.bLineTrace,
+                    *GetNameSafe(Actual.HitResult.GetActor()),*GetNameSafe(Component),Actual.HitResult.ImpactPoint.Z,Actual.HitResult.ImpactNormal.Z,Component&&Component->CanCharacterStepUp(const_cast<ANativeWadPlayer*>(&Player)));
+            }
+        }
+        if(!PhysicalSupport){if(CurrentSupport){InitialReason=TEXT("physical_support");}++RejectedSupport;return false;}
         const bool Clear=!CheckOccupancy||!Player.GetWorld()->OverlapBlockingTestByChannel(FVector(XY,C.Floor+Half+1),FQuat::Identity,ECC_Pawn,Capsule->GetCollisionShape(),Query,Response);
         if(!Clear) { ++BlockedPoses; }return Clear;
     };
     const auto CanConnect=[&](const FCell& A,const FCell& B)
     {
+        if(!WadReviewSegmentAvoidsSectors(Level,A.XY,B.XY,Capsule->GetScaledCapsuleRadius(),AvoidSectors)){return false;}
         double Highest=FMath::Max(A.Floor,B.Floor),LowestCeiling=FMath::Min(A.Ceiling,B.Ceiling),Last=A.Floor;
         const int32 Samples=FMath::Max(4,FMath::CeilToInt(FVector2D::Distance(A.XY,B.XY)/4.0));
         for(int32 I=1;I<=Samples;++I)
@@ -92,7 +154,30 @@ static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlaye
     };
     struct FOpen {FIntPoint Key;double Score;};TArray<FOpen> Open;
     const FIntPoint Start(0,0);auto& First=Cells.Add(Start);First.Valid=Read(Origin,First,false,true);First.Cost=0;First.Parent=Start;
-    if(!First.Valid) { return false; }
+    if(!First.Valid)
+    {
+        static TWeakObjectPtr<const ANativeWadPlayer> LastPlayer;static double NextLog=0;
+        const double Time=Player.GetWorld()->GetTimeSeconds();
+        if(LastPlayer.Get()!=&Player||Time>=NextLog)
+        {
+            LastPlayer=&Player;NextLog=Time+2;FString Footprint;
+            for(int32 Sector:InitialFootprint)
+            {Footprint+=FString::Printf(TEXT(" %d:%.3f/%.3f"),Sector,Level.GetWalkingHeight(Sector),Level.GetSourceMovementCeiling(Sector));}
+            const auto* Movement=Player.GetCharacterMovement();const auto& Floor=Movement->CurrentFloor;
+            UE_LOG(LogTemp,Display,TEXT("Pursuit origin reject: reason %s mode %s origin %s goal %s sector %d metadataHighest %.3f resolvedFloor %.3f ceiling %.3f actualFeet %.3f half %.3f radius %.3f movementMode %d grounded %d floorDist %.3f currentFloor %s/%s hitZ %.3f normalZ %.3f footprint[%s]; probeHits %d closestProbe %s/%s z %.3f dz %.3f normalZ %.3f stepUp %d."),
+                *InitialReason,DirectTo?TEXT("direct"):TEXT("search"),*Player.GetActorLocation().ToString(),*(DirectTo?FVector(*DirectTo,Target.Z):Target).ToString(),InitialSector,InitialMetadataFloor,First.Floor,First.Ceiling,
+                Player.GetActorLocation().Z-Half,Half,Capsule->GetScaledCapsuleRadius(),int32(Movement->MovementMode),Movement->IsMovingOnGround(),Floor.FloorDist,
+                *GetNameSafe(Floor.HitResult.GetActor()),*GetNameSafe(Floor.HitResult.GetComponent()),Floor.HitResult.ImpactPoint.Z,Floor.HitResult.ImpactNormal.Z,*Footprint,
+                ProbeHits,*GetNameSafe(ClosestProbe.GetActor()),*GetNameSafe(ClosestProbe.GetComponent()),ClosestProbe.ImpactPoint.Z,ClosestProbeError==DBL_MAX?-1.0:ClosestProbeError,ClosestProbe.ImpactNormal.Z,
+                ClosestProbe.GetComponent()&&ClosestProbe.GetComponent()->CanCharacterStepUp(const_cast<ANativeWadPlayer*>(&Player)));
+        }
+        return false;
+    }
+    if(DirectTo)
+    {
+        FCell Last;if(!Read(*DirectTo,Last)||!CanConnect(First,Last)){return false;}
+        Out.Add(*DirectTo);return true; // Physical segment validation, not melee arrival.
+    }
     Open.Add({Start,FMath::Max(0.0,FVector2D::Distance(Origin,Goal)-(Reach-10.0))});
     int32 Expanded=0;
     while(!Open.IsEmpty()&&Expanded++<MaxExpanded)
@@ -146,12 +231,19 @@ static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlaye
 }
 
 bool BuildWadCombatPursuitPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
-    const ANativeWadGuardian& Enemy,TArray<FVector2D>& Out)
+    const ANativeWadGuardian& Enemy,TArray<FVector2D>& Out,TConstArrayView<int32> AvoidSectors)
 {
-    return BuildWadReachPath(Level,Player,Enemy,Enemy.GetActorLocation()+FVector(0,0,Enemy.GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.35),78.0,Out);
+    return BuildWadReachPath(Level,Player,Enemy,Enemy.GetActorLocation()+FVector(0,0,Enemy.GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.35),78.0,Out,AvoidSectors);
 }
 bool BuildWadPickupApproachPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
     const ANativeWadPickup& Pickup,TArray<FVector2D>& Out)
 {
     return BuildWadReachPath(Level,Player,Pickup,Pickup.GetActorLocation(),60.0,Out);
+}
+
+bool WadReviewGroundSegmentSafe(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
+    const AActor& IgnoredTarget,FVector2D To,TConstArrayView<int32> AvoidSectors)
+{
+    TArray<FVector2D> Segment;
+    return BuildWadReachPath(Level,Player,IgnoredTarget,Player.GetPawnViewLocation(),78,Segment,AvoidSectors,&To);
 }

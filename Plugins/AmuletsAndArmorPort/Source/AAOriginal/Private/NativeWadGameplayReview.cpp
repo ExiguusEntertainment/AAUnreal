@@ -2893,8 +2893,37 @@ namespace
                     Capsule->GetCollisionShape(),Query,Response);
         }
 
-        bool SafeCampaignCombatMovement(ANativeWadPlayer& Player, const FVector& Target, bool bForward, bool bBack, int32 Strafe) const
+        bool SafeCampaignCombatMovement(ANativeWadPlayer& Player, const FVector& Target, bool bForward, bool bBack, int32 Strafe,TConstArrayView<int32> AvoidSectors={},const AActor* IgnoredTarget=nullptr) const
         {
+            if(!AvoidSectors.IsEmpty())
+            {
+                const TActorIterator<ANativeWadLevel> AvoidLevel(Player.GetWorld());if(!AvoidLevel){return false;}
+                const FVector2D Start(Player.GetActorLocation()),Forward=(FVector2D(Target)-Start).GetSafeNormal();
+                const FVector2D Right(-Forward.Y,Forward.X);
+                const FVector2D Input=Forward*(int32(bForward)-int32(bBack))+Right*Strafe;
+                // A checked waypoint can be a near corner. Do not extend its
+                // input ray past that real turn; test residual momentum too.
+                const double InputDistance=FMath::Min(32.0,FVector2D::Distance(Start,FVector2D(Target)));
+                const double Radius=Player.GetCapsuleComponent()->GetScaledCapsuleRadius();
+                const auto DirectSafe=[&](FVector2D End)
+                {
+                    if(!WadReviewSegmentAvoidsSectors(**AvoidLevel,Start,End,Radius,AvoidSectors)){return false;}
+                    if(Player.GetCharacterMovement()->IsMovingOnGround())
+                    {return WadReviewGroundSegmentSafe(**AvoidLevel,Player,IgnoredTarget?*IgnoredTarget:static_cast<const AActor&>(Player),End,AvoidSectors);}
+                    // Existing flight/falling permits horizontal motion without
+                    // invented ground support; retain actual swept capsule checks.
+                    FCollisionQueryParams Q(SCENE_QUERY_STAT(L12AirPadAvoidance),false,&Player);if(IgnoredTarget){Q.AddIgnoredActor(IgnoredTarget);}
+                    FHitResult Hit;const FVector A=Player.GetActorLocation(),B(End,A.Z);const auto* Capsule=Player.GetCapsuleComponent();
+                    return !Player.GetWorld()->SweepSingleByChannel(Hit,A,B,FQuat::Identity,ECC_Pawn,Capsule->GetCollisionShape(),Q,FCollisionResponseParams(Capsule->GetCollisionResponseToChannels()))
+                        &&!Player.GetWorld()->OverlapBlockingTestByChannel(B,FQuat::Identity,ECC_Pawn,Capsule->GetCollisionShape(),Q,FCollisionResponseParams(Capsule->GetCollisionResponseToChannels()));
+                };
+                if(!Input.IsNearlyZero()&&!DirectSafe(Start+Input.GetSafeNormal()*InputDistance)){return false;}
+                const FVector2D Velocity(Player.GetVelocity());const double Speed=Velocity.Size();
+                const auto* Movement=Player.GetCharacterMovement();
+                const double DriftDistance=Speed*FMath::Max(0.0,double(Player.GetWorld()->GetDeltaSeconds()))
+                    +Speed*Speed/(2*FMath::Max(1.0,double(Movement->GetMaxBrakingDeceleration())));
+                if(!Velocity.IsNearlyZero()&&!DirectSafe(Start+Velocity.GetSafeNormal()*DriftDistance)){return false;}
+            }
             const bool HighArena = CampaignRoute && CampaignRoute->Map == 44 && NextPoint >= 24 && NextPoint <= 29;
             if (!CampaignRoute || (CampaignRoute->Map != 34 && !HighArena)) { return true; }
             if (!Player.GetCharacterMovement()->IsMovingOnGround() && !(HighArena && Player.CanFly())) { return false; }
@@ -7007,26 +7036,6 @@ namespace
 
         bool FightCampaignEncounter(ANativeWadPlayer& Player, ANativeWadGuardian& Boss, bool bHoldPosition = false)
         {
-            if(bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==12)
-            {
-                const double Now=Player.GetWorld()->GetTimeSeconds();
-                const double Delta=L12FocusLast>=0&&Now-L12FocusLast<=1.0?FMath::Max(0.0,Now-L12FocusLast):0.0;
-                L12FocusLast=Now;L12FocusTotal+=Delta;
-                const bool Focus=Boss.GetEncounterName()==TEXT("Exiguus");
-                if(Focus)
-                {
-                    L12FocusBoss+=Delta;L12FocusLost=0;
-                    FHitResult Hit;FCollisionQueryParams Query(SCENE_QUERY_STAT(L12FocusVisibility),true,&Player);
-                    if(FVector::Dist2D(Player.GetActorLocation(),Boss.GetActorLocation())<=77.0
-                        &&(!Player.GetWorld()->LineTraceSingleByChannel(Hit,Player.GetActorLocation(),Boss.GetActorLocation(),ECC_Visibility,Query)||Hit.GetActor()==&Boss))
-                    { L12FocusContact+=Delta; }
-                }
-                else { L12FocusLost+=Delta;L12FocusLongestLost=FMath::Max(L12FocusLongestLost,L12FocusLost); }
-                int32 Live=0;for(TActorIterator<ANativeWadGuardian> It(Player.GetWorld());It;++It)
-                { if(!It->IsHidden()&&!It->IsDefeated()&&(It->GetSourceType()==1025||It->GetSourceType()==1033||It->GetEncounterName().Contains(TEXT("Skeleton")))) { ++Live; } }
-                L12FocusPeakSkeletons=FMath::Max(L12FocusPeakSkeletons,Live);
-            }
-
             if(bNamedCampaign&&bCampaignWalkAction&&!Boss.IsDefeated()&&!Boss.IsHidden())
             {RecordCampaignWalkCombat(Player);}
             if (Boss.IsDefeated() || Boss.IsHidden())
@@ -7093,7 +7102,14 @@ namespace
                     return false;
                 }
             }
-            if (!bFightingForeground && !Boss.IsDefeated())
+            // Required L12 boss strategy: keep looking/moving toward live Exiguus.
+            // A summon crossing the weapon ray remains a real collider and can
+            // receive ordinary melee hits, but must not replace the pursuit goal.
+            // The checked pursuit keeps all other living actors in its physical
+            // sweeps and strike sight tests, and still avoids the active return pad.
+            const bool KeepL12BossFocus=bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==12
+                &&Boss.GetEncounterName()==TEXT("Exiguus")&&!Boss.IsDefeated();
+            if (!bFightingForeground && !Boss.IsDefeated() && !KeepL12BossFocus)
             {
                 const FVector Start = Player.GetPawnViewLocation();
                 FHitResult Hit;
@@ -7129,6 +7145,29 @@ namespace
                     return false;
                 }
             }
+            // Account for the final selected encounter, after any foreground
+            // recursion. Otherwise the outer boss is credited for an entire
+            // frame whose actual input was spent pursuing an inner summon.
+            if(bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==12)
+            {
+                const double Now=Player.GetWorld()->GetTimeSeconds();
+                const double Delta=L12FocusLast>=0&&Now-L12FocusLast<=1.0?FMath::Max(0.0,Now-L12FocusLast):0.0;
+                L12FocusLast=Now;L12FocusTotal+=Delta;
+                const bool Focus=Boss.GetEncounterName()==TEXT("Exiguus");
+                if(Focus)
+                {
+                    L12FocusBoss+=Delta;L12FocusLost=0;
+                    FHitResult Hit;FCollisionQueryParams Query(SCENE_QUERY_STAT(L12FocusVisibility),true,&Player);
+                    if(FVector::Dist2D(Player.GetActorLocation(),Boss.GetActorLocation())<=77.0
+                        &&(!Player.GetWorld()->LineTraceSingleByChannel(Hit,Player.GetActorLocation(),Boss.GetActorLocation(),ECC_Visibility,Query)||Hit.GetActor()==&Boss))
+                    { L12FocusContact+=Delta; }
+                }
+                else { L12FocusLost+=Delta;L12FocusLongestLost=FMath::Max(L12FocusLongestLost,L12FocusLost); }
+                int32 Live=0;for(TActorIterator<ANativeWadGuardian> It(Player.GetWorld());It;++It)
+                { if(!It->IsHidden()&&!It->IsDefeated()&&(It->GetSourceType()==1025||It->GetSourceType()==1033||It->GetEncounterName().Contains(TEXT("Skeleton")))) { ++Live; } }
+                L12FocusPeakSkeletons=FMath::Max(L12FocusPeakSkeletons,Live);
+            }
+
             int32 Strafe = 0;
             const double Distance = FVector::Dist2D(Player.GetActorLocation(), Target);
             if ((bNamedCampaign && Distance > 180.0) || (CampaignRoute && ((CampaignRoute->Map == 73 || CampaignRoute->Map == 61)
@@ -7296,6 +7335,9 @@ namespace
                 : bNamedMeleeKite ? 84.0 : bL70MeleeArcher ? 54.0 : bLegionaryOrArcher || bShadow ? 74.0 : bSkeleton ? 64.0 : 54.0;
             bool bAdvance = bBossDodgeAdvance || (!bBossSideStep && !(Strafe != 0 && !bL70ArcherDodgeAdvance && !bNamedDodgeAdvance)
                 && !bBack && (Distance > Reach || bL70ArcherDodgeAdvance || bNamedDodgeAdvance));
+            const int32 L12ReturnPadSector=13;
+            const bool AvoidLiveL12Pad=bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==12&&bExiguus&&!Boss.IsDefeated();
+            const TConstArrayView<int32> CombatAvoidSectors=AvoidLiveL12Pad?MakeArrayView(&L12ReturnPadSector,1):TConstArrayView<int32>();
             TOptional<FVector2D> L12PursuitGoal;
             if(bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==12&&bExiguus&&CombatLevel&&!bHoldPosition
                 &&Player.GetCharacterMovement()->IsMovingOnGround()&&!Player.CanFly()
@@ -7305,7 +7347,7 @@ namespace
                 const double Time=Player.GetWorld()->GetTimeSeconds();
                 if(Time>=L12PursuitReplanAt||FVector2D::DistSquared(L12PursuitEnemy,FVector2D(Target))>FMath::Square(32.0))
                 {
-                    BuildWadCombatPursuitPath(**CombatLevel,Player,Boss,L12PursuitPath);
+                    BuildWadCombatPursuitPath(**CombatLevel,Player,Boss,L12PursuitPath,CombatAvoidSectors);
                     L12PursuitEnemy=FVector2D(Target);L12PursuitReplanAt=Time+1.0;
                     if(!L12PursuitPath.IsEmpty())
                     { UE_LOG(LogTemp,Display,TEXT("L12 pursuit follows %d checked walking points around the blocked melee line, next %s."),L12PursuitPath.Num(),*L12PursuitPath[0].ToString()); }
@@ -7315,6 +7357,10 @@ namespace
                 if(!L12PursuitPath.IsEmpty()) { L12PursuitGoal=L12PursuitPath[0];bAdvance=true;bBack=false;Strafe=0; }
             }
             else { L12PursuitPath.Reset();L12PursuitReplanAt=0; }
+            // Outside bounded grounded A* admission (e.g. distant approach or
+            // existing flight), original input may proceed only through the
+            // shared footprint AND actual physical segment checks below.
+
             if(bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==73)
             {
                 const FVector2D Forward=(FVector2D(Target)-FVector2D(Player.GetActorLocation())).GetSafeNormal();
@@ -7352,18 +7398,29 @@ namespace
             }
             TOptional<double> L34FallVelocity;
             if (CampaignRoute && (CampaignRoute->Map == 34 || (CampaignRoute->Map == 44 && NextPoint >= 24 && NextPoint <= 29))
-                && !SafeCampaignCombatMovement(Player, Target, bAdvance, bBack, Strafe))
+                && !SafeCampaignCombatMovement(Player, L12PursuitGoal.IsSet()?FVector(L12PursuitGoal.GetValue(),Target.Z):Target, bAdvance, bBack, Strafe,CombatAvoidSectors,&Boss))
             {
                 // A checked tangent can remain open when retreat reaches
                 // the arena edge. Unsafe existing drift still forces a brake.
                 for (const int32 Sign : {-1, 1})
                 {
-                    if (SafeCampaignCombatMovement(Player, Target, false, false, Sign))
+                    if (SafeCampaignCombatMovement(Player, L12PursuitGoal.IsSet()?FVector(L12PursuitGoal.GetValue(),Target.Z):Target, false, false, Sign,CombatAvoidSectors,&Boss))
                     { bAdvance = false; bBack = false; Strafe = Sign; break; }
                 }
             }
-            if (!SafeCampaignCombatMovement(Player, Target, bAdvance, bBack, Strafe))
+            if (!SafeCampaignCombatMovement(Player, L12PursuitGoal.IsSet()?FVector(L12PursuitGoal.GetValue(),Target.Z):Target, bAdvance, bBack, Strafe,CombatAvoidSectors,&Boss))
             {
+                FString RejectedMotion;
+                if(AvoidLiveL12Pad)
+                {
+                    const auto* PC=Player.GetController<APlayerController>();const auto* Movement=Player.GetCharacterMovement();
+                    RejectedMotion=FString::Printf(TEXT("position %s velocity %s acceleration %s pending %s requested forward%d back%d strafe%d waypoint %s path%d actualKeys W%d A%d S%d D%d maxSpeed %.3f braking %.3f dt %.5f"),
+                        *Player.GetActorLocation().ToString(),*Player.GetVelocity().ToString(),*Movement->GetCurrentAcceleration().ToString(),*Player.GetPendingMovementInputVector().ToString(),
+                        bAdvance,bBack,Strafe,L12PursuitGoal.IsSet()?*L12PursuitGoal.GetValue().ToString():TEXT("none"),L12PursuitPath.Num(),
+                        PC&&PC->IsInputKeyDown(EKeys::W),PC&&PC->IsInputKeyDown(EKeys::A),PC&&PC->IsInputKeyDown(EKeys::S),PC&&PC->IsInputKeyDown(EKeys::D),
+                        Movement->GetMaxSpeed(),Movement->GetMaxBrakingDeceleration(),Player.GetWorld()->GetDeltaSeconds());
+                    L12PursuitGoal.Reset();L12PursuitPath.Reset();L12PursuitReplanAt=Player.GetWorld()->GetTimeSeconds()+.2;
+                }
                 const double VerticalVelocity = Player.GetVelocity().Z;
                 L34FallVelocity = VerticalVelocity;
                 Strafe = 0;
@@ -7379,6 +7436,7 @@ namespace
                 {
                     UE_LOG(LogTemp, Display, TEXT("L%d combat holds at %s: combined movement or drift lacks safe support/headroom; continuing normal attacks and healing."),
                         CampaignRoute->Map, *Player.GetActorLocation().ToCompactString());
+                    if(AvoidLiveL12Pad){UE_LOG(LogTemp,Display,TEXT("L12 pre-brake rejected motion: %s"),*RejectedMotion);}
                     L34UnsafeCombatLogAt = Player.GetWorld()->GetTimeSeconds() + 5.0;
                 }
             }

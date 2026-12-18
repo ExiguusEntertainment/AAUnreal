@@ -1,0 +1,20 @@
+{
+  "complete": true,
+  "passed": true,
+  "success": 2,
+  "failure": 0,
+  "native_crash": false,
+  "log_sha256": "bf14bf9eb7bb8a72f33c58fc2895b782c7407821ef9ae5a985d544f0a253f841",
+  "tests": [
+    {
+      "result": "Success",
+      "name": "PursuitActualL12ThinRiserSupport",
+      "path": "AAOriginal.WAD.Campaign.PursuitActualL12ThinRiserSupport"
+    },
+    {
+      "result": "Success",
+      "name": "PursuitActualRoundedRiserSupport",
+      "path": "AAOriginal.WAD.Campaign.PursuitActualRoundedRiserSupport"
+    }
+  ]
+}

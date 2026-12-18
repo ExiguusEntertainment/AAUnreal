@@ -1,0 +1,6 @@
+{
+    "controlledStop":  true,
+    "pid":  46536,
+    "utc":  "2026-12-18T09:54:30.3109940Z",
+    "reason":  "Focus preserved, boss2793HP, but fresh real native floor at-568 is excluded by center footprint metadata sector22floor-600. Stopped sustained diagnostic hold to inspect exact physical contact, not a completed fight."
+}

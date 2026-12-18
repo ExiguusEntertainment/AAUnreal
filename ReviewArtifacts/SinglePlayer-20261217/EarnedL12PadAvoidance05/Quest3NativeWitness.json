@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "Earned L12 replay and Q3 Town return, not fresh Shipping acceptance",
+  "bossDefeatedBeforeNormalReturnPad": true,
+  "quest": 3,
+  "rewardGold": 50,
+  "rewardExperience": 0,
+  "sourceSavesPreserved": true,
+  "newTown3Sha256": "6fd07f9f8e963a26e9812834629f205c239be0b8da794df2bef1ff6bc6a0df71",
+  "nativeLogSha256": "0cabc9b37c4c9d5e6eb87eff51aad2008be55eca8734886241b0a83960038129"
+}

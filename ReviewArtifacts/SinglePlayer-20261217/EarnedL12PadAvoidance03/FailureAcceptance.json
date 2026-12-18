@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "reason": "Actual player death at L12 boss action; foreground target recursion displaced boss focus",
+  "padActivated": false,
+  "lastObservedExiguusHealth": 5690,
+  "electricSkeletonKillsAfterLastBossSample": 7,
+  "semanticFailureDespiteExit0": true,
+  "originalSavesPreserved": true,
+  "logSha256": "57da08acc30332fbda1db90b4c95d283036a709c1706afeec55e1fbf62251ff8"
+}

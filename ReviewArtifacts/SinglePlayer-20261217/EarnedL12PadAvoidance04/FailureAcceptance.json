@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "controlledStop": true,
+  "bossHealth": 2793,
+  "foregroundSkeletonCombatSamples": 0,
+  "padActivated": false,
+  "actualWalkableNativeRiserFloor": -568,
+  "centerSectorFloor": -600,
+  "scope": "Earned L12 diagnostic; focused pursuit improved, current physical thin-riser support excluded by source-footprint filter",
+  "originalSavesPreserved": true
+}
