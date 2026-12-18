@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": "Earned Town5 preparation and actual Q6 return, not a fresh Shipping campaign",
+  "quest": 6,
+  "rewardGold": 100,
+  "rewardExperience": 350000,
+  "fundingQuest1Returns": 1,
+  "town6Sha256": "89b13d5395097b70b63b2a443d8fe520095ebbe6ec6426ce4ad0a208d0656f30",
+  "sourceSavesPreserved": true
+}
