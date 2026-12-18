@@ -1,0 +1,13 @@
+{
+  "failed": true,
+  "scope": "Fresh Editor Priest preflight; no completed quest or Shipping campaign claim",
+  "point": 91,
+  "jugurthaDefeated": true,
+  "journalCount": 0,
+  "originalProfileUnchanged": true,
+  "sha256": {
+    "Saved\\Logs\\SinglePlayer-20261217-LogicalFresh03ShippingRehearsal.log": "5878d1d928956085550187dd887a1bed3e7e1412f786485dae4c6432d1437181",
+    "Saved\\Loop13-SinglePlayer-LogicalFresh03ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav": "ab4c6ffc50fe7ffcd0bc79c69604bee50b7973fd28197d4c8dc8d0d636e87292",
+    "Saved\\Loop13-SinglePlayer-LogicalFresh03ShippingRehearsal\\Saved\\LogicalCampaignViewport.json": "47fb28d8e0c464406ee4f42dc32ba745c5c65443438f4d080478643262ddc9cc"
+  }
+}

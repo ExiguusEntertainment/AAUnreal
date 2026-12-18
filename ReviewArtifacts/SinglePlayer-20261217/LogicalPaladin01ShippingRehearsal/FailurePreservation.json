@@ -1,0 +1,12 @@
+{
+  "failed": true,
+  "point": 67,
+  "scope": "Fresh Editor Paladin preflight, not Shipping campaign proof",
+  "failure": "Opened timed-door broad capsule assertion hit a blocker; type not yet identified",
+  "originalProfileUnchanged": true,
+  "sha256": {
+    "Saved\\Loop13-SinglePlayer-LogicalPaladin01ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav": "72befb84ed85c2cdd1194043f0f4c4bce269b1bd248a7f5fb05437b7c751466e",
+    "Saved\\Loop13-SinglePlayer-LogicalPaladin01ShippingRehearsal\\Saved\\LogicalCampaignViewport.json": "14eafe9e0cfa470ae7079d7b6d7e88c2c8b998f7d6daba48e03aaf7e930fdf02",
+    "Saved\\Logs\\SinglePlayer-20261217-LogicalPaladin01ShippingRehearsal.log": "257106a00845ee745b0baeb3e87f04071cc2c8c83b64607dd031c03efd943423"
+  }
+}

@@ -1,3 +1,4 @@
+#include "NativeWadGeometryReview.h"
 #include "NativeWadLogicalCampaignViewport.h"
 #include "NativeWadReviewMovementDiagnostics.h"
 #include "NativeWadGateObservation.h"
@@ -3232,8 +3233,10 @@ namespace
                     { return Finish(&Player,TEXT("the physically accessible optional Jugurtha mace approach stalled")); }
                     if (FVector::DistSquared(Player.GetPawnViewLocation(),Item->GetActorLocation())<FMath::Square(60.0))
                     {
+                        Stop(Player);
+                        if(!AimReviewAtVisiblePickupPixel(Player,**Item)){RiverProgressTime=FPlatformTime::Seconds();return true;}
                         if (++PaladinMacePickupAttempts>12) { return Finish(&Player,TEXT("could not collect Jugurtha's actual dropped electrical mace through E")); }
-                        Stop(Player);Aim(Player,Item->GetActorLocation());Press(Player,EKeys::E);
+                        Press(Player,EKeys::E);
                         UE_LOG(LogTemp,Display,TEXT("Paladin ordinary E pickup attempt for Jugurtha's earned Mace of Electricity, attempt %d."),PaladinMacePickupAttempts);
                     }
                     else { WalkTo(Player,FVector2D(Item->GetActorLocation()),24.0); }
@@ -3290,7 +3293,7 @@ namespace
                         for (TActorIterator<ANativeWadPickup> Item(&Current);Item;++Item)
                         {
                             if (Item->GetItemType()==Supply&&FVector2D(Item->GetActorLocation()).Equals(Cache[PaladinExitCacheStep],1.0))
-                            { Aim(Player,Item->GetActorLocation());Press(Player,EKeys::E);break; }
+                            { if(AimReviewAtVisiblePickupPixel(Player,**Item)){Press(Player,EKeys::E);}break; }
                         }
                         CampaignNextUseTime=Current.GetTimeSeconds()+0.4;
                     }
@@ -3357,7 +3360,7 @@ namespace
                         for (TActorIterator<ANativeWadPickup> Item(&Current);Item;++Item)
                         {
                             if (Item->GetItemType()==801&&FVector2D(Item->GetActorLocation()).Equals({-1212,1970},1.0))
-                            { Aim(Player,Item->GetActorLocation());Press(Player,EKeys::E);break; }
+                            { if(AimReviewAtVisiblePickupPixel(Player,**Item)){Press(Player,EKeys::E);}break; }
                         }
                         CampaignNextUseTime=Current.GetTimeSeconds()+0.4;
                     }
@@ -3413,7 +3416,7 @@ namespace
                     for (TActorIterator<ANativeWadPickup> Item(&Current);Item;++Item)
                     {
                         if (Item->GetItemType()==807 && FVector2D(Item->GetActorLocation()).Equals({-1604,2064},1.0))
-                        { Aim(Player,Item->GetActorLocation());Press(Player,EKeys::E);break; }
+                        { if(AimReviewAtVisiblePickupPixel(Player,**Item)){Press(Player,EKeys::E);}break; }
                     }
                 }
                 else if (WalkTo(Player,Detour[PaladinJournalSupplyStep],3.0))
@@ -3682,7 +3685,9 @@ namespace
                         { Book = *Item; break; }
                     }
                     if (!Book) { return Finish(&Player, TEXT("the L22 route lost the authored Journal pickup")); }
-                    Aim(Player, Book->GetActorLocation());
+                    // Wait for the actual camera/source-pixel selection before
+                    // the one-shot Use; a rotation change takes a camera frame.
+                    if (!AimReviewAtVisiblePickupPixel(Player, *Book)) { break; }
                     Press(Player, EKeys::E);
                     bTrailActionPressed = true;
                 }
@@ -11180,7 +11185,7 @@ namespace
                     for (TActorIterator<ANativeWadPickup> Item(&Current);Item;++Item)
                     {
                         if (Item->GetItemType()==313 && FVector2D(Item->GetActorLocation()).Equals({240,1328},1.0))
-                        { Aim(Player,Item->GetActorLocation());Press(Player,EKeys::E);break; }
+                        { if(AimReviewAtVisiblePickupPixel(Player,**Item)){Press(Player,EKeys::E);}break; }
                     }
                     return true;
                 }
@@ -12738,10 +12743,13 @@ namespace
 
         bool TimedDoorBlocks(UWorld& World, ANativeWadPlayer& Player)
         {
-            FHitResult Hit;
-            const FCollisionQueryParams Query(SCENE_QUERY_STAT(ReviewWadTimedDoor), true, &Player);
-            return World.SweepSingleByChannel(Hit, FVector(8,1072,31), FVector(8,1008,31), FQuat::Identity, ECC_Pawn,
-                FCollisionShape::MakeCapsule(ANativeWadPlayer::CapsuleRadius, ANativeWadPlayer::CapsuleHalfHeight), Query);
+            const TActorIterator<ANativeWadLevel> Level(&World);
+            if(!Level){return true;} // Missing source geometry cannot prove an open door.
+            FHitResult Hit;const bool Blocked=NativeWadGeometryReview::Blocks(**Level,FVector(8,1072,31),FVector(8,1008,31),
+                FCollisionShape::MakeCapsule(ANativeWadPlayer::CapsuleRadius,ANativeWadPlayer::CapsuleHalfHeight),&Hit);
+            UE_LOG(LogTemp,Display,TEXT("Timed door geometry probe: blocked %d actor %s component %s impact %s; unrelated object actors excluded from this geometry assertion only."),
+                Blocked,*GetNameSafe(Hit.GetActor()),*GetNameSafe(Hit.GetComponent()),*Hit.ImpactPoint.ToCompactString());
+            return Blocked;
         }
 
         bool KeepTempleManaReserve(const ANativeWadPlayer& Player) const
@@ -14595,7 +14603,7 @@ namespace
                     for (TActorIterator<ANativeWadPickup> Item(&Current);Item;++Item)
                     {
                         if (Item->GetItemType()==Step.Sector && FVector2D(Item->GetActorLocation()).Equals(FVector2D(Step.Target),1.0))
-                        { Aim(Player,Item->GetActorLocation());Press(Player,EKeys::E);break; }
+                        { if(AimReviewAtVisiblePickupPixel(Player,**Item)){Press(Player,EKeys::E);}break; }
                     }
                     CampaignNextUseTime=Current.GetTimeSeconds()+0.4;
                 }
@@ -19385,7 +19393,9 @@ namespace
                 {return SurvivalFailure.IsEmpty()?true:Finish(&Player,*SurvivalFailure);}
                 if(NearbyDrop)
                 {
-                    Stop(Player);Aim(Player,NearbyDrop->GetActorLocation());Press(Player,EKeys::E);
+                    Stop(Player);
+                    if(!AimReviewAtVisiblePickupPixel(Player,*NearbyDrop)){return true;}
+                    Press(Player,EKeys::E);
                     RetryLootNextUse.Add(NearbyDrop,Current.GetTimeSeconds()+0.75);
                     UE_LOG(LogTemp,Display,TEXT("Recovery requests normal E for actual nearby drop %s at %.1f units; breadcrumb %d/%d and original route point %d unchanged."),
                         *NearbyDrop->GetActorNameOrLabel(),FMath::Sqrt(NearestDrop),RetryTrailIndex,RetryGroundTrail.Num(),NextPoint);
@@ -19432,7 +19442,8 @@ namespace
                     if(!Drop||!Drop->IsAvailable()){++RetryDropIndex;return true;}
                     if(FVector::Dist2D(Player.GetActorLocation(),Drop->GetActorLocation())>42.0)
                     {WalkTo(Player,FVector2D(Drop->GetActorLocation()),20.0);return true;}
-                    Aim(Player,Drop->GetActorLocation());Press(Player,EKeys::E);return true;
+                    if(AimReviewAtVisiblePickupPixel(Player,*Drop)){Press(Player,EKeys::E);}
+                    return true;
                 }
                 TArray<FWadCarriedObjectData> Remaining=RetryBeforeObjects;
                 for(int32 I=0;I<Player.GetCarriedItems().Num();++I)
@@ -19681,6 +19692,22 @@ namespace
                     ||Player->GetCharacterSlot()!=0)
                 { return Finish(Player,TEXT("named ravine continuation lost its actual saved character")); }
                 RecordTownCharacter(*Player);bNamedRavineResume=false;
+                if (FParse::Param(FCommandLine::Get(),TEXT("WadReviewL22JournalApproachResume")))
+                {
+                    const TActorIterator<ANativeWadLevel> Level(Current);FVector2D Passage;
+                    const auto* Travel=Player->GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
+                    int32 Journal=INDEX_NONE;
+                    for(int32 I=0;I<UE_ARRAY_COUNT(L22TownRoute);++I)
+                    {if(L22TownRoute[I].Action==EL22Action::Journal){Journal=I;break;}}
+                    if(!Level||!Travel||Travel->Quest.Active!=0||Journal==INDEX_NONE
+                        ||Player->GetItemCount(NativeWadRules::JugurthaJournal)!=0
+                        ||FVector2D::Distance(FVector2D(Player->GetActorLocation()),FVector2D(L22TownRoute[Journal].Target))>64.0
+                        ||!Level->GetSectorSurfaceHeights(15,Passage)
+                        ||!FMath::IsNearlyEqual(Passage.Y,100.0,0.01))
+                    {return Finish(Player,TEXT("Journal pickup continuation requires the actual earned table approach and opened passage"));}
+                    NextPoint=Journal;bTrailActionPressed=false;RiverProgressTime=FPlatformTime::Seconds();
+                    UE_LOG(LogTemp,Display,TEXT("Resumed earned Journal table approach at point %d; normal pickup and return input only, no world/resources changed. Not fresh campaign proof."),Journal);
+                }
                 if (FString(Current->URL.GetOption(TEXT("WadLoad="),TEXT("")))==TEXT("NativeWadPaladinL22JugurthaApproach"))
                 {
                     if (!bPaladin||!Current->GetMapName().EndsWith(TEXT("L22"))||Player->GetItemCount(NativeWadRules::JugurthaJournal)!=0)
@@ -20339,6 +20366,13 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
             || FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadCampaignFailureReview")) { return false; }
     }
     const bool bL22RecoveryDiagnostic=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL22Recovery"));
+    if(FParse::Param(FCommandLine::Get(),TEXT("WadReviewL22JournalApproachResume")))
+    {
+        FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
+        if(Mode!=TEXT("namedquestl22")||!World||!World->GetMapName().EndsWith(TEXT("L22"))
+            ||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13-"))
+            ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadCampaignFailureReview")){return false;}
+    }
     if(bL22RecoveryDiagnostic)
     {
         FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);

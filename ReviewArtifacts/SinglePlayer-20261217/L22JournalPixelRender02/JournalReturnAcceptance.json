@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "scope": "Earned failed-checkpoint L22 table approach, normal Journal pickup and remaining return to Town Hall; not a fresh campaign",
+  "normalPickup": true,
+  "quest0Completed": true,
+  "originalSavesUnchanged": true,
+  "wholeFreshCampaign": false,
+  "logSha256": "048085547f801d30996b1a93843753e79dc9b086f564bacc7cfc2a7f637d643f"
+}

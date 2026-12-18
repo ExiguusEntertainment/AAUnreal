@@ -1673,3 +1673,19 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-18 - Additional Editor campaign diagnostic LogicalFresh03ShippingRehearsal: 1 unique maps / 1 visits, last L30, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
 
 2026-12-18 - Full WAD regression PickupSelectionRegression01 passed all 417 tests with a complete native queue and no crash. Preserved the newly generated class-matrix report under this test identity and restored the previously committed historical report. Editor27 source/module inputs and build log recorded. Fresh Editor campaign preflight is active before the next coherent Shipping build.
+
+2026-12-18 - Additional Editor campaign diagnostic LogicalFresh03ShippingRehearsal: 2 unique maps / 2 visits, last L301, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Additional Editor campaign diagnostic LogicalFresh03ShippingRehearsal: 4 unique maps / 4 visits, last L31, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Additional Editor campaign diagnostic LogicalFresh03ShippingRehearsal: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Additional Editor campaign diagnostic LogicalPaladin01ShippingRehearsal: 1 unique maps / 1 visits, last L30, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Editor Paladin preflight LogicalPaladin01ShippingRehearsal stopped at L30 point 67: source doors 165/166/168 each reached Z 120, but the fixed broad capsule probe still hit a blocker. Preserved normal failure save, actual log and logical viewport lifecycle report; no defeat. Investigating actual saved blocker before changing the geometry assertion. This is not a completed or accepted Shipping campaign.
+
+2026-12-18 - Editor Priest preflight LogicalFresh03ShippingRehearsal cleared L30/L301/L531/L31, defeated Jugurtha in L22, then stopped at Journal step 91 with no defeats. Preserved earned failure save/log/lifecycle. Its separate Journal pickup sends one E immediately after setting camera rotation; replacing that with actual source-pixel confirmation before Use. Preparing a guarded earned table-approach replay, with no world or resource mutations and no fresh-campaign claim.
+
+2026-12-18 - Editor28/29 builds passed; all ten focused review tests passed, including physical geometry isolation with a nearer Pawn, raised/closed ceiling and farther native wall. L22JournalPixelRender02 collected Journal 957 with normal E, completed the remaining route and Town Hall turn-in (XP 42677, wallet 1116). All original earned saves unchanged. Initial replay guard mistakenly required nonserialized diagnostic ScriptBlockCounts; corrected to saved physical passage/position/quest/item preconditions. This earned continuation is not a fresh full campaign. Applied the same source-pixel-before-E camera check to eight audited alternate campaign/supply/death-recovery pickup sites; Editor30 is compiling before final regression and RC06 packaging.
+
+2026-12-18 - Editor30 combined review build and all 418 WAD regression tests passed, complete queue, zero failures/crashes. Archived exact module/source inputs, new class lifecycle report, actual failed profiles and rendered Journal return. Committing/pushing this verified camera/door-query milestone before RC06 packaging. Complete fresh Shipping Priest and Paladin campaigns still open; no installer installation/publication.

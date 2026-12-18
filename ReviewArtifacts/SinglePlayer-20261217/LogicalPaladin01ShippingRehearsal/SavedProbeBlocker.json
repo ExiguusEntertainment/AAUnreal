@@ -1,0 +1,60 @@
+{
+  "scope": "Read-only tagged saved encounter plus original source provenance. Snapshot proximity supports NPC contamination of fixed all-actor probe; no live sweep hit identity was recorded and no runtime query was executed by this lane.",
+  "save": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-SinglePlayer-LogicalPaladin01ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+  "save_sha256": "72befb84ed85c2cdd1194043f0f4c4bce269b1bd248a7f5fb05437b7c751466e",
+  "source_map": "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L30.MAP",
+  "source_map_sha256": "c420372cdce64489b1dc165a99c3f312ed88b80dca86a89d9f4ddf6e4bae4a1e",
+  "source_object_table_sha256": "5ab352047008ebc2271423103f0ca07c722d8668f67bcce541b235a4684b2af0",
+  "saved_actor": {
+    "checkpoint_key": "WAD Creature Thing 454",
+    "health": 243,
+    "position": [
+      -19.626821718264615,
+      1075.4842847578716,
+      33.563708301629035
+    ],
+    "transform_property_offset": 61328,
+    "translation_value_offset": 61529,
+    "health_value_offset": 61705
+  },
+  "source_thing": {
+    "index": 454,
+    "x": 164,
+    "y": 624,
+    "angle": 3,
+    "full_type": 1019,
+    "flags": 0,
+    "identity": "Druid"
+  },
+  "source_descriptor": {
+    "resource": "druid/druid.res",
+    "header": "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Resources\\ArtFinal\\OBJS\\druid\\druid.INF",
+    "header_sha256": "e4adbe217936d0a8be6ad91bddc5caad786626f52cc824bceb16190846bab6b2",
+    "radius": 20,
+    "object_attributes": 0,
+    "move_attributes": 0
+  },
+  "probe": {
+    "start": [
+      8,
+      1072,
+      31
+    ],
+    "end": [
+      8,
+      1008,
+      31
+    ],
+    "player_radius": 10,
+    "player_half_height": 27,
+    "radii_basis": "Player native declared constants and Druid original INF radius; radii are not serialized live-query measurements.",
+    "horizontal_distance_to_start": 27.84567324606668,
+    "combined_expected_radius": 30,
+    "horizontal_overlap_depth": 2.1543267539333186,
+    "vertical_center_difference": 2.5637083016290347,
+    "saved_npc_in_expected_capsule_start_volume": true
+  },
+  "live_query_executed": false,
+  "live_blocker_identity_recorded": false,
+  "original_save_unchanged": true
+}

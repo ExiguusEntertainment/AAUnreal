@@ -1,0 +1,69 @@
+﻿{
+    "pid":  42468,
+    "startedUtc":  "2026-12-18T07:35:23.4888654Z",
+    "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-L22JournalPixelRender01-ShippingRehearsal",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "/Game/Maps/L22?WadLoad=NativeWadCampaignFailureReview",
+                      "-game",
+                      "-unattended",
+                      "-NoEOS",
+                      "-nosound",
+                      "-NoZenAutoLaunch",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-benchmark",
+                      "-UseFixedTimeStep",
+                      "-FPS=60",
+                      "-ResX=640",
+                      "-ResY=400",
+                      "-WadReviewLogicalTownViewport",
+                      "-WadReviewL22JournalApproachResume",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-L22JournalPixelRender01-ShippingRehearsal",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/SinglePlayer-20261217-L22JournalPixelRender01.log",
+                      "-TestExit=Native WAD port review finished",
+                      "-ExecCmds=t.MaxFPS 0,AA.ExportNativeWadPortReview namedquestl22 F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/L22JournalPixelRender01/Review.png 512",
+                      "-RenderOffscreen",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "originalSaveHashes":  [
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-SinglePlayer-LogicalFresh03ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+                                   "Hash":  "AB4C6FFC50FE7FFCD0BC79C69604BEE50B7973FD28197D4C8DC8D0D636E87292"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-SinglePlayer-LogicalFresh03ShippingRehearsal\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+                                   "Hash":  "AB4C6FFC50FE7FFCD0BC79C69604BEE50B7973FD28197D4C8DC8D0D636E87292"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-SinglePlayer-LogicalFresh03ShippingRehearsal\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+                                   "Hash":  "7FD1F1AD9FEC7E8F88DBC583D1314B304F921FC6480EF0030EA408074AE5A46D"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-SinglePlayer-LogicalFresh03ShippingRehearsal\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+                                   "Hash":  "7D25955D57C92BAEAE9F4BB7FDCD015EFC533AB0126B2091D139EFDFB080EAEF"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-SinglePlayer-LogicalFresh03ShippingRehearsal\\Saved\\SaveGames\\NativeWadDoorReview.sav",
+                                   "Hash":  "BEECB9F3444FF5A67B5CF23CC78EAA6E99D5B8F5547383634148A7B595BEFAE3"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-SinglePlayer-LogicalFresh03ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+                                   "Hash":  "BD6B8BE2E9AB8CA2D8C52AA98F9C96C11800F7F64CD057B3DA4D9FB6DFD4CC4D"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-SinglePlayer-LogicalFresh03ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+                                   "Hash":  "2BF9681326A279EC7D1140675078DE57EF042B772C6C11118B97E89062F0AE77"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-SinglePlayer-LogicalFresh03ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL531Review.sav",
+                                   "Hash":  "C3040B7052BD5778B8FF50CF92C8102930EC2808CF5720D66DEA7FDFE7B0FFDF"
+                               }
+                           ],
+    "scope":  "Bounded earned L22 Journal table approach; normal pickup/return input, no resources granted. Not fresh campaign proof.",
+    "logical":  false,
+    "moduleSha256":  "E41851F7D85FF5721260B2F55BAE7A0CCB68B0F4539AD663C88FAABB2DA6622A"
+}
