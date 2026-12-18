@@ -1,0 +1,12 @@
+{
+  "failed": true,
+  "scope": "Earned quest3 preflight; normal L12 return teleport during live boss pursuit, no death/revival",
+  "map": 12,
+  "point": 103,
+  "bossHealth": 815,
+  "originalSavesUnchanged": true,
+  "sha256": {
+    "NativeWadCampaignFailureReview.sav": "4f1b0afd212379e8d0b710025acb5f96c0018d335e9081fc14d131648e91f870",
+    "NativeWadCampaignL12Review.sav": "a66ef191cd8ca63f04dc5b38e9e92b868aac1b646302c78487c18b8656595057"
+  }
+}

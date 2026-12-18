@@ -1,0 +1,31 @@
+{
+    "pid":  38948,
+    "startedUtc":  "2026-12-18T08:45:22.2877752Z",
+    "kind":  "Automation",
+    "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-CrusherPhaseRegression01",
+    "executable":  "M:/Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "-unattended",
+                      "-NoEOS",
+                      "-nosound",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-FORCELOGFLUSH",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/HalfBacklogAutomation-SinglePlayer-20261217-CrusherPhaseRegression01",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/SinglePlayer-20261217-CrusherPhaseRegression01.log",
+                      "/Game/Maps/WadTown",
+                      "-TestExit=Automation Test Queue Empty",
+                      "-ExecCmds=Automation RunTests AAOriginal.WAD.Review",
+                      "-nullrhi",
+                      "-NoZenAutoLaunch",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "sourceCommit":  "1bfece259a4f8bde3fdc585c294417c962b5376b",
+    "moduleSha256":  "E6A565C56C05D0D65C93612B661050A305B90289C421C315A84FEC0922F41947",
+    "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/SinglePlayer-20261217-CrusherPhaseRegression01.log",
+    "scope":  "Explicit isolated native automation, asset commandlet or controlled fixture; not an earned campaign unless separately specified."
+}

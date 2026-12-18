@@ -1,4 +1,5 @@
 #include "NativeWadGeometryReview.h"
+#include "NativeWadTriggerRetreatReview.h"
 #include "NativeWadLogicalCampaignViewport.h"
 #include "NativeWadReviewMovementDiagnostics.h"
 #include "NativeWadGateObservation.h"
@@ -592,6 +593,20 @@ namespace
         FVector2D Spawn;
         TConstArrayView<FCampaignAction> Actions;
     };
+
+    bool IsL34TimedCrusherWalk(const FCampaignAction& Step)
+    {
+        static constexpr TCHAR Prefix[] = TEXT("L34 timed crusher ");
+        return Step.Action == ECampaignAction::Walk && Step.Label
+            && FCString::Strncmp(Step.Label, Prefix, UE_ARRAY_COUNT(Prefix)-1) == 0;
+    }
+
+    bool IsL34CrusherCrossing(const FCampaignAction& Step)
+    {
+        static constexpr TCHAR Prefix[] = TEXT("L34 crusher crossing ");
+        return Step.Action == ECampaignAction::Walk && Step.Label
+            && FCString::Strncmp(Step.Label, Prefix, UE_ARRAY_COUNT(Prefix)-1) == 0;
+    }
 
     struct FCampaignTurnIn
     {
@@ -1646,10 +1661,12 @@ namespace
         {ECampaignAction::Walk, {-795, -1896, 0}}, {ECampaignAction::Use, {-795, -1948, 44}},
         {ECampaignAction::OpenDoor, {0, 0, 60}, 134}, {ECampaignAction::Walk, {-795, -2168, 0}},
         // Trigger the crusher, retreat, and cross during its reset.
-        {ECampaignAction::Walk, {-795, -2232, 0}}, {ECampaignAction::Walk, {-795, -2168, 0}},
-        {ECampaignAction::CeilingAtMost, {0, 0, 90}, 160, TEXT("L34's crusher is in its closing cycle")},
+        {ECampaignAction::Walk, {-795, -2232, 0}, 12, TEXT("L34 timed crusher north probe")},
+        {ECampaignAction::Walk, {-795, -2168, 0}, 4, TEXT("L34 timed crusher north retreat")},
+        {ECampaignAction::CeilingAtMost, {0, 0, 20}, 160, TEXT("L34's crusher completed its closing phase")},
         {ECampaignAction::OpenDoor, {0, 0, 64}, 160},
-        {ECampaignAction::Walk, {-795, -2406, 0}}, {ECampaignAction::Walk, {-795, -2560, 0}},
+        {ECampaignAction::Walk, {-795, -2406, 0}, INDEX_NONE, TEXT("L34 crusher crossing from north")},
+        {ECampaignAction::Walk, {-795, -2560, 0}},
         {ECampaignAction::Use, {-795, -2605, 44}}, {ECampaignAction::OpenDoor, {0, 0, 60}, 163},
         {ECampaignAction::Walk, {-793, -3088, 0}}, {ECampaignAction::Use, {-793, -3136, 44}},
         {ECampaignAction::OpenDoor, {0, 0, 60}, 143}, {ECampaignAction::Walk, {-793, -3545, 0}},
@@ -1673,8 +1690,9 @@ namespace
         {ECampaignAction::DefeatCreature, {}, 165, TEXT("L34 clear crusher approach")},
         {ECampaignAction::Walk, {-795, -2346, 0}, 20, TEXT("L34 timed crusher probe")},
         {ECampaignAction::Walk, {-795, -2392, 0}, 4, TEXT("L34 timed crusher retreat")},
-        {ECampaignAction::CeilingAtMost, {0, 0, 90}, 160}, {ECampaignAction::OpenDoor, {0, 0, 64}, 160},
-        {ECampaignAction::Walk, {-795, -2011, 0}}, {ECampaignAction::Use, {-795, -1964, 44}},
+        {ECampaignAction::CeilingAtMost, {0, 0, 20}, 160}, {ECampaignAction::OpenDoor, {0, 0, 64}, 160},
+        {ECampaignAction::Walk, {-795, -2011, 0}, INDEX_NONE, TEXT("L34 crusher crossing from south")},
+        {ECampaignAction::Use, {-795, -1964, 44}},
         {ECampaignAction::OpenDoor, {0, 0, 60}, 134}, {ECampaignAction::Walk, {-794, -1887, 0}},
         {ECampaignAction::Walk, {-304, -1882, 0}}, {ECampaignAction::Walk, {-306, -1620, 0}},
         {ECampaignAction::Walk, {-610, -1609, 0}}, {ECampaignAction::Use, {-611, -1639, -54}},
@@ -1705,9 +1723,11 @@ namespace
         {ECampaignAction::Walk, {-480, 978, 0}}, {ECampaignAction::Walk, {-381, 959, 0}},
         {ECampaignAction::Walk, {-381, 918, 0}},
         {ECampaignAction::DefeatCreature, {}, 213, TEXT("the skeleton guarding L34's lowered gate")},
-        {ECampaignAction::DefeatCreature, {}, 215, TEXT("the skeleton beyond L34's glowers")},
         {ECampaignAction::Jump, {-381, 841, 0}, 82},
         {ECampaignAction::Walk, {-351, 830, 0}},
+        // Reach the corridor through its original gate before fighting the
+        // required Knight; a direct attack from the north crosses solid wall 193.
+        {ECampaignAction::DefeatCreature, {}, 215, TEXT("the skeleton beyond L34's glowers")},
         {ECampaignAction::Jump, {-240, 830, 0}, 113},
         {ECampaignAction::Walk, {-135, 830, 0}}, {ECampaignAction::Walk, {-29, 868, 0}},
     };
@@ -2562,6 +2582,7 @@ namespace
         const FCampaignRoute* CampaignRoute = nullptr;
         const FCampaignTurnIn* CampaignLaunch = nullptr;
         int32 CampaignPickupCount = INDEX_NONE;
+        double L34CrusherObservedMinimum = DBL_MAX;
         int32 CampaignActionItemType = INDEX_NONE;
         int32 CampaignActionItemCountBefore = INDEX_NONE;
         int32 CampaignGoldBeforeExit = 0;
@@ -9035,9 +9056,7 @@ namespace
                 return PlaceReviewPlayer(Level, Player, FVector2D(Step.Target));
             case ECampaignAction::Walk:
             {
-                if (bNamedCampaign && CampaignRoute->Map == 34 && Step.Label
-                    && (FCString::Strcmp(Step.Label, TEXT("L34 timed crusher retreat")) == 0
-                        || FCString::Strcmp(Step.Label, TEXT("L34 timed crusher probe")) == 0))
+                if (bNamedCampaign && CampaignRoute->Map == 34 && IsL34TimedCrusherWalk(Step))
                 {
                     // The preceding real plate starts the crusher. Finish the
                     // short escape before admitting combat or optional spells;
@@ -9045,28 +9064,45 @@ namespace
                     CampaignObstacleDetour.Reset(); CampaignObstacleAfter.Reset();
                     WalkBlockingEnemy.Reset(); ClearCampaignCombatMovement(Player);
                     if (Player.IsInventoryOpen()) { Press(Player, EKeys::I); }
-                    const bool Retreat = FCString::Strcmp(Step.Label, TEXT("L34 timed crusher retreat")) == 0;
-                    if (Retreat)
+                    const bool Retreat = FCString::Strstr(Step.Label,TEXT("retreat")) != nullptr;
+                    const bool North = FCString::Strstr(Step.Label,TEXT("north")) != nullptr;
+                    const FVector Local = Level.GetActorTransform().InverseTransformPosition(Player.GetActorLocation());
+                    const double Radius = Player.GetCapsuleComponent()->GetScaledCapsuleRadius();
+                    const double Feet = Player.GetActorLocation().Z - Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+                    const int32 Sector = Level.FindWadSector(FVector2D(Player.GetActorLocation()));
+                    const double Floor = Level.GetActorLocation().Z + Level.GetWalkingHeight(Sector);
+                    bool Entered = bCampaignActionStarted || Retreat;
+                    const auto Phase = NativeWadTriggerRetreatReview::Update(Entered,Sector==160,
+                        FBox2D({-832,-2368},{-768,-2208}),FVector2D(Local),Radius,North,
+                        Player.GetCharacterMovement()->IsMovingOnGround(),Feet,Floor);
+                    if (!Retreat && !bCampaignActionStarted && Entered)
                     {
-                        const FVector Local = Level.GetActorTransform().InverseTransformPosition(Player.GetActorLocation());
-                        const double Radius = Player.GetCapsuleComponent()->GetScaledCapsuleRadius();
-                        const double Feet = Player.GetActorLocation().Z - Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
-                        const int32 Sector = Level.FindWadSector(FVector2D(Player.GetActorLocation()));
-                        const double Floor = Level.GetActorLocation().Z + Level.GetWalkingHeight(Sector);
-                        if (Local.Y <= -2368.0 - Radius - 1.0 && Local.Y > -2480.0
-                            && Local.X > -832.0 + Radius && Local.X < -768.0 - Radius
-                            && Player.GetCharacterMovement()->IsMovingOnGround() && FMath::Abs(Feet - Floor) <= 4.0)
+                        FVector2D Crusher;
+                        L34CrusherObservedMinimum = Level.GetSectorSurfaceHeights(160,Crusher) ? Crusher.Y : DBL_MAX;
+                        UE_LOG(LogTemp,Display,TEXT("L34 crusher actual source entry observed at %s; requesting immediate %s retreat input."),
+                            *Player.GetActorLocation().ToCompactString(),North?TEXT("north"):TEXT("south"));
+                    }
+                    if (!Retreat) { bCampaignActionStarted = Entered; }
+                    if (Phase != NativeWadTriggerRetreatReview::EPhase::Approach)
+                    {
+                        if (Phase == NativeWadTriggerRetreatReview::EPhase::Cleared
+                            && (North ? Local.Y < -2080.0 : Local.Y > -2480.0))
                         {
                             Stop(Player);
                             UE_LOG(LogTemp, Display, TEXT("L34 timed crusher retreat cleared the full capsule onto the source floor at %s; feet %.2f, floor %.2f."),
                                 *Player.GetActorLocation().ToCompactString(), Feet, Floor);
                             return true;
                         }
-                        if (WalkTo(Player, FVector2D(Step.Target), 4.0))
+                        // Start the return during the entry observation itself,
+                        // rather than spending another action frame in the trap.
+                        if (WalkTo(Player, {-795,North?-2168.0:-2392.0}, 4.0))
                         { return Finish(&Player, TEXT("L34 crusher retreat did not finish on its actual source floor")); }
                         return false;
                     }
-                    return WalkTo(Player, FVector2D(Step.Target), double(Step.Index));
+                    // Approach the trigger edge slowly enough to reverse through
+                    // ordinary acceleration before the immediate source closure.
+                    WalkTo(Player, {-795,North?-2209.0:-2367.0}, 0.05);
+                    return false; // Coordinate arrival alone never proves source entry and escape.
                 }
                 if (bNamedCampaign && CampaignRoute->Map == 34 && Step.Label
                     && FCString::Strcmp(Step.Label, TEXT("L34 concave corridor approach")) == 0)
@@ -9957,10 +9993,19 @@ namespace
             case ECampaignAction::OpenDoor:
             {
                 FVector2D Heights;
-                bool Ready = Level.GetSectorSurfaceHeights(Step.Index, Heights)
+                const bool HasHeights = Level.GetSectorSurfaceHeights(Step.Index, Heights);
+                bool Ready = HasHeights
                     && (Step.Action == ECampaignAction::OpenDoor ? Heights.Y - Heights.X >= Step.Target.Z
                         : Step.Action == ECampaignAction::CeilingAtMost ? Heights.Y <= Step.Target.Z
                         : FMath::IsNearlyEqual(Step.Action == ECampaignAction::Floor ? Heights.X : Heights.Y, Step.Target.Z, 0.01));
+                if (HasHeights && bNamedCampaign && CampaignRoute->Map==34 && Step.Index==160)
+                {
+                    if (Step.Action==ECampaignAction::CeilingAtMost && L34CrusherObservedMinimum<=Step.Target.Z)
+                    { Ready=true; } // A real minimum sampled during the escape is still an observed closure.
+                    if (Ready)
+                    { UE_LOG(LogTemp,Display,TEXT("L34 crusher phase action %d ready: observed minimum %.3f, current ceiling %.3f, gap %.3f."),
+                        int32(Step.Action),L34CrusherObservedMinimum,Heights.Y,Heights.Y-Heights.X); }
+                }
                 if (Ready && CampaignRoute->Map == 153 && Step.Action == ECampaignAction::OpenDoor && Step.Index == 107)
                 {
                     const auto* DoorData = Level.GetDoors().FindByPredicate([](const FAAWadNativeDoor& Entry) { return Entry.Sector == 107; });
@@ -10667,6 +10712,12 @@ namespace
             {
                 return Finish(&Player, TEXT("the campaign route needs its native map and matching checkpoint"));
             }
+            if (CampaignRoute->Map==34 && L34CrusherObservedMinimum!=DBL_MAX)
+            {
+                FVector2D Crusher;
+                if (Level->GetSectorSurfaceHeights(160,Crusher))
+                { L34CrusherObservedMinimum=FMath::Min(L34CrusherObservedMinimum,Crusher.Y); }
+            }
             if (NextPoint==0&&CampaignRoute->Map==41&&FParse::Param(FCommandLine::Get(),TEXT("WadReviewL41LiftResume")))
             {
                 FWadLevelCheckpoint State;
@@ -10712,7 +10763,8 @@ namespace
                 && FCString::Stricmp(Current.URL.GetOption(TEXT("WadLoad="), TEXT("")), LighthouseReturnSlot) == 0)
             {
                 const auto* Saved = Algo::FindByPredicate(CampaignRoute->Actions,
-                    [](const FCampaignAction& Action) { return Action.Action == ECampaignAction::Checkpoint; });
+                    [](const FCampaignAction& Action) { return Action.Action == ECampaignAction::Checkpoint
+                        && Action.Label && FCString::Strcmp(Action.Label,LighthouseReturnSlot)==0; });
                 if (!Saved || !FVector2D(Player.GetActorLocation()).Equals({-521, -1222}, 16.0))
                 {
                     return Finish(&Player, TEXT("the lighthouse return checkpoint requires the authored foothold"));
@@ -11231,9 +11283,9 @@ namespace
             }
             const bool CornerAnchor = CampaignRoute->Map == 34 && Step.Label
                 && FCString::Strcmp(Step.Label, TEXT("L34 concave corridor approach")) == 0;
-            const bool CrusherRetreat = CampaignRoute->Map == 34 && Step.Label
-                && (FCString::Strcmp(Step.Label, TEXT("L34 timed crusher retreat")) == 0
-                    || FCString::Strcmp(Step.Label, TEXT("L34 timed crusher probe")) == 0);
+            const bool CrusherRetreat = CampaignRoute->Map == 34
+                && (IsL34TimedCrusherWalk(Step) || IsL34CrusherCrossing(Step) || (Step.Index==160
+                    && (Step.Action==ECampaignAction::CeilingAtMost || Step.Action==ECampaignAction::OpenDoor)));
             bCampaignWalkAction=bNamedCampaign&&Step.Action==ECampaignAction::Walk&&!CornerAnchor&&!CrusherRetreat;
             if (CornerAnchor||CrusherRetreat) { ClearCampaignWalkPath(); WalkBlockingEnemy.Reset(); ClearCampaignCombatMovement(Player); }
             if(bNamedCampaign&&CampaignRoute->Map==73&&Current.GetTimeSeconds()>=CampaignBoulderTraceAt
@@ -11350,9 +11402,9 @@ namespace
                     return true;
                 }
             }
-            const bool bTimedGateWindow=Step.Label&&(FCString::Strcmp(Step.Label,TEXT("L41 timed gate sprint"))==0
+            const bool bTimedGateWindow=CrusherRetreat||(Step.Label&&(FCString::Strcmp(Step.Label,TEXT("L41 timed gate sprint"))==0
                 ||FCString::Strcmp(Step.Label,TEXT("L52 timed gate crossing"))==0
-                ||FCString::Strcmp(Step.Label,TEXT("L44 timed gate crossing"))==0||CrusherRetreat);
+                ||FCString::Strcmp(Step.Label,TEXT("L44 timed gate crossing"))==0));
             if (bNamedCampaign && CampaignRoute->Map == 73 && !Player.CanFly()
                 && Player.GetCharacterMovement()->IsMovingOnGround()
                 && Player.GetHealth() < FMath::Min(2300, Player.GetMaxHealth() * 3 / 4))

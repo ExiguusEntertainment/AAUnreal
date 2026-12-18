@@ -1,0 +1,17 @@
+{
+	"route_passed": false,
+	"route_failure": "Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.",
+	"driver_stage": 0,
+	"driver_point": 128,
+	"actual_normal_use_time": 105.00000547617674,
+	"source_floor_start_age": 1.5000000782310963,
+	"source_ceiling_start_age": 2.9333334863185883,
+	"required_floor_age": 1.4285714285714286,
+	"required_ceiling_age": 2.8571428571428572,
+	"tolerance": 0.085000000000000006,
+	"earthquake_active_at_use": false,
+	"earthquake_start_observed": true,
+	"generic_progress_time": 227.96667855605483,
+	"world_time": 199.33334372937679,
+	"position": "X=-795.000 Y=-2364.951 Z=27.123"
+}

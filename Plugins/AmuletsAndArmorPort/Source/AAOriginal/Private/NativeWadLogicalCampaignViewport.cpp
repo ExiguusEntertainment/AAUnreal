@@ -43,8 +43,15 @@ namespace NativeWadLogicalCampaignViewport
   if(!Requested()){return true;}
   if(Owned){return Check(World);}
   FString User;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),User);FPaths::NormalizeDirectoryName(User);const FString Name=FPaths::GetCleanFilename(User);
+  // Existing earned-checkpoint routes keep their own map/slot/identity and
+  // paid-preparation guards. These modes are diagnostics, not fresh evidence.
+  const bool HasEarnedSlot=FCString::Strlen(World.URL.GetOption(TEXT("WadLoad="),TEXT("")))>0;
+  const bool EarnedRoute=HasEarnedSlot&&FParse::Param(FCommandLine::Get(),TEXT("WadReviewNamedTactics"))
+   &&(Mode==TEXT("campaignl34chain")||Mode==TEXT("campaignl151chain"));
+  const bool EarnedTown=HasEarnedSlot&&(Mode==TEXT("undeadpreparedchain")||Mode==TEXT("templepreparedchain")
+   ||Mode==TEXT("lostcitypreparedchain")||Mode==TEXT("destructionpreparedchain"));
   if(!GUsingNullRHI||!Name.StartsWith(TEXT("Loop13-"))||!Name.Contains(TEXT("ShippingRehearsal"))
-   ||!(Mode==TEXT("campaign")||Mode==TEXT("loop13reload")||Mode==TEXT("namedcampaignchain")||Mode==TEXT("namedl30checkpoint")||Mode==TEXT("namedquestl531")))
+   ||!(Mode==TEXT("campaign")||Mode==TEXT("loop13reload")||Mode==TEXT("namedcampaignchain")||Mode==TEXT("namedl30checkpoint")||Mode==TEXT("namedquestl531")||EarnedRoute||EarnedTown))
   {return Fail(TEXT("Explicit logical viewport requires NullRHI and isolated campaign rehearsal mode/profile"));}
   auto* PC=World.GetFirstPlayerController();auto* LP=PC?PC->GetLocalPlayer():nullptr;UGameViewportClient* VC=LP?LP->ViewportClient.Get():nullptr;
   if(!VC||!FSlateApplication::IsInitialized()||!FSlateApplication::Get().IsMouseAttached()){return Fail(TEXT("Real local viewport client/Slate mouse unavailable"));}

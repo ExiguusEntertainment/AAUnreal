@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "scope": "Actual earned L34 entry rendered replay, normal L151 travel; not a fresh campaign and did not reproduce Shipping defeat",
+  "shippingFailureReproduced": false,
+  "crusherRetreatPassed": true,
+  "originalSavesUnchanged": true,
+  "sourceAliasSha256": "05efdc7a395ac9ae958191de8ca64a62043bf30c567069f3f51c46cb9a5f0be1",
+  "logSha256": "ddd83040dee8499db7411a07831c7b2a033943191de29488c194f1a32941e26f"
+}

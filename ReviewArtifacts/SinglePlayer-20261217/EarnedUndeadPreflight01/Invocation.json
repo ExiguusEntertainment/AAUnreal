@@ -1,0 +1,146 @@
+{
+    "pid":  50052,
+    "startedUtc":  "2026-12-18T08:45:22.7171198Z",
+    "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedUndeadPreflight01-ShippingRehearsal",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown2Review",
+                      "-game",
+                      "-unattended",
+                      "-NoEOS",
+                      "-nosound",
+                      "-NoZenAutoLaunch",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-benchmark",
+                      "-UseFixedTimeStep",
+                      "-FPS=60",
+                      "-ResX=640",
+                      "-ResY=400",
+                      "-nullrhi",
+                      "-WadReviewLogicalCampaignViewport",
+                      "-WadReviewLogicalTownViewport",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedUndeadPreflight01-ShippingRehearsal",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/SinglePlayer-20261217-EarnedUndeadPreflight01.log",
+                      "-TestExit=Native WAD port review finished",
+                      "-ExecCmds=t.MaxFPS 0,AA.ExportNativeWadPortReview undeadpreparedchain F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/EarnedUndeadPreflight01/Review.png 512",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "originalSaveHashes":  [
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL151Review.sav",
+                                   "Hash":  "14578EB84262E94E9E2C4A3092EB371ABFCEFD66BC508D60D588C7052829320E"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL152Review.sav",
+                                   "Hash":  "29FA6A0D4B98319ACF442619035D9000A8156E5D4D98901E537DD21F558FD85E"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL153Review.sav",
+                                   "Hash":  "03F0DFBFF67FB74893DBE2369AE39186ECA402466C7BC2D0F2D861B6C600FC7F"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL20RestedReview.sav",
+                                   "Hash":  "9CE9723DADBCA0AFAA74BD0E80307979980A24EE6F8D8FFEAEC043AF71402028"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL20ReturnReview.sav",
+                                   "Hash":  "AB2FB8A62614156EDEB6F5FE969F5CB5C1578F74811919C530B72BA0AADF559B"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL20Review.sav",
+                                   "Hash":  "DFEA08F2649529394E9B48D47D580B88FEC055DE0655FF5722F1BE394C89242C"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL25Review.sav",
+                                   "Hash":  "6B986E1C79A7A2CE0B0445841F887C56AED539FC4250E5BF66E90C626CE05A60"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL34ReturnReview.sav",
+                                   "Hash":  "E93FD60ECA53FE10E6BAA289153161446A0F7F18BCC9F006A80A99544FA89BAB"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL34Review.sav",
+                                   "Hash":  "05EFDC7A395AC9AE958191DE8CA64A62043BF30C567069F3F51C46CB9A5F0BE1"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+                                   "Hash":  "B6785FCE36667AAAC47219038C45D0F53D6EE275DD7004576F027E072E0837E6"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL60Review.sav",
+                                   "Hash":  "BE44D21BFCEBD31C7249519987359349653E3D57E4991A50D557A4C2118F5BDE"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL64RestedReview.sav",
+                                   "Hash":  "B9718DDAE2E1687D449578FB2DA1D60C87229A5D3C982F9B6397C6698BBE56CC"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL64Review.sav",
+                                   "Hash":  "9979A3DF3835B86A934FCD26224E7B805FB8073FC49C599E463ADA8FC41C65CE"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL65Review.sav",
+                                   "Hash":  "85F980C98241776F4EB1D2317AD3B1E84889DD5D8250BE5A85832C626318DBD1"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown0Review.sav",
+                                   "Hash":  "97619993487695582995754013DA0A805EF9A03975A4BAD64E21581386251A72"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+                                   "Hash":  "2F75EF4D31BBC80C603E8FA6D0009BFD47D8D2B294125AB38C4C7C1EFED2C6DA"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown2Review.sav",
+                                   "Hash":  "377A4EC08C598D8BC3AB0A81A76BD027EDB00F3A5C03B8DEB6C7490CC8414637"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+                                   "Hash":  "377A4EC08C598D8BC3AB0A81A76BD027EDB00F3A5C03B8DEB6C7490CC8414637"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+                                   "Hash":  "B6B0DDC0583E0A221C39785B56CB3054B749D79F6596FF317735731F57414D6C"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+                                   "Hash":  "470FEA2867CD7D72B167F77ED59E39F026E755B11248A85933D96DFCA2B00FB3"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadDoorReview.sav",
+                                   "Hash":  "8D0B2365EA64D7A03D7886BB0B0567F8B2F259D8877545A6EFF533C32F052EA8"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadFreshCampaignTown0.sav",
+                                   "Hash":  "311D073F6A5BDB42AE7DA93357B76FE5ACC8994EB140FA09BF86FC828A7488AA"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadL34CornerApproachReview.sav",
+                                   "Hash":  "61021B5F1108D737A399ADBDF0203ACA3D3FE9B42C409F7AF8E835BD89C2F86B"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+                                   "Hash":  "100560E47ED36C128DD1C9E0636D3F5C8FCDB19C5F6DC0E5F80DE3A1DC0A5663"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+                                   "Hash":  "1DDB0E937C9956A038A69E0925E03C3CD28D274885098F9C3BDC09A84635D98E"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+                                   "Hash":  "EB12B23309E20B88A516ABC7B9F15D96FA432E760A579A8D74FF7599CCBEA733"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedQuest2Remainder01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL531Review.sav",
+                                   "Hash":  "050C7B52676D283172CA1AF1E4E4A50AC6A07DA04EF9C8ED42FBB823D547E974"
+                               }
+                           ],
+    "scope":  "Bounded earned checkpoint remainder preflight; not a fresh Shipping campaign.",
+    "logical":  true,
+    "sourceCommit":  "1bfece259a4f8bde3fdc585c294417c962b5376b",
+    "moduleSha256":  "E6A565C56C05D0D65C93612B661050A305B90289C421C315A84FEC0922F41947"
+}

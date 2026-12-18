@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "scope": "Earned L151/L152/L153 remainder and real quest 2 Town turn-in; not a fresh Shipping campaign",
+  "quest": 2,
+  "gold": 0,
+  "experience": 150000,
+  "originalSavesUnchanged": true,
+  "logicalLifecycle": {
+    "logical_viewport": true,
+    "rendered_frame_proof": false,
+    "original_viewport_restored": true,
+    "rhi_initializations": 0,
+    "no_draw_path": true,
+    "rendering_flag_restored": true,
+    "ownership_checks": 26797,
+    "error": ""
+  }
+}
