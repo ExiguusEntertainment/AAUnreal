@@ -229,3 +229,12 @@ The final campaign verifier additionally binds the actual ObservedFinal save byt
 [RC13 payload verification](RC13/PayloadVerification.json) passes all 33 file hashes, exact file set and installer checksum. The full build/cook/archive passes from frozen source cc50b4d9; all 20,295 packages cooked. The installer is 421,353,010 bytes, SHA-256 3c2e1a798acd5d7e8282001e0df2820ba9fd1b59a358feb917285e812e829320. Shipping executable SHA-256 is 9f89b30386602b6767be775a6798eef446415579040e7c2b504481bf68258341. It remains uninstalled/unpublished.
 
 Fresh Paladin04 is using this exact immutable package with native progress reporting and an explicit logical Engine viewport, without a rendered-frame claim. It has visited L30/L301/L531/L31/L22 without defeat and reached the L22 cache after the former cure-detour failure. It is still running, not accepted; Priest11 remains pending and must use the same payload.
+
+
+### RC13 Paladin Q0 passed; L20 remains unaccepted
+
+Fresh Paladin04 completed the original first quest. Its [preserved L20 failure](../Loop13-Shipping-Paladin-20261217-04/FailureSummary.json) records two defeats: the first had normal revival and completed dropped-inventory recovery, while the second changed-map state stopped the controller at Walk98. It visited seven distinct maps and remains failed, with original saves and full progress history archived.
+
+Actual Q1 preparation paid 910 copper for food, two Greater Healing potions and one shield scroll; it left 206 copper. Those reserves were used before the first defeat. Rune5 is not offered by the original shop at this stage; a premature stock unlock would be invalid. The existing original Thing113 pickup detour is enabled after Walk99, one waypoint beyond the later failure. Optional ranged Knight pursuit can interrupt every pre-Rune5 walk. A narrow pursuit filter is being tested, retaining the existing actual capsule/melee blocker override and the unchanged physical source-pickup path.
+
+Fresh Priest11 continues on unchanged RC13 and has completed quests 0/1 without defeat, followed by a legitimate funding replay. It is not yet complete. No fresh two-class acceptance is claimed.

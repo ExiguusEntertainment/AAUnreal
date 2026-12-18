@@ -1885,3 +1885,19 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-04: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
 
 2026-12-18 - RC13 Shipping package and installer passed all 33 payload hashes and exact file set, source cc50b4d93f02399df576bc75b57126078878b701. Installer bytes 421353010, SHA256 3c2e1a798acd5d7e8282001e0df2820ba9fd1b59a358feb917285e812e829320; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-04: 7 unique maps / 7 visits, last L20, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-04: 7 unique maps / 7 visits, last L20, 1 successful returns, 1 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-04: 7 unique maps / 7 visits, last L20, 1 successful returns, 2 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Preserved failed attempt Loop13-Shipping-Paladin-20261217-04: Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.. Native route point 98, action -1, map L20; XP 74187, health 3410. Kept original profile unchanged and explicitly recorded whether its normal failure-save guard produced an alias. No unbounded retry.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-11: 2 unique maps / 2 visits, last L301, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-11: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-11: 8 unique maps / 8 visits, last L60, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-11: 8 unique maps / 11 visits, last L60, 2 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
