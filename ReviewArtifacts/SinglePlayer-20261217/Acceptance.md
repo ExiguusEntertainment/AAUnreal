@@ -258,3 +258,12 @@ After L60's actual five-statue crossing, the controller now takes the unchanged 
 [RC14 payload verification](RC14/PayloadVerification.json) passes all 33 hashes, exact file set and installer checksum from frozen source 8e284257. Full cook/archive succeeded with 20,295 packages. Installer: 421,466,937 bytes, SHA-256 3db086916bdf41525e79c5444f6dc0c831ec77b81d4b0ee625b0ce8842579ecd. Shipping executable: 33cd42f87af021967a4b99ced8dda8efb7c517432ff2e92726e66215d5624c31. Uninstalled/unpublished.
 
 Fresh Paladin05 is using this unchanged payload with the explicit logical Engine viewport and native progress reporting. It has reached L22's cache without defeat; this is ongoing, not acceptance. Fresh Priest12 must follow on the identical payload. Prior RC13 failed class profiles and scoped earned proofs stay distinct.
+
+
+### RC14 fresh runs remain failed; paid reserve correction under test
+
+[Paladin05](../Loop13-Shipping-Paladin-20261217-05/FailureSummary.json) collected Rune 5 and passed former L20 points 27/98, then died at OpenDoor 117 point 105. The last available heartbeat was point 100, HP 736/MP 410 and no health/shield reserves; a real file-sharing error made optional history collection incomplete. Door use-hit, opening height and exact lethal attacker were not recorded, so this is not labelled a missed E. [Priest12](../Loop13-Shipping-Priest-20261217-12/FailureSummary.json) passed the removed hold and died later on L60 return Walk 138 with depleted resources. Both original profiles/native failures are archived and unaccepted.
+
+The next review controller buys source-tier-zero mana reserves through normal Store input: one pre-Rune 5 Paladin dose, two for Clerics with Rune 5. The full early Paladin basket costs 1060 copper against actual 1116; a Priest's two basic heals plus two mana doses cost 600. When healing lacks casting mana, normal owned healing/mana supplies can be readied and used before retrying the unchanged spell. Funding replays recheck Q1 stock while retaining their original target and measured deficit; unaffordable nested funding still stops. No prices, spell costs/probabilities, character stats or item grants change.
+
+[Editor68 regressions](EarlyReserveRegression01/Results.json) pass all 429 tests, including missing/owned reserve accounting and actual-deficit progress after purchases/consumption. A paid original Town0-to-Andrew route is running; the actual Store has charged 1060 and left 56. Full route, coherent package and new fresh two-class acceptance remain pending.

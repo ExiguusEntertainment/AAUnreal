@@ -1921,3 +1921,15 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-05: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
 
 2026-12-18 - RC14 Shipping package and installer passed all 33 payload hashes and exact file set, source 8e28425742cd3b801d811cf7936eceea8a160a1a. Installer bytes 421466937, SHA256 3db086916bdf41525e79c5444f6dc0c831ec77b81d4b0ee625b0ce8842579ecd; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-05: 7 unique maps / 7 visits, last L20, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Preserved failed attempt Loop13-Shipping-Paladin-20261217-05: Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.. Native route point 105, action -1, map L20; XP 59201, health 3410. Kept original profile unchanged and explicitly recorded whether its normal failure-save guard produced an alias. No unbounded retry.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-12: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-12: 8 unique maps / 8 visits, last L60, 1 successful returns, 1 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Preserved failed attempt Loop13-Shipping-Priest-20261217-12: Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.. Native route point 138, action -1, map L60; XP 57169, health 3000. Kept original profile unchanged and explicitly recorded whether its normal failure-save guard produced an alias. No unbounded retry.
+
+2026-12-18 - Both fresh RC14 failures preserved: Paladin05 at L20 door opening 105 after original Rune 5; Priest12 at later L60 return 138. No missed-use/attacker conclusion from incomplete optional telemetry. Editor68 shared paid-reserve changes pass all 429 tests; live earned Andrew diagnostic bought 1,060 from real purse 1,116 and is progressing. New source remains uncommitted until native route verification.

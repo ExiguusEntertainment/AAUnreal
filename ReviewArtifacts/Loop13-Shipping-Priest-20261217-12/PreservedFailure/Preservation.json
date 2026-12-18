@@ -1,0 +1,29 @@
+{
+  "recordedUtc": "2026-12-18T15:56:09.852436+00:00",
+  "originalProfileUnchanged": true,
+  "failure": "Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.",
+  "files": [
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-12ShippingRehearsalProfile\\Saved\\ShippingRehearsal.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-12\\PreservedFailure\\Saved\\ShippingRehearsal.json",
+      "sha256": "9b05fdae189e868a91afa0aa3ea47d939231e3cd3cb2444137c1da31a2b4e39b"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-12ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-12\\PreservedFailure\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "sha256": "71fe7a873a358d9d84272a574e5d166cde860dad7aa78fdcbf6783d82f3b744c"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-12ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\GateObservation.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-12\\PreservedFailure\\Saved\\ShippingRehearsal\\GateObservation.json",
+      "sha256": "6699c7c3274fd452fe52c199cbf43c2e7f415e4cea278598f06d71b544dc3fa4"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-12ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "exists": false
+    }
+  ]
+}
