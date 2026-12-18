@@ -1,0 +1,37 @@
+{
+	"mode": "campaign",
+	"passed": false,
+	"failure": "the imported activity did not start its slides at the source times",
+	"has_driver_context": true,
+	"driver_stage": 0,
+	"driver_point": 72,
+	"driver_slice_action": 15,
+	"configuration": "Shipping",
+	"used_startup_console_commands": false,
+	"injected_advancement": false,
+	"route_driver_completed": false,
+	"independent_observer_completed": false,
+	"map": "L30",
+	"class": 4,
+	"level": 1,
+	"health": 1714,
+	"max_health": 2200,
+	"mana": 2895,
+	"xp": 775,
+	"successful_casts": 15,
+	"position":
+	{
+		"x": 18.965800387840549,
+		"y": 511.16448644543982,
+		"z": -0.84999958892410632
+	},
+	"view_rotation":
+	{
+		"yaw": 141.76663766338859,
+		"pitch": 1.0056024089432254,
+		"roll": 0
+	},
+	"restored_checkpoint": false,
+	"world_url": "/Game/Maps/L30?WadHealth=2200?WadMana=3500?WadFood=2000?WadWater=2000?WadXP=0?WadReady=12?WadCasts=0?WadLevel=1?WadNextXP=2000?WadMaxHealth=2200?WadMaxMana=3500?WadPoison=0?WadParalysis=0.000000?WadAttributes=15,20,35,15,20,25?WadDefeated=0?WadDeathTiming=1?WadClass=4?WadNameHex=4C6F6F7039205072696573743F?WadCharacterSlot=0?WadFlightOwners=1?WadObjectData=1;26;800:0:0,800:0:0,800:0:0,807:0:0,807:0:0,807:0:0,309:0:0,310:0:0,311:0:0,312:0:0,313:0:0,314:0:0,201:0:0,701:0:0,702:0:0,702:0:0,703:0:0,246:0:0,243:0:0,249:0:0,248:0:0,245:0:0,244:0:0,362:0:0,362:0:0,362:0:0?WadBagLayout=1,5,0,27~800,0,0,0,0,0~800,-1,-1,-1,0,-1~800,-1,-1,-1,0,-1~807,0,1,0,3,3~807,-1,-1,-1,3,-1~807,-1,-1,-1,3,-1~309,-1,-1,-1,-1,6~310,-1,-1,-1,-1,7~311,-1,-1,-1,-1,8~312,-1,-1,-1,-1,9~313,-1,-1,-1,-1,10~314,-1,-1,-1,-1,11~201,-1,-1,-1,-1,12~701,-1,-1,-1,-1,13~702,-1,-1,-1,-1,14~702,-1,-1,-1,-1,15~703,-1,-1,-1,-1,16~246,0,4,2,17,17~243,0,0,3,18,18~249,0,1,3,19,19~248,0,2,3,20,20~245,0,0,4,21,21~244,0,1,4,22,22~362,0,4,6,23,24~362,-1,-1,-1,23,-1~362,-1,-1,-1,23,-1?WadBagPage=0?WadOwnedEffects=1?WadMagicMap=1,0,72,0,1,8192?WadHour=14.000000000?WadItems=800,800,800,807,807,807,309,310,311,312,313,314,201,701,702,702,703,246,243,249,248,245,244,362,362,362?WadWorn=-1,15,14,16,13,-1?WadJewelry=-1,-1,-1,-1,-1?WadCreated=1?WadRuneRules=1?WadMouseHand=-1?WadAcidCount=0",
+	"explicit_review_travel": true
+}

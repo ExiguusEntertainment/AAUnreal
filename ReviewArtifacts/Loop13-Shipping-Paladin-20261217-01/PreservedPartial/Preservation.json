@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-01ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-01\\PreservedPartial\\NativeWadCheckpointReview.sav",
+      "sha256": "92af79436f93b53a4bab0d135f7df9a4d55fbb1bb9a2febad4792246648a9efb"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-01ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-01\\PreservedPartial\\Loop13-campaign-state.json",
+      "sha256": "bb0851d9f98166b96d696c7392721d65dc23db8d0f2c57317442a22a93668008"
+    }
+  ],
+  "originalProfilePreserved": true,
+  "wholeCampaignPassed": false
+}

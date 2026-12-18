@@ -1,0 +1,23 @@
+{
+  "recordedUtc": "2026-12-18T05:18:12.716282+00:00",
+  "originalProfileUnchanged": true,
+  "failure": "the imported activity did not start its slides at the source times",
+  "files": [
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-03ShippingRehearsalProfile\\Saved\\ShippingRehearsal.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-03\\PreservedFailure\\Saved\\ShippingRehearsal.json",
+      "sha256": "ce4a48d91e284fd7f0b297e7defba8d05c4a1c8d736018da6af9841a3f488243"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-03ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-03\\PreservedFailure\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "sha256": "66f4ccf9430d8f7883ff2c569fae95dd18617bc34d04a79e01119a05d63513f7"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-03ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "exists": false
+    }
+  ]
+}

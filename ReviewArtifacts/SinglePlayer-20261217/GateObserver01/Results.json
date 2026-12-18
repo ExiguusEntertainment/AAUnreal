@@ -1,0 +1,50 @@
+{
+  "complete": true,
+  "passed": true,
+  "success": 8,
+  "failure": 0,
+  "native_crash": false,
+  "log_sha256": "b90b48ed14947477ab20d6ec2cc43dbccb27fa7be18fc510c1377e6734a24b87",
+  "tests": [
+    {
+      "result": "Success",
+      "name": "GateActivityIndependentClock",
+      "path": "AAOriginal.WAD.Review.GateActivityIndependentClock"
+    },
+    {
+      "result": "Success",
+      "name": "HealingRestBounds",
+      "path": "AAOriginal.WAD.Review.HealingRestBounds"
+    },
+    {
+      "result": "Success",
+      "name": "HealingRestProgress",
+      "path": "AAOriginal.WAD.Review.HealingRestProgress"
+    },
+    {
+      "result": "Success",
+      "name": "HealingRestValidation",
+      "path": "AAOriginal.WAD.Review.HealingRestValidation"
+    },
+    {
+      "result": "Success",
+      "name": "RestIntegerRecovery",
+      "path": "AAOriginal.WAD.Review.RestIntegerRecovery"
+    },
+    {
+      "result": "Success",
+      "name": "RestProgressBounds",
+      "path": "AAOriginal.WAD.Review.RestProgressBounds"
+    },
+    {
+      "result": "Success",
+      "name": "RestUnattainable",
+      "path": "AAOriginal.WAD.Review.RestUnattainable"
+    },
+    {
+      "result": "Success",
+      "name": "SliceRangedDamageTransition",
+      "path": "AAOriginal.WAD.Review.SliceRangedDamageTransition"
+    }
+  ]
+}

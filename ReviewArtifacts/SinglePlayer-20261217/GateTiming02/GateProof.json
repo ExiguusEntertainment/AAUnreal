@@ -1,0 +1,11 @@
+{
+  "sourceFloorStartSeconds": 1.467,
+  "sourceCeilingStartSeconds": 2.9,
+  "originalFloorDelay": 1.4285714285714286,
+  "originalCeilingDelay": 2.857142857142857,
+  "tolerance": 0.085,
+  "gateTimingPassed": true,
+  "wholeCampaignPassed": false,
+  "controlledStop": true,
+  "scope": "Actual normal-input Priest source activity in the pre-fix Editor driver. This run passed; it does not reproduce the RC03 Shipping timing failure. Reduced lighting was explicit in its invocation."
+}

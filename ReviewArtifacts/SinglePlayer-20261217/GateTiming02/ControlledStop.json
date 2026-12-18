@@ -1,0 +1,6 @@
+{
+  "utc": "2026-12-18T05:36:15.366393+00:00",
+  "pid": 17504,
+  "wholeCampaignPassed": false,
+  "reason": "Preserve partial source-gate evidence before verifier-only clock/puzzle-priority corrections and a coherent final candidate. No gameplay failure is inferred from this controlled stop."
+}

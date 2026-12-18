@@ -1,3 +1,4 @@
+#include "NativeWadGateObservation.h"
 #include "NativeWadSliceRangedObservation.h"
 #include "NativeWadReviewPicking.h"
 #include "NativeWadShippingReview.h"
@@ -2236,8 +2237,7 @@ namespace
         int32 MaxManaBeforeTravel = 0;
         TArray<int32> AttributesBeforeTravel;
         double CoverStart = 0.0;
-        double GateFloorStarted = 0.0;
-        double GateCeilingStarted = 0.0;
+        NativeWadGateObservation::FObservation GateObservation;
         double TimedDoorStarted = 0.0;
         double TrapStarted = 0.0;
         int32 TrapMissilesBefore = 0;
@@ -2721,6 +2721,25 @@ namespace
             }
             const auto DiagnosticRoute=bSecondMap?MakeArrayView(L151Route):MakeArrayView(SliceRoute);
             const int32 DiagnosticAction=bSlice&&DiagnosticRoute.IsValidIndex(NextPoint)?int32(DiagnosticRoute[NextPoint].Action):INDEX_NONE;
+            if(GateObservation.IsArmed())
+            {
+                auto GateReport=MakeShared<FJsonObject>();
+                GateReport->SetBoolField(TEXT("route_passed"),Failure==nullptr);
+                GateReport->SetStringField(TEXT("route_failure"),Failure?Failure:TEXT(""));
+                GateReport->SetNumberField(TEXT("driver_stage"),int32(Stage));GateReport->SetNumberField(TEXT("driver_point"),NextPoint);
+                GateReport->SetNumberField(TEXT("actual_normal_use_time"),GateObservation.Origin);
+                GateReport->SetNumberField(TEXT("source_floor_start_age"),GateObservation.FloorStarted);
+                GateReport->SetNumberField(TEXT("source_ceiling_start_age"),GateObservation.CeilingStarted);
+                GateReport->SetNumberField(TEXT("required_floor_age"),100.0/NativeWadRules::TicksPerSecond);
+                GateReport->SetNumberField(TEXT("required_ceiling_age"),200.0/NativeWadRules::TicksPerSecond);
+                GateReport->SetNumberField(TEXT("tolerance"),.085);
+                GateReport->SetBoolField(TEXT("earthquake_active_at_use"),GateObservation.bEarthquakeActiveAtArm);
+                GateReport->SetBoolField(TEXT("earthquake_start_observed"),GateObservation.bObservedEarthquakeStart);
+                GateReport->SetNumberField(TEXT("generic_progress_time"),SliceProgressTime);
+                if(Player){GateReport->SetNumberField(TEXT("world_time"),Player->GetWorld()->GetTimeSeconds());GateReport->SetStringField(TEXT("position"),Player->GetActorLocation().ToString());}
+                FString GateJson;FJsonSerializer::Serialize(GateReport,TJsonWriterFactory<>::Create(&GateJson));
+                FFileHelper::SaveStringToFile(GateJson,*(FPaths::GetPath(Output)/TEXT("GateObservation.json")));
+            }
             NativeWadShippingReview::Complete(Player, Failure,int32(Stage),NextPoint,DiagnosticAction);
             if (bDeclaredSliceFixture && Player)
             {
@@ -13298,6 +13317,14 @@ namespace
             {
                 return Finish(&Player, Player.IsDefeated()?TEXT("the declared Slice player was defeated in ordinary combat"):TEXT("the playable slice lost its native level or player"));
             }
+            // Source activity continues while ordinary combat owns input.
+            // Sample its exact surface transitions before any early return.
+            if(GateObservation.IsArmed())
+            {
+                FVector2D ObservedGate,ObservedFloor;
+                if(Level->GetSectorSurfaceHeights(129,ObservedGate)&&Level->GetSectorSurfaceHeights(176,ObservedFloor))
+                {GateObservation.Observe(Current.GetTimeSeconds(),ObservedFloor.X,ObservedGate.Y,Player.IsWadEarthquakeActive());}
+            }
             if (NextPoint == 0)
             {
                 SliceProgressTime = Current.GetTimeSeconds();
@@ -13331,8 +13358,11 @@ namespace
             // resume combat immediately at its safely cleared northern end.
             const bool SafeSliceAction=Step.Action==EAction::Walk||Step.Action==EAction::TimedClosed
                 ||Step.Action==EAction::PressureOpen||(Step.Action==EAction::Ceiling&&Step.Sector==162&&Step.Height==140);
-            const bool bSliceCombat=bDeclaredSliceFixture&&!bSliceTimedSequenceActive&&SafeSliceAction;
-            if ((bNamedCampaign||bSliceCombat)&&!bSecondMap&&NextPoint>20&&HandleNamedQuestCombat(Current,Player))
+            const bool bSliceCombat=(bDeclaredSliceFixture||bNamedCampaign)&&!bSliceTimedSequenceActive&&SafeSliceAction;
+            // Finish the authored switch/corridor inputs before resuming
+            // optional threat control. Enemies and damage remain active.
+            if(!bSliceCombat){SetCombatStrafe(Player,0);}
+            if (bSliceCombat&&!bSecondMap&&NextPoint>20&&HandleNamedQuestCombat(Current,Player))
             { SliceProgressTime=Current.GetTimeSeconds();return true; }
             if (bNamedCampaign&&(Step.Action==EAction::TrapStart||Step.Action==EAction::TrapCycle))
             {
@@ -13369,6 +13399,10 @@ namespace
                 if (!bReleasedKey)
                 {
                     Aim(Player, Step.Target);
+                    // Arm only for the real normal switch input whose next
+                    // authored route step observes this source activity.
+                    if(Route.IsValidIndex(NextPoint+1)&&Route[NextPoint+1].Action==EAction::GateOpen)
+                    {GateObservation.Arm(Current.GetTimeSeconds(),Player.IsWadEarthquakeActive());}
                     Press(Player, EKeys::E);
                     bDone = true;
                 }
@@ -13647,7 +13681,7 @@ namespace
                     return Finish(&Player, TEXT("the closed timed door did not block the player capsule"));
                 }
                 bDone = true;
-                if(bDeclaredSliceFixture){bSliceTimedSequenceActive=true;}
+                if(bDeclaredSliceFixture||bNamedCampaign){bSliceTimedSequenceActive=true;}
                 break;
             case EAction::TimedReset:
             {
@@ -13729,30 +13763,21 @@ namespace
                 {
                     return Finish(&Player, TEXT("the imported activity has no floor or gate sector"));
                 }
-                const double Age = Current.GetTimeSeconds() - SliceProgressTime;
-                if (GateFloorStarted == 0.0 && Floor.X < 80.0)
-                {
-                    GateFloorStarted = Age;
-                }
-                if (GateCeilingStarted == 0.0 && Gate.Y > 0.0)
-                {
-                    GateCeilingStarted = Age;
-                }
                 bDone = Gate.Y == 120.0 && Floor.X == 0.0;
                 if (bDone)
                 {
                     constexpr double TimerTolerance = 0.085;
-                    if (!FMath::IsNearlyEqual(GateFloorStarted, 100.0 / TicksPerSecond, TimerTolerance)
-                        || !FMath::IsNearlyEqual(GateCeilingStarted, 200.0 / TicksPerSecond, TimerTolerance))
+                    if (!FMath::IsNearlyEqual(GateObservation.FloorStarted, 100.0 / TicksPerSecond, TimerTolerance)
+                        || !FMath::IsNearlyEqual(GateObservation.CeilingStarted, 200.0 / TicksPerSecond, TimerTolerance))
                     {
                         return Finish(&Player, TEXT("the imported activity did not start its slides at the source times"));
                     }
-                    if (bCampaign && !Player.IsWadEarthquakeActive())
+                    if (bCampaign && !GateObservation.bObservedEarthquakeStart)
                     {
                         return Finish(&Player, TEXT("the exit activity did not start the authored earthquake"));
                     }
                     UE_LOG(LogTemp, Display, TEXT("Verified imported activity motion at %.3fs and %.3fs. Gate 129 Z120, floor 176 Z0."),
-                        GateFloorStarted, GateCeilingStarted);
+                        GateObservation.FloorStarted, GateObservation.CeilingStarted);
                 }
                 break;
             }
@@ -13809,10 +13834,10 @@ namespace
             }
             if (bDone)
             {
+                if((bDeclaredSliceFixture||bNamedCampaign)&&Step.Action==EAction::Walk&&FVector2D(Step.Target).Equals(FVector2D(8,792),.1))
+                {bSliceTimedSequenceActive=false;bSliceTimedPassagePassed=true;}
                 if(bDeclaredSliceFixture)
                 {
-                    if(Step.Action==EAction::Walk&&FVector2D(Step.Target).Equals(FVector2D(8,792),.1))
-                    {bSliceTimedSequenceActive=false;bSliceTimedPassagePassed=true;}
                     UE_LOG(LogTemp,Display,TEXT("Slice checkpoint %d completed: HP %d, MP %d, poison %d, position %s."),NextPoint,Player.GetHealth(),Player.GetMana(),Player.GetPoisonLevel(),*Player.GetActorLocation().ToCompactString());
                 }
                 ++NextPoint;

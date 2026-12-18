@@ -3,12 +3,14 @@ param(
     [string]$Name = ('Loop13-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss')),
     [ValidateSet('Campaign','Reload')][string]$Phase = 'Campaign',
     [switch]$Render,
+    [switch]$FunctionalRendering,
     [switch]$Shipping,
     [ValidateSet('Priest','Paladin')][string]$CharacterClass = 'Priest',
     [ValidateRange(1,180)][int]$TimeoutMinutes=30
 )
 
 $ErrorActionPreference = 'Stop'
+if($FunctionalRendering -and !$Render){throw 'FunctionalRendering requires the actual offscreen renderer.'}
 if ($CharacterClass -eq 'Paladin' -and !$PSBoundParameters.ContainsKey('TimeoutMinutes')) {
     $TimeoutMinutes = 180
 }
@@ -31,6 +33,7 @@ if ($Phase -eq 'Campaign') {
         executable = $executable; executableSha256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash
         configuration = $(if($Shipping){'Shipping'}else{'Development'}); startedUtc = [DateTime]::UtcNow.ToString('o'); characterClass = $CharacterClass
         maximumCampaignAttempts=1; timeoutMinutes=$TimeoutMinutes
+        functionalRendering=[bool]$FunctionalRendering
         archiveFiles = @(Get-ChildItem -LiteralPath (Join-Path $packagePath 'UnrealAA/Content/Paks') -File |
             Get-FileHash -Algorithm SHA256 | Select-Object Path,Hash)
     }
@@ -40,6 +43,7 @@ if ($Phase -eq 'Campaign') {
     $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
     if ([IO.Path]::GetFullPath([string]$manifest.profile) -ne [IO.Path]::GetFullPath($profile)) { throw 'Reload profile differs from the original campaign.' }
     if(($manifest.configuration -eq 'Shipping') -ne [bool]$Shipping){throw 'Reload configuration must match original campaign.'}
+    if([bool]$manifest.functionalRendering -ne [bool]$FunctionalRendering){throw 'Reload rendering settings must match original campaign.'}
     $campaignClass = if ($manifest.characterClass) { $manifest.characterClass } else { 'Priest' }
     if ($campaignClass -ne $CharacterClass) { throw 'Reload must use the same character class as the campaign run.' }
     if ((Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash -ne $manifest.executableSha256) {
@@ -96,6 +100,14 @@ $options = @($map, '-unattended', '-nop4', '-nosplash', '-NoEOS', '-nosound', $r
     "-ExecCmds=AA.ExportNativeWadPortReview $mode $output 512")
 if ($Phase -eq 'Campaign') { $options += '-WadReviewFireWand' }
 if ($CharacterClass -eq 'Paladin') { $options += '-WadReviewPaladin' }
+if($FunctionalRendering){
+    # Keep real viewport/projection, source opacity, normal input and game
+    # rules. These process-only lighting settings reduce the functional run's
+    # GPU footprint; default-quality visual acceptance is verified separately.
+    foreach($setting in @('r.DynamicGlobalIlluminationMethod=0','r.ReflectionMethod=0','r.ShadowQuality=0','r.Shadow.Virtual.Enable=0','r.AmbientOcclusionLevels=0')){
+        $options+='-ini:Engine:[SystemSettings]:'+$setting
+    }
+}
 # Windows GUI executables need an explicit process wait. Each argument is quoted
 # because Start-Process joins ArgumentList into the native command line.
 if($Shipping){

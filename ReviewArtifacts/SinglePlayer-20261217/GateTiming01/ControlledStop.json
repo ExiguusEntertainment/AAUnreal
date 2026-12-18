@@ -1,0 +1,6 @@
+{
+  "utc": "2026-12-18T05:24:14.300812+00:00",
+  "pid": 17308,
+  "reason": "Two rendered processes caused GPU paging; stop only this owned first-map diagnostic, retain unchanged Shipping Paladin run. Reproduce with lower-cost diagnostic lighting.",
+  "passed": false
+}
