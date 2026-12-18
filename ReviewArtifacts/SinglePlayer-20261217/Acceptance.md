@@ -2,7 +2,13 @@
 
 Steps 1-7, 9 and 10 have bounded native evidence. Step 8 still needs a missing-original release disposition. Fresh Shipping campaigns (11) and installer/player/release acceptance (12) remain separate gates; the older campaigns and the earlier installer rehearsal do not satisfy them.
 
-## Current v0.04 candidate: RC10
+## Current v0.04 candidate: RC11
+
+[RC11 payload verification](RC11/PayloadVerification.json) passes all 33 hashes, the exact package file set and the 421,297,190-byte installer checksum. Package source is `90c38e61`; native inputs match the 429-test Editor59 run. Executable SHA256 is `84a4676b080b45730dc4bf42af9c4a2dc34bb17d0d91518c457264899b8bdaa7`. The installer remains uninstalled and unpublished.
+
+Fresh Priest10 is running with the logical Engine viewport, ordinary input/physics/resources and preserved native progress history. It has completed quests 0 and 1, including two legitimate earlier-quest funding replays, and reached L34 across 11 distinct maps without an observed defeat. This is state/input verification, not rendered-image proof. Fresh Paladin03 has not started. Neither class has final acceptance yet; reload, installer review and publication remain separate.
+
+### Earlier RC10 candidate
 
 [RC10 payload verification](RC10/PayloadVerification.json) passes all 33 file hashes, the exact package file set and the 421,466,085-byte installer checksum. Package source is `6673ff49`, including the verified Paladin river correction; its native inputs passed the 429-test Editor56 run. The executable SHA256 is `5dbf4339af3b8d622af6de801e9cc1535f151f51116eff344c2ec91e7eb5586f`. The [installer](RC10/BuildResult.json) remains uninstalled and unpublished. [Fresh Priest09](../Loop13-Shipping-Priest-20261217-09/FailureSummary.json) subsequently failed in L22 after the exit plate, with no successful quest return. Its actual 218-snapshot history, untouched saves and unrevived defeat are preserved. Fresh Paladin03 has not started. Neither class has final acceptance; the supply strategy below needs a new coherent candidate.
 

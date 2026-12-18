@@ -1813,3 +1813,19 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-18 - Fresh rendered RC10 Priest09 failed in L22 at first return Walk 131 after the real exit plate, with actual defeat/unrevived ownership; all 218 actual native history samples retained. It had exhausted healing/cure/mana supplies; no production defect or exact lethal identity is inferred from its final bridge reset values. An unchanged earned Journal replay completed the normal 10-gold Town return (XP 35073), so that is a bounded preflight only. A proposed return-time cure pickup backtrack was tested and rejected: an actual blocking Thing 64 melee killed the character before pickup. That new Priest backtrack is removed. Testing the nearer original Greater Healing reserve plus poison-specific survival when rim escape is physically blocked; normal enemy, item, spell, economy and map rules remain unchanged.
 
 2026-12-18 - Editor59 verified actual original Greater Healing Thing 91 pickup through normal source-pixel E, exact return-anchor rejoin, normal 10-gold Journal turn-in and saved Town0. Potion retained in Town; unchanged baseline also succeeded, so no claim that the unused potion alone prevents earlier defeat. Priest cure backtrack remains removed. Free plate escape remains uninterrupted unless an actual live body blocks it, when poison-specific emergency inputs precede melee. All 429 WAD tests pass with zero native crashes on Editor59. Preparing a new coherent candidate and fresh class runs; RC10 Priest09 remains failed, Paladin03 unstarted.
+
+2026-12-18 - Started RC11 full Shipping build, cook, package and installer after scoped earned route and shared raw-footprint verification. All prior candidates/profiles retained. Final fresh Priest and Paladin use one payload, sequential isolated profiles, explicit progress reporting and normal earned resources; no installation/publication.
+
+2026-12-18 - RC11 package preflight passed all 33 payload hashes and exact file set, source 90c38e61daee15ec37984e9e19152dcccd0b05e0. Installer bytes pending, SHA256 pending; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-10: 4 unique maps / 4 visits, last L31, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-10: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-10: 8 unique maps / 8 visits, last L60, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-10: 8 unique maps / 12 visits, last L25, 3 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - RC11 Shipping package and installer passed all 33 payload hashes and exact file set, source 90c38e61daee15ec37984e9e19152dcccd0b05e0. Installer bytes 421297190, SHA256 28d8b46db7e339ae2eceb4cb70713e7f8b7d4107affc857d7f0545a248464eb6; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-10: 11 unique maps / 17 visits, last L34, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
