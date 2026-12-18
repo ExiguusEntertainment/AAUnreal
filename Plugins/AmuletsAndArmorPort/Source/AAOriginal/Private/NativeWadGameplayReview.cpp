@@ -2346,6 +2346,7 @@ namespace
         int32 PaladinRoutePushAttempts=0;
         double PaladinRoutePushAt=0.0;
         int32 PaladinExitSpeedAttempts=0;
+        int32 PaladinCacheSpeedAttempts=0;
         int32 PaladinExitHealStep=INDEX_NONE;
         int32 PaladinExitHealBefore=INDEX_NONE;
         double PaladinExitHealTime=0.0;
@@ -3003,7 +3004,7 @@ namespace
             PaladinMacePickupAttempts=0;
             PaladinMaceApproachStarted=0.0;bPaladinMaceBlockedLogged=false;
             PaladinRoutePushAttempts=0;PaladinRoutePushAt=0.0;
-            PaladinExitSpeedAttempts=0;
+            PaladinExitSpeedAttempts=0;PaladinCacheSpeedAttempts=0;
             PaladinExitHealStep=INDEX_NONE;PaladinExitHealBefore=INDEX_NONE;bPaladinExitHealCollected=false;
             PaladinExitCacheStep=INDEX_NONE;PaladinExitCacheBefore=INDEX_NONE;bPaladinExitCacheDone=false;bPaladinExitCacheRested=false;
             L52PendingGateGuard = INDEX_NONE;
@@ -3380,7 +3381,7 @@ namespace
                     if (!bCacheDone)
                     {
                         Stop(Player);
-                        if (PaladinExitSpeedAttempts>=12) { return Finish(&Player,TEXT("Paladin exhausted owned Wolf Speed attempts at the original exit cache")); }
+                        if (PaladinCacheSpeedAttempts>=12) { return Finish(&Player,TEXT("Paladin exhausted owned Wolf Speed attempts at the original exit cache")); }
                         if (Player.IsInventoryOpen()) { Press(Player,EKeys::I); }
                         else if (Player.GetRunes().IsEmpty())
                         { if (Player.GetMana()==Player.GetMaxMana()) { Press(Player,EKeys::NumPadFour); } }
@@ -3389,7 +3390,7 @@ namespace
                         else if (Player.GetRunes()==TEXT("432"))
                         {
                             if (Player.GetMana()>=Player.GetMaxMana()-75)
-                            { ++PaladinExitSpeedAttempts;Press(Player,EKeys::RightMouseButton); }
+                            { ++PaladinCacheSpeedAttempts;Press(Player,EKeys::RightMouseButton); }
                         }
                         else { Press(Player,EKeys::BackSpace); }
                         PaladinExitCacheTime=Current.GetTimeSeconds();RiverProgressTime=FPlatformTime::Seconds();return true;
@@ -3556,12 +3557,15 @@ namespace
                     *Player.GetActorLocation().ToCompactString());
                 return true;
             }
-            const bool bLeavePlateRim=bNamedL22PlateRimVerified&&NextPoint>=PlatePoint+1&&NextPoint<=PlatePoint+2;
-            if(bNamedCampaign&&!bLeavePlateRim&&ControlNamedL22Survival(Current,Player))
+            // Once the real plate opened the exit, keep taking the physical
+            // return route. Current shooter LOS does not make an exposed rest
+            // safe from poison or projectiles that are already in flight.
+            const bool bTakingOpenedExit=bNamedL22PlateRimVerified&&NextPoint>=PlatePoint+1;
+            if(bNamedCampaign&&!bTakingOpenedExit&&ControlNamedL22Survival(Current,Player))
             {RiverProgressTime=FPlatformTime::Seconds();return true;}
-            if(bNamedCampaign&&!bLeavePlateRim&&ControlNamedL22PoisonGroup(Current,Player))
+            if(bNamedCampaign&&!bTakingOpenedExit&&ControlNamedL22PoisonGroup(Current,Player))
             {RiverProgressTime=FPlatformTime::Seconds();return true;}
-            if (bNamedCampaign&&!bLeavePlateRim&&HandleNamedQuestCombat(Current,Player))
+            if (bNamedCampaign&&!bTakingOpenedExit&&HandleNamedQuestCombat(Current,Player))
             { RiverProgressTime=FPlatformTime::Seconds();return true; }
             bool bSafeDoorPreparation=true;
             if (bNamedCampaign)
@@ -3574,7 +3578,7 @@ namespace
                     { bSafeDoorPreparation=false;break; }
                 }
             }
-            const bool bPreparePoisonRoom=bNamedCampaign&&bSafeDoorPreparation&&L22TownRoute[NextPoint].Action==EL22Action::Door
+            const bool bPreparePoisonRoom=bNamedCampaign&&!bTakingOpenedExit&&bSafeDoorPreparation&&L22TownRoute[NextPoint].Action==EL22Action::Door
                 &&!bTrailActionPressed;
             if (bPreparePoisonRoom)
             {
@@ -3622,7 +3626,7 @@ namespace
             // This is a survival walkthrough, not a speed run. Recover only
             // when the actual encounter visibility test finds cleared cover.
             // Do not refill immediately after a paid prebuff: use its duration.
-            if (bNamedCampaign&&!bPreparePoisonRoom&&!bTrailActionPressed
+            if (bNamedCampaign&&!bTakingOpenedExit&&!bPreparePoisonRoom&&!bTrailActionPressed
                 &&(bNamedL22Recovering||Player.GetHealth()<Player.GetMaxHealth()*3/4||Player.GetMana()<1500))
             {
                 bNamedL22Recovering=RestNamedCharacter(Current,Player);
@@ -3697,10 +3701,10 @@ namespace
                             FCollisionQueryParams(SCENE_QUERY_STAT(L22PhysicalDruidBlocker),false,&Player));
                         if(Sight.GetActor()==Enemy)
                         {
-                            // Free rim escape still skips optional pursuit. An
+                            // The opened-exit escape skips optional pursuit. An
                             // actual blocking body can force combat, so retain
                             // poison-specific emergency inputs before fighting.
-                            if(bLeavePlateRim&&ControlNamedL22Survival(Current,Player))
+                            if(bTakingOpenedExit&&ControlNamedL22Survival(Current,Player))
                             {RiverProgressTime=FPlatformTime::Seconds();return true;}
                             if (Player.GetCharacterClass()==NativeWadRules::PaladinClass&&!Player.HasRune(5)
                                 &&Player.GetItemCount(NativeWadRules::JugurthaJournal)==1&&Enemy->GetSourceType()==33787
@@ -20039,6 +20043,25 @@ namespace
                     UE_LOG(LogTemp,Display,TEXT("Resumed actual blocked L22 crossing at point 71, ceiling 101 %.3f, position %s; no supplied state."),
                         Heights.Y,*Player->GetActorLocation().ToCompactString());
                 }
+                if(FParse::Param(FCommandLine::Get(),TEXT("WadReviewL22ExitCacheResume")))
+                {
+                    const auto* Travel=Player->GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
+                    int32 CacheAnchor=INDEX_NONE;
+                    for(int32 I=0;I<UE_ARRAY_COUNT(L22TownRoute);++I)
+                    {if(L22TownRoute[I].Action==EL22Action::Walk&&FVector2D(L22TownRoute[I].Target).Equals({-1336,1680},1.0)){CacheAnchor=I;break;}}
+                    if(!bPaladin||!Travel||Travel->Quest.Active!=0||CacheAnchor==INDEX_NONE
+                        ||!Current->GetMapName().EndsWith(TEXT("L22"))||Player->GetExperience()!=52717
+                        ||Player->GetItemCount(NativeWadRules::JugurthaJournal)!=1
+                        ||Player->GetItemCount(807)!=1||Player->GetItemCount(800)!=1||Player->GetItemCount(234)!=1
+                        ||!Player->GetCharacterMovement()->IsMovingOnGround()
+                        ||FVector::Distance(Player->GetActorLocation(),FVector(-1904.326,2229.204,13.15))>1.0)
+                    {return Finish(Player,TEXT("cache continuation requires the actual earned Paladin cache checkpoint and original supplies"));}
+                    NextPoint=CacheAnchor+1;PaladinExitCacheStep=12;PaladinExitCacheBefore=INDEX_NONE;
+                    bPaladinExitCacheRested=false;PaladinExitCacheTime=Current->GetTimeSeconds();
+                    RiverProgressTime=FPlatformTime::Seconds();
+                    UE_LOG(LogTemp,Display,TEXT("Resumed actual earned Paladin L22 southern cache at point %d; HP %d MP %d XP %d, ordinary rest/spell/return input only. Not fresh proof."),
+                        NextPoint,Player->GetHealth(),Player->GetMana(),Player->GetExperience());
+                }
                 if (bNamedL22JournalResume)
                 {
                     const TActorIterator<ANativeWadLevel> Level(Current);FVector2D Heights;
@@ -20677,6 +20700,14 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
         if(Mode!=TEXT("namedquestl22")||!World||!World->GetMapName().EndsWith(TEXT("L22"))
             ||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13-"))
             ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadCampaignFailureReview")){return false;}
+    }
+    if(FParse::Param(FCommandLine::Get(),TEXT("WadReviewL22ExitCacheResume")))
+    {
+        FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
+        if(Mode!=TEXT("namedquestl22")||!FParse::Param(FCommandLine::Get(),TEXT("WadReviewPaladin"))
+            ||!World||!World->GetMapName().EndsWith(TEXT("L22"))||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13-"))
+            ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadProgress_8FA38B134EB4D54A599CE29627505344_0002"))
+        {return false;}
     }
     if(bL22RecoveryDiagnostic)
     {

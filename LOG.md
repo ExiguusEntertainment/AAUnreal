@@ -1861,3 +1861,13 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-18T14:11:46.863329+00:00 - All 429 WAD tests PASS on Editor61 with no native crash. The graphics-free Journal diagnostic failed the unsupported no-viewport pickup and remains failed. Started separately isolated real-RHI Journal continuation with 20-minute bound from the exact actually earned Journal alias; no resource or world changes.
 
 2026-12-18 - Committing the locally verified actual Paladin cure-detour body response and all 429 passing regressions. The rendered prefix remains incomplete at its external bound; separate earned Town return and final coherent fresh Shipping campaigns remain open. No rule changes or grants.
+
+2026-12-18 - Shipping-only compile of committed 937bfd8e completed while separate Editor61 earned Journal return continues. Loaded Editor DLL was not relinked. All 429 regressions pass; full rendered earned return and fresh coherent Shipping campaigns remain pending.
+
+2026-12-18T14:28:13.299752+00:00 - Earned Journal RHI continuation failed alive at cache point126: earlier10 Wolf Speed attempts left only2 of shared12 for cache recast. Actual cache807/800 pickups and all saves archived. Separating per-preparation bounded12 counters; adding strict actual earned cache continuation so prior paid route is preserved rather than rerun. No RNG, mana, items or world edits. Editor62 compilation started.
+
+2026-12-18T14:38:05.646080+00:00 - CacheReturn01 used the independent spell budget and reached real plate163, then died during optional return Walk135 rest. Failed native result and all actual saves archived. Source confirms no required later switches/kills: extend verified physical exit tactic through remaining doors/walks, suppress optional rest/pursuit, retain actual body handling. Editor63 compiling. Still no fresh campaign acceptance.
+
+2026-12-18 - Editor63 actual earned cache-to-Town return PASS: real plate163, original doors and physical exit, normal Journal turn-in, wallet116 to1116 copper (+10gold), actual Town0 alias saved. Independent verifier binds exact cache alias/modules/protected originals and native result. Prior failed/incomplete prefixes remain failed. Final 429-test regression pass started before coherent RC13 build. No game-rule changes, grants or placement.
+
+2026-12-18 - Final Editor63 all429 WAD regressions PASS, no native crash. Verified every recorded native source/module SHA against tested snapshot; exact earned Paladin cache-to-Town result already independently accepted. Committing this bounded QA/controller milestone and final-save witness binding before RC13 full package/installer. Both final fresh class campaigns remain open.

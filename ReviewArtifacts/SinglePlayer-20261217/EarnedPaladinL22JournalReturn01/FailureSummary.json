@@ -1,0 +1,110 @@
+{
+  "passed": false,
+  "complete": false,
+  "nativeExitCode": 0,
+  "nativeSemanticFailure": true,
+  "timedOut": false,
+  "originalSavesPreserved": true,
+  "scope": "Actual earned Journal continuation failed at review-controller shared spell attempt cap, not campaign acceptance.",
+  "failure": "Ten attempts at earlier preparation consumed the shared twelve-attempt budget; two later cache fizzles exhausted it.",
+  "routePoint": 126,
+  "playerDefeated": false,
+  "files": [
+    {
+      "source": "Saved\\Logs\\SinglePlayer-20261217-EarnedPaladinL22JournalReturn01.log",
+      "archive": "Archive\\SinglePlayer-20261217-EarnedPaladinL22JournalReturn01.log.gz",
+      "bytes": 187882,
+      "sha256": "5569fc2f615e0245e02b85de08716713e5b67b1500a93f51bdbc4a31b6e6cb1f"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "Archive\\NativeWadCharacter0.sav.gz",
+      "bytes": 242853,
+      "sha256": "a89889b6de2038542d4d9ce0051a9d68727ca4dfac4b5609f11d264cbc5a2dac"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+      "archive": "Archive\\NativeWadCharacterRoster.sav.gz",
+      "bytes": 3008,
+      "sha256": "a71cb17595df95ea45f2782cc9cd1a909b258e3ab3551ea93a6896796cdfceaf"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+      "archive": "Archive\\NativeWadCheckpointReview.sav.gz",
+      "bytes": 67604,
+      "sha256": "e81e8b02f79d25c4ce1149808853e3a038a7e263630e4d334cf300e3f9c5668b"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadDoorReview.sav",
+      "archive": "Archive\\NativeWadDoorReview.sav.gz",
+      "bytes": 178959,
+      "sha256": "ed75d754ab74c4b943325fbfab893fbbe613a51512905a8a45fcd1c49adb24fa"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+      "archive": "Archive\\NativeWadNamedL22JournalReview.sav.gz",
+      "bytes": 242589,
+      "sha256": "a1b6d3195305e2fa53e83eedf506cc8d239ce5823b1e0d1fbaa7c5f0ccc90a4a"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+      "archive": "Archive\\NativeWadNamedL22Review.sav.gz",
+      "bytes": 232967,
+      "sha256": "174d500f41208b6a5b499e7b95d35adff943062ff20e9005ed206a15e91ab63c"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+      "archive": "Archive\\NativeWadNamedL31Review.sav.gz",
+      "bytes": 178567,
+      "sha256": "5c2ab0f4c785fef2b85f2e5720f69f9316047780b9cebeb50d48cbcd40e05f32"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL531Review.sav",
+      "archive": "Archive\\NativeWadNamedL531Review.sav.gz",
+      "bytes": 129146,
+      "sha256": "d694a654ff6ca12ee16518730aa623264fa22794cf367b0dd0237684116535d1"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadPaladinL22JugurthaApproach.sav",
+      "archive": "Archive\\NativeWadPaladinL22JugurthaApproach.sav.gz",
+      "bytes": 242108,
+      "sha256": "08a5c8a60f71a51a3c6255855ad06e7a1fa6a7dc32218e801c7f26c5085ae8bf"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadPaladinL31SupplyEntrance.sav",
+      "archive": "Archive\\NativeWadPaladinL31SupplyEntrance.sav.gz",
+      "bytes": 180488,
+      "sha256": "502a3bc508f00746a03163a0b02afca8bd54a5590f4f34bd74930b0f4c4f06ad"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadPaladinL531Arrival.sav",
+      "archive": "Archive\\NativeWadPaladinL531Arrival.sav.gz",
+      "bytes": 129093,
+      "sha256": "7018208eee178918ede9b12ee9407776b0b8a5f87324fb54ce04db4bfc99fab2"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_8FA38B134EB4D54A599CE29627505344_0001.sav",
+      "archive": "Archive\\NativeWadProgress_8FA38B134EB4D54A599CE29627505344_0001.sav.gz",
+      "bytes": 242173,
+      "sha256": "c988d7837f6613e91b28969af140fdc99c3ac2839905fd989f49f35925649a7a"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_8FA38B134EB4D54A599CE29627505344_0002.sav",
+      "archive": "Archive\\NativeWadProgress_8FA38B134EB4D54A599CE29627505344_0002.sav.gz",
+      "bytes": 242853,
+      "sha256": "a89889b6de2038542d4d9ce0051a9d68727ca4dfac4b5609f11d264cbc5a2dac"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_D15F7C804EB1A34202B4F69A33F688A5_0001.sav",
+      "archive": "Archive\\NativeWadProgress_D15F7C804EB1A34202B4F69A33F688A5_0001.sav.gz",
+      "bytes": 242470,
+      "sha256": "6f1ffe2f02af3eb41cc0bf1fd40fcb513a2d2abab99033adc58dac8ef1420856"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_D15F7C804EB1A34202B4F69A33F688A5_0002.sav",
+      "archive": "Archive\\NativeWadProgress_D15F7C804EB1A34202B4F69A33F688A5_0002.sav.gz",
+      "bytes": 242161,
+      "sha256": "5154bce5027b77b68ec46ee82cebac7df26bd7fd7cd0e8fedee946f0a28730a2"
+    }
+  ]
+}

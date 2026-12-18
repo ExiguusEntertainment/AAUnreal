@@ -1,0 +1,156 @@
+{
+  "scope": "Read-only exact earned cache checkpoint; parsed native tagged save, no UE launches or profile mutations",
+  "save": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_8FA38B134EB4D54A599CE29627505344_0002.sav",
+  "save_bytes": 242853,
+  "save_sha256": "a89889b6de2038542d4d9ce0051a9d68727ca4dfac4b5609f11d264cbc5a2dac",
+  "level_package": "/Game/Maps/L22",
+  "position": [
+    -1904.3256694502775,
+    2229.203535507587,
+    13.14999970903682
+  ],
+  "quest": {
+    "active": 0,
+    "resume_maps": {
+      "0": 22
+    },
+    "gold": 1,
+    "copper_remainder": 16
+  },
+  "player_options": {
+    "WadHealth": "1575",
+    "WadMana": "2582",
+    "WadXP": "52717",
+    "WadLevel": "3",
+    "WadMaxHealth": "3410",
+    "WadMaxMana": "3260",
+    "WadPoison": "0",
+    "WadParalysis": "0.000000",
+    "WadDefeated": "0",
+    "WadClass": "8",
+    "WadNameHex": "43616D706169676E2050616C6164696E",
+    "WadCharacterSlot": "0",
+    "WadOwnedEffects": "1"
+  },
+  "owned_objects": [
+    [
+      309,
+      0,
+      0
+    ],
+    [
+      310,
+      0,
+      0
+    ],
+    [
+      311,
+      0,
+      0
+    ],
+    [
+      312,
+      0,
+      0
+    ],
+    [
+      204,
+      0,
+      0
+    ],
+    [
+      701,
+      0,
+      0
+    ],
+    [
+      702,
+      0,
+      0
+    ],
+    [
+      702,
+      0,
+      0
+    ],
+    [
+      703,
+      0,
+      0
+    ],
+    [
+      19,
+      0,
+      0
+    ],
+    [
+      248,
+      0,
+      0
+    ],
+    [
+      19,
+      0,
+      0
+    ],
+    [
+      245,
+      0,
+      0
+    ],
+    [
+      200,
+      1,
+      0
+    ],
+    [
+      957,
+      1,
+      0
+    ],
+    [
+      234,
+      0,
+      0
+    ],
+    [
+      807,
+      1,
+      0
+    ],
+    [
+      800,
+      1,
+      0
+    ]
+  ],
+  "grounded_basis": "Normal CaptureWadCheckpoint refuses non-Town saves unless IsMovingOnGround (NativeWadCheckpoint.cpp 626); telemetry reports saved/file_exists true for this exact slot/context at point 126.",
+  "telemetry_context": "L22|0|6|0|126|-1",
+  "intended_review_only_continuation": {
+    "named_stage": 6,
+    "next_point": 126,
+    "cache_step": 12,
+    "cache_rested": false,
+    "new_cache_attempt_counter": 0
+  },
+  "supplies_log": {
+    "file": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\SinglePlayer-20261217-EarnedPaladinL22JournalReturn01.log",
+    "events": [
+      {
+        "utc": "2026-12-18T14:20:13.819Z",
+        "type": 807,
+        "count": 1,
+        "native_actor": "NativeWadPickup_21",
+        "proof": "actual centre selection; normal E collection; cache collection marker at line 1416"
+      },
+      {
+        "utc": "2026-12-18T14:20:14.179Z",
+        "type": 800,
+        "count": 1,
+        "native_actor": "NativeWadPickup_17",
+        "proof": "actual centre selection; normal E collection; cache collection marker at line 1420"
+      }
+    ],
+    "sha256": "5569fc2f615e0245e02b85de08716713e5b67b1500a93f51bdbc4a31b6e6cb1f"
+  }
+}

@@ -1,0 +1,84 @@
+{
+	"schema": 1,
+	"scope": "Opt-in review telemetry only; no screenshot, rendered completion, grants, reset or automatic resume claim.",
+	"utc": "2026-12-18T14:45:13.162Z",
+	"map": "WadTown",
+	"context": "WadTown|0|6|0|0|-1",
+	"real_monotonic_seconds": 16864061.790457901,
+	"world_seconds": 0.13333334028720856,
+	"seconds_without_progress": 0,
+	"position":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"velocity":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"pending_input":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"last_input":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"actor_yaw": 0,
+	"health": 926,
+	"mana": 885,
+	"max_health": 3410,
+	"max_mana": 3260,
+	"food": 1068,
+	"water": 752,
+	"poison": 134,
+	"level": 3,
+	"xp": 53629,
+	"class": 8,
+	"defeated": false,
+	"inventory_open": false,
+	"paralyzed": false,
+	"stage": 0,
+	"named_stage": 6,
+	"river_stage": 0,
+	"next_point": 0,
+	"campaign_route_map": -1,
+	"named_combat_returning": false,
+	"named_combat_trail_count": 0,
+	"walking": false,
+	"backing": false,
+	"strafe": 0,
+	"held_key": "None",
+	"movement_mode": 0,
+	"grounded": false,
+	"control_yaw": 0,
+	"key_w": false,
+	"key_a": false,
+	"key_s": false,
+	"key_d": false,
+	"key_attack": false,
+	"has_named_combat_target": false,
+	"ready_slot": 4,
+	"ready_item": 204,
+	"mouse_hand_slot": -1,
+	"inventory_types": [ 309, 310, 311, 312, 204, 701, 702, 702, 703, 19, 248, 19, 245, 200, 234 ],
+	"owned_rune_indices": [ 1, 2, 3, 4 ],
+	"entered_runes": "",
+	"stall_checkpoint_attempts": [
+		{
+			"context": "L22|0|6|0|126|-1",
+			"slot": "NativeWadProgress_2830E4A443E4E529A085DAB35EF9B8C6_0001",
+			"path": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedPaladinL22CacheReturn02-ShippingRehearsal/Saved/SaveGames/NativeWadProgress_2830E4A443E4E529A085DAB35EF9B8C6_0001.sav",
+			"saved": true,
+			"file_exists": true,
+			"real_monotonic_seconds": 16863775.2886036
+		}
+	]
+}

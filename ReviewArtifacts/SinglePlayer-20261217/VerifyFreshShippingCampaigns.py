@@ -183,6 +183,8 @@ def check_run(evidence, name, class_id, args, source_rules, package, package_met
     for slot in ("NativeWadLoop13ObservedFinal", "NativeWadCampaignTown6Review"):
         path = profile / "Saved" / "SaveGames" / (slot + ".sav")
         require(path.is_file() and path.stat().st_size > 0, "Missing actual final save: " + str(path))
+        if slot == "NativeWadLoop13ObservedFinal":
+            require(path.read_bytes() == witness, "Actual observed final save differs from embedded witness")
         saves[slot] = {"path": str(path), "bytes": path.stat().st_size, "sha256": digest(path)}
     exit_path = getattr(args, prefix + "_exit")
     if exit_path:

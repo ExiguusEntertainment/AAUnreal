@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "passed": true,
+  "complete": true,
+  "name": "EarnedPaladinL22CacheReturn02",
+  "scope": "Actual earned southern-cache checkpoint remainder to normal Q0 Town return only; prior rendered attempts remain incomplete/failed. Not one uninterrupted run or fresh Shipping campaign.",
+  "sourceAlias": "NativeWadProgress_8FA38B134EB4D54A599CE29627505344_0002",
+  "sourceAliasSha256": "a89889b6de2038542d4d9ce0051a9d68727ca4dfac4b5609f11d264cbc5a2dac",
+  "sourceModuleSha256": "1163f97d6c1ff9a60f87ad13ccb990ba2aaf3317eff9c22157a983e191a442c7",
+  "sourceSnapshotSha256": "665b813d923beb2520d8ffa961537717497416a339f578d1dae5369c5aacfbdb",
+  "sourceCheckoutCommit": "937bfd8e8268982a1db0754d65ef5225f8275047",
+  "snapshotCheckoutCommit": "937bfd8e8268982a1db0754d65ef5225f8275047",
+  "originalSavesPreserved": true,
+  "nativeExitCode": 0,
+  "restoredHealth": 1575,
+  "restoredMana": 2582,
+  "restoredXP": 52717,
+  "restoredWalletCopper": 116,
+  "finalLevel": 3,
+  "finalXP": 53629,
+  "finalWalletCopper": 1116,
+  "questRewardGold": 10,
+  "objectiveConsumptionProof": "Native Town-route checks owned Journal before travel, its single removal, exact saved quest0 success, and wallet-before +1000 before emitting completion; no separate consumption log is invented.",
+  "markers": [
+    "Resumed actual earned Paladin L22 southern cache at point 126; HP 1575 MP 2582 XP 52717, ordinary rest/spell/return input only. Not fresh proof.",
+    "Resumed the actual earned named L22 checkpoint: XP52717, HP1575, MP2582, wallet116; no supplied state.",
+    "Completed the original L22 spawn-to-town route, turned in the journal for ten gold, and saved the original town result."
+  ],
+  "freshCampaignClaimed": false,
+  "priorFailedPrefixAccepted": false,
+  "files": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22JournalReturn01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_8FA38B134EB4D54A599CE29627505344_0002.sav",
+      "archive": "NativeWadProgress_8FA38B134EB4D54A599CE29627505344_0002.sav.gz",
+      "bytes": 242853,
+      "sha256": "a89889b6de2038542d4d9ce0051a9d68727ca4dfac4b5609f11d264cbc5a2dac",
+      "archiveSha256": "52ace18908fc8c1389b6f84bcd89ef6537b93a356ef9b8b65ed89c2b22bc0310"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinL22CacheReturn02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown0Review.sav",
+      "archive": "NativeWadCampaignTown0Review.sav.gz",
+      "bytes": 240500,
+      "sha256": "a11652a062308ed276f3c08c91925017e17b3badf1cb0cc26a7286230fd54496",
+      "archiveSha256": "4101675450126a7f14ed3302ec85c5f57d13ff17441851ecdb80b3387a34bc57"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\SinglePlayer-20261217-EarnedPaladinL22CacheReturn02.log",
+      "archive": "NativeLog.log.gz",
+      "bytes": 204226,
+      "sha256": "24eb2b114ece29ed994f53b38f3ad80f803c0e80c927178f47f18529fdd5d18b",
+      "archiveSha256": "47ae99d3fa35ab068491c941c0af64b1407edf6c2127f20d10a5ff8474f3edba"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL22CacheReturn02\\Invocation.json",
+      "archive": "Invocation.json.gz",
+      "bytes": 8118,
+      "sha256": "32becdb206d1bf78932cbf7b4ceaeb153ea33324825d66178d3d7a24a86e8c37",
+      "archiveSha256": "275408e5b5a85651f5f0837f04b9da23abee511f0fb403703e820dca7b9c6481"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL22CacheReturn02\\ProcessExit.json",
+      "archive": "ProcessExit.json.gz",
+      "bytes": 150,
+      "sha256": "0bb5927c593bae486d215b9c58e4f2a3bf3677195f0b904b97c5d6bcb589b7b9",
+      "archiveSha256": "49ca8052e206c79ba68b8d3acb3309f073ded7d9dc69919d3dbcde92866f2d8e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL22JournalReturn01\\CacheAliasContract.json",
+      "archive": "CacheAliasContract.json.gz",
+      "bytes": 3141,
+      "sha256": "fbd04e0bba31b1b25d9a9063937e2c1d58e927c5a5630fecfc2f5e7a6299a486",
+      "archiveSha256": "1563a82ef9d47a98dd50c0555be55d08b3b3c88a205b02eb793c6efccc3972c6"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL22JournalReturn01\\FailureSummary.json",
+      "archive": "Prior-FailureSummary.json.gz",
+      "bytes": 6343,
+      "sha256": "ab16d8d1aa1889f019895cbf34e4c03b64f9c506c0bc5b10c273b70abf8657ee",
+      "archiveSha256": "93595416aee217ed49d57ff682a31b79dfa77b8754e86b82c0596211b8cecb79"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\Editor63-SourceInputs.json",
+      "archive": "Editor63-SourceInputs.json.gz",
+      "bytes": 69245,
+      "sha256": "665b813d923beb2520d8ffa961537717497416a339f578d1dae5369c5aacfbdb",
+      "archiveSha256": "64d43f40c0ced13a73dfb2805f5e688cd586d47f89bc83fbea26d1afd601569d"
+    }
+  ]
+}

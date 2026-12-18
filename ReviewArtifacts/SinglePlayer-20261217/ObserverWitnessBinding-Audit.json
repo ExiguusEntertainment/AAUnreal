@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "scope": "Read-only actual successful observer report versus original saved ObservedFinal bytes",
+  "createdUtc": "2026-12-18T14:22:33.123453+00:00",
+  "passed": true,
+  "native_launched": false,
+  "profiles_mutated": false,
+  "rows": [
+    {
+      "case": "Paladin-Full-20261214-12",
+      "report": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Paladin-Full-20261214-12\\Loop13-campaign-state.json",
+      "report_sha256": "0584e25fc42a4048b2fc5a1d92fa00fb580f9bffa50f85c80eeca8913456ae84",
+      "passed": true,
+      "complete": true,
+      "schema": 3,
+      "class": 8,
+      "save": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Paladin-Full-20261214-12Profile\\Saved\\SaveGames\\NativeWadLoop13ObservedFinal.sav",
+      "witness_bytes": 1082254,
+      "save_bytes": 1082254,
+      "declared_witness_sha1": "D29BA33F04D1314E135D8EDA33E6189EAEB33674",
+      "witness_sha1": "d29ba33f04d1314e135d8eda33e6189eaeb33674",
+      "save_sha1": "d29ba33f04d1314e135d8eda33e6189eaeb33674",
+      "witness_sha256": "d082f2fd553ea410dbbfdbc48de6e9b800a27f7dfd05b169436152249caca765",
+      "save_sha256": "d082f2fd553ea410dbbfdbc48de6e9b800a27f7dfd05b169436152249caca765",
+      "equal": true
+    },
+    {
+      "case": "Priest-Fresh-20261211-18",
+      "report": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Fresh-20261211-18\\Loop13-campaign-state.json",
+      "report_sha256": "7d72288653fc206ed6275d140e2209ff436d5827b74c5b02ab82bf5dd5155e3c",
+      "passed": true,
+      "complete": true,
+      "schema": 3,
+      "class": null,
+      "save": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Fresh-20261211-18Profile\\Saved\\SaveGames\\NativeWadLoop13ObservedFinal.sav",
+      "witness_bytes": 1067340,
+      "save_bytes": 1067340,
+      "declared_witness_sha1": "E26AAF2D800FB3969EE96CEA69F505CF02EAC6C8",
+      "witness_sha1": "e26aaf2d800fb3969ee96cea69f505cf02eac6c8",
+      "save_sha1": "e26aaf2d800fb3969ee96cea69f505cf02eac6c8",
+      "witness_sha256": "0a1cef171259311fd6cffe553d82c345ff73f1e88234c5546aadec5cb0f6cdf6",
+      "save_sha256": "0a1cef171259311fd6cffe553d82c345ff73f1e88234c5546aadec5cb0f6cdf6",
+      "equal": true
+    }
+  ]
+}
