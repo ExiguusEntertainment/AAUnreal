@@ -1709,3 +1709,19 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-18 - Source provenance correction: the two preceding RC06 package/build log entries inherited the old f9073bac label and December 17 date from a temporary helper. Actual RC06 is built from 9e496d007dad24947a9ac74b81ec58718d74064e on December 18, as its checked ReleaseBuild.json and immutable PayloadVerification.json record. Installer 421250199 bytes, SHA256 849a21b15503229f7bc58c125b0dd4ea09e6902a2354c660c5562e281674a2f8. Historical log lines retained; structured payload proof is authoritative.
 
 2026-12-18 - Editor31 built; same-earned-checkpoint L20RepeatReturnRender02 passed, normal source Confuse inputs plus actual blocking-Knight melee, real pressure plate and L60 travel, no defeat. Source alias SHA256 a1dd3deae1fba6c9acec19bfd418f21d05fefcca29aeb67214a8823477fd708c unchanged; all cloned original files hash unchanged. Earlier control died at the same return objective. All 418 WAD tests pass after this review-only tactical change. Committing milestone before RC07 full Shipping packaging; no creature rules/resources/collisions or jump-recovery guards changed.
+
+2026-12-18 - Started RC07 full Shipping build, cook, package and installer after scoped rendered pickup and physical geometry verification. All prior candidates/profiles retained. Final fresh Priest and Paladin use one payload, sequential isolated profiles, logical viewport and normal earned resources; no installation/publication.
+
+2026-12-18 - RC07 package preflight passed all 33 payload hashes and exact file set, source 652fd13f6f96f6937c0858ba8f677aaec8aeca0b. Installer bytes pending, SHA256 pending; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-07: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-07: 8 unique maps / 8 visits, last L60, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-07: 8 unique maps / 10 visits, last L20, 2 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-07: 8 unique maps / 12 visits, last L25, 3 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - RC07 Shipping package and installer passed all 33 payload hashes and exact file set, source 652fd13f6f96f6937c0858ba8f677aaec8aeca0b. Installer bytes 421430394, SHA256 5217237ca31c1a6c114ab32645f9ae2756edf9b75e44c77da29454da6c161e9b; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-07: 11 unique maps / 17 visits, last L34, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
