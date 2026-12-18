@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "wholeCampaignPassed": false,
+  "renderedFrameProof": false,
+  "scope": "Actual Engine projection, source opaque-pixel selection, normal E dagger/berry acquisition, inventory ready/use and scoped viewport cleanup. The whole route stopped at its separately recorded gameplay/driver failure.",
+  "lifecycle": {
+    "logical_viewport": true,
+    "rendered_frame_proof": false,
+    "original_viewport_restored": true,
+    "rhi_initializations": 0,
+    "no_draw_path": true,
+    "rendering_flag_restored": true,
+    "ownership_checks": 6626,
+    "error": ""
+  }
+}

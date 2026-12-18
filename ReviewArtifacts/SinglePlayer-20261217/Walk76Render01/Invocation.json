@@ -1,0 +1,52 @@
+﻿{
+    "pid":  46604,
+    "startedUtc":  "2026-12-18T06:17:30.7714760Z",
+    "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Walk76Render01-ShippingRehearsal",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "/Game/Maps/L30?WadLoad=NativeWadCheckpointReview",
+                      "-game",
+                      "-unattended",
+                      "-NoEOS",
+                      "-nosound",
+                      "-NoZenAutoLaunch",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-benchmark",
+                      "-UseFixedTimeStep",
+                      "-FPS=60",
+                      "-ResX=640",
+                      "-ResY=400",
+                      "-WadReviewLogicalTownViewport",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Walk76Render01-ShippingRehearsal",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/SinglePlayer-20261217-Walk76Render01.log",
+                      "-TestExit=Native WAD port review finished",
+                      "-ExecCmds=t.MaxFPS 0,AA.ExportNativeWadPortReview namedl30checkpoint F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/Walk76Render01/Review.png 512",
+                      "-RenderOffscreen",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "originalSaveHashes":  [
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-04ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+                                   "Hash":  "2DD1106494D35A4030FEFA8391ACB04EB9208A2BA2C07E85BB982C6925FD989E"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-04ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+                                   "Hash":  "2DD1106494D35A4030FEFA8391ACB04EB9208A2BA2C07E85BB982C6925FD989E"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-04ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+                                   "Hash":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-04ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+                                   "Hash":  "71CCB731B3019D16E278BFC1B54A88F608B6FB86967B5A6D2814B326BFE55991"
+                               }
+                           ],
+    "scope":  "Bounded earned L30 checkpoint diagnostic; stops on actual L301 arrival; not fresh campaign proof.",
+    "logical":  false,
+    "moduleSha256":  "A29D6BF760F36B7ED96D75C60A91B084E36DE4AD9AE66D7FE64458579DC0A03A"
+}

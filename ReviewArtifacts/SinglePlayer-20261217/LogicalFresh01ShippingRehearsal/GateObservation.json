@@ -1,0 +1,17 @@
+{
+	"route_passed": false,
+	"route_failure": "the player did not reach the next slice checkpoint",
+	"driver_stage": 0,
+	"driver_point": 77,
+	"actual_normal_use_time": 86.616671184077859,
+	"source_floor_start_age": 1.4666667431592941,
+	"source_ceiling_start_age": 2.9000001512467861,
+	"required_floor_age": 1.4285714285714286,
+	"required_ceiling_age": 2.8571428571428572,
+	"tolerance": 0.085000000000000006,
+	"earthquake_active_at_use": false,
+	"earthquake_start_observed": true,
+	"generic_progress_time": 98.266671791672707,
+	"world_time": 110.26667241752148,
+	"position": "X=8.558 Y=741.654 Z=-0.850"
+}

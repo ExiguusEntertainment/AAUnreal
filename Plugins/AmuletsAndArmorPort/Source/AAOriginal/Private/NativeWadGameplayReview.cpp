@@ -1,8 +1,11 @@
+#include "NativeWadLogicalCampaignViewport.h"
+#include "NativeWadReviewMovementDiagnostics.h"
 #include "NativeWadGateObservation.h"
 #include "NativeWadSliceRangedObservation.h"
 #include "NativeWadReviewPicking.h"
 #include "NativeWadShippingReview.h"
 #include "CoreMinimal.h"
+#include "Templates/UnrealTemplate.h"
 #include "NativeWadReview.h"
 #include "NativeWadReviewRecoveryPolicy.h"
 #include "NativeWadCombatPursuitReview.h"
@@ -521,8 +524,11 @@ namespace
         {ETrailAction::Walk, {2712,1096,0}}, {ETrailAction::Walk, {1432,1016,0}},
         {ETrailAction::Walk, {1400,1000,0}}, {ETrailAction::Walk, {1138,970,0}},
         {ETrailAction::Leap, {1260,1094,0}, 14, {1198,1032}},
-        {ETrailAction::Walk, {720,2008,0}}, {ETrailAction::Walk, {720,2288,0}},
-        {ETrailAction::Walk, {560,2360,0}}, {ETrailAction::Walk, {600,2480,0}},
+        // Keep the full capsule and arrival envelope on original high sector
+        // 14. The old straight segment grazed the deep drop into sector 4.
+        {ETrailAction::Walk, {1040,1440,0}}, {ETrailAction::Walk, {832,1760,0}},
+        {ETrailAction::Walk, {680,1880,0}}, {ETrailAction::Walk, {660,2288,0}},
+        {ETrailAction::Walk, {580,2360,0}}, {ETrailAction::Walk, {600,2480,0}},
         {ETrailAction::Walk, {660,2520,0}}, {ETrailAction::Walk, {710,2700,0}}, // Safe14->5 descent west of the ambush/pit.
         {ETrailAction::Walk, {800,2800,0}}, {ETrailAction::Walk, {900,2820,0}},
         {ETrailAction::Walk, {1130,2840,0}},
@@ -2271,6 +2277,9 @@ namespace
         int32 NamedStage = 0;
         double NamedCombatLogTime=0;
         TArray<FVector2D> NamedCombatWalk;
+        TOptional<FVector2D> PendingRouteWalk;
+        TWeakObjectPtr<UWorld> PendingRouteWalkWorld;
+        bool bHandlingNamedCombat=false;
         double NamedReturnBestDistance=DBL_MAX;
         double NamedReturnProgressTime=0;
         int32 NamedReturnCount=INDEX_NONE;
@@ -2687,6 +2696,12 @@ namespace
                 UE_LOG(LogTemp, Display, TEXT("L20 movement timing: %d sampled frames, %d over 100 ms, longest %.1f ms."),
                     WalkFrameCount, WalkHitchCount, LongestWalkFrame * 1000.0);
             }
+            if(Failure&&Player&&bSlice)
+            {
+                const auto Route=bSecondMap?MakeArrayView(L151Route):MakeArrayView(SliceRoute);
+                if(Route.IsValidIndex(NextPoint)&&Route[NextPoint].Action==EAction::Walk)
+                {CaptureNativeWadReviewMovementFailure(*Player,FVector2D(Route[NextPoint].Target),FPaths::GetPath(Output)/TEXT("MovementFailure.json"),bWalking,bCombatBacking,HeldKey?HeldKey.GetValue().ToString():TEXT("None"));}
+            }
             if (Player) { SetCombatStrafe(*Player, 0); }
             if (Player && bWalking)
             {
@@ -2740,6 +2755,7 @@ namespace
                 FString GateJson;FJsonSerializer::Serialize(GateReport,TJsonWriterFactory<>::Create(&GateJson));
                 FFileHelper::SaveStringToFile(GateJson,*(FPaths::GetPath(Output)/TEXT("GateObservation.json")));
             }
+            if(!NativeWadShippingReview::IsActive()){NativeWadLogicalCampaignViewport::Stop();}
             NativeWadShippingReview::Complete(Player, Failure,int32(Stage),NextPoint,DiagnosticAction);
             if (bDeclaredSliceFixture && Player)
             {
@@ -2990,6 +3006,10 @@ namespace
 
         bool WalkTo(ANativeWadPlayer& Player, const FVector2D& Target, double AcceptanceOverride=0.0)
         {
+            // Remember only the ordinary route goal. Chase/rejoin steering
+            // inside HandleNamedQuestCombat must not replace that ownership.
+            if(!bHandlingNamedCombat)
+            {PendingRouteWalk=Target;PendingRouteWalkWorld=Player.GetWorld();}
             const FVector2D Offset = Target - FVector2D(Player.GetActorLocation());
             const double AcceptanceRadius = AcceptanceOverride>0.0 ? AcceptanceOverride : bRiverReview ? 16.0 : bRavineReview || bLiftCheckpointReview ? 12.0
                 : bSecondMap || Stage == EStage::Arrival ? 14.0
@@ -3000,6 +3020,8 @@ namespace
                     || CampaignRoute->Map == 70 || CampaignRoute->Map == 71) ? 8.0 : 5.0;
             if (Offset.SizeSquared() < FMath::Square(AcceptanceRadius))
             {
+                if(!bHandlingNamedCombat)
+                {PendingRouteWalk.Reset();PendingRouteWalkWorld.Reset();}
                 Stop(Player);
                 if (AcceptanceRadius<=8.0 && !Player.CanFly() && Player.GetCharacterMovement()->IsMovingOnGround())
                 { Player.GetCharacterMovement()->StopMovementImmediately(); }
@@ -12987,15 +13009,21 @@ namespace
 
         bool HandleNamedQuestCombat(UWorld& Current,ANativeWadPlayer& Player)
         {
+            TGuardValue<bool> HandlingCombat(bHandlingNamedCombat,true);
             using namespace NativeWadRules;
             const TActorIterator<ANativeWadLevel> CombatLevel(&Current);
             const int32 RouteToken=NextPoint+(bRiverReview?10000*int32(RiverStage):0);
             if(NamedCombatWalk.IsEmpty()){bNamedCombatReturning=false;}
             ANativeWadGuardian* ReturnBlocker=nullptr;
-            if (bNamedCombatReturning&&!NamedCombatWalk.IsEmpty())
+            TOptional<FVector2D> BlockingGoal;
+            if(bNamedCombatReturning&&!NamedCombatWalk.IsEmpty())
+            {BlockingGoal=NamedCombatWalk.Last();}
+            else if(PendingRouteWalk.IsSet()&&PendingRouteWalkWorld.Get()==&Current)
+            {BlockingGoal=PendingRouteWalk;}
+            if (BlockingGoal.IsSet())
             {
                 const FVector Start=Player.GetActorLocation();
-                const FVector Goal(NamedCombatWalk.Last(),Start.Z);
+                const FVector Goal(BlockingGoal.GetValue(),Start.Z);
                 const auto* Capsule=Player.GetCapsuleComponent();
                 FCollisionQueryParams Query(SCENE_QUERY_STAT(NamedReturnInterceptor),false,&Player);
                 FHitResult Hit;
@@ -13019,8 +13047,8 @@ namespace
             const auto Eligible=[&](ANativeWadGuardian& Enemy)
             {
                 if (Enemy.IsDefeated()||Enemy.IsHidden()) { return false; }
-                // A living body may block the recorded return even after it
-                // loses acquisition or was deferred during a distant chase.
+                // A living body may block the recorded return or the pending
+                // ordinary route even after it loses acquisition or was deferred.
                 // Only an actual capsule obstruction in normal melee reach
                 // overrides those pursuit filters; fight it without moving it.
                 if (&Enemy==ReturnBlocker) { return true; }
@@ -13624,7 +13652,7 @@ namespace
                     FCollisionQueryParams Query(SCENE_QUERY_STAT(ReviewSlicePickup),true,&Player);
                     const bool Blocked=Current.LineTraceSingleByChannel(Visible,Start,Start+Direction*64,ECC_Visibility,Query);
                     Current.LineTraceSingleByChannel(Selectable,Start,Blocked?Visible.ImpactPoint:Start+Direction*64,ANativeWadPickup::InteractionChannel,Query);
-                    UE_LOG(LogTemp,Display,TEXT("Slice normal pickup%d: player%s, target%s, eye%s, visibility%s/%s at%s, selectable%s, bag%d, hand%d."),
+                    UE_LOG(LogTemp,Display,TEXT("Slice normal pickup %d: player %s, target %s, eye %s, visibility %s/%s at %s, selectable %s, bag %d, hand %d."),
                         Type,*Player.GetActorLocation().ToString(),*Pickup->GetActorLocation().ToString(),*Start.ToString(),
                         *GetNameSafe(Visible.GetActor()),*GetNameSafe(Visible.GetComponent()),*Visible.ImpactPoint.ToString(),
                         *GetNameSafe(Selectable.GetActor()),Player.GetCarriedItems().Num(),Player.GetMouseHandItem());
@@ -19518,6 +19546,7 @@ namespace
             {
                 return true;
             }
+            if(!NativeWadLogicalCampaignViewport::Check(*Current)){return Finish(Player,TEXT("logical campaign viewport ownership/render guard failed"));}
             if(bIntegratedPreparationReview&&Current->URL.HasOption(TEXT("WadLoad"))&&!Player->HasRestoredWadCheckpoint())
             {return true;}
             if (bL31ReturnProbe||bL12ReturnProbe)
@@ -20471,6 +20500,7 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
         return false;
     }
     IFileManager::Get().MakeDirectory(*FPaths::GetPath(OutputPath), true);
+    if(!NativeWadLogicalCampaignViewport::Begin(*World,Mode)){return false;}
     const TSharedRef<FWalkReview> Review = MakeShared<FWalkReview>();
     Review->WorldHandle = Context->ContextHandle;
     Review->SourceWorld = World;

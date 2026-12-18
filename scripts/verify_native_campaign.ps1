@@ -4,6 +4,7 @@ param(
     [ValidateSet('Campaign','Reload')][string]$Phase = 'Campaign',
     [switch]$Render,
     [switch]$FunctionalRendering,
+    [switch]$LogicalViewport,
     [switch]$Shipping,
     [ValidateSet('Priest','Paladin')][string]$CharacterClass = 'Priest',
     [ValidateRange(1,180)][int]$TimeoutMinutes=30
@@ -11,6 +12,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 if($FunctionalRendering -and !$Render){throw 'FunctionalRendering requires the actual offscreen renderer.'}
+if($LogicalViewport -and ($Render -or $FunctionalRendering)){throw 'LogicalViewport requires NullRHI, with no rendered-frame claim.'}
+if($Phase -eq 'Campaign' -and !$Render -and !$LogicalViewport){throw 'Headless campaigns require the explicit logical Engine viewport for source-pixel selection.'}
 if ($CharacterClass -eq 'Paladin' -and !$PSBoundParameters.ContainsKey('TimeoutMinutes')) {
     $TimeoutMinutes = 180
 }
@@ -34,6 +37,7 @@ if ($Phase -eq 'Campaign') {
         configuration = $(if($Shipping){'Shipping'}else{'Development'}); startedUtc = [DateTime]::UtcNow.ToString('o'); characterClass = $CharacterClass
         maximumCampaignAttempts=1; timeoutMinutes=$TimeoutMinutes
         functionalRendering=[bool]$FunctionalRendering
+        logicalViewport=[bool]$LogicalViewport
         archiveFiles = @(Get-ChildItem -LiteralPath (Join-Path $packagePath 'UnrealAA/Content/Paks') -File |
             Get-FileHash -Algorithm SHA256 | Select-Object Path,Hash)
     }
@@ -100,6 +104,7 @@ $options = @($map, '-unattended', '-nop4', '-nosplash', '-NoEOS', '-nosound', $r
     "-ExecCmds=AA.ExportNativeWadPortReview $mode $output 512")
 if ($Phase -eq 'Campaign') { $options += '-WadReviewFireWand' }
 if ($CharacterClass -eq 'Paladin') { $options += '-WadReviewPaladin' }
+if($LogicalViewport){$options+='-WadReviewLogicalCampaignViewport'}
 if($FunctionalRendering){
     # Keep real viewport/projection, source opacity, normal input and game
     # rules. These process-only lighting settings reduce the functional run's
@@ -121,7 +126,7 @@ $nativeArguments += ' ' + (($reviewRuntime.Arguments | ForEach-Object { '"' + $_
 # Remove only per-process completion outputs. Keep the continuous observer
 # witness and all actual earned save aliases immutable for reload validation.
 if ($Shipping) {
-    foreach ($relative in @('Saved/ShippingRehearsal.json','Saved/ShippingRehearsal/Review.json','Saved/ShippingRehearsal/Review.png')) {
+    foreach ($relative in @('Saved/ShippingRehearsal.json','Saved/ShippingRehearsal/Review.json','Saved/ShippingRehearsal/Review.png','Saved/LogicalCampaignViewport.json')) {
         $nativeOutput = Join-Path $profile $relative
         if(Test-Path -LiteralPath $nativeOutput -PathType Leaf){
             $prior=Join-Path $evidence ('Before'+$Phase+'-'+[IO.Path]::GetFileName($nativeOutput))
@@ -167,6 +172,15 @@ if($Shipping){
         $nativeReport.injected_advancement -isnot [bool] -or $nativeReport.injected_advancement -or
         $nativeReport.used_startup_console_commands -isnot [bool] -or $nativeReport.used_startup_console_commands){throw 'Native Shipping completion identity/contract did not pass.'}
     Copy-Item -LiteralPath (Join-Path $profile 'Saved/ShippingRehearsal.json') -Destination (Join-Path $evidence "$Phase-shipping.json")
+    if($LogicalViewport){
+        $logicalPath=Join-Path $profile 'Saved/LogicalCampaignViewport.json'
+        $logical=Get-Content -LiteralPath $logicalPath -Raw|ConvertFrom-Json
+        foreach($field in @('logical_viewport','original_viewport_restored','no_draw_path','rendering_flag_restored')){
+            if($logical.$field -isnot [bool] -or !$logical.$field){throw "Logical viewport lifecycle failed: $field"}
+        }
+        if($logical.rendered_frame_proof -isnot [bool] -or $logical.rendered_frame_proof -or $logical.rhi_initializations -ne 0 -or $logical.ownership_checks -le 0 -or $logical.error){throw 'Logical viewport projection/input/cleanup contract failed.'}
+        Copy-Item -LiteralPath $logicalPath -Destination (Join-Path $evidence "$Phase-logical-viewport.json")
+    }
     Copy-Item -Path "$shippingFolder/*" -Destination $evidence -Recurse -Force
     if($Phase -eq 'Reload') {
         # The native Shipping bridge deliberately uses one fixed Review stem.

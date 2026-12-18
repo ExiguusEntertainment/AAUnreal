@@ -1,0 +1,12 @@
+{
+  "recordedUtc": "2026-12-18T06:57:35.762777+00:00",
+  "ridgeTraversalPassed": true,
+  "actualL31Arrival": true,
+  "actualL22Arrival": true,
+  "originalSavesPreserved": true,
+  "wholeCampaignPassed": false,
+  "continuationCompleted": false,
+  "stopReason": "Outer eight-minute diagnostic budget expired during subsequent normal L22 continuation.",
+  "sourceGameRulesChanged": false,
+  "scope": "Normal input from the earned full-recovery L531 alias. Three original jumps, door 24 and real L31/L22 travel pass after high-ground guidance correction. No limited-traversal combat patch was applied."
+}

@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "processExit": 0,
+  "wholeCampaignPassed": false,
+  "actualL301Arrival": false,
+  "originalSavesPreserved": true,
+  "scope": "Normal-input replay from the same earned L30 checkpoint. Before: live Druid collision blocked the waypoint. After: ordinary combat defeated it and actual map travel completed."
+}

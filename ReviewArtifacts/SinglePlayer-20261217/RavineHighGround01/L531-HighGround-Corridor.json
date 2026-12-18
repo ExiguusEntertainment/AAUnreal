@@ -1,0 +1,742 @@
+{
+  "map_sha256": "1fc5bd695957e3deca45b07474c6dacad0c41e014ed8a1c6520004f76dde469f",
+  "sector": 14,
+  "floor": 128,
+  "required_margin": 22,
+  "routes": {
+    "old": [
+      {
+        "from": [
+          1260,
+          1094
+        ],
+        "to": [
+          720,
+          2008
+        ],
+        "all_center_samples_inside": true,
+        "minimum_boundary_clearance": 3.2912563750938792,
+        "limiting_line": 32,
+        "neighbor": 4,
+        "capsule_and_arrival_corridor_safe": false
+      },
+      {
+        "from": [
+          720,
+          2008
+        ],
+        "to": [
+          720,
+          2288
+        ],
+        "all_center_samples_inside": true,
+        "minimum_boundary_clearance": 2.3424874056839267,
+        "limiting_line": 32,
+        "neighbor": 4,
+        "capsule_and_arrival_corridor_safe": false
+      },
+      {
+        "from": [
+          720,
+          2288
+        ],
+        "to": [
+          560,
+          2360
+        ],
+        "all_center_samples_inside": true,
+        "minimum_boundary_clearance": 2.3424874056839267,
+        "limiting_line": 32,
+        "neighbor": 4,
+        "capsule_and_arrival_corridor_safe": false
+      }
+    ],
+    "candidate": [
+      {
+        "from": [
+          1260,
+          1094
+        ],
+        "to": [
+          1040,
+          1440
+        ],
+        "all_center_samples_inside": true,
+        "minimum_boundary_clearance": 56.047616535394766,
+        "limiting_line": 31,
+        "neighbor": 3,
+        "capsule_and_arrival_corridor_safe": true
+      },
+      {
+        "from": [
+          1040,
+          1440
+        ],
+        "to": [
+          832,
+          1760
+        ],
+        "all_center_samples_inside": true,
+        "minimum_boundary_clearance": 27.794405880366117,
+        "limiting_line": 33,
+        "neighbor": 4,
+        "capsule_and_arrival_corridor_safe": true
+      },
+      {
+        "from": [
+          832,
+          1760
+        ],
+        "to": [
+          680,
+          1880
+        ],
+        "all_center_samples_inside": true,
+        "minimum_boundary_clearance": 35.772908495013766,
+        "limiting_line": 35,
+        "neighbor": 4,
+        "capsule_and_arrival_corridor_safe": true
+      },
+      {
+        "from": [
+          680,
+          1880
+        ],
+        "to": [
+          660,
+          2288
+        ],
+        "all_center_samples_inside": true,
+        "minimum_boundary_clearance": 61.868628555180024,
+        "limiting_line": 40,
+        "neighbor": 5,
+        "capsule_and_arrival_corridor_safe": true
+      },
+      {
+        "from": [
+          660,
+          2288
+        ],
+        "to": [
+          580,
+          2360
+        ],
+        "all_center_samples_inside": true,
+        "minimum_boundary_clearance": 41.79001891273272,
+        "limiting_line": 111,
+        "neighbor": 18,
+        "capsule_and_arrival_corridor_safe": true
+      },
+      {
+        "from": [
+          580,
+          2360
+        ],
+        "to": [
+          600,
+          2480
+        ],
+        "all_center_samples_inside": true,
+        "minimum_boundary_clearance": 41.79001891273272,
+        "limiting_line": 111,
+        "neighbor": 18,
+        "capsule_and_arrival_corridor_safe": true
+      }
+    ]
+  },
+  "static_scenery": [
+    {
+      "thing": 4,
+      "type": 4077,
+      "resource": "tree7/tree7.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 721.604683521071,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 5,
+      "type": 4077,
+      "resource": "tree7/tree7.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 241.13638404806323,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 6,
+      "type": 4077,
+      "resource": "tree7/tree7.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 984.1651168136879,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 7,
+      "type": 4077,
+      "resource": "tree7/tree7.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1182.0378102606383,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 8,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1413.7680149161672,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 9,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1184.2246408515573,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 10,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1678.8055277488218,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 11,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1456.7429423202984,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 12,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1295.822518711571,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 13,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1997.3683606979246,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 14,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1750.7849735483653,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 15,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1651.4296836377866,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 16,
+      "type": 4079,
+      "resource": "tree9/tree9.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 2193.9298074459903,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 17,
+      "type": 4073,
+      "resource": "tree3/tree3.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 716.8068080033838,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 18,
+      "type": 4073,
+      "resource": "tree3/tree3.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 623.8532379110623,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 19,
+      "type": 4073,
+      "resource": "tree3/tree3.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 291.6106897493616,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 20,
+      "type": 4071,
+      "resource": "tree1/tree1.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 2226.4132590334616,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 21,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1542.7417152589087,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 22,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 409.2383168766092,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 23,
+      "type": 4071,
+      "resource": "tree1/tree1.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1467.576233113633,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 24,
+      "type": 4071,
+      "resource": "tree1/tree1.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1989.5295926424417,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 25,
+      "type": 4071,
+      "resource": "tree1/tree1.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1410.00567374745,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 26,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 218.25302806258654,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 27,
+      "type": 80,
+      "resource": "medtree/medtree.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 236.67699507979225,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 28,
+      "type": 4073,
+      "resource": "tree3/tree3.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 566.730976742934,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 29,
+      "type": 80,
+      "resource": "medtree/medtree.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1250.3075621622065,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 30,
+      "type": 4073,
+      "resource": "tree3/tree3.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1945.6922559872585,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 31,
+      "type": 4074,
+      "resource": "tree4/tree4.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 681.3163729134945,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 32,
+      "type": 4071,
+      "resource": "tree1/tree1.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1434.5284939658745,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 33,
+      "type": 4074,
+      "resource": "tree4/tree4.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 537.9219274206993,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 34,
+      "type": 4074,
+      "resource": "tree4/tree4.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 604.6354273444454,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 35,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1760.4235392432445,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 36,
+      "type": 4071,
+      "resource": "tree1/tree1.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1414.3153820842083,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 37,
+      "type": 4071,
+      "resource": "tree1/tree1.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 354.8680133973641,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 38,
+      "type": 4071,
+      "resource": "tree1/tree1.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1628.2505949638096,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 39,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 236.5417510715603,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 40,
+      "type": 20,
+      "resource": "mossrock/mossrock.res",
+      "source_radius": 32,
+      "attributes": 0,
+      "minimum_center_distance": 661.2956978538421,
+      "conservative_square_obstacle_plus_capsule_arrival": 67.25483399593904,
+      "clear": true
+    },
+    {
+      "thing": 41,
+      "type": 20,
+      "resource": "mossrock/mossrock.res",
+      "source_radius": 32,
+      "attributes": 0,
+      "minimum_center_distance": 1045.7423200769872,
+      "conservative_square_obstacle_plus_capsule_arrival": 67.25483399593904,
+      "clear": true
+    },
+    {
+      "thing": 42,
+      "type": 4074,
+      "resource": "tree4/tree4.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 582.6834475081646,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 43,
+      "type": 4074,
+      "resource": "tree4/tree4.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 647.6048177708378,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 44,
+      "type": 4074,
+      "resource": "tree4/tree4.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 440.29081298614443,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 45,
+      "type": 4071,
+      "resource": "tree1/tree1.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1421.7243052012582,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 46,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 775.0693431685477,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 47,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1701.6133520867777,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 48,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 64.22478100862882,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 49,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1066.6527082420032,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 50,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 664.0632499995764,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 51,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 707.8672191873276,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 52,
+      "type": 4072,
+      "resource": "tree2/tree2.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1259.3585668903038,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 53,
+      "type": 4071,
+      "resource": "tree1/tree1.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1908.8509632760752,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 54,
+      "type": 4073,
+      "resource": "tree3/tree3.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1510.4061691740521,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 65,
+      "type": 80,
+      "resource": "medtree/medtree.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1210.1115651046393,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 66,
+      "type": 80,
+      "resource": "medtree/medtree.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1770.4174648935204,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 67,
+      "type": 80,
+      "resource": "medtree/medtree.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1778.8293903576025,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 68,
+      "type": 80,
+      "resource": "medtree/medtree.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 1303.8036662013187,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 70,
+      "type": 80,
+      "resource": "medtree/medtree.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 2049.7072961767003,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 72,
+      "type": 79,
+      "resource": "bigtree/bigtree.res",
+      "source_radius": 20,
+      "attributes": 0,
+      "minimum_center_distance": 682.0593815790528,
+      "conservative_square_obstacle_plus_capsule_arrival": 50.2842712474619,
+      "clear": true
+    },
+    {
+      "thing": 106,
+      "type": 30,
+      "resource": "glower/glower.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 828.6132994346639,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 107,
+      "type": 30,
+      "resource": "glower/glower.res",
+      "source_radius": 15,
+      "attributes": 0,
+      "minimum_center_distance": 953.0272818760227,
+      "conservative_square_obstacle_plus_capsule_arrival": 43.21320343559643,
+      "clear": true
+    }
+  ],
+  "all_static_scenery_clear": true,
+  "candidate_source_corridor_passed": true,
+  "scope": "Exact original polygon/segment and conservative static scenery footprint census, not a native physics or dynamic enemy-clearance pass. Ordinary combat remains required."
+}

@@ -1,0 +1,31 @@
+{
+  "recordedUtc": "2026-12-18T05:56:49.208151+00:00",
+  "originalProfileUnchanged": true,
+  "failure": "the player did not reach the next slice checkpoint",
+  "files": [
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-04ShippingRehearsalProfile\\Saved\\ShippingRehearsal.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-04\\PreservedFailure\\Saved\\ShippingRehearsal.json",
+      "sha256": "241a79281f181444b38d816a9941830267f52d583fabeaf25d2709528dd1de6e"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-04ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-04\\PreservedFailure\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "sha256": "fb8baa0a5f8d6abd81eee974ec6779cf2a99edf2c863ea292144b9bb30c91d31"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-04ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\GateObservation.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-04\\PreservedFailure\\Saved\\ShippingRehearsal\\GateObservation.json",
+      "sha256": "172d47aed06919e7d406d3d6688793a094c27f76ae7f9dde1ef111fa5bba926b"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-04ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-04\\PreservedFailure\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "sha256": "2dd1106494d35a4030fefa8391acb04eb9208a2ba2c07e85bb982c6925fd989e"
+    }
+  ]
+}

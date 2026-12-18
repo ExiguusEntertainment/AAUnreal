@@ -1,3 +1,4 @@
+#include "NativeWadLogicalCampaignViewport.h"
 #include "NativeWadShippingReview.h"
 #include "NativeWadReview.h"
 #include "NativeWadReservedPaletteReview.h"
@@ -50,6 +51,7 @@ namespace NativeWadShippingReview
         // successful route before its final provenance has been committed.
         if(!Failure&&Mode==TEXT("campaign")&&!CampaignObserved())
         {PendingCampaignComplete=true;PendingPlayer=Player;return;}
+        NativeWadLogicalCampaignViewport::Stop();
         Active = false;
         const auto Report = MakeShared<FJsonObject>();
         Report->SetStringField(TEXT("mode"), Mode);
@@ -146,6 +148,7 @@ namespace NativeWadShippingReview
                 if (!World || !World->IsGameWorld() || !World->HasBegunPlay()) { continue; }
                 auto* Player = Cast<ANativeWadPlayer>(UGameplayStatics::GetPlayerPawn(World, 0));
                 if (!Player || !Player->GetController()) { continue; }
+                if(!NativeWadLogicalCampaignViewport::Begin(*World,Mode)){Complete(Player,TEXT("logical campaign viewport setup failed"));return false;}
                 // Shipping intentionally ignores a positional startup URL.
                 // Route only these fixed, isolated rehearsal scenarios through
                 // the same OpenLevel API used by ordinary quest/save travel.
@@ -199,6 +202,7 @@ namespace NativeWadShippingReview
     }
     void Stop()
     {
+        NativeWadLogicalCampaignViewport::Stop();
         FTSTicker::GetCoreTicker().RemoveTicker(Handle);
         Active = false;
     }

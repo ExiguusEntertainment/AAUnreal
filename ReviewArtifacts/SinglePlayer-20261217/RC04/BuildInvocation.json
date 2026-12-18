@@ -1,0 +1,7 @@
+﻿{
+    "startedUtc":  "2026-12-18T05:42:14.3296731Z",
+    "sourceCommit":  "ac427b19bf30922d0cdbc0906435177f4a5b1916",
+    "version":  "0.04",
+    "outputRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC04",
+    "purpose":  "Fresh Shipping candidate with independent gate observation and timed-puzzle input priority; no gameplay rules changed."
+}
