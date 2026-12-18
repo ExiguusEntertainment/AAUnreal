@@ -1,0 +1,39 @@
+﻿{
+    "name":  "Loop13-Shipping-Priest-20261217-06",
+    "phase":  "Campaign",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-06ShippingRehearsalProfile",
+    "initiallyEmpty":  true,
+    "sourceCommit":  "9e496d007dad24947a9ac74b81ec58718d74064e",
+    "runnerSha256":  "5FA55E320239BD9211DBB0039B5D8FD46280CA218FF91C20E7DCBAC224CC90D7",
+    "executable":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC06\\Package-v0.04\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA-Win64-Shipping.exe",
+    "executableSha256":  "918F71F5171E48371CF1CB52549FEAB144D024CCAC41F885455123C6C843BA88",
+    "configuration":  "Shipping",
+    "startedUtc":  "2026-12-18T07:50:40.2160004Z",
+    "characterClass":  "Priest",
+    "maximumCampaignAttempts":  1,
+    "timeoutMinutes":  66,
+    "functionalRendering":  false,
+    "logicalViewport":  true,
+    "archiveFiles":  [
+                         {
+                             "Path":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC06\\Package-v0.04\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                             "Hash":  "95480D0F13974B2E4C9703D491B7B1E8F76407A32C13254162FD7889EFB0D051"
+                         },
+                         {
+                             "Path":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC06\\Package-v0.04\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                             "Hash":  "75295704503C7E88F2CE8C8C36DC8F76078518D0BA270D0EEE2621E706BF55F4"
+                         },
+                         {
+                             "Path":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC06\\Package-v0.04\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                             "Hash":  "2DAC581617A107AC1803A3F8B684C8D8D06196B832AE5C68BC84FEA181C11CA9"
+                         },
+                         {
+                             "Path":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC06\\Package-v0.04\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                             "Hash":  "AD9E6C99E3FB6ABBA84A138D695279D0C65C6F435CC8454D7104DEE7D56AE5C8"
+                         },
+                         {
+                             "Path":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC06\\Package-v0.04\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                             "Hash":  "1E089E4BBCD8D66C8C880F2A9F19B2958310786BED77DA1B9B6A0DC13A8DDC39"
+                         }
+                     ]
+}

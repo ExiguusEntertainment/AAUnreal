@@ -1,0 +1,10 @@
+{
+  "reproduced": true,
+  "scope": "Actual earned second-run L20 inside-switch checkpoint, rendered normal input; not a fresh campaign",
+  "defeatAtPoint": 103,
+  "lethalMissileOwner": "WAD Knight Thing 133",
+  "rawDamage": 300,
+  "resolvedDamage": 294,
+  "originalSavesUnchanged": true,
+  "logSha256": "a1a24a789b98e924b507888988605c1836fbba0c2eb3178170638b4e18813dfc"
+}
