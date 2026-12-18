@@ -1,0 +1,85 @@
+﻿{
+    "pid":  51484,
+    "startedUtc":  "2026-12-18T07:16:26.0030054Z",
+    "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-L25KeyAimRender02-ShippingRehearsal",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "/Game/Maps/L25?WadLoad=NativeWadCampaignL25Review",
+                      "-game",
+                      "-unattended",
+                      "-NoEOS",
+                      "-nosound",
+                      "-NoZenAutoLaunch",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-benchmark",
+                      "-UseFixedTimeStep",
+                      "-FPS=60",
+                      "-ResX=640",
+                      "-ResY=400",
+                      "-WadReviewLogicalTownViewport",
+                      "-WadReviewNamedTactics",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-L25KeyAimRender02-ShippingRehearsal",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/SinglePlayer-20261217-L25KeyAimRender02.log",
+                      "-TestExit=Native WAD port review finished",
+                      "-ExecCmds=t.MaxFPS 0,AA.ExportNativeWadPortReview campaignl25chain F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/L25KeyAimRender02/Review.png 512",
+                      "-RenderOffscreen",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "originalSaveHashes":  [
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-05ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+                                   "Hash":  "2A59CC23D260FD0CA5F4DB4DEF4D6B8DAC34B0AF5DE33E5E9C3D6FB75D19FB12"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-05ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL25Review.sav",
+                                   "Hash":  "9862F5364B51C87ED1F49FCFC31BE6DE933AA8EED2F2643C0AFACC35C4551C8E"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-05ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignTown0Review.sav",
+                                   "Hash":  "97619993487695582995754013DA0A805EF9A03975A4BAD64E21581386251A72"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-05ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+                                   "Hash":  "2A59CC23D260FD0CA5F4DB4DEF4D6B8DAC34B0AF5DE33E5E9C3D6FB75D19FB12"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-05ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+                                   "Hash":  "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-05ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+                                   "Hash":  "470FEA2867CD7D72B167F77ED59E39F026E755B11248A85933D96DFCA2B00FB3"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-05ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadDoorReview.sav",
+                                   "Hash":  "8D0B2365EA64D7A03D7886BB0B0567F8B2F259D8877545A6EFF533C32F052EA8"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-05ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadFreshCampaignTown0.sav",
+                                   "Hash":  "311D073F6A5BDB42AE7DA93357B76FE5ACC8994EB140FA09BF86FC828A7488AA"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-05ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+                                   "Hash":  "3D8E67F7601F2D3AEB99AFAEA700A5C654BBF159439D61EBDA4D1B5E96DBC4B6"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-05ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+                                   "Hash":  "1DDB0E937C9956A038A69E0925E03C3CD28D274885098F9C3BDC09A84635D98E"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-05ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+                                   "Hash":  "EB12B23309E20B88A516ABC7B9F15D96FA432E760A579A8D74FF7599CCBEA733"
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-05ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL531Review.sav",
+                                   "Hash":  "050C7B52676D283172CA1AF1E4E4A50AC6A07DA04EF9C8ED42FBB823D547E974"
+                               }
+                           ],
+    "scope":  "Bounded earned L25 entry clone; normal campaign input, no resources granted. Not fresh campaign proof.",
+    "logical":  false,
+    "moduleSha256":  "F23F4D1A9C50B092A6816EB4690235D86ED8DD47A6BD0119E751DB2D23B494A9"
+}

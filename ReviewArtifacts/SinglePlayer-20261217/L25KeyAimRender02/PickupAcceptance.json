@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": "L25 generated key normal pickup, source door use and L20 travel only; broader diagnostic chain deliberately stopped after these objectives",
+  "wholeCampaign": false,
+  "rendered": true,
+  "normalInput": true,
+  "originalSavesUnchanged": true,
+  "productionRulesChanged": false,
+  "logSha256": "d86b1e3b1aaa2069e11bf11bd854e0efdcecc9fb41c84908c27da9b5c4ea3f1b"
+}

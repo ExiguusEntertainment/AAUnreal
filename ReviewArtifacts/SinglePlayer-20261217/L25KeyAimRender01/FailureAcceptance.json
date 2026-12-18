@@ -1,0 +1,6 @@
+{
+  "reproduced": true,
+  "scope": "Earned L25 entry clone; rendered original verifier; not a full campaign",
+  "failure": "Available key at Z156; fixed verifier aim Z146; normal E did not acquire key",
+  "logSha256": "e6337311892892d613efacde774825687a1564bcabd835176ba71879cab956df"
+}

@@ -7944,7 +7944,25 @@ namespace
             const double Now = Player.GetWorld()->GetTimeSeconds();
             if (CampaignPickupCount != INDEX_NONE && Now >= CampaignNextUseTime)
             {
-                Aim(Player, Position);
+                // Authored coordinates locate the item, but are not necessarily
+                // an opaque pixel of its mounted sprite (or its current height).
+                // Turn toward the actual available item and wait for the same
+                // source-pixel selection that ordinary Use will query.
+                ANativeWadPickup* Target = nullptr;
+                double BestDistance = FMath::Square(256.0);
+                for (TActorIterator<ANativeWadPickup> Item(Player.GetWorld()); Item; ++Item)
+                {
+                    const double Distance = FVector::DistSquared(Item->GetActorLocation(), Position);
+                    if (Item->GetItemType() == Type && Item->IsAvailable() && Distance < BestDistance)
+                    { Target = *Item; BestDistance = Distance; }
+                }
+                int32 Width = 0, Height = 0;
+                if (auto* PC = Player.GetController<APlayerController>()) { PC->GetViewportSize(Width, Height); }
+                if (Width > 0 && Height > 0)
+                {
+                    if (!Target || !AimReviewAtVisiblePickupPixel(Player, *Target)) { return false; }
+                }
+                else { Aim(Player, Position); } // Legacy non-viewport fixtures.
                 Press(Player, EKeys::E);
                 CampaignNextUseTime = Now + 0.4;
             }

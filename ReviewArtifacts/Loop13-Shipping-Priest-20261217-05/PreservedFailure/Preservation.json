@@ -1,0 +1,31 @@
+{
+  "recordedUtc": "2026-12-18T07:11:44.221980+00:00",
+  "originalProfileUnchanged": true,
+  "failure": "L25 step 30 timed out waiting for action 8 toward V(X=-8.00, Y=-2661.00, Z=146.00)",
+  "files": [
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-05ShippingRehearsalProfile\\Saved\\ShippingRehearsal.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-05\\PreservedFailure\\Saved\\ShippingRehearsal.json",
+      "sha256": "12fd3d7d4b0561f3b35fbd8e977281b65151a35835a52ce778ed01b8b0f7629b"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-05ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-05\\PreservedFailure\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "sha256": "1f488947f6ddc3459cb6bcbeb427aede6366a1815462614834389dd57e3c359c"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-05ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\GateObservation.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-05\\PreservedFailure\\Saved\\ShippingRehearsal\\GateObservation.json",
+      "sha256": "61e4f70dae4a2fdad0769bd46450c5a9cc51712da9d66a321c113bf2832f9d75"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-05ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-05\\PreservedFailure\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "sha256": "2a59cc23d260fd0ca5f4db4def4d6b8dac34b0af5de33e5e9c3d6fb75d19fb12"
+    }
+  ]
+}

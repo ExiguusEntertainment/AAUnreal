@@ -1,0 +1,7 @@
+﻿{
+    "startedUtc":  "2026-12-18T06:59:01.7633756Z",
+    "sourceCommit":  "f9073bac98550f3f771f1ca170b04f76e13e416a",
+    "version":  "0.04",
+    "outputRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC05",
+    "purpose":  "Fresh Shipping candidate with verified logical viewport, physical blocker combat and high-ground guidance; no gameplay rules changed."
+}

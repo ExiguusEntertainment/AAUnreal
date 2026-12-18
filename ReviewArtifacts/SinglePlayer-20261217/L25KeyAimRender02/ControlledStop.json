@@ -1,0 +1,6 @@
+{
+    "controlledStop":  true,
+    "pid":  51484,
+    "utc":  "2026-12-18T07:18:03.9511071Z",
+    "reason":  "Bounded L25 pickup objective passed: actual key collection, consumption by original door and real L20 travel. Stop broader chain after its requested diagnostic scope; not a full campaign."
+}
