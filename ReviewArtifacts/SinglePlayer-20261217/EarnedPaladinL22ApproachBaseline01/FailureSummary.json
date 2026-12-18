@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "scope": "Actual earned approach replay; failure reproduction, not campaign acceptance.",
+  "originalSavesPreserved": true,
+  "nativeExitCode": 0,
+  "failure": "Thing 64 defeated the player during the cure detour at main route point 85.",
+  "observations": [
+    "Original Thing 93 cure collected through E.",
+    "Owned 801 used at health 1282, restoring 3410.",
+    "Player defeated at (-1773.418,2076.198,225.150), poison 0, by Thing 64 melee343."
+  ],
+  "logSha256": "6cf9d644fcf2e55268e49af11ea28853ef1101183d300ab7d813ccf87e33e207"
+}

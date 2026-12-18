@@ -1837,3 +1837,21 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-18 - Fresh RC11 Priest10 completed quests 0/1 plus two normal funding replays, 14 unique maps and 20 visits with no defeats, then timed out at L153 return door 193/action 190. Its actual actor remained east of the closed face; no crossed-door shortcut is allowed. Flight mode5 prevented the ordinary grounded failure save; actual L153 entry retained. An unchanged earned entry replay completed Q2, so exact missed-use cause is unproven. Return action now uses existing bounded ordinary E retries while retaining gap65. Editor60 replay logged two actual E requests, lock0/key8count0, opening gap35.2 after the first, then actual westward passage and normal Q2 Town return (0 gold/150000 XP). No door, key, flight, enemy or resource rule changed. Original saves and failed fresh witness preserved; full regression and new coherent class runs remain required.
 
 2026-12-18 - All 429 WAD regressions complete successfully on Editor60, zero failures/native crashes, after the bounded L153 return-door interaction. Current native source hashes match the tested snapshot. Preparing commit and next immutable Shipping candidate; Paladin03 will run first and Priest11 afterward on identical executable/content. Failed Priest10 remains incomplete; no exact-cause or production-door-bug claim from the passing earned baseline/retry.
+
+2026-12-18 - Started RC12 full Shipping build, cook, package and installer after scoped earned route and shared raw-footprint verification. All prior candidates/profiles retained. Final fresh Priest and Paladin use one payload, sequential isolated profiles, explicit progress reporting and normal earned resources; no installation/publication.
+
+2026-12-18 - RC12 package preflight passed all 33 payload hashes and exact file set, source 22600b85ca558e905e1cbb0b31c7cd376e14b919. Installer bytes pending, SHA256 pending; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-03: 2 unique maps / 2 visits, last L301, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-03: 4 unique maps / 4 visits, last L31, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-03: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-03: 5 unique maps / 5 visits, last L22, 0 successful returns, 1 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - RC12 Shipping package and installer passed all 33 payload hashes and exact file set, source 22600b85ca558e905e1cbb0b31c7cd376e14b919. Installer bytes 421307181, SHA256 a65c844855b38ec1adeb5d15fb522ef59c31bedf5fd201fb608cdeead2b6c470; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
+
+2026-12-18 - Preserved failed attempt Loop13-Shipping-Paladin-20261217-03: Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.. Native route point 85, action -1, map L22; XP 46184, health 3410. Kept original profile unchanged and explicitly recorded whether its normal failure-save guard produced an alias. No unbounded retry.
+
+2026-12-18T13:52:57.898732+00:00 - RC12 all 33 package hashes and installer verified. Fresh Paladin03 failed L22 cure detour; originals and portable failure archive preserved. Actual earned baseline reproduced Thing 64 melee defeat after real cure pickup and owned Greater Healing use (1282 to 3410). Working on actual blocking-body input handling; no game rule changes or campaign acceptance.

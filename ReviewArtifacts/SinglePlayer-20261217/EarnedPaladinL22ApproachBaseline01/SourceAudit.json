@@ -1,0 +1,163 @@
+{
+  "scope": "Read-only actual RC12 Paladin03 failure/source-controller audit; no gameplay edits, native launch or profile mutation.",
+  "source_actor": {
+    "thing": 64,
+    "full_type": 46075,
+    "base_type": 1019,
+    "name": "Jugurtha / original Druid body",
+    "xy": [
+      -1726,
+      2026
+    ],
+    "sector": 156,
+    "floor": 196,
+    "ceiling": 344,
+    "source_radius": 20,
+    "source_attributes": 0,
+    "source_weight": 250,
+    "source_health": 2500,
+    "source_move_attributes": 0
+  },
+  "native_failure": {
+    "failure": "Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.",
+    "driver_point": 85,
+    "position": {
+      "x": -1774.6520353992305,
+      "y": 2075.725108586319,
+      "z": 225.14999868344125
+    },
+    "xp": 46184
+  },
+  "last_predefeat_heartbeat": {
+    "schema": 1,
+    "scope": "Opt-in review telemetry only; no screenshot, rendered completion, grants, reset or automatic resume claim.",
+    "utc": "2026-12-18T13:46:36.374Z",
+    "map": "L22",
+    "context": "L22|0|6|9|83|-1",
+    "real_monotonic_seconds": 16860545.0033093,
+    "world_seconds": 2280.4334522671998,
+    "seconds_without_progress": 0,
+    "position": {
+      "x": -1778.707715799643,
+      "y": 2355.9507448542677,
+      "z": 229.15000011395273
+    },
+    "velocity": {
+      "x": 17.584096820230616,
+      "y": -25.656414915709814,
+      "z": 0
+    },
+    "pending_input": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "last_input": {
+      "x": -0.023838756937597565,
+      "y": 0.03478239714662781,
+      "z": 0
+    },
+    "actor_yaw": -55.57449130064775,
+    "health": 3410,
+    "mana": 3260,
+    "max_health": 3410,
+    "max_mana": 3260,
+    "food": 1194,
+    "water": 1178,
+    "poison": 0,
+    "level": 3,
+    "xp": 46184,
+    "class": 8,
+    "defeated": false,
+    "inventory_open": false,
+    "paralyzed": false,
+    "stage": 0,
+    "named_stage": 6,
+    "river_stage": 9,
+    "next_point": 83,
+    "campaign_route_map": -1,
+    "named_combat_returning": false,
+    "named_combat_trail_count": 0,
+    "walking": false,
+    "backing": false,
+    "strafe": 0,
+    "held_key": "None",
+    "movement_mode": 1,
+    "grounded": true,
+    "control_yaw": -55.574491300647765,
+    "key_w": false,
+    "key_a": false,
+    "key_s": false,
+    "key_d": false,
+    "key_attack": false,
+    "has_named_combat_target": false,
+    "ready_slot": 4,
+    "ready_item": 204,
+    "mouse_hand_slot": -1,
+    "inventory_types": [
+      309,
+      310,
+      311,
+      312,
+      204,
+      701,
+      702,
+      702,
+      703,
+      246,
+      19,
+      244,
+      248,
+      19,
+      245,
+      200,
+      806,
+      806,
+      806,
+      801
+    ],
+    "owned_rune_indices": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "entered_runes": "",
+    "stall_checkpoint_attempts": []
+  },
+  "last_observed_supplies": {
+    "800": 0,
+    "801": 1,
+    "806": 3,
+    "807": 0,
+    "362": 0
+  },
+  "sampling_limit": "Last heartbeat is point83/full HP3410; death at85 occurred before the next two-real-second sample. Do not infer that801 was or was not consumed during the gap.",
+  "greater_healing_policy": {
+    "requires_paladin_without_rune5": true,
+    "requires_owned801": true,
+    "requires_live_source46075_within96": true,
+    "requires_hp_below_three_fifths": true,
+    "requires_missing_hp_at_least": 2000,
+    "resulting_hp_window_for_max3410": "HP<=1410, because deficit condition is tighter than 3/5.",
+    "caveat": "Narrow late window can be missed by a large damage hit, but actual per-hit chronology is needed to establish it happened."
+  },
+  "detour_ownership": "PaladinJournalSupplyStep branch executes before general L22 survival/combat handling. It prioritizes eligible cure/Greater inputs, then otherwise WalkTo along the detour without a live-body sweep/clear-ray response.",
+  "normal_input_candidates": [
+    "Handle only a real swept blocking Guardian with an unobstructed visibility ray before proceeding to the exact existing detour anchor. No actor relocation or optional chase.",
+    "For an actually obstructing Jugurtha, owned Push43 is a bounded native-input option rather than mandatory prolonged poison melee. Existing source collision must decide whether it clears.",
+    "Choose an earlier normal Greater Healing use only after actual HP/dose/threat evidence shows the existing deficit2000 rule missed the safe window."
+  ],
+  "not_claimed": [
+    "No production collision, damage or source NPC parity bug established.",
+    "No exact lethal hit identity derived solely from sparse Shipping history.",
+    "No assertion that a proposed Push/potion tactic has passed a native replay."
+  ],
+  "inputs_sha256": {
+    "ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-03\\Campaign-progress.jsonl": "87d8ad6cb73022431bf29bc2a9e5b8749100262079efd4c61ac160c45c7073e8",
+    "Saved\\Loop13-Shipping-Paladin-20261217-03ShippingRehearsalProfile\\Saved\\ShippingRehearsal.json": "d4affe31067b25a6cc0673a95abd90618dc09e21f654f785d3cdab4083d1483c",
+    "Saved\\Loop13-Shipping-Paladin-20261217-03ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadPaladinL22JugurthaApproach.sav": "2be9c65b7ff4c8e9c26803e25c990d6afec9a35da630c0318fc7060896b306b4",
+    "Plugins\\AmuletsAndArmorPort\\Source\\AAOriginal\\Private\\NativeWadGameplayReview.cpp": "a562876de110326e6a46b36e5bc0536d1174707f6d7d4d67ae3beb37868cc20a",
+    "Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\L22.MAP": "65a56989ed22aab3a642e9e6a23b8fd18ac5f630a12d37cd8cb7fd67623d02e5"
+  }
+}

@@ -1,0 +1,18 @@
+﻿{
+    "phase":  "Campaign",
+    "processId":  48732,
+    "finishedUtc":  "2026-12-18T13:46:38.5699776Z",
+    "observedExitCode":  0,
+    "timedOut":  false,
+    "forcedStop":  false,
+    "semanticAcceptancePending":  true,
+    "progressCollection":  {
+                               "history":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-03\\Campaign-progress.jsonl",
+                               "snapshots":  139,
+                               "complete":  true,
+                               "partialReads":  0,
+                               "errors":  [
+
+                                          ]
+                           }
+}
