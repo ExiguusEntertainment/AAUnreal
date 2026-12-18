@@ -152,6 +152,64 @@ if ($Shipping) {
         }
     }
 }
+# Preserve actual native snapshots in this runner; never launch a sampler.
+$progressState = $null
+if ($ProgressReporting -and $Shipping) {
+    $progressHistory = Join-Path $evidence "$Phase-progress.jsonl"
+    # The history belongs only to this unique invocation. Never append an old run.
+    $historyFile = [IO.File]::Open($progressHistory, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::Read)
+    $historyFile.Dispose()
+    $progressState = @{
+        source = (Join-Path $profile 'Saved/ShippingRehearsal/ReviewProgress.json')
+        history = $progressHistory; lastStamp = $null; snapshots = 0
+        partialReads = 0; lastReadComplete = $false; errors = @()
+    }
+}
+$collectNativeProgress = {
+    if ($null -eq $progressState) { return }
+    try {
+        if (!(Test-Path -LiteralPath $progressState.source -PathType Leaf)) {
+            $progressState.lastReadComplete = $false
+            return
+        }
+        $item = Get-Item -LiteralPath $progressState.source
+        $stamp = "$($item.LastWriteTimeUtc.Ticks):$($item.Length)"
+        if ($stamp -eq $progressState.lastStamp) { return }
+        $progressState.lastReadComplete = $false
+        $raw = [IO.File]::ReadAllText($progressState.source)
+        try {
+            $snapshot = $raw | ConvertFrom-Json -ErrorAction Stop
+            if ($null -eq $snapshot -or !($snapshot.utc -is [string] -or $snapshot.utc -is [DateTime]) -or !$snapshot.utc) {
+                throw 'Native snapshot lacks its actual utc string.'
+            }
+        } catch {
+            # Native SaveText may be between writes. Do not consume this stamp.
+            $progressState.partialReads++
+            return
+        }
+        $afterRead = Get-Item -LiteralPath $progressState.source
+        if ($stamp -ne "$($afterRead.LastWriteTimeUtc.Ticks):$($afterRead.Length)") {
+            $progressState.partialReads++
+            return
+        }
+        # Keep all original JSON values (including utc) unchanged. Unlike a
+        # deserialize/reserialize round trip, this cannot convert date strings.
+        $compact = [regex]::Replace($raw, '"(?:\\.|[^"\\])*"|\s+', {
+            param($match)
+            if ($match.Value.StartsWith('"')) { $match.Value } else { '' }
+        })
+        [IO.File]::AppendAllText($progressState.history, $compact + [Environment]::NewLine, [Text.UTF8Encoding]::new($false))
+        $progressState.lastStamp = $stamp
+        $progressState.snapshots++
+        $progressState.lastReadComplete = $true
+    } catch {
+        # Observability failure is reported separately, never a fabricated game
+        # success or an exception that masks the actual native exit code.
+        $message = $_.Exception.Message
+        if ($progressState.errors -notcontains $message) { $progressState.errors += $message }
+    }
+}
+
 $game = Start-Process -FilePath $reviewRuntime.Executable -ArgumentList $nativeArguments -WorkingDirectory (Split-Path -Parent $reviewRuntime.Executable) `
     -WindowStyle Hidden -PassThru -RedirectStandardOutput ($log + '.stdout') -RedirectStandardError ($log + '.stderr')
 $null = $game.Handle
@@ -169,6 +227,7 @@ $gameExit = $null
 $timedOut = $false
 try {
     while (!$game.WaitForExit(1000)) {
+        & $collectNativeProgress
         if ([DateTime]::UtcNow -gt $deadline) {
             $timedOut = $true
             throw 'Campaign process exceeded its bounded verification window.'
@@ -178,10 +237,21 @@ try {
 } finally {
     $forcedStop = !$game.HasExited
     if ($forcedStop) { Stop-Process -Id $game.Id -Force; $game.WaitForExit() }
+    & $collectNativeProgress
+    $progressCollection = $null
+    if ($null -ne $progressState) {
+        $progressCollection = [ordered]@{
+            history = $progressState.history; snapshots = $progressState.snapshots
+            complete = ($progressState.snapshots -gt 0 -and $progressState.lastReadComplete -and $progressState.errors.Count -eq 0)
+            partialReads = $progressState.partialReads; errors = @($progressState.errors)
+        }
+        if (!$progressCollection.complete) { Write-Warning 'Native progress history collection is incomplete; see progressCollection in the actual exit record.' -WarningAction Continue }
+    }
     [ordered]@{
         phase = $Phase; processId = $game.Id; finishedUtc = [DateTime]::UtcNow.ToString('o')
         observedExitCode = $game.ExitCode; timedOut = $timedOut; forcedStop = $forcedStop
         semanticAcceptancePending = $true
+        progressCollection = $progressCollection
     } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $evidence "$Phase-exit.json") -Encoding UTF8
     $game.Dispose()
 }

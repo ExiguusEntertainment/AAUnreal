@@ -1,0 +1,19 @@
+{
+  "recordedUtc": "2026-12-18T12:27:52.148043+00:00",
+  "scope": "Reversible relocation of ignored generated build intermediates only. No Content, Source, Saved profiles or ReviewArtifacts trees relocated.",
+  "beforeFreeFGiBObserved": 0,
+  "afterFreeFGiB": 9.84,
+  "dataPreserved": true,
+  "oldPathsRetainedAsJunctions": true,
+  "relocations": [
+    {
+      "original": "F:/lshields/UnrealAA/UnrealAA/Intermediate",
+      "destination": "M:/CodexScratch/UnrealAA/GeneratedIntermediates-20261218/ProjectIntermediate"
+    },
+    {
+      "original": "F:/lshields/UnrealAA/UnrealAA/Plugins/AmuletsAndArmorPort/Intermediate",
+      "destination": "M:/CodexScratch/UnrealAA/GeneratedIntermediates-20261218/PluginIntermediate"
+    }
+  ],
+  "verification": "Resolved source/destination bounds and nested reparse points checked before move; robocopy returned success and each emptied source was replaced by its junction. No pre-move byte-hash inventory was recorded for regenerable intermediates."
+}

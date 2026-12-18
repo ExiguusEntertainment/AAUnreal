@@ -1,0 +1,20 @@
+[
+  {
+    "preserved": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC09\\FailedGeneratedFiles\\UnrealAA-Win64-Shipping.pdb",
+    "sha256": "B954F14BB38C0E1746ECFC05EA1E9A08B47885B50D8F3733586DA19413C5A0E6",
+    "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Binaries\\Win64\\UnrealAA-Win64-Shipping.pdb",
+    "bytes": 18964672
+  },
+  {
+    "preserved": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC09\\FailedGeneratedFiles\\Editor-DependencyCache.bin",
+    "sha256": "6A0E6EF2CB41CBD3799786C7E16ED1D9ABEB42862F11356F943EE0CF1947B656",
+    "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Intermediate\\Build\\Win64\\x64\\UnrealAAEditor\\Development\\DependencyCache.bin",
+    "bytes": 1671168
+  },
+  {
+    "preserved": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC09\\FailedGeneratedFiles\\Shipping-DependencyCache.bin",
+    "sha256": "6F20979F321005BDC97D5FC5443A0125EE91B016FE91AAC94130D6288C112CC8",
+    "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Intermediate\\Build\\Win64\\x64\\UnrealAA\\Shipping\\DependencyCache.bin",
+    "bytes": 588657
+  }
+]

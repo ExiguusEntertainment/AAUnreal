@@ -1,0 +1,14 @@
+{
+  "passed": false,
+  "completed": false,
+  "recordedUtc": "2026-12-18T12:25:51.688915+00:00",
+  "observedWrapperExitCode": 1,
+  "automationToolExitCode": 6,
+  "stage": "Shipping link and dependency-cache flush",
+  "errors": [
+    "LINK fatal error LNK1318: Unexpected PDB error",
+    "IOException: There is not enough space on the disk"
+  ],
+  "fDriveFreeGiBObservedAtFailure": 0,
+  "scope": "Failed RC09 build; no package/installer acceptance. Preserved partial log and generated failed files; retry requires a new output identity."
+}
