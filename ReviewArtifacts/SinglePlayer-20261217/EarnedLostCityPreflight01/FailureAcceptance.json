@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "reason": "Authored review Walk chord clips sealed stair-corridor wall262; normal collision/input intact",
+  "map": 74,
+  "action": 10,
+  "sourceSavesPreserved": true,
+  "sha256": {
+    "NativeWadCampaignFailureReview.sav": "30885d7f106e62b4bd85c1554a88ecd0520c2a0ef08b1f7f7a6430647fc7483b",
+    "NativeWadCampaignL74Review.sav": "31f6375c9a9c7f17aa3f29381b96c7cb11727604f9cb450d8fb5575e0a581be9"
+  }
+}

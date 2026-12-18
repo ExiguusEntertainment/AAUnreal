@@ -1125,6 +1125,11 @@ namespace
         {ECampaignAction::OpenDoor, {0, 0, 65}, 188}, {ECampaignAction::Walk, {-1120, 574, 0}},
         {ECampaignAction::Use, {-1120, 618, 43}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 47},
         {ECampaignAction::Walk, {-1113, 698, 0}}, {ECampaignAction::Walk, {-889, 953, 0}},
+        // Keep the full capsule on the authored north stair arch. The old
+        // arrival-tolerant chord could clip line 262 beside sealed sector 62.
+        {ECampaignAction::Walk, {-768, 1024, 0}}, {ECampaignAction::Walk, {-704, 1056, 0}},
+        {ECampaignAction::Walk, {-640, 1088, 0}},
+        {ECampaignAction::Walk, {-512, 1024, 0}},
         {ECampaignAction::Walk, {-441, 1001, 0}}, {ECampaignAction::Walk, {-145, 682, 0}},
         {ECampaignAction::Use, {-145, 640, 107}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 48},
         {ECampaignAction::Walk, {-49, 569, 0}}, {ECampaignAction::Walk, {24, 568, 0}},
@@ -1218,8 +1223,11 @@ namespace
         {ECampaignAction::WaitBoulder, {-3180, -3050, 0}, 223, TEXT("L73's boulder clears the return route")},
         {ECampaignAction::CrossDoor, {-3260, 776, 59}, 249, TEXT("the return door beyond L73's boulder"), {-3260, 866}},
         {ECampaignAction::Walk, {-2729, 784, 0}},
-        {ECampaignAction::Walk, {-2617, 880, 0}}, {ECampaignAction::Walk, {-1969, 920, 0}},
-        {ECampaignAction::Walk, {-1969, 976, 0}}, {ECampaignAction::Walk, {-2025, 1086, 0}},
+        // Cross the actual east-to-west stair below its solid north cap.
+        // The old chords grazed wall94 and crossed wall82; no flight remains.
+        {ECampaignAction::Walk, {-2617, 880, 0}, 2}, {ECampaignAction::Walk, {-1936, 880, 0}, 2},
+        {ECampaignAction::Walk, {-1936, 1008, 0}, 2}, {ECampaignAction::Walk, {-2048, 1008, 0}, 2},
+        {ECampaignAction::Walk, {-2048, 1086, 0}, 2},
         {ECampaignAction::CrossDoor, {-1944, 1136, 123}, 18, TEXT("L73's recovery-wing approach door"), {-2048, 1136}},
         {ECampaignAction::Walk, {-1129, 1176, 0}},
         {ECampaignAction::Teleport, {-1040, 1264, 0}, INDEX_NONE, TEXT("L73's source teleporter reaches the recovery wing"), {-619, 1147}},
@@ -11000,16 +11008,20 @@ namespace
             if (bNamedCampaign && CampaignRoute->Map == 73 && NextPoint == 0 && !bCampaignArrivedInRun
                 && FParse::Param(FCommandLine::Get(), TEXT("WadReviewL73DoorResume")))
             {
+                const auto* ResumeDoorAction=Algo::FindByPredicate(Actions,[](const FCampaignAction& A)
+                {return A.Action==ECampaignAction::CrossDoor&&A.Index==18&&A.Label
+                    &&FCString::Strcmp(A.Label,TEXT("L73's recovery-wing approach door"))==0;});
+                const int32 DoorPoint=ResumeDoorAction?int32(ResumeDoorAction-Actions.GetData()):INDEX_NONE;
                 if (FString(Current.URL.GetOption(TEXT("WadLoad="), TEXT(""))) != TEXT("NativeWadCampaignFailureReview")
                     || !FVector2D(Player.GetActorLocation()).Equals({-1525.656, 1135.986}, 2.0)
                     || Player.IsDefeated() || Player.GetCharacterClass() != NativeWadRules::PriestClass
-                    || Actions.Num() <= 89 || Actions[88].Action != ECampaignAction::CrossDoor
-                    || !NativeWadDoorTraversalReview::HasClearedExit(Actions[88].Destination,
-                        FVector2D(Actions[88].Target), FVector2D(Player.GetActorLocation())))
+                    || !ResumeDoorAction || !Actions.IsValidIndex(DoorPoint+1)||Actions[DoorPoint+1].Action!=ECampaignAction::Walk
+                    || !NativeWadDoorTraversalReview::HasClearedExit(ResumeDoorAction->Destination,
+                        FVector2D(ResumeDoorAction->Target), FVector2D(Player.GetActorLocation())))
                 { return Finish(&Player, TEXT("L73 continuation requires its actual post-combat exit-side failure checkpoint")); }
-                NextPoint = 89;
-                UE_LOG(LogTemp, Display, TEXT("Resumed the actual L73 post-combat failure at %s; completed doorway 88 remains behind the player, original Walk 89 retained."),
-                    *Player.GetActorLocation().ToCompactString());
+                NextPoint = DoorPoint+1;
+                UE_LOG(LogTemp, Display, TEXT("Resumed the actual L73 post-combat failure at %s; completed doorway %d remains behind the player, original Walk %d retained."),
+                    *Player.GetActorLocation().ToCompactString(),DoorPoint,NextPoint);
             }
             if (bNamedCampaign && CampaignRoute->Map == 153 && NextPoint == 0 && !bCampaignArrivedInRun
                 && FParse::Param(FCommandLine::Get(), TEXT("WadReviewL153DoorResume")))

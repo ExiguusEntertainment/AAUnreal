@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "quest": 5,
+  "mode": "campaignl74chain",
+  "map": "L74",
+  "entry_slot": "NativeWadCampaignL74Review",
+  "required_flags": [
+    "-WadReviewNamedTactics"
+  ],
+  "prefix_proof": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedLostCityPreflight01",
+  "entry_sha256": "31f6375c9a9c7f17aa3f29381b96c7cb11727604f9cb450d8fb5575e0a581be9",
+  "observed_alias": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedLostCityPreflight01-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL74Review.sav",
+  "prefix_invocation_sha256": "1864b0e5de49bfef3c4d452dadfab7d92b7f4c1862ff7b4aace224c40306ee39",
+  "scope": "Actual failed Q5 prefix earned L74 entry bytes and ordinary replay contract. No success claim."
+}

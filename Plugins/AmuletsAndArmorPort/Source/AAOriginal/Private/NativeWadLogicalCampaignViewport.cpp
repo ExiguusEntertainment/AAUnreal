@@ -47,7 +47,7 @@ namespace NativeWadLogicalCampaignViewport
   // paid-preparation guards. These modes are diagnostics, not fresh evidence.
   const bool HasEarnedSlot=FCString::Strlen(World.URL.GetOption(TEXT("WadLoad="),TEXT("")))>0;
   const bool EarnedRoute=HasEarnedSlot&&FParse::Param(FCommandLine::Get(),TEXT("WadReviewNamedTactics"))
-   &&(Mode==TEXT("campaignl34chain")||Mode==TEXT("campaignl151chain")||Mode==TEXT("campaignl12chain")||Mode==TEXT("campaignl44chain"));
+   &&(Mode==TEXT("campaignl34chain")||Mode==TEXT("campaignl151chain")||Mode==TEXT("campaignl12chain")||Mode==TEXT("campaignl74chain")||Mode==TEXT("campaignl44chain"));
   const bool EarnedTown=HasEarnedSlot&&(Mode==TEXT("undeadpreparedchain")||Mode==TEXT("templepreparedchain")
    ||Mode==TEXT("lostcitypreparedchain")||Mode==TEXT("destructionpreparedchain"));
   if(!GUsingNullRHI||!Name.StartsWith(TEXT("Loop13-"))||!Name.Contains(TEXT("ShippingRehearsal"))

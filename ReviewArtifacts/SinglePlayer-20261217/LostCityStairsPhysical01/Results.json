@@ -1,0 +1,20 @@
+{
+  "complete": true,
+  "passed": true,
+  "success": 2,
+  "failure": 0,
+  "native_crash": false,
+  "log_sha256": "36a20ecd83976d05d038d231278949b90e8e154c33f7bccc9c763b4849018b6b",
+  "tests": [
+    {
+      "result": "Success",
+      "name": "L73ActualEastWestStairs",
+      "path": "AAOriginal.WAD.Campaign.L73ActualEastWestStairs"
+    },
+    {
+      "result": "Success",
+      "name": "L74ActualNorthStairArch",
+      "path": "AAOriginal.WAD.Campaign.L74ActualNorthStairArch"
+    }
+  ]
+}

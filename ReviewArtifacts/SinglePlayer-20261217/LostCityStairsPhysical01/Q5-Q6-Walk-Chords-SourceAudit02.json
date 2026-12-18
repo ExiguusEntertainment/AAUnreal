@@ -1,0 +1,8165 @@
+{
+  "scope": "Bounded source-only Q5/Q6 consecutive authored Walk\u2192Walk scan. No Fly/Jump/combat/rejoin transitions; no runtime-state or native traversal pass claims.",
+  "source_cpp_sha256": "41ec904d5703157c120662d7755752cbbeb382f4d3f752266a6d69137c854785",
+  "map_routes": {
+    "74": {
+      "quest": 5,
+      "array": "Campaign74",
+      "source_map_sha256": "81225012781395d5b2e988e421254c71175603158c4dcaa0cb09258a6dbf267f",
+      "actions_parsed": 67,
+      "walk_pairs": 20
+    },
+    "73": {
+      "quest": 5,
+      "array": "Campaign73",
+      "source_map_sha256": "afc7ed550a1203fb04b7db93d5aace3c94ded786d5e59380c95fa05fffd7f053",
+      "actions_parsed": 111,
+      "walk_pairs": 28
+    },
+    "72": {
+      "quest": 5,
+      "array": "Campaign72",
+      "source_map_sha256": "24fa0c3f1f6a7bc29b3ff88cb965548ce66fc8b3f5589990d4df1aa644b428e1",
+      "actions_parsed": 41,
+      "walk_pairs": 0
+    },
+    "32": {
+      "quest": 6,
+      "array": "Campaign32",
+      "source_map_sha256": "bc65addc5cbea8033b95456b9a99f04f153b14fe93b55231b2a78767b257aa5e",
+      "actions_parsed": 91,
+      "walk_pairs": 17
+    },
+    "71": {
+      "quest": 6,
+      "array": "Campaign71",
+      "source_map_sha256": "2593a487e96ba81c400c70a549d4e33ff4e335012f2b36810ab0cba824c6661a",
+      "actions_parsed": 32,
+      "walk_pairs": 15
+    },
+    "70": {
+      "quest": 6,
+      "array": "Campaign70",
+      "source_map_sha256": "c36ce3169f245b1d1003509eb118965febe3d4d5c575716babf3193dee1e1ffe",
+      "actions_parsed": 95,
+      "walk_pairs": 46
+    },
+    "61": {
+      "quest": 6,
+      "array": "Campaign61",
+      "source_map_sha256": "32939a31804ee0a673bd5cee918a2171cb445acb05f094fe8f8b0cae0c6abd1b",
+      "actions_parsed": 75,
+      "walk_pairs": 37
+    },
+    "40": {
+      "quest": 6,
+      "array": "Campaign40",
+      "source_map_sha256": "7a2083f356397c4bb24ad6b669abc8e5cd9ba64d5eb75c40192e85557d814cf1",
+      "actions_parsed": 112,
+      "walk_pairs": 17
+    }
+  },
+  "pairs_checked": 180,
+  "flagged_pairs": 83,
+  "rows": [
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 8,
+      "to_action": 9,
+      "from": [
+        -1113.0,
+        698.0
+      ],
+      "to": [
+        -889.0,
+        953.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        50.55496915445019,
+        250,
+        51,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        68.0,
+        994,
+        47,
+        184
+      ],
+      "minimum_initial_common_headroom": 88,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        49,
+        51,
+        53,
+        55
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 9,
+      "to_action": 10,
+      "from": [
+        -889.0,
+        953.0
+      ],
+      "to": [
+        -768.0,
+        1024.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        50.40894848324315,
+        256,
+        53,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        115.37764081484765,
+        275,
+        61,
+        62
+      ],
+      "minimum_initial_common_headroom": 88,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        53,
+        55,
+        57
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 10,
+      "to_action": 11,
+      "from": [
+        -768.0,
+        1024.0
+      ],
+      "to": [
+        -640.0,
+        1088.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        64.0,
+        274,
+        61,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        100.17584539199058,
+        275,
+        61,
+        62
+      ],
+      "minimum_initial_common_headroom": 88,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        55,
+        57,
+        59,
+        61
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 11,
+      "to_action": 12,
+      "from": [
+        -640.0,
+        1088.0
+      ],
+      "to": [
+        -512.0,
+        1024.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        64.0,
+        274,
+        61,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        100.17584539199058,
+        275,
+        61,
+        62
+      ],
+      "minimum_initial_common_headroom": 96,
+      "maximum_initial_track_floor_change": 8,
+      "large_initial_changes": [],
+      "sector_ids": [
+        56,
+        58,
+        60,
+        61
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 12,
+      "to_action": 13,
+      "from": [
+        -512.0,
+        1024.0
+      ],
+      "to": [
+        -441.0,
+        1001.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        72.95520227140446,
+        265,
+        56,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        115.37764081484765,
+        275,
+        61,
+        62
+      ],
+      "minimum_initial_common_headroom": 96,
+      "maximum_initial_track_floor_change": 8,
+      "large_initial_changes": [],
+      "sector_ids": [
+        56,
+        58
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 13,
+      "to_action": 14,
+      "from": [
+        -441.0,
+        1001.0
+      ],
+      "to": [
+        -145.0,
+        682.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        49.71107262190079,
+        253,
+        52,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        42.0,
+        239,
+        48,
+        50
+      ],
+      "minimum_initial_common_headroom": 96,
+      "maximum_initial_track_floor_change": 8,
+      "large_initial_changes": [],
+      "sector_ids": [
+        50,
+        52,
+        54,
+        56
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 17,
+      "to_action": 18,
+      "from": [
+        -49.0,
+        569.0
+      ],
+      "to": [
+        24.0,
+        568.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        39.0,
+        156,
+        27,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        40.0,
+        157,
+        27,
+        105
+      ],
+      "minimum_initial_common_headroom": 136,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        27
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 31,
+      "to_action": 32,
+      "from": [
+        227.0,
+        1015.0
+      ],
+      "to": [
+        208.0,
+        1150.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        50.0,
+        986,
+        117,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        86.92525524840292,
+        517,
+        104,
+        107
+      ],
+      "minimum_initial_common_headroom": 108,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        117
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 39,
+      "to_action": 40,
+      "from": [
+        232.0,
+        744.0
+      ],
+      "to": [
+        144.0,
+        680.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        48.0,
+        586,
+        119,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        40.0,
+        532,
+        108,
+        119
+      ],
+      "minimum_initial_common_headroom": 120,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        119
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 46,
+      "to_action": 47,
+      "from": [
+        -49.0,
+        562.0
+      ],
+      "to": [
+        -630.0,
+        484.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        46.0,
+        156,
+        27,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        42.0,
+        136,
+        24,
+        27
+      ],
+      "minimum_initial_common_headroom": 136,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        27
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 50,
+      "to_action": 51,
+      "from": [
+        -929.0,
+        457.0
+      ],
+      "to": [
+        -1250.0,
+        438.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        51.61395160225576,
+        153,
+        26,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        40.0,
+        1001,
+        186,
+        187
+      ],
+      "minimum_initial_common_headroom": 184,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        26
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 54,
+      "to_action": 55,
+      "from": [
+        -1321.0,
+        465.0
+      ],
+      "to": [
+        -1361.0,
+        545.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision",
+        "Initial source closed/low sector nearby; earlier native gate/surface changes can make legal"
+      ],
+      "nearest_source_blocking_line": [
+        14.758048651498612,
+        139,
+        25,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        19.0,
+        1000,
+        25,
+        187
+      ],
+      "minimum_initial_common_headroom": 120,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        25,
+        84
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 55,
+      "to_action": 56,
+      "from": [
+        -1361.0,
+        545.0
+      ],
+      "to": [
+        -1344.0,
+        680.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        32.748774475757685,
+        410,
+        84,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        87.78382538941898,
+        1000,
+        25,
+        187
+      ],
+      "minimum_initial_common_headroom": 200,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        84
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 56,
+      "to_action": 57,
+      "from": [
+        -1344.0,
+        680.0
+      ],
+      "to": [
+        -1312.0,
+        800.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        32.98081927172254,
+        410,
+        84,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        137.41906709041507,
+        994,
+        47,
+        184
+      ],
+      "minimum_initial_common_headroom": 176,
+      "maximum_initial_track_floor_change": 24,
+      "large_initial_changes": [],
+      "sector_ids": [
+        83,
+        84
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 57,
+      "to_action": 58,
+      "from": [
+        -1312.0,
+        800.0
+      ],
+      "to": [
+        -1312.0,
+        1056.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        45.33645842854028,
+        925,
+        84,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        195.2331938989884,
+        994,
+        47,
+        184
+      ],
+      "minimum_initial_common_headroom": 176,
+      "maximum_initial_track_floor_change": 24,
+      "large_initial_changes": [],
+      "sector_ids": [
+        83,
+        84
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 58,
+      "to_action": 59,
+      "from": [
+        -1312.0,
+        1056.0
+      ],
+      "to": [
+        -1440.0,
+        1136.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        45.33645842854028,
+        925,
+        84,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        243.64728605096343,
+        478,
+        96,
+        114
+      ],
+      "minimum_initial_common_headroom": 200,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        84
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 59,
+      "to_action": 60,
+      "from": [
+        -1440.0,
+        1136.0
+      ],
+      "to": [
+        -1425.0,
+        1249.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        14.73797618830807,
+        408,
+        84,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        241.94255516547724,
+        367,
+        68,
+        74
+      ],
+      "minimum_initial_common_headroom": 200,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        84,
+        85
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 60,
+      "to_action": 61,
+      "from": [
+        -1425.0,
+        1249.0
+      ],
+      "to": [
+        -1425.0,
+        1553.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        15.0,
+        346,
+        71,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        207.0,
+        330,
+        68,
+        74
+      ],
+      "minimum_initial_common_headroom": 200,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        84,
+        85
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 61,
+      "to_action": 62,
+      "from": [
+        -1425.0,
+        1553.0
+      ],
+      "to": [
+        -2017.0,
+        2050.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        31.441318124367285,
+        429,
+        85,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        38.30358527508003,
+        659,
+        127,
+        85
+      ],
+      "minimum_initial_common_headroom": 184,
+      "maximum_initial_track_floor_change": 32,
+      "large_initial_changes": [],
+      "sector_ids": [
+        85,
+        86
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 74,
+      "quest": 5,
+      "array": "Campaign74",
+      "from_action": 65,
+      "to_action": 66,
+      "from": [
+        -2145.0,
+        2241.0
+      ],
+      "to": [
+        -2145.0,
+        2430.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        38.0,
+        961,
+        178,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        168.41553974087878,
+        660,
+        127,
+        176
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        176,
+        177,
+        178
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 2,
+      "to_action": 3,
+      "from": [
+        -3625.0,
+        -464.0
+      ],
+      "to": [
+        -3529.0,
+        -408.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        17.203596442893794,
+        1061,
+        242,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        167.0,
+        1056,
+        240,
+        241
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        241,
+        242
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 3,
+      "to_action": 4,
+      "from": [
+        -3529.0,
+        -408.0
+      ],
+      "to": [
+        -3480.0,
+        -283.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        29.09862075304824,
+        1063,
+        241,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        42.0,
+        1056,
+        240,
+        241
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        241
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 7,
+      "to_action": 8,
+      "from": [
+        -3480.0,
+        -199.0
+      ],
+      "to": [
+        -3377.0,
+        -48.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        32.798270973766314,
+        996,
+        227,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        32.0,
+        997,
+        227,
+        240
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        227,
+        229
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 8,
+      "to_action": 9,
+      "from": [
+        -3377.0,
+        -48.0
+      ],
+      "to": [
+        -3225.0,
+        -8.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision",
+        "Source solid-object proximity requires height/mount/destructibility check"
+      ],
+      "nearest_source_blocking_line": [
+        14.811510018075268,
+        1004,
+        229,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        187.1095935541521,
+        997,
+        227,
+        240
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        229
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": [
+        {
+          "thing": 46,
+          "full_type": 41,
+          "xy": [
+            -3260,
+            -23
+          ],
+          "resource": "brafir/brafir.res",
+          "radius": 15,
+          "attributes": 0,
+          "move_attributes": 512,
+          "center_distance": 5.598852584152163,
+          "conservative_required": 43.21320343559643,
+          "classification": "Source square footprint proximity only; height/mount/destructibility may make traversal legal."
+        }
+      ]
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 9,
+      "to_action": 10,
+      "from": [
+        -3225.0,
+        -8.0
+      ],
+      "to": [
+        -3073.0,
+        -112.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision",
+        "Source solid-object proximity requires height/mount/destructibility check"
+      ],
+      "nearest_source_blocking_line": [
+        17.505201383351693,
+        1003,
+        229,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        293.6153946917634,
+        997,
+        227,
+        240
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        228,
+        229
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": [
+        {
+          "thing": 46,
+          "full_type": 41,
+          "xy": [
+            -3260,
+            -23
+          ],
+          "resource": "brafir/brafir.res",
+          "radius": 15,
+          "attributes": 0,
+          "move_attributes": 512,
+          "center_distance": 38.07886552931954,
+          "conservative_required": 43.21320343559643,
+          "classification": "Source square footprint proximity only; height/mount/destructibility may make traversal legal."
+        }
+      ]
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 10,
+      "to_action": 11,
+      "from": [
+        -3073.0,
+        -112.0
+      ],
+      "to": [
+        -3048.0,
+        -243.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        45.88189103921648,
+        1001,
+        228,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        359.22693837339153,
+        997,
+        227,
+        240
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        228,
+        229,
+        245
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 18,
+      "to_action": 19,
+      "from": [
+        -3151.0,
+        -554.0
+      ],
+      "to": [
+        -3128.0,
+        -562.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        142.0,
+        1091,
+        244,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        410.11461812522606,
+        1056,
+        240,
+        241
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        244
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 21,
+      "to_action": 22,
+      "from": [
+        -3280.0,
+        -562.0
+      ],
+      "to": [
+        -3280.0,
+        -410.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        13.0,
+        1091,
+        244,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        216.92625475031832,
+        1056,
+        240,
+        241
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        244
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 27,
+      "to_action": 28,
+      "from": [
+        -3280.0,
+        -562.0
+      ],
+      "to": [
+        -3128.0,
+        -562.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        13.0,
+        1091,
+        244,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        348.6215713348788,
+        1056,
+        240,
+        241
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        244
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 28,
+      "to_action": 29,
+      "from": [
+        -3128.0,
+        -562.0
+      ],
+      "to": [
+        -3128.0,
+        -640.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        87.31775699214818,
+        1090,
+        244,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        431.2597824977423,
+        1056,
+        240,
+        241
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        244
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 29,
+      "to_action": 30,
+      "from": [
+        -3128.0,
+        -640.0
+      ],
+      "to": [
+        -3020.0,
+        -640.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        87.31775699214818,
+        1090,
+        244,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        492.0823101880416,
+        1056,
+        240,
+        241
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        244
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 30,
+      "to_action": 31,
+      "from": [
+        -3020.0,
+        -640.0
+      ],
+      "to": [
+        -3020.0,
+        -610.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        87.52584909142776,
+        1090,
+        244,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        541.2734983351762,
+        1056,
+        240,
+        241
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        244
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 34,
+      "to_action": 35,
+      "from": [
+        -3020.0,
+        -640.0
+      ],
+      "to": [
+        -3128.0,
+        -640.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        87.31775699214818,
+        1090,
+        244,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        492.0823101880416,
+        1056,
+        240,
+        241
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        244
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 35,
+      "to_action": 36,
+      "from": [
+        -3128.0,
+        -640.0
+      ],
+      "to": [
+        -3128.0,
+        -562.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        87.31775699214818,
+        1090,
+        244,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        431.2597824977423,
+        1056,
+        240,
+        241
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        244
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 36,
+      "to_action": 37,
+      "from": [
+        -3128.0,
+        -562.0
+      ],
+      "to": [
+        -3048.0,
+        -343.0
+      ],
+      "issues": [
+        "Source solid-object proximity requires height/mount/destructibility check"
+      ],
+      "nearest_source_blocking_line": [
+        40.53536094826222,
+        1092,
+        244,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        380.6575341106939,
+        1056,
+        240,
+        241
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        244
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": [
+        {
+          "thing": 79,
+          "full_type": 138,
+          "xy": [
+            -3052,
+            -514
+          ],
+          "resource": "table01/table01.res",
+          "radius": 30,
+          "attributes": 0,
+          "move_attributes": 0,
+          "center_distance": 54.91638573500681,
+          "conservative_required": 64.42640687119285,
+          "classification": "Source square footprint proximity only; height/mount/destructibility may make traversal legal."
+        },
+        {
+          "thing": 82,
+          "full_type": 137,
+          "xy": [
+            -3114,
+            -517
+          ],
+          "resource": "chair01/chair01.res",
+          "radius": 10,
+          "attributes": 0,
+          "move_attributes": 0,
+          "center_distance": 2.290327240119776,
+          "conservative_required": 36.14213562373095,
+          "classification": "Source square footprint proximity only; height/mount/destructibility may make traversal legal."
+        }
+      ]
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 40,
+      "to_action": 41,
+      "from": [
+        -3048.0,
+        -242.0
+      ],
+      "to": [
+        -3073.0,
+        -112.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        46.040994571900356,
+        1001,
+        228,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        359.30105115872686,
+        997,
+        227,
+        240
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        228,
+        229,
+        245
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 41,
+      "to_action": 42,
+      "from": [
+        -3073.0,
+        -112.0
+      ],
+      "to": [
+        -3225.0,
+        -8.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision",
+        "Source solid-object proximity requires height/mount/destructibility check"
+      ],
+      "nearest_source_blocking_line": [
+        17.5052013833517,
+        1003,
+        229,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        293.6153946917634,
+        997,
+        227,
+        240
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        228,
+        229
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": [
+        {
+          "thing": 46,
+          "full_type": 41,
+          "xy": [
+            -3260,
+            -23
+          ],
+          "resource": "brafir/brafir.res",
+          "radius": 15,
+          "attributes": 0,
+          "move_attributes": 512,
+          "center_distance": 38.07886552931954,
+          "conservative_required": 43.21320343559643,
+          "classification": "Source square footprint proximity only; height/mount/destructibility may make traversal legal."
+        }
+      ]
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 42,
+      "to_action": 43,
+      "from": [
+        -3225.0,
+        -8.0
+      ],
+      "to": [
+        -3257.0,
+        316.0
+      ],
+      "issues": [
+        "Source solid-object proximity requires height/mount/destructibility check"
+      ],
+      "nearest_source_blocking_line": [
+        39.0,
+        1004,
+        229,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        42.0,
+        1012,
+        229,
+        226
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        229
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": [
+        {
+          "thing": 46,
+          "full_type": 41,
+          "xy": [
+            -3260,
+            -23
+          ],
+          "resource": "brafir/brafir.res",
+          "radius": 15,
+          "attributes": 0,
+          "move_attributes": 512,
+          "center_distance": 38.07886552931954,
+          "conservative_required": 43.21320343559643,
+          "classification": "Source square footprint proximity only; height/mount/destructibility may make traversal legal."
+        }
+      ]
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 53,
+      "to_action": 54,
+      "from": [
+        -3273.0,
+        1272.0
+      ],
+      "to": [
+        -3353.0,
+        1344.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        17.764730095307275,
+        214,
+        56,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        423.0,
+        545,
+        117,
+        150
+      ],
+      "minimum_initial_common_headroom": 144,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        56,
+        60
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 54,
+      "to_action": 55,
+      "from": [
+        -3353.0,
+        1344.0
+      ],
+      "to": [
+        -3734.0,
+        1346.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        32.0,
+        228,
+        60,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        42.0,
+        545,
+        117,
+        150
+      ],
+      "minimum_initial_common_headroom": 144,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        56,
+        60,
+        61,
+        62,
+        117
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 83,
+      "to_action": 84,
+      "from": [
+        -2729.0,
+        784.0
+      ],
+      "to": [
+        -2617.0,
+        880.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        16.269784336399216,
+        90,
+        27,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        149.46508543705409,
+        252,
+        67,
+        66
+      ],
+      "minimum_initial_common_headroom": 104,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        27,
+        31,
+        32
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 84,
+      "to_action": 85,
+      "from": [
+        -2617.0,
+        880.0
+      ],
+      "to": [
+        -1969.0,
+        920.0
+      ],
+      "issues": [
+        "Source blocking-line chord collision candidate; actual state/line flags need confirmation"
+      ],
+      "nearest_source_blocking_line": [
+        8.908968720129197,
+        94,
+        27,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        154.50889942006577,
+        252,
+        67,
+        66
+      ],
+      "minimum_initial_common_headroom": 104,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        27
+      ],
+      "unresolved_footprint_samples": 68,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 85,
+      "to_action": 86,
+      "from": [
+        -1969.0,
+        920.0
+      ],
+      "to": [
+        -1969.0,
+        976.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        15.0,
+        84,
+        25,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        614.6421723246787,
+        942,
+        214,
+        213
+      ],
+      "minimum_initial_common_headroom": 88,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        26,
+        27
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 86,
+      "to_action": 87,
+      "from": [
+        -1969.0,
+        976.0
+      ],
+      "to": [
+        -2025.0,
+        1086.0
+      ],
+      "issues": [
+        "Source blocking-line chord collision candidate; actual state/line flags need confirmation"
+      ],
+      "nearest_source_blocking_line": [
+        0.0,
+        82,
+        25,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        532.6434079194072,
+        942,
+        214,
+        213
+      ],
+      "minimum_initial_common_headroom": 88,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        18,
+        25,
+        26,
+        29
+      ],
+      "unresolved_footprint_samples": 151,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 96,
+      "to_action": 97,
+      "from": [
+        -377.0,
+        1168.0
+      ],
+      "to": [
+        -226.0,
+        1318.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        28.0178514522438,
+        357,
+        95,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        23.0,
+        358,
+        95,
+        223
+      ],
+      "minimum_initial_common_headroom": 120,
+      "maximum_initial_track_floor_change": 24,
+      "large_initial_changes": [],
+      "sector_ids": [
+        0,
+        223,
+        224
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 101,
+      "to_action": 102,
+      "from": [
+        -1441.0,
+        1592.0
+      ],
+      "to": [
+        -1735.0,
+        1608.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        40.0,
+        1080,
+        222,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        42.0,
+        945,
+        222,
+        214
+      ],
+      "minimum_initial_common_headroom": 136,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        222
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 104,
+      "to_action": 105,
+      "from": [
+        -1865.0,
+        1728.0
+      ],
+      "to": [
+        -1832.0,
+        2184.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        44.20019823733363,
+        906,
+        206,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        42.0,
+        907,
+        206,
+        213
+      ],
+      "minimum_initial_common_headroom": 160,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        213
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 73,
+      "quest": 5,
+      "array": "Campaign73",
+      "from_action": 109,
+      "to_action": 110,
+      "from": [
+        -1041.0,
+        2496.0
+      ],
+      "to": [
+        -1029.0,
+        2864.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        57.61068298751316,
+        899,
+        205,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        162.04937519163718,
+        895,
+        204,
+        205
+      ],
+      "minimum_initial_common_headroom": 168,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        205,
+        238,
+        239
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 4,
+      "to_action": 5,
+      "from": [
+        120.0,
+        2396.0
+      ],
+      "to": [
+        8.0,
+        2280.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        38.47076812334269,
+        461,
+        115,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        38.0,
+        749,
+        70,
+        141
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        70,
+        115
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 8,
+      "to_action": 9,
+      "from": [
+        8.0,
+        2188.0
+      ],
+      "to": [
+        -48.0,
+        2044.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        20.60765884852421,
+        405,
+        72,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        40.0,
+        1040,
+        141,
+        204
+      ],
+      "minimum_initial_common_headroom": 136,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        72
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 22,
+      "to_action": 23,
+      "from": [
+        -176.0,
+        1788.0
+      ],
+      "to": [
+        132.0,
+        1788.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        37.0,
+        527,
+        96,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        40.0,
+        1079,
+        218,
+        217
+      ],
+      "minimum_initial_common_headroom": 184,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        96
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 26,
+      "to_action": 27,
+      "from": [
+        248.0,
+        1732.0
+      ],
+      "to": [
+        368.0,
+        1596.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        14.335135470214993,
+        559,
+        121,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        62.0,
+        1082,
+        101,
+        218
+      ],
+      "minimum_initial_common_headroom": 296,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        121
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 27,
+      "to_action": 28,
+      "from": [
+        368.0,
+        1596.0
+      ],
+      "to": [
+        368.0,
+        1528.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        20.0,
+        541,
+        97,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        222.50393254951697,
+        1082,
+        101,
+        218
+      ],
+      "minimum_initial_common_headroom": 296,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        121
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 28,
+      "to_action": 29,
+      "from": [
+        368.0,
+        1528.0
+      ],
+      "to": [
+        272.0,
+        1492.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        25.749052383148726,
+        541,
+        97,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        247.42498517262,
+        1082,
+        101,
+        218
+      ],
+      "minimum_initial_common_headroom": 200,
+      "maximum_initial_track_floor_change": 15,
+      "large_initial_changes": [],
+      "sector_ids": [
+        97,
+        98,
+        99,
+        121
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 29,
+      "to_action": 30,
+      "from": [
+        272.0,
+        1492.0
+      ],
+      "to": [
+        -37.0,
+        1465.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        32.02361295538899,
+        132,
+        19,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        40.0,
+        1046,
+        19,
+        206
+      ],
+      "minimum_initial_common_headroom": 227,
+      "maximum_initial_track_floor_change": 15,
+      "large_initial_changes": [],
+      "sector_ids": [
+        90,
+        98,
+        99,
+        100
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 34,
+      "to_action": 35,
+      "from": [
+        -36.0,
+        1404.0
+      ],
+      "to": [
+        56.0,
+        1332.0
+      ],
+      "issues": [
+        "Initial source closed/low sector nearby; earlier native gate/surface changes can make legal"
+      ],
+      "nearest_source_blocking_line": [
+        24.720809162064217,
+        128,
+        1,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        12.0,
+        129,
+        1,
+        206
+      ],
+      "minimum_initial_common_headroom": 120,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        1,
+        113
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 35,
+      "to_action": 36,
+      "from": [
+        56.0,
+        1332.0
+      ],
+      "to": [
+        689.0,
+        1382.0
+      ],
+      "issues": [
+        "Initial single footprint-track floor change above44; may be drop or already changed surface"
+      ],
+      "nearest_source_blocking_line": [
+        29.77770726193754,
+        27,
+        3,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        42.0,
+        1043,
+        207,
+        205
+      ],
+      "minimum_initial_common_headroom": 184,
+      "maximum_initial_track_floor_change": 128,
+      "large_initial_changes": [
+        {
+          "xy": [
+            92.91252955082743,
+            1334.915681639086
+          ],
+          "track": 3,
+          "from_floor": 120,
+          "to_floor": -8,
+          "sectors": [
+            3
+          ]
+        },
+        {
+          "xy": [
+            102.39007092198582,
+            1335.6643026004729
+          ],
+          "track": 4,
+          "from_floor": 120,
+          "to_floor": -8,
+          "sectors": [
+            3
+          ]
+        },
+        {
+          "xy": [
+            108.3758865248227,
+            1336.1371158392435
+          ],
+          "track": 0,
+          "from_floor": 120,
+          "to_floor": -8,
+          "sectors": [
+            3
+          ]
+        },
+        {
+          "xy": [
+            113.36406619385343,
+            1336.5311268715525
+          ],
+          "track": 1,
+          "from_floor": 120,
+          "to_floor": -8,
+          "sectors": [
+            3
+          ]
+        },
+        {
+          "xy": [
+            122.34278959810875,
+            1337.2403467297083
+          ],
+          "track": 2,
+          "from_floor": 120,
+          "to_floor": -8,
+          "sectors": [
+            3
+          ]
+        }
+      ],
+      "sector_ids": [
+        3,
+        113
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 41,
+      "to_action": 42,
+      "from": [
+        696.0,
+        1465.0
+      ],
+      "to": [
+        744.0,
+        1512.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        17.02916516476161,
+        264,
+        40,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        29.0,
+        1049,
+        22,
+        207
+      ],
+      "minimum_initial_common_headroom": 144,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        40,
+        41
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 58,
+      "to_action": 59,
+      "from": [
+        936.0,
+        932.0
+      ],
+      "to": [
+        832.0,
+        924.0
+      ],
+      "issues": [
+        "Initial source closed/low sector nearby; earlier native gate/surface changes can make legal"
+      ],
+      "nearest_source_blocking_line": [
+        69.02684899626334,
+        623,
+        51,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        12.424832819327401,
+        607,
+        108,
+        51
+      ],
+      "minimum_initial_common_headroom": 176,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        51
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 62,
+      "to_action": 63,
+      "from": [
+        832.0,
+        924.0
+      ],
+      "to": [
+        744.0,
+        924.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        80.0,
+        628,
+        51,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        71.34423592694787,
+        607,
+        108,
+        51
+      ],
+      "minimum_initial_common_headroom": 176,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        51
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 71,
+      "to_action": 72,
+      "from": [
+        700.0,
+        836.0
+      ],
+      "to": [
+        700.0,
+        690.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision",
+        "Source solid-object proximity requires height/mount/destructibility check"
+      ],
+      "nearest_source_blocking_line": [
+        12.0,
+        303,
+        51,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        26.0,
+        619,
+        108,
+        51
+      ],
+      "minimum_initial_common_headroom": 176,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        51
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": [
+        {
+          "thing": 218,
+          "full_type": 294,
+          "xy": [
+            684,
+            780
+          ],
+          "resource": "candab1/candab1.res",
+          "radius": 10,
+          "attributes": 0,
+          "move_attributes": 0,
+          "center_distance": 16.0,
+          "conservative_required": 36.14213562373095,
+          "classification": "Source square footprint proximity only; height/mount/destructibility may make traversal legal."
+        }
+      ]
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 72,
+      "to_action": 73,
+      "from": [
+        700.0,
+        690.0
+      ],
+      "to": [
+        960.0,
+        690.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        47.53945729601885,
+        303,
+        51,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        26.0,
+        595,
+        108,
+        51
+      ],
+      "minimum_initial_common_headroom": 176,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        51
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 73,
+      "to_action": 74,
+      "from": [
+        960.0,
+        690.0
+      ],
+      "to": [
+        960.0,
+        975.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        40.80441152620633,
+        300,
+        49,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        33.0,
+        591,
+        108,
+        51
+      ],
+      "minimum_initial_common_headroom": 176,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        51
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 74,
+      "to_action": 75,
+      "from": [
+        960.0,
+        975.0
+      ],
+      "to": [
+        993.0,
+        975.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        40.80441152620633,
+        300,
+        49,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        33.0,
+        613,
+        108,
+        51
+      ],
+      "minimum_initial_common_headroom": 176,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        51
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 32,
+      "quest": 6,
+      "array": "Campaign32",
+      "from_action": 78,
+      "to_action": 79,
+      "from": [
+        1039.0,
+        1285.0
+      ],
+      "to": [
+        1080.0,
+        1486.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        29.51170021531127,
+        313,
+        42,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        40.0,
+        1070,
+        52,
+        214
+      ],
+      "minimum_initial_common_headroom": 88,
+      "maximum_initial_track_floor_change": 15,
+      "large_initial_changes": [],
+      "sector_ids": [
+        42,
+        43,
+        44,
+        46,
+        210,
+        212,
+        213
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 71,
+      "quest": 6,
+      "array": "Campaign71",
+      "from_action": 2,
+      "to_action": 3,
+      "from": [
+        -1240.0,
+        -1300.0
+      ],
+      "to": [
+        -1240.0,
+        -1342.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        44.721359549995796,
+        445,
+        55,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        40.0,
+        444,
+        55,
+        73
+      ],
+      "minimum_initial_common_headroom": 320,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        55
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 71,
+      "quest": 6,
+      "array": "Campaign71",
+      "from_action": 6,
+      "to_action": 7,
+      "from": [
+        -1353.0,
+        -1342.0
+      ],
+      "to": [
+        -1808.0,
+        -1296.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        17.52823222506505,
+        452,
+        75,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        41.0,
+        447,
+        73,
+        74
+      ],
+      "minimum_initial_common_headroom": 93,
+      "maximum_initial_track_floor_change": 10,
+      "large_initial_changes": [],
+      "sector_ids": [
+        74,
+        75,
+        76
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 71,
+      "quest": 6,
+      "array": "Campaign71",
+      "from_action": 7,
+      "to_action": 8,
+      "from": [
+        -1808.0,
+        -1296.0
+      ],
+      "to": [
+        -2120.0,
+        -704.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        20.466699983229198,
+        455,
+        76,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        496.0,
+        447,
+        73,
+        74
+      ],
+      "minimum_initial_common_headroom": 96,
+      "maximum_initial_track_floor_change": 10,
+      "large_initial_changes": [],
+      "sector_ids": [
+        75,
+        76,
+        77
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 71,
+      "quest": 6,
+      "array": "Campaign71",
+      "from_action": 8,
+      "to_action": 9,
+      "from": [
+        -2120.0,
+        -704.0
+      ],
+      "to": [
+        -2168.0,
+        -88.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        15.848063176751818,
+        458,
+        77,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        992.2902801096059,
+        447,
+        73,
+        74
+      ],
+      "minimum_initial_common_headroom": 102,
+      "maximum_initial_track_floor_change": 10,
+      "large_initial_changes": [],
+      "sector_ids": [
+        77,
+        78
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 71,
+      "quest": 6,
+      "array": "Campaign71",
+      "from_action": 9,
+      "to_action": 10,
+      "from": [
+        -2168.0,
+        -88.0
+      ],
+      "to": [
+        -1968.0,
+        528.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        19.36835960212284,
+        461,
+        78,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1467.5149062275314,
+        447,
+        73,
+        74
+      ],
+      "minimum_initial_common_headroom": 104,
+      "maximum_initial_track_floor_change": 10,
+      "large_initial_changes": [],
+      "sector_ids": [
+        78,
+        79
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 71,
+      "quest": 6,
+      "array": "Campaign71",
+      "from_action": 10,
+      "to_action": 11,
+      "from": [
+        -1968.0,
+        528.0
+      ],
+      "to": [
+        -1712.0,
+        1008.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        17.882352941176475,
+        466,
+        79,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1609.0941551071521,
+        156,
+        26,
+        27
+      ],
+      "minimum_initial_common_headroom": 107,
+      "maximum_initial_track_floor_change": 10,
+      "large_initial_changes": [],
+      "sector_ids": [
+        79,
+        80
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 71,
+      "quest": 6,
+      "array": "Campaign71",
+      "from_action": 11,
+      "to_action": 12,
+      "from": [
+        -1712.0,
+        1008.0
+      ],
+      "to": [
+        -1480.0,
+        2024.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        42.14604143527906,
+        470,
+        81,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        956.3263041451908,
+        258,
+        58,
+        59
+      ],
+      "minimum_initial_common_headroom": 110,
+      "maximum_initial_track_floor_change": 10,
+      "large_initial_changes": [],
+      "sector_ids": [
+        80,
+        81
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 71,
+      "quest": 6,
+      "array": "Campaign71",
+      "from_action": 12,
+      "to_action": 13,
+      "from": [
+        -1480.0,
+        2024.0
+      ],
+      "to": [
+        -1392.0,
+        2320.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        19.896105989792243,
+        470,
+        81,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        816.1568476708384,
+        258,
+        58,
+        59
+      ],
+      "minimum_initial_common_headroom": 113,
+      "maximum_initial_track_floor_change": 10,
+      "large_initial_changes": [],
+      "sector_ids": [
+        81,
+        82
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 71,
+      "quest": 6,
+      "array": "Campaign71",
+      "from_action": 15,
+      "to_action": 16,
+      "from": [
+        -808.0,
+        2464.0
+      ],
+      "to": [
+        -528.0,
+        2408.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        43.386091563731235,
+        476,
+        83,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        40.0,
+        261,
+        59,
+        83
+      ],
+      "minimum_initial_common_headroom": 148,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        83
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 71,
+      "quest": 6,
+      "array": "Campaign71",
+      "from_action": 19,
+      "to_action": 20,
+      "from": [
+        -528.0,
+        2296.0
+      ],
+      "to": [
+        -440.0,
+        1832.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        48.662100242385755,
+        167,
+        29,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        40.0,
+        258,
+        58,
+        59
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        29,
+        58
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 71,
+      "quest": 6,
+      "array": "Campaign71",
+      "from_action": 22,
+      "to_action": 23,
+      "from": [
+        120.0,
+        1824.0
+      ],
+      "to": [
+        196.0,
+        1800.0
+      ],
+      "issues": [
+        "Initial single footprint-track floor change above44; may be drop or already changed surface"
+      ],
+      "nearest_source_blocking_line": [
+        188.0,
+        166,
+        90,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        270.7027890510181,
+        159,
+        27,
+        28
+      ],
+      "minimum_initial_common_headroom": 80,
+      "maximum_initial_track_floor_change": 220,
+      "large_initial_changes": [
+        {
+          "xy": [
+            138.16352201257862,
+            1818.2641509433963
+          ],
+          "track": 2,
+          "from_floor": -200,
+          "to_floor": 20,
+          "sectors": [
+            31
+          ]
+        }
+      ],
+      "sector_ids": [
+        28,
+        30,
+        31,
+        90,
+        91
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 71,
+      "quest": 6,
+      "array": "Campaign71",
+      "from_action": 23,
+      "to_action": 24,
+      "from": [
+        196.0,
+        1800.0
+      ],
+      "to": [
+        212.0,
+        2312.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        19.740363502719806,
+        251,
+        56,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        24.0,
+        250,
+        56,
+        57
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 20,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28,
+        56,
+        90
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 71,
+      "quest": 6,
+      "array": "Campaign71",
+      "from_action": 28,
+      "to_action": 29,
+      "from": [
+        456.0,
+        2856.0
+      ],
+      "to": [
+        696.0,
+        3232.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        15.064992681812225,
+        439,
+        67,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        506.59648636760204,
+        253,
+        57,
+        67
+      ],
+      "minimum_initial_common_headroom": 420,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        67
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 71,
+      "quest": 6,
+      "array": "Campaign71",
+      "from_action": 29,
+      "to_action": 30,
+      "from": [
+        696.0,
+        3232.0
+      ],
+      "to": [
+        688.0,
+        4056.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        16.232244704391967,
+        385,
+        65,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        942.2696004859756,
+        253,
+        57,
+        67
+      ],
+      "minimum_initial_common_headroom": 400,
+      "maximum_initial_track_floor_change": 20,
+      "large_initial_changes": [],
+      "sector_ids": [
+        65,
+        66,
+        67
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 71,
+      "quest": 6,
+      "array": "Campaign71",
+      "from_action": 30,
+      "to_action": 31,
+      "from": [
+        688.0,
+        4056.0
+      ],
+      "to": [
+        424.0,
+        4256.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        20.33792693168718,
+        388,
+        65,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1727.6481123191725,
+        253,
+        57,
+        67
+      ],
+      "minimum_initial_common_headroom": 500,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        65,
+        98
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 14,
+      "to_action": 15,
+      "from": [
+        -352.0,
+        464.0
+      ],
+      "to": [
+        -240.0,
+        320.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        18.2428068015862,
+        120,
+        26,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        217.6235281397671,
+        337,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        26
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 15,
+      "to_action": 16,
+      "from": [
+        -240.0,
+        320.0
+      ],
+      "to": [
+        -224.0,
+        176.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        33.57118392675335,
+        238,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        160.79800993793424,
+        337,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        26,
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 16,
+      "to_action": 17,
+      "from": [
+        -224.0,
+        176.0
+      ],
+      "to": [
+        48.0,
+        136.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision",
+        "Initial source closed/low sector nearby; earlier native gate/surface changes can make legal"
+      ],
+      "nearest_source_blocking_line": [
+        20.485553861672255,
+        238,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        12.10510000916997,
+        337,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 17,
+      "to_action": 18,
+      "from": [
+        48.0,
+        136.0
+      ],
+      "to": [
+        64.0,
+        176.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        16.0,
+        338,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        35.77708763999664,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 18,
+      "to_action": 19,
+      "from": [
+        64.0,
+        176.0
+      ],
+      "to": [
+        168.0,
+        176.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        16.0,
+        267,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        35.77708763999664,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 21,
+      "to_action": 22,
+      "from": [
+        224.0,
+        144.0
+      ],
+      "to": [
+        224.0,
+        112.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        32.0,
+        269,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        197.9090700296477,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 22,
+      "to_action": 23,
+      "from": [
+        224.0,
+        112.0
+      ],
+      "to": [
+        384.0,
+        112.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        16.0,
+        273,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        208.0,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 23,
+      "to_action": 24,
+      "from": [
+        384.0,
+        112.0
+      ],
+      "to": [
+        384.0,
+        144.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        35.77708763999664,
+        307,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        355.2576529787923,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 24,
+      "to_action": 25,
+      "from": [
+        384.0,
+        144.0
+      ],
+      "to": [
+        544.0,
+        144.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        16.0,
+        301,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        355.2576529787923,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 25,
+      "to_action": 26,
+      "from": [
+        544.0,
+        144.0
+      ],
+      "to": [
+        608.0,
+        176.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        28.621670111997307,
+        298,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        514.2450777596223,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 26,
+      "to_action": 27,
+      "from": [
+        608.0,
+        176.0
+      ],
+      "to": [
+        608.0,
+        208.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        32.0,
+        298,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        576.0,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 116,
+      "maximum_initial_track_floor_change": 12,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28,
+        37
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 44,
+      "to_action": 45,
+      "from": [
+        610.0,
+        474.0
+      ],
+      "to": [
+        608.0,
+        416.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        30.878199152441876,
+        415,
+        41,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        618.0226533064949,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 296,
+      "maximum_initial_track_floor_change": 32,
+      "large_initial_changes": [],
+      "sector_ids": [
+        36,
+        40,
+        41
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 45,
+      "to_action": 46,
+      "from": [
+        608.0,
+        416.0
+      ],
+      "to": [
+        608.0,
+        176.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        32.0,
+        298,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        576.0,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 116,
+      "maximum_initial_track_floor_change": 20,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 46,
+      "to_action": 47,
+      "from": [
+        608.0,
+        176.0
+      ],
+      "to": [
+        544.0,
+        144.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        28.62167011199731,
+        298,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        514.2450777596223,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 47,
+      "to_action": 48,
+      "from": [
+        544.0,
+        144.0
+      ],
+      "to": [
+        384.0,
+        144.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        16.0,
+        301,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        355.2576529787923,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 48,
+      "to_action": 49,
+      "from": [
+        384.0,
+        144.0
+      ],
+      "to": [
+        384.0,
+        112.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        35.77708763999664,
+        307,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        355.2576529787923,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 49,
+      "to_action": 50,
+      "from": [
+        384.0,
+        112.0
+      ],
+      "to": [
+        224.0,
+        112.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        16.0,
+        273,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        208.0,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 50,
+      "to_action": 51,
+      "from": [
+        224.0,
+        112.0
+      ],
+      "to": [
+        224.0,
+        144.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        32.0,
+        269,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        197.9090700296477,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 51,
+      "to_action": 52,
+      "from": [
+        224.0,
+        144.0
+      ],
+      "to": [
+        208.0,
+        176.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        16.0,
+        338,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        176.72577627499618,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 52,
+      "to_action": 53,
+      "from": [
+        208.0,
+        176.0
+      ],
+      "to": [
+        120.0,
+        176.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        16.0,
+        267,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        89.44271909999159,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 53,
+      "to_action": 54,
+      "from": [
+        120.0,
+        176.0
+      ],
+      "to": [
+        -72.0,
+        128.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision",
+        "Initial source closed/low sector nearby; earlier native gate/surface changes can make legal"
+      ],
+      "nearest_source_blocking_line": [
+        16.0,
+        338,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        13.581995002034647,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 54,
+      "to_action": 55,
+      "from": [
+        -72.0,
+        128.0
+      ],
+      "to": [
+        -200.0,
+        176.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        17.790254373811845,
+        238,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        50.91168824543142,
+        337,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 55,
+      "to_action": 56,
+      "from": [
+        -200.0,
+        176.0
+      ],
+      "to": [
+        -232.0,
+        240.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        14.310835055998655,
+        238,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        136.93794214898952,
+        337,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        26,
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 56,
+      "to_action": 57,
+      "from": [
+        -232.0,
+        240.0
+      ],
+      "to": [
+        -200.0,
+        392.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        16.06881752188767,
+        118,
+        26,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        147.07821048680188,
+        512,
+        26,
+        53
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        26
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 57,
+      "to_action": 58,
+      "from": [
+        -200.0,
+        392.0
+      ],
+      "to": [
+        -92.0,
+        495.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        31.25137881392263,
+        118,
+        26,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        28.0,
+        512,
+        26,
+        53
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        26
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 60,
+      "to_action": 61,
+      "from": [
+        218.0,
+        495.0
+      ],
+      "to": [
+        218.0,
+        680.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        24.0,
+        38,
+        48,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        266.0,
+        513,
+        52,
+        53
+      ],
+      "minimum_initial_common_headroom": 164,
+      "maximum_initial_track_floor_change": 32,
+      "large_initial_changes": [],
+      "sector_ids": [
+        44,
+        48
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 61,
+      "to_action": 62,
+      "from": [
+        218.0,
+        680.0
+      ],
+      "to": [
+        432.0,
+        680.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision",
+        "Source solid-object proximity requires height/mount/destructibility check"
+      ],
+      "nearest_source_blocking_line": [
+        16.0,
+        35,
+        6,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        298.75073221667594,
+        513,
+        52,
+        53
+      ],
+      "minimum_initial_common_headroom": 180,
+      "maximum_initial_track_floor_change": 32,
+      "large_initial_changes": [],
+      "sector_ids": [
+        6,
+        46,
+        48
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": [
+        {
+          "thing": 30,
+          "full_type": 41,
+          "xy": [
+            428,
+            682
+          ],
+          "resource": "brafir/brafir.res",
+          "radius": 15,
+          "attributes": 0,
+          "move_attributes": 512,
+          "center_distance": 2.0,
+          "conservative_required": 43.21320343559643,
+          "classification": "Source square footprint proximity only; height/mount/destructibility may make traversal legal."
+        }
+      ]
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 62,
+      "to_action": 63,
+      "from": [
+        432.0,
+        680.0
+      ],
+      "to": [
+        432.0,
+        620.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision",
+        "Source solid-object proximity requires height/mount/destructibility check"
+      ],
+      "nearest_source_blocking_line": [
+        16.0,
+        35,
+        6,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        485.9794234327211,
+        513,
+        52,
+        53
+      ],
+      "minimum_initial_common_headroom": 180,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        6
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": [
+        {
+          "thing": 30,
+          "full_type": 41,
+          "xy": [
+            428,
+            682
+          ],
+          "resource": "brafir/brafir.res",
+          "radius": 15,
+          "attributes": 0,
+          "move_attributes": 512,
+          "center_distance": 4.47213595499958,
+          "conservative_required": 43.21320343559643,
+          "classification": "Source square footprint proximity only; height/mount/destructibility may make traversal legal."
+        }
+      ]
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 66,
+      "to_action": 67,
+      "from": [
+        432.0,
+        680.0
+      ],
+      "to": [
+        218.0,
+        680.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision",
+        "Source solid-object proximity requires height/mount/destructibility check"
+      ],
+      "nearest_source_blocking_line": [
+        16.0,
+        35,
+        6,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        298.75073221667594,
+        513,
+        52,
+        53
+      ],
+      "minimum_initial_common_headroom": 180,
+      "maximum_initial_track_floor_change": 32,
+      "large_initial_changes": [],
+      "sector_ids": [
+        6,
+        46,
+        48
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": [
+        {
+          "thing": 30,
+          "full_type": 41,
+          "xy": [
+            428,
+            682
+          ],
+          "resource": "brafir/brafir.res",
+          "radius": 15,
+          "attributes": 0,
+          "move_attributes": 512,
+          "center_distance": 2.0,
+          "conservative_required": 43.21320343559643,
+          "classification": "Source square footprint proximity only; height/mount/destructibility may make traversal legal."
+        }
+      ]
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 67,
+      "to_action": 68,
+      "from": [
+        218.0,
+        680.0
+      ],
+      "to": [
+        218.0,
+        495.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        24.0,
+        38,
+        48,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        266.0,
+        513,
+        52,
+        53
+      ],
+      "minimum_initial_common_headroom": 164,
+      "maximum_initial_track_floor_change": 32,
+      "large_initial_changes": [],
+      "sector_ids": [
+        44,
+        48
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 68,
+      "to_action": 69,
+      "from": [
+        218.0,
+        495.0
+      ],
+      "to": [
+        -92.0,
+        495.0
+      ],
+      "issues": [
+        "Initial source closed/low sector nearby; earlier native gate/surface changes can make legal",
+        "Initial footprint common headroom below60; inspect actual changed surfaces before calling bug"
+      ],
+      "nearest_source_blocking_line": [
+        47.0,
+        37,
+        48,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        0.0,
+        512,
+        26,
+        53
+      ],
+      "minimum_initial_common_headroom": 0,
+      "maximum_initial_track_floor_change": 32,
+      "large_initial_changes": [],
+      "sector_ids": [
+        26,
+        44,
+        48,
+        52,
+        53
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 69,
+      "to_action": 70,
+      "from": [
+        -92.0,
+        495.0
+      ],
+      "to": [
+        -144.0,
+        448.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        32.185904122468656,
+        118,
+        26,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        28.0,
+        512,
+        26,
+        53
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        26
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 70,
+      "to_action": 71,
+      "from": [
+        -144.0,
+        448.0
+      ],
+      "to": [
+        -232.0,
+        320.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        14.832754635588616,
+        118,
+        26,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        80.0,
+        512,
+        26,
+        53
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        26
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 71,
+      "to_action": 72,
+      "from": [
+        -232.0,
+        320.0
+      ],
+      "to": [
+        -224.0,
+        176.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        32.83825161653357,
+        238,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        160.64117682682635,
+        337,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        26,
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 72,
+      "to_action": 73,
+      "from": [
+        -224.0,
+        176.0
+      ],
+      "to": [
+        -160.0,
+        160.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        23.283420003487965,
+        238,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        101.19288512538814,
+        337,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 73,
+      "to_action": 74,
+      "from": [
+        -160.0,
+        160.0
+      ],
+      "to": [
+        168.0,
+        176.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision",
+        "Initial source closed/low sector nearby; earlier native gate/surface changes can make legal",
+        "Initial footprint common headroom below60; inspect actual changed surfaces before calling bug",
+        "Initial single footprint-track floor change above44; may be drop or already changed surface"
+      ],
+      "nearest_source_blocking_line": [
+        14.032095469461963,
+        267,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        0.0,
+        337,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 0,
+      "maximum_initial_track_floor_change": 128,
+      "large_initial_changes": [
+        {
+          "xy": [
+            -57.0,
+            165.02439024390245
+          ],
+          "track": 4,
+          "from_floor": -208,
+          "to_floor": -80,
+          "sectors": [
+            75
+          ]
+        },
+        {
+          "xy": [
+            -37.5,
+            165.97560975609755
+          ],
+          "track": 0,
+          "from_floor": -208,
+          "to_floor": -80,
+          "sectors": [
+            75
+          ]
+        },
+        {
+          "xy": [
+            -37.5,
+            165.97560975609755
+          ],
+          "track": 2,
+          "from_floor": -208,
+          "to_floor": -80,
+          "sectors": [
+            75
+          ]
+        },
+        {
+          "xy": [
+            8.5,
+            168.21951219512195
+          ],
+          "track": 0,
+          "from_floor": -80,
+          "to_floor": -208,
+          "sectors": [
+            28
+          ]
+        },
+        {
+          "xy": [
+            8.5,
+            168.21951219512195
+          ],
+          "track": 4,
+          "from_floor": -80,
+          "to_floor": -208,
+          "sectors": [
+            28
+          ]
+        },
+        {
+          "xy": [
+            29.5,
+            169.2439024390244
+          ],
+          "track": 2,
+          "from_floor": -80,
+          "to_floor": -208,
+          "sectors": [
+            28
+          ]
+        }
+      ],
+      "sector_ids": [
+        28,
+        75
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 74,
+      "to_action": 75,
+      "from": [
+        168.0,
+        176.0
+      ],
+      "to": [
+        224.0,
+        144.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        16.0,
+        338,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        136.93794214898952,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 75,
+      "to_action": 76,
+      "from": [
+        224.0,
+        144.0
+      ],
+      "to": [
+        224.0,
+        112.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        32.0,
+        269,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        197.9090700296477,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 76,
+      "to_action": 77,
+      "from": [
+        224.0,
+        112.0
+      ],
+      "to": [
+        384.0,
+        112.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        16.0,
+        273,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        208.0,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 77,
+      "to_action": 78,
+      "from": [
+        384.0,
+        112.0
+      ],
+      "to": [
+        384.0,
+        144.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        35.77708763999664,
+        307,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        355.2576529787923,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 78,
+      "to_action": 79,
+      "from": [
+        384.0,
+        144.0
+      ],
+      "to": [
+        544.0,
+        144.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        16.0,
+        301,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        355.2576529787923,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 79,
+      "to_action": 80,
+      "from": [
+        544.0,
+        144.0
+      ],
+      "to": [
+        608.0,
+        176.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        28.621670111997307,
+        298,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        514.2450777596223,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 128,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 80,
+      "to_action": 81,
+      "from": [
+        608.0,
+        176.0
+      ],
+      "to": [
+        608.0,
+        208.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        32.0,
+        298,
+        28,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        576.0,
+        339,
+        28,
+        75
+      ],
+      "minimum_initial_common_headroom": 116,
+      "maximum_initial_track_floor_change": 12,
+      "large_initial_changes": [],
+      "sector_ids": [
+        28,
+        37
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 91,
+      "to_action": 92,
+      "from": [
+        1000.0,
+        400.0
+      ],
+      "to": [
+        1420.0,
+        400.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        296.0,
+        7,
+        0,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        359.2213802100315,
+        523,
+        54,
+        56
+      ],
+      "minimum_initial_common_headroom": 440,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        0,
+        2
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 92,
+      "to_action": 93,
+      "from": [
+        1420.0,
+        400.0
+      ],
+      "to": [
+        1696.0,
+        496.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        80.0,
+        8,
+        0,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        80.0,
+        523,
+        54,
+        56
+      ],
+      "minimum_initial_common_headroom": 440,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        0
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 70,
+      "quest": 6,
+      "array": "Campaign70",
+      "from_action": 93,
+      "to_action": 94,
+      "from": [
+        1696.0,
+        496.0
+      ],
+      "to": [
+        1976.0,
+        486.0
+      ],
+      "issues": [
+        "Initial source closed/low sector nearby; earlier native gate/surface changes can make legal",
+        "Initial footprint common headroom below60; inspect actual changed surfaces before calling bug"
+      ],
+      "nearest_source_blocking_line": [
+        38.0,
+        516,
+        55,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        0.0,
+        523,
+        54,
+        56
+      ],
+      "minimum_initial_common_headroom": 0,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        0,
+        54,
+        55,
+        56,
+        57
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 3,
+      "to_action": 4,
+      "from": [
+        1490.0,
+        2720.0
+      ],
+      "to": [
+        1397.0,
+        2720.0
+      ],
+      "issues": [
+        "Source solid-object proximity requires height/mount/destructibility check"
+      ],
+      "nearest_source_blocking_line": [
+        416.0,
+        702,
+        181,
+        147,
+        5
+      ],
+      "nearest_initial_closed_sector_edge": [
+        252.253840406841,
+        676,
+        170,
+        147
+      ],
+      "minimum_initial_common_headroom": 400,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        147
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": [
+        {
+          "thing": 107,
+          "full_type": 11,
+          "xy": [
+            1420,
+            2656
+          ],
+          "resource": "column/column.res",
+          "radius": 32,
+          "attributes": 0,
+          "move_attributes": 0,
+          "center_distance": 64.0,
+          "conservative_required": 67.25483399593904,
+          "classification": "Source square footprint proximity only; height/mount/destructibility may make traversal legal."
+        }
+      ]
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 6,
+      "to_action": 7,
+      "from": [
+        1368.0,
+        2838.0
+      ],
+      "to": [
+        1328.0,
+        3028.0
+      ],
+      "issues": [
+        "Initial source closed/low sector nearby; earlier native gate/surface changes can make legal",
+        "Initial single footprint-track floor change above44; may be drop or already changed surface"
+      ],
+      "nearest_source_blocking_line": [
+        155.58920271021378,
+        702,
+        181,
+        147,
+        5
+      ],
+      "nearest_initial_closed_sector_edge": [
+        19.77700618078482,
+        617,
+        151,
+        170
+      ],
+      "minimum_initial_common_headroom": 156,
+      "maximum_initial_track_floor_change": 84,
+      "large_initial_changes": [
+        {
+          "xy": [
+            1365.9381443298969,
+            2847.7938144329896
+          ],
+          "track": 3,
+          "from_floor": 0,
+          "to_floor": 84,
+          "sectors": [
+            175
+          ]
+        },
+        {
+          "xy": [
+            1365.9381443298969,
+            2847.7938144329896
+          ],
+          "track": 4,
+          "from_floor": 0,
+          "to_floor": 84,
+          "sectors": [
+            175
+          ]
+        }
+      ],
+      "sector_ids": [
+        147,
+        151,
+        173,
+        174,
+        175
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 7,
+      "to_action": 8,
+      "from": [
+        1328.0,
+        3028.0
+      ],
+      "to": [
+        1160.0,
+        3108.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        155.58920271021378,
+        702,
+        181,
+        147,
+        5
+      ],
+      "nearest_initial_closed_sector_edge": [
+        23.560360205500654,
+        617,
+        151,
+        170
+      ],
+      "minimum_initial_common_headroom": 136,
+      "maximum_initial_track_floor_change": 20,
+      "large_initial_changes": [],
+      "sector_ids": [
+        151,
+        155,
+        156
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 8,
+      "to_action": 9,
+      "from": [
+        1160.0,
+        3108.0
+      ],
+      "to": [
+        656.0,
+        3120.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        18.661377909890543,
+        210,
+        60,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        106.50821564555478,
+        622,
+        151,
+        169
+      ],
+      "minimum_initial_common_headroom": 120,
+      "maximum_initial_track_floor_change": 20,
+      "large_initial_changes": [],
+      "sector_ids": [
+        60,
+        145,
+        146,
+        148,
+        149,
+        152,
+        153,
+        154,
+        155
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 9,
+      "to_action": 10,
+      "from": [
+        656.0,
+        3120.0
+      ],
+      "to": [
+        544.0,
+        3156.0
+      ],
+      "issues": [
+        "Initial single footprint-track floor change above44; may be drop or already changed surface"
+      ],
+      "nearest_source_blocking_line": [
+        38.8329756778952,
+        245,
+        118,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        570.701322935211,
+        672,
+        169,
+        147
+      ],
+      "minimum_initial_common_headroom": 144,
+      "maximum_initial_track_floor_change": 264,
+      "large_initial_changes": [
+        {
+          "xy": [
+            649.804255319149,
+            3121.991489361702
+          ],
+          "track": 1,
+          "from_floor": 264,
+          "to_floor": 0,
+          "sectors": [
+            118
+          ]
+        },
+        {
+          "xy": [
+            649.804255319149,
+            3121.991489361702
+          ],
+          "track": 2,
+          "from_floor": 264,
+          "to_floor": 0,
+          "sectors": [
+            118
+          ]
+        },
+        {
+          "xy": [
+            639.795744680851,
+            3125.208510638298
+          ],
+          "track": 0,
+          "from_floor": 264,
+          "to_floor": 0,
+          "sectors": [
+            118
+          ]
+        },
+        {
+          "xy": [
+            629.7872340425532,
+            3128.425531914894
+          ],
+          "track": 3,
+          "from_floor": 264,
+          "to_floor": 0,
+          "sectors": [
+            118
+          ]
+        },
+        {
+          "xy": [
+            629.7872340425532,
+            3128.425531914894
+          ],
+          "track": 4,
+          "from_floor": 264,
+          "to_floor": 0,
+          "sectors": [
+            118
+          ]
+        }
+      ],
+      "sector_ids": [
+        60,
+        118
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 10,
+      "to_action": 11,
+      "from": [
+        544.0,
+        3156.0
+      ],
+      "to": [
+        440.0,
+        3156.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        22.0,
+        245,
+        118,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        676.06212732263,
+        672,
+        169,
+        147
+      ],
+      "minimum_initial_common_headroom": 408,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        118
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 11,
+      "to_action": 12,
+      "from": [
+        440.0,
+        3156.0
+      ],
+      "to": [
+        86.0,
+        2275.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision",
+        "Source solid-object proximity requires height/mount/destructibility check"
+      ],
+      "nearest_source_blocking_line": [
+        15.625700622799778,
+        246,
+        118,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        779.5203653529521,
+        672,
+        169,
+        147
+      ],
+      "minimum_initial_common_headroom": 408,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        118
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": [
+        {
+          "thing": 6,
+          "full_type": 4077,
+          "xy": [
+            128,
+            2328
+          ],
+          "resource": "tree7/tree7.res",
+          "radius": 15,
+          "attributes": 0,
+          "move_attributes": 0,
+          "center_distance": 19.21089103261444,
+          "conservative_required": 43.21320343559643,
+          "classification": "Source square footprint proximity only; height/mount/destructibility may make traversal legal."
+        }
+      ]
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 12,
+      "to_action": 13,
+      "from": [
+        86.0,
+        2275.0
+      ],
+      "to": [
+        -18.0,
+        2275.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        366.0,
+        235,
+        118,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1329.9812028746871,
+        675,
+        170,
+        147
+      ],
+      "minimum_initial_common_headroom": 408,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        82,
+        118
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 13,
+      "to_action": 14,
+      "from": [
+        -18.0,
+        2275.0
+      ],
+      "to": [
+        -88.0,
+        2596.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        366.0,
+        235,
+        118,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1357.8413014781956,
+        675,
+        170,
+        147
+      ],
+      "minimum_initial_common_headroom": 408,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        82
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 14,
+      "to_action": 15,
+      "from": [
+        -88.0,
+        2596.0
+      ],
+      "to": [
+        -88.0,
+        2916.0
+      ],
+      "issues": [
+        "Initial single footprint-track floor change above44; may be drop or already changed surface"
+      ],
+      "nearest_source_blocking_line": [
+        552.7096887155136,
+        48,
+        82,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1304.474223585886,
+        675,
+        170,
+        147
+      ],
+      "minimum_initial_common_headroom": 408,
+      "maximum_initial_track_floor_change": 56,
+      "large_initial_changes": [
+        {
+          "xy": [
+            -88.0,
+            2674.5
+          ],
+          "track": 2,
+          "from_floor": 0,
+          "to_floor": -56,
+          "sectors": [
+            128
+          ]
+        },
+        {
+          "xy": [
+            -88.0,
+            2694.5
+          ],
+          "track": 1,
+          "from_floor": 0,
+          "to_floor": -56,
+          "sectors": [
+            128
+          ]
+        },
+        {
+          "xy": [
+            -88.0,
+            2704.5
+          ],
+          "track": 0,
+          "from_floor": 0,
+          "to_floor": -56,
+          "sectors": [
+            128
+          ]
+        },
+        {
+          "xy": [
+            -88.0,
+            2714.5
+          ],
+          "track": 4,
+          "from_floor": 0,
+          "to_floor": -56,
+          "sectors": [
+            128
+          ]
+        },
+        {
+          "xy": [
+            -88.0,
+            2734.5
+          ],
+          "track": 3,
+          "from_floor": 0,
+          "to_floor": -56,
+          "sectors": [
+            128
+          ]
+        }
+      ],
+      "sector_ids": [
+        81,
+        82,
+        128
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 15,
+      "to_action": 16,
+      "from": [
+        -88.0,
+        2916.0
+      ],
+      "to": [
+        -112.0,
+        3236.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        543.5733438201976,
+        39,
+        6,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1304.474223585886,
+        675,
+        170,
+        147
+      ],
+      "minimum_initial_common_headroom": 448,
+      "maximum_initial_track_floor_change": 8,
+      "large_initial_changes": [],
+      "sector_ids": [
+        80,
+        81
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 16,
+      "to_action": 17,
+      "from": [
+        -112.0,
+        3236.0
+      ],
+      "to": [
+        -128.0,
+        3556.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        569.2134924613084,
+        246,
+        118,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1328.0135541476977,
+        672,
+        169,
+        147
+      ],
+      "minimum_initial_common_headroom": 448,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        80
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 17,
+      "to_action": 18,
+      "from": [
+        -128.0,
+        3556.0
+      ],
+      "to": [
+        -344.0,
+        3820.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        680.2381062452462,
+        41,
+        6,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1382.9721616865613,
+        672,
+        169,
+        147
+      ],
+      "minimum_initial_common_headroom": 440,
+      "maximum_initial_track_floor_change": 8,
+      "large_initial_changes": [],
+      "sector_ids": [
+        79,
+        80
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 18,
+      "to_action": 19,
+      "from": [
+        -344.0,
+        3820.0
+      ],
+      "to": [
+        -392.0,
+        3820.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        671.2019070294721,
+        41,
+        6,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1667.842918262988,
+        672,
+        169,
+        147
+      ],
+      "minimum_initial_common_headroom": 418,
+      "maximum_initial_track_floor_change": 22,
+      "large_initial_changes": [],
+      "sector_ids": [
+        79,
+        130
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 19,
+      "to_action": 20,
+      "from": [
+        -392.0,
+        3820.0
+      ],
+      "to": [
+        -392.0,
+        3760.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        622.4082261667177,
+        41,
+        6,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1693.0930275681842,
+        672,
+        169,
+        147
+      ],
+      "minimum_initial_common_headroom": 408,
+      "maximum_initial_track_floor_change": 30,
+      "large_initial_changes": [],
+      "sector_ids": [
+        80,
+        82,
+        130
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 20,
+      "to_action": 21,
+      "from": [
+        -392.0,
+        3760.0
+      ],
+      "to": [
+        -392.0,
+        3396.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        398.4971769034255,
+        41,
+        6,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1616.5456999416997,
+        672,
+        169,
+        147
+      ],
+      "minimum_initial_common_headroom": 408,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        80,
+        82
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 21,
+      "to_action": 22,
+      "from": [
+        -392.0,
+        3396.0
+      ],
+      "to": [
+        -440.0,
+        3076.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        211.2439348241743,
+        39,
+        6,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1616.5456999416997,
+        672,
+        169,
+        147
+      ],
+      "minimum_initial_common_headroom": 408,
+      "maximum_initial_track_floor_change": 40,
+      "large_initial_changes": [],
+      "sector_ids": [
+        80,
+        82
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 22,
+      "to_action": 23,
+      "from": [
+        -440.0,
+        3076.0
+      ],
+      "to": [
+        -664.0,
+        2868.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        39.361478978784085,
+        48,
+        82,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1657.8989715902474,
+        675,
+        170,
+        147
+      ],
+      "minimum_initial_common_headroom": 344,
+      "maximum_initial_track_floor_change": 32,
+      "large_initial_changes": [],
+      "sector_ids": [
+        11,
+        12,
+        13,
+        14,
+        82
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 23,
+      "to_action": 24,
+      "from": [
+        -664.0,
+        2868.0
+      ],
+      "to": [
+        -776.0,
+        2868.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        12.0,
+        50,
+        7,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1577.6691668407543,
+        224,
+        62,
+        118
+      ],
+      "minimum_initial_common_headroom": 296,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 24,
+      "to_action": 25,
+      "from": [
+        -776.0,
+        2868.0
+      ],
+      "to": [
+        -832.0,
+        2922.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision",
+        "Initial single footprint-track floor change above44; may be drop or already changed surface"
+      ],
+      "nearest_source_blocking_line": [
+        14.191216109722077,
+        50,
+        7,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1505.861879456413,
+        224,
+        62,
+        118
+      ],
+      "minimum_initial_common_headroom": 80,
+      "maximum_initial_track_floor_change": 48,
+      "large_initial_changes": [
+        {
+          "xy": [
+            -778.1677419354838,
+            2870.090322580645
+          ],
+          "track": 4,
+          "from_floor": 80,
+          "to_floor": 128,
+          "sectors": [
+            7
+          ]
+        }
+      ],
+      "sector_ids": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 25,
+      "to_action": 26,
+      "from": [
+        -832.0,
+        2922.0
+      ],
+      "to": [
+        -832.0,
+        2982.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        64.0,
+        37,
+        6,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1485.644641224812,
+        224,
+        62,
+        118
+      ],
+      "minimum_initial_common_headroom": 72,
+      "maximum_initial_track_floor_change": 8,
+      "large_initial_changes": [],
+      "sector_ids": [
+        6,
+        7
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 29,
+      "to_action": 30,
+      "from": [
+        -768.0,
+        2852.0
+      ],
+      "to": [
+        -215.0,
+        2189.0
+      ],
+      "issues": [
+        "Initial single footprint-track floor change above44; may be drop or already changed surface"
+      ],
+      "nearest_source_blocking_line": [
+        28.0,
+        50,
+        7,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1591.1002482559043,
+        224,
+        62,
+        118
+      ],
+      "minimum_initial_common_headroom": 312,
+      "maximum_initial_track_floor_change": 64,
+      "large_initial_changes": [
+        {
+          "xy": [
+            -702.3192352259559,
+            2773.2543453070684
+          ],
+          "track": 3,
+          "from_floor": 64,
+          "to_floor": 0,
+          "sectors": [
+            82
+          ]
+        },
+        {
+          "xy": [
+            -693.3482039397451,
+            2762.4988412514485
+          ],
+          "track": 0,
+          "from_floor": 64,
+          "to_floor": 0,
+          "sectors": [
+            82
+          ]
+        },
+        {
+          "xy": [
+            -693.3482039397451,
+            2762.4988412514485
+          ],
+          "track": 1,
+          "from_floor": 64,
+          "to_floor": 0,
+          "sectors": [
+            82
+          ]
+        },
+        {
+          "xy": [
+            -693.3482039397451,
+            2762.4988412514485
+          ],
+          "track": 4,
+          "from_floor": 64,
+          "to_floor": 0,
+          "sectors": [
+            82
+          ]
+        },
+        {
+          "xy": [
+            -684.0567786790266,
+            2751.3592120509848
+          ],
+          "track": 2,
+          "from_floor": 64,
+          "to_floor": 0,
+          "sectors": [
+            82
+          ]
+        },
+        {
+          "xy": [
+            -604.9194669756663,
+            2656.4803012746233
+          ],
+          "track": 3,
+          "from_floor": 0,
+          "to_floor": -56,
+          "sectors": [
+            128
+          ]
+        },
+        {
+          "xy": [
+            -598.8319814600231,
+            2649.1819235225958
+          ],
+          "track": 1,
+          "from_floor": 0,
+          "to_floor": -56,
+          "sectors": [
+            128
+          ]
+        },
+        {
+          "xy": [
+            -595.9484356894554,
+            2645.7247972190034
+          ],
+          "track": 0,
+          "from_floor": 0,
+          "to_floor": -56,
+          "sectors": [
+            128
+          ]
+        }
+      ],
+      "sector_ids": [
+        0,
+        9,
+        10,
+        11,
+        82,
+        128
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 30,
+      "to_action": 31,
+      "from": [
+        -215.0,
+        2189.0
+      ],
+      "to": [
+        -155.0,
+        2189.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        280.0,
+        235,
+        118,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1580.955723605187,
+        675,
+        170,
+        147
+      ],
+      "minimum_initial_common_headroom": 472,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        0
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 34,
+      "to_action": 35,
+      "from": [
+        64.0,
+        1976.0
+      ],
+      "to": [
+        -960.0,
+        1976.0
+      ],
+      "issues": [
+        "Initial single footprint-track floor change above44; may be drop or already changed surface"
+      ],
+      "nearest_source_blocking_line": [
+        67.0,
+        235,
+        118,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        1316.3099938844193,
+        319,
+        88,
+        189
+      ],
+      "minimum_initial_common_headroom": 336,
+      "maximum_initial_track_floor_change": 72,
+      "large_initial_changes": [
+        {
+          "xy": [
+            53.76,
+            1976.0
+          ],
+          "track": 4,
+          "from_floor": 0,
+          "to_floor": 72,
+          "sectors": [
+            74
+          ]
+        }
+      ],
+      "sector_ids": [
+        74,
+        76,
+        118
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 35,
+      "to_action": 36,
+      "from": [
+        -960.0,
+        1976.0
+      ],
+      "to": [
+        -1976.0,
+        1776.0
+      ],
+      "issues": [
+        "Initial single footprint-track floor change above44; may be drop or already changed surface",
+        "Source solid-object proximity requires height/mount/destructibility check"
+      ],
+      "nearest_source_blocking_line": [
+        296.97137909232936,
+        233,
+        118,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        363.8900932974131,
+        319,
+        88,
+        189
+      ],
+      "minimum_initial_common_headroom": 360,
+      "maximum_initial_track_floor_change": 48,
+      "large_initial_changes": [
+        {
+          "xy": [
+            -970.668,
+            1973.9
+          ],
+          "track": 2,
+          "from_floor": 48,
+          "to_floor": 0,
+          "sectors": [
+            118
+          ]
+        },
+        {
+          "xy": [
+            -970.668,
+            1973.9
+          ],
+          "track": 4,
+          "from_floor": 48,
+          "to_floor": 0,
+          "sectors": [
+            118
+          ]
+        }
+      ],
+      "sector_ids": [
+        76,
+        118
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": [
+        {
+          "thing": 9,
+          "full_type": 4077,
+          "xy": [
+            -1856,
+            1800
+          ],
+          "resource": "tree7/tree7.res",
+          "radius": 15,
+          "attributes": 0,
+          "move_attributes": 0,
+          "center_distance": 0.37083608016565656,
+          "conservative_required": 43.21320343559643,
+          "classification": "Source square footprint proximity only; height/mount/destructibility may make traversal legal."
+        },
+        {
+          "thing": 102,
+          "full_type": 4074,
+          "xy": [
+            -1392,
+            1920
+          ],
+          "resource": "tree4/tree4.res",
+          "radius": 15,
+          "attributes": 0,
+          "move_attributes": 0,
+          "center_distance": 28.492572159394914,
+          "conservative_required": 43.21320343559643,
+          "classification": "Source square footprint proximity only; height/mount/destructibility may make traversal legal."
+        }
+      ]
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 36,
+      "to_action": 37,
+      "from": [
+        -1976.0,
+        1776.0
+      ],
+      "to": [
+        -2200.0,
+        1776.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        104.0,
+        786,
+        118,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        304.0,
+        319,
+        88,
+        189
+      ],
+      "minimum_initial_common_headroom": 408,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        118
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 37,
+      "to_action": 38,
+      "from": [
+        -2200.0,
+        1776.0
+      ],
+      "to": [
+        -2215.0,
+        1624.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        89.0,
+        786,
+        118,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        152.0,
+        319,
+        88,
+        189
+      ],
+      "minimum_initial_common_headroom": 408,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        118
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 38,
+      "to_action": 39,
+      "from": [
+        -2215.0,
+        1624.0
+      ],
+      "to": [
+        -2220.0,
+        1513.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        60.14149981501958,
+        315,
+        87,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        41.0,
+        319,
+        88,
+        189
+      ],
+      "minimum_initial_common_headroom": 408,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        118
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 42,
+      "to_action": 43,
+      "from": [
+        -2214.0,
+        1390.0
+      ],
+      "to": [
+        -2088.0,
+        828.0
+      ],
+      "issues": [
+        "Initial source closed/low sector nearby; earlier native gate/surface changes can make legal"
+      ],
+      "nearest_source_blocking_line": [
+        25.516042388048334,
+        326,
+        89,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        18.0,
+        320,
+        88,
+        133
+      ],
+      "minimum_initial_common_headroom": 88,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        89,
+        94,
+        133,
+        134
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 43,
+      "to_action": 44,
+      "from": [
+        -2088.0,
+        828.0
+      ],
+      "to": [
+        -2090.0,
+        766.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        39.43160168028512,
+        326,
+        89,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        40.0,
+        342,
+        94,
+        96
+      ],
+      "minimum_initial_common_headroom": 112,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        89,
+        94
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 47,
+      "to_action": 48,
+      "from": [
+        -1920.0,
+        644.0
+      ],
+      "to": [
+        -1900.0,
+        254.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        42.91796215350673,
+        379,
+        101,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        40.0,
+        376,
+        100,
+        101
+      ],
+      "minimum_initial_common_headroom": 96,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        100,
+        126,
+        127
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 51,
+      "to_action": 52,
+      "from": [
+        -1736.0,
+        170.0
+      ],
+      "to": [
+        -1624.0,
+        -158.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        56.0,
+        385,
+        102,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        42.0,
+        399,
+        106,
+        107
+      ],
+      "minimum_initial_common_headroom": 104,
+      "maximum_initial_track_floor_change": 24,
+      "large_initial_changes": [],
+      "sector_ids": [
+        102,
+        106
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 60,
+      "to_action": 61,
+      "from": [
+        -1632.0,
+        28.0
+      ],
+      "to": [
+        -1750.0,
+        248.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        64.0,
+        382,
+        102,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        42.0,
+        380,
+        101,
+        102
+      ],
+      "minimum_initial_common_headroom": 104,
+      "maximum_initial_track_floor_change": 24,
+      "large_initial_changes": [],
+      "sector_ids": [
+        102,
+        106
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 64,
+      "to_action": 65,
+      "from": [
+        -1920.0,
+        356.0
+      ],
+      "to": [
+        -1943.0,
+        759.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        44.52308196433775,
+        354,
+        96,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        41.0,
+        353,
+        96,
+        125
+      ],
+      "minimum_initial_common_headroom": 88,
+      "maximum_initial_track_floor_change": 24,
+      "large_initial_changes": [],
+      "sector_ids": [
+        125,
+        126,
+        127
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 68,
+      "to_action": 69,
+      "from": [
+        -2120.0,
+        740.0
+      ],
+      "to": [
+        -2170.0,
+        744.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        36.87817782917155,
+        343,
+        94,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        72.0,
+        342,
+        94,
+        96
+      ],
+      "minimum_initial_common_headroom": 120,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        94
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 72,
+      "to_action": 73,
+      "from": [
+        -2219.0,
+        598.0
+      ],
+      "to": [
+        -2416.0,
+        452.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision",
+        "Source solid-object proximity requires height/mount/destructibility check"
+      ],
+      "nearest_source_blocking_line": [
+        19.62447621028562,
+        578,
+        124,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        201.1889659002203,
+        342,
+        94,
+        96
+      ],
+      "minimum_initial_common_headroom": 120,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        124,
+        144
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": [
+        {
+          "thing": 59,
+          "full_type": 41,
+          "xy": [
+            -2292,
+            570
+          ],
+          "resource": "brafir/brafir.res",
+          "radius": 15,
+          "attributes": 0,
+          "move_attributes": 512,
+          "center_distance": 20.97029440425783,
+          "conservative_required": 43.21320343559643,
+          "classification": "Source square footprint proximity only; height/mount/destructibility may make traversal legal."
+        }
+      ]
+    },
+    {
+      "map": 61,
+      "quest": 6,
+      "array": "Campaign61",
+      "from_action": 73,
+      "to_action": 74,
+      "from": [
+        -2416.0,
+        452.0
+      ],
+      "to": [
+        -2855.0,
+        448.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        60.0,
+        584,
+        144,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        446.01345271191093,
+        342,
+        94,
+        96
+      ],
+      "minimum_initial_common_headroom": 120,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        144,
+        190
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 1,
+      "to_action": 2,
+      "from": [
+        32.0,
+        -3650.0
+      ],
+      "to": [
+        32.0,
+        -2634.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        64.0,
+        211,
+        38,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        424.0,
+        251,
+        14,
+        48
+      ],
+      "minimum_initial_common_headroom": 154,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        38,
+        46,
+        47,
+        50
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 2,
+      "to_action": 3,
+      "from": [
+        32.0,
+        -2634.0
+      ],
+      "to": [
+        -4.0,
+        -2288.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        29.505462322740456,
+        96,
+        51,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        424.0,
+        251,
+        14,
+        48
+      ],
+      "minimum_initial_common_headroom": 392,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        46
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 6,
+      "to_action": 7,
+      "from": [
+        -164.0,
+        -2306.0
+      ],
+      "to": [
+        -331.0,
+        -2314.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        34.34393131220607,
+        95,
+        27,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        293.1433096626972,
+        254,
+        13,
+        49
+      ],
+      "minimum_initial_common_headroom": 238,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        27
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 9,
+      "to_action": 10,
+      "from": [
+        -372.0,
+        -1860.0
+      ],
+      "to": [
+        -236.0,
+        -1808.0
+      ],
+      "issues": [
+        "Initial single footprint-track floor change above44; may be drop or already changed surface"
+      ],
+      "nearest_source_blocking_line": [
+        44.0,
+        136,
+        18,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        276.4633791300396,
+        230,
+        41,
+        40
+      ],
+      "minimum_initial_common_headroom": 88,
+      "maximum_initial_track_floor_change": 230,
+      "large_initial_changes": [
+        {
+          "xy": [
+            -361.7182130584192,
+            -1856.0687285223369
+          ],
+          "track": 3,
+          "from_floor": 840,
+          "to_floor": 610,
+          "sectors": [
+            33
+          ]
+        },
+        {
+          "xy": [
+            -341.6219931271478,
+            -1848.384879725086
+          ],
+          "track": 1,
+          "from_floor": 840,
+          "to_floor": 610,
+          "sectors": [
+            33
+          ]
+        },
+        {
+          "xy": [
+            -335.0790378006873,
+            -1845.8831615120275
+          ],
+          "track": 1,
+          "from_floor": 610,
+          "to_floor": 840,
+          "sectors": [
+            18
+          ]
+        },
+        {
+          "xy": [
+            -335.0790378006873,
+            -1845.8831615120275
+          ],
+          "track": 3,
+          "from_floor": 610,
+          "to_floor": 840,
+          "sectors": [
+            18
+          ]
+        }
+      ],
+      "sector_ids": [
+        18,
+        33
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 12,
+      "to_action": 13,
+      "from": [
+        -372.0,
+        -1860.0
+      ],
+      "to": [
+        -372.0,
+        -2314.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        44.0,
+        136,
+        18,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        282.82149847562863,
+        254,
+        13,
+        49
+      ],
+      "minimum_initial_common_headroom": 88,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        18
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 13,
+      "to_action": 14,
+      "from": [
+        -372.0,
+        -2314.0
+      ],
+      "to": [
+        -154.0,
+        -2294.0
+      ],
+      "issues": [
+        "Initial single footprint-track floor change above44; may be drop or already changed surface"
+      ],
+      "nearest_source_blocking_line": [
+        39.21992156023532,
+        95,
+        27,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        282.82149847562863,
+        254,
+        13,
+        49
+      ],
+      "minimum_initial_common_headroom": 88,
+      "maximum_initial_track_floor_change": 150,
+      "large_initial_changes": [
+        {
+          "xy": [
+            -361.52402745995425,
+            -2313.0389016018307
+          ],
+          "track": 3,
+          "from_floor": 840,
+          "to_floor": 690,
+          "sectors": [
+            27
+          ]
+        },
+        {
+          "xy": [
+            -361.52402745995425,
+            -2313.0389016018307
+          ],
+          "track": 4,
+          "from_floor": 840,
+          "to_floor": 690,
+          "sectors": [
+            27
+          ]
+        },
+        {
+          "xy": [
+            -351.54691075514876,
+            -2312.12356979405
+          ],
+          "track": 0,
+          "from_floor": 840,
+          "to_floor": 690,
+          "sectors": [
+            27
+          ]
+        },
+        {
+          "xy": [
+            -341.56979405034326,
+            -2311.20823798627
+          ],
+          "track": 1,
+          "from_floor": 840,
+          "to_floor": 690,
+          "sectors": [
+            27
+          ]
+        },
+        {
+          "xy": [
+            -341.56979405034326,
+            -2311.20823798627
+          ],
+          "track": 2,
+          "from_floor": 840,
+          "to_floor": 690,
+          "sectors": [
+            27
+          ]
+        }
+      ],
+      "sector_ids": [
+        18,
+        27
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 14,
+      "to_action": 15,
+      "from": [
+        -154.0,
+        -2294.0
+      ],
+      "to": [
+        -64.0,
+        -2289.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision",
+        "Initial single footprint-track floor change above44; may be drop or already changed surface"
+      ],
+      "nearest_source_blocking_line": [
+        13.201864670160454,
+        95,
+        27,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        402.1243588742169,
+        254,
+        13,
+        49
+      ],
+      "minimum_initial_common_headroom": 238,
+      "maximum_initial_track_floor_change": 150,
+      "large_initial_changes": [
+        {
+          "xy": [
+            -106.0,
+            -2291.3333333333335
+          ],
+          "track": 3,
+          "from_floor": 690,
+          "to_floor": 540,
+          "sectors": [
+            51
+          ]
+        },
+        {
+          "xy": [
+            -106.0,
+            -2291.3333333333335
+          ],
+          "track": 4,
+          "from_floor": 690,
+          "to_floor": 540,
+          "sectors": [
+            51
+          ]
+        },
+        {
+          "xy": [
+            -96.0,
+            -2290.777777777778
+          ],
+          "track": 0,
+          "from_floor": 690,
+          "to_floor": 540,
+          "sectors": [
+            51
+          ]
+        },
+        {
+          "xy": [
+            -86.0,
+            -2290.222222222222
+          ],
+          "track": 1,
+          "from_floor": 690,
+          "to_floor": 540,
+          "sectors": [
+            51
+          ]
+        },
+        {
+          "xy": [
+            -86.0,
+            -2290.222222222222
+          ],
+          "track": 2,
+          "from_floor": 690,
+          "to_floor": 540,
+          "sectors": [
+            51
+          ]
+        }
+      ],
+      "sector_ids": [
+        27,
+        51
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 15,
+      "to_action": 16,
+      "from": [
+        -64.0,
+        -2289.0
+      ],
+      "to": [
+        64.0,
+        -2288.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        15.0,
+        96,
+        51,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        470.54117779425,
+        254,
+        13,
+        49
+      ],
+      "minimum_initial_common_headroom": 388,
+      "maximum_initial_track_floor_change": 4,
+      "large_initial_changes": [],
+      "sector_ids": [
+        24,
+        46,
+        51
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 19,
+      "to_action": 20,
+      "from": [
+        227.0,
+        -2306.0
+      ],
+      "to": [
+        364.0,
+        -2314.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        37.31549203676598,
+        143,
+        26,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        292.8275943281302,
+        251,
+        14,
+        48
+      ],
+      "minimum_initial_common_headroom": 238,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        26
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 22,
+      "to_action": 23,
+      "from": [
+        404.0,
+        -1858.0
+      ],
+      "to": [
+        302.0,
+        -1808.0
+      ],
+      "issues": [
+        "Initial single footprint-track floor change above44; may be drop or already changed surface"
+      ],
+      "nearest_source_blocking_line": [
+        44.0,
+        149,
+        19,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        278.1726082848561,
+        230,
+        41,
+        40
+      ],
+      "minimum_initial_common_headroom": 88,
+      "maximum_initial_track_floor_change": 488,
+      "large_initial_changes": [
+        {
+          "xy": [
+            393.6651982378855,
+            -1852.9339207048458
+          ],
+          "track": 1,
+          "from_floor": 840,
+          "to_floor": 352,
+          "sectors": [
+            25
+          ]
+        },
+        {
+          "xy": [
+            379.2863436123348,
+            -1845.8854625550662
+          ],
+          "track": 1,
+          "from_floor": 352,
+          "to_floor": 840,
+          "sectors": [
+            19
+          ]
+        }
+      ],
+      "sector_ids": [
+        19,
+        25
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 26,
+      "to_action": 27,
+      "from": [
+        232.0,
+        -1874.0
+      ],
+      "to": [
+        176.0,
+        -1880.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision",
+        "Initial single footprint-track floor change above44; may be drop or already changed surface"
+      ],
+      "nearest_source_blocking_line": [
+        17.64898748207661,
+        174,
+        35,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        243.3105012119288,
+        230,
+        41,
+        40
+      ],
+      "minimum_initial_common_headroom": 496,
+      "maximum_initial_track_floor_change": 96,
+      "large_initial_changes": [
+        {
+          "xy": [
+            201.5,
+            -1877.267857142857
+          ],
+          "track": 1,
+          "from_floor": 432,
+          "to_floor": 336,
+          "sectors": [
+            11
+          ]
+        },
+        {
+          "xy": [
+            201.5,
+            -1877.267857142857
+          ],
+          "track": 2,
+          "from_floor": 432,
+          "to_floor": 336,
+          "sectors": [
+            11
+          ]
+        },
+        {
+          "xy": [
+            194.5,
+            -1878.017857142857
+          ],
+          "track": 3,
+          "from_floor": 432,
+          "to_floor": 336,
+          "sectors": [
+            11
+          ]
+        },
+        {
+          "xy": [
+            191.5,
+            -1878.3392857142858
+          ],
+          "track": 0,
+          "from_floor": 432,
+          "to_floor": 336,
+          "sectors": [
+            11
+          ]
+        },
+        {
+          "xy": [
+            181.5,
+            -1879.4107142857142
+          ],
+          "track": 4,
+          "from_floor": 432,
+          "to_floor": 336,
+          "sectors": [
+            11
+          ]
+        }
+      ],
+      "sector_ids": [
+        11,
+        35
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 27,
+      "to_action": 28,
+      "from": [
+        176.0,
+        -1880.0
+      ],
+      "to": [
+        148.0,
+        -1780.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        20.0,
+        90,
+        34,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        143.22011031974526,
+        230,
+        41,
+        40
+      ],
+      "minimum_initial_common_headroom": 576,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        11,
+        34
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 28,
+      "to_action": 29,
+      "from": [
+        148.0,
+        -1780.0
+      ],
+      "to": [
+        32.0,
+        -1784.0
+      ],
+      "issues": [
+        "Blocking-line clearance below capsule10+arrival12; warning, not guaranteed collision"
+      ],
+      "nearest_source_blocking_line": [
+        20.0,
+        90,
+        34,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        118.82592709555759,
+        230,
+        41,
+        40
+      ],
+      "minimum_initial_common_headroom": 576,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        11,
+        34
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 29,
+      "to_action": 30,
+      "from": [
+        32.0,
+        -1784.0
+      ],
+      "to": [
+        32.0,
+        -1754.0
+      ],
+      "issues": [],
+      "nearest_source_blocking_line": [
+        32.0,
+        88,
+        40,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        90.0,
+        230,
+        41,
+        40
+      ],
+      "minimum_initial_common_headroom": 108,
+      "maximum_initial_track_floor_change": 16,
+      "large_initial_changes": [],
+      "sector_ids": [
+        11,
+        34,
+        40
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 30,
+      "to_action": 31,
+      "from": [
+        32.0,
+        -1754.0
+      ],
+      "to": [
+        32.0,
+        -1594.0
+      ],
+      "issues": [
+        "Initial source closed/low sector nearby; earlier native gate/surface changes can make legal",
+        "Initial footprint common headroom below60; inspect actual changed surfaces before calling bug"
+      ],
+      "nearest_source_blocking_line": [
+        32.0,
+        84,
+        9,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        0.0,
+        230,
+        41,
+        40
+      ],
+      "minimum_initial_common_headroom": 0,
+      "maximum_initial_track_floor_change": 0,
+      "large_initial_changes": [],
+      "sector_ids": [
+        9,
+        34,
+        40,
+        41
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 31,
+      "to_action": 32,
+      "from": [
+        32.0,
+        -1594.0
+      ],
+      "to": [
+        32.0,
+        -690.0
+      ],
+      "issues": [
+        "Initial single footprint-track floor change above44; may be drop or already changed surface"
+      ],
+      "nearest_source_blocking_line": [
+        32.0,
+        82,
+        56,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        54.0,
+        233,
+        9,
+        41
+      ],
+      "minimum_initial_common_headroom": 108,
+      "maximum_initial_track_floor_change": 232,
+      "large_initial_changes": [
+        {
+          "xy": [
+            32.0,
+            -1482.0
+          ],
+          "track": 2,
+          "from_floor": 340,
+          "to_floor": 108,
+          "sectors": [
+            7
+          ]
+        },
+        {
+          "xy": [
+            32.0,
+            -1482.0
+          ],
+          "track": 4,
+          "from_floor": 340,
+          "to_floor": 108,
+          "sectors": [
+            7
+          ]
+        },
+        {
+          "xy": [
+            32.0,
+            -1472.0
+          ],
+          "track": 0,
+          "from_floor": 340,
+          "to_floor": 108,
+          "sectors": [
+            7
+          ]
+        },
+        {
+          "xy": [
+            32.0,
+            -1462.0
+          ],
+          "track": 1,
+          "from_floor": 340,
+          "to_floor": 108,
+          "sectors": [
+            7
+          ]
+        },
+        {
+          "xy": [
+            32.0,
+            -1462.0
+          ],
+          "track": 3,
+          "from_floor": 340,
+          "to_floor": 108,
+          "sectors": [
+            7
+          ]
+        }
+      ],
+      "sector_ids": [
+        7,
+        9,
+        56
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    },
+    {
+      "map": 40,
+      "quest": 6,
+      "array": "Campaign40",
+      "from_action": 32,
+      "to_action": 33,
+      "from": [
+        32.0,
+        -690.0
+      ],
+      "to": [
+        0.0,
+        -340.0
+      ],
+      "issues": [
+        "Initial single footprint-track floor change above44; may be drop or already changed surface"
+      ],
+      "nearest_source_blocking_line": [
+        547.8350383121019,
+        50,
+        0,
+        null,
+        1
+      ],
+      "nearest_initial_closed_sector_edge": [
+        958.0,
+        233,
+        9,
+        41
+      ],
+      "minimum_initial_common_headroom": 820,
+      "maximum_initial_track_floor_change": 108,
+      "large_initial_changes": [
+        {
+          "xy": [
+            22.472934472934472,
+            -585.7977207977208
+          ],
+          "track": 2,
+          "from_floor": 108,
+          "to_floor": 0,
+          "sectors": [
+            0
+          ]
+        },
+        {
+          "xy": [
+            22.472934472934472,
+            -585.7977207977208
+          ],
+          "track": 4,
+          "from_floor": 108,
+          "to_floor": 0,
+          "sectors": [
+            0
+          ]
+        },
+        {
+          "xy": [
+            21.56125356125356,
+            -575.8262108262109
+          ],
+          "track": 0,
+          "from_floor": 108,
+          "to_floor": 0,
+          "sectors": [
+            0
+          ]
+        },
+        {
+          "xy": [
+            20.649572649572647,
+            -565.8547008547008
+          ],
+          "track": 1,
+          "from_floor": 108,
+          "to_floor": 0,
+          "sectors": [
+            0
+          ]
+        },
+        {
+          "xy": [
+            20.649572649572647,
+            -565.8547008547008
+          ],
+          "track": 3,
+          "from_floor": 108,
+          "to_floor": 0,
+          "sectors": [
+            0
+          ]
+        }
+      ],
+      "sector_ids": [
+        0,
+        7
+      ],
+      "unresolved_footprint_samples": 0,
+      "nearby_solid_source_objects": []
+    }
+  ],
+  "limits": [
+    "Original MAP floors/ceilings can be changed by earlier gameplay; initial closed-sector or clearance flags are not automatically defects.",
+    "Footprint samples use actual radius10; arrival12 is a conservative corridor warning against blocking edges.",
+    "Native colliders, dynamic actors, current earned checkpoints, and source mounting need actual replay for final proof.",
+    "CREDATA creature motion and explicit Fly/Jump transitions are outside this scan."
+  ]
+}

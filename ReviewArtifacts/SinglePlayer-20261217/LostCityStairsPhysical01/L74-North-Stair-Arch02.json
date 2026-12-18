@@ -1,0 +1,1169 @@
+{
+  "scope": "Original MAP geometry plus source static-object census, not actual native sweep/traversal success. No actor or resource changes.",
+  "map": "L74",
+  "observed_pose": [
+    -683.827,
+    968.089,
+    124.859
+  ],
+  "target": [
+    -441,
+    1001
+  ],
+  "native_observed_blocker": {
+    "component": "BoxComponent273",
+    "center": [
+      -752,
+      944,
+      116
+    ],
+    "extent": [
+      80.05,
+      16.25,
+      52
+    ],
+    "binding_basis": "Exact center/length match to original line262, reported live native hit by parent agent; this helper does not query UE."
+  },
+  "source_blocker": {
+    "line": 262,
+    "a": [
+      -672,
+      960
+    ],
+    "b": [
+      -832,
+      928
+    ],
+    "flags": 1,
+    "sector": 55,
+    "floor": 64,
+    "ceiling": 168,
+    "opposite_sector": null
+  },
+  "sealed_adjacent_sector62": {
+    "floor": 112,
+    "ceiling": 112,
+    "rectangle": [
+      [
+        -672,
+        944
+      ],
+      [
+        -608,
+        944
+      ],
+      [
+        -608,
+        960
+      ],
+      [
+        -672,
+        960
+      ]
+    ],
+    "activity": 0,
+    "tag": 0
+  },
+  "old_route": [
+    {
+      "from": [
+        -889,
+        953
+      ],
+      "to": [
+        -441,
+        1001
+      ],
+      "source_footprint_samples_valid": true,
+      "sectors": [
+        53,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61
+      ],
+      "max_single_track_floor_change": 16,
+      "minimum_common_headroom": 56,
+      "closest_blocking_line": 262,
+      "minimum_blocking_line_clearance": 16.157523751196894,
+      "radius10_plus_arrival12_clear": false
+    }
+  ],
+  "north_stair_arch": [
+    {
+      "from": [
+        -889,
+        953
+      ],
+      "to": [
+        -768,
+        1024
+      ],
+      "source_footprint_samples_valid": true,
+      "sectors": [
+        53,
+        55,
+        57
+      ],
+      "max_single_track_floor_change": 16,
+      "minimum_common_headroom": 88,
+      "closest_blocking_line": 256,
+      "minimum_blocking_line_clearance": 50.40894848324315,
+      "radius10_plus_arrival12_clear": true
+    },
+    {
+      "from": [
+        -768,
+        1024
+      ],
+      "to": [
+        -640,
+        1088
+      ],
+      "source_footprint_samples_valid": true,
+      "sectors": [
+        55,
+        57,
+        59,
+        61
+      ],
+      "max_single_track_floor_change": 16,
+      "minimum_common_headroom": 88,
+      "closest_blocking_line": 274,
+      "minimum_blocking_line_clearance": 64.0,
+      "radius10_plus_arrival12_clear": true
+    },
+    {
+      "from": [
+        -640,
+        1088
+      ],
+      "to": [
+        -512,
+        1024
+      ],
+      "source_footprint_samples_valid": true,
+      "sectors": [
+        56,
+        58,
+        60,
+        61
+      ],
+      "max_single_track_floor_change": 8,
+      "minimum_common_headroom": 96,
+      "closest_blocking_line": 274,
+      "minimum_blocking_line_clearance": 64.0,
+      "radius10_plus_arrival12_clear": true
+    },
+    {
+      "from": [
+        -512,
+        1024
+      ],
+      "to": [
+        -441,
+        1001
+      ],
+      "source_footprint_samples_valid": true,
+      "sectors": [
+        56,
+        58
+      ],
+      "max_single_track_floor_change": 8,
+      "minimum_common_headroom": 96,
+      "closest_blocking_line": 265,
+      "minimum_blocking_line_clearance": 72.95520227140446,
+      "radius10_plus_arrival12_clear": true
+    }
+  ],
+  "source_stair_sectors": {
+    "53": {
+      "floor": 48,
+      "ceiling": 152,
+      "activity": 0,
+      "tag": 0
+    },
+    "54": {
+      "floor": 80,
+      "ceiling": 184,
+      "activity": 0,
+      "tag": 0
+    },
+    "55": {
+      "floor": 64,
+      "ceiling": 168,
+      "activity": 0,
+      "tag": 0
+    },
+    "56": {
+      "floor": 88,
+      "ceiling": 192,
+      "activity": 0,
+      "tag": 0
+    },
+    "57": {
+      "floor": 80,
+      "ceiling": 184,
+      "activity": 0,
+      "tag": 0
+    },
+    "58": {
+      "floor": 96,
+      "ceiling": 200,
+      "activity": 0,
+      "tag": 0
+    },
+    "59": {
+      "floor": 96,
+      "ceiling": 200,
+      "activity": 0,
+      "tag": 0
+    },
+    "60": {
+      "floor": 104,
+      "ceiling": 208,
+      "activity": 0,
+      "tag": 0
+    },
+    "61": {
+      "floor": 112,
+      "ceiling": 216,
+      "activity": 0,
+      "tag": 0
+    },
+    "62": {
+      "floor": 112,
+      "ceiling": 112,
+      "activity": 0,
+      "tag": 0
+    }
+  },
+  "map_sha256": "81225012781395d5b2e988e421254c71175603158c4dcaa0cb09258a6dbf267f",
+  "limits": [
+    "Capsule10 plus arrival12 is checked against all original blocking lines, including sealed-sector edges.",
+    "Actual runtime movable gates, actor placements and native collider thickness still require normal-input replay.",
+    "Existing staircase rises and source triggers remain intact; no runtime collision change is proposed."
+  ],
+  "source_noncreature_solid_object_census": [
+    {
+      "thing": 5,
+      "full_type": 924,
+      "xy": [
+        -1712,
+        1452
+      ],
+      "resource": "light/light.res",
+      "radius": 7,
+      "attributes": 4,
+      "move_attributes": 0,
+      "minimum_center_distance": 962.4603887953,
+      "conservative_square_radius_plus_player_arrival": 31.899494936611667,
+      "clear": true
+    },
+    {
+      "thing": 6,
+      "full_type": 80,
+      "xy": [
+        725,
+        2121
+      ],
+      "resource": "medtree/medtree.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 1616.7733298146652,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 7,
+      "full_type": 80,
+      "xy": [
+        1103,
+        2020
+      ],
+      "resource": "medtree/medtree.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 1849.945134321556,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 8,
+      "full_type": 80,
+      "xy": [
+        1387,
+        1777
+      ],
+      "resource": "medtree/medtree.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 1985.890228587673,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 9,
+      "full_type": 80,
+      "xy": [
+        1233,
+        1148
+      ],
+      "resource": "medtree/medtree.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 1680.4419061663511,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 10,
+      "full_type": 20,
+      "xy": [
+        1032,
+        1157
+      ],
+      "resource": "mossrock/mossrock.res",
+      "radius": 32,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 1481.2376581764318,
+      "conservative_square_radius_plus_player_arrival": 67.25483399593904,
+      "clear": true
+    },
+    {
+      "thing": 11,
+      "full_type": 80,
+      "xy": [
+        -1156,
+        1451
+      ],
+      "resource": "medtree/medtree.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 564.6415234870059,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 12,
+      "full_type": 80,
+      "xy": [
+        -1421,
+        120
+      ],
+      "resource": "medtree/medtree.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 988.3890934242445,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 13,
+      "full_type": 80,
+      "xy": [
+        -1394,
+        981
+      ],
+      "resource": "medtree/medtree.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 505.77564195995046,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 14,
+      "full_type": 80,
+      "xy": [
+        -2083,
+        1365
+      ],
+      "resource": "medtree/medtree.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 1263.0835285126634,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 16,
+      "full_type": 80,
+      "xy": [
+        1527,
+        1355
+      ],
+      "resource": "medtree/medtree.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 1999.5849569348136,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 24,
+      "full_type": 27,
+      "xy": [
+        -1266,
+        180
+      ],
+      "resource": "torch1/torch1.res",
+      "radius": 5,
+      "attributes": 0,
+      "move_attributes": 1024,
+      "minimum_center_distance": 860.0337202691532,
+      "conservative_square_radius_plus_player_arrival": 29.071067811865476,
+      "clear": true
+    },
+    {
+      "thing": 25,
+      "full_type": 27,
+      "xy": [
+        -642,
+        1139
+      ],
+      "resource": "torch1/torch1.res",
+      "radius": 5,
+      "attributes": 0,
+      "move_attributes": 1024,
+      "minimum_center_distance": 51.03920062069938,
+      "conservative_square_radius_plus_player_arrival": 29.071067811865476,
+      "clear": true
+    },
+    {
+      "thing": 26,
+      "full_type": 41,
+      "xy": [
+        -397,
+        1636
+      ],
+      "resource": "brafir/brafir.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 512,
+      "minimum_center_distance": 599.4605908648207,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 27,
+      "full_type": 41,
+      "xy": [
+        96,
+        1938
+      ],
+      "resource": "brafir/brafir.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 512,
+      "minimum_center_distance": 1079.9712959148499,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 28,
+      "full_type": 41,
+      "xy": [
+        -175,
+        1638
+      ],
+      "resource": "brafir/brafir.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 512,
+      "minimum_center_distance": 690.3079023160607,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 29,
+      "full_type": 41,
+      "xy": [
+        162,
+        521
+      ],
+      "resource": "brafir/brafir.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 512,
+      "minimum_center_distance": 770.7197934398727,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 30,
+      "full_type": 41,
+      "xy": [
+        -37,
+        1401
+      ],
+      "resource": "brafir/brafir.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 512,
+      "minimum_center_distance": 568.5208879188169,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 31,
+      "full_type": 41,
+      "xy": [
+        362,
+        1401
+      ],
+      "resource": "brafir/brafir.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 512,
+      "minimum_center_distance": 897.1114757932818,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 32,
+      "full_type": 27,
+      "xy": [
+        156,
+        1650
+      ],
+      "resource": "torch1/torch1.res",
+      "radius": 5,
+      "attributes": 0,
+      "move_attributes": 1024,
+      "minimum_center_distance": 881.8219774988601,
+      "conservative_square_radius_plus_player_arrival": 29.071067811865476,
+      "clear": true
+    },
+    {
+      "thing": 33,
+      "full_type": 41,
+      "xy": [
+        -423,
+        2326
+      ],
+      "resource": "brafir/brafir.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 512,
+      "minimum_center_distance": 1256.8742976129315,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 40,
+      "full_type": 138,
+      "xy": [
+        -22,
+        1035
+      ],
+      "resource": "table01/table01.res",
+      "radius": 30,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 420.3772115612358,
+      "conservative_square_radius_plus_player_arrival": 64.42640687119285,
+      "clear": true
+    },
+    {
+      "thing": 48,
+      "full_type": 137,
+      "xy": [
+        -22,
+        1087
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 427.73473087884736,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 49,
+      "full_type": 137,
+      "xy": [
+        -76,
+        1035
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 366.5801413060997,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 51,
+      "full_type": 14,
+      "xy": [
+        -568,
+        2138
+      ],
+      "resource": "barrel1/barrel1.res",
+      "radius": 22,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 1052.465676399948,
+      "conservative_square_radius_plus_player_arrival": 53.112698372208094,
+      "clear": true
+    },
+    {
+      "thing": 56,
+      "full_type": 138,
+      "xy": [
+        122,
+        1542
+      ],
+      "resource": "table01/table01.res",
+      "radius": 30,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 780.8008709011536,
+      "conservative_square_radius_plus_player_arrival": 64.42640687119285,
+      "clear": true
+    },
+    {
+      "thing": 57,
+      "full_type": 137,
+      "xy": [
+        122,
+        1494
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 748.3435040140323,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 58,
+      "full_type": 137,
+      "xy": [
+        169,
+        1541
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 814.6778504415104,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 59,
+      "full_type": 137,
+      "xy": [
+        75,
+        1541
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 746.8975833405809,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 60,
+      "full_type": 137,
+      "xy": [
+        122,
+        1588
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 813.3498632200045,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 62,
+      "full_type": 137,
+      "xy": [
+        -1098,
+        1062
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 235.71593073019056,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 63,
+      "full_type": 138,
+      "xy": [
+        -1145,
+        1063
+      ],
+      "resource": "table01/table01.res",
+      "radius": 30,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 278.6323742855449,
+      "conservative_square_radius_plus_player_arrival": 64.42640687119285,
+      "clear": true
+    },
+    {
+      "thing": 64,
+      "full_type": 137,
+      "xy": [
+        -1145,
+        1109
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 299.7865907608277,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 65,
+      "full_type": 137,
+      "xy": [
+        -1192,
+        1062
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 322.0093166354042,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 66,
+      "full_type": 137,
+      "xy": [
+        -1145,
+        1015
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 263.4008352302627,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 67,
+      "full_type": 137,
+      "xy": [
+        -674,
+        1460
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 373.5505320569093,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 68,
+      "full_type": 138,
+      "xy": [
+        -721,
+        1461
+      ],
+      "resource": "table01/table01.res",
+      "radius": 30,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 381.69359439215117,
+      "conservative_square_radius_plus_player_arrival": 64.42640687119285,
+      "clear": true
+    },
+    {
+      "thing": 69,
+      "full_type": 137,
+      "xy": [
+        -721,
+        1507
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 426.75754240552095,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 70,
+      "full_type": 137,
+      "xy": [
+        -768,
+        1460
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 393.40564307086396,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 71,
+      "full_type": 137,
+      "xy": [
+        -721,
+        1413
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 334.9417859867592,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 72,
+      "full_type": 41,
+      "xy": [
+        -228,
+        2165
+      ],
+      "resource": "brafir/brafir.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 512,
+      "minimum_center_distance": 1153.1144782717802,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 73,
+      "full_type": 27,
+      "xy": [
+        -276,
+        -154
+      ],
+      "resource": "torch1/torch1.res",
+      "radius": 5,
+      "attributes": 0,
+      "move_attributes": 1024,
+      "minimum_center_distance": 1166.7261889578035,
+      "conservative_square_radius_plus_player_arrival": 29.071067811865476,
+      "clear": true
+    },
+    {
+      "thing": 74,
+      "full_type": 41,
+      "xy": [
+        99,
+        1179
+      ],
+      "resource": "brafir/brafir.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 512,
+      "minimum_center_distance": 568.5806890846716,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 75,
+      "full_type": 4071,
+      "xy": [
+        825,
+        1132
+      ],
+      "resource": "tree1/tree1.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 1272.7596002387882,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 76,
+      "full_type": 4072,
+      "xy": [
+        964,
+        2142
+      ],
+      "resource": "tree2/tree2.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 1809.946408046382,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 77,
+      "full_type": 4073,
+      "xy": [
+        1529,
+        1860
+      ],
+      "resource": "tree3/tree3.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 2149.1349422500207,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 114,
+      "full_type": 30,
+      "xy": [
+        -1952,
+        2112
+      ],
+      "resource": "glower/glower.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 1572.6569873942633,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 115,
+      "full_type": 30,
+      "xy": [
+        -2076,
+        1978
+      ],
+      "resource": "glower/glower.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 1568.3092807223964,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 116,
+      "full_type": 14,
+      "xy": [
+        -556,
+        1960
+      ],
+      "resource": "barrel1/barrel1.res",
+      "radius": 22,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 876.0365289187432,
+      "conservative_square_radius_plus_player_arrival": 53.112698372208094,
+      "clear": true
+    },
+    {
+      "thing": 117,
+      "full_type": 14,
+      "xy": [
+        -348,
+        1966
+      ],
+      "resource": "barrel1/barrel1.res",
+      "radius": 22,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 925.2826595154586,
+      "conservative_square_radius_plus_player_arrival": 53.112698372208094,
+      "clear": true
+    },
+    {
+      "thing": 136,
+      "full_type": 27,
+      "xy": [
+        148,
+        1200
+      ],
+      "resource": "torch1/torch1.res",
+      "radius": 5,
+      "attributes": 0,
+      "move_attributes": 1024,
+      "minimum_center_distance": 621.7089351135304,
+      "conservative_square_radius_plus_player_arrival": 29.071067811865476,
+      "clear": true
+    },
+    {
+      "thing": 137,
+      "full_type": 27,
+      "xy": [
+        272,
+        1200
+      ],
+      "resource": "torch1/torch1.res",
+      "radius": 5,
+      "attributes": 0,
+      "move_attributes": 1024,
+      "minimum_center_distance": 740.249957784531,
+      "conservative_square_radius_plus_player_arrival": 29.071067811865476,
+      "clear": true
+    },
+    {
+      "thing": 138,
+      "full_type": 27,
+      "xy": [
+        -276,
+        344
+      ],
+      "resource": "torch1/torch1.res",
+      "radius": 5,
+      "attributes": 0,
+      "move_attributes": 1024,
+      "minimum_center_distance": 677.4023914926785,
+      "conservative_square_radius_plus_player_arrival": 29.071067811865476,
+      "clear": true
+    },
+    {
+      "thing": 139,
+      "full_type": 41,
+      "xy": [
+        -1012,
+        390
+      ],
+      "resource": "brafir/brafir.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 512,
+      "minimum_center_distance": 576.2794461023228,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 140,
+      "full_type": 41,
+      "xy": [
+        -1008,
+        146
+      ],
+      "resource": "brafir/brafir.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 512,
+      "minimum_center_distance": 815.7266699084934,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 152,
+      "full_type": 137,
+      "xy": [
+        -32,
+        972
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 410.02682839053347,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 153,
+      "full_type": 137,
+      "xy": [
+        30,
+        1035
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 472.2255816873965,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 160,
+      "full_type": 41,
+      "xy": [
+        -422,
+        97
+      ],
+      "resource": "brafir/brafir.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 512,
+      "minimum_center_distance": 904.1996460959272,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    },
+    {
+      "thing": 184,
+      "full_type": 138,
+      "xy": [
+        -346,
+        94
+      ],
+      "resource": "table01/table01.res",
+      "radius": 30,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 911.9616219995225,
+      "conservative_square_radius_plus_player_arrival": 64.42640687119285,
+      "clear": true
+    },
+    {
+      "thing": 185,
+      "full_type": 137,
+      "xy": [
+        -356,
+        43
+      ],
+      "resource": "chair01/chair01.res",
+      "radius": 10,
+      "attributes": 0,
+      "move_attributes": 0,
+      "minimum_center_distance": 961.7634844388718,
+      "conservative_square_radius_plus_player_arrival": 36.14213562373095,
+      "clear": true
+    },
+    {
+      "thing": 187,
+      "full_type": 41,
+      "xy": [
+        -124,
+        96
+      ],
+      "resource": "brafir/brafir.res",
+      "radius": 15,
+      "attributes": 0,
+      "move_attributes": 512,
+      "minimum_center_distance": 958.9129261825601,
+      "conservative_square_radius_plus_player_arrival": 43.21320343559643,
+      "clear": true
+    }
+  ],
+  "all_censused_source_solid_objects_clear": true,
+  "candidate_source_geometry_passed": true
+}
