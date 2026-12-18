@@ -1,0 +1,17 @@
+{
+    "passed":  true,
+    "scope":  "Actual tracked PowerShell provenance block exercised against previously verified immutable RC07 and a no-manifest folder; no game launch or profile creation",
+    "cases":  2,
+    "packaged":  {
+                     "packageSourceCommit":  "652fd13f6f96f6937c0858ba8f677aaec8aeca0b",
+                     "checkoutCommit":  "44025364c8361be0108ced1c2c1e0473d01f1414",
+                     "manifestSha256":  "5ED08332A6DC39259A904846C7276F374A9D54855C53C0141D645922B5FEB789"
+                 },
+    "withoutManifest":  {
+                            "packageSourceCommit":  null,
+                            "checkoutCommit":  "44025364c8361be0108ced1c2c1e0473d01f1414",
+                            "manifestSha256":  null
+                        },
+    "runnerSha256":  "2AEC255F0665D98DD9AA0BCEE7A443CB8B923F8E9130ADF7623C66BC2B5ED615",
+    "runtimeSourceChanged":  false
+}

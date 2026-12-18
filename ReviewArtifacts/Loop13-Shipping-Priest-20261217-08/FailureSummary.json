@@ -1,0 +1,128 @@
+{
+  "passed": false,
+  "complete": false,
+  "failure": "Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.",
+  "map": "L20",
+  "routePoint": 46,
+  "successfulQuests": [
+    0
+  ],
+  "observedDefeats": [
+    {
+      "quest": 1,
+      "run": 1,
+      "map": 20,
+      "revived": false,
+      "xp": 55520,
+      "wallet_after_defeat": 0,
+      "bank": 0
+    }
+  ],
+  "originalProfileUnchanged": true,
+  "failureAliasPresent": false,
+  "scope": "Incomplete fresh RC08 Priest campaign; not acceptance. All saved aliases retain their actual earned contents.",
+  "files": [
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\Campaign-preparation.json",
+      "archive": "Archive\\ShippingRehearsal\\Campaign-preparation.json.gz",
+      "sha256": "ee15e0548244a77643882d546e5d53809882c6f35285fe321653b0b5d409ba44",
+      "bytes": 1111
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\GateObservation.json",
+      "archive": "Archive\\ShippingRehearsal\\GateObservation.json.gz",
+      "sha256": "81a5df622fa64f6e172d6909544cc3870af702eece1600b29795d14cbefcfcf5",
+      "bytes": 660
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "archive": "Archive\\ShippingRehearsal\\Loop13-campaign-state.json.gz",
+      "sha256": "b2732784853699b0ecf7188b210bbc0d38915327a1392c8b4ea9a5850379d596",
+      "bytes": 32320
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\ShippingRehearsal.json",
+      "archive": "Archive\\ShippingRehearsal.json.gz",
+      "sha256": "30eec9ac50cf6e4016ff00ab0ba81079babe8465a78493bd16687e9ddcc17b97",
+      "bytes": 7543
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL20RestedReview.sav",
+      "archive": "Archive\\SaveGames\\NativeWadCampaignL20RestedReview.sav.gz",
+      "sha256": "4179f2f8365e4309c1d00b433ea461036325e226de2df7603bd66497eb86f79f",
+      "bytes": 540811
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL20Review.sav",
+      "archive": "Archive\\SaveGames\\NativeWadCampaignL20Review.sav.gz",
+      "sha256": "a7d01d5a14a83c00a2ba4d15adaeff0df167cf11d92062692282cf7d385f303e",
+      "bytes": 540811
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL25Review.sav",
+      "archive": "Archive\\SaveGames\\NativeWadCampaignL25Review.sav.gz",
+      "sha256": "dc621b73028a9ee76dc97c5e8ddcbbd1e774afdf3389dad75ec95ca00309416b",
+      "bytes": 501201
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignTown0Review.sav",
+      "archive": "Archive\\SaveGames\\NativeWadCampaignTown0Review.sav.gz",
+      "sha256": "278a91ef8531fe7b8a76d49081e0c3545d74333926f373686bfa03191f8962a1",
+      "bytes": 237067
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "Archive\\SaveGames\\NativeWadCharacter0.sav.gz",
+      "sha256": "4179f2f8365e4309c1d00b433ea461036325e226de2df7603bd66497eb86f79f",
+      "bytes": 540811
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+      "archive": "Archive\\SaveGames\\NativeWadCharacterRoster.sav.gz",
+      "sha256": "ae25cf90008635733f232bbc8b8c557c8d23dd6b1533f6cf9b712f3354749dd1",
+      "bytes": 2965
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+      "archive": "Archive\\SaveGames\\NativeWadCheckpointReview.sav.gz",
+      "sha256": "470fea2867cd7d72b167f77ed59e39f026e755b11248a85933d96dfca2b00fb3",
+      "bytes": 66527
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadDoorReview.sav",
+      "archive": "Archive\\SaveGames\\NativeWadDoorReview.sav.gz",
+      "sha256": "3c1279dd9587785e7e35a79b08e245d8ab6024d8799d2003337e2be52ea65130",
+      "bytes": 177407
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadFreshCampaignTown0.sav",
+      "archive": "Archive\\SaveGames\\NativeWadFreshCampaignTown0.sav.gz",
+      "sha256": "8841bd520ec663a71e96fea4e6670d993d3b6029777014215de13c23dbcdc031",
+      "bytes": 237109
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+      "archive": "Archive\\SaveGames\\NativeWadNamedL22JournalReview.sav.gz",
+      "sha256": "00a8a5648b09af33259bcf9062213de6343d14460efa3329920b1f8304adb933",
+      "bytes": 238442
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+      "archive": "Archive\\SaveGames\\NativeWadNamedL22Review.sav.gz",
+      "sha256": "bb5a1c49e186222cbfb754c1eb554b988e697b85b63ca484a658562e4458b53e",
+      "bytes": 229885
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+      "archive": "Archive\\SaveGames\\NativeWadNamedL31Review.sav.gz",
+      "sha256": "09a200d148d6f2aba33367127d32798cd4531a7d6b3a5ab7c425c0055f24d4ab",
+      "bytes": 177015
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL531Review.sav",
+      "archive": "Archive\\SaveGames\\NativeWadNamedL531Review.sav.gz",
+      "sha256": "90a855323539180d70e7747918eb62f8e57c41eb904dc553b0099e2199d6508c",
+      "bytes": 127604
+    }
+  ]
+}

@@ -26,12 +26,26 @@ if (!(Test-Path -LiteralPath $executable -PathType Leaf)) { throw "Missing packa
 $profile = Join-Path $taskRoot $(if($Shipping){"Saved/${Name}ShippingRehearsalProfile"}else{"Saved/${Name}Profile"})
 $evidence = Join-Path $taskRoot "ReviewArtifacts/$Name"
 $manifestPath = Join-Path $evidence 'Invocation.json'
+$checkoutCommit = (& git -C $taskRoot rev-parse HEAD).Trim()
+$packageSourceCommit = $null
+$packageManifestSha256 = $null
+$packageManifestPath = Join-Path $packagePath 'ReleaseBuild.json'
+if (Test-Path -LiteralPath $packageManifestPath -PathType Leaf) {
+    $packageMetadata = Get-Content -LiteralPath $packageManifestPath -Raw | ConvertFrom-Json
+    $packageManifestSha256 = (Get-FileHash -LiteralPath $packageManifestPath -Algorithm SHA256).Hash
+    if ([string]$packageMetadata.sourceCommit -match '^[0-9a-fA-F]{40}$') {
+        $packageSourceCommit = [string]$packageMetadata.sourceCommit
+    }
+}
 if ($Phase -eq 'Campaign') {
     if (Test-Path -LiteralPath $profile) { throw 'Campaign verification requires a new, empty profile.' }
     New-Item -ItemType Directory -Path $profile, $evidence | Out-Null
     $manifest = [ordered]@{
         name = $Name; phase = 'Campaign'; profile = $profile; initiallyEmpty = $true
-        sourceCommit = (& git -C $taskRoot rev-parse HEAD).Trim()
+        sourceCommit = $(if ($packageSourceCommit) {$packageSourceCommit} else {$checkoutCommit})
+        checkoutCommit = $checkoutCommit; packageSourceCommit = $packageSourceCommit
+        packageManifestSha256 = $packageManifestSha256
+        sourceCommitOrigin = $(if ($packageSourceCommit) {'Package ReleaseBuild.json'} else {'Launch checkout fallback; package source unavailable'})
         runnerSha256 = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash
         executable = $executable; executableSha256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash
         configuration = $(if($Shipping){'Shipping'}else{'Development'}); startedUtc = [DateTime]::UtcNow.ToString('o'); characterClass = $CharacterClass
