@@ -1,0 +1,7 @@
+{
+    "startedUtc":  "2026-12-18T15:30:17.6560135Z",
+    "sourceCommit":  "8e28425742cd3b801d811cf7936eceea8a160a1a",
+    "version":  "0.04",
+    "outputRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC14",
+    "purpose":  "Coherent v0.04 candidate from frozen Editor65 inputs: verified Paladin L20 pre-Rune5 optional Knight pursuit filter retains actual blockers and original source pickup path; L60 keeps walking out of the completed exposed crossing instead of holding for optional vital reserves. Legacy earned failure continuation targets the labelled physical exit walk. Earlier verified L22 body/preparation/escape and L153 normal-E fixes remain. All final WAD regressions and scoped earned continuations must pass before this build. No shop unlocks, game-rule changes, grants or placement. Both final fresh classes must use the same immutable payload."
+}

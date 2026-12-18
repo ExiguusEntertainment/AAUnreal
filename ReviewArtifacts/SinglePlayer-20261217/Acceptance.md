@@ -251,3 +251,10 @@ After L60's actual five-statue crossing, the controller now takes the unchanged 
 [The exact earned Priest L60 replay](EarnedPriestL60Exit01/Acceptance.json) completes the normal twenty-gold return: actual source purse 2966 to final 4966 copper, Priest alive at 1095 HP, XP 72978, and Necklace 958 consumed after the original pickup. [The provenance addendum](EarnedPriestL60Exit01/ProvenanceAddendum.json) distinguishes the protected source alias from its normal in-run Ready checkpoint resave; no independent prelaunch clone checksum was recorded for this older helper invocation. Future helper launches now record that checksum before starting.
 
 [All 429 final WAD regressions](L20L60TraversalRegression01/Results.json) pass without native crash on the exact [Editor65 source/modules](Editor65-SourceInputs.json); both Editor and separate Shipping compilation succeed. These inputs are frozen for coherent RC14. Both fresh class campaigns must start again on that identical final payload.
+
+
+### RC14 installer verified; new fresh class acceptance active
+
+[RC14 payload verification](RC14/PayloadVerification.json) passes all 33 hashes, exact file set and installer checksum from frozen source 8e284257. Full cook/archive succeeded with 20,295 packages. Installer: 421,466,937 bytes, SHA-256 3db086916bdf41525e79c5444f6dc0c831ec77b81d4b0ee625b0ce8842579ecd. Shipping executable: 33cd42f87af021967a4b99ced8dda8efb7c517432ff2e92726e66215d5624c31. Uninstalled/unpublished.
+
+Fresh Paladin05 is using this unchanged payload with the explicit logical Engine viewport and native progress reporting. It has reached L22's cache without defeat; this is ongoing, not acceptance. Fresh Priest12 must follow on the identical payload. Prior RC13 failed class profiles and scoped earned proofs stay distinct.

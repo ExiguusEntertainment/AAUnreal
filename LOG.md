@@ -1909,3 +1909,15 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-18 - Deliberately stopped the extra earned Paladin L20 chain after verified Rune 5 pickup and L60 arrival; process exit -1 and ExternalStop.json retain its incomplete-chain status. The completed L20 segment is archived separately. Compiling Editor65 with only the optional exposed L60 return health/mana waits removed; all original statues, crossing, pickup and exit actions remain. Legacy failure continuation now targets the labelled physical exit walk.
 
 2026-12-18 - Editor65 final all 429 WAD tests PASS; source/module hashes rechecked. Earned Paladin L20 source Rune 5 segment and Priest L60 full normal twenty-gold Town return independently archived. Committing the narrow traversal/recovery fixes, preserving failed fresh RC13 attempts, then building coherent RC14 for new same-payload fresh class runs. No game-rule changes or grants.
+
+2026-12-18 - Started RC14 full Shipping build, cook, package and installer after scoped earned route and shared raw-footprint verification. All prior candidates/profiles retained. Final fresh Priest and Paladin use one payload, sequential isolated profiles, explicit progress reporting and normal earned resources; no installation/publication.
+
+2026-12-18 - RC14 package preflight passed all 33 payload hashes and exact file set, source 8e28425742cd3b801d811cf7936eceea8a160a1a. Installer bytes pending, SHA256 pending; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-05: 2 unique maps / 2 visits, last L301, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-05: 4 unique maps / 4 visits, last L31, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-05: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - RC14 Shipping package and installer passed all 33 payload hashes and exact file set, source 8e28425742cd3b801d811cf7936eceea8a160a1a. Installer bytes 421466937, SHA256 3db086916bdf41525e79c5444f6dc0c831ec77b81d4b0ee625b0ce8842579ecd; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
