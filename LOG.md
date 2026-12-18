@@ -1981,3 +1981,15 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-18 - RC15 final fresh attempts remain failed: Paladin06 stopped alive after sixteen permitted Lavawalk inputs at optional Rune 7 preparation; source eligible chance is 21 percent, individual roll outcomes were not exported. Priest13 completed quests 0/1/2/3 and 20 unique maps with no defeats, then close-walk stalled 6.11 units from an L52 target under authored current. All actual profiles archived. Earned Editor73 L60 navigation continuation from the actual Paladin failure returns normally, missing Rune 7 retained, HP 2671 / XP 62563, purse 56 -> 2056; exact loaded source/hash and logical cleanup verified. Editor75 and Shipping75 compile PASS. L52 close steering now counters measured source current via normal bounded input without changing arrival or physics; actual earned L52 plates/crossing/old stall/exit pass and continuation is progressing through L41. Final 429 regressions and coherent same-payload fresh pair remain outstanding.
 
 2026-12-18 - Editor 76 and Shipping 76 compile PASS; final WAD regression suite 429/429 PASS with no native crash and exact frozen source hashes. Independently verified earned L44 Priest return: notes consumed, purse 2366 -> 5866 (+3500), turn-in XP 347007 -> 547007 (+200000), HP 4163. Owned Rune 7 L60 revisit also verifies: one optional-room skip, no new Rune 7 or Lavawalk attempts, purse 4516 -> 6516, HP 2303. Both are scoped earned remainders; final fresh class pair still required.
+
+2026-12-18 - Started RC16 full Shipping build, cook, package and installer after scoped earned current/optional-detour verification. All prior candidates/profiles retained. Final fresh Priest and Paladin use one payload, sequential isolated profiles, explicit progress reporting and normal earned resources; no installation/publication.
+
+2026-12-18 - RC16 package preflight passed all 33 payload hashes and exact file set, source d36429ddc62a2bd35802c373dcbaa9161638e363. Installer bytes pending, SHA256 pending; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-07: 2 unique maps / 2 visits, last L301, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-07: 4 unique maps / 4 visits, last L31, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-07: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - RC16 Shipping package and installer passed all 33 payload hashes and exact file set, source d36429ddc62a2bd35802c373dcbaa9161638e363. Installer bytes 421452178, SHA256 3047d6c80b47d6e35bf54f35ea55a4ed6c27c7ac44b81fd4ab069bd93f689cdc; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.

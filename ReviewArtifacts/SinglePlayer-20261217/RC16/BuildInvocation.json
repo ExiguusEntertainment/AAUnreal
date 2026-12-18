@@ -1,0 +1,7 @@
+{
+    "startedUtc":  "2026-12-18T17:42:13.7679979Z",
+    "sourceCommit":  "d36429ddc62a2bd35802c373dcbaa9161638e363",
+    "version":  "0.04",
+    "outputRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC16",
+    "purpose":  "Coherent v0.04 candidate from frozen reviewed inputs: source-priced early mana supplies; optional L60 Rune 7 revisit skipped only when actually owned, or deferred after the unchanged sixteen-input spell budget; original physical return anchor and all required puzzle/relic/exit checks retained. Measured L52 source current is countered through ordinary bounded close-steering input, with arrival thresholds and runtime physics unchanged. Measured safe-cover recovery admits both Cleric classes while retaining support, hazard, visible-attacker and exposed-projectile guards. Dedicated optional-detour report and a guarded earned failure-checkpoint navigation diagnostic provide provenance. Full final WAD regressions, source-bound earned L60 returns with missing and already-owned Rune 7, the L52-through-L41 leg, and the separate L44 normal quest return must pass before this build; none replaces fresh campaign acceptance. Earlier verified source rules and paid preparation fixes remain. No grants, actor movement/hiding, price changes, spell probability changes or retry-cap increases. Both final fresh classes must use this same immutable payload."
+}

@@ -297,3 +297,8 @@ Other reviewed fixes buy affordable tier-zero mana reserves, use owned supplies 
 [Final regressions](OptionalCurrentCoverRegression01/Results.json) pass all 429 tests without a native crash on exact Editor76 source inputs; Editor and Shipping compile. [Earned L44 cover recovery](EarnedPriestL44Cover01/Acceptance.json) completes normal Q4 turn-in from the actual L44 entry: notes consumed, purse 2366 to 5866 (+3500), handoff XP 347007 to final 547007 (+200000), alive at 4163 HP. The direct pre-ward rest timeline was not sampled and is explicitly qualified; required source control flow and actual saves are bound.
 
 [Owned Rune 7 revisit](EarnedPriestL60OwnedRune01/Acceptance.json) records one skipped optional-room revisit, zero deferrals, no new Rune 7 pickup or Lavawalk attempt, all original main objectives and normal Town return. Rune ownership is retained; purse 4516 to 6516, alive at 2303 HP. Both are earned remainders, not whole-Q4, whole-Q1 or fresh-campaign acceptance. RC16 packaging and both fresh final classes remain required.
+
+
+### RC16 installer verified; fresh pair active
+
+[RC16 verification](RC16/PayloadVerification.json) passes all 33 hashes, exact file set and installer checksum from frozen source d36429dd. Full build/cook/archive passes all 20,295 packages. Installer: 421,452,178 bytes, SHA-256 3047d6c80b47d6e35bf54f35ea55a4ed6c27c7ac44b81fd4ab069bd93f689cdc. Executable: 915140e7ed4194f581ff7bef00a873070802934efb1e12564d5e50993b054d79. Uninstalled/unpublished. Fresh Paladin07 is active; Priest14 must follow on this same immutable payload. Neither final class is accepted yet.
