@@ -1,0 +1,29 @@
+{
+  "recordedUtc": "2026-12-18T13:22:47.250742+00:00",
+  "originalProfileUnchanged": true,
+  "failure": "L153 step 190 timed out waiting for action 6 toward V(Z=65.00)",
+  "files": [
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-10ShippingRehearsalProfile\\Saved\\ShippingRehearsal.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-10\\PreservedFailure\\Saved\\ShippingRehearsal.json",
+      "sha256": "68655611fe7c5e588e61f60def73f99a77715daa90c86b7dee366384fb4543dc"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-10ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-10\\PreservedFailure\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "sha256": "811098bb6a6bdb55c6843b4f048705a29e260fcf7c0a4d25901dc0544eb69470"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-10ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\GateObservation.json",
+      "exists": true,
+      "copy": "ReviewArtifacts\\Loop13-Shipping-Priest-20261217-10\\PreservedFailure\\Saved\\ShippingRehearsal\\GateObservation.json",
+      "sha256": "f5cc6ffd382d077e7b8afb9174e4d4986517341b1deef845261fcd67ca02025f"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Priest-20261217-10ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "exists": false
+    }
+  ]
+}

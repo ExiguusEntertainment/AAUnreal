@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "scope": "Earned L153 entrance-to-Town2 replay; not a fresh campaign acceptance.",
+  "originalSavesPreserved": true,
+  "sourceAliasSha256": "6760d8a6a2f097fed74ebd1493b36dcb9d6d48f8908a4cb529dc05ec29936714",
+  "sourceSnapshot": "PostRC11Editor-SourceInputs.json",
+  "boundedReturnInteraction": false,
+  "actualReturnDoorObservations": [],
+  "goldReward": 0,
+  "xpReward": 150000,
+  "limitation": "Unchanged rendered baseline also passed. Successful retries do not identify why the earlier fresh single request failed.",
+  "files": [
+    {
+      "archive": "NativeLog.log.gz",
+      "sha256": "e50f4d7677be2df4b808b7b7891fc591e45de7e4c91ca0bcb5f825bcf30e8c5c"
+    },
+    {
+      "archive": "NativeWadCampaignTown2Review.sav.gz",
+      "sha256": "e785b25b1fb5c2e699cd420f1a78c63314eb0b590c108b39807d3d66c1efd2fe"
+    }
+  ]
+}

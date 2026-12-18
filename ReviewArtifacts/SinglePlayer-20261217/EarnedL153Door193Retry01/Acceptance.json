@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "scope": "Earned L153 entrance-to-Town2 replay; not a fresh campaign acceptance.",
+  "originalSavesPreserved": true,
+  "sourceAliasSha256": "6760d8a6a2f097fed74ebd1493b36dcb9d6d48f8908a4cb529dc05ec29936714",
+  "sourceSnapshot": "Editor60-SourceInputs.json",
+  "boundedReturnInteraction": true,
+  "actualReturnDoorObservations": [
+    "L153 return door 193 ordinary E: eye V(X=3815.63, Y=-159.90, Z=-38.83), face V(X=3768.00, Y=-160.00, Z=-105.00), lock 0, Key 8 count 0, heights available 1 floor -148.000 ceiling -148.000, feedback Picked up orb of defense.",
+    "L153 return door 193 ordinary E: eye V(X=3804.17, Y=-160.03, Z=-96.38), face V(X=3768.00, Y=-160.00, Z=-105.00), lock 0, Key 8 count 0, heights available 1 floor -148.000 ceiling -112.800, feedback Picked up orb of defense."
+  ],
+  "goldReward": 0,
+  "xpReward": 150000,
+  "limitation": "Unchanged rendered baseline also passed. Successful retries do not identify why the earlier fresh single request failed.",
+  "files": [
+    {
+      "archive": "NativeLog.log.gz",
+      "sha256": "81a109fd097ab2d76dd2d0602a20cf9e0ed3834867f709457f8266006d85135d"
+    },
+    {
+      "archive": "NativeWadCampaignTown2Review.sav.gz",
+      "sha256": "0bb2994b0d02702478503dd79a67c43bccf61b7dea8d253b53064707a5522e8e"
+    }
+  ]
+}

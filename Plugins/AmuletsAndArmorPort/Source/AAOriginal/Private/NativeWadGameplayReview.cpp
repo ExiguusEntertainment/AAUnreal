@@ -1901,7 +1901,8 @@ namespace
         {ECampaignAction::Pickup, {4612, -330, -136}, NativeWadRules::OrbOfDefense, TEXT("the original Orb of Defense")},
         {ECampaignAction::Walk, {4594, -208, 0}}, {ECampaignAction::Walk, {4490, -160, 0}},
         {ECampaignAction::Use, {4448, -160, -106}}, {ECampaignAction::Floor, {0, 0, -148}, 202},
-        {ECampaignAction::Fly, {3810, -160, -50}}, {ECampaignAction::Use, {3768, -160, -105}},
+        {ECampaignAction::Fly, {3810, -160, -50}},
+        {ECampaignAction::UseLockedDoor, {3768, -160, -105}, 193, TEXT("L153's vault return door opens through ordinary E")},
         {ECampaignAction::OpenDoor, {0, 0, 65}, 193}, {ECampaignAction::Fly, {3474, -160, -50}},
         {ECampaignAction::Fly, {3180, -160, -30}, INDEX_NONE, TEXT("L153's flight potion clears the return corridor")},
         {ECampaignAction::UseLockedDoor, {3144, -160, -75}, 174}, {ECampaignAction::Fly, {3170, -160, -30}},
@@ -10026,6 +10027,15 @@ namespace
                     { Face.Z=FMath::Min(Face.Z,Player.GetPawnViewLocation().Z); }
                     Aim(Player, Face);
                     Press(Player, EKeys::E);
+                    if(CampaignRoute&&CampaignRoute->Map==153&&Step.Index==193)
+                    {
+                        FVector2D ActualHeights;
+                        const bool HasHeights=Level.GetSectorSurfaceHeights(193,ActualHeights);
+                        UE_LOG(LogTemp,Display,TEXT("L153 return door 193 ordinary E: eye %s, face %s, lock %d, Key 8 count %d, heights available %d floor %.3f ceiling %.3f, feedback %s."),
+                            *Player.GetPawnViewLocation().ToCompactString(),*Face.ToCompactString(),Level.GetDoorLockStrength(193),
+                            Player.GetItemCount(NativeWadRules::ElmoreKey8),HasHeights,HasHeights?ActualHeights.X:0.0,HasHeights?ActualHeights.Y:0.0,
+                            *Player.GetInteractionMessage());
+                    }
                     CampaignNextUseTime = Now + 0.4;
                     bCampaignActionStarted = true;
                 }
