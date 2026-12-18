@@ -1,0 +1,7 @@
+{
+    "startedUtc":  "2026-12-18T16:57:37.8670135Z",
+    "sourceCommit":  "1ca2f92a6db6b838ce3f8ba996b1465ca7591a55",
+    "version":  "0.04",
+    "outputRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC15",
+    "purpose":  "Coherent v0.04 candidate from frozen final reviewed inputs: source-priced early Cleric mana reserves, actual owned healing/mana use when Rejuvenate lacks casting mana, normal Q1 reserve recheck before paid funding repeats, and cleared-cover recovery excluded from continuous walk/retrace watchdogs. L60 optional source Knights now use existing ordinary Confuse/pass control while preserving measured body-blocker melee and all source objectives. Existing L60 and prepared Andrew/Elmore earned modes support explicit logical Engine viewport with unchanged source/profile/projection/no-draw guards. All429 final WAD regressions and actual earned L60 return pass; the separate paid1060-copper Andrew attempt passed L20 but failed L60 before the tactic fix, and remains archived as failed. Neither scoped diagnostic replaces the fresh campaigns. Earlier source geometry, spell retry, L22 escape and L153 door-input fixes remain. No prices, spell formulas, stat grants, actor hiding or placement changes. Both final fresh classes must use this same immutable payload."
+}

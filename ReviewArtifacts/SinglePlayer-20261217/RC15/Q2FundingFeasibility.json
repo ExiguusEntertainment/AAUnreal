@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "scope": "Read-only purchase-budget feasibility from the actual earned L60Control01 final Paladin. No new native run, Source changes or fresh-campaign acceptance.",
+  "source": {
+    "save": "Saved/Loop13-EarnedPaladinL60Control01-ShippingRehearsal/Saved/SaveGames/NativeWadCampaignTown1Review.sav",
+    "sha256": "8c38b03babcc76495ef6877252f66da5def82e3634f35101b4dc59bc4c9ea681",
+    "acceptance": "ReviewArtifacts/SinglePlayer-20261217/EarnedPaladinL60Control01/Acceptance.json",
+    "class": 8,
+    "wallet_copper": 2056,
+    "owned_greater_healing801": 2,
+    "owned_mana362": 0,
+    "owned_shield358": 0,
+    "owned_electric370": 0,
+    "owned_gourd246": 0,
+    "owned_permitted_melee204": true,
+    "owned_cleric_rune5": true
+  },
+  "source_policy": {
+    "basket": "NativeWadCampaignPreparation.cpp BuildBasket: Paladin Need246; Q2 Need801x12, 362x7, 370x1, 358x4. Rune5 Q1 accepts any two basic-or-better heals and needs362x2 plus246.",
+    "funding": "NativeWadGameplayReview funding dispatch rechecks the Q1 basket; successful Q1 returns2000 copper, increments the bounded replay count and restores the pending target. NativeWadPreparationPolicy evaluates affordable target before the maximum-three replay guard.",
+    "pricing_basis": "Current source catalog projections and native Town/preparation ledgers:246=10, 800=150, 801=300, 362=150, 370=450, 358=300 copper. All Q2 needed stock is unlocked at source tier2."
+  },
+  "actual_initial_q2_missing_basket": {
+    "rows": [
+      {"type":246,"missing":1,"unit_copper":10,"cost":10},
+      {"type":801,"missing":10,"unit_copper":300,"cost":3000},
+      {"type":362,"missing":7,"unit_copper":150,"cost":1050},
+      {"type":370,"missing":1,"unit_copper":450,"cost":450},
+      {"type":358,"missing":4,"unit_copper":300,"cost":1200}
+    ],
+    "total_missing_cost": 5710,
+    "initial_deficit": 3654,
+    "fully_empty_reserve_basket_cost": 6310
+  },
+  "first_funding_repeat_reserve_cost": {
+    "owned_two_greater_satisfy_healing_minimum": true,
+    "mana362_two": 300,
+    "gourd246_one": 10,
+    "total": 310,
+    "note": "Charging a full600/610 reserve on the first repeat would double-count already owned healing. Later Q1 missing healing is bought as two150-copper BASIC potions, not two300-copper Greater potions."
+  },
+  "expected_if_two_authored_l60_greater_remain_at_each_successful_return": {
+    "recurrent_reserve_cost_assumed": 310,
+    "wallet_after_returns": [3746,5436,7126],
+    "q2_missing_cost_after_returns": [5710,5710,5710],
+    "deficit_after_returns": [1964,274,0],
+    "surplus_after_third_purchase": 1416,
+    "qualification": "This scenario assumes the normal two authored Greater pickups survive through each Town return and all purchased mana/gourd are consumed. Surviving owned mana or gourds can only lower later missing costs."
+  },
+  "conservative_successful_run_budget_with_no_reserves_surviving": {
+    "repeat_reserve_costs": [310,610,610],
+    "repeat_rewards": [2000,2000,2000],
+    "wallet_after_returns": [3746,5136,6526],
+    "q2_missing_cost_after_returns": [6310,6310,6310],
+    "deficit_sequence_including_initial": [3654,2564,1174,0],
+    "surplus_after_third_purchase": 216,
+    "qualification": "Allows the starting two Greater to be consumed during the first repeat and assumes no healing, mana or gourd survives any later return. Existing melee/equipment remains owned; no extra unplanned purchase, wealth loss or failed quest is included."
+  },
+  "conclusion": {
+    "deterministic_budget_gap_from_actual_source_state": false,
+    "at_most_three_successful_repeats_can_fund_target": true,
+    "progress_guard_accepts_shrinking_deficits": true,
+    "third_success_affordability_precedes_replay_cap": true,
+    "survival_guaranteed": false,
+    "limits": "These are exact source-price purchase arithmetic conditional on normal successful Q1 returns and retained core equipment. They do not prove combat survival, absence of additional consumption/loss, or fresh RC15 campaign success. No cap or basket change is justified solely by the suspected6256-versus6300 calculation."
+  }
+}

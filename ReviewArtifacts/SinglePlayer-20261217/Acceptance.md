@@ -276,3 +276,8 @@ The next review controller buys source-tier-zero mana reserves through normal St
 [Earned Paladin L60 control](EarnedPaladinL60Control01/Acceptance.json) loads the actual immutable Andrew03 L60Ready alias and completes all source puzzle, crossing, pickup, relic and exit checks. Existing optional church-Knight Confuse/pass input now admits L60 while retaining actual measured body-blocker melee. Final Town save is alive at 1984 HP / 63936 XP; necklace 958 was picked up and consumed, and the normal 20-gold reward changes the purse 56 to 2056. The logical Engine viewport passes ownership, projection/mouse, noDraw, zeroRHI and cleanup; this is not rendered, whole-Q1 or fresh-campaign acceptance.
 
 Other reviewed fixes buy affordable tier-zero mana reserves, use owned supplies when healing lacks mana, recheck stock before earned funding repeats and exclude cleared-cover recovery from continuous walking watchdogs. Normal input and source prices, probabilities, progression and actors remain unchanged. Both fresh final classes still require the same new immutable packaged payload.
+
+
+### RC15 build and installer verified; fresh class pair active
+
+[RC15 payload](RC15/PayloadVerification.json) verifies all 33 hashes, exact file set and installer checksum from source 1ca2f92a. Full cook/archive passes all 20,295 packages. Installer: 421,458,580 bytes, SHA-256 3e4a424317519bdebfada76fef105b2b8cb254c0baafb68b34aa92ac0f637947. Shipping executable: d9adfb7a0f46f81dfedfa8d90d8f2fd6d295418228c9f40215b861cf3c3c8b61. Uninstalled/unpublished. [Final regressions](L60ControlRegression01/Results.json) pass all 429 tests without a native crash. New Paladin06 is active; Priest13 must follow on the same immutable payload. Neither fresh class is accepted yet.
