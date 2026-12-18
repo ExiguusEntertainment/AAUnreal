@@ -1,0 +1,6 @@
+{
+    "controlledStop":  true,
+    "pid":  31228,
+    "utc":  "2026-12-18T09:17:36.0864778Z",
+    "reason":  "Actual return-pad activation while boss alive; player displaced to entrance, no supported connected walking route. Stop bounded failed preflight instead of idling to timeout; not campaign completion."
+}

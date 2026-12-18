@@ -1,0 +1,30 @@
+{
+    "pid":  47720,
+    "startedUtc":  "2026-12-18T09:19:32.7676163Z",
+    "kind":  "Assets",
+    "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-SinglePlayer-PadGeometryAudit01",
+    "executable":  "M:/Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "-unattended",
+                      "-NoEOS",
+                      "-nosound",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-FORCELOGFLUSH",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-SinglePlayer-PadGeometryAudit01",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/SinglePlayer-20261217-PadGeometryAudit01.log",
+                      "-run=pythonscript",
+                      "-script=F:/lshields/UnrealAA/UnrealAA/Saved/AgentWork/inspect_l12_pad_asset_boundaries.py",
+                      "-nullrhi",
+                      "-NoZenAutoLaunch",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "sourceCommit":  "9c393990dac7e67ac8eacf5d6645dcee673da007",
+    "moduleSha256":  "51F6B2C6E7BC7BB3A9B484A00BBE55A7836D2283BC42F3B8E6FAC8382B680E0C",
+    "log":  "F:/lshields/UnrealAA/UnrealAA/Saved/Logs/SinglePlayer-20261217-PadGeometryAudit01.log",
+    "scope":  "Explicit isolated native automation, asset commandlet or controlled fixture; not an earned campaign unless separately specified."
+}

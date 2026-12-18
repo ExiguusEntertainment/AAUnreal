@@ -1,0 +1,6 @@
+{
+    "controlledStop":  true,
+    "pid":  10492,
+    "utc":  "2026-12-18T09:34:11.8717278Z",
+    "reason":  "No return teleport; sustained stationary hold before melee with boss9176 at player(-3817.21,3595.13,-503.65). Stop bounded replay to inspect early physical support rejection, not a completion."
+}

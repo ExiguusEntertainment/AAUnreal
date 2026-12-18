@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "tests": 422,
+  "actual_saved_L12_pad_has_empty_repair_arrays": true,
+  "recorded_failure_point": [
+    -3956.332,
+    3549.36
+  ],
+  "change": "Exact original boundary edge fallback for square-sector footprint queries; circle remains broad-phase only",
+  "campaign_acceptance": false,
+  "source_snapshot": "../Editor39-SourceInputs.json"
+}

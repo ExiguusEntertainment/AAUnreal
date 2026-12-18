@@ -16,16 +16,15 @@ namespace
 void NativeWadCreatureTerrain::GetSquareSectors(const ANativeWadLevel& Level,const FVector& World,double Radius,TArray<int32>& Result)
 {
     const FVector2D Center(Level.GetActorTransform().InverseTransformPosition(World));
-    const auto& Sectors=Level.GetSectors();const int32 Middle=Level.FindWadSector(FVector2D(World));
+    const int32 Middle=Level.FindWadSector(FVector2D(World));
     TArray<int32> Candidates;Level.GetOverlappingWadSectors(World,Radius*FMath::Sqrt(2.0),Candidates);
     if(Middle!=INDEX_NONE){Candidates.AddUnique(Middle);}
     for(int32 I:Candidates)
     {
         bool Touches=I==Middle;
-        const auto Test=[&](const auto& Edges)
-        { for(int32 E=0;!Touches&&E+1<Edges.Num();E+=2) { Touches=SegmentTouchesSquare(FVector2D(double(Edges[E].X),double(Edges[E].Y)),FVector2D(double(Edges[E+1].X),double(Edges[E+1].Y)),Center,Radius); } };
-        if(!Sectors[I].RepairedBoundaryPoints.IsEmpty()) { Test(Sectors[I].RepairedBoundaryPoints); }
-        else { Test(Sectors[I].RepairedBoundary); }
+        TArray<FVector2D> Edges;
+        if(!Touches&&Level.GetWadSectorBoundaryEdges(I,Edges))
+        {for(int32 E=0;!Touches&&E+1<Edges.Num();E+=2){Touches=SegmentTouchesSquare(Edges[E],Edges[E+1],Center,Radius);}}
         if(Touches) { Result.Add(I); }
     }
 }

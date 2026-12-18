@@ -383,6 +383,7 @@ public:
     bool RestoreCheckpoint(const FWadLevelCheckpoint& Checkpoint);
 
     bool GetSectorSurfaceHeights(int32 Sector, FVector2D& Heights) const;
+    bool GetWadSectorBoundaryEdges(int32 Sector,TArray<FVector2D>& Out)const;
     const TArray<FAAWadNativeSector>& GetSectors() const { return Sectors; }
     const TArray<FAAWadNativeDoor>& GetDoors() const { return Doors; }
     const TArray<FAAWadNativeLevelLink>& GetLevelLinks() const { return LevelLinks; }
