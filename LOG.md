@@ -2035,3 +2035,5 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
 
 2026-12-24 - Prepared a normal visible RC17 player-review launcher outside the sealed package with a new dedicated profile and audio enabled. Launcher generation passed 14 positive/negative checks and all 33 RC17 payload hashes were independently rechecked. The game was not launched; hands-on review remains pending and must wait for automated campaigns. Temporary slow monitoring recovered; campaign continued into L22 without a recorded error.
+
+2026-12-24 - RC17 Shipping package and installer passed all 33 payload hashes and exact file set, source a8145734846a7fffd3731b64a8c2b8ced421eb87. Installer bytes 421063547, SHA256 723eac7df0f9491140f7c878dcd25ea5bf8c2643263fb7569eee3f1e344e438e; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
