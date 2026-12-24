@@ -1,0 +1,7 @@
+{
+    "startedUtc":  "2026-12-24T23:06:34.3609690Z",
+    "sourceCommit":  "13eaef4c68a613a24fa545e49d4ef037da582cad",
+    "version":  "0.04",
+    "outputRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC18",
+    "purpose":  "Frozen v0.04 candidate after all-action L73 shared survival admission, actual earlier Potions-to-Q5 return and paid final-adventure preflights, plus all 429 regressions. Unchanged game rules, flight/landing, owned resources, rune requirements, costs, chances, door/collision and rewards. Both final fresh classes and independent reloads must use this exact payload. Human play/listening/primary-upgrade and publication remain separate."
+}
