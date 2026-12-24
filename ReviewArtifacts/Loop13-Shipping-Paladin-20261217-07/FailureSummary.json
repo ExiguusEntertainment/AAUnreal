@@ -1,0 +1,628 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "nativeSemanticFailure": true,
+  "scope": "Incomplete fresh RC16 Paladin07 campaign. Full profile/evidence preserved, not acceptance; separate earned diagnostics do not replace this failed attempt.",
+  "failure": "Defeat recorded; this changed map has no supported normal entrance/drop-recovery route.",
+  "map": "L73",
+  "routePoint": 79,
+  "reportedPostDefeatHealth": 5510,
+  "reportedPostDefeatMana": 2560,
+  "postDefeatVitalsQualification": "Positive final report vitals do not prove revival; independent observer records the actual defeat with revived=false.",
+  "successfulQuests": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "uniqueMaps": [
+    10,
+    12,
+    20,
+    22,
+    25,
+    30,
+    31,
+    34,
+    41,
+    44,
+    51,
+    52,
+    60,
+    64,
+    65,
+    73,
+    74,
+    75,
+    151,
+    152,
+    153,
+    231,
+    301,
+    531
+  ],
+  "mapVisits": 30,
+  "observedDefeats": [
+    {
+      "quest": 5,
+      "run": 7,
+      "map": 73,
+      "revived": false,
+      "xp": 600664,
+      "wallet_after_defeat": 0,
+      "bank": 0
+    }
+  ],
+  "priorObservedDefeats": 0,
+  "sourceCommit": "d36429ddc62a2bd35802c373dcbaa9161638e363",
+  "executableSha256": "915140E7ED4194F581FF7BEF00A873070802934EFB1E12564D5E50993B054D79",
+  "originalPackageHashesMatch": true,
+  "originalProfileUnchanged": true,
+  "preservedProfileFileCount": 57,
+  "allProfileFilesBeforeAfterHashMatched": true,
+  "failureAliasPresent": false,
+  "nativeExit": {
+    "phase": "Campaign",
+    "processId": 33096,
+    "finishedUtc": "2026-12-18T18:07:20.8045433Z",
+    "observedExitCode": 0,
+    "timedOut": false,
+    "forcedStop": false,
+    "semanticAcceptancePending": true,
+    "progressCollection": {
+      "history": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-07\\Campaign-progress.jsonl",
+      "snapshots": 669,
+      "complete": false,
+      "partialReads": 0,
+      "errors": [
+        "Exception calling \"ReadAllText\" with \"1\" argument(s): \"The process cannot access the file 'F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\ReviewProgress.json' because it is being used by another process.\""
+      ]
+    }
+  },
+  "lastL73Samples": [
+    {
+      "utc": "2026-12-18T18:07:13.878Z",
+      "point": 30,
+      "health": 5510,
+      "mana": 4231,
+      "food": 694,
+      "water": 1038,
+      "poison": 0,
+      "movement_mode": 1,
+      "position": {
+        "x": -3032.2256390892776,
+        "y": -639.4386755801842,
+        "z": 165.1500015127051
+      },
+      "counts": {
+        "362": 6,
+        "370": 1,
+        "800": 5,
+        "801": 12,
+        "805": 3
+      },
+      "runes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "utc": "2026-12-18T18:07:15.879Z",
+      "point": 53,
+      "health": 5510,
+      "mana": 4479,
+      "food": 690,
+      "water": 1034,
+      "poison": 0,
+      "movement_mode": 1,
+      "position": {
+        "x": -3271.7296438299163,
+        "y": 1145.1070805780423,
+        "z": -66.8499993707361
+      },
+      "counts": {
+        "362": 6,
+        "370": 1,
+        "800": 5,
+        "801": 12,
+        "805": 4
+      },
+      "runes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "utc": "2026-12-18T18:07:17.884Z",
+      "point": 69,
+      "health": 3051,
+      "mana": 3824,
+      "food": 686,
+      "water": 1030,
+      "poison": 0,
+      "movement_mode": 5,
+      "position": {
+        "x": -4581.900851969457,
+        "y": 1317.5122895187023,
+        "z": 127.19185986791867
+      },
+      "counts": {
+        "362": 6,
+        "370": 1,
+        "800": 5,
+        "801": 7,
+        "805": 3
+      },
+      "runes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "resourceQualification": "Paid reserves remain plentiful in the last live sample: 801x7,800x5,362x6; food686/water1030/poison0. Five Greater and one Flight copies disappear between point53 and69 while alive; sampled state alone is not a per-use/hit log.",
+  "auraQualification": "Shipping snapshots omit owned-effect powers/durations and per-hit masks; no specific active/expired ward or lethal element is inferred. Current review NeedsL73SpiritShield excludes flying/non-grounded characters and requires a visible source-type1011 threat; exact compiled payload source audit remains separate.",
+  "progressCoverageQualification": "669 actual snapshots retained. Collector explicitly reports incomplete coverage after one sharing-violation read. Latest recorded live point69 precedes native defeatpoint79; no unseen interval is fabricated.",
+  "files": [
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\Config\\CrashReportClient\\UECC-Windows-65EAC9444B1568DF521608B760B2D35E\\CrashReportClient.ini",
+      "archive": "Archive\\Profile\\Saved\\Config\\CrashReportClient\\UECC-Windows-65EAC9444B1568DF521608B760B2D35E\\CrashReportClient.ini.gz",
+      "bytes": 239,
+      "sha256": "ce69d7e7bbd1a64729bd4d5724f3c1efc47c6c3d555da9d2c6ad741eddc3d893",
+      "archiveSha256": "5650ffdb8b048f5340e833f74ae149322bc996a596e72e3fb8fb1830dc3c10c7"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\Config\\Windows\\GameUserSettings.ini",
+      "archive": "Archive\\Profile\\Saved\\Config\\Windows\\GameUserSettings.ini.gz",
+      "bytes": 1118,
+      "sha256": "f49eb88a87e731cf9d9f29cd7863293ed56807961c70247b1047e7b6726308e7",
+      "archiveSha256": "d5b3271ac9dc4ee06de6f3f397f053fccf683cc5ddf9cec6b246f5b19b3d8f6f"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\LogicalCampaignViewport.json",
+      "archive": "Archive\\Profile\\Saved\\LogicalCampaignViewport.json.gz",
+      "bytes": 234,
+      "sha256": "4c5d6438ae61eb480af1b146312a823219cfb3f86003503d6422ad7ba3e549ec",
+      "archiveSha256": "34f06575c11f13adccfc3020eaefa63f818b2fc94298477a25cd8856e44cf95e"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL10Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL10Review.sav.gz",
+      "bytes": 1712063,
+      "sha256": "2a3d7d79434ae15157759e97bbe8a9d06c984213674c924d495d802b1e6e585d",
+      "archiveSha256": "9cdaaa8bb53bef16687ba28c8cc1d62fa51bf73cb7aac25f0823d7f29d3040e0"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL12Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL12Review.sav.gz",
+      "bytes": 1791407,
+      "sha256": "bb9f50f3af04169e439b18e9cce7ba39db143dd28c4929dd0c8479be01f4d3bf",
+      "archiveSha256": "87782fda80d575fbdc13b6b31977729516487b7fe683a1ae32ea5093e6517211"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL151Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL151Review.sav.gz",
+      "bytes": 1026257,
+      "sha256": "f190dc4c958e8b932ad3db680c07c63e2febcabb3ff55e0aca9973605e8f154c",
+      "archiveSha256": "95b0adece0a55254f1acdb379f1cd46dcaf2bcd2f66760a1e8dfdfe758610d72"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL152Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL152Review.sav.gz",
+      "bytes": 1072160,
+      "sha256": "155a8b1336a2058c6bbbcea37b3a090777c0d4116ea250dc4262ab8cc9b3131b",
+      "archiveSha256": "05af79dbf71a23c4b9d7b250589983538da6b3a605d41ea5fab9c99a53baa05f"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL153Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL153Review.sav.gz",
+      "bytes": 1127079,
+      "sha256": "bfcba98826f8dc4e9ef8732ef118a61fa36a0ccee30270d2a07c7100e00ea72e",
+      "archiveSha256": "349410780541f2405040a67765bbafc90534c2541de913d228028ded300185c9"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL20RestedReview.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL20RestedReview.sav.gz",
+      "bytes": 691270,
+      "sha256": "439617749d0252c9e2c6689a3a14bb5759839ae5f0d7711c5eec9ff90e9ef7ee",
+      "archiveSha256": "ba23b9c4299532b847640dfbbc3abe6b927279f78c55c1e7e13ea876bd782324"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL20ReturnReview.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL20ReturnReview.sav.gz",
+      "bytes": 693537,
+      "sha256": "a51895d2fd79c67b25f30d4b1a938ffdd57f6142f4958f64449db2d2903f21b9",
+      "archiveSha256": "849bbc1c983f72c13ae8a55ea0ebc484b982b2b0401433fd756c490b94cc3e11"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL20Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL20Review.sav.gz",
+      "bytes": 691300,
+      "sha256": "6149b90fe3f398b90b7f8c42807182cc8a7010eb17b522003ad6bc212107922b",
+      "archiveSha256": "308a2bcd49b638190e7b57d36b114945b31845f5fc0d225fa721bc9b0205bfdf"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL231Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL231Review.sav.gz",
+      "bytes": 1555718,
+      "sha256": "3cc70d01c7a6309de9e4b410d1d5b5e2976c7f6832028f8e37a3fee32f197736",
+      "archiveSha256": "51dcf0dd857037c3783061323a43f474b1e47f366dff4e30d7daa2c84974aa16"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL25Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL25Review.sav.gz",
+      "bytes": 651881,
+      "sha256": "d6837bf5d4426c2c222d3c8002967f9ef09083b64e3a38a40065af6b38ef699d",
+      "archiveSha256": "bbcb666ed695ee77ceaf919eb4e601fd017d56a1e21a533dd8f65a6c7e1c96d4"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL34ReturnReview.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL34ReturnReview.sav.gz",
+      "bytes": 982529,
+      "sha256": "bd5d146c729d3596b8cf88a75e21ee388d8baa8bc716d5ab390c6bec8cb11b11",
+      "archiveSha256": "a5049b722b48f52f323894b989d1e5d273bb56b9c013b874890af9a7755e7693"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL34Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL34Review.sav.gz",
+      "bytes": 979479,
+      "sha256": "2d93ff149c3228e64827afa38564266ea9498143afa3ef8ec4c07afb31dec4f2",
+      "archiveSha256": "5f98d5dcee17290399d5226d02de5e5a2c0536f71158045ad3825cc18bc7b693"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL41Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL41Review.sav.gz",
+      "bytes": 2324641,
+      "sha256": "167d8397e982419bd73b7614baeb6d35d9394de847259614d65441aa140652f9",
+      "archiveSha256": "09b0c1b02db58d32aa42d9d9c6a36ffbce5beda509c97264a43fcb483652c3b6"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL44Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL44Review.sav.gz",
+      "bytes": 2426010,
+      "sha256": "0064fbdd43c2cd05084f1f9e8aa454826c4d9d29b0ff83f62353b8595c733d69",
+      "archiveSha256": "36029e797ac132dcc83a10a59bf00fc974a70fe885f9fe11c397daf52dec8dee"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL51Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL51Review.sav.gz",
+      "bytes": 2177619,
+      "sha256": "37e34a8f7a070ff6ab4d9d2fb129e58cd0c98a1f7b06c100a6d3d29ce63ba34f",
+      "archiveSha256": "3f9258a2ade81b2c81db005a0754a10fbba1f4f9261a508785dbbb9b4cfa4f3f"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL52Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL52Review.sav.gz",
+      "bytes": 2238156,
+      "sha256": "a557fb7b81e2a699c9a2b3f0bdbe14dd136ccaeee78dbb8c9dd17807bf1aaec4",
+      "archiveSha256": "15484a00d6ff4feacdbe82eb81bf38e57c371f64ed8627e6468572796b09a012"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav.gz",
+      "bytes": 754046,
+      "sha256": "da44525a5d0e5991b4b365c1701adadf45000e2d98c6e59fa3554c80489a05df",
+      "archiveSha256": "58bc9028de5957c66187a2b0376ea01d53a292890146ea59c8caa19d137a25cf"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL60Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL60Review.sav.gz",
+      "bytes": 753997,
+      "sha256": "62dea32dcb00f0815c608ce4eb8d33b43cf1617718a2023a1ccc9b3a056002e5",
+      "archiveSha256": "2429d147b551b60e81b6b66a473aa4fd3600033249cf1abb42495328f645ab3a"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL64RestedReview.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL64RestedReview.sav.gz",
+      "bytes": 827953,
+      "sha256": "b4a9d1ecd1a8ba0b7653c8af7ecc88b46ee537c64a94e46d9ca17faf144dcef8",
+      "archiveSha256": "ba4502570634e24fd291dba2364ae4358895af7c61b9c77acf6051cd8248edd1"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL64Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL64Review.sav.gz",
+      "bytes": 827919,
+      "sha256": "e8f328f03111a8692a2b6043de1fd07673c21e8409e57d699aaeb5cbd8095be5",
+      "archiveSha256": "ecd90db258d7cdfaa188c8ce5fb11d8f894846100b7d7bf2f9f05c9240f5ed08"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL65Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL65Review.sav.gz",
+      "bytes": 899235,
+      "sha256": "080df47cb92221b873c5329a8d39ce55f9a6d0529c9796403a60f2604415f254",
+      "archiveSha256": "44828e5b173810ef88bfb4e485147795a23f2a29cb310a00819fb8c920bfcce4"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL73Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL73Review.sav.gz",
+      "bytes": 2869312,
+      "sha256": "3871b8bb6a2a23f6695187bac5282b70eb173f77c9630840bc64bdddc732b256",
+      "archiveSha256": "200987203d4b16a31c4d56824f64a56d65b71000e0be1bb599c1b2ad4acc6c68"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL74Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL74Review.sav.gz",
+      "bytes": 2790903,
+      "sha256": "48ff935c6995e53b7991ed0992842688979f2d080bb72695d051262af77769e2",
+      "archiveSha256": "f3ecba80f0d6041f1bad70bff82c360b966d891163a34170a2a68f7eb1414955"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL75Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignL75Review.sav.gz",
+      "bytes": 1636697,
+      "sha256": "7fd764b467ce53c46e726f8f0b8a8826ac58f100af10c29ddad759b462ca4136",
+      "archiveSha256": "23cd0a0a633ce2d598a601dfa156f228d794d41b946eb71c3b8843090c4492e2"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignTown0Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignTown0Review.sav.gz",
+      "bytes": 240617,
+      "sha256": "103a192d170c057a1f681dc0a68b97039e5f27df9ade2193a01ca9eba4bb833f",
+      "archiveSha256": "d208d6f3dcbc1c28696a1f422500ffeba41791afab4ed3577823e0d95411e8d9"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav.gz",
+      "bytes": 378913,
+      "sha256": "bfddf5c59099f3a8c16a564e1028fd85934a58357bac85ee26ac02162c7661f2",
+      "archiveSha256": "7a4e67f0a302aa1cb925ae4bc3530e31d04113922578f700f2b974aebbd20a9e"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignTown2Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignTown2Review.sav.gz",
+      "bytes": 750670,
+      "sha256": "631ef4b9f57567672bda75c0f51a699ff221b373b66efd42f2d9f4b21c2b84a0",
+      "archiveSha256": "3146586e09d28d88ddc456db111731163a142d813807f5fb3bebe86cef1622c2"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignTown3Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignTown3Review.sav.gz",
+      "bytes": 1054342,
+      "sha256": "b1c991100f73958bee32917dc43cb0cd213c3eb4945e5836deabc0579beaaf2d",
+      "archiveSha256": "f9cb2025ac319d3a8fac42ab0bd12214b79c5ca16fbbe10d5baba5ec71d7e996"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignTown4Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCampaignTown4Review.sav.gz",
+      "bytes": 1374570,
+      "sha256": "b01be704ee75410c5acd481ff4d2ce065a05d699390f918c16301b5bf1630580",
+      "archiveSha256": "b8a16d6dae0eef9a220bf6515982287625ebaa33404af6d4d7571d8461ed0544"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCharacter0.sav.gz",
+      "bytes": 2870880,
+      "sha256": "12021c386aa4a49efde35314a4f3d1d5022b0c8bde7c663b96eb13a49bf541cb",
+      "archiveSha256": "88324bcd9922be33c48043e1746c290ed19a6881aa913ad4db1686ae3cdbbc1f"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav.gz",
+      "bytes": 2968,
+      "sha256": "bc337a7f8298e986e390474d8037c4fba7ce7318dd6cd631887aa5ebc2762d40",
+      "archiveSha256": "55541b39a824f6e05eb2a4de025f5dee27ba1088f31fef3a50fec0bc1a061238"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadCheckpointReview.sav.gz",
+      "bytes": 67604,
+      "sha256": "e81e8b02f79d25c4ce1149808853e3a038a7e263630e4d334cf300e3f9c5668b",
+      "archiveSha256": "55c7f8acd5e52e59a5dcac67afa1f32af2a552586f8c95d68b8eebcbe8f20cba"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadDoorReview.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadDoorReview.sav.gz",
+      "bytes": 178959,
+      "sha256": "ed75d754ab74c4b943325fbfab893fbbe613a51512905a8a45fcd1c49adb24fa",
+      "archiveSha256": "d6859397ced8461a139ae397e5764c1c86c05bd392c620d6b797f3fac5e0b729"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadFreshCampaignTown0.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadFreshCampaignTown0.sav.gz",
+      "bytes": 240659,
+      "sha256": "462cb55b51f49d6340e77019c81c2bce32a18a5cb2bc89f83e01ba2396ecff3d",
+      "archiveSha256": "e7b0fc6477f66f84c81451ce8966178c7ac30e77eec51ca220859cc4eca392f1"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadL34CornerApproachReview.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadL34CornerApproachReview.sav.gz",
+      "bytes": 982195,
+      "sha256": "5c2c98d96799077c8c517d36f95d2ab26ee0f420590edfa93bbbca2cc4e9bebc",
+      "archiveSha256": "884cb6fc7b5f317c2fed407c9698e4e909edf105c6fdbd5bdaffd5107ff85ccc"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadL73AllPotionsReview.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadL73AllPotionsReview.sav.gz",
+      "bytes": 2870880,
+      "sha256": "12021c386aa4a49efde35314a4f3d1d5022b0c8bde7c663b96eb13a49bf541cb",
+      "archiveSha256": "88324bcd9922be33c48043e1746c290ed19a6881aa913ad4db1686ae3cdbbc1f"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadL73PotionsReview.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadL73PotionsReview.sav.gz",
+      "bytes": 2870935,
+      "sha256": "ca4f7699dcabb68076833e46183b3a8da3ba037b587067a962f10dd149fe3bb1",
+      "archiveSha256": "874dd2b653677463a05a15e4f2ce62a70734c716bac7cfdd97e8d3c7a0e1ee2a"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav.gz",
+      "bytes": 242579,
+      "sha256": "b1ddee0cbc58dd341ad8c2e23d19ce60e84b85739bf980fd3b5996599c769c6b",
+      "archiveSha256": "a52f77d9da2fb1e56818305913f8c33b4865016101bc0deced103be7d8dfc9a2"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadNamedL22Review.sav.gz",
+      "bytes": 232967,
+      "sha256": "174d500f41208b6a5b499e7b95d35adff943062ff20e9005ed206a15e91ab63c",
+      "archiveSha256": "686ecc78cdd38fed576622b0820e4b437772cb1807a25d84019da3c51f669589"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadNamedL31Review.sav.gz",
+      "bytes": 178567,
+      "sha256": "5c2ab0f4c785fef2b85f2e5720f69f9316047780b9cebeb50d48cbcd40e05f32",
+      "archiveSha256": "4e337168bad674ced0f2a74b24ff40c71b5e09c5c264ab94d3331c87d8f326a5"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL531Review.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadNamedL531Review.sav.gz",
+      "bytes": 129146,
+      "sha256": "d694a654ff6ca12ee16518730aa623264fa22794cf367b0dd0237684116535d1",
+      "archiveSha256": "92a9aa4f3296f6b6dddd1a26ed9b9e129c4e04c488d60e6898c593d8ccf979e5"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadPaladinL22JugurthaApproach.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadPaladinL22JugurthaApproach.sav.gz",
+      "bytes": 240626,
+      "sha256": "2be9c65b7ff4c8e9c26803e25c990d6afec9a35da630c0318fc7060896b306b4",
+      "archiveSha256": "f6d15cede206fabb1ed7f39fc02a954c9ce09da75116980a9189eecdacfc76b3"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadPaladinL31SupplyEntrance.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadPaladinL31SupplyEntrance.sav.gz",
+      "bytes": 180488,
+      "sha256": "502a3bc508f00746a03163a0b02afca8bd54a5590f4f34bd74930b0f4c4f06ad",
+      "archiveSha256": "97b71be2084c4662e767c260701a0a19223323df203603eea26c1cc445ec1d52"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadPaladinL41LiftApproachReview.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadPaladinL41LiftApproachReview.sav.gz",
+      "bytes": 2327669,
+      "sha256": "53a7c65478f584654e2b399ff3d3e0f97f842c268dbd380c707c6c94e9cf1c4e",
+      "archiveSha256": "f5debfa32e37f450c656237cfac0b928393fcc62608504606a5227fd20bf24ac"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadPaladinL41LiftReadyReview.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadPaladinL41LiftReadyReview.sav.gz",
+      "bytes": 2327696,
+      "sha256": "dce5fc588013831ae3d51f231253d3fb06e83198836bcdd82853008ae6e21a06",
+      "archiveSha256": "af35cd922711b3ddd84292d59521e1fb581888bac2886ec31c73419be74f5164"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadPaladinL531Arrival.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadPaladinL531Arrival.sav.gz",
+      "bytes": 129093,
+      "sha256": "7018208eee178918ede9b12ee9407776b0b8a5f87324fb54ce04db4bfc99fab2",
+      "archiveSha256": "b971a74f79b50a363d56532a9551c08d0296a301b48e2a98ab339489cc0cfc1b"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadProgress_254011154C7E5AFE8859DFAAE00AD141_0001.sav",
+      "archive": "Archive\\Profile\\Saved\\SaveGames\\NativeWadProgress_254011154C7E5AFE8859DFAAE00AD141_0001.sav.gz",
+      "bytes": 612058,
+      "sha256": "3186ac12d131f54212fa6ce25dc672e69bd2d91b6d25d7e32103cb1fb481b692",
+      "archiveSha256": "41f40ada50b13c1b3dc8fb9020cf34fc350646a8c0123dd1ff4e7144a29a5219"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\ShippingRehearsal.json",
+      "archive": "Archive\\Profile\\Saved\\ShippingRehearsal.json.gz",
+      "bytes": 25450,
+      "sha256": "660dac4a9126be22ce71b4f582a1d4e96429df851649e30ae72bfe8382c08b94",
+      "archiveSha256": "4abb463396bb019d6bbb30288eb38aa823aacf6190e1d2797fc88260aa6b6785"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\Campaign-preparation.json",
+      "archive": "Archive\\Profile\\Saved\\ShippingRehearsal\\Campaign-preparation.json.gz",
+      "bytes": 10829,
+      "sha256": "cc21e863680dc2e5ba3596349273acae08a846fc87943cfc43fb79f0630702ca",
+      "archiveSha256": "b6553ec1d58c34821394febe6352fd6f7664b15cdc3af263c12de017f8645b0e"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\GateObservation.json",
+      "archive": "Archive\\Profile\\Saved\\ShippingRehearsal\\GateObservation.json.gz",
+      "bytes": 737,
+      "sha256": "11d079d712dddcd2bac7b2d340d6b7531af124371c5b6df42c5c94e52d33484f",
+      "archiveSha256": "04e1bd9cae490e881eeccac7983eda6e30b199c9548dbc0278d0e1fd00dc647e"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\L12-focus.json",
+      "archive": "Archive\\Profile\\Saved\\ShippingRehearsal\\L12-focus.json.gz",
+      "bytes": 626,
+      "sha256": "c69e5e61daaeb845316304a343f57114ab566e95f1fad4c2b0ddba97e24af843",
+      "archiveSha256": "106dd6dd6d90293708e9361667aa657168e4d9a1016e070fdf51c1c564b023f8"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "archive": "Archive\\Profile\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json.gz",
+      "bytes": 470610,
+      "sha256": "a9ea63a439c95c70b2de1381a11cdef2035279994103d93d24f50fd2fe337069",
+      "archiveSha256": "6b1dd655a53743641014f19f017897687cd24e5243f97f94517698272f7ab945"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\OptionalDetours.json",
+      "archive": "Archive\\Profile\\Saved\\ShippingRehearsal\\OptionalDetours.json.gz",
+      "bytes": 263,
+      "sha256": "ddff5d620b2484bd18641603df1bcd577446c4db90329fe338f9d8a43833b67f",
+      "archiveSha256": "3bd0c4dcea381df043288faed75796b9e317341314241931586ccd085e6d573a"
+    },
+    {
+      "source": "Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\ReviewProgress.json",
+      "archive": "Archive\\Profile\\Saved\\ShippingRehearsal\\ReviewProgress.json.gz",
+      "bytes": 2286,
+      "sha256": "722a93fb59fc68b7a4cd464ab7dad026dff100cd37aa40dee341c1c290e4e0d6",
+      "archiveSha256": "86ad66b31395399d22357519b9dee0f653227eccd01f882f6382e1203292bf2b"
+    },
+    {
+      "source": "ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-07\\Campaign-exit.json",
+      "archive": "Archive\\Evidence\\Campaign-exit.json.gz",
+      "bytes": 1052,
+      "sha256": "e7fb278212546ca6645fa1acf59d9bcdb636976f11cf9b0c7900323dc24530c4",
+      "archiveSha256": "6ad20b4eaafab0aefb167c01e86e6de0cb57891dc0b273b1b18e05359695bb7f"
+    },
+    {
+      "source": "ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-07\\Campaign-process.json",
+      "archive": "Archive\\Evidence\\Campaign-process.json.gz",
+      "bytes": 2386,
+      "sha256": "45e4461c3b32657f05199b45807aef50143e1635abf8c577ce6410e28a029ffd",
+      "archiveSha256": "7059014fe069b6d2ea94eac5bf51cec18be8b0457639cf1b4930a58884b75bd9"
+    },
+    {
+      "source": "ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-07\\Campaign-progress.jsonl",
+      "archive": "Archive\\Evidence\\Campaign-progress.jsonl.gz",
+      "bytes": 1045934,
+      "sha256": "52241037d5ceaf939afd3919cb9613a85ccebe174588f34d08f335a73db44d2a",
+      "archiveSha256": "6b1213ce57b024b4e51131d600d3e6a3f583b9deda67a721c272cdeaba02e28b"
+    },
+    {
+      "source": "ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-07\\Invocation.json",
+      "archive": "Archive\\Evidence\\Invocation.json.gz",
+      "bytes": 2918,
+      "sha256": "33087aea695001b1f972c29d2f0e9397a16adc8fa2a8d8d5f60234f7424dddda",
+      "archiveSha256": "8b614b257c0fc5721fc59e098a33afd76812f476374bd8c02acec999a43b385c"
+    },
+    {
+      "source": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC16\\Package-v0.04\\Windows\\ReleaseBuild.json",
+      "archive": "Archive\\Inputs\\ReleaseBuild.json.gz",
+      "bytes": 274,
+      "sha256": "778e29f0b33c3531d9d855cb5418789cd1f4450e7c0c577f6b25845d89ba381b",
+      "archiveSha256": "31acea214da2d40b49fc5d21bd1fb7c306f6edb0e372f4cc5ecfac0af3518a91"
+    },
+    {
+      "source": "ReviewArtifacts\\LaunchRecords\\Loop13-Shipping-Paladin-20261217-07-Campaign-8c1dbc43773340c28c6adae4c3c8ec06.json",
+      "archive": "Archive\\Inputs\\LaunchRecord.json.gz",
+      "bytes": 3422,
+      "sha256": "3b902c0c5c4a4faabe43ec5e5224dba5b6ba89a7edc596c2381fb89aea82f0b7",
+      "archiveSha256": "0bfcfcd135bcf04654024eaf3fc46da1b722568675672758519780d1a2d9f780"
+    }
+  ]
+}

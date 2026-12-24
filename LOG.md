@@ -1993,3 +1993,29 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-07: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
 
 2026-12-18 - RC16 Shipping package and installer passed all 33 payload hashes and exact file set, source d36429ddc62a2bd35802c373dcbaa9161638e363. Installer bytes 421452178, SHA256 3047d6c80b47d6e35bf54f35ea55a4ed6c27c7ac44b81fd4ab069bd93f689cdc; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-07: 7 unique maps / 7 visits, last L20, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-07: 8 unique maps / 8 visits, last L60, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-07: 8 unique maps / 9 visits, last L25, 2 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-07: 8 unique maps / 11 visits, last L60, 2 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-07: 8 unique maps / 12 visits, last L25, 3 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-07: 9 unique maps / 15 visits, last L64, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-07: 14 unique maps / 20 visits, last L153, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-07: 17 unique maps / 23 visits, last L10, 5 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-07: 19 unique maps / 25 visits, last L51, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-18 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-07: 21 unique maps / 27 visits, last L41, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Resumed the four authorized acceptance goals. Editor 77 builds successfully with the narrow L73 flight-expiry survival controller exception and guarded earned route. Started EarnedPaladinL73Expiry01 from the original Paladin07 AllPotions checkpoint; no resources or ownership changed. Player review checklist prepared; missing-resource disposition and hands-on gameplay/audio/primary-upgrade sign-offs remain pending. Fresh campaigns and final reloads will use one newly frozen payload after scoped verification and regressions.
+
+2026-12-24 - Earned L73 Expiry01 survived the previous airborne death using normal Spirit Shield and owned healing, then failed alive at CrossDoor 18 approach (point 89). No Q5 success accepted. Static sector 29 geometry has no current/liquid and sufficient capsule clearance. Expiry02 read-only trace proves NativeWadGuardian_32/CollisionCylinder intercepts the unchanged anchor sweep at distance 0.101 while normal use-ray reaches the closed door. Preparing ordinary melee clearance for this measured blocker; no waypoint/tolerance/door-rule change. Copied progress alias was positively identified as old L60 data and excluded from current L73 analysis.
+
+2026-12-24 - Verified L73 expiry and recovery-door fixes: Editor/Shipping 79 compile, all 429 regressions pass without crash, and independent earned continuation accepts original source/save/module/ownership, normal combat clearance and Q5 return (purse 1046 -> 8546, HP 4914). Failed earlier attempts remain explicit. User approved retaining all 16 documented missing-resource behaviors for the v0.04 preview only; no originals claimed recovered. Final-adventure earned preparation is active; new frozen-payload fresh class pair, final reloads and installer/human acceptance remain outstanding.

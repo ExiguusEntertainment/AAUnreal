@@ -1,0 +1,18 @@
+﻿{
+    "phase":  "Campaign",
+    "processId":  33096,
+    "finishedUtc":  "2026-12-18T18:07:20.8045433Z",
+    "observedExitCode":  0,
+    "timedOut":  false,
+    "forcedStop":  false,
+    "semanticAcceptancePending":  true,
+    "progressCollection":  {
+                               "history":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-07\\Campaign-progress.jsonl",
+                               "snapshots":  669,
+                               "complete":  false,
+                               "partialReads":  0,
+                               "errors":  [
+                                              "Exception calling \"ReadAllText\" with \"1\" argument(s): \"The process cannot access the file \u0027F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\ReviewProgress.json\u0027 because it is being used by another process.\""
+                                          ]
+                           }
+}

@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "scope": "Read-only resources and source aura state before actual RC16 Paladin07 L73 defeat; no success or fresh-route acceptance.",
+  "nativeFailure": {
+    "map": "L73",
+    "point": 79,
+    "xp": 600664,
+    "observerRevived": false,
+    "lethalOwner": null,
+    "lethalDamageMask": null,
+    "qualification": "Shipping reports no individual hit owner/mask. Post-defeat positive report health5510/mana2560 is not revival evidence."
+  },
+  "actualAliases": [
+    {
+      "name": "NativeWadCampaignL73Review.sav",
+      "health": "5510",
+      "mana": "5040",
+      "food": "754",
+      "water": "1098",
+      "xp": "584882",
+      "effects": "1",
+      "ready": "4",
+      "sha256": "3871b8bb6a2a23f6695187bac5282b70eb173f77c9630840bc64bdddc732b256"
+    },
+    {
+      "name": "NativeWadL73PotionsReview.sav",
+      "health": "2964",
+      "mana": "3855",
+      "food": "748",
+      "water": "1092",
+      "xp": "597875",
+      "effects": "1~spell:97,0,15,1,32.533331900835037",
+      "ready": "4",
+      "sha256": "ca4f7699dcabb68076833e46183b3a8da3ba037b587067a962f10dd149fe3bb1"
+    },
+    {
+      "name": "NativeWadL73AllPotionsReview.sav",
+      "health": "5510",
+      "mana": "4231",
+      "food": "694",
+      "water": "1038",
+      "xp": "597875",
+      "effects": "1",
+      "ready": "4",
+      "sha256": "12021c386aa4a49efde35314a4f3d1d5022b0c8bde7c663b96eb13a49bf541cb"
+    }
+  ],
+  "lastLiveSamples": [
+    {
+      "utc": "2026-12-18T18:07:13.878Z",
+      "point": 30,
+      "health": 5510,
+      "mana": 4231,
+      "food": 694,
+      "water": 1038,
+      "poison": 0,
+      "movement_mode": 1,
+      "position": {
+        "x": -3032.2256390892776,
+        "y": -639.4386755801842,
+        "z": 165.1500015127051
+      },
+      "counts": {
+        "362": 6,
+        "370": 1,
+        "800": 5,
+        "801": 12,
+        "805": 3
+      },
+      "runes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "utc": "2026-12-18T18:07:15.879Z",
+      "point": 53,
+      "health": 5510,
+      "mana": 4479,
+      "food": 690,
+      "water": 1034,
+      "poison": 0,
+      "movement_mode": 1,
+      "position": {
+        "x": -3271.7296438299163,
+        "y": 1145.1070805780423,
+        "z": -66.8499993707361
+      },
+      "counts": {
+        "362": 6,
+        "370": 1,
+        "800": 5,
+        "801": 12,
+        "805": 4
+      },
+      "runes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "utc": "2026-12-18T18:07:17.884Z",
+      "point": 69,
+      "health": 3051,
+      "mana": 3824,
+      "food": 686,
+      "water": 1030,
+      "poison": 0,
+      "movement_mode": 5,
+      "position": {
+        "x": -4581.900851969457,
+        "y": 1317.5122895187023,
+        "z": 127.19185986791867
+      },
+      "counts": {
+        "362": 6,
+        "370": 1,
+        "800": 5,
+        "801": 7,
+        "805": 3
+      },
+      "runes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "interpretation": {
+    "reserveShortageEstablished": false,
+    "starvationOrPoisonEstablished": false,
+    "ownedHealingAndManaStillPresentAtLastLiveSample": true,
+    "greaterCopiesDisappearWhileAliveBetween53And69": 5,
+    "flightCopiesDisappearBetween53And69": 1,
+    "consumptionQualification": "Count changes are actual sampled ownership changes, consistent with emergency item use; Shipping does not provide individual use/hit chronology, so the lost five copies are not independently labelled exact healing events.",
+    "auraObservation": "Actual intermediate PotionReview contains spell97 with32.533331900835037 seconds remaining; later AllPotionsReview has no timed owners. Ward expiry before flight is demonstrated in saved state, not inferred from wall-clock time.",
+    "controllerObservation": "Current review NeedsL73SpiritShield excludes flying/non-grounded characters, requires owned7/8/9 and a visible source-type1011 within600. SpiritShield is source spell97, cost1000, duration4200ticks=60world seconds, PiercingResistStatus. Do not infer exact lethal damage type from this eligibility rule.",
+    "controllerQualification": "This audit records inspected source logic; no unlogged runtime ward cast/remaining-duration timeline during flight or projectile mask is invented."
+  },
+  "progressCoverage": {
+    "snapshots": 669,
+    "complete": false,
+    "errors": [
+      "Exception calling \"ReadAllText\" with \"1\" argument(s): \"The process cannot access the file 'F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-07ShippingRehearsalProfile\\Saved\\ShippingRehearsal\\ReviewProgress.json' because it is being used by another process.\""
+    ]
+  },
+  "preservationSummary": "FailureSummary.json"
+}

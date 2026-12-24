@@ -302,3 +302,10 @@ Other reviewed fixes buy affordable tier-zero mana reserves, use owned supplies 
 ### RC16 installer verified; fresh pair active
 
 [RC16 verification](RC16/PayloadVerification.json) passes all 33 hashes, exact file set and installer checksum from frozen source d36429dd. Full build/cook/archive passes all 20,295 packages. Installer: 421,452,178 bytes, SHA-256 3047d6c80b47d6e35bf54f35ea55a4ed6c27c7ac44b81fd4ab069bd93f689cdc. Executable: 915140e7ed4194f581ff7bef00a873070802934efb1e12564d5e50993b054d79. Uninstalled/unpublished. Fresh Paladin07 is active; Priest14 must follow on this same immutable payload. Neither final class is accepted yet.
+
+
+### December 24: L73 expiry/door correction and preview disposition
+
+[Earned L73 continuation](EarnedPaladinL73Expiry03/Acceptance.json) independently passes the actual AllPotions checkpoint through flight expiry, measured creature clearance at door 18, original remaining gates and L72, original item 918 pickup/consumption and normal Q5 turn-in. Purse 1046 to 8546, final HP 4914. Admission of source creature 203 uses the actual capsule sweep and visible melee ray; ordinary combat clears the obstruction without assuming a kill or skipping the unchanged approach/door checks. This is an earned remainder, not a new fresh campaign. [Attempt01](EarnedPaladinL73Expiry01/FailureSummary.json) and [Attempt02](EarnedPaladinL73Expiry02/FailureSummary.json) remain failed at the later door. Their copied old L60 progress alias is excluded from current L73 actor evidence.
+
+[Regressions](FlightExpiryDoorRegression01/Results.json) pass all 429 tests with no native crash on exact Editor79 inputs; Editor and Shipping compile. [Preview resource approval](../SinglePlayer-20261224/MissingResourceDisposition-PreviewApproval.json) records the user's retention decision for all 16 unavailable originals without marking them recovered. Final fresh campaigns/reloads, installer verification and human play/listening/primary-upgrade review remain separate gates.

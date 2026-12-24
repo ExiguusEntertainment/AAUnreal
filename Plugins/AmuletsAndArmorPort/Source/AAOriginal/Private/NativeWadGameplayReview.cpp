@@ -2623,6 +2623,7 @@ namespace
         TWeakObjectPtr<UWorld> L60LavaRetryWorld;
         int32 L60LavaRetryPoint = INDEX_NONE;
         double L60LavaRetryLogAt = 0.0;
+        double L73DoorProbeAt = 0.0;
         int32 L52PendingGateGuard = INDEX_NONE;
         int32 L52GateReplays = 0;
         int32 L12OrbApproachStage = 0;
@@ -8170,10 +8171,19 @@ namespace
             return false;
         }
 
+        bool IsL73SurvivalPosition(ANativeWadPlayer& Player) const
+        {
+            if (!bNamedCampaign || !CampaignRoute || CampaignRoute->Map!=73) { return false; }
+            const bool FlightExpiryWait=CampaignRoute->Actions.IsValidIndex(NextPoint)
+                && CampaignRoute->Actions[NextPoint].Action==ECampaignAction::FlightEnded;
+            // The expiry wait still exposes an airborne player to missiles.
+            // Use owned supplies/runes normally without changing flight or landing.
+            return FlightExpiryWait || (!Player.CanFly() && Player.GetCharacterMovement()->IsMovingOnGround());
+        }
+
         bool NeedsL73SpiritShield(ANativeWadPlayer& Player) const
         {
-            if (!bNamedCampaign || !CampaignRoute || CampaignRoute->Map != 73 || Player.CanFly()
-                || !Player.GetCharacterMovement()->IsMovingOnGround()
+            if (!IsL73SurvivalPosition(Player)
                 || NativeWadRules::SchoolForClass(Player.GetCharacterClass()) != NativeWadRules::ESpellSchool::Cleric
                 || !Player.HasRune(7) || !Player.HasRune(8) || !Player.HasRune(9)
                 || (Player.GetStatusPower(NativeWadRules::PiercingResistStatus) > 0
@@ -10164,6 +10174,23 @@ namespace
             }
             case ECampaignAction::CrossDoor:
             {
+                if (bNamedCampaign && CampaignRoute->Map==73 && Step.Index==18 && !Player.CanFly()
+                    && Player.GetCharacterMovement()->IsMovingOnGround())
+                {
+                    const FCampaignAction Approach{ECampaignAction::Walk,FVector(Step.Destination,0.0)};
+                    if (auto* Blocker=CloseCampaignMeleePathBlocker(Player,Approach);
+                        Blocker && (Blocker->GetEncounterProfile().MeleeDamage>0 || Blocker->GetEncounterProfile().BoltDamage>0))
+                    {
+                        if (Player.GetWorld()->GetTimeSeconds()>=L73DoorProbeAt)
+                        {
+                            L73DoorProbeAt=Player.GetWorld()->GetTimeSeconds()+5.0;
+                            UE_LOG(LogTemp,Display,TEXT("L73 door18 clears actual capsule/melee-ray blocker %s (source %d, health %d) at %s through ordinary owned combat; approach and door checks remain pending."),
+                                *Blocker->GetActorNameOrLabel(),Blocker->GetLookSourceType(),Blocker->GetEncounterHealth(),*Blocker->GetActorLocation().ToCompactString());
+                        }
+                        FightCampaignEncounter(Player,*Blocker,true);
+                        return false; // Retain the existing bounded action timer and physical approach.
+                    }
+                }
                 if (Player.CanFly() && FVector2D::DistSquared(FVector2D(Player.GetActorLocation()), Step.Destination) > FMath::Square(64.0)
                     && FVector2D::DistSquared(FVector2D(Player.GetActorLocation()), FVector2D(Step.Target)) > FMath::Square(64.0))
                 {
@@ -10204,6 +10231,26 @@ namespace
                 }
                 if (!WalkTo(Player, Step.Destination))
                 {
+                    if (bNamedCampaign && CampaignRoute->Map==73 && Step.Index==18
+                        && Player.GetWorld()->GetTimeSeconds()>=L73DoorProbeAt)
+                    {
+                        L73DoorProbeAt=Player.GetWorld()->GetTimeSeconds()+5.0;
+                        const auto* Capsule=Player.GetCapsuleComponent();
+                        const FVector Start=Player.GetActorLocation(),End(Step.Destination,Start.Z);
+                        FCollisionQueryParams Query(SCENE_QUERY_STAT(L73DoorApproachProbe),false,&Player);
+                        Query.bFindInitialOverlaps=true;
+                        FHitResult Body,Use;
+                        Player.GetWorld()->SweepSingleByChannel(Body,Start,End,FQuat::Identity,ECC_Pawn,
+                            FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(),Capsule->GetScaledCapsuleHalfHeight()),
+                            Query,FCollisionResponseParams(Capsule->GetCollisionResponseToChannels()));
+                        Player.GetWorld()->LineTraceSingleByChannel(Use,Player.GetPawnViewLocation(),
+                            FVector(DoorCenter-Across*8.0,DoorAimZ),ECC_Visibility,Query);
+                        FVector2D DoorHeights;Level.GetSectorSurfaceHeights(Step.Index,DoorHeights);
+                        UE_LOG(LogTemp,Display,TEXT("L73 door18 approach probe: player %s target %s radius %.2f half %.2f; body %s/%s at %s penetration %d distance %.3f; use %s/%s; heights %s started %d."),
+                            *Start.ToCompactString(),*End.ToCompactString(),Capsule->GetScaledCapsuleRadius(),Capsule->GetScaledCapsuleHalfHeight(),
+                            *GetNameSafe(Body.GetActor()),*GetNameSafe(Body.GetComponent()),*Body.ImpactPoint.ToCompactString(),Body.bStartPenetrating,Body.Distance,
+                            *GetNameSafe(Use.GetActor()),*GetNameSafe(Use.GetComponent()),*DoorHeights.ToString(),bCampaignActionStarted);
+                    }
                     return false;
                 }
                 const double Now = Level.GetWorld()->GetTimeSeconds();
@@ -11708,8 +11755,7 @@ namespace
             const bool bTimedGateWindow=CrusherRetreat||(Step.Label&&(FCString::Strcmp(Step.Label,TEXT("L41 timed gate sprint"))==0
                 ||FCString::Strcmp(Step.Label,TEXT("L52 timed gate crossing"))==0
                 ||FCString::Strcmp(Step.Label,TEXT("L44 timed gate crossing"))==0));
-            if (bNamedCampaign && CampaignRoute->Map == 73 && !Player.CanFly()
-                && Player.GetCharacterMovement()->IsMovingOnGround()
+            if (IsL73SurvivalPosition(Player)
                 && Player.GetHealth() < FMath::Min(2300, Player.GetMaxHealth() * 3 / 4))
             {
                 const int32 Supply = Player.GetItemCount(GreaterHealingPotion) > 0 ? GreaterHealingPotion : HealingPotion;

@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "status": "approved missing-original retention for v0.04 preview only",
+  "recorded_utc": "2026-12-24T21:01:04.949337+00:00",
+  "version": "0.04",
+  "channel": "preview",
+  "user_decision": {
+    "verbatim": "Retain and document the current fallbacks for the preview",
+    "decision_date": "2026-12-24",
+    "exact_message_time_utc": null,
+    "provenance": "Explicit user decision in the current conversation, relayed by the primary agent. recorded_utc is the evidence creation time; exact message time was not provided."
+  },
+  "governing_manifest": {
+    "path": "ReviewArtifacts/SinglePlayer-20261217/MissingResourceDisposition/Manifest.json",
+    "sha256": "d2d1bc960a6d5465d2b317488ccd43a85aed2dcc4f0aaf4d7e333c1b1e85b6eb",
+    "bytes": 82716,
+    "preserved_unchanged": true,
+    "qualification": "The original immutable manifest retains its historical pending state. This separate record supplies the preview disposition without rewriting prior evidence."
+  },
+  "resource_counts": {
+    "textures": 8,
+    "sounds": 7,
+    "messages": 1,
+    "total": 16
+  },
+  "resource_decisions": [
+    {
+      "id": "AASHITTY",
+      "kind": "texture",
+      "decision": "retain_current_documented_behavior_for_v0.04_preview",
+      "approved_current_behavior": "Existing default surface material where missing original is requested; original geometry, band, UV offsets and script rules are retained. No replacement generated.",
+      "original_found": false,
+      "recovery_followup_open": true,
+      "source_entry_sha256": "d8ee8acec775375e51e32fc74d348436cab938fc5315724f4c6eb11f6cbe199d"
+    },
+    {
+      "id": "ASHWALL2",
+      "kind": "texture",
+      "decision": "retain_current_documented_behavior_for_v0.04_preview",
+      "approved_current_behavior": "Existing default surface material where missing original is requested; original geometry, band, UV offsets and script rules are retained. No replacement generated.",
+      "original_found": false,
+      "recovery_followup_open": true,
+      "source_entry_sha256": "07f601925e309e8933d0d007e70c1d3c2e2faf4c1b3eeffaa7a5c1155a2fd876"
+    },
+    {
+      "id": "BLOOD3",
+      "kind": "texture",
+      "decision": "retain_current_documented_behavior_for_v0.04_preview",
+      "approved_current_behavior": "Existing default surface material where missing original is requested; original geometry, band, UV offsets and script rules are retained. No replacement generated.",
+      "original_found": false,
+      "recovery_followup_open": true,
+      "source_entry_sha256": "3fff8b374cbce8d7acb08bad2303b275ab87669adf30d3a35dd84b77ea311c7e"
+    },
+    {
+      "id": "CEIL3_2",
+      "kind": "texture",
+      "decision": "retain_current_documented_behavior_for_v0.04_preview",
+      "approved_current_behavior": "Existing default surface material where missing original is requested; original geometry, band, UV offsets and script rules are retained. No replacement generated.",
+      "original_found": false,
+      "recovery_followup_open": true,
+      "source_entry_sha256": "91ddd8183dbaa47d1c17efd070acd082f6c70f0d7e0779f41b254abad9687b76"
+    },
+    {
+      "id": "FLOOR4_8",
+      "kind": "texture",
+      "decision": "retain_current_documented_behavior_for_v0.04_preview",
+      "approved_current_behavior": "Existing default surface material where missing original is requested; original geometry, band, UV offsets and script rules are retained. No replacement generated.",
+      "original_found": false,
+      "recovery_followup_open": true,
+      "source_entry_sha256": "e82ef076796b0e030a12a3a1683db2ca5ec6b324b8d2fcfe3deba5a95cce2752"
+    },
+    {
+      "id": "MARBGRAY",
+      "kind": "texture",
+      "decision": "retain_current_documented_behavior_for_v0.04_preview",
+      "approved_current_behavior": "Existing default surface material where missing original is requested; original geometry, band, UV offsets and script rules are retained. No replacement generated.",
+      "original_found": false,
+      "recovery_followup_open": true,
+      "source_entry_sha256": "6c69bbfd1e25c2b6be2b9a732bf1d915c6eb34539191d16bd95338aa8b70f53f"
+    },
+    {
+      "id": "MARBLE1",
+      "kind": "texture",
+      "decision": "retain_current_documented_behavior_for_v0.04_preview",
+      "approved_current_behavior": "Existing default surface material where missing original is requested; original geometry, band, UV offsets and script rules are retained. No replacement generated.",
+      "original_found": false,
+      "recovery_followup_open": true,
+      "source_entry_sha256": "e813554cafa4478fec2a325e478e52dccdbca682fc42a18954df8f1b98de1233"
+    },
+    {
+      "id": "STARTAN3",
+      "kind": "texture",
+      "decision": "retain_current_documented_behavior_for_v0.04_preview",
+      "approved_current_behavior": "Existing default surface material where missing original is requested; original geometry, band, UV offsets and script rules are retained. No replacement generated.",
+      "original_found": false,
+      "recovery_followup_open": true,
+      "source_entry_sha256": "fdb89615fca43c0cf178637ab431bfb73e06270ec4823dd35afd8e8535d792b4"
+    },
+    {
+      "id": 5,
+      "kind": "sound",
+      "decision": "retain_current_documented_behavior_for_v0.04_preview",
+      "approved_current_behavior": "Missing original is skipped, without a guessed replacement. Valid existing embedded native samples remain authoritative on reimport; L151 sample 1514 has an explicit existing-lift preservation path.",
+      "original_found": false,
+      "recovery_followup_open": true,
+      "source_entry_sha256": "3f8c0e231a8f0b7a7b8715700d7c04f6cd03fc2996bb91988564c90610f5d2a7"
+    },
+    {
+      "id": 15,
+      "kind": "sound",
+      "decision": "retain_current_documented_behavior_for_v0.04_preview",
+      "approved_current_behavior": "Missing original is skipped, without a guessed replacement. Valid existing embedded native samples remain authoritative on reimport; L151 sample 1514 has an explicit existing-lift preservation path.",
+      "original_found": false,
+      "recovery_followup_open": true,
+      "source_entry_sha256": "8b2335d72aff0b07678bbfa93b54ddc3fdb5f6a334fbe3cbc73aef1a3fdfc777"
+    },
+    {
+      "id": 1508,
+      "kind": "sound",
+      "decision": "retain_current_documented_behavior_for_v0.04_preview",
+      "approved_current_behavior": "Missing original is skipped, without a guessed replacement. Valid existing embedded native samples remain authoritative on reimport; L151 sample 1514 has an explicit existing-lift preservation path.",
+      "original_found": false,
+      "recovery_followup_open": true,
+      "source_entry_sha256": "1e05543ee4304f3c002e72dd47a1f9eb74a132ad79c655ffc9b0b0698f0a5ec4"
+    },
+    {
+      "id": 1510,
+      "kind": "sound",
+      "decision": "retain_current_documented_behavior_for_v0.04_preview",
+      "approved_current_behavior": "Missing original is skipped, without a guessed replacement. Valid existing embedded native samples remain authoritative on reimport; L151 sample 1514 has an explicit existing-lift preservation path.",
+      "original_found": false,
+      "recovery_followup_open": true,
+      "source_entry_sha256": "43fafafd262267ed8e9a69208386c810ec081ac15b12813a29fa304750a35d2b"
+    },
+    {
+      "id": 1514,
+      "kind": "sound",
+      "decision": "retain_current_documented_behavior_for_v0.04_preview",
+      "approved_current_behavior": "Missing original is skipped, without a guessed replacement. Valid existing embedded native samples remain authoritative on reimport; L151 sample 1514 has an explicit existing-lift preservation path.",
+      "original_found": false,
+      "recovery_followup_open": true,
+      "source_entry_sha256": "d5d718eb0bb0ca3ef4a42bea47247b0652febfb5ffaefd9bf129105238bee3e2"
+    },
+    {
+      "id": 1036,
+      "kind": "sound",
+      "decision": "retain_current_documented_behavior_for_v0.04_preview",
+      "approved_current_behavior": "Crossbow firing/ammo/projectile behavior remains active; only missing latch sample is silent. Existing crossbow art and other available attack samples remain.",
+      "original_found": false,
+      "recovery_followup_open": true,
+      "source_entry_sha256": "89e9326214c72b4bd8188e80ade64e754bcf4e58d86b48365171d4560d2b1ad8"
+    },
+    {
+      "id": 9032,
+      "kind": "sound",
+      "decision": "retain_current_documented_behavior_for_v0.04_preview",
+      "approved_current_behavior": "Death/revival and owned-item rules continue; missing original death voice is silent. No invented death sound.",
+      "original_found": false,
+      "recovery_followup_open": true,
+      "source_entry_sha256": "91862cc576250a40be6ef1917f941ea99c61e607181ee9990701232a26cc5e6a"
+    },
+    {
+      "id": "MSG00012",
+      "kind": "message",
+      "decision": "retain_current_documented_behavior_for_v0.04_preview",
+      "approved_current_behavior": "If legacy item type12 is owned and used, native feedback preserves available munch sample6012, adds500food and consumption; only unavailable message text is a no-op. This census does not claim the item is normally acquired in the campaign.",
+      "original_found": false,
+      "recovery_followup_open": true,
+      "source_entry_sha256": "c684926c566b2dbadb30d714e4be79f4321fb2fbf9a353eb46d54d409b801e53"
+    }
+  ],
+  "approval_boundary": {
+    "missing_original_fallback_retention_approved": true,
+    "originals_recovered": false,
+    "replacement_assets_generated": false,
+    "gameplay_acceptance_approved": false,
+    "human_visual_play_review_approved": false,
+    "human_audio_listening_approved": false,
+    "primary_installer_upgrade_approved": false,
+    "publication_approved": false,
+    "final_release_acceptance_approved": false
+  },
+  "qualifications": [
+    "Retain the exact documented existing default surface fallback, missing-cue handling and message no-op for these sixteen resources only.",
+    "Available embedded native sound overrides remain authoritative. Missing supplied originals do not imply that all existing native saves are silent.",
+    "Normal geometry, texture offsets, scripts, consumption, progression and other gameplay behavior are not waived.",
+    "Recovery follow-ups remain open; no missing original has been found by this approval.",
+    "All eight restored music tracks are outside this missing-resource decision. Human listening remains pending."
+  ]
+}
