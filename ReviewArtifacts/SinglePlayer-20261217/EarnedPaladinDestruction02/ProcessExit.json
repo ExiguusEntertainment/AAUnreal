@@ -1,0 +1,16 @@
+{
+    "processId":  33920,
+    "observedExitCode":  -1,
+    "originalSavesPreserved":  true,
+    "timedOut":  true,
+    "forcedStop":  true,
+    "finishedUtc":  "2026-12-24T22:44:36.5952007Z",
+    "progressCapture":  {
+                            "snapshots":  578,
+                            "partialReads":  0,
+                            "finalReadSucceeded":  true,
+                            "continuousCoverageClaimed":  false,
+                            "qualification":  "Periodic best-effort native snapshots only; sharing/partial reads are counted and never synthesized."
+                        },
+    "semanticAcceptancePending":  true
+}

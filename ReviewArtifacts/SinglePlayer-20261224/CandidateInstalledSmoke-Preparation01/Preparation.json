@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "prepared-not-executed",
+  "complete": false,
+  "requiresExplicitFullSourceCommit": true,
+  "expectedSourceCommit": null,
+  "candidateSourceBindingPending": true,
+  "requiresExplicitExecutionName": true,
+  "executionNameExample": "RC18-InstalledSmoke-01",
+  "versionScope": "0.04 Shipping Win64; same actual payload as successful installer Compile/Install proofs",
+  "nativeExecutionPerformed": false,
+  "installerExecutionPerformed": false,
+  "acceptanceExecuted": false,
+  "priorRc17PreparationUnmodified": true,
+  "validation": {
+    "powershellAst": "clean",
+    "pythonAstAndImport": "clean",
+    "codecFixtureOnly": {
+      "path": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-ShippingRehearsal-ShippingCharacterFinal01/Saved/SaveGames/NativeWadCharacterReview.sav",
+      "sha256": "c1897de134192dab83bc1f2a191cd6c581e7a6d26f94521f5f7bb09d8c154e5e",
+      "class": 2,
+      "level": 1,
+      "name": "Loop9 Mage",
+      "slot": 0,
+      "candidateAcceptance": false
+    }
+  },
+  "producers": {
+    "run_candidate_installed_smoke.ps1": {
+      "sha256": "2e0abf4baac694f578ea65b3a3c581fdf6bdb0089826586056c784909df1a441",
+      "bytes": 11935
+    },
+    "verify_candidate_installed_smoke.py": {
+      "sha256": "b709bdfe75609775d9ee72c1a5ab8352ca7a9b6d354c21093284e221490ad6b0",
+      "bytes": 20165
+    }
+  },
+  "conditions": [
+    "Full explicit ExpectedSourceCommit / --expected-source-commit is mandatory; no pinned candidate commit or fuzzy prefix default.",
+    "After both actual candidate fresh campaigns and fresh-process final reloads, compile/install with both profiles protected and pass those actual profiles to smoke.",
+    "Characterpath and fresh-process characterreload use new isolated Mage profile, stable firewall executable staging, muted offscreen renderer and bounded process lifecycles.",
+    "Manifest, actual Compile/Install proofs, payload and protected originals must agree exactly.",
+    "Run independent verifier before own uninstall; bootstrap/shortcut, primary interactive upgrade, human play and audio listening remain outside scope."
+  ],
+  "invocationTemplates": {
+    "run": "& ./Saved/AgentWork/run_candidate_installed_smoke.ps1 -InstallerReviewRoot $installerReview -ExpectedSourceCommit $actualFullCandidateCommit -FinalCampaignProfiles @($paladinProfile,$priestProfile) -Name RC18-InstalledSmoke-01",
+    "verify": "python ./Saved/AgentWork/verify_candidate_installed_smoke.py ./ReviewArtifacts/SinglePlayer-20261224/RC18-InstalledSmoke-01 --expected-source-commit $actualFullCandidateCommit"
+  },
+  "createdUtc": "2026-12-24T22:26:34.215Z"
+}

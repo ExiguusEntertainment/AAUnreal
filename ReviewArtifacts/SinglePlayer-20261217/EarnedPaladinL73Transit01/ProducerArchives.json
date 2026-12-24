@@ -1,0 +1,17 @@
+﻿{
+    "qualification":  "Compressed producers preserve exact executed bytes across Git line-ending conversions.",
+    "files":  [
+                  {
+                      "source":  "run_earned_paladin_l73_transit01.ps1",
+                      "sourceSha256":  "362786d001cf1b233d29f8c18f02e3262cc4736663648b9170a01f0580ce4ab6",
+                      "archive":  "run_earned_paladin_l73_transit01.ps1.gz",
+                      "archiveSha256":  "78cbb8d2ae201dd9eddb8f574c2fe2eb1a673fb5d824d29625efdeaf057ae456"
+                  },
+                  {
+                      "source":  "verify_earned_paladin_l73_transit01.py",
+                      "sourceSha256":  "c86180e4cfaeea1c2827af2004f69d525f1b27958a37f90e51a2f596edae47c3",
+                      "archive":  "verify_earned_paladin_l73_transit01.py.gz",
+                      "archiveSha256":  "f8ec5f7596bf9d69ef8b0cbd020ee960d51b0c2a3861255a6b36a310ddd2dd4b"
+                  }
+              ]
+}

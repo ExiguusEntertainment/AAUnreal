@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "scope": "Shipping compile only; not a cooked package, campaign, installer or publication claim.",
+  "sourceSnapshotSha256": "790487a9286aa893303b75efb87f0b41c4b1c5aa0b06326b2520fc2faebb6f04",
+  "sourceAndEditorModulesUnchanged": true,
+  "executable": "F:\\lshields\\UnrealAA\\UnrealAA\\Binaries\\Win64\\UnrealAA-Win64-Shipping.exe",
+  "executableSha256": "7356af5350262b66cc678f93fca8990caee5b39e12a9b034500c1a68fb431733",
+  "archives": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\SinglePlayer-20261224-RC18-ShippingCompile81.log",
+      "sha256": "18e1733b694ff1a25912141008950847ead491c5476a3a3ce3da63902edeb8e9",
+      "archive": "SinglePlayer-20261224-RC18-ShippingCompile81.log.gz",
+      "archiveSha256": "b24e90ec2b77c60b767397b0b7829ba605a8449c999ce716a59de9984e3fcf1a"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\archive_shipping81_compile.py",
+      "sha256": "5d9f0382b01bdd53cd8bccd8ae9a67d88971a7c73eaa717dfc08964a2fd4a36e",
+      "archive": "archive_shipping81_compile.py.gz",
+      "archiveSha256": "7e1b44bd7a00fee77129ed4bd61fdf585137bbccd471fcf6f5a13a07d95f3207"
+    }
+  ]
+}

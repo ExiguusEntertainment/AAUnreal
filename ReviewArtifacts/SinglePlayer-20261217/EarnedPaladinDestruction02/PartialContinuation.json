@@ -1,0 +1,1265 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "finalAdventureAccepted": false,
+  "nativeGameplayFailure": false,
+  "classification": "Explicit fixed-wall-timeout partial continuation, alive at L40; not a gameplay failure or Q6 completion.",
+  "recordedUtc": "2026-12-24T22:49:27.414861+00:00",
+  "nativeExit": {
+    "processId": 33920,
+    "observedExitCode": -1,
+    "originalSavesPreserved": true,
+    "timedOut": true,
+    "forcedStop": true,
+    "finishedUtc": "2026-12-24T22:44:36.5952007Z",
+    "progressCapture": {
+      "snapshots": 578,
+      "partialReads": 0,
+      "finalReadSucceeded": true,
+      "continuousCoverageClaimed": false,
+      "qualification": "Periodic best-effort native snapshots only; sharing/partial reads are counted and never synthesized."
+    },
+    "semanticAcceptancePending": true
+  },
+  "wallElapsedSeconds": 1202.17631,
+  "originalSavesPreserved": true,
+  "sourceAliasSha256": "48ee9b67c8766c0f75148510170345d21e59a93612948378874ae7770c0fbf63",
+  "recordedLoadedModuleSha256": "06c875fe7e551c496a713be436f77b1600d7ed3ab9999ba3647d2c2b3b13cfcc",
+  "sourceSnapshotSha256": "790487a9286aa893303b75efb87f0b41c4b1c5aa0b06326b2520fc2faebb6f04",
+  "sourceInitial": {
+    "map": "/Game/Maps/WadTown",
+    "class": 8,
+    "slot": 0,
+    "name": "Campaign Paladin",
+    "health": 5365,
+    "mana": 3687,
+    "xp": 624851,
+    "level": 7,
+    "wallet": 8546,
+    "bank": 0,
+    "active_quest": -1,
+    "result_quest": 5,
+    "succeeded": true,
+    "object_types": [
+      309,
+      310,
+      311,
+      312,
+      204,
+      701,
+      702,
+      702,
+      703,
+      200,
+      806,
+      234,
+      313,
+      316,
+      246,
+      315,
+      316,
+      316,
+      370,
+      800,
+      800,
+      800,
+      317,
+      800,
+      800,
+      801,
+      362,
+      362,
+      362,
+      362,
+      805,
+      805
+    ]
+  },
+  "fundedSourceRecord": "FundedSource.json",
+  "fundedSourceRecordSha256": "3eea1c0e6343c196a6726fd880535cf67cc64105603edbb1fc079e8a741c268d",
+  "fundedSourceAliasSha256": "c9875637e73daa6c7c77565ad0a682df1a2e1a4dcf35dcd00dc1b47dced3a37a",
+  "completedFundingReplaysObserved": 3,
+  "actualMapLoads": [
+    25,
+    20,
+    60,
+    25,
+    20,
+    60,
+    25,
+    20,
+    60,
+    32,
+    71,
+    70,
+    61,
+    40
+  ],
+  "paidPreparationAggregateVerified": true,
+  "individualTradeLedgerValidated": false,
+  "actualPreparedL32Entry": {
+    "map": "/Game/Maps/L32",
+    "class": 8,
+    "slot": 0,
+    "name": "Campaign Paladin",
+    "health": 3743,
+    "mana": 1781,
+    "xp": 682576,
+    "level": 7,
+    "wallet": 296,
+    "bank": 0,
+    "active_quest": 6,
+    "result_quest": 1,
+    "succeeded": true,
+    "object_types": [
+      309,
+      310,
+      311,
+      312,
+      204,
+      701,
+      702,
+      702,
+      703,
+      200,
+      806,
+      234,
+      313,
+      316,
+      246,
+      315,
+      316,
+      316,
+      370,
+      800,
+      800,
+      317,
+      800,
+      800,
+      805,
+      805,
+      316,
+      316,
+      801,
+      801,
+      316,
+      801,
+      801,
+      361,
+      361,
+      361,
+      361,
+      361,
+      361,
+      361,
+      361,
+      361,
+      361,
+      361,
+      361,
+      361,
+      361,
+      370,
+      370,
+      370,
+      370,
+      370,
+      813,
+      813
+    ]
+  },
+  "actualL40Arrival": {
+    "map": "/Game/Maps/L40",
+    "class": 8,
+    "slot": 0,
+    "name": "Campaign Paladin",
+    "health": 5275,
+    "mana": 5660,
+    "xp": 726128,
+    "level": 8,
+    "wallet": 296,
+    "bank": 0,
+    "active_quest": 6,
+    "result_quest": 1,
+    "succeeded": true,
+    "object_types": [
+      309,
+      310,
+      311,
+      312,
+      204,
+      701,
+      702,
+      702,
+      703,
+      200,
+      806,
+      234,
+      313,
+      316,
+      246,
+      315,
+      316,
+      316,
+      370,
+      800,
+      800,
+      317,
+      800,
+      800,
+      805,
+      805,
+      316,
+      316,
+      316,
+      801,
+      801,
+      361,
+      361,
+      361,
+      370,
+      370,
+      370,
+      370,
+      370,
+      813
+    ]
+  },
+  "lastRecordedTelemetry": {
+    "schema": 1,
+    "scope": "Opt-in review telemetry only; no screenshot, rendered completion, grants, reset or automatic resume claim.",
+    "utc": "2026-12-24T22:44:33.802Z",
+    "map": "L40",
+    "context": "L40|0|6|0|3|40",
+    "real_monotonic_seconds": 17283694.1576561,
+    "world_seconds": 12.550000654533505,
+    "seconds_without_progress": 0,
+    "position": {
+      "x": 12.441380784499726,
+      "y": -2401.9938802204592,
+      "z": 545.150000043525
+    },
+    "velocity": {
+      "x": -18.84542751756924,
+      "y": 189.063084344049,
+      "z": 0
+    },
+    "pending_input": {
+      "x": -0.14159095288401366,
+      "y": 1.3699252459760456,
+      "z": 0
+    },
+    "last_input": {
+      "x": -0.14047095809659566,
+      "y": 1.3700847945955135,
+      "z": 0
+    },
+    "actor_yaw": 98.13991906064953,
+    "health": 4120,
+    "mana": 4291,
+    "max_health": 6090,
+    "max_mana": 5660,
+    "food": 183,
+    "water": 1445,
+    "poison": 0,
+    "level": 8,
+    "xp": 726128,
+    "class": 8,
+    "defeated": false,
+    "inventory_open": false,
+    "paralyzed": false,
+    "stage": 0,
+    "named_stage": 6,
+    "river_stage": 0,
+    "next_point": 3,
+    "campaign_route_map": 40,
+    "named_combat_returning": false,
+    "named_combat_trail_count": 0,
+    "walking": true,
+    "backing": false,
+    "strafe": 0,
+    "held_key": "None",
+    "movement_mode": 1,
+    "grounded": true,
+    "control_yaw": 98.13991906064949,
+    "key_w": true,
+    "key_a": false,
+    "key_s": false,
+    "key_d": false,
+    "key_attack": false,
+    "has_named_combat_target": false,
+    "ready_slot": 4,
+    "ready_item": 204,
+    "mouse_hand_slot": -1,
+    "inventory_types": [
+      309,
+      310,
+      311,
+      312,
+      204,
+      701,
+      702,
+      702,
+      703,
+      200,
+      806,
+      234,
+      313,
+      316,
+      246,
+      315,
+      316,
+      316,
+      370,
+      800,
+      800,
+      317,
+      800,
+      800,
+      805,
+      805,
+      316,
+      316,
+      316,
+      801,
+      801,
+      361,
+      361,
+      361,
+      370,
+      370,
+      370,
+      370,
+      370,
+      813
+    ],
+    "owned_rune_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+    ],
+    "entered_runes": "189",
+    "stall_checkpoint_attempts": [
+      {
+        "context": "L70|0|6|0|0|70",
+        "slot": "NativeWadProgress_C1249F94445D8F4646745FA88FA52A8A_0001",
+        "path": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedPaladinDestruction02-ShippingRehearsal/Saved/SaveGames/NativeWadProgress_C1249F94445D8F4646745FA88FA52A8A_0001.sav",
+        "saved": true,
+        "file_exists": true,
+        "real_monotonic_seconds": 17283501.1745195
+      }
+    ]
+  },
+  "nativeSuccessfulExitClaimed": false,
+  "logicalLifecycleCompletionClaimed": false,
+  "freshCampaignClaimed": false,
+  "all30WorldAcceptanceClaimed": false,
+  "qualification": "Forced timeout exit -1 is not native success, defeat or gameplay failure. Actual last telemetry is alive. No final adventure reward, viewport cleanup, later L40 outcome or continuous sampled coverage is inferred. Persisted aliases are not automatically treated as live stopped-world captures.",
+  "persistedProfileSaveManifest": [
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL10Review.sav",
+      "bytes": 1712063,
+      "sha256": "2a3d7d79434ae15157759e97bbe8a9d06c984213674c924d495d802b1e6e585d",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL12Review.sav",
+      "bytes": 1791407,
+      "sha256": "bb9f50f3af04169e439b18e9cce7ba39db143dd28c4929dd0c8479be01f4d3bf",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL151Review.sav",
+      "bytes": 1026257,
+      "sha256": "f190dc4c958e8b932ad3db680c07c63e2febcabb3ff55e0aca9973605e8f154c",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL152Review.sav",
+      "bytes": 1072160,
+      "sha256": "155a8b1336a2058c6bbbcea37b3a090777c0d4116ea250dc4262ab8cc9b3131b",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL153Review.sav",
+      "bytes": 1127079,
+      "sha256": "bfcba98826f8dc4e9ef8732ef118a61fa36a0ccee30270d2a07c7100e00ea72e",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL20RestedReview.sav",
+      "bytes": 3063528,
+      "sha256": "ea05df494ccf90be41c613dc2893253a198722dfab3bf991275bf5b0559be071",
+      "copiedProtectedOriginalUnchanged": false
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL20ReturnReview.sav",
+      "bytes": 3066216,
+      "sha256": "89848ab598d78455e01ab048d83238791fa32195d2a6f051cbb2df05d382599f",
+      "copiedProtectedOriginalUnchanged": false
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL20Review.sav",
+      "bytes": 3063528,
+      "sha256": "a05eb73ac61ac0865c8544f2fe1ead66840eea38d9e4643a6f3f6c85f63ae60d",
+      "copiedProtectedOriginalUnchanged": false
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL231Review.sav",
+      "bytes": 1555718,
+      "sha256": "3cc70d01c7a6309de9e4b410d1d5b5e2976c7f6832028f8e37a3fee32f197736",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL25Review.sav",
+      "bytes": 3024834,
+      "sha256": "fe2b4629d0a4317d30859cfd02f51b3038d355cceb58126e1662803580aa2fa4",
+      "copiedProtectedOriginalUnchanged": false
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL32Review.sav",
+      "bytes": 3224539,
+      "sha256": "720b084245f91e7eb3080c0e602e598147a18a566f0ee888379bb6b8b5bc16c1",
+      "copiedProtectedOriginalUnchanged": false
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL34ReturnReview.sav",
+      "bytes": 982529,
+      "sha256": "bd5d146c729d3596b8cf88a75e21ee388d8baa8bc716d5ab390c6bec8cb11b11",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL34Review.sav",
+      "bytes": 979479,
+      "sha256": "2d93ff149c3228e64827afa38564266ea9498143afa3ef8ec4c07afb31dec4f2",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL40Review.sav",
+      "bytes": 3439852,
+      "sha256": "0433d4bcbcf8029db357361e3c2e37a35d30f95fdd8287de3a2a2431345572d6",
+      "copiedProtectedOriginalUnchanged": false
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL41Review.sav",
+      "bytes": 2324641,
+      "sha256": "167d8397e982419bd73b7614baeb6d35d9394de847259614d65441aa140652f9",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL44Review.sav",
+      "bytes": 2426010,
+      "sha256": "0064fbdd43c2cd05084f1f9e8aa454826c4d9d29b0ff83f62353b8595c733d69",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL51Review.sav",
+      "bytes": 2177619,
+      "sha256": "37e34a8f7a070ff6ab4d9d2fb129e58cd0c98a1f7b06c100a6d3d29ce63ba34f",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL52Review.sav",
+      "bytes": 2238156,
+      "sha256": "a557fb7b81e2a699c9a2b3f0bdbe14dd136ccaeee78dbb8c9dd17807bf1aaec4",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+      "bytes": 3126741,
+      "sha256": "d3f197cdb3f93daf4baea12acdf0852ff8ed6ee6f6e0009305cebfb09ff92790",
+      "copiedProtectedOriginalUnchanged": false
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL60Review.sav",
+      "bytes": 3126692,
+      "sha256": "fffa8173b3b27278fb299657c864a50eee4f48efdaff5319a30ba8851ae90458",
+      "copiedProtectedOriginalUnchanged": false
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL61Review.sav",
+      "bytes": 3402263,
+      "sha256": "f669d3318e02dc57b0a191962d2f4d8cde9dfe31c98718ef1cc23b8b8f445030",
+      "copiedProtectedOriginalUnchanged": false
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL64RestedReview.sav",
+      "bytes": 827953,
+      "sha256": "b4a9d1ecd1a8ba0b7653c8af7ecc88b46ee537c64a94e46d9ca17faf144dcef8",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL64Review.sav",
+      "bytes": 827919,
+      "sha256": "e8f328f03111a8692a2b6043de1fd07673c21e8409e57d699aaeb5cbd8095be5",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL65Review.sav",
+      "bytes": 899235,
+      "sha256": "080df47cb92221b873c5329a8d39ce55f9a6d0529c9796403a60f2604415f254",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL70Review.sav",
+      "bytes": 3361758,
+      "sha256": "e54ad721163f04a3d14cf7a991e145de798c87dc6617970b6912d9b881ad029d",
+      "copiedProtectedOriginalUnchanged": false
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL71Review.sav",
+      "bytes": 3308089,
+      "sha256": "d5da44225140a660ae7afe4f198e799e3119efea434c9378e570997c5c7a3f12",
+      "copiedProtectedOriginalUnchanged": false
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL72Review.sav",
+      "bytes": 2936443,
+      "sha256": "5ac9ea1a606a9292770466014aae1400667cfd1f4a8dfd3ff897c8d138da8809",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL73Review.sav",
+      "bytes": 2869312,
+      "sha256": "3871b8bb6a2a23f6695187bac5282b70eb173f77c9630840bc64bdddc732b256",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL74Review.sav",
+      "bytes": 2790903,
+      "sha256": "48ff935c6995e53b7991ed0992842688979f2d080bb72695d051262af77769e2",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL75Review.sav",
+      "bytes": 1636697,
+      "sha256": "7fd764b467ce53c46e726f8f0b8a8826ac58f100af10c29ddad759b462ca4136",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown0Review.sav",
+      "bytes": 240617,
+      "sha256": "103a192d170c057a1f681dc0a68b97039e5f27df9ade2193a01ca9eba4bb833f",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+      "bytes": 1565039,
+      "sha256": "c9875637e73daa6c7c77565ad0a682df1a2e1a4dcf35dcd00dc1b47dced3a37a",
+      "copiedProtectedOriginalUnchanged": false
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown2Review.sav",
+      "bytes": 750670,
+      "sha256": "631ef4b9f57567672bda75c0f51a699ff221b373b66efd42f2d9f4b21c2b84a0",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown3Review.sav",
+      "bytes": 1054342,
+      "sha256": "b1c991100f73958bee32917dc43cb0cd213c3eb4945e5836deabc0579beaaf2d",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown4Review.sav",
+      "bytes": 1374570,
+      "sha256": "b01be704ee75410c5acd481ff4d2ce065a05d699390f918c16301b5bf1630580",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown5Review.sav",
+      "bytes": 1564145,
+      "sha256": "48ee9b67c8766c0f75148510170345d21e59a93612948378874ae7770c0fbf63",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "bytes": 3439852,
+      "sha256": "0433d4bcbcf8029db357361e3c2e37a35d30f95fdd8287de3a2a2431345572d6",
+      "copiedProtectedOriginalUnchanged": false
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+      "bytes": 3008,
+      "sha256": "3a2faa17c449bfa06808ce591b94011e76c9800b2a191cf8096d32b2859d66cd",
+      "copiedProtectedOriginalUnchanged": false
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+      "bytes": 67604,
+      "sha256": "e81e8b02f79d25c4ce1149808853e3a038a7e263630e4d334cf300e3f9c5668b",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadDoorReview.sav",
+      "bytes": 178959,
+      "sha256": "ed75d754ab74c4b943325fbfab893fbbe613a51512905a8a45fcd1c49adb24fa",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadFreshCampaignTown0.sav",
+      "bytes": 240659,
+      "sha256": "462cb55b51f49d6340e77019c81c2bce32a18a5cb2bc89f83e01ba2396ecff3d",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadL34CornerApproachReview.sav",
+      "bytes": 982195,
+      "sha256": "5c2c98d96799077c8c517d36f95d2ab26ee0f420590edfa93bbbca2cc4e9bebc",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadL73AllPotionsReview.sav",
+      "bytes": 2870910,
+      "sha256": "4503983bf9bb5145f2ef75d11d9f7984d0ea52fd47184884c6bd8a16d1b9b1fe",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadL73PotionsReview.sav",
+      "bytes": 2870935,
+      "sha256": "ca4f7699dcabb68076833e46183b3a8da3ba037b587067a962f10dd149fe3bb1",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadL73RecoveryReview.sav",
+      "bytes": 2872656,
+      "sha256": "eac0fd8ef6f23e90562f0cbdad42139dbba233efd10dcba80a0ac563c08607d2",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+      "bytes": 242579,
+      "sha256": "b1ddee0cbc58dd341ad8c2e23d19ce60e84b85739bf980fd3b5996599c769c6b",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+      "bytes": 232967,
+      "sha256": "174d500f41208b6a5b499e7b95d35adff943062ff20e9005ed206a15e91ab63c",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+      "bytes": 178567,
+      "sha256": "5c2ab0f4c785fef2b85f2e5720f69f9316047780b9cebeb50d48cbcd40e05f32",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL531Review.sav",
+      "bytes": 129146,
+      "sha256": "d694a654ff6ca12ee16518730aa623264fa22794cf367b0dd0237684116535d1",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadPaladinL22JugurthaApproach.sav",
+      "bytes": 240626,
+      "sha256": "2be9c65b7ff4c8e9c26803e25c990d6afec9a35da630c0318fc7060896b306b4",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadPaladinL31SupplyEntrance.sav",
+      "bytes": 180488,
+      "sha256": "502a3bc508f00746a03163a0b02afca8bd54a5590f4f34bd74930b0f4c4f06ad",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadPaladinL41LiftApproachReview.sav",
+      "bytes": 2327669,
+      "sha256": "53a7c65478f584654e2b399ff3d3e0f97f842c268dbd380c707c6c94e9cf1c4e",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadPaladinL41LiftReadyReview.sav",
+      "bytes": 2327696,
+      "sha256": "dce5fc588013831ae3d51f231253d3fb06e83198836bcdd82853008ae6e21a06",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadPaladinL531Arrival.sav",
+      "bytes": 129093,
+      "sha256": "7018208eee178918ede9b12ee9407776b0b8a5f87324fb54ce04db4bfc99fab2",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_9DF12CA04862CF69DD66DAA6ED6D4F9F_0001.sav",
+      "bytes": 2870903,
+      "sha256": "450b7a6d75ef941d00d6aaa1d3bc643353b78b64957d91760f521bc698b6ab49",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_C1249F94445D8F4646745FA88FA52A8A_0001.sav",
+      "bytes": 3361857,
+      "sha256": "153534981e42def1a39fffd902ba1daf0553619744dc0130743c52b4c0b66f9f",
+      "copiedProtectedOriginalUnchanged": false
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0001.sav",
+      "bytes": 178567,
+      "sha256": "3962e4d16d29423ebf88fd0fd2f165d4042d2f000e890c7c1e3a3ade646f5d69",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0002.sav",
+      "bytes": 180488,
+      "sha256": "be6c02f6de050c337d540fe498c1abd671015309ea4c5c522a82d8cf6ad1f2af",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0003.sav",
+      "bytes": 242108,
+      "sha256": "5be4fed064cbfd35c38a64543c3cc3de37badea1a4a70ec86f98243f18f625c5",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0004.sav",
+      "bytes": 242902,
+      "sha256": "a0b097a02f2cf349c4ca9669fcea14159ea1f3f7c2edd6d7e73d0abc675a8ed2",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0005.sav",
+      "bytes": 547902,
+      "sha256": "d96e792129690a9196c54676af5ccd61ef8d21d45c2af22b01d4efcd2fb88ea2",
+      "copiedProtectedOriginalUnchanged": true
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0006.sav",
+      "bytes": 612058,
+      "sha256": "9b3760258e37a11c71a7c663d3a9fe19397b03c1512fc741c88c3867b7f10803",
+      "copiedProtectedOriginalUnchanged": true
+    }
+  ],
+  "files": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction02\\Invocation.json",
+      "archive": "Partial-Invocation.json.gz",
+      "bytes": 42038,
+      "sha256": "475f5f0433cb2200b606002d8e1b6d2102dbc7daa927f3e29121f4c229b640fc",
+      "archiveSha256": "e149ce8d81ec8fbe7b27d1a64e4d3628d2b477c3032f45dfcbe7615a18e1aabe"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction02\\ProcessExit.json",
+      "archive": "Partial-ProcessExit.json.gz",
+      "bytes": 668,
+      "sha256": "adcd8cfd780396f5b06d1160a3379930726e77abe3bf2df9acfde46943307089",
+      "archiveSha256": "eb1035ccb880b5ebe260dab5d67cb7f8158f733d4c8f9b41f4cf865f03134fb4"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\SinglePlayer-20261217-EarnedPaladinDestruction02.log",
+      "archive": "Partial-NativeLog.log.gz",
+      "bytes": 2844535,
+      "sha256": "cca35f3a286d823063f766874c059dbcd2539cc8de2abb4e44d4490bf5d91446",
+      "archiveSha256": "29c18d8bedc771165641f1d05b788feaccf17231f516bd1f9b330a604f910e1c"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction02\\Campaign-preparation.json",
+      "archive": "Partial-Campaign-preparation.json.gz",
+      "bytes": 8688,
+      "sha256": "9630d41424272b5b3ae5b20d9e26507ccb90b42c03debddc5895644569240989",
+      "archiveSha256": "5fd2067655a5566f41da2673cd4cc3dcd9254d5218d9137bf9f50b5ebd9e0405"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction02\\ReviewProgress.json",
+      "archive": "Partial-ReviewProgress.json.gz",
+      "bytes": 2242,
+      "sha256": "6f5eeb1563a73f49ac2c47bf4b60031e12dc818f7d66947595e8b136afdbe320",
+      "archiveSha256": "ab18a6841022fa673ace59437900c1a668789fc13d1106b715ee412762808460"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction02\\Progress.jsonl",
+      "archive": "Partial-Progress.jsonl.gz",
+      "bytes": 884315,
+      "sha256": "871a1d32c54819fe7adbcdf72d86e32af65d4db31e03aebe29ed7d2acea9cd40",
+      "archiveSha256": "f7a8315213db451ed1d8a40406a5414e1d72753622be2376dc1be7c268feafd2"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction02\\Editor81-SourceInputs.json",
+      "archive": "Partial-Editor81-SourceInputs.json.gz",
+      "bytes": 69747,
+      "sha256": "790487a9286aa893303b75efb87f0b41c4b1c5aa0b06326b2520fc2faebb6f04",
+      "archiveSha256": "919335c9d564048ba42b8fbdae2b380dd76ad9e68d7365074d926f828676c79a"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction02\\SourceTransit01-Acceptance.json",
+      "archive": "Partial-SourceTransit01-Acceptance.json.gz",
+      "bytes": 17050,
+      "sha256": "a799ab9fda806fb03a39a2640479afc61959342e3a7c141c502d5b30d4f906b2",
+      "archiveSha256": "4a2673b4dd3a01263ee9460cf771e2a7e3d8200ceb0707250a7e60e6a574a9c0"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction02\\FundedSource.json",
+      "archive": "Partial-FundedSource.json.gz",
+      "bytes": 4264,
+      "sha256": "3eea1c0e6343c196a6726fd880535cf67cc64105603edbb1fc079e8a741c268d",
+      "archiveSha256": "3823010b2d627de69c3be554f2d0a74d04f90390b5dd2394fe3d9e939ef0e0ee"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\archive_partial_paladin_destruction02.py",
+      "archive": "Partial-ArchiveProducer.py.gz",
+      "bytes": 12461,
+      "sha256": "28c2b7157e02d86976123484696aadd705aa601bd0ef6a3133e1f35914f9d9b5",
+      "archiveSha256": "d1cda3f63621f08c398bb3e6c289b25ca80071b9dbeeb4b3419b1ac7f54faf1d"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\verify_earned_paladin_destruction02.py",
+      "archive": "Partial-UnexecutedSuccessVerifierAndCodec.py.gz",
+      "bytes": 26478,
+      "sha256": "da48dfccf240cd6219f002869944459763327ac72445653d9a9236930f0cb0cc",
+      "archiveSha256": "bba555735849604126369acebba8bdcc4db77538d79cd2cd7125bfba4a1dd7a1"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction02\\LoadedSource\\NativeWadGameplayReview.cpp",
+      "archive": "Partial-LoadedSource-NativeWadGameplayReview.cpp.gz",
+      "bytes": 1320226,
+      "sha256": "d35965b6ec796e410dccedbfe6deff85c7a0bbd3608b90d5915034e25315ef9e",
+      "archiveSha256": "462e9ed6fb0e5e618262acb356ec030811bc07510a821f73e42446ca31fd5fc0"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction02\\LoadedSource\\NativeWadLogicalCampaignViewport.cpp",
+      "archive": "Partial-LoadedSource-NativeWadLogicalCampaignViewport.cpp.gz",
+      "bytes": 6335,
+      "sha256": "693d2d0a8b344e1c50a6815e026e4ded86b7c36ca84fc0b8cf339038a7a1527f",
+      "archiveSha256": "df9cfa66951fe11cc8a288c3c1b51d56f8bac890dd0e6fdc36689d3a0300c5e4"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL10Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL10Review.sav.gz",
+      "bytes": 1712063,
+      "sha256": "2a3d7d79434ae15157759e97bbe8a9d06c984213674c924d495d802b1e6e585d",
+      "archiveSha256": "f90f81a5d32f73e2a583aad56004d1270c8f75e0b7ce71eb05dd9adf1ec88bb0"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL12Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL12Review.sav.gz",
+      "bytes": 1791407,
+      "sha256": "bb9f50f3af04169e439b18e9cce7ba39db143dd28c4929dd0c8479be01f4d3bf",
+      "archiveSha256": "8a2a2860624445b6f6bd690155aef2487f79b1707c0998a215de4478407c1111"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL151Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL151Review.sav.gz",
+      "bytes": 1026257,
+      "sha256": "f190dc4c958e8b932ad3db680c07c63e2febcabb3ff55e0aca9973605e8f154c",
+      "archiveSha256": "95be19e15fd9e60adaa67c72fb6577edb81140f06d675eefd398d955baa658ec"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL152Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL152Review.sav.gz",
+      "bytes": 1072160,
+      "sha256": "155a8b1336a2058c6bbbcea37b3a090777c0d4116ea250dc4262ab8cc9b3131b",
+      "archiveSha256": "1da3affd6171e07ce040fb7c789826f2057ea6eca43a8db7f10ab8ccf87838a0"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL153Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL153Review.sav.gz",
+      "bytes": 1127079,
+      "sha256": "bfcba98826f8dc4e9ef8732ef118a61fa36a0ccee30270d2a07c7100e00ea72e",
+      "archiveSha256": "6cb7ab2bb10573243c4b9bc42b134bfff32e6cb7a3db0b31d48094c097cdaa3e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL20RestedReview.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL20RestedReview.sav.gz",
+      "bytes": 3063528,
+      "sha256": "ea05df494ccf90be41c613dc2893253a198722dfab3bf991275bf5b0559be071",
+      "archiveSha256": "068b8cbd22b17f6beacc8478f307e7360a9ff4549c7f703be9ddbc472cd7d38c"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL20ReturnReview.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL20ReturnReview.sav.gz",
+      "bytes": 3066216,
+      "sha256": "89848ab598d78455e01ab048d83238791fa32195d2a6f051cbb2df05d382599f",
+      "archiveSha256": "792ffb4a3e45f44cf1950f2412ecc5ad2c0a0a29d6cc15cf6d29afb3b513b068"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL20Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL20Review.sav.gz",
+      "bytes": 3063528,
+      "sha256": "a05eb73ac61ac0865c8544f2fe1ead66840eea38d9e4643a6f3f6c85f63ae60d",
+      "archiveSha256": "803aeb63e8c2fcf52c885a206958482cc91b4c0dce2d032a520e340f6e14d327"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL231Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL231Review.sav.gz",
+      "bytes": 1555718,
+      "sha256": "3cc70d01c7a6309de9e4b410d1d5b5e2976c7f6832028f8e37a3fee32f197736",
+      "archiveSha256": "1b912db6eb08385514d775f328e87ff73483a3e18c67d3c87fdcda7cba8d299e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL25Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL25Review.sav.gz",
+      "bytes": 3024834,
+      "sha256": "fe2b4629d0a4317d30859cfd02f51b3038d355cceb58126e1662803580aa2fa4",
+      "archiveSha256": "d2ece2764b931f2f45727cd670b6d87464875171eeb36e7b18761dd199cbc68e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL32Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL32Review.sav.gz",
+      "bytes": 3224539,
+      "sha256": "720b084245f91e7eb3080c0e602e598147a18a566f0ee888379bb6b8b5bc16c1",
+      "archiveSha256": "a30d9e334355c9ec7cd60f1a21ef2612d224d3374e857272b191d9012378e09f"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL34ReturnReview.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL34ReturnReview.sav.gz",
+      "bytes": 982529,
+      "sha256": "bd5d146c729d3596b8cf88a75e21ee388d8baa8bc716d5ab390c6bec8cb11b11",
+      "archiveSha256": "ea8293aed5feb5623e7f3c5b58791f8fa62aac7a64aec104b214a34e59d5e52d"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL34Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL34Review.sav.gz",
+      "bytes": 979479,
+      "sha256": "2d93ff149c3228e64827afa38564266ea9498143afa3ef8ec4c07afb31dec4f2",
+      "archiveSha256": "b30572eaef5ba2cc83eee3e2477ab25f482041dc38c05746414c523a7ec01667"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL40Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL40Review.sav.gz",
+      "bytes": 3439852,
+      "sha256": "0433d4bcbcf8029db357361e3c2e37a35d30f95fdd8287de3a2a2431345572d6",
+      "archiveSha256": "a1a25bdafbc1e587ecd6fa6cc72ced46f5feb78d99070fed0891dfc9544b549c"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL41Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL41Review.sav.gz",
+      "bytes": 2324641,
+      "sha256": "167d8397e982419bd73b7614baeb6d35d9394de847259614d65441aa140652f9",
+      "archiveSha256": "ce467c2820006536c40efcf6a2b28f30672886ce619ac169ff8b5d72fdbe5feb"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL44Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL44Review.sav.gz",
+      "bytes": 2426010,
+      "sha256": "0064fbdd43c2cd05084f1f9e8aa454826c4d9d29b0ff83f62353b8595c733d69",
+      "archiveSha256": "320ed938c0bb279328293fad75206ec903f66cc264c250120148bf5253280b10"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL51Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL51Review.sav.gz",
+      "bytes": 2177619,
+      "sha256": "37e34a8f7a070ff6ab4d9d2fb129e58cd0c98a1f7b06c100a6d3d29ce63ba34f",
+      "archiveSha256": "1f5f9dc25df181fbdc07f7d8f9ac4bf29b588e73d01ed88b93d1a6223068c7ec"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL52Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL52Review.sav.gz",
+      "bytes": 2238156,
+      "sha256": "a557fb7b81e2a699c9a2b3f0bdbe14dd136ccaeee78dbb8c9dd17807bf1aaec4",
+      "archiveSha256": "bc4306367dd33c7b34bc261b0c8ef5c53673c5c07b6afdb4481f92bbe3f8ba53"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL60ReadyReview.sav.gz",
+      "bytes": 3126741,
+      "sha256": "d3f197cdb3f93daf4baea12acdf0852ff8ed6ee6f6e0009305cebfb09ff92790",
+      "archiveSha256": "4a90af628b75f3a98bbbd08c6446457cb53ca403e71521f985e72a49dcea91e7"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL60Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL60Review.sav.gz",
+      "bytes": 3126692,
+      "sha256": "fffa8173b3b27278fb299657c864a50eee4f48efdaff5319a30ba8851ae90458",
+      "archiveSha256": "fbc2b90a7520db4c963694baf5553532b082e9fc612088f54253cf593d586c88"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL61Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL61Review.sav.gz",
+      "bytes": 3402263,
+      "sha256": "f669d3318e02dc57b0a191962d2f4d8cde9dfe31c98718ef1cc23b8b8f445030",
+      "archiveSha256": "0b3222f00d028e5a16a0d321c28a98a7dbda32d55b0b7e7cd3f0da7bc0c3bb46"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL64RestedReview.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL64RestedReview.sav.gz",
+      "bytes": 827953,
+      "sha256": "b4a9d1ecd1a8ba0b7653c8af7ecc88b46ee537c64a94e46d9ca17faf144dcef8",
+      "archiveSha256": "c06f471e9dfaa4998f9cd1d7e72b77ebd854b1dba0bf8d6a2556a3622fd7bc76"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL64Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL64Review.sav.gz",
+      "bytes": 827919,
+      "sha256": "e8f328f03111a8692a2b6043de1fd07673c21e8409e57d699aaeb5cbd8095be5",
+      "archiveSha256": "03a7af3c8f575e0249d58539593fc6a29cb81fe7564cda6bdc5ec29b36ae0615"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL65Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL65Review.sav.gz",
+      "bytes": 899235,
+      "sha256": "080df47cb92221b873c5329a8d39ce55f9a6d0529c9796403a60f2604415f254",
+      "archiveSha256": "fc0762d4b9be39199b9d1f6b6fe5dac9c2903d5fc271a88a75af931111d14b0e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL70Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL70Review.sav.gz",
+      "bytes": 3361758,
+      "sha256": "e54ad721163f04a3d14cf7a991e145de798c87dc6617970b6912d9b881ad029d",
+      "archiveSha256": "f1faf374f2891413981a824d39ce6a67fe4e0c3ac0310f53a53de5bceeaa13a6"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL71Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL71Review.sav.gz",
+      "bytes": 3308089,
+      "sha256": "d5da44225140a660ae7afe4f198e799e3119efea434c9378e570997c5c7a3f12",
+      "archiveSha256": "aafa3dab7094f0bd6da39c96353b079bd8251c21c0ebb42425346f1b3c332c65"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL72Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL72Review.sav.gz",
+      "bytes": 2936443,
+      "sha256": "5ac9ea1a606a9292770466014aae1400667cfd1f4a8dfd3ff897c8d138da8809",
+      "archiveSha256": "ba35e262407cde8b01129117a9728bd0c64d3922486247b250e4d9059c3895b8"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL73Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL73Review.sav.gz",
+      "bytes": 2869312,
+      "sha256": "3871b8bb6a2a23f6695187bac5282b70eb173f77c9630840bc64bdddc732b256",
+      "archiveSha256": "62b1aabf4ca454922fcc25a49cf98889c2f7fd76db62e79d3371c82e2220fce3"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL74Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL74Review.sav.gz",
+      "bytes": 2790903,
+      "sha256": "48ff935c6995e53b7991ed0992842688979f2d080bb72695d051262af77769e2",
+      "archiveSha256": "33b4c9a078b0502d6676d4a2edc07d4757b0eda4223d860c194553fbb82f2fdd"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL75Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignL75Review.sav.gz",
+      "bytes": 1636697,
+      "sha256": "7fd764b467ce53c46e726f8f0b8a8826ac58f100af10c29ddad759b462ca4136",
+      "archiveSha256": "e9ec0ba298077855d0664bebf8bcd734014a92468afe1870738ae1d01e7852b4"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown0Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignTown0Review.sav.gz",
+      "bytes": 240617,
+      "sha256": "103a192d170c057a1f681dc0a68b97039e5f27df9ade2193a01ca9eba4bb833f",
+      "archiveSha256": "e29c7a29041967f3cffbc68de95b47b29191bf9ff602392e55b1b4c23d1310d4"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignTown1Review.sav.gz",
+      "bytes": 1565039,
+      "sha256": "c9875637e73daa6c7c77565ad0a682df1a2e1a4dcf35dcd00dc1b47dced3a37a",
+      "archiveSha256": "d064306e94d2f41517d01997149581b71e0482e4114636533e37c9656830f786"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown2Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignTown2Review.sav.gz",
+      "bytes": 750670,
+      "sha256": "631ef4b9f57567672bda75c0f51a699ff221b373b66efd42f2d9f4b21c2b84a0",
+      "archiveSha256": "10bfecb18fb4ce9a024b570f94d174b5064a604024e9b37fb7139d4295c44995"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown3Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignTown3Review.sav.gz",
+      "bytes": 1054342,
+      "sha256": "b1c991100f73958bee32917dc43cb0cd213c3eb4945e5836deabc0579beaaf2d",
+      "archiveSha256": "1b555368ad2db89146c554ca3d2c72e8d5f8c4b492b9099e9965c867593424ae"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown4Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignTown4Review.sav.gz",
+      "bytes": 1374570,
+      "sha256": "b01be704ee75410c5acd481ff4d2ce065a05d699390f918c16301b5bf1630580",
+      "archiveSha256": "96f22bb9ecfe80b4f5898787a1b48c67b626d5fe6d983c1659e59df8b7da3dba"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown5Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadCampaignTown5Review.sav.gz",
+      "bytes": 1564145,
+      "sha256": "48ee9b67c8766c0f75148510170345d21e59a93612948378874ae7770c0fbf63",
+      "archiveSha256": "bc1c78e17d8ecafbd983245edd57cb5d6a312918e82eb21ed46170a6185ef8b2"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "Partial-ProfileSave-NativeWadCharacter0.sav.gz",
+      "bytes": 3439852,
+      "sha256": "0433d4bcbcf8029db357361e3c2e37a35d30f95fdd8287de3a2a2431345572d6",
+      "archiveSha256": "a1a25bdafbc1e587ecd6fa6cc72ced46f5feb78d99070fed0891dfc9544b549c"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+      "archive": "Partial-ProfileSave-NativeWadCharacterRoster.sav.gz",
+      "bytes": 3008,
+      "sha256": "3a2faa17c449bfa06808ce591b94011e76c9800b2a191cf8096d32b2859d66cd",
+      "archiveSha256": "f42470a5aba149ceb9ea4da461153edb44feaca0cc2be2473ad364085213cdec"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+      "archive": "Partial-ProfileSave-NativeWadCheckpointReview.sav.gz",
+      "bytes": 67604,
+      "sha256": "e81e8b02f79d25c4ce1149808853e3a038a7e263630e4d334cf300e3f9c5668b",
+      "archiveSha256": "3bd8d96de6a7f591e50a5efcea8ea1f36766f782ef0ffcf0fd01c4122cc9046d"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadDoorReview.sav",
+      "archive": "Partial-ProfileSave-NativeWadDoorReview.sav.gz",
+      "bytes": 178959,
+      "sha256": "ed75d754ab74c4b943325fbfab893fbbe613a51512905a8a45fcd1c49adb24fa",
+      "archiveSha256": "8f5072bd25bf5fbe66e23239d96335bc3c02f721ea9cde358cb2b9be916bbc33"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadFreshCampaignTown0.sav",
+      "archive": "Partial-ProfileSave-NativeWadFreshCampaignTown0.sav.gz",
+      "bytes": 240659,
+      "sha256": "462cb55b51f49d6340e77019c81c2bce32a18a5cb2bc89f83e01ba2396ecff3d",
+      "archiveSha256": "7be942dc49139867e0aa226f8ac52e58fe571ad7215a497483fdc6a02405ec68"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadL34CornerApproachReview.sav",
+      "archive": "Partial-ProfileSave-NativeWadL34CornerApproachReview.sav.gz",
+      "bytes": 982195,
+      "sha256": "5c2c98d96799077c8c517d36f95d2ab26ee0f420590edfa93bbbca2cc4e9bebc",
+      "archiveSha256": "cb8c6fb758d2195c671f59fe9270e16fe12dae83d6127a517f04fba0e96f7374"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadL73AllPotionsReview.sav",
+      "archive": "Partial-ProfileSave-NativeWadL73AllPotionsReview.sav.gz",
+      "bytes": 2870910,
+      "sha256": "4503983bf9bb5145f2ef75d11d9f7984d0ea52fd47184884c6bd8a16d1b9b1fe",
+      "archiveSha256": "8b4ce350e827b09d90537c033c77800cae92d1d9e8308973d944d461b6c3714f"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadL73PotionsReview.sav",
+      "archive": "Partial-ProfileSave-NativeWadL73PotionsReview.sav.gz",
+      "bytes": 2870935,
+      "sha256": "ca4f7699dcabb68076833e46183b3a8da3ba037b587067a962f10dd149fe3bb1",
+      "archiveSha256": "0075e5f66790749a27b44f266e1e5dae1e8e79f4f96f43ee47332e00ee3473b5"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadL73RecoveryReview.sav",
+      "archive": "Partial-ProfileSave-NativeWadL73RecoveryReview.sav.gz",
+      "bytes": 2872656,
+      "sha256": "eac0fd8ef6f23e90562f0cbdad42139dbba233efd10dcba80a0ac563c08607d2",
+      "archiveSha256": "bf497ca4c5d9f8589da2ad5c7539b5737821d67a235e84014c1f444b87e64acc"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+      "archive": "Partial-ProfileSave-NativeWadNamedL22JournalReview.sav.gz",
+      "bytes": 242579,
+      "sha256": "b1ddee0cbc58dd341ad8c2e23d19ce60e84b85739bf980fd3b5996599c769c6b",
+      "archiveSha256": "1479a3a2fd3ec974c5a8715a1be52cbc93f3ac35f035b9637c2da9399aeffa98"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadNamedL22Review.sav.gz",
+      "bytes": 232967,
+      "sha256": "174d500f41208b6a5b499e7b95d35adff943062ff20e9005ed206a15e91ab63c",
+      "archiveSha256": "ce9150689eb19c5039a60cc26d0932ee9d90c7e227badec4caff1aba11f0f09d"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadNamedL31Review.sav.gz",
+      "bytes": 178567,
+      "sha256": "5c2ab0f4c785fef2b85f2e5720f69f9316047780b9cebeb50d48cbcd40e05f32",
+      "archiveSha256": "10aeb8b7a42c070953c61d0ed39ff6c3eecfd873c6a1e2cb0ebf4d2b031da509"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL531Review.sav",
+      "archive": "Partial-ProfileSave-NativeWadNamedL531Review.sav.gz",
+      "bytes": 129146,
+      "sha256": "d694a654ff6ca12ee16518730aa623264fa22794cf367b0dd0237684116535d1",
+      "archiveSha256": "347a4f0aae571f231b20521e6b4a74a1a8d33c28d48b31004b81c0577a16e58e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadPaladinL22JugurthaApproach.sav",
+      "archive": "Partial-ProfileSave-NativeWadPaladinL22JugurthaApproach.sav.gz",
+      "bytes": 240626,
+      "sha256": "2be9c65b7ff4c8e9c26803e25c990d6afec9a35da630c0318fc7060896b306b4",
+      "archiveSha256": "a4cddfd3d8a735090f140d5eb9aad92e8b1a5760b54a37bdf00884d7dd64625a"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadPaladinL31SupplyEntrance.sav",
+      "archive": "Partial-ProfileSave-NativeWadPaladinL31SupplyEntrance.sav.gz",
+      "bytes": 180488,
+      "sha256": "502a3bc508f00746a03163a0b02afca8bd54a5590f4f34bd74930b0f4c4f06ad",
+      "archiveSha256": "f21481fcfc0eff5794253790303df395091124a1ce054ed0ab7aee2302768916"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadPaladinL41LiftApproachReview.sav",
+      "archive": "Partial-ProfileSave-NativeWadPaladinL41LiftApproachReview.sav.gz",
+      "bytes": 2327669,
+      "sha256": "53a7c65478f584654e2b399ff3d3e0f97f842c268dbd380c707c6c94e9cf1c4e",
+      "archiveSha256": "7a4749f70dcd4a5f0dfe7d3389b39103440f3520f9403c3d8c8abb660ce32b22"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadPaladinL41LiftReadyReview.sav",
+      "archive": "Partial-ProfileSave-NativeWadPaladinL41LiftReadyReview.sav.gz",
+      "bytes": 2327696,
+      "sha256": "dce5fc588013831ae3d51f231253d3fb06e83198836bcdd82853008ae6e21a06",
+      "archiveSha256": "f7571ec645c617e997949caf12ae6e57c64910026a814a2d2f7bf280416a2630"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadPaladinL531Arrival.sav",
+      "archive": "Partial-ProfileSave-NativeWadPaladinL531Arrival.sav.gz",
+      "bytes": 129093,
+      "sha256": "7018208eee178918ede9b12ee9407776b0b8a5f87324fb54ce04db4bfc99fab2",
+      "archiveSha256": "9da051b15adca7c83f4a7e50b5301fd09a341910ae4bd4be0dae52c1a0298ece"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_9DF12CA04862CF69DD66DAA6ED6D4F9F_0001.sav",
+      "archive": "Partial-ProfileSave-NativeWadProgress_9DF12CA04862CF69DD66DAA6ED6D4F9F_0001.sav.gz",
+      "bytes": 2870903,
+      "sha256": "450b7a6d75ef941d00d6aaa1d3bc643353b78b64957d91760f521bc698b6ab49",
+      "archiveSha256": "41e7e1303a3a69596c3824ff36bfbd558179cffa3a02ec8a7c664ad0a1fd7651"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_C1249F94445D8F4646745FA88FA52A8A_0001.sav",
+      "archive": "Partial-ProfileSave-NativeWadProgress_C1249F94445D8F4646745FA88FA52A8A_0001.sav.gz",
+      "bytes": 3361857,
+      "sha256": "153534981e42def1a39fffd902ba1daf0553619744dc0130743c52b4c0b66f9f",
+      "archiveSha256": "db8b62f0e1ed2906a44ca5eadad59834e73756d0030b7502a82a11b7cb26e8d0"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0001.sav",
+      "archive": "Partial-ProfileSave-NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0001.sav.gz",
+      "bytes": 178567,
+      "sha256": "3962e4d16d29423ebf88fd0fd2f165d4042d2f000e890c7c1e3a3ade646f5d69",
+      "archiveSha256": "14cdb097ae804ad77e5fc374f6b78f531836db5b1f7bbd49af1d9ff3506a7784"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0002.sav",
+      "archive": "Partial-ProfileSave-NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0002.sav.gz",
+      "bytes": 180488,
+      "sha256": "be6c02f6de050c337d540fe498c1abd671015309ea4c5c522a82d8cf6ad1f2af",
+      "archiveSha256": "9f74e28f3b1262fc9833503ed861198c4ea91a3d5c4b7b4a784f5b12b3c742c1"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0003.sav",
+      "archive": "Partial-ProfileSave-NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0003.sav.gz",
+      "bytes": 242108,
+      "sha256": "5be4fed064cbfd35c38a64543c3cc3de37badea1a4a70ec86f98243f18f625c5",
+      "archiveSha256": "89dea782db20ca7122c6317a6eb2d894172c3335c6ecd999f28614c88c8905b0"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0004.sav",
+      "archive": "Partial-ProfileSave-NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0004.sav.gz",
+      "bytes": 242902,
+      "sha256": "a0b097a02f2cf349c4ca9669fcea14159ea1f3f7c2edd6d7e73d0abc675a8ed2",
+      "archiveSha256": "0eda8210a661ae3b6f483fdd65956e1c4bf3cb9bddbdee0658ea5169150bcabd"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0005.sav",
+      "archive": "Partial-ProfileSave-NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0005.sav.gz",
+      "bytes": 547902,
+      "sha256": "d96e792129690a9196c54676af5ccd61ef8d21d45c2af22b01d4efcd2fb88ea2",
+      "archiveSha256": "84f9c3c27a85de49177c53cfa92b25a5adcef303908e363afa8b1acf191bfe70"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0006.sav",
+      "archive": "Partial-ProfileSave-NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0006.sav.gz",
+      "bytes": 612058,
+      "sha256": "9b3760258e37a11c71a7c663d3a9fe19397b03c1512fc741c88c3867b7f10803",
+      "archiveSha256": "ecf864b057bcea3137d24601c140b9d6005fa1dddeb18e2395a5a30c0147c2af"
+    }
+  ]
+}
