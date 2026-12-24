@@ -1,0 +1,7 @@
+{
+    "startedUtc":  "2026-12-24T21:17:24.9965108Z",
+    "sourceCommit":  "a8145734846a7fffd3731b64a8c2b8ced421eb87",
+    "version":  "0.04",
+    "outputRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC17",
+    "purpose":  "Frozen v0.04 candidate after source-bound L73 flight-expiry survival and actual recovery-door creature-clearance verification. Ordinary owned healing and Spirit Shield are permitted during the L73 expiry wait; actual capsule/melee-ray blockers at door18 are handled through normal combat without changing arrival, geometry, door requirements or the bounded action timer. Existing preparation, current steering and Cleric cover fixes remain. Full WAD regressions and earned quest returns must pass before packaging. Both new fresh classes and their independent final reloads must use this exact payload. Human gameplay/audio/primary-upgrade review remains separate. No grants, actor hiding, spell probabilities or source prices change."
+}

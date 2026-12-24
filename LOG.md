@@ -2019,3 +2019,19 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-24 - Earned L73 Expiry01 survived the previous airborne death using normal Spirit Shield and owned healing, then failed alive at CrossDoor 18 approach (point 89). No Q5 success accepted. Static sector 29 geometry has no current/liquid and sufficient capsule clearance. Expiry02 read-only trace proves NativeWadGuardian_32/CollisionCylinder intercepts the unchanged anchor sweep at distance 0.101 while normal use-ray reaches the closed door. Preparing ordinary melee clearance for this measured blocker; no waypoint/tolerance/door-rule change. Copied progress alias was positively identified as old L60 data and excluded from current L73 analysis.
 
 2026-12-24 - Verified L73 expiry and recovery-door fixes: Editor/Shipping 79 compile, all 429 regressions pass without crash, and independent earned continuation accepts original source/save/module/ownership, normal combat clearance and Q5 return (purse 1046 -> 8546, HP 4914). Failed earlier attempts remain explicit. User approved retaining all 16 documented missing-resource behaviors for the v0.04 preview only; no originals claimed recovered. Final-adventure earned preparation is active; new frozen-payload fresh class pair, final reloads and installer/human acceptance remain outstanding.
+
+2026-12-24 - Started RC17 full Shipping build, cook, package and installer after scoped earned flight-expiry and recovery-door verification. All prior candidates/profiles retained. Final fresh Priest and Paladin use one payload, sequential isolated profiles, explicit progress reporting and normal earned resources; no installation/publication.
+
+2026-12-24 - RC17 package preflight passed all 33 payload hashes and exact file set, source a8145734846a7fffd3731b64a8c2b8ced421eb87. Installer bytes pending, SHA256 pending; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 1 unique maps / 1 visits, last L30, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - RC17 package preflight passed all 33 manifest files and exact file set. Started one fresh Paladin Shipping campaign (Paladin-20261217-08) using a new isolated profile; Priest-20261217-14 and both final fresh-process reloads remain pending. Installer compression may continue alongside the game, but protected-profile installer snapshots wait until both campaigns and reloads end. Partial Destruction01 was intentionally stopped after one normal funding return; no final-adventure completion claimed.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 2 unique maps / 2 visits, last L301, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 4 unique maps / 4 visits, last L31, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Prepared a normal visible RC17 player-review launcher outside the sealed package with a new dedicated profile and audio enabled. Launcher generation passed 14 positive/negative checks and all 33 RC17 payload hashes were independently rechecked. The game was not launched; hands-on review remains pending and must wait for automated campaigns. Temporary slow monitoring recovered; campaign continued into L22 without a recorded error.

@@ -1,0 +1,19 @@
+{
+  "scope": "Durable exact producer/source-code archives for the already-executed partial preservation only; Q6 success verifier was not executed.",
+  "complete": false,
+  "finalAdventureAccepted": false,
+  "files": [
+    {
+      "archive": "Partial-ArchiveProducer.py.gz",
+      "durableProducer": "archive_partial_paladin_destruction01.py",
+      "sha256": "2de0df6a0060e82ac4af56b387710f2dc82b83a0b6b33ed2d18d546d9c817e48",
+      "executedAsProducer": true
+    },
+    {
+      "archive": "Partial-SaveCodecAndUnexecutedSuccessVerifier.py.gz",
+      "durableProducer": "verify_earned_paladin_destruction01.py",
+      "sha256": "84ffda8df6d40a60844fa2d32f7bfdd8c920bc035454a0c32c2fe2e1415a7994",
+      "executedAsProducer": false
+    }
+  ]
+}

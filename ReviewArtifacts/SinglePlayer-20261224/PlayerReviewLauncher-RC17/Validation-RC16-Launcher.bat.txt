@@ -1,0 +1,9 @@
+@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+chcp 65001 >nul
+if not exist "M:\CodexScratch\UnrealAA\SinglePlayer-20261217-RC16\Package-v0.04\Windows\UnrealAA.exe" ( 
+  echo The verified packaged game executable is missing.
+  exit /b 1
+)
+start "" /D "M:\CodexScratch\UnrealAA\SinglePlayer-20261217-RC16\Package-v0.04\Windows" "M:\CodexScratch\UnrealAA\SinglePlayer-20261217-RC16\Package-v0.04\Windows\UnrealAA.exe" "-windowed" "-ResX=1600" "-ResY=1000" "-NoEOS" "-NoZenAutoLaunch" "-ddc=InstalledNoZenLocalFallback" "-UserDir=M:\CodexScratch\UnrealAA\PlayerLauncherValidation-20261224-02\HumanProfile" "-UDPMESSAGING_TRANSPORT_ENABLE=0" "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False" "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False" "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+exit /b %errorlevel%

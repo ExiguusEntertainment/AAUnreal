@@ -1,0 +1,49 @@
+﻿{
+    "passed":  true,
+    "createdUtc":  "2026-12-24T21:23:29.2592997Z",
+    "scope":  "Launcher generation only. No game/native process, installation or human review performed.",
+    "package":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC16/Package-v0.04/Windows",
+    "packageInputsUnchanged":  true,
+    "sourceCommit":  "d36429ddc62a2bd35802c373dcbaa9161638e363",
+    "launcher":  "M:\\CodexScratch\\UnrealAA\\PlayerLauncherValidation-20261224-02\\Play-Normal-Review.bat",
+    "metadata":  "M:\\CodexScratch\\UnrealAA\\PlayerLauncherValidation-20261224-02\\Play-Normal-Review.bat.json",
+    "humanProfileCreated":  false,
+    "caseCount":  14,
+    "cases":  [
+                  "Visible normal Shipping batch, default audio, exact dimensions, sidecar hashes and fresh uncreated human profile",
+                  "Exclusive existing-output refusal",
+                  "Output inside sealed payload refused",
+                  "UserDir inside sealed payload refused",
+                  "Quote in output refused",
+                  "Percent in output refused",
+                  "Unreal command-line text in profile refused",
+                  "Newline in UserDir refused",
+                  "Primary-save root refused",
+                  "Automation profile namespace refused",
+                  "Launcher may not create its own profile tree",
+                  "Existing profile refused",
+                  "Non-Shipping metadata refused",
+                  "Rehearsal metadata refused"
+              ],
+    "inputFingerprints":  {
+                              "value":  [
+                                            {
+                                                "relative":  "ReleaseBuild.json",
+                                                "sha256":  "778E29F0B33C3531D9D855CB5418789CD1F4450E7C0C577F6B25845D89BA381B"
+                                            },
+                                            {
+                                                "relative":  "SHA256SUMS.txt",
+                                                "sha256":  "0E20DAB0EE98D870C2AD3919E4C5CE8652CEF508EC00E772591B2E76BF64E089"
+                                            },
+                                            {
+                                                "relative":  "UnrealAA.exe",
+                                                "sha256":  "6E37830D82FA4FAF834C8447D91EB03EB7CADEE61217676D9D9786093F318448"
+                                            },
+                                            {
+                                                "relative":  "UnrealAA/Binaries/Win64/UnrealAA-Win64-Shipping.exe",
+                                                "sha256":  "915140E7ED4194F581FF7BEF00A873070802934EFB1E12564D5E50993B054D79"
+                                            }
+                                        ],
+                              "Count":  4
+                          }
+}
