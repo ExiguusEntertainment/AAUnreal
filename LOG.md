@@ -2037,3 +2037,35 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-24 - Prepared a normal visible RC17 player-review launcher outside the sealed package with a new dedicated profile and audio enabled. Launcher generation passed 14 positive/negative checks and all 33 RC17 payload hashes were independently rechecked. The game was not launched; hands-on review remains pending and must wait for automated campaigns. Temporary slow monitoring recovered; campaign continued into L22 without a recorded error.
 
 2026-12-24 - RC17 Shipping package and installer passed all 33 payload hashes and exact file set, source a8145734846a7fffd3731b64a8c2b8ced421eb87. Installer bytes 421063547, SHA256 723eac7df0f9491140f7c878dcd25ea5bf8c2643263fb7569eee3f1e344e438e; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 7 unique maps / 7 visits, last L20, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 8 unique maps / 8 visits, last L60, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 8 unique maps / 10 visits, last L20, 2 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 8 unique maps / 11 visits, last L60, 2 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 8 unique maps / 13 visits, last L20, 3 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 8 unique maps / 14 visits, last L60, 3 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 10 unique maps / 16 visits, last L65, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 12 unique maps / 18 visits, last L151, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 14 unique maps / 20 visits, last L153, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 18 unique maps / 24 visits, last L12, 5 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 18 unique maps / 24 visits, last L12, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 21 unique maps / 27 visits, last L41, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 23 unique maps / 29 visits, last L74, 7 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-08: 24 unique maps / 30 visits, last L73, 7 successful returns, 1 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - RC17 fresh Paladin08 failed on L73 point 79 after quests 0-4 and 24 unique maps; native exit code 0 is not acceptance. One observed defeat and an incomplete telemetry-history collection (sharing read error) are preserved. Independent audits identify airborne flight/door/walk gaps in shared L73 survival admission; Fly already had its own potion branch. Extending only controller admission to all named L73 actions, retaining owned supplies/runes, thresholds, visible shooter/radius, source spell chances/costs and natural FlightEnded grounding. Editor80 compile active; scoped actual08 checkpoint verification must precede any new frozen candidate/full fresh pair. No final campaign, installer or human acceptance claimed.
+
+2026-12-24 - Preserved failed RC17 Paladin08 independently: all 62 profile files plus exact invocation/exit, package identity and 1095 sampled observations archived, with sharing-error and unobserved lethal-owner limits explicit. Progress collector now uses shared file reads and five bounded retries; actual concurrent-writer, partial-write and persistent-failure checks pass without a game. Persistent errors still make collection incomplete. Editor81 including narrow airborne admission markers compiles; full regression is active before the actual08 earlier-checkpoint diagnostic.

@@ -1,0 +1,29 @@
+﻿{
+    "passed":  true,
+    "scope":  "Actual production script block exercised against independent concurrent writer handles; no native game, campaign, installer or semantic acceptance.",
+    "runner":  "F:\\lshields\\UnrealAA\\UnrealAA\\scripts\\verify_native_campaign.ps1",
+    "runnerSha256":  "573D60D15CCA7764883D84B5CA411D2042C7961C401133CCD965311B35B94D78",
+    "checks":  [
+                   "Actual runner PowerShell syntax is valid.",
+                   "Exactly one actual production collector script block is extracted without executing the runner.",
+                   "Independent writer holds a flushed valid snapshot open for writing with FileShare.Read.",
+                   "Old ReadAllText demonstrably encounters Windows sharing violation while the writer handle remains open.",
+                   "Production shared reader collects exactly one actual snapshot despite the open writer.",
+                   "An unchanged native snapshot is not duplicated.",
+                   "Compaction preserves the original UTC spelling and string contents.",
+                   "Held writer closes normally without a leaked handle.",
+                   "Concurrent writer exposes a deliberately incomplete JSON snapshot.",
+                   "Bounded retries reject partial JSON, then collect only the completed actual snapshot.",
+                   "Partial reads create no invented history rows.",
+                   "Partial writer finishes normally without a leaked handle.",
+                   "Exhausted partial-write retries retain an explicit diagnostic error and zero collected snapshots.",
+                   "Persistent invalid input returns within a bound and leaves history empty.",
+                   "A later valid sample is collected without erasing an earlier exhausted-retry diagnostic.",
+                   "The unchanged exit-record completeness gate remains false after a persistent collection failure.",
+                   "A not-yet-created native snapshot produces neither a fabricated sample nor a false collection completion."
+               ],
+    "transientPartialReads":  1,
+    "persistentFailureDiagnosticPreserved":  true,
+    "nativeGameLaunched":  false,
+    "verifiedUtc":  "2026-12-24T22:11:10.1788511Z"
+}

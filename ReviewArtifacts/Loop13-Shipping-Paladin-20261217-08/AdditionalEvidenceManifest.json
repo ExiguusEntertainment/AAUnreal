@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "primaryFailureSummarySha256": "b6e9a4ff564e73382dfbafeeb0acd47c51b36b6ec890caf843ea1243622eca19",
+  "producerSha256": "fc4c6b241cf1df017521c2f011fa5a971a658c1eaab927447e2aa59728ee0b7d",
+  "files": [
+    {
+      "source": "ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-08\\ResourceAuraAudit.json",
+      "archive": "ResourceAuraAudit.json.gz",
+      "bytes": 14022,
+      "sha256": "0ed843ef48729ba665b3add67f26016753e82677e728a834852b36a55f43857c",
+      "archiveSha256": "22d670d590059d13893d5d98e74f79adf11445808b5386e6cd43f73a8bdc82b0"
+    },
+    {
+      "source": "Saved\\Logs\\Loop13-Shipping-Paladin-20261217-08-Campaign.log.stdout",
+      "archive": "Runtime.stdout.gz",
+      "bytes": 497,
+      "sha256": "c66b15a41477141ad1c2ba1ad654bef6b8e9837bb3d2da21f3ba7a180778ec9a",
+      "archiveSha256": "9f9f79a2587b8b339dc467825868521e5f156bc3c9f2887613066d92392fb918"
+    },
+    {
+      "source": "Saved\\Logs\\Loop13-Shipping-Paladin-20261217-08-Campaign.log.stderr",
+      "archive": "Runtime.stderr.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    }
+  ],
+  "primarySummaryUnchanged": true
+}
