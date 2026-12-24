@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "tests": 429,
+  "sourceSnapshotSha256": "790487a9286aa893303b75efb87f0b41c4b1c5aa0b06326b2520fc2faebb6f04",
+  "sourceAndModulesUnchanged": true,
+  "historicalClassEvidenceRestored": true,
+  "scope": "Native WAD regressions only; no fresh Shipping campaign or installer acceptance.",
+  "archives": [
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\SinglePlayer-20261217-AirborneTransitRegression01.log",
+      "sha256": "f50d788e23cbc6bed763686c0d59d719f33ea564fcbfe305188359a8b5192fed",
+      "archive": "SinglePlayer-20261217-AirborneTransitRegression01.log.gz",
+      "archiveSha256": "c01c0b716445ab9f9eff45b736fd209be05c57380eab2da45ccba6ea12ad4716"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\SinglePlayer-20261224-Editor81.log",
+      "sha256": "d9015c91ef63a9269ab674a8e039b464af021346c60b5ca17b3899784cc184d9",
+      "archive": "SinglePlayer-20261224-Editor81.log.gz",
+      "archiveSha256": "0451af787eb761206f3d873f8865acd976916338404659839cdcfc5435f0d32e"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\archive_airborne_transit_regression01.py",
+      "sha256": "cfe4896f7be84e3c564bc778abaf577bc82bc15e49a06aa59619c1e562e18229",
+      "archive": "archive_airborne_transit_regression01.py.gz",
+      "archiveSha256": "009ffdd80f329d7c06460a36a7d582c8871d2e203ec0174d901959fa9698c6d7"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\snapshot_single_player_source.py",
+      "sha256": "9cdb79ec522d30e03608e8a5aede1c56f62bc83e1632603e8c5263cc9ba306fa",
+      "archive": "snapshot_single_player_source.py.gz",
+      "archiveSha256": "adf27fa5a8918a2ac0370783ce96cdcafe3ea0bed5dc62f69d13750a8bcfb7ee"
+    }
+  ]
+}

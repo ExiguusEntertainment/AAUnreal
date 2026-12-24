@@ -1,0 +1,525 @@
+{
+    "pid":  11404,
+    "startedUtc":  "2026-12-24T22:17:45.0218430Z",
+    "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedPaladinL73Transit01-ShippingRehearsal",
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "/Game/Maps/L73?WadLoad=NativeWadL73PotionsReview",
+                      "-game",
+                      "-unattended",
+                      "-NoEOS",
+                      "-nosound",
+                      "-NoZenAutoLaunch",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-benchmark",
+                      "-UseFixedTimeStep",
+                      "-FPS=60",
+                      "-ResX=640",
+                      "-ResY=400",
+                      "-nullrhi",
+                      "-WadReviewLogicalCampaignViewport",
+                      "-WadReviewLogicalTownViewport",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedPaladinL73Transit01-ShippingRehearsal",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/Saved/Logs/SinglePlayer-20261217-EarnedPaladinL73Transit01.log",
+                      "-TestExit=Native WAD port review finished",
+                      "-ExecCmds=t.MaxFPS 0,AA.ExportNativeWadPortReview campaignl73chain F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/EarnedPaladinL73Transit01/Review.png 512",
+                      "-WadReviewNamedTactics",
+                      "-WadReviewProgress",
+                      "-WadReviewPaladin",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "originalSaveHashes":  [
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL10Review.sav",
+                                   "Hash":  "2a3d7d79434ae15157759e97bbe8a9d06c984213674c924d495d802b1e6e585d",
+                                   "Bytes":  1712063
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL12Review.sav",
+                                   "Hash":  "bb9f50f3af04169e439b18e9cce7ba39db143dd28c4929dd0c8479be01f4d3bf",
+                                   "Bytes":  1791407
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL151Review.sav",
+                                   "Hash":  "f190dc4c958e8b932ad3db680c07c63e2febcabb3ff55e0aca9973605e8f154c",
+                                   "Bytes":  1026257
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL152Review.sav",
+                                   "Hash":  "155a8b1336a2058c6bbbcea37b3a090777c0d4116ea250dc4262ab8cc9b3131b",
+                                   "Bytes":  1072160
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL153Review.sav",
+                                   "Hash":  "bfcba98826f8dc4e9ef8732ef118a61fa36a0ccee30270d2a07c7100e00ea72e",
+                                   "Bytes":  1127079
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL20RestedReview.sav",
+                                   "Hash":  "439617749d0252c9e2c6689a3a14bb5759839ae5f0d7711c5eec9ff90e9ef7ee",
+                                   "Bytes":  691270
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL20ReturnReview.sav",
+                                   "Hash":  "a51895d2fd79c67b25f30d4b1a938ffdd57f6142f4958f64449db2d2903f21b9",
+                                   "Bytes":  693537
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL20Review.sav",
+                                   "Hash":  "6149b90fe3f398b90b7f8c42807182cc8a7010eb17b522003ad6bc212107922b",
+                                   "Bytes":  691300
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL231Review.sav",
+                                   "Hash":  "3cc70d01c7a6309de9e4b410d1d5b5e2976c7f6832028f8e37a3fee32f197736",
+                                   "Bytes":  1555718
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL25Review.sav",
+                                   "Hash":  "d6837bf5d4426c2c222d3c8002967f9ef09083b64e3a38a40065af6b38ef699d",
+                                   "Bytes":  651881
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL34ReturnReview.sav",
+                                   "Hash":  "bd5d146c729d3596b8cf88a75e21ee388d8baa8bc716d5ab390c6bec8cb11b11",
+                                   "Bytes":  982529
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL34Review.sav",
+                                   "Hash":  "2d93ff149c3228e64827afa38564266ea9498143afa3ef8ec4c07afb31dec4f2",
+                                   "Bytes":  979479
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL41Review.sav",
+                                   "Hash":  "167d8397e982419bd73b7614baeb6d35d9394de847259614d65441aa140652f9",
+                                   "Bytes":  2324641
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL44Review.sav",
+                                   "Hash":  "0064fbdd43c2cd05084f1f9e8aa454826c4d9d29b0ff83f62353b8595c733d69",
+                                   "Bytes":  2426010
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL51Review.sav",
+                                   "Hash":  "37e34a8f7a070ff6ab4d9d2fb129e58cd0c98a1f7b06c100a6d3d29ce63ba34f",
+                                   "Bytes":  2177619
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL52Review.sav",
+                                   "Hash":  "a557fb7b81e2a699c9a2b3f0bdbe14dd136ccaeee78dbb8c9dd17807bf1aaec4",
+                                   "Bytes":  2238156
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+                                   "Hash":  "da44525a5d0e5991b4b365c1701adadf45000e2d98c6e59fa3554c80489a05df",
+                                   "Bytes":  754046
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL60Review.sav",
+                                   "Hash":  "62dea32dcb00f0815c608ce4eb8d33b43cf1617718a2023a1ccc9b3a056002e5",
+                                   "Bytes":  753997
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL64RestedReview.sav",
+                                   "Hash":  "b4a9d1ecd1a8ba0b7653c8af7ecc88b46ee537c64a94e46d9ca17faf144dcef8",
+                                   "Bytes":  827953
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL64Review.sav",
+                                   "Hash":  "e8f328f03111a8692a2b6043de1fd07673c21e8409e57d699aaeb5cbd8095be5",
+                                   "Bytes":  827919
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL65Review.sav",
+                                   "Hash":  "080df47cb92221b873c5329a8d39ce55f9a6d0529c9796403a60f2604415f254",
+                                   "Bytes":  899235
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL73Review.sav",
+                                   "Hash":  "3871b8bb6a2a23f6695187bac5282b70eb173f77c9630840bc64bdddc732b256",
+                                   "Bytes":  2869312
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL74Review.sav",
+                                   "Hash":  "48ff935c6995e53b7991ed0992842688979f2d080bb72695d051262af77769e2",
+                                   "Bytes":  2790903
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL75Review.sav",
+                                   "Hash":  "7fd764b467ce53c46e726f8f0b8a8826ac58f100af10c29ddad759b462ca4136",
+                                   "Bytes":  1636697
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignTown0Review.sav",
+                                   "Hash":  "103a192d170c057a1f681dc0a68b97039e5f27df9ade2193a01ca9eba4bb833f",
+                                   "Bytes":  240617
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+                                   "Hash":  "bfddf5c59099f3a8c16a564e1028fd85934a58357bac85ee26ac02162c7661f2",
+                                   "Bytes":  378913
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignTown2Review.sav",
+                                   "Hash":  "631ef4b9f57567672bda75c0f51a699ff221b373b66efd42f2d9f4b21c2b84a0",
+                                   "Bytes":  750670
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignTown3Review.sav",
+                                   "Hash":  "b1c991100f73958bee32917dc43cb0cd213c3eb4945e5836deabc0579beaaf2d",
+                                   "Bytes":  1054342
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignTown4Review.sav",
+                                   "Hash":  "b01be704ee75410c5acd481ff4d2ce065a05d699390f918c16301b5bf1630580",
+                                   "Bytes":  1374570
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+                                   "Hash":  "12021c386aa4a49efde35314a4f3d1d5022b0c8bde7c663b96eb13a49bf541cb",
+                                   "Bytes":  2870880
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+                                   "Hash":  "bc337a7f8298e986e390474d8037c4fba7ce7318dd6cd631887aa5ebc2762d40",
+                                   "Bytes":  2968
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+                                   "Hash":  "e81e8b02f79d25c4ce1149808853e3a038a7e263630e4d334cf300e3f9c5668b",
+                                   "Bytes":  67604
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadDoorReview.sav",
+                                   "Hash":  "ed75d754ab74c4b943325fbfab893fbbe613a51512905a8a45fcd1c49adb24fa",
+                                   "Bytes":  178959
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadFreshCampaignTown0.sav",
+                                   "Hash":  "462cb55b51f49d6340e77019c81c2bce32a18a5cb2bc89f83e01ba2396ecff3d",
+                                   "Bytes":  240659
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadL34CornerApproachReview.sav",
+                                   "Hash":  "5c2c98d96799077c8c517d36f95d2ab26ee0f420590edfa93bbbca2cc4e9bebc",
+                                   "Bytes":  982195
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadL73AllPotionsReview.sav",
+                                   "Hash":  "12021c386aa4a49efde35314a4f3d1d5022b0c8bde7c663b96eb13a49bf541cb",
+                                   "Bytes":  2870880
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadL73PotionsReview.sav",
+                                   "Hash":  "ca4f7699dcabb68076833e46183b3a8da3ba037b587067a962f10dd149fe3bb1",
+                                   "Bytes":  2870935
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+                                   "Hash":  "b1ddee0cbc58dd341ad8c2e23d19ce60e84b85739bf980fd3b5996599c769c6b",
+                                   "Bytes":  242579
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+                                   "Hash":  "174d500f41208b6a5b499e7b95d35adff943062ff20e9005ed206a15e91ab63c",
+                                   "Bytes":  232967
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+                                   "Hash":  "5c2ab0f4c785fef2b85f2e5720f69f9316047780b9cebeb50d48cbcd40e05f32",
+                                   "Bytes":  178567
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL531Review.sav",
+                                   "Hash":  "d694a654ff6ca12ee16518730aa623264fa22794cf367b0dd0237684116535d1",
+                                   "Bytes":  129146
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadPaladinL22JugurthaApproach.sav",
+                                   "Hash":  "2be9c65b7ff4c8e9c26803e25c990d6afec9a35da630c0318fc7060896b306b4",
+                                   "Bytes":  240626
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadPaladinL31SupplyEntrance.sav",
+                                   "Hash":  "502a3bc508f00746a03163a0b02afca8bd54a5590f4f34bd74930b0f4c4f06ad",
+                                   "Bytes":  180488
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadPaladinL41LiftApproachReview.sav",
+                                   "Hash":  "53a7c65478f584654e2b399ff3d3e0f97f842c268dbd380c707c6c94e9cf1c4e",
+                                   "Bytes":  2327669
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadPaladinL41LiftReadyReview.sav",
+                                   "Hash":  "dce5fc588013831ae3d51f231253d3fb06e83198836bcdd82853008ae6e21a06",
+                                   "Bytes":  2327696
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadPaladinL531Arrival.sav",
+                                   "Hash":  "7018208eee178918ede9b12ee9407776b0b8a5f87324fb54ce04db4bfc99fab2",
+                                   "Bytes":  129093
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0001.sav",
+                                   "Hash":  "3962e4d16d29423ebf88fd0fd2f165d4042d2f000e890c7c1e3a3ade646f5d69",
+                                   "Bytes":  178567
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0002.sav",
+                                   "Hash":  "be6c02f6de050c337d540fe498c1abd671015309ea4c5c522a82d8cf6ad1f2af",
+                                   "Bytes":  180488
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0003.sav",
+                                   "Hash":  "5be4fed064cbfd35c38a64543c3cc3de37badea1a4a70ec86f98243f18f625c5",
+                                   "Bytes":  242108
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0004.sav",
+                                   "Hash":  "a0b097a02f2cf349c4ca9669fcea14159ea1f3f7c2edd6d7e73d0abc675a8ed2",
+                                   "Bytes":  242902
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0005.sav",
+                                   "Hash":  "d96e792129690a9196c54676af5ccd61ef8d21d45c2af22b01d4efcd2fb88ea2",
+                                   "Bytes":  547902
+                               },
+                               {
+                                   "Path":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0006.sav",
+                                   "Hash":  "9b3760258e37a11c71a7c663d3a9fe19397b03c1512fc741c88c3867b7f10803",
+                                   "Bytes":  612058
+                               }
+                           ],
+    "clonedSaveHashes":  [
+                             {
+                                 "Name":  "NativeWadCampaignL10Review.sav",
+                                 "Hash":  "2a3d7d79434ae15157759e97bbe8a9d06c984213674c924d495d802b1e6e585d"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL12Review.sav",
+                                 "Hash":  "bb9f50f3af04169e439b18e9cce7ba39db143dd28c4929dd0c8479be01f4d3bf"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL151Review.sav",
+                                 "Hash":  "f190dc4c958e8b932ad3db680c07c63e2febcabb3ff55e0aca9973605e8f154c"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL152Review.sav",
+                                 "Hash":  "155a8b1336a2058c6bbbcea37b3a090777c0d4116ea250dc4262ab8cc9b3131b"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL153Review.sav",
+                                 "Hash":  "bfcba98826f8dc4e9ef8732ef118a61fa36a0ccee30270d2a07c7100e00ea72e"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL20RestedReview.sav",
+                                 "Hash":  "439617749d0252c9e2c6689a3a14bb5759839ae5f0d7711c5eec9ff90e9ef7ee"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL20ReturnReview.sav",
+                                 "Hash":  "a51895d2fd79c67b25f30d4b1a938ffdd57f6142f4958f64449db2d2903f21b9"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL20Review.sav",
+                                 "Hash":  "6149b90fe3f398b90b7f8c42807182cc8a7010eb17b522003ad6bc212107922b"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL231Review.sav",
+                                 "Hash":  "3cc70d01c7a6309de9e4b410d1d5b5e2976c7f6832028f8e37a3fee32f197736"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL25Review.sav",
+                                 "Hash":  "d6837bf5d4426c2c222d3c8002967f9ef09083b64e3a38a40065af6b38ef699d"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL34ReturnReview.sav",
+                                 "Hash":  "bd5d146c729d3596b8cf88a75e21ee388d8baa8bc716d5ab390c6bec8cb11b11"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL34Review.sav",
+                                 "Hash":  "2d93ff149c3228e64827afa38564266ea9498143afa3ef8ec4c07afb31dec4f2"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL41Review.sav",
+                                 "Hash":  "167d8397e982419bd73b7614baeb6d35d9394de847259614d65441aa140652f9"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL44Review.sav",
+                                 "Hash":  "0064fbdd43c2cd05084f1f9e8aa454826c4d9d29b0ff83f62353b8595c733d69"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL51Review.sav",
+                                 "Hash":  "37e34a8f7a070ff6ab4d9d2fb129e58cd0c98a1f7b06c100a6d3d29ce63ba34f"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL52Review.sav",
+                                 "Hash":  "a557fb7b81e2a699c9a2b3f0bdbe14dd136ccaeee78dbb8c9dd17807bf1aaec4"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL60ReadyReview.sav",
+                                 "Hash":  "da44525a5d0e5991b4b365c1701adadf45000e2d98c6e59fa3554c80489a05df"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL60Review.sav",
+                                 "Hash":  "62dea32dcb00f0815c608ce4eb8d33b43cf1617718a2023a1ccc9b3a056002e5"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL64RestedReview.sav",
+                                 "Hash":  "b4a9d1ecd1a8ba0b7653c8af7ecc88b46ee537c64a94e46d9ca17faf144dcef8"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL64Review.sav",
+                                 "Hash":  "e8f328f03111a8692a2b6043de1fd07673c21e8409e57d699aaeb5cbd8095be5"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL65Review.sav",
+                                 "Hash":  "080df47cb92221b873c5329a8d39ce55f9a6d0529c9796403a60f2604415f254"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL73Review.sav",
+                                 "Hash":  "3871b8bb6a2a23f6695187bac5282b70eb173f77c9630840bc64bdddc732b256"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL74Review.sav",
+                                 "Hash":  "48ff935c6995e53b7991ed0992842688979f2d080bb72695d051262af77769e2"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignL75Review.sav",
+                                 "Hash":  "7fd764b467ce53c46e726f8f0b8a8826ac58f100af10c29ddad759b462ca4136"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignTown0Review.sav",
+                                 "Hash":  "103a192d170c057a1f681dc0a68b97039e5f27df9ade2193a01ca9eba4bb833f"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignTown1Review.sav",
+                                 "Hash":  "bfddf5c59099f3a8c16a564e1028fd85934a58357bac85ee26ac02162c7661f2"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignTown2Review.sav",
+                                 "Hash":  "631ef4b9f57567672bda75c0f51a699ff221b373b66efd42f2d9f4b21c2b84a0"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignTown3Review.sav",
+                                 "Hash":  "b1c991100f73958bee32917dc43cb0cd213c3eb4945e5836deabc0579beaaf2d"
+                             },
+                             {
+                                 "Name":  "NativeWadCampaignTown4Review.sav",
+                                 "Hash":  "b01be704ee75410c5acd481ff4d2ce065a05d699390f918c16301b5bf1630580"
+                             },
+                             {
+                                 "Name":  "NativeWadCharacter0.sav",
+                                 "Hash":  "12021c386aa4a49efde35314a4f3d1d5022b0c8bde7c663b96eb13a49bf541cb"
+                             },
+                             {
+                                 "Name":  "NativeWadCharacterRoster.sav",
+                                 "Hash":  "bc337a7f8298e986e390474d8037c4fba7ce7318dd6cd631887aa5ebc2762d40"
+                             },
+                             {
+                                 "Name":  "NativeWadCheckpointReview.sav",
+                                 "Hash":  "e81e8b02f79d25c4ce1149808853e3a038a7e263630e4d334cf300e3f9c5668b"
+                             },
+                             {
+                                 "Name":  "NativeWadDoorReview.sav",
+                                 "Hash":  "ed75d754ab74c4b943325fbfab893fbbe613a51512905a8a45fcd1c49adb24fa"
+                             },
+                             {
+                                 "Name":  "NativeWadFreshCampaignTown0.sav",
+                                 "Hash":  "462cb55b51f49d6340e77019c81c2bce32a18a5cb2bc89f83e01ba2396ecff3d"
+                             },
+                             {
+                                 "Name":  "NativeWadL34CornerApproachReview.sav",
+                                 "Hash":  "5c2c98d96799077c8c517d36f95d2ab26ee0f420590edfa93bbbca2cc4e9bebc"
+                             },
+                             {
+                                 "Name":  "NativeWadL73AllPotionsReview.sav",
+                                 "Hash":  "12021c386aa4a49efde35314a4f3d1d5022b0c8bde7c663b96eb13a49bf541cb"
+                             },
+                             {
+                                 "Name":  "NativeWadL73PotionsReview.sav",
+                                 "Hash":  "ca4f7699dcabb68076833e46183b3a8da3ba037b587067a962f10dd149fe3bb1"
+                             },
+                             {
+                                 "Name":  "NativeWadNamedL22JournalReview.sav",
+                                 "Hash":  "b1ddee0cbc58dd341ad8c2e23d19ce60e84b85739bf980fd3b5996599c769c6b"
+                             },
+                             {
+                                 "Name":  "NativeWadNamedL22Review.sav",
+                                 "Hash":  "174d500f41208b6a5b499e7b95d35adff943062ff20e9005ed206a15e91ab63c"
+                             },
+                             {
+                                 "Name":  "NativeWadNamedL31Review.sav",
+                                 "Hash":  "5c2ab0f4c785fef2b85f2e5720f69f9316047780b9cebeb50d48cbcd40e05f32"
+                             },
+                             {
+                                 "Name":  "NativeWadNamedL531Review.sav",
+                                 "Hash":  "d694a654ff6ca12ee16518730aa623264fa22794cf367b0dd0237684116535d1"
+                             },
+                             {
+                                 "Name":  "NativeWadPaladinL22JugurthaApproach.sav",
+                                 "Hash":  "2be9c65b7ff4c8e9c26803e25c990d6afec9a35da630c0318fc7060896b306b4"
+                             },
+                             {
+                                 "Name":  "NativeWadPaladinL31SupplyEntrance.sav",
+                                 "Hash":  "502a3bc508f00746a03163a0b02afca8bd54a5590f4f34bd74930b0f4c4f06ad"
+                             },
+                             {
+                                 "Name":  "NativeWadPaladinL41LiftApproachReview.sav",
+                                 "Hash":  "53a7c65478f584654e2b399ff3d3e0f97f842c268dbd380c707c6c94e9cf1c4e"
+                             },
+                             {
+                                 "Name":  "NativeWadPaladinL41LiftReadyReview.sav",
+                                 "Hash":  "dce5fc588013831ae3d51f231253d3fb06e83198836bcdd82853008ae6e21a06"
+                             },
+                             {
+                                 "Name":  "NativeWadPaladinL531Arrival.sav",
+                                 "Hash":  "7018208eee178918ede9b12ee9407776b0b8a5f87324fb54ce04db4bfc99fab2"
+                             },
+                             {
+                                 "Name":  "NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0001.sav",
+                                 "Hash":  "3962e4d16d29423ebf88fd0fd2f165d4042d2f000e890c7c1e3a3ade646f5d69"
+                             },
+                             {
+                                 "Name":  "NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0002.sav",
+                                 "Hash":  "be6c02f6de050c337d540fe498c1abd671015309ea4c5c522a82d8cf6ad1f2af"
+                             },
+                             {
+                                 "Name":  "NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0003.sav",
+                                 "Hash":  "5be4fed064cbfd35c38a64543c3cc3de37badea1a4a70ec86f98243f18f625c5"
+                             },
+                             {
+                                 "Name":  "NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0004.sav",
+                                 "Hash":  "a0b097a02f2cf349c4ca9669fcea14159ea1f3f7c2edd6d7e73d0abc675a8ed2"
+                             },
+                             {
+                                 "Name":  "NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0005.sav",
+                                 "Hash":  "d96e792129690a9196c54676af5ccd61ef8d21d45c2af22b01d4efcd2fb88ea2"
+                             },
+                             {
+                                 "Name":  "NativeWadProgress_D0735D3C41A6329A7B59B7A8E3856B51_0006.sav",
+                                 "Hash":  "9b3760258e37a11c71a7c663d3a9fe19397b03c1512fc741c88c3867b7f10803"
+                             }
+                         ],
+    "loadedAlias":  "NativeWadL73PotionsReview",
+    "loadedAliasInitialSha256":  "ca4f7699dcabb68076833e46183b3a8da3ba037b587067a962f10dd149fe3bb1",
+    "scope":  "Bounded actual Paladin08 earned Potions checkpoint transit through L73/L72 and normal Q5 return; not fresh or whole Q5 campaign acceptance.",
+    "logical":  true,
+    "sourceCommit":  "e3d5e61746b4b84fb6f1d2625313683f24c3b37b",
+    "snapshotHead":  "d79eb5522beecafd28979049a7cf71ace247817c",
+    "sourceSnapshot":  "F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/Editor81-SourceInputs.json",
+    "sourceSnapshotSha256":  "790487a9286aa893303b75efb87f0b41c4b1c5aa0b06326b2520fc2faebb6f04",
+    "moduleSha256":  "06c875fe7e551c496a713be436f77b1600d7ed3ab9999ba3647d2c2b3b13cfcc",
+    "declaredEditorBuild":  "Editor81",
+    "executableSha256":  "aa27ca8afea076e7310535c8a50d9f7589a2e011175e8ae1b73dff8766f53007",
+    "runnerSha256":  "362786d001cf1b233d29f8c18f02e3262cc4736663648b9170a01f0580ce4ab6",
+    "sourceProfile":  "Loop13-Shipping-Paladin-20261217-08ShippingRehearsalProfile",
+    "sourceFailedReportSha256":  "2582238ee6b1c8bad5917dbf2092ad3e48b3e15392b968bff4c2f74658ae641f",
+    "sourceOriginInvocationSha256":  "a29425f91bbc2995a7beef809471d173d60d20ff5933f76916e44462c304fe30",
+    "sourcePackageCommit":  "a8145734846a7fffd3731b64a8c2b8ced421eb87",
+    "wallTimeoutMinutes":  20,
+    "injectedResources":  false
+}

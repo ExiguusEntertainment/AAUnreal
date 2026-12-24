@@ -2623,6 +2623,8 @@ namespace
         TWeakObjectPtr<UWorld> L60LavaRetryWorld;
         int32 L60LavaRetryPoint = INDEX_NONE;
         double L60LavaRetryLogAt = 0.0;
+        bool bL73AirborneWardAdmissionLogged = false;
+        bool bL73AirborneHealingAdmissionLogged = false;
         double L73DoorProbeAt = 0.0;
         int32 L52PendingGateGuard = INDEX_NONE;
         int32 L52GateReplays = 0;
@@ -8171,19 +8173,17 @@ namespace
             return false;
         }
 
-        bool IsL73SurvivalPosition(ANativeWadPlayer& Player) const
+        bool IsL73SurvivalRoute() const
         {
-            if (!bNamedCampaign || !CampaignRoute || CampaignRoute->Map!=73) { return false; }
-            const bool FlightExpiryWait=CampaignRoute->Actions.IsValidIndex(NextPoint)
-                && CampaignRoute->Actions[NextPoint].Action==ECampaignAction::FlightEnded;
-            // The expiry wait still exposes an airborne player to missiles.
-            // Use owned supplies/runes normally without changing flight or landing.
-            return FlightExpiryWait || (!Player.CanFly() && Player.GetCharacterMovement()->IsMovingOnGround());
+            // The plate-wing flight and its return doors expose the player
+            // before FlightEnded too. Keep normal owned healing/protection
+            // available throughout L73 without changing flight or landing.
+            return bNamedCampaign && CampaignRoute && CampaignRoute->Map==73;
         }
 
         bool NeedsL73SpiritShield(ANativeWadPlayer& Player) const
         {
-            if (!IsL73SurvivalPosition(Player)
+            if (!IsL73SurvivalRoute()
                 || NativeWadRules::SchoolForClass(Player.GetCharacterClass()) != NativeWadRules::ESpellSchool::Cleric
                 || !Player.HasRune(7) || !Player.HasRune(8) || !Player.HasRune(9)
                 || (Player.GetStatusPower(NativeWadRules::PiercingResistStatus) > 0
@@ -8714,6 +8714,15 @@ namespace
             const FString Runes=Player.GetRunes();
             const bool Preparing=!Runes.IsEmpty()&&Pattern.StartsWith(Runes);
             if(Player.GetMana()<=1000||(!Preparing&&Player.GetMana()<=1075)){return false;}
+            if (Piercing && Player.CanFly() && CampaignRoute->Actions.IsValidIndex(NextPoint)
+                && CampaignRoute->Actions[NextPoint].Action != ECampaignAction::FlightEnded
+                && !bL73AirborneWardAdmissionLogged)
+            {
+                bL73AirborneWardAdmissionLogged = true;
+                UE_LOG(LogTemp, Display, TEXT("L73 airborne transit admits owned Spirit Shield input at point %d: HP %d, mana %d, piercing power %d, ward remaining %.3f."),
+                    NextPoint, Player.GetHealth(), Player.GetMana(), Player.GetStatusPower(NativeWadRules::PiercingResistStatus),
+                    Player.GetOwnedEffectRemaining(TEXT("spell:97")));
+            }
             // Use the actually collected advanced runes through ordinary
             // keypad/cast inputs. The native spell pays and rolls normally.
             ClearCampaignCombatMovement(Player);Stop(Player);
@@ -11755,12 +11764,19 @@ namespace
             const bool bTimedGateWindow=CrusherRetreat||(Step.Label&&(FCString::Strcmp(Step.Label,TEXT("L41 timed gate sprint"))==0
                 ||FCString::Strcmp(Step.Label,TEXT("L52 timed gate crossing"))==0
                 ||FCString::Strcmp(Step.Label,TEXT("L44 timed gate crossing"))==0));
-            if (IsL73SurvivalPosition(Player)
+            if (IsL73SurvivalRoute()
                 && Player.GetHealth() < FMath::Min(2300, Player.GetMaxHealth() * 3 / 4))
             {
                 const int32 Supply = Player.GetItemCount(GreaterHealingPotion) > 0 ? GreaterHealingPotion : HealingPotion;
                 if (Player.GetItemCount(Supply) > 0)
                 {
+                    if (Player.CanFly() && Step.Action != ECampaignAction::FlightEnded
+                        && !bL73AirborneHealingAdmissionLogged)
+                    {
+                        bL73AirborneHealingAdmissionLogged = true;
+                        UE_LOG(LogTemp, Display, TEXT("L73 airborne transit admits owned healing input at point %d: HP %d, mana %d, supply %d, carried %d."),
+                            NextPoint, Player.GetHealth(), Player.GetMana(), Supply, Player.GetItemCount(Supply));
+                    }
                     ClearCampaignCombatMovement(Player); Stop(Player);
                     if (Player.GetReadyItem() != Supply || Player.IsInventoryOpen()) { ReadyCampaignItem(Player, Supply); }
                     else { Press(Player, EKeys::LeftControl); }

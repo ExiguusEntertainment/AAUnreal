@@ -1,0 +1,13 @@
+﻿{
+    "scope":  "Exact helper and verifier used for accepted earned diagnostic; no fresh campaign claim",
+    "files":  [
+                  {
+                      "file":  "run_earned_paladin_l73_transit01.ps1",
+                      "sha256":  "362786d001cf1b233d29f8c18f02e3262cc4736663648b9170a01f0580ce4ab6"
+                  },
+                  {
+                      "file":  "verify_earned_paladin_l73_transit01.py",
+                      "sha256":  "c86180e4cfaeea1c2827af2004f69d525f1b27958a37f90e51a2f596edae47c3"
+                  }
+              ]
+}
