@@ -1,0 +1,92 @@
+{
+	"schema": 1,
+	"scope": "Opt-in review telemetry only; no screenshot, rendered completion, grants, reset or automatic resume claim.",
+	"utc": "2026-12-24T23:02:10.807Z",
+	"map": "WadTown",
+	"context": "WadTown|0|6|0|111|40",
+	"real_monotonic_seconds": 17284751.165212501,
+	"world_seconds": 0.01666666753590107,
+	"seconds_without_progress": 0,
+	"position":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"velocity":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"pending_input":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"last_input":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"actor_yaw": 0,
+	"health": 3516,
+	"mana": 2057,
+	"max_health": 6700,
+	"max_mana": 6220,
+	"food": 120,
+	"water": 982,
+	"poison": 0,
+	"level": 9,
+	"xp": 1076128,
+	"class": 8,
+	"defeated": false,
+	"inventory_open": false,
+	"paralyzed": false,
+	"stage": 0,
+	"named_stage": 6,
+	"river_stage": 0,
+	"next_point": 111,
+	"campaign_route_map": 40,
+	"named_combat_returning": false,
+	"named_combat_trail_count": 0,
+	"walking": false,
+	"backing": false,
+	"strafe": 0,
+	"held_key": "None",
+	"movement_mode": 0,
+	"grounded": false,
+	"control_yaw": 0,
+	"key_w": false,
+	"key_a": false,
+	"key_s": false,
+	"key_d": false,
+	"key_attack": false,
+	"has_named_combat_target": false,
+	"ready_slot": -1,
+	"ready_item": 0,
+	"mouse_hand_slot": -1,
+	"inventory_types": [ 309, 310, 311, 312, 204, 701, 702, 702, 703, 200, 806, 234, 313, 316, 246, 315, 316, 316, 370, 800, 800, 317, 800, 800, 805, 316, 316, 316, 801, 361, 370, 370, 370, 370, 370, 805, 613 ],
+	"owned_rune_indices": [ 1, 2, 3, 4, 5, 7, 8, 9 ],
+	"entered_runes": "",
+	"stall_checkpoint_attempts": [
+		{
+			"context": "L61|0|6|0|0|61",
+			"slot": "NativeWadProgress_38E69D524345FA355D8D40AC4D1E73F3_0001",
+			"path": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedPaladinDestruction03-ShippingRehearsal/Saved/SaveGames/NativeWadProgress_38E69D524345FA355D8D40AC4D1E73F3_0001.sav",
+			"saved": true,
+			"file_exists": true,
+			"real_monotonic_seconds": 17284541.814368099
+		},
+		{
+			"context": "L40|0|6|0|49|40",
+			"slot": "NativeWadProgress_38E69D524345FA355D8D40AC4D1E73F3_0002",
+			"path": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedPaladinDestruction03-ShippingRehearsal/Saved/SaveGames/NativeWadProgress_38E69D524345FA355D8D40AC4D1E73F3_0002.sav",
+			"saved": false,
+			"file_exists": false,
+			"real_monotonic_seconds": 17284703.750895601
+		}
+	]
+}

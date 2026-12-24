@@ -1,0 +1,16 @@
+{
+    "processId":  25204,
+    "observedExitCode":  0,
+    "originalSavesPreserved":  true,
+    "timedOut":  false,
+    "forcedStop":  false,
+    "finishedUtc":  "2026-12-24T23:02:12.7292310Z",
+    "progressCapture":  {
+                            "snapshots":  242,
+                            "partialReads":  0,
+                            "finalReadSucceeded":  true,
+                            "continuousCoverageClaimed":  false,
+                            "qualification":  "Periodic best-effort native snapshots only; sharing/partial reads are counted and never synthesized."
+                        },
+    "semanticAcceptancePending":  true
+}

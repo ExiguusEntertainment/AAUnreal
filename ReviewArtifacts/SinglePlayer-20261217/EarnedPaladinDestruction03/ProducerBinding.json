@@ -1,0 +1,18 @@
+{
+  "recordedUtc": "2026-12-24T23:05:28.797241+00:00",
+  "qualification": "Exact helper and final verifier bytes for the accepted earned diagnostic. Gzip preserves bytes across Git line-ending conversion.",
+  "files": [
+    {
+      "file": "run_earned_paladin_destruction03.ps1",
+      "sha256": "bf24d0278d29879c937daa2ee535df6f378c91d9717c75b4a4132ff60d04c240",
+      "archive": "run_earned_paladin_destruction03.ps1.gz",
+      "archiveSha256": "37024be90268a4ba3c850068c8d5da937e8bcaa7ccc8b49cf5932f6ab8752688"
+    },
+    {
+      "file": "verify_earned_paladin_destruction03.py",
+      "sha256": "56a5193c0e7b5343b2ad964cb342ae8f6483b831fcd3e1615621b5ceb23e1a90",
+      "archive": "verify_earned_paladin_destruction03.py.gz",
+      "archiveSha256": "c30347d10746e01178e4d0ef996f9d13bf6c4e38b6a82101c4c6eb03b270a809"
+    }
+  ]
+}

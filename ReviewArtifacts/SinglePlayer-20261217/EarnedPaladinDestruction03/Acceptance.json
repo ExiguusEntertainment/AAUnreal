@@ -1,0 +1,376 @@
+{
+  "schema": 1,
+  "passed": true,
+  "complete": true,
+  "scope": "Actual third earned Destruction02 Q1 funding Town return through normal paid preparation and original Destruction Q6 maps 32/71/70/61/40 and Town return only. Prior Destruction02 remains partial. Not fresh campaign, all-30-world acceptance, installer, rendered acceptance or reversal of prior failed/partial runs.",
+  "freshCampaignClaimed": false,
+  "all30WorldAcceptanceClaimed": false,
+  "rendered": false,
+  "sourceFailedRC17Paladin08RemainsFailed": true,
+  "priorPartialDestruction01RemainsPartial": true,
+  "sourcePartialLineageSha256": "fbf8fc4c9de62a6fd731d59bfdb70ce5e72e2830ea77f8055c4ddb691de9e326",
+  "priorPartialDestruction02RemainsPartial": true,
+  "sourceAliasSha256": "c9875637e73daa6c7c77565ad0a682df1a2e1a4dcf35dcd00dc1b47dced3a37a",
+  "prelaunchLoadedAliasSha256": "c9875637e73daa6c7c77565ad0a682df1a2e1a4dcf35dcd00dc1b47dced3a37a",
+  "recordedLoadedModuleSha256": "06c875fe7e551c496a713be436f77b1600d7ed3ab9999ba3647d2c2b3b13cfcc",
+  "sourceSnapshotSha256": "790487a9286aa893303b75efb87f0b41c4b1c5aa0b06326b2520fc2faebb6f04",
+  "routeSourceSha256": "d35965b6ec796e410dccedbfe6deff85c7a0bbd3608b90d5915034e25315ef9e",
+  "logicalSourceSha256": "693d2d0a8b344e1c50a6815e026e4ded86b7c36ca84fc0b8cf339038a7a1527f",
+  "preparationSourceSha256": "3132d750b4b44b2722a42d9511ba63988e4cce4f3c5e9da4f10246dbc471846e",
+  "originalSavesPreserved": true,
+  "nativeExitCode": 0,
+  "initial": {
+    "map": "/Game/Maps/WadTown",
+    "class": 8,
+    "slot": 0,
+    "name": "Campaign Paladin",
+    "health": 3743,
+    "mana": 1781,
+    "xp": 682576,
+    "level": 7,
+    "wallet": 14546,
+    "bank": 0,
+    "active_quest": -1,
+    "result_quest": 1,
+    "succeeded": true,
+    "object_types": [
+      309,
+      310,
+      311,
+      312,
+      204,
+      701,
+      702,
+      702,
+      703,
+      200,
+      806,
+      234,
+      313,
+      316,
+      246,
+      315,
+      316,
+      316,
+      370,
+      800,
+      800,
+      317,
+      800,
+      800,
+      805,
+      805,
+      316,
+      316,
+      801,
+      801,
+      316,
+      801,
+      801
+    ]
+  },
+  "final": {
+    "map": "/Game/Maps/WadTown",
+    "class": 8,
+    "slot": 0,
+    "name": "Campaign Paladin",
+    "health": 3516,
+    "mana": 2057,
+    "xp": 1076128,
+    "level": 9,
+    "wallet": 10296,
+    "bank": 0,
+    "active_quest": -1,
+    "result_quest": 6,
+    "succeeded": true,
+    "object_types": [
+      309,
+      310,
+      311,
+      312,
+      204,
+      701,
+      702,
+      702,
+      703,
+      200,
+      806,
+      234,
+      313,
+      316,
+      246,
+      315,
+      316,
+      316,
+      370,
+      800,
+      800,
+      317,
+      800,
+      800,
+      805,
+      316,
+      316,
+      316,
+      801,
+      361,
+      370,
+      370,
+      370,
+      370,
+      370,
+      805,
+      613
+    ]
+  },
+  "fundingReplays": 0,
+  "actualQuest6Sequence": [
+    32,
+    71,
+    70,
+    61,
+    40
+  ],
+  "actualMapLoads": [
+    32,
+    71,
+    70,
+    61,
+    40
+  ],
+  "economics": {
+    "rows": 21,
+    "purchases": {
+      "361": 14,
+      "370": 5,
+      "813": 2
+    },
+    "paid_copper": 14250,
+    "withdrawn_copper": 0,
+    "bought": 21,
+    "post_preparation_wallet": 296,
+    "net_wallet_delta": -14250,
+    "net_bank_delta": 0,
+    "observed_funding_reward_copper": 0,
+    "source_owned_objects": 33,
+    "ownership_chain_validated": true
+  },
+  "initialDerivedMissingBasket": {
+    "361": {
+      "missing": 14,
+      "unitPrice": 800
+    },
+    "370": {
+      "missing": 5,
+      "unitPrice": 450
+    },
+    "813": {
+      "missing": 2,
+      "unitPrice": 400
+    }
+  },
+  "initialDerivedMissingCost": 14250,
+  "initialDerivedDeficit": 0,
+  "preparationDecisions": [
+    {
+      "target_quest": 6,
+      "completed_replays": 0,
+      "state": 1,
+      "reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+      "deficit_copper": 0,
+      "wallet": 296,
+      "bank": 0,
+      "preparation": {
+        "target_quest": 6,
+        "completed_replays": 0,
+        "decision": "Ready",
+        "reason": "source minimum supplies owned with empty mouse hand and preserved equipment",
+        "state": 1,
+        "wallet_copper": 296,
+        "bank_copper": 0,
+        "missing_cost_copper": 0,
+        "deficit_copper": 0,
+        "paid_copper": 14250,
+        "withdrawn_copper": 0,
+        "items_bought": 21,
+        "healing_minima": "quest 1: 2 basic-or-better; quest 2: 12 Greater, 7 mana scrolls, 1 electric attack scroll and 4 Armor scrolls; quest 3: 6 Greater; quest 4: 20 Greater and 8 mana scrolls for Paladin, 4 for other classes; quest 5: 12 Greater and 6 mana scrolls; quest 6: 1 Greater, 14 invisibility scrolls and 2 Lava Walking potions for Paladin, 10 invisibility scrolls for other classes, and 6 electric attack scrolls",
+        "missing_items": []
+      }
+    }
+  ],
+  "objectiveType": 956,
+  "objectiveConsumed": true,
+  "rewardGold": 100,
+  "rewardXP": 350000,
+  "canonicalEqualsFinalAlias": true,
+  "logicalReport": {
+    "logical_viewport": true,
+    "rendered_frame_proof": false,
+    "original_viewport_restored": true,
+    "rhi_initializations": 0,
+    "no_draw_path": true,
+    "rendering_flag_restored": true,
+    "ownership_checks": 68378,
+    "error": ""
+  },
+  "originalQuestSourceSha256": "5934369b7987ceb24a1fb6ffff00e2311fdcbfcf9c8e8c015219e86b86b3fab8",
+  "nativeMarkers": [
+    "LogLoad: LoadMap: /Game/Maps/L32",
+    "LogLoad: LoadMap: /Game/Maps/L71",
+    "LogLoad: LoadMap: /Game/Maps/L70",
+    "LogLoad: LoadMap: /Game/Maps/L61",
+    "LogLoad: LoadMap: /Game/Maps/L40",
+    "Collected WAD item type 956. Count 1.",
+    "Verified campaign quest 6 turn-in: 100 gold, 350000 experience.",
+    "Prepared Destruction journey completed through original Store purchases and exact Town returns; stopping after final Town return."
+  ],
+  "files": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\SinglePlayer-20261217-EarnedPaladinDestruction03.log",
+      "archive": "NativeLog.log.gz",
+      "sha256": "ba90d065ad52e74e1f0f71b9ea4797eb13596af1e892c0b93cde2c12fb0b8617",
+      "archiveSha256": "bf5b521d30a90b068695ef2a4ca420a6e8db8db4c2f7acf7d1be7bf1448f7cc8",
+      "bytes": 1087440
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction02-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+      "archive": "NativeWadCampaignTown1Review.sav.gz",
+      "sha256": "c9875637e73daa6c7c77565ad0a682df1a2e1a4dcf35dcd00dc1b47dced3a37a",
+      "archiveSha256": "d064306e94d2f41517d01997149581b71e0482e4114636533e37c9656830f786",
+      "bytes": 1565039
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction03-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignTown6Review.sav",
+      "archive": "NativeWadCampaignTown6Review.sav.gz",
+      "sha256": "5fb697763eb64423be380d67ceb9cc1584a560f736a58851e64c27d64e4918ea",
+      "archiveSha256": "e2195029773602cf8fa18b5d9e8a91aa0fcdf4855aeb4aac2ae14a6d69cb95cb",
+      "bytes": 1877968
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction03-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "NativeWadCharacter0.sav.gz",
+      "sha256": "5fb697763eb64423be380d67ceb9cc1584a560f736a58851e64c27d64e4918ea",
+      "archiveSha256": "e2195029773602cf8fa18b5d9e8a91aa0fcdf4855aeb4aac2ae14a6d69cb95cb",
+      "bytes": 1877968
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction03\\Invocation.json",
+      "archive": "Invocation.json.gz",
+      "sha256": "e358a77febcf9a489ef4a95777ad288cd261e35c8aef0a650f0689718ee05106",
+      "archiveSha256": "e0b2acb42d28a201f944bb7c5f58026c294e729b8b2d02149fd5f66537eeaa10",
+      "bytes": 46432
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction03\\ProcessExit.json",
+      "archive": "ProcessExit.json.gz",
+      "sha256": "2fc64fb5b6a2f3652a076e08e2c1274dd77fcaf6a020f227469cf71662d147a1",
+      "archiveSha256": "908a8c549fbc726885ed2092e22e3092bebc3c48460093fcb3a947449cf143e3",
+      "bytes": 669
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction03\\Editor81-SourceInputs.json",
+      "archive": "Editor81-SourceInputs.json.gz",
+      "sha256": "790487a9286aa893303b75efb87f0b41c4b1c5aa0b06326b2520fc2faebb6f04",
+      "archiveSha256": "919335c9d564048ba42b8fbdae2b380dd76ad9e68d7365074d926f828676c79a",
+      "bytes": 69747
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction03-ShippingRehearsal\\Saved\\LogicalCampaignViewport.json",
+      "archive": "LogicalCampaignViewport.json.gz",
+      "sha256": "54af6974082d19c4412e54738a07570de6a3126cd444b14872351fbc69fec461",
+      "archiveSha256": "68738cc13778d862fcd829650b84b9d44916ea8c971259a809f05fc3eaf01a6c",
+      "bytes": 233
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction03\\DestructionPreparation-journey.json",
+      "archive": "DestructionPreparation-journey.json.gz",
+      "sha256": "c9446ed046192d484994d363468b2a00239717b0a156ce868ea1644b20c76dba",
+      "archiveSha256": "1b0d010eb0524dc08295634bbb6b33c0ebcf79f888563dc991ee8403bc235642",
+      "bytes": 187543
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction03\\Campaign-preparation.json",
+      "archive": "Campaign-preparation.json.gz",
+      "sha256": "cb343eeea9b95920d359f15b0bea9060612e74559b9c9075c79efdd287c32603",
+      "archiveSha256": "1123a82e1038d06b46b04072ca039f6137e6a8f91dd122104ad70d2fc544c227",
+      "bytes": 1114
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction03\\SourceDestruction02-PartialContinuation.json",
+      "archive": "SourceDestruction02-PartialContinuation.json.gz",
+      "sha256": "fbf8fc4c9de62a6fd731d59bfdb70ce5e72e2830ea77f8055c4ddb691de9e326",
+      "archiveSha256": "4d83e6328da6d6ef3cc591c2e04166bb08183253e419cf6ebbaa73099c7f8712",
+      "bytes": 62768
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction03\\SourceDestruction02-FundedSource.json",
+      "archive": "SourceDestruction02-FundedSource.json.gz",
+      "sha256": "3eea1c0e6343c196a6726fd880535cf67cc64105603edbb1fc079e8a741c268d",
+      "archiveSha256": "3823010b2d627de69c3be554f2d0a74d04f90390b5dd2394fe3d9e939ef0e0ee",
+      "bytes": 4264
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction03\\LoadedSource\\NativeWadGameplayReview.cpp",
+      "archive": "LoadedGameplayReview.cpp.gz",
+      "sha256": "d35965b6ec796e410dccedbfe6deff85c7a0bbd3608b90d5915034e25315ef9e",
+      "archiveSha256": "462e9ed6fb0e5e618262acb356ec030811bc07510a821f73e42446ca31fd5fc0",
+      "bytes": 1320226
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction03\\LoadedSource\\NativeWadLogicalCampaignViewport.cpp",
+      "archive": "LoadedLogicalCampaignViewport.cpp.gz",
+      "sha256": "693d2d0a8b344e1c50a6815e026e4ded86b7c36ca84fc0b8cf339038a7a1527f",
+      "archiveSha256": "df9cfa66951fe11cc8a288c3c1b51d56f8bac890dd0e6fdc36689d3a0300c5e4",
+      "bytes": 6335
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\MAPDESC\\QUEST6.INI",
+      "archive": "OriginalQUEST6.INI.gz",
+      "sha256": "5934369b7987ceb24a1fb6ffff00e2311fdcbfcf9c8e8c015219e86b86b3fab8",
+      "archiveSha256": "7ff035642032cda4b8b3884ad3c3a6bed4257a25c489a9d0e4dfd4bf36b50000",
+      "bytes": 9090
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\Source\\AAOriginal\\Private\\NativeWadCampaignPreparation.cpp",
+      "archive": "LoadedCampaignPreparation.cpp.gz",
+      "sha256": "3132d750b4b44b2722a42d9511ba63988e4cce4f3c5e9da4f10246dbc471846e",
+      "archiveSha256": "0dd5de40a86023bc18845a9ad7b04901c6f7b76c95d3d3d074d93e6b94a513e0",
+      "bytes": 26475
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction03-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL32Review.sav",
+      "archive": "NativeWadCampaignL32Review.sav.gz",
+      "sha256": "37bc63d10fe50a6ca882f13ababbc98acbf77a865bc409811965f6e74c464cfa",
+      "archiveSha256": "7feb438ff82fff5e92bb2b1703bc6ecead8c8f8b20fa3eb58b7bed9a1872e0b8",
+      "bytes": 3224539
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction03-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL71Review.sav",
+      "archive": "NativeWadCampaignL71Review.sav.gz",
+      "sha256": "d4670cd6152b145490d6561efdb67f45ead1278f287c9a9b343fd62e91e9ea47",
+      "archiveSha256": "f143cd994f7fbaa5304fcafea7d003b30502b61ca8ffaa54b0678e167724ce5f",
+      "bytes": 3308089
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction03-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL70Review.sav",
+      "archive": "NativeWadCampaignL70Review.sav.gz",
+      "sha256": "79b0926f4274c714bd2369c8923775a734258e23243da2827c76fd3bdec10b6a",
+      "archiveSha256": "ae874b9af58bf911dd4fc460cb9a8436fd39b640b472dbeb0af064a415a8190a",
+      "bytes": 3361758
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction03-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL61Review.sav",
+      "archive": "NativeWadCampaignL61Review.sav.gz",
+      "sha256": "db650249b84688fd8fd6dece2b5fea0520dbfdcd242c3c10aedaea76f24106cc",
+      "archiveSha256": "c704ea8594bf1be3d4817bfb6757f0165426c7ac5b7510f95271dca4903bcd3c",
+      "bytes": 3402263
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-EarnedPaladinDestruction03-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCampaignL40Review.sav",
+      "archive": "NativeWadCampaignL40Review.sav.gz",
+      "sha256": "0cd583c9ac305a06580113fea20a7e4a7b535ffa959305b362f93da845853000",
+      "archiveSha256": "070dd1755e3a8baf25be5be541000bc3259ad2d479add131b19c89aa49afa9c0",
+      "bytes": 3439852
+    }
+  ]
+}
