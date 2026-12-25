@@ -1,0 +1,43 @@
+{
+  "passed": false,
+  "expectedTests": 440,
+  "successfulTests": 439,
+  "failedTests": 1,
+  "scope": "Failed owned-ward empty-rune input test; no earned, fresh campaign, installer or rendered acceptance.",
+  "reason": "Ward policy classified the empty rune buffer as a non-prefix and repeatedly cleared it.",
+  "sourceSnapshotSha256": "d2166f75e31da5f8f8e37b2f15ffb0a10443f1867cd53dc171aee98530ea4d44",
+  "exactSourceAndModuleEntries": 434,
+  "consumedInputsZipSha256": "552ecafa06aa55435a73239eec4872b7080c1484e62bfc623ed9521a3e2d3577",
+  "archives": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal89Regression01\\Native.log",
+      "archive": "Native.log.gz",
+      "sha256": "18e6f97d7eb86191e1fe938840ab1c0b9dd9e13c2ba16e132e3dc7032e32f2c3"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal89Regression01\\ReviewDamage.jsonl",
+      "archive": "ReviewDamage.jsonl.gz",
+      "sha256": "18e827f4f0e2fbeaa655389787dfe501cbd970e0087191dd1ab18e0909a0c1e4"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal89Regression01\\Editor89-ConsumedInputs.zip",
+      "archive": "Editor89-ConsumedInputs.zip.gz",
+      "sha256": "552ecafa06aa55435a73239eec4872b7080c1484e62bfc623ed9521a3e2d3577"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\archive_journal89_failure.py",
+      "archive": "archive_journal89_failure.py.gz",
+      "sha256": "dc84242c8f83316c3c1a7fcbd27c1c9d66d5cf4648c6168641834b2fc1808a4d"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal89Regression01\\ExecutionProducers\\run_journal89_regressions.ps1",
+      "archive": "run_journal89_regressions.ps1.gz",
+      "sha256": "08de2bec48d6e28617b5518dccd2a76cf2397b7809b23d0300424a575bb06f01"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal89Regression01\\ExecutionProducers\\verify_journal89_regressions.py",
+      "archive": "verify_journal89_regressions.py.gz",
+      "sha256": "994d1a8c4e01b5d73c07a2cf7e543a5f5b04d6ab06c4f6da859866ec951144fc"
+    }
+  ]
+}

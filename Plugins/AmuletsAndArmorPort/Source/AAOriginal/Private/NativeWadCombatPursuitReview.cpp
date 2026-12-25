@@ -43,6 +43,7 @@ static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlaye
     int32 RejectedSupport=0,BlockedPoses=0,RejectedSteps=0,BlockedSweeps=0,RejectedReach=0;
     FString InitialReason;int32 InitialSector=INDEX_NONE,ProbeHits=0;double InitialMetadataFloor=0,ClosestProbeError=DBL_MAX;
     TArray<int32> InitialFootprint;FHitResult ClosestProbe;
+    bool OriginPerchBridge=false;
 
     const auto Read=[&](FVector2D XY,FCell& C,bool CheckOccupancy=true,bool CurrentSupport=false)
     {
@@ -122,6 +123,35 @@ static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlaye
                 &&Component->CanCharacterStepUp(const_cast<ANativeWadPlayer*>(&Player))
                 &&Actual.GetDistanceToFloor()>=0&&Actual.GetDistanceToFloor()<=UCharacterMovementComponent::MAX_FLOOR_DIST+.1
                 &&FMath::Abs(Actual.HitResult.ImpactPoint.Z-(Player.GetActorLocation().Z-Half))<=Step+2.5;
+            if(!PhysicalSupport&&Player.GetCharacterMovement()->IsMovingOnGround())
+            {
+                // FindFloor shrinks its capsule for edge rejection. A real
+                // rounded contact on a thin native riser can disappear from
+                // that query while the full player capsule still touches it.
+                // Independently establish ONLY the actual origin contact;
+                // hypothetical source poses retain their original flat tests.
+                const FVector Start=Player.GetActorLocation();
+                const double Drop=Start.Z-Half-InitialMetadataFloor;
+                FHitResult Contact;
+                const bool Hit=Player.GetWorld()->SweepSingleByChannel(Contact,Start,
+                    Start-FVector(0,0,UCharacterMovementComponent::MAX_FLOOR_DIST),
+                    FQuat::Identity,ECC_Pawn,Capsule->GetCollisionShape(),Query,Response);
+                const auto* Support=Contact.GetComponent();
+                OriginPerchBridge=Drop>=0.0&&Drop<=Step&&Hit&&!Contact.bStartPenetrating
+                    &&Contact.Distance>=0.0&&Contact.Distance<=UCharacterMovementComponent::MAX_FLOOR_DIST
+                    &&Contact.GetActor()==&Level&&Support
+                    &&Support->CanCharacterStepUp(const_cast<ANativeWadPlayer*>(&Player))
+                    &&Contact.ImpactNormal.Z>=Player.GetCharacterMovement()->GetWalkableFloorZ();
+                PhysicalSupport=OriginPerchBridge;
+                static double NextPerchLog=0;
+                const double PerchNow=Player.GetWorld()->GetTimeSeconds();
+                if(OriginPerchBridge&&PerchNow>=NextPerchLog)
+                {
+                    NextPerchLog=PerchNow+2;
+                    UE_LOG(LogTemp,Display,TEXT("Pursuit actual full-capsule perch bridge: origin %s source drop %.3f max step %.3f contact %s distance %.3f hitZ %.3f; first edge still requires actual horizontal and destination-down sweeps."),
+                        *Start.ToString(),Drop,Step,*GetNameSafe(Support),Contact.Distance,Contact.ImpactPoint.Z);
+                }
+            }
             static double NextContactLog=0;const double Now=Player.GetWorld()->GetTimeSeconds();
             if(Now>=NextContactLog)
             {
@@ -151,7 +181,22 @@ static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlaye
         FHitResult Hit;
         const bool Clear=!Player.GetWorld()->SweepSingleByChannel(Hit,FVector(A.XY,Highest+Half+1),FVector(B.XY,Highest+Half+1),
             FQuat::Identity,ECC_Pawn,Capsule->GetCollisionShape(),Query,Response);
-        if(!Clear) { ++BlockedSweeps; }return Clear;
+        if(!Clear) { ++BlockedSweeps;return false; }
+        if(OriginPerchBridge&&A.XY.Equals(Origin,0.001))
+        {
+            // This is an escape from a measured current contact, never a
+            // navigation surface. Check the real capsule's horizontal route
+            // and its complete landing descent without ignoring other bodies.
+            const FVector Start=Player.GetActorLocation();
+            const FVector Across(B.XY,Start.Z),Landing(B.XY,B.Floor+Half+1);
+            if(Landing.Z>Start.Z||Start.Z-Landing.Z>Step
+                ||Player.GetWorld()->SweepSingleByChannel(Hit,Start,Across,FQuat::Identity,
+                    ECC_Pawn,Capsule->GetCollisionShape(),Query,Response)
+                ||Player.GetWorld()->SweepSingleByChannel(Hit,Across,Landing,FQuat::Identity,
+                    ECC_Pawn,Capsule->GetCollisionShape(),Query,Response))
+            { ++BlockedSweeps;return false; }
+        }
+        return true;
     };
     const auto AttackSpot=[&](const FCell& C)
     {

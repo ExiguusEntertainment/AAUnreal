@@ -55,7 +55,7 @@ bool FAAOriginalActualL12ThinRiserPursuit::RunTest(const FString&)
  const FVector Before=Player->GetActorLocation();
  auto* Enemy=World->SpawnActor<ANativeWadGuardian>(Level->GetActorTransform().TransformPosition(FVector(-3550,3640,-541)),FRotator::ZeroRotator,Spawn);
  TArray<int32> Footprint;Level->GetOverlappingWadSectors(Before,10,Footprint);
- TestTrue(TEXT("Actual recorded pose has lower source22 circle footprint without supporting source17"),Footprint.Contains(22)&&!Footprint.Contains(17));
+ TestTrue(TEXT("Actual recorded pose has lower source 22 circle footprint without supporting source17"),Footprint.Contains(22)&&!Footprint.Contains(17));
  TestEqual(TEXT("Actual imported lower floor is source -600"),Level->GetWalkingHeight(22),-600.0);
  TestEqual(TEXT("Actual imported diagonal riser top is source -568"),Level->GetWalkingHeight(17),-568.0);
  FFindFloorResult Actual;Player->GetCharacterMovement()->FindFloor(Before,Actual,false);
@@ -107,11 +107,59 @@ bool FAAOriginalActualL12ThinRiserPursuit::RunTest(const FString&)
  TArray<FVector2D> Path;
  TestTrue(TEXT("Actual imported geometry permits a bounded physical pursuit from the recorded contact"),BuildWadCombatPursuitPath(*Level,*Player,*Enemy,Path));
  TestEqual(TEXT("Current support validation never raises or relocates the player"),Player->GetActorLocation(),Before);
+ // Source90 earned replay reached a different rounded edge of the same real
+ // diagonal box. Here native FindFloor shrinks past the perch and sees source 22
+ // well below the normal floor gap. A full capsule independently sees contact.
+ const FVector Perch=Level->GetActorTransform().TransformPosition(FVector(-3544.297,3499.261,-549.106));
+ Player->SetActorLocation(Perch);
+ FFindFloorResult PerchFloor;Player->GetCharacterMovement()->FindFloor(Perch,PerchFloor,false);
+ TestTrue(TEXT("Recorded failed pose reproduces fresh source-floor query beyond normal floor gap"),
+  PerchFloor.IsWalkableFloor()&&PerchFloor.HitResult.GetActor()==Level
+  &&PerchFloor.GetDistanceToFloor()>UCharacterMovementComponent::MAX_FLOOR_DIST);
+ FHitResult FullContact;FCollisionQueryParams PerchQuery(SCENE_QUERY_STAT(ActualL12PerchRegression),false,Player);PerchQuery.AddIgnoredActor(Enemy);
+ const bool FullHit=World->SweepSingleByChannel(FullContact,Perch,
+  Perch-FVector(0,0,UCharacterMovementComponent::MAX_FLOOR_DIST),FQuat::Identity,ECC_Pawn,
+  Player->GetCapsuleComponent()->GetCollisionShape(),PerchQuery,
+  FCollisionResponseParams(Player->GetCapsuleComponent()->GetCollisionResponseToChannels()));
+ TestTrue(TEXT("Recorded actual perch has independent nonpenetrating near full-capsule contact on native level"),
+  FullHit&&!FullContact.bStartPenetrating&&FullContact.GetActor()==Level&&FullContact.GetComponent()
+  &&FullContact.Distance<=UCharacterMovementComponent::MAX_FLOOR_DIST
+  &&FullContact.ImpactNormal.Z>=Player->GetCharacterMovement()->GetWalkableFloorZ()
+  &&FullContact.GetComponent()->CanCharacterStepUp(Player));
+ AddInfo(FString::Printf(TEXT("Actual failed L12 perch: fresh floor %.4f hit %s z %.4f; full capsule hit %d penetration %d distance %.4f component %s normal %.4f"),
+  PerchFloor.GetDistanceToFloor(),*GetNameSafe(PerchFloor.HitResult.GetComponent()),PerchFloor.HitResult.ImpactPoint.Z,
+  FullHit,FullContact.bStartPenetrating,FullContact.Distance,*GetNameSafe(FullContact.GetComponent()),FullContact.ImpactNormal.Z));
+ FVector2D PerchExit=FVector2D::ZeroVector;bool FoundPerchExit=false;
+ for(const FVector2D Offset:{FVector2D(8,-8),FVector2D(0,-8),FVector2D(8,0),FVector2D(-8,-8),FVector2D(8,8)})
+ {
+  const FVector2D Candidate=FVector2D(Perch)+Offset;
+  if(Level->FindWadSector(Candidate)==22&&WadReviewGroundSegmentSafe(*Level,*Player,*Enemy,Candidate))
+  {PerchExit=Candidate;FoundPerchExit=true;break;}
+ }
+ TestTrue(TEXT("Actual failed perch can step down through a fully checked capsule segment to original source 22"),FoundPerchExit);
+ TestEqual(TEXT("Perch bridge plans ordinary movement without relocating player"),Player->GetActorLocation(),Perch);
+ if(FoundPerchExit)
+ {
+  const double MaxStep=Player->GetCharacterMovement()->MaxStepHeight;
+  Player->GetCharacterMovement()->MaxStepHeight=20;
+  TestFalse(TEXT("Actual perch cannot bridge a source-floor drop above actual step permission"),WadReviewGroundSegmentSafe(*Level,*Player,*Enemy,PerchExit));
+  Player->GetCharacterMovement()->MaxStepHeight=MaxStep;
+  const int32 Avoid=22;
+  TestFalse(TEXT("Actual perch cannot bypass an avoided source footprint"),WadReviewGroundSegmentSafe(*Level,*Player,*Enemy,PerchExit,MakeArrayView(&Avoid,1)));
+  auto* Ceiling=Level->GetSectors()[22].Ceiling.Get();const FVector CeilingBefore=Ceiling->GetRelativeLocation();
+  Ceiling->SetRelativeLocation(FVector(CeilingBefore.X,CeilingBefore.Y,-550));
+  TestFalse(TEXT("Actual perch cannot bypass original source headroom"),WadReviewGroundSegmentSafe(*Level,*Player,*Enemy,PerchExit));
+  Ceiling->SetRelativeLocation(CeilingBefore);
+  auto* Blocker=World->SpawnActor<ANativeWadGuardian>(FVector(PerchExit,Perch.Z),FRotator::ZeroRotator,Spawn);
+  TestFalse(TEXT("Actual live guardian remains a collider on the perch escape and landing"),WadReviewGroundSegmentSafe(*Level,*Player,*Enemy,PerchExit));
+  Blocker->SetActorEnableCollision(false);
+  TestTrue(TEXT("Removing only the test guardian restores the original checked perch segment"),WadReviewGroundSegmentSafe(*Level,*Player,*Enemy,PerchExit));
+ }
  Player->GetCharacterMovement()->SetMovementMode(MOVE_Falling);
- TestFalse(TEXT("An airborne actor cannot borrow the current grounded native-contact exception"),WadReviewGroundSegmentSafe(*Level,*Player,*Enemy,Exit));
+ TestFalse(TEXT("An airborne actor cannot borrow the current grounded native-contact exception"),WadReviewGroundSegmentSafe(*Level,*Player,*Enemy,FoundPerchExit?PerchExit:Exit));
  Player->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
  TInlineComponentArray<UPrimitiveComponent*> Components;Level->GetComponents(Components);
  for(auto* Component:Components){Component->SetCollisionEnabled(ECollisionEnabled::NoCollision);}
- TestFalse(TEXT("Removing actual geometry rejects support despite unchanged source metadata"),WadReviewGroundSegmentSafe(*Level,*Player,*Enemy,Exit));
+ TestFalse(TEXT("Removing actual geometry rejects support despite unchanged source metadata"),WadReviewGroundSegmentSafe(*Level,*Player,*Enemy,FoundPerchExit?PerchExit:Exit));
  World->DestroyWorld(false);return true;
 }

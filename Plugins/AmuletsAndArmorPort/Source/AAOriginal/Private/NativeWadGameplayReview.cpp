@@ -13,6 +13,7 @@
 #include "NativeWadReview.h"
 #include "NativeWadReviewRecoveryPolicy.h"
 #include "NativeWadCombatPursuitReview.h"
+#include "NativeWadCombatUtilityReview.h"
 
 #include "Algo/Find.h"
 #include "Components/CapsuleComponent.h"
@@ -2630,6 +2631,7 @@ namespace
         int32 L52PendingGateGuard = INDEX_NONE;
         int32 L52GateReplays = 0;
         int32 L12OrbApproachStage = 0;
+        NativeWadCombatUtilityReview::FWard L12CombatWard;
         TArray<FVector2D> L12OrbPickupWalk;
         int32 L12OrbExitBend=0;
         bool bL12OrbPickupReturning=false;
@@ -3038,6 +3040,7 @@ namespace
             L52RestDefensePoint=INDEX_NONE;L52RestDefenseStarted=-1.0;
             bL72WandVerified=false;
             L12OrbApproachStage = 0;
+            L12CombatWard = {};
             L12OrbPickupWalk.Reset();L12OrbExitBend=0;bL12OrbPickupReturning=false;bL12OrbFlatReturn=false;
             bL12OrbPickupStarted=false;L12OrbReturnBend=0;L12OrbReturnAnchor=FVector2D::ZeroVector;
             bL12SummonPoolVerified=false;
@@ -7611,6 +7614,42 @@ namespace
             if (L34FallVelocity.IsSet() && Player.GetCharacterMovement()->IsFalling())
             { Player.GetCharacterMovement()->Velocity.Z = L34FallVelocity.GetValue(); }
             Aim(Player, Target);
+            if (KeepL12BossFocus
+                && NativeWadRules::SchoolForClass(Player.GetCharacterClass()) == NativeWadRules::ESpellSchool::Cleric)
+            {
+                // Self utility follows the same checked pursuit as melee and
+                // healing. In particular rune input must not clear that motion.
+                const FVector Position = Player.GetActorLocation();
+                const double Remaining = Player.GetOwnedEffectRemaining(TEXT("spell:96"));
+                const bool Ready = Player.GetStatusPower(NativeWadRules::ElectricityResistStatus) > 0;
+                const bool Needs = Position.X < -2500 && Position.Y > 3400 && Position.Z < -450
+                    && (!Ready || (Remaining > 0.0 && Remaining <= 10.0));
+                if (L12CombatWard.Awaiting)
+                {
+                    UE_LOG(LogTemp, Display, TEXT("L12 moving Insulate observation: native cast delta %d, electricity power %d, actual spell:96 remaining %.3f; pursuit remains checked."),
+                        Player.GetSuccessfulCasts() - L12CombatWard.CastsBefore,
+                        Player.GetStatusPower(NativeWadRules::ElectricityResistStatus), Remaining);
+                }
+                const auto Input = L12CombatWard.Tick(Player.GetWorld()->GetTimeSeconds(), Needs,
+                    Ready && Remaining > 10.0, Player.GetSuccessfulCasts(),
+                    Player.HasRune(5) && Player.HasRune(8) && Player.HasRune(9),
+                    Player.IsInventoryOpen(), Player.GetRunes(), Player.GetMana());
+                using NativeWadCombatUtilityReview::EInput;
+                switch (Input.Kind)
+                {
+                case EInput::BudgetExhausted:
+                    UE_LOG(LogTemp, Display, TEXT("L12 optional Insulate budget exhausted after three ordinary cast verifications without confirmed fresh protection; continuing checked pursuit and ordinary combat without further ward requests."));
+                    break;
+                case EInput::CloseBag: Press(Player, EKeys::I); return false;
+                case EInput::ClearRunes: Press(Player, EKeys::BackSpace); return false;
+                case EInput::Rune: Press(Player, ReviewRuneKeys[Input.Rune - 1]); return false;
+                case EInput::Cast:
+                    UE_LOG(LogTemp, Display, TEXT("L12 moving Insulate request: mana %d, electricity power %d, actual spell:96 remaining %.3f, failures %d; native payment and roll unchanged."),
+                        Player.GetMana(), Player.GetStatusPower(NativeWadRules::ElectricityResistStatus), Remaining, L12CombatWard.Failures);
+                    Press(Player, EKeys::RightMouseButton); return false;
+                default: break;
+                }
+            }
             if (Boss.GetSourceType() == 1014 && Player.GetMana() <= 100 && Player.GetItemCount(362) > 0)
             {
                 if (Player.GetReadyItem() != 362 || Player.IsInventoryOpen())
@@ -11801,7 +11840,17 @@ namespace
             const bool bBelowPlatformGuard=IsL44GuardBelowPlatform(Player,Step);
             const bool bPaladinTerrainPreparation=bNamedCampaign&&Player.GetCharacterClass()==NativeWadRules::PaladinClass
                 &&Step.Action==ECampaignAction::LavaWalk;
-            if(!bPaladinTerrainPreparation&&!bBelowPlatformGuard&&!bLiftWindow&&!bTimedGateWindow&&!IsSafeClericCampaignRest(**Level,Player,Step)
+            bool LiveL12BossAction = false;
+            if (bNamedCampaign && CampaignRoute->Map == 12 && Step.Action == ECampaignAction::Defeat
+                && Step.Label && FCString::Strcmp(Step.Label, TEXT("Exiguus")) == 0)
+            {
+                for (TActorIterator<ANativeWadGuardian> Boss(&Current); Boss; ++Boss)
+                {
+                    if (Boss->GetEncounterName() == TEXT("Exiguus") && !Boss->IsDefeated() && !Boss->IsHidden())
+                    { LiveL12BossAction = true; break; }
+                }
+            }
+            if(!LiveL12BossAction&&!bPaladinTerrainPreparation&&!bBelowPlatformGuard&&!bLiftWindow&&!bTimedGateWindow&&!IsSafeClericCampaignRest(**Level,Player,Step)
                 &&ProtectCampaignFromElements(Player)){return true;}
             if (Step.Action == ECampaignAction::Walk && LighthouseTarget.IsValid()
                 && IsOptionalCampaignWalkEncounter(Player, *LighthouseTarget)) { LighthouseTarget.Reset(); }
@@ -11809,7 +11858,7 @@ namespace
             // readiness sequence interrupt an actual melee-range path blocker.
             const bool OrbTransit = CampaignRoute->Map == 12 && Step.Action == ECampaignAction::Defeat
                 && (L12OrbApproachStage>0 || !L12OrbPickupWalk.IsEmpty() || bL12OrbPickupReturning);
-            if (!bBelowPlatformGuard&&!bLiftWindow&&!bTimedGateWindow&&!OrbTransit&&!(CornerAnchor&&CloseCampaignMeleePathBlocker(Player,Step))
+            if (!LiveL12BossAction&&!bBelowPlatformGuard&&!bLiftWindow&&!bTimedGateWindow&&!OrbTransit&&!(CornerAnchor&&CloseCampaignMeleePathBlocker(Player,Step))
                 &&ControlOptionalCampaignWalkEncounter(Player, Step)) { return true; }
             if(!bCampaignWalkAction){ClearCampaignWalkPath();}
             else if(ReturnCampaignWalkCombat(**Level,Player,Step)){return !bCampaignWalkPathFailed;}
@@ -19676,7 +19725,8 @@ namespace
 
         bool ControlRecoverySurvival(UWorld& Current,ANativeWadPlayer& Player,const FVector* Pending,FString& Failure)
         {
-            if(!bNamedCampaign||NativeWadTown::MapNumber(Current.RemovePIEPrefix(Current.GetMapName()))!=22
+            const int32 RecoveryMap = NativeWadTown::MapNumber(Current.RemovePIEPrefix(Current.GetMapName()));
+            if(!bNamedCampaign||(RecoveryMap!=22&&RecoveryMap!=12)
                 ||NativeWadRules::SchoolForClass(Player.GetCharacterClass())!=NativeWadRules::ESpellSchool::Cleric){return false;}
             if(bRetryPushAwaiting)
             {
@@ -19691,6 +19741,9 @@ namespace
                 Stop(Player);CastCampaignRejuvenate(Player);return true;
             };
             if(Player.GetHealth()<Player.GetMaxHealth()/2&&Heal()){return true;}
+            // L12 recovery owns these Cleric runes even before gear retrieval.
+            // Keep L22's existing blocker control exclusive to its original map.
+            if(RecoveryMap==12){return Player.GetHealth()<Player.GetMaxHealth()*3/4&&Heal();}
             if(Pending&&Player.HasRune(3)&&Player.HasRune(4))
             {
                 FHitResult Body;
