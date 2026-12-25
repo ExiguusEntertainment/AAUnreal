@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "preparedUtc": "2026-12-25T01:46:56.915132+00:00",
+  "passed": true,
+  "scope": "Normal RC19 launcher generation and sealed payload binding only. No game, Unreal test or installer launched; no human acceptance or publication claimed.",
+  "sourceCommit": "b55ca3a58f978bb48143e5b672c12737752f0371",
+  "packageRoot": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC19\\Package-v0.04\\Windows",
+  "launcher": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC19\\PlayerReview02\\Play-v0.04.bat",
+  "metadata": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC19\\PlayerReview02\\Play-v0.04.bat.json",
+  "userDir": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC19\\PlayerReview02Profile",
+  "humanProfileCreated": false,
+  "gameLaunched": false,
+  "defaultGameAudioEnabled": true,
+  "humanReviewPending": true,
+  "launchMustWaitForRootTests": true,
+  "installed": false,
+  "published": false,
+  "sealedPayloadUnchanged": true,
+  "payloadHashesChecked": 33,
+  "exactPayloadFileSetVerified": true,
+  "payloadManifestSha256": "27b035a8dfc24d668342c5cd90edf640691cd23081cc7b2d9915dc20d102815e",
+  "payloadHashes": [
+    {
+      "relative": "Engine/Binaries/ThirdParty/DbgHelp/dbghelp.dll",
+      "sha256": "c1bed91901a4c3f24ad32f09a160d6c92f23543a7030812b2a2df6618a420669"
+    },
+    {
+      "relative": "Engine/Binaries/ThirdParty/MsQuic/v220/win64/msquic.dll",
+      "sha256": "b52ad46f1f06c2bec79e5f2ea8ae1b02be21c6173b011cbffe0fac0ee0117b85"
+    },
+    {
+      "relative": "Engine/Binaries/ThirdParty/NVIDIA/NVaftermath/Win64/GFSDK_Aftermath_Lib.x64.dll",
+      "sha256": "1368db77821b4172db00afc410e8a45647193dc8e24fede9db5714a69a58b5c1"
+    },
+    {
+      "relative": "Engine/Binaries/ThirdParty/Ogg/Win64/VS2015/libogg_64.dll",
+      "sha256": "8351b1c052e985e27f3e30fdce5971770b25b58880cd5cdfebde488d93590252"
+    },
+    {
+      "relative": "Engine/Binaries/ThirdParty/Vorbis/Win64/VS2015/libvorbis_64.dll",
+      "sha256": "f14d789b969797f29ae56bc211da74bc7681cc979d45ac55eae2587839743180"
+    },
+    {
+      "relative": "Engine/Binaries/ThirdParty/Vorbis/Win64/VS2015/libvorbisfile_64.dll",
+      "sha256": "2d97292f614d1f029063603e65de66ba651c3aa2a30fd418aefc402bec1d788b"
+    },
+    {
+      "relative": "Engine/Binaries/ThirdParty/Windows/XAudio2_9/x64/xaudio2_9redist.dll",
+      "sha256": "d6260924816479b32c495731ef3d55d4186c5bc3c6cee6a1211aeebcbcbf88de"
+    },
+    {
+      "relative": "Engine/Config/StagedBuild_UnrealAA.ini",
+      "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5"
+    },
+    {
+      "relative": "Engine/Content/Renderer/TessellationTable.bin",
+      "sha256": "edc4f3b628a139c5e185bbaeca661c95c1f427368d3b92892c5cff36c56dd941"
+    },
+    {
+      "relative": "Engine/Content/Slate/Cursor/invisible.cur",
+      "sha256": "fef3980fa567e9c45d5d8dcaa432a2c1a3f3bb17fe67d7ab198164f56c142aa1"
+    },
+    {
+      "relative": "Engine/Content/SlateDebug/Fonts/LastResort.tps",
+      "sha256": "0f775fa99d05e21d43d2d06d55982b23dcdccdb512a9a5a07aff674f212c41b8"
+    },
+    {
+      "relative": "Engine/Content/SlateDebug/Fonts/LastResort.ttf",
+      "sha256": "fff0f8de0b868b964950fe97c9b60f893e9bc85a4f90b3629c5693db058b97b9"
+    },
+    {
+      "relative": "Engine/Extras/Redist/en-us/vc_redist.arm64.exe",
+      "sha256": "cec9838d1fc26336fc9455efa2dca7fe90f8031a1aa2bc9141b1b5ec5fb9d85f"
+    },
+    {
+      "relative": "Engine/Extras/Redist/en-us/vc_redist.x64.exe",
+      "sha256": "04c75c1dce1ad11e851c5ef5babe286259ed92b42b8274ad03916f454f4174dc"
+    },
+    {
+      "relative": "Engine/Plugins/NNE/NNERuntimeORT/Binaries/ThirdParty/Onnxruntime/Win64/onnxruntime.dll",
+      "sha256": "c8dda75c930538a27283437b7890f5349bf86cdc8d6ffdafd1eb7a8ef4c8ae17"
+    },
+    {
+      "relative": "Manifest_DebugFiles_Win64.txt",
+      "sha256": "4730df3234959d0b86a3ed910e480d87cc402ae8816807ae4dbdfaee1368406d"
+    },
+    {
+      "relative": "Manifest_NonUFSFiles_Win64.txt",
+      "sha256": "6dabf64f20ef0fe0739f772c145b9f35445f491cd705d08a1b45322af48928e3"
+    },
+    {
+      "relative": "Manifest_UFSFiles_Win64.txt",
+      "sha256": "69326c7e6f103ed3a5a619a8ebcbfa663e173fce5cfc96dae51e496959fb788a"
+    },
+    {
+      "relative": "README-v0.04.txt",
+      "sha256": "12be627158195f84331ef12fbf39a55acb9016de4e7f0bfaa4e7b9557610f632"
+    },
+    {
+      "relative": "ReleaseBuild.json",
+      "sha256": "b32f7e68e570c2bf182a7ba7becf68511897344640dc29fbf584cad1a5c388e3"
+    },
+    {
+      "relative": "UnrealAA.exe",
+      "sha256": "6e37830d82fa4faf834c8447d91eb03eb7cadee61217676d9d9786093f318448"
+    },
+    {
+      "relative": "UnrealAA/Binaries/Win64/D3D12/x64/D3D12Core.dll",
+      "sha256": "244c72d69a06fe082aa59844b841f7605fb272e2394bc1fc998bdfc8d7921f6f"
+    },
+    {
+      "relative": "UnrealAA/Binaries/Win64/D3D12/x64/d3d12SDKLayers.dll",
+      "sha256": "27436b5288f557fb5bcbb1cc4b5b84a14dc17af2edb0ed2550ddb098f6f65485"
+    },
+    {
+      "relative": "UnrealAA/Binaries/Win64/DML/x64/DirectML.dll",
+      "sha256": "18918565cfefff21fb14362b21d32f52a1108a3a1cda564ce104f496e9a06588"
+    },
+    {
+      "relative": "UnrealAA/Binaries/Win64/UnrealAA-Win64-Shipping.exe",
+      "sha256": "3f7e8d4e8cdf596651b6cf1af6be1271f3072fad1bd8154563c23c144b8b0a9d"
+    },
+    {
+      "relative": "UnrealAA/Binaries/Win64/UnrealAA-Win64-Shipping.pdb",
+      "sha256": "bf8c8f1fb91cb20253ab0a14e232d4872e6c2a30c383934f98b511594039922a"
+    },
+    {
+      "relative": "UnrealAA/Binaries/Win64/tbb12.dll",
+      "sha256": "5fdf9e1d91ce4b03cb6742d551538010ce995b430f4c28b2a1d664fabb46ad89"
+    },
+    {
+      "relative": "UnrealAA/Binaries/Win64/tbbmalloc.dll",
+      "sha256": "0bd90f4831d625613ca5f5279cce892413e6542590f8a8d95b7c46ac04e10a2a"
+    },
+    {
+      "relative": "UnrealAA/Content/Paks/UnrealAA-Windows.pak",
+      "sha256": "18edf614d197543ec5ba7749ce8935f415f9bb33f5c7416911e58e337a52d97b"
+    },
+    {
+      "relative": "UnrealAA/Content/Paks/UnrealAA-Windows.ucas",
+      "sha256": "5e6578c6a57d1847f290f93d2edb99bdaa7c997dd5579c41866198751cfbdc10"
+    },
+    {
+      "relative": "UnrealAA/Content/Paks/UnrealAA-Windows.utoc",
+      "sha256": "6fcbe3a523adc1bb0a42bc5e4e03569ecb741ff088fe8a2b29ece7cd033bef5d"
+    },
+    {
+      "relative": "UnrealAA/Content/Paks/global.ucas",
+      "sha256": "95480d0f13974b2e4c9703d491b7b1e8f76407a32c13254162fd7889efb0d051"
+    },
+    {
+      "relative": "UnrealAA/Content/Paks/global.utoc",
+      "sha256": "75295704503c7e88f2ce8c8c36dc8f76078518d0ba270d0eee2621e706bf55f4"
+    }
+  ],
+  "launcherSha256": "9e5089b48b47cc7e3d827b1f8c08055d7bd1f87fa2c4764d7cd346749b4ed9ae",
+  "metadataSha256": "8e7038b852001eb255e542cf8042fb3987b85476d2ea3498373927b2f566d8a9",
+  "installerSha256": "c649b5e74cf0501cf484cb91f50043929ae9cf8ec1780e6e8aaf36d24370017f",
+  "installerBytes": 421339044,
+  "completedBuildReceiptHashes": {
+    "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC19\\BuildInvocation.json": "a0a9a8eaaeabb776453e641af4029015810f41a8ce659ad33a2a1d1a89bbcd03",
+    "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC19\\PayloadVerification.json": "b2337a64b2de429ef33dc7cdf9b59e020565d7e9a9fd48ee5d1372d904f10d3c"
+  },
+  "producerHashes": {
+    "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\prepare_rc19_player_review_launcher02.py": "cf31db5e606a06ec10416e0ea7f1daccd15af16588a43fc6849c55c1d524b304",
+    "F:\\lshields\\UnrealAA\\UnrealAA\\tools\\release\\CreatePlayerReviewLauncher.ps1": "0134be823e61f8f468c541566241ed8ab991c03b04f1c88888e98a277dd53e0e",
+    "F:\\lshields\\UnrealAA\\UnrealAA\\scripts\\native_review_network_arguments.ps1": "604936838a452a61ac7d2979e2ca5ebd8adb778ca02164884ca1cf4cc8f74b57"
+  },
+  "archives": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC19\\BuildInvocation.json",
+      "archive": "RC19-BuildInvocation.json",
+      "sha256": "a0a9a8eaaeabb776453e641af4029015810f41a8ce659ad33a2a1d1a89bbcd03",
+      "bytes": 1083
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC19\\PayloadVerification.json",
+      "archive": "RC19-PayloadVerification.json",
+      "sha256": "b2337a64b2de429ef33dc7cdf9b59e020565d7e9a9fd48ee5d1372d904f10d3c",
+      "bytes": 5304
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\prepare_rc19_player_review_launcher02.py",
+      "archive": "PrepareRC19PlayerReviewLauncher.py",
+      "sha256": "cf31db5e606a06ec10416e0ea7f1daccd15af16588a43fc6849c55c1d524b304",
+      "bytes": 8198
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\tools\\release\\CreatePlayerReviewLauncher.ps1",
+      "archive": "Consumed-CreatePlayerReviewLauncher.ps1",
+      "sha256": "0134be823e61f8f468c541566241ed8ab991c03b04f1c88888e98a277dd53e0e",
+      "bytes": 7587
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\scripts\\native_review_network_arguments.ps1",
+      "archive": "Consumed-native_review_network_arguments.ps1",
+      "sha256": "604936838a452a61ac7d2979e2ca5ebd8adb778ca02164884ca1cf4cc8f74b57",
+      "bytes": 446
+    },
+    {
+      "source": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC19\\PlayerReview02\\Play-v0.04.bat",
+      "archive": "RC19-Play-v0.04.bat.txt",
+      "sha256": "9e5089b48b47cc7e3d827b1f8c08055d7bd1f87fa2c4764d7cd346749b4ed9ae",
+      "bytes": 921
+    },
+    {
+      "source": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC19\\PlayerReview02\\Play-v0.04.bat.json",
+      "archive": "RC19-LauncherMetadata.json",
+      "sha256": "8e7038b852001eb255e542cf8042fb3987b85476d2ea3498373927b2f566d8a9",
+      "bytes": 2728
+    }
+  ]
+}

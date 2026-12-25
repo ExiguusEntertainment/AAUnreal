@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "passed": true,
+  "preparedUtc": "2026-12-25T01:34:20.173020+00:00",
+  "editorLabel": "Editor86",
+  "earnedQ5Name": "EarnedPaladinL73Headroom02",
+  "fullRegressionTests": 436,
+  "finalFullRegressionRequired": true,
+  "earlierRegressionWaiverUsed": false,
+  "sourceSnapshotSha256": "7c5edab044c7c5a040e9d16911d4ea2a0a60d2fb07bdc9b96e4d8d903ba2d2bc",
+  "moduleHashes": {
+    "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll": "eefbc2247b3f3dfb2a6857333c284d857dba836f9661d8776b6a83718dc45a41",
+    "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll": "de1abc58ecd821313d8cf253558098238cba39769d6daf3a2b475496d805a22e"
+  },
+  "sourceFilesVerified": 429,
+  "builderSha256": "e1074e1297890d364e80bd02d0c065eaf6910812afbe11e9944b4410de8457f4",
+  "NoUBAAndMaxParallelActions4Verified": true,
+  "inputs": [
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\Editor86-SourceInputs.json",
+      "archive": "ChosenEditorSnapshot.json",
+      "sha256": "7c5edab044c7c5a040e9d16911d4ea2a0a60d2fb07bdc9b96e4d8d903ba2d2bc"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL73Headroom02\\Acceptance.json",
+      "archive": "RequiredEarnedQ5-Acceptance.json",
+      "sha256": "c15fc6551f3a7786dced201e56d6015bf361af32733fe71c83c584f7307b6310"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\Journal86Regression01\\Verification.json",
+      "archive": "RequiredRegression-Verification.json",
+      "sha256": "4f871e29472101e1bc62e73e2f34222ebe5f0575e3f5c7556fc698aba08a2eea"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction03\\Acceptance.json",
+      "archive": "RequiredDestruction03-Acceptance.json",
+      "sha256": "0c047eff2933ff1f5ad15b9ed7782c2aee08cfac572f380d9ffae1f51367b8c0"
+    }
+  ],
+  "freshCandidateCampaignsStillRequired": true,
+  "installed": false,
+  "published": false
+}

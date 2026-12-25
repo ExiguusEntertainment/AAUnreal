@@ -1,0 +1,15 @@
+{
+    "startedUtc":  "2026-12-25T01:34:20.2018602Z",
+    "sourceCommit":  "b55ca3a58f978bb48143e5b672c12737752f0371",
+    "version":  "0.04",
+    "outputRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC19",
+    "editorLabel":  "Editor86",
+    "requiredEarnedQ5":  "EarnedPaladinL73Headroom02",
+    "expectedRegressionCount":  436,
+    "buildInputsSha256":  "2aa309fc1dd66c3036e951fc57b7da364a6940e092a92ba27d079bbe0d4eec57",
+    "builderSha256":  "e1074e1297890d364e80bd02d0c065eaf6910812afbe11e9944b4410de8457f4",
+    "producerSha256":  "7f0073d1367bb0a39162885d4fddcb773d027cdbb992296cd335ffd7e88c69fc",
+    "inputGateSha256":  "ea9aad0b573b2979dc61d0a8ccfd52f168b74fdb1f40740c8b83b76cf9a49ede",
+    "NoUBAAndMaxParallelActions4Verified":  true,
+    "purpose":  "New frozen RC19 after the actual final source-bound full regression and earned L73-arrival Q5 preflight, retaining prior accepted paid Destruction03. Full Shipping build/cook/package/installer; fresh Priest/Paladin and reloads still required on this exact payload. No install or publication."
+}

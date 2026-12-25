@@ -1,0 +1,24 @@
+{
+  "passed": false,
+  "reason": "NameError: SOURCE is not defined in post-generation metadata verification",
+  "launcherCreated": true,
+  "gameLaunched": false,
+  "humanReviewClaimed": false,
+  "outputsPreserved": [
+    {
+      "source": "Saved\\AgentWork\\prepare_rc19_player_review_launcher.py",
+      "archive": "FailedProducer.py.gz",
+      "sha256": "9a37b67ba5bd67dc4fc5694a8b0b5b4bde66dd1fd2a9e8ed8c624bbe0f7f03e1"
+    },
+    {
+      "source": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC19\\PlayerReview\\Play-v0.04.bat",
+      "archive": "GeneratedLauncher.bat.gz",
+      "sha256": "2de69523b9065abc256e10c593f4becb0c68d3a66b58533532f4fc46a905653d"
+    },
+    {
+      "source": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC19\\PlayerReview\\Play-v0.04.bat.json",
+      "archive": "GeneratedMetadata.json.gz",
+      "sha256": "aa8f40e0393d8e9437557ed3100c9d615c9f7114bd3d3e9aff9b3e5656a9ea97"
+    }
+  ]
+}

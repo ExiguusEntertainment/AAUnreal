@@ -1,0 +1,45 @@
+{
+  "scope": "Original generated launcher and verification bytes retained across Git text normalization",
+  "files": [
+    {
+      "raw": "Consumed-CreatePlayerReviewLauncher.ps1",
+      "sha256": "0134be823e61f8f468c541566241ed8ab991c03b04f1c88888e98a277dd53e0e",
+      "gzip": "Consumed-CreatePlayerReviewLauncher.ps1.gz"
+    },
+    {
+      "raw": "Consumed-native_review_network_arguments.ps1",
+      "sha256": "604936838a452a61ac7d2979e2ca5ebd8adb778ca02164884ca1cf4cc8f74b57",
+      "gzip": "Consumed-native_review_network_arguments.ps1.gz"
+    },
+    {
+      "raw": "Handoff.json",
+      "sha256": "4415416542b4f92db4c5cce546e8b0f8f3941da464654214feb9021624589292",
+      "gzip": "Handoff.json.gz"
+    },
+    {
+      "raw": "PrepareRC19PlayerReviewLauncher.py",
+      "sha256": "cf31db5e606a06ec10416e0ea7f1daccd15af16588a43fc6849c55c1d524b304",
+      "gzip": "PrepareRC19PlayerReviewLauncher.py.gz"
+    },
+    {
+      "raw": "RC19-BuildInvocation.json",
+      "sha256": "a0a9a8eaaeabb776453e641af4029015810f41a8ce659ad33a2a1d1a89bbcd03",
+      "gzip": "RC19-BuildInvocation.json.gz"
+    },
+    {
+      "raw": "RC19-LauncherMetadata.json",
+      "sha256": "8e7038b852001eb255e542cf8042fb3987b85476d2ea3498373927b2f566d8a9",
+      "gzip": "RC19-LauncherMetadata.json.gz"
+    },
+    {
+      "raw": "RC19-PayloadVerification.json",
+      "sha256": "b2337a64b2de429ef33dc7cdf9b59e020565d7e9a9fd48ee5d1372d904f10d3c",
+      "gzip": "RC19-PayloadVerification.json.gz"
+    },
+    {
+      "raw": "RC19-Play-v0.04.bat.txt",
+      "sha256": "9e5089b48b47cc7e3d827b1f8c08055d7bd1f87fa2c4764d7cd346749b4ed9ae",
+      "gzip": "RC19-Play-v0.04.bat.txt.gz"
+    }
+  ]
+}
