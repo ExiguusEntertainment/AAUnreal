@@ -1,0 +1,31 @@
+{
+    "scope":  "One native geometry fixture only; no campaign or full regression acceptance.",
+    "startedUtc":  "2026-12-25T23:24:19.3275220Z",
+    "pid":  46832,
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "/Game/Maps/WadTown",
+                      "-unattended",
+                      "-NoEOS",
+                      "-nosound",
+                      "-nullrhi",
+                      "-NoZenAutoLaunch",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-FORCELOGFLUSH",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-L12Passage109Fixture01-ShippingRehearsal",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261225/L12Passage109Fixture01/Native.log",
+                      "-TestExit=Automation Test Queue Empty",
+                      "-ExecCmds=Automation RunTests AAOriginal.WAD.Campaign.L12ActualRecoveryPassageGeometry",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "moduleHashes":  {
+                         "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll":  "d2287d440f3de8f0964a16e1907a1833aa8104c9c596df90e0b45892574b6f97",
+                         "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll":  "9ef0f834ebe2af5c91c79af2d2ec2064dd6f8b584ab82ed3b4963caa461d42bc"
+                     },
+    "sourceSnapshotSha256":  "0cf78e22c0f2f9ac149b1c119c1e2264a3c003719a3b9553a5c25e16e37624cf",
+    "test":  "AAOriginal.WAD.Campaign.L12ActualRecoveryPassageGeometry"
+}

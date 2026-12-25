@@ -1,0 +1,39 @@
+{
+    "scope":  "One fresh Editor development diagnostic using ordinary campaign driver; not a final Shipping campaign or release acceptance.",
+    "profile":  "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-PriestRecovery108-ShippingRehearsal",
+    "startedUtc":  "2026-12-25T23:10:13.4117034Z",
+    "pid":  23164,
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "/Game/Maps/WadTown?WadCampaignVerification",
+                      "-game",
+                      "-unattended",
+                      "-NoEOS",
+                      "-nosound",
+                      "-nullrhi",
+                      "-NoZenAutoLaunch",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-benchmark",
+                      "-UseFixedTimeStep",
+                      "-FPS=60",
+                      "-ResX=640",
+                      "-ResY=400",
+                      "-WadReviewLogicalCampaignViewport",
+                      "-WadReviewLogicalTownViewport",
+                      "-WadReviewFireWand",
+                      "-WadReviewProgress",
+                      "-WadShippingRehearsal=campaign",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-PriestRecovery108-ShippingRehearsal",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261225/PriestRecovery108FreshDiagnostic01/Native.log",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "moduleHashes":  {
+                         "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll":  "d2287d440f3de8f0964a16e1907a1833aa8104c9c596df90e0b45892574b6f97",
+                         "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll":  "21902dd8dba0c1d66fb41a8b6214461ff06dacf32e11bcf999bfdc818e18e13c"
+                     },
+    "snapshotSha256":  "3af7a339317a235472db4a7d33134293c5ed86d1cc9cbe21a83a48ed2b3bd7b2"
+}

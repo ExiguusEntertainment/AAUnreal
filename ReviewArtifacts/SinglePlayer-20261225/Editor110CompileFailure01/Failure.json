@@ -1,0 +1,18 @@
+{
+  "passed": false,
+  "nativeRun": false,
+  "compileExitCode": 6,
+  "reason": "EnableActorTickAndUserCallbacks requires UE_SUPPORT_FOR_ACTOR_TICK_DISABLE guard in UE5.6.",
+  "files": [
+    {
+      "source": "Saved\\Logs\\SinglePlayer-20261225-Editor110.log",
+      "sha256": "90fa2ee936e64cad2e3d2bf5941f4867ddf09bdeda9cb4b748d18fcdc9bb894a",
+      "archive": "SinglePlayer-20261225-Editor110.log.gz"
+    },
+    {
+      "source": "Plugins\\AmuletsAndArmorPort\\Source\\AAOriginalTests\\Private\\AAOriginal_L12RecoveryPassageTests.cpp",
+      "sha256": "d546b114758a92562f01221908c0a93dc42249a98ee29a8b37a9299675c5da13",
+      "archive": "AAOriginal_L12RecoveryPassageTests.cpp.gz"
+    }
+  ]
+}

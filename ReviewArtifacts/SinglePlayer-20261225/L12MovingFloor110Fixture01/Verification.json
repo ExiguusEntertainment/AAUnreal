@@ -1,0 +1,10 @@
+{
+    "passed":  true,
+    "finishedUtc":  "2026-12-25T23:34:10.4172088Z",
+    "testsCompleted":  1,
+    "nativeLogSha256":  "462eeb69fe8556cf44765b66f0e1a3d64ddf421d5c641dfc6541f14f875cf269",
+    "scope":  "One actual native geometry fixture only; no full regression, earned recovery or fresh campaign claim.",
+    "sourceAndModulesUnchanged":  true,
+    "timedOut":  false,
+    "nativeExitCode":  0
+}

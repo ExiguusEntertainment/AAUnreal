@@ -96,6 +96,16 @@ namespace NativeWadRecoveryTrailReview
         const auto* Movement=Player.GetCharacterMovement(); const auto* Capsule=Player.GetCapsuleComponent();
         if (Player.IsDefeated() || !Movement || !Capsule || Player.CanFly())
         { return Reject(TEXT("Grounded recovery lost its actual living walking capsule.")); }
+        const int32 Revision=State.Collapse.Revision;
+        const auto Rejoin=NativeWadRecoveryCollapseReview::Plan(Level,Player,Trail,State.NextIndex,State.Collapse);
+        Result.bGeometryEvent=Revision!=State.Collapse.Revision;
+        if(Rejoin.Handled)
+        {
+            Result.bRejected=Rejoin.Rejected;Result.bWait=Rejoin.Wait;Result.bReleaseInputOnly=Rejoin.ReleaseInputOnly;
+            Result.bBrake=Rejoin.Brake;Result.SteeringTarget=Rejoin.Target;Result.Reason=Rejoin.Reason;Result.NextIndex=State.NextIndex;
+            if(!Rejoin.Complete){return Result;}
+            State.NextIndex=Rejoin.ResumeIndex;State.PreviousPosition=Position;State.bHavePrevious=true;
+        }
         if (!Movement->IsMovingOnGround())
         {
             if (State.bHavePrevious) { return Reject(TEXT("Recovery left its supported grounded path.")); }

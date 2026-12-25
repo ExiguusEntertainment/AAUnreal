@@ -1,0 +1,9 @@
+﻿{
+    "version":  "0.04",
+    "sourceCommit":  "94c7e5a62cbe74a91a5d8b314c4c829f6996f275",
+    "engine":  "Unreal Engine 5.6",
+    "platform":  "Win64",
+    "configuration":  "Shipping",
+    "rehearsal":  false,
+    "builtUtc":  "2026-12-25T22:21:46.6186061Z"
+}

@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "scope": "Exact serialized checkpoint staging only; no native launch, grants, actor edits, original retry-memory restoration, quest or fresh acceptance.",
+  "sourceProfile": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile",
+  "sourceSaves": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames",
+  "sourceAlias": "NativeWadCampaignRecoveryReview",
+  "sourceAliasSha256": "e3bbc05fe934f88fc9fbfaafe424a90f184ce4443203d573a143a3bafa203821",
+  "stagedSaves": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01",
+  "stagedAlias": "NativeWadL12RecoveryBodyReview",
+  "stagedAliasSha256": "e3bbc05fe934f88fc9fbfaafe424a90f184ce4443203d573a143a3bafa203821",
+  "stagedAliasBytesEqualOriginal": true,
+  "originalProfilesPreserved": true,
+  "originalProfileHashes": {
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/Config/CrashReportClient/UECC-Windows-3FAE4D08473E393491CCD58A234C01DE/CrashReportClient.ini": "ce69d7e7bbd1a64729bd4d5724f3c1efc47c6c3d555da9d2c6ad741eddc3d893",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/Config/Windows/GameUserSettings.ini": "f49eb88a87e731cf9d9f29cd7863293ed56807961c70247b1047e7b6726308e7",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/LogicalCampaignViewport.json": "9b0f367f605a5b634447695c8157a5593148505e5e0445fe7f86bd2d92c70324",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/ReviewDamage.jsonl": "ded86c1f2e8b14f672883556e9f5036ec2744c96bf5f30f37022023fd7bf3d62",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignFailureReview.sav": "590cebe0815ed55269a4e24df27ce4a673c92c97cbf87da366db59342aeb1f25",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL10Review.sav": "7d1b7793eb1fb72696b90f45fc296ade97c09182dd4ed7fc236953859f4394e0",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL12Review.sav": "cf4226258b694b88e241c6f665dc4631c624bd4d994e16f0153e28619d779de6",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL151Review.sav": "d9222aa6df63c991df39daf081097f3bd33beb0f9ff721e9f57480910c29381e",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL152Review.sav": "4bbc88f8a02692a925e7c73cb7bfb2abb2beb4d4abd341dcd6591d1bf80e7453",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL153Review.sav": "2490d509bde9c3707435bf4e6dce88902382009b6d3c6733dc3ea2e362f744a3",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL20RestedReview.sav": "ab8887e4f2cb041e0c8b4931d9fa014c34f22a1d83e1fd251bff335b2661f93a",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL20ReturnReview.sav": "f9df8314dd4a333bfcfe56e3350c8c590238aec3d833f88acc095a4cc6e0b5da",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL20Review.sav": "5c769ef13a46bb4ac3de22de6764c7f604b52390c932ebd2493f8a6eaade5561",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL231Review.sav": "996bc5863caed9a5d116750d706af5f37d28ba95eb926450fecbded22a4232e1",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL25Review.sav": "5cd66fa6a514d17feb19a4e8ff38dfbafbcee1a06e31bf5d3bc8c97b0a069ad0",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL34ReturnReview.sav": "5b480a5e70508e16fabfa4f016be271484fff3a3aa106a2cff6d37f3ada464d3",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL34Review.sav": "ca0b37aa265270e8e13ba067cc6ebf48bb6eb80a6e71ad7d3a22cc0c0176c87b",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL60ReadyReview.sav": "1810bf445a24054ae01b7d6fa8b9e6ba712d92c6fedd797d6777b3c076dd1362",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL60Review.sav": "80a2bc732bcbaaeafa4f1ad0c0fbc4b73e73f128613fdec3dc28ec48e63cf842",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL64RestedReview.sav": "ccf7289c44dc2f7ff52ac372f9cdbe460ec60c56b590f02350181f4ab476a07d",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL64Review.sav": "5026b664bddc450aefeb9f8ce7c1ba6f8ee01d165f332be803916eeac3a587d7",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL65Review.sav": "26526d2bbdf3bb39bff2f37717aaf74783bb196be11e4abe39ad38e2def26708",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL75Review.sav": "b0910778a55ed97126a2572ed64ffe859b458e787e1f109e3b2ee835a73d616d",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignRecoveryReview.sav": "e3bbc05fe934f88fc9fbfaafe424a90f184ce4443203d573a143a3bafa203821",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignTown0Review.sav": "4a8b5acafcb3906ca8beed98d29e3b4f001824a6c123317f8557da54c53ef23e",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignTown1Review.sav": "d798daf7f411b71afcd3d64402e3716c20b6fece775ddfeb17d811e3b4e734dc",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignTown2Review.sav": "013a6274382122b668190efdac9801fd30c6900f68e32d844992021e6ee98a97",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCharacter0.sav": "590cebe0815ed55269a4e24df27ce4a673c92c97cbf87da366db59342aeb1f25",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCharacterRoster.sav": "ae25cf90008635733f232bbc8b8c557c8d23dd6b1533f6cf9b712f3354749dd1",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadCheckpointReview.sav": "470fea2867cd7d72b167f77ed59e39f026e755b11248a85933d96dfca2b00fb3",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadDoorReview.sav": "3c1279dd9587785e7e35a79b08e245d8ab6024d8799d2003337e2be52ea65130",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadFreshCampaignTown0.sav": "74964f9ad4a71fe56a6cc8bcbac55ce2a82b5de8cb1bd7b0aa1ad26ee64521dc",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadL34CornerApproachReview.sav": "0a300e66a9407109912de699d0c99dd621621d700367f0d20bc6af4c668d2624",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadNamedL22JournalReview.sav": "e34eec989a6abafb5d048871c076db8925f8facb1c847fd28d36102f374eec63",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadNamedL22Review.sav": "bb5a1c49e186222cbfb754c1eb554b988e697b85b63ca484a658562e4458b53e",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadNamedL31Review.sav": "09a200d148d6f2aba33367127d32798cd4531a7d6b3a5ab7c425c0055f24d4ab",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadNamedL531Review.sav": "90a855323539180d70e7747918eb62f8e57c41eb904dc553b0099e2199d6508c",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadProgress_D0133C57432B3BC516E100936BF40408_0001.sav": "36cc2a8786463f308188d9a7f1f65319df7973a54d33ac9d572b99875a18c570",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/ShippingRehearsal/Campaign-preparation.json": "a8f0ba2255741e9be9e6a62d8d714a349e56bb8224dd8d9dd08961bfcc8ddcf9",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/ShippingRehearsal/GateObservation.json": "cdf8f81217f67fd50a6766969fb360754a1f05fc4e8aa146908796004afa5463",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/ShippingRehearsal/L12-focus.json": "391b9c23c2d2c6ae8829d4a08f91124c09aa0a833fad5e9e63a58e6000a18b0a",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/ShippingRehearsal/Loop13-campaign-state.json": "c5e877eef6489458209a4255ae239c0db2e52d1e7837e24cb25dc0e27a5ce75e",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/ShippingRehearsal/OptionalDetours.json": "96420690e0b162b89c0036ca1c0c8cc3832e282f1a7a6bd0fee82dd7ef21877e",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/ShippingRehearsal/ReviewProgress.json": "87d875d6fc500da5026923fd4374affd25793bc802f45441131611ab6b8b3faa",
+    "Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/ShippingRehearsal.json": "156375defc4e7e13cebc9fdf944f8103cf44ae71ebc8dbe483385d6e4bf719e7"
+  },
+  "originalSaveFileCount": 34,
+  "files": [
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignFailureReview.sav",
+      "relative": "NativeWadCampaignFailureReview.sav",
+      "bytes": 1814185,
+      "sha256": "590cebe0815ed55269a4e24df27ce4a673c92c97cbf87da366db59342aeb1f25"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL10Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL10Review.sav",
+      "relative": "NativeWadCampaignL10Review.sav",
+      "bytes": 1706446,
+      "sha256": "7d1b7793eb1fb72696b90f45fc296ade97c09182dd4ed7fc236953859f4394e0"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL12Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL12Review.sav",
+      "relative": "NativeWadCampaignL12Review.sav",
+      "bytes": 1786518,
+      "sha256": "cf4226258b694b88e241c6f665dc4631c624bd4d994e16f0153e28619d779de6"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL151Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL151Review.sav",
+      "relative": "NativeWadCampaignL151Review.sav",
+      "bytes": 1021174,
+      "sha256": "d9222aa6df63c991df39daf081097f3bd33beb0f9ff721e9f57480910c29381e"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL152Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL152Review.sav",
+      "relative": "NativeWadCampaignL152Review.sav",
+      "bytes": 1067149,
+      "sha256": "4bbc88f8a02692a925e7c73cb7bfb2abb2beb4d4abd341dcd6591d1bf80e7453"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL153Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL153Review.sav",
+      "relative": "NativeWadCampaignL153Review.sav",
+      "bytes": 1120917,
+      "sha256": "2490d509bde9c3707435bf4e6dce88902382009b6d3c6733dc3ea2e362f744a3"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL20RestedReview.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL20RestedReview.sav",
+      "relative": "NativeWadCampaignL20RestedReview.sav",
+      "bytes": 682215,
+      "sha256": "ab8887e4f2cb041e0c8b4931d9fa014c34f22a1d83e1fd251bff335b2661f93a"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL20ReturnReview.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL20ReturnReview.sav",
+      "relative": "NativeWadCampaignL20ReturnReview.sav",
+      "bytes": 685582,
+      "sha256": "f9df8314dd4a333bfcfe56e3350c8c590238aec3d833f88acc095a4cc6e0b5da"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL20Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL20Review.sav",
+      "relative": "NativeWadCampaignL20Review.sav",
+      "bytes": 682177,
+      "sha256": "5c769ef13a46bb4ac3de22de6764c7f604b52390c932ebd2493f8a6eaade5561"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL231Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL231Review.sav",
+      "relative": "NativeWadCampaignL231Review.sav",
+      "bytes": 1548953,
+      "sha256": "996bc5863caed9a5d116750d706af5f37d28ba95eb926450fecbded22a4232e1"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL25Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL25Review.sav",
+      "relative": "NativeWadCampaignL25Review.sav",
+      "bytes": 643388,
+      "sha256": "5cd66fa6a514d17feb19a4e8ff38dfbafbcee1a06e31bf5d3bc8c97b0a069ad0"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL34ReturnReview.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL34ReturnReview.sav",
+      "relative": "NativeWadCampaignL34ReturnReview.sav",
+      "bytes": 977404,
+      "sha256": "5b480a5e70508e16fabfa4f016be271484fff3a3aa106a2cff6d37f3ada464d3"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL34Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL34Review.sav",
+      "relative": "NativeWadCampaignL34Review.sav",
+      "bytes": 974337,
+      "sha256": "ca0b37aa265270e8e13ba067cc6ebf48bb6eb80a6e71ad7d3a22cc0c0176c87b"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL60ReadyReview.sav",
+      "relative": "NativeWadCampaignL60ReadyReview.sav",
+      "bytes": 746038,
+      "sha256": "1810bf445a24054ae01b7d6fa8b9e6ba712d92c6fedd797d6777b3c076dd1362"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL60Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL60Review.sav",
+      "relative": "NativeWadCampaignL60Review.sav",
+      "bytes": 746038,
+      "sha256": "80a2bc732bcbaaeafa4f1ad0c0fbc4b73e73f128613fdec3dc28ec48e63cf842"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL64RestedReview.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL64RestedReview.sav",
+      "relative": "NativeWadCampaignL64RestedReview.sav",
+      "bytes": 822286,
+      "sha256": "ccf7289c44dc2f7ff52ac372f9cdbe460ec60c56b590f02350181f4ab476a07d"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL64Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL64Review.sav",
+      "relative": "NativeWadCampaignL64Review.sav",
+      "bytes": 822253,
+      "sha256": "5026b664bddc450aefeb9f8ce7c1ba6f8ee01d165f332be803916eeac3a587d7"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL65Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL65Review.sav",
+      "relative": "NativeWadCampaignL65Review.sav",
+      "bytes": 894177,
+      "sha256": "26526d2bbdf3bb39bff2f37717aaf74783bb196be11e4abe39ad38e2def26708"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL75Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignL75Review.sav",
+      "relative": "NativeWadCampaignL75Review.sav",
+      "bytes": 1630499,
+      "sha256": "b0910778a55ed97126a2572ed64ffe859b458e787e1f109e3b2ee835a73d616d"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignRecoveryReview.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignRecoveryReview.sav",
+      "relative": "NativeWadCampaignRecoveryReview.sav",
+      "bytes": 1814185,
+      "sha256": "e3bbc05fe934f88fc9fbfaafe424a90f184ce4443203d573a143a3bafa203821"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignTown0Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignTown0Review.sav",
+      "relative": "NativeWadCampaignTown0Review.sav",
+      "bytes": 236514,
+      "sha256": "4a8b5acafcb3906ca8beed98d29e3b4f001824a6c123317f8557da54c53ef23e"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignTown1Review.sav",
+      "relative": "NativeWadCampaignTown1Review.sav",
+      "bytes": 376158,
+      "sha256": "d798daf7f411b71afcd3d64402e3716c20b6fece775ddfeb17d811e3b4e734dc"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignTown2Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCampaignTown2Review.sav",
+      "relative": "NativeWadCampaignTown2Review.sav",
+      "bytes": 747292,
+      "sha256": "013a6274382122b668190efdac9801fd30c6900f68e32d844992021e6ee98a97"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCharacter0.sav",
+      "relative": "NativeWadCharacter0.sav",
+      "bytes": 1814185,
+      "sha256": "590cebe0815ed55269a4e24df27ce4a673c92c97cbf87da366db59342aeb1f25"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCharacterRoster.sav",
+      "relative": "NativeWadCharacterRoster.sav",
+      "bytes": 2965,
+      "sha256": "ae25cf90008635733f232bbc8b8c557c8d23dd6b1533f6cf9b712f3354749dd1"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadCheckpointReview.sav",
+      "relative": "NativeWadCheckpointReview.sav",
+      "bytes": 66527,
+      "sha256": "470fea2867cd7d72b167f77ed59e39f026e755b11248a85933d96dfca2b00fb3"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadDoorReview.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadDoorReview.sav",
+      "relative": "NativeWadDoorReview.sav",
+      "bytes": 177407,
+      "sha256": "3c1279dd9587785e7e35a79b08e245d8ab6024d8799d2003337e2be52ea65130"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadFreshCampaignTown0.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadFreshCampaignTown0.sav",
+      "relative": "NativeWadFreshCampaignTown0.sav",
+      "bytes": 236556,
+      "sha256": "74964f9ad4a71fe56a6cc8bcbac55ce2a82b5de8cb1bd7b0aa1ad26ee64521dc"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadL34CornerApproachReview.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadL34CornerApproachReview.sav",
+      "relative": "NativeWadL34CornerApproachReview.sav",
+      "bytes": 977069,
+      "sha256": "0a300e66a9407109912de699d0c99dd621621d700367f0d20bc6af4c668d2624"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadNamedL22JournalReview.sav",
+      "relative": "NativeWadNamedL22JournalReview.sav",
+      "bytes": 237315,
+      "sha256": "e34eec989a6abafb5d048871c076db8925f8facb1c847fd28d36102f374eec63"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadNamedL22Review.sav",
+      "relative": "NativeWadNamedL22Review.sav",
+      "bytes": 229885,
+      "sha256": "bb5a1c49e186222cbfb754c1eb554b988e697b85b63ca484a658562e4458b53e"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadNamedL31Review.sav",
+      "relative": "NativeWadNamedL31Review.sav",
+      "bytes": 177015,
+      "sha256": "09a200d148d6f2aba33367127d32798cd4531a7d6b3a5ab7c425c0055f24d4ab"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadNamedL531Review.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadNamedL531Review.sav",
+      "relative": "NativeWadNamedL531Review.sav",
+      "bytes": 127604,
+      "sha256": "90a855323539180d70e7747918eb62f8e57c41eb904dc553b0099e2199d6508c"
+    },
+    {
+      "original": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadProgress_D0133C57432B3BC516E100936BF40408_0001.sav",
+      "staged": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\RecoveryBodyInput01\\NativeWadProgress_D0133C57432B3BC516E100936BF40408_0001.sav",
+      "relative": "NativeWadProgress_D0133C57432B3BC516E100936BF40408_0001.sav",
+      "bytes": 1814233,
+      "sha256": "36cc2a8786463f308188d9a7f1f65319df7973a54d33ac9d572b99875a18c570"
+    }
+  ]
+}

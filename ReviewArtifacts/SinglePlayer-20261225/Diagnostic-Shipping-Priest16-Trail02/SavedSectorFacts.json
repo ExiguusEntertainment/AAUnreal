@@ -1,0 +1,313 @@
+{
+  "schema": 1,
+  "scope": "Independent exact serialized saved sector-height facts only; no native replay, controller mutation, consumed cooked-asset script decode, recovery completion or fix acceptance.",
+  "createdUtc": "2026-12-25T23:28:23.561903+00:00",
+  "facts": [
+    {
+      "label": "Trail02Recovery",
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Diagnostic-Shipping-Priest16-Trail02-ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignRecoveryReview.sav",
+      "sha256": "4beec68e3ff68c7b08514ed47ccd561e23b8bdf1f256a45756d5645c22f625a0",
+      "bytes": 1815534,
+      "savedOwner": {
+        "map": "/Game/Maps/L12",
+        "class": 4,
+        "slot": 0,
+        "name": "Loop9 Priest?",
+        "health": 3762,
+        "mana": 4477,
+        "xp": 319246,
+        "level": 6,
+        "wallet": 0,
+        "bank": 0,
+        "active_quest": 3,
+        "result_quest": 2,
+        "succeeded": true,
+        "object_types": [
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          316,
+          316,
+          317,
+          955
+        ]
+      },
+      "savedSectorCount": 304,
+      "sectors": {
+        "126": {
+          "floor": -120.0,
+          "ceiling": 200.0
+        },
+        "132": {
+          "floor": -120.0,
+          "ceiling": 180.0
+        },
+        "133": {
+          "floor": -120.0,
+          "ceiling": 160.0
+        },
+        "134": {
+          "floor": -120.0,
+          "ceiling": 140.0
+        },
+        "135": {
+          "floor": -120.0,
+          "ceiling": 120.0
+        },
+        "136": {
+          "floor": -120.0,
+          "ceiling": 100.0
+        },
+        "288": {
+          "floor": 20.0,
+          "ceiling": 220.0
+        }
+      }
+    },
+    {
+      "label": "OriginalPriest16Arrival",
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-16ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL12Review.sav",
+      "sha256": "cf4226258b694b88e241c6f665dc4631c624bd4d994e16f0153e28619d779de6",
+      "bytes": 1786518,
+      "savedOwner": {
+        "map": "/Game/Maps/L12",
+        "class": 4,
+        "slot": 0,
+        "name": "Loop9 Priest?",
+        "health": 3900,
+        "mana": 4214,
+        "xp": 306695,
+        "level": 5,
+        "wallet": 1566,
+        "bank": 0,
+        "active_quest": 3,
+        "result_quest": 2,
+        "succeeded": true,
+        "object_types": [
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          201,
+          701,
+          702,
+          702,
+          703,
+          249,
+          248,
+          245,
+          244,
+          200,
+          243,
+          315,
+          316,
+          316,
+          362,
+          316,
+          801,
+          801,
+          801,
+          801,
+          801,
+          801,
+          801,
+          362,
+          362,
+          362,
+          362,
+          362,
+          362,
+          370,
+          800,
+          800,
+          800,
+          800,
+          805,
+          805,
+          801,
+          801
+        ]
+      },
+      "savedSectorCount": 304,
+      "sectors": {
+        "126": {
+          "floor": 0.0,
+          "ceiling": 200.0
+        },
+        "132": {
+          "floor": -20.0,
+          "ceiling": 180.0
+        },
+        "133": {
+          "floor": -40.0,
+          "ceiling": 160.0
+        },
+        "134": {
+          "floor": -60.0,
+          "ceiling": 140.0
+        },
+        "135": {
+          "floor": -80.0,
+          "ceiling": 120.0
+        },
+        "136": {
+          "floor": -100.0,
+          "ceiling": 100.0
+        },
+        "288": {
+          "floor": 20.0,
+          "ceiling": 220.0
+        }
+      }
+    },
+    {
+      "label": "OriginalPriest16Recovery",
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-16ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignRecoveryReview.sav",
+      "sha256": "a3f4aca997087f3426507b3b74748b74c757850e90a5bb01e8dfc976caceabaf",
+      "bytes": 1814254,
+      "savedOwner": {
+        "map": "/Game/Maps/L12",
+        "class": 4,
+        "slot": 0,
+        "name": "Loop9 Priest?",
+        "health": 4080,
+        "mana": 5920,
+        "xp": 319246,
+        "level": 6,
+        "wallet": 0,
+        "bank": 0,
+        "active_quest": 3,
+        "result_quest": 2,
+        "succeeded": true,
+        "object_types": [
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          316,
+          316,
+          317,
+          955
+        ]
+      },
+      "savedSectorCount": 304,
+      "sectors": {
+        "126": {
+          "floor": -120.0,
+          "ceiling": 200.0
+        },
+        "132": {
+          "floor": -120.0,
+          "ceiling": 180.0
+        },
+        "133": {
+          "floor": -120.0,
+          "ceiling": 160.0
+        },
+        "134": {
+          "floor": -120.0,
+          "ceiling": 140.0
+        },
+        "135": {
+          "floor": -120.0,
+          "ceiling": 120.0
+        },
+        "136": {
+          "floor": -120.0,
+          "ceiling": 100.0
+        },
+        "288": {
+          "floor": 20.0,
+          "ceiling": 220.0
+        }
+      }
+    }
+  ],
+  "actualSavedRecoveryStairFloorsAllMinus120": true,
+  "actualSavedArrivalStairFloors": [
+    0,
+    -20,
+    -40,
+    -60,
+    -80,
+    -100
+  ],
+  "sector288Floor": 20,
+  "actualRecovery288To126FloorDrop": 140,
+  "externalScriptExamined": {
+    "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\S12.SRP",
+    "sha256": "60d15444973bf391546a1ff037c0ebd865fb291e0c2166e1b88e041267299dae",
+    "bytes": 1724,
+    "events": 1,
+    "places": 201,
+    "codeBytes": 1256,
+    "activity4TableOffset": 65535,
+    "activity4Present": false,
+    "qualification": "External S12.SRP activity4 table entry is0xffff. It is not substituted for persisted ImportedActivities in the consumed cooked map. This inspection does not establish which persisted script command changed these floors."
+  },
+  "consumedCookedAssetActivity4IndependentlyDecoded": false,
+  "recoveryFixClaimed": false,
+  "originalSavedBytesUnchanged": true,
+  "files": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\inspect_trail02_saved_sector_facts.py",
+      "archive": "SavedSectorFactsProducer.py.gz",
+      "bytes": 4256,
+      "sha256": "979b78e6ab78b998c7cc1aadd393f964986570b1e0087e5c3d881bca80e75661",
+      "archiveSha256": "597a472d0d564ac6af51433e54c77b51ab999d9156b8d6870b9ee141cbc7ce45"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\verify_earned_paladin_destruction03.py",
+      "archive": "SavedSectorFacts-TaggedCodec.py.gz",
+      "bytes": 35475,
+      "sha256": "56a5193c0e7b5343b2ad964cb342ae8f6483b831fcd3e1615621b5ceb23e1a90",
+      "archiveSha256": "c30347d10746e01178e4d0ef996f9d13bf6c4e38b6a82101c4c6eb03b270a809"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\oneclass_shipping_archive_common.py",
+      "archive": "SavedSectorFacts-Common.py.gz",
+      "bytes": 12820,
+      "sha256": "c3ec16b6ed54e5bd1fa344966ccd19cc757deb8cdfc2d645878bb5414e834d6c",
+      "archiveSha256": "4cd1c0093e3da91a7bd986a5a7fc9b87716b2e7cf42113bd19ff5ca86ac173c7"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\External\\AmuletsAndArmor\\Exe\\S12.SRP",
+      "archive": "ExaminedExternal-S12.SRP.gz",
+      "bytes": 1724,
+      "sha256": "60d15444973bf391546a1ff037c0ebd865fb291e0c2166e1b88e041267299dae",
+      "archiveSha256": "67c44cea24f4077d37072b969746b4d7d45eecd7f98e2b4475425b48030f9485"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Diagnostic-Shipping-Priest16-Trail02-ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignRecoveryReview.sav",
+      "archive": "SectorFacts-Trail02Recovery.sav.gz",
+      "bytes": 1815534,
+      "sha256": "4beec68e3ff68c7b08514ed47ccd561e23b8bdf1f256a45756d5645c22f625a0",
+      "archiveSha256": "e4d69c2bcc23b5a6ade868ee4b20363b1901dfdd27fc40f2ad5ed6ec4b1b76a0"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-16ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignL12Review.sav",
+      "archive": "SectorFacts-OriginalPriest16Arrival.sav.gz",
+      "bytes": 1786518,
+      "sha256": "cf4226258b694b88e241c6f665dc4631c624bd4d994e16f0153e28619d779de6",
+      "archiveSha256": "7ba616dda1508d6cc303f32edd6d73da9e7f32ca601c353f857526e9f79ff381"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-16ShippingRehearsalProfile\\Saved\\SaveGames\\NativeWadCampaignRecoveryReview.sav",
+      "archive": "SectorFacts-OriginalPriest16Recovery.sav.gz",
+      "bytes": 1814254,
+      "sha256": "a3f4aca997087f3426507b3b74748b74c757850e90a5bb01e8dfc976caceabaf",
+      "archiveSha256": "8870dba27e24e7b7ac2b49f23035888f3b2c247b5e07207a8cc09345b346bfa9"
+    }
+  ]
+}

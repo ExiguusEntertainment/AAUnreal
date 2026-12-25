@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/WeakObjectPtr.h"
+#include "NativeWadRecoveryCollapseReview.h"
 
 class ANativeWadLevel;
 class ANativeWadPlayer;
@@ -22,13 +23,15 @@ namespace NativeWadRecoveryTrailReview
         int32 NextIndex = 0;
         int32 TrailCount = INDEX_NONE;
         bool bHavePrevious = false;
-        void Reset() { BoundLevel.Reset(); PreviousPosition = FVector::ZeroVector; NextIndex = 0; TrailCount = INDEX_NONE; bHavePrevious = false; }
+        NativeWadRecoveryCollapseReview::FState Collapse;
+        void Reset() { BoundLevel.Reset(); PreviousPosition = FVector::ZeroVector; NextIndex = 0; TrailCount = INDEX_NONE; bHavePrevious = false; Collapse={}; }
     };
     struct FPlan
     {
         FVector SteeringTarget = FVector::ZeroVector;
         int32 NextIndex = 0, TargetIndex = INDEX_NONE;
         bool bBrake = true, bComplete = false, bRejected = false, bWait = false;
+        bool bReleaseInputOnly = false, bGeometryEvent = false;
         FString Reason;
     };
     // Read-only against gameplay actors. State alone tracks reached samples.

@@ -2383,6 +2383,7 @@ namespace
         bool bWholeCampaign = false;
         double WholeCampaignTimeout=3600.0;
         bool bL22RecoveryDiagnostic = false;
+        bool bL12RecoveryDiagnostic = false, bL12RecoveryIdentityChecked = false;
         bool bIntegratedPreparationReview = false;
         bool bFundingPreparationOnlyReview = false;
         int32 IntegratedPreparationTarget = 6;
@@ -2394,6 +2395,7 @@ namespace
         TArray<TSharedPtr<FJsonValue>> PreparationDecisions;
         int32 CampaignRunOrdinal=0;
         NativeWadCampaignRetry::FPolicy CampaignRetry;
+        TMap<int32,TSharedPtr<FJsonObject>> RecoveryGeometryAudits;
         TWeakObjectPtr<UWorld> RetryWorld;
         TArray<FVector> RetryGroundTrail;
         NativeWadRecoveryDoorReview::FCrossedDoors RetryCrossedDoors;
@@ -2737,15 +2739,40 @@ namespace
                 if(!NativeWadPersistenceRetry::SaveText(Text,FPaths::GetPath(Output)/TEXT("L12-focus.json")))
                 { Failure=TEXT("could not archive L12 combat focus metrics"); }
             }
-            if(bL22RecoveryDiagnostic&&Player)
+            if((bL22RecoveryDiagnostic||bL12RecoveryDiagnostic)&&Player)
             {
                 auto Report=NativeWadCampaignRetry::CaptureJson(*Player->GetWorld());
                 if(!Report.IsValid()){Report=MakeShared<FJsonObject>();}
                 Report->SetBoolField(TEXT("route_passed"),Failure==nullptr);
                 Report->SetStringField(TEXT("route_error"),Failure?Failure:TEXT(""));
-                Report->SetStringField(TEXT("scope"),TEXT("Actual earned L22 entry continuation with bounded same-world recovery; stops at first-quest Town return, not a fresh campaign."));
+                Report->SetStringField(TEXT("scope"),bL12RecoveryDiagnostic
+                    ?TEXT("Actual earned L12 arrival continuation with naturally recorded same-world recovery; stops at Town 3, not a fresh campaign.")
+                    :TEXT("Actual earned L22 entry continuation with bounded same-world recovery; stops at first-quest Town return, not a fresh campaign."));
+                Report->SetBoolField(TEXT("retry_memory_restored"),false);
+                Report->SetBoolField(TEXT("source_grants"),false);
+                Report->SetBoolField(TEXT("actor_teleports"),false);
+                Report->SetBoolField(TEXT("regen_cheats"),false);
+                if(bL12RecoveryDiagnostic)
+                {
+                    TArray<TSharedPtr<FJsonValue>> Attempts;
+                    for(const auto& Entry:RetryPush.Audit)
+                    {
+                        auto Row=MakeShared<FJsonObject>();
+                        Row->SetNumberField(TEXT("mana_before"),Entry.ManaBefore);Row->SetNumberField(TEXT("mana_immediate"),Entry.ManaImmediate);Row->SetNumberField(TEXT("mana_observed"),Entry.ManaObserved);
+                        Row->SetNumberField(TEXT("casts_before"),Entry.CastsBefore);Row->SetNumberField(TEXT("casts_immediate"),Entry.CastsImmediate);Row->SetNumberField(TEXT("casts_observed"),Entry.CastsObserved);
+                        Row->SetBoolField(TEXT("confirmed"),Entry.Confirmed);Row->SetBoolField(TEXT("motion_observed"),Entry.MotionObserved);
+                        Row->SetNumberField(TEXT("displacement"),FVector::Dist(Entry.PositionBefore,Entry.PositionObserved));
+                        Attempts.Add(MakeShared<FJsonValueObject>(Row));
+                    }
+                    // This policy resets at each actual defeat; do not label its final audit as all recoveries.
+                    Report->SetArrayField(TEXT("last_recovery_push_attempts"),Attempts);
+                    Report->SetObjectField(TEXT("last_recovery_geometry_rejoin"),NativeWadRecoveryCollapseReview::Describe(RetryTrailState.Collapse));
+                    TArray<int32> Keys;RecoveryGeometryAudits.GetKeys(Keys);Keys.Sort();TArray<TSharedPtr<FJsonValue>> GeometryEvents;
+                    for(int32 Key:Keys){GeometryEvents.Add(MakeShared<FJsonValueObject>(RecoveryGeometryAudits[Key]));}
+                    Report->SetArrayField(TEXT("geometry_rejoins"),GeometryEvents);
+                }
                 FString Text;FJsonSerializer::Serialize(Report.ToSharedRef(),TJsonWriterFactory<>::Create(&Text));
-                NativeWadPersistenceRetry::SaveText(Text,FPaths::GetPath(Output)/TEXT("L22-recovery.json"));
+                NativeWadPersistenceRetry::SaveText(Text,FPaths::GetPath(Output)/(bL12RecoveryDiagnostic?TEXT("L12-recovery.json"):TEXT("L22-recovery.json")));
             }
             if (WalkFrameCount > 0)
             {
@@ -2781,7 +2808,7 @@ namespace
             }
             if (Failure)
             {
-                if((bWholeCampaign||bL22RecoveryDiagnostic)&&Player&&!Player->IsDefeated())
+                if((bWholeCampaign||bL22RecoveryDiagnostic||bL12RecoveryDiagnostic)&&Player&&!Player->IsDefeated())
                 {
                     const bool Saved=Player->SaveWadCheckpoint(TEXT("NativeWadCampaignFailureReview"));
                     UE_LOG(LogTemp,Display,TEXT("Campaign failure checkpoint %s under the normal settled-player save guard."),Saved?TEXT("saved"):TEXT("unavailable"));
@@ -20066,12 +20093,17 @@ namespace
                     const double Distance=FVector::DistSquared2D(Player.GetActorLocation(),Drop->GetActorLocation());
                     if((!NextUse||Current.GetTimeSeconds()>=*NextUse)&&Distance<NearestDrop){NearbyDrop=Drop;NearestDrop=Distance;}
                 }
-                if(Player.IsInventoryOpen()&&PendingLoot)
+                const bool NativeDescentAir=RetryTrailState.Collapse.Active()&&!Player.GetCharacterMovement()->IsMovingOnGround();
+                if(Player.IsInventoryOpen()&&PendingLoot&&!NativeDescentAir)
                 {Press(Player,EKeys::I);return true;}
                 FString SurvivalFailure;
-                if(PendingLoot&&ControlRecoverySurvival(Current,Player,!NearbyDrop&&RetryTrailIndex<RetryGroundTrail.Num()?&RetryGroundTrail[RetryTrailIndex]:nullptr,SurvivalFailure))
+                FVector RejoinPending=RetryTrailState.Collapse.Anchor;
+                if(!RetryTrailState.Collapse.Path.IsEmpty()){RejoinPending=FVector(RetryTrailState.Collapse.Path[0],Player.GetActorLocation().Z);}
+                const FVector* RecoveryPending=RetryTrailState.Collapse.Active()?&RejoinPending
+                    :(!NearbyDrop&&RetryTrailIndex<RetryGroundTrail.Num()?&RetryGroundTrail[RetryTrailIndex]:nullptr);
+                if(PendingLoot&&!NativeDescentAir&&ControlRecoverySurvival(Current,Player,RecoveryPending,SurvivalFailure))
                 {return SurvivalFailure.IsEmpty()?true:Finish(&Player,*SurvivalFailure);}
-                if(NearbyDrop)
+                if(NearbyDrop&&!NativeDescentAir)
                 {
                     Stop(Player);
                     if(!AimReviewAtVisiblePickupPixel(Player,*NearbyDrop)){return true;}
@@ -20085,6 +20117,8 @@ namespace
                 {
                     const TActorIterator<ANativeWadLevel> RecoveryLevel(&Current);
                     if(!RecoveryLevel){return Finish(&Player,TEXT("breadcrumb recovery lost its unchanged native level"));}
+                    if(!NativeDescentAir)
+                    {
                     const auto DoorDecision=NativeWadRecoveryDoorReview::Probe(**RecoveryLevel,Player,RetryGroundTrail[RetryTrailIndex],
                         TConstArrayView<FVector>(RetryGroundTrail.GetData()+RetryTrailIndex,RetryGroundTrail.Num()-RetryTrailIndex),
                         RetryCrossedDoors.GetKnownCrossed(),RetryDoorState,Now);
@@ -20099,6 +20133,7 @@ namespace
                             DoorDecision.Door,DoorDecision.Attempt,RetryTrailIndex,RetryGroundTrail.Num(),DoorDecision.Ceiling,DoorDecision.RequiredCeiling,DoorDecision.Hit.Distance,DoorDecision.ContactSector);
                         return true;
                     }
+                    }
                     if(Now>=RetryProgressLogAt)
                     {
                         RetryProgressLogAt=Now+5.0;
@@ -20109,7 +20144,72 @@ namespace
                     }
                     const auto TrailPlan=NativeWadRecoveryTrailReview::Plan(**RecoveryLevel,Player,RetryGroundTrail,RetryTrailState);
                     RetryTrailIndex=TrailPlan.NextIndex;
-                    if(TrailPlan.bRejected){return Finish(&Player,*TrailPlan.Reason);}
+                    if(TrailPlan.bGeometryEvent)
+                    {
+                        auto Witness=NativeWadRecoveryCollapseReview::Describe(RetryTrailState.Collapse);FString Text;
+                        const int32 EventIndex=CampaignRetry.GetEvents().Num()-1;
+                        Witness->SetNumberField(TEXT("retry_event_index"),EventIndex);RecoveryGeometryAudits.Add(EventIndex,Witness);
+                        FJsonSerializer::Serialize(Witness,TJsonWriterFactory<>::Create(&Text));
+                        if(!NativeWadPersistenceRetry::SaveText(Text,FPaths::GetPath(Output)/TEXT("RecoveryGeometryRejoin.json")))
+                        {return Finish(&Player,TEXT("could not preserve the explicit scripted stair retirement/rejoin witness"));}
+                        auto All=MakeShared<FJsonObject>();TArray<int32> Keys;RecoveryGeometryAudits.GetKeys(Keys);Keys.Sort();TArray<TSharedPtr<FJsonValue>> Events;
+                        for(int32 Key:Keys){Events.Add(MakeShared<FJsonValueObject>(RecoveryGeometryAudits[Key]));}All->SetArrayField(TEXT("geometry_rejoins"),Events);
+                        Text.Reset();FJsonSerializer::Serialize(All,TJsonWriterFactory<>::Create(&Text));
+                        if(!NativeWadPersistenceRetry::SaveText(Text,FPaths::GetPath(Output)/TEXT("RecoveryGeometryRejoins.json")))
+                        {return Finish(&Player,TEXT("could not preserve the aggregate scripted stair rejoin witnesses"));}
+                    }
+                    if(TrailPlan.bRejected)
+                    {
+                        // Observe before Finish releases input or resets movement. No actor/state writes.
+                        auto Snapshot=MakeShared<FJsonObject>();
+                        const auto VectorJson=[](const FVector& V)
+                        {auto J=MakeShared<FJsonObject>();J->SetNumberField(TEXT("x"),V.X);J->SetNumberField(TEXT("y"),V.Y);J->SetNumberField(TEXT("z"),V.Z);return J;};
+                        const auto SupportJson=[&](const FVector& V)
+                        {
+                            auto J=MakeShared<FJsonObject>();const int32 Sector=(*RecoveryLevel)->FindWadSector(FVector2D(V));FVector2D Heights;
+                            const bool Valid=(*RecoveryLevel)->GetSectorSurfaceHeights(Sector,Heights);
+                            J->SetNumberField(TEXT("sector"),Sector);J->SetBoolField(TEXT("valid"),Valid);
+                            if(Valid){J->SetNumberField(TEXT("source_floor"),Heights.X);J->SetNumberField(TEXT("source_ceiling"),Heights.Y);J->SetNumberField(TEXT("walking_floor"),(*RecoveryLevel)->GetWalkingHeight(Sector));}
+                            return J;
+                        };
+                        const auto* Move=Player.GetCharacterMovement();const auto* Capsule=Player.GetCapsuleComponent();const FVector Position=Player.GetActorLocation();
+                        Snapshot->SetStringField(TEXT("reason"),TrailPlan.Reason);Snapshot->SetNumberField(TEXT("world_seconds"),Current.GetTimeSeconds());
+                        Snapshot->SetNumberField(TEXT("cursor"),RetryTrailState.NextIndex);Snapshot->SetNumberField(TEXT("trail_count"),RetryGroundTrail.Num());
+                        Snapshot->SetBoolField(TEXT("have_previous"),RetryTrailState.bHavePrevious);
+                        Snapshot->SetObjectField(TEXT("position"),VectorJson(Position));Snapshot->SetObjectField(TEXT("previous_position"),VectorJson(RetryTrailState.PreviousPosition));
+                        Snapshot->SetObjectField(TEXT("current_support"),SupportJson(Position));Snapshot->SetObjectField(TEXT("previous_support"),SupportJson(RetryTrailState.PreviousPosition));
+                        if(RetryGroundTrail.IsValidIndex(RetryTrailState.NextIndex))
+                        {Snapshot->SetObjectField(TEXT("pending_point"),VectorJson(RetryGroundTrail[RetryTrailState.NextIndex]));Snapshot->SetObjectField(TEXT("pending_support"),SupportJson(RetryGroundTrail[RetryTrailState.NextIndex]));}
+                        Snapshot->SetNumberField(TEXT("movement_mode"),int32(Move->MovementMode));Snapshot->SetNumberField(TEXT("custom_movement_mode"),Move->CustomMovementMode);
+                        Snapshot->SetBoolField(TEXT("grounded"),Move->IsMovingOnGround());Snapshot->SetBoolField(TEXT("can_fly"),Player.CanFly());
+                        Snapshot->SetObjectField(TEXT("velocity"),VectorJson(Move->Velocity));Snapshot->SetObjectField(TEXT("pending_input"),VectorJson(Player.GetPendingMovementInputVector()));
+                        Snapshot->SetNumberField(TEXT("max_step_height"),Move->MaxStepHeight);Snapshot->SetNumberField(TEXT("capsule_radius"),Capsule->GetScaledCapsuleRadius());Snapshot->SetNumberField(TEXT("capsule_half_height"),Capsule->GetScaledCapsuleHalfHeight());
+                        Snapshot->SetBoolField(TEXT("current_floor_walkable"),Move->CurrentFloor.IsWalkableFloor());Snapshot->SetNumberField(TEXT("current_floor_distance"),Move->CurrentFloor.FloorDist);
+                        Snapshot->SetObjectField(TEXT("current_floor_impact"),VectorJson(Move->CurrentFloor.HitResult.ImpactPoint));
+                        Snapshot->SetStringField(TEXT("current_floor_actor"),GetNameSafe(Move->CurrentFloor.HitResult.GetActor()));
+                        Snapshot->SetStringField(TEXT("current_floor_component"),GetNameSafe(Move->CurrentFloor.HitResult.GetComponent()));
+                        FCollisionQueryParams Query(SCENE_QUERY_STAT(RecoveryFailureObservation),false,&Player);FHitResult Hit;
+                        const bool Blocked=Current.SweepSingleByChannel(Hit,Position,Position-FVector(0,0,Move->MaxStepHeight+4),FQuat::Identity,ECC_Pawn,
+                            FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(),Capsule->GetScaledCapsuleHalfHeight()),Query,FCollisionResponseParams(Capsule->GetCollisionResponseToChannels()));
+                        Snapshot->SetBoolField(TEXT("down_sweep_blocked"),Blocked);Snapshot->SetBoolField(TEXT("down_sweep_penetrating"),Hit.bStartPenetrating);
+                        if(Blocked)
+                        {
+                            Snapshot->SetObjectField(TEXT("down_sweep_impact"),VectorJson(Hit.ImpactPoint));Snapshot->SetObjectField(TEXT("down_sweep_normal"),VectorJson(Hit.ImpactNormal));
+                            Snapshot->SetNumberField(TEXT("down_sweep_distance"),Hit.Distance);Snapshot->SetBoolField(TEXT("down_sweep_walkable"),Move->IsWalkable(Hit));
+                            Snapshot->SetStringField(TEXT("down_sweep_actor"),GetNameSafe(Hit.GetActor()));Snapshot->SetStringField(TEXT("down_sweep_component"),GetNameSafe(Hit.GetComponent()));
+                            if(const auto* Component=Hit.GetComponent())
+                            {Snapshot->SetObjectField(TEXT("down_sweep_bounds_origin"),VectorJson(Component->Bounds.Origin));Snapshot->SetObjectField(TEXT("down_sweep_bounds_extent"),VectorJson(Component->Bounds.BoxExtent));Snapshot->SetBoolField(TEXT("down_sweep_can_step_up"),Component->CanCharacterStepUp(&Player));}
+                        }
+                        FString Text;FJsonSerializer::Serialize(Snapshot,TJsonWriterFactory<>::Create(&Text));
+                        NativeWadPersistenceRetry::SaveText(Text,FPaths::GetPath(Output)/TEXT("RecoveryTrailFailure.json"));
+                        return Finish(&Player,*TrailPlan.Reason);
+                    }
+                    if(TrailPlan.bReleaseInputOnly)
+                    {
+                        for(const FKey Key:{EKeys::W,EKeys::A,EKeys::S,EKeys::D,EKeys::SpaceBar}){SendKey(Player,Key,IE_Released);}
+                        bWalking=false;bCombatBacking=false;CombatStrafe=0;bFlightThrust=false;
+                        return true;
+                    }
                     if(TrailPlan.bWait||TrailPlan.bComplete){Stop(Player);return true;}
                     if(TrailPlan.bBrake){Stop(Player);}
                     Player.GetController()->SetControlRotation((TrailPlan.SteeringTarget-Player.GetActorLocation()).GetSafeNormal2D().Rotation());
@@ -20367,7 +20467,15 @@ namespace
             // Sector animation continues during death and normal recovery.
             // Keep its strict startup observations running on that same clock.
             if (!ObserveL31StartupLift(*Current,*Player)) { return false; }
-            if(bWholeCampaign||bL22RecoveryDiagnostic)
+            if(bL12RecoveryDiagnostic&&!bL12RecoveryIdentityChecked)
+            {
+                if(!Player->HasRestoredWadCheckpoint()){return true;}
+                if(Player->GetCharacterClass()!=NativeWadRules::PriestClass||Player->GetCharacterSlot()!=0
+                    ||Player->GetCharacterName()!=TEXT("Loop9 Priest?")||Player->IsDefeated())
+                {return Finish(Player,TEXT("L12 recovery diagnostic requires its actual living earned Priest arrival."));}
+                bL12RecoveryIdentityChecked=true;
+            }
+            if(bWholeCampaign||bL22RecoveryDiagnostic||bL12RecoveryDiagnostic)
             {
                 bool Handled=false;
                 if(!TickCampaignRecovery(*Current,*Player,Handled)){return false;}
@@ -21119,6 +21227,15 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
             || FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadCampaignFailureReview")) { return false; }
     }
     const bool bL22RecoveryDiagnostic=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL22Recovery"));
+    const bool bL12RecoveryDiagnostic=FParse::Param(FCommandLine::Get(),TEXT("WadReviewL12Recovery"));
+    if(bL12RecoveryDiagnostic)
+    {
+        FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
+        if(Mode!=TEXT("campaignl12chain")||!FParse::Param(FCommandLine::Get(),TEXT("WadReviewNamedTactics"))
+            ||!World||!World->GetMapName().EndsWith(TEXT("L12"))||!FPaths::GetCleanFilename(UserDir).StartsWith(TEXT("Loop13-"))
+            ||FString(World->URL.GetOption(TEXT("WadLoad="),TEXT("")))!=TEXT("NativeWadCampaignL12Review"))
+        {return false;}
+    }
     if(FParse::Param(FCommandLine::Get(),TEXT("WadReviewL22JournalApproachResume")))
     {
         FString UserDir;FParse::Value(FCommandLine::Get(),TEXT("UserDir="),UserDir);FPaths::NormalizeDirectoryName(UserDir);
@@ -21419,6 +21536,7 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     // Priest baseline. Individual movement, recovery and retry guards remain.
     Review->WholeCampaignTimeout=FParse::Param(FCommandLine::Get(),TEXT("WadReviewPaladin"))?10800.0:3600.0;
     Review->bL22RecoveryDiagnostic=bL22RecoveryDiagnostic;
+    Review->bL12RecoveryDiagnostic=bL12RecoveryDiagnostic;
     Review->bL31ReturnProbe=bL31ReturnProbe;
     Review->bL12ReturnProbe=bL12ReturnProbe;
     Review->bL12OrbFinishResume=bL12OrbFinish;

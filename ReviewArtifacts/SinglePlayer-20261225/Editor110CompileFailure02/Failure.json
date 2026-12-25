@@ -1,0 +1,18 @@
+{
+  "passed": false,
+  "nativeRun": false,
+  "compileExitCode": 6,
+  "reason": "Fixture requires explicit UStaticMesh pointer and UE_SUPPORT_FOR_ACTOR_TICK_DISABLE guard.",
+  "files": [
+    {
+      "source": "Saved\\Logs\\SinglePlayer-20261225-Editor110-Gather01.log",
+      "sha256": "2fa7d29cf230c16edb755ad06b9cc1e4f8be361837ec02f7a9a8414eb1e7d00f",
+      "archive": "SinglePlayer-20261225-Editor110-Gather01.log.gz"
+    },
+    {
+      "source": "Plugins\\AmuletsAndArmorPort\\Source\\AAOriginalTests\\Private\\AAOriginal_L12MovingFloorPlayerTests.cpp",
+      "sha256": "cffb9b12120c4088f31e99becd768bc9bfaf58761e3f1dc9ddf6b11738dd1de6",
+      "archive": "AAOriginal_L12MovingFloorPlayerTests.cpp.gz"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "diagnosticOnly": true,
+  "nativeLaunched": false,
+  "passed": false,
+  "error": "Existing runtime staging helper reads unset global LASTEXITCODE under StrictMode. No native game launched.",
+  "producerSha256": "497f97b4cdf0020182ca3bf0e812b111d9b9b4726bedfe99fedfeaf48a928e4b",
+  "recordedUtc": "2026-12-25T23:15:43.031129+00:00"
+}

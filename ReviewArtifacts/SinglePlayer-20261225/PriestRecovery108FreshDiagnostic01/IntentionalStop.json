@@ -1,0 +1,6 @@
+{
+    "reason":  "Fresh Development character rolled different actual maxima than failed Shipping Priest16 (2570/3990 vs2590/3980 at level2); switching to exact Shipping-configuration diagnostic. Not a recovery failure or acceptance.",
+    "utc":  "2026-12-25T23:13:14.4900612Z",
+    "intentionallyStopped":  true,
+    "pid":  23164
+}

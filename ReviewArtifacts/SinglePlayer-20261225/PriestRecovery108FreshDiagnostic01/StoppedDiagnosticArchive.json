@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "diagnosticOnly": true,
+  "scope": "Intentionally stopped fresh Development Editor108 diagnostic after actual character maxima differed from failed Shipping Priest16; no recovery failure reproduced, no campaign/fullsuite acceptance.",
+  "createdUtc": "2026-12-25T23:26:50.931486+00:00",
+  "nativeOrReleaseAcceptanceClaimed": false,
+  "fullRegressionAcceptanceClaimed": false,
+  "freshCampaignAcceptanceClaimed": false,
+  "recoveryFixClaimed": false,
+  "profile": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PriestRecovery108-ShippingRehearsal",
+  "profileExisted": true,
+  "profileFileCount": 15,
+  "profileBeforeAfterHashes": {
+    "Intermediate/PipInstall/extra_urls.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Intermediate/PipInstall/Lib/site-packages/plugin_site_package.pth": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Intermediate/PipInstall/merged_requirements.in": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Intermediate/PipInstall/pyreqs_plugins.list": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush": "ce0cf80585099a7ea5b1793a883625356b1d04a5604428c4ac25edd829f777b4",
+    "Saved/Config/CrashReportClient/UECC-Windows-F071192D4BF47927E3DAA2985C09527D/CrashReportClient.ini": "ce69d7e7bbd1a64729bd4d5724f3c1efc47c6c3d555da9d2c6ad741eddc3d893",
+    "Saved/ReviewDamage.jsonl": "dbd402fa1fb2636f252450f1e1ea529912b5a89fa169a94b88a4cc8a8b089086",
+    "Saved/SaveGames/NativeWadCharacter0.sav": "ebcaab0c07723d285709a4359ffa3b6282b53e77f5e22265ea4d4261534dd32c",
+    "Saved/SaveGames/NativeWadCharacterRoster.sav": "f08c1368bd6e56170dc88461f7f458f8d3dec781c8653cc23ba9695cf1302011",
+    "Saved/SaveGames/NativeWadCheckpointReview.sav": "cadd291f32f552481c280c24f63905d4d7241e26a05375f4569ed66d82d765a3",
+    "Saved/SaveGames/NativeWadDoorReview.sav": "ebcaab0c07723d285709a4359ffa3b6282b53e77f5e22265ea4d4261534dd32c",
+    "Saved/SaveGames/NativeWadNamedL31Review.sav": "b6999974268a921f3ecee624829730f03e131220d23d96a8f1d8f932d2181da2",
+    "Saved/SaveGames/NativeWadNamedL531Review.sav": "2ed2c291eb9214046ecda0dbaaf7c1244ac8e17b886a7c55ca975f21e3adb05f",
+    "Saved/ShippingRehearsal/Loop13-campaign-state.json": "f3114555d9de9fc6d7799b86d13da2614b0d5545896937e0e78960df7c6db669",
+    "Saved/ShippingRehearsal/ReviewProgress.json": "0fab602c99076d7e72c4c17e2668a8e64b41aff6405113f5a61b94ea61875a91"
+  },
+  "allExistingProfileFilesUnchanged": true,
+  "details": {
+    "intentionalStop": {
+      "reason": "Fresh Development character rolled different actual maxima than failed Shipping Priest16 (2570/3990 vs2590/3980 at level2); switching to exact Shipping-configuration diagnostic. Not a recovery failure or acceptance.",
+      "utc": "2026-12-25T23:13:14.4900612Z",
+      "intentionallyStopped": true,
+      "pid": 23164
+    },
+    "processExit": {
+      "timedOut": false,
+      "finishedUtc": "2026-12-25T23:13:14.7847963Z",
+      "scope": "Diagnostic process lifecycle only; actual native semantics and failure telemetry require independent review.",
+      "observedExitCode": -1
+    },
+    "actualDevelopmentMaxHealth": 2570,
+    "actualDevelopmentMaxMana": 3990,
+    "failedShippingReferenceMaxHealth": 2590,
+    "failedShippingReferenceMaxMana": 3980,
+    "comparisonLevel": 2,
+    "sourceSnapshotReference": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\L12Passage108Fixture01\\Consumed108Capture\\InputCapture.json",
+    "currentEditor109ModulesNotSubstituted": true
+  },
+  "files": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\archive_priest16_trail_diagnostics.py",
+      "archive": "ReadOnlyArchiveProducer.py.gz",
+      "bytes": 13127,
+      "sha256": "55ae8ee6a73949a26089aa115a1b7857991edbc5edb9ead5f71c79bec3c74850",
+      "archiveSha256": "c46ffd6b5f738a61147b0666d3242e8469fcde772a7ee776893e9168379319c8"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\oneclass_shipping_archive_common.py",
+      "archive": "ReadOnlyArchiveCommon.py.gz",
+      "bytes": 12820,
+      "sha256": "c3ec16b6ed54e5bd1fa344966ccd19cc757deb8cdfc2d645878bb5414e834d6c",
+      "archiveSha256": "4cd1c0093e3da91a7bd986a5a7fc9b87716b2e7cf42113bd19ff5ca86ac173c7"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\PriestRecovery108FreshDiagnostic01\\IntentionalStop.json",
+      "archive": "ArchivedEvidence-IntentionalStop.json.gz",
+      "bytes": 341,
+      "sha256": "69fa83b9c0e6e881d875006afc5d3099383299f641d1648d1b45874f2ca8b654",
+      "archiveSha256": "b31b73b9609c45163853b69bb7ebc93bc14a5a7a0605ca842a70e6f04e26a9f0"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\PriestRecovery108FreshDiagnostic01\\Invocation.json",
+      "archive": "ArchivedEvidence-Invocation.json.gz",
+      "bytes": 2383,
+      "sha256": "2496934f6f15cfbc3e8462b8292b2a885e078e7e451ff9fd26d7f70699d7f639",
+      "archiveSha256": "cf54bce14b3a1145eaf5c98ab19ec42d205b3250d704fd22dd25a57f5398fe7e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\PriestRecovery108FreshDiagnostic01\\Native.log",
+      "archive": "ArchivedEvidence-Native.log.gz",
+      "bytes": 367271,
+      "sha256": "afc4fb30a8f393348a262fd36278c714d31e0f9827716380ca00362308eeccf7",
+      "archiveSha256": "46cebac4eb5924699dd90a15dbfa5d190dd3f35cfa0a68747c5fea86b6779cd7"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\PriestRecovery108FreshDiagnostic01\\ProcessExit.json",
+      "archive": "ArchivedEvidence-ProcessExit.json.gz",
+      "bytes": 240,
+      "sha256": "570aeeca61e4081e8bab246e9992e5efb682ddaf469f45332c40a6b83aa9076c",
+      "archiveSha256": "282ec4dc6df1269d0a9c64cfcd14c79a25e212ebf31e78396aa78918dc6b7493"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\PriestRecovery108FreshDiagnostic01\\Producer.ps1",
+      "archive": "ArchivedEvidence-Producer.ps1.gz",
+      "bytes": 2878,
+      "sha256": "79316f1bca9b89f77104e717d991df254e5027a8af9293373739fe13aa57589d",
+      "archiveSha256": "8ed91fecff0f17e1bb9c0168c313d9717e74d608c45572b61f90d4d788dc7375"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\PriestRecovery108FreshDiagnostic01\\SourceInputs.json",
+      "archive": "ArchivedEvidence-SourceInputs.json.gz",
+      "bytes": 71394,
+      "sha256": "3af7a339317a235472db4a7d33134293c5ed86d1cc9cbe21a83a48ed2b3bd7b2",
+      "archiveSha256": "14c4d94df02b4e20e158812be2f42d97164e91968b9ed512fb5b4ee9aa60e15b"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PriestRecovery108-ShippingRehearsal\\Intermediate\\PipInstall\\extra_urls.txt",
+      "archive": "ArchivedProfile-Intermediate__PipInstall__extra_urls.txt.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PriestRecovery108-ShippingRehearsal\\Intermediate\\PipInstall\\Lib\\site-packages\\plugin_site_package.pth",
+      "archive": "ArchivedProfile-Intermediate__PipInstall__Lib__site-packages__plugin_site_package.pth.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PriestRecovery108-ShippingRehearsal\\Intermediate\\PipInstall\\merged_requirements.in",
+      "archive": "ArchivedProfile-Intermediate__PipInstall__merged_requirements.in.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PriestRecovery108-ShippingRehearsal\\Intermediate\\PipInstall\\pyreqs_plugins.list",
+      "archive": "ArchivedProfile-Intermediate__PipInstall__pyreqs_plugins.list.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PriestRecovery108-ShippingRehearsal\\Intermediate\\ShaderAutogen\\PCD3D_SM6\\AutogenShaderHeaders.ush",
+      "archive": "ArchivedProfile-Intermediate__ShaderAutogen__PCD3D_SM6__AutogenShaderHeaders.ush.gz",
+      "bytes": 15288,
+      "sha256": "ce0cf80585099a7ea5b1793a883625356b1d04a5604428c4ac25edd829f777b4",
+      "archiveSha256": "63a46ac25055e3fc43e8adbdd3fe9c3c55d1141095475d1ad9b3badd5b610039"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PriestRecovery108-ShippingRehearsal\\Saved\\Config\\CrashReportClient\\UECC-Windows-F071192D4BF47927E3DAA2985C09527D\\CrashReportClient.ini",
+      "archive": "ArchivedProfile-Saved__Config__CrashReportClient__UECC-Windows-F071192D4BF47927E3DAA2985C09527D__CrashReportClient.ini.gz",
+      "bytes": 239,
+      "sha256": "ce69d7e7bbd1a64729bd4d5724f3c1efc47c6c3d555da9d2c6ad741eddc3d893",
+      "archiveSha256": "30fcd99783793f05dd533e4061f94a798980688eba914aa320bc32e79135258b"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PriestRecovery108-ShippingRehearsal\\Saved\\ReviewDamage.jsonl",
+      "archive": "ArchivedProfile-Saved__ReviewDamage.jsonl.gz",
+      "bytes": 182515,
+      "sha256": "dbd402fa1fb2636f252450f1e1ea529912b5a89fa169a94b88a4cc8a8b089086",
+      "archiveSha256": "7a04522a165d792e99a64d7e5269613a6bb98a5a8dec338027b34dffc0118334"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PriestRecovery108-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "ArchivedProfile-Saved__SaveGames__NativeWadCharacter0.sav.gz",
+      "bytes": 177143,
+      "sha256": "ebcaab0c07723d285709a4359ffa3b6282b53e77f5e22265ea4d4261534dd32c",
+      "archiveSha256": "3d1b363bbba0a987423b8fb554a318dd4d5662071af42b7db0898ad6873b6ead"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PriestRecovery108-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+      "archive": "ArchivedProfile-Saved__SaveGames__NativeWadCharacterRoster.sav.gz",
+      "bytes": 3005,
+      "sha256": "f08c1368bd6e56170dc88461f7f458f8d3dec781c8653cc23ba9695cf1302011",
+      "archiveSha256": "144221e2e8b58fe540fc48421930953e276412d8d221a08042a8eb2f9d16c4c2"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PriestRecovery108-ShippingRehearsal\\Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+      "archive": "ArchivedProfile-Saved__SaveGames__NativeWadCheckpointReview.sav.gz",
+      "bytes": 66784,
+      "sha256": "cadd291f32f552481c280c24f63905d4d7241e26a05375f4569ed66d82d765a3",
+      "archiveSha256": "c0683cd45fef7e1fbef7ca66996a1137abda0ab36da41a3f4867a89156af97e7"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PriestRecovery108-ShippingRehearsal\\Saved\\SaveGames\\NativeWadDoorReview.sav",
+      "archive": "ArchivedProfile-Saved__SaveGames__NativeWadDoorReview.sav.gz",
+      "bytes": 177143,
+      "sha256": "ebcaab0c07723d285709a4359ffa3b6282b53e77f5e22265ea4d4261534dd32c",
+      "archiveSha256": "3d1b363bbba0a987423b8fb554a318dd4d5662071af42b7db0898ad6873b6ead"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PriestRecovery108-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+      "archive": "ArchivedProfile-Saved__SaveGames__NativeWadNamedL31Review.sav.gz",
+      "bytes": 176751,
+      "sha256": "b6999974268a921f3ecee624829730f03e131220d23d96a8f1d8f932d2181da2",
+      "archiveSha256": "8953236de10038add7c6419d5866151271492a4e0c36017e62547bfc583a0762"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PriestRecovery108-ShippingRehearsal\\Saved\\SaveGames\\NativeWadNamedL531Review.sav",
+      "archive": "ArchivedProfile-Saved__SaveGames__NativeWadNamedL531Review.sav.gz",
+      "bytes": 127457,
+      "sha256": "2ed2c291eb9214046ecda0dbaaf7c1244ac8e17b886a7c55ca975f21e3adb05f",
+      "archiveSha256": "40517fdbb18ae6bc24f985a74870742a381db0aac05666ae25fdec3ec0193682"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PriestRecovery108-ShippingRehearsal\\Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+      "archive": "ArchivedProfile-Saved__ShippingRehearsal__Loop13-campaign-state.json.gz",
+      "bytes": 22775,
+      "sha256": "f3114555d9de9fc6d7799b86d13da2614b0d5545896937e0e78960df7c6db669",
+      "archiveSha256": "6f95d565069a4da8eb4276a82e2a7262eb23502203e24cf539ba00acd34805da"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-PriestRecovery108-ShippingRehearsal\\Saved\\ShippingRehearsal\\ReviewProgress.json",
+      "archive": "ArchivedProfile-Saved__ShippingRehearsal__ReviewProgress.json.gz",
+      "bytes": 1899,
+      "sha256": "0fab602c99076d7e72c4c17e2668a8e64b41aff6405113f5a61b94ea61875a91",
+      "archiveSha256": "ba23dc11ce9486763cc8a79ad9c75a601511e0d97b038340248c8005168a71a8"
+    }
+  ]
+}

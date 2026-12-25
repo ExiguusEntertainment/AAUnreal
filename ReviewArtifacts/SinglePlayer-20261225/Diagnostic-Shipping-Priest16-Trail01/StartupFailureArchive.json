@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "diagnosticOnly": true,
+  "scope": "Hybrid diagnostic wrapper failed before native launch because runtime staging read unset LASTEXITCODE under StrictMode. This has no gameplay/recovery outcome.",
+  "createdUtc": "2026-12-25T23:26:51.036610+00:00",
+  "nativeOrReleaseAcceptanceClaimed": false,
+  "fullRegressionAcceptanceClaimed": false,
+  "freshCampaignAcceptanceClaimed": false,
+  "recoveryFixClaimed": false,
+  "profile": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Diagnostic-Shipping-Priest16-Trail01-ShippingRehearsalProfile",
+  "profileExisted": true,
+  "profileFileCount": 0,
+  "profileBeforeAfterHashes": {},
+  "allExistingProfileFilesUnchanged": true,
+  "details": {
+    "startupFailure": {
+      "diagnosticOnly": true,
+      "nativeLaunched": false,
+      "passed": false,
+      "error": "Existing runtime staging helper reads unset global LASTEXITCODE under StrictMode. No native game launched.",
+      "producerSha256": "497f97b4cdf0020182ca3bf0e812b111d9b9b4726bedfe99fedfeaf48a928e4b",
+      "recordedUtc": "2026-12-25T23:15:43.031129+00:00"
+    },
+    "nativeLaunched": false,
+    "nativeGameplayOutcomeAvailable": false
+  },
+  "files": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\archive_priest16_trail_diagnostics.py",
+      "archive": "ReadOnlyArchiveProducer.py.gz",
+      "bytes": 13127,
+      "sha256": "55ae8ee6a73949a26089aa115a1b7857991edbc5edb9ead5f71c79bec3c74850",
+      "archiveSha256": "c46ffd6b5f738a61147b0666d3242e8469fcde772a7ee776893e9168379319c8"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\oneclass_shipping_archive_common.py",
+      "archive": "ReadOnlyArchiveCommon.py.gz",
+      "bytes": 12820,
+      "sha256": "c3ec16b6ed54e5bd1fa344966ccd19cc757deb8cdfc2d645878bb5414e834d6c",
+      "archiveSha256": "4cd1c0093e3da91a7bd986a5a7fc9b87716b2e7cf42113bd19ff5ca86ac173c7"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Diagnostic-Shipping-Priest16-Trail01\\BaseRC24-PayloadVerification.json",
+      "archive": "ArchivedEvidence-BaseRC24-PayloadVerification.json.gz",
+      "bytes": 10067,
+      "sha256": "a7f77e462c269aab64471422db9265523bed1012f5697cf9b7d6acdb978afa51",
+      "archiveSha256": "d9a60e5c6beafe676ba2e6b03d5f9fe7f0bdc0f65213976780afd37ff67c9519"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Diagnostic-Shipping-Priest16-Trail01\\BaseRC24-ReleaseBuild.json",
+      "archive": "ArchivedEvidence-BaseRC24-ReleaseBuild.json.gz",
+      "bytes": 274,
+      "sha256": "277823336a5d817cd72dec5b142ab3404ef7b77ddb821bf45645d003cfe03919",
+      "archiveSha256": "82622e6dd41dff6c83e2440086197812f3dcd12240683b8f2a5e3a775c4a1bba"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Diagnostic-Shipping-Priest16-Trail01\\BaseRC24-SHA256SUMS.txt",
+      "archive": "ArchivedEvidence-BaseRC24-SHA256SUMS.txt.gz",
+      "bytes": 3711,
+      "sha256": "0e1f4bf0a8ca8f66a4bc59a88f6d1b24be2841d3845a1d9d0a9509d0768cbbfb",
+      "archiveSha256": "91d9fa40108c5cc3e4081d76fbf1219399cd5b7b80449439b80c887a0bcedc6a"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Diagnostic-Shipping-Priest16-Trail01\\DiagnosticBuild.log",
+      "archive": "ArchivedEvidence-DiagnosticBuild.log.gz",
+      "bytes": 2798,
+      "sha256": "6c77fd42107f11fe9fc3c40d9199a1a2044e79a5c2d373657955f1919357c111",
+      "archiveSha256": "e91b5ca918bf0887b92a5887afb48e05e196b2dc8a4a89eb126e30f48662ef46"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Diagnostic-Shipping-Priest16-Trail01\\DiagnosticRunner.ps1",
+      "archive": "ArchivedEvidence-DiagnosticRunner.ps1.gz",
+      "bytes": 15465,
+      "sha256": "497f97b4cdf0020182ca3bf0e812b111d9b9b4726bedfe99fedfeaf48a928e4b",
+      "archiveSha256": "7a5f9151363afadbe0309065b67d72291160e3588f6eba214b0e35123548f686"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Diagnostic-Shipping-Priest16-Trail01\\DiagnosticSourceSnapshot.json",
+      "archive": "ArchivedEvidence-DiagnosticSourceSnapshot.json.gz",
+      "bytes": 71394,
+      "sha256": "3af7a339317a235472db4a7d33134293c5ed86d1cc9cbe21a83a48ed2b3bd7b2",
+      "archiveSha256": "14c4d94df02b4e20e158812be2f42d97164e91968b9ed512fb5b4ee9aa60e15b"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Diagnostic-Shipping-Priest16-Trail01\\HybridDiagnostic.json",
+      "archive": "ArchivedEvidence-HybridDiagnostic.json.gz",
+      "bytes": 64190,
+      "sha256": "c50def9532e91ab9b195443729f886b3e1d57b96843431bb05d735fcbe58ebc2",
+      "archiveSha256": "47ffc880873b6a641baf6b14aa0afb527a284a152cc51251709e1e219e93cd4d"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Diagnostic-Shipping-Priest16-Trail01\\SourcePriest16-Campaign-process.json",
+      "archive": "ArchivedEvidence-SourcePriest16-Campaign-process.json.gz",
+      "bytes": 2333,
+      "sha256": "d8b16a92ed1b70c47aae9b6da3d9d12191e60acf905f6b617255e8619fce39dd",
+      "archiveSha256": "9f1eea5a2e50fc8f3cf718b83c95268ce889aa5a30f733b111014aa55870feeb"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Diagnostic-Shipping-Priest16-Trail01\\SourcePriest16-Invocation.json",
+      "archive": "ArchivedEvidence-SourcePriest16-Invocation.json.gz",
+      "bytes": 2914,
+      "sha256": "ff0c890a6438b1ca7c16b7585f12fc28bc17ea70deb1b1740b62b189119c233a",
+      "archiveSha256": "75b4a4d03af45d9bac671f79d4a033b863c078fc66ff96c22598bd777af51331"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Diagnostic-Shipping-Priest16-Trail01\\StartupFailure.json",
+      "archive": "ArchivedEvidence-StartupFailure.json.gz",
+      "bytes": 345,
+      "sha256": "0f08d8ad973399ba94804e2b99f10c0f7b67e9ff960a0878ba8c2585feb9a867",
+      "archiveSha256": "fdbcfcd876e0d9dd33bdc5cc0f53b35454780b49a00ff226dc15a4337dd20a0e"
+    }
+  ]
+}

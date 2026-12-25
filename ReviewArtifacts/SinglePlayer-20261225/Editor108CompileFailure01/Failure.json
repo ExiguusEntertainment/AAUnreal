@@ -1,0 +1,20 @@
+{
+  "passed": false,
+  "nativeRun": false,
+  "compileExitCode": 6,
+  "reason": "Fixture auto pointer inference cannot deduce TObjectPtr<UStaticMesh>; use explicit UStaticMesh pointer.",
+  "files": [
+    {
+      "source": "Saved\\Logs\\SinglePlayer-20261225-Editor108.log",
+      "sha256": "125f28516b27531a632303aa642fe7202595a0009efe59cc100899de8ea642a6",
+      "archive": "SinglePlayer-20261225-Editor108.log.gz",
+      "archiveSha256": "f31c3a1b0acd143c74c8609619f67ad6212f55ea7a2ab64a494d0df16a8b4f92"
+    },
+    {
+      "source": "Plugins\\AmuletsAndArmorPort\\Source\\AAOriginalTests\\Private\\AAOriginal_L12RecoveryPassageTests.cpp",
+      "sha256": "e6d7c8761ecbafd85c47f74239f47c9c5e582355a8f79c3a677bd97ddd97acd9",
+      "archive": "AAOriginal_L12RecoveryPassageTests.cpp.gz",
+      "archiveSha256": "23c16a60ebe6059da7d1b66cf141127c2e11148b0ce6fe5b6fc6412c70ef0fe5"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "scope": "Exact unlaunched RC24 player-launcher preparation bytes only; candidate Priest16 remains failed.",
+  "files": [
+    {
+      "raw": "Consumed-CreatePlayerReviewLauncher.ps1",
+      "sha256": "0134be823e61f8f468c541566241ed8ab991c03b04f1c88888e98a277dd53e0e",
+      "archive": "Consumed-CreatePlayerReviewLauncher.ps1.gz",
+      "archiveSha256": "3ee9e0469b8d0906e6f94a5bb4974f2b518c70af6cf880086f09e432bd9d020a"
+    },
+    {
+      "raw": "Consumed-native_review_network_arguments.ps1",
+      "sha256": "604936838a452a61ac7d2979e2ca5ebd8adb778ca02164884ca1cf4cc8f74b57",
+      "archive": "Consumed-native_review_network_arguments.ps1.gz",
+      "archiveSha256": "06f3685bbe766d9353150e2005cec96582db04cd3b58d6b117410c801f6c6662"
+    },
+    {
+      "raw": "Handoff.json",
+      "sha256": "151d07afadfb49838463dd178fe5af05107d3c6d8db825068a0c7cf0d7501ae3",
+      "archive": "Handoff.json.gz",
+      "archiveSha256": "69046d7044dc21fcff8b9154172f8eee933256572da73684076d8e96a6d2bac1"
+    },
+    {
+      "raw": "PrepareRC24PlayerReviewLauncher.py",
+      "sha256": "b01196613d0bca8478b41e721d86a9875c5221a73d4c703e6edfd064303b2f67",
+      "archive": "PrepareRC24PlayerReviewLauncher.py.gz",
+      "archiveSha256": "639094259d86c86ecfd8e4d95dc6e3e1f9ed9f9a34f31c6191c741e2efd9ced6"
+    },
+    {
+      "raw": "RC24-BuildInvocation.json",
+      "sha256": "6d68e8e62e04b00766b24e26bcda87d2810f03e9b2facc559b026ef9cf57901e",
+      "archive": "RC24-BuildInvocation.json.gz",
+      "archiveSha256": "5c62b57220c8e0c7b0d0982ee3ae653b484c1fa29e01b45cb579fa36931a838a"
+    },
+    {
+      "raw": "RC24-LauncherMetadata.json",
+      "sha256": "b010849e50d1be13f1ca23f35eae8874658ddc530b02284e9381b616eb75e310",
+      "archive": "RC24-LauncherMetadata.json.gz",
+      "archiveSha256": "b3a4eb12baad4eeb76e1e575520d86f59fcf55b0a2612e6f0c76de0822e21874"
+    },
+    {
+      "raw": "RC24-PayloadVerification.json",
+      "sha256": "a7f77e462c269aab64471422db9265523bed1012f5697cf9b7d6acdb978afa51",
+      "archive": "RC24-PayloadVerification.json.gz",
+      "archiveSha256": "d9a60e5c6beafe676ba2e6b03d5f9fe7f0bdc0f65213976780afd37ff67c9519"
+    },
+    {
+      "raw": "RC24-Play-v0.04.bat.txt",
+      "sha256": "8cbee9d7495844d87bc108f109bafa9cf81eb7ba2b811024bcb25f193f83a9dc",
+      "archive": "RC24-Play-v0.04.bat.txt.gz",
+      "archiveSha256": "f4cf4d760677eecb8daa27def32d6d242042f39aeb327f32d2acc0c84a6e6ced"
+    }
+  ]
+}

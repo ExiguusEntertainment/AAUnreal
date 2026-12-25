@@ -1,0 +1,19 @@
+{
+    "startedUtc":  "2026-12-25T22:19:23.1185153Z",
+    "sourceCommit":  "94c7e5a62cbe74a91a5d8b314c4c829f6996f275",
+    "version":  "0.04",
+    "outputRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC24",
+    "editorLabel":  "Editor105",
+    "requiredRecoveryBodyVerification":  "ReviewArtifacts/SinglePlayer-20261217/EarnedPriestL12Body01/Acceptance.json",
+    "historicalSource101ProofsOnly":  true,
+    "finalFullRegressionVerification":  "ReviewArtifacts/SinglePlayer-20261225/Journal105Regression01/Verification.json",
+    "expectedRegressionCount":  444,
+    "historicalSource88ProofsOnly":  true,
+    "freshPaladin15AndPriest16All30AndReloadsStillRequired":  true,
+    "buildInputsSha256":  "2c4ecc726cde77fef297466368d150fe4d5d17b950fe8a61f9b40df897fd3fee",
+    "builderSha256":  "e1074e1297890d364e80bd02d0c065eaf6910812afbe11e9944b4410de8457f4",
+    "producerSha256":  "f5338603d22c230af6e3e88d899b83c8a12fde1beb7b4555fe4f450fb1bf5b66",
+    "inputGateSha256":  "7854dedab063850ec1978a80f1bf50606665705618f5af6b9f2054221dca028e",
+    "NoUBAAndMaxParallelActions4Verified":  true,
+    "purpose":  "RC24: current full native regression and actual serialized recovery-body/module preflight required for scoped QA MAP12 ordinary Push43 recovery. Recovery preflight acceptance is restricted to actual cold serialized body/corridor observations, not full retry memory, chapter or fresh campaign coverage. Source101 L73Landing02 and PriestL51Retrace03 are historical only, no current-module earned chapter coverage or repeated chapter replay required. Build/cook/installer only; post-build Editor snapshot/full native verification still required. Fresh Paladin15 and Priest16 must each pass all 30 maps and final reloads on RC24, then isolated installer smoke/uninstall and human review. No install or publication here."
+}

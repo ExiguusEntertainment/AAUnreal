@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "scope": "Build-system observation metadata only; no native or coverage assertion.",
+  "compileFailures": [
+    {
+      "name": "Editor110CompileFailure01",
+      "failure": {
+        "passed": false,
+        "nativeRun": false,
+        "compileExitCode": 6,
+        "reason": "EnableActorTickAndUserCallbacks requires UE_SUPPORT_FOR_ACTOR_TICK_DISABLE guard in UE5.6.",
+        "files": [
+          {
+            "source": "Saved\\Logs\\SinglePlayer-20261225-Editor110.log",
+            "sha256": "90fa2ee936e64cad2e3d2bf5941f4867ddf09bdeda9cb4b748d18fcdc9bb894a",
+            "archive": "SinglePlayer-20261225-Editor110.log.gz"
+          },
+          {
+            "source": "Plugins\\AmuletsAndArmorPort\\Source\\AAOriginalTests\\Private\\AAOriginal_L12RecoveryPassageTests.cpp",
+            "sha256": "d546b114758a92562f01221908c0a93dc42249a98ee29a8b37a9299675c5da13",
+            "archive": "AAOriginal_L12RecoveryPassageTests.cpp.gz"
+          }
+        ]
+      },
+      "failureReceiptSha256": "0f1a862decac33bbe55d3da6a02f2f4d416deef4978616d388eef8f53a762c31"
+    },
+    {
+      "name": "Editor110CompileFailure02",
+      "failure": {
+        "passed": false,
+        "nativeRun": false,
+        "compileExitCode": 6,
+        "reason": "Fixture requires explicit UStaticMesh pointer and UE_SUPPORT_FOR_ACTOR_TICK_DISABLE guard.",
+        "files": [
+          {
+            "source": "Saved\\Logs\\SinglePlayer-20261225-Editor110-Gather01.log",
+            "sha256": "2fa7d29cf230c16edb755ad06b9cc1e4f8be361837ec02f7a9a8414eb1e7d00f",
+            "archive": "SinglePlayer-20261225-Editor110-Gather01.log.gz"
+          },
+          {
+            "source": "Plugins\\AmuletsAndArmorPort\\Source\\AAOriginalTests\\Private\\AAOriginal_L12MovingFloorPlayerTests.cpp",
+            "sha256": "cffb9b12120c4088f31e99becd768bc9bfaf58761e3f1dc9ddf6b11738dd1de6",
+            "archive": "AAOriginal_L12MovingFloorPlayerTests.cpp.gz"
+          }
+        ]
+      },
+      "failureReceiptSha256": "5f7daf5ed5c7f96806c59da442d8d1f9709c69a36f42f716ab3e5de8acf4e516"
+    }
+  ],
+  "ignoredNewFileObservation": {
+    "origin": "Root observation, supported by archived build outputs",
+    "cachedRetry01LogCompiledPassageTestOnly": true,
+    "freshGatherNoUBTMakefilesCompiledNewMovingFloorTestAndFailedTypeGuardChecks": true,
+    "retry02NoUBTMakefilesThenSucceeded": true,
+    "qualification": "A successful cachedbuild was not treated as proof that the newly added moving-floor fixture was compiled. Explicit gather exposed its real compilation errors; finalretry02then succeeded. Actual target-native logs separately establish only the two subsequently run tests."
+  },
+  "nativeAcceptanceClaimed": false
+}

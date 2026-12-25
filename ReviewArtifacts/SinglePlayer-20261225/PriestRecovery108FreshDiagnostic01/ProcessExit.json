@@ -1,0 +1,6 @@
+{
+    "timedOut":  false,
+    "finishedUtc":  "2026-12-25T23:13:14.7847963Z",
+    "scope":  "Diagnostic process lifecycle only; actual native semantics and failure telemetry require independent review.",
+    "observedExitCode":  -1
+}

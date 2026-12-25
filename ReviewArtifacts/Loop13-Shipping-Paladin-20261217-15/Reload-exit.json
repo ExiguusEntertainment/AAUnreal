@@ -1,0 +1,18 @@
+﻿{
+    "phase":  "Reload",
+    "processId":  6368,
+    "finishedUtc":  "2026-12-25T22:57:30.7022723Z",
+    "observedExitCode":  0,
+    "timedOut":  false,
+    "forcedStop":  false,
+    "semanticAcceptancePending":  true,
+    "progressCollection":  {
+                               "history":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-15\\Reload-progress.jsonl",
+                               "snapshots":  1,
+                               "complete":  true,
+                               "partialReads":  0,
+                               "errors":  [
+
+                                          ]
+                           }
+}

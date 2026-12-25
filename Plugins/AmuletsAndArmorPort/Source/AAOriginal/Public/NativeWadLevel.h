@@ -368,6 +368,7 @@ public:
     FString DescribeWadScriptMissiles() const;
 
     bool HasWadActivities() const { return !ImportedActivities.IsEmpty(); }
+    const FWadScriptActivity* GetWadActivity(int32 Activity) const { return FindWadActivity(Activity); }
     int32 GetWadScriptBlockCount(int32 Activity) const { return ScriptBlockCounts.FindRef(Activity); }
     bool HasIntactWadSummonPool(int32 Id,int32 ExpectedOwners,int32& Released) const;
     int32 GetScriptMissileCount() const { return ScriptMissileCount; }

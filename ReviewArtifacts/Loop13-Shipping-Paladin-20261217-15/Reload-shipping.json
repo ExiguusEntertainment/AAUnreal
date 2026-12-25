@@ -1,0 +1,35 @@
+{
+	"mode": "loop13reload",
+	"passed": true,
+	"failure": "",
+	"has_driver_context": false,
+	"driver_stage": -1,
+	"driver_point": -1,
+	"driver_slice_action": -1,
+	"configuration": "Shipping",
+	"used_startup_console_commands": false,
+	"injected_advancement": false,
+	"map": "WadTown",
+	"class": 8,
+	"level": 9,
+	"health": 5014,
+	"max_health": 6740,
+	"mana": 599,
+	"xp": 1042593,
+	"successful_casts": 745,
+	"position":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"view_rotation":
+	{
+		"yaw": 0,
+		"pitch": 0,
+		"roll": 0
+	},
+	"restored_checkpoint": true,
+	"world_url": "/Game/Maps/WadTown?WadLoad=NativeWadCampaignTown6Review?WadCampaignVerification?WadShippingRouted",
+	"explicit_review_travel": true
+}

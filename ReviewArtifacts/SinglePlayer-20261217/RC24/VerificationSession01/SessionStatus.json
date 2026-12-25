@@ -1,0 +1,29 @@
+{
+    "schema":  1,
+    "candidate":  "RC24",
+    "coordinatorPid":  36080,
+    "startedUtc":  "2026-12-25T22:26:53.1168657Z",
+    "updatedUtc":  "2026-12-25T22:52:19.6217489Z",
+    "status":  "failed",
+    "phase":  "priest16-campaign",
+    "passed":  false,
+    "complete":  false,
+    "error":  "Child failed during priest16-campaign, exit 1. Preserve proof and stop; no retries.",
+    "activeChildIds":  [
+
+                       ],
+    "sourceCommit":  "94c7e5a62cbe74a91a5d8b314c4c829f6996f275",
+    "installer":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC24\\Installer\\AmuletsAndArmor-Setup-v0.04.exe",
+    "installerSha256":  "b3d30ea21837bedd85c9f910e9718a582069149f955d2a04dcfdf5a4722168e3",
+    "executableSha256":  "72d6ba1e4e5dae7ede08abc06919e6659d341d57d3415ff94e28a0b1fe0f7b80",
+    "completedPhases":  [
+                            "full-payload",
+                            "byte-archive",
+                            "player-launcher",
+                            "paladin15-campaign"
+                        ],
+    "primaryInstallerLaunched":  false,
+    "published":  false,
+    "playerGameLaunched":  false,
+    "humanReviewPending":  true
+}

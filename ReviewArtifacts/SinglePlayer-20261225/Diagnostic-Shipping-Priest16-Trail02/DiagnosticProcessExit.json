@@ -1,0 +1,12 @@
+{
+    "schema":  1,
+    "diagnosticOnly":  true,
+    "pid":  2392,
+    "observedExitCode":  0,
+    "timedOut":  false,
+    "forcedStop":  false,
+    "finishedUtc":  "2026-12-25T23:22:33.9235422Z",
+    "partialProgressReads":  0,
+    "releaseAcceptanceClaimed":  false,
+    "freshCampaignAcceptanceClaimed":  false
+}
