@@ -7543,7 +7543,8 @@ namespace
                         bAdvance,bBack,Strafe,L12PursuitGoal.IsSet()?*L12PursuitGoal.GetValue().ToString():TEXT("none"),L12PursuitPath.Num(),
                         PC&&PC->IsInputKeyDown(EKeys::W),PC&&PC->IsInputKeyDown(EKeys::A),PC&&PC->IsInputKeyDown(EKeys::S),PC&&PC->IsInputKeyDown(EKeys::D),
                         Movement->GetMaxSpeed(),Movement->GetMaxBrakingDeceleration(),Player.GetWorld()->GetDeltaSeconds());
-                    L12PursuitGoal.Reset();L12PursuitPath.Reset();L12PursuitReplanAt=Player.GetWorld()->GetTimeSeconds()+.2;
+                    L12PursuitGoal.Reset();
+                    NativeWadCombatPursuitReview::InvalidateRejectedRoute(L12PursuitPath,L12PursuitReplanAt,Player.GetWorld()->GetTimeSeconds());
                 }
                 const double VerticalVelocity = Player.GetVelocity().Z;
                 L34FallVelocity = VerticalVelocity;

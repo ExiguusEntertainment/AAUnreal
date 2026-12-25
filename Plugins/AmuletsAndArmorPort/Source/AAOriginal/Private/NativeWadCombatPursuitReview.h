@@ -3,6 +3,15 @@
 class ANativeWadLevel;
 class ANativeWadPlayer;
 class ANativeWadGuardian;
+namespace NativeWadCombatPursuitReview
+{
+    inline void InvalidateRejectedRoute(TArray<FVector2D>& Path,double& RetryAt,double Now)
+    {
+        // Arm recovery once for the rejected route. Continuing to reject a
+        // direct fallback must not push its retry deadline forward each frame.
+        if(!Path.IsEmpty()) { Path.Reset();RetryAt=Now+0.2; }
+    }
+}
 // Review-controller navigation only. Returns ordinary walking waypoints,
 // never changes actors, geometry, collision, resources or movement permissions.
 AAORIGINAL_API bool BuildWadCombatPursuitPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,

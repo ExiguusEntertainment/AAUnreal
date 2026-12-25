@@ -9,6 +9,48 @@
 #include "UObject/UnrealType.h"
 #include "../../AAOriginal/Private/NativeWadCombatPursuitReview.h"
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalPursuitRejectedRouteRetry,
+    "AAOriginal.WAD.Campaign.PursuitRejectedRouteRetry",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalPursuitRejectedRouteRetry::RunTest(const FString&)
+{
+    using NativeWadCombatPursuitReview::InvalidateRejectedRoute;
+    TArray<FVector2D> Route={{8,0},{16,0}};
+    double RetryAt=1.0;
+    InvalidateRejectedRoute(Route,RetryAt,0.0);
+    TestTrue(TEXT("Rejected actual route is discarded"),Route.IsEmpty());
+    TestEqual(TEXT("First route rejection arms the bounded short retry"),RetryAt,0.2);
+    int32 Searches=0;double FirstSearch=-1;
+    for(int32 Frame=1;Frame<=100;++Frame)
+    {
+        const double Now=Frame*0.01;
+        // Each ordinary direct fallback is still checked and rejected. The
+        // production helper must not move the empty-route deadline each tick.
+        InvalidateRejectedRoute(Route,RetryAt,Now);
+        if(Now>=RetryAt)
+        {
+            if(Searches==0){FirstSearch=Now;}
+            ++Searches;
+            // Existing controller cadence after an actual search, including
+            // a search with no route, remains one second.
+            RetryAt=Now+1.0;
+        }
+    }
+    TestTrue(TEXT("Repeated fallback rejection permits replanning after the bounded 0.2 seconds"),
+        FMath::IsNearlyEqual(FirstSearch,0.2,0.0001));
+    TestEqual(TEXT("Empty-route rejection preserves normal one-second search cadence without a flood"),Searches,1);
+    TestTrue(TEXT("Normal no-route search deadline survives all later frame rejections"),
+        FMath::IsNearlyEqual(RetryAt,1.2,0.0001));
+    Route.Add({24,8});
+    InvalidateRejectedRoute(Route,RetryAt,2.0);
+    TestTrue(TEXT("A newly rejected actual route is also discarded"),Route.IsEmpty());
+    TestTrue(TEXT("A new rejected route arms its own short retry interval"),FMath::IsNearlyEqual(RetryAt,2.2,0.0001));
+    for(int32 Frame=1;Frame<20;++Frame){InvalidateRejectedRoute(Route,RetryAt,2.0+Frame*0.01);}
+    TestTrue(TEXT("Later empty fallback rejections cannot postpone the second route retry"),
+        FMath::IsNearlyEqual(RetryAt,2.2,0.0001));
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalCombatPursuitSteps,"AAOriginal.WAD.Campaign.CombatPursuitSteps",
     EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FAAOriginalCombatPursuitSteps::RunTest(const FString&)
