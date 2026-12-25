@@ -1,0 +1,104 @@
+{
+  "schema": 2,
+  "candidate": "RC21",
+  "passed": true,
+  "preparedUtc": "2026-12-25T19:00:19.534003+00:00",
+  "editorLabel": "Editor93",
+  "earnedL12Verification": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL12Pursuit03\\Acceptance.json",
+  "earnedL12AcceptanceSha256": "0f4b42f8514b386cce98882c1f2d382990c3d765ba42acd4d9493f1e10b6dd95",
+  "earnedL12LinkedByExactFinalSnapshotAndModule": true,
+  "fullRegressionVerification": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal93Regression01\\Verification.json",
+  "fullRegressionTests": 441,
+  "finalFullRegressionRequired": true,
+  "earlierRegressionWaiverUsed": false,
+  "sourceSnapshotSha256": "536d5bc4f4ca90325e5dd2fa6ab0eeefd2d0e656085f5f8cd98cf66b30326c9f",
+  "moduleHashes": {
+    "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll": "fede99eb787872c279abf9bd3bd34d44ab5b9ef6ccc0ba2282e404afb8d6e0f4",
+    "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll": "8148a242adf565cfc1c2ab5f3aa0675c5a701ce5020bd649e76398d7f3a04a4b"
+  },
+  "sourceFilesVerified": 432,
+  "builderSha256": "e1074e1297890d364e80bd02d0c065eaf6910812afbe11e9944b4410de8457f4",
+  "NoUBAAndMaxParallelActions4Verified": true,
+  "historicalSource88Proofs": [
+    {
+      "name": "EarnedPaladinL44Footprint01",
+      "archive": "HistoricalSource88-EarnedPaladinL44Footprint01-Acceptance.json",
+      "sha256": "578edbfc72e639c804722f03d23b4e5719621d37409b7dd3a26777a90f121fe0",
+      "editorLabel": "Editor88",
+      "sourceSnapshotSha256": "c5a6ed933b797550dcd540fd97d95cf527b8d84c677d5c38edffba71ffbdb0f4",
+      "currentModuleCoverageClaimed": false,
+      "scope": "Prior accepted Source88 earned proof only; common pursuit helper changes are not covered by this historical proof. Current all-30 fresh coverage remains required."
+    },
+    {
+      "name": "EarnedPaladinL73Headroom03",
+      "archive": "HistoricalSource88-EarnedPaladinL73Headroom03-Acceptance.json",
+      "sha256": "289f8a1ef2e4ea11a0a9e29c1188ed62b54097e5c4ed8ef605cdeeb9b0e11dda",
+      "editorLabel": "Editor88",
+      "sourceSnapshotSha256": "c5a6ed933b797550dcd540fd97d95cf527b8d84c677d5c38edffba71ffbdb0f4",
+      "currentModuleCoverageClaimed": false,
+      "scope": "Prior accepted Source88 earned proof only; common pursuit helper changes are not covered by this historical proof. Current all-30 fresh coverage remains required."
+    }
+  ],
+  "historicalProofsClaimCurrentModuleCoverage": false,
+  "repairIncludesCommonPursuitQAHelper": true,
+  "map12OnlyChangeClaimed": false,
+  "destruction03Scope": "Prior accepted history only; no current-module or fresh campaign coverage claimed.",
+  "inputs": [
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\Editor93-SourceInputs.json",
+      "archive": "ChosenEditorSnapshot.json",
+      "sha256": "536d5bc4f4ca90325e5dd2fa6ab0eeefd2d0e656085f5f8cd98cf66b30326c9f"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal93Regression01\\Verification.json",
+      "archive": "RequiredFullRegression-Verification.json",
+      "sha256": "5272b7a73fb342fdd43ecd6cbdbccba5050ae5f2f25b36c89a9a0c4492fe0b7c"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL12Pursuit03\\Acceptance.json",
+      "archive": "RequiredEarnedL12-Acceptance.json",
+      "sha256": "0f4b42f8514b386cce98882c1f2d382990c3d765ba42acd4d9493f1e10b6dd95"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\Editor88-SourceInputs.json",
+      "archive": "HistoricalSource88-Snapshot.json",
+      "sha256": "c5a6ed933b797550dcd540fd97d95cf527b8d84c677d5c38edffba71ffbdb0f4"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL44Footprint01\\Acceptance.json",
+      "archive": "HistoricalSource88-EarnedPaladinL44Footprint01-Acceptance.json",
+      "sha256": "578edbfc72e639c804722f03d23b4e5719621d37409b7dd3a26777a90f121fe0"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL73Headroom03\\Acceptance.json",
+      "archive": "HistoricalSource88-EarnedPaladinL73Headroom03-Acceptance.json",
+      "sha256": "289f8a1ef2e4ea11a0a9e29c1188ed62b54097e5c4ed8ef605cdeeb9b0e11dda"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction03\\Acceptance.json",
+      "archive": "HistoricalDestruction03-Acceptance.json",
+      "sha256": "0c047eff2933ff1f5ad15b9ed7782c2aee08cfac572f380d9ffae1f51367b8c0"
+    }
+  ],
+  "freshCandidateCampaignsStillRequired": true,
+  "freshCandidateReloadsStillRequired": true,
+  "requiredFinalFreshCampaigns": [
+    {
+      "name": "Paladin12",
+      "class": 8,
+      "all30CurrentSourceMapsRequired": true,
+      "reloadRequired": true,
+      "status": "pending"
+    },
+    {
+      "name": "Priest14",
+      "class": 4,
+      "all30CurrentSourceMapsRequired": true,
+      "reloadRequired": true,
+      "status": "pending"
+    }
+  ],
+  "priorFailedFreshCampaignsRemainFailed": true,
+  "installed": false,
+  "published": false
+}

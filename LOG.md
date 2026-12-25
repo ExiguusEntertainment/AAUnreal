@@ -2221,3 +2221,55 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-25 - Editor93 and Shipping93 compiled after the minimal retry-starvation repair. All 441 native tests pass, including the production retry helper exercised over repeated rejected frames with preserved normal one-second search cadence. Existing collision, support, headroom, step, gap and pad checks remain. Started EarnedPaladinL12Pursuit03 from original alias 54e7ac24f74aa0ad7c7ddf11ad303eeebb18924189a4eaf686c2c375e2213a8e; previous two earned replays remain failed and archived. Live Q3 outcome pending.
 
 2026-12-25 - EarnedPaladinL12Pursuit03 ACCEPTED on exact Editor93/Shipping93 source and 441 passing native regressions. Normal Exiguus defeat, original Orb 955 pickup/consumption and Town3 +5000 copper/zero quest-XP reward verified; final HP 3112 and original saves unchanged. Independent verifier archived 524 exact-byte inputs/saves/log/journal/producers. Focus sampled 60.13 seconds, boss requested 24.30 and contact 5.47; this metric is qualified and is not a full-campaign claim. Two prior earned attempts and fresh Paladin11 remain failed and preserved. L12 repair complete; freeze RC21 then fresh Paladin12/Priest14, independent reloads, isolated installer and human review remain.
+
+2026-12-25 - RC21 verification phase started: full-payload. No acceptance inferred.
+
+2026-12-25 - RC21 verification stopped in full-payload: Child failed during full-payload, exit . Preserve proof and stop; no retries. Evidence preserved; no retry or acceptance claimed.
+
+2026-12-25 - RC21 verification phase started: full-payload. No acceptance inferred.
+
+2026-12-25 - RC21 verification phase passed checked proof: full-payload.
+
+2026-12-25 - RC21 verification phase started: byte-archive. No acceptance inferred.
+
+2026-12-25 - RC21 verification phase passed checked proof: byte-archive.
+
+2026-12-25 - RC21 verification phase started: player-launcher. No acceptance inferred.
+
+2026-12-25 - RC21 verification phase passed checked proof: player-launcher.
+
+2026-12-25 - RC21 verification phase started: paladin12-campaign. No acceptance inferred.
+
+2026-12-25 - RC21 verification stopped in paladin12-campaign: A positional parameter cannot be found that accepts argument 'System.Object[]'. Evidence preserved; no retry or acceptance claimed.
+
+2026-12-25 - RC21 verification phase started: full-payload. No acceptance inferred.
+
+2026-12-25 - RC21 verification phase passed checked proof: full-payload.
+
+2026-12-25 - RC21 verification phase started: byte-archive. No acceptance inferred.
+
+2026-12-25 - RC21 verification phase passed checked proof: byte-archive.
+
+2026-12-25 - RC21 verification phase started: player-launcher. No acceptance inferred.
+
+2026-12-25 - RC21 verification phase passed checked proof: player-launcher.
+
+2026-12-25 - RC21 verification phase started: paladin12-campaign. No acceptance inferred.
+
+2026-12-25 - RC21 verification stopped in paladin12-campaign: Child failed during paladin12-campaign, exit 1. Preserve proof and stop; no retries. Evidence preserved; no retry or acceptance claimed.
+
+2026-12-25 - RC21 verification phase started: full-payload. No acceptance inferred.
+
+2026-12-25 - RC21 verification phase passed checked proof: full-payload.
+
+2026-12-25 - RC21 verification phase started: byte-archive. No acceptance inferred.
+
+2026-12-25 - RC21 verification phase passed checked proof: byte-archive.
+
+2026-12-25 - RC21 verification phase started: player-launcher. No acceptance inferred.
+
+2026-12-25 - RC21 verification phase passed checked proof: player-launcher.
+
+2026-12-25 - RC21 verification phase started: paladin12-campaign. No acceptance inferred.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-12: 1 unique maps / 1 visits, last L30, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.

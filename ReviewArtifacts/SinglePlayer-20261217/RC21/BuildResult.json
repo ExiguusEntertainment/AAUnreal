@@ -1,0 +1,10 @@
+{
+    "passed":  false,
+    "finishedUtc":  "2026-12-25T19:09:41.2991135Z",
+    "sourceCommit":  "f0bb6eaefb5104e86917f4d03db6372bfba5e1e0",
+    "failure":  "Final source/module/regression/earned inputs changed during release build.",
+    "packageRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC21/Package-v0.04/Windows",
+    "installed":  false,
+    "published":  false,
+    "payloadVerificationPending":  true
+}

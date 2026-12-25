@@ -1,0 +1,28 @@
+{
+    "schema":  1,
+    "candidate":  "RC21",
+    "coordinatorPid":  39016,
+    "startedUtc":  "2026-12-25T19:14:35.7522174Z",
+    "updatedUtc":  "2026-12-25T19:14:45.2586621Z",
+    "status":  "failed",
+    "phase":  "paladin12-campaign",
+    "passed":  false,
+    "complete":  false,
+    "error":  "Child failed during paladin12-campaign, exit 1. Preserve proof and stop; no retries.",
+    "activeChildIds":  [
+
+                       ],
+    "sourceCommit":  "f0bb6eaefb5104e86917f4d03db6372bfba5e1e0",
+    "installer":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC21\\Installer\\AmuletsAndArmor-Setup-v0.04.exe",
+    "installerSha256":  "2458c535f98f2749b4f959f745072e92d3f5e21ba921fdd4d41f4b16a5e7f0e0",
+    "executableSha256":  "0f4f665ec80d3a57d8df1d6f38d9d3419e3eb69e7b7e5a5986d7e9f51e8c9a88",
+    "completedPhases":  [
+                            "full-payload",
+                            "byte-archive",
+                            "player-launcher"
+                        ],
+    "primaryInstallerLaunched":  false,
+    "published":  false,
+    "playerGameLaunched":  false,
+    "humanReviewPending":  true
+}

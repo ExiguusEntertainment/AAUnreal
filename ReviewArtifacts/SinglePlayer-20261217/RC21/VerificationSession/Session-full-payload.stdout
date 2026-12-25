@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "verifiedUtc": "2026-12-25T19:13:45.665988+00:00",
+  "actualFinalEditorLabel": "Editor94",
+  "preBuildEditorLabel": "Editor93",
+  "preBuildFullRegressionCount": 441,
+  "buildAcceptanceSha256": "2b67c6e046809ecd9239c1fb74131e21246d35d5aea4c303411db8a11424486b",
+  "originalBuildResultPassed": false,
+  "originalGateFailurePreserved": true,
+  "earnedReplayOnRelinkedModulesPerformed": false,
+  "earnedL12CurrentRelinkedModuleCoverageClaimed": false,
+  "postBuildSnapshotSha256": "3d5183ce6fdea02289387e207cac977f730504be4bfb006360e9e593e8eb520e",
+  "postBuildModuleHashes": {
+    "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll": "2ec74be86cc01d562713bf9c1205289eaa764a61089befa8832ef97a82fa0fd1",
+    "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll": "f73ab5cc990eafa0624b2c47f695945710726423460fb66ddbf6d5e73af05684"
+  },
+  "requiredEarnedL12Verification": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL12Pursuit03\\Acceptance.json",
+  "earnedL12AcceptanceSha256": "0f4b42f8514b386cce98882c1f2d382990c3d765ba42acd4d9493f1e10b6dd95",
+  "historicalSource88Proofs": [
+    {
+      "name": "EarnedPaladinL44Footprint01",
+      "archive": "HistoricalSource88-EarnedPaladinL44Footprint01-Acceptance.json",
+      "sha256": "578edbfc72e639c804722f03d23b4e5719621d37409b7dd3a26777a90f121fe0",
+      "editorLabel": "Editor88",
+      "sourceSnapshotSha256": "c5a6ed933b797550dcd540fd97d95cf527b8d84c677d5c38edffba71ffbdb0f4",
+      "currentModuleCoverageClaimed": false,
+      "scope": "Prior accepted Source88 earned proof only; common pursuit helper changes are not covered by this historical proof. Current all-30 fresh coverage remains required."
+    },
+    {
+      "name": "EarnedPaladinL73Headroom03",
+      "archive": "HistoricalSource88-EarnedPaladinL73Headroom03-Acceptance.json",
+      "sha256": "289f8a1ef2e4ea11a0a9e29c1188ed62b54097e5c4ed8ef605cdeeb9b0e11dda",
+      "editorLabel": "Editor88",
+      "sourceSnapshotSha256": "c5a6ed933b797550dcd540fd97d95cf527b8d84c677d5c38edffba71ffbdb0f4",
+      "currentModuleCoverageClaimed": false,
+      "scope": "Prior accepted Source88 earned proof only; common pursuit helper changes are not covered by this historical proof. Current all-30 fresh coverage remains required."
+    }
+  ],
+  "historicalProofsClaimCurrentModuleCoverage": false,
+  "repairIncludesCommonPursuitQAHelper": true,
+  "map12OnlyChangeClaimed": false,
+  "freshCandidateReloadsStillRequired": true,
+  "requiredFinalFreshCampaigns": [
+    {
+      "name": "Paladin12",
+      "class": 8,
+      "all30CurrentSourceMapsRequired": true,
+      "reloadRequired": true,
+      "status": "pending"
+    },
+    {
+      "name": "Priest14",
+      "class": 4,
+      "all30CurrentSourceMapsRequired": true,
+      "reloadRequired": true,
+      "status": "pending"
+    }
+  ],
+  "priorFailedFreshCampaignsRemainFailed": true,
+  "actualFullRegressionCount": 441,
+  "buildInputsSha256": "19fd7ffc57d2835a9d4df7641a3b912284698a417f227ddc0fd8c743f93c8da2",
+  "freshClassCampaignsStillRequired": true,
+  "packageOnly": false,
+  "packageRoot": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC21\\Package-v0.04\\Windows",
+  "payloadFilesChecked": 33,
+  "installer": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC21\\Installer\\AmuletsAndArmor-Setup-v0.04.exe",
+  "installerBytes": 421344759,
+  "installerSha256": "2458c535f98f2749b4f959f745072e92d3f5e21ba921fdd4d41f4b16a5e7f0e0",
+  "executableSha256": "0f4f665ec80d3a57d8df1d6f38d9d3419e3eb69e7b7e5a5986d7e9f51e8c9a88",
+  "installed": false,
+  "published": false,
+  "payloadVerifierProducerSha256": "fd4c83116641b5d4450a118fab3b3009fa1ef2d69eba154a09331d4e86482dd4"
+}

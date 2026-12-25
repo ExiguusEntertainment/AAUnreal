@@ -1,0 +1,18 @@
+{
+    "startedUtc":  "2026-12-25T19:00:19.5660095Z",
+    "sourceCommit":  "f0bb6eaefb5104e86917f4d03db6372bfba5e1e0",
+    "version":  "0.04",
+    "outputRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC21",
+    "editorLabel":  "Editor93",
+    "requiredEarnedL12Verification":  "F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/EarnedPaladinL12Pursuit03/Acceptance.json",
+    "finalFullRegressionVerification":  "F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261225/Journal93Regression01/Verification.json",
+    "expectedRegressionCount":  441,
+    "historicalSource88ProofsOnly":  true,
+    "freshPaladin12AndPriest14All30AndReloadsStillRequired":  true,
+    "buildInputsSha256":  "19fd7ffc57d2835a9d4df7641a3b912284698a417f227ddc0fd8c743f93c8da2",
+    "builderSha256":  "e1074e1297890d364e80bd02d0c065eaf6910812afbe11e9944b4410de8457f4",
+    "producerSha256":  "0403658433d68746fa7ebf59e12b8ca25204155e8cd7a6466d07cfc78af5077d",
+    "inputGateSha256":  "13c3abeebc111c2d23e672005c9bad384f60233ac0de43e8e3ce2fab96bda5f1",
+    "NoUBAAndMaxParallelActions4Verified":  true,
+    "purpose":  "New frozen RC21 for pursuit protection/healing, owned Cleric recovery, and common pursuit support admission/checked step-down repair after exact final source/module full native regression and earned Paladin11 L12-to-Town3 acceptance. The pursuit support admission repair changes a common QA helper. L44Footprint01 and L73Headroom03 are historical Source88 proofs only, not current-module coverage; Destruction03 is prior history only. Full Shipping build/cook/package/installer. Fresh Paladin12 and Priest14 must each complete all 30 maps and reloads on this exact payload/current source. Prior failed fresh campaigns remain failed. No install or publication."
+}

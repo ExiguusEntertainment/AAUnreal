@@ -1,0 +1,26 @@
+{
+    "schema":  1,
+    "candidate":  "RC21",
+    "coordinatorPid":  51180,
+    "startedUtc":  "2026-12-25T19:13:42.1854615Z",
+    "updatedUtc":  "2026-12-25T19:13:45.8635623Z",
+    "status":  "failed",
+    "phase":  "full-payload",
+    "passed":  false,
+    "complete":  false,
+    "error":  "Child failed during full-payload, exit . Preserve proof and stop; no retries.",
+    "activeChildIds":  [
+
+                       ],
+    "sourceCommit":  null,
+    "installer":  null,
+    "installerSha256":  null,
+    "executableSha256":  null,
+    "completedPhases":  [
+
+                        ],
+    "primaryInstallerLaunched":  false,
+    "published":  false,
+    "playerGameLaunched":  false,
+    "humanReviewPending":  true
+}
