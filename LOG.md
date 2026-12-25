@@ -2361,3 +2361,43 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-25 - Editor101 and Shipping101 builds pass, all 443 native tests pass across exact 435 sources. Both same-source/module earned chapter proofs now accepted: PaladinL73Landing02 completes L73/L72, normal wand use/consumption and Town5 for 7500 copper, final HP 4583 wallet 9746; PriestL51Retrace03 completes L51/L52/L41/L44 and Town4 for 3500 copper plus 200000 XP, final HP 4093 wallet 5266. Originals unchanged, 555 and 530 exact-byte archives respectively. Prior failed fresh campaigns/replays remain failed. Freeze RC23 then fresh Paladin14/Priest15, reloads and isolated installer; no human acceptance/publication inferred.
 
 2026-12-25 - RC23 frozen from 6e5f7ddc. Build/cook/archive/installer passed, post-build Editor102 all 443 native tests passed across exact unchanged 435 sources. Full payload checks all 33 files; installer 421332916 bytes SHA256 64248459ef73734b5edd7a3dab738fcf936a0f58427e14db2dd92a9bdd909b82. Fresh Paladin14 started on immutable executable 081cb115857e21e708c88b5f66080c8adc0fa92470963ec6bc04e36dc6c2f674; Priest15/reloads/isolated installer and human review remain pending. Source repairs and evidence pushed as 6e5f7ddc.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-14: 4 unique maps / 4 visits, last L31, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-14: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-14: 6 unique maps / 6 visits, last L25, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-14: 7 unique maps / 7 visits, last L20, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-14: 8 unique maps / 8 visits, last L60, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-14: 8 unique maps / 11 visits, last L60, 2 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-14: 8 unique maps / 13 visits, last L20, 3 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-14: 9 unique maps / 15 visits, last L64, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-14: 14 unique maps / 20 visits, last L153, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-14: 16 unique maps / 22 visits, last L75, 5 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-14: 19 unique maps / 25 visits, last L51, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-14: 21 unique maps / 27 visits, last L41, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-14: 24 unique maps / 30 visits, last L73, 7 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-14: 25 unique maps / 34 visits, last L60, 8 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-14: 25 unique maps / 37 visits, last L60, 9 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-14: 30 unique maps / 42 visits, last L40, 11 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-15: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-15: 8 unique maps / 8 visits, last L60, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-15: 12 unique maps / 18 visits, last L151, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - RC23 fresh Paladin14 completed all seven quests and exact 30 maps through normal earned play: HP 5014, level 9, XP 1042593, zero defeats. Native and independent observer both pass; final canonical/Town6/observed-witness bytes match. FreshCompletionArchive preserves 119 gzip archives and all 67 pre-reload profile files unchanged, plus 75 source-priced transactions with wallet conservation. Scope is one-class fresh completion before separate reloads, not pair/installer/human acceptance. Priest15 is running on the same immutable RC23 payload.
