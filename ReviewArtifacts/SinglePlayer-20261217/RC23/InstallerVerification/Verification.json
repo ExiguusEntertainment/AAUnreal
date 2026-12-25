@@ -1,0 +1,2606 @@
+{
+  "schema": 1,
+  "passed": true,
+  "complete": true,
+  "scope": "RC23 isolated installer compile/install/installed-payload RHI character smoke/separate-process reload/uninstall only; Priest15 still failed; final RC24 installer recheck still required",
+  "createdUtc": "2026-12-25T22:09:36.794241+00:00",
+  "sourceCommit": "6e5f7ddca529d4c2e0f10a67e6710ce9cdd7c0a1",
+  "version": "0.04",
+  "compilePassed": true,
+  "installPassed": true,
+  "uninstallPassed": true,
+  "ownRehearsalAppId": "{182E1992-BFE7-40EA-9398-F97E772EE1BB}",
+  "ownDirectory": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal",
+  "ownDirectoryRemovedNow": true,
+  "ownAppIdAbsentNowByRegistryView": {
+    "32bit": true,
+    "64bit": true
+  },
+  "primaryInstallerUnchanged": true,
+  "primaryInstallationAndProfilesUnchangedNow": true,
+  "protectedTreeCount": 10,
+  "protectedTreePins": [
+    {
+      "root": "C:\\Users\\lysle\\AppData\\Local\\AmuletsAndArmor\\Saved",
+      "exists": false,
+      "files": []
+    },
+    {
+      "root": "C:\\Users\\lysle\\AppData\\Local\\UnrealAA\\Saved",
+      "exists": true,
+      "files": [
+        {
+          "relative": "Config\\CrashReportClient\\UECC-Windows-1ADBD7824A4BF50949BC818E08A37C57\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "Config\\Windows\\GameUserSettings.ini",
+          "bytes": 1122,
+          "sha256": "95BD49874C6BB2155A3DA191BABF5065C2F2F451D08868B5E3A6AC431EED87CE"
+        },
+        {
+          "relative": "SaveGames\\NativeWadCharacter0.sav",
+          "bytes": 3148,
+          "sha256": "097CFBEA68049DDECDFCF466AB9F61956B2988ACC4D13B1330CD1260A94B467F"
+        },
+        {
+          "relative": "SaveGames\\NativeWadCharacterRoster.sav",
+          "bytes": 2955,
+          "sha256": "D351D0B4E8E025E06DA2CDD964EB99AF2D28CB889B76951157AAD3BF7A23E148"
+        },
+        {
+          "relative": "UnrealAA_PCD3D_SM6.upipelinecache",
+          "bytes": 48127,
+          "sha256": "CB01229F53ACAD8680A410EC95D2FCD8D9049D62B690DF021DBD5DDA97E58D41"
+        }
+      ]
+    },
+    {
+      "root": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Config",
+      "exists": true,
+      "files": [
+        {
+          "relative": "ConsoleHistory.ini",
+          "bytes": 844,
+          "sha256": "395611EF96B4AAA39AD01BA2AB8EA3F09C1A0DBC2A38B5655C72C6AA9D71CD72"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-046F06D34D4A6FBB4317F9AAF8C596F7\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-099267BC4EEDCD94C0CDF5A169D0B85F\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-0A08D3674AE46D3AE520D28E5A6FDF9A\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-12B3F2B04AFA27C74BC94D88C53E6C61\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-2B7DF20443CFEB1F7C3D29B8539193C1\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-2BC80C904CCE8AF3DC8C848CB5DAE4F1\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-48990ED54747D1FFE6EF1886F6ED6855\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-577D9B034A6888A46F4C5F88F2CEE696\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-5892C7B14D628E1F21CF50BDD9A63523\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-68D0862E4681384EDDD11892BF0CA82D\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-6FF95A274ABAC2C744DCAD8B1BCB9B39\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-704038E541BDD9D86D326596AF0128C0\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-78ACCC3841B460FBBC37859FE83D89AD\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-B14AEFBE4C8F5C5B3E90BAA41083471E\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-C935CA6F490A9E3F3EFC808082E0C005\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-CD49914B4E1B60E7C43198AAD007EE1C\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-CE4EC9AE4FAF29D01352B4BC584446DF\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-D1E2B9F34657B6B5F156F59DCD336E57\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-D7A7A0CD4D553AF6A79261A5AD355720\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-DD00F63349CA51FD2461C59181A7CD6A\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "CrashReportClient\\UECC-Windows-E45782F949981B6E045B83B7D20F45EA\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "NativeWadOptions.ini",
+          "bytes": 99,
+          "sha256": "854C9521D21C41361AEA5E914E1D9AF0737A0FF588E3AD54C34DB8FEDEC32872"
+        },
+        {
+          "relative": "WindowsEditor\\Editor.ini",
+          "bytes": 95,
+          "sha256": "0F6E5F6EE35D1D08016AA73927D665B380165B85189CB086957465D6A40923C6"
+        },
+        {
+          "relative": "WindowsEditor\\EditorPerProjectUserSettings.ini",
+          "bytes": 168106,
+          "sha256": "A6BADF259B57E94CC83CF72937D9A0FEC6DBC22B3AADA4196FD747701FCBCB91"
+        },
+        {
+          "relative": "WindowsEditor\\Engine.ini",
+          "bytes": 85,
+          "sha256": "AF4C0FE04042E17F7CDB177143C7316CD615F83AEB067CB6036F243187386C64"
+        },
+        {
+          "relative": "WindowsEditor\\Game.ini",
+          "bytes": 88,
+          "sha256": "A1ED451426D0298A413A4A63C9F6230AC3209602379690632A14B0FB5F94DEF8"
+        },
+        {
+          "relative": "WindowsEditor\\GameUserSettings.ini",
+          "bytes": 1219,
+          "sha256": "93EFA12D1D9BD846F8021D4820C338ECA94A842A68526D45D0B295B7E6E8C162"
+        },
+        {
+          "relative": "WindowsEditor\\Input.ini",
+          "bytes": 352,
+          "sha256": "D50206831D3D927709737E8C3816CD8057DF9A62423E19BAEF353A05F72D7E45"
+        },
+        {
+          "relative": "WorldState\\2402635843.json",
+          "bytes": 50,
+          "sha256": "CFD1637A188C41A6ACCB22BBC76F3A84D5762B4E6B21EA8AD2E87816A3D8BBC4"
+        },
+        {
+          "relative": "WorldState\\3092874187.json",
+          "bytes": 476,
+          "sha256": "E8721AF5B65FE5FDBD4F7CA5456BFC4E6915C7E870573FAE4C370418AB9FDBFA"
+        },
+        {
+          "relative": "WorldState\\931739430.json",
+          "bytes": 50,
+          "sha256": "CFD1637A188C41A6ACCB22BBC76F3A84D5762B4E6B21EA8AD2E87816A3D8BBC4"
+        }
+      ]
+    },
+    {
+      "root": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-14ShippingRehearsalProfile",
+      "exists": true,
+      "files": [
+        {
+          "relative": "Saved\\Config\\CrashReportClient\\UECC-Windows-7C14F84541898BB893B15CB5CB3A9590\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "Saved\\Config\\CrashReportClient\\UECC-Windows-C049A464455F900300CCE4958623DA6F\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "Saved\\Config\\Windows\\GameUserSettings.ini",
+          "bytes": 1118,
+          "sha256": "F49EB88A87E731CF9D9F29CD7863293ED56807961C70247B1047E7B6726308E7"
+        },
+        {
+          "relative": "Saved\\LogicalCampaignViewport.json",
+          "bytes": 229,
+          "sha256": "2F09EB96CC3E212E6204BEC06CDADB28778AE14F7A66EB17895FD0DC0BF2F320"
+        },
+        {
+          "relative": "Saved\\ReviewDamage.jsonl",
+          "bytes": 2003904,
+          "sha256": "DD6020B8C961688FE87B552D6D3C33ACA05FCF778566D4297A8C315C3C6DFD27"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL10Review.sav",
+          "bytes": 1713264,
+          "sha256": "C2831A2B17766863B7D81A44A6E25059200CC9F0B622407D5493F22E4865B647"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL12Review.sav",
+          "bytes": 1793127,
+          "sha256": "7B48C27FF9FF7353603794A3B38BBE4C6E8A60C2E22851071BDADFFD8A51F0A4"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL151Review.sav",
+          "bytes": 1029336,
+          "sha256": "0A35CF887F52BFA76F05223CE5E41E2B1D89CA2EAD3E00550BE789709508B938"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL152Review.sav",
+          "bytes": 1075318,
+          "sha256": "F23EDA30A7381858048EE38B641B2C24D4EE0FC8E4A4AAD611CA501BD0F0BA03"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL153Review.sav",
+          "bytes": 1128940,
+          "sha256": "4190DC7B785CA0E2E4C0CA71FC84B107C02CDDB840C401D6EA5C4946721EC905"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL20RestedReview.sav",
+          "bytes": 3047861,
+          "sha256": "ADCE9A7B45BD0069E21D4198499311ED8396142A4DF240E814CCBF58F9EDB312"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL20ReturnReview.sav",
+          "bytes": 3051211,
+          "sha256": "F1AF7B8B62420BF84ED480FE3251DBC115DAFE20A4E2ECF99D1211DC2DD7D217"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL20Review.sav",
+          "bytes": 3047861,
+          "sha256": "2D6C638D46B84132E6BEDDCF0B771D6FAA33AEBAC0BC742FCC4B2020954818D8"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL231Review.sav",
+          "bytes": 1557006,
+          "sha256": "9708AAA3B24FF3B3E732DD9BB4B1EAC27C11E7EC9956D3360C2BA3CE36B48B0E"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL25Review.sav",
+          "bytes": 3009246,
+          "sha256": "BE05A7D82DE0A40BB85326A2B3D5BA1D2DABE9F692088A7128051A5A92DDAFCD"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL32Review.sav",
+          "bytes": 3212399,
+          "sha256": "C482E7AD91C17CF543129D47B7B33C419AB757F167370D21634046D94D373B53"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL34ReturnReview.sav",
+          "bytes": 985540,
+          "sha256": "6CBD524AD59AE64071AFC06DBBAEFE9011542F9AA9444D6698755417635CA176"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL34Review.sav",
+          "bytes": 982523,
+          "sha256": "7CE088A94D6667FEC6F7AA98C78F9A7A66FC5E8D406241234A49BDBA72BD478B"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL40Review.sav",
+          "bytes": 3424582,
+          "sha256": "B5EFBA5A1D5B51164D048A76B3CAC588026F33D657CBB42504CB7A5981E98E7B"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL41Review.sav",
+          "bytes": 2314709,
+          "sha256": "836316450BBA95D05CFC5DEDF378AB52216B99A3410D95EB7CBA8FD349015000"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL44Review.sav",
+          "bytes": 2415824,
+          "sha256": "B81C041C1F7CDAD90A98AA605BAEAFB88B8A95C1ABCE32AF3058CC56F517C821"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL51Review.sav",
+          "bytes": 2167737,
+          "sha256": "7DDDC90DEA2303BBB5A52D5F6E62C0BAC7E48FFDD0CEA563E1C0F5506FBFD68D"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL52Review.sav",
+          "bytes": 2228178,
+          "sha256": "2FDB2AB981584125885B8E6C06E0025102DE86C66F9F857C9DF18325184013AB"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+          "bytes": 3111669,
+          "sha256": "21524CC166845D122B34D79DD1C209C074E0D09CBE08F75E21D980AF4A7E5918"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL60Review.sav",
+          "bytes": 3111669,
+          "sha256": "20766ECFF8E327C9D6253367765FB949D37B8E0EF2FAF9D42685D0B1F23C3337"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL61Review.sav",
+          "bytes": 3389367,
+          "sha256": "FE316191913B4CB90224E421E8D40CF7E5FF598514743D647102864866752A0E"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL64RestedReview.sav",
+          "bytes": 830534,
+          "sha256": "578BBE8030F3B324E06DDEBEE31241C184F3F494B190877D9BE5E45482805B1F"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL64Review.sav",
+          "bytes": 830501,
+          "sha256": "31A1248CDE114DA7B0A997EB9038B81976A37B3BCBB19C3F467494443402B3F2"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL65Review.sav",
+          "bytes": 902456,
+          "sha256": "2AC6801071559DDE7735030B7F90D22E1899572D80A79AE726230F36A4EC41A8"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL70Review.sav",
+          "bytes": 3348804,
+          "sha256": "F82F1DC432DD38D1EFDAA91D0D5BE60A7A246087665E92BA4CBAF02F337EBAAD"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL71Review.sav",
+          "bytes": 3295211,
+          "sha256": "FD0128400F25666A5832DC9CA032472624F144E4882140885E9C37065767DF0F"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL72Review.sav",
+          "bytes": 2925680,
+          "sha256": "895C75013E95D6A6189DB0CF98DD853B2DFA6DE4F40AAF8C231A118E647C0A8C"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL73Review.sav",
+          "bytes": 2858561,
+          "sha256": "725C407D04821FD8951EA9ED1D92AC74A20BB273D78EEB45A64BA2C638089670"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL74Review.sav",
+          "bytes": 2780127,
+          "sha256": "789F6FE52F8C1904CA960C6CD6E3E84842E3A1FAF2199551E03E9FD0A564831C"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL75Review.sav",
+          "bytes": 1637784,
+          "sha256": "A322AA6044A06F0427E39E1866F551AE00C40C304E54F2FA49F15D94F3DC54F9"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown0Review.sav",
+          "bytes": 240680,
+          "sha256": "622590BA2D505F86BD2EFEA4E4AB0905773A634EAF74DAC934AD6357038711B0"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+          "bytes": 1558971,
+          "sha256": "FCFAB264AC97F095AE0634B08D06B53A26CBB14232A3E8A7BDFB3AC0CBDF184B"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown2Review.sav",
+          "bytes": 751317,
+          "sha256": "2834959BECDBE607723D1A66E30C758A1270883C437C76AD211BF0308FC37376"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown3Review.sav",
+          "bytes": 1049548,
+          "sha256": "B4FA4827D35B3330D7F98F6886BA54B740079C1305C8A2A6F655A0A30C4DF5F2"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown4Review.sav",
+          "bytes": 1369301,
+          "sha256": "8DDEF6F4C8D5CB879892C20A62B72643923D7DC535CA2AF97282C83C3BCE968C"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown5Review.sav",
+          "bytes": 1558406,
+          "sha256": "DE651B7EC632EC2B33B4C93DB19FC73CE9BAADAF8AA11A4010FA3423DD517CEE"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown6Review.sav",
+          "bytes": 1868664,
+          "sha256": "332E5310B7929CDBC16F8AB3221588E6739E997526D43DDC3E3394F58D192809"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCharacter0.sav",
+          "bytes": 1868622,
+          "sha256": "DD88050F37B218D67CD8DC3F4A5052DC7059D52E50D139D828B1BA1E9F87D9C3"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+          "bytes": 2968,
+          "sha256": "BC337A7F8298E986E390474D8037C4FBA7CE7318DD6CD631887AA5EBC2762D40"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+          "bytes": 67604,
+          "sha256": "E81E8B02F79D25C4CE1149808853E3A038A7E263630E4D334CF300E3F9C5668B"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadDoorReview.sav",
+          "bytes": 178959,
+          "sha256": "ED75D754AB74C4B943325FBFAB893FBBE613A51512905A8A45FCD1C49ADB24FA"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadFreshCampaignTown0.sav",
+          "bytes": 240722,
+          "sha256": "7EADCAE4651BD1B311462179F74829704CEEDB112DD9FEE3CE07F9E7F102D068"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadL34CornerApproachReview.sav",
+          "bytes": 985221,
+          "sha256": "B43B6D7FE69E0BBFDA1F862A3CDEA480349088622CE7EC6F1A1AAAAC583300A2"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadL73AllPotionsReview.sav",
+          "bytes": 2860096,
+          "sha256": "2B56061DE9D15BAD38489D613EF55B2245189B733264669ED598108EA211FFF5"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadL73PotionsReview.sav",
+          "bytes": 2860161,
+          "sha256": "3770099BBA57DF62D65EA4C69BAB9BC6019BD7F622ACC19BA211BF099B986B9A"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadL73RecoveryReview.sav",
+          "bytes": 2862507,
+          "sha256": "A272367E67AF0FD7E37BAD94185DF3AAA2F74601D3EB71DA275C4EA8BF472C4D"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadLoop13ObservedFinal.sav",
+          "bytes": 1868664,
+          "sha256": "332E5310B7929CDBC16F8AB3221588E6739E997526D43DDC3E3394F58D192809"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadLoop13ReloadVerified.sav",
+          "bytes": 1868622,
+          "sha256": "DD88050F37B218D67CD8DC3F4A5052DC7059D52E50D139D828B1BA1E9F87D9C3"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+          "bytes": 242620,
+          "sha256": "5D6720734E3804D5F538ABF9F3936DC1031E84D71C63A5B3C759D6195890C09C"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+          "bytes": 232967,
+          "sha256": "174D500F41208B6A5B499E7B95D35ADFF943062FF20E9005ED206A15E91AB63C"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+          "bytes": 178567,
+          "sha256": "5C2AB0F4C785FEF2B85F2E5720F69F9316047780B9CEBEB50D48CBCD40E05F32"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadNamedL531Review.sav",
+          "bytes": 129146,
+          "sha256": "D694A654FF6CA12EE16518730AA623264FA22794CF367B0DD0237684116535D1"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadPaladinL22JugurthaApproach.sav",
+          "bytes": 240618,
+          "sha256": "80F219A7567B4CF3A89C3291D5B7F878185503287F26E514275E83C663B298E1"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadPaladinL31SupplyEntrance.sav",
+          "bytes": 180488,
+          "sha256": "59AABCAA5F32012C8C92DBAE5CB0664E5C16D07178B65DEE85B1E71A658D4D3D"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadPaladinL41LiftApproachReview.sav",
+          "bytes": 2317434,
+          "sha256": "C7E461FC1DF84F10903FC75BDCF2EE9DE85B2E79A3260466231F362B519A9E59"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadPaladinL41LiftReadyReview.sav",
+          "bytes": 2317438,
+          "sha256": "2CE0D8AB379DFEE497477E43AED11AED36EFDC763543E92013AFC09428046088"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadPaladinL531Arrival.sav",
+          "bytes": 129093,
+          "sha256": "7018208EEE178918EDE9B12EE9407776B0B8A5F87324FB54CE04DB4BFC99FAB2"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal.json",
+          "bytes": 726,
+          "sha256": "9574702F35AD79D5D6E29109A7F1ACE4812B999C8E10519BB9EB35B05C71DDEB"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\Campaign-preparation.json",
+          "bytes": 16974,
+          "sha256": "12962132032DAF962CC45E1B488F90F85EBDB2E21D79C10F2D6CED486967C313"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\GateObservation.json",
+          "bytes": 644,
+          "sha256": "0AD76F9EE3CA5E79F856636CD44F6C16DF4D2EFCD24A274DDD79C2C5C07CD6D7"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\L12-focus.json",
+          "bytes": 537,
+          "sha256": "28FDF3462B4DA02EBB9AA0AFB3B315BC34FF16EF2E59C6770A7B47FE5EEF4802"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+          "bytes": 3144776,
+          "sha256": "8339AC11CF3A860EBBB175146AB75EA7698DD04C0E13826F68E191E0D85E4BE0"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\OptionalDetours.json",
+          "bytes": 262,
+          "sha256": "C18B3BDA593519798E9DAC72D9FE2B7B55696ECF45C70A8E122EDF15D772AAC8"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\Review.json",
+          "bytes": 644994,
+          "sha256": "325728B46D5869F6AFCE7D79907F5DB58B75547E73C31011D54A082E459EE5BC"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\ReviewProgress.json",
+          "bytes": 1705,
+          "sha256": "9CB6704C83C4CCAC7DA10289A7C141A5D2BE8E2C66131F02B82627AE430281E2"
+        }
+      ]
+    },
+    {
+      "root": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile",
+      "exists": true,
+      "files": [
+        {
+          "relative": "Saved\\Config\\CrashReportClient\\UECC-Windows-3FAE4D08473E393491CCD58A234C01DE\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "Saved\\Config\\Windows\\GameUserSettings.ini",
+          "bytes": 1118,
+          "sha256": "F49EB88A87E731CF9D9F29CD7863293ED56807961C70247B1047E7B6726308E7"
+        },
+        {
+          "relative": "Saved\\LogicalCampaignViewport.json",
+          "bytes": 234,
+          "sha256": "9B0F367F605A5B634447695C8157A5593148505E5E0445FE7F86BD2D92C70324"
+        },
+        {
+          "relative": "Saved\\ReviewDamage.jsonl",
+          "bytes": 1595283,
+          "sha256": "DED86C1F2E8B14F672883556E9F5036EC2744C96BF5F30F37022023FD7BF3D62"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignFailureReview.sav",
+          "bytes": 1814185,
+          "sha256": "590CEBE0815ED55269A4E24DF27CE4A673C92C97CBF87DA366DB59342AEB1F25"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL10Review.sav",
+          "bytes": 1706446,
+          "sha256": "7D1B7793EB1FB72696B90F45FC296ADE97C09182DD4ED7FC236953859F4394E0"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL12Review.sav",
+          "bytes": 1786518,
+          "sha256": "CF4226258B694B88E241C6F665DC4631C624BD4D994E16F0153E28619D779DE6"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL151Review.sav",
+          "bytes": 1021174,
+          "sha256": "D9222AA6DF63C991DF39DAF081097F3BD33BEB0F9FF721E9F57480910C29381E"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL152Review.sav",
+          "bytes": 1067149,
+          "sha256": "4BBC88F8A02692A925E7C73CB7BFB2ABB2BEB4D4ABD341DCD6591D1BF80E7453"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL153Review.sav",
+          "bytes": 1120917,
+          "sha256": "2490D509BDE9C3707435BF4E6DCE88902382009B6D3C6733DC3EA2E362F744A3"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL20RestedReview.sav",
+          "bytes": 682215,
+          "sha256": "AB8887E4F2CB041E0C8B4931D9FA014C34F22A1D83E1FD251BFF335B2661F93A"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL20ReturnReview.sav",
+          "bytes": 685582,
+          "sha256": "F9DF8314DD4A333BFCFE56E3350C8C590238AEC3D833F88ACC095A4CC6E0B5DA"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL20Review.sav",
+          "bytes": 682177,
+          "sha256": "5C769EF13A46BB4AC3DE22DE6764C7F604B52390C932EBD2493F8A6EAADE5561"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL231Review.sav",
+          "bytes": 1548953,
+          "sha256": "996BC5863CAED9A5D116750D706AF5F37D28BA95EB926450FECBDED22A4232E1"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL25Review.sav",
+          "bytes": 643388,
+          "sha256": "5CD66FA6A514D17FEB19A4E8FF38DFBAFBCEE1A06E31BF5D3BC8C97B0A069AD0"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL34ReturnReview.sav",
+          "bytes": 977404,
+          "sha256": "5B480A5E70508E16FABFA4F016BE271484FFF3A3AA106A2CFF6D37F3ADA464D3"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL34Review.sav",
+          "bytes": 974337,
+          "sha256": "CA0B37AA265270E8E13BA067CC6EBF48BB6EB80A6E71AD7D3A22CC0C0176C87B"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+          "bytes": 746038,
+          "sha256": "1810BF445A24054AE01B7D6FA8B9E6BA712D92C6FEDD797D6777B3C076DD1362"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL60Review.sav",
+          "bytes": 746038,
+          "sha256": "80A2BC732BCBAAEAFA4F1AD0C0FBC4B73E73F128613FDEC3DC28EC48E63CF842"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL64RestedReview.sav",
+          "bytes": 822286,
+          "sha256": "CCF7289C44DC2F7FF52AC372F9CDBE460EC60C56B590F02350181F4AB476A07D"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL64Review.sav",
+          "bytes": 822253,
+          "sha256": "5026B664BDDC450AEFEB9F8CE7C1BA6F8EE01D165F332BE803916EEAC3A587D7"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL65Review.sav",
+          "bytes": 894177,
+          "sha256": "26526D2BBDF3BB39BFF2F37717AAF74783BB196BE11E4ABE39AD38E2DEF26708"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL75Review.sav",
+          "bytes": 1630499,
+          "sha256": "B0910778A55ED97126A2572ED64FFE859B458E787E1F109E3B2EE835A73D616D"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignRecoveryReview.sav",
+          "bytes": 1814185,
+          "sha256": "E3BBC05FE934F88FC9FBFAAFE424A90F184CE4443203D573A143A3BAFA203821"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown0Review.sav",
+          "bytes": 236514,
+          "sha256": "4A8B5ACAFCB3906CA8BEED98D29E3B4F001824A6C123317F8557DA54C53EF23E"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+          "bytes": 376158,
+          "sha256": "D798DAF7F411B71AFCD3D64402E3716C20B6FECE775DDFEB17D811E3B4E734DC"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown2Review.sav",
+          "bytes": 747292,
+          "sha256": "013A6274382122B668190EFDAC9801FD30C6900F68E32D844992021E6EE98A97"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCharacter0.sav",
+          "bytes": 1814185,
+          "sha256": "590CEBE0815ED55269A4E24DF27CE4A673C92C97CBF87DA366DB59342AEB1F25"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+          "bytes": 2965,
+          "sha256": "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+          "bytes": 66527,
+          "sha256": "470FEA2867CD7D72B167F77ED59E39F026E755B11248A85933D96DFCA2B00FB3"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadDoorReview.sav",
+          "bytes": 177407,
+          "sha256": "3C1279DD9587785E7E35A79B08E245D8AB6024D8799D2003337E2BE52EA65130"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadFreshCampaignTown0.sav",
+          "bytes": 236556,
+          "sha256": "74964F9AD4A71FE56A6CC8BCBAC55CE2A82B5DE8CB1BD7B0AA1AD26EE64521DC"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadL34CornerApproachReview.sav",
+          "bytes": 977069,
+          "sha256": "0A300E66A9407109912DE699D0C99DD621621D700367F0D20BC6AF4C668D2624"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+          "bytes": 237315,
+          "sha256": "E34EEC989A6ABAFB5D048871C076DB8925F8FACB1C847FD28D36102F374EEC63"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+          "bytes": 229885,
+          "sha256": "BB5A1C49E186222CBFB754C1EB554B988E697B85B63CA484A658562E4458B53E"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+          "bytes": 177015,
+          "sha256": "09A200D148D6F2ABA33367127D32798CD4531A7D6B3A5AB7C425C0055F24D4AB"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadNamedL531Review.sav",
+          "bytes": 127604,
+          "sha256": "90A855323539180D70E7747918EB62F8E57C41EB904DC553B0099E2199D6508C"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadProgress_D0133C57432B3BC516E100936BF40408_0001.sav",
+          "bytes": 1814233,
+          "sha256": "36CC2A8786463F308188D9A7F1F65319DF7973A54D33AC9D572B99875A18C570"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal.json",
+          "bytes": 18424,
+          "sha256": "156375DEFC4E7E13CEBC9FDF944F8103CF44AE71EBC8DBE483385D6E4BF719E7"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\Campaign-preparation.json",
+          "bytes": 8545,
+          "sha256": "A8F0BA2255741E9BE9E6A62D8D714A349E56BB8224DD8D9DD08961BFCC8DDCF9"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\GateObservation.json",
+          "bytes": 702,
+          "sha256": "CDF8F81217F67FD50A6766969FB360754A1F05FC4E8AA146908796004AFA5463"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\L12-focus.json",
+          "bytes": 591,
+          "sha256": "391B9C23C2D2C6AE8829D4A08F91124C09AA0A833FAD5E9E63A58E6000A18B0A"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+          "bytes": 193182,
+          "sha256": "C5E877EEF6489458209A4255AE239C0DB2E52D1E7837E24CB25DC0E27A5CE75E"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\OptionalDetours.json",
+          "bytes": 263,
+          "sha256": "96420690E0B162B89C0036CA1C0C8CC3832E282F1A7A6BD0FEE82DD7EF21877E"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\ReviewProgress.json",
+          "bytes": 2096,
+          "sha256": "87D875D6FC500DA5026923FD4374AFFD25793BC802F45441131611AB6B8B3FAA"
+        }
+      ]
+    },
+    {
+      "root": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ShippingRehearsal-ShippingPaladinFinal01",
+      "exists": true,
+      "files": [
+        {
+          "relative": "Saved\\Config\\CrashReportClient\\UECC-Windows-82DAD4624542929F95DD98A0E54597DD\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "Saved\\Config\\Windows\\GameUserSettings.ini",
+          "bytes": 1118,
+          "sha256": "E1B463DE66B3060E84F47B84025E6143E0004477FD2F002E3F209FB3B988D27C"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL10Review.sav",
+          "bytes": 1025975,
+          "sha256": "DA576E995762CC37CA2AEBEE16F618D61427BF84C4E87DD8CDED34EDB5841501"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL12Review.sav",
+          "bytes": 1070737,
+          "sha256": "EEDD2413C95C0518140D4CC83B94117923729DFF18E41AB6474318F236BF67B0"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL151Review.sav",
+          "bytes": 634805,
+          "sha256": "14F8831FA9FCB6DA1514F864FF1F5BCCB1A6FFCA26FA7CA43A31F73A7A27D6AE"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL152Review.sav",
+          "bytes": 663359,
+          "sha256": "04141660107B46322DEC0E70A63E2C865DEF07E4677314031FD706D58F058806"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL153Review.sav",
+          "bytes": 695040,
+          "sha256": "1CD875D900E86D2C2DD850E09CC067501E7F6910BD9D052F862A475ED1535FD8"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL20RestedReview.sav",
+          "bytes": 1781562,
+          "sha256": "EB5CC87F590A739EBE588AC029E2EA868B7F77D11DC3DB9396EC036A5F2F501D"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL20ReturnReview.sav",
+          "bytes": 1782628,
+          "sha256": "7D5B746C35449980CEA3AB17CA0BBC508EFCC0688DE0DC7CF93582146ECC31D8"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL20Review.sav",
+          "bytes": 1781562,
+          "sha256": "032175A8544FF66CB5446C0D7288119E2401C98B6E779336BA7A42B889684E1A"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL231Review.sav",
+          "bytes": 938340,
+          "sha256": "B25AA17D26702B8896E6CC502EE49403937DE979EE9538932608D5229DE160A5"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL25Review.sav",
+          "bytes": 1760262,
+          "sha256": "A7A4CF2244E0D588B779D10E3679AA2251FFC0683573C585783DBBA6824BBD19"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL32Review.sav",
+          "bytes": 1869405,
+          "sha256": "2B00386DDF61623977CD5E970B6F9D2EB8B8363B4BBAD49D5EEA38E4E9BE4279"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL34ReturnReview.sav",
+          "bytes": 611239,
+          "sha256": "1D66978E37DCFE12E0757721183C02BEF3CE18C52F6D93021695A744C7E4C846"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL34Review.sav",
+          "bytes": 608826,
+          "sha256": "CE191EAB4980186200F80AADECE79C386C6C38D75FE137AF74F3507C25C1A40A"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL40Review.sav",
+          "bytes": 1988704,
+          "sha256": "A368A53BEE957EE23DFABE9EBBFC21793332D09DFB735F35744329A99E352A69"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL41Review.sav",
+          "bytes": 1369415,
+          "sha256": "0CBC0901AD9050A5C2E4EA5D3728392371DFF2BDB2A3D74BFFAA80EB85A552E8"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL44Review.sav",
+          "bytes": 1424291,
+          "sha256": "87673FC2765C6859B5F11EEA20E2871662B0391E66DABFF7F5A5407CDACB135F"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL51Review.sav",
+          "bytes": 1287895,
+          "sha256": "F5D8ECB4BDE4FC07C214573CABF40F31C9EBE37E9E902CB404C5820D8CC1848C"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL52Review.sav",
+          "bytes": 1322001,
+          "sha256": "B3E634914875068879578838A5F488C4DE8479F901A765FD5744373CF968860B"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+          "bytes": 1815905,
+          "sha256": "776E7F2549ED34DC8CAD6F88A634C98DE859F09974E40F323A31AAFB7A110087"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL60Review.sav",
+          "bytes": 1815905,
+          "sha256": "E188B2BAFB1E126247F77F522A991F0487F58AD766CA02B6C13E95072F4A9983"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL61Review.sav",
+          "bytes": 1968821,
+          "sha256": "64585B66BE41851D3DB803A1647EB42E29CEE1626CAA8C582CA5AF75DE3E8CEA"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL64RestedReview.sav",
+          "bytes": 526598,
+          "sha256": "03F23D49C8C821813B345D71924B4CED3B71ADD5410DC384D5F5FC9BED6D4B4D"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL64Review.sav",
+          "bytes": 526565,
+          "sha256": "BFCA6CEF88BEBB0D762EDCA28AC1E4CA1A3F9E47E469B2EA44B757DA7357DC73"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL65Review.sav",
+          "bytes": 565446,
+          "sha256": "01D356B68687682B81C00EF3C48ADAC10BAFD83DC9736F73ACA3ABDAF015AEB4"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL70Review.sav",
+          "bytes": 1944555,
+          "sha256": "EEB07CC0716E6F8558F0CC65DDC849FFB68BE070CA40DB8CFAC51F8B4F7DE724"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL71Review.sav",
+          "bytes": 1915522,
+          "sha256": "22818FB81548B47BFFC08EE3B9D88819AB0D354C64D9B52B2A9C95AC22C19670"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL72Review.sav",
+          "bytes": 1708197,
+          "sha256": "44E9D1C65B4E56A73AC0ADACE9F1A48E63843DC4221D816D78CB71F3FDA46A9C"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL73Review.sav",
+          "bytes": 1669363,
+          "sha256": "6DB818E79E799CCB8D6648FE24363572B18CF3E8C7D04163B32321ED8D03B97F"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL74Review.sav",
+          "bytes": 1625565,
+          "sha256": "BD3E2B8A65FAD2AE558F14AB590654AC7C96CD4D2ECACCCCABCE4F2B23ACD6D2"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL75Review.sav",
+          "bytes": 983928,
+          "sha256": "CA1652A13882DB64CB0B21566DD1B4B9355B6164865DC6202088D3897F70A1CA"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignRecoveryReview.sav",
+          "bytes": 127700,
+          "sha256": "E5723C8C631401D90EE40D4B08750E350874D6017DF82EA670DC0AF40364B573"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown0Review.sav",
+          "bytes": 162122,
+          "sha256": "B238664F2EC0378F3748872276B4014B378EBCDD3F4E06350A1BDA7F930EF351"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+          "bytes": 909311,
+          "sha256": "9DAC22E8A1A6FC738009DBE5AC8C4F005838598DF60EF6252ADCA258FF096C8C"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown2Review.sav",
+          "bytes": 453939,
+          "sha256": "0BC635535C9F4A881CFE678622CDA23C82FF501B887E7EB2610EDCD293697A45"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown3Review.sav",
+          "bytes": 625261,
+          "sha256": "DCDE89CCFB302B311016D28BA726ED2A014A96F38B88BCE8AFDA6CA921FF3C23"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown4Review.sav",
+          "bytes": 801147,
+          "sha256": "EE8BFF26DCEF6CEAEF9AC68D19B2BFE4BF1DF27495DF072A4409C1798F9257B6"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown5Review.sav",
+          "bytes": 909186,
+          "sha256": "60B4AEFE34BF9A690981490929D7DD9CE334FA01339EA281B6B08865E4BFC7FC"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown6Review.sav",
+          "bytes": 1082254,
+          "sha256": "D082F2FD553EA410DBBFDBC48DE6E9B800A27F7DFD05B169436152249CACA765"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCharacter0.sav",
+          "bytes": 1226889,
+          "sha256": "5CA6C5159E11E8FF3D1454B62342EA0872B983C4B48A0F787DC85999CE39C610"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+          "bytes": 2968,
+          "sha256": "BC337A7F8298E986E390474D8037C4FBA7CE7318DD6CD631887AA5EBC2762D40"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+          "bytes": 41107,
+          "sha256": "AA8EA79BCDACA743C93F24060048C38129E7C7D71B83B3F4BB639587EA246EAA"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadDoorReview.sav",
+          "bytes": 126615,
+          "sha256": "C21B8C6BE6581A0ECB0CDA03E91F415607FE5E07A3103B0EF0F7135B08AFC39B"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadFreshCampaignTown0.sav",
+          "bytes": 162164,
+          "sha256": "9181AE815376F290F9A6297AB00E54EC03B40F5B4489444AF8D4D5C347040F8E"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadL34CornerApproachReview.sav",
+          "bytes": 611070,
+          "sha256": "7EEAB420D8DC0D94B603AB1856179A6315075CFBA049A64E53841346CF463114"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadL73AllPotionsReview.sav",
+          "bytes": 1670395,
+          "sha256": "33AEF1C74664CF3486119E4E9376709DE54AAB77CAB710412BBAC766E87E0ACF"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadL73PotionsReview.sav",
+          "bytes": 1670492,
+          "sha256": "6BA4106D9367E4A7772327DD8C6F31258B18528CA8E7E5A065FF5485BAA6EB61"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadL73RecoveryReview.sav",
+          "bytes": 1671774,
+          "sha256": "3E82AC80645F2B50A671F04CE14E179B72CABD9C9DE3D99E176A5B9CAC24D2AC"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadLoop13ObservedFinal.sav",
+          "bytes": 1082254,
+          "sha256": "D082F2FD553EA410DBBFDBC48DE6E9B800A27F7DFD05B169436152249CACA765"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadLoop13ReloadVerified.sav",
+          "bytes": 1226889,
+          "sha256": "5CA6C5159E11E8FF3D1454B62342EA0872B983C4B48A0F787DC85999CE39C610"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+          "bytes": 162814,
+          "sha256": "A272F480054593C235B61FD51AE0280928C47D6DCD5CCAC7AA0FD6ED8E7A4891"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+          "bytes": 157403,
+          "sha256": "9A0396C1321174FDFBD794A9B936DA5FD4087D2FA1D11118CF910C9DA49F8DE3"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+          "bytes": 126328,
+          "sha256": "B43FB168C12CE2CE681CA09058DE377EBA62202681CF604537E8F29D942C3F1C"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadPaladinL22JugurthaApproach.sav",
+          "bytes": 161485,
+          "sha256": "C574F99D9E8E407B4089E6E0933528542F8450A2A41618654C1E0D8708158262"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadPaladinL31SupplyEntrance.sav",
+          "bytes": 127711,
+          "sha256": "63AFEC04B0C2FBE3B9B316F6B90917EE227081FEDB6C5A53A3404CAB99AC411C"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadPaladinL41LiftApproachReview.sav",
+          "bytes": 1371600,
+          "sha256": "CFCF30567A022C2A00E3D67873CB83F60F1CD1DF8C0DA6924FC86B9BB17A0425"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadPaladinL41LiftReadyReview.sav",
+          "bytes": 1371547,
+          "sha256": "20472E5868E38485F75ED9BF1E58F346194001C90A40767DD9C86249729B98C2"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadPaladinL531Arrival.sav",
+          "bytes": 97926,
+          "sha256": "8DA4793CBD5C6648265F7DA598EC1FC1DD74EFF4751CB2F4F36E5883184EE928"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal.json",
+          "bytes": 417,
+          "sha256": "BF783D27029F98B233A46C732BEA65C53E11708E5F2481957EC7AB59362B210B"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+          "bytes": 2172367,
+          "sha256": "0584E25FC42A4048B2FC5A1D92FA00FB580F9BFFA50F85C80EECA8913456AE84"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\Review.json",
+          "bytes": 720465,
+          "sha256": "51CC39D11C952A0241F99405036282F1535DC23D3AC7026EDA1088ADDE6239FD"
+        }
+      ]
+    },
+    {
+      "root": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ShippingRehearsal-ShippingPriestFinal02",
+      "exists": true,
+      "files": [
+        {
+          "relative": "Saved\\Config\\CrashReportClient\\UECC-Windows-E5816E9A4D83CA33D50D7D8D9031ECAB\\CrashReportClient.ini",
+          "bytes": 239,
+          "sha256": "CE69D7E7BBD1A64729BD4D5724F3C1EFC47C6C3D555DA9D2C6AD741EDDC3D893"
+        },
+        {
+          "relative": "Saved\\Config\\Windows\\GameUserSettings.ini",
+          "bytes": 1118,
+          "sha256": "E1B463DE66B3060E84F47B84025E6143E0004477FD2F002E3F209FB3B988D27C"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL10Review.sav",
+          "bytes": 567616,
+          "sha256": "6FBABCA32524B58D2511BA03D8306C658D209E9EFA31274081620A6E9ADAB5E2"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL12Review.sav",
+          "bytes": 612361,
+          "sha256": "DD7AEB37766FD3D4CCF9391DFCE148B4205BDB0C9EE18D43C85493CC6F866326"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL151Review.sav",
+          "bytes": 385297,
+          "sha256": "C3E63DFBDFF005935A17EE3EDF795DC4AA300E4F3A16AD7FA2D30DED572B4AB0"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL152Review.sav",
+          "bytes": 412562,
+          "sha256": "8EA820A6CDE79D19F53E1939BE67B834A8F4C7D57009ACE090D22C5988A8C89F"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL153Review.sav",
+          "bytes": 444175,
+          "sha256": "DEB4F01DBDF6C5F74728C3CEB7A7F58C2D64481367C8BEB79C3660B60792E865"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL20RestedReview.sav",
+          "bytes": 854825,
+          "sha256": "F25277498AF2BB939F73AA0F07C59AD361B784F88F944F547FCC01E151B61764"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL20ReturnReview.sav",
+          "bytes": 855050,
+          "sha256": "56DE866F50350324A16EE7530DE6C98D15193FFB844880909947F4AE21615C0A"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL20Review.sav",
+          "bytes": 854825,
+          "sha256": "12E8CA7D87779BA276254EDD2DDE71B77C5ABAC54398ECA620E26CACF75EC48E"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL231Review.sav",
+          "bytes": 480461,
+          "sha256": "0439A460E8C3F95DACA5EE77BEBDA6CC52EB8A1C21697073612D638FA9F7576F"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL25Review.sav",
+          "bytes": 831874,
+          "sha256": "16AB55886FBDA8BE8265A0508DB046E097085FBB88180F789AC59389C035A8B6"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL32Review.sav",
+          "bytes": 943316,
+          "sha256": "50359C812A567BACCDDCF8A0796086295F86886FBAB9FCEFC48B2BBFD4613723"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL34ReturnReview.sav",
+          "bytes": 361669,
+          "sha256": "A0C4EE8FAD44DC579DB348F368DB54C8008DAB4C966E42B6D76B8184F18B817B"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL34Review.sav",
+          "bytes": 359566,
+          "sha256": "A78D11269048FA845EE0D7221FE7E6F3227EA85C133D78F9C08E4132A9F44B27"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL40Review.sav",
+          "bytes": 1063650,
+          "sha256": "CE587C860CBA5644822E38DDF6520EB24079372CE894E682E007DB5ACEA15464"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL41Review.sav",
+          "bytes": 741736,
+          "sha256": "7202721729DE9687C6F678B51495D1112260440FCBF56E9D895B44A9952434B7"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL44Review.sav",
+          "bytes": 782519,
+          "sha256": "52FE4B40F9E0F6E46527D8D850DFAFFE04B2E62D851C276B3F2ACD6173391592"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL51Review.sav",
+          "bytes": 659565,
+          "sha256": "B117AD193F9CADDCC23F10AD5DF52014CAAC8F38F0844531A6DFEF7E7F445FC9"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL52Review.sav",
+          "bytes": 694320,
+          "sha256": "FEB2C4E55BAEAA3B40B628302C254BFA3EC913C0E7108C4B2EC0AD3D1F99B118"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL60ReadyReview.sav",
+          "bytes": 889177,
+          "sha256": "EE8B6E99236516F39C99CBD2205C94A54636847EC5CE5F099DB28F7385232C7D"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL60Review.sav",
+          "bytes": 889177,
+          "sha256": "40719EF7EFDA7BDFA8AE86B2FA70EA2876EFF750B9D72C649A526AC424B94EB0"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL61Review.sav",
+          "bytes": 1042881,
+          "sha256": "3D30198DC95585AC6385842B0066E638E4B9E042AD8AA1E5B3AC33E6D00AAD1E"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL64RestedReview.sav",
+          "bytes": 276577,
+          "sha256": "B323C82CEA05DFD3D6B8E7AED237766C3CF9E8124D6DEE26C8C95D514E33940F"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL64Review.sav",
+          "bytes": 276544,
+          "sha256": "E72FD80E04F4738B9C47231347000DB568A743C8814A56B311F7E88D5159012C"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL65Review.sav",
+          "bytes": 316128,
+          "sha256": "6670EE99F48DEABA84A91A54C87301B3E03950A19C527B0D500FC2F329191050"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL70Review.sav",
+          "bytes": 1018388,
+          "sha256": "CDD823816954F40856C08AB7D729DA0785E71B4649F9CB71C6D382FD4971AD85"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL71Review.sav",
+          "bytes": 989386,
+          "sha256": "61DD5C9A2D2998FCE6B7A9C7E3F4C2C681B831165C1873B3D7FD6E060BAAD484"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL72Review.sav",
+          "bytes": 890270,
+          "sha256": "CC71645E2ED237E60820AE3C4ED1382A8270A595CE0DB53B8C7D4A09E9350721"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL73Review.sav",
+          "bytes": 851686,
+          "sha256": "72B4E29144437C94E03FD7592EFD6CEB2CCDFDE34F80ABE308F11B4F9CB505B0"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL74Review.sav",
+          "bytes": 807969,
+          "sha256": "9F6730AD827E44D4C49BF884404C3FCC0DCB1154A4BF6421D8B1CCB144266DC0"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignL75Review.sav",
+          "bytes": 526002,
+          "sha256": "1FA0E9169029CBD43BED2197830ADD14205C1510263692ABE8A3797855E9CBF5"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignRecoveryReview.sav",
+          "bytes": 159484,
+          "sha256": "4C0529D18C214E1BA18C99F77D82550B049DDD3B4EB8FAB45467B6C34937C3F8"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown1Review.sav",
+          "bytes": 893452,
+          "sha256": "463191D4305C0F26A7816801AE3263217029479125F3631E98082A2C5775B444"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown2Review.sav",
+          "bytes": 447143,
+          "sha256": "612FB67387593E58B77A24D317E07DA908DF9F25DCA3C334BF031DEB3D4B2CBE"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown3Review.sav",
+          "bytes": 621865,
+          "sha256": "16A0C8701953E0344F35DF2448ABA665096122B3B87CFB3AA6CF3C59D7403D76"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown4Review.sav",
+          "bytes": 785086,
+          "sha256": "6F07DE1F12504114714AC124625BB02B788A01CB7E58C14924C63B4B16AF65B8"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown5Review.sav",
+          "bytes": 893393,
+          "sha256": "AB715737A72E026886563E465966E6BC8E6B572B588CCC4BF9C531C0AF76A0DB"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCampaignTown6Review.sav",
+          "bytes": 1067340,
+          "sha256": "0A1CEF171259311FD6CFFE553D82C345FF73F1E88234C5546AADEC5CB0F6CDF6"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCharacter0.sav",
+          "bytes": 1208534,
+          "sha256": "B12ADA3B918F0487444F9E8D2199D9A1FB26585443FD74414B25484E35B26133"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+          "bytes": 2965,
+          "sha256": "AE25CF90008635733F232BBC8B8C557C8D23DD6B1533F6CF9B712F3354749DD1"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadCheckpointReview.sav",
+          "bytes": 35636,
+          "sha256": "BE5C0EE117F7764EE010FCA4B18B68EAC94208572516E6CAD81F6D359BF1C57B"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadDoorReview.sav",
+          "bytes": 121213,
+          "sha256": "B0D5651076CAB2B08DC7E9890F93D9E168BFA70E742F9B35D058CDADAAC01A8D"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadFreshCampaignTown0.sav",
+          "bytes": 158658,
+          "sha256": "0F08D3324FCE0A00727AC0290F8938AEC5D7BA9129FF259FE3633D7DE3C3704F"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadL34CornerApproachReview.sav",
+          "bytes": 361732,
+          "sha256": "A8FCBB36A9A7C5F0359C4556B2027FEBF634AE290D9E8F0A19060198950A8419"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadL73AllPotionsReview.sav",
+          "bytes": 852873,
+          "sha256": "EBB06D1877C0C774F13C0517EE54F17293EFE3904D7A9BB7AE4D077A92C8EE56"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadL73PotionsReview.sav",
+          "bytes": 852865,
+          "sha256": "1975094846D2C7A59FFE3A9FB02C22C2327C9933FD46900C1640C924790FE528"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadL73RecoveryReview.sav",
+          "bytes": 854487,
+          "sha256": "65BEF026447F361D78F2783AC02A7574CD7A3A2EC8EA49EEF81EEB8EF9EEFD1D"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadLoop13ObservedFinal.sav",
+          "bytes": 1067340,
+          "sha256": "0A1CEF171259311FD6CFFE553D82C345FF73F1E88234C5546AADEC5CB0F6CDF6"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadLoop13ReloadVerified.sav",
+          "bytes": 1208534,
+          "sha256": "B12ADA3B918F0487444F9E8D2199D9A1FB26585443FD74414B25484E35B26133"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadNamedL22JournalReview.sav",
+          "bytes": 156180,
+          "sha256": "F0A1ECC2CC883429051AE7A09941C48899F48BF5DB87710E1D05262D42731F2E"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadNamedL22Review.sav",
+          "bytes": 150758,
+          "sha256": "B74B1A4DF0C97B57A980958F3B843AF2FA42F1B99BD2578AFE970DD8FF784D33"
+        },
+        {
+          "relative": "Saved\\SaveGames\\NativeWadNamedL31Review.sav",
+          "bytes": 120825,
+          "sha256": "80C71DFCCB83DDDB830AC3D4B7BB5A132DEB7E56AAF606ED781CF80DE2044DD0"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal.json",
+          "bytes": 417,
+          "sha256": "591414B00528E02AC776F2485279DBBCACD65F94DF1CAFD8A6A6F3C04961E45A"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\Loop13-campaign-state.json",
+          "bytes": 2133345,
+          "sha256": "7D72288653FC206ED6275D140E2209FF436D5827B74C5B02AB82BF5DD5155E3C"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\Review.json",
+          "bytes": 702040,
+          "sha256": "ECBA01556D714B257B95B9BC5BC9581A0C8103031370347CDD37CBEE8ACAA608"
+        },
+        {
+          "relative": "Saved\\ShippingRehearsal\\Review.png",
+          "bytes": 39934,
+          "sha256": "DB14AFAABABD66B3537C882AD4F0E6D53435376CE51CC94D604025109181C2B1"
+        },
+        {
+          "relative": "Saved\\UnrealAA_PCD3D_SM6.upipelinecache",
+          "bytes": 31884,
+          "sha256": "857D5B94CFE81F67493248A2C7279864945A742F28C122C1A6179A763E416CD6"
+        }
+      ]
+    },
+    {
+      "root": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Releases\\v0.01\\InstallVerification",
+      "exists": true,
+      "files": [
+        {
+          "relative": "Engine\\Binaries\\ThirdParty\\DbgHelp\\dbghelp.dll",
+          "bytes": 2232720,
+          "sha256": "C1BED91901A4C3F24AD32F09A160D6C92F23543A7030812B2A2DF6618A420669"
+        },
+        {
+          "relative": "Engine\\Binaries\\ThirdParty\\MsQuic\\v220\\win64\\msquic.dll",
+          "bytes": 2547104,
+          "sha256": "B52AD46F1F06C2BEC79E5F2EA8AE1B02BE21C6173B011CBFFE0FAC0EE0117B85"
+        },
+        {
+          "relative": "Engine\\Binaries\\ThirdParty\\NVIDIA\\NVaftermath\\Win64\\GFSDK_Aftermath_Lib.x64.dll",
+          "bytes": 5442616,
+          "sha256": "1368DB77821B4172DB00AFC410E8A45647193DC8E24FEDE9DB5714A69A58B5C1"
+        },
+        {
+          "relative": "Engine\\Binaries\\ThirdParty\\Ogg\\Win64\\VS2015\\libogg_64.dll",
+          "bytes": 59856,
+          "sha256": "8351B1C052E985E27F3E30FDCE5971770B25B58880CD5CDFEBDE488D93590252"
+        },
+        {
+          "relative": "Engine\\Binaries\\ThirdParty\\Vorbis\\Win64\\VS2015\\libvorbis_64.dll",
+          "bytes": 1724880,
+          "sha256": "F14D789B969797F29AE56BC211DA74BC7681CC979D45AC55EAE2587839743180"
+        },
+        {
+          "relative": "Engine\\Binaries\\ThirdParty\\Vorbis\\Win64\\VS2015\\libvorbisfile_64.dll",
+          "bytes": 48592,
+          "sha256": "2D97292F614D1F029063603E65DE66BA651C3AA2A30FD418AEFC402BEC1D788B"
+        },
+        {
+          "relative": "Engine\\Binaries\\ThirdParty\\Windows\\XAudio2_9\\x64\\xaudio2_9redist.dll",
+          "bytes": 858176,
+          "sha256": "D6260924816479B32C495731EF3D55D4186C5BC3C6CEE6A1211AEEBCBCBF88DE"
+        },
+        {
+          "relative": "Engine\\Config\\StagedBuild_UnrealAA.ini",
+          "bytes": 3,
+          "sha256": "F1945CD6C19E56B3C1C78943EF5EC18116907A4CA1EFC40A57D48AB1DB7ADFC5"
+        },
+        {
+          "relative": "Engine\\Content\\Renderer\\TessellationTable.bin",
+          "bytes": 259568,
+          "sha256": "EDC4F3B628A139C5E185BBAECA661C95C1F427368D3B92892C5CFF36C56DD941"
+        },
+        {
+          "relative": "Engine\\Content\\Slate\\Cursor\\invisible.cur",
+          "bytes": 326,
+          "sha256": "FEF3980FA567E9C45D5D8DCAA432A2C1A3F3BB17FE67D7AB198164F56C142AA1"
+        },
+        {
+          "relative": "Engine\\Content\\SlateDebug\\Fonts\\LastResort.tps",
+          "bytes": 930,
+          "sha256": "0F775FA99D05E21D43D2D06D55982B23DCDCCDB512A9A5A07AFF674F212C41B8"
+        },
+        {
+          "relative": "Engine\\Content\\SlateDebug\\Fonts\\LastResort.ttf",
+          "bytes": 5395052,
+          "sha256": "FFF0F8DE0B868B964950FE97C9B60F893E9BC85A4F90B3629C5693DB058B97B9"
+        },
+        {
+          "relative": "Engine\\Extras\\Redist\\en-us\\vc_redist.arm64.exe",
+          "bytes": 11733624,
+          "sha256": "CEC9838D1FC26336FC9455EFA2DCA7FE90F8031A1AA2BC9141B1B5EC5FB9D85F"
+        },
+        {
+          "relative": "Engine\\Extras\\Redist\\en-us\\vc_redist.x64.exe",
+          "bytes": 25652704,
+          "sha256": "04C75C1DCE1AD11E851C5EF5BABE286259ED92B42B8274AD03916F454F4174DC"
+        },
+        {
+          "relative": "Engine\\Plugins\\NNE\\NNERuntimeORT\\Binaries\\ThirdParty\\Onnxruntime\\Win64\\onnxruntime.dll",
+          "bytes": 14692896,
+          "sha256": "C8DDA75C930538A27283437B7890F5349BF86CDC8D6FFDAFD1EB7A8EF4C8AE17"
+        },
+        {
+          "relative": "Manifest_DebugFiles_Win64.txt",
+          "bytes": 224,
+          "sha256": "1E0EC2C9201F4D59C6240628465BE8AB569A303DCB41C7F8E11991AD785E6F36"
+        },
+        {
+          "relative": "Manifest_NonUFSFiles_Win64.txt",
+          "bytes": 1551,
+          "sha256": "2791843A5F7272402E56A9A51731D790A0760637C20F8303F017245E7BA2AD3F"
+        },
+        {
+          "relative": "Manifest_UFSFiles_Win64.txt",
+          "bytes": 4592261,
+          "sha256": "348BA8CCF607D6E4F0423870FCF9A8960595FA6444E30B4F83496F5FAE38A647"
+        },
+        {
+          "relative": "README-v0.01.txt",
+          "bytes": 754,
+          "sha256": "2BD1D26122C4FE0A29BB07DF24A3141252D3956AB8EDFB8268FFF150145D471E"
+        },
+        {
+          "relative": "README-v0.03.txt",
+          "bytes": 717,
+          "sha256": "9AEE868822AC3BC623102DBD919D8144527C76580C9E38A6113CA33F6AC35A6D"
+        },
+        {
+          "relative": "ReleaseBuild.json",
+          "bytes": 248,
+          "sha256": "AA6A4DA81382A75C3133A048FD9D6CBC70FA81CDE1C9FE8B1B32EFE920B90F60"
+        },
+        {
+          "relative": "SHA256SUMS.txt",
+          "bytes": 3711,
+          "sha256": "F83FB3A71E89351686B9D37EB520F8EB2ED4084ACCE3908487218FB37545682F"
+        },
+        {
+          "relative": "unins000.dat",
+          "bytes": 33210,
+          "sha256": "B15E5BA4ADEA341067AC7214C693CF7E7F3EA1DA0D589E9124472653B6C334E3"
+        },
+        {
+          "relative": "unins000.exe",
+          "bytes": 4452610,
+          "sha256": "AFBD8EAF4B298FA6DBD2632A5A7A5051FFB1118917AE100C3F62BDC74E388E27"
+        },
+        {
+          "relative": "UnrealAA.exe",
+          "bytes": 169472,
+          "sha256": "6E37830D82FA4FAF834C8447D91EB03EB7CADEE61217676D9D9786093F318448"
+        },
+        {
+          "relative": "UnrealAA\\Binaries\\Win64\\D3D12\\x64\\D3D12Core.dll",
+          "bytes": 3344912,
+          "sha256": "244C72D69A06FE082AA59844B841F7605FB272E2394BC1FC998BDFC8D7921F6F"
+        },
+        {
+          "relative": "UnrealAA\\Binaries\\Win64\\D3D12\\x64\\d3d12SDKLayers.dll",
+          "bytes": 5784080,
+          "sha256": "27436B5288F557FB5BCBB1CC4B5B84A14DC17AF2EDB0ED2550DDB098F6F65485"
+        },
+        {
+          "relative": "UnrealAA\\Binaries\\Win64\\DML\\x64\\DirectML.dll",
+          "bytes": 18537992,
+          "sha256": "18918565CFEFFF21FB14362B21D32F52A1108A3A1CDA564CE104F496E9A06588"
+        },
+        {
+          "relative": "UnrealAA\\Binaries\\Win64\\tbb12.dll",
+          "bytes": 331728,
+          "sha256": "5FDF9E1D91CE4B03CB6742D551538010CE995B430F4C28B2A1D664FABB46AD89"
+        },
+        {
+          "relative": "UnrealAA\\Binaries\\Win64\\tbbmalloc.dll",
+          "bytes": 117712,
+          "sha256": "0BD90F4831D625613CA5F5279CCE892413E6542590F8A8D95B7C46AC04E10A2A"
+        },
+        {
+          "relative": "UnrealAA\\Binaries\\Win64\\UnrealAA-Win64-Shipping.exe",
+          "bytes": 153152512,
+          "sha256": "AF43875809A82A749642E054CCBA4575E2FE06DD219B9DE63FC715873CD51C70"
+        },
+        {
+          "relative": "UnrealAA\\Binaries\\Win64\\UnrealAA-Win64-Shipping.pdb",
+          "bytes": 244150272,
+          "sha256": "34A1711FBC584BC9254729B407E1C830CB7D41D56246D0D9BA17551AA16B4851"
+        },
+        {
+          "relative": "UnrealAA\\Content\\Paks\\global.ucas",
+          "bytes": 2557648,
+          "sha256": "B0E9CA03265CAD2A9B9DDEA3F904819654F501C381031D94DBDD38C50F6CB108"
+        },
+        {
+          "relative": "UnrealAA\\Content\\Paks\\global.utoc",
+          "bytes": 674,
+          "sha256": "2C86C105A19C539E47D8F7CB1FE1CB463EC7ABAC4046C6901B59F9332B58A10F"
+        },
+        {
+          "relative": "UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+          "bytes": 11483666,
+          "sha256": "B6296FCE0315C0500951654DE99CE2D7017FB14DDBF9292209D8A7433E44A1DC"
+        },
+        {
+          "relative": "UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+          "bytes": 343002640,
+          "sha256": "6F844EF02BAB6DB181D29965C7190DB6777757B8239616F082691E15CBD8BCE4"
+        },
+        {
+          "relative": "UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+          "bytes": 2486315,
+          "sha256": "A379988BE70A4254D430EA5C0E2EA9C0DF9CFD28221A63E91B64614FAC1EFDEE"
+        }
+      ]
+    },
+    {
+      "root": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\SaveGames",
+      "exists": true,
+      "files": [
+        {
+          "relative": "__PaladinL31Inspect02.sav",
+          "bytes": 127846,
+          "sha256": "1BDD283671B848F4F17D32A759E27E6882DDC54CEAEAD5106801F9691FAC3F71"
+        },
+        {
+          "relative": "NativeWadAndrewPuzzleReview.sav",
+          "bytes": 53674,
+          "sha256": "F949C256B87C613B80D73ACEC4EF0F4D05B8B29108540A1FCAD75DCB29338310"
+        },
+        {
+          "relative": "NativeWadAndrewRelicReview.sav",
+          "bytes": 54851,
+          "sha256": "86E1C9BF3AAE6F63132F4E65844851BD0A13CAD60BB5787E823D68FE5307AE39"
+        },
+        {
+          "relative": "NativeWadAndrewTownReview.sav",
+          "bytes": 55780,
+          "sha256": "A8F6F04F7BBAC3134764A5A449BE4486C69A04C7D70A3B1AD9702DD9F659EB93"
+        },
+        {
+          "relative": "NativeWadCampaignL32Review.sav",
+          "bytes": 312947,
+          "sha256": "4BFF11AC54B9045F3E35AC45E4D54FAA52401755D4923DC9E36C90EC91E94D85"
+        },
+        {
+          "relative": "NativeWadCampaignL40Review.sav",
+          "bytes": 335418,
+          "sha256": "225D4B013D95E0373FE39C1189BCFB0E19D7CB8D07372ED9A4C87C07EBE155F9"
+        },
+        {
+          "relative": "NativeWadCampaignL41Review.sav",
+          "bytes": 240965,
+          "sha256": "68C55204785A10FFDCF23CCDE570469AB109A97DECE7866516E90883AE8030ED"
+        },
+        {
+          "relative": "NativeWadCampaignL44Review.sav",
+          "bytes": 259666,
+          "sha256": "D8617D1624EA2D2C4680494847879079AEEF1B6D582F24F6CF660FBD37D28AEA"
+        },
+        {
+          "relative": "NativeWadCampaignL61Review.sav",
+          "bytes": 329936,
+          "sha256": "F793DF9874213FF1B5A96F77E175B58F723C7F3B54B9D278379448378805F074"
+        },
+        {
+          "relative": "NativeWadCampaignL70Review.sav",
+          "bytes": 323208,
+          "sha256": "7B2E7F68B16D1A5D1D85063F0A6FD53FDD9C61BE9218B6A181B90C224124C44D"
+        },
+        {
+          "relative": "NativeWadCampaignL71Review.sav",
+          "bytes": 318048,
+          "sha256": "C45CF083E1688AD1CCA380826E860B7C4B861AFFB6CD7F2ADBB3C65B54F4C8AD"
+        },
+        {
+          "relative": "NativeWadCampaignL72Review.sav",
+          "bytes": 295726,
+          "sha256": "77A0218C021020CDA2F5D4F81E6C4CAB1D92851F716DF072240DE0F695F29BC3"
+        },
+        {
+          "relative": "NativeWadCampaignL73Review.sav",
+          "bytes": 286135,
+          "sha256": "7461621637F0467CFAA6555B2FCBEBCAAEEFA90CB641F51787FBE03BD1E0B209"
+        },
+        {
+          "relative": "NativeWadCampaignL74Review.sav",
+          "bytes": 272929,
+          "sha256": "4E2C8A99EAA01DBB73925216621ECED18A340C2CF9B66715E4EC1C9493A50022"
+        },
+        {
+          "relative": "NativeWadCampaignTown4Review.sav",
+          "bytes": 260921,
+          "sha256": "DE15AD4EADA09CB9125C66B9E5DF305718B49112D9C2C9EC294C42A64649ACFC"
+        },
+        {
+          "relative": "NativeWadCampaignTown5Review.sav",
+          "bytes": 296797,
+          "sha256": "1269B3350898A9473EC2BE9C1DA743814026B5121DEE8B9FE4C6483CD0512B41"
+        },
+        {
+          "relative": "NativeWadCampaignTown6Review.sav",
+          "bytes": 336658,
+          "sha256": "63A00DB71A794AB1FF565E6012B75C6BC82EF4864346487EEA68D74CF12F8EA0"
+        },
+        {
+          "relative": "NativeWadCharacter0.sav",
+          "bytes": 2411,
+          "sha256": "9C908B4F8FDB5C1A0633C026D82DFC81DFDBF1DBA597F178D7E45B5BC3A0931C"
+        },
+        {
+          "relative": "NativeWadCharacter2.sav",
+          "bytes": 3261,
+          "sha256": "0C3619A8193EAA717B604BCE8BA05789D5360B27CCAD301891006970DFDE0F6D"
+        },
+        {
+          "relative": "NativeWadCharacter2DeletedBackup.sav",
+          "bytes": 3195,
+          "sha256": "5F17E1C3BE4B9EBE1B9B5BE0A386391D1548175F186C7BEE614E7AA2DFE9B661"
+        },
+        {
+          "relative": "NativeWadCharacterRoster.sav",
+          "bytes": 3009,
+          "sha256": "A78A4E03910F9E4E54E9500EB203165B621B266AC64A9298AB1B02E0482A980B"
+        },
+        {
+          "relative": "NativeWadCheckpoint.sav",
+          "bytes": 2360,
+          "sha256": "EB02C8E1479FE4784F10947547B8B819F66DA66AE28ADE4FED592100C09861ED"
+        },
+        {
+          "relative": "NativeWadCheckpointReview.sav",
+          "bytes": 8449,
+          "sha256": "C41D08EB9F3627EF1F16CC4D330DFF1815F79832DF67E78C13E732678B7309C5"
+        },
+        {
+          "relative": "NativeWadChurchDoorReview.sav",
+          "bytes": 12160,
+          "sha256": "1F4FE7431F26AC7BFCEC8BF00AC578CD1D1E6A85661EEF259262D5CD0B8327E7"
+        },
+        {
+          "relative": "NativeWadChurchKeyReview.sav",
+          "bytes": 12675,
+          "sha256": "39B90456C8F494930916A19773EA30C9132F61E53744BCAE0D384C0781BE9FCD"
+        },
+        {
+          "relative": "NativeWadChurchL20Review.sav",
+          "bytes": 32954,
+          "sha256": "4C6ED5D1222445E11A5B590F43B16461D965709F5336A515BF6A49FAF9586CDE"
+        },
+        {
+          "relative": "NativeWadChurchL60Review.sav",
+          "bytes": 53569,
+          "sha256": "895F41BCB36FB8AEDF27D8E186DB611CF70093CCBCC92E5F6BC8AF09F3E73280"
+        },
+        {
+          "relative": "NativeWadDoorReview.sav",
+          "bytes": 23395,
+          "sha256": "C1DEB36BEF39AAF7F4F6317D6BB74FAC9DEA8FC482E9D815C0801E121CB037E1"
+        },
+        {
+          "relative": "NativeWadElmoreL151Review.sav",
+          "bytes": 113772,
+          "sha256": "21E01A991478453CE1105E8B813B0D1DE60ABC021B4CFC2B7F295CF494A7DC77"
+        },
+        {
+          "relative": "NativeWadElmoreL152Review.sav",
+          "bytes": 127333,
+          "sha256": "D64162FA02590DD0CAFEC8D4D237F43F34FF6F11A4807043E001E8921915EE75"
+        },
+        {
+          "relative": "NativeWadElmoreL153Review.sav",
+          "bytes": 142038,
+          "sha256": "D01031192972FFC596097B2A11A315BE9F90FFDB8DAFE696CFE1F2E602D026C3"
+        },
+        {
+          "relative": "NativeWadElmoreL34Review.sav",
+          "bytes": 109248,
+          "sha256": "F6969A687C1CFA80529BE17E4EAC1ACF347D82F5E1158A6D4FB8E5115FF79546"
+        },
+        {
+          "relative": "NativeWadElmoreL64Review.sav",
+          "bytes": 64977,
+          "sha256": "3EB184A116CC22FFD06606BB90A978EFCDB0F40C60C3ADCB6EE0AA5474F763E4"
+        },
+        {
+          "relative": "NativeWadElmoreL65Review.sav",
+          "bytes": 71465,
+          "sha256": "E5B6FE22E57FBA3E752F6349487D2083D77ECC707F4EC5246D0B372E6FDCD650"
+        },
+        {
+          "relative": "NativeWadElmoreLiftReview.sav",
+          "bytes": 65696,
+          "sha256": "71BB62C202618F7B3017DCA11C8B9FF7F6EDF054A6661CC44847A7257EFB94B0"
+        },
+        {
+          "relative": "NativeWadElmoreOrbReview.sav",
+          "bytes": 142124,
+          "sha256": "A1037BA44CE8391FCF8CB6FB5DF75550A8B316C718A0494A84EF6D8374F42294"
+        },
+        {
+          "relative": "NativeWadElmoreTeleportReview.sav",
+          "bytes": 71685,
+          "sha256": "EAE04C02EC8C6A685D769E2A15ADC4E9C4C32365534A554D7D890E5D2569ADA4"
+        },
+        {
+          "relative": "NativeWadElmoreTownReview.sav",
+          "bytes": 142877,
+          "sha256": "AEA2820956B790CB5F882758D6C1F4E161FC22BBFE5E62436F5E95CCACA2AEF6"
+        },
+        {
+          "relative": "NativeWadElmoreVaultReview.sav",
+          "bytes": 142144,
+          "sha256": "946530077532E153C0D71BE389BE50C61FEBEBA4DF2A0BB1EEDAD00B7EA15162"
+        },
+        {
+          "relative": "NativeWadFreshCampaignTown0.sav",
+          "bytes": 30674,
+          "sha256": "88854C4B1120636741C068E8F593760E9A723DAACA211255B8463431A2FAA305"
+        },
+        {
+          "relative": "NativeWadMotionReview.sav",
+          "bytes": 6419,
+          "sha256": "9F21E5DAD361649616FA1C6CC119ADEAAACF209213B7DB5098EBE202D8BE6EE3"
+        },
+        {
+          "relative": "NativeWadRiverReview.sav",
+          "bytes": 7586,
+          "sha256": "AA4D91F8455A555FF281456936871EB4DBF0CE9685A9C472A6597C3F017D3F65"
+        },
+        {
+          "relative": "NativeWadTempleExitReview.sav",
+          "bytes": 231203,
+          "sha256": "40CA82FBE339FEB420CAEAD9327004F3B6A824872244E290A2EF97CDF5A3D557"
+        },
+        {
+          "relative": "NativeWadTempleL51Review.sav",
+          "bytes": 212371,
+          "sha256": "9FA44AE9F41034ECF7E941EB2186D4CFAD8541CA6610A93D0F947530386416D7"
+        },
+        {
+          "relative": "NativeWadTempleL52Review.sav",
+          "bytes": 230789,
+          "sha256": "F1A102E7B3F666873149B95B6BB24B159365612AB12AFD14BCE9665D365A46F9"
+        },
+        {
+          "relative": "NativeWadTownReview.sav",
+          "bytes": 9009,
+          "sha256": "D53D2C3C487BAAC57E2524A1C96D6000826E1BD0ED317CEC3F717121E5C37A62"
+        },
+        {
+          "relative": "NativeWadUndeadCastleReview.sav",
+          "bytes": 156621,
+          "sha256": "D4D7AFB37FB21B60EEFD01C252B84B54F33607871B32AB28D8C6D5B2C8BF184F"
+        },
+        {
+          "relative": "NativeWadUndeadCemeteryReview.sav",
+          "bytes": 203951,
+          "sha256": "794555D089613B5CD7A601FDB92DB1DD4539319F83DD0D0787AFB4478D87C052"
+        },
+        {
+          "relative": "NativeWadUndeadKeepReview.sav",
+          "bytes": 181464,
+          "sha256": "FEA5E6DCBCFFC4771A402B964091C7152EEC294C3D46B0BF24FB39FFAE4D3E1B"
+        },
+        {
+          "relative": "NativeWadUndeadOrbReview.sav",
+          "bytes": 204306,
+          "sha256": "1621B506D55D35F788172F89F6C3AEC545E8158DE16BDCD2A582F335B1839A97"
+        },
+        {
+          "relative": "NativeWadUndeadTownReview.sav",
+          "bytes": 205082,
+          "sha256": "A3685C9C98950AB62AF6E68299A1214CFD52B20943C4B4FC35BE83D977DF3A2D"
+        },
+        {
+          "relative": "NativeWadUndeadTrapsReview.sav",
+          "bytes": 169136,
+          "sha256": "67DA6A03158CDD4F58A38A298A61FE82B1540395D05AEA0A7B6B2F3B66D1D2F2"
+        }
+      ]
+    },
+    {
+      "root": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\PlayerReviewProfile",
+      "exists": false,
+      "files": []
+    }
+  ],
+  "primaryUninstallIdentity": {
+    "DisplayName": "Amulets & Armor 0.03",
+    "DisplayVersion": "0.03",
+    "InstallLocation": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Releases\\v0.01\\InstallVerification\\",
+    "UninstallString": "\"F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Releases\\v0.01\\InstallVerification\\unins000.exe\"",
+    "QuietUninstallString": "\"F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Releases\\v0.01\\InstallVerification\\unins000.exe\" /SILENT",
+    "InstallDate": "20261212"
+  },
+  "sourcePackageFullTreeUnchanged": true,
+  "fullImmutableRC23PayloadFilesVerified": 33,
+  "payloadReceiptSha256": "b156416ea2ae17122d330f6ff191f6efac8e3db448eb73fd27caca54c2a8e858",
+  "actualShippingExecutableSha256": "081cb115857e21e708c88b5f66080c8adc0fa92470963ec6bc04e36dc6c2f674",
+  "primaryInstaller": {
+    "path": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installer\\AmuletsAndArmor-Setup-v0.04.exe",
+    "bytes": 421332916,
+    "sha256": "64248459ef73734b5edd7a3dab738fcf936a0f58427e14db2dd92a9bdd909b82",
+    "copiedIntoThisArchive": false
+  },
+  "isolatedRehearsalInstaller": {
+    "path": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installer-Rehearsal-Review\\Installer\\AmuletsAndArmor-Setup-v0.04.exe",
+    "bytes": 421332943,
+    "sha256": "7246022813a8b3771a3eeb5bd1ae8fd1087cdebe1a870a3da7d31533256d153c",
+    "copiedIntoThisArchive": false
+  },
+  "installerReferenceQualification": "Both large actual installer executables were independently rehashed and retained at their original immutable scratch paths; no421MB installer is copied to this repository archive.",
+  "isolatedInstalledSmokePassed": true,
+  "independentInstalledSmokeAcceptanceSha256": "be040795f578c603529d2e39e9310913bf9b07722c8c1d46ecd7a7e170f42c21",
+  "cases": [
+    {
+      "mode": "characterpath",
+      "pid": 8096,
+      "startedUtc": "2026-12-25T22:02:44.7481492Z",
+      "exitedUtc": "2026-12-25T22:03:14.5573590Z",
+      "checkpointSha256": "800de13794bf6c594efe31e55b4991acb3190ff8f6dd8ccfaad50d24c91c625e",
+      "nativePassed": true,
+      "images": [
+        "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterpath\\Review-mage-active-feather-fall.png"
+      ]
+    },
+    {
+      "mode": "characterreload",
+      "pid": 10712,
+      "startedUtc": "2026-12-25T22:03:25.0421299Z",
+      "exitedUtc": "2026-12-25T22:03:31.7772691Z",
+      "checkpointSha256": "800de13794bf6c594efe31e55b4991acb3190ff8f6dd8ccfaad50d24c91c625e",
+      "nativePassed": true,
+      "images": [
+        "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterreload\\Review-mage-restored-active-feather-fall.png"
+      ]
+    }
+  ],
+  "checkpointSha256": "800de13794bf6c594efe31e55b4991acb3190ff8f6dd8ccfaad50d24c91c625e",
+  "characterIdentity": {
+    "class": 2,
+    "slot": 0,
+    "name": "Loop9 Mage",
+    "level": 1
+  },
+  "actualRhiOffscreenImagesPreserved": true,
+  "separateInstalledSmokeProcessReloadVerified": true,
+  "humanInteractiveUpgradeCertified": false,
+  "bootstrapShortcutCertified": false,
+  "audioListeningCertified": false,
+  "freshCampaignClaim": false,
+  "freshPairAcceptanceClaimed": false,
+  "primaryInstallerExecutionClaimed": false,
+  "published": false,
+  "finalRC24RecheckStillRequired": true,
+  "priest15StillFailed": true,
+  "priest15FailureSummarySha256": "8e6223366b4686757d1272f98b3c1979776473814fcd1034068bdb02a54f1c3b",
+  "historicalInstalledPathsNowRemovedByOwnUninstall": [
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Manifest_DebugFiles_Win64.txt",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Manifest_NonUFSFiles_Win64.txt",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Manifest_UFSFiles_Win64.txt",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\README-v0.04.txt",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\ReleaseBuild.json",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\SHA256SUMS.txt",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\unins000.dat",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\unins000.exe",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\UnrealAA.exe",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Engine\\Binaries\\ThirdParty\\DbgHelp\\dbghelp.dll",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Engine\\Binaries\\ThirdParty\\MsQuic\\v220\\win64\\msquic.dll",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Engine\\Binaries\\ThirdParty\\NVIDIA\\NVaftermath\\Win64\\GFSDK_Aftermath_Lib.x64.dll",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Engine\\Binaries\\ThirdParty\\Ogg\\Win64\\VS2015\\libogg_64.dll",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Engine\\Binaries\\ThirdParty\\Vorbis\\Win64\\VS2015\\libvorbisfile_64.dll",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Engine\\Binaries\\ThirdParty\\Vorbis\\Win64\\VS2015\\libvorbis_64.dll",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Engine\\Binaries\\ThirdParty\\Windows\\XAudio2_9\\x64\\xaudio2_9redist.dll",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Engine\\Config\\StagedBuild_UnrealAA.ini",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Engine\\Content\\Renderer\\TessellationTable.bin",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Engine\\Content\\Slate\\Cursor\\invisible.cur",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Engine\\Content\\SlateDebug\\Fonts\\LastResort.tps",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Engine\\Content\\SlateDebug\\Fonts\\LastResort.ttf",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Engine\\Extras\\Redist\\en-us\\vc_redist.arm64.exe",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Engine\\Extras\\Redist\\en-us\\vc_redist.x64.exe",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\Engine\\Plugins\\NNE\\NNERuntimeORT\\Binaries\\ThirdParty\\Onnxruntime\\Win64\\onnxruntime.dll",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\UnrealAA\\Binaries\\Win64\\tbb12.dll",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\UnrealAA\\Binaries\\Win64\\tbbmalloc.dll",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\UnrealAA\\Binaries\\Win64\\UnrealAA-Win64-Shipping.exe",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\UnrealAA\\Binaries\\Win64\\UnrealAA-Win64-Shipping.pdb",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\UnrealAA\\Binaries\\Win64\\D3D12\\x64\\D3D12Core.dll",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\UnrealAA\\Binaries\\Win64\\D3D12\\x64\\d3d12SDKLayers.dll",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\UnrealAA\\Binaries\\Win64\\DML\\x64\\DirectML.dll",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\UnrealAA\\Content\\Paks\\global.ucas",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\UnrealAA\\Content\\Paks\\global.utoc",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+    "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc"
+  ],
+  "existingIndependentSmokeInputsRehashedNow": 433,
+  "historicalInstalledInputQualification": "Independent smoke accepted these installed bytes before successful own uninstall. Current verification does not pretend removed installed files still exist; it binds immutable receipts, exact source package, preserved native outputs/checkpoints/images and actual now-absent own directory/AppId.",
+  "sourceCodeArchive": {
+    "archive": "ActualConsumedEditor101-Source.tar.gz",
+    "sourceFiles": 435,
+    "sha256": "a30c7219aab1e9d0ddc8e83965ef8f4a40273953068b2ae4953e257cfeb8095f",
+    "archiveSha256": "abeb64ff6930fa91cd9940ab4fc1a8ed0ae28ce8f01638a691447f0031c5cd6e",
+    "pre101Post102SourceHashesEqual": true,
+    "frozenPost102EditorModuleHashes": {
+      "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll": "7140f5963c218f75a0150b08392fa2edf6f84fb6fb55f022dbb030d388fb839f",
+      "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll": "9b268326c4e96079cffb0b36ac1dfe423ec3fe4c326e9ae2e5f006b23d2d4f57"
+    }
+  },
+  "smokeProfileFilesBeforeAfterHashes": {
+    "Saved/Config/CrashReportClient/UECC-Windows-476808BE4A5CC884DB12BF94064BC39C/CrashReportClient.ini": "ce69d7e7bbd1a64729bd4d5724f3c1efc47c6c3d555da9d2c6ad741eddc3d893",
+    "Saved/Config/CrashReportClient/UECC-Windows-A9FD8E2A4B462AD0D3B7FB8F11DF5405/CrashReportClient.ini": "ce69d7e7bbd1a64729bd4d5724f3c1efc47c6c3d555da9d2c6ad741eddc3d893",
+    "Saved/Config/Windows/GameUserSettings.ini": "e1b463de66b3060e84f47b84025e6143e0004477fd2f002e3f209fb3b988d27c",
+    "Saved/SaveGames/NativeWadCharacter0.sav": "800de13794bf6c594efe31e55b4991acb3190ff8f6dd8ccfaad50d24c91c625e",
+    "Saved/SaveGames/NativeWadCharacterReview.sav": "800de13794bf6c594efe31e55b4991acb3190ff8f6dd8ccfaad50d24c91c625e",
+    "Saved/SaveGames/NativeWadCharacterRoster.sav": "e62f3870d0b234b4e6ebce3e7c380e5ab069f089a29f122a59b01b45ed15c9a2",
+    "Saved/ShippingRehearsal/Review-mage-active-feather-fall.png": "7f9f3a0d8dbc6efd7aecf5aa27e7ed5a621c7deef881326f57a32c0b6b6044c3",
+    "Saved/ShippingRehearsal/Review-mage-restored-active-feather-fall.png": "bd766715aa61cc6de222afb167f683d8e0ddc2f1cff13f99d010f5b35712cacf",
+    "Saved/UnrealAA_PCD3D_SM6.upipelinecache": "db2ad91578492a0613eb90c74cc6dd5de0007fc154688b9dc0800204251e7c0c"
+  },
+  "allInstallerSmokeProofAndProfileFilesUnchanged": true,
+  "frozenRootRC23ReceiptHashesBeforeAfter": {
+    "Build.log": "c48a7e7b8715be10d2b965038dcab8b6faea5c54daea6b3bffc029ba84d2d40c",
+    "Build.log.gz": "b6558ddf77166d9d6180cc5179c0623ab398ee68db8b5e9e725fb7c42ffbd23d",
+    "BuildInputs.json": "7d6d2646924393b0523b94252d01ead7821559e228ccb54ffa3e5be879be742c",
+    "BuildInputs.json.gz": "3843c19ad74dd62a6c366c7eff6790a92a125522e7a5babfdf6aef19d11929e9",
+    "BuildInvocation.json": "b89ec3815f969ea77b65d51a4d7fae10a3dfbd6a69e2593f36570715dd292eda",
+    "BuildInvocation.json.gz": "d8e8957efbc0c3711f92cd350a77b07a6fab73626dbc7c06cc9deef7367c420c",
+    "BuildProducer.ps1": "652bcc493c537addead4396795cd3a9a956112cdc0f1370d8605e1d944d50875",
+    "BuildProducer.ps1.gz": "48b2f58dabe4c108a520eb192178f0f02c1e63548ed67c539a42e84ec8919974",
+    "BuildResult.json": "ab0a0324e97ad444b70ea58b55db0ca120163eab701f5947e277f396355e8b6f",
+    "BuildResult.json.gz": "c505ed0647aa3dd42177ae8e62714beece9ea4833079a67062bf7cb65e3b928c",
+    "BytePreservationProducer.py.gz": "4803a3f878752279d94a4f5bb8fe4238f896a90a9f029aed9c00a10cd421c2f3",
+    "ChosenEditorSnapshot.json": "ff7af0464f8ddb0e3e20d4fe598d69726b862145a4d71926aa7892a4dbe1bc9b",
+    "ChosenEditorSnapshot.json.gz": "e44a0216e2154cb69cb61d9e4eab52cb4f949a986c37c68c5776dfe6e7d6ffe6",
+    "Consumed-BuildWindowsRelease.ps1": "e1074e1297890d364e80bd02d0c065eaf6910812afbe11e9944b4410de8457f4",
+    "Consumed-BuildWindowsRelease.ps1.gz": "2db2a10badded12fd12a40ed143403b7a34086618932ee026aa0b401f21dd5bc",
+    "HistoricalDestruction03-Acceptance.json": "0c047eff2933ff1f5ad15b9ed7782c2aee08cfac572f380d9ffae1f51367b8c0",
+    "HistoricalDestruction03-Acceptance.json.gz": "06e9194a0d9f33e21e2e8f60083ca8911c29dd6e991d787bb424c47613321b3d",
+    "HistoricalSource88-EarnedPaladinL44Footprint01-Acceptance.json": "578edbfc72e639c804722f03d23b4e5719621d37409b7dd3a26777a90f121fe0",
+    "HistoricalSource88-EarnedPaladinL44Footprint01-Acceptance.json.gz": "92d0890d48e39647802ddb0aa38d356a8912ea00b7e3f46e1287ca9291dc55f0",
+    "HistoricalSource88-EarnedPaladinL73Headroom03-Acceptance.json": "289f8a1ef2e4ea11a0a9e29c1188ed62b54097e5c4ed8ef605cdeeb9b0e11dda",
+    "HistoricalSource88-EarnedPaladinL73Headroom03-Acceptance.json.gz": "c19d0c6f2e80550d862606dbdbca7c719a677b0bace0b61061f4107a11b99400",
+    "HistoricalSource88-Snapshot.json": "c5a6ed933b797550dcd540fd97d95cf527b8d84c677d5c38edffba71ffbdb0f4",
+    "HistoricalSource88-Snapshot.json.gz": "3b994d9c3419bf5dfbcaa943752b4b4117b0993fbdb82efc3c76f8b1fc6aaad1",
+    "HistoricalSource93-L12Pursuit03-Acceptance.json": "0f4b42f8514b386cce98882c1f2d382990c3d765ba42acd4d9493f1e10b6dd95",
+    "HistoricalSource93-L12Pursuit03-Acceptance.json.gz": "235f8654ceb3356905fc111b5a8891dbda3aec599673f5e60ce377d6a12ea76b",
+    "HistoricalSource93-Snapshot.json": "536d5bc4f4ca90325e5dd2fa6ab0eeefd2d0e656085f5f8cd98cf66b30326c9f",
+    "HistoricalSource93-Snapshot.json.gz": "3df9607d1d97ce3b99dcea6aa31786789703a85fcfb40fe64dd6cbd0dd9c402c",
+    "HistoricalSource95-L74Door01-Acceptance.json": "a92f13b8dbb4967ec360ef31e2601bcf38aa5cd70736ab7907b458e1f1d032cf",
+    "HistoricalSource95-L74Door01-Acceptance.json.gz": "6c6554bf6130f97b15fd286b6e7e6f025e0aa8788fa969303725f77e4da7c0d2",
+    "HistoricalSource95-Snapshot.json": "f03b3aadcbe4a5e1542f296bc481d5a42f1f263317f46e2728e04ca93561e24e",
+    "HistoricalSource95-Snapshot.json.gz": "c6f6cc18ea9dc042c209c6f45a6496935bfdc2bce2d496f27606d4aa065130f3",
+    "InputGateProducer.py": "7f6b70705365d2df21a57dfda3dc516e45210759fcc0d4fe6c5f540a106edac6",
+    "InputGateProducer.py.gz": "7ec1aea266e01a0e37e52ea8accbd380c93732110913cb93a822cbeafa0e72e4",
+    "PayloadVerification.json": "b156416ea2ae17122d330f6ff191f6efac8e3db448eb73fd27caca54c2a8e858",
+    "PayloadVerification.json.gz": "e03c7856a09afcfc787f230ecb391311d633a127d5d8db2a7dce1e976b158d9e",
+    "PayloadVerificationProducer.py": "50bb21b0181beccd0d0f4b8022a44699e0ec30a7e57857af0ae199a21b5d9d2a",
+    "PayloadVerificationProducer.py.gz": "0e6e1e854b1f4f6fe43827c488010df9c777d4446788dbd3c2ba2697b1d89533",
+    "PostBuildEditorSnapshot.json": "2acf60152619ff84d66885dd02724bd390c833b0a898cbfab37f7ff9c082ced3",
+    "PostBuildEditorSnapshot.json.gz": "9b1f96acff5049181c5dfbe965770ea5f5aaae18a79e1d4972d1cd1fb64e8f20",
+    "PostBuildFullRegression-Verification.json": "7e82d8d18ea9440f3d7020731f68893b84b32b8973d674d35c5ce2993c3ef95f",
+    "PostBuildFullRegression-Verification.json.gz": "15255f5c417467ee21b44623254cbc01e59a5207b7d533d73b932ca9dfddf091",
+    "Prior-Build.log": "26baa105994e5e43d10737fb8a9c5e079ababaad45482d60fde10a8514b4dc17",
+    "Prior-Build.log.gz": "1adafd560bb55e97cc566bb8b77b9c0da56a5fcf5781f3592a047278b7aaa8ed",
+    "ProducerBinding.json": "9b1bd7ac7a314bc5e357c14fbfde79af2439e0bcb9a05ddb6aae0150f42bf855",
+    "RequiredEarnedL73-Acceptance.json": "9ff380f714c3a234da8f7635cb1c60d4be4eaf104e096484b4c523d277524172",
+    "RequiredEarnedL73-Acceptance.json.gz": "1ad694da0cc626177dba966d605a5864fbbfcf789e1ca942b4ad82f1c0224e62",
+    "RequiredEarnedPriestL51-Acceptance.json": "de8b217e63c6a7fb485f940df463c2a791c7a26bd70a2c8f97e64a263426e5f6",
+    "RequiredEarnedPriestL51-Acceptance.json.gz": "76e3bbaf311a1acde80d1e9080ff88b35988e642b136799beec607d7c6142578",
+    "RequiredFullRegression-Verification.json": "247c77e61ce1afb344d9342abfd00696fb165bdc0418c2516024a2711def87fe",
+    "RequiredFullRegression-Verification.json.gz": "849aedbdee0867725eb3fda5eef28fbb03dcc48e90ab29e5bc3c244c6d144e1b"
+  },
+  "files": [
+    {
+      "source": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installer-Rehearsal-Review\\Compile-Inno.log",
+      "archive": "InstallerReview-Compile-Inno.log.gz",
+      "bytes": 7184,
+      "sha256": "117de1a2a1bb0a590a4ac1952de57d111c4fe81db1bb7f9ed4f5d303a366ec42",
+      "archiveSha256": "09ff727f8c4232b6af7e18a02afd3207dcbf569864bb44af0140399bce6c0a2b"
+    },
+    {
+      "source": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installer-Rehearsal-Review\\Compile-Inno.stderr",
+      "archive": "InstallerReview-Compile-Inno.stderr.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "source": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installer-Rehearsal-Review\\Compile.json",
+      "archive": "InstallerReview-Compile.json.gz",
+      "bytes": 192598,
+      "sha256": "01e2988d2b95d52ad50f2415c8e006968ae9650c6d44523f98f3a9bb5b8dc55f",
+      "archiveSha256": "e2652bfd70a2dea78bd0782bb809e344d82d33803eb4ab65d3c59eda0b7bc469"
+    },
+    {
+      "source": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installer-Rehearsal-Review\\Install-Acceptance.json",
+      "archive": "InstallerReview-Install-Acceptance.json.gz",
+      "bytes": 10069,
+      "sha256": "20226b55e24cc042e6cf6d011ade52b94c2ec7c243fb29942bbadf647a8dbc01",
+      "archiveSha256": "844811ee57b050c9464a926bc1c68e7bdeca00a123679215916705f799efc613"
+    },
+    {
+      "source": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installer-Rehearsal-Review\\Install-Inno.log",
+      "archive": "InstallerReview-Install-Inno.log.gz",
+      "bytes": 23342,
+      "sha256": "234b50bdd3fa2f3920d5f88c89e904d780ac3052b34e7a0c09decfce871b9b50",
+      "archiveSha256": "a6fa3cda08696c7c04e08562074d78ebd13f6fe6506b1583400d6e09930f7564"
+    },
+    {
+      "source": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installer-Rehearsal-Review\\Uninstall-Acceptance.json",
+      "archive": "InstallerReview-Uninstall-Acceptance.json.gz",
+      "bytes": 498,
+      "sha256": "cfa6213480fecbb50df8f2ad0e77daf7115ce17a584d38592a9124f8c5d2058b",
+      "archiveSha256": "f28fdc1df909df8bafbc1deac24a717ad6523525899f35612d21fdd8c0d271ea"
+    },
+    {
+      "source": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installer-Rehearsal-Review\\Uninstall-Inno.log",
+      "archive": "InstallerReview-Uninstall-Inno.log.gz",
+      "bytes": 14913,
+      "sha256": "c4272003c782b571ebae1c3446e9d673c0125d5363ebb3e74a6559c9f9ab83c7",
+      "archiveSha256": "dbd757dad4a10617bf2a2a7b8839ab4b824027d87942a1991ee0a77a48cab1a9"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterpath\\Acceptance.json",
+      "archive": "InstalledSmoke-characterpath__Acceptance.json.gz",
+      "bytes": 2003,
+      "sha256": "5912596ed5ecc97bbff384f82c28913ecd4cd8df778e9f1ac987193d7fb73318",
+      "archiveSha256": "2d4955d23bac20f004a47449c38082116c72bbdc41c77394ede945024f379bc5"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterpath\\Invocation.json",
+      "archive": "InstalledSmoke-characterpath__Invocation.json.gz",
+      "bytes": 2078,
+      "sha256": "c6ca392d7e3afe655d677be5917c970e83f3d7242a80df63deda9bfc75377518",
+      "archiveSha256": "02bda1aed40231ac1ac2109cfd45d4033716f1bd9fae4603c265207d32111a2a"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterpath\\LaunchRecord.json",
+      "archive": "InstalledSmoke-characterpath__LaunchRecord.json.gz",
+      "bytes": 3444,
+      "sha256": "cb5101f4ece7ab9592d8b33edc0773483bc6405a88d206f9dec53a327eb09991",
+      "archiveSha256": "afcedd43b965cfa141183cc82a7115b881e05c43e83d177b35d355c546ce35fb"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterpath\\Native.stderr.log",
+      "archive": "InstalledSmoke-characterpath__Native.stderr.log.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterpath\\Native.stdout.log",
+      "archive": "InstalledSmoke-characterpath__Native.stdout.log.gz",
+      "bytes": 498,
+      "sha256": "3d624c611643160f732f48171538d74ed21879f9f7e6b1f3aa41a20ce7217e2f",
+      "archiveSha256": "1f8ae5607878d8fb82e11868875abdba93ecb86e66cda0436b6640fab73d12e8"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterpath\\NativeWadCharacterReview.sav",
+      "archive": "InstalledSmoke-characterpath__NativeWadCharacterReview.sav.gz",
+      "bytes": 64086,
+      "sha256": "800de13794bf6c594efe31e55b4991acb3190ff8f6dd8ccfaad50d24c91c625e",
+      "archiveSha256": "ef0cf1c670c564b935ad5da93204e2f4cc955cd6d71eec87ccc49edf409485db"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterpath\\Originals-After.json",
+      "archive": "InstalledSmoke-characterpath__Originals-After.json.gz",
+      "bytes": 159655,
+      "sha256": "a97878e87464e3372390c2345662ef24e4966c81e0bdcb1cfd91639a24d7a9a0",
+      "archiveSha256": "3030680f79ab7518c4e06a6bad5377a2ecdb53cd6222852bc5468a9d82458726"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterpath\\ProcessExit.json",
+      "archive": "InstalledSmoke-characterpath__ProcessExit.json.gz",
+      "bytes": 187,
+      "sha256": "54f8321984068b31a1bba9221f88801bf0a639a712d9c8cd24dc0106e096a796",
+      "archiveSha256": "7a5f9475cdf36cfdeff7fcf235cde1b68ac90e42d59cc7d6be4dbae6e04b5559"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterpath\\Review-mage-active-feather-fall.png",
+      "archive": "InstalledSmoke-characterpath__Review-mage-active-feather-fall.png.gz",
+      "bytes": 28684,
+      "sha256": "7f9f3a0d8dbc6efd7aecf5aa27e7ed5a621c7deef881326f57a32c0b6b6044c3",
+      "archiveSha256": "edd8edd358effe120c6b1035114083e79a9b875e30d964368ba8a9470e6de63e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterreload\\Acceptance.json",
+      "archive": "InstalledSmoke-characterreload__Acceptance.json.gz",
+      "bytes": 689,
+      "sha256": "989d2adf94ab060526e444f0eabdd53d9d1b1514e48e4057220344681550ef93",
+      "archiveSha256": "aeb75e2af3b63797edfc4bc1a087ba6051bbfc706309a3b586fc1612268f6643"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterreload\\Invocation.json",
+      "archive": "InstalledSmoke-characterreload__Invocation.json.gz",
+      "bytes": 2176,
+      "sha256": "239ae39975cf3243d7f7f326f2d15ffe69c15243f8d164e11ca977fb7fe90135",
+      "archiveSha256": "c0b225245d7d4558621340c8f9fe2276ce12cd0a9d71d40858e823fb49a260ae"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterreload\\LaunchRecord.json",
+      "archive": "InstalledSmoke-characterreload__LaunchRecord.json.gz",
+      "bytes": 3446,
+      "sha256": "2f74cd727c62b45e1e873b655bbcd346f69b2d00862ed69cb8d3a19b252cf084",
+      "archiveSha256": "9df8aa58468b6d94d7a265d4c1bdb34b10fe6b9cae7c774456acf45487765e1f"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterreload\\Native.stderr.log",
+      "archive": "InstalledSmoke-characterreload__Native.stderr.log.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterreload\\Native.stdout.log",
+      "archive": "InstalledSmoke-characterreload__Native.stdout.log.gz",
+      "bytes": 498,
+      "sha256": "7bbe99b82302e8fc63d4b2f7237a502c4ae13a3ca02e06c442b72cc684621bea",
+      "archiveSha256": "814fa16da1312bc809a0ebe338f993f63cbdd03b093895a833fcd7a520509e8b"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterreload\\NativeWadCharacterReview.sav",
+      "archive": "InstalledSmoke-characterreload__NativeWadCharacterReview.sav.gz",
+      "bytes": 64086,
+      "sha256": "800de13794bf6c594efe31e55b4991acb3190ff8f6dd8ccfaad50d24c91c625e",
+      "archiveSha256": "ef0cf1c670c564b935ad5da93204e2f4cc955cd6d71eec87ccc49edf409485db"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterreload\\Originals-After.json",
+      "archive": "InstalledSmoke-characterreload__Originals-After.json.gz",
+      "bytes": 159655,
+      "sha256": "a97878e87464e3372390c2345662ef24e4966c81e0bdcb1cfd91639a24d7a9a0",
+      "archiveSha256": "3030680f79ab7518c4e06a6bad5377a2ecdb53cd6222852bc5468a9d82458726"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterreload\\ProcessExit.json",
+      "archive": "InstalledSmoke-characterreload__ProcessExit.json.gz",
+      "bytes": 188,
+      "sha256": "922c13a4ceca01bb3d9778625d219d6159ee9c80090ea975e73b8408140b7d96",
+      "archiveSha256": "16a0d6e31354afd6af3db63aa8e54115f8741d6066d51a6e313563610364e392"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterreload\\Review-mage-restored-active-feather-fall.png",
+      "archive": "InstalledSmoke-characterreload__Review-mage-restored-active-feather-fall.png.gz",
+      "bytes": 29247,
+      "sha256": "bd766715aa61cc6de222afb167f683d8e0ddc2f1cff13f99d010f5b35712cacf",
+      "archiveSha256": "bf1b0704e3412a9a10b92b9d439a1dbbfa244675afd8e042d6c0ce11a6586947"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\ExecutionComplete.json",
+      "archive": "InstalledSmoke-ExecutionComplete.json.gz",
+      "bytes": 244,
+      "sha256": "640da6a91cbe7a284cab2fac5305fc0fc4ad3005a95a143b7ceb77a21842b95f",
+      "archiveSha256": "f36cac71017d60b5f90a6275fcd68defb3bed2e1ca1128b899eb4f79ca4586b5"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\ExecutionProducers\\__pycache__\\verify_candidate_installed_smoke.cpython-311.pyc",
+      "archive": "InstalledSmoke-ExecutionProducers____pycache____verify_candidate_installed_smoke.cpython-311.pyc.gz",
+      "bytes": 38613,
+      "sha256": "d819a5573fc2364c76afe2f8925ca4b6351b76978cd45756380231bc4c4f3db0",
+      "archiveSha256": "0acdbacd77cdebbd45a604fe2294ea045780a9d47c8d3138b5ccfe50a02f6661"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\ExecutionProducers\\run_candidate_installed_smoke.ps1",
+      "archive": "InstalledSmoke-ExecutionProducers__run_candidate_installed_smoke.ps1.gz",
+      "bytes": 11954,
+      "sha256": "9017fb4c1ac8679e7af4f3beb2a07f3222c45575d3931ff0a058370f5708f3e4",
+      "archiveSha256": "f6d8fd85825eb4f4a0adb78d2492142fa9c49395a16b0aa0717d448e8f3d06fd"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\ExecutionProducers\\verify_candidate_installed_smoke.py",
+      "archive": "InstalledSmoke-ExecutionProducers__verify_candidate_installed_smoke.py.gz",
+      "bytes": 20165,
+      "sha256": "b709bdfe75609775d9ee72c1a5ab8352ca7a9b6d354c21093284e221490ad6b0",
+      "archiveSha256": "1e685556a080e4ded1e99fe4e894e27abc33788d2ee7011d956541a5609a7937"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\IndependentAcceptance.json",
+      "archive": "InstalledSmoke-IndependentAcceptance.json.gz",
+      "bytes": 121288,
+      "sha256": "be040795f578c603529d2e39e9310913bf9b07722c8c1d46ecd7a7e170f42c21",
+      "archiveSha256": "c979438efc4dd8892aa58182f859357b1ce88d03091e687cd50b76ff5fcd081d"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\Installer-Compile.json",
+      "archive": "InstalledSmoke-Installer-Compile.json.gz",
+      "bytes": 192598,
+      "sha256": "01e2988d2b95d52ad50f2415c8e006968ae9650c6d44523f98f3a9bb5b8dc55f",
+      "archiveSha256": "e2652bfd70a2dea78bd0782bb809e344d82d33803eb4ab65d3c59eda0b7bc469"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\Installer-Install-Acceptance.json",
+      "archive": "InstalledSmoke-Installer-Install-Acceptance.json.gz",
+      "bytes": 10069,
+      "sha256": "20226b55e24cc042e6cf6d011ade52b94c2ec7c243fb29942bbadf647a8dbc01",
+      "archiveSha256": "844811ee57b050c9464a926bc1c68e7bdeca00a123679215916705f799efc613"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\Originals-Before.json",
+      "archive": "InstalledSmoke-Originals-Before.json.gz",
+      "bytes": 159655,
+      "sha256": "a97878e87464e3372390c2345662ef24e4966c81e0bdcb1cfd91639a24d7a9a0",
+      "archiveSha256": "3030680f79ab7518c4e06a6bad5377a2ecdb53cd6222852bc5468a9d82458726"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\SmokeBinding.json",
+      "archive": "InstalledSmoke-SmokeBinding.json.gz",
+      "bytes": 1750,
+      "sha256": "d244d3d90b8c2dce4eb3d7cfd797d7daa8e5ddd421c68f54daec36a98546abaa",
+      "archiveSha256": "ccbb504c7d4fec28623622e4952d7e75deed4c976f915b8d8e149b3406941384"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\SmokeProducers\\run_candidate_installed_smoke.ps1",
+      "archive": "InstalledSmoke-SmokeProducers__run_candidate_installed_smoke.ps1.gz",
+      "bytes": 11954,
+      "sha256": "9017fb4c1ac8679e7af4f3beb2a07f3222c45575d3931ff0a058370f5708f3e4",
+      "archiveSha256": "f6d8fd85825eb4f4a0adb78d2492142fa9c49395a16b0aa0717d448e8f3d06fd"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\SmokeProducers\\verify_candidate_installed_smoke.py",
+      "archive": "InstalledSmoke-SmokeProducers__verify_candidate_installed_smoke.py.gz",
+      "bytes": 20165,
+      "sha256": "b709bdfe75609775d9ee72c1a5ab8352ca7a9b6d354c21093284e221490ad6b0",
+      "archiveSha256": "1e685556a080e4ded1e99fe4e894e27abc33788d2ee7011d956541a5609a7937"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ShippingRehearsal-RC23-InstalledSmoke-01\\Saved\\Config\\CrashReportClient\\UECC-Windows-476808BE4A5CC884DB12BF94064BC39C\\CrashReportClient.ini",
+      "archive": "SmokeProfile-Saved__Config__CrashReportClient__UECC-Windows-476808BE4A5CC884DB12BF94064BC39C__CrashReportClient.ini.gz",
+      "bytes": 239,
+      "sha256": "ce69d7e7bbd1a64729bd4d5724f3c1efc47c6c3d555da9d2c6ad741eddc3d893",
+      "archiveSha256": "30fcd99783793f05dd533e4061f94a798980688eba914aa320bc32e79135258b"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ShippingRehearsal-RC23-InstalledSmoke-01\\Saved\\Config\\CrashReportClient\\UECC-Windows-A9FD8E2A4B462AD0D3B7FB8F11DF5405\\CrashReportClient.ini",
+      "archive": "SmokeProfile-Saved__Config__CrashReportClient__UECC-Windows-A9FD8E2A4B462AD0D3B7FB8F11DF5405__CrashReportClient.ini.gz",
+      "bytes": 239,
+      "sha256": "ce69d7e7bbd1a64729bd4d5724f3c1efc47c6c3d555da9d2c6ad741eddc3d893",
+      "archiveSha256": "30fcd99783793f05dd533e4061f94a798980688eba914aa320bc32e79135258b"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ShippingRehearsal-RC23-InstalledSmoke-01\\Saved\\Config\\Windows\\GameUserSettings.ini",
+      "archive": "SmokeProfile-Saved__Config__Windows__GameUserSettings.ini.gz",
+      "bytes": 1118,
+      "sha256": "e1b463de66b3060e84f47b84025e6143e0004477fd2f002e3f209fb3b988d27c",
+      "archiveSha256": "5345b9fc2e5bc7397258f8aa4168da187f2d84b4bdde1493be10db3643d7bb3f"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ShippingRehearsal-RC23-InstalledSmoke-01\\Saved\\SaveGames\\NativeWadCharacter0.sav",
+      "archive": "SmokeProfile-Saved__SaveGames__NativeWadCharacter0.sav.gz",
+      "bytes": 64086,
+      "sha256": "800de13794bf6c594efe31e55b4991acb3190ff8f6dd8ccfaad50d24c91c625e",
+      "archiveSha256": "ef0cf1c670c564b935ad5da93204e2f4cc955cd6d71eec87ccc49edf409485db"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ShippingRehearsal-RC23-InstalledSmoke-01\\Saved\\SaveGames\\NativeWadCharacterReview.sav",
+      "archive": "SmokeProfile-Saved__SaveGames__NativeWadCharacterReview.sav.gz",
+      "bytes": 64086,
+      "sha256": "800de13794bf6c594efe31e55b4991acb3190ff8f6dd8ccfaad50d24c91c625e",
+      "archiveSha256": "ef0cf1c670c564b935ad5da93204e2f4cc955cd6d71eec87ccc49edf409485db"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ShippingRehearsal-RC23-InstalledSmoke-01\\Saved\\SaveGames\\NativeWadCharacterRoster.sav",
+      "archive": "SmokeProfile-Saved__SaveGames__NativeWadCharacterRoster.sav.gz",
+      "bytes": 2962,
+      "sha256": "e62f3870d0b234b4e6ebce3e7c380e5ab069f089a29f122a59b01b45ed15c9a2",
+      "archiveSha256": "7f2af01a1de5794036b878659b7000b73c1ecf3c4b0dffd22e846929d8fcc938"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ShippingRehearsal-RC23-InstalledSmoke-01\\Saved\\ShippingRehearsal\\Review-mage-active-feather-fall.png",
+      "archive": "SmokeProfile-Saved__ShippingRehearsal__Review-mage-active-feather-fall.png.gz",
+      "bytes": 28684,
+      "sha256": "7f9f3a0d8dbc6efd7aecf5aa27e7ed5a621c7deef881326f57a32c0b6b6044c3",
+      "archiveSha256": "edd8edd358effe120c6b1035114083e79a9b875e30d964368ba8a9470e6de63e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ShippingRehearsal-RC23-InstalledSmoke-01\\Saved\\ShippingRehearsal\\Review-mage-restored-active-feather-fall.png",
+      "archive": "SmokeProfile-Saved__ShippingRehearsal__Review-mage-restored-active-feather-fall.png.gz",
+      "bytes": 29247,
+      "sha256": "bd766715aa61cc6de222afb167f683d8e0ddc2f1cff13f99d010f5b35712cacf",
+      "archiveSha256": "bf1b0704e3412a9a10b92b9d439a1dbbfa244675afd8e042d6c0ce11a6586947"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ShippingRehearsal-RC23-InstalledSmoke-01\\Saved\\UnrealAA_PCD3D_SM6.upipelinecache",
+      "archive": "SmokeProfile-Saved__UnrealAA_PCD3D_SM6.upipelinecache.gz",
+      "bytes": 50884,
+      "sha256": "db2ad91578492a0613eb90c74cc6dd5de0007fc154688b9dc0800204251e7c0c",
+      "archiveSha256": "3225b7259e1832a5da3e7d05df3f81a082ce3f7b82c685e4e0af626e3a871954"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\Build.log",
+      "archive": "RC23-Build.log.gz",
+      "bytes": 160684,
+      "sha256": "c48a7e7b8715be10d2b965038dcab8b6faea5c54daea6b3bffc029ba84d2d40c",
+      "archiveSha256": "b6558ddf77166d9d6180cc5179c0623ab398ee68db8b5e9e725fb7c42ffbd23d"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\BuildInputs.json",
+      "archive": "RC23-BuildInputs.json.gz",
+      "bytes": 8339,
+      "sha256": "7d6d2646924393b0523b94252d01ead7821559e228ccb54ffa3e5be879be742c",
+      "archiveSha256": "3843c19ad74dd62a6c366c7eff6790a92a125522e7a5babfdf6aef19d11929e9"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\BuildInvocation.json",
+      "archive": "RC23-BuildInvocation.json.gz",
+      "bytes": 2003,
+      "sha256": "b89ec3815f969ea77b65d51a4d7fae10a3dfbd6a69e2593f36570715dd292eda",
+      "archiveSha256": "d8e8957efbc0c3711f92cd350a77b07a6fab73626dbc7c06cc9deef7367c420c"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\BuildProducer.ps1",
+      "archive": "RC23-BuildProducer.ps1.gz",
+      "bytes": 5707,
+      "sha256": "652bcc493c537addead4396795cd3a9a956112cdc0f1370d8605e1d944d50875",
+      "archiveSha256": "48b2f58dabe4c108a520eb192178f0f02c1e63548ed67c539a42e84ec8919974"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\BuildResult.json",
+      "archive": "RC23-BuildResult.json.gz",
+      "bytes": 738,
+      "sha256": "ab0a0324e97ad444b70ea58b55db0ca120163eab701f5947e277f396355e8b6f",
+      "archiveSha256": "c505ed0647aa3dd42177ae8e62714beece9ea4833079a67062bf7cb65e3b928c"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\ChosenEditorSnapshot.json",
+      "archive": "RC23-ChosenEditorSnapshot.json.gz",
+      "bytes": 70719,
+      "sha256": "ff7af0464f8ddb0e3e20d4fe598d69726b862145a4d71926aa7892a4dbe1bc9b",
+      "archiveSha256": "e44a0216e2154cb69cb61d9e4eab52cb4f949a986c37c68c5776dfe6e7d6ffe6"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\Consumed-BuildWindowsRelease.ps1",
+      "archive": "RC23-Consumed-BuildWindowsRelease.ps1.gz",
+      "bytes": 5755,
+      "sha256": "e1074e1297890d364e80bd02d0c065eaf6910812afbe11e9944b4410de8457f4",
+      "archiveSha256": "2db2a10badded12fd12a40ed143403b7a34086618932ee026aa0b401f21dd5bc"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\HistoricalDestruction03-Acceptance.json",
+      "archive": "RC23-HistoricalDestruction03-Acceptance.json.gz",
+      "bytes": 14977,
+      "sha256": "0c047eff2933ff1f5ad15b9ed7782c2aee08cfac572f380d9ffae1f51367b8c0",
+      "archiveSha256": "06e9194a0d9f33e21e2e8f60083ca8911c29dd6e991d787bb424c47613321b3d"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\HistoricalSource88-EarnedPaladinL44Footprint01-Acceptance.json",
+      "archive": "RC23-HistoricalSource88-EarnedPaladinL44Footprint01-Acceptance.json.gz",
+      "bytes": 234973,
+      "sha256": "578edbfc72e639c804722f03d23b4e5719621d37409b7dd3a26777a90f121fe0",
+      "archiveSha256": "92d0890d48e39647802ddb0aa38d356a8912ea00b7e3f46e1287ca9291dc55f0"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\HistoricalSource88-EarnedPaladinL73Headroom03-Acceptance.json",
+      "archive": "RC23-HistoricalSource88-EarnedPaladinL73Headroom03-Acceptance.json.gz",
+      "bytes": 250926,
+      "sha256": "289f8a1ef2e4ea11a0a9e29c1188ed62b54097e5c4ed8ef605cdeeb9b0e11dda",
+      "archiveSha256": "c19d0c6f2e80550d862606dbdbca7c719a677b0bace0b61061f4107a11b99400"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\HistoricalSource88-Snapshot.json",
+      "archive": "RC23-HistoricalSource88-Snapshot.json.gz",
+      "bytes": 69901,
+      "sha256": "c5a6ed933b797550dcd540fd97d95cf527b8d84c677d5c38edffba71ffbdb0f4",
+      "archiveSha256": "3b994d9c3419bf5dfbcaa943752b4b4117b0993fbdb82efc3c76f8b1fc6aaad1"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\HistoricalSource93-L12Pursuit03-Acceptance.json",
+      "archive": "RC23-HistoricalSource93-L12Pursuit03-Acceptance.json.gz",
+      "bytes": 252576,
+      "sha256": "0f4b42f8514b386cce98882c1f2d382990c3d765ba42acd4d9493f1e10b6dd95",
+      "archiveSha256": "235f8654ceb3356905fc111b5a8891dbda3aec599673f5e60ce377d6a12ea76b"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\HistoricalSource93-Snapshot.json",
+      "archive": "RC23-HistoricalSource93-Snapshot.json.gz",
+      "bytes": 70236,
+      "sha256": "536d5bc4f4ca90325e5dd2fa6ab0eeefd2d0e656085f5f8cd98cf66b30326c9f",
+      "archiveSha256": "3df9607d1d97ce3b99dcea6aa31786789703a85fcfb40fe64dd6cbd0dd9c402c"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\HistoricalSource95-L74Door01-Acceptance.json",
+      "archive": "RC23-HistoricalSource95-L74Door01-Acceptance.json.gz",
+      "bytes": 267021,
+      "sha256": "a92f13b8dbb4967ec360ef31e2601bcf38aa5cd70736ab7907b458e1f1d032cf",
+      "archiveSha256": "6c6554bf6130f97b15fd286b6e7e6f025e0aa8788fa969303725f77e4da7c0d2"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\HistoricalSource95-Snapshot.json",
+      "archive": "RC23-HistoricalSource95-Snapshot.json.gz",
+      "bytes": 70542,
+      "sha256": "f03b3aadcbe4a5e1542f296bc481d5a42f1f263317f46e2728e04ca93561e24e",
+      "archiveSha256": "c6f6cc18ea9dc042c209c6f45a6496935bfdc2bce2d496f27606d4aa065130f3"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\InputGateProducer.py",
+      "archive": "RC23-InputGateProducer.py.gz",
+      "bytes": 14860,
+      "sha256": "7f6b70705365d2df21a57dfda3dc516e45210759fcc0d4fe6c5f540a106edac6",
+      "archiveSha256": "7ec1aea266e01a0e37e52ea8accbd380c93732110913cb93a822cbeafa0e72e4"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\PayloadVerification.json",
+      "archive": "RC23-PayloadVerification.json.gz",
+      "bytes": 9548,
+      "sha256": "b156416ea2ae17122d330f6ff191f6efac8e3db448eb73fd27caca54c2a8e858",
+      "archiveSha256": "e03c7856a09afcfc787f230ecb391311d633a127d5d8db2a7dce1e976b158d9e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\PayloadVerificationProducer.py",
+      "archive": "RC23-PayloadVerificationProducer.py.gz",
+      "bytes": 14553,
+      "sha256": "50bb21b0181beccd0d0f4b8022a44699e0ec30a7e57857af0ae199a21b5d9d2a",
+      "archiveSha256": "0e6e1e854b1f4f6fe43827c488010df9c777d4446788dbd3c2ba2697b1d89533"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\PostBuildEditorSnapshot.json",
+      "archive": "RC23-PostBuildEditorSnapshot.json.gz",
+      "bytes": 70707,
+      "sha256": "2acf60152619ff84d66885dd02724bd390c833b0a898cbfab37f7ff9c082ced3",
+      "archiveSha256": "9b1f96acff5049181c5dfbe965770ea5f5aaae18a79e1d4972d1cd1fb64e8f20"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\PostBuildFullRegression-Verification.json",
+      "archive": "RC23-PostBuildFullRegression-Verification.json.gz",
+      "bytes": 11142,
+      "sha256": "7e82d8d18ea9440f3d7020731f68893b84b32b8973d674d35c5ce2993c3ef95f",
+      "archiveSha256": "15255f5c417467ee21b44623254cbc01e59a5207b7d533d73b932ca9dfddf091"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\Prior-Build.log",
+      "archive": "RC23-Prior-Build.log.gz",
+      "bytes": 160666,
+      "sha256": "26baa105994e5e43d10737fb8a9c5e079ababaad45482d60fde10a8514b4dc17",
+      "archiveSha256": "1adafd560bb55e97cc566bb8b77b9c0da56a5fcf5781f3592a047278b7aaa8ed"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\ProducerBinding.json",
+      "archive": "RC23-ProducerBinding.json.gz",
+      "bytes": 21133,
+      "sha256": "9b1bd7ac7a314bc5e357c14fbfde79af2439e0bcb9a05ddb6aae0150f42bf855",
+      "archiveSha256": "312523549e35353ee6838effb6972bc27d7266deaa050a83e050c922aba09c63"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\RequiredEarnedL73-Acceptance.json",
+      "archive": "RC23-RequiredEarnedL73-Acceptance.json.gz",
+      "bytes": 268027,
+      "sha256": "9ff380f714c3a234da8f7635cb1c60d4be4eaf104e096484b4c523d277524172",
+      "archiveSha256": "1ad694da0cc626177dba966d605a5864fbbfcf789e1ca942b4ad82f1c0224e62"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\RequiredEarnedPriestL51-Acceptance.json",
+      "archive": "RC23-RequiredEarnedPriestL51-Acceptance.json.gz",
+      "bytes": 258359,
+      "sha256": "de8b217e63c6a7fb485f940df463c2a791c7a26bd70a2c8f97e64a263426e5f6",
+      "archiveSha256": "76e3bbaf311a1acde80d1e9080ff88b35988e642b136799beec607d7c6142578"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\RC23\\RequiredFullRegression-Verification.json",
+      "archive": "RC23-RequiredFullRegression-Verification.json.gz",
+      "bytes": 11146,
+      "sha256": "247c77e61ce1afb344d9342abfd00696fb165bdc0418c2516024a2711def87fe",
+      "archiveSha256": "849aedbdee0867725eb3fda5eef28fbb03dcc48e90ab29e5bc3c244c6d144e1b"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\verify_rc04_rehearsal_installer.ps1",
+      "archive": "InstallerWorkflowProducer.ps1.gz",
+      "bytes": 12201,
+      "sha256": "adf59fa4dbc8490e052815364866bbba844026a28cf9f0511d54b3d94d809593",
+      "archiveSha256": "523c4ecd219c3870e28d220e589f255154b7b1aaab2291c9060949ce350435ac"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\tools\\release\\AmuletsAndArmor.iss",
+      "archive": "CompiledInnoSource.iss.gz",
+      "bytes": 2570,
+      "sha256": "3f52d1a4aefc7c153a25137a89b558bddfb0350439ba21e18963ef4f65e444f1",
+      "archiveSha256": "561fb2ca03224e544874aac7c4146d0a2ae23bfc0dd22f70647aed5cce7424f7"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\archive_rc23_installer_verification.py",
+      "archive": "InstallerArchiveProducer.py.gz",
+      "bytes": 15938,
+      "sha256": "97c2bd5df8cc71f72ed48f50050ca04d695563bea276faa99a6e41135a405f20",
+      "archiveSha256": "adb6c2f4fb9da2ea342868a25d5066eb48054da3db759caa902da4cfaa200ecc"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Shipping-Priest-20261217-15\\FailureSummary.json",
+      "archive": "StillFailedPriest15-FailureSummary.json.gz",
+      "bytes": 111468,
+      "sha256": "8e6223366b4686757d1272f98b3c1979776473814fcd1034068bdb02a54f1c3b",
+      "archiveSha256": "5cbd21c065539adc5aabd189d794ee04a7183c4f2ac15085b9038f52ec2e85a4"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-14\\FreshCompletionArchive.json",
+      "archive": "Paladin14SourceArchiveLineage.json.gz",
+      "bytes": 70568,
+      "sha256": "f41c59d70fec550e4f913358203cea0eba23a54750a09cda94ff4eb4295efab5",
+      "archiveSha256": "c4fac1699035182da4e380217e06527a9dbf0eefb3a04732e7c148efb164122f"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-14\\ActualConsumedEditor101-Source.tar.gz",
+      "archive": "ActualConsumedEditor101-Source.tar.gz",
+      "bytes": 6727680,
+      "sha256": "a30c7219aab1e9d0ddc8e83965ef8f4a40273953068b2ae4953e257cfeb8095f",
+      "archiveSha256": "abeb64ff6930fa91cd9940ab4fc1a8ed0ae28ce8f01638a691447f0031c5cd6e"
+    }
+  ]
+}

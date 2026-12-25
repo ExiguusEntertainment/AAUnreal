@@ -1,0 +1,20 @@
+{
+  "passed": false,
+  "buildExitCode": 6,
+  "nativeTestsRun": false,
+  "compilerError": "C2079 missing FWeakObjectPtr definition include",
+  "inputs": [
+    {
+      "path": "Saved\\Logs\\SinglePlayer-20261225-Editor103.log",
+      "sha256": "216ce0f457a4695746a6f785115eb124e784286c8f6132e293bd9f8186a218d1"
+    },
+    {
+      "path": "Plugins\\AmuletsAndArmorPort\\Source\\AAOriginal\\Private\\NativeWadRecoveryBodyReview.h",
+      "sha256": "e227d4c43a24f95cdaf12b4554920aad069ec28f4cd99717208e2d6db56b897b"
+    },
+    {
+      "path": "Plugins\\AmuletsAndArmorPort\\Source\\AAOriginal\\Private\\NativeWadRecoveryBodyReview.cpp",
+      "sha256": "e2f63bc22f36b78ca2f8b4c525656d6015f5d2e9728bd59e108e7e6589e9fecb"
+    }
+  ]
+}

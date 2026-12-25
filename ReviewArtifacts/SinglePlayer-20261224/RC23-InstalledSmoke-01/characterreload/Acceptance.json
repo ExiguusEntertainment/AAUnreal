@@ -1,0 +1,35 @@
+{
+	"mode": "characterreload",
+	"passed": true,
+	"failure": "",
+	"has_driver_context": true,
+	"driver_stage": 0,
+	"driver_point": 0,
+	"driver_slice_action": -1,
+	"configuration": "Shipping",
+	"used_startup_console_commands": false,
+	"injected_advancement": false,
+	"map": "L30",
+	"class": 2,
+	"level": 1,
+	"health": 1700,
+	"max_health": 1700,
+	"mana": 3200,
+	"xp": 0,
+	"successful_casts": 1,
+	"position":
+	{
+		"x": 1608,
+		"y": 432,
+		"z": 29
+	},
+	"view_rotation":
+	{
+		"yaw": 0,
+		"pitch": 0,
+		"roll": 0
+	},
+	"restored_checkpoint": true,
+	"world_url": "/Game/Maps/L30?WadLoad=NativeWadCharacterReview?WadShippingRouted",
+	"explicit_review_travel": true
+}

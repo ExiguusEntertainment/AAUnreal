@@ -1,0 +1,24 @@
+﻿{
+    "schema":  1,
+    "sourceCommit":  "6e5f7ddca529d4c2e0f10a67e6710ce9cdd7c0a1",
+    "package":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Package-v0.04\\Windows",
+    "installedRoot":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal",
+    "installerReview":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installer-Rehearsal-Review",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ShippingRehearsal-RC23-InstalledSmoke-01",
+    "proof":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01",
+    "freshSmokeProfile":  true,
+    "finalCampaignProfilesNotUsed":  true,
+    "protectedFinalCampaignProfiles":  [
+                                           "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Paladin-20261217-14ShippingRehearsalProfile",
+                                           "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile"
+                                       ],
+    "timeoutSeconds":  600,
+    "renderer":  "RenderOffscreen",
+    "muted":  true,
+    "producerSha256":  {
+                           "run_candidate_installed_smoke.ps1":  "9017FB4C1AC8679E7AF4F3BEB2A07F3222C45575D3931FF0A058370F5708F3E4",
+                           "verify_candidate_installed_smoke.py":  "B709BDFE75609775D9EE72C1A5AB8352CA7A9B6D354C21093284E221490AD6B0"
+                       },
+    "scope":  "Installed original payload staged to the stable firewall runtime; character UI then a fresh-process reload. No bootstrap, shortcut, human upgrade, campaign, or listening certification.",
+    "preparedUtc":  "2026-12-25T22:02:40.9288110Z"
+}

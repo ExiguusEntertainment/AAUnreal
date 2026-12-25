@@ -1654,6 +1654,7 @@ public:
                     || Review == TEXT("elmorel65exit") || Review == TEXT("elmorel34") || Review == TEXT("elmorel151reload")
                     || Review == TEXT("elmorel151exit") || Review == TEXT("elmorel152") || Review == TEXT("elmorel153puzzles")
                     || Review == TEXT("elmoreorb") || Review == TEXT("elmoreorbreturn") || Review == TEXT("elmoreorbempty")
+                    || Review==TEXT("l12recoverybody")
                     || Review.StartsWith(TEXT("undead")) || Review.StartsWith(TEXT("temple")) || Review.StartsWith(TEXT("campaign")) || Review.StartsWith(TEXT("named")))
                 {
                     bStarted = StartNativeWadExtensionReview(InWorld, Output, ImageSize, Review);

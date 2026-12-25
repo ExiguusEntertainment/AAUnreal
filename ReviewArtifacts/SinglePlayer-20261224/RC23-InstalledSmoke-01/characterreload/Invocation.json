@@ -1,0 +1,33 @@
+﻿{
+    "pid":  10712,
+    "mode":  "characterreload",
+    "profile":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ShippingRehearsal-RC23-InstalledSmoke-01",
+    "installedSourceExecutable":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\UnrealAA\\Binaries\\Win64\\UnrealAA-Win64-Shipping.exe",
+    "executable":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "sha256":  "081CB115857E21E708C88B5F66080C8ADC0FA92470963EC6BC04E36DC6C2F674",
+    "launchRecord":  "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\LaunchRecords\\Native-6cfb13bbb47d473f9b9eb2e22e8b1465.json",
+    "arguments":  [
+                      "/Game/Maps/L30?WadLoad=NativeWadCharacterReview",
+                      "-unattended",
+                      "-nosound",
+                      "-NoEOS",
+                      "-NoZenAutoLaunch",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-WadReviewLogicalTownViewport",
+                      "-ResX=800",
+                      "-ResY=500",
+                      "-UserDir=F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-ShippingRehearsal-RC23-InstalledSmoke-01",
+                      "-WadShippingRehearsal=characterreload",
+                      "-RenderOffscreen",
+                      "-stdout",
+                      "-FullStdOutLogOutput",
+                      "-abslog=F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\RC23-InstalledSmoke-01\\characterreload\\Native.log",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "startedUtc":  "2026-12-25T22:03:25.0421299Z",
+    "checkpointBeforeSha256":  "800DE13794BF6C594EFE31E55B4991ACB3190FF8F6DD8CCFAAD50D24C91C625E"
+}

@@ -51,8 +51,13 @@ namespace NativeWadLogicalCampaignViewport
   const bool EarnedTown=HasEarnedSlot&&(Mode==TEXT("andrewpreparedchain")||Mode==TEXT("elmorepreparedchain")
    ||Mode==TEXT("undeadpreparedchain")||Mode==TEXT("templepreparedchain")
    ||Mode==TEXT("lostcitypreparedchain")||Mode==TEXT("destructionpreparedchain"));
+  const bool EarnedRecoveryBody=HasEarnedSlot&&Mode==TEXT("l12recoverybody")
+   &&FParse::Param(FCommandLine::Get(),TEXT("WadReviewNamedTactics"))
+   &&FParse::Param(FCommandLine::Get(),TEXT("WadReviewL12RecoveryBody"))
+   &&World.GetMapName().EndsWith(TEXT("L12"))
+   &&FString(World.URL.GetOption(TEXT("WadLoad="),TEXT("")))==TEXT("NativeWadL12RecoveryBodyReview");
   if(!GUsingNullRHI||!Name.StartsWith(TEXT("Loop13-"))||!Name.Contains(TEXT("ShippingRehearsal"))
-   ||!(Mode==TEXT("campaign")||Mode==TEXT("loop13reload")||Mode==TEXT("namedcampaignchain")||Mode==TEXT("namedl30checkpoint")||Mode==TEXT("namedquestl531")||EarnedRoute||EarnedTown))
+   ||!(Mode==TEXT("campaign")||Mode==TEXT("loop13reload")||Mode==TEXT("namedcampaignchain")||Mode==TEXT("namedl30checkpoint")||Mode==TEXT("namedquestl531")||EarnedRoute||EarnedTown||EarnedRecoveryBody))
   {return Fail(TEXT("Explicit logical viewport requires NullRHI and isolated campaign rehearsal mode/profile"));}
   auto* PC=World.GetFirstPlayerController();auto* LP=PC?PC->GetLocalPlayer():nullptr;UGameViewportClient* VC=LP?LP->ViewportClient.Get():nullptr;
   if(!VC||!FSlateApplication::IsInitialized()||!FSlateApplication::Get().IsMouseAttached()){return Fail(TEXT("Real local viewport client/Slate mouse unavailable"));}

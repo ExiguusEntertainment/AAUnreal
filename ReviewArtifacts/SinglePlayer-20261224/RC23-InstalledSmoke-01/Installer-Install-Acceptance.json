@@ -1,0 +1,186 @@
+﻿{
+    "passed":  true,
+    "sourceCommit":  "6e5f7ddca529d4c2e0f10a67e6710ce9cdd7c0a1",
+    "installRoot":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal",
+    "installerSha256":  "7246022813A8B3771A3EEB5BD1AE8FD1087CDEBE1A870A3DA7D31533256D153C",
+    "primaryInstallerUnchanged":  true,
+    "primaryInstallationAndProfilesUnchanged":  true,
+    "separateAppId":  true,
+    "observedExitCode":  0,
+    "files":  [
+                  {
+                      "relative":  "Engine\\Binaries\\ThirdParty\\DbgHelp\\dbghelp.dll",
+                      "sha256":  "C1BED91901A4C3F24AD32F09A160D6C92F23543A7030812B2A2DF6618A420669",
+                      "bytes":  2232720
+                  },
+                  {
+                      "relative":  "Engine\\Binaries\\ThirdParty\\MsQuic\\v220\\win64\\msquic.dll",
+                      "sha256":  "B52AD46F1F06C2BEC79E5F2EA8AE1B02BE21C6173B011CBFFE0FAC0EE0117B85",
+                      "bytes":  2547104
+                  },
+                  {
+                      "relative":  "Engine\\Binaries\\ThirdParty\\NVIDIA\\NVaftermath\\Win64\\GFSDK_Aftermath_Lib.x64.dll",
+                      "sha256":  "1368DB77821B4172DB00AFC410E8A45647193DC8E24FEDE9DB5714A69A58B5C1",
+                      "bytes":  5442616
+                  },
+                  {
+                      "relative":  "Engine\\Binaries\\ThirdParty\\Ogg\\Win64\\VS2015\\libogg_64.dll",
+                      "sha256":  "8351B1C052E985E27F3E30FDCE5971770B25B58880CD5CDFEBDE488D93590252",
+                      "bytes":  59856
+                  },
+                  {
+                      "relative":  "Engine\\Binaries\\ThirdParty\\Vorbis\\Win64\\VS2015\\libvorbis_64.dll",
+                      "sha256":  "F14D789B969797F29AE56BC211DA74BC7681CC979D45AC55EAE2587839743180",
+                      "bytes":  1724880
+                  },
+                  {
+                      "relative":  "Engine\\Binaries\\ThirdParty\\Vorbis\\Win64\\VS2015\\libvorbisfile_64.dll",
+                      "sha256":  "2D97292F614D1F029063603E65DE66BA651C3AA2A30FD418AEFC402BEC1D788B",
+                      "bytes":  48592
+                  },
+                  {
+                      "relative":  "Engine\\Binaries\\ThirdParty\\Windows\\XAudio2_9\\x64\\xaudio2_9redist.dll",
+                      "sha256":  "D6260924816479B32C495731EF3D55D4186C5BC3C6CEE6A1211AEEBCBCBF88DE",
+                      "bytes":  858176
+                  },
+                  {
+                      "relative":  "Engine\\Config\\StagedBuild_UnrealAA.ini",
+                      "sha256":  "F1945CD6C19E56B3C1C78943EF5EC18116907A4CA1EFC40A57D48AB1DB7ADFC5",
+                      "bytes":  3
+                  },
+                  {
+                      "relative":  "Engine\\Content\\Renderer\\TessellationTable.bin",
+                      "sha256":  "EDC4F3B628A139C5E185BBAECA661C95C1F427368D3B92892C5CFF36C56DD941",
+                      "bytes":  259568
+                  },
+                  {
+                      "relative":  "Engine\\Content\\Slate\\Cursor\\invisible.cur",
+                      "sha256":  "FEF3980FA567E9C45D5D8DCAA432A2C1A3F3BB17FE67D7AB198164F56C142AA1",
+                      "bytes":  326
+                  },
+                  {
+                      "relative":  "Engine\\Content\\SlateDebug\\Fonts\\LastResort.tps",
+                      "sha256":  "0F775FA99D05E21D43D2D06D55982B23DCDCCDB512A9A5A07AFF674F212C41B8",
+                      "bytes":  930
+                  },
+                  {
+                      "relative":  "Engine\\Content\\SlateDebug\\Fonts\\LastResort.ttf",
+                      "sha256":  "FFF0F8DE0B868B964950FE97C9B60F893E9BC85A4F90B3629C5693DB058B97B9",
+                      "bytes":  5395052
+                  },
+                  {
+                      "relative":  "Engine\\Extras\\Redist\\en-us\\vc_redist.arm64.exe",
+                      "sha256":  "CEC9838D1FC26336FC9455EFA2DCA7FE90F8031A1AA2BC9141B1B5EC5FB9D85F",
+                      "bytes":  11733624
+                  },
+                  {
+                      "relative":  "Engine\\Extras\\Redist\\en-us\\vc_redist.x64.exe",
+                      "sha256":  "04C75C1DCE1AD11E851C5EF5BABE286259ED92B42B8274AD03916F454F4174DC",
+                      "bytes":  25652704
+                  },
+                  {
+                      "relative":  "Engine\\Plugins\\NNE\\NNERuntimeORT\\Binaries\\ThirdParty\\Onnxruntime\\Win64\\onnxruntime.dll",
+                      "sha256":  "C8DDA75C930538A27283437B7890F5349BF86CDC8D6FFDAFD1EB7A8EF4C8AE17",
+                      "bytes":  14692896
+                  },
+                  {
+                      "relative":  "Manifest_DebugFiles_Win64.txt",
+                      "sha256":  "5485C356BFDE0F3D75CF284E846E38382DB9CEA0F87E7C29B945F8D1F086520D",
+                      "bytes":  224
+                  },
+                  {
+                      "relative":  "Manifest_NonUFSFiles_Win64.txt",
+                      "sha256":  "28FAC2AFD1CC6312412C5C3940C11678C6C9BC444B94F1B24C91D498AA9E5609",
+                      "bytes":  1551
+                  },
+                  {
+                      "relative":  "Manifest_UFSFiles_Win64.txt",
+                      "sha256":  "A0917AF4A7EBA4E2EE83623FB571038D85B963D3F6012F516D5A36A8648A9E7D",
+                      "bytes":  4815751
+                  },
+                  {
+                      "relative":  "README-v0.04.txt",
+                      "sha256":  "12BE627158195F84331EF12FBF39A55ACB9016DE4E7F0BFAA4E7B9557610F632",
+                      "bytes":  1783
+                  },
+                  {
+                      "relative":  "ReleaseBuild.json",
+                      "sha256":  "DDADCE235CE7920111C373BD08A054AB51CB90AAFD3D78722717C997389FFC9B",
+                      "bytes":  274
+                  },
+                  {
+                      "relative":  "SHA256SUMS.txt",
+                      "sha256":  "774E183AF51B36133B04E5C624AB4CF714F61F5417C3706CC3AA8CBD817E621C",
+                      "bytes":  3711
+                  },
+                  {
+                      "relative":  "UnrealAA.exe",
+                      "sha256":  "6E37830D82FA4FAF834C8447D91EB03EB7CADEE61217676D9D9786093F318448",
+                      "bytes":  169472
+                  },
+                  {
+                      "relative":  "UnrealAA\\Binaries\\Win64\\D3D12\\x64\\D3D12Core.dll",
+                      "sha256":  "244C72D69A06FE082AA59844B841F7605FB272E2394BC1FC998BDFC8D7921F6F",
+                      "bytes":  3344912
+                  },
+                  {
+                      "relative":  "UnrealAA\\Binaries\\Win64\\D3D12\\x64\\d3d12SDKLayers.dll",
+                      "sha256":  "27436B5288F557FB5BCBB1CC4B5B84A14DC17AF2EDB0ED2550DDB098F6F65485",
+                      "bytes":  5784080
+                  },
+                  {
+                      "relative":  "UnrealAA\\Binaries\\Win64\\DML\\x64\\DirectML.dll",
+                      "sha256":  "18918565CFEFFF21FB14362B21D32F52A1108A3A1CDA564CE104F496E9A06588",
+                      "bytes":  18537992
+                  },
+                  {
+                      "relative":  "UnrealAA\\Binaries\\Win64\\tbb12.dll",
+                      "sha256":  "5FDF9E1D91CE4B03CB6742D551538010CE995B430F4C28B2A1D664FABB46AD89",
+                      "bytes":  331728
+                  },
+                  {
+                      "relative":  "UnrealAA\\Binaries\\Win64\\tbbmalloc.dll",
+                      "sha256":  "0BD90F4831D625613CA5F5279CCE892413E6542590F8A8D95B7C46AC04E10A2A",
+                      "bytes":  117712
+                  },
+                  {
+                      "relative":  "UnrealAA\\Binaries\\Win64\\UnrealAA-Win64-Shipping.exe",
+                      "sha256":  "081CB115857E21E708C88B5F66080C8ADC0FA92470963EC6BC04E36DC6C2F674",
+                      "bytes":  154004992
+                  },
+                  {
+                      "relative":  "UnrealAA\\Binaries\\Win64\\UnrealAA-Win64-Shipping.pdb",
+                      "sha256":  "A8E81CE400C793C6B535A7D224B27510D99721BAAEF0D83B616997CA894A6D2A",
+                      "bytes":  253865984
+                  },
+                  {
+                      "relative":  "UnrealAA\\Content\\Paks\\global.ucas",
+                      "sha256":  "95480D0F13974B2E4C9703D491B7B1E8F76407A32C13254162FD7889EFB0D051",
+                      "bytes":  2559584
+                  },
+                  {
+                      "relative":  "UnrealAA\\Content\\Paks\\global.utoc",
+                      "sha256":  "75295704503C7E88F2CE8C8C36DC8F76078518D0BA270D0EEE2621E706BF55F4",
+                      "bytes":  674
+                  },
+                  {
+                      "relative":  "UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                      "sha256":  "E60564F5A79557E8D058DA8B6FCA7FCD7DC8A66B1A70B9604D3FB1C8066F9C7A",
+                      "bytes":  11510310
+                  },
+                  {
+                      "relative":  "UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                      "sha256":  "FE343F91F8CBC5861B8109AD3FB0449E00EBE877EB9B11B5DA5468F92917E107",
+                      "bytes":  363895696
+                  },
+                  {
+                      "relative":  "UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                      "sha256":  "34EE94C3FAA0768600B3EA9C0F52842962EAF3F3C88CCD9513A3FBFF6B6B0A71",
+                      "bytes":  2606260
+                  }
+              ],
+    "uninstaller":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC23\\Installed-Rehearsal\\unins000.exe",
+    "uninstallerSha256":  "316F9476F8FE3162E9FF94159345EF6680104475C0C4EC71BC44D1FD88AF511E",
+    "logSha256":  "234B50BDD3FA2F3920D5F88C89E904D780AC3052B34E7A0C09DECFCE871B9B50",
+    "humanInteractiveUpgradeCertified":  false
+}

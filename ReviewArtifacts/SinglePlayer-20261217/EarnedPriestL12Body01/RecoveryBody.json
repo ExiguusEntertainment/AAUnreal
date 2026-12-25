@@ -1,0 +1,98 @@
+{
+	"corridor_before_blocked": true,
+	"initial_health": 4380,
+	"initial_mana": 6220,
+	"initial_xp": 319246,
+	"initial_successful_casts": 673,
+	"initial_drops": 32,
+	"blocker_initial_health": 3000,
+	"final_current_corridor_clear": true,
+	"corridor_after_clear": true,
+	"firstLocalCorridorCleared": true,
+	"clearance_observed_world_seconds": 0.30000001564621925,
+	"checkpoint_saved": true,
+	"schema": 1,
+	"scope": "BODYONLY: cold serialized L12 local body-clearance probe; no restored breadcrumb memory, full recovery, quest completion or fresh-campaign claim.",
+	"passed": true,
+	"complete": true,
+	"error": "",
+	"retry_memory_restored": false,
+	"quest_advanced": false,
+	"source_grants": false,
+	"actor_teleports": false,
+	"regen_cheats": false,
+	"source_slot": "NativeWadL12RecoveryBodyReview",
+	"map": 12,
+	"character_class": 4,
+	"character_slot": 0,
+	"character_name": "Loop9 Priest?",
+	"initial_position":
+	{
+		"x": 3403.0283270965956,
+		"y": 2540.6422812012188,
+		"z": 29.149999415920774
+	},
+	"local_goal":
+	{
+		"x": 3431.5802216886714,
+		"y": 2555.0918249726665,
+		"z": 29.149999415920774
+	},
+	"final_position":
+	{
+		"x": 3429.898740163585,
+		"y": 2554.2407846890569,
+		"z": 29.149999415920774
+	},
+	"normal_movement_distance": 30.115417903449046,
+	"final_health": 4380,
+	"final_mana": 5870,
+	"final_xp": 319246,
+	"final_successful_casts": 674,
+	"final_drops": 32,
+	"dropsOwnershipPreserved": true,
+	"push_attempts": [
+		{
+			"mana_before": 6170,
+			"mana_immediate": 6170,
+			"mana_observed": 5870,
+			"casts_before": 673,
+			"casts_immediate": 673,
+			"casts_observed": 674,
+			"blocker_before":
+			{
+				"x": 3425.5583265561459,
+				"y": 2552.0454568557752,
+				"z": 39.999999983380242
+			},
+			"blocker_observed":
+			{
+				"x": 3476.2850787146872,
+				"y": 2577.7199388409058,
+				"z": 39.999999983380242
+			},
+			"native_cast_confirmed": true
+		}
+	],
+	"push_source_mana_cost": 300,
+	"healing_reserve": 1050,
+	"pushCastObserved": true,
+	"pushManaSpendObserved": true,
+	"blocker_source_type": 1025,
+	"blocker_tag": "WAD Creature Thing 499",
+	"blocker_initial_position":
+	{
+		"x": 3425.5583265561459,
+		"y": 2552.0454568557752,
+		"z": 39.999999983380242
+	},
+	"blocker_final_position":
+	{
+		"x": 3476.2850787146872,
+		"y": 2577.7199388409058,
+		"z": 39.999999983380242
+	},
+	"blocker_final_health": 3000,
+	"blockerDisplacementObserved": true,
+	"normalMovementObserved": true
+}
