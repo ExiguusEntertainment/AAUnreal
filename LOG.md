@@ -2273,3 +2273,37 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-25 - RC21 verification phase started: paladin12-campaign. No acceptance inferred.
 
 2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-12: 1 unique maps / 1 visits, last L30, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-12: 4 unique maps / 4 visits, last L31, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-12: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-12: 7 unique maps / 7 visits, last L20, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-12: 8 unique maps / 8 visits, last L60, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-12: 8 unique maps / 11 visits, last L60, 2 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-12: 8 unique maps / 13 visits, last L20, 3 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-12: 8 unique maps / 14 visits, last L60, 3 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-12: 11 unique maps / 17 visits, last L34, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-12: 14 unique maps / 20 visits, last L153, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-12: 18 unique maps / 24 visits, last L12, 5 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-12: 18 unique maps / 24 visits, last L12, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-12: 21 unique maps / 27 visits, last L41, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-12: 22 unique maps / 28 visits, last L44, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - RC21 verification stopped in paladin12-campaign: Child failed during paladin12-campaign, exit 1. Preserve proof and stop; no retries. Evidence preserved; no retry or acceptance claimed.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-12: 23 unique maps / 29 visits, last L74, 7 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh RC21 Paladin12 passed L12 and L44 and normal quests 0-4, then stopped alive at L74 step 29 against closed door 111. No defeats, 23 unique maps, original 55 profile files preserved. FailureSummary and 95 gzip archives checked; native exit zero is not acceptance. A narrow QA route correction and earned arrival replay are next; Priest/reloads/installer remain pending.
+
+2026-12-25 - L74 post-fight QA backtrack replaced with existing CrossDoor behavior. Actual imported door 111 tests pass from both finish sides; Editor95 and Shipping95 compile and all 441 native regressions pass. EarnedPaladinL74Door01 independently accepted continuous L74/L73/L72 and normal Town5 reward: objective 918 collected/fired/consumed, 7500 copper, zero quest XP, final HP 4550 wallet 9746. All original saves unchanged, 551 exact-byte archives. This is scoped earned replay, not fresh campaign acceptance. Freeze RC22 next.

@@ -15,6 +15,7 @@
 #include "NativeWadScenery.h"
 #include "../../AAOriginal/Private/NativeWadCombatPursuitReview.h"
 #include "../../AAOriginal/Private/NativeWadCreatureTerrain.h"
+#include "../../AAOriginal/Private/NativeWadDoorTraversalReview.h"
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalL74ActualStairArch,
  "AAOriginal.WAD.Campaign.L74ActualNorthStairArch",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FAAOriginalL74ActualStairArch::RunTest(const FString&)
@@ -107,5 +108,36 @@ bool FAAOriginalL74ActualStairArch::RunTest(const FString&)
  TestTrue(TEXT("Original collision still blocks the bad chord after route verification"),World->SweepSingleByChannel(Hit,
   Player->GetActorLocation(),OldGoal,FQuat::Identity,ECC_Pawn,Player->GetCapsuleComponent()->GetCollisionShape(),Query,
   FCollisionResponseParams(Player->GetCapsuleComponent()->GetCollisionResponseToChannels()))&&Hit.GetActor()==Level);
+ // RC21's real post-fight pose is already north of door 111. The saved door
+ // had floor=ceiling=56: a reverse walk toward Y 743 cannot reach its later E.
+ Level->SetSectorCeilingZ(111,57);Level->SetSectorCeilingZ(111,56);
+ const FVector PostFight=Level->GetActorTransform().TransformPosition(FVector(232.009579,810.462779,77.163189));
+ Player->SetActorLocation(PostFight);Player->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+ FVector2D Gate;Level->GetSectorSurfaceHeights(111,Gate);
+ TestEqual(TEXT("Actual L74 timed gate fixture reproduces saved closed height"),Gate,FVector2D(56,56));
+ const FVector2D Near(Level->GetActorTransform().TransformPosition(FVector(232,743,0)));
+ const FVector2D Far(Level->GetActorTransform().TransformPosition(FVector(232,839,0)));
+ TestTrue(TEXT("The old post-fight reverse walk is blocked by real closed native door geometry"),
+  World->SweepSingleByChannel(Hit,PostFight,FVector(Near,PostFight.Z),FQuat::Identity,ECC_Pawn,
+   Player->GetCapsuleComponent()->GetCollisionShape(),Query,
+   FCollisionResponseParams(Player->GetCapsuleComponent()->GetCollisionResponseToChannels()))&&Hit.GetActor()==Level);
+ AddInfo(FString::Printf(TEXT("Actual L74 post-fight backtrack hits %s at %s"),*GetNameSafe(Hit.GetComponent()),*Hit.ImpactPoint.ToString()));
+ TestTrue(TEXT("Existing CrossDoor observes actual north-side combat completion without rewinding"),
+  NativeWadDoorTraversalReview::HasClearedExit(Near,Far,FVector2D(PostFight)));
+ TestTrue(TEXT("Already north of the closed gate, the ordinary onward capsule segment stays physically clear"),
+  WadReviewGroundSegmentSafe(*Level,*Player,*Player,Far));
+ TestEqual(TEXT("Gate-side observation and segment planning never relocate the player"),Player->GetActorLocation(),PostFight);
+ Player->SetActorLocation(FVector(Near,Level->GetActorLocation().Z+77.15));
+ TestFalse(TEXT("South-side combat completion still requires the real doorway crossing"),
+  NativeWadDoorTraversalReview::HasClearedExit(Near,Far,FVector2D(Player->GetActorLocation())));
+ TestFalse(TEXT("A closed gate cannot authorize the south-side physical crossing"),WadReviewGroundSegmentSafe(*Level,*Player,*Player,Far));
+ const FVector Eye=Player->GetPawnViewLocation();
+ const FVector Face=Level->GetActorTransform().TransformPosition(FVector(232,783,92));
+ TestEqual(TEXT("Normal south-side use ray identifies imported door 111"),Level->FindDoorFromView(Eye,(Face-Eye).GetSafeNormal(),112,Player),111);
+ TestTrue(TEXT("Ordinary visible door use requests the actual native timed door"),Level->UseDoorFromView(Eye,(Face-Eye).GetSafeNormal(),112,Player));
+ for(int32 Tick=0;Tick<40;++Tick)
+ {Level->Tick(0.1);Level->GetSectorSurfaceHeights(111,Gate);if(Gate.Y-Gate.X>=65){break;}}
+ TestTrue(TEXT("Native door update supplies the required real headroom after ordinary use"),Gate.Y-Gate.X>=65);
+ TestTrue(TEXT("South-side crossing becomes physically valid only after native door opening"),WadReviewGroundSegmentSafe(*Level,*Player,*Player,Far));
  World->DestroyWorld(false);return true;
 }

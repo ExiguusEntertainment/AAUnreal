@@ -1,0 +1,19 @@
+{
+	"route_passed": false,
+	"route_failure": "L74 step 29 timed out waiting for action 1 toward V(X=232.00, Y=743.00)",
+	"l60_optional_rune7_deferrals": 0,
+	"l60_owned_rune7_detours_skipped": 2,
+	"driver_stage": 0,
+	"driver_point": 29,
+	"actual_normal_use_time": 185.53334300965071,
+	"source_floor_start_age": 1.5000000782310963,
+	"source_ceiling_start_age": 2.9333334863185883,
+	"required_floor_age": 1.4285714285714286,
+	"required_ceiling_age": 2.8571428571428572,
+	"tolerance": 0.085000000000000006,
+	"earthquake_active_at_use": false,
+	"earthquake_start_observed": true,
+	"generic_progress_time": 395.96668731793761,
+	"world_time": 274.2333476357162,
+	"position": "X=232.010 Y=810.463 Z=77.163"
+}

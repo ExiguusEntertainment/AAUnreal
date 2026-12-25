@@ -1142,8 +1142,9 @@ namespace
         {ECampaignAction::OpenDoor, {0, 0, 65}, 108}, {ECampaignAction::Walk, {212, 743, 0}},
         {ECampaignAction::Use, {232, 784, 92}}, {ECampaignAction::OpenDoor, {0, 0, 65}, 111},
         {ECampaignAction::DefeatCreature, {}, 38, TEXT("the Bad Knight guarding L74's switch hall")},
-        {ECampaignAction::Walk, {232, 743, 0}}, {ECampaignAction::Use, {232, 784, 92}},
-        {ECampaignAction::OpenDoor, {0, 0, 65}, 111},
+        // Combat can finish north of the timed door after it closes. Continue
+        // from that real side; a south-side finish still opens/crosses normally.
+        {ECampaignAction::CrossDoor, {232, 839, 92}, 111, TEXT("L74 switch hall after its Bad Knight"), {232,743}},
         {ECampaignAction::Walk, {227, 1015, 0}}, {ECampaignAction::Walk, {208, 1150, 0}},
         {ECampaignAction::Use, {208, 1200, 92}},
         {ECampaignAction::Ceiling, {0, 0, 152}, 104, TEXT("L74's switch raises gate 104")},
