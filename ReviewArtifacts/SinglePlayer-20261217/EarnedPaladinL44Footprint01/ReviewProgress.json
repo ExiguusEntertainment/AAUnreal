@@ -1,0 +1,84 @@
+{
+	"schema": 1,
+	"scope": "Opt-in review telemetry only; no screenshot, rendered completion, grants, reset or automatic resume claim.",
+	"utc": "2026-12-25T02:19:03.825Z",
+	"map": "L44",
+	"context": "L44|0|6|0|60|44",
+	"real_monotonic_seconds": 17296564.1865707,
+	"world_seconds": 377.20001967251301,
+	"seconds_without_progress": 0,
+	"position":
+	{
+		"x": 234.65014727161272,
+		"y": 2562.228157910763,
+		"z": 232.19004754376456
+	},
+	"velocity":
+	{
+		"x": 0,
+		"y": 1.5326968163017534,
+		"z": -209.99443720692477
+	},
+	"pending_input":
+	{
+		"x": 0,
+		"y": 0.047499999403953552,
+		"z": -0.34999999403953552
+	},
+	"last_input":
+	{
+		"x": 0,
+		"y": 0.00022666901350022056,
+		"z": -0.34999999403953552
+	},
+	"actor_yaw": 56.90670223259287,
+	"health": 4184,
+	"mana": 1019,
+	"max_health": 4990,
+	"max_mana": 4600,
+	"food": 1098,
+	"water": 1271,
+	"poison": 0,
+	"level": 6,
+	"xp": 369632,
+	"class": 8,
+	"defeated": false,
+	"inventory_open": false,
+	"paralyzed": false,
+	"stage": 0,
+	"named_stage": 6,
+	"river_stage": 0,
+	"next_point": 60,
+	"campaign_route_map": 44,
+	"named_combat_returning": false,
+	"named_combat_trail_count": 0,
+	"walking": false,
+	"backing": false,
+	"strafe": 0,
+	"held_key": "None",
+	"movement_mode": 5,
+	"grounded": false,
+	"control_yaw": 56.906702232592863,
+	"key_w": false,
+	"key_a": false,
+	"key_s": false,
+	"key_d": false,
+	"key_attack": false,
+	"has_named_combat_target": false,
+	"ready_slot": -1,
+	"ready_item": 0,
+	"mouse_hand_slot": 4,
+	"inventory_types": [ 309, 310, 311, 312, 204, 701, 702, 702, 703, 200, 806, 806, 806, 234, 313, 315, 316, 246, 316, 316, 370, 800, 800, 800, 800, 805, 317, 800, 801, 800, 380, 259 ],
+	"owned_rune_indices": [ 1, 2, 3, 4, 5, 7, 8, 9 ],
+	"entered_runes": "189",
+	"stall_checkpoint_attempts": [
+		{
+			"context": "L44|0|6|0|1|44",
+			"slot": "NativeWadProgress_80FD46A04B760F43924F62869F8341C6_0001",
+			"path": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-EarnedPaladinL44Footprint01-ShippingRehearsal/Saved/SaveGames/NativeWadProgress_80FD46A04B760F43924F62869F8341C6_0001.sav",
+			"saved": true,
+			"file_exists": true,
+			"real_monotonic_seconds": 17296522.134444699
+		}
+	]
+}
