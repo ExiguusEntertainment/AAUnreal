@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "passed": true,
+  "preparedUtc": "2026-12-25T02:24:12.146362+00:00",
+  "editorLabel": "Editor88",
+  "earnedQ5Name": "EarnedPaladinL73Headroom03",
+  "earnedL44Verification": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL44Footprint01\\Acceptance.json",
+  "earnedL44AcceptanceSha256": "578edbfc72e639c804722f03d23b4e5719621d37409b7dd3a26777a90f121fe0",
+  "earnedQ5AcceptanceSha256": "289f8a1ef2e4ea11a0a9e29c1188ed62b54097e5c4ed8ef605cdeeb9b0e11dda",
+  "earnedProofsLinkedByExactFinalSnapshotAndModule": true,
+  "fullRegressionTests": 437,
+  "finalFullRegressionRequired": true,
+  "earlierRegressionWaiverUsed": false,
+  "sourceSnapshotSha256": "c5a6ed933b797550dcd540fd97d95cf527b8d84c677d5c38edffba71ffbdb0f4",
+  "moduleHashes": {
+    "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll": "6132d9882bbb30198919c2e33c67d1c1475ae6239d72730110abe8a7f45f6c03",
+    "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll": "064166287533e690d960c7dec25dda9ccaa7cdf331843c0e5b939c160a904e0d"
+  },
+  "sourceFilesVerified": 430,
+  "builderSha256": "e1074e1297890d364e80bd02d0c065eaf6910812afbe11e9944b4410de8457f4",
+  "NoUBAAndMaxParallelActions4Verified": true,
+  "inputs": [
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL44Footprint01\\Acceptance.json",
+      "archive": "RequiredEarnedL44-Acceptance.json",
+      "sha256": "578edbfc72e639c804722f03d23b4e5719621d37409b7dd3a26777a90f121fe0"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\Editor88-SourceInputs.json",
+      "archive": "ChosenEditorSnapshot.json",
+      "sha256": "c5a6ed933b797550dcd540fd97d95cf527b8d84c677d5c38edffba71ffbdb0f4"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL73Headroom03\\Acceptance.json",
+      "archive": "RequiredEarnedQ5-Acceptance.json",
+      "sha256": "289f8a1ef2e4ea11a0a9e29c1188ed62b54097e5c4ed8ef605cdeeb9b0e11dda"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\Journal88Regression01\\Verification.json",
+      "archive": "RequiredRegression-Verification.json",
+      "sha256": "424377f4753daa30aacb1dd761e02f33e3b63e45ab44075a887365c8e6f58a5a"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinDestruction03\\Acceptance.json",
+      "archive": "RequiredDestruction03-Acceptance.json",
+      "sha256": "0c047eff2933ff1f5ad15b9ed7782c2aee08cfac572f380d9ffae1f51367b8c0"
+    }
+  ],
+  "freshCandidateCampaignsStillRequired": true,
+  "installed": false,
+  "published": false
+}

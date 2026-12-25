@@ -1,0 +1,16 @@
+{
+    "startedUtc":  "2026-12-25T02:24:12.1792174Z",
+    "sourceCommit":  "095b9927d8500dc8407235cd4f417959266f29fa",
+    "version":  "0.04",
+    "outputRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC20",
+    "editorLabel":  "Editor88",
+    "requiredEarnedQ5":  "EarnedPaladinL73Headroom03",
+    "requiredEarnedL44Verification":  "F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261217/EarnedPaladinL44Footprint01/Acceptance.json",
+    "expectedRegressionCount":  437,
+    "buildInputsSha256":  "4e14eb1da335a53b45535d06738f422522b80e2a94d579c7aaa2333e8fe7f002",
+    "builderSha256":  "e1074e1297890d364e80bd02d0c065eaf6910812afbe11e9944b4410de8457f4",
+    "producerSha256":  "4fe5a9e2b7b4bfc9cefdb82cc1881cf304103a84663f5cdce6fe9f5622ca14e0",
+    "inputGateSha256":  "440c158fd1b60cc6d1185c316eb09cfb29a4c65a4fd03efe5e1b8e0532f836d6",
+    "NoUBAAndMaxParallelActions4Verified":  true,
+    "purpose":  "New frozen RC20 after the actual final source-bound full regression and earned L44-to-Town4 and L73-arrival Q5 preflights linked to the same final source/module, retaining prior accepted paid Destruction03. Full Shipping build/cook/package/installer; fresh Priest/Paladin and reloads still required on this exact payload. No install or publication."
+}
