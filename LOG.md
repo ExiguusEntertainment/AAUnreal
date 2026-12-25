@@ -2134,9 +2134,9 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 
 2026-12-24 - Source86 fit-before-move guard compiled for Editor and Shipping; all 436 native regressions passed with both actual damage-stage witnesses and historical ClassMatrix restored. Three new tests reproduce rounded-creature flying contact and verify no source overheight, collision tunneling or false injury, retain upward motion in open headroom, preserve downward/horizontal moves, handle ceiling crossings and retain real crusher damage. Started earned L73Headroom02 from the unchanged fresh09 L73 arrival before the next frozen package. Diagnostic/journal milestone committed and pushed as 04fd1296.
 
-2026-12-24 - Earned L73Headroom02 accepted on Source86 after continuous L73/L72 and normal Q5 return: HP 5018, wallet 8546, objective consumed and original saves unchanged. No blocked source-headroom correction remains; typed raw30/60 reduced 283 -> 6. Remaining six cross static sectors6+14 at the 56-unit corner seam near (-1536,1184): original squeeze checks reject that horizontal entry while native54 permits it. Recorded as separate OPEN horizontal-admission discrepancy, not legitimate original damage or broad collision acceptance. The 436-test upward-creature fix is pushed as 7deaecd3; final frozen-candidate campaigns remain required.
+2026-12-24 - Earned L73Headroom02 accepted on Source86 after continuous L73/L72 and normal Q5 return: HP 5018, wallet 8546, objective consumed and original saves unchanged. No blocked source-headroom correction remains; typed raw 30/60 reduced 283 -> 6. Remaining six cross static sectors 6+14 at the 56-unit corner seam near (-1536,1184): original squeeze checks reject that horizontal entry while native 54 permits it. Recorded as separate OPEN horizontal-admission discrepancy, not legitimate original damage or broad collision acceptance. The 436-test upward-creature fix is pushed as 7deaecd3; final frozen-candidate campaigns remain required.
 
-2026-12-24 - Started RC19 full Shipping build/cook/package/installer from b55ca3a5 after Source86 all436 regressions and actual earned Headroom02 acceptance. Prior candidates and profiles preserved. The separate 56-unit horizontal corner-admission gap is explicitly open in PLAN/player review; no broad collision parity or missing-resource recovery claimed. Both final fresh classes, independent reloads and isolated installer remain pending on RC19.
+2026-12-24 - Started RC19 full Shipping build/cook/package/installer from b55ca3a5 after Source86 all 436 regressions and actual earned Headroom02 acceptance. Prior candidates and profiles preserved. The separate 56-unit horizontal corner-admission gap is explicitly open in PLAN/player review; no broad collision parity or missing-resource recovery claimed. Both final fresh classes, independent reloads and isolated installer remain pending on RC19.
 
 2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-10: 1 unique maps / 1 visits, last L30, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
 
@@ -2147,3 +2147,29 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-10: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
 
 2026-12-24 - RC19 full build/cook/package/installer completed and all 33 payload files verified, source b55ca3a5, installer 421339044 bytes SHA256 c649b5e74cf0501cf484cb91f50043929ae9cf8ec1780e6e8aaf36d24370017f. Fresh Paladin10 running from empty isolated profile on this exact payload. Normal visible/audio-on launcher 02 prepared and all 33 files rechecked; first launcher helper hit a post-generation NameError, preserved as failed evidence without launch, corrected 02 verified. No installer/human/publication acceptance claimed.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-10: 7 unique maps / 7 visits, last L20, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-10: 8 unique maps / 8 visits, last L60, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-10: 8 unique maps / 9 visits, last L25, 2 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-10: 8 unique maps / 11 visits, last L60, 2 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-10: 8 unique maps / 13 visits, last L20, 3 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-10: 9 unique maps / 15 visits, last L64, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-10: 13 unique maps / 19 visits, last L152, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-10: 14 unique maps / 20 visits, last L153, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-10: 18 unique maps / 24 visits, last L12, 5 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-10: 19 unique maps / 25 visits, last L51, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-10: 21 unique maps / 27 visits, last L41, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-10: 22 unique maps / 28 visits, last L44, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh RC19 Paladin10 stopped ALIVE at L44 point 17, flight target (-1288,-320,170), actual (-1296.4584,-227.3723,111), HP 4711 and MP 2132. Quests 0-3 and 22 distinct maps completed; 597 clean periodic snapshots, no observed defeat, native exit zero but false semantic result. Center sector 38 has ceiling 360 while radius footprint also touches sector 37 ceiling 144: physics correctly caps center at 111, but QA center-only desired altitude 170 triggers vertical-only Stop, preventing horizontal departure. Preparing footprint-based QA steering repair and regression; no physical collision, capsule, damage, prices or resources changed. Prior failure/candidate preserved; no fresh acceptance claimed.
