@@ -2189,3 +2189,23 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-11: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
 
 2026-12-24 - RC20 full build/cook/package/installer and all 33 payload hashes passed, source 095b9927, installer 421358541 bytes SHA256 ac5721f480ceb99c56ece6f75f955fc678716d85d4e8b12b4ac4781035ca4391. Exact proof bytes archived. Fresh Paladin11 running on exe SHA256 76ca5a511ae6e8b9d3782c423b5ec3969ede09eabe4a487da73ad6ef6886a25c; Priest14 follows. Normal visible/audio-on player launcher verified outside sealed payload, fresh human profile uncreated and game unlaunched. Installer rehearsal, final reloads and human review remain open; no publication.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-11: 8 unique maps / 8 visits, last L60, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-11: 8 unique maps / 10 visits, last L20, 2 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-11: 8 unique maps / 13 visits, last L20, 3 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-11: 8 unique maps / 14 visits, last L60, 3 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-11: 14 unique maps / 20 visits, last L153, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-11: 16 unique maps / 22 visits, last L75, 5 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-11: 18 unique maps / 24 visits, last L12, 5 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-11: 18 unique maps / 24 visits, last L12, 5 successful returns, 1 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-11: 18 unique maps / 24 visits, last L12, 5 successful returns, 2 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Resumed the last L12 QA-controller repair. No Unreal game, Editor, compiler or installer was running. RC20 Paladin11 remains a failed 18-map attempt after two genuine L12 defeats; its exact failure/source/profile/journal archives are preserved. Current work is owned-spell utility pursuit and L12 recovery healing, with original game rules untouched. Preparing an actual earned L12 arrival-to-Town3 verification before the next frozen candidate and fresh class pair. PLAN checkpoint rewritten for current status; historical evidence remains in LOG and linked artifacts.
