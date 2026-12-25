@@ -20,5 +20,8 @@
 Content/HighResTextures/*.png filter=lfs diff=lfs merge=lfs -text
 Content/OriginalTextures/*.png filter=lfs diff=lfs merge=lfs -text
 
+# Preserve captured Shipping executables without growing ordinary Git packs.
+ReviewArtifacts/**/*.exe.gz filter=lfs diff=lfs merge=lfs -text
+
 # Preserve the historical mixed-encoding status log without line conversion.
 LOG.md -text whitespace=cr-at-eol
