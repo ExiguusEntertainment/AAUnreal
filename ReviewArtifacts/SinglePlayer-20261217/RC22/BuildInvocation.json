@@ -1,0 +1,18 @@
+{
+    "startedUtc":  "2026-12-25T19:47:43.6355481Z",
+    "sourceCommit":  "ea99a47a18c80fa98d51515e59a123ded970223e",
+    "version":  "0.04",
+    "outputRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC22",
+    "editorLabel":  "Editor95",
+    "requiredEarnedL74Verification":  "ReviewArtifacts/SinglePlayer-20261217/EarnedPaladinL74Door01/Acceptance.json",
+    "finalFullRegressionVerification":  "ReviewArtifacts/SinglePlayer-20261225/Journal95Regression01/Verification.json",
+    "expectedRegressionCount":  441,
+    "historicalSource88ProofsOnly":  true,
+    "freshPaladin13AndPriest14All30AndReloadsStillRequired":  true,
+    "buildInputsSha256":  "90ef18dc9ee411d266ef58bd4b57e168c7aa87d0436632652e874ef93189494e",
+    "builderSha256":  "e1074e1297890d364e80bd02d0c065eaf6910812afbe11e9944b4410de8457f4",
+    "producerSha256":  "be295a2ec6f7086a9dc233b5512cd4b7d4f3ff62ba3bd9ec1bf849766a44df92",
+    "inputGateSha256":  "5169e6a75e8f74b2e0fee9f12caec28ec30d3cac33a42f538a47897e42cb1441",
+    "NoUBAAndMaxParallelActions4Verified":  true,
+    "purpose":  "RC22 full build/cook/package/installer only after current prebuild full native tests and earned Paladin12 L74-to-Town5 proof. Post-build Editor relinking is expected and post-build full native verification is pending until payload acceptance. Prior L12Pursuit03 is historical Source93 proof only. Fresh Paladin13 and Priest14 must each complete all 30 current-source maps and final reloads, plus isolated installer smoke/uninstall and human review. No install or publication here."
+}
