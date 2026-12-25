@@ -2,6 +2,8 @@
 
 Status: pending hands-on review. Use the exact candidate supplied after automated verification; earlier packages and checkpoint demonstrations do not approve the final build. This checklist supports the [single-player acceptance boundary](SinglePlayerAcceptance.md).
 
+Known collision follow-up: L73 has a tight descending corner near source coordinates (-1536,1184), where sectors 6 and 14 provide only 56 units of combined clearance. The original 60-unit player would refuse this crossing; the smaller native capsule currently admits it and the earned replay records six brief crush-damage events. The upward creature-contact headroom fix does not close this separate horizontal-admission issue. It remains open in PLAN.md, without user approval or a claim of original behavior.
+
 Record the candidate name/source commit, installer checksum, character class, display resolution and audio device with your feedback. Start with 20-30 minutes of ordinary play, then continue as far as you find useful. Report anything that feels wrong, even if it is not listed here. Quest repetition and shopping are intended progression options.
 
 ## Controls reminder

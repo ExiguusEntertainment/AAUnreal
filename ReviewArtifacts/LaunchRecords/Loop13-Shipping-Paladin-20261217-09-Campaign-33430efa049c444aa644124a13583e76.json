@@ -1,0 +1,48 @@
+﻿{
+    "schema":  1,
+    "stagedUtc":  "2026-12-24T23:41:55.0428433Z",
+    "log":  "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\Loop13-Shipping-Paladin-20261217-09-Campaign.log",
+    "sourceExecutable":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC18\\Package-v0.04\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA-Win64-Shipping.exe",
+    "executable":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA.exe",
+    "executableSha256":  "7356AF5350262B66CC678F93FCA8990CAEE5B39E12A9B034500C1A68FB431733",
+    "sourcePackageRoot":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC18\\Package-v0.04\\Windows",
+    "runtimePackageRoot":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows",
+    "archiveFiles":  [
+                         {
+                             "Name":  "global.ucas",
+                             "Path":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+                             "Bytes":  2559584,
+                             "Sha256":  "95480D0F13974B2E4C9703D491B7B1E8F76407A32C13254162FD7889EFB0D051"
+                         },
+                         {
+                             "Name":  "global.utoc",
+                             "Path":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+                             "Bytes":  674,
+                             "Sha256":  "75295704503C7E88F2CE8C8C36DC8F76078518D0BA270D0EEE2621E706BF55F4"
+                         },
+                         {
+                             "Name":  "UnrealAA-Windows.pak",
+                             "Path":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+                             "Bytes":  11510310,
+                             "Sha256":  "F6A8C16069DA31A397401F6346EED33079B501373AFCC1C74A04D7EF725CBAB4"
+                         },
+                         {
+                             "Name":  "UnrealAA-Windows.ucas",
+                             "Path":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+                             "Bytes":  363899792,
+                             "Sha256":  "3B48B59CA0ED8FEB553FEFEF8BA8752497EB35E40158A822BB0835CCC9846B79"
+                         },
+                         {
+                             "Name":  "UnrealAA-Windows.utoc",
+                             "Path":  "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+                             "Bytes":  2606260,
+                             "Sha256":  "ECA0837EDE4855CD829950818A47EC0333D0686493F71AFE7EEAA09017C3C115"
+                         }
+                     ],
+    "networkArguments":  [
+                             "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                             "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                             "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                             "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                         ]
+}

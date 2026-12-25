@@ -1,0 +1,26 @@
+{
+    "processId":  60380,
+    "observedExitCode":  0,
+    "originalSavesPreserved":  true,
+    "timedOut":  false,
+    "forcedStop":  false,
+    "intentionalStopAfterObservedTown5":  false,
+    "town5MilestoneObserved":  false,
+    "town5GateErrors":  0,
+    "laterProgressionMayHaveBegunBeforePollingStop":  false,
+    "finishedUtc":  "2026-12-25T00:42:37.8966496Z",
+    "damageJournalPresent":  true,
+    "damageJournalSha256":  "78f966d10c6c8ba9d105d487fee18cbe3c26eed3fab23d257a2f109bafb1fd2a",
+    "damageStagesMustNotBeSummed":  true,
+    "damageOwnerAttribution":  "unknown unless actually recorded",
+    "progressCapture":  {
+                            "snapshots":  42,
+                            "partialReads":  0,
+                            "finalReadSucceeded":  true,
+                            "continuousCoverageClaimed":  false
+                        },
+    "diagnosticOnly":  true,
+    "nativeSemanticCompletionClaimed":  false,
+    "gameplayAcceptanceClaimed":  false,
+    "qualification":  "Native process exit and the independently observed normal Town5 milestone are distinct. Intentional polling stop does not certify native route completion or logical viewport cleanup; later progression may already have begun. Missing journal is not success."
+}

@@ -1,0 +1,574 @@
+{
+  "schema": 1,
+  "diagnosticOnly": true,
+  "fresh09RemainsFailed": true,
+  "fresh09LethalDamageAttribution": "unknown",
+  "binding": {
+    "acceptanceSha256": "c15fc6551f3a7786dced201e56d6015bf361af32733fe71c83c584f7307b6310",
+    "journalSha256": "ada1e7aadf34fc73feea9649ed9060cc8067f1b7b2c1acac9181da9f8c21cecc",
+    "nativeLogSha256": "956a6c779040929b0e5bd7e29bc2151a3df118c16f2cbcb8c677fd0791c9dcd6",
+    "declaredSource": "Editor86",
+    "recordedModuleSha256": "eefbc2247b3f3dfb2a6857333c284d857dba836f9661d8776b6a83718dc45a41",
+    "qualification": "Uses accepted archived Editor86 sources; no current source acceptance claim."
+  },
+  "typedResidualCount": 6,
+  "typedProjectedHealthLoss": 203,
+  "typedAndRawHealthStagesNotSummed": true,
+  "SourceHeadroomBlockedCount": 0,
+  "events": [
+    {
+      "journal": {
+        "schema": 1,
+        "event": "typed_damage",
+        "scope": "Opt-in immediate damage stage only; no owner attribution, grants or gameplay changes. Typed and raw-health stages may describe one hit; do not sum them.",
+        "utc": "2026-12-25T01:29:21.288Z",
+        "process_id": 63352,
+        "frame": 13231,
+        "real_monotonic_seconds": 17293581.6494946,
+        "map": "L73",
+        "world": "/Game/Maps/L73.L73",
+        "world_seconds": 220.53334483504295,
+        "player": "/Game/Maps/L73.L73:PersistentLevel.NativeWadPlayer_0",
+        "owner": "unknown",
+        "owner_known": false,
+        "position": {
+          "x": -1544.3648241546036,
+          "y": 1173.402158862085,
+          "z": 156.96755779147952
+        },
+        "velocity": {
+          "x": 189.99628399228922,
+          "y": 1.1883051465182048,
+          "z": 0
+        },
+        "movement_mode": 1,
+        "grounded": true,
+        "can_fly": false,
+        "flight_seconds": 0,
+        "spirit_shield_seconds": 21.766664672642946,
+        "health": 3810,
+        "mana": 2080,
+        "max_health": 5510,
+        "max_mana": 5120,
+        "poison": 0,
+        "defeated": false,
+        "class": 8,
+        "character_slot": 0,
+        "character_name": "Campaign Paladin",
+        "resistance_mask": 4,
+        "resistance_powers": {
+          "fire": 0,
+          "acid": 0,
+          "poison": 0,
+          "electricity": 0,
+          "piercing": 1,
+          "mana_drain": 0,
+          "invulnerable": 0,
+          "death_ward": 0
+        },
+        "ready_slot": 4,
+        "ready_item": 204,
+        "mouse_hand_slot": -1,
+        "mouse_hand_item": 0,
+        "inventory_open": false,
+        "entered_runes": "789",
+        "resolution": "resolved",
+        "incoming_raw": 30,
+        "incoming_mask": 1,
+        "resolved_health_damage": 29,
+        "resolved_mana_damage": 0,
+        "resolved_poison": 0,
+        "rolled_armor_class": 0,
+        "before_mana_and_health_application": true
+      },
+      "staticCenterSectors": [
+        14
+      ],
+      "radius10FootprintSectors": [
+        6,
+        14
+      ],
+      "highestStaticFloor": 128,
+      "lowestStaticCeiling": 184,
+      "combinedGap": 56,
+      "sourceFeetFloor": 129,
+      "sourceHead": 189,
+      "nativeCapsuleHeight": 54,
+      "sourceHeight": 60
+    },
+    {
+      "journal": {
+        "schema": 1,
+        "event": "typed_damage",
+        "scope": "Opt-in immediate damage stage only; no owner attribution, grants or gameplay changes. Typed and raw-health stages may describe one hit; do not sum them.",
+        "utc": "2026-12-25T01:29:21.305Z",
+        "process_id": 63352,
+        "frame": 13232,
+        "real_monotonic_seconds": 17293581.667128,
+        "map": "L73",
+        "world": "/Game/Maps/L73.L73",
+        "world_seconds": 220.55001150257885,
+        "player": "/Game/Maps/L73.L73:PersistentLevel.NativeWadPlayer_0",
+        "owner": "unknown",
+        "owner_known": false,
+        "position": {
+          "x": -1541.1982192562475,
+          "y": 1173.421963948893,
+          "z": 156.96755779147952
+        },
+        "velocity": {
+          "x": 189.99628399228922,
+          "y": 1.1883051465182048,
+          "z": 0
+        },
+        "movement_mode": 1,
+        "grounded": true,
+        "can_fly": false,
+        "flight_seconds": 0,
+        "spirit_shield_seconds": 21.749998005107045,
+        "health": 3781,
+        "mana": 2080,
+        "max_health": 5510,
+        "max_mana": 5120,
+        "poison": 0,
+        "defeated": false,
+        "class": 8,
+        "character_slot": 0,
+        "character_name": "Campaign Paladin",
+        "resistance_mask": 4,
+        "resistance_powers": {
+          "fire": 0,
+          "acid": 0,
+          "poison": 0,
+          "electricity": 0,
+          "piercing": 1,
+          "mana_drain": 0,
+          "invulnerable": 0,
+          "death_ward": 0
+        },
+        "ready_slot": 4,
+        "ready_item": 204,
+        "mouse_hand_slot": -1,
+        "mouse_hand_item": 0,
+        "inventory_open": false,
+        "entered_runes": "789",
+        "resolution": "resolved",
+        "incoming_raw": 30,
+        "incoming_mask": 1,
+        "resolved_health_damage": 29,
+        "resolved_mana_damage": 0,
+        "resolved_poison": 0,
+        "rolled_armor_class": 0,
+        "before_mana_and_health_application": true
+      },
+      "staticCenterSectors": [
+        14
+      ],
+      "radius10FootprintSectors": [
+        6,
+        14
+      ],
+      "highestStaticFloor": 128,
+      "lowestStaticCeiling": 184,
+      "combinedGap": 56,
+      "sourceFeetFloor": 129,
+      "sourceHead": 189,
+      "nativeCapsuleHeight": 54,
+      "sourceHeight": 60
+    },
+    {
+      "journal": {
+        "schema": 1,
+        "event": "typed_damage",
+        "scope": "Opt-in immediate damage stage only; no owner attribution, grants or gameplay changes. Typed and raw-health stages may describe one hit; do not sum them.",
+        "utc": "2026-12-25T01:29:21.326Z",
+        "process_id": 63352,
+        "frame": 13233,
+        "real_monotonic_seconds": 17293581.6881602,
+        "map": "L73",
+        "world": "/Game/Maps/L73.L73",
+        "world_seconds": 220.56667817011476,
+        "player": "/Game/Maps/L73.L73:PersistentLevel.NativeWadPlayer_0",
+        "owner": "unknown",
+        "owner_known": false,
+        "position": {
+          "x": -1538.0316143578914,
+          "y": 1173.4417690357013,
+          "z": 156.96755779147952
+        },
+        "velocity": {
+          "x": 189.99628399228922,
+          "y": 1.1883051465182048,
+          "z": 0
+        },
+        "movement_mode": 1,
+        "grounded": true,
+        "can_fly": false,
+        "flight_seconds": 0,
+        "spirit_shield_seconds": 21.733331337571144,
+        "health": 3752,
+        "mana": 2080,
+        "max_health": 5510,
+        "max_mana": 5120,
+        "poison": 0,
+        "defeated": false,
+        "class": 8,
+        "character_slot": 0,
+        "character_name": "Campaign Paladin",
+        "resistance_mask": 4,
+        "resistance_powers": {
+          "fire": 0,
+          "acid": 0,
+          "poison": 0,
+          "electricity": 0,
+          "piercing": 1,
+          "mana_drain": 0,
+          "invulnerable": 0,
+          "death_ward": 0
+        },
+        "ready_slot": 4,
+        "ready_item": 204,
+        "mouse_hand_slot": -1,
+        "mouse_hand_item": 0,
+        "inventory_open": false,
+        "entered_runes": "789",
+        "resolution": "resolved",
+        "incoming_raw": 30,
+        "incoming_mask": 1,
+        "resolved_health_damage": 29,
+        "resolved_mana_damage": 0,
+        "resolved_poison": 0,
+        "rolled_armor_class": 0,
+        "before_mana_and_health_application": true
+      },
+      "staticCenterSectors": [
+        14
+      ],
+      "radius10FootprintSectors": [
+        6,
+        14
+      ],
+      "highestStaticFloor": 128,
+      "lowestStaticCeiling": 184,
+      "combinedGap": 56,
+      "sourceFeetFloor": 129,
+      "sourceHead": 189,
+      "nativeCapsuleHeight": 54,
+      "sourceHeight": 60
+    },
+    {
+      "journal": {
+        "schema": 1,
+        "event": "typed_damage",
+        "scope": "Opt-in immediate damage stage only; no owner attribution, grants or gameplay changes. Typed and raw-health stages may describe one hit; do not sum them.",
+        "utc": "2026-12-25T01:29:21.346Z",
+        "process_id": 63352,
+        "frame": 13234,
+        "real_monotonic_seconds": 17293581.70747,
+        "map": "L73",
+        "world": "/Game/Maps/L73.L73",
+        "world_seconds": 220.58334483765066,
+        "player": "/Game/Maps/L73.L73:PersistentLevel.NativeWadPlayer_0",
+        "owner": "unknown",
+        "owner_known": false,
+        "position": {
+          "x": -1534.8650094595353,
+          "y": 1173.4615741225095,
+          "z": 156.96755779147952
+        },
+        "velocity": {
+          "x": 189.99628399228922,
+          "y": 1.1883051465182048,
+          "z": 0
+        },
+        "movement_mode": 1,
+        "grounded": true,
+        "can_fly": false,
+        "flight_seconds": 0,
+        "spirit_shield_seconds": 21.716664670035243,
+        "health": 3723,
+        "mana": 2080,
+        "max_health": 5510,
+        "max_mana": 5120,
+        "poison": 0,
+        "defeated": false,
+        "class": 8,
+        "character_slot": 0,
+        "character_name": "Campaign Paladin",
+        "resistance_mask": 4,
+        "resistance_powers": {
+          "fire": 0,
+          "acid": 0,
+          "poison": 0,
+          "electricity": 0,
+          "piercing": 1,
+          "mana_drain": 0,
+          "invulnerable": 0,
+          "death_ward": 0
+        },
+        "ready_slot": 4,
+        "ready_item": 204,
+        "mouse_hand_slot": -1,
+        "mouse_hand_item": 0,
+        "inventory_open": false,
+        "entered_runes": "789",
+        "resolution": "resolved",
+        "incoming_raw": 30,
+        "incoming_mask": 1,
+        "resolved_health_damage": 29,
+        "resolved_mana_damage": 0,
+        "resolved_poison": 0,
+        "rolled_armor_class": 0,
+        "before_mana_and_health_application": true
+      },
+      "staticCenterSectors": [
+        6
+      ],
+      "radius10FootprintSectors": [
+        6,
+        14
+      ],
+      "highestStaticFloor": 128,
+      "lowestStaticCeiling": 184,
+      "combinedGap": 56,
+      "sourceFeetFloor": 129,
+      "sourceHead": 189,
+      "nativeCapsuleHeight": 54,
+      "sourceHeight": 60
+    },
+    {
+      "journal": {
+        "schema": 1,
+        "event": "typed_damage",
+        "scope": "Opt-in immediate damage stage only; no owner attribution, grants or gameplay changes. Typed and raw-health stages may describe one hit; do not sum them.",
+        "utc": "2026-12-25T01:29:21.366Z",
+        "process_id": 63352,
+        "frame": 13235,
+        "real_monotonic_seconds": 17293581.7280435,
+        "map": "L73",
+        "world": "/Game/Maps/L73.L73",
+        "world_seconds": 220.60001150518656,
+        "player": "/Game/Maps/L73.L73:PersistentLevel.NativeWadPlayer_0",
+        "owner": "unknown",
+        "owner_known": false,
+        "position": {
+          "x": -1531.6984045611791,
+          "y": 1173.4813792093178,
+          "z": 156.29246032596438
+        },
+        "velocity": {
+          "x": 189.99628399228922,
+          "y": 1.1883051465182048,
+          "z": 0
+        },
+        "movement_mode": 1,
+        "grounded": true,
+        "can_fly": false,
+        "flight_seconds": 0,
+        "spirit_shield_seconds": 21.699998002499342,
+        "health": 3694,
+        "mana": 2080,
+        "max_health": 5510,
+        "max_mana": 5120,
+        "poison": 0,
+        "defeated": false,
+        "class": 8,
+        "character_slot": 0,
+        "character_name": "Campaign Paladin",
+        "resistance_mask": 4,
+        "resistance_powers": {
+          "fire": 0,
+          "acid": 0,
+          "poison": 0,
+          "electricity": 0,
+          "piercing": 1,
+          "mana_drain": 0,
+          "invulnerable": 0,
+          "death_ward": 0
+        },
+        "ready_slot": 4,
+        "ready_item": 204,
+        "mouse_hand_slot": -1,
+        "mouse_hand_item": 0,
+        "inventory_open": false,
+        "entered_runes": "789",
+        "resolution": "resolved",
+        "incoming_raw": 30,
+        "incoming_mask": 1,
+        "resolved_health_damage": 29,
+        "resolved_mana_damage": 0,
+        "resolved_poison": 0,
+        "rolled_armor_class": 0,
+        "before_mana_and_health_application": true
+      },
+      "staticCenterSectors": [
+        6
+      ],
+      "radius10FootprintSectors": [
+        6,
+        14
+      ],
+      "highestStaticFloor": 128,
+      "lowestStaticCeiling": 184,
+      "combinedGap": 56,
+      "sourceFeetFloor": 129,
+      "sourceHead": 189,
+      "nativeCapsuleHeight": 54,
+      "sourceHeight": 60
+    },
+    {
+      "journal": {
+        "schema": 1,
+        "event": "typed_damage",
+        "scope": "Opt-in immediate damage stage only; no owner attribution, grants or gameplay changes. Typed and raw-health stages may describe one hit; do not sum them.",
+        "utc": "2026-12-25T01:29:21.390Z",
+        "process_id": 63352,
+        "frame": 13236,
+        "real_monotonic_seconds": 17293581.7514186,
+        "map": "L73",
+        "world": "/Game/Maps/L73.L73",
+        "world_seconds": 220.61667817272246,
+        "player": "/Game/Maps/L73.L73:PersistentLevel.NativeWadPlayer_0",
+        "owner": "unknown",
+        "owner_known": false,
+        "position": {
+          "x": -1528.531799662823,
+          "y": 1173.501184296126,
+          "z": 154.07080972553103
+        },
+        "velocity": {
+          "x": 189.99628399228922,
+          "y": 1.1883051465182048,
+          "z": 0
+        },
+        "movement_mode": 1,
+        "grounded": true,
+        "can_fly": false,
+        "flight_seconds": 0,
+        "spirit_shield_seconds": 21.68333133496344,
+        "health": 3665,
+        "mana": 2080,
+        "max_health": 5510,
+        "max_mana": 5120,
+        "poison": 0,
+        "defeated": false,
+        "class": 8,
+        "character_slot": 0,
+        "character_name": "Campaign Paladin",
+        "resistance_mask": 4,
+        "resistance_powers": {
+          "fire": 0,
+          "acid": 0,
+          "poison": 0,
+          "electricity": 0,
+          "piercing": 1,
+          "mana_drain": 0,
+          "invulnerable": 0,
+          "death_ward": 0
+        },
+        "ready_slot": 4,
+        "ready_item": 204,
+        "mouse_hand_slot": -1,
+        "mouse_hand_item": 0,
+        "inventory_open": false,
+        "entered_runes": "789",
+        "resolution": "resolved",
+        "incoming_raw": 60,
+        "incoming_mask": 1,
+        "resolved_health_damage": 58,
+        "resolved_mana_damage": 0,
+        "resolved_poison": 0,
+        "rolled_armor_class": 0,
+        "before_mana_and_health_application": true
+      },
+      "staticCenterSectors": [
+        6
+      ],
+      "radius10FootprintSectors": [
+        6,
+        14
+      ],
+      "highestStaticFloor": 128,
+      "lowestStaticCeiling": 184,
+      "combinedGap": 56,
+      "sourceFeetFloor": 127,
+      "sourceHead": 187,
+      "nativeCapsuleHeight": 54,
+      "sourceHeight": 60
+    }
+  ],
+  "mapFacts": {
+    "line29": {
+      "start": [
+        -1536,
+        1088
+      ],
+      "end": [
+        -1536,
+        1184
+      ],
+      "adjacentSectors": [
+        6,
+        14
+      ]
+    },
+    "sectors": {
+      "6": {
+        "floor": 48,
+        "ceiling": 184,
+        "activity": 0,
+        "tag": 0
+      },
+      "7": {
+        "floor": 64,
+        "ceiling": 200,
+        "activity": 0,
+        "tag": 0
+      },
+      "14": {
+        "floor": 128,
+        "ceiling": 256,
+        "activity": 0,
+        "tag": 0
+      }
+    },
+    "actualL73DepartureHeightsFromL72Save": {
+      "6": [
+        48.0,
+        184.0
+      ],
+      "7": [
+        64.0,
+        200.0
+      ],
+      "14": [
+        128.0,
+        256.0
+      ]
+    },
+    "L72SaveSha256": "0a57528f16177e06c0a06af15632cf2c7cce70c046b44fcefe12a496a470733c",
+    "activeSlidesAtDeparture": 0
+  },
+  "nativePredicateAssessment": "All6 footprints overlap sector6 ceiling184 while standing on sector14 floor128: combined56 is insufficient for sourceheight60, although native54 capsule fits. Recorded sourcehead189 for5events and187 forlast exceed184; the current native crush predicate therefore evaluates true at those positions. This does not establish original-game legitimacy or damage owner.",
+  "originalBehaviorAssessment": "ICanSqueezeThrough aggregates maxfloor/minceiling. Its fallback ICanSqueezeThroughWithClimb rejects floor+height>=ceiling. Here128+60>=184, so original Collide3dMoveToXYZ rejects the proposed joint footprint before object collision and ObjectSetXYZ. Ordinary original movement would block this direct seam entry rather than validate transient squeeze damage.",
+  "routeGeometryObservation": "The endpoint(-1536,1184) adjoins sector7 floor64/ceiling200. Its overlap with14 gives72height, a source-valid descent alternative. Sample(-1550,1196) footprint7+14 gap72; exact(-1536,1196) footprint6+7+14 remains gap56. This identifies a geometry corridor, not a tested new waypoint or route.",
+  "limitations": [
+    "Damage owner remainsunknown; raw30/60 alone is not ownership evidence.",
+    "Saved departure heights equal static geometry and both sectors have activity0/tag0; these are not per-frame surface telemetry.",
+    "No claim all remaining damage is legitimate, and no route or physics changes were made."
+  ],
+  "referenceArchives": [
+    {
+      "source": "Plugins/AmuletsAndArmorPort/External/AmuletsAndArmor/Source/3D_COLLI.C",
+      "sha256": "c83ee104e2f0a0417696ddffcade7254ff04725a7fcfe09097d48f7722bd59a1",
+      "archive": "ResidualOriginal3D_COLLI.C.gz",
+      "archiveSha256": "2ac6cdba73f0ea05b9569ba6ad14f903ea4a50f443f7722dc9a409e945c543d7"
+    },
+    {
+      "source": "Saved/AgentWork/classify_l73_headroom02_residual.py",
+      "sha256": "e05835bc02ea17aa7dc5878ecc74c69bad4a2aec299e91e8ca2eb8ef691d3e37",
+      "archive": "ResidualClassificationProducer.py.gz",
+      "archiveSha256": "d0fbdc4fc9b3cd907ee8cffc9cde43f2c5814d2515e827a908f769b6ee20662e"
+    }
+  ]
+}

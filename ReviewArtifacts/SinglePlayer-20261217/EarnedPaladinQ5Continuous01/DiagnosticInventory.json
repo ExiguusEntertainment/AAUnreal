@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "recordType": "DiagnosticEvidenceInventory",
+  "scope": "Continuous earned Q5 diagnostic from actual fresh Paladin09 Town4. No route, fresh campaign or journal completeness acceptance implied.",
+  "gameplayAccepted": false,
+  "freshCampaignClaimed": false,
+  "sourceFailedPaladin09RemainsFailed": true,
+  "sourceAliasSha256": "b01be704ee75410c5acd481ff4d2ce065a05d699390f918c16301b5bf1630580",
+  "process": {
+    "processId": 60380,
+    "observedExitCode": 0,
+    "originalSavesPreserved": true,
+    "timedOut": false,
+    "forcedStop": false,
+    "intentionalStopAfterObservedTown5": false,
+    "town5MilestoneObserved": false,
+    "town5GateErrors": 0,
+    "laterProgressionMayHaveBegunBeforePollingStop": false,
+    "finishedUtc": "2026-12-25T00:42:37.8966496Z",
+    "damageJournalPresent": true,
+    "damageJournalSha256": "78f966d10c6c8ba9d105d487fee18cbe3c26eed3fab23d257a2f109bafb1fd2a",
+    "damageStagesMustNotBeSummed": true,
+    "damageOwnerAttribution": "unknown unless actually recorded",
+    "progressCapture": {
+      "snapshots": 42,
+      "partialReads": 0,
+      "finalReadSucceeded": true,
+      "continuousCoverageClaimed": false
+    },
+    "diagnosticOnly": true,
+    "nativeSemanticCompletionClaimed": false,
+    "gameplayAcceptanceClaimed": false,
+    "qualification": "Native process exit and the independently observed normal Town5 milestone are distinct. Intentional polling stop does not certify native route completion or logical viewport cleanup; later progression may already have begun. Missing journal is not success."
+  },
+  "journalPresent": true,
+  "journalRows": 4,
+  "journalParseErrors": [],
+  "journalSha256": "78f966d10c6c8ba9d105d487fee18cbe3c26eed3fab23d257a2f109bafb1fd2a",
+  "warning": "typed_damage and encounter_health can describe stages of the same hit; never sum them. Owner unknown remains unknown. Missing journal is not success."
+}
