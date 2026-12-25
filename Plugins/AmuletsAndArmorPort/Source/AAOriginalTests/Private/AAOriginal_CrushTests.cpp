@@ -6,6 +6,7 @@
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "../../AAOriginal/Private/NativeWadCheckpoint.h"
+#include "../../AAOriginal/Private/NativeWadMovement.h"
 #include "NativeWadEncounter.h"
 #include "NativeWadLevel.h"
 #include "NativeWadPlayer.h"
@@ -20,12 +21,13 @@ namespace
         UWorld* World=UWorld::CreateWorld(EWorldType::Game,false);
         ANativeWadLevel* Level=nullptr;
         ANativeWadPlayer* Player=nullptr;
-        explicit FCrushWorld(int32 Class=NativeWadRules::PaladinClass,bool Door=false)
+        explicit FCrushWorld(int32 Class=NativeWadRules::PaladinClass,bool Door=false,const TCHAR* OwnedEffects=nullptr)
         {
             if(!World) { return; }
             World->SetGameInstance(NewObject<UGameInstance>());
             World->URL=FURL(nullptr,TEXT("/Game/Maps/L34?WadCreated=1?WadItems=?WadWorn=-1,-1,-1,-1,-1,-1?WadHealth=10000?WadMaxHealth=10000?WadFood=0?WadWater=0"),TRAVEL_Absolute);
             World->URL.AddOption(*FString::Printf(TEXT("WadClass=%d"),Class));
+            if(OwnedEffects) { World->URL.AddOption(*(TEXT("WadOwnedEffects=")+FString(OwnedEffects))); }
             Level=World->SpawnActor<ANativeWadLevel>();
             const auto* Property=FindFProperty<FArrayProperty>(ANativeWadLevel::StaticClass(),TEXT("Sectors"));
             if(!Level||!Property) { return; }
@@ -234,6 +236,200 @@ bool FAAOriginalCrushNoAboveEjection::RunTest(const FString&)
     }
     TestTrue(TEXT("Collision recovery never ejects a crushed player onto the slab top"),F.Player->GetActorLocation().Z<=28.21);
     TestTrue(TEXT("The player remains geometrically crushed while the slab is closed"),F.Level->IsWadCharacterCrushed(*F.Player));
+    return true;
+}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalPhysicalSourceHeadroom,"AAOriginal.WAD.Gameplay.PhysicalSourceHeadroom",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalPhysicalSourceHeadroom::RunTest(const FString&)
+{
+    const FString FlightState=FString::Printf(TEXT("1~spell:41,%d,-1,1,60"),int32(EWadTimedEffectKind::Flight));
+    FCrushWorld F(NativeWadRules::PaladinClass,false,*FlightState);if(!F.Valid()) { return false; }
+    F.Level->SetSectorFloorZ(0,40);F.Level->SetSectorCeilingZ(0,168);
+    F.Player->SetActorLocation(FVector(0,0,140.10626725393016));
+    TestTrue(TEXT("Recorded sector106 case is airborne with ordinary earned-effect mechanics"),F.Player->CanFly());
+    TestTrue(TEXT("The 54-unit physical capsule fits beneath 168"),F.Player->GetActorLocation().Z+27.0<168.0);
+    TestTrue(TEXT("The same recorded position exceeds original 60-unit source headroom"),F.Level->IsWadCharacterCrushed(*F.Player));
+    const int32 HP=F.Player->GetHealth();FVector Velocity(30,0,100);
+    TestTrue(TEXT("Physical ceiling constrains the recorded mismatch"),NativeWadMovementRules::ConstrainPhysicalCeiling(*F.Player,*F.Level,Velocity));
+    TestEqual(TEXT("Source-safe maximum center is exactly 168-60+27"),F.Player->GetActorLocation().Z,135.0);
+    TestEqual(TEXT("Head contact removes upward velocity without changing horizontal motion"),Velocity,FVector(30,0,0));
+    F.Player->AdvanceWadCrushDamage(*F.Level,1.0/70.0);
+    TestEqual(TEXT("Corrected flight position receives no spurious source crush"),F.Player->GetHealth(),HP);
+    TestFalse(TEXT("Source head equality does not require another correction"),NativeWadMovementRules::ConstrainPhysicalCeiling(*F.Player,*F.Level,Velocity));
+
+    // Exercise the actual movement callback repeatedly, rather than repeatedly
+    // calling only the helper: held upward flight must not recreate the injury.
+    auto* Cube=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube"));
+    if(!TestNotNull(TEXT("Real physical ceiling mesh"),Cube)) { return false; }
+    auto* CeilingMesh=F.Level->GetSectors()[0].Ceiling.Get();
+    CeilingMesh->SetStaticMesh(Cube);CeilingMesh->SetRelativeScale3D(FVector(2,2,0.02));
+    CeilingMesh->SetCollisionProfileName(TEXT("BlockAll"));
+    auto* Movement=F.Player->GetCharacterMovement();Movement->bRunPhysicsWithNoController=true;
+    Movement->Activate(true);Movement->SetMovementMode(MOVE_Flying);
+    uint64 Frame=GFrameCounter;
+    for(int32 I=0;I<30;++I)
+    {
+        TGuardValue<uint64> Counter(GFrameCounter,++Frame);
+        Movement->Velocity=FVector(0,0,100);
+        Movement->TickComponent(1.0f/60.0f,LEVELTICK_All,nullptr);
+        TestFalse(TEXT("Continued upward flight ends each update within source clearance"),F.Level->IsWadCharacterCrushed(*F.Player));
+        F.Player->AdvanceWadCrushDamage(*F.Level,1.0/70.0);
+    }
+    TestEqual(TEXT("Sustained upward flight cannot accumulate false crusher damage"),F.Player->GetHealth(),HP);
+    F.Player->SetActorLocation(FVector(0,0,67.15));Velocity=FVector(10,0,0);
+    TestFalse(TEXT("Ordinary resting ground clearance is unchanged"),NativeWadMovementRules::ConstrainPhysicalCeiling(*F.Player,*F.Level,Velocity));
+    TestEqual(TEXT("Ground resting margin is preserved"),F.Player->GetActorLocation().Z,67.15);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalPhysicalHeadroomTranslation,"AAOriginal.WAD.Gameplay.PhysicalHeadroomTranslation",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalPhysicalHeadroomTranslation::RunTest(const FString&)
+{
+    FCrushWorld F;if(!F.Valid()) { return false; }
+    F.Level->SetSectorFloorZ(0,40);F.Level->SetSectorCeilingZ(0,168);
+    const FVector Offset(1200,-700,300);F.Level->SetActorLocation(Offset);
+    F.Player->SetActorLocation(Offset+FVector(0,0,140.10626725393016));
+    FVector Velocity(0,0,100);
+    TestTrue(TEXT("Translated map uses its local source ceiling"),NativeWadMovementRules::ConstrainPhysicalCeiling(*F.Player,*F.Level,Velocity));
+    TestEqual(TEXT("Source-safe translated center"),F.Player->GetActorLocation(),Offset+FVector(0,0,135));
+    TestFalse(TEXT("Translated correction agrees with original crush geometry"),F.Level->IsWadCharacterCrushed(*F.Player));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalPhysicalHeadroomRealCrush,"AAOriginal.WAD.Gameplay.PhysicalHeadroomRealCrush",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalPhysicalHeadroomRealCrush::RunTest(const FString&)
+{
+    FCrushWorld F;if(!F.Valid()) { return false; }
+    F.Level->SetSectorFloorZ(0,40);F.Level->SetSectorCeilingZ(0,168);
+    F.Player->SetActorLocation(FVector(0,0,67));
+    F.Activity(false,true,99);F.Level->Tick(1.0f);
+    FVector Velocity(10,0,100);const int32 HP=F.Player->GetHealth();
+    TestFalse(TEXT("A real moving crusher with a 59-unit gap has no safe correction"),NativeWadMovementRules::ConstrainPhysicalCeiling(*F.Player,*F.Level,Velocity));
+    TestEqual(TEXT("An insufficient interval never pushes source feet below its floor"),F.Player->GetActorLocation().Z,67.0);
+    TestTrue(TEXT("Actual source crush remains present"),F.Level->IsWadCharacterCrushed(*F.Player));
+    F.Player->AdvanceWadCrushDamage(*F.Level,1.0/70.0);
+    TestEqual(TEXT("Real moving crusher still inflicts the original 30 damage per tick"),F.Player->GetHealth(),HP-30);
+    F.Level->SetSectorCeilingZ(0,100);Velocity.Z=100;
+    TestFalse(TEXT("Exact 60-unit source headroom preserves grounded position"),NativeWadMovementRules::ConstrainPhysicalCeiling(*F.Player,*F.Level,Velocity));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalPhysicalHeadroomSweep,"AAOriginal.WAD.Gameplay.PhysicalHeadroomSweep",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalPhysicalHeadroomSweep::RunTest(const FString&)
+{
+    FCrushWorld F;if(!F.Valid()) { return false; }
+    F.Level->SetSectorFloorZ(0,40);F.Level->SetSectorCeilingZ(0,168);
+    F.Player->SetActorLocation(FVector(0,0,140.10626725393016));
+    auto* Cube=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube"));
+    if(!TestNotNull(TEXT("Real intervening blocker mesh"),Cube)) { return false; }
+    auto* Blocker=F.Surface();Blocker->SetStaticMesh(Cube);
+    Blocker->SetRelativeScale3D(FVector(2,2,0.02));Blocker->SetRelativeLocation(FVector(0,0,110));
+    Blocker->SetCollisionProfileName(TEXT("BlockAll"));
+    FVector Velocity(0,0,100);
+    TestTrue(TEXT("A legal source interval requests ordinary swept correction"),NativeWadMovementRules::ConstrainPhysicalCeiling(*F.Player,*F.Level,Velocity));
+    TestTrue(TEXT("An intervening physical obstacle prevents teleporting to the target"),F.Player->GetActorLocation().Z>135.0);
+    TestTrue(TEXT("Blocked correction does not place the capsule inside the obstacle"),F.Player->GetActorLocation().Z-27.0>=111.0);
+    TestTrue(TEXT("An unresolved physical obstruction retains real crush semantics"),F.Level->IsWadCharacterCrushed(*F.Player));
+    return true;
+}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalFlyingCreatureHeadroom,"AAOriginal.WAD.Gameplay.FlyingCreatureHeadroom",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalFlyingCreatureHeadroom::RunTest(const FString&)
+{
+    const FString Flight=FString::Printf(TEXT("1~spell:41,%d,-1,1,60"),int32(EWadTimedEffectKind::Flight));
+    for(double Ceiling:{168.0,300.0})
+    {
+        FCrushWorld F(NativeWadRules::PaladinClass,false,*Flight);if(!F.Valid()) { return false; }
+        F.Level->SetSectorFloorZ(0,40);F.Level->SetSectorCeilingZ(0,Ceiling);
+        F.Player->SetActorLocation(FVector(-45,0,125));
+        auto* Creature=F.World->SpawnActor<ANativeWadGuardian>(FVector(0,0,80),FRotator::ZeroRotator);
+        if(!TestNotNull(TEXT("Actual rounded creature collision owner"),Creature)) { return false; }
+        FWadEncounterProfile Profile;Profile.MaxHealth=1000;Profile.CollisionRadius=20;Profile.CollisionHalfHeight=40;
+        Creature->Configure(nullptr,nullptr,nullptr,nullptr,nullptr,nullptr,Profile);
+        Creature->GetCharacterMovement()->DisableMovement();
+        const auto* Capsule=F.Player->GetCapsuleComponent();
+        const FCollisionQueryParams Query(SCENE_QUERY_STAT(WadFlyingCreatureHeadroom),false,F.Player);
+        const FCollisionResponseParams Response(Capsule->GetCollisionResponseToChannels());
+        FHitResult Contact;
+        TestTrue(TEXT("Horizontal flight really contacts a creature's rounded upper capsule"),F.World->SweepSingleByChannel(
+            Contact,F.Player->GetActorLocation(),FVector(0,0,125),FQuat::Identity,Capsule->GetCollisionObjectType(),
+            Capsule->GetCollisionShape(),Query,Response)&&Contact.GetActor()==Creature&&Contact.Normal.Z>0.2);
+        auto* Movement=F.Player->GetCharacterMovement();Movement->bRunPhysicsWithNoController=true;
+        Movement->Activate(true);Movement->SetMovementMode(MOVE_Flying);
+        const int32 HP=F.Player->GetHealth();double Highest=125;uint64 Frame=GFrameCounter;
+        for(int32 I=0;I<45;++I)
+        {
+            TGuardValue<uint64> Counter(GFrameCounter,++Frame);
+            Movement->Velocity=FVector(150,0,0);
+            Movement->TickComponent(1.0f/60.0f,LEVELTICK_All,nullptr);
+            Highest=FMath::Max(Highest,F.Player->GetActorLocation().Z);
+            TestFalse(TEXT("Normal creature sweeps never enter source-invalid headspace"),F.Level->IsWadCharacterCrushed(*F.Player));
+            TestFalse(TEXT("Source headroom guard does not tunnel through the real creature capsule"),F.World->OverlapBlockingTestByChannel(
+                F.Player->GetActorLocation(),FQuat::Identity,Capsule->GetCollisionObjectType(),Capsule->GetCollisionShape(),Query,Response));
+            F.Player->AdvanceWadCrushDamage(*F.Level,1.0/70.0);
+        }
+        TestEqual(TEXT("Horizontal flying collision causes no spurious sector injury"),F.Player->GetHealth(),HP);
+        if(Ceiling==168.0)
+        {
+            TestTrue(TEXT("Rounded collision still makes real upward slide contact"),Highest>125.0);
+            TestTrue(TEXT("Low headroom keeps the player outside the blocking creature"),F.Player->GetActorLocation().X<0.0);
+            TestTrue(TEXT("Source-quantized head remains at or below 168"),FMath::FloorToDouble(Highest-27.0)+60.0<=168.0);
+        }
+        else
+        {
+            TestTrue(TEXT("Ample headroom retains ordinary upward creature slide"),Highest>136.0);
+            TestTrue(TEXT("With ample headroom ordinary flying can pass over the creature"),F.Player->GetActorLocation().X>0.0);
+        }
+    }
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalUpwardHeadroomScope,"AAOriginal.WAD.Gameplay.UpwardHeadroomScope",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalUpwardHeadroomScope::RunTest(const FString&)
+{
+    FCrushWorld F;if(!F.Valid()) { return false; }
+    F.Level->SetSectorFloorZ(0,40);F.Level->SetSectorCeilingZ(0,168);
+    auto* Movement=F.Player->GetCharacterMovement();FHitResult Hit;
+    const auto Move=[&](const FVector& Start,const FVector& Delta,bool Sweep=true)
+    {
+        F.Player->SetActorLocation(Start);
+        Movement->MoveUpdatedComponent(Delta,FQuat::Identity,Sweep,&Hit);
+        return F.Player->GetActorLocation();
+    };
+    TestEqual(TEXT("An upward sweep caps only vertical displacement before commit"),Move(FVector(0,0,135),FVector(5,0,10)),FVector(5,0,135));
+    TestEqual(TEXT("Downward movement is preserved"),Move(FVector(0,0,135),FVector(5,0,-10)),FVector(5,0,125));
+    TestEqual(TEXT("Unrelated horizontal movement is preserved"),Move(FVector(0,0,125),FVector(5,0,0)),FVector(5,0,125));
+    TestEqual(TEXT("Nonswept fixture/restore movement is not rewritten"),Move(FVector(0,0,135),FVector(5,0,10),false),FVector(5,0,145));
+    TestEqual(TEXT("Already source-unsafe starts remain with ordinary collision/recovery"),Move(FVector(0,0,140),FVector(5,0,1)),FVector(5,0,141));
+    F.Level->SetSectorCeilingZ(0,99);
+    TestEqual(TEXT("A genuine interval below 60 is not made safe by capping movement"),Move(FVector(0,0,67),FVector(0,0,1)),FVector(0,0,68));
+    const int32 HP=F.Player->GetHealth();F.Player->AdvanceWadCrushDamage(*F.Level,1.0/70.0);
+    TestEqual(TEXT("A real insufficient interval still inflicts ordinary crush damage"),F.Player->GetHealth(),HP-30);
+    F.Level->SetSectorCeilingZ(0,300);
+    TestEqual(TEXT("Ample headroom does not cap upward movement"),Move(FVector(0,0,135),FVector(5,0,10)),FVector(5,0,145));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalUpwardHeadroomCrossing,"AAOriginal.WAD.Gameplay.UpwardHeadroomCrossing",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalUpwardHeadroomCrossing::RunTest(const FString&)
+{
+    FCrushWorld F;if(!F.Valid()) { return false; }
+    F.Level->SetSectorFloorZ(0,40);F.Level->SetSectorCeilingZ(0,168);
+    F.Level->SetSectorFloorZ(1,40);F.Level->SetSectorCeilingZ(1,200);
+    auto* Movement=F.Player->GetCharacterMovement();FHitResult Hit;
+    F.Player->SetActorLocation(FVector(95,0,135));
+    Movement->MoveUpdatedComponent(FVector(25,0,10),FQuat::Identity,true,&Hit);
+    TestEqual(TEXT("Leaving a low ceiling keeps its starting footprint constrained for this sweep"),F.Player->GetActorLocation(),FVector(120,0,135));
+    Movement->MoveUpdatedComponent(FVector(5,0,10),FQuat::Identity,true,&Hit);
+    TestEqual(TEXT("Upward travel resumes once both footprints have left the lower ceiling"),F.Player->GetActorLocation(),FVector(125,0,145));
+    F.Player->SetActorLocation(FVector(120,0,135));
+    Movement->MoveUpdatedComponent(FVector(-25,0,10),FQuat::Identity,true,&Hit);
+    TestEqual(TEXT("Entering a low ceiling considers its destination footprint before upward motion"),F.Player->GetActorLocation(),FVector(95,0,135));
     return true;
 }
 #endif

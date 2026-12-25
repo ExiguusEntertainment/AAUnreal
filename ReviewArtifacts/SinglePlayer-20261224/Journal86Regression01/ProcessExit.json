@@ -1,0 +1,15 @@
+﻿{
+    "pid":  43580,
+    "observedExitCode":  0,
+    "nativeLaunched":  true,
+    "timedOut":  false,
+    "forcedStop":  false,
+    "finishedUtc":  "2026-12-25T01:27:00.4123979Z",
+    "sourceAndModulesUnchanged":  true,
+    "historicalClassMatrixRestored":  true,
+    "damageJournalArchived":  true,
+    "errors":  [
+
+               ],
+    "semanticAcceptancePending":  true
+}

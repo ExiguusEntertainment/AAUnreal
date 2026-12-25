@@ -10,6 +10,8 @@
 #include "NativeWadCreaturePhysics.h"
 #include "NativeWadPlayer.h"
 #include "EngineUtils.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 
 bool NativeWadMovementRules::ConstrainVirtualCeiling(ANativeWadPlayer& Player,const ANativeWadLevel& Level,
     const FVector& OldLocation,FVector& Velocity)
@@ -44,12 +46,126 @@ bool NativeWadMovementRules::ConstrainVirtualCeiling(ANativeWadPlayer& Player,co
     return true;
 }
 
+bool NativeWadMovementRules::ConstrainPhysicalCeiling(ANativeWadPlayer& Player,const ANativeWadLevel& Level,
+    FVector& Velocity)
+{
+    const auto* Capsule=Player.GetCapsuleComponent();
+    const FTransform Map=Level.GetActorTransform();
+    TArray<int32> Footprint,CenterSectors;
+    Level.GetOverlappingWadSectors(Player.GetActorLocation(),Capsule->GetScaledCapsuleRadius(),Footprint);
+    Level.GetOverlappingWadSectors(Player.GetActorLocation(),0.0,CenterSectors);
+    double Ceiling=DBL_MAX,Floor=-DBL_MAX;
+    for(int32 Sector:Footprint)
+    {
+        FVector2D Heights;if(!Level.GetSectorSurfaceHeights(Sector,Heights)) { continue; }
+        const double WalkingFloor=Level.GetWalkingHeight(Sector);
+        // As with source crush detection, merely touching the outside of a
+        // sealed door is not occupancy of its zero-height volume.
+        if(Heights.Y<=WalkingFloor&&!CenterSectors.Contains(Sector)) { continue; }
+        Floor=FMath::Max(Floor,WalkingFloor);
+        Ceiling=FMath::Min(Ceiling,FMath::FloorToDouble(Heights.Y));
+    }
+    constexpr double SourcePlayerHeight=60.0; // PLAYER.H PLAYER_OBJECT_HEIGHT.
+    const FVector Feet=Map.InverseTransformPosition(Player.GetActorLocation()
+        -FVector(0,0,Capsule->GetScaledCapsuleHalfHeight()));
+    if(Ceiling==DBL_MAX||FMath::FloorToDouble(Feet.Z)+SourcePlayerHeight<=Ceiling) { return false; }
+    // OBJMOVE.C clamps source feet to ceiling-height, but never below the
+    // highest floor. Leave an actually insufficient interval to ordinary
+    // collision and source crush damage; it cannot be made safe by movement.
+    if(Floor+SourcePlayerHeight>Ceiling) { return false; }
+    FVector SafeFeet=Feet;SafeFeet.Z=Ceiling-SourcePlayerHeight;
+    const FVector Target=Map.TransformPosition(SafeFeet)+FVector(0,0,Capsule->GetScaledCapsuleHalfHeight());
+    FHitResult Hit;
+    // Preserve the physical capsule and all intervening collisions. This is
+    // an ordinary swept correction, never a teleport through an obstruction.
+    const FVector Before=Player.GetActorLocation();
+    Player.SetActorLocation(Target,true,&Hit,ETeleportType::None);
+    if(FParse::Param(FCommandLine::Get(),TEXT("WadReviewProgress")))
+    {
+        const FVector After=Player.GetActorLocation();
+        const double AfterSourceHead=FMath::FloorToDouble(Map.InverseTransformPosition(After
+            -FVector(0,0,Capsule->GetScaledCapsuleHalfHeight())).Z)+SourcePlayerHeight;
+        if(AfterSourceHead>Ceiling)
+        {
+            const auto VectorText=[](const FVector& V)
+            { return FString::Printf(TEXT("(%.9f,%.9f,%.9f)"),V.X,V.Y,V.Z); };
+            FString Sectors;
+            for(int32 Sector:Footprint)
+            {
+                if(!Sectors.IsEmpty()) { Sectors+=TEXT(","); }
+                Sectors+=FString::FromInt(Sector);
+            }
+            UE_LOG(LogTemp,Display,TEXT("WAD SourceHeadroomBlocked world=%.9f level=%s before=%s target=%s after=%s floor=%.9f ceiling=%.9f sourceHead=%.9f sectors=[%s] hitActor=%s hitComponent=%s blocking=%d penetrating=%d depth=%.9f distance=%.9f normal=%s impactNormal=%s"),
+                Player.GetWorld()->GetTimeSeconds(),*Level.GetPathName(),*VectorText(Before),*VectorText(Target),*VectorText(After),
+                Floor,Ceiling,AfterSourceHead,*Sectors,*GetPathNameSafe(Hit.GetActor()),*GetPathNameSafe(Hit.GetComponent()),
+                int32(Hit.bBlockingHit),int32(Hit.bStartPenetrating),double(Hit.PenetrationDepth),double(Hit.Distance),
+                *VectorText(Hit.Normal),*VectorText(Hit.ImpactNormal));
+        }
+    }
+    Velocity.Z=FMath::Min(0.0,Velocity.Z);
+    return true;
+}
+
+bool UNativeWadMovement::MoveUpdatedComponentImpl(const FVector& Delta,const FQuat& NewRotation,bool bSweep,
+    FHitResult* OutHit,ETeleportType Teleport)
+{
+    FVector AdjustedDelta=Delta;
+    const auto* Player=Cast<ANativeWadPlayer>(CharacterOwner);
+    if(Player&&HasValidData()&&bSweep&&Teleport==ETeleportType::None&&Delta.Z>0.0&&!HasCustomGravity())
+    {
+        const auto* Capsule=Player->GetCapsuleComponent();
+        const FVector Start=UpdatedComponent->GetComponentLocation();
+        const double HalfHeight=Capsule->GetScaledCapsuleHalfHeight();
+        constexpr double SourcePlayerHeight=60.0;
+        for(TActorIterator<ANativeWadLevel> Level(GetWorld());Level;++Level)
+        {
+            const FVector Destination=Start+AdjustedDelta;
+            TArray<int32> Footprint,DestinationSectors,Centers,DestinationCenters;
+            Level->GetOverlappingWadSectors(Start,Capsule->GetScaledCapsuleRadius(),Footprint);
+            Level->GetOverlappingWadSectors(Destination,Capsule->GetScaledCapsuleRadius(),DestinationSectors);
+            Level->GetOverlappingWadSectors(Start,0.0,Centers);
+            Level->GetOverlappingWadSectors(Destination,0.0,DestinationCenters);
+            for(int32 Sector:DestinationSectors) { Footprint.AddUnique(Sector); }
+            for(int32 Sector:DestinationCenters) { Centers.AddUnique(Sector); }
+            double Ceiling=DBL_MAX,Floor=-DBL_MAX;
+            for(int32 Sector:Footprint)
+            {
+                FVector2D Heights;if(!Level->GetSectorSurfaceHeights(Sector,Heights)) { continue; }
+                const double WalkingFloor=Level->GetWalkingHeight(Sector);
+                if(Heights.Y<=WalkingFloor&&!Centers.Contains(Sector)) { continue; }
+                Floor=FMath::Max(Floor,WalkingFloor);
+                Ceiling=FMath::Min(Ceiling,FMath::FloorToDouble(Heights.Y));
+            }
+            if(Ceiling==DBL_MAX||Floor+SourcePlayerHeight>Ceiling) { continue; }
+            const FTransform Map=Level->GetActorTransform();
+            const FVector Feet=Map.InverseTransformPosition(Start-FVector(0,0,HalfHeight));
+            const double Head=FMath::FloorToDouble(Feet.Z)+SourcePlayerHeight;
+            const double ProposedHead=FMath::FloorToDouble(Map.InverseTransformPosition(
+                Destination-FVector(0,0,HalfHeight)).Z)+SourcePlayerHeight;
+            if(Head>Ceiling||ProposedHead<=Ceiling) { continue; }
+            // Source collision checks sector fit before committing object XYZ.
+            // Apply that constraint to every upward sweep, including a rounded
+            // creature's slide response, before it can enter the capsule's six
+            // units of extra headroom. Keep both old and destination footprints
+            // until a lower ceiling is fully left; never alter horizontal motion
+            // or make an already insufficient sector artificially safe.
+            FVector SafeFeet=Feet;SafeFeet.Z=Ceiling-SourcePlayerHeight;
+            const double SafeCenterZ=Map.TransformPosition(SafeFeet).Z+HalfHeight;
+            AdjustedDelta.Z=FMath::Min(AdjustedDelta.Z,FMath::Max(0.0,SafeCenterZ-Start.Z));
+        }
+    }
+    return Super::MoveUpdatedComponentImpl(AdjustedDelta,NewRotation,bSweep,OutHit,Teleport);
+}
+
 void UNativeWadMovement::OnMovementUpdated(float DeltaSeconds,const FVector& OldLocation,const FVector& OldVelocity)
 {
     Super::OnMovementUpdated(DeltaSeconds,OldLocation,OldVelocity);
     if(auto* Player=Cast<ANativeWadPlayer>(CharacterOwner))
     { for(TActorIterator<ANativeWadLevel> Level(GetWorld());Level;++Level)
-      { if(NativeWadMovementRules::ConstrainVirtualCeiling(*Player,**Level,OldLocation,Velocity)) { break; } } }
+      {
+          if(NativeWadMovementRules::ConstrainVirtualCeiling(*Player,**Level,OldLocation,Velocity)) { break; }
+          if(NativeWadMovementRules::ConstrainPhysicalCeiling(*Player,**Level,Velocity)) { break; }
+      } }
 }
 
 void UNativeWadMovement::PhysFalling(float DeltaTime, int32 Iterations)

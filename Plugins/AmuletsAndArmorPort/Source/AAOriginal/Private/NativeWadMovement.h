@@ -9,6 +9,8 @@ namespace NativeWadMovementRules
 {
     AAORIGINAL_API bool ConstrainVirtualCeiling(ANativeWadPlayer& Player,const ANativeWadLevel& Level,
         const FVector& OldLocation,FVector& Velocity);
+    AAORIGINAL_API bool ConstrainPhysicalCeiling(ANativeWadPlayer& Player,const ANativeWadLevel& Level,
+        FVector& Velocity);
 }
 
 UCLASS()
@@ -17,6 +19,8 @@ class UNativeWadMovement : public UCharacterMovementComponent
     GENERATED_BODY()
 
 protected:
+    virtual bool MoveUpdatedComponentImpl(const FVector& Delta,const FQuat& NewRotation,bool bSweep,
+        FHitResult* OutHit=nullptr,ETeleportType Teleport=ETeleportType::None) override;
     virtual void OnMovementUpdated(float DeltaSeconds,const FVector& OldLocation,const FVector& OldVelocity) override;
     virtual void PhysFalling(float DeltaTime, int32 Iterations) override;
     virtual bool StepUp(const FVector& GravDir,const FVector& Delta,const FHitResult& Hit,FStepDownResult* OutStepDownResult=nullptr) override;

@@ -2085,3 +2085,51 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-24 - RC18 Shipping package and installer passed all 33 payload hashes and exact file set, source 13eaef4c68a613a24fa545e49d4ef037da582cad. Installer bytes 421155054, SHA256 2a01eee0c4064811c44831209bdde3fc7ae5028ab3d0bad298e19d6f67967705; uninstalled/unpublished. Fresh class-separated earned campaigns remain required.
 
 2026-12-24 - User authorized remaining RC18 verification and play-review handoff. All 33 sealed payload hashes and exact file set pass; installer 421155054 bytes, SHA256 2a01eee0c4064811c44831209bdde3fc7ae5028ab3d0bad298e19d6f67967705. Fresh Paladin09 started on source 13eaef4c with a new isolated profile. Separate fresh Priest14, both independent final reloads, isolated installer/smoke/uninstall and hands-on primary upgrade/play/listening review remain pending. Automation stays muted; no publication approval inferred.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 1 unique maps / 1 visits, last L30, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 4 unique maps / 4 visits, last L31, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 5 unique maps / 5 visits, last L22, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 7 unique maps / 7 visits, last L20, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 8 unique maps / 8 visits, last L60, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 8 unique maps / 9 visits, last L25, 2 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 8 unique maps / 10 visits, last L20, 2 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 8 unique maps / 11 visits, last L60, 2 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 8 unique maps / 13 visits, last L20, 3 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 8 unique maps / 14 visits, last L60, 3 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 9 unique maps / 15 visits, last L64, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 11 unique maps / 17 visits, last L34, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 14 unique maps / 20 visits, last L153, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 16 unique maps / 22 visits, last L75, 5 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 18 unique maps / 24 visits, last L12, 5 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 20 unique maps / 26 visits, last L52, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 21 unique maps / 27 visits, last L41, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 22 unique maps / 28 visits, last L44, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-09: 24 unique maps / 30 visits, last L73, 7 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-24 - RC18 fresh Paladin09 failed again at L73 FlightEnded point 79 after quests 0-4 and 24 unique maps. Actual native exit zero is not semantic success. All 1222 periodic snapshots collected cleanly, but last live sample is point 76 (HP 3841, MP 3646, three Greater potions), not the lethal interval. Named-mode wiring is correct. Type 1011 ward admission detects melee-only Legionaries; nearby Lich/electric skeleton ranged threats are distinct. No lethal mask/owner is inferred. Cold Potions replay omits live missiles and attack cooldown phases, so it is not continuous-equivalent. Preserve failure and prepare QA-only immediate damage journal plus actual earned Town4 -> whole Q5 diagnostic before another tactic/candidate. No gameplay rules, costs, chances or actor positions changed.
+
+2026-12-24 - Editor82 opt-in immediate damage journal compiled and recorded actual typed/resolved-health stages. Q5Continuous01 stopped at L74 door point 29 before L73 and remains diagnostic-only. L73EntryDamage01 from the actual fresh09 L73-arrival save ran potion-room/plate/expiry sequence continuously to normal Q5 return; frozen source/DLL and all journals archived, no fresh acceptance. L73 has 283 typed normal 30/60 events during the observed route; stages are not double-counted. Actual first-event footprint is static sector 106 floor 40/ceiling 168, native capsule top 167.106 versus original source head 173, with legal source clearance. Existing clamp only covers virtual ceilings. Implementing faithful source-height movement clearance with real-crush preservation and focused tests; exact fresh09 lethal source remains unproven.
+
+2026-12-24 - All 433 Editor84 regressions passed. Earned L73Headroom01 and ConstraintTrace01 both completed continuous L73 plates/expiry, L72 and normal Q5 return with unchanged original saves, objective 918 consumption, +7500 copper and zero reward XP; final HP 4553. Source85 trace confirms nonpenetrating creature-capsule contacts block downward clearance correction after native flying slides raise the player into invalid source headspace. No fresh campaign or exact lethal owner inferred. Preparing pre-move clearance guard and real creature contact regression before RC19. Final pair, independent reloads, installer and human review still open.
+
+2026-12-24 - Source86 fit-before-move guard compiled for Editor and Shipping; all 436 native regressions passed with both actual damage-stage witnesses and historical ClassMatrix restored. Three new tests reproduce rounded-creature flying contact and verify no source overheight, collision tunneling or false injury, retain upward motion in open headroom, preserve downward/horizontal moves, handle ceiling crossings and retain real crusher damage. Started earned L73Headroom02 from the unchanged fresh09 L73 arrival before the next frozen package. Diagnostic/journal milestone committed and pushed as 04fd1296.
