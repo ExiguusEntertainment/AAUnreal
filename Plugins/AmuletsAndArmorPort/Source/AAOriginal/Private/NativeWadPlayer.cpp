@@ -9,6 +9,7 @@
 #include "NativeWadDamageFeedback.h"
 #include "NativeWadPicking.h"
 #include "NativeWadPlayerVoice.h"
+#include "NativeWadReviewProgress.h"
 
 #include "Algo/AnyOf.h"
 #include "Algo/Count.h"
@@ -814,6 +815,7 @@ void ANativeWadPlayer::ShowInteractionMessage(FString Message)
 void ANativeWadPlayer::ReceiveEncounterHit(int32 Damage)
 {
     if (IsDefeated() || Damage <= 0) { return; }
+    const int32 ReviewHealthBefore=Health,ReviewManaBefore=Mana;
     const bool bWard = GetStatusPower(DeathWardStatus) > 0;
     if (GetStatusPower(InvulnerableStatus) <= 0)
     {
@@ -828,6 +830,7 @@ void ANativeWadPlayer::ReceiveEncounterHit(int32 Damage)
         }
         else { Health -= Damage; }
     }
+    NativeWadReviewProgress::RecordEncounterDamage(*this,Damage,ReviewHealthBefore,ReviewManaBefore,FlightSeconds);
     // Source raw health loss checks death even when invulnerability blocked
     // subtraction. Typed damage has its earlier independent invulnerability gate.
     if (Health == 0 && !bWard) { DefeatWadPlayer(Damage); }
@@ -836,6 +839,7 @@ void ANativeWadPlayer::ReceiveEncounterHit(int32 Damage)
 void ANativeWadPlayer::DefeatWadPlayer(int32 Damage)
 {
     if (IsDefeated()) { return; }
+    NativeWadReviewProgress::RecordDefeat(*this,Damage,FlightSeconds);
     MakeWadVoiceSound(9032);
     // STATS.C primes vitals before ClientDied drops equipped items. Revival
     // later changes dead state/stance, not vitals or remaining effect owners.
@@ -915,6 +919,7 @@ void ANativeWadPlayer::ReceiveTypedHit(int32 Damage, uint8 DamageMask)
     if (IsDefeated() || Damage <= 0) { return; }
     if (DamageMask & SpecialDamage)
     {
+        NativeWadReviewProgress::RecordTypedDamage(*this,Damage,DamageMask,0,0,0,0,FlightSeconds,TEXT("special_control"));
         if (DamageMask == SpecialDamageFlag(ESpecialDamage::Push) || DamageMask == SpecialDamageFlag(ESpecialDamage::Pull)
             || DamageMask == SpecialDamageFlag(ESpecialDamage::Confuse)) { MakeWadVoiceSound(9031); }
         else if (DamageMask == SpecialDamageFlag(ESpecialDamage::Berserk)) { MakeWadVoiceSound(9034); }
@@ -970,12 +975,14 @@ void ANativeWadPlayer::ReceiveTypedHit(int32 Damage, uint8 DamageMask)
     }
     // STATS.C handles special controls before invulnerability, but blocks all
     // ordinary damage and its poison/mana/inventory side effects afterward.
-    if (GetStatusPower(InvulnerableStatus) > 0) { return; }
+    if (GetStatusPower(InvulnerableStatus) > 0)
+    {NativeWadReviewProgress::RecordTypedDamage(*this,Damage,DamageMask,0,0,0,0,FlightSeconds,TEXT("invulnerable"));return;}
     ApplyAcidInventoryDamage(Damage,DamageMask);
     // The source rolls one of the six armor locations for electricity, including the shield hand.
     const int32 ArmorClass = DamageMask & DamageFlag(EProjectileDamage::Electricity)
         ? GetArmorClass(NativeWadGameplayRng::Range(this,EWadGameplayRng::Combat,0,EquipmentSlotCount-1)) : 0;
     const FWadPlayerDamage Hit = ResolvePlayerDamage(Damage, DamageMask, GetResistanceMask(), ArmorClass, GetArmorRating());
+    NativeWadReviewProgress::RecordTypedDamage(*this,Damage,DamageMask,Hit.Health,Hit.Mana,Hit.Poison,ArmorClass,FlightSeconds);
     if (Hit.Poison > 0)
     {
         // STATS.C warns only on the transition from unpoisoned to poisoned,

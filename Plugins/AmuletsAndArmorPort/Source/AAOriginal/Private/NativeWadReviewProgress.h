@@ -6,6 +6,15 @@ class ANativeWadGuardian;
 
 namespace NativeWadReviewProgress
 {
+// QA-only immediate stages. Raw health stages can follow typed resolution;
+// they describe the same hit at different boundaries and must not be summed.
+void RecordTypedDamage(const ANativeWadPlayer& Player,int32 RawDamage,uint8 Mask,
+    int32 HealthDamage,int32 ManaDamage,int32 PoisonDamage,int32 ArmorClass,double FlightSeconds,
+    const TCHAR* Resolution=TEXT("resolved"));
+void RecordEncounterDamage(const ANativeWadPlayer& Player,int32 Damage,int32 HealthBefore,
+    int32 ManaBefore,double FlightSeconds);
+void RecordDefeat(const ANativeWadPlayer& Player,int32 Damage,double FlightSeconds);
+
 struct FDriver
 {
     int32 Stage=0, NamedStage=0, RiverStage=0, NextPoint=0, RouteMap=INDEX_NONE;

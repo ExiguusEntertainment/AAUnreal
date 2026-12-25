@@ -1,0 +1,507 @@
+{
+  "schema": 1,
+  "scope": "Actual RC18 Paladin09 failure resource/aura/sampling audit only. Earlier cold-checkpoint success does not reverse this fresh failure.",
+  "savedAliases": [
+    {
+      "alias": "NativeWadCampaignL73Review",
+      "sha256": "3871b8bb6a2a23f6695187bac5282b70eb173f77c9630840bc64bdddc732b256",
+      "map": "/Game/Maps/L73",
+      "class": 8,
+      "level": 7,
+      "health": 5510,
+      "mana": 5040,
+      "xp": 584882,
+      "successfulCasts": 524,
+      "ownedEffects": "1",
+      "attributes": "59,36,40,32,25,46",
+      "counts": {
+        "800": 5,
+        "801": 12,
+        "805": 1,
+        "362": 6,
+        "370": 1
+      }
+    },
+    {
+      "alias": "NativeWadL73PotionsReview",
+      "sha256": "ca4f7699dcabb68076833e46183b3a8da3ba037b587067a962f10dd149fe3bb1",
+      "map": "/Game/Maps/L73",
+      "class": 8,
+      "level": 7,
+      "health": 2964,
+      "mana": 3855,
+      "xp": 597875,
+      "successfulCasts": 525,
+      "ownedEffects": "1~spell:97,0,15,1,32.533331900835037",
+      "attributes": "59,36,40,32,25,46",
+      "counts": {
+        "800": 5,
+        "801": 12,
+        "805": 3,
+        "362": 6,
+        "370": 1
+      }
+    },
+    {
+      "alias": "NativeWadL73AllPotionsReview",
+      "sha256": "12021c386aa4a49efde35314a4f3d1d5022b0c8bde7c663b96eb13a49bf541cb",
+      "map": "/Game/Maps/L73",
+      "class": 8,
+      "level": 7,
+      "health": 5510,
+      "mana": 4231,
+      "xp": 597875,
+      "successfulCasts": 528,
+      "ownedEffects": "1",
+      "attributes": "59,36,40,32,25,46",
+      "counts": {
+        "800": 5,
+        "801": 12,
+        "805": 4,
+        "362": 6,
+        "370": 1
+      }
+    }
+  ],
+  "lastActualL73Samples": [
+    {
+      "utc": "2026-12-25T00:22:26.503Z",
+      "world_seconds": 301.8666824102402,
+      "next_point": 26,
+      "health": 5510,
+      "mana": 3611,
+      "food": 704,
+      "water": 1048,
+      "poison": 0,
+      "movement_mode": 1,
+      "position": {
+        "x": -3279.8802134426846,
+        "y": -414.4089700688196,
+        "z": 165.1500015127051
+      },
+      "entered_runes": "45",
+      "ready_item": 204,
+      "ready_slot": 4,
+      "inventory_open": false,
+      "owned_rune_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "counts": {
+        "800": 5,
+        "801": 12,
+        "805": 3,
+        "362": 6,
+        "370": 1
+      }
+    },
+    {
+      "utc": "2026-12-25T00:22:28.509Z",
+      "world_seconds": 315.76668313518167,
+      "next_point": 26,
+      "health": 5510,
+      "mana": 3735,
+      "food": 702,
+      "water": 1046,
+      "poison": 0,
+      "movement_mode": 1,
+      "position": {
+        "x": -3279.8802134426846,
+        "y": -414.4089700688196,
+        "z": 165.1500015127051
+      },
+      "entered_runes": "45",
+      "ready_item": 204,
+      "ready_slot": 4,
+      "inventory_open": false,
+      "owned_rune_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "counts": {
+        "800": 5,
+        "801": 12,
+        "805": 3,
+        "362": 6,
+        "370": 1
+      }
+    },
+    {
+      "utc": "2026-12-25T00:22:30.509Z",
+      "world_seconds": 330.0000172108412,
+      "next_point": 26,
+      "health": 5510,
+      "mana": 3921,
+      "food": 699,
+      "water": 1043,
+      "poison": 0,
+      "movement_mode": 1,
+      "position": {
+        "x": -3279.8802134426846,
+        "y": -414.4089700688196,
+        "z": 165.1500015127051
+      },
+      "entered_runes": "45",
+      "ready_item": 204,
+      "ready_slot": 4,
+      "inventory_open": false,
+      "owned_rune_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "counts": {
+        "800": 5,
+        "801": 12,
+        "805": 3,
+        "362": 6,
+        "370": 1
+      }
+    },
+    {
+      "utc": "2026-12-25T00:22:32.513Z",
+      "world_seconds": 344.96668465808034,
+      "next_point": 26,
+      "health": 5510,
+      "mana": 4045,
+      "food": 697,
+      "water": 1041,
+      "poison": 0,
+      "movement_mode": 1,
+      "position": {
+        "x": -3279.8802134426846,
+        "y": -414.4089700688196,
+        "z": 165.1500015127051
+      },
+      "entered_runes": "45",
+      "ready_item": 204,
+      "ready_slot": 4,
+      "inventory_open": false,
+      "owned_rune_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "counts": {
+        "800": 5,
+        "801": 12,
+        "805": 3,
+        "362": 6,
+        "370": 1
+      }
+    },
+    {
+      "utc": "2026-12-25T00:22:34.514Z",
+      "world_seconds": 359.10001872852445,
+      "next_point": 26,
+      "health": 5510,
+      "mana": 4169,
+      "food": 695,
+      "water": 1039,
+      "poison": 0,
+      "movement_mode": 1,
+      "position": {
+        "x": -3279.8802134426846,
+        "y": -414.4089700688196,
+        "z": 165.1500015127051
+      },
+      "entered_runes": "45",
+      "ready_item": 204,
+      "ready_slot": 4,
+      "inventory_open": false,
+      "owned_rune_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "counts": {
+        "800": 5,
+        "801": 12,
+        "805": 3,
+        "362": 6,
+        "370": 1
+      }
+    },
+    {
+      "utc": "2026-12-25T00:22:36.517Z",
+      "world_seconds": 371.63335271552205,
+      "next_point": 42,
+      "health": 5510,
+      "mana": 4293,
+      "food": 693,
+      "water": 1037,
+      "poison": 0,
+      "movement_mode": 1,
+      "position": {
+        "x": -3092.350629806331,
+        "y": -102.01643556938836,
+        "z": 165.1500015127051
+      },
+      "entered_runes": "45",
+      "ready_item": 204,
+      "ready_slot": 4,
+      "inventory_open": false,
+      "owned_rune_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "counts": {
+        "800": 5,
+        "801": 12,
+        "805": 4,
+        "362": 6,
+        "370": 1
+      }
+    },
+    {
+      "utc": "2026-12-25T00:22:38.520Z",
+      "world_seconds": 385.90002012625337,
+      "next_point": 52,
+      "health": 5510,
+      "mana": 4479,
+      "food": 690,
+      "water": 1034,
+      "poison": 0,
+      "movement_mode": 1,
+      "position": {
+        "x": -3267.995373780066,
+        "y": 772.0977440393057,
+        "z": 61.1500006292639
+      },
+      "entered_runes": "45",
+      "ready_item": 204,
+      "ready_slot": 4,
+      "inventory_open": false,
+      "owned_rune_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "counts": {
+        "800": 5,
+        "801": 12,
+        "805": 4,
+        "362": 6,
+        "370": 1
+      }
+    },
+    {
+      "utc": "2026-12-25T00:22:40.522Z",
+      "world_seconds": 398.40002077817917,
+      "next_point": 63,
+      "health": 3669,
+      "mana": 4002,
+      "food": 688,
+      "water": 1032,
+      "poison": 0,
+      "movement_mode": 5,
+      "position": {
+        "x": -4456.369969878963,
+        "y": 1615.1076430094265,
+        "z": 136.23000257146933
+      },
+      "entered_runes": "45",
+      "ready_item": 0,
+      "ready_slot": -1,
+      "inventory_open": false,
+      "owned_rune_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "counts": {
+        "800": 5,
+        "801": 12,
+        "805": 3,
+        "362": 6,
+        "370": 1
+      }
+    },
+    {
+      "utc": "2026-12-25T00:22:42.523Z",
+      "world_seconds": 411.0333547703922,
+      "next_point": 67,
+      "health": 3605,
+      "mana": 3824,
+      "food": 686,
+      "water": 1030,
+      "poison": 0,
+      "movement_mode": 5,
+      "position": {
+        "x": -4612.1644172032065,
+        "y": 1367.237802221947,
+        "z": 140.83483395284983
+      },
+      "entered_runes": "45",
+      "ready_item": 204,
+      "ready_slot": 4,
+      "inventory_open": false,
+      "owned_rune_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "counts": {
+        "800": 5,
+        "801": 7,
+        "805": 3,
+        "362": 6,
+        "370": 1
+      }
+    },
+    {
+      "utc": "2026-12-25T00:22:44.529Z",
+      "world_seconds": 423.7666887678206,
+      "next_point": 76,
+      "health": 3841,
+      "mana": 3646,
+      "food": 684,
+      "water": 1028,
+      "poison": 0,
+      "movement_mode": 5,
+      "position": {
+        "x": -3798.1426980148017,
+        "y": 1347.7597056741852,
+        "z": 58.94807743596993
+      },
+      "entered_runes": "45",
+      "ready_item": 0,
+      "ready_slot": -1,
+      "inventory_open": false,
+      "owned_rune_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "counts": {
+        "800": 5,
+        "801": 3,
+        "805": 3,
+        "362": 6,
+        "370": 1
+      }
+    }
+  ],
+  "collector": {
+    "history": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Shipping-Paladin-20261217-09\\Campaign-progress.jsonl",
+    "snapshots": 1222,
+    "complete": true,
+    "partialReads": 0,
+    "errors": []
+  },
+  "historySha256": "6860fdbfd850c8da8c5b26f712f9e12377c5a224149ba8b5e892ef6be4874942",
+  "oldExpiry03Comparison": {
+    "archivedSource": "ReviewArtifacts\\SinglePlayer-20261217\\EarnedPaladinL73Expiry03\\NativeWadL73AllPotionsReview.sav.gz",
+    "archiveSha256": "d9afcb83944fda8f918ffa9a94610495f13662a2783ef160076bf028cb415c75",
+    "rawBytesIdenticalToCurrentAllPotions": true,
+    "oldRawSha256": "12021c386aa4a49efde35314a4f3d1d5022b0c8bde7c663b96eb13a49bf541cb",
+    "currentRawSha256": "12021c386aa4a49efde35314a4f3d1d5022b0c8bde7c663b96eb13a49bf541cb",
+    "expiryCompletedLog": "[2026.12.24-20.55.53:213][400]LogTemp: Display: Verified L73 flight expires before the rolling boulder lane.",
+    "firstSuccessfulSpiritShieldLog": "[2026.12.24-20.56.02:911][351]LogTemp: Display: Cast Spirit Shield for 1000 mana.",
+    "firstShieldWasAfterExpiry": true,
+    "qualification": "Cold earned replay has different live controller and attack chronology; the prior success did not prove airborne ward renewal."
+  },
+  "prior08Comparison": {
+    "auditSha256": "0ed843ef48729ba665b3add67f26016753e82677e728a834852b36a55f43857c",
+    "lastActualSample": {
+      "utc": "2026-12-24T22:04:45.208Z",
+      "world_seconds": 426.26668889820576,
+      "next_point": 77,
+      "health": 2850,
+      "mana": 3407,
+      "food": 683,
+      "water": 1027,
+      "poison": 0,
+      "movement_mode": 5,
+      "position": {
+        "x": -3818.7719641441586,
+        "y": 1346.0015065353075,
+        "z": 19.0454034402216
+      },
+      "entered_runes": "45",
+      "ready_item": 0,
+      "ready_slot": -1,
+      "inventory_open": false,
+      "owned_rune_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "counts": {
+        "800": 5,
+        "801": 3,
+        "805": 3,
+        "362": 6,
+        "370": 1
+      }
+    }
+  },
+  "observedFacts": [
+    "Current last sample76 is alive, flying, with runes45, empty ready item and remaining healing/mana/flight stock.",
+    "The collector completed all its periodic reads without error, but it does not sample every frame. No point79 pre-defeat sample is present.",
+    "Native reported point79 defeat and independent observer records revived=false. Positive report HP/MP after defeat are not used as live survival evidence."
+  ],
+  "limitations": [
+    "No per-hit damage owner/mask, real-time ward power/duration or per-use healing event ledger was exported by Shipping.",
+    "Object-count decreases do not by themselves distinguish consumption/drop or reconstruct the missing frame interval.",
+    "No claim of a missing rune, depleted stock, failed cast roll sequence, input timing cause, regeneration failure or exact lethal attacker is made."
+  ]
+}
