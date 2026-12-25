@@ -16,6 +16,14 @@ namespace NativeWadCombatPursuitReview
 // never changes actors, geometry, collision, resources or movement permissions.
 AAORIGINAL_API bool BuildWadCombatPursuitPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
     const ANativeWadGuardian& Enemy,TArray<FVector2D>& Out,TConstArrayView<int32> AvoidSectors={},double MinimumSourceFloor=-DBL_MAX);
+// Same bounded source/physical search, requiring the exact pending Walk endpoint.
+AAORIGINAL_API bool BuildWadGroundedWalkPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
+    FVector2D Goal,TArray<FVector2D>& Out,TConstArrayView<int32> AvoidSectors={});
+struct FHitResult;
+// A real low native riser belongs to ordinary CharacterMovement step-up,
+// provided the source and full capsule corridor across it are also valid.
+AAORIGINAL_API bool WadReviewCanWalkOverNativeStep(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
+    const FHitResult& Obstacle,FVector2D Goal);
 
 class ANativeWadPickup;
 AAORIGINAL_API bool BuildWadPickupApproachPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,

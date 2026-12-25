@@ -2309,3 +2309,53 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-25 - L74 post-fight QA backtrack replaced with existing CrossDoor behavior. Actual imported door 111 tests pass from both finish sides; Editor95 and Shipping95 compile and all 441 native regressions pass. EarnedPaladinL74Door01 independently accepted continuous L74/L73/L72 and normal Town5 reward: objective 918 collected/fired/consumed, 7500 copper, zero quest XP, final HP 4550 wallet 9746. All original saves unchanged, 551 exact-byte archives. This is scoped earned replay, not fresh campaign acceptance. Freeze RC22 next.
 
 2026-12-25 - RC22 frozen at ea99a47a: build/cook/archive/installer passed, all 33 payload hashes verified, installer 421293467 bytes SHA256 20e4741897841713b311859cf6cddeaa01df0f9e6a6829b345add244db3a766c. Post-build Editor96 all 441 native regressions pass, exact 434 source files unchanged. Fresh Paladin13 started; Priest14, final reloads, isolated installer smoke/uninstall and human review remain pending. Normal visible launcher prepared but not launched.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-13: 2 unique maps / 2 visits, last L301, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-13: 4 unique maps / 4 visits, last L31, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-13: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-13: 7 unique maps / 7 visits, last L20, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-13: 8 unique maps / 8 visits, last L60, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-13: 8 unique maps / 10 visits, last L20, 2 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-13: 8 unique maps / 13 visits, last L20, 3 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-13: 8 unique maps / 14 visits, last L60, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-13: 11 unique maps / 17 visits, last L34, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-13: 14 unique maps / 20 visits, last L153, 5 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-13: 18 unique maps / 24 visits, last L12, 5 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-13: 19 unique maps / 25 visits, last L51, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-13: 21 unique maps / 27 visits, last L41, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-13: 22 unique maps / 28 visits, last L44, 6 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Paladin-20261217-13: 24 unique maps / 30 visits, last L73, 7 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-14: 4 unique maps / 4 visits, last L31, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-14: 5 unique maps / 5 visits, last L22, 0 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-14: 8 unique maps / 8 visits, last L60, 1 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - RC22 fresh Paladin13 passed L12, L44 and repaired L74, then stopped alive at L73 step 80 against a static corner after its flight-expiry wait. 24 maps, quests 0-4 returned, zero defeats. FailureSummary and 106 gzip archives preserve all 58 profile files, all 434 sources and post-build modules unchanged. FlightEnded retained SPACE and residual XY drift; QA input cleanup and bounded checked stair rejoin are in progress. Priest14 is auditing RC22 independently while source diagnosis proceeds. No final fresh-pair acceptance or installer acceptance claimed.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-14: 8 unique maps / 13 visits, last L20, 3 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-14: 11 unique maps / 17 visits, last L34, 4 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Fresh Shipping campaign Loop13-Shipping-Priest-20261217-14: 16 unique maps / 22 visits, last L75, 5 successful returns, 0 observed defeats. Whole campaign acceptance requires final native and observer completion.
+
+2026-12-25 - Independent RC22 Priest14 audit completed quests 0-3, then stopped alive at L51 Walk 30 during retrace, 19 maps and zero defeats. FailureSummary and 93 exact-byte archives preserve all 45 profile files. Actual open door 81 is not the obstruction: normal combat movement crossed the source 192-unit ledge into sector 143 floor 0, leaving an unreachable upper breadcrumb. Existing full-capsule combat edge/drift safety is being admitted to the L51 named Walk encounter. Both earned L51-Priest and L73-Paladin chapter verifiers are prepared; neither is accepted yet. No native job remains running at this moment.
+
+2026-12-25 - Editor99 and Shipping99 compiled; all 443 native regressions passed. EarnedPriestL51Retrace02 independently accepted all four maps and normal Town4 reward (3500 copper / 200000 XP), final HP 4093 wallet 5266, all originals unchanged. L51Retrace01 was a preserved startup-only mode-allowlist failure. EarnedPaladinL73Landing01 held the correct landing after input cleanup but failed at the next walk: recovery incorrectly treated an eight-unit native riser as a wall and the full goal lay outside its bounded search domain. The low-step admission refinement is built as Editor101, now running all 443 tests; original wall recovery and waypoint remain unchanged. Source99 failed replay/profiles/modules and prior Priest acceptance are preserved.
+
+2026-12-25 - Editor101 and Shipping101 builds pass, all 443 native tests pass across exact 435 sources. Both same-source/module earned chapter proofs now accepted: PaladinL73Landing02 completes L73/L72, normal wand use/consumption and Town5 for 7500 copper, final HP 4583 wallet 9746; PriestL51Retrace03 completes L51/L52/L41/L44 and Town4 for 3500 copper plus 200000 XP, final HP 4093 wallet 5266. Originals unchanged, 555 and 530 exact-byte archives respectively. Prior failed fresh campaigns/replays remain failed. Freeze RC23 then fresh Paladin14/Priest15, reloads and isolated installer; no human acceptance/publication inferred.

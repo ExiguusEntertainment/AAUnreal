@@ -1,0 +1,1234 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "nativeSemanticFailure": true,
+  "crashObserved": false,
+  "defeatObserved": false,
+  "scope": "Actual fresh-profile RC22 Priest14 audit failed alive on L51 point30: campaign Walk retrace made no progress for ten seconds. Quests0-3 returned successfully, 19 unique source maps, zero observed defeats. Process exit0 is not campaign acceptance; no retry, grant, earned replay, installer or publication acceptance.",
+  "failure": "campaign Walk retrace made no progress for ten seconds",
+  "map": "L51",
+  "routePoint": 30,
+  "action": "Walk retrace",
+  "actualReportedHealth": 2260,
+  "actualReportedMaxHealth": 4380,
+  "actualReportedMana": 2785,
+  "actualReportedPosition": {
+    "x": -942.1001620694205,
+    "y": 1002.989400140333,
+    "z": 29.149999646062355
+  },
+  "successfulReturns": [
+    0,
+    1,
+    1,
+    1,
+    2,
+    3
+  ],
+  "successfulDistinctQuests": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "uniqueMaps": [
+    10,
+    12,
+    20,
+    22,
+    25,
+    30,
+    31,
+    34,
+    51,
+    60,
+    64,
+    65,
+    75,
+    151,
+    152,
+    153,
+    231,
+    301,
+    531
+  ],
+  "uniqueMapCount": 19,
+  "observedDefeats": [],
+  "observedDefeatCount": 0,
+  "processExit": {
+    "phase": "Campaign",
+    "processId": 42524,
+    "finishedUtc": "2026-12-25T20:21:18.1930426Z",
+    "observedExitCode": 0,
+    "timedOut": false,
+    "forcedStop": false,
+    "semanticAcceptancePending": true,
+    "progressCollection": {
+      "history": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\Loop13-Shipping-Priest-20261217-14\\Campaign-progress.jsonl",
+      "snapshots": 204,
+      "complete": true,
+      "partialReads": 0,
+      "errors": []
+    }
+  },
+  "sourceCommit": "ea99a47a18c80fa98d51515e59a123ded970223e",
+  "actualExecutableSha256": "a7dd0e4f80c03cffd6ce35248aa92c3d35503ddebb1668c5c610ee20f364fc79",
+  "packageHashesVerified": [
+    {
+      "path": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC22\\Package-v0.04\\Windows\\UnrealAA\\Content\\Paks\\global.ucas",
+      "bytes": 2559584,
+      "sha256": "95480d0f13974b2e4c9703d491b7b1e8f76407a32c13254162fd7889efb0d051"
+    },
+    {
+      "path": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC22\\Package-v0.04\\Windows\\UnrealAA\\Content\\Paks\\global.utoc",
+      "bytes": 674,
+      "sha256": "75295704503c7e88f2ce8c8c36dc8f76078518d0ba270d0eee2621e706bf55f4"
+    },
+    {
+      "path": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC22\\Package-v0.04\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.pak",
+      "bytes": 11510310,
+      "sha256": "ecfb132eb89b598047f363e1e3bf15dee75a87e8b009807d4ff2bc273c2c1395"
+    },
+    {
+      "path": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC22\\Package-v0.04\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.ucas",
+      "bytes": 363893648,
+      "sha256": "6c002106828178a14538617ee30c3730aac21ce1fe91bb673aa87e6b28439504"
+    },
+    {
+      "path": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC22\\Package-v0.04\\Windows\\UnrealAA\\Content\\Paks\\UnrealAA-Windows.utoc",
+      "bytes": 2606260,
+      "sha256": "05df65d5fdba67dbf05a6819ddecc178001a100826e2ee0eda2c026fd195aafd"
+    }
+  ],
+  "sourceBinding": {
+    "frozenBuildSnapshotSha256": "f03b3aadcbe4a5e1542f296bc481d5a42f1f263317f46e2728e04ca93561e24e",
+    "snapshotSourceFileCount": 434,
+    "exactConsumedSourceArchive": "ActualConsumedEditor95-Source.tar.gz",
+    "sourceArchiveLineageAcceptanceSha256": "a92f13b8dbb4967ec360ef31e2601bcf38aa5cd70736ab7907b458e1f1d032cf",
+    "actualIntegratedShippingModulePreservedAs": "ActualConsumedShipping.exe.gz",
+    "qualification": "Exact source bytes recovered from immutable EarnedPaladinL74Door01 archives and matched all434 chosen build snapshot hashes. BuildResult and full PayloadVerification bind unchanged source/package commit; frozen post96 snapshot has identical source hashes and its separate module bytes are preserved. No Git command/current edited source is used. Shipping code is integrated into archived actual executable.",
+    "postBuildSnapshotSha256": "b96832c3299896d0afce1c08bb76a70144f4809a0f72edcb715599f90156473e",
+    "frozenPost96ModuleHashes": {
+      "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll": "8761af6513dd893bc4195318bb8903b0dde72dbd3aeee15d124fa0e4abb3f9bf",
+      "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll": "d5ab8e8ddec1134601ed83755b593b5e6286687dd84df17b12dedb0d3a98608f"
+    }
+  },
+  "preservedProfileFileCount": 45,
+  "allProfileFilesBeforeAfterHashMatched": true,
+  "profileBeforeAfterHashes": {
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/Config/CrashReportClient/UECC-Windows-361CB68A417629671CFFFCA9D84D7FED/CrashReportClient.ini": "ce69d7e7bbd1a64729bd4d5724f3c1efc47c6c3d555da9d2c6ad741eddc3d893",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/Config/Windows/GameUserSettings.ini": "f49eb88a87e731cf9d9f29cd7863293ed56807961c70247b1047e7b6726308e7",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/LogicalCampaignViewport.json": "8a7e4ad7828e7fff80cc225d1929f1f25e16aeb3ce612ca8bdf8108c0bc44241",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ReviewDamage.jsonl": "9bd786c28a21444353b2ab6c4cc962ccb858ce89bae4af35bd9dff80b831ea33",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignFailureReview.sav": "20ae2154ec0ef21d2a1f0cfa0261ee420cbfa376d99a72087d6a589c5d829800",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL10Review.sav": "985dfc9a2e1d2a6074467e4e40d421a62315a9c59ec946b841ece9435491764e",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL12Review.sav": "3ad9ff102fe1b2cc1f4f40638f38fa88c49c5478dbabfbe2386f0dc1549e63f6",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL151Review.sav": "d9222aa6df63c991df39daf081097f3bd33beb0f9ff721e9f57480910c29381e",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL152Review.sav": "4bbc88f8a02692a925e7c73cb7bfb2abb2beb4d4abd341dcd6591d1bf80e7453",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL153Review.sav": "2490d509bde9c3707435bf4e6dce88902382009b6d3c6733dc3ea2e362f744a3",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL20RestedReview.sav": "ab8887e4f2cb041e0c8b4931d9fa014c34f22a1d83e1fd251bff335b2661f93a",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL20ReturnReview.sav": "f9df8314dd4a333bfcfe56e3350c8c590238aec3d833f88acc095a4cc6e0b5da",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL20Review.sav": "5c769ef13a46bb4ac3de22de6764c7f604b52390c932ebd2493f8a6eaade5561",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL231Review.sav": "cba6db8009d7298994a3a7399246ddc9905a5ec9a517cc20b9ed9b64e36932d3",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL25Review.sav": "5cd66fa6a514d17feb19a4e8ff38dfbafbcee1a06e31bf5d3bc8c97b0a069ad0",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL34ReturnReview.sav": "5b480a5e70508e16fabfa4f016be271484fff3a3aa106a2cff6d37f3ada464d3",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL34Review.sav": "ca0b37aa265270e8e13ba067cc6ebf48bb6eb80a6e71ad7d3a22cc0c0176c87b",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL51Review.sav": "ba52393efd188706fad6a515fbd00461bb4f8bd8ec99fe979073d3c2e7990011",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL60ReadyReview.sav": "1810bf445a24054ae01b7d6fa8b9e6ba712d92c6fedd797d6777b3c076dd1362",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL60Review.sav": "80a2bc732bcbaaeafa4f1ad0c0fbc4b73e73f128613fdec3dc28ec48e63cf842",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL64RestedReview.sav": "ccf7289c44dc2f7ff52ac372f9cdbe460ec60c56b590f02350181f4ab476a07d",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL64Review.sav": "5026b664bddc450aefeb9f8ce7c1ba6f8ee01d165f332be803916eeac3a587d7",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL65Review.sav": "26526d2bbdf3bb39bff2f37717aaf74783bb196be11e4abe39ad38e2def26708",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL75Review.sav": "1900a151f2e31bce8f9c66a674e79ffcec1f8f7fafb2109da10f16d6d54c4c37",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignTown0Review.sav": "4a8b5acafcb3906ca8beed98d29e3b4f001824a6c123317f8557da54c53ef23e",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignTown1Review.sav": "d798daf7f411b71afcd3d64402e3716c20b6fece775ddfeb17d811e3b4e734dc",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignTown2Review.sav": "ea6d5d76389c770828233fd0157cd7bfd981c7582ba35f20b63034584445cba7",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignTown3Review.sav": "17e145f18fc9da528295d2311d64f0eee91529fd7767d9a213d14d2269dc414a",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCharacter0.sav": "20ae2154ec0ef21d2a1f0cfa0261ee420cbfa376d99a72087d6a589c5d829800",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCharacterRoster.sav": "ae25cf90008635733f232bbc8b8c557c8d23dd6b1533f6cf9b712f3354749dd1",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCheckpointReview.sav": "470fea2867cd7d72b167f77ed59e39f026e755b11248a85933d96dfca2b00fb3",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadDoorReview.sav": "3c1279dd9587785e7e35a79b08e245d8ab6024d8799d2003337e2be52ea65130",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadFreshCampaignTown0.sav": "74964f9ad4a71fe56a6cc8bcbac55ce2a82b5de8cb1bd7b0aa1ad26ee64521dc",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadL34CornerApproachReview.sav": "0a300e66a9407109912de699d0c99dd621621d700367f0d20bc6af4c668d2624",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadNamedL22JournalReview.sav": "e34eec989a6abafb5d048871c076db8925f8facb1c847fd28d36102f374eec63",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadNamedL22Review.sav": "bb5a1c49e186222cbfb754c1eb554b988e697b85b63ca484a658562e4458b53e",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadNamedL31Review.sav": "09a200d148d6f2aba33367127d32798cd4531a7d6b3a5ab7c425c0055f24d4ab",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadNamedL531Review.sav": "90a855323539180d70e7747918eb62f8e57c41eb904dc553b0099e2199d6508c",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/Campaign-preparation.json": "c11246f2676cbcb0e7d3cc8319087ce5c64bc3be8e7052e74fe7d3a725dabb90",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/GateObservation.json": "e352b53e5fd3a2e349711bb7495d50409947ed30bc5fb7669fb088e55e53f4a8",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/L12-focus.json": "a608a009e4d3e8c489fd990c1e1aa211b131c66532788a8a80c880beb6ff163b",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/Loop13-campaign-state.json": "1e04cdcf6c474f43e607d14fbe325f5540528d0b1932f5cb5f3e5610c8c6d514",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/OptionalDetours.json": "96420690e0b162b89c0036ca1c0c8cc3832e282f1a7a6bd0fee82dd7ef21877e",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/ReviewProgress.json": "6754242c935f53c1281e0a24a6e655f0670ee780b5ebc4008e1290e3226fe84f",
+    "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal.json": "3a7e6e8154922784c3077fa4ffa057092036b4c29dd62a8a80f4fc96b666cdff"
+  },
+  "preservedSaveAliases": [
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignFailureReview.sav",
+      "sha256": "20ae2154ec0ef21d2a1f0cfa0261ee420cbfa376d99a72087d6a589c5d829800",
+      "bytes": 2167945
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL10Review.sav",
+      "sha256": "985dfc9a2e1d2a6074467e4e40d421a62315a9c59ec946b841ece9435491764e",
+      "bytes": 1705224
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL12Review.sav",
+      "sha256": "3ad9ff102fe1b2cc1f4f40638f38fa88c49c5478dbabfbe2386f0dc1549e63f6",
+      "bytes": 1784036
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL151Review.sav",
+      "sha256": "d9222aa6df63c991df39daf081097f3bd33beb0f9ff721e9f57480910c29381e",
+      "bytes": 1021174
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL152Review.sav",
+      "sha256": "4bbc88f8a02692a925e7c73cb7bfb2abb2beb4d4abd341dcd6591d1bf80e7453",
+      "bytes": 1067149
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL153Review.sav",
+      "sha256": "2490d509bde9c3707435bf4e6dce88902382009b6d3c6733dc3ea2e362f744a3",
+      "bytes": 1120917
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL20RestedReview.sav",
+      "sha256": "ab8887e4f2cb041e0c8b4931d9fa014c34f22a1d83e1fd251bff335b2661f93a",
+      "bytes": 682215
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL20ReturnReview.sav",
+      "sha256": "f9df8314dd4a333bfcfe56e3350c8c590238aec3d833f88acc095a4cc6e0b5da",
+      "bytes": 685582
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL20Review.sav",
+      "sha256": "5c769ef13a46bb4ac3de22de6764c7f604b52390c932ebd2493f8a6eaade5561",
+      "bytes": 682177
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL231Review.sav",
+      "sha256": "cba6db8009d7298994a3a7399246ddc9905a5ec9a517cc20b9ed9b64e36932d3",
+      "bytes": 1548921
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL25Review.sav",
+      "sha256": "5cd66fa6a514d17feb19a4e8ff38dfbafbcee1a06e31bf5d3bc8c97b0a069ad0",
+      "bytes": 643388
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL34ReturnReview.sav",
+      "sha256": "5b480a5e70508e16fabfa4f016be271484fff3a3aa106a2cff6d37f3ada464d3",
+      "bytes": 977404
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL34Review.sav",
+      "sha256": "ca0b37aa265270e8e13ba067cc6ebf48bb6eb80a6e71ad7d3a22cc0c0176c87b",
+      "bytes": 974337
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL51Review.sav",
+      "sha256": "ba52393efd188706fad6a515fbd00461bb4f8bd8ec99fe979073d3c2e7990011",
+      "bytes": 2165865
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL60ReadyReview.sav",
+      "sha256": "1810bf445a24054ae01b7d6fa8b9e6ba712d92c6fedd797d6777b3c076dd1362",
+      "bytes": 746038
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL60Review.sav",
+      "sha256": "80a2bc732bcbaaeafa4f1ad0c0fbc4b73e73f128613fdec3dc28ec48e63cf842",
+      "bytes": 746038
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL64RestedReview.sav",
+      "sha256": "ccf7289c44dc2f7ff52ac372f9cdbe460ec60c56b590f02350181f4ab476a07d",
+      "bytes": 822286
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL64Review.sav",
+      "sha256": "5026b664bddc450aefeb9f8ce7c1ba6f8ee01d165f332be803916eeac3a587d7",
+      "bytes": 822253
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL65Review.sav",
+      "sha256": "26526d2bbdf3bb39bff2f37717aaf74783bb196be11e4abe39ad38e2def26708",
+      "bytes": 894177
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL75Review.sav",
+      "sha256": "1900a151f2e31bce8f9c66a674e79ffcec1f8f7fafb2109da10f16d6d54c4c37",
+      "bytes": 1629832
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignTown0Review.sav",
+      "sha256": "4a8b5acafcb3906ca8beed98d29e3b4f001824a6c123317f8557da54c53ef23e",
+      "bytes": 236514
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignTown1Review.sav",
+      "sha256": "d798daf7f411b71afcd3d64402e3716c20b6fece775ddfeb17d811e3b4e734dc",
+      "bytes": 376158
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignTown2Review.sav",
+      "sha256": "ea6d5d76389c770828233fd0157cd7bfd981c7582ba35f20b63034584445cba7",
+      "bytes": 747276
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignTown3Review.sav",
+      "sha256": "17e145f18fc9da528295d2311d64f0eee91529fd7767d9a213d14d2269dc414a",
+      "bytes": 1048470
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCharacter0.sav",
+      "sha256": "20ae2154ec0ef21d2a1f0cfa0261ee420cbfa376d99a72087d6a589c5d829800",
+      "bytes": 2167945
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCharacterRoster.sav",
+      "sha256": "ae25cf90008635733f232bbc8b8c557c8d23dd6b1533f6cf9b712f3354749dd1",
+      "bytes": 2965
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCheckpointReview.sav",
+      "sha256": "470fea2867cd7d72b167f77ed59e39f026e755b11248a85933d96dfca2b00fb3",
+      "bytes": 66527
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadDoorReview.sav",
+      "sha256": "3c1279dd9587785e7e35a79b08e245d8ab6024d8799d2003337e2be52ea65130",
+      "bytes": 177407
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadFreshCampaignTown0.sav",
+      "sha256": "74964f9ad4a71fe56a6cc8bcbac55ce2a82b5de8cb1bd7b0aa1ad26ee64521dc",
+      "bytes": 236556
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadL34CornerApproachReview.sav",
+      "sha256": "0a300e66a9407109912de699d0c99dd621621d700367f0d20bc6af4c668d2624",
+      "bytes": 977069
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadNamedL22JournalReview.sav",
+      "sha256": "e34eec989a6abafb5d048871c076db8925f8facb1c847fd28d36102f374eec63",
+      "bytes": 237315
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadNamedL22Review.sav",
+      "sha256": "bb5a1c49e186222cbfb754c1eb554b988e697b85b63ca484a658562e4458b53e",
+      "bytes": 229885
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadNamedL31Review.sav",
+      "sha256": "09a200d148d6f2aba33367127d32798cd4531a7d6b3a5ab7c425c0055f24d4ab",
+      "bytes": 177015
+    },
+    {
+      "path": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadNamedL531Review.sav",
+      "sha256": "90a855323539180d70e7747918eb62f8e57c41eb904dc553b0099e2199d6508c",
+      "bytes": 127604
+    }
+  ],
+  "rawNativeOutputCopies": [
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/LogicalCampaignViewport.json",
+      "copy": "LogicalCampaignViewport.json",
+      "sha256": "8a7e4ad7828e7fff80cc225d1929f1f25e16aeb3ce612ca8bdf8108c0bc44241",
+      "bytes": 234
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ReviewDamage.jsonl",
+      "copy": "ReviewDamage.jsonl",
+      "sha256": "9bd786c28a21444353b2ab6c4cc962ccb858ce89bae4af35bd9dff80b831ea33",
+      "bytes": 1481891
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/Campaign-preparation.json",
+      "copy": "Campaign-preparation.json",
+      "sha256": "c11246f2676cbcb0e7d3cc8319087ce5c64bc3be8e7052e74fe7d3a725dabb90",
+      "bytes": 9636
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/GateObservation.json",
+      "copy": "GateObservation.json",
+      "sha256": "e352b53e5fd3a2e349711bb7495d50409947ed30bc5fb7669fb088e55e53f4a8",
+      "bytes": 703
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/L12-focus.json",
+      "copy": "L12-focus.json",
+      "sha256": "a608a009e4d3e8c489fd990c1e1aa211b131c66532788a8a80c880beb6ff163b",
+      "bytes": 591
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/Loop13-campaign-state.json",
+      "copy": "Loop13-campaign-state.json",
+      "sha256": "1e04cdcf6c474f43e607d14fbe325f5540528d0b1932f5cb5f3e5610c8c6d514",
+      "bytes": 343854
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/OptionalDetours.json",
+      "copy": "OptionalDetours.json",
+      "sha256": "96420690e0b162b89c0036ca1c0c8cc3832e282f1a7a6bd0fee82dd7ef21877e",
+      "bytes": 263
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/ReviewProgress.json",
+      "copy": "ReviewProgress.json",
+      "sha256": "6754242c935f53c1281e0a24a6e655f0670ee780b5ebc4008e1290e3226fe84f",
+      "bytes": 1826
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal.json",
+      "copy": "ShippingRehearsal.json",
+      "sha256": "3a7e6e8154922784c3077fa4ffa057092036b4c29dd62a8a80f4fc96b666cdff",
+      "bytes": 20446
+    }
+  ],
+  "lastPeriodicSample": {
+    "schema": 1,
+    "scope": "Opt-in review telemetry only; no screenshot, rendered completion, grants, reset or automatic resume claim.",
+    "utc": "2026-12-25T20:21:15.337Z",
+    "map": "L51",
+    "context": "L51|0|6|9|20|51",
+    "real_monotonic_seconds": 17361494.0490904,
+    "world_seconds": 108.83333900943398,
+    "seconds_without_progress": 0,
+    "position": {
+      "x": -918.5136265262806,
+      "y": 1647.1260899392887,
+      "z": 29.09615535292707
+    },
+    "velocity": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "pending_input": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "last_input": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "actor_yaw": -96.72286299232162,
+    "health": 3995,
+    "mana": 5526,
+    "max_health": 4380,
+    "max_mana": 6220,
+    "food": 934,
+    "water": 1718,
+    "poison": 0,
+    "level": 6,
+    "xp": 313816,
+    "class": 4,
+    "defeated": false,
+    "inventory_open": false,
+    "paralyzed": false,
+    "stage": 0,
+    "named_stage": 6,
+    "river_stage": 9,
+    "next_point": 20,
+    "campaign_route_map": 51,
+    "named_combat_returning": false,
+    "named_combat_trail_count": 0,
+    "walking": false,
+    "backing": false,
+    "strafe": 0,
+    "held_key": "None",
+    "movement_mode": 1,
+    "grounded": true,
+    "control_yaw": -96.72286299232154,
+    "key_w": false,
+    "key_a": false,
+    "key_s": false,
+    "key_d": false,
+    "key_attack": false,
+    "has_named_combat_target": false,
+    "ready_slot": 6,
+    "ready_item": 201,
+    "mouse_hand_slot": -1,
+    "inventory_types": [
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      201,
+      701,
+      702,
+      702,
+      703,
+      249,
+      248,
+      245,
+      244,
+      200,
+      243,
+      315,
+      316,
+      316,
+      362,
+      316,
+      362,
+      362,
+      362,
+      362,
+      362,
+      362,
+      370,
+      800,
+      800,
+      800,
+      800,
+      805,
+      805,
+      801,
+      317,
+      801,
+      801,
+      801,
+      801,
+      801,
+      801,
+      801,
+      801,
+      801,
+      801,
+      801,
+      801,
+      801,
+      801,
+      801,
+      801,
+      801
+    ],
+    "owned_rune_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "entered_runes": "25",
+    "stall_checkpoint_attempts": []
+  },
+  "periodicCollectionQualification": "204 clean periodic records are not a frame-by-frame timeline. Last periodic sample still reports L51 point20 HP3995/MP5526, preceding the distinct final native L51 point30 HP2260/MP2785 failure; neither position nor point is conflated. Neither records a defeat.",
+  "damageJournal": {
+    "rows": 1111,
+    "eventCounts": {
+      "typed_damage": 666,
+      "encounter_health": 445
+    },
+    "defeatEntries": 0,
+    "typedAndRawStagesMustNotBeSummed": true,
+    "ownerAttribution": "unknown"
+  },
+  "nativeTextLogAvailable": false,
+  "nativeLogQualification": "Exact available native Shipping report, observer, damage journal, periodic history and stdout/stderr are preserved. An absent declared Shipping abslog is not fabricated.",
+  "installerLaunched": false,
+  "published": false,
+  "causeQualification": "Actual native outcome establishes an alive L51 Walk retrace no-progress failure; no geometry/controller cause or later fix is certified by this outcome archive.",
+  "files": [
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/Config/CrashReportClient/UECC-Windows-361CB68A417629671CFFFCA9D84D7FED/CrashReportClient.ini",
+      "archive": "Profile-Saved__Config__CrashReportClient__UECC-Windows-361CB68A417629671CFFFCA9D84D7FED__CrashReportClient.ini.gz",
+      "bytes": 239,
+      "sha256": "ce69d7e7bbd1a64729bd4d5724f3c1efc47c6c3d555da9d2c6ad741eddc3d893",
+      "archiveSha256": "30fcd99783793f05dd533e4061f94a798980688eba914aa320bc32e79135258b"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/Config/Windows/GameUserSettings.ini",
+      "archive": "Profile-Saved__Config__Windows__GameUserSettings.ini.gz",
+      "bytes": 1118,
+      "sha256": "f49eb88a87e731cf9d9f29cd7863293ed56807961c70247b1047e7b6726308e7",
+      "archiveSha256": "db390b12a92117b402fed67de7fb2343066a7199f1a8e8699358ca2acebffec4"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/LogicalCampaignViewport.json",
+      "archive": "Profile-Saved__LogicalCampaignViewport.json.gz",
+      "bytes": 234,
+      "sha256": "8a7e4ad7828e7fff80cc225d1929f1f25e16aeb3ce612ca8bdf8108c0bc44241",
+      "archiveSha256": "6753932aa55b669973e4c430bbc7c22da15439a17f2314a9245fee67eb8e7a01"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ReviewDamage.jsonl",
+      "archive": "Profile-Saved__ReviewDamage.jsonl.gz",
+      "bytes": 1481891,
+      "sha256": "9bd786c28a21444353b2ab6c4cc962ccb858ce89bae4af35bd9dff80b831ea33",
+      "archiveSha256": "f8d28abff43d07f8417102114d5d3bf25328639834c5214d0dcfe93dd889827b"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignFailureReview.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignFailureReview.sav.gz",
+      "bytes": 2167945,
+      "sha256": "20ae2154ec0ef21d2a1f0cfa0261ee420cbfa376d99a72087d6a589c5d829800",
+      "archiveSha256": "81c08e699959be3b8ef04320b200f582693c466fca0e0d6101f8f8d1079efea8"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL10Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL10Review.sav.gz",
+      "bytes": 1705224,
+      "sha256": "985dfc9a2e1d2a6074467e4e40d421a62315a9c59ec946b841ece9435491764e",
+      "archiveSha256": "9ce1bbd0092ec279a303641beb703e1c5bf9b9abee611de85ccaaee64907e878"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL12Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL12Review.sav.gz",
+      "bytes": 1784036,
+      "sha256": "3ad9ff102fe1b2cc1f4f40638f38fa88c49c5478dbabfbe2386f0dc1549e63f6",
+      "archiveSha256": "43eb063da3e4570dd22c949e97f26127948aefc0e2d0e7d5a1625c2d404b8bf3"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL151Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL151Review.sav.gz",
+      "bytes": 1021174,
+      "sha256": "d9222aa6df63c991df39daf081097f3bd33beb0f9ff721e9f57480910c29381e",
+      "archiveSha256": "43776b63b0b5db0e1d15eabf920a827c6f1a632b1fa8d694c635cf774a7f32dc"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL152Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL152Review.sav.gz",
+      "bytes": 1067149,
+      "sha256": "4bbc88f8a02692a925e7c73cb7bfb2abb2beb4d4abd341dcd6591d1bf80e7453",
+      "archiveSha256": "18988d8315e4f4c6e6d800361516ba9269b5a903db149701e934511ff8f698f1"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL153Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL153Review.sav.gz",
+      "bytes": 1120917,
+      "sha256": "2490d509bde9c3707435bf4e6dce88902382009b6d3c6733dc3ea2e362f744a3",
+      "archiveSha256": "caa47aeb04bce5c7bacfa668e4d6a0746bb938d15f883fe32c6268a0164fb445"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL20RestedReview.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL20RestedReview.sav.gz",
+      "bytes": 682215,
+      "sha256": "ab8887e4f2cb041e0c8b4931d9fa014c34f22a1d83e1fd251bff335b2661f93a",
+      "archiveSha256": "958d715a54e7f4049a394400c849a6b79f17ae6f202c9a92acd88cf06c8d6f33"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL20ReturnReview.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL20ReturnReview.sav.gz",
+      "bytes": 685582,
+      "sha256": "f9df8314dd4a333bfcfe56e3350c8c590238aec3d833f88acc095a4cc6e0b5da",
+      "archiveSha256": "27a8e713e7d9eed00986613a222436d3f10680c917195d722c455f35093f739f"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL20Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL20Review.sav.gz",
+      "bytes": 682177,
+      "sha256": "5c769ef13a46bb4ac3de22de6764c7f604b52390c932ebd2493f8a6eaade5561",
+      "archiveSha256": "3ed9b921f1cc32147d1c51015bb5286b79ea602959f09c3554806ac4d6343637"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL231Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL231Review.sav.gz",
+      "bytes": 1548921,
+      "sha256": "cba6db8009d7298994a3a7399246ddc9905a5ec9a517cc20b9ed9b64e36932d3",
+      "archiveSha256": "3fad63c2429d836efa8bf7d810f27f18b9dabdf6f0483e7005c9ca23c92df115"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL25Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL25Review.sav.gz",
+      "bytes": 643388,
+      "sha256": "5cd66fa6a514d17feb19a4e8ff38dfbafbcee1a06e31bf5d3bc8c97b0a069ad0",
+      "archiveSha256": "898fc302a0a0f1dcb5022ed962bd97e576577e9495c897dfba4fbfc091f9313a"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL34ReturnReview.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL34ReturnReview.sav.gz",
+      "bytes": 977404,
+      "sha256": "5b480a5e70508e16fabfa4f016be271484fff3a3aa106a2cff6d37f3ada464d3",
+      "archiveSha256": "81bf6da0771d975608bf2789c491ad6d8ee9e19ef495f5181052d75f53dc11f5"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL34Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL34Review.sav.gz",
+      "bytes": 974337,
+      "sha256": "ca0b37aa265270e8e13ba067cc6ebf48bb6eb80a6e71ad7d3a22cc0c0176c87b",
+      "archiveSha256": "ec8ff8cf39ed84a56da60005181655203cb006c2257512eef16a429fb776a2d3"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL51Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL51Review.sav.gz",
+      "bytes": 2165865,
+      "sha256": "ba52393efd188706fad6a515fbd00461bb4f8bd8ec99fe979073d3c2e7990011",
+      "archiveSha256": "b090bedc1e756d170bc9bca50e01db359e8c4c9b9191a7f99221dd3405e82729"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL60ReadyReview.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL60ReadyReview.sav.gz",
+      "bytes": 746038,
+      "sha256": "1810bf445a24054ae01b7d6fa8b9e6ba712d92c6fedd797d6777b3c076dd1362",
+      "archiveSha256": "f9580add35de11aaaedaf1504ce5185edd7abbb1d6fc08a0f792c31c44288e95"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL60Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL60Review.sav.gz",
+      "bytes": 746038,
+      "sha256": "80a2bc732bcbaaeafa4f1ad0c0fbc4b73e73f128613fdec3dc28ec48e63cf842",
+      "archiveSha256": "851e4fae1d2c5844e478d6c08b3bc79cdd514420cc4ab4467fb3e34e3d070759"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL64RestedReview.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL64RestedReview.sav.gz",
+      "bytes": 822286,
+      "sha256": "ccf7289c44dc2f7ff52ac372f9cdbe460ec60c56b590f02350181f4ab476a07d",
+      "archiveSha256": "9b16e7b68f825aa5ccda272a2ecabd89e6d380f6bbfab8fead2a0f6a75e10ae6"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL64Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL64Review.sav.gz",
+      "bytes": 822253,
+      "sha256": "5026b664bddc450aefeb9f8ce7c1ba6f8ee01d165f332be803916eeac3a587d7",
+      "archiveSha256": "a62430ae649902a18ad31102c983688d447f571d59a47f8fb489d79823ebd353"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL65Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL65Review.sav.gz",
+      "bytes": 894177,
+      "sha256": "26526d2bbdf3bb39bff2f37717aaf74783bb196be11e4abe39ad38e2def26708",
+      "archiveSha256": "4eeb8c82c35eef292225a26cdb389fe44e5c7404a1c9a57962b968c39b11139f"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignL75Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignL75Review.sav.gz",
+      "bytes": 1629832,
+      "sha256": "1900a151f2e31bce8f9c66a674e79ffcec1f8f7fafb2109da10f16d6d54c4c37",
+      "archiveSha256": "e377147ec2dcead0b86550851a64d8ddc13672db88bd61b268f8024fe60c219b"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignTown0Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignTown0Review.sav.gz",
+      "bytes": 236514,
+      "sha256": "4a8b5acafcb3906ca8beed98d29e3b4f001824a6c123317f8557da54c53ef23e",
+      "archiveSha256": "f4a5fb737de94a0944a548842697bae239ad28db28cb71ce9ed28e59e11cfcc1"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignTown1Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignTown1Review.sav.gz",
+      "bytes": 376158,
+      "sha256": "d798daf7f411b71afcd3d64402e3716c20b6fece775ddfeb17d811e3b4e734dc",
+      "archiveSha256": "40b8e01c367ce752a1a47b346b036f33aed3d385d2cc1bf136c5abc621aa926e"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignTown2Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignTown2Review.sav.gz",
+      "bytes": 747276,
+      "sha256": "ea6d5d76389c770828233fd0157cd7bfd981c7582ba35f20b63034584445cba7",
+      "archiveSha256": "1995f0ff82919b54276a4466c5e4e098d5920e0d031326abcd8a7c9394a8d6b2"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCampaignTown3Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCampaignTown3Review.sav.gz",
+      "bytes": 1048470,
+      "sha256": "17e145f18fc9da528295d2311d64f0eee91529fd7767d9a213d14d2269dc414a",
+      "archiveSha256": "abf6833d9760d2509378faf20dcfbd5a06b2c0b319fbd8990888183e28109050"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCharacter0.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCharacter0.sav.gz",
+      "bytes": 2167945,
+      "sha256": "20ae2154ec0ef21d2a1f0cfa0261ee420cbfa376d99a72087d6a589c5d829800",
+      "archiveSha256": "81c08e699959be3b8ef04320b200f582693c466fca0e0d6101f8f8d1079efea8"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCharacterRoster.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCharacterRoster.sav.gz",
+      "bytes": 2965,
+      "sha256": "ae25cf90008635733f232bbc8b8c557c8d23dd6b1533f6cf9b712f3354749dd1",
+      "archiveSha256": "6e26863d7317339a0bb8e24ebc68f5c33b74ea48273dd64d536080fa96dc8344"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadCheckpointReview.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadCheckpointReview.sav.gz",
+      "bytes": 66527,
+      "sha256": "470fea2867cd7d72b167f77ed59e39f026e755b11248a85933d96dfca2b00fb3",
+      "archiveSha256": "1801b57dfc606b8124be9cf50ad90930f23da257a688da926c16b3117abe9635"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadDoorReview.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadDoorReview.sav.gz",
+      "bytes": 177407,
+      "sha256": "3c1279dd9587785e7e35a79b08e245d8ab6024d8799d2003337e2be52ea65130",
+      "archiveSha256": "3af1b28c021ea9f8384108c052093bc98be36e40165b3ce3af18add305cedcd5"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadFreshCampaignTown0.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadFreshCampaignTown0.sav.gz",
+      "bytes": 236556,
+      "sha256": "74964f9ad4a71fe56a6cc8bcbac55ce2a82b5de8cb1bd7b0aa1ad26ee64521dc",
+      "archiveSha256": "bd408a8c5fc05a0891441394f4b2de589a6aa57593ee966dbebc4da32efd4463"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadL34CornerApproachReview.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadL34CornerApproachReview.sav.gz",
+      "bytes": 977069,
+      "sha256": "0a300e66a9407109912de699d0c99dd621621d700367f0d20bc6af4c668d2624",
+      "archiveSha256": "6b9a13ab642a1e4b16b45d6f574e091a6e368ee3bc2508ad77539a35e18d38e6"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadNamedL22JournalReview.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadNamedL22JournalReview.sav.gz",
+      "bytes": 237315,
+      "sha256": "e34eec989a6abafb5d048871c076db8925f8facb1c847fd28d36102f374eec63",
+      "archiveSha256": "1d75c7d577c2e93f63532aef9ecbe790f6a1cf28bf26674027a6fde93132aa35"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadNamedL22Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadNamedL22Review.sav.gz",
+      "bytes": 229885,
+      "sha256": "bb5a1c49e186222cbfb754c1eb554b988e697b85b63ca484a658562e4458b53e",
+      "archiveSha256": "417294a12b35ead3b6a4f00894980a8b2b4c307d8daaeacb97ab4d819b721a4a"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadNamedL31Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadNamedL31Review.sav.gz",
+      "bytes": 177015,
+      "sha256": "09a200d148d6f2aba33367127d32798cd4531a7d6b3a5ab7c425c0055f24d4ab",
+      "archiveSha256": "edb471935afd7039eef5628fe7964c0ed92477b2ca61aa20852b6744b5f6d517"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/SaveGames/NativeWadNamedL531Review.sav",
+      "archive": "Profile-Saved__SaveGames__NativeWadNamedL531Review.sav.gz",
+      "bytes": 127604,
+      "sha256": "90a855323539180d70e7747918eb62f8e57c41eb904dc553b0099e2199d6508c",
+      "archiveSha256": "e55bd2b7a47c8c6a03cf746435514fa4c04f24606091b29d41cff2449aac369e"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/Campaign-preparation.json",
+      "archive": "Profile-Saved__ShippingRehearsal__Campaign-preparation.json.gz",
+      "bytes": 9636,
+      "sha256": "c11246f2676cbcb0e7d3cc8319087ce5c64bc3be8e7052e74fe7d3a725dabb90",
+      "archiveSha256": "ed5498aaa4b0e26733dde77cf6fdaeb81c33264ced3c5ed2381f7053ade79a7d"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/GateObservation.json",
+      "archive": "Profile-Saved__ShippingRehearsal__GateObservation.json.gz",
+      "bytes": 703,
+      "sha256": "e352b53e5fd3a2e349711bb7495d50409947ed30bc5fb7669fb088e55e53f4a8",
+      "archiveSha256": "0621988320b18dc8c92f8a2c382190c7aca8cd3b8b26161dbd385142783620af"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/L12-focus.json",
+      "archive": "Profile-Saved__ShippingRehearsal__L12-focus.json.gz",
+      "bytes": 591,
+      "sha256": "a608a009e4d3e8c489fd990c1e1aa211b131c66532788a8a80c880beb6ff163b",
+      "archiveSha256": "eec55912a1acc784919e5a5368e2a7cb5a20f104ee54684a53f5e588df872cd6"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/Loop13-campaign-state.json",
+      "archive": "Profile-Saved__ShippingRehearsal__Loop13-campaign-state.json.gz",
+      "bytes": 343854,
+      "sha256": "1e04cdcf6c474f43e607d14fbe325f5540528d0b1932f5cb5f3e5610c8c6d514",
+      "archiveSha256": "421e796f8aba4fa8dbe8163cf0063dadcd648d781c17631a8cdbe91f0d4cc0db"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/OptionalDetours.json",
+      "archive": "Profile-Saved__ShippingRehearsal__OptionalDetours.json.gz",
+      "bytes": 263,
+      "sha256": "96420690e0b162b89c0036ca1c0c8cc3832e282f1a7a6bd0fee82dd7ef21877e",
+      "archiveSha256": "a340929cc250c0b29aea19e485390d4e7958a60d289010a5640ce64c76209069"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal/ReviewProgress.json",
+      "archive": "Profile-Saved__ShippingRehearsal__ReviewProgress.json.gz",
+      "bytes": 1826,
+      "sha256": "6754242c935f53c1281e0a24a6e655f0670ee780b5ebc4008e1290e3226fe84f",
+      "archiveSha256": "7afcad4cbcc0a00af5105ca244acb7c14604b21b0252efb6f5b78d862b660e82"
+    },
+    {
+      "source": "Saved/Loop13-Shipping-Priest-20261217-14ShippingRehearsalProfile/Saved/ShippingRehearsal.json",
+      "archive": "Profile-Saved__ShippingRehearsal.json.gz",
+      "bytes": 20446,
+      "sha256": "3a7e6e8154922784c3077fa4ffa057092036b4c29dd62a8a80f4fc96b666cdff",
+      "archiveSha256": "b15709908d240124ba8326716fa27c64bffe1b5cfb4bdc7f6ed67c5bf0ab1401"
+    },
+    {
+      "source": "ReviewArtifacts/Loop13-Shipping-Priest-20261217-14/Campaign-exit.json",
+      "archive": "Evidence-Campaign-exit.json.gz",
+      "bytes": 701,
+      "sha256": "54b5fe5ecfdec971ab9784f9af51903fa1911257843a9c27c2d276cd62bc664c",
+      "archiveSha256": "8bf3049fabcf0f93ebcccf53469493891304c45a9d2fd442da21ef024f6e3311"
+    },
+    {
+      "source": "ReviewArtifacts/Loop13-Shipping-Priest-20261217-14/Campaign-process.json",
+      "archive": "Evidence-Campaign-process.json.gz",
+      "bytes": 2333,
+      "sha256": "daed934b6f246bb4bf093c2814f20e18189cdce8e10bbfe1d9a80fa81eb881ee",
+      "archiveSha256": "1a99e22420f209d3a794f44de6c584f1d6c8c236d29b00ff7864b2a9e7dcd182"
+    },
+    {
+      "source": "ReviewArtifacts/Loop13-Shipping-Priest-20261217-14/Campaign-progress.jsonl",
+      "archive": "Evidence-Campaign-progress.jsonl.gz",
+      "bytes": 288300,
+      "sha256": "0d5927b53abcb3ab106c6765fa8387b20d2b8437d206478d1c7401d972e5d871",
+      "archiveSha256": "a0d8fc986b9f13ed37ff1cef754fa8f1106bd4cb8ebb051365a24c80af4d7eef"
+    },
+    {
+      "source": "ReviewArtifacts/Loop13-Shipping-Priest-20261217-14/Invocation.json",
+      "archive": "Evidence-Invocation.json.gz",
+      "bytes": 2914,
+      "sha256": "afc6446158aad9aa08fc32709341116d25a579c8c36799f49a8ac958d4214d96",
+      "archiveSha256": "9504fe0cde7123d84cc6db6e691d5da4000b9a2b39ee7153517de708f7bf1702"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/Build.log",
+      "archive": "RC22-Build.log.gz",
+      "bytes": 160666,
+      "sha256": "26baa105994e5e43d10737fb8a9c5e079ababaad45482d60fde10a8514b4dc17",
+      "archiveSha256": "1adafd560bb55e97cc566bb8b77b9c0da56a5fcf5781f3592a047278b7aaa8ed"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/BuildInputs.json",
+      "archive": "RC22-BuildInputs.json.gz",
+      "bytes": 6524,
+      "sha256": "90ef18dc9ee411d266ef58bd4b57e168c7aa87d0436632652e874ef93189494e",
+      "archiveSha256": "09540f84ef26e2d49f7eea95a77d7a538e4940cb7d8d7868a5e6079194176f16"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/BuildInvocation.json",
+      "archive": "RC22-BuildInvocation.json.gz",
+      "bytes": 1570,
+      "sha256": "75b82e409f04f85d254c872e5537cdd91ab238a6f98e46a89149f75a8ba8cf62",
+      "archiveSha256": "f13d612e65f46d3eeeb43fae77537e74164c86064a896c1179da14583a6db799"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/BuildProducer.ps1",
+      "archive": "RC22-BuildProducer.ps1.gz",
+      "bytes": 5215,
+      "sha256": "be295a2ec6f7086a9dc233b5512cd4b7d4f3ff62ba3bd9ec1bf849766a44df92",
+      "archiveSha256": "3f45e29f645746b1a56891a2bd194f8a1d985de2bbb3cfadd3da9b588024a821"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/BuildResult.json",
+      "archive": "RC22-BuildResult.json.gz",
+      "bytes": 738,
+      "sha256": "76026d24bbd1c2b9f63ca5f92de0af8b9ae95e488ba1ec9efd65fa21ee285718",
+      "archiveSha256": "eaf8214de300bfc878464354e56e22f12bdef03c743f17cee99c77482abf76b3"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/ChosenEditorSnapshot.json",
+      "archive": "RC22-ChosenEditorSnapshot.json.gz",
+      "bytes": 70542,
+      "sha256": "f03b3aadcbe4a5e1542f296bc481d5a42f1f263317f46e2728e04ca93561e24e",
+      "archiveSha256": "c6f6cc18ea9dc042c209c6f45a6496935bfdc2bce2d496f27606d4aa065130f3"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/Consumed-BuildWindowsRelease.ps1",
+      "archive": "RC22-Consumed-BuildWindowsRelease.ps1.gz",
+      "bytes": 5755,
+      "sha256": "e1074e1297890d364e80bd02d0c065eaf6910812afbe11e9944b4410de8457f4",
+      "archiveSha256": "2db2a10badded12fd12a40ed143403b7a34086618932ee026aa0b401f21dd5bc"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/HistoricalDestruction03-Acceptance.json",
+      "archive": "RC22-HistoricalDestruction03-Acceptance.json.gz",
+      "bytes": 14977,
+      "sha256": "0c047eff2933ff1f5ad15b9ed7782c2aee08cfac572f380d9ffae1f51367b8c0",
+      "archiveSha256": "06e9194a0d9f33e21e2e8f60083ca8911c29dd6e991d787bb424c47613321b3d"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/HistoricalSource88-EarnedPaladinL44Footprint01-Acceptance.json",
+      "archive": "RC22-HistoricalSource88-EarnedPaladinL44Footprint01-Acceptance.json.gz",
+      "bytes": 234973,
+      "sha256": "578edbfc72e639c804722f03d23b4e5719621d37409b7dd3a26777a90f121fe0",
+      "archiveSha256": "92d0890d48e39647802ddb0aa38d356a8912ea00b7e3f46e1287ca9291dc55f0"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/HistoricalSource88-EarnedPaladinL73Headroom03-Acceptance.json",
+      "archive": "RC22-HistoricalSource88-EarnedPaladinL73Headroom03-Acceptance.json.gz",
+      "bytes": 250926,
+      "sha256": "289f8a1ef2e4ea11a0a9e29c1188ed62b54097e5c4ed8ef605cdeeb9b0e11dda",
+      "archiveSha256": "c19d0c6f2e80550d862606dbdbca7c719a677b0bace0b61061f4107a11b99400"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/HistoricalSource88-Snapshot.json",
+      "archive": "RC22-HistoricalSource88-Snapshot.json.gz",
+      "bytes": 69901,
+      "sha256": "c5a6ed933b797550dcd540fd97d95cf527b8d84c677d5c38edffba71ffbdb0f4",
+      "archiveSha256": "3b994d9c3419bf5dfbcaa943752b4b4117b0993fbdb82efc3c76f8b1fc6aaad1"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/HistoricalSource93-L12Pursuit03-Acceptance.json",
+      "archive": "RC22-HistoricalSource93-L12Pursuit03-Acceptance.json.gz",
+      "bytes": 252576,
+      "sha256": "0f4b42f8514b386cce98882c1f2d382990c3d765ba42acd4d9493f1e10b6dd95",
+      "archiveSha256": "235f8654ceb3356905fc111b5a8891dbda3aec599673f5e60ce377d6a12ea76b"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/HistoricalSource93-Snapshot.json",
+      "archive": "RC22-HistoricalSource93-Snapshot.json.gz",
+      "bytes": 70236,
+      "sha256": "536d5bc4f4ca90325e5dd2fa6ab0eeefd2d0e656085f5f8cd98cf66b30326c9f",
+      "archiveSha256": "3df9607d1d97ce3b99dcea6aa31786789703a85fcfb40fe64dd6cbd0dd9c402c"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/InputGateProducer.py",
+      "archive": "RC22-InputGateProducer.py.gz",
+      "bytes": 11348,
+      "sha256": "5169e6a75e8f74b2e0fee9f12caec28ec30d3cac33a42f538a47897e42cb1441",
+      "archiveSha256": "92e32520a725fb3c57d262a0ccb35655d3a02dfc31431d725639e9f4976d2de9"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/PayloadVerification.json",
+      "archive": "RC22-PayloadVerification.json.gz",
+      "bytes": 8509,
+      "sha256": "e35ceb6a0c8d6f040cf5c5201db701fa301624186cea9f8f85cf2d7f0b1d55a0",
+      "archiveSha256": "fd40d0c27ad86c44b388df71d7db90c0cd8e8c35bed54b029172da72a2542978"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/PayloadVerificationProducer.py",
+      "archive": "RC22-PayloadVerificationProducer.py.gz",
+      "bytes": 12016,
+      "sha256": "5b2fe49a7ef84dc18bcbd2cb9a504af7f3cba82ee6e22cf8c8d6b108256825f2",
+      "archiveSha256": "7a94b4c6b589642a1497e0655825caa147bcac31c64f25d401da2bf3e30384bb"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/PostBuildEditorSnapshot.json",
+      "archive": "RC22-PostBuildEditorSnapshot.json.gz",
+      "bytes": 70531,
+      "sha256": "b96832c3299896d0afce1c08bb76a70144f4809a0f72edcb715599f90156473e",
+      "archiveSha256": "6d1b93aa9326b09d194eb7e4eb28d1e6cc9ab91644bf70a8d9208a91c1d85eae"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/PostBuildFullRegression-Verification.json",
+      "archive": "RC22-PostBuildFullRegression-Verification.json.gz",
+      "bytes": 11142,
+      "sha256": "282d80039bf8cc2cd1330121b3c6b76e147689035b55b20178870556c6ee1c1c",
+      "archiveSha256": "4393a67d6a056addd1c23d94d5b1ded67dffdd30f0cda59830ea02a50f68ddca"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/Prior-Build.log",
+      "archive": "RC22-Prior-Build.log.gz",
+      "bytes": 194380,
+      "sha256": "237a640ae44002425a60dc39253e1c2971d0af68c936d24c38b396fdc022b278",
+      "archiveSha256": "6935e00b42c22c89936c6583cc04013bd8f7caae124452612aa3b7b7ab396dff"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/ProducerBinding.json",
+      "archive": "RC22-ProducerBinding.json.gz",
+      "bytes": 18614,
+      "sha256": "fc3aac226da1dee50ff9756ff8f1a9e37c78ec5bfa56ed2976cca88ec0fb54a7",
+      "archiveSha256": "e62ac8474bb700c8bc6493078bc964bce9670e61d3d8f4d0bcb9e26963fccbc8"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/RequiredEarnedL74-Acceptance.json",
+      "archive": "RC22-RequiredEarnedL74-Acceptance.json.gz",
+      "bytes": 267021,
+      "sha256": "a92f13b8dbb4967ec360ef31e2601bcf38aa5cd70736ab7907b458e1f1d032cf",
+      "archiveSha256": "6c6554bf6130f97b15fd286b6e7e6f025e0aa8788fa969303725f77e4da7c0d2"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/RequiredFullRegression-Verification.json",
+      "archive": "RC22-RequiredFullRegression-Verification.json.gz",
+      "bytes": 11141,
+      "sha256": "bb9b4dc0cafb4e12663b9a1b1dda856e8fabd8448b023e2a4aab31038a7acd82",
+      "archiveSha256": "e510aef3554560547b185ef1c2d83a72cf75b0e20b887bf4c07ae9d94009daa7"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/VerificationSession01/Session-byte-archive.stderr",
+      "archive": "Coordinator01-Session-byte-archive.stderr.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/VerificationSession01/Session-byte-archive.stdout",
+      "archive": "Coordinator01-Session-byte-archive.stdout.gz",
+      "bytes": 225,
+      "sha256": "902719f384a1a00e6ea50bf533a276cad9bc19933b3759a7189812ab7007abef",
+      "archiveSha256": "375fbb69d06233124beadc49f45226dcdee65749e426955846a54a92cd01d33a"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/VerificationSession01/Session-full-payload.stderr",
+      "archive": "Coordinator01-Session-full-payload.stderr.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/VerificationSession01/Session-full-payload.stdout",
+      "archive": "Coordinator01-Session-full-payload.stdout.gz",
+      "bytes": 4191,
+      "sha256": "db6aae344ce0a8a6f3ef1bbe02541720baf4a9e4ce6d6ed77a15151a4945ae94",
+      "archiveSha256": "bda14f913b47a798059d23c3f027005b676a7e611683ac4f036fcb6ca88c4c10"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/VerificationSession01/Session-paladin13-campaign.stderr",
+      "archive": "Coordinator01-Session-paladin13-campaign.stderr.gz",
+      "bytes": 506,
+      "sha256": "2739220ad4edf873c99e7716c1673c5572ee02bf83c9236b00c1af343f148111",
+      "archiveSha256": "f6ecdee22320bbce06c26754e233768c327be369e48c7cfb4670b784f39ec2a9"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/VerificationSession01/Session-paladin13-campaign.stdout",
+      "archive": "Coordinator01-Session-paladin13-campaign.stdout.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/VerificationSession01/Session-player-launcher.stderr",
+      "archive": "Coordinator01-Session-player-launcher.stderr.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/VerificationSession01/Session-player-launcher.stdout",
+      "archive": "Coordinator01-Session-player-launcher.stdout.gz",
+      "bytes": 387,
+      "sha256": "3491ae74392dfdfef2ba8a7b185164631eb747ba641557626078c276fae5458f",
+      "archiveSha256": "3204f14dda8c559ebfb40f819327498b297353f393735ccc956fb61f4eacac2b"
+    },
+    {
+      "source": "ReviewArtifacts/SinglePlayer-20261217/RC22/VerificationSession01/SessionStatus.json",
+      "archive": "Coordinator01-SessionStatus.json.gz",
+      "bytes": 1156,
+      "sha256": "186c7af10de0420211c601a970614d0d9e3d3e03c7e36038864966b8ac7b58ba",
+      "archiveSha256": "db9c7e7a9cf3bcc6607f2e848c99c1adbcc73101c80d4e475416ca4f78593460"
+    },
+    {
+      "source": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC22\\Package-v0.04\\Windows\\ReleaseBuild.json",
+      "archive": "ReleaseBuild.json.gz",
+      "bytes": 274,
+      "sha256": "7db37a04a5df4b1d7e1709bd48f64db394ca5eacef6faf507b58de0617e4b5fa",
+      "archiveSha256": "4db14dea9e502f949714941abba48a2af60c9843ffdf16b87e628d35b031df52"
+    },
+    {
+      "source": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC22\\Package-v0.04\\Windows\\SHA256SUMS.txt",
+      "archive": "ActualPayload-SHA256SUMS.txt.gz",
+      "bytes": 3711,
+      "sha256": "2907735f20cab4f3e14f7970ff426a71e08f2283cdaf8793c1ed61821554535d",
+      "archiveSha256": "45b43f4e2407a3ad511da137beaea0f205d70e2e5bc1c0007e605ec0f594e418"
+    },
+    {
+      "source": "ReviewArtifacts/LaunchRecords/Loop13-Shipping-Priest-20261217-14-Campaign-f92dd263482340ff8ab6b2b4822349a0.json",
+      "archive": "ActualLaunchRecord.json.gz",
+      "bytes": 3421,
+      "sha256": "343e07c469b493576d3b62cb59367e529bf2d23f2ab418f5f35bd959c5f7db96",
+      "archiveSha256": "4e9168738f4cae31082b8605d42383811a99e80df385a8e48cbff3fe17d986ac"
+    },
+    {
+      "source": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC22\\Package-v0.04\\Windows\\UnrealAA\\Binaries\\Win64\\UnrealAA-Win64-Shipping.exe",
+      "archive": "ActualConsumedShipping.exe.gz",
+      "bytes": 153999360,
+      "sha256": "a7dd0e4f80c03cffd6ce35248aa92c3d35503ddebb1668c5c610ee20f364fc79",
+      "archiveSha256": "023069665e31791f3e6548874ae5070561b8bb69864d70e5563a9d1a00d55b04"
+    },
+    {
+      "source": "scripts/verify_native_campaign.ps1",
+      "archive": "ConsumedCampaignProducer.ps1.gz",
+      "bytes": 25753,
+      "sha256": "573d60d15cca7764883d84b5ca411d2042c7961c401133ccd965311b35b94d78",
+      "archiveSha256": "e8daeaea499a281535002f374b96735e6dbab33ce07611a50faf2b5d42c05e2b"
+    },
+    {
+      "source": "scripts/stage_native_review_runtime.ps1",
+      "archive": "RuntimeStagingProducer.ps1.gz",
+      "bytes": 8466,
+      "sha256": "60070efa4f8cf5b186f6b8b94aab89cbbfe72333a76fd8c791e5d9e2c5aaed2e",
+      "archiveSha256": "0d12dd04f8e06b516832d8fd4471770bdf3355f08d9748bbd869c3b46b76bb58"
+    },
+    {
+      "source": "Saved/AgentWork/finish_rc22_verification.ps1",
+      "archive": "Coordinator01Producer.ps1.gz",
+      "bytes": 18063,
+      "sha256": "45428b81b3727947a911316d25a14892b9962c053d7b41bab8058404bf2ca1b1",
+      "archiveSha256": "70848ac9dd09d714ea6f4a0452eada6b1c05f6cb6d176394f16d61762bd892d8"
+    },
+    {
+      "source": "Saved/AgentWork/archive_rc22_priest14_failure.py",
+      "archive": "FailureArchiveProducer.py.gz",
+      "bytes": 16471,
+      "sha256": "466b35693734662800f536b2efc66ae9831f81ef9bb4c45b651fdcabe5645db5",
+      "archiveSha256": "f5088b32b89d54b67510f47b25506261a3ba533b51fb4e11e9c4e57448674585"
+    },
+    {
+      "source": "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll",
+      "archive": "FrozenEditor96Module-Plugins__AmuletsAndArmorPort__Binaries__Win64__UnrealEditor-AAOriginal.dll.gz",
+      "bytes": 8134144,
+      "sha256": "8761af6513dd893bc4195318bb8903b0dde72dbd3aeee15d124fa0e4abb3f9bf",
+      "archiveSha256": "07c354cdfd2fc51092d80d1a5a1e9011b6565d55220acf0fe8435766b52dfe06"
+    },
+    {
+      "source": "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll",
+      "archive": "FrozenEditor96Module-Plugins__AmuletsAndArmorPort__Binaries__Win64__UnrealEditor-AAOriginalTests.dll.gz",
+      "bytes": 4432384,
+      "sha256": "d5ab8e8ddec1134601ed83755b593b5e6286687dd84df17b12dedb0d3a98608f",
+      "archiveSha256": "9efb2415c53a67f9893076040678de9dc08a12f0977ac101ae3997706ab481a2"
+    },
+    {
+      "source": "Saved/Logs/Loop13-Shipping-Priest-20261217-14-Campaign.log.stdout",
+      "archive": "Runtime-stdout.gz",
+      "bytes": 498,
+      "sha256": "553e03a3fe1e816108585de7b97aa7c3826c3a86d16d8a5f47b3e7c710fac145",
+      "archiveSha256": "08a9ea6e5842e396352f5ef0133c40b15b5c8c704840e68a04036e52eca13be5"
+    },
+    {
+      "source": "Saved/Logs/Loop13-Shipping-Priest-20261217-14-Campaign.log.stderr",
+      "archive": "Runtime-stderr.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "source": "Exact immutable EarnedPaladinL74Door01 source files; every file matches chosen RC22 build snapshot SHA256",
+      "archive": "ActualConsumedEditor95-Source.tar.gz",
+      "bytes": 6696960,
+      "sha256": "c5f4549ecc29718d2d5bae6aca68e27b7ee409717de01f437c2c5c32f1472e70",
+      "archiveSha256": "cabf05236f41b656580191fff8a5e8c53cec40f08694e2652216ffc0d2d625bd"
+    }
+  ],
+  "fullPayloadReceiptSha256": "e35ceb6a0c8d6f040cf5c5201db701fa301624186cea9f8f85cf2d7f0b1d55a0",
+  "fullPayloadFilesVerified": 33,
+  "actualReportedClass": 4,
+  "actualReportedLevel": 6,
+  "actualReportedXP": 314005,
+  "packageSourceCommit": "ea99a47a18c80fa98d51515e59a123ded970223e",
+  "recordedCheckoutCommit": "69ccc01518d374c1dd9145d6c5b015fe58a98032",
+  "checkoutQualification": "This audit executed the immutable RC22 Shipping package at ea99a47a while the checkout had advanced. Checkout source is not treated as consumed package source; source bytes come from the exact immutable build lineage.",
+  "packageCoordinatorContext": {
+    "schema": 1,
+    "candidate": "RC22",
+    "coordinatorPid": 58600,
+    "startedUtc": "2026-12-25T19:55:49.3028831Z",
+    "updatedUtc": "2026-12-25T20:13:12.0130632Z",
+    "status": "failed",
+    "phase": "paladin13-campaign",
+    "passed": false,
+    "complete": false,
+    "error": "Child failed during paladin13-campaign, exit 1. Preserve proof and stop; no retries.",
+    "activeChildIds": [],
+    "sourceCommit": "ea99a47a18c80fa98d51515e59a123ded970223e",
+    "installer": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC22\\Installer\\AmuletsAndArmor-Setup-v0.04.exe",
+    "installerSha256": "20e4741897841713b311859cf6cddeaa01df0f9e6a6829b345add244db3a766c",
+    "executableSha256": "a7dd0e4f80c03cffd6ce35248aa92c3d35503ddebb1668c5c610ee20f364fc79",
+    "completedPhases": [
+      "full-payload",
+      "byte-archive",
+      "player-launcher"
+    ],
+    "primaryInstallerLaunched": false,
+    "published": false,
+    "playerGameLaunched": false,
+    "humanReviewPending": true
+  },
+  "packageCoordinatorContextQualification": "The earlier Paladin13 coordinator failure is preserved as package context. Priest14 was a separate fresh-profile package audit; no Priest coordinator child or retry is inferred."
+}

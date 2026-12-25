@@ -1,0 +1,21 @@
+{
+  "passed": false,
+  "nativeExitCode": 0,
+  "gameplayVerificationStarted": false,
+  "failure": "Logical campaign viewport allowlist did not include campaignl51chain",
+  "originalFreshPriest14RemainsFailed": true,
+  "files": [
+    {
+      "path": "ReviewArtifacts\\SinglePlayer-20261217\\EarnedPriestL51Retrace01\\Invocation.json",
+      "sha256": "f760a3e02d17dc40b5d9c1777e2c0916eacd1f39472178ceacbb1214ed5a990b"
+    },
+    {
+      "path": "ReviewArtifacts\\SinglePlayer-20261217\\EarnedPriestL51Retrace01\\ProcessExit.json",
+      "sha256": "edbfbb58e280c638ca02eed05b54b5b4bfdb2aa350923f969f6b1fa515254515"
+    },
+    {
+      "path": "Saved\\Logs\\SinglePlayer-20261217-EarnedPriestL51Retrace01.log",
+      "sha256": "39c6edf58ce554a38eb180939c0cbfb3f6d0622f5bb24a081efd5f9d836b5d14"
+    }
+  ]
+}

@@ -5,6 +5,7 @@
 #include "Misc/ScopeExit.h"
 #include "../../AAOriginal/Private/NativeWadOptions.h"
 #include "../../AAOriginal/Private/NativeWadControls.h"
+#include "../../AAOriginal/Private/NativeWadReviewFlight.h"
 #include "Misc/AutomationTest.h"
 #include "Algo/Find.h"
 #include "Misc/FileHelper.h"
@@ -366,6 +367,61 @@ bool FAAOriginalParalysisCrossEffects::RunTest(const FString&)
     if(!TestTrue(TEXT("Legacy saved paralysis fixture"),Legacy.Valid())) { return false; }
     TestTrue(TEXT("Previously saved paralysis kind remains readable"),Legacy.Player->IsParalyzed());
     TestEqual(TEXT("Legacy saved kind now applies source speed rather than freeze"),Legacy.Player->GetStatusPower(SpeedStatus),-120);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalFlightExpiryInput,
+    "AAOriginal.WAD.Campaign.FlightExpiryOrdinaryInput",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalFlightExpiryInput::RunTest(const FString&)
+{
+    FMovementSpellFixture Brake(NativeWadRules::PaladinClass,TEXT("1~item:805,1,-1,1,3"));
+    FMovementSpellFixture Coast(NativeWadRules::PaladinClass,TEXT("1~item:805,1,-1,1,3"));
+    if(!TestTrue(TEXT("Native flying input fixtures"),Brake.Valid()&&Coast.Valid())){return false;}
+    constexpr float Dt=1.f/120;
+    const auto Key=[&](FMovementSpellFixture& F,const FKey& K,EInputEvent Event)
+    {F.Controller->InputKey(FInputKeyEventArgs(nullptr,IPlatformInputDeviceMapper::Get().GetDefaultInputDevice(),K,Event,FPlatformTime::Cycles64()));};
+    const auto Process=[&](FMovementSpellFixture& F)
+    {TArray<UInputComponent*> Empty;F.Controller->PlayerInput->ProcessInputStack(Empty,Dt,false);};
+    const auto Tick=[&](FMovementSpellFixture& F)
+    {F.Player->Tick(Dt);F.Player->GetCharacterMovement()->TickComponent(Dt,LEVELTICK_All,nullptr);};
+    for(auto* F:{&Brake,&Coast})
+    {
+        F->Controller->PlayerInput=NewObject<UPlayerInput>(F->Controller);
+        F->Player->GetCharacterMovement()->bRunPhysicsWithNoController=true;
+        F->Box(FVector(0,0,-10),FVector(2000,2000,10));
+        Key(*F,EKeys::W,IE_Pressed);Key(*F,EKeys::SpaceBar,IE_Pressed);Process(*F);
+        for(int32 Frame=0;Frame<20;++Frame){Tick(*F);}
+    }
+    const FVector VelocityBefore=Brake.Player->GetVelocity(),PositionBefore=Brake.Player->GetActorLocation();
+    const double FlightBefore=Brake.Player->GetOwnedEffectRemaining(TEXT("item:805"));
+    TestTrue(TEXT("Ordinary held movement creates real native flying momentum"),VelocityBefore.Size2D()>20&&Brake.Player->CanFly());
+    for(const FKey K:{EKeys::A,EKeys::S,EKeys::D}){Key(Brake,K,IE_Pressed);}Process(Brake);
+    NativeWadReviewFlight::WaitForExpiryInput(*Brake.Player,Dt,[&](const FKey& K){Key(Brake,K,IE_Released);});Process(Brake);
+    for(const FKey K:{EKeys::W,EKeys::A,EKeys::S,EKeys::D,EKeys::SpaceBar})
+    {TestFalse(TEXT("FlightEnded releases each actual movement/thrust key through ordinary input"),Brake.Controller->IsInputKeyDown(K));}
+    TestEqual(TEXT("Input cleanup does not overwrite velocity"),Brake.Player->GetVelocity(),VelocityBefore);
+    TestEqual(TEXT("Input cleanup does not move the actor"),Brake.Player->GetActorLocation(),PositionBefore);
+    TestEqual(TEXT("Input cleanup does not alter the owned flight timer"),Brake.Player->GetOwnedEffectRemaining(TEXT("item:805")),FlightBefore);
+    const FVector2D Counter(Brake.Player->GetPendingMovementInputVector());
+    TestTrue(TEXT("Queued horizontal counter-input is bounded and opposes actual velocity"),Counter.Size()<=1.0001&&FVector2D::DotProduct(Counter,FVector2D(VelocityBefore))<0);
+    for(const FKey K:{EKeys::W,EKeys::SpaceBar}){Key(Coast,K,IE_Released);}Process(Coast);
+    // Consume the already queued first brake request exactly once.
+    Tick(Brake);Tick(Coast);
+    for(int32 Frame=1;Frame<120;++Frame)
+    {
+        NativeWadReviewFlight::WaitForExpiryInput(*Brake.Player,Dt,[&](const FKey& K){Key(Brake,K,IE_Released);});Process(Brake);
+        Tick(Brake);Tick(Coast);
+    }
+    TestTrue(TEXT("Native flying physics converges under ordinary bounded counter-input"),Brake.Player->GetVelocity().Size2D()<0.5);
+    TestTrue(TEXT("Key release alone retains materially greater native flying drift"),Coast.Player->GetVelocity().Size2D()>Brake.Player->GetVelocity().Size2D()+10);
+    TestTrue(TEXT("Counter-input neither expires nor renews an otherwise active flight effect"),Brake.Player->CanFly()&&Brake.Player->GetOwnedEffectRemaining(TEXT("item:805"))<FlightBefore);
+    for(int32 Frame=0;Frame<360&&!Brake.Player->GetCharacterMovement()->IsMovingOnGround();++Frame)
+    {
+        NativeWadReviewFlight::WaitForExpiryInput(*Brake.Player,Dt,[&](const FKey& K){Key(Brake,K,IE_Released);});Process(Brake);Tick(Brake);
+    }
+    TestFalse(TEXT("The actual owned flight effect expires naturally"),Brake.Player->CanFly());
+    TestTrue(TEXT("Natural descent finishes on actual native floor geometry"),Brake.Player->GetCharacterMovement()->IsMovingOnGround());
     return true;
 }
 

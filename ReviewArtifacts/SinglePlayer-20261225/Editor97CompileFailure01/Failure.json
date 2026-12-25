@@ -1,0 +1,16 @@
+{
+  "passed": false,
+  "nativeTestsRun": false,
+  "buildExitCode": 6,
+  "compilerError": "C4459 local Door shadows existing constant",
+  "inputs": [
+    {
+      "path": "Saved\\Logs\\SinglePlayer-20261225-Editor97.log",
+      "sha256": "c4f4d50c34752a95948269dcd9038d45493d86b19c689e1f3292257eef851143"
+    },
+    {
+      "path": "Plugins\\AmuletsAndArmorPort\\Source\\AAOriginal\\Private\\NativeWadGameplayReview.cpp",
+      "sha256": "031f7f7e16495048353a1ff091c3cc08657dc4649a073611f1c12cece6a2d963"
+    }
+  ]
+}

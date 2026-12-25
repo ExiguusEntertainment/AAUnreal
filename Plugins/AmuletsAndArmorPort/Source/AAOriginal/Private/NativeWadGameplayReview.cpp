@@ -2538,6 +2538,10 @@ namespace
         TOptional<FVector2D> CampaignObstacleDetour;
         TOptional<FVector2D> CampaignObstacleAfter;
         double CampaignObstacleAcceptance=0;
+        TArray<FVector2D> CampaignGroundWalkRoute;
+        int32 CampaignGroundWalkPoint=INDEX_NONE;
+        double CampaignGroundWalkReplanAt=0;
+        bool bCampaignGroundWalkAdmitted=false;
         TWeakObjectPtr<ANativeWadGuardian> WalkBlockingEnemy;
         TWeakObjectPtr<UWorld> CampaignWalkPathWorld;
         int32 CampaignWalkPathPoint=INDEX_NONE;
@@ -2934,7 +2938,8 @@ namespace
 
         bool SafeCampaignCombatMovement(ANativeWadPlayer& Player, const FVector& Target, bool bForward, bool bBack, int32 Strafe,TConstArrayView<int32> AvoidSectors={},const AActor* IgnoredTarget=nullptr,double MinimumSourceFloor=-DBL_MAX) const
         {
-            if(!AvoidSectors.IsEmpty()||MinimumSourceFloor>-DBL_MAX)
+            const bool L51WalkCombat=bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==51&&bCampaignWalkAction;
+            if(!AvoidSectors.IsEmpty()||MinimumSourceFloor>-DBL_MAX||L51WalkCombat)
             {
                 const TActorIterator<ANativeWadLevel> AvoidLevel(Player.GetWorld());if(!AvoidLevel){return false;}
                 const FVector2D Start(Player.GetActorLocation()),Forward=(FVector2D(Target)-Start).GetSafeNormal();
@@ -3042,6 +3047,8 @@ namespace
             bL72WandVerified=false;
             L12OrbApproachStage = 0;
             L12CombatWard = {};
+            CampaignGroundWalkRoute.Reset();CampaignGroundWalkPoint=INDEX_NONE;CampaignGroundWalkReplanAt=0;
+            bCampaignGroundWalkAdmitted=false;
             L12OrbPickupWalk.Reset();L12OrbExitBend=0;bL12OrbPickupReturning=false;bL12OrbFlatReturn=false;
             bL12OrbPickupStarted=false;L12OrbReturnBend=0;L12OrbReturnAnchor=FVector2D::ZeroVector;
             bL12SummonPoolVerified=false;
@@ -9329,6 +9336,76 @@ namespace
             return {INDEX_NONE,INDEX_NONE};
         }
 
+        bool ControlGroundedFlightReturnWalk(ANativeWadLevel& Level,ANativeWadPlayer& Player,const FCampaignAction& Step)
+        {
+            // Recover an actual landing displaced from the completed flying
+            // approach. This is still the pending Walk before the boulder wait;
+            // no hazard, doorway or trigger action is delegated to navigation.
+            const bool Eligible=bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==73
+                &&Step.Action==ECampaignAction::Walk&&NextPoint>0
+                &&CampaignRoute->Actions[NextPoint-1].Action==ECampaignAction::FlightEnded
+                &&CampaignRoute->Actions[NextPoint-1].Label
+                &&FCString::Strcmp(CampaignRoute->Actions[NextPoint-1].Label,TEXT("L73 flight expires before the rolling boulder lane"))==0
+                &&Player.GetCharacterMovement()->IsMovingOnGround()&&!Player.CanFly();
+            if(!Eligible){CampaignGroundWalkRoute.Reset();bCampaignGroundWalkAdmitted=false;return false;}
+            PendingRouteWalk=FVector2D(Step.Target);PendingRouteWalkWorld=Player.GetWorld();
+            if(CampaignGroundWalkPoint!=NextPoint)
+            {CampaignGroundWalkPoint=NextPoint;CampaignGroundWalkRoute.Reset();CampaignGroundWalkReplanAt=0;bCampaignGroundWalkAdmitted=false;}
+            FHitResult Obstacle;
+            const bool Blocked=SweepCampaignWalkObstacle(Player,Step,Obstacle);
+            if(Blocked&&Obstacle.GetActor()!=&Level)
+            {CampaignGroundWalkRoute.Reset();bCampaignGroundWalkAdmitted=false;return false;}
+            // A visible timed door retains its normal E/crossing handler.
+            const FVector View=Player.GetPawnViewLocation();
+            const FVector Direction=(FVector(Step.Target.X,Step.Target.Y,View.Z)-View).GetSafeNormal();
+            const int32 VisibleDoorSector=Level.FindDoorFromView(View,Direction,112,&Player);
+            FVector2D DoorHeights;
+            if(VisibleDoorSector!=INDEX_NONE&&Level.GetSectorSurfaceHeights(VisibleDoorSector,DoorHeights)&&DoorHeights.Y-DoorHeights.X<65)
+            {CampaignGroundWalkRoute.Reset();bCampaignGroundWalkAdmitted=false;return false;}
+            if(Blocked&&!bCampaignGroundWalkAdmitted
+                &&WadReviewCanWalkOverNativeStep(Level,Player,Obstacle,FVector2D(Step.Target)))
+            {
+                // The long goal ray can hit a perfectly ordinary low riser.
+                // Its locally checked native step-up must not admit a bounded
+                // wall search whose distant endpoint is outside that domain.
+                CampaignGroundWalkRoute.Reset();return false;
+            }
+            if(!Blocked)
+            {
+                if(!bCampaignGroundWalkAdmitted){return false;}
+                // A horizontal ray can clear while source stairs still need
+                // turns. Retain an admitted route until the entire direct
+                // endpoint segment passes the same full grounded validation.
+                if(WadReviewGroundSegmentSafe(Level,Player,Player,FVector2D(Step.Target)))
+                {CampaignGroundWalkRoute.Reset();bCampaignGroundWalkAdmitted=false;return false;}
+            }
+            else {bCampaignGroundWalkAdmitted=true;}
+            const double Now=Player.GetWorld()->GetTimeSeconds();
+            if(Now>=CampaignGroundWalkReplanAt)
+            {
+                CampaignGroundWalkReplanAt=Now+1;
+                BuildWadGroundedWalkPath(Level,Player,FVector2D(Step.Target),CampaignGroundWalkRoute);
+                if(!CampaignGroundWalkRoute.IsEmpty())
+                {UE_LOG(LogTemp,Display,TEXT("L73 grounded landing rejoin follows %d checked walking points to unchanged endpoint %s; actual wall %s."),
+                    CampaignGroundWalkRoute.Num(),*FVector2D(Step.Target).ToString(),*GetNameSafe(Obstacle.GetComponent()));}
+            }
+            while(!CampaignGroundWalkRoute.IsEmpty()&&FVector2D::Distance(FVector2D(Player.GetActorLocation()),CampaignGroundWalkRoute[0])<2)
+            {CampaignGroundWalkRoute.RemoveAt(0);}
+            if(CampaignGroundWalkRoute.IsEmpty()){Stop(Player);return true;}
+            if(!WadReviewGroundSegmentSafe(Level,Player,Player,CampaignGroundWalkRoute[0]))
+            {CampaignGroundWalkRoute.Reset();Stop(Player);return true;}
+            const auto* Movement=Player.GetCharacterMovement();const FVector2D Velocity(Player.GetVelocity());
+            const double Speed=Velocity.Size();
+            const double Drift=Speed*Player.GetWorld()->GetDeltaSeconds()
+                +Speed*Speed/(2*FMath::Max(1.0,double(Movement->GetMaxBrakingDeceleration())));
+            if(Speed>0&&!WadReviewGroundSegmentSafe(Level,Player,Player,
+                FVector2D(Player.GetActorLocation())+Velocity.GetSafeNormal()*Drift))
+            {Stop(Player);return true;}
+            WalkTo(Player,CampaignGroundWalkRoute[0],2);
+            PendingRouteWalk=FVector2D(Step.Target);PendingRouteWalkWorld=Player.GetWorld();
+            return true;
+        }
+
         bool TickCampaignAction(ANativeWadLevel& Level, ANativeWadPlayer& Player, const FCampaignAction& Step)
         {
             switch (Step.Action)
@@ -9519,6 +9596,7 @@ namespace
                     }
                 }
                 {
+                    if(ControlGroundedFlightReturnWalk(Level,Player,Step)){return false;}
                     const bool bTowerWalk = CampaignRoute->Map == 70 || CampaignRoute->Map == 71;
                     const int32 Map=CampaignRoute->Map;
                     const bool bMeasuredScenery=!Player.CanFly()&&Player.GetCharacterMovement()->IsMovingOnGround()
@@ -9889,6 +9967,14 @@ namespace
                 return false;
             }
             case ECampaignAction::FlightEnded:
+                // Releasing flight thrust and ordinary movement does not
+                // brake zero-friction flying physics. Counter residual XY
+                // motion through bounded input while the real effect expires.
+                NativeWadReviewFlight::WaitForExpiryInput(Player,Player.GetWorld()->GetDeltaSeconds(),
+                    [&](const FKey& Key){SendKey(Player,Key,IE_Released);});
+                bWalking=false;bCombatBacking=false;CombatStrafe=0;bFlightThrust=false;
+                if(HeldKey&&(HeldKey.GetValue()==EKeys::W||HeldKey.GetValue()==EKeys::A||HeldKey.GetValue()==EKeys::S||HeldKey.GetValue()==EKeys::D||HeldKey.GetValue()==EKeys::SpaceBar))
+                {HeldKey.Reset();}
                 return !Player.CanFly() && Player.GetCharacterMovement()->IsMovingOnGround();
             case ECampaignAction::Fly:
             {

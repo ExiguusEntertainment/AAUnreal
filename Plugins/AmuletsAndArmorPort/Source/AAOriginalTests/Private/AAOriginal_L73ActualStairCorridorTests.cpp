@@ -7,12 +7,15 @@
 #include "Components/CapsuleComponent.h"
 #include "PhysicsEngine/BodySetup.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PlayerController.h"
 #if WITH_EDITOR
 #include "StaticMeshCompiler.h"
 #endif
 #include "NativeWadLevel.h"
 #include "NativeWadPlayer.h"
 #include "NativeWadScenery.h"
+#include "NativeWadEncounter.h"
+#include "Components/PrimitiveComponent.h"
 #include "../../AAOriginal/Private/NativeWadCombatPursuitReview.h"
 #include "../../AAOriginal/Private/NativeWadCreatureTerrain.h"
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalL73ActualEastWestStairs,
@@ -115,5 +118,96 @@ bool FAAOriginalL73ActualEastWestStairs::RunTest(const FString&)
   TestEqual(TEXT("Segment verification supplies no actor displacement"),Player->GetActorLocation(),Before);
  }
  TestTrue(TEXT("North-cap source wall remains collidable after positive corridor proofs"),BlockedChord({-1969,976},{-2025,1086}));
+ // RC22 landed back in source117 after its flying approach. The pending
+ // route endpoint is unchanged; its direct chord intersects solid wall535.
+ const FVector2D Failed(-3450.315406,1194.438189),Pending(-3260,866);
+ TestTrue(TEXT("Actual failed post-flight chord remains blocked by the original solid corner"),BlockedChord(Failed,Pending));
+ TestFalse(TEXT("The original high corner is not misclassified as a native low step"),WadReviewCanWalkOverNativeStep(*Level,*Player,Hit,Pending));
+ SetupAt(Failed);const FVector LandingBefore=Player->GetActorLocation();
+ TestEqual(TEXT("Actual failed landing retains source117's original floor"),Level->FindWadSector(FVector2D(LandingBefore)),117);
+ TestTrue(TEXT("Actual failed landing height matches recorded grounded support"),FMath::IsNearlyEqual(LandingBefore.Z-Level->GetActorLocation().Z,-10.85,0.001));
+ TArray<FVector2D> LandingRoute;
+ TestTrue(TEXT("Bounded ordinary Walk search rejoins the unchanged endpoint around real walls and source stairs"),
+  BuildWadGroundedWalkPath(*Level,*Player,Pending,LandingRoute));
+ TestEqual(TEXT("Grounded route planning never relocates the actual landing"),Player->GetActorLocation(),LandingBefore);
+ TestTrue(TEXT("Walk search ends at the exact pending endpoint rather than a melee reach substitute"),
+  !LandingRoute.IsEmpty()&&LandingRoute.Last().Equals(Pending,0.0001));
+ bool UsesNorthStairs=false;
+ for(const FVector2D Point:LandingRoute)
+ {
+  const FVector From=Player->GetActorLocation();
+  TestTrue(TEXT("Every returned landing-rejoin segment retains original source and full capsule checks"),
+   WadReviewGroundSegmentSafe(*Level,*Player,*Player,Point));
+  const int32 Samples=FMath::Max(1,FMath::CeilToInt(FVector2D::Distance(FVector2D(From),Point)/4));
+  for(int32 I=0;I<=Samples;++I)
+  {
+   const FVector2D XY=FMath::Lerp(FVector2D(From),Point,double(I)/Samples);
+   const int32 Sector=Level->FindWadSector(XY);
+   UsesNorthStairs|=Sector==62||Sector==61||Sector==60;
+  }
+  SetupAt(Point);
+ }
+ TestTrue(TEXT("Rejoin uses the actual sixteen-unit north stair sectors rather than cutting the wall"),UsesNorthStairs);
+ // After ordinary flight cleanup, the real arrival is correctly on source56.
+ // Its distant Walk ray hits an eight-unit riser, not the old solid corner.
+ SetupAt({-3330.013,1328.055});const FVector IntendedLanding=Player->GetActorLocation();
+ TestTrue(TEXT("Correct actual landing is farther than the bounded wall-search domain from the pending endpoint"),
+  FMath::Abs(Pending.Y-IntendedLanding.Y)>384);
+ FHitResult LowRiser;Query.bFindInitialOverlaps=false;
+ TestTrue(TEXT("Correct actual landing's long Walk ray hits real native geometry"),
+  World->SweepSingleByChannel(LowRiser,IntendedLanding,FVector(Pending,IntendedLanding.Z),FQuat::Identity,ECC_Pawn,
+   Player->GetCapsuleComponent()->GetCollisionShape(),Query,
+   FCollisionResponseParams(Player->GetCapsuleComponent()->GetCollisionResponseToChannels()))&&LowRiser.GetActor()==Level);
+ const auto* RiserComponent=LowRiser.GetComponent();
+ TestTrue(TEXT("The actual low riser component permits native CharacterMovement step-up"),RiserComponent&&RiserComponent->CanCharacterStepUp(Player));
+ if(RiserComponent)
+ {
+  const double Rise=RiserComponent->Bounds.Origin.Z+RiserComponent->Bounds.BoxExtent.Z
+   -(IntendedLanding.Z-Player->GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+  TestTrue(TEXT("Actual riser top is within the existing normal step permission"),Rise>0&&Rise<Player->GetCharacterMovement()->MaxStepHeight);
+  AddInfo(FString::Printf(TEXT("Correct L73 landing first obstruction %s at %s, bounds %s / %s, rise %.3f, canStepUp %d"),
+   *GetNameSafe(RiserComponent),*LowRiser.ImpactPoint.ToString(),*RiserComponent->Bounds.Origin.ToString(),
+   *RiserComponent->Bounds.BoxExtent.ToString(),Rise,RiserComponent->CanCharacterStepUp(Player)));
+ }
+ TestTrue(TEXT("Production admission recognizes the locally source-checked native riser and retains ordinary Walk"),
+  WadReviewCanWalkOverNativeStep(*Level,*Player,LowRiser,Pending));
+ TestEqual(TEXT("Low-step recognition supplies no displacement"),Player->GetActorLocation(),IntendedLanding);
+ // Exercise actual native walking physics across this riser. All displacement
+ // comes from normal movement input and the unchanged step-up implementation.
+ auto* Controller=World->SpawnActor<APlayerController>();World->AddController(Controller);Controller->Possess(Player);
+ World->URL.AddOption(TEXT("WadCreated=1"));Player->DispatchBeginPlay();
+ auto* Movement=Player->GetCharacterMovement();Movement->bRunPhysicsWithNoController=true;Movement->Activate(true);
+ Movement->SetMovementMode(MOVE_Walking);uint64 PhysicsFrame=GFrameCounter;
+ for(int32 Frame=0;Frame<240&&Player->GetActorLocation().Y>1232;++Frame)
+ {
+  TGuardValue<uint64> Counter(GFrameCounter,++PhysicsFrame);constexpr float Dt=1.f/120;
+  World->DeltaTimeSeconds=Dt;World->TimeSeconds+=Dt;
+  Player->AddMovementInput(FVector((Pending-FVector2D(Player->GetActorLocation())).GetSafeNormal(),0),1);
+  Player->Tick(Dt);Movement->TickComponent(Dt,LEVELTICK_All,nullptr);
+ }
+ TestTrue(TEXT("Ordinary native walking physically crosses the actual eight-unit riser"),Player->GetActorLocation().Y<1232);
+ TestTrue(TEXT("Normal step-up retains grounded native movement"),Movement->IsMovingOnGround());
+ TestTrue(TEXT("The actual source floor rose from minus104 to minus96 through native walking"),
+  FMath::IsNearlyEqual(Level->GetWalkingHeight(Level->FindWadSector(FVector2D(Player->GetActorLocation()))),-96.0,0.001));
+ SetupAt(Failed);
+ const int32 AvoidStair=62;TArray<FVector2D> Refused;
+ TestFalse(TEXT("A forbidden source footprint cannot be bypassed by exact Walk navigation"),
+  BuildWadGroundedWalkPath(*Level,*Player,Pending,Refused,MakeArrayView(&AvoidStair,1)));
+ TestFalse(TEXT("The actually closed western return door remains a physical and source-headroom barrier"),
+  BuildWadGroundedWalkPath(*Level,*Player,{-3825,1346},Refused));
+ SetupAt(Pending);const FVector GoalPose=Player->GetActorLocation();
+ auto* Guard=World->SpawnActor<ANativeWadGuardian>(GoalPose,FRotator::ZeroRotator,Spawn);
+ TestTrue(TEXT("The endpoint blocker is an actual live native guardian"),Guard&&!Guard->IsDefeated());
+ SetupAt(Failed);
+ TestFalse(TEXT("Walk navigation cannot ignore a real live guardian occupying the required endpoint"),
+  BuildWadGroundedWalkPath(*Level,*Player,Pending,Refused));
+ if(Guard){Guard->SetActorEnableCollision(false);}
+ Player->GetCharacterMovement()->SetMovementMode(MOVE_Falling);
+ TestFalse(TEXT("An airborne pose cannot claim ordinary grounded Walk navigation"),BuildWadGroundedWalkPath(*Level,*Player,Pending,Refused));
+ Player->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+ TInlineComponentArray<UPrimitiveComponent*> Physical;Level->GetComponents(Physical);
+ for(auto* Component:Physical){Component->SetCollisionEnabled(ECollisionEnabled::NoCollision);}
+ TestFalse(TEXT("Unchanged source metadata cannot supply a route after actual floor geometry is removed"),
+  BuildWadGroundedWalkPath(*Level,*Player,Pending,Refused));
  World->DestroyWorld(false);return true;
 }

@@ -1,11 +1,27 @@
 #pragma once
 
 #include "NativeWadLevel.h"
+#include "NativeWadPlayer.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "InputCoreTypes.h"
 
 // QA steering only: retain the requested waypoint while deciding whether the
 // player can ascend here or must first travel out from beneath a low ceiling.
 namespace NativeWadReviewFlight
 {
+    template<typename FReleaseKey>
+    void WaitForExpiryInput(ANativeWadPlayer& Player,double DeltaSeconds,FReleaseKey Release)
+    {
+        for(const FKey Key:{EKeys::W,EKeys::A,EKeys::S,EKeys::D,EKeys::SpaceBar}) { Release(Key); }
+        auto* Movement=Player.GetCharacterMovement();
+        if(!Movement->IsFlying()) { return; }
+        const FVector2D Velocity(Player.GetVelocity());
+        const double Acceleration=Movement->GetMaxAcceleration()*FMath::Max(0.001,DeltaSeconds);
+        if(Acceleration<=0.0) { return; }
+        const FVector2D Input=(-Velocity/Acceleration).GetClampedToMaxSize(1.0);
+        Player.AddMovementInput(FVector(Input.GetSafeNormal(),0),Input.Size());
+    }
+
     inline double DesiredCenterZ(const ANativeWadLevel& Level,const FVector& Position,
         double Radius,double HalfHeight,double RequestedZ)
     {

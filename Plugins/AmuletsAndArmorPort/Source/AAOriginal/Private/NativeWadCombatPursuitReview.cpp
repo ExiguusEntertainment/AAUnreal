@@ -23,7 +23,7 @@ bool WadReviewSegmentAvoidsSectors(const ANativeWadLevel& Level,FVector2D From,F
 }
 
 static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
-    const AActor& IgnoredTarget,const FVector& Target,double Reach,TArray<FVector2D>& Out,TConstArrayView<int32> AvoidSectors={},const FVector2D* DirectTo=nullptr,double MinimumSourceFloor=-DBL_MAX)
+    const AActor& IgnoredTarget,const FVector& Target,double Reach,TArray<FVector2D>& Out,TConstArrayView<int32> AvoidSectors={},const FVector2D* DirectTo=nullptr,double MinimumSourceFloor=-DBL_MAX,bool ExactWalkGoal=false)
 {
     Out.Reset();
     const FVector2D Origin(Player.GetActorLocation()),Goal(Target);
@@ -198,8 +198,12 @@ static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlaye
         }
         return true;
     };
+    FCell WalkEnd;
+    if(ExactWalkGoal&&!Read(Goal,WalkEnd)){return false;}
     const auto AttackSpot=[&](const FCell& C)
     {
+        if(ExactWalkGoal)
+        { return FVector2D::DistSquared(C.XY,Goal)<=FMath::Square(Grid*2)&&CanConnect(C,WalkEnd); }
         if(FVector2D::DistSquared(C.XY,Goal)>FMath::Square(Reach-10.0)) { return false; }
         const FVector EyePosition(C.XY,C.Floor+Eye);
         // Native melee traces 78 units in 3D; XY proximity alone can leave a
@@ -234,7 +238,8 @@ static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlaye
         FCell Last;if(!Read(*DirectTo,Last)||!CanConnect(First,Last)){return false;}
         Out.Add(*DirectTo);return true; // Physical segment validation, not melee arrival.
     }
-    Open.Add({Start,FMath::Max(0.0,FVector2D::Distance(Origin,Goal)-(Reach-10.0))});
+    const double GoalAllowance=ExactWalkGoal?0.0:Reach-10.0;
+    Open.Add({Start,FMath::Max(0.0,FVector2D::Distance(Origin,Goal)-GoalAllowance)});
     int32 Expanded=0;
     while(!Open.IsEmpty()&&Expanded++<MaxExpanded)
     {
@@ -248,6 +253,7 @@ static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlaye
         {
             FIntPoint Cursor=Key;
             while(Cursor!=Start) { const auto& C=Cells[Cursor];Out.Insert(C.XY,0);Cursor=C.Parent; }
+            if(ExactWalkGoal&&(Out.IsEmpty()||!Out.Last().Equals(Goal,0.001))) { Out.Add(Goal); }
             // Avoid steering through every tiny grid center. A shortcut is
             // accepted only through the same sampled floor/headroom checks
             // and real capsule sweep used for search edges.
@@ -278,7 +284,7 @@ static bool BuildWadReachPath(const ANativeWadLevel& Level,const ANativeWadPlaye
             const double Cost=Current.Cost+FVector2D::Distance(Current.XY,C.XY)+FMath::Abs(Current.Floor-C.Floor)*0.1;
             if(Cost>=C.Cost||!CanConnect(Current,C)) { continue; }
             C.Cost=Cost;C.Parent=Key;
-            Open.Add({Next,Cost+FMath::Max(0.0,FVector2D::Distance(C.XY,Goal)-(Reach-10.0))});
+            Open.Add({Next,Cost+FMath::Max(0.0,FVector2D::Distance(C.XY,Goal)-GoalAllowance)});
         } }
     }
     UE_LOG(LogTemp,Display,TEXT("Combat pursuit has no checked walking path: origin %s, target %s, expanded %d, cells %d, support rejects %d, occupied poses %d, step rejects %d, blocked sweeps %d, 3D reach rejects %d."),
@@ -291,6 +297,13 @@ bool BuildWadCombatPursuitPath(const ANativeWadLevel& Level,const ANativeWadPlay
 {
     return BuildWadReachPath(Level,Player,Enemy,Enemy.GetActorLocation()+FVector(0,0,Enemy.GetCapsuleComponent()->GetScaledCapsuleHalfHeight()*0.35),78.0,Out,AvoidSectors,nullptr,MinimumSourceFloor);
 }
+bool BuildWadGroundedWalkPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
+    FVector2D Goal,TArray<FVector2D>& Out,TConstArrayView<int32> AvoidSectors)
+{
+    if(!Player.GetCharacterMovement()->IsMovingOnGround()||Player.CanFly()){Out.Reset();return false;}
+    return BuildWadReachPath(Level,Player,Player,FVector(Goal,Player.GetPawnViewLocation().Z),0,
+        Out,AvoidSectors,nullptr,-DBL_MAX,true);
+}
 bool BuildWadPickupApproachPath(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
     const ANativeWadPickup& Pickup,TArray<FVector2D>& Out)
 {
@@ -302,4 +315,21 @@ bool WadReviewGroundSegmentSafe(const ANativeWadLevel& Level,const ANativeWadPla
 {
     TArray<FVector2D> Segment;
     return BuildWadReachPath(Level,Player,IgnoredTarget,Player.GetPawnViewLocation(),78,Segment,AvoidSectors,&To,MinimumSourceFloor);
+}
+
+bool WadReviewCanWalkOverNativeStep(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,
+    const FHitResult& Obstacle,FVector2D Goal)
+{
+    const auto* Movement=Player.GetCharacterMovement();const auto* Component=Obstacle.GetComponent();
+    if(!Movement->IsMovingOnGround()||Player.CanFly()||Obstacle.GetActor()!=&Level||!Component
+        ||Obstacle.bStartPenetrating||!Component->CanCharacterStepUp(const_cast<ANativeWadPlayer*>(&Player))) { return false; }
+    const auto* Capsule=Player.GetCapsuleComponent();const FVector Start=Player.GetActorLocation();
+    const double Feet=Start.Z-Capsule->GetScaledCapsuleHalfHeight();
+    const double Rise=Component->Bounds.Origin.Z+Component->Bounds.BoxExtent.Z-Feet;
+    if(Rise<0||Rise>Movement->MaxStepHeight){return false;}
+    const FVector2D Offset=Goal-FVector2D(Start);
+    const double Across=FMath::Min(Offset.Size(),FMath::Max(32.0,
+        Obstacle.Distance+2*Capsule->GetScaledCapsuleRadius()+4));
+    if(Across<=0){return false;}
+    return WadReviewGroundSegmentSafe(Level,Player,Player,FVector2D(Start)+Offset.GetSafeNormal()*Across);
 }
