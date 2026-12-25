@@ -1,0 +1,84 @@
+{
+	"schema": 1,
+	"scope": "Opt-in review telemetry only; no screenshot, rendered completion, grants, reset or automatic resume claim.",
+	"utc": "2026-12-25T21:40:47.766Z",
+	"map": "L12",
+	"context": "L12|0|6|9|103|12",
+	"real_monotonic_seconds": 17366266.3883662,
+	"world_seconds": 1176.6000613644719,
+	"seconds_without_progress": 110.12408519908786,
+	"position":
+	{
+		"x": 3403.0283270965956,
+		"y": 2540.6422812012188,
+		"z": 29.149999415920774
+	},
+	"velocity":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"pending_input":
+	{
+		"x": 0.89224670600237355,
+		"y": 0.45154824285774159,
+		"z": 0
+	},
+	"last_input":
+	{
+		"x": 0.89224670600237355,
+		"y": 0.45154824285774159,
+		"z": 0
+	},
+	"actor_yaw": 26.843061280859459,
+	"health": 4380,
+	"mana": 6220,
+	"max_health": 4380,
+	"max_mana": 6220,
+	"food": 801,
+	"water": 1585,
+	"poison": 0,
+	"level": 6,
+	"xp": 319246,
+	"class": 4,
+	"defeated": false,
+	"inventory_open": false,
+	"paralyzed": false,
+	"stage": 0,
+	"named_stage": 6,
+	"river_stage": 9,
+	"next_point": 103,
+	"campaign_route_map": 12,
+	"named_combat_returning": false,
+	"named_combat_trail_count": 0,
+	"walking": true,
+	"backing": false,
+	"strafe": 0,
+	"held_key": "None",
+	"movement_mode": 1,
+	"grounded": true,
+	"control_yaw": 26.843061280859445,
+	"key_w": true,
+	"key_a": false,
+	"key_s": false,
+	"key_d": false,
+	"key_attack": false,
+	"has_named_combat_target": false,
+	"ready_slot": -1,
+	"ready_item": 0,
+	"mouse_hand_slot": -1,
+	"inventory_types": [ 309, 310, 311, 312, 313, 314, 315, 316, 316, 316, 317, 955 ],
+	"owned_rune_indices": [ 1, 2, 3, 4, 5, 6, 7, 8, 9 ],
+	"entered_runes": "",
+	"stall_checkpoint_attempts": [
+		{
+			"context": "L12|0|6|9|103|12",
+			"slot": "NativeWadProgress_D0133C57432B3BC516E100936BF40408_0001",
+			"path": "F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-Shipping-Priest-20261217-15ShippingRehearsalProfile/Saved/SaveGames/NativeWadProgress_D0133C57432B3BC516E100936BF40408_0001.sav",
+			"saved": true,
+			"file_exists": true,
+			"real_monotonic_seconds": 17366216.3448328
+		}
+	]
+}
