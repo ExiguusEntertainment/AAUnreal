@@ -1,0 +1,43 @@
+{
+  "passed": false,
+  "expectedTests": 437,
+  "successfulTests": 436,
+  "failedTests": 1,
+  "scope": "Failed new translated-map test assertion; no earned, fresh campaign, installer or rendered acceptance.",
+  "reason": "Fixture supplied local XY to world-coordinate FindWadSector API in the translated iteration.",
+  "sourceSnapshotSha256": "c783b6d3b054a493fd80fc7d2b4b5f52d17486c69a977e11866889582c47e43f",
+  "exactSourceAndModuleEntries": 432,
+  "consumedInputsZipSha256": "8d0c1eafb2f4f90e32093a84089f43633af7352afea3fa70ddbfc41503cf65f7",
+  "archives": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\Journal87Regression01\\Native.log",
+      "archive": "Native.log.gz",
+      "sha256": "e8c0fa7128ab158cda10278919c521a4c411eb06c3e9ca0c616b92eb4c847935"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\Journal87Regression01\\ReviewDamage.jsonl",
+      "archive": "ReviewDamage.jsonl.gz",
+      "sha256": "63d3250b2010049da145bb7f668c80327abf520086f49147c0f795180a39c114"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\Journal87Regression01\\Editor87-ConsumedInputs.zip",
+      "archive": "Editor87-ConsumedInputs.zip.gz",
+      "sha256": "8d0c1eafb2f4f90e32093a84089f43633af7352afea3fa70ddbfc41503cf65f7"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\archive_journal87_failure.py",
+      "archive": "archive_journal87_failure.py.gz",
+      "sha256": "550aa76f4914f8c63a945744e407563b0f7fee280292a89130d756bd8b072876"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\Journal87Regression01\\ExecutionProducers\\run_journal87_regressions.ps1",
+      "archive": "run_journal87_regressions.ps1.gz",
+      "sha256": "7de3b9f4595bdf48b473a1fe29858f5168a7ec590c05eb7ed5484a7fbc056ab2"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261224\\Journal87Regression01\\ExecutionProducers\\verify_journal87_regressions.py",
+      "archive": "verify_journal87_regressions.py.gz",
+      "sha256": "50fd4ea6367b91d2da71ce7f898f5127456a8ea4a8c7875129b1b63727050680"
+    }
+  ]
+}

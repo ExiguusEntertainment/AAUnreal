@@ -3,6 +3,7 @@
 #include "NativeWadTriggerRetreatReview.h"
 #include "NativeWadLogicalCampaignViewport.h"
 #include "NativeWadReviewMovementDiagnostics.h"
+#include "NativeWadReviewFlight.h"
 #include "NativeWadGateObservation.h"
 #include "NativeWadSliceRangedObservation.h"
 #include "NativeWadReviewPicking.h"
@@ -9992,18 +9993,9 @@ namespace
                     }
                     return false;
                 }
-                double DesiredZ = Step.Target.Z;
-                FVector2D FlightLimits;
-                if (Level.GetSectorSurfaceHeights(Level.FindWadSector(FVector2D(Player.GetActorLocation())), FlightLimits))
-                {
-                    DesiredZ = FMath::Max(DesiredZ, Level.GetActorLocation().Z + FlightLimits.X
-                        + Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 1.0);
-                    if (FlightLimits.Y - FlightLimits.X > Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 2.0 + 2.0)
-                    {
-                        DesiredZ = FMath::Min(DesiredZ, Level.GetActorLocation().Z + FlightLimits.Y
-                            - Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight() - 1.0);
-                    }
-                }
+                const double DesiredZ=NativeWadReviewFlight::DesiredCenterZ(Level,Player.GetActorLocation(),
+                    Player.GetCapsuleComponent()->GetScaledCapsuleRadius(),
+                    Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight(),Step.Target.Z);
                 const double Difference = DesiredZ - Player.GetActorLocation().Z;
                 SetFlightThrust(Player, Difference > 12.0);
                 if (FMath::Abs(Difference) > 30.0)

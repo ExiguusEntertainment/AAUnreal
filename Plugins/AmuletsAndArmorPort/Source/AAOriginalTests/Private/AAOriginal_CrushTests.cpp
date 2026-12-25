@@ -7,6 +7,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "../../AAOriginal/Private/NativeWadCheckpoint.h"
 #include "../../AAOriginal/Private/NativeWadMovement.h"
+#include "../../AAOriginal/Private/NativeWadReviewFlight.h"
 #include "NativeWadEncounter.h"
 #include "NativeWadLevel.h"
 #include "NativeWadPlayer.h"
@@ -430,6 +431,50 @@ bool FAAOriginalUpwardHeadroomCrossing::RunTest(const FString&)
     F.Player->SetActorLocation(FVector(120,0,135));
     Movement->MoveUpdatedComponent(FVector(-25,0,10),FQuat::Identity,true,&Hit);
     TestEqual(TEXT("Entering a low ceiling considers its destination footprint before upward motion"),F.Player->GetActorLocation(),FVector(95,0,135));
+    return true;
+}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalReviewFlightFootprintHeadroom,"AAOriginal.WAD.Gameplay.ReviewFlightFootprintHeadroom",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalReviewFlightFootprintHeadroom::RunTest(const FString&)
+{
+    for(const FVector Offset:{FVector::ZeroVector,FVector(1200,-700,300)})
+    {
+        FCrushWorld F;if(!F.Valid()) { return false; }
+        const auto* P=FindFProperty<FArrayProperty>(ANativeWadLevel::StaticClass(),TEXT("Sectors"));
+        auto& Sectors=*P->ContainerPtrToValuePtr<TArray<FAAWadNativeSector>>(F.Level);
+        // Actual L44 sectors 37/38 occupy fixture indices 0/1. Keep the
+        // already initialized two-sector topology, changing only its polygons.
+        Sectors[0].RepairedBoundaryPoints={{-1152,1984},{-1392,1968},{-1408,896},{-1392,1968},
+            {-1152,1984},{-1192,-184},{-1192,-184},{-1408,-256},{-1408,-256},{-1408,768},{-1408,768},{-1408,896}};
+        Sectors[1].RepairedBoundaryPoints={{-1192,-184},{-1408,-256},{-1192,-184},{-1088,-192},
+            {-1088,-192},{-1024,-512},{-1296,-584},{-1408,-256},{-1024,-512},{-1296,-584}};
+        F.Level->SetSectorFloorZ(0,32);F.Level->SetSectorCeilingZ(0,144);
+        F.Level->SetSectorFloorZ(1,24);F.Level->SetSectorCeilingZ(1,360);
+        F.Level->SetActorLocation(Offset);
+        const FVector Local(-1296.4583986856244,-227.37230664122904,111);
+        F.Player->SetActorLocation(Offset+Local);
+        TestEqual(TEXT("Actual failed position's center is in high-ceiling sector 38 geometry"),F.Level->FindWadSector(FVector2D(Offset+Local)),1);
+        TArray<int32> Footprint;F.Level->GetOverlappingWadSectors(F.Player->GetActorLocation(),10,Footprint);
+        TestTrue(TEXT("Capsule also overlaps low-ceiling sector 37 geometry across the slanted edge"),Footprint.Contains(0)&&Footprint.Contains(1));
+        const auto Desired=[&](const FVector& Position,double Goal)
+        { return NativeWadReviewFlight::DesiredCenterZ(*F.Level,Offset+Position,10,27,Offset.Z+Goal); };
+        const double Here=Desired(Local,170);
+        TestEqual(TEXT("Footprint source headroom clamps current desired center to 111"),Here,Offset.Z+111);
+        TestTrue(TEXT("Zero height difference permits ordinary horizontal steering out of the doorway"),FMath::Abs(Here-F.Player->GetActorLocation().Z)<=30.0);
+        TestTrue(TEXT("Old center-only target 170 would stop horizontal steering"),170.0-Local.Z>30.0);
+        const FVector Clear(-1288,-280,111);
+        F.Level->GetOverlappingWadSectors(Offset+Clear,10,Footprint);
+        TestFalse(TEXT("Normal horizontal approach completely leaves the lower ceiling"),Footprint.Contains(0));
+        const double Outside=Desired(Clear,170);
+        TestEqual(TEXT("Outside the low footprint the original requested height is restored"),Outside,Offset.Z+170);
+        TestTrue(TEXT("Now ascent occurs before continuing to the original target"),Outside-(Offset.Z+Clear.Z)>30.0);
+        F.Level->SetSectorFloorZ(0,84);
+        TestEqual(TEXT("Exact 60-unit source interval wins over native resting margin"),Desired(Local,10),Offset.Z+111);
+        F.Level->SetSectorFloorZ(0,85);
+        const double Cramped=Desired(Local,10);
+        TestTrue(TEXT("A real insufficient interval is not clamped below its actual floor"),Cramped-Offset.Z-27.0>=85.0);
+        TestTrue(TEXT("A real insufficient interval retains its source crush instead of invented clearance"),FMath::FloorToDouble(Cramped-Offset.Z-27.0)+60.0>144.0);
+    }
     return true;
 }
 #endif
