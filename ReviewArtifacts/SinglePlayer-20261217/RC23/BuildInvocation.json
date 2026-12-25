@@ -1,0 +1,19 @@
+{
+    "startedUtc":  "2026-12-25T21:04:41.5628140Z",
+    "sourceCommit":  "6e5f7ddca529d4c2e0f10a67e6710ce9cdd7c0a1",
+    "version":  "0.04",
+    "outputRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC23",
+    "editorLabel":  "Editor101",
+    "requiredEarnedL73Verification":  "ReviewArtifacts/SinglePlayer-20261217/EarnedPaladinL73Landing02/Acceptance.json",
+    "requiredEarnedPriestL51Verification":  "ReviewArtifacts/SinglePlayer-20261217/EarnedPriestL51Retrace03/Acceptance.json",
+    "finalFullRegressionVerification":  "ReviewArtifacts/SinglePlayer-20261225/Journal101Regression01/Verification.json",
+    "expectedRegressionCount":  443,
+    "historicalSource88ProofsOnly":  true,
+    "freshPaladin14AndPriest15All30AndReloadsStillRequired":  true,
+    "buildInputsSha256":  "7d6d2646924393b0523b94252d01ead7821559e228ccb54ffa3e5be879be742c",
+    "builderSha256":  "e1074e1297890d364e80bd02d0c065eaf6910812afbe11e9944b4410de8457f4",
+    "producerSha256":  "652bcc493c537addead4396795cd3a9a956112cdc0f1370d8605e1d944d50875",
+    "inputGateSha256":  "7f6b70705365d2df21a57dfda3dc516e45210759fcc0d4fe6c5f540a106edac6",
+    "NoUBAAndMaxParallelActions4Verified":  true,
+    "purpose":  "RC23 full build/cook/package/installer for QA FlightEnded input cleanup and checked ground-path recovery admitted only for the first grounded L73 Walk after labelled FlightEnded before the boulder, after current prebuild full native tests and both earned Paladin13 L73-to-Town5 and Priest14 L51-to-Town4 proofs bound to the same prebuild snapshot/module. The Priest L51 retrace repair scope is qualified by its earned receipt. Post-build Editor relinking is expected and post-build full native verification is pending until payload acceptance. Prior L12Pursuit03 is historical Source93 proof only. Fresh Paladin14 and Priest15 must each complete all 30 current-source maps and final reloads, plus isolated installer smoke/uninstall and human review. No install or publication here."
+}
