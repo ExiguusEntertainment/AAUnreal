@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "scope": "Verification workflow/tooling milestone; final single-player acceptance remains incomplete.",
+  "nativeSourceCommit": "0ef94de8f3555bfd0507a66b6da7d77b004bd88e",
+  "workflow": {
+    "targetedDuringDebugging": true,
+    "fullNativeMilestonesRequired": true,
+    "bothFreshCampaignsAndColdReloadsRequired": true,
+    "installerAfterCampaignAcceptance": true,
+    "sharedLocalEvidenceStore": true,
+    "newRawReviewArtifactsIgnored": true,
+    "historicalGitEvidenceRemoved": false
+  },
+  "toolingTests": {
+    "nativeIteration": {
+      "passed": 23
+    },
+    "candidatePromotion": {
+      "passed": 8
+    },
+    "evidenceStore": {
+      "passed": 14,
+      "skipped": 3,
+      "skipReason": "Account lacks ordinary Windows symlink privilege; Windows junction protection passed."
+    }
+  },
+  "nativeRunnerSmoke": {
+    "passed": true,
+    "testsCompleted": 1,
+    "requestedTests": [
+      "AAOriginal.WAD.Campaign.L12RecoveryDeferredNativeMotion"
+    ],
+    "wallClockSeconds": 24.1287169,
+    "sourceFilesChecked": 443,
+    "modulesChecked": 2,
+    "sourceAndModulesUnchanged": true,
+    "logSha256": "5605ee92a713a75884a10eceb937fcf5226622cffb9f6203948f5be24be6fb39"
+  },
+  "currentCandidate": {
+    "name": "RC27",
+    "sourceCommit": "0ef94de8f3555bfd0507a66b6da7d77b004bd88e",
+    "preBuildNativeTestsPassed": 449,
+    "postBuildNativeTestsPassed": 449,
+    "earnedL12ChapterPassed": true,
+    "earnedChapterRecoveryEventObserved": false,
+    "freshPriest19Passed": false,
+    "freshPriest19MapsObserved": 18,
+    "freshPriest19Failure": "Recovery motion observation left its supported grounded path.",
+    "failureLocation": {
+      "map": "L12",
+      "sector": 56,
+      "x": 980.5216604867246,
+      "y": 3621.8237100928236,
+      "z": 131
+    },
+    "paladin16Started": false,
+    "installerSha256": "321a986049d30bd109dde0761e39a5091c8b1b4e0545d053cd7789aea6b73184",
+    "finalInstalledVerificationComplete": false,
+    "humanReviewPending": true,
+    "published": false
+  },
+  "localArtifactRoots": [
+    "ReviewArtifacts/NativeIteration/FastWorkflow-Smoke01",
+    "ReviewArtifacts/Loop13-Shipping-Priest-20261217-19",
+    "ReviewArtifacts/SinglePlayer-20261217/RC27",
+    "ReviewArtifacts/SinglePlayer-20261225/Journal119Regression01"
+  ],
+  "failureSummarySha256": "d3828a0cf584667b368fe057229ce7149d1fa78f4096d20a487ddfccdf791e37"
+}

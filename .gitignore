@@ -51,3 +51,9 @@ __pycache__/
 *.pyc
 **/WritePermissions.*.temp
 /topdown-write-probe.tmp
+
+# Generated verification runs stay local or in an external artifact archive.
+# Commit compact results under docs/verification instead of raw captures,
+# duplicate source snapshots, binaries, profiles, or Unreal cache files.
+# Previously tracked evidence is retained; this rule affects new files.
+/ReviewArtifacts/
