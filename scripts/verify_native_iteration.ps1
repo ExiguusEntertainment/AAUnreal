@@ -64,6 +64,7 @@ $dotnetBuild=@(Get-CimInstance Win32_Process -Filter "Name='dotnet.exe'"|Where-O
 Need ($dotnetBuild.Count -eq 0) 'A dotnet Unreal build/cooker is active; no tests launched.'
 Need (!(Test-Path -LiteralPath $lockPath)) 'Another iteration owns NativeIteration.lock; inspect that exact attempt rather than reusing it.'
 $lockOwned=$false;$lockPin=$null;$run=$null;$pidValue=$null;$exitCode=$null;$nativeExited=$false;$timedOut=$false;$forcedStop=$false
+$consumedReceipt=$null;$consumedReceiptPin=$null
 $matrixExisted=Test-Path -LiteralPath $matrix -PathType Leaf;$matrixBytes=if($matrixExisted){[IO.File]::ReadAllBytes($matrix)}else{$null}
 $matrixBeforePin=if($matrixExisted){Sha $matrix}else{$null};$matrixRestored=$false;$errors=@()
 $watch=[Diagnostics.Stopwatch]::StartNew();$started=[DateTime]::UtcNow;$exePin=Sha $EditorExecutable
@@ -74,7 +75,8 @@ try {
  $manifestValue|ConvertTo-Json -Depth 8|Set-Content -LiteralPath $manifest -Encoding UTF8
  & python -B $store --store-root (Join-Path $root 'ReviewArtifacts/EvidenceObjects/sha256') --receipt (Join-Path $proof 'ConsumedInputs.json') --input-manifest $manifest --root $root --provenance "NativeIteration:$Name"
  Need ($LASTEXITCODE -eq 0) 'Exact compiled inputs could not be preserved; no native process launched.'
- & python -B $store --store-root (Join-Path $root 'ReviewArtifacts/EvidenceObjects/sha256') --verify-receipt (Join-Path $proof 'ConsumedInputs.json') --root $root
+ $consumedReceipt=Join-Path $proof 'ConsumedInputs.json';$consumedReceiptPin=Sha $consumedReceipt
+ & python -B $store --store-root (Join-Path $root 'ReviewArtifacts/EvidenceObjects/sha256') --verify-receipt $consumedReceipt --receipt-sha256 $consumedReceiptPin --root $root
  Need ($LASTEXITCODE -eq 0) 'Consumed-input object readback failed; no native process launched.'
  InvokeCheck @('inputs','--root',$root,'--snapshot',$snapshot,'--output',(Join-Path $proof 'InputsAtLaunch.json'))
  foreach($pin in @(@($snapshot,$snapshotPin),@($PSCommandPath,$producerPin),@($python,$verifierPin),@($network,$networkPin),@($store,$storePin))){Need ((Sha $pin[0]) -ceq $pin[1]) "Execution input changed before launch: $($pin[0])"}
@@ -86,7 +88,7 @@ try {
  $expectedNetwork=@('-UDPMESSAGING_TRANSPORT_ENABLE=0','-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False','-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False','-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False')
  Need ($networkOptions.Count -eq 4 -and @($networkOptions|Where-Object {$_ -cnotin $expectedNetwork}).Count -eq 0 -and @($expectedNetwork|Where-Object {$_ -cnotin $networkOptions}).Count -eq 0) 'Unexpected network-helper output; no native tests launched.'
  $options+=$networkOptions
- Save ([ordered]@{schema=1;name=$Name;startedUtc=$started.ToString('o');profile=$profile;initiallyEmpty=$true;requestedTests=$selected.requested;nativeFilter=$selected.nativeFilter;fullMilestone=[bool]$FullMilestone;expectedTests=$ExpectedTests;timeoutMinutes=$TimeoutMinutes;sourceSnapshotSha256=$snapshotPin;sourceFilesChecked=$pins.sourceFiles;moduleHashes=$pins.modules;executable=$EditorExecutable;executableSha256=$exePin;arguments=$options;runnerSha256=$producerPin;verifierSha256=$verifierPin;networkHelperSha256=$networkPin;scope=$selected.scope;simulatedSeconds=$null;historicalClassMatrixExisted=$matrixExisted;historicalClassMatrixBeforeSha256=$matrixBeforePin}) (Join-Path $proof 'Invocation.json')
+ Save ([ordered]@{schema=1;name=$Name;startedUtc=$started.ToString('o');profile=$profile;initiallyEmpty=$true;requestedTests=$selected.requested;nativeFilter=$selected.nativeFilter;fullMilestone=[bool]$FullMilestone;expectedTests=$ExpectedTests;timeoutMinutes=$TimeoutMinutes;sourceSnapshotSha256=$snapshotPin;sourceFilesChecked=$pins.sourceFiles;moduleHashes=$pins.modules;consumedInputReceipt=$consumedReceipt;consumedInputReceiptSha256=$consumedReceiptPin;executable=$EditorExecutable;executableSha256=$exePin;arguments=$options;runnerSha256=$producerPin;verifierSha256=$verifierPin;networkHelperSha256=$networkPin;scope=$selected.scope;simulatedSeconds=$null;historicalClassMatrixExisted=$matrixExisted;historicalClassMatrixBeforeSha256=$matrixBeforePin}) (Join-Path $proof 'Invocation.json')
  $line=($options|ForEach-Object {'"'+$_.Replace('"','\"')+'"'}) -join ' '
  $watch.Restart()
  $run=Start-Process -FilePath $EditorExecutable -ArgumentList $line -WorkingDirectory (Split-Path $EditorExecutable) -WindowStyle Hidden -PassThru
@@ -115,6 +117,7 @@ finally {
  }catch{$errors+=@($_.Exception.Message)}
  try{InvokeCheck @('inputs','--root',$root,'--snapshot',$snapshot,'--output',$after)}catch{$errors+=@($_.Exception.Message);if(!(Test-Path -LiteralPath $after)){Save ([ordered]@{passed=$false;errors=@($_.Exception.Message)}) $after}}
  foreach($pin in @(@($snapshot,$snapshotPin),@($PSCommandPath,$producerPin),@($python,$verifierPin),@($network,$networkPin),@($store,$storePin),@($EditorExecutable,$exePin))){try{Need ((Sha $pin[0]) -ceq $pin[1]) "Execution input changed: $($pin[0])"}catch{$errors+=@($_.Exception.Message)}}
+ if($null -ne $consumedReceiptPin){try{Need ((Sha $consumedReceipt) -ceq $consumedReceiptPin) 'Consumed-input receipt metadata changed.'}catch{$errors+=@($_.Exception.Message)}}
  if($lockOwned){try{Need ((Sha $lockPath) -ceq $lockPin) 'Owned iteration lock changed; not removed.';Remove-Item -LiteralPath $lockPath}catch{$errors+=@($_.Exception.Message)}}
  Save ([ordered]@{schema=1;nativePid=$pidValue;nativeLaunched=($null -ne $pidValue);nativeExitCode=$exitCode;nativeExited=$nativeExited;timedOut=$timedOut;forcedStop=$forcedStop;finishedUtc=[DateTime]::UtcNow.ToString('o');wallClockSeconds=if($null -ne $pidValue){$watch.Elapsed.TotalSeconds}else{$null};simulatedSeconds=$null;historicalClassMatrixRestored=$matrixRestored;errors=$errors}) (Join-Path $proof 'ProcessExit.json')
 }

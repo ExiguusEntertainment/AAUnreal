@@ -136,13 +136,24 @@ def results(log, selected, process, before, after):
     for field in ("sourceSnapshotSha256", "files", "modules", "buildLog"):
         if before.get(field) != after.get(field):
             errors.append("Pinned input changed during native run: " + field)
+    unchanged = before.get("passed") is True and after.get("passed") is True and all(before.get(k) == after.get(k) for k in ("files", "modules", "sourceSnapshotSha256", "buildLog"))
+    native_crash = bool(re.search(r"Fatal error:|Assertion failed:|Unhandled Exception", text, re.I))
+    if native_crash:
+        errors.append("Independent native crash scan refused acceptance")
     return dict(schema=1, passed=not errors, complete=not errors, fullMilestone=selected["fullMilestone"],
                 scope=selected["scope"] + "; no earned/fresh campaign or rendered acceptance", requestedTests=selected["requested"],
                 completedTests=rows, testsCompleted=len(rows), sourceFilesChecked=after.get("sourceFiles"), modulesChecked=after.get("modulesChecked"),
-                sourceAndModulesUnchanged=before.get("passed") is True and after.get("passed") is True and all(before.get(k) == after.get(k) for k in ("files", "modules", "sourceSnapshotSha256")),
+                sourceAndModulesUnchanged=unchanged,
                 wallClockSeconds=process.get("wallClockSeconds"), simulatedSeconds=None, timeBasis="Measured process wall clock only; no simulated time inferred",
                 nativeExitCode=process.get("nativeExitCode"), timedOut=process.get("timedOut"), logSha256=sha(log) if Path(log).is_file() else None,
-                sourceSnapshotSha256=before.get("sourceSnapshotSha256"), errors=errors)
+                sourceSnapshotSha256=before.get("sourceSnapshotSha256"),
+                # Existing package producers consume the Journal receipt names.
+                # These are observed aliases, never inferred from exit zero/count.
+                native_exit_code=process.get("nativeExitCode"), native_crash=native_crash,
+                tests_passed=sum(row["result"] == "Success" for row in rows),
+                source_files_verified=after.get("sourceFiles") if unchanged else 0,
+                source_snapshot_sha256=before.get("sourceSnapshotSha256"),
+                module_hashes=dict(after.get("modules", {})) if unchanged else {}, errors=errors)
 
 
 def self_test():

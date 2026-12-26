@@ -46,6 +46,7 @@ function CheckSource($snapshot){
 function CheckRegression([string]$snapshotPath,[string]$regressionPath){
  $snapshot=Read $snapshotPath 'source snapshot';$regression=Read $regressionPath 'full native regression'
  Need ($snapshot.head -ceq $commit) 'Full native source snapshot HEAD differs from the requested frozen commit.'
+ if($regression.PSObject.Properties['fullMilestone'] -or $regression.PSObject.Properties['nativeExitCode'] -or $regression.PSObject.Properties['testsCompleted']){Need ($regression.PSObject.Properties['fullMilestone'] -and (Yes $regression.fullMilestone)) 'NativeIteration packaging acceptance requires an actual full milestone; targeted results cannot promote a package.'}
  Need ((Yes $regression.passed) -and (Yes $regression.complete) -and $regression.native_exit_code -eq 0 -and (No $regression.native_crash) -and $regression.tests_passed -eq $ExpectedTests) 'Actual full native regression/count must pass.'
  Need ($regression.source_snapshot_sha256 -ceq (Sha $snapshotPath) -and (HashesEqual $regression.module_hashes $snapshot.modules) -and $regression.source_files_verified -eq @($snapshot.files.PSObject.Properties).Count) 'Full native regression snapshot/module/source census binding differs.'
  Need ($snapshot.modules.PSObject.Properties['Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll'] -and $snapshot.modules.PSObject.Properties['Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll']) 'Both production/test Editor modules must be bound.'

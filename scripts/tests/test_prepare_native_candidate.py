@@ -1,5 +1,6 @@
 ﻿"""Synthetic receipt/manifest validation only. Never launches Unreal, Git, or ISCC."""
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import shutil
@@ -106,6 +107,72 @@ class InstallerPreflightTests(unittest.TestCase):
         result = self.invoke()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn(fragment, result.stdout + result.stderr)
+
+    def native_iteration_receipts(self, full=True):
+        """Use the real verifier API over synthetic log/input/process fixtures."""
+        spec = importlib.util.spec_from_file_location('candidate_native_iteration', SCRIPT.with_name('verify_native_iteration.py'))
+        iteration = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(iteration)
+        build = self.project / 'FixtureBuild.log'
+        build.write_text('Synthetic compile fixture only\nResult: Succeeded\n')
+        selected = iteration.selection([], full=True, expected=449) if full else iteration.selection(['AAOriginal.WAD.Fixture.*'], expected=449)
+        log = self.project / 'FixtureNative.log'
+        log.write_text("Found 449 automation tests based on '%s'\n" % selected['nativeFilter'] +
+                       ''.join('Test Completed. Result={Success} Name={synthetic} Path={AAOriginal.WAD.Fixture.Test%03d}\n' % i for i in range(449)) +
+                       'Automation Test Queue Empty 449 tests performed\n')
+        process = dict(nativeLaunched=True, nativeExited=True, nativeExitCode=0, timedOut=False,
+                       forcedStop=False, historicalClassMatrixRestored=True, errors=[], wallClockSeconds=1.0)
+        for snapshot, receipt in [(self.pre, self.evidence / 'PreBuildRegression-Verification.json'), (self.post, self.post_reg)]:
+            value = json.loads(snapshot.read_text())
+            value['buildLog'] = dict(path=str(build), sha256=sha(build))
+            write(snapshot, value)
+            before = iteration.capture_inputs(self.project, snapshot)
+            after = iteration.capture_inputs(self.project, snapshot)
+            self.assertTrue(before['passed'], before['errors'])
+            result = iteration.results(log, selected, process, before, after)
+            self.assertTrue(result['passed'], result['errors'])
+            write(receipt, result)
+        snapshot = json.loads(self.pre.read_text())
+        scoped = self.evidence / 'ScopedAcceptance-00.json'
+        write(scoped, dict(passed=True, complete=True, sourceSnapshotSha256=sha(self.pre),
+                           recordedLoadedModuleSha256=snapshot['modules']['Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll'],
+                           fullRegressionVerificationSha256=sha(self.evidence / 'PreBuildRegression-Verification.json'), fullRegressionTests=449))
+        prepared_path = self.evidence / 'PackagePreparation.json'
+        prepared = json.loads(prepared_path.read_text())
+        prepared.update(sourceSnapshotSha256=sha(self.pre), regressionVerificationSha256=sha(self.evidence / 'PreBuildRegression-Verification.json'))
+        prepared['scopedAcceptances'][0]['sha256'] = sha(scoped)
+        write(prepared_path, prepared)
+
+    def invoke_package_preflight(self):
+        before = self.inventory()
+        output = self.root / 'NewPackageCandidate'
+        result = subprocess.run([POWERSHELL, '-NoProfile', '-File', str(SCRIPT), '-Phase', 'Package',
+                                 '-ProjectRoot', str(self.project), '-OutputRoot', str(output),
+                                 '-ExpectedSourceCommit', COMMIT, '-SourceSnapshot', str(self.pre),
+                                 '-RegressionVerification', str(self.evidence / 'PreBuildRegression-Verification.json'),
+                                 '-ScopedAcceptance', str(self.evidence / 'ScopedAcceptance-00.json'), '-ExpectedTests', '449', '-ValidateOnly'],
+                                capture_output=True, text=True, timeout=30)
+        self.assertEqual(before, self.inventory(), 'package validation mutated fixture inputs or outputs')
+        self.assertFalse(output.exists())
+        return result
+
+    def test_real_full_iteration_receipt_to_package_preflight(self):
+        self.native_iteration_receipts()
+        result = self.invoke_package_preflight()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('Package preflight passed', result.stdout)
+
+    def test_real_full_iteration_receipt_to_installer_preflight(self):
+        self.native_iteration_receipts()
+        result = self.invoke(validate_only=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('Installer preflight passed', result.stdout)
+
+    def test_real_targeted_iteration_receipt_cannot_promote_package_or_installer(self):
+        self.native_iteration_receipts(full=False)
+        for result in [self.invoke_package_preflight(), self.invoke(validate_only=True)]:
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('requires an actual full milestone', result.stdout + result.stderr)
 
     def test_missing_campaign_receipt_rejected_before_mutation(self):
         self.fresh.unlink()

@@ -13,10 +13,10 @@
   },
   "toolingTests": {
     "nativeIteration": {
-      "passed": 23
+      "passed": 24
     },
     "candidatePromotion": {
-      "passed": 8
+      "passed": 11
     },
     "evidenceStore": {
       "passed": 14,
@@ -65,5 +65,10 @@
     "ReviewArtifacts/SinglePlayer-20261217/RC27",
     "ReviewArtifacts/SinglePlayer-20261225/Journal119Regression01"
   ],
-  "failureSummarySha256": "d3828a0cf584667b368fe057229ce7149d1fa78f4096d20a487ddfccdf791e37"
+  "failureSummarySha256": "d3828a0cf584667b368fe057229ce7149d1fa78f4096d20a487ddfccdf791e37",
+  "runnerToPackagerIntegration": {
+    "syntheticFullNativeReceiptAcceptedForPackageAndInstaller": true,
+    "syntheticTargetedReceiptRejectedForPackageAndInstaller": true,
+    "oldNativeSmokeReceiptUnchanged": true
+  }
 }

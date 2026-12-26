@@ -182,9 +182,37 @@ class NativeIterationInputTests(unittest.TestCase):
                        historicalClassMatrixRestored=True, errors=[])
         before = self.capture()
         (self.root / verifier.MODULES[1]).write_bytes(b"different")
-        self.assertFalse(verifier.results(log, selected, process, before, self.capture())["passed"])
+        changed = verifier.results(log, selected, process, before, self.capture())
+        self.assertFalse(changed["passed"])
+        self.assertEqual(changed["module_hashes"], {})
+        self.assertEqual(changed["source_files_verified"], 0)
         process["historicalClassMatrixRestored"] = False
         self.assertFalse(verifier.results(log, selected, process, before, before)["passed"])
+
+    def test_full_receipt_binds_actual_journal_compatible_aliases(self):
+        selected = verifier.selection([], full=True, expected=2)
+        paths = ["AAOriginal.WAD.One", "AAOriginal.WAD.Two"]
+        log = self.root / "Native.log"
+        log.write_text(native_log(selected, paths), encoding="utf-8")
+        inputs = self.capture()
+        process = dict(nativeLaunched=True, nativeExitCode=0, nativeExited=True, timedOut=False, forcedStop=False,
+                       historicalClassMatrixRestored=True, errors=[], wallClockSeconds=1.25)
+        receipt = verifier.results(log, selected, process, inputs, inputs)
+        self.assertTrue(receipt["passed"] and receipt["complete"] and receipt["fullMilestone"])
+        self.assertEqual(receipt["native_exit_code"], 0)
+        self.assertIs(receipt["native_crash"], False)
+        self.assertEqual(receipt["tests_passed"], 2)
+        self.assertEqual(receipt["source_files_verified"], 3)
+        self.assertEqual(receipt["source_snapshot_sha256"], verifier.sha(self.snapshot_path))
+        self.assertEqual(receipt["module_hashes"], inputs["modules"])
+        # A targeted success retains honest aliases but never becomes a full milestone.
+        targeted = verifier.selection(paths, expected=2)
+        log.write_text(native_log(targeted, paths), encoding="utf-8")
+        self.assertFalse(verifier.results(log, targeted, process, inputs, inputs)["fullMilestone"])
+        log.write_text(native_log(selected, paths) + "\nFatal error: fixture crash", encoding="utf-8")
+        crashed = verifier.results(log, selected, process, inputs, inputs)
+        self.assertFalse(crashed["passed"])
+        self.assertTrue(crashed["native_crash"])
 
     def test_output_receipt_cannot_overwrite_a_previous_attempt(self):
         receipt = self.root / "Receipt.json"
