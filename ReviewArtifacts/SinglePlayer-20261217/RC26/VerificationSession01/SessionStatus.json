@@ -1,0 +1,28 @@
+{
+    "schema":  1,
+    "candidate":  "RC26",
+    "coordinatorPid":  4808,
+    "startedUtc":  "2026-12-26T00:50:14.2995280Z",
+    "updatedUtc":  "2026-12-26T00:56:57.3527312Z",
+    "status":  "failed",
+    "phase":  "priest18-campaign",
+    "passed":  false,
+    "complete":  false,
+    "error":  "Child failed during priest18-campaign, exit 1. Preserve proof and stop; no retries.",
+    "activeChildIds":  [
+
+                       ],
+    "sourceCommit":  "6a19952d125f945f21c99bda68ab9f133443397c",
+    "installer":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC26\\Installer\\AmuletsAndArmor-Setup-v0.04.exe",
+    "installerSha256":  "2dbfef858be3192e11bb63c6de81767e1ce10895c06bf41eee5a9a1a58c446e5",
+    "executableSha256":  "6bb0abb253bcec5b04bbe1a6734b2e81b6d69701c59e36225dc66c12f1e306dd",
+    "completedPhases":  [
+                            "full-payload",
+                            "byte-archive",
+                            "player-launcher"
+                        ],
+    "primaryInstallerLaunched":  false,
+    "published":  false,
+    "playerGameLaunched":  false,
+    "humanReviewPending":  true
+}

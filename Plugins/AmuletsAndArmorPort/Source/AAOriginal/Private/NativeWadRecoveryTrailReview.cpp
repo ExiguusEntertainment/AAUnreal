@@ -83,6 +83,60 @@ namespace NativeWadRecoveryTrailReview
             && FMath::Abs(Floor-PreviousFloor)<=MaxStepHeight
             && Ceiling-Floor>=CapsuleHalfHeight*2.0+2.5;
     }
+    bool ObserveMotion(ANativeWadLevel& Level,const ANativeWadPlayer& Player,FState& State)
+    {
+        auto& Motion=State.Motion;if(!Motion.Error.IsEmpty()){return false;}
+        const FVector Position=Player.GetActorLocation();const auto* Move=Player.GetCharacterMovement();
+        Motion.AttemptPosition=Position;Motion.LastSampleAt=Player.GetWorld()->GetTimeSeconds();
+        const auto Reject=[&](const TCHAR* Why){Motion.Error=Why;Motion.LastReason=Why;return false;};
+        if(!FinitePoint(Position)||!Move||Player.IsDefeated()||Player.CanFly()||Player.GetWorld()!=Level.GetWorld())
+        {return Reject(TEXT("Recovery motion observation lost its living nonflying native capsule/world."));}
+        if(Motion.bHavePosition&&Motion.Level.Get()!=&Level){return Reject(TEXT("Recovery motion observation changed native worlds."));}
+        ++Motion.Samples;
+        if(!Move->IsMovingOnGround()&&!State.Collapse.Active())
+        {
+            if(Motion.bHaveGrounded||State.bHavePrevious){return Reject(TEXT("Recovery motion observation left its supported grounded path."));}
+            // Native revival may start airborne. No path credit is recorded
+            // until its first real entrance landing.
+            Motion.Deferred.Reset();
+            Motion.LastReason=TEXT("Waiting for first native entrance landing; no original path credit.");
+        }
+        else if(State.Collapse.Active())
+        {
+            // Its separate native descent/rejoin witness owns this interval;
+            // none of these points consume the retired original3D span.
+            Motion.Deferred.Reset();
+            // The admitted airborne descent has its own native corridor,
+            // gravity and timeout checks in Collapse::Plan, called this tick.
+            // Grounded utility pauses still require each actual short motion.
+            if(Move->IsMovingOnGround()&&!State.Collapse.SawFalling)
+            {
+                if(Motion.bHavePosition&&!ShortMovement(Motion.Position,Position))
+                {return Reject(TEXT("A single grounded stair-approach motion exceeded24/44."));}
+                State.Collapse.Previous=Position;
+            }
+            else if(Move->IsMovingOnGround()&&State.Collapse.Phase==NativeWadRecoveryCollapseReview::EPhase::Rejoin)
+            {
+                if(Motion.bHavePosition&&!ShortMovement(Motion.Position,Position))
+                {return Reject(TEXT("A single grounded stair-rejoin motion exceeded24/44."));}
+                State.Collapse.Previous=Position;
+            }
+            Motion.LastReason=TEXT("Separate scripted stair witness owns native descent/rejoin; no retired-point credit.");
+        }
+        else
+        {
+            if(Motion.bHavePosition&&Motion.bHaveGrounded&&!ShortMovement(Motion.Position,Position))
+            {return Reject(TEXT("A single observed recovery motion exceeded the unchanged24-unit/44-vertical bound."));}
+            if(Motion.bHavePosition&&Motion.bHaveGrounded&&Motion.Position!=Position)
+            {
+                if(Motion.Deferred.Num()>=256){return Reject(TEXT("Recovery motion observation exceeded256 unplanned actual short segments."));}
+                FMotionSegment Segment;Segment.From=Motion.Position;Segment.To=Position;Motion.Deferred.Add(Segment);
+                Motion.PeakDeferred=FMath::Max(Motion.PeakDeferred,Motion.Deferred.Num());Motion.LastReason=TEXT("Deferred one actual bounded grounded motion without cursor credit.");
+            }
+            else{Motion.LastReason=TEXT("First grounded observation or exact stationary duplicate; no motion discarded.");}
+        }
+        Motion.Level=&Level;Motion.Position=Position;Motion.bHavePosition=true;Motion.bHaveGrounded|=Move->IsMovingOnGround();return true;
+    }
     FPlan Plan(ANativeWadLevel& Level, const ANativeWadPlayer& Player,
         TConstArrayView<FVector> Trail, FState& State)
     {
@@ -96,6 +150,9 @@ namespace NativeWadRecoveryTrailReview
         const auto* Movement=Player.GetCharacterMovement(); const auto* Capsule=Player.GetCapsuleComponent();
         if (Player.IsDefeated() || !Movement || !Capsule || Player.CanFly())
         { return Reject(TEXT("Grounded recovery lost its actual living walking capsule.")); }
+        if(!State.Motion.Error.IsEmpty()){return Reject(*State.Motion.Error);}
+        if(State.Motion.bHavePosition&&!State.Motion.Position.Equals(Position,0.0001))
+        {return Reject(TEXT("Recovery changed position after its required physical observation."));}
         const int32 Revision=State.Collapse.Revision;
         const auto Rejoin=NativeWadRecoveryCollapseReview::Plan(Level,Player,Trail,State.NextIndex,State.Collapse);
         Result.bGeometryEvent=Revision!=State.Collapse.Revision;
@@ -103,6 +160,8 @@ namespace NativeWadRecoveryTrailReview
         {
             Result.bRejected=Rejoin.Rejected;Result.bWait=Rejoin.Wait;Result.bReleaseInputOnly=Rejoin.ReleaseInputOnly;
             Result.bBrake=Rejoin.Brake;Result.SteeringTarget=Rejoin.Target;Result.Reason=Rejoin.Reason;Result.NextIndex=State.NextIndex;
+            if(State.Collapse.Phase!=NativeWadRecoveryCollapseReview::EPhase::None)
+            {State.Motion.Deferred.Reset();}
             if(!Rejoin.Complete){return Result;}
             State.NextIndex=Rejoin.ResumeIndex;State.PreviousPosition=Position;State.bHavePrevious=true;
         }
@@ -111,9 +170,31 @@ namespace NativeWadRecoveryTrailReview
             if (State.bHavePrevious) { return Reject(TEXT("Recovery left its supported grounded path.")); }
             Result.bWait=true; Result.Reason=TEXT("Waiting for native entrance landing after Space revival."); return Result;
         }
-        if (State.bHavePrevious && !ShortMovement(State.PreviousPosition,Position))
-        { return Reject(TEXT("A flight/teleport-sized movement cannot consume recorded breadcrumbs.")); }
-        State.NextIndex=AdvanceReached(Trail,State.NextIndex,State.PreviousPosition,Position,State.bHavePrevious);
+        if(State.Motion.bHavePosition)
+        {
+            // Validate a contiguous queue before changing its ordered cursor.
+            // Never replace several physical segments by their endpoint chord.
+            FVector Previous=State.bHavePrevious?State.PreviousPosition
+                :(State.Motion.Deferred.IsEmpty()?Position:State.Motion.Deferred[0].From);
+            int32 Next=State.NextIndex;
+            for(const auto& Segment:State.Motion.Deferred)
+            {
+                if(!Previous.Equals(Segment.From,0.0001)||!ShortMovement(Segment.From,Segment.To))
+                {return Reject(TEXT("Deferred recovery motion is discontinuous or exceeds its unchanged short-segment guard."));}
+                Next=AdvanceReached(Trail,Next,Segment.From,Segment.To,true);Previous=Segment.To;
+            }
+            if(!Previous.Equals(Position,0.0001))
+            {return Reject(TEXT("Recovery planning has no observed physical path from its previous sample."));}
+            Next=AdvanceReached(Trail,Next,Position,Position,false);
+            State.NextIndex=Next;State.Motion.AppliedSegments+=State.Motion.Deferred.Num();State.Motion.Deferred.Reset();
+            State.Motion.LastPlannedAt=Player.GetWorld()->GetTimeSeconds();
+        }
+        else
+        {
+            if (State.bHavePrevious && !ShortMovement(State.PreviousPosition,Position))
+            { return Reject(TEXT("A flight/teleport-sized movement cannot consume recorded breadcrumbs.")); }
+            State.NextIndex=AdvanceReached(Trail,State.NextIndex,State.PreviousPosition,Position,State.bHavePrevious);
+        }
         State.PreviousPosition=Position; State.bHavePrevious=true; Result.NextIndex=State.NextIndex;
         if (State.NextIndex==Trail.Num())
         { Result.bComplete=true; Result.Reason=TEXT("Every recorded breadcrumb was physically reached."); return Result; }

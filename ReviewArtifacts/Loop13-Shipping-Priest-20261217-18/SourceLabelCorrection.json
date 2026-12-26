@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "scope": "Append-only correction to human-readable source archive annotation only; original failure summary, producer, source bytes, snapshot pins and all native/profile evidence remain immutable.",
+  "createdUtc": "2026-12-26T01:00:00.042373+00:00",
+  "failureSummarySha256": "003fea7d844ba78e4121064adacc6b4248004bca0923f5b3921d2037cfe4204b",
+  "affectedArchive": "ActualConsumedSource.tar.gz",
+  "recordedHumanReadableSourceLabel": "Exact immutable earned-source archives matching pre111/post115 source sets",
+  "correctHumanReadableSourceLabel": "Exact immutable earned-source archives matching pre114/post115 source sets",
+  "actualSourceBindingWasAlreadyCorrect": true,
+  "actualBinding": {
+    "referenceAcceptance": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPriestL12Recovery03\\Acceptance.json",
+    "referenceAcceptanceSha256": "73b9cc649dfc5160fa47d88e1dc2430409c60db789c7d39537eb1be18c425a63",
+    "sourceFiles": 443,
+    "preSnapshotSha256": "100b02403ea8c54b689e796925ecd7bf83a982068d7df3739bcaad611a9efe11",
+    "postSnapshotSha256": "776c3b4eff1d033d5d99217c90d70b6239c1704a804e2dfea31ec1e9e9eb0d9c",
+    "postEditorLabel": "Editor115",
+    "postEditorModuleHashes": {
+      "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll": "a3be14fe1ed401674e97e119e5b66fda350e22214702a0336f19da7ab84a0edf",
+      "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll": "c8eb7c6f11bcf4b2f55d055bd67f021de5fc32b8db0b197ac88fd7c6eb7277f9"
+    },
+    "qualification": "Exact source bytes come from immutable accepted earned chapter archives and match both candidate pre/post source hash sets. Earned runtime events are not substituted for fresh campaign, reload or installer coverage. Actual Shipping gameplay code is integrated into its separately bound executable."
+  },
+  "nativeOrSourceByteDataChanged": false,
+  "originalFailureSummaryChanged": false,
+  "originalExecutedArchiveProducerChanged": false,
+  "files": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\record_rc26_priest18_source_label_correction.py",
+      "archive": "SourceLabelCorrectionProducer.py.gz",
+      "bytes": 2110,
+      "sha256": "80362ceeb7c635d5a37977624caf9fd3269b075a5fc3e5c873ca88d71c7397aa",
+      "archiveSha256": "f34c77eda1b9038b41386773d65dadd6c98307c7863111cb918f01e78a744a7c"
+    }
+  ]
+}

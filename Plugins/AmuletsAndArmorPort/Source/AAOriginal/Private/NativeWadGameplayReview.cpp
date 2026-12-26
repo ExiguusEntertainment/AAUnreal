@@ -20079,7 +20079,12 @@ namespace
             if(bRetryRecovering)
             {
                 if(Now-RetryRecoveryStarted>120){return Finish(&Player,TEXT("normal breadcrumb/drop recovery exceeded two minutes"));}
-                if(!bRetryEntranceRested)
+                const TActorIterator<ANativeWadLevel> MotionLevel(&Current);
+                if(!MotionLevel){return Finish(&Player,TEXT("recovery motion observation lost its unchanged native level"));}
+                // Sample before every rest/UI/cast/door/pickup early return.
+                // Planning later consumes only these actual ordered segments.
+                const bool MotionRejected=!NativeWadRecoveryTrailReview::ObserveMotion(**MotionLevel,Player,RetryTrailState);
+                if(!bRetryEntranceRested&&!MotionRejected)
                 {
                     if(bNamedCampaign&&RestNamedCharacter(Current,Player)){return true;}
                     bRetryEntranceRested=true;
@@ -20094,16 +20099,16 @@ namespace
                     if((!NextUse||Current.GetTimeSeconds()>=*NextUse)&&Distance<NearestDrop){NearbyDrop=Drop;NearestDrop=Distance;}
                 }
                 const bool NativeDescentAir=RetryTrailState.Collapse.Active()&&!Player.GetCharacterMovement()->IsMovingOnGround();
-                if(Player.IsInventoryOpen()&&PendingLoot&&!NativeDescentAir)
+                if(Player.IsInventoryOpen()&&PendingLoot&&!NativeDescentAir&&!MotionRejected)
                 {Press(Player,EKeys::I);return true;}
                 FString SurvivalFailure;
                 FVector RejoinPending=RetryTrailState.Collapse.Anchor;
                 if(!RetryTrailState.Collapse.Path.IsEmpty()){RejoinPending=FVector(RetryTrailState.Collapse.Path[0],Player.GetActorLocation().Z);}
                 const FVector* RecoveryPending=RetryTrailState.Collapse.Active()?&RejoinPending
                     :(!NearbyDrop&&RetryTrailIndex<RetryGroundTrail.Num()?&RetryGroundTrail[RetryTrailIndex]:nullptr);
-                if(PendingLoot&&!NativeDescentAir&&ControlRecoverySurvival(Current,Player,RecoveryPending,SurvivalFailure))
+                if(PendingLoot&&!NativeDescentAir&&!MotionRejected&&ControlRecoverySurvival(Current,Player,RecoveryPending,SurvivalFailure))
                 {return SurvivalFailure.IsEmpty()?true:Finish(&Player,*SurvivalFailure);}
-                if(NearbyDrop&&!NativeDescentAir)
+                if(NearbyDrop&&!NativeDescentAir&&!MotionRejected)
                 {
                     Stop(Player);
                     if(!AimReviewAtVisiblePickupPixel(Player,*NearbyDrop)){return true;}
@@ -20113,11 +20118,11 @@ namespace
                         *NearbyDrop->GetActorNameOrLabel(),FMath::Sqrt(NearestDrop),RetryTrailIndex,RetryGroundTrail.Num(),NextPoint);
                     return true;
                 }
-                if(PendingLoot&&RetryTrailIndex<RetryGroundTrail.Num())
+                if((PendingLoot&&RetryTrailIndex<RetryGroundTrail.Num())||MotionRejected)
                 {
                     const TActorIterator<ANativeWadLevel> RecoveryLevel(&Current);
                     if(!RecoveryLevel){return Finish(&Player,TEXT("breadcrumb recovery lost its unchanged native level"));}
-                    if(!NativeDescentAir)
+                    if(!NativeDescentAir&&!MotionRejected)
                     {
                     const auto DoorDecision=NativeWadRecoveryDoorReview::Probe(**RecoveryLevel,Player,RetryGroundTrail[RetryTrailIndex],
                         TConstArrayView<FVector>(RetryGroundTrail.GetData()+RetryTrailIndex,RetryGroundTrail.Num()-RetryTrailIndex),
@@ -20175,6 +20180,16 @@ namespace
                         const auto* Move=Player.GetCharacterMovement();const auto* Capsule=Player.GetCapsuleComponent();const FVector Position=Player.GetActorLocation();
                         Snapshot->SetStringField(TEXT("reason"),TrailPlan.Reason);Snapshot->SetNumberField(TEXT("world_seconds"),Current.GetTimeSeconds());
                         Snapshot->SetObjectField(TEXT("collapse_admission"),NativeWadRecoveryCollapseReview::Describe(RetryTrailState.Collapse));
+                        const auto& Observed=RetryTrailState.Motion;auto Motion=MakeShared<FJsonObject>();
+                        Motion->SetStringField(TEXT("error"),Observed.Error);Motion->SetStringField(TEXT("last_reason"),Observed.LastReason);
+                        Motion->SetNumberField(TEXT("samples"),Observed.Samples);Motion->SetNumberField(TEXT("pending_segments"),Observed.Deferred.Num());
+                        Motion->SetNumberField(TEXT("peak_pending_segments"),Observed.PeakDeferred);Motion->SetNumberField(TEXT("applied_segments"),Observed.AppliedSegments);
+                        Motion->SetNumberField(TEXT("last_sample_at"),Observed.LastSampleAt);Motion->SetNumberField(TEXT("last_cursor_plan_at"),Observed.LastPlannedAt);
+                        Motion->SetObjectField(TEXT("last_valid_position"),VectorJson(Observed.Position));Motion->SetObjectField(TEXT("last_attempt_position"),VectorJson(Observed.AttemptPosition));
+                        TArray<TSharedPtr<FJsonValue>> Segments;
+                        for(const auto& Segment:Observed.Deferred)
+                        {auto Row=MakeShared<FJsonObject>();Row->SetObjectField(TEXT("from"),VectorJson(Segment.From));Row->SetObjectField(TEXT("to"),VectorJson(Segment.To));Segments.Add(MakeShared<FJsonValueObject>(Row));}
+                        Motion->SetArrayField(TEXT("queued_motion"),Segments);Snapshot->SetObjectField(TEXT("motion_observation"),Motion);
                         TArray<TSharedPtr<FJsonValue>> OriginalPoints;
                         for(const FVector& Point:RetryGroundTrail){OriginalPoints.Add(MakeShared<FJsonValueObject>(VectorJson(Point)));}
                         Snapshot->SetArrayField(TEXT("original_ground_trail"),OriginalPoints);

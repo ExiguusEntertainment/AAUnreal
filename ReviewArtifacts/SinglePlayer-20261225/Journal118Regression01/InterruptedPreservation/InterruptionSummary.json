@@ -1,0 +1,434 @@
+{
+  "schema": 1,
+  "passed": false,
+  "complete": false,
+  "bytePreservationComplete": true,
+  "scope": "Interrupted actual full449 attempt01 and first partial Shipping compile only. Root reports user-turn interruption killed jobs; no native/process/build terminal receipt exists. This is not native crash classification, full-suite result, fix acceptance, campaign or release acceptance. Original attempt01 remains immutable; a separately named attempt02 is required.",
+  "createdUtc": "2026-12-26T03:33:58.643665+00:00",
+  "nativeAttempt": "Journal118Regression01",
+  "nativePid": 69192,
+  "nativeExitCode": null,
+  "nativeExitObserved": false,
+  "nativeCompletionReceiptAvailable": false,
+  "fullVerificationAvailable": false,
+  "expectedFullTests": 449,
+  "observedCompletedTestsBeforeInterruption": 21,
+  "partialCompletedTestRows": [
+    [
+      "Success",
+      "AllStoredSourceBodies",
+      "AAOriginal.WAD.Activities.AllStoredSourceBodies"
+    ],
+    [
+      "Success",
+      "GeneratedGraphRepair",
+      "AAOriginal.WAD.Art.ReservedPalette.GeneratedGraphRepair"
+    ],
+    [
+      "Success",
+      "SourceMasks",
+      "AAOriginal.WAD.Art.ReservedPalette.SourceMasks"
+    ],
+    [
+      "Success",
+      "SourceRoles",
+      "AAOriginal.WAD.Art.ReservedPalette.SourceRoles"
+    ],
+    [
+      "Success",
+      "AuthoredMipCodec",
+      "AAOriginal.WAD.Art.AuthoredMipCodec"
+    ],
+    [
+      "Success",
+      "ExactImporterRequestManifest",
+      "AAOriginal.WAD.Art.ExactImporterRequestManifest"
+    ],
+    [
+      "Success",
+      "ExactWorldMipUpload",
+      "AAOriginal.WAD.Art.ExactWorldMipUpload"
+    ],
+    [
+      "Success",
+      "ExplicitRouteDomains",
+      "AAOriginal.WAD.Art.ExplicitRouteDomains"
+    ],
+    [
+      "Success",
+      "FullIdentityProvenance",
+      "AAOriginal.WAD.Art.FullIdentityProvenance"
+    ],
+    [
+      "Success",
+      "FullTypeItemPalettes",
+      "AAOriginal.WAD.Art.FullTypeItemPalettes"
+    ],
+    [
+      "Success",
+      "MaterialLodPreservesOutputs",
+      "AAOriginal.WAD.Art.MaterialLodPreservesOutputs"
+    ],
+    [
+      "Success",
+      "NativeTranslucentEffects",
+      "AAOriginal.WAD.Art.NativeTranslucentEffects"
+    ],
+    [
+      "Success",
+      "OriginalSurfaceMips",
+      "AAOriginal.WAD.Art.OriginalSurfaceMips"
+    ],
+    [
+      "Success",
+      "PaletteDomains",
+      "AAOriginal.WAD.Art.PaletteDomains"
+    ],
+    [
+      "Success",
+      "SharedCreatureSourceRecipes",
+      "AAOriginal.WAD.Art.SharedCreatureSourceRecipes"
+    ],
+    [
+      "Success",
+      "SourceMipDecisions",
+      "AAOriginal.WAD.Art.SourceMipDecisions"
+    ],
+    [
+      "Success",
+      "SourceProvenance",
+      "AAOriginal.WAD.Art.SourceProvenance"
+    ],
+    [
+      "Success",
+      "SurfaceRouteProvenance",
+      "AAOriginal.WAD.Art.SurfaceRouteProvenance"
+    ],
+    [
+      "Success",
+      "CreateGrowShrinkExactBytes",
+      "AAOriginal.WAD.AtomicFile.CreateGrowShrinkExactBytes"
+    ],
+    [
+      "Success",
+      "IndependentDenyDeleteReaderReleasedAfter600ms",
+      "AAOriginal.WAD.AtomicFile.IndependentDenyDeleteReaderReleasedAfter600ms"
+    ],
+    [
+      "Success",
+      "OpenReaderRetainsOldGenerationDuringReplace",
+      "AAOriginal.WAD.AtomicFile.OpenReaderRetainsOldGenerationDuringReplace"
+    ]
+  ],
+  "partialRowsAreNotFullSuiteAcceptance": true,
+  "interruptionReasonOwnerObservation": "User-turn interruption externally killed active native/build jobs; root collected no successful terminal result.",
+  "externallyInterruptedReportedByRoot": true,
+  "nativeCrashClaimed": false,
+  "nativeCrashObserved": false,
+  "unknownExitIsNotSuccessOrNativeCrash": true,
+  "rawPartialAtomicFixtureFiles": [
+    {
+      "path": "Saved/AtomicFileTest-E3E2FEA948EF47534D1AC7B93F47BFBF/Checkpoint.sav",
+      "bytes": 12007,
+      "sha256": "f0f69b76bf82de08246076e723655208ef3901c7fc6ddbf252e0793b2e22052f"
+    },
+    {
+      "path": "Saved/AtomicFileTest-E3E2FEA948EF47534D1AC7B93F47BFBF/Checkpoint.sav.atomic-A314371741CDC2D53C605988E373105D.tmp",
+      "bytes": 501,
+      "sha256": "0d47dd1a06bfbb3c646bfe3cb519692d24961198c7bc5ed53e1de55bed28aa36"
+    }
+  ],
+  "atomicFixtureQualification": "The native log stops during intentional atomic persistence retries and profile retains checkpoint/temp bytes. These partial files are preserved exactly and neither cleaned nor interpreted as a completed atomic-file test result.",
+  "originalInvocation": {
+    "schema": 1,
+    "name": "Journal118Regression01",
+    "pid": 69192,
+    "startedUtc": "2026-12-26T01:16:06.8948328Z",
+    "profile": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Journal118-ShippingRehearsal",
+    "initiallyEmpty": true,
+    "scope": "Full native AAOriginal.WAD unit/fixture regressions with opt-in immediate journal; no campaign progress or fresh campaign acceptance.",
+    "declaredEditorBuild": "Editor118",
+    "sourceSnapshot": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\Editor118-SourceInputs.json",
+    "sourceSnapshotSha256": "903574172607c5f7dcd61d98a0c5cf18dac45974d983191463a9ec9a39b8cbac",
+    "snapshotHead": "6a19952d125f945f21c99bda68ab9f133443397c",
+    "moduleHashes": {
+      "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll": "944b64ace3511161851296897fd77cacafa566308049e3f610555741862167a3",
+      "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll": "44d2724c9a4b07c0a87f0410b5b648bbc407a5e34c17482dffb81c0e2a592bdb"
+    },
+    "executable": "M:/Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "executableSha256": "d74d195246b64ea169353c4d3e49cfbdc9a5178a8550ba93c0999cdf06209a16",
+    "arguments": [
+      "F:\\lshields\\UnrealAA\\UnrealAA\\UnrealAA.uproject",
+      "-unattended",
+      "-NoEOS",
+      "-nosound",
+      "-ddc=InstalledNoZenLocalFallback",
+      "-FixedSeed",
+      "-FORCELOGFLUSH",
+      "-UserDir=F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Journal118-ShippingRehearsal",
+      "-abslog=F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression01\\Native.log",
+      "/Game/Maps/WadTown",
+      "-TestExit=Automation Test Queue Empty",
+      "-ExecCmds=Automation RunTests AAOriginal.WAD",
+      "-nullrhi",
+      "-NoZenAutoLaunch",
+      "-WadReviewProgress",
+      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+    ],
+    "log": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression01\\Native.log",
+    "timeoutMinutes": 20,
+    "expectedTests": 449,
+    "matrixPath": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\ClassMatrix\\NativeEvidence.json",
+    "matrixExisted": true,
+    "matrixBeforeSha256": "b8b2d59917d0b71a62cf013e6bc1e7dc5c3fba1870b7d0e943162508e7d6a109",
+    "runnerSha256": "3e42a4557928554c43a4e55d3f3e3004f544d7726ab7965503366061c03976c1",
+    "verifierSha256": "066b59af682e1072f74acfef065da50dbbb33670728f585fd808bdf81f79605c",
+    "damageJournal": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Journal118-ShippingRehearsal\\Saved\\ReviewDamage.jsonl"
+  },
+  "originalNativeLogSha256": "b5b6222cc7fea22db94028b06e3ca372ee38c1187a84929163146ed73ed2f90c",
+  "sourceSnapshotSha256": "903574172607c5f7dcd61d98a0c5cf18dac45974d983191463a9ec9a39b8cbac",
+  "frozen118ConsumedInputCapture": {
+    "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\L12Deferred118Fix01\\Consumed118Capture\\InputCapture.json",
+    "sha256": "9776bfa76fcca0861e2ed9dca554502a0944b303dc0e14c92b85e34b57de8050"
+  },
+  "sourceFiles": 443,
+  "modules": 2,
+  "classMatrixBeforeSha256": "b8b2d59917d0b71a62cf013e6bc1e7dc5c3fba1870b7d0e943162508e7d6a109",
+  "classMatrixObservedSnapshotSha256": "b8b2d59917d0b71a62cf013e6bc1e7dc5c3fba1870b7d0e943162508e7d6a109",
+  "classMatrixMatchedBeforeAtRead": true,
+  "classMatrixSnapshotQualification": "Exact before/current equality observed once for this archive; no claim is made that global class-matrix state cannot change temporarily in a later independently isolated regression attempt.",
+  "shippingCompile": {
+    "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Logs\\SinglePlayer-20261225-ShippingCompile118.log",
+    "sha256": "bc6e2c9a2fdd21fe85f7cad39a5177692137cbd9525121f5eab72aa3267d020f",
+    "bytes": 1888,
+    "exitCode": null,
+    "terminalReceiptAvailable": false,
+    "complete": false,
+    "successClaimed": false,
+    "failureOrCrashClassified": false
+  },
+  "originalProfileFileCount": 12,
+  "originalProfileBeforeAfterHashes": {
+    "Intermediate/CachedAssetRegistry_0.bin": "bd0aa48bf36ff5417b642ee68a5b8063ff351a5270c12a923f897a5e8d3d5916",
+    "Intermediate/CachedAssetRegistryDiscovery.bin": "5b404b8828c76405ab3d3c40eae45e2ed9b2021f820629bbb6b689d645835b54",
+    "Intermediate/PipInstall/extra_urls.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Intermediate/PipInstall/Lib/site-packages/plugin_site_package.pth": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Intermediate/PipInstall/merged_requirements.in": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Intermediate/PipInstall/pyreqs_plugins.list": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush": "ce0cf80585099a7ea5b1793a883625356b1d04a5604428c4ac25edd829f777b4",
+    "Saved/AtomicFileTest-E3E2FEA948EF47534D1AC7B93F47BFBF/Checkpoint.sav": "f0f69b76bf82de08246076e723655208ef3901c7fc6ddbf252e0793b2e22052f",
+    "Saved/AtomicFileTest-E3E2FEA948EF47534D1AC7B93F47BFBF/Checkpoint.sav.atomic-A314371741CDC2D53C605988E373105D.tmp": "0d47dd1a06bfbb3c646bfe3cb519692d24961198c7bc5ed53e1de55bed28aa36",
+    "Saved/Config/CrashReportClient/UECC-Windows-878B08B741B1F2C7D11F51A93D956F53/CrashReportClient.ini": "ce69d7e7bbd1a64729bd4d5724f3c1efc47c6c3d555da9d2c6ad741eddc3d893",
+    "Saved/Config/WindowsEditor/EditorPerProjectUserSettings.ini": "759cbe9279f4f4608c337b5e5f2796c6d7a7797ae7e712da77904f8c0207e418",
+    "Saved/Config/WindowsEditor/GameUserSettings.ini": "ea740135f903772223599610b00b5801687dba671c72e54e867922ed0c483a07"
+  },
+  "allOriginalProfileFilesUnchanged": true,
+  "originalAttemptFilesBeforeAfterHashes": {
+    "ClassMatrix-Before.json": "b8b2d59917d0b71a62cf013e6bc1e7dc5c3fba1870b7d0e943162508e7d6a109",
+    "Editor118-SourceInputs.json": "903574172607c5f7dcd61d98a0c5cf18dac45974d983191463a9ec9a39b8cbac",
+    "ExecutionProducers/run_journal118_regressions.ps1": "3e42a4557928554c43a4e55d3f3e3004f544d7726ab7965503366061c03976c1",
+    "ExecutionProducers/verify_journal118_regressions.py": "066b59af682e1072f74acfef065da50dbbb33670728f585fd808bdf81f79605c",
+    "Invocation.json": "58af55ccd7bff8801f89f321c5f77a644b28f00e616429ad6c9297fb15a360c5",
+    "LoadedSource/NativeWadPlayer.cpp": "2a7dffe21aa049a9dcab8e8ef4875f9dc6d8cd0733a9c3308c94222f71f37d27",
+    "LoadedSource/NativeWadReviewProgress.cpp": "5a6eb02f24e4dcc3e3179bb714fa20633f594305532a0ec932c8470c70520e29",
+    "LoadedSource/NativeWadReviewProgress.h": "f839fa10388e7a3c55239d642481f38779f0d44de9c36d7e91bed6b925dd4223",
+    "Native.log": "b5b6222cc7fea22db94028b06e3ca372ee38c1187a84929163146ed73ed2f90c"
+  },
+  "allOriginalAttemptFilesUnchanged": true,
+  "fixTargetedPassIsNotFullSuitePass": true,
+  "laterAttempt02OutcomeClaimed": false,
+  "files": [
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\archive_interrupted118_attempt01.py",
+      "archive": "Interrupted118ArchiveProducer.py.gz",
+      "bytes": 6812,
+      "sha256": "e93477a232bc4e06d182d03d940b336ff9e99c6637957840e0c3920b00b28d06",
+      "archiveSha256": "a68c7e8b0fe9fab771a63546bca8816bf1dde50d8cb81793ce149a4dcef0c94d"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\oneclass_shipping_archive_common.py",
+      "archive": "ReadOnlyArchiveCommon.py.gz",
+      "bytes": 12820,
+      "sha256": "c3ec16b6ed54e5bd1fa344966ccd19cc757deb8cdfc2d645878bb5414e834d6c",
+      "archiveSha256": "4cd1c0093e3da91a7bd986a5a7fc9b87716b2e7cf42113bd19ff5ca86ac173c7"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\L12Deferred118Fix01\\Consumed118Capture\\InputCapture.json",
+      "archive": "ActualFrozen118-InputCapture.json.gz",
+      "bytes": 208762,
+      "sha256": "9776bfa76fcca0861e2ed9dca554502a0944b303dc0e14c92b85e34b57de8050",
+      "archiveSha256": "91bd2e1e1da4a81d2b108628f6487295a15d1d3e557e4236fa02089373ae6fe1"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\L12Deferred118Fix01\\Verification.json",
+      "archive": "EarlierTargeted118-NativeReceipt.json.gz",
+      "bytes": 413,
+      "sha256": "2ee173dd034255447c8ead6942efc4a62d1719db837f02f3092677b808ec722b",
+      "archiveSha256": "f7d47d25f9be36d1aedf1ff1a1be345c9324387027840f212f8eef7c5e3141b5"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression01\\ClassMatrix-Before.json",
+      "archive": "OriginalAttempt01-ClassMatrix-Before.json.gz",
+      "bytes": 6579,
+      "sha256": "b8b2d59917d0b71a62cf013e6bc1e7dc5c3fba1870b7d0e943162508e7d6a109",
+      "archiveSha256": "644aca22c4307045e65a9503f89e57ced71b8d6464e89d9196479ca9457c2ab1"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression01\\Editor118-SourceInputs.json",
+      "archive": "OriginalAttempt01-Editor118-SourceInputs.json.gz",
+      "bytes": 72073,
+      "sha256": "903574172607c5f7dcd61d98a0c5cf18dac45974d983191463a9ec9a39b8cbac",
+      "archiveSha256": "63bae9a46bef6996533e6e92d11eb8820a7b6145ef83bf03e207bfde6b232f86"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression01\\ExecutionProducers\\run_journal118_regressions.ps1",
+      "archive": "OriginalAttempt01-ExecutionProducers__run_journal118_regressions.ps1.gz",
+      "bytes": 7879,
+      "sha256": "3e42a4557928554c43a4e55d3f3e3004f544d7726ab7965503366061c03976c1",
+      "archiveSha256": "1e7794ce9b2aa99e0fa16cc46b75430c19b9a50bfc10e180422a9062d38c5bc1"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression01\\ExecutionProducers\\verify_journal118_regressions.py",
+      "archive": "OriginalAttempt01-ExecutionProducers__verify_journal118_regressions.py.gz",
+      "bytes": 14182,
+      "sha256": "066b59af682e1072f74acfef065da50dbbb33670728f585fd808bdf81f79605c",
+      "archiveSha256": "2f6ad18f30c0ea2db9fd0a9f900a7430c3b54f62da986d0fa878cc80a37c27b5"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression01\\Invocation.json",
+      "archive": "OriginalAttempt01-Invocation.json.gz",
+      "bytes": 3361,
+      "sha256": "58af55ccd7bff8801f89f321c5f77a644b28f00e616429ad6c9297fb15a360c5",
+      "archiveSha256": "95a2b76e04178af39db965500908d312749f428321d542defe528ba3277d228a"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression01\\LoadedSource\\NativeWadPlayer.cpp",
+      "archive": "OriginalAttempt01-LoadedSource__NativeWadPlayer.cpp.gz",
+      "bytes": 73414,
+      "sha256": "2a7dffe21aa049a9dcab8e8ef4875f9dc6d8cd0733a9c3308c94222f71f37d27",
+      "archiveSha256": "debad253970852f3dd85c5fc332c4d5f3d4d4abb02fc314edd88525de14d1896"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression01\\LoadedSource\\NativeWadReviewProgress.cpp",
+      "archive": "OriginalAttempt01-LoadedSource__NativeWadReviewProgress.cpp.gz",
+      "bytes": 15872,
+      "sha256": "5a6eb02f24e4dcc3e3179bb714fa20633f594305532a0ec932c8470c70520e29",
+      "archiveSha256": "30f044574645e9453723bef87a048159add786615c37ba834c19f75d4d690e29"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression01\\LoadedSource\\NativeWadReviewProgress.h",
+      "archive": "OriginalAttempt01-LoadedSource__NativeWadReviewProgress.h.gz",
+      "bytes": 1689,
+      "sha256": "f839fa10388e7a3c55239d642481f38779f0d44de9c36d7e91bed6b925dd4223",
+      "archiveSha256": "5d47cd2e2f19026553b1a66342bf52b337dd7ca175be538facd46b40e82b6804"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression01\\Native.log",
+      "archive": "OriginalAttempt01-Native.log.gz",
+      "bytes": 166781,
+      "sha256": "b5b6222cc7fea22db94028b06e3ca372ee38c1187a84929163146ed73ed2f90c",
+      "archiveSha256": "5e6b3375c02e1bd9e8a71c77df4352ad43482850f7ae25236bcb789012daa268"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Journal118-ShippingRehearsal\\Intermediate\\CachedAssetRegistry_0.bin",
+      "archive": "OriginalProfile01-Intermediate__CachedAssetRegistry_0.bin.gz",
+      "bytes": 90029011,
+      "sha256": "bd0aa48bf36ff5417b642ee68a5b8063ff351a5270c12a923f897a5e8d3d5916",
+      "archiveSha256": "4d010b8bd71042c9f4a03bc56c7c0b7884ad2dd9153e5c96d2ddcdf011733eba"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Journal118-ShippingRehearsal\\Intermediate\\CachedAssetRegistryDiscovery.bin",
+      "archive": "OriginalProfile01-Intermediate__CachedAssetRegistryDiscovery.bin.gz",
+      "bytes": 335188,
+      "sha256": "5b404b8828c76405ab3d3c40eae45e2ed9b2021f820629bbb6b689d645835b54",
+      "archiveSha256": "f50eef6df9d8667b4ad9f7fb0ad5a477bbbb42cfbaa1006fc5936d5c8986d688"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Journal118-ShippingRehearsal\\Intermediate\\PipInstall\\extra_urls.txt",
+      "archive": "OriginalProfile01-Intermediate__PipInstall__extra_urls.txt.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Journal118-ShippingRehearsal\\Intermediate\\PipInstall\\Lib\\site-packages\\plugin_site_package.pth",
+      "archive": "OriginalProfile01-Intermediate__PipInstall__Lib__site-packages__plugin_site_package.pth.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Journal118-ShippingRehearsal\\Intermediate\\PipInstall\\merged_requirements.in",
+      "archive": "OriginalProfile01-Intermediate__PipInstall__merged_requirements.in.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Journal118-ShippingRehearsal\\Intermediate\\PipInstall\\pyreqs_plugins.list",
+      "archive": "OriginalProfile01-Intermediate__PipInstall__pyreqs_plugins.list.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Journal118-ShippingRehearsal\\Intermediate\\ShaderAutogen\\PCD3D_SM6\\AutogenShaderHeaders.ush",
+      "archive": "OriginalProfile01-Intermediate__ShaderAutogen__PCD3D_SM6__AutogenShaderHeaders.ush.gz",
+      "bytes": 15288,
+      "sha256": "ce0cf80585099a7ea5b1793a883625356b1d04a5604428c4ac25edd829f777b4",
+      "archiveSha256": "63a46ac25055e3fc43e8adbdd3fe9c3c55d1141095475d1ad9b3badd5b610039"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Journal118-ShippingRehearsal\\Saved\\AtomicFileTest-E3E2FEA948EF47534D1AC7B93F47BFBF\\Checkpoint.sav",
+      "archive": "OriginalProfile01-Saved__AtomicFileTest-E3E2FEA948EF47534D1AC7B93F47BFBF__Checkpoint.sav.gz",
+      "bytes": 12007,
+      "sha256": "f0f69b76bf82de08246076e723655208ef3901c7fc6ddbf252e0793b2e22052f",
+      "archiveSha256": "6a7489a122c4f780cc8cf7f13092425428d6be8b8b56a72c7635d3542c9c3cca"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Journal118-ShippingRehearsal\\Saved\\AtomicFileTest-E3E2FEA948EF47534D1AC7B93F47BFBF\\Checkpoint.sav.atomic-A314371741CDC2D53C605988E373105D.tmp",
+      "archive": "OriginalProfile01-Saved__AtomicFileTest-E3E2FEA948EF47534D1AC7B93F47BFBF__Checkpoint.sav.atomic-A314371741CDC2D53C605988E373105D.tmp.gz",
+      "bytes": 501,
+      "sha256": "0d47dd1a06bfbb3c646bfe3cb519692d24961198c7bc5ed53e1de55bed28aa36",
+      "archiveSha256": "e5a5745d9ee9a579ee1be7bbc107833d8d73e3f6517798a2d0012f3cda552cf2"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Journal118-ShippingRehearsal\\Saved\\Config\\CrashReportClient\\UECC-Windows-878B08B741B1F2C7D11F51A93D956F53\\CrashReportClient.ini",
+      "archive": "OriginalProfile01-Saved__Config__CrashReportClient__UECC-Windows-878B08B741B1F2C7D11F51A93D956F53__CrashReportClient.ini.gz",
+      "bytes": 239,
+      "sha256": "ce69d7e7bbd1a64729bd4d5724f3c1efc47c6c3d555da9d2c6ad741eddc3d893",
+      "archiveSha256": "30fcd99783793f05dd533e4061f94a798980688eba914aa320bc32e79135258b"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Journal118-ShippingRehearsal\\Saved\\Config\\WindowsEditor\\EditorPerProjectUserSettings.ini",
+      "archive": "OriginalProfile01-Saved__Config__WindowsEditor__EditorPerProjectUserSettings.ini.gz",
+      "bytes": 9007,
+      "sha256": "759cbe9279f4f4608c337b5e5f2796c6d7a7797ae7e712da77904f8c0207e418",
+      "archiveSha256": "0508816248495e344995e228122e39992ffd3d77e282d3d082d30545553555b0"
+    },
+    {
+      "source": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\Loop13-Journal118-ShippingRehearsal\\Saved\\Config\\WindowsEditor\\GameUserSettings.ini",
+      "archive": "OriginalProfile01-Saved__Config__WindowsEditor__GameUserSettings.ini.gz",
+      "bytes": 815,
+      "sha256": "ea740135f903772223599610b00b5801687dba671c72e54e867922ed0c483a07",
+      "archiveSha256": "f9a7d5c331d8c43ede8aa0101c0e2bfce7f0a1262347a85bf4d4fa12ebc7e89c"
+    },
+    {
+      "source": "Exact original first partial Shipping compile log; no terminal process receipt",
+      "archive": "Partial-ShippingCompile118.log.gz",
+      "bytes": 1888,
+      "sha256": "bc6e2c9a2fdd21fe85f7cad39a5177692137cbd9525121f5eab72aa3267d020f",
+      "archiveSha256": "5b25332547102e3b5a7e3cfffbef5189ea5aa2a35b3a1bcded81a02e3bff968e"
+    },
+    {
+      "source": "Global class matrix captured once while matching recorded before bytes; later independent attempts may legitimately alter/restore it",
+      "archive": "ClassMatrixCurrent-ObservedSnapshot.json.gz",
+      "bytes": 6579,
+      "sha256": "b8b2d59917d0b71a62cf013e6bc1e7dc5c3fba1870b7d0e943162508e7d6a109",
+      "archiveSha256": "644aca22c4307045e65a9503f89e57ced71b8d6464e89d9196479ca9457c2ab1"
+    }
+  ]
+}

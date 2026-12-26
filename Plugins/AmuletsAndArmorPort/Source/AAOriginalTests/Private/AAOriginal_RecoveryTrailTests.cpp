@@ -6,6 +6,13 @@
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
+#include "Engine/Level.h"
+#include "Engine/StaticMesh.h"
+#include "Components/InputComponent.h"
+#include "PhysicsEngine/BodySetup.h"
+#if WITH_EDITOR
+#include "StaticMeshCompiler.h"
+#endif
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "NativeWadLevel.h"
@@ -200,5 +207,109 @@ bool FAAOriginalRecoveryTrailRuntimeGuards::RunTest(const FString& Parameters)
     auto Mutated=Trail; Mutated.Add(FVector(81,0,29.15));
     TestTrue(TEXT("Recovery trail mutation is rejected"),Plan(*Wall.Level,*Wall.Player,Mutated,State).bRejected);
     return true;
+}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalRecoveryTrailDeferredMotion,
+ "AAOriginal.WAD.Campaign.L12RecoveryDeferredNativeMotion",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalRecoveryTrailDeferredMotion::RunTest(const FString&)
+{
+ using namespace NativeWadRecoveryTrailReview;
+ auto* Saved=LoadObject<UWorld>(nullptr,TEXT("/Game/Maps/L12.L12"));
+ if(!TestNotNull(TEXT("Actual saved L12"),Saved)||!Saved->PersistentLevel){return false;}
+ ANativeWadLevel* Template=nullptr;
+ for(const auto& Actor:Saved->PersistentLevel->Actors){if(auto* Found=Cast<ANativeWadLevel>(Actor.Get())){Template=Found;break;}}
+ if(!TestNotNull(TEXT("Actual L12 step geometry"),Template)){return false;}
+ Template->GetRootComponent()->UpdateComponentToWorld();TArray<UStaticMesh*> Meshes;TInlineComponentArray<UStaticMeshComponent*> Components;Template->GetComponents(Components);
+ for(auto* C:Components){if(UStaticMesh* Mesh=C->GetStaticMesh()){Meshes.AddUnique(Mesh);}}
+#if WITH_EDITOR
+ FStaticMeshCompilingManager::Get().FinishCompilation(Meshes);
+#endif
+ for(auto* Mesh:Meshes){if(auto* Body=Mesh->GetBodySetup()){Body->CreatePhysicsMeshes();}}
+ auto* Instance=NewObject<UGameInstance>(GEngine);Instance->InitializeStandalone();auto* World=Instance->GetWorld();if(!World){Instance->Shutdown();return false;}
+ struct FCleanup{UGameInstance* I;UWorld* W;~FCleanup(){I->Shutdown();GEngine->DestroyWorldContext(W);W->DestroyWorld(false);}} Cleanup{Instance,World};
+ World->URL=FURL(nullptr,TEXT("/Game/Maps/L12?game=/Script/Engine.GameModeBase?WadClass=4?WadCreated=1?WadReady=-1?WadRuneRules=1?WadItems=309,310,311,312,313,314,315,316,317?WadHealth=3280?WadMaxHealth=4380?WadMana=6220?WadMaxMana=6220?WadLevel=6?WadFood=0?WadWater=0"),TRAVEL_Absolute);
+ if(!TestTrue(TEXT("Native game mode"),World->SetGameMode(World->URL))){return false;}
+#if WITH_EDITOR && UE_SUPPORT_FOR_ACTOR_TICK_DISABLE
+ World->EnableActorTickAndUserCallbacks(true);
+#endif
+ FActorSpawnParameters Copy;Copy.Template=Template;Copy.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+ auto* Level=World->SpawnActor<ANativeWadLevel>(ANativeWadLevel::StaticClass(),Template->GetActorTransform(),Copy);
+ if(!TestNotNull(TEXT("Independent actual L12"),Level)){return false;}
+ const double Floor22=Level->GetSectors()[22].Floor->GetRelativeLocation().Z;Level->SetSectorFloorZ(22,Floor22-1);Level->SetSectorFloorZ(22,Floor22);
+ TInlineComponentArray<UStaticMeshComponent*> Physics;Level->GetComponents(Physics);for(auto* C:Physics){C->RecreatePhysicsState();}
+ World->InitializeActorsForPlay(World->URL);World->BeginPlay();if(!TestTrue(TEXT("Native world has begun play"),World->HasBegunPlay())){return false;}
+ FActorSpawnParameters Spawn;Spawn.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+ // Exact P18 stored previous position and original samples1829..1840.
+ // Initial190-unit velocity is explicit fixture bootstrap using the observed
+ // normal native heading, not a claim that its missing callback was identified.
+ const FVector Start(1602.613627014772,3314.569040483511,48.866651989508);
+ const FVector InitialVelocity(-187.703597324530,29.450968599207,0);
+ const auto NewWalker=[&]()
+ {
+  auto* Player=World->SpawnActor<ANativeWadPlayer>(Start,FRotator::ZeroRotator,Spawn);auto* PC=World->SpawnActor<APlayerController>();
+  if(Player&&PC){World->AddController(PC);PC->Possess(Player);Player->GetCharacterMovement()->Activate(true);Player->GetCharacterMovement()->SetMovementMode(MOVE_Walking);}return Player;
+ };
+ const auto Remove=[&](ANativeWadPlayer* Player){if(auto* PC=Player->GetController()){PC->Destroy();}Player->Destroy();};
+ uint64 NativeFrame=GFrameCounter;const auto Tick=[&](){TGuardValue<uint64> Counter(GFrameCounter,++NativeFrame);World->Tick(LEVELTICK_All,1.f/60);};
+ const TArray<FVector> Trail{
+  {1619.917973191654,3311.854283716448,29.150001055993},
+  {1613.661181136881,3312.835949891050,29.150001055993},
+  {1607.404389082108,3313.817616065651,46.136751087128},
+  {1601.147597213802,3314.799282210996,49.109634769743},
+  {1594.890805159030,3315.780948385598,49.109634769743},
+  {1588.634013104257,3316.762614560200,49.109634769743},
+  {1582.377221049484,3317.744280734802,49.109634769743},
+  {1576.120428994711,3318.725946909403,49.109634769743},
+  {1573.993716747857,3319.059619733683,49.109634769743},
+  {1572.092382788173,3319.357931587187,49.109634769743},
+  {1570.392542656251,3319.624629848074,49.109634769743},
+  {1568.872843047787,3319.863064766180,49.109634769743}};
+ const FVector Heading=InitialVelocity.GetSafeNormal2D();
+ auto* Player=NewWalker();if(!TestNotNull(TEXT("Actual recovery walker"),Player)){return false;}
+ auto* Input=NewObject<UInputComponent>(Player);Player->SetupPlayerInputComponent(Input);
+ const auto Key=[&](FKey K){for(const auto& B:Input->KeyBindings){if(B.KeyEvent==IE_Pressed&&B.Chord==FInputChord(K)){B.KeyDelegate.Execute(K);return true;}}return false;};
+ Player->GetCharacterMovement()->Velocity=InitialVelocity; // fixture setup only
+ FState State;State.NextIndex=4;State.PreviousPosition=Start;State.bHavePrevious=true;
+ if(!TestTrue(TEXT("Actual captured previous pose starts a bounded physical observation"),ObserveMotion(*Level,*Player,State))){return false;}
+ const auto InitialPlan=Plan(*Level,*Player,Trail,State);
+ if(!TestFalse(TEXT("The actual stored previous pose is accepted before controller preemption"),InitialPlan.bRejected)){return false;}
+ const FVector BeforePause=State.PreviousPosition;const int32 CursorBefore=State.NextIndex,ManaBefore=Player->GetMana();
+ // One known ordinary held-input controller interval precedes the release.
+ // Its two real physics frames must also remain visible to deferred planning.
+ for(int32 Frame=0;Frame<2;++Frame){Player->AddMovementInput(Heading,1);Tick();}
+ // Model the caller's bounded early-return interval. Ordinary input is
+ // released while real rune/cast input and native ground friction continue.
+ // The planner is gated; physical observation must continue every30Hz tick.
+ for(int32 Frame=0;Frame<30;++Frame)
+ {
+  if(Frame%2==0)
+  {
+   TestTrue(TEXT("Each preempted controller tick still observes bounded real motion"),ObserveMotion(*Level,*Player,State));
+   if(Frame==0){Key(EKeys::NumPadFour);}else if(Frame==2){Key(EKeys::NumPadFive);}else if(Frame==4){Key(EKeys::RightMouseButton);}
+  }
+  Tick();
+ }
+ TestEqual(TEXT("Deferred observation grants no cursor credit while Plan is gated"),State.NextIndex,CursorBefore);
+ TestTrue(TEXT("Owned ordinary utility input retains its actual mana cost"),Player->GetMana()<ManaBefore);
+ const FVector AfterPause=Player->GetActorLocation();ObserveMotion(*Level,*Player,State);
+ const int32 Queued=State.Motion.Deferred.Num();
+ TestTrue(TEXT("Actual ground friction crosses more than24 aggregate units during the pause"),FVector::Dist2D(BeforePause,AfterPause)>24);
+ const auto Resumed=Plan(*Level,*Player,Trail,State);
+ TestFalse(TEXT("Resumed planning must not call queued ordinary short movements an instantaneous teleport"),Resumed.bRejected);
+ if(!Resumed.bRejected){TestTrue(TEXT("Only physically crossed original samples advance on resume"),State.NextIndex>CursorBefore);}
+ AddInfo(FString::Printf(TEXT("L12 deferred native motion before%s after%s aggregate%.9f queued%d samples%d cursor%d->%d grounded%d reason%s"),*BeforePause.ToString(),*AfterPause.ToString(),FVector::Dist2D(BeforePause,AfterPause),Queued,State.Motion.Samples,CursorBefore,State.NextIndex,Player->GetCharacterMovement()->IsMovingOnGround(),*Resumed.Reason));Remove(Player);
+ // Controlled observed poses isolate negative observer semantics; these are
+ // not claimed as gameplay walking, casting or complete campaign recovery.
+ AAOriginalRecoveryTrailTests::FFixture Flat;if(!Flat.Valid()){return false;}
+ FState Jump;ObserveMotion(*Flat.Level,*Flat.Player,Jump);Flat.Player->SetActorLocation(FVector(25,0,29.15));
+ TestFalse(TEXT("A single25-unit jump remains refused by the unchanged24-unit guard"),ObserveMotion(*Flat.Level,*Flat.Player,Jump));TestEqual(TEXT("Refused jump consumes no original samples"),Jump.NextIndex,0);
+ Flat.Player->SetActorLocation(FVector(0,0,29.15));FState Around;const TArray<FVector> Unvisited{{10,0,29.15},{20,0,29.15}};
+ ObserveMotion(*Flat.Level,*Flat.Player,Around);Plan(*Flat.Level,*Flat.Player,Unvisited,Around);
+ for(FVector Point:{FVector(0,10,29.15),FVector(20,10,29.15),FVector(20,0,29.15)}){Flat.Player->SetActorLocation(Point);ObserveMotion(*Flat.Level,*Flat.Player,Around);}
+ Plan(*Flat.Level,*Flat.Player,Unvisited,Around);
+ TestEqual(TEXT("A queued detour cannot credit the unvisited straight chord to its endpoint"),Around.NextIndex,0);
+ Flat.Player->SetActorLocation(FVector(0,0,29.15));FState Overflow;ObserveMotion(*Flat.Level,*Flat.Player,Overflow);bool Accepted=true;
+ for(int32 Index=1;Index<=257;++Index){Flat.Player->SetActorLocation(FVector(Index,0,29.15));Accepted=ObserveMotion(*Flat.Level,*Flat.Player,Overflow);if(!Accepted){break;}}
+ TestFalse(TEXT("An unplanned queue is bounded instead of discarding path evidence"),Accepted);TestEqual(TEXT("Queue retains its exact256-segment cap"),Overflow.Motion.Deferred.Num(),256);
+ return true;
 }
 #endif

@@ -1,0 +1,176 @@
+{
+  "passed": true,
+  "verifiedUtc": "2026-12-26T00:50:17.627612+00:00",
+  "releaseBuild": {
+    "version": "0.04",
+    "sourceCommit": "6a19952d125f945f21c99bda68ab9f133443397c",
+    "engine": "Unreal Engine 5.6",
+    "platform": "Win64",
+    "configuration": "Shipping",
+    "rehearsal": false,
+    "builtUtc": "2026-12-26T00:45:00.2901936Z"
+  },
+  "actualFinalEditorLabel": "Editor115",
+  "preBuildEditorLabel": "Editor114",
+  "postBuildFullRegressionVerified": true,
+  "postBuildSourceSnapshotSha256": "776c3b4eff1d033d5d99217c90d70b6239c1704a804e2dfea31ec1e9e9eb0d9c",
+  "postBuildModuleHashes": {
+    "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll": "a3be14fe1ed401674e97e119e5b66fda350e22214702a0336f19da7ab84a0edf",
+    "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll": "c8eb7c6f11bcf4b2f55d055bd67f021de5fc32b8db0b197ac88fd7c6eb7277f9"
+  },
+  "postBuildFullRegressionSha256": "95fb1b7bc7a8de809a3e23fad3026ea3289fd9f8cfd36ddd95786744773e4a4d",
+  "postBuildCollapseFixtureNativeLogSha256": "7e525fffcd1b9edc72346e70750c763594227ddaf53dc4da39b08e370a510b34",
+  "recoveryTrailPostBuildModuleCoverageClaimed": false,
+  "recoveryTrailSchemaImplemented": true,
+  "recoveryTrailScope": "Actual cold earned L12 chapter only; observed retry/collapse events validated without requiring or inventing one; no original retry memory/fresh coverage claim",
+  "separateCollapseFixtureCoverage": {
+    "test": "AAOriginal.WAD.Campaign.L12ActualScriptedCollapseRejoin",
+    "actualResult": "Success",
+    "nativeLogSha256": "5eeddd6af77b227c94610ff3dc3d0d909d08b64d528276d214a0edbd94362064",
+    "fullRegressionVerificationSha256": "6aea8cdc2c44e4781fb15cd1e57e96dd57563aaf53edb5d0806397e6766ba109",
+    "qualification": "Exact current full-suite native test result covers the separate actual-world production Plan fixture. It is not claimed as an event in the earned chapter or as fresh Shipping pair acceptance."
+  },
+  "separateAuthoredTurnFixtureCoverage": {
+    "test": "AAOriginal.WAD.Campaign.L12ActualCollapseRejoinAuthoredTurn30Hz",
+    "actualResult": "Success",
+    "nativeLogSha256": "5eeddd6af77b227c94610ff3dc3d0d909d08b64d528276d214a0edbd94362064",
+    "fullRegressionVerificationSha256": "6aea8cdc2c44e4781fb15cd1e57e96dd57563aaf53edb5d0806397e6766ba109",
+    "qualification": "Exact same current full448+ native log independently records the authored-goal30Hz/controller60Hz-world positive/negative fixture. It is not substituted for an actual earned collapse event or final fresh Shipping pair."
+  },
+  "actualRecoveryExercised": false,
+  "actualCollapseRejoinExercised": false,
+  "recoveryFixClaimed": false,
+  "requiredRecoveryTrailVerification": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261217\\EarnedPriestL12Recovery03\\Acceptance.json",
+  "recoveryTrailAcceptanceSha256": "73b9cc649dfc5160fa47d88e1dc2430409c60db789c7d39537eb1be18c425a63",
+  "historicalSource105RecoveryBody": {
+    "name": "EarnedPriestL12Body01",
+    "editorLabel": "Editor105",
+    "acceptanceSha256": "a174c373b79414b27dcd94dc570d9bd22cfed8d3d7d6284fc6ed13cdee4bc5ce",
+    "sourceSnapshotSha256": "edfed3e3c1b62146f134fb71a07dc84fc9752174c75fface32ba8bb4437b1083",
+    "currentModuleCoverageClaimed": false,
+    "scope": "Historical cold serialized local body corridor only; no current RecoveryTrail, restored retry memory, full quest or fresh coverage claimed"
+  },
+  "historicalSource101Proofs": [
+    {
+      "name": "EarnedPaladinL73Landing02",
+      "archive": "HistoricalSource101-EarnedPaladinL73Landing02-Acceptance.json",
+      "sha256": "9ff380f714c3a234da8f7635cb1c60d4be4eaf104e096484b4c523d277524172",
+      "editorLabel": "Editor101",
+      "currentModuleCoverageClaimed": false,
+      "scope": "Prior accepted Source101 earned chapter proof only; no current recovery/module/fresh coverage claimed."
+    },
+    {
+      "name": "EarnedPriestL51Retrace03",
+      "archive": "HistoricalSource101-EarnedPriestL51Retrace03-Acceptance.json",
+      "sha256": "de8b217e63c6a7fb485f940df463c2a791c7a26bd70a2c8f97e64a263426e5f6",
+      "editorLabel": "Editor101",
+      "currentModuleCoverageClaimed": false,
+      "scope": "Prior accepted Source101 earned chapter proof only; no current recovery/module/fresh coverage claimed."
+    }
+  ],
+  "historicalSource101ProofsClaimCurrentModuleCoverage": false,
+  "historicalSource93L12": {
+    "name": "EarnedPaladinL12Pursuit03",
+    "editorLabel": "Editor93",
+    "acceptanceSha256": "0f4b42f8514b386cce98882c1f2d382990c3d765ba42acd4d9493f1e10b6dd95",
+    "sourceSnapshotSha256": "536d5bc4f4ca90325e5dd2fa6ab0eeefd2d0e656085f5f8cd98cf66b30326c9f",
+    "currentModuleCoverageClaimed": false
+  },
+  "historicalSource95L74": {
+    "name": "EarnedPaladinL74Door01",
+    "editorLabel": "Editor95",
+    "acceptanceSha256": "a92f13b8dbb4967ec360ef31e2601bcf38aa5cd70736ab7907b458e1f1d032cf",
+    "sourceSnapshotSha256": "f03b3aadcbe4a5e1542f296bc481d5a42f1f263317f46e2728e04ca93561e24e",
+    "currentModuleCoverageClaimed": false
+  },
+  "historicalL12CurrentModuleCoverageClaimed": false,
+  "historicalSource88Proofs": [
+    {
+      "name": "EarnedPaladinL44Footprint01",
+      "archive": "HistoricalSource88-EarnedPaladinL44Footprint01-Acceptance.json",
+      "sha256": "578edbfc72e639c804722f03d23b4e5719621d37409b7dd3a26777a90f121fe0",
+      "editorLabel": "Editor88",
+      "sourceSnapshotSha256": "c5a6ed933b797550dcd540fd97d95cf527b8d84c677d5c38edffba71ffbdb0f4",
+      "currentModuleCoverageClaimed": false,
+      "scope": "Prior accepted Source88 earned proof only; common pursuit helper changes are not covered by this historical proof. Current all-30 fresh coverage remains required."
+    },
+    {
+      "name": "EarnedPaladinL73Headroom03",
+      "archive": "HistoricalSource88-EarnedPaladinL73Headroom03-Acceptance.json",
+      "sha256": "289f8a1ef2e4ea11a0a9e29c1188ed62b54097e5c4ed8ef605cdeeb9b0e11dda",
+      "editorLabel": "Editor88",
+      "sourceSnapshotSha256": "c5a6ed933b797550dcd540fd97d95cf527b8d84c677d5c38edffba71ffbdb0f4",
+      "currentModuleCoverageClaimed": false,
+      "scope": "Prior accepted Source88 earned proof only; common pursuit helper changes are not covered by this historical proof. Current all-30 fresh coverage remains required."
+    }
+  ],
+  "historicalProofsClaimCurrentModuleCoverage": false,
+  "repairScope": "Current v03 cold earned Priest16 L12 chapter through normal Town3 plus matching successful actual scripted collapse/rejoin and authored-turn30Hz native fixtures. Anchor support comes from actual physical source-floor support at the immutable original point; different supported source floors are permitted within existing44-unit mixed-footprint checks, with no fixed anchor height or weakened drop-volume check. Actual runtime recovery/collapse events are observational and need not occur; any observed event must satisfy retained native retirement/fall/unchanged anchor contract. Source105 body-only proof is historical only",
+  "freshCandidateReloadsStillRequired": true,
+  "requiredFinalFreshCampaigns": [
+    {
+      "name": "Paladin16",
+      "class": 8,
+      "all30CurrentSourceMapsRequired": true,
+      "reloadRequired": true,
+      "status": "pending"
+    },
+    {
+      "name": "Priest18",
+      "class": 4,
+      "all30CurrentSourceMapsRequired": true,
+      "reloadRequired": true,
+      "status": "pending"
+    }
+  ],
+  "priorFailedFreshCampaignsRemainFailed": true,
+  "actualFullRegressionCount": 448,
+  "buildInputsSha256": "1ca52cd8bcde77575c31f6b47cd1a85f5758a85d32362d177f65e13753ecdc9d",
+  "freshClassCampaignsStillRequired": true,
+  "packageOnly": false,
+  "packageRoot": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC26\\Package-v0.04\\Windows",
+  "payloadFilesChecked": 33,
+  "installer": "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC26\\Installer\\AmuletsAndArmor-Setup-v0.04.exe",
+  "installerBytes": 421359055,
+  "installerSha256": "2dbfef858be3192e11bb63c6de81767e1ce10895c06bf41eee5a9a1a58c446e5",
+  "executableSha256": "6bb0abb253bcec5b04bbe1a6734b2e81b6d69701c59e36225dc66c12f1e306dd",
+  "payloadHashes": {
+    "Manifest_DebugFiles_Win64.txt": "32333dfa46c9bf2dafd8451be8ea04477c05e4920dbf403144f861216d7a77b7",
+    "Manifest_NonUFSFiles_Win64.txt": "e254e8e9e6e775e641649d55f91dd5232e17dfecca2436b2c8328654cbd49d59",
+    "Manifest_UFSFiles_Win64.txt": "d346a42ef5c2e79e1227037d019b87ab4d7d6757ed2dd6ba6847dc4d7f812e03",
+    "README-v0.04.txt": "12be627158195f84331ef12fbf39a55acb9016de4e7f0bfaa4e7b9557610f632",
+    "ReleaseBuild.json": "c371d1f7a4d984a8136e93b09bf0eed8967ee513f50e8b29a7e3884df5df83bb",
+    "UnrealAA.exe": "6e37830d82fa4faf834c8447d91eb03eb7cadee61217676d9d9786093f318448",
+    "Engine/Binaries/ThirdParty/DbgHelp/dbghelp.dll": "c1bed91901a4c3f24ad32f09a160d6c92f23543a7030812b2a2df6618a420669",
+    "Engine/Binaries/ThirdParty/MsQuic/v220/win64/msquic.dll": "b52ad46f1f06c2bec79e5f2ea8ae1b02be21c6173b011cbffe0fac0ee0117b85",
+    "Engine/Binaries/ThirdParty/NVIDIA/NVaftermath/Win64/GFSDK_Aftermath_Lib.x64.dll": "1368db77821b4172db00afc410e8a45647193dc8e24fede9db5714a69a58b5c1",
+    "Engine/Binaries/ThirdParty/Ogg/Win64/VS2015/libogg_64.dll": "8351b1c052e985e27f3e30fdce5971770b25b58880cd5cdfebde488d93590252",
+    "Engine/Binaries/ThirdParty/Vorbis/Win64/VS2015/libvorbisfile_64.dll": "2d97292f614d1f029063603e65de66ba651c3aa2a30fd418aefc402bec1d788b",
+    "Engine/Binaries/ThirdParty/Vorbis/Win64/VS2015/libvorbis_64.dll": "f14d789b969797f29ae56bc211da74bc7681cc979d45ac55eae2587839743180",
+    "Engine/Binaries/ThirdParty/Windows/XAudio2_9/x64/xaudio2_9redist.dll": "d6260924816479b32c495731ef3d55d4186c5bc3c6cee6a1211aeebcbcbf88de",
+    "Engine/Config/StagedBuild_UnrealAA.ini": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+    "Engine/Content/Renderer/TessellationTable.bin": "edc4f3b628a139c5e185bbaeca661c95c1f427368d3b92892c5cff36c56dd941",
+    "Engine/Content/Slate/Cursor/invisible.cur": "fef3980fa567e9c45d5d8dcaa432a2c1a3f3bb17fe67d7ab198164f56c142aa1",
+    "Engine/Content/SlateDebug/Fonts/LastResort.tps": "0f775fa99d05e21d43d2d06d55982b23dcdccdb512a9a5a07aff674f212c41b8",
+    "Engine/Content/SlateDebug/Fonts/LastResort.ttf": "fff0f8de0b868b964950fe97c9b60f893e9bc85a4f90b3629c5693db058b97b9",
+    "Engine/Extras/Redist/en-us/vc_redist.arm64.exe": "cec9838d1fc26336fc9455efa2dca7fe90f8031a1aa2bc9141b1b5ec5fb9d85f",
+    "Engine/Extras/Redist/en-us/vc_redist.x64.exe": "04c75c1dce1ad11e851c5ef5babe286259ed92b42b8274ad03916f454f4174dc",
+    "Engine/Plugins/NNE/NNERuntimeORT/Binaries/ThirdParty/Onnxruntime/Win64/onnxruntime.dll": "c8dda75c930538a27283437b7890f5349bf86cdc8d6ffdafd1eb7a8ef4c8ae17",
+    "UnrealAA/Binaries/Win64/tbb12.dll": "5fdf9e1d91ce4b03cb6742d551538010ce995b430f4c28b2a1d664fabb46ad89",
+    "UnrealAA/Binaries/Win64/tbbmalloc.dll": "0bd90f4831d625613ca5f5279cce892413e6542590f8a8d95b7c46ac04e10a2a",
+    "UnrealAA/Binaries/Win64/UnrealAA-Win64-Shipping.exe": "6bb0abb253bcec5b04bbe1a6734b2e81b6d69701c59e36225dc66c12f1e306dd",
+    "UnrealAA/Binaries/Win64/UnrealAA-Win64-Shipping.pdb": "83ff0f1a576a6359f4c5b18255f39dc584c3646f78f4eebe9894e7b37175a38a",
+    "UnrealAA/Binaries/Win64/D3D12/x64/D3D12Core.dll": "244c72d69a06fe082aa59844b841f7605fb272e2394bc1fc998bdfc8d7921f6f",
+    "UnrealAA/Binaries/Win64/D3D12/x64/d3d12SDKLayers.dll": "27436b5288f557fb5bcbb1cc4b5b84a14dc17af2edb0ed2550ddb098f6f65485",
+    "UnrealAA/Binaries/Win64/DML/x64/DirectML.dll": "18918565cfefff21fb14362b21d32f52a1108a3a1cda564ce104f496e9a06588",
+    "UnrealAA/Content/Paks/global.ucas": "95480d0f13974b2e4c9703d491b7b1e8f76407a32c13254162fd7889efb0d051",
+    "UnrealAA/Content/Paks/global.utoc": "75295704503c7e88f2ce8c8c36dc8f76078518d0ba270d0eee2621e706bf55f4",
+    "UnrealAA/Content/Paks/UnrealAA-Windows.pak": "31a1f95b1c81110d81bcac386d8119ed1d48807815daa2ba754516c9445dab41",
+    "UnrealAA/Content/Paks/UnrealAA-Windows.ucas": "6dc3e7fac73f804593440e6901024cfd654ed73b34a649d89566ea50cb932203",
+    "UnrealAA/Content/Paks/UnrealAA-Windows.utoc": "6b77fc7f90257d3074c9ce9728a84d7d45d99ccc303628a0111ced5d0f24d920"
+  },
+  "installed": false,
+  "published": false,
+  "buildResultSha256": "e63ebf8498a1c7f630344b607f47932b5954f751bae5d0792bc2fd5a86ed52ab",
+  "payloadVerifierProducerSha256": "57ac79e51429beb09f8dbbc1ddc831190947540bbb0de4cbc850f50e3540d420"
+}

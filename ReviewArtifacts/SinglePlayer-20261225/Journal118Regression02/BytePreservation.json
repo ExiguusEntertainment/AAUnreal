@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "createdUtc": "2026-12-26T03:38:04.538149+00:00",
+  "scope": "Exact pre-package current-source regression inputs, outputs, actual current DLLs and producers only; not fresh campaign acceptance.",
+  "entries": [
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ClassMatrix-Before.json",
+      "sha256": "b8b2d59917d0b71a62cf013e6bc1e7dc5c3fba1870b7d0e943162508e7d6a109",
+      "bytes": 6579,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\000-ClassMatrix-Before.json.gz",
+      "gzipSha256": "644aca22c4307045e65a9503f89e57ced71b8d6464e89d9196479ca9457c2ab1"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ClassMatrix-NativeEvidence.json",
+      "sha256": "323ef928da7f76aa2cf1504315f5257e0c7917ab4efbca83f0638057bbb29acc",
+      "bytes": 6579,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\001-ClassMatrix-NativeEvidence.json.gz",
+      "gzipSha256": "b9033d017915262479891b537f2c9f352e0c0c5e0398088c76423aeef3e18adc"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\Editor118-SourceInputs.json",
+      "sha256": "903574172607c5f7dcd61d98a0c5cf18dac45974d983191463a9ec9a39b8cbac",
+      "bytes": 72073,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\002-Editor118-SourceInputs.json.gz",
+      "gzipSha256": "63bae9a46bef6996533e6e92d11eb8820a7b6145ef83bf03e207bfde6b232f86"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExecutionProducers\\run_journal118_regressions02.ps1",
+      "sha256": "1c08cfd8752ea5131f15763b5d41007ee1a13a56aaa77768c3ec86a515aa8bd4",
+      "bytes": 7800,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\003-run_journal118_regressions02.ps1.gz",
+      "gzipSha256": "c5eeaa3c60d1870f40d57e01688cdecc1c4258c7d6df0c3c1f3b3cd66b77e753"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExecutionProducers\\verify_journal118_regressions02.py",
+      "sha256": "df971625b6cc7994816a091599b12cf6ac921a0f40cf27fd553e6d08ae63dcd2",
+      "bytes": 14028,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\004-verify_journal118_regressions02.py.gz",
+      "gzipSha256": "56df7ced49956f6d29a687bc6c4274e2cd96595410834876e8850b1ff9be47aa"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\Invocation.json",
+      "sha256": "a8ec64a95a0d9589eb39b573304f9683e68f7aba9250931db2861bbfc0905ecb",
+      "bytes": 3397,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\005-Invocation.json.gz",
+      "gzipSha256": "50a84482f4a133e730ada94811bbe6f87b61fd25af4e019e8658df1fcaf9ffe5"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\LoadedSource\\NativeWadPlayer.cpp",
+      "sha256": "2a7dffe21aa049a9dcab8e8ef4875f9dc6d8cd0733a9c3308c94222f71f37d27",
+      "bytes": 73414,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\006-NativeWadPlayer.cpp.gz",
+      "gzipSha256": "debad253970852f3dd85c5fc332c4d5f3d4d4abb02fc314edd88525de14d1896"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\LoadedSource\\NativeWadReviewProgress.cpp",
+      "sha256": "5a6eb02f24e4dcc3e3179bb714fa20633f594305532a0ec932c8470c70520e29",
+      "bytes": 15872,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\007-NativeWadReviewProgress.cpp.gz",
+      "gzipSha256": "30f044574645e9453723bef87a048159add786615c37ba834c19f75d4d690e29"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\LoadedSource\\NativeWadReviewProgress.h",
+      "sha256": "f839fa10388e7a3c55239d642481f38779f0d44de9c36d7e91bed6b925dd4223",
+      "bytes": 1689,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\008-NativeWadReviewProgress.h.gz",
+      "gzipSha256": "5d47cd2e2f19026553b1a66342bf52b337dd7ca175be538facd46b40e82b6804"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\Native.log",
+      "sha256": "3d98cbcfbd2b6666e91b35c2ad00b58cd4e1316f99cab328f62a0d0deb2b33fa",
+      "bytes": 1257219,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\009-Native.log.gz",
+      "gzipSha256": "3856223a845010cda45fc69486321fb4426fb3898e9a2c3c4a6901e44d415b9b"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ProcessExit.json",
+      "sha256": "8fb564832c83d880e4f53a8c8d8c83616cd917d4a466de61f7a99ed2c58ce67e",
+      "bytes": 395,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\010-ProcessExit.json.gz",
+      "gzipSha256": "7ad59d36a33ba6a63ff483cc1016bb3ec5645b09dfd5e4abd63e4c33d1d1159f"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ReviewDamage.jsonl",
+      "sha256": "719c79ec15a220bc5e2fb32c611fd535434c677024777f40bc0ddeb0c583e956",
+      "bytes": 412426,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\011-ReviewDamage.jsonl.gz",
+      "gzipSha256": "fc7d76eb0e36f77791cf0d2f858f3bb44e2cbb8576b56547055af1e221fc809a"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\Verification.json",
+      "sha256": "1e3eab917d91203ec62b2add651415892d5a925e6d67f1f4398726b9f35033f9",
+      "bytes": 11322,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\012-Verification.json.gz",
+      "gzipSha256": "4326258e62ce5b447f14ac4114c039d2ff807e256c9c39c7f6543537b1f3b006"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\Binaries\\Win64\\UnrealEditor-AAOriginal.dll",
+      "sha256": "944b64ace3511161851296897fd77cacafa566308049e3f610555741862167a3",
+      "bytes": 8261632,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\013-UnrealEditor-AAOriginal.dll.gz",
+      "gzipSha256": "92a2d95c8cf2f76c71639d2bed2c80c8130f4f0dc4ed30742cdef5114e379686"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Plugins\\AmuletsAndArmorPort\\Binaries\\Win64\\UnrealEditor-AAOriginalTests.dll",
+      "sha256": "44d2724c9a4b07c0a87f0410b5b648bbc407a5e34c17482dffb81c0e2a592bdb",
+      "bytes": 4587008,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\014-UnrealEditor-AAOriginalTests.dll.gz",
+      "gzipSha256": "721e3443a99e1ff8b8497beea353991433aab9ad98ffaf57576742e6f30d4955"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\archive_journal118_proof02.py",
+      "sha256": "b1691acbdab7cef10864dff1762e89640a37e4567db524226e9f8b55acce3812",
+      "bytes": 1759,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\015-archive_journal118_proof02.py.gz",
+      "gzipSha256": "1e9a47c649cfc863b3db696929fa4b840d180bb0dcd97b77a266eb7624a4b0df"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\Saved\\AgentWork\\snapshot_current_editor.py",
+      "sha256": "cd9032fc5f068a0a0dbc13ff7eb1aa1076373150c0e9f4859553348c134e5a24",
+      "bytes": 1590,
+      "gzip": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal118Regression02\\ExactBytes\\016-snapshot_current_editor.py.gz",
+      "gzipSha256": "2f66b1b1c5d039b628df2745745943ead3454fcc00c5122df9db227562d24c68"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+    "startedUtc":  "2026-12-26T00:42:30.8915726Z",
+    "sourceCommit":  "6a19952d125f945f21c99bda68ab9f133443397c",
+    "version":  "0.04",
+    "outputRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC26",
+    "editorLabel":  "Editor114",
+    "requiredRecoveryTrailVerification":  "ReviewArtifacts/SinglePlayer-20261217/EarnedPriestL12Recovery03/Acceptance.json",
+    "historicalSource101ProofsOnly":  true,
+    "finalFullRegressionVerification":  "ReviewArtifacts/SinglePlayer-20261225/Journal114Regression01/Verification.json",
+    "expectedRegressionCount":  448,
+    "historicalSource88ProofsOnly":  true,
+    "freshPaladin16AndPriest18All30AndReloadsStillRequired":  true,
+    "buildInputsSha256":  "1ca52cd8bcde77575c31f6b47cd1a85f5758a85d32362d177f65e13753ecdc9d",
+    "builderSha256":  "e1074e1297890d364e80bd02d0c065eaf6910812afbe11e9944b4410de8457f4",
+    "producerSha256":  "54ca24d80853be633d63255d4973f4dbf50cfc99352e817c7a355fefb1dffe37",
+    "inputGateSha256":  "ab8cd09b4b708e808b7cc151a1aac9f86865f6374ba9854cd7493e5bd2e97699",
+    "NoUBAAndMaxParallelActions4Verified":  true,
+    "purpose":  "RC26: current full448+ native tests including both actual successful L12 scripted collapse/rejoin and authored-turn30Hz source-support fixtures, and actual current v03 cold earned Priest16 L12 chapter through normal Town3, are mandatory. Death/recovery/collapse/Push events are observational only; any observed collapse must prove explicit retired old span without fake visits, native fall/health observations and grounded physical reach of unchanged anchor under existing20s bound. Anchors may belong to different actual source floors only with fresh physical source-floor support and unchanged original3D reach; no fixed anchor height, drop-volume weakening, grant, teleport or economic waiver is claimed. Source105 body-only proof and prior chapters are historical only with no current-module coverage. Build/cook/installer only; actual post-build snapshot/full tests still required. Fresh Priest18 FIRST then Paladin16 must each complete all30 maps and final reloads on RC26, then isolated installer smoke/uninstall and human review. No install or publication here."
+}

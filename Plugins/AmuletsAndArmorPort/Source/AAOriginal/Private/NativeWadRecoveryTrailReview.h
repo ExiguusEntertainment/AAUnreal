@@ -16,6 +16,18 @@ namespace NativeWadRecoveryTrailReview
     AAORIGINAL_API bool SupportAllows(double Floor, double Ceiling, double PreviousFloor,
         double CapsuleHalfHeight, double MaxStepHeight);
 
+    struct FMotionSegment { FVector From=FVector::ZeroVector,To=FVector::ZeroVector; };
+    struct FMotionObservation
+    {
+        TWeakObjectPtr<ANativeWadLevel> Level;
+        FVector Position=FVector::ZeroVector,AttemptPosition=FVector::ZeroVector;
+        TArray<FMotionSegment> Deferred;
+        FString Error,LastReason;
+        double LastSampleAt=-1,LastPlannedAt=-1;
+        int32 Samples=0,PeakDeferred=0,AppliedSegments=0;
+        bool bHavePosition=false,bHaveGrounded=false;
+    };
+
     struct FState
     {
         TWeakObjectPtr<ANativeWadLevel> BoundLevel;
@@ -24,7 +36,8 @@ namespace NativeWadRecoveryTrailReview
         int32 TrailCount = INDEX_NONE;
         bool bHavePrevious = false;
         NativeWadRecoveryCollapseReview::FState Collapse;
-        void Reset() { BoundLevel.Reset(); PreviousPosition = FVector::ZeroVector; NextIndex = 0; TrailCount = INDEX_NONE; bHavePrevious = false; Collapse={}; }
+        FMotionObservation Motion;
+        void Reset() { BoundLevel.Reset(); PreviousPosition = FVector::ZeroVector; NextIndex = 0; TrailCount = INDEX_NONE; bHavePrevious = false; Collapse={}; Motion={}; }
     };
     struct FPlan
     {
@@ -41,4 +54,7 @@ namespace NativeWadRecoveryTrailReview
     // Reset at each actual revival/new world; supply the SAME immutable trail.
     AAORIGINAL_API FPlan Plan(ANativeWadLevel& Level, const ANativeWadPlayer& Player,
         TConstArrayView<FVector> Trail, FState& State);
+    // Physical sampling is separate from cursor planning. UI/utility/door
+    // handlers may defer Plan, but may not hide actual motion between ticks.
+    AAORIGINAL_API bool ObserveMotion(ANativeWadLevel& Level,const ANativeWadPlayer& Player,FState& State);
 }
