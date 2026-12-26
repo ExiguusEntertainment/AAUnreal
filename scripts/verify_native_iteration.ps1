@@ -83,7 +83,7 @@ try {
  $null=New-Item -ItemType Directory -Path $profile
  if($matrixExisted){[IO.File]::WriteAllBytes((Join-Path $proof 'ClassMatrix-Before.json'),$matrixBytes)}
  $log=Join-Path $proof 'Native.log'
- $options=@((Join-Path $root 'UnrealAA.uproject'),'/Game/Maps/WadTown','-unattended','-NoEOS','-nosound','-nullrhi','-NoZenAutoLaunch','-ddc=InstalledNoZenLocalFallback','-FixedSeed','-FORCELOGFLUSH',"-UserDir=$profile","-abslog=$log",'-TestExit=Automation Test Queue Empty',"-ExecCmds=Automation RunTests $($selected.nativeFilter)")
+ $options=@((Join-Path $root 'UnrealAA.uproject'),'/Game/Maps/WadTown','-unattended','-nosplash','-NoEOS','-nosound','-nullrhi','-NoZenAutoLaunch','-ddc=InstalledNoZenLocalFallback','-FixedSeed','-FORCELOGFLUSH',"-UserDir=$profile","-abslog=$log",'-TestExit=Automation Test Queue Empty',"-ExecCmds=Automation RunTests $($selected.nativeFilter)")
  $networkOptions=@(& $network)
  $expectedNetwork=@('-UDPMESSAGING_TRANSPORT_ENABLE=0','-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False','-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False','-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False')
  Need ($networkOptions.Count -eq 4 -and @($networkOptions|Where-Object {$_ -cnotin $expectedNetwork}).Count -eq 0 -and @($expectedNetwork|Where-Object {$_ -cnotin $networkOptions}).Count -eq 0) 'Unexpected network-helper output; no native tests launched.'

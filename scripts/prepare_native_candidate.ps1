@@ -90,7 +90,7 @@ if($Phase -ceq 'Package'){
  Copy-Item -LiteralPath $RegressionVerification -Destination (Join-Path $evidence 'PreBuildRegression-Verification.json')
  $scoped=@();for($i=0;$i -lt $ScopedAcceptance.Count;$i++){$name=('ScopedAcceptance-{0:d2}.json' -f $i);Copy-Item -LiteralPath $ScopedAcceptance[$i] -Destination (Join-Path $evidence $name);$scoped+=@([ordered]@{path=$ScopedAcceptance[$i];archive=$name;sha256=Sha $ScopedAcceptance[$i]})}
  $archive=Join-Path $output "Package-v$Version";$stage=Join-Path $output "Stage-v$Version";$log=Join-Path $evidence 'Package-Build.log'
- $cookOptions=@('-nosound','-NoEOS','-ddc=InstalledNoZenLocalFallback','-NoZenAutoLaunch')+@(& (Join-Path $root 'scripts/native_review_network_arguments.ps1'))
+ $cookOptions=@('-nosplash','-nosound','-NoEOS','-ddc=InstalledNoZenLocalFallback','-NoZenAutoLaunch')+@(& (Join-Path $root 'scripts/native_review_network_arguments.ps1'))
  $options=@('BuildCookRun',"-project=$project",'-noP4','-platform=Win64','-clientconfig=Shipping','-build','-cook','-stage','-pak','-prereqs','-archive',"-archivedirectory=$archive","-stagingdirectory=$stage",'-ddc=InstalledNoZenLocalFallback','-NoZenAutoLaunch',('-AdditionalCookerOptions='+($cookOptions -join ' ')),'-UbtArgs=-NoUBA -MaxParallelActions=4','-NoUBA','-utf8output')
  $started=[DateTime]::UtcNow
  Save ([ordered]@{startedUtc=$started.ToString('o');sourceCommit=$commit;scope='Build/cook/package only; installer and all later acceptance pending';arguments=$options;expectedTests=$ExpectedTests;producerSha256=Sha $PSCommandPath}) (Join-Path $evidence 'PackageInvocation.json')
