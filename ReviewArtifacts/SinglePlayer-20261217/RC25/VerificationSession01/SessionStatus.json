@@ -1,0 +1,28 @@
+{
+    "schema":  1,
+    "candidate":  "RC25",
+    "coordinatorPid":  58200,
+    "startedUtc":  "2026-12-26T00:07:51.2795884Z",
+    "updatedUtc":  "2026-12-26T00:15:04.1267494Z",
+    "status":  "failed",
+    "phase":  "priest17-campaign",
+    "passed":  false,
+    "complete":  false,
+    "error":  "Child failed during priest17-campaign, exit 1. Preserve proof and stop; no retries.",
+    "activeChildIds":  [
+
+                       ],
+    "sourceCommit":  "5f3bfa8800fb3f5d8970ce134c9ee11b02d68997",
+    "installer":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC25\\Installer\\AmuletsAndArmor-Setup-v0.04.exe",
+    "installerSha256":  "a99b1e52d763c06d1c23dc35f7f7d8a75d50958982b3bf2c6c8d468e847ee2e0",
+    "executableSha256":  "f1310bdf073bf5063f2162b75a108c8833c4bec6183cf76dff880c4db58cc155",
+    "completedPhases":  [
+                            "full-payload",
+                            "byte-archive",
+                            "player-launcher"
+                        ],
+    "primaryInstallerLaunched":  false,
+    "published":  false,
+    "playerGameLaunched":  false,
+    "humanReviewPending":  true
+}

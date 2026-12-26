@@ -1,0 +1,19 @@
+{
+    "startedUtc":  "2026-12-25T23:59:33.0453741Z",
+    "sourceCommit":  "5f3bfa8800fb3f5d8970ce134c9ee11b02d68997",
+    "version":  "0.04",
+    "outputRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC25",
+    "editorLabel":  "Editor111",
+    "requiredRecoveryTrailVerification":  "ReviewArtifacts/SinglePlayer-20261217/EarnedPriestL12Recovery02/Acceptance.json",
+    "historicalSource101ProofsOnly":  true,
+    "finalFullRegressionVerification":  "ReviewArtifacts/SinglePlayer-20261225/Journal111Regression01/Verification.json",
+    "expectedRegressionCount":  447,
+    "historicalSource88ProofsOnly":  true,
+    "freshPaladin16AndPriest17All30AndReloadsStillRequired":  true,
+    "buildInputsSha256":  "3eb20695aa1c1785068ce3bab40e9472cb5c712c33474f80b71060b468256a0a",
+    "builderSha256":  "e1074e1297890d364e80bd02d0c065eaf6910812afbe11e9944b4410de8457f4",
+    "producerSha256":  "87eff3b6f3fc7fe2379b938a6518fdfd6fc9e4d894a7c3f7756080a78aa72976",
+    "inputGateSha256":  "ab0f51093afcdb9e976c2e867d2a82656bfbc337abf533dada87a8f17c2e180b",
+    "NoUBAAndMaxParallelActions4Verified":  true,
+    "purpose":  "RC25: current full447+ native tests including actual successful L12 scripted collapse/rejoin fixture, and actual current cold earned Priest16 L12 chapter through normal Town3, are mandatory. Death/recovery/collapse/Push events are observational only; any observed collapse must prove explicit retired old span without fake visits, native fall/health observations and grounded physical reach of unchanged anchor under existing20s bound. Source105 body-only proof and prior chapters are historical only with no current-module coverage. Build/cook/installer only; actual post-build snapshot/full tests still required. Fresh Priest17 FIRST then Paladin16 must each complete all30 maps and final reloads on RC25, then isolated installer smoke/uninstall and human review. No install or publication here."
+}

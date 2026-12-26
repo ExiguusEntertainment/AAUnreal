@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "passed": true,
+  "complete": true,
+  "scope": "All 447 isolated native unit/fixture regressions and real damage journal stage witnesses only; no campaign progress, fresh Shipping, installer, rendered, or flag-off runtime proof.",
+  "native_exit_code": 0,
+  "tests_passed": 447,
+  "native_crash": false,
+  "source_snapshot_sha256": "8f0ce105777642254ac872db355c64aabf6b89742ab3671ed39a708f77deaee3",
+  "module_hashes": {
+    "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll": "4a8a0afeddf74774ed5124aa39745744baedf20cf1e9cfc3f993771ff1d87f0b",
+    "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll": "aa3d06fa744706003fb69ec13a2376248136d4eaad6e3ae09ee1add2b4909d07"
+  },
+  "source_files_verified": 443,
+  "historical_class_matrix_restored": true,
+  "journal_sha256": "461bc8a6e8e469c8b1597d6b70572aa38396e454b9bd7e1bdc05815d30a1fdc8",
+  "journal": {
+    "rows": 329,
+    "event_counts": {
+      "typed_damage": 152,
+      "encounter_health": 152,
+      "defeat_entry": 25
+    },
+    "typed_to_health_witness": {
+      "line_numbers": [
+        1,
+        2
+      ],
+      "events": [
+        {
+          "schema": 1,
+          "event": "typed_damage",
+          "scope": "Opt-in immediate damage stage only; no owner attribution, grants or gameplay changes. Typed and raw-health stages may describe one hit; do not sum them.",
+          "utc": "2026-12-25T23:49:56.967Z",
+          "process_id": 18692,
+          "frame": 471,
+          "real_monotonic_seconds": 17374015.3475704,
+          "map": "Untitled_11",
+          "world": "/Temp/Untitled_11.Untitled",
+          "world_seconds": 4.716666912660003,
+          "player": "/Temp/Untitled_11.Untitled:PersistentLevel.NativeWadPlayer_4",
+          "owner": "unknown",
+          "owner_known": false,
+          "position": {
+            "x": -165.60211670445335,
+            "y": 3616.000348,
+            "z": -92.03969517351733
+          },
+          "velocity": {
+            "x": -190,
+            "y": 0,
+            "z": -592.0833642128855
+          },
+          "movement_mode": 3,
+          "grounded": false,
+          "can_fly": false,
+          "flight_seconds": 0,
+          "spirit_shield_seconds": 0,
+          "health": 3000,
+          "mana": 3000,
+          "max_health": 3000,
+          "max_mana": 3500,
+          "poison": 0,
+          "defeated": false,
+          "class": 4,
+          "character_slot": -1,
+          "character_name": "",
+          "resistance_mask": 0,
+          "resistance_powers": {
+            "fire": 0,
+            "acid": 0,
+            "poison": 0,
+            "electricity": 0,
+            "piercing": 0,
+            "mana_drain": 0,
+            "invulnerable": 0,
+            "death_ward": 0
+          },
+          "ready_slot": -1,
+          "ready_item": 0,
+          "mouse_hand_slot": -1,
+          "mouse_hand_item": 0,
+          "inventory_open": false,
+          "entered_runes": "",
+          "resolution": "resolved",
+          "incoming_raw": 87,
+          "incoming_mask": 1,
+          "resolved_health_damage": 87,
+          "resolved_mana_damage": 0,
+          "resolved_poison": 0,
+          "rolled_armor_class": 0,
+          "before_mana_and_health_application": true
+        },
+        {
+          "schema": 1,
+          "event": "encounter_health",
+          "scope": "Opt-in immediate damage stage only; no owner attribution, grants or gameplay changes. Typed and raw-health stages may describe one hit; do not sum them.",
+          "utc": "2026-12-25T23:49:56.972Z",
+          "process_id": 18692,
+          "frame": 471,
+          "real_monotonic_seconds": 17374015.3531288,
+          "map": "Untitled_11",
+          "world": "/Temp/Untitled_11.Untitled",
+          "world_seconds": 4.716666912660003,
+          "player": "/Temp/Untitled_11.Untitled:PersistentLevel.NativeWadPlayer_4",
+          "owner": "unknown",
+          "owner_known": false,
+          "position": {
+            "x": -165.60211670445335,
+            "y": 3616.000348,
+            "z": -92.03969517351733
+          },
+          "velocity": {
+            "x": -190,
+            "y": 0,
+            "z": -592.0833642128855
+          },
+          "movement_mode": 3,
+          "grounded": false,
+          "can_fly": false,
+          "flight_seconds": 0,
+          "spirit_shield_seconds": 0,
+          "health": 2913,
+          "mana": 3000,
+          "max_health": 3000,
+          "max_mana": 3500,
+          "poison": 0,
+          "defeated": false,
+          "class": 4,
+          "character_slot": -1,
+          "character_name": "",
+          "resistance_mask": 0,
+          "resistance_powers": {
+            "fire": 0,
+            "acid": 0,
+            "poison": 0,
+            "electricity": 0,
+            "piercing": 0,
+            "mana_drain": 0,
+            "invulnerable": 0,
+            "death_ward": 0
+          },
+          "ready_slot": -1,
+          "ready_item": 0,
+          "mouse_hand_slot": -1,
+          "mouse_hand_item": 0,
+          "inventory_open": false,
+          "entered_runes": "",
+          "incoming_raw": 87,
+          "incoming_mask_known": false,
+          "health_before": 3000,
+          "health_after": 2913,
+          "actual_health_loss": 87,
+          "mana_before": 3000,
+          "mana_after": 3000,
+          "before_defeat_priming": true
+        }
+      ]
+    },
+    "lethal_before_prime_witness": {
+      "line_numbers": [
+        5,
+        6
+      ],
+      "events": [
+        {
+          "schema": 1,
+          "event": "encounter_health",
+          "scope": "Opt-in immediate damage stage only; no owner attribution, grants or gameplay changes. Typed and raw-health stages may describe one hit; do not sum them.",
+          "utc": "2026-12-25T23:50:10.758Z",
+          "process_id": 18692,
+          "frame": 436,
+          "real_monotonic_seconds": 17374029.1395758,
+          "map": "Untitled_15",
+          "world": "/Temp/Untitled_15.Untitled",
+          "world_seconds": 0,
+          "player": "/Temp/Untitled_15.Untitled:PersistentLevel.NativeWadPlayer_0",
+          "owner": "unknown",
+          "owner_known": false,
+          "position": {
+            "x": 3403.028327,
+            "y": 2540.642281,
+            "z": 29.15
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "movement_mode": 3,
+          "grounded": false,
+          "can_fly": false,
+          "flight_seconds": 0,
+          "spirit_shield_seconds": 0,
+          "health": 0,
+          "mana": 6220,
+          "max_health": 4380,
+          "max_mana": 6220,
+          "poison": 0,
+          "defeated": false,
+          "class": 4,
+          "character_slot": -1,
+          "character_name": "",
+          "resistance_mask": 0,
+          "resistance_powers": {
+            "fire": 0,
+            "acid": 0,
+            "poison": 0,
+            "electricity": 0,
+            "piercing": 0,
+            "mana_drain": 0,
+            "invulnerable": 0,
+            "death_ward": 0
+          },
+          "ready_slot": -1,
+          "ready_item": 0,
+          "mouse_hand_slot": -1,
+          "mouse_hand_item": 0,
+          "inventory_open": false,
+          "entered_runes": "",
+          "incoming_raw": 2147483647,
+          "incoming_mask_known": false,
+          "health_before": 1000,
+          "health_after": 0,
+          "actual_health_loss": 1000,
+          "mana_before": 6220,
+          "mana_after": 6220,
+          "before_defeat_priming": true
+        },
+        {
+          "schema": 1,
+          "event": "defeat_entry",
+          "scope": "Opt-in immediate damage stage only; no owner attribution, grants or gameplay changes. Typed and raw-health stages may describe one hit; do not sum them.",
+          "utc": "2026-12-25T23:50:10.761Z",
+          "process_id": 18692,
+          "frame": 436,
+          "real_monotonic_seconds": 17374029.1413445,
+          "map": "Untitled_15",
+          "world": "/Temp/Untitled_15.Untitled",
+          "world_seconds": 0,
+          "player": "/Temp/Untitled_15.Untitled:PersistentLevel.NativeWadPlayer_0",
+          "owner": "unknown",
+          "owner_known": false,
+          "position": {
+            "x": 3403.028327,
+            "y": 2540.642281,
+            "z": 29.15
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "movement_mode": 3,
+          "grounded": false,
+          "can_fly": false,
+          "flight_seconds": 0,
+          "spirit_shield_seconds": 0,
+          "health": 0,
+          "mana": 6220,
+          "max_health": 4380,
+          "max_mana": 6220,
+          "poison": 0,
+          "defeated": false,
+          "class": 4,
+          "character_slot": -1,
+          "character_name": "",
+          "resistance_mask": 0,
+          "resistance_powers": {
+            "fire": 0,
+            "acid": 0,
+            "poison": 0,
+            "electricity": 0,
+            "piercing": 0,
+            "mana_drain": 0,
+            "invulnerable": 0,
+            "death_ward": 0
+          },
+          "ready_slot": -1,
+          "ready_item": 0,
+          "mouse_hand_slot": -1,
+          "mouse_hand_item": 0,
+          "inventory_open": false,
+          "entered_runes": "",
+          "incoming_raw": 2147483647,
+          "incoming_mask_known": false,
+          "before_defeat_priming": true
+        }
+      ]
+    },
+    "damage_totals_computed": false,
+    "stages_not_summed": true,
+    "owner_attributed": false
+  },
+  "log_sha256": "b867b1f7fcd1de9c203abd40442c0e28e52d96522b244e9415c94d5a93b7c463",
+  "campaign_progress_claimed": false,
+  "disabled_output_runtime_proof_claimed": false,
+  "files": [
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal111Regression01\\Invocation.json",
+      "sha256": "04c8c58b202cc06f039cd73916886e89abd6a6c6bc09134f803368218eae540f"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal111Regression01\\ProcessExit.json",
+      "sha256": "da473bc1b9bc7b8c4ae65b2d5b0042b23cd583886003786598a274e9467d86fa"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal111Regression01\\ClassMatrix-NativeEvidence.json",
+      "sha256": "eb3e78c000f5d20e4ed0f0f7721c5bd452b05deeaf00af398408b385d13a0a47"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal111Regression01\\ReviewDamage.jsonl",
+      "sha256": "461bc8a6e8e469c8b1597d6b70572aa38396e454b9bd7e1bdc05815d30a1fdc8"
+    },
+    {
+      "path": "F:\\lshields\\UnrealAA\\UnrealAA\\ReviewArtifacts\\SinglePlayer-20261225\\Journal111Regression01\\Native.log",
+      "sha256": "b867b1f7fcd1de9c203abd40442c0e28e52d96522b244e9415c94d5a93b7c463"
+    }
+  ],
+  "verifiedUtc": "2026-12-25T23:52:35.298451+00:00",
+  "compressed_log_sha256": "db347dac2de6ffb4fccd4c03f312eee0e9454dd41bfa8b9cfa10939891e9ad6f"
+}

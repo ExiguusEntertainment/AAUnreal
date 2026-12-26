@@ -20174,6 +20174,10 @@ namespace
                         };
                         const auto* Move=Player.GetCharacterMovement();const auto* Capsule=Player.GetCapsuleComponent();const FVector Position=Player.GetActorLocation();
                         Snapshot->SetStringField(TEXT("reason"),TrailPlan.Reason);Snapshot->SetNumberField(TEXT("world_seconds"),Current.GetTimeSeconds());
+                        Snapshot->SetObjectField(TEXT("collapse_admission"),NativeWadRecoveryCollapseReview::Describe(RetryTrailState.Collapse));
+                        TArray<TSharedPtr<FJsonValue>> OriginalPoints;
+                        for(const FVector& Point:RetryGroundTrail){OriginalPoints.Add(MakeShared<FJsonValueObject>(VectorJson(Point)));}
+                        Snapshot->SetArrayField(TEXT("original_ground_trail"),OriginalPoints);
                         Snapshot->SetNumberField(TEXT("cursor"),RetryTrailState.NextIndex);Snapshot->SetNumberField(TEXT("trail_count"),RetryGroundTrail.Num());
                         Snapshot->SetBoolField(TEXT("have_previous"),RetryTrailState.bHavePrevious);
                         Snapshot->SetObjectField(TEXT("position"),VectorJson(Position));Snapshot->SetObjectField(TEXT("previous_position"),VectorJson(RetryTrailState.PreviousPosition));

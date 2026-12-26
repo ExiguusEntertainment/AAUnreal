@@ -6,6 +6,13 @@ class FJsonObject;
 namespace NativeWadRecoveryCollapseReview
 {
     enum class EPhase:uint8 { None, Descent, Rejoin, Complete, Rejected };
+    struct FAnchorProbe
+    {
+        int32 Index=INDEX_NONE,Sector=INDEX_NONE;
+        FVector Position=FVector::ZeroVector;
+        double Floor=0,ExpectedZ=0;
+        bool HeightMatches=false,Footprint=false;
+    };
     struct FState
     {
         EPhase Phase=EPhase::None;
@@ -18,6 +25,14 @@ namespace NativeWadRecoveryCollapseReview
         bool SawFalling=false;
         bool AnchorMatchesOriginal=false,GroundedAtLanding=false,GroundedAtReach=false;
         FString Error;
+        // Read-only admission diagnostics; never a geometry event or cursor credit.
+        FString AdmissionReason,LatestRefusal;
+        FVector AdmissionPosition=FVector::ZeroVector,AdmissionSupport=FVector::ZeroVector;
+        double AdmissionAt=-1,AdmissionArc=0,AdmissionFloorDistance=0;
+        int32 AdmissionAttempts=0,AdmissionPending=INDEX_NONE,AdmissionScanned=0;
+        bool AdmissionSupportWalkable=false,AdmissionSupportPenetrating=false;
+        FString AdmissionSupportComponent;
+        TArray<FAnchorProbe> AnchorProbes;
         bool Active() const {return Phase==EPhase::Descent||Phase==EPhase::Rejoin;}
     };
     struct FDecision

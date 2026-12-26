@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Actual cold Priest16 L12 earned chapter acceptance only",
+  "type": "object",
+  "required": [
+    "schema",
+    "passed",
+    "complete",
+    "chapterOnly",
+    "coldEarnedArrival",
+    "originalRetryMemoryRestored",
+    "freshCampaignClaimed",
+    "fullCampaignAcceptanceClaimed",
+    "sourceFailedPriest16RemainsFailed",
+    "sourceAlias",
+    "sourceAliasSha256",
+    "originalSavesPreserved",
+    "originalProfilesPreserved",
+    "nativeExitCode",
+    "objectiveType",
+    "objectiveConsumed",
+    "rewardCopper",
+    "sourceRewardXP",
+    "normalRetryDiagnosticEnabled",
+    "recoveryEventsRequired",
+    "sourceSnapshotSha256",
+    "recordedLoadedModuleSha256",
+    "fullRegressionVerificationSha256",
+    "retryReportSha256",
+    "declaredEditorSnapshotLabel",
+    "fullRegressionTests",
+    "sourceFileCount",
+    "moduleCount",
+    "final",
+    "actualRecoveryObservations",
+    "actualRecoveryExercised",
+    "actualCollapseRejoinExercised",
+    "collapseEventRequired",
+    "recoveryFixClaimed",
+    "fullFreshShippingPairStillRequired",
+    "nativeGeometryWitnessReportKey",
+    "collapseGeometryObservations",
+    "separateCollapseFixtureCoverage"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "passed": {
+      "const": true
+    },
+    "complete": {
+      "const": true
+    },
+    "chapterOnly": {
+      "const": true
+    },
+    "coldEarnedArrival": {
+      "const": true
+    },
+    "originalRetryMemoryRestored": {
+      "const": false
+    },
+    "freshCampaignClaimed": {
+      "const": false
+    },
+    "fullCampaignAcceptanceClaimed": {
+      "const": false
+    },
+    "sourceFailedPriest16RemainsFailed": {
+      "const": true
+    },
+    "sourceAlias": {
+      "const": "NativeWadCampaignL12Review"
+    },
+    "sourceAliasSha256": {
+      "const": "cf4226258b694b88e241c6f665dc4631c624bd4d994e16f0153e28619d779de6"
+    },
+    "originalSavesPreserved": {
+      "const": true
+    },
+    "originalProfilesPreserved": {
+      "const": true
+    },
+    "nativeExitCode": {
+      "const": 0
+    },
+    "objectiveType": {
+      "const": 955
+    },
+    "objectiveConsumed": {
+      "const": true
+    },
+    "rewardCopper": {
+      "const": 5000
+    },
+    "sourceRewardXP": {
+      "const": 0
+    },
+    "normalRetryDiagnosticEnabled": {
+      "const": true
+    },
+    "recoveryEventsRequired": {
+      "const": false
+    },
+    "sourceSnapshotSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "recordedLoadedModuleSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "fullRegressionVerificationSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "retryReportSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "declaredEditorSnapshotLabel": {
+      "type": "string",
+      "pattern": "^Editor[1-9][0-9]*$"
+    },
+    "fullRegressionTests": {
+      "type": "integer",
+      "minimum": 447
+    },
+    "sourceFileCount": {
+      "type": "integer",
+      "minimum": 438
+    },
+    "moduleCount": {
+      "const": 2
+    },
+    "final": {
+      "type": "object",
+      "required": [
+        "map",
+        "class",
+        "slot",
+        "name",
+        "health",
+        "active_quest",
+        "result_quest",
+        "succeeded"
+      ],
+      "properties": {
+        "map": {
+          "const": "/Game/Maps/WadTown"
+        },
+        "class": {
+          "const": 4
+        },
+        "slot": {
+          "const": 0
+        },
+        "name": {
+          "const": "Loop9 Priest?"
+        },
+        "active_quest": {
+          "const": -1
+        },
+        "result_quest": {
+          "const": 3
+        },
+        "succeeded": {
+          "const": true
+        },
+        "health": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "actualRecoveryObservations": {
+      "type": "object",
+      "required": [
+        "actualDefeatCount",
+        "actualRevivalCount",
+        "actualCompletedRecoveryCount",
+        "anyDefeatObserved",
+        "anyRevivalObserved",
+        "anyCompletedRecoveryObserved",
+        "pushRequestCount",
+        "anyPushRequestObserved",
+        "pushSuccessfulCastObserved",
+        "pushMotionObserved",
+        "pushManaDecreaseObserved",
+        "lastRecoveryPushAttempts",
+        "events"
+      ]
+    },
+    "actualRecoveryExercised": {
+      "type": "boolean"
+    },
+    "actualCollapseRejoinExercised": {
+      "type": "boolean"
+    },
+    "collapseEventRequired": {
+      "const": false
+    },
+    "recoveryFixClaimed": {
+      "const": false
+    },
+    "fullFreshShippingPairStillRequired": {
+      "const": true
+    },
+    "nativeGeometryWitnessReportKey": {
+      "const": "last_recovery_geometry_rejoin"
+    },
+    "collapseGeometryObservations": {
+      "type": "object",
+      "required": [
+        "eventCount",
+        "anyCollapseObserved",
+        "allObservedEventsWitnessed",
+        "allRetiredOldSpansExplicitlyNotVisited",
+        "allObservedUnchangedAnchorsPhysicallyReached",
+        "eventRequired",
+        "events",
+        "nativeAuditCoverage",
+        "noEventQualification"
+      ],
+      "properties": {
+        "eventCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "anyCollapseObserved": {
+          "type": "boolean"
+        },
+        "allObservedEventsWitnessed": {
+          "const": true
+        },
+        "allRetiredOldSpansExplicitlyNotVisited": {
+          "const": true
+        },
+        "allObservedUnchangedAnchorsPhysicallyReached": {
+          "const": true
+        },
+        "eventRequired": {
+          "const": false
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "retryEventIndex",
+              "retryWorld",
+              "retryPawn",
+              "retryPendingPoint",
+              "oldPointsClaimedVisited",
+              "groundedUnchangedAnchorReached",
+              "nativeWitness"
+            ],
+            "properties": {
+              "retryEventIndex": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "oldPointsClaimedVisited": {
+                "const": false
+              },
+              "groundedUnchangedAnchorReached": {
+                "const": true
+              },
+              "nativeWitness": {
+                "type": "object",
+                "required": [
+                  "retry_event_index",
+                  "phase",
+                  "completed",
+                  "retired_start",
+                  "retired_span_end_exclusive",
+                  "anchor_index",
+                  "resume_index",
+                  "retired_original_points",
+                  "old_3d_points_claimed_reached",
+                  "saw_native_falling",
+                  "anchor_matches_original",
+                  "grounded_at_landing",
+                  "grounded_at_anchor_reach",
+                  "native_gravity_only",
+                  "health_mutation_by_review"
+                ],
+                "properties": {
+                  "retry_event_index": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2
+                  },
+                  "phase": {
+                    "const": 3
+                  },
+                  "completed": {
+                    "const": true
+                  },
+                  "old_3d_points_claimed_reached": {
+                    "const": false
+                  },
+                  "saw_native_falling": {
+                    "const": true
+                  },
+                  "anchor_matches_original": {
+                    "const": true
+                  },
+                  "grounded_at_landing": {
+                    "const": true
+                  },
+                  "grounded_at_anchor_reach": {
+                    "const": true
+                  },
+                  "native_gravity_only": {
+                    "const": true
+                  },
+                  "health_mutation_by_review": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "Derived solely from required native geometry_rejoins aggregate keyed by sorted unique actual retry_event_index; standalone RecoveryGeometryRejoins.json must match whenever present or events occurred. Empty aggregates are valid chapter-only evidence with no collapse coverage claim."
+    },
+    "separateCollapseFixtureCoverage": {
+      "type": "object",
+      "required": [
+        "test",
+        "actualResult",
+        "nativeLogSha256",
+        "fullRegressionVerificationSha256",
+        "qualification"
+      ],
+      "properties": {
+        "test": {
+          "const": "AAOriginal.WAD.Campaign.L12ActualScriptedCollapseRejoin"
+        },
+        "actualResult": {
+          "const": "Success"
+        },
+        "nativeLogSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "fullRegressionVerificationSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

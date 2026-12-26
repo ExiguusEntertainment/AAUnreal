@@ -1,0 +1,80 @@
+{
+	"reason": "Recovery left its supported grounded path.",
+	"world_seconds": 390.50002036616206,
+	"cursor": 2213,
+	"trail_count": 4907,
+	"have_previous": true,
+	"position":
+	{
+		"x": -75.918750478631935,
+		"y": 3616.0004682441704,
+		"z": 46.865324974060059
+	},
+	"previous_position":
+	{
+		"x": -70.611901641553089,
+		"y": 3616.0003481723761,
+		"z": 46.865324974060059
+	},
+	"current_support":
+	{
+		"sector": 126,
+		"valid": true,
+		"source_floor": -120,
+		"source_ceiling": 200,
+		"walking_floor": -120
+	},
+	"previous_support":
+	{
+		"sector": 126,
+		"valid": true,
+		"source_floor": -120,
+		"source_ceiling": 200,
+		"walking_floor": -120
+	},
+	"pending_point":
+	{
+		"x": -74.03098405526066,
+		"y": 3616.000557778134,
+		"z": 41.231428492398891
+	},
+	"pending_support":
+	{
+		"sector": 126,
+		"valid": true,
+		"source_floor": -120,
+		"source_ceiling": 200,
+		"walking_floor": -120
+	},
+	"movement_mode": 3,
+	"custom_movement_mode": 0,
+	"grounded": false,
+	"can_fly": false,
+	"velocity":
+	{
+		"x": -159.20545680915387,
+		"y": 0.0036021536403980465,
+		"z": 0
+	},
+	"pending_input":
+	{
+		"x": -0.99999999952238039,
+		"y": 3.0906949315488136e-05,
+		"z": 0
+	},
+	"max_step_height": 44,
+	"capsule_radius": 10,
+	"capsule_half_height": 27,
+	"current_floor_walkable": false,
+	"current_floor_distance": 0,
+	"current_floor_impact":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"current_floor_actor": "None",
+	"current_floor_component": "None",
+	"down_sweep_blocked": false,
+	"down_sweep_penetrating": false
+}

@@ -1,0 +1,53 @@
+{
+  "scope": "Exact unlaunched RC25 player preparation only; failed Priest17 remains failed.",
+  "files": [
+    {
+      "raw": "Consumed-CreatePlayerReviewLauncher.ps1",
+      "sha256": "0134be823e61f8f468c541566241ed8ab991c03b04f1c88888e98a277dd53e0e",
+      "archive": "Consumed-CreatePlayerReviewLauncher.ps1.gz",
+      "archiveSha256": "3ee9e0469b8d0906e6f94a5bb4974f2b518c70af6cf880086f09e432bd9d020a"
+    },
+    {
+      "raw": "Consumed-native_review_network_arguments.ps1",
+      "sha256": "604936838a452a61ac7d2979e2ca5ebd8adb778ca02164884ca1cf4cc8f74b57",
+      "archive": "Consumed-native_review_network_arguments.ps1.gz",
+      "archiveSha256": "06f3685bbe766d9353150e2005cec96582db04cd3b58d6b117410c801f6c6662"
+    },
+    {
+      "raw": "Handoff.json",
+      "sha256": "b605c3dbe590a5ff1a7b078e349861373da74b96046ced52d773ddb6068758ff",
+      "archive": "Handoff.json.gz",
+      "archiveSha256": "7c449f8cb4648b7257ddba871e42efb2279f7cd1c5b6dcd6a5ecbb0ce9526b7d"
+    },
+    {
+      "raw": "PrepareRC25PlayerReviewLauncher.py",
+      "sha256": "b663bd9111b3ee9ea93489fa1892fd578de016007a03b4c79c8444dccd8d88c5",
+      "archive": "PrepareRC25PlayerReviewLauncher.py.gz",
+      "archiveSha256": "9c71cc8866ac339c6bed024c5ffdb12229e4346892e761c9690ffe163cb68379"
+    },
+    {
+      "raw": "RC25-BuildInvocation.json",
+      "sha256": "09cc525886c349da2fd5c0b3d56a979bcf9d10aa24f3b2aae1cd1ec967956401",
+      "archive": "RC25-BuildInvocation.json.gz",
+      "archiveSha256": "b7b52a78933321f849b40bb462db9d5d3cf8e87f6c1181b5c185f8e038d37467"
+    },
+    {
+      "raw": "RC25-LauncherMetadata.json",
+      "sha256": "a026564a9344dcc6a2ba74a6bba0e8edd892063ab4103184b26ed8632a569ae3",
+      "archive": "RC25-LauncherMetadata.json.gz",
+      "archiveSha256": "3cb6354b9b5c6906652a53b79fa87ab29c68c1cbc8ca1c7add0dcb2ad0db0770"
+    },
+    {
+      "raw": "RC25-PayloadVerification.json",
+      "sha256": "4cf54d10037364cfd63ad6dd826081ce625c21c5aba6690035e9a0e20a0dd6f0",
+      "archive": "RC25-PayloadVerification.json.gz",
+      "archiveSha256": "be3cec4eae6efa7b20e197679a443a027ab7a44b3be237bdb8194026cfdb7035"
+    },
+    {
+      "raw": "RC25-Play-v0.04.bat.txt",
+      "sha256": "b9392ede55a430f0050ab4e1ddf052e5a202208c33c1b1f4e84a269eb8cef24b",
+      "archive": "RC25-Play-v0.04.bat.txt.gz",
+      "archiveSha256": "7fe0b63b5e01f483587dd2b65d1e8a434b600a3c539919d04faa49aec45a9271"
+    }
+  ]
+}

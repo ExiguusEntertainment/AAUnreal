@@ -1,0 +1,31 @@
+{
+    "scope":  "One native geometry fixture only; no campaign or full regression acceptance.",
+    "startedUtc":  "2026-12-26T00:32:54.0404657Z",
+    "pid":  2692,
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "/Game/Maps/WadTown",
+                      "-unattended",
+                      "-NoEOS",
+                      "-nosound",
+                      "-nullrhi",
+                      "-NoZenAutoLaunch",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-FORCELOGFLUSH",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-L12AuthoredTurn114Fix01-ShippingRehearsal",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261225/L12AuthoredTurn114Fix01/Native.log",
+                      "-TestExit=Automation Test Queue Empty",
+                      "-ExecCmds=Automation RunTests AAOriginal.WAD.Campaign.L12ActualCollapseRejoinAuthoredTurn30Hz",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "moduleHashes":  {
+                         "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll":  "625a64a301ab78281b01d33108ff9e4a7128b803817b5f39c0bf699193437030",
+                         "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll":  "795abe275357f8aeacb62c5943868f5498aa807c9b2b72a66524b58f112983da"
+                     },
+    "sourceSnapshotSha256":  "100b02403ea8c54b689e796925ecd7bf83a982068d7df3739bcaad611a9efe11",
+    "test":  "AAOriginal.WAD.Campaign.L12ActualCollapseRejoinAuthoredTurn30Hz"
+}

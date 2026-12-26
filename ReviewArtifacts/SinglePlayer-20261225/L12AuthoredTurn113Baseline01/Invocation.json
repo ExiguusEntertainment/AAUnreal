@@ -1,0 +1,31 @@
+{
+    "scope":  "One native geometry fixture only; no campaign or full regression acceptance.",
+    "startedUtc":  "2026-12-26T00:29:27.8366844Z",
+    "pid":  33532,
+    "arguments":  [
+                      "F:/lshields/UnrealAA/UnrealAA/UnrealAA.uproject",
+                      "/Game/Maps/WadTown",
+                      "-unattended",
+                      "-NoEOS",
+                      "-nosound",
+                      "-nullrhi",
+                      "-NoZenAutoLaunch",
+                      "-ddc=InstalledNoZenLocalFallback",
+                      "-FixedSeed",
+                      "-FORCELOGFLUSH",
+                      "-UserDir=F:/lshields/UnrealAA/UnrealAA/Saved/Loop13-L12AuthoredTurn113Baseline01-ShippingRehearsal",
+                      "-abslog=F:/lshields/UnrealAA/UnrealAA/ReviewArtifacts/SinglePlayer-20261225/L12AuthoredTurn113Baseline01/Native.log",
+                      "-TestExit=Automation Test Queue Empty",
+                      "-ExecCmds=Automation RunTests AAOriginal.WAD.Campaign.L12ActualCollapseRejoinAuthoredTurn30Hz",
+                      "-UDPMESSAGING_TRANSPORT_ENABLE=0",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnableTransport=False",
+                      "-ini:Engine:[/Script/UdpMessaging.UdpMessagingSettings]:EnabledByDefault=False",
+                      "-ini:Engine:[/Script/TcpMessaging.TcpMessagingSettings]:EnableTransport=False"
+                  ],
+    "moduleHashes":  {
+                         "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll":  "ffbf22d2470ed22ce2038412667328ff02856d31be390bd5522c3fc38a67a2e2",
+                         "Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginalTests.dll":  "795abe275357f8aeacb62c5943868f5498aa807c9b2b72a66524b58f112983da"
+                     },
+    "sourceSnapshotSha256":  "cc28b3dad501a33caa965e2a7fc9ee846caf318eaa6168174375443feaeb72c4",
+    "test":  "AAOriginal.WAD.Campaign.L12ActualCollapseRejoinAuthoredTurn30Hz"
+}

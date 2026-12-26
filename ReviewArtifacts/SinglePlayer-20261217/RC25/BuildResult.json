@@ -1,0 +1,16 @@
+{
+    "passed":  true,
+    "finishedUtc":  "2026-12-26T00:07:16.0081672Z",
+    "sourceCommit":  "5f3bfa8800fb3f5d8970ce134c9ee11b02d68997",
+    "failure":  null,
+    "packageRoot":  "M:/CodexScratch/UnrealAA/SinglePlayer-20261217-RC25/Package-v0.04/Windows",
+    "installed":  false,
+    "published":  false,
+    "payloadVerificationPending":  true,
+    "buildCookInstallerOnly":  true,
+    "postBuildEditorRelinkVerificationPending":  true,
+    "unchangedPrebuildSourceHashesVerified":  true,
+    "installer":  "M:\\CodexScratch\\UnrealAA\\SinglePlayer-20261217-RC25\\Installer\\AmuletsAndArmor-Setup-v0.04.exe",
+    "bytes":  421525729,
+    "sha256":  "a99b1e52d763c06d1c23dc35f7f7d8a75d50958982b3bf2c6c8d468e847ee2e0"
+}

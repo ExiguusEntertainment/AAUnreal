@@ -1,0 +1,7 @@
+{
+  "scope": "Preserve only our own stale diagnostic metadata before final candidate staging. No payload/profile/registry changes.",
+  "path": "C:\\Users\\lysle\\AppData\\Local\\AAUnreal\\ReviewRuntime\\Windows\\HybridDiagnostic.json",
+  "sha256": "f081a28740422e4105439ca1d40b9aee2bae5224b193a79472f5dbae2b3e5ad4",
+  "archiveSha256": "ba86827917145f86db31a1bbd7fe803b1aa90ca68a1d5757d863adaabf652ee1",
+  "utc": "2026-12-26T00:04:28.009011+00:00"
+}

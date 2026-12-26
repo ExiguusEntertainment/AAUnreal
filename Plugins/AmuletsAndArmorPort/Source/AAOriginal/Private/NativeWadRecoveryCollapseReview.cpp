@@ -4,6 +4,7 @@
 #include "NativeWadPlayer.h"
 #include "NativeWadScript.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Dom/JsonObject.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -15,20 +16,21 @@ namespace NativeWadRecoveryCollapseReview
         constexpr int32 Stairs[]{126,132,133,134,135,136};
         bool IsStair(int32 Sector){for(int32 Value:Stairs){if(Value==Sector){return true;}}return false;}
         bool Finite(FVector P){return FMath::IsFinite(P.X)&&FMath::IsFinite(P.Y)&&FMath::IsFinite(P.Z);}
-        bool Geometry(const ANativeWadLevel& Level)
+        bool Geometry(const ANativeWadLevel& Level,FString* Error=nullptr)
         {
+            const auto Refuse=[&](const TCHAR* Why){if(Error){*Error=Why;}return false;};
             const auto* World=Level.GetWorld();
-            if(!World||(!World->GetMapName().EndsWith(TEXT("L12"))&&!World->URL.Map.EndsWith(TEXT("/L12")))){return false;}
-            const auto* Activity=Level.GetWadActivity(5);if(!Activity){return false;}
+            if(!World||(!World->GetMapName().EndsWith(TEXT("L12"))&&!World->URL.Map.EndsWith(TEXT("/L12")))){return Refuse(TEXT("not actual L12 world"));}
+            const auto* Activity=Level.GetWadActivity(5);if(!Activity){return Refuse(TEXT("persisted activity5 missing"));}
             for(int32 Sector:Stairs)
             {
                 FVector2D H;if(!Level.GetSectorSurfaceHeights(Sector,H)||!FMath::IsNearlyEqual(H.X,-120.0,0.001)
-                    ||!FMath::IsNearlyEqual(Level.GetWalkingHeight(Sector),-120.0,0.001)){return false;}
+                    ||!FMath::IsNearlyEqual(Level.GetWalkingHeight(Sector),-120.0,0.001)){return Refuse(TEXT("one of six source/walking floors is not collapsed-120"));}
                 const auto* Command=Activity->Commands.FindByPredicate([Sector](const auto& C)
                     {return C.Operation==EWadScriptOperation::SlideFloor&&C.Target==Sector&&C.Value==-120&&C.Ticks==210;});
-                if(!Command){return false;}
+                if(!Command){return Refuse(TEXT("persisted six-floor lowering schema differs"));}
             }
-            FVector2D East;return Level.GetSectorSurfaceHeights(288,East)&&FMath::IsNearlyEqual(East.X,20.0,0.001);
+            FVector2D East;if(!Level.GetSectorSurfaceHeights(288,East)||!FMath::IsNearlyEqual(East.X,20.0,0.001)){return Refuse(TEXT("eastern source288 floor is not20"));}return true;
         }
         bool DryFootprint(const ANativeWadLevel& Level,FVector P,double Radius,double Half,bool LowerOnly)
         {
@@ -41,6 +43,33 @@ namespace NativeWadRecoveryCollapseReview
                     ||(LowerOnly&&!FMath::IsNearlyEqual(Level.GetWalkingHeight(Sector),-120.0,0.001))){return false;}
             }
             return true;
+        }
+        bool AnchorFootprint(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,FVector Point)
+        {
+            const auto* Capsule=Player.GetCapsuleComponent();const double MaxStep=Player.GetCharacterMovement()->MaxStepHeight;
+            const int32 Center=Level.FindWadSector(FVector2D(Point));
+            if(Center==INDEX_NONE||!DryFootprint(Level,Point,Capsule->GetScaledCapsuleRadius(),Capsule->GetScaledCapsuleHalfHeight(),false)){return false;}
+            const double Floor=Level.GetWalkingHeight(Center);
+            // The actual authored turn leaves unchanged137(-120) for138(-140).
+            // Retain ordinary step limits instead of requiring an all-120 pad.
+            if(FMath::Abs(Floor-(-120.0))>MaxStep){return false;}
+            TArray<int32> Sectors;Level.GetOverlappingWadSectors(Point,Capsule->GetScaledCapsuleRadius(),Sectors);
+            for(int32 Sector:Sectors){if(FMath::Abs(Level.GetWalkingHeight(Sector)-Floor)>MaxStep){return false;}}
+            return true;
+        }
+        bool NativeAnchor(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,FVector Point)
+        {
+            const int32 Sector=Level.FindWadSector(FVector2D(Point));if(!Level.GetSectors().IsValidIndex(Sector)){return false;}
+            FFindFloorResult Floor;Player.GetCharacterMovement()->FindFloor(Point,Floor,false);
+            const auto& Row=Level.GetSectors()[Sector];const auto* Component=Floor.HitResult.GetComponent();
+            if(!Floor.IsWalkableFloor()||Floor.HitResult.bStartPenetrating||Floor.HitResult.GetActor()!=&Level
+                ||Floor.GetDistanceToFloor()<0||Floor.GetDistanceToFloor()>UCharacterMovementComponent::MAX_FLOOR_DIST
+                ||!Component||!Component->CanCharacterStepUp(const_cast<ANativeWadPlayer*>(&Player))
+                ||(Component!=Row.Floor.Get()&&Component!=Row.WalkingFloor.Get())){return false;}
+            const auto* Capsule=Player.GetCapsuleComponent();FCollisionQueryParams Query(SCENE_QUERY_STAT(RecoveryUnchangedAnchor),false,&Player);
+            return !Player.GetWorld()->OverlapBlockingTestByChannel(Point,FQuat::Identity,ECC_Pawn,
+                FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(),Capsule->GetScaledCapsuleHalfHeight()),Query,
+                FCollisionResponseParams(Capsule->GetCollisionResponseToChannels()));
         }
         bool DropCorridor(const ANativeWadLevel& Level,const ANativeWadPlayer& Player,FVector Start)
         {
@@ -87,32 +116,62 @@ namespace NativeWadRecoveryCollapseReview
         if(State.Phase==EPhase::Complete){return D;}
         if(State.Phase==EPhase::None)
         {
-            if(!Move||!Capsule||Player.IsDefeated()||Player.CanFly()||!Move->IsMovingOnGround()||!Geometry(Level)||!Original.IsValidIndex(Pending)){return D;}
             const FVector Local=Level.GetActorTransform().InverseTransformPosition(Position);
-            if(Local.X< -74.5||Local.X> -48||Local.Y<3598||Local.Y>3634||FMath::Abs(Move->Velocity.Z)>0.1){return D;}
+            const bool Observe=Local.X>=-100&&Local.X<=-32&&Local.Y>=3550&&Local.Y<=3650
+                &&(Player.GetWorld()->GetMapName().EndsWith(TEXT("L12"))||Player.GetWorld()->URL.Map.EndsWith(TEXT("/L12")));
+            const bool Grounded=Move&&Move->IsMovingOnGround();
+            if(Observe&&Grounded)
+            {
+                ++State.AdmissionAttempts;State.AdmissionPosition=Position;State.AdmissionAt=Now;State.AdmissionPending=Pending;
+                State.AdmissionScanned=0;State.AdmissionArc=0;State.AnchorProbes.Reset();State.AdmissionReason.Reset();
+            }
+            const auto Refuse=[&](const FString& Why)
+            {if(Observe){State.LatestRefusal=Why;if(Grounded){State.AdmissionReason=Why;}}return D;};
+            if(!Move||!Capsule||Player.IsDefeated()||Player.CanFly()||!Move->IsMovingOnGround()){return Refuse(TEXT("living nonflying grounded capsule guard refused"));}
+            FString GeometryError;if(!Geometry(Level,Observe?&GeometryError:nullptr)){return Refuse(GeometryError);}
+            if(!Original.IsValidIndex(Pending)){return Refuse(TEXT("pending original cursor invalid"));}
+            if(Local.X< -74.5||Local.X> -48||Local.Y<3598||Local.Y>3634||FMath::Abs(Move->Velocity.Z)>0.1){return Refuse(TEXT("physical eastern perch admission position/vertical velocity window refused"));}
             FFindFloorResult Support;Move->FindFloor(Position,Support,false);
+            if(Observe){State.AdmissionSupport=Support.HitResult.ImpactPoint;State.AdmissionFloorDistance=Support.GetDistanceToFloor();State.AdmissionSupportWalkable=Support.IsWalkableFloor();State.AdmissionSupportPenetrating=Support.HitResult.bStartPenetrating;State.AdmissionSupportComponent=GetNameSafe(Support.HitResult.GetComponent());}
             if(!Support.IsWalkableFloor()||Support.HitResult.bStartPenetrating||Support.HitResult.GetActor()!=&Level
                 ||Support.GetDistanceToFloor()>UCharacterMovementComponent::MAX_FLOOR_DIST+0.1
-                ||FMath::Abs(Support.HitResult.ImpactPoint.Z-Level.GetActorTransform().TransformPosition(FVector(Local.X,Local.Y,20)).Z)>0.1){return D;}
+                ||FMath::Abs(Support.HitResult.ImpactPoint.Z-Level.GetActorTransform().TransformPosition(FVector(Local.X,Local.Y,20)).Z)>0.1){return Refuse(TEXT("fresh physical source288 perch floor contact guard refused"));}
             bool SawStair=false;int32 Anchor=INDEX_NONE;double Arc=0;FVector Prior=Position;
             for(int32 I=Pending;I<Original.Num()&&I-Pending<256;++I)
             {
-                const FVector P=Original[I];if(!Finite(P)){return D;}Arc+=FVector::Dist(P,Prior);Prior=P;if(Arc>512){break;}
+                const FVector P=Original[I];if(!Finite(P)){return Refuse(TEXT("nonfinite original trail point"));}Arc+=FVector::Dist(P,Prior);Prior=P;
+                if(Observe){++State.AdmissionScanned;State.AdmissionArc=Arc;}if(Arc>512){break;}
                 const int32 Sector=Level.FindWadSector(FVector2D(P));const FVector L=Level.GetActorTransform().InverseTransformPosition(P);
                 if(IsStair(Sector)){SawStair=true;continue;}
                 if(!SawStair){continue;}
-                if(L.X> -256||L.X< -320||L.Y<3520||L.Y>3648){break;}
-                const double Expected=Level.GetActorTransform().TransformPosition(FVector(L.X,L.Y,-120)).Z+Capsule->GetScaledCapsuleHalfHeight()+2.15;
-                if(FMath::Abs(P.Z-Expected)<=2&&DryFootprint(Level,P,Capsule->GetScaledCapsuleRadius(),Capsule->GetScaledCapsuleHalfHeight(),true))
+                if(L.X> -256||L.X< -320||L.Y<3520||L.Y>3648){if(Observe){State.AdmissionReason=TEXT("first nonstair point left anchor search window");}break;}
+                const double Expected=Level.GetActorTransform().TransformPosition(FVector(L.X,L.Y,Level.GetWalkingHeight(Sector))).Z+Capsule->GetScaledCapsuleHalfHeight()+2.15;
+                // Original point coordinates remain immutable. Fresh physical
+                // support at that exact3D point proves it is unchanged now.
+                const bool HeightMatches=NativeAnchor(Level,Player,P);
+                const bool Footprint=AnchorFootprint(Level,Player,P);
+                if(Observe){FAnchorProbe Probe;Probe.Index=I;Probe.Sector=Sector;Probe.Position=P;Probe.Floor=Level.GetWalkingHeight(Sector);Probe.ExpectedZ=Expected;Probe.HeightMatches=HeightMatches;Probe.Footprint=Footprint;State.AnchorProbes.Add(Probe);}
+                if(HeightMatches&&Footprint)
                 {Anchor=I;break;}
             }
-            if(Anchor==INDEX_NONE){return D;}
+            if(Anchor==INDEX_NONE)
+            {
+                Refuse(State.AdmissionReason.IsEmpty()?TEXT("no original point has unchanged native floor contact and a step-safe dry footprint"):State.AdmissionReason);
+                if(SawStair)
+                {
+                    D.Handled=true;D.Wait=true;D.Brake=true;
+                    D.Reason=TEXT("Recognized collapsed stair span has no currently safe unchanged original anchor; wait before its edge.");
+                }
+                return D;
+            }
             if(!DropCorridor(Level,Player,Position))
             {
+                if(Observe){State.AdmissionReason=TEXT("full native descent landing corridor blocked");State.LatestRefusal=State.AdmissionReason;}
                 D.Handled=true;D.Wait=true;D.Brake=true;
                 D.Reason=TEXT("The recognized collapsed stair span has no clear full-capsule native landing corridor; do not approach its edge.");return D;
             }
             State.Phase=EPhase::Descent;State.RetiredStart=Pending;State.AnchorIndex=Anchor;State.Anchor=Original[Anchor];
+            if(Observe){State.AdmissionReason=TEXT("admitted");State.LatestRefusal.Reset();}
             State.Start=Position;State.Previous=Position;State.StartedAt=Now;State.HealthBefore=Player.GetHealth();State.AnchorMatchesOriginal=true;
             State.RetiredPoints.Append(Original.GetData()+Pending,Anchor-Pending);++State.Revision;
         }
@@ -182,6 +241,15 @@ namespace NativeWadRecoveryCollapseReview
         J->SetNumberField(TEXT("started_at"),S.StartedAt);J->SetNumberField(TEXT("took_off_at"),S.TookOffAt);J->SetNumberField(TEXT("landed_at"),S.LandedAt);J->SetNumberField(TEXT("reached_at"),S.ReachedAt);
         J->SetNumberField(TEXT("health_before"),S.HealthBefore);J->SetNumberField(TEXT("health_landed"),S.HealthLanded);
         J->SetObjectField(TEXT("start"),V(S.Start));J->SetObjectField(TEXT("takeoff"),V(S.Takeoff));J->SetObjectField(TEXT("landing"),V(S.Landing));J->SetObjectField(TEXT("anchor"),V(S.Anchor));J->SetObjectField(TEXT("reached"),V(S.Reached));
-        TArray<TSharedPtr<FJsonValue>> Points;for(FVector P:S.RetiredPoints){Points.Add(MakeShared<FJsonValueObject>(V(P)));}J->SetArrayField(TEXT("retired_original_points"),Points);return J;
+        TArray<TSharedPtr<FJsonValue>> Points;for(FVector P:S.RetiredPoints){Points.Add(MakeShared<FJsonValueObject>(V(P)));}J->SetArrayField(TEXT("retired_original_points"),Points);
+        auto Admission=MakeShared<FJsonObject>();Admission->SetStringField(TEXT("reason"),S.AdmissionReason);Admission->SetStringField(TEXT("latest_refusal"),S.LatestRefusal);
+        Admission->SetNumberField(TEXT("attempts"),S.AdmissionAttempts);Admission->SetNumberField(TEXT("world_seconds"),S.AdmissionAt);Admission->SetNumberField(TEXT("pending_index"),S.AdmissionPending);
+        Admission->SetNumberField(TEXT("scanned_points"),S.AdmissionScanned);Admission->SetNumberField(TEXT("scanned_arc"),S.AdmissionArc);Admission->SetNumberField(TEXT("candidate_count"),S.AnchorProbes.Num());
+        Admission->SetObjectField(TEXT("position"),V(S.AdmissionPosition));Admission->SetObjectField(TEXT("support_impact"),V(S.AdmissionSupport));
+        Admission->SetNumberField(TEXT("support_distance"),S.AdmissionFloorDistance);Admission->SetBoolField(TEXT("support_walkable"),S.AdmissionSupportWalkable);Admission->SetBoolField(TEXT("support_penetrating"),S.AdmissionSupportPenetrating);Admission->SetStringField(TEXT("support_component"),S.AdmissionSupportComponent);
+        TArray<TSharedPtr<FJsonValue>> Probes;
+        for(const auto& P:S.AnchorProbes)
+        {auto Row=MakeShared<FJsonObject>();Row->SetNumberField(TEXT("index"),P.Index);Row->SetNumberField(TEXT("sector"),P.Sector);Row->SetObjectField(TEXT("position"),V(P.Position));Row->SetNumberField(TEXT("source_walking_floor"),P.Floor);Row->SetNumberField(TEXT("expected_z"),P.ExpectedZ);Row->SetBoolField(TEXT("height_matches"),P.HeightMatches);Row->SetBoolField(TEXT("footprint_matches"),P.Footprint);Probes.Add(MakeShared<FJsonValueObject>(Row));}
+        Admission->SetArrayField(TEXT("candidates"),Probes);J->SetObjectField(TEXT("admission"),Admission);return J;
     }
 }
