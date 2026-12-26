@@ -18,6 +18,10 @@ class UNativeWadMovement : public UCharacterMovementComponent
 {
     GENERATED_BODY()
 
+public:
+    virtual void UpdateBasedMovement(float DeltaSeconds) override;
+    virtual FVector GetImpartedMovementBaseVelocity() const override;
+
 protected:
     virtual bool MoveUpdatedComponentImpl(const FVector& Delta,const FQuat& NewRotation,bool bSweep,
         FHitResult* OutHit=nullptr,ETeleportType Teleport=ETeleportType::None) override;

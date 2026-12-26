@@ -1,6 +1,6 @@
 # Project Plan
 
-Paused for reboot: see [the checkpoint and resume instructions](docs/verification/2026-12-25-reboot-checkpoint.md). The moving-floor repair remains work in progress.
+The [L12 lift and doorway fix](docs/verification/2026-12-26-l12-lift.md) passed all 16 focused tests after the [reboot checkpoint](docs/verification/2026-12-25-reboot-checkpoint.md). The next release candidate still needs full verification.
 
 ## Full Port Roadmap
 

@@ -7,6 +7,7 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "NativeWadObjectSupport.h"
 #include "NativeWadHudData.h"
 
@@ -265,14 +266,41 @@ void NativeWadObjectSupport::PushFloorObjects(ANativeWadLevel& Level,int32 Secto
         }
     }
     PushFloorStack(Objects,Floor);
+    // MAP.C makes all stack decisions in integer source units. UE's floor
+    // mesh interpolates between those units. Keep the same fractional offset
+    // for pushed capsules so they don't start inside the moving surface.
+    const double FloorFraction = Floor - FMath::FloorToDouble(Floor);
+    TArray<ACharacter*, TInlineAllocator<8>> MovedCharacters;
     for(int32 Index=0;Index<Objects.Num();++Index)
     {
         const double Bottom=Objects[Index].Object.Bottom;
         if(Bottom==Actors[Index].OriginalBottom) { continue; }
         AActor* Actor=Actors[Index].Actor;
-        const double WorldBottom=Map.TransformPosition(FVector(Objects[Index].Object.XY,Bottom)).Z;
+        auto* Character = Cast<ACharacter>(Actor);
+        const double PhysicalBottom = Character ? Bottom + FloorFraction : Bottom;
+        const double WorldBottom = Map.TransformPosition(FVector(Objects[Index].Object.XY, PhysicalBottom)).Z;
         if(auto* Scene=Cast<ANativeWadScenery>(Actor)) { Scene->SetSourceBottom(WorldBottom); }
-        else { FVector Position=Actor->GetActorLocation();Position.Z=WorldBottom+Actors[Index].AnchorOffset;Actor->SetActorLocation(Position,false,nullptr,ETeleportType::TeleportPhysics); }
+        else
+        {
+            FVector Position = Actor->GetActorLocation();
+            Position.Z = WorldBottom + Actors[Index].AnchorOffset;
+            if (Actor->SetActorLocation(Position, false, nullptr, ETeleportType::TeleportPhysics) && Character)
+            {
+                MovedCharacters.Add(Character);
+            }
+        }
+    }
+    // Source has already carried these objects. Refresh UE's cached base only
+    // after the whole recursive stack is placed, including any character base
+    // moved later in the batch, so based movement cannot apply that lift twice.
+    for (auto* Character : MovedCharacters)
+    {
+        if (auto* Movement = Character->GetCharacterMovement())
+        {
+            Movement->UpdateFloorFromAdjustment();
+            Movement->SaveBaseLocation();
+            Movement->bForceNextFloorCheck = true;
+        }
     }
 }
 

@@ -1,6 +1,7 @@
 #include "NativeWadMovement.h"
 
 #include "Components/PrimitiveComponent.h"
+#include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
@@ -12,6 +13,37 @@
 #include "EngineUtils.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
+
+namespace
+{
+    bool IsWadWallBase(const UPrimitiveComponent* Base)
+    {
+        return IsValid(Base) && Base->IsA<UBoxComponent>() && Cast<ANativeWadLevel>(Base->GetOwner());
+    }
+}
+
+void UNativeWadMovement::UpdateBasedMovement(float DeltaSeconds)
+{
+    // A capsule can stand on the lip of a wall. UpdateLineCollision resizes
+    // its box around a changing midpoint and can reuse the same component
+    // for the upper wall when the lower span vanishes. Neither transform is
+    // a platform translation. Recheck support in world space instead.
+    if (HasValidData() && IsWadWallBase(CharacterOwner->GetMovementBase()))
+    {
+        bForceNextFloorCheck = true;
+        return;
+    }
+    Super::UpdateBasedMovement(DeltaSeconds);
+}
+
+FVector UNativeWadMovement::GetImpartedMovementBaseVelocity() const
+{
+    if (HasValidData() && IsWadWallBase(CharacterOwner->GetMovementBase()))
+    {
+        return FVector::ZeroVector;
+    }
+    return Super::GetImpartedMovementBaseVelocity();
+}
 
 bool NativeWadMovementRules::ConstrainVirtualCeiling(ANativeWadPlayer& Player,const ANativeWadLevel& Level,
     const FVector& OldLocation,FVector& Velocity)
