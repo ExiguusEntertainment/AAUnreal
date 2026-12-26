@@ -220,6 +220,25 @@ class NativeIterationInputTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             verifier.write(receipt, {"fixture": False})
 
+    def test_earned_chapter_consumer_finds_one_actual_native_log_pin(self):
+        selected = verifier.selection([], full=True, expected=2)
+        log = self.root / "Native.log"
+        log.write_text(native_log(selected, ["AAOriginal.WAD.One", "AAOriginal.WAD.Two"]), encoding="utf-8")
+        inputs = self.capture()
+        process = dict(nativeLaunched=True, nativeExitCode=0, nativeExited=True, timedOut=False,
+                       forcedStop=False, historicalClassMatrixRestored=True, errors=[])
+        receipt = verifier.results(log, selected, process, inputs, inputs)
+        # Exact log lookup/pin contract consumed by the earned chapter v03 verifier.
+        rows = [row for row in receipt["files"] if Path(row["path"]).name == "Native.log"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["path"], str(log.resolve()))
+        self.assertTrue(Path(rows[0]["path"]).is_absolute())
+        self.assertEqual(verifier.sha(Path(rows[0]["path"])), rows[0]["sha256"])
+        self.assertEqual(rows[0]["sha256"], receipt["log_sha256"])
+        self.assertEqual(receipt["log_sha256"], receipt["logSha256"])
+        self.assertTrue(receipt["passed"] and receipt["complete"])
+        self.assertIn("no earned/fresh campaign or rendered acceptance", receipt["scope"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -46,7 +46,7 @@ if (-not $iscc) {
 }
 
 New-Item -ItemType Directory -Force -Path $releaseRoot, $installerRoot, $logRoot | Out-Null
-$cookOptions = @('-nosound','-NoEOS','-ddc=InstalledNoZenLocalFallback','-NoZenAutoLaunch')
+$cookOptions = @('-nosplash','-nosound','-NoEOS','-ddc=InstalledNoZenLocalFallback','-NoZenAutoLaunch')
 $cookOptions += & (Join-Path $projectRoot 'scripts/native_review_network_arguments.ps1')
 $uatArgs = @(
     'BuildCookRun',

@@ -123,7 +123,10 @@ def check_log(text, selected):
 
 
 def results(log, selected, process, before, after):
-    text = Path(log).read_text(encoding="utf-8-sig", errors="replace") if Path(log).is_file() else ""
+    log_path = Path(log)
+    log_bytes = log_path.read_bytes() if log_path.is_file() else None
+    text = log_bytes.decode("utf-8-sig", errors="replace") if log_bytes is not None else ""
+    log_hash = hashlib.sha256(log_bytes).hexdigest() if log_bytes is not None else None
     rows, errors = check_log(text, selected)
     if process.get("nativeLaunched") is not True or type(process.get("nativeExitCode")) is not int or process.get("nativeExitCode") != 0 or process.get("timedOut") is not False or process.get("forcedStop") is not False or process.get("nativeExited") is not True:
         errors.append("Native process did not exit normally within its bound")
@@ -145,7 +148,9 @@ def results(log, selected, process, before, after):
                 completedTests=rows, testsCompleted=len(rows), sourceFilesChecked=after.get("sourceFiles"), modulesChecked=after.get("modulesChecked"),
                 sourceAndModulesUnchanged=unchanged,
                 wallClockSeconds=process.get("wallClockSeconds"), simulatedSeconds=None, timeBasis="Measured process wall clock only; no simulated time inferred",
-                nativeExitCode=process.get("nativeExitCode"), timedOut=process.get("timedOut"), logSha256=sha(log) if Path(log).is_file() else None,
+                nativeExitCode=process.get("nativeExitCode"), timedOut=process.get("timedOut"), logSha256=log_hash,
+                log_sha256=log_hash,
+                files=[dict(path=str(log_path.resolve()), sha256=log_hash)] if log_bytes is not None else [],
                 sourceSnapshotSha256=before.get("sourceSnapshotSha256"),
                 # Existing package producers consume the Journal receipt names.
                 # These are observed aliases, never inferred from exit zero/count.

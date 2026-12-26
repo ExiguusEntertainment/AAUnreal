@@ -1,5 +1,7 @@
 # Project Plan
 
+Paused for reboot: see [the checkpoint and resume instructions](docs/verification/2026-12-25-reboot-checkpoint.md). The moving-floor repair remains work in progress.
+
 ## Full Port Roadmap
 
 The goal is a playable Unreal port of Amulets & Armor from a new game through the original campaign, with working progression, saves, and level transitions. The port will restore multiplayer using an authoritative client/server architecture, including a player-hosted listen server with Host/Join support.
