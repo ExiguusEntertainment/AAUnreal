@@ -1,6 +1,8 @@
 # v0.04 player review
 
-Status: pending hands-on review. Use the exact candidate supplied after automated verification; earlier packages and checkpoint demonstrations do not approve the final build. This checklist supports the [single-player acceptance boundary](SinglePlayerAcceptance.md).
+**Ready for hands-on review of v0.04 RC33.** [Automated verification](verification/2026-12-27-RC33.md) passed on source `e57d001a`. This checklist supports the [single-player acceptance boundary](SinglePlayerAcceptance.md).
+
+For a first session, open `PlayerReview/Play-v0.04.bat` in the RC33 folder. It starts the tested package in a 1600 by 1000 window with sound. Your character saves go to the separate `PlayerReviewProfile` folder. Use the same launcher to reopen them. The primary installer check is a separate step.
 
 Known collision follow-up: L73 has a tight descending corner near source coordinates (-1536,1184), where sectors 6 and 14 provide only 56 units of combined clearance. The original 60-unit player would refuse this crossing; the smaller native capsule currently admits it and the earned replay records six brief crush-damage events. The upward creature-contact headroom fix does not close this separate horizontal-admission issue. It remains open in PLAN.md, without user approval or a claim of original behavior.
 
@@ -36,7 +38,7 @@ Automation stays muted. For your session, enable music and effects on the intend
 
 ## Installer and upgrade
 
-The agent will bind the final candidate and preserve existing saves before testing. An isolated install/uninstall rehearsal uses a separate application identity and does not replace this visible review.
+The isolated rehearsal passed with its own application identity. Before testing the primary installer or an upgrade, preserve existing saves and confirm the installer checksum against the [RC33 report](verification/2026-12-27-RC33.md).
 
 - [ ] The supplied installer identifies the intended version and location, completes without an unexplained error, and creates working requested shortcuts.
 - [ ] Launch from the installed shortcut into a visible normal game window. Character creation, input, settings and a fresh save/relaunch work.
