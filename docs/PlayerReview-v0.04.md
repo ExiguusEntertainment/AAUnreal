@@ -1,6 +1,6 @@
 # v0.04 player review
 
-**Hands-on review of v0.04 RC33 is in progress.** [Automated verification](verification/2026-12-27-RC33.md) passed on source `e57d001a`. The [first playtest](#first-playtest) identified 13 differences to address under the [single-player acceptance boundary](SinglePlayerAcceptance.md).
+**Hands-on review of v0.04 RC33 is in progress.** [Automated verification](verification/2026-12-27-RC33.md) passed on source `e57d001a`. The [first playtest](#first-playtest) identified 13 differences. The [classic interface follow-up](verification/2026-12-27-ClassicInterface.md) covers the fixes on main. The original RC33 package still has the reported issues.
 
 For a first session, open `PlayerReview/Play-v0.04.bat` in the RC33 folder. It starts the tested package in a 1600 by 1000 window with sound. Your character saves go to the separate `PlayerReviewProfile` folder. Use the same launcher to reopen them. The primary installer check is a separate step.
 
@@ -19,15 +19,15 @@ Record the candidate name/source commit, installer checksum, character class, di
 
 ## First playtest
 
-December 27, 2026. These are open findings from the player's session. The checks below describe the expected behavior for a follow-up build. Original source and asset checks establish reference behavior where available. No fix has been verified in game yet.
+December 27, 2026. These boxes are for the player's retest of the corrected build. Automated checks and muted captures are recorded separately. Leave the boxes open until the player has confirmed the behavior. For startup, launch the game normally with audio enabled. For the journal, create a new character in an empty slot.
 
 ### Town controls and feedback
 
-The original `HARDFORM.C` keeps the lower banner active during a visit. In RC33 the Town branch in `NativeWadPlayer.cpp` returns after binding left mouse down, before the normal inspection, rune and cast bindings. `NativeWadTown.cpp` also draws a separate, limited set of pages. Start by sharing banner input and drawing with the dungeon HUD while keeping the active Town service open.
+The original `HARDFORM.C` keeps the lower banner active during a visit. RC33 returned from Town input setup before binding inspection, runes and casting. The follow-up shares the lower banner and right panel with the dungeon HUD while keeping the active Town service open.
 
 - [ ] **Page buttons.** Switch between the available single-player pages using the lower buttons in Town, the Inn, Store and Bank. Return to the same service without losing the selected quest, inventory page or held item.
 - [ ] **Animation and casting.** The player confirmed this occurs in Town, including the Inn, Store and Bank. Check lower HUD animation over time, select owned runes and cast a usable spell. Verify the effect, mana and feedback. A rejected cast must explain why. Check that the same click cannot also buy an item or confirm a quest.
-- [ ] **Service messages.** Show greetings, quotes and action results in the tan bar at (6, 139) through (206, 148) in the original 320 by 200 layout. Town and Inn currently write to the right panel. Store and Bank already draw the bar, so also check what happens when a hover price competes with a new message.
+- [ ] **Service messages.** Show greetings, quotes and action results in the tan bar at (6, 139) through (206, 148) in the original 320 by 200 layout. Check that a hover price cannot hide a new message.
 - [ ] **New character help.** Show the first help page on the right when entering play with a new character. `UPDATE.C` opens journal page 0 silently at zero XP. Check that an experienced character's journal is left alone.
 - [ ] **Button feedback throughout the game.** In `BUTTON.C`, pressing an enabled button shifts its face and label one pixel down and right, selects the pressed image or darkens it, and plays sample 6003. Check release and toggle states and one action per click, including on the character and quest screens.
 
@@ -38,7 +38,7 @@ The original `HARDFORM.C` keeps the lower banner active during a visit. In RC33 
 - [ ] **Shift-click sale.** Shift-click a player inventory item to sell it once through the active merchant's normal pricing and acceptance rules. The Bank buys rings and amulets. Check accepted and rejected types, quantity, proceeds and persistence after saving.
 - [ ] **Alt-click pickup.** With an empty mouse hand, Alt+left-click a reachable world pickup. Equip class-eligible gear in an available slot, otherwise try inventory. Do not displace worn gear. Left Shift takes precedence and goes straight to storage. Check a full bag and an occupied slot. The reference path runs from `CONTROL.C` through `ClientRequestTake` to `InventoryTakeItemFromWorld` in `INVENTOR.C`.
 
-The two available copies of the original inventory and store code show stacking, price quotes and sales of held items. Neither copy confirms the single-item swap or Shift-click sale. Both remain requested behaviors. The Alt shortcut is confirmed for world pickups only.
+The two available copies of the original inventory and store code show stacking, price quotes and sales of held items. Neither copy confirms the single-item swap or Shift-click sale. The follow-up implements both as requested. The Alt shortcut is confirmed for world pickups only.
 
 ### Classic artwork and text
 

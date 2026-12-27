@@ -1,6 +1,6 @@
 # Project Plan
 
-[v0.04 RC33](docs/verification/2026-12-27-RC33.md) passed both fresh Shipping campaigns, independent final reloads and the isolated installer rehearsal. The [first playtest](docs/PlayerReview-v0.04.md#first-playtest) identified 13 open differences. Step 12 starts with the Town controls and feedback. Primary installer review and publication remain pending.
+[v0.04 RC33](docs/verification/2026-12-27-RC33.md) passed both fresh Shipping campaigns, independent final reloads and the isolated installer rehearsal. The [classic interface follow-up](docs/verification/2026-12-27-ClassicInterface.md) addresses the 13 [playtest findings](docs/PlayerReview-v0.04.md#first-playtest) on main. Step 12 still needs a new verified Shipping candidate, player and installer review, and publication approval.
 
 ## Full Port Roadmap
 
@@ -84,14 +84,14 @@ Single-player completion:
 
     [Editor107 earned L12 continuation](ReviewArtifacts/SinglePlayer-20261217/EarnedPriestL12Recovery01/DiagnosticSummary.json) completed the normal Town3 objective/reward with no defeat; it is chapter-only evidence and does not reproduce or resolve the recovery bug. Earlier Source101 L73/L72 and Priest L51/L52/L41/L44 chapter proofs remain historical only. The next candidate requires the current scoped recovery tests and earned chapter, current full native regressions, both fresh Paladin16/Priest17 campaigns on one frozen payload, independent final reloads and isolated installer verification. Preserve every prior failed attempt/profile. Missing-original fallbacks are approved for the preview only; the separately documented L73 56-unit corner admission issue remains open. Human play/listening, primary upgrade and publication remain pending.
 
-12. **Finish single-player release acceptance.** Work through the [RC33 player findings](docs/PlayerReview-v0.04.md#first-playtest) in the following order. Keep the detailed retest checklist there.
+12. **Finish single-player release acceptance.** The four implementation tasks below are complete on main. The [player checklist](docs/PlayerReview-v0.04.md#first-playtest) tracks hands-on review separately.
 
-    - [ ] Restore [Town controls and feedback](docs/PlayerReview-v0.04.md#town-controls-and-feedback), including page changes, animation, casting, the tan message bar, help at character creation and button feedback.
-    - [ ] Restore [inventory and equipment controls](docs/PlayerReview-v0.04.md#inventory-and-equipment-controls) for inspecting, swapping, selling and picking up gear.
-    - [ ] Correct [classic artwork and text](docs/PlayerReview-v0.04.md#classic-artwork-and-text) on the quest, equipment and Bank screens.
-    - [ ] Restore the [title sequence](docs/PlayerReview-v0.04.md#startup) and verify its original audio and skip behavior.
+    - [x] Restore [Town controls and feedback](docs/PlayerReview-v0.04.md#town-controls-and-feedback), including page changes, animation, casting, the tan message bar, help at character creation and button feedback.
+    - [x] Restore [inventory and equipment controls](docs/PlayerReview-v0.04.md#inventory-and-equipment-controls) for inspecting, swapping, selling and picking up gear.
+    - [x] Correct [classic artwork and text](docs/PlayerReview-v0.04.md#classic-artwork-and-text) on the quest, equipment and Bank screens.
+    - [x] Restore the [title sequence](docs/PlayerReview-v0.04.md#startup) with the original music and lightning cue. Test the timing, transition to the roster and skip behavior.
 
-    Use focused tests and rendered comparisons for each group. Verify the changed candidate before repeating the affected play and listening checks. Complete primary installer or upgrade review and obtain publication approval before publishing the matching installer and checksum.
+    The [verification report](docs/verification/2026-12-27-ClassicInterface.md) covers automated tests and muted captures. Verify a new Shipping candidate before repeating the affected play and listening checks. Complete primary installer or upgrade review and obtain publication approval before publishing the matching installer and checksum.
 
 Cooperative multiplayer completion:
 
