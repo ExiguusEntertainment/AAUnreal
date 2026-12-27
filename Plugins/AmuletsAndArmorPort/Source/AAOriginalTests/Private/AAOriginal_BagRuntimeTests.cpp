@@ -6,6 +6,7 @@
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "NativeWadPlayer.h"
+#include "NativeWadEncounter.h"
 #include "NativeWadStockLayout.h"
 #include "../../AAOriginal/Private/NativeWadCheckpoint.h"
 #include "../../AAOriginal/Private/NativeWadHudData.h"
@@ -32,7 +33,70 @@ namespace
             const auto Items=Player->GetBagItems();const auto Size=Items[Slot].Bitmap;
             return {213.0+Anchor.X*17+Size.X/2+1,16.0+Anchor.Y*14+Size.Y/2+1};
         }
+        ANativeWadPickup* SpawnItem(int32 Type,int32 Accessory)
+        {
+            auto* Item=World->SpawnActor<ANativeWadPickup>();
+            if(Item){Item->Configure(nullptr,nullptr,Type);Item->SetAccessoryData(Accessory);}
+            return Item;
+        }
     };
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalBagAutoEquipPickup,"AAOriginal.WAD.Inventory.AutoEquipPickup",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalBagAutoEquipPickup::RunTest(const FString&)
+{
+    using namespace NativeWadRules;
+    FBagRuntimeFixture F(TEXT("?WadClass=1?WadCreated=1?WadRuneRules=1?WadItems=?WadReady=-1"));
+    if(!F.Player){return false;}
+    auto& P=*F.Player;
+    const auto Take=[&](int32 Type,int32 Accessory)
+    {
+        auto* Item=F.SpawnItem(Type,Accessory);
+        return Item&&Item->Collect(P,true);
+    };
+    if(!TestTrue(TEXT("An eligible weapon goes to the empty ready hand"),Take(201,37)&&P.GetReadyItem()==201)){return false;}
+    const int32 First=P.GetReadySlot();
+    const auto* Data=P.GetCarriedObjectData(First);
+    TestTrue(TEXT("Equipped pickup keeps its own accessory data"),Data&&Data->bAccessoryDataRecorded&&Data->AccessoryData==37);
+    TestTrue(TEXT("An occupied ready hand sends the next weapon to storage"),Take(201,38)&&P.GetReadySlot()==First);
+    TestEqual(TEXT("Second weapon has its own bag entry"),P.GetBagLayout().LeaderOf(First+1),First+1);
+    TestTrue(TEXT("Knight equips an eligible breastplate"),Take(37573,39)&&P.GetWornSlot(ChestSlot)==First+2);
+    TestTrue(TEXT("A second breastplate cannot displace it"),Take(37573,40)&&P.GetWornSlot(ChestSlot)==First+2);
+    TestTrue(TEXT("First ring is worn"),Take(417,41)&&P.GetJewelryInventorySlot(Ring1Slot)==First+4);
+    TestTrue(TEXT("Second ring uses the next free finger"),Take(415,42)&&P.GetJewelryInventorySlot(Ring2Slot)==First+5);
+    TestEqual(TEXT("Both original ring effects are active once"),P.GetStatusPower(SpellShieldStatus),20);
+    TestTrue(TEXT("A consumable is stored without using or readying it"),Take(803,43)&&P.GetBagLayout().LeaderOf(First+6)==First+6);
+    TestTrue(TEXT("The pickup hand is clear and every location validates"),
+        !P.GetMouseHandItem()&&P.GetBagLayout().Validate(P.GetBagItems())&&P.HasValidCarriedObjectData());
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalBagAutoEquipCapacity,"AAOriginal.WAD.Inventory.AutoEquipFullBags",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalBagAutoEquipCapacity::RunTest(const FString&)
+{
+    FBagRuntimeFixture F(TEXT("?WadClass=4?WadCreated=1?WadRuneRules=1?WadItems=?WadReady=-1"));
+    if(!F.Player){return false;}
+    auto& P=*F.Player;
+    auto* Plate=F.SpawnItem(37573,45);
+    if(!TestTrue(TEXT("Priest can collect but cannot equip plate"),
+        Plate&&!P.CanUseWadItem(37573)&&Plate->Collect(P,true)&&P.GetBagLayout().LeaderOf(0)==0)){return false;}
+    // Each mace occupies two by two cells. Fill every remaining position
+    // available to a mace, then use an empty hand without a temporary bag cell.
+    for(int32 Count=0;Count<240&&P.CollectItem(201);++Count){}
+    if(!TestFalse(TEXT("Another mace cannot fit in ordinary storage"),P.CollectItem(201))){return false;}
+    auto* Mace=F.SpawnItem(201,46);
+    if(!TestTrue(TEXT("Full bags still allow an eligible weapon into an empty hand"),
+        Mace&&Mace->Collect(P,true)&&P.GetReadyItem()==201)){return false;}
+    auto* Next=F.SpawnItem(201,47);
+    const auto Before=P.GetBagLayout().Encode(P.GetBagItems());
+    if(!TestNotNull(TEXT("Second world pickup"),Next)){return false;}
+    TestFalse(TEXT("Full bags and an occupied ready hand reject the pickup"),Next->Collect(P,true));
+    TestTrue(TEXT("The world keeps the rejected pickup with its original metadata"),
+        IsValid(Next)&&Next->IsAvailable()&&Next->GetAccessoryData()==47);
+    TestEqual(TEXT("Failed pickup changes no bag, hand or item ownership"),P.GetBagLayout().Encode(P.GetBagItems()),Before);
+    return true;
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalBagNativeCheckpoint,"AAOriginal.WAD.Inventory.BagNativeCheckpoint",

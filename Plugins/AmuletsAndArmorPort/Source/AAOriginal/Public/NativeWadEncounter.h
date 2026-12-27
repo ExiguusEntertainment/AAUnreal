@@ -410,7 +410,7 @@ public:
     virtual void Destroyed() override;
     void SetAvailable(bool bAvailable);
     bool IsAvailable() const { return !IsHidden(); }
-    bool Collect(ANativeWadPlayer& Player);
+    bool Collect(ANativeWadPlayer& Player, bool bAutoEquip = false);
     UFUNCTION(BlueprintPure, Category="WAD|Pickups")
     int32 GetItemType() const { return ItemType; }
     int32 GetCheckpointRevision() const { return CheckpointRevision; }

@@ -1411,9 +1411,10 @@ int32 ANativeWadPickup::GetAmmoQuantity() const
     return NativeWadPickupMetadata::ResolveAmmo(ItemType, bAccessoryDataRecorded, AccessoryData, AmmoIndex, AmmoQuantity).Quantity;
 }
 
-bool ANativeWadPickup::Collect(ANativeWadPlayer& Player)
+bool ANativeWadPickup::Collect(ANativeWadPlayer& Player, bool bAutoEquip)
 {
     if (ItemType <= 0 || bCollectionCommitted || IsActorBeingDestroyed() || !IsAvailable()) { return false; }
+    if (bAutoEquip && (!Player.HasAuthority() || Player.IsDefeated() || Player.GetMouseHandItem())) { return false; }
     if (ItemType == NativeWadPickupMetadata::JournalObjectType || ItemType == 378)
     {
         // A journal scroll's GET effect consumes the world object immediately. It never needs
@@ -1441,10 +1442,16 @@ bool ANativeWadPickup::Collect(ANativeWadPlayer& Player)
     else
     {
         const auto Ammo = NativeWadPickupMetadata::ResolveAmmo(ItemType, bAccessoryDataRecorded, AccessoryData, AmmoIndex, AmmoQuantity);
-        const bool bCollected=Ammo.Index==INDEX_NONE
-            ? bAccessoryDataRecorded?Player.CollectItemWithAccessoryData(ItemType,AccessoryData):Player.CollectItem(ItemType)
-            : Player.CollectAmmo(Ammo.Index,Ammo.Quantity);
-        if(!bCollected){return false;}
+        if (Ammo.Index != INDEX_NONE)
+        {
+            if (!Player.CollectAmmo(Ammo.Index, Ammo.Quantity)) { return false; }
+        }
+        else if (!bAutoEquip || !Player.TryEquipPickup(ItemType, bAccessoryDataRecorded, AccessoryData))
+        {
+            const bool bStored = bAccessoryDataRecorded ? Player.CollectItemWithAccessoryData(ItemType, AccessoryData)
+                : Player.CollectItem(ItemType);
+            if (!bStored) { return false; }
+        }
         bCollectionCommitted = true;
     }
     Destroy();

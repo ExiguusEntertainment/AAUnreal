@@ -1,4 +1,5 @@
 #include "NativeWadPlayer.h"
+#include "NativeWadInterface.h"
 
 #include "Engine/Canvas.h"
 #include "Misc/ScopeExit.h"
@@ -141,6 +142,7 @@ namespace
         const UNativeWadHudData& Data;
         FHudLayout Layout;
         TArray<FColor> TextPalette;
+        ANativeWadHUD& HUD;
 
         FLinearColor Color(uint8 Index) const
         {
@@ -178,6 +180,29 @@ namespace
             {
                 Texture(*Image, {At, At + FVector2D(Image->GetSizeX(), Image->GetSizeY())});
             }
+        }
+
+        int32 Button(FName Name, FVector2D At, bool bOnPress = false) const
+        {
+            const UTexture2D* Image = Data.Pictures.FindRef(Name);
+            if (!Image) { return 0; }
+            const FVector2D Size(Image->GetSizeX(), Image->GetSizeY());
+            const bool Down = HUD.DrawButtonDown(Name, At, Size, bOnPress);
+            if (Down) { Rect({At, At + Size}, FLinearColor::Black); At += FVector2D(1,1); }
+            Picture(Name, At);
+            if (Down) { Rect({At, At + Size}, FLinearColor(0,0,0,0.35f)); }
+            return Down ? 1 : 0;
+        }
+
+        // MAINBACK has the menu, use and cast controls baked into the bitmap.
+        void BackgroundButton(FBox2D Box, bool bSelected = false) const
+        {
+            const auto* Image = Data.Pictures.FindRef(TEXT("MAINBACK")).Get();
+            if (!Image || (!HUD.DrawButtonDown(TEXT("MAINBACK"), Box.Min, Box.GetSize(), true) && !bSelected)) { return; }
+            Rect(Box, FLinearColor::Black);
+            const FVector2D Offset(1,1);
+            Texture(*Image, {Box.Min + Offset, Box.Max + Offset}, Box.Min / FVector2D(Width, Height), Box.Max / FVector2D(Width, Height));
+            Rect({Box.Min + Offset, Box.Max + Offset}, FLinearColor(0,0,0,0.35f));
         }
 
         void Frame() const
@@ -373,10 +398,51 @@ bool ANativeWadHUD::IsLookOpen() const
     return Player && Player->IsInventoryOpen() && Form == EForm::Look;
 }
 
+bool ANativeWadHUD::DrawButtonDown(FName Picture, FVector2D At, FVector2D Size, bool bOnPress)
+{
+    DrawnButtons.Add(FDrawnButton{Picture, FBox2D(At, At + Size), bOnPress});
+    return PressedButton.IsSet() && PressedButton->Picture == Picture && PressedButton->Bounds.Min == At;
+}
+
+void ANativeWadHUD::PressPointer(const FVector2D& Position)
+{
+    PressedButton.Reset();
+    const FHudLayout Layout = InputLayout(GetOwningPlayerController());
+    if (Layout.Scale <= 0) { return; }
+    const FVector2D Point = (Position - Layout.Origin) / Layout.Scale;
+    // Later controls are in front (confirmation prompts, character dialogs).
+    for (int32 I = DrawnButtons.Num() - 1; I >= 0; --I)
+    {
+        if (!DrawnButtons[I].Bounds.IsInside(Point)) { continue; }
+        PressedButton = DrawnButtons[I];
+        NativeWadInterface::PlayButton(*GetWorld());
+        if (PressedButton->bOnPress) { ClickHUD(Position); }
+        return;
+    }
+    ClickHUD(Position);
+}
+
+void ANativeWadHUD::ReleasePointer(const FVector2D& Position)
+{
+    if (!PressedButton.IsSet()) { return; }
+    const FDrawnButton Released = *PressedButton;
+    PressedButton.Reset();
+    const auto Layout = InputLayout(GetOwningPlayerController());
+    if (Released.bOnPress || Layout.Scale <= 0) { return; }
+    const FVector2D Point = (Position - Layout.Origin) / Layout.Scale;
+    for (int32 I = DrawnButtons.Num() - 1; I >= 0; --I)
+    {
+        const auto& Current = DrawnButtons[I];
+        if (!Current.Bounds.IsInside(Point)) { continue; }
+        if (Current.Picture == Released.Picture && Current.Bounds.Min == Released.Bounds.Min) { ClickHUD(Position); }
+        break;
+    }
+}
+
 void ANativeWadHUD::BeginPointerLook()
 {
     auto* Player=Cast<ANativeWadPlayer>(GetOwningPawn());
-    bPointerLookHeld=Player&&!Player->IsDefeated()&&!Player->IsMouseLook()&&EscapePage==EEscapePage::Closed;
+    bPointerLookHeld=AllowsBannerInput()&&Player&&!Player->IsDefeated()&&!Player->IsMouseLook()&&EscapePage==EEscapePage::Closed;
     bPointerLookUsed=false;
 }
 void ANativeWadHUD::EndPointerLook(const FVector2D& Point)
@@ -386,6 +452,58 @@ void ANativeWadHUD::EndPointerLook(const FVector2D& Point)
     if(bExamine){ExamineAt(Point);}
 }
 
+int32 ANativeWadHUD::InspectSlot(ANativeWadPlayer& OwnerPlayer, FVector2D Point) const
+{
+    int32 ItemSlot = Ready.IsInside(Point) ? OwnerPlayer.GetReadySlot() : INDEX_NONE;
+    if (OwnerPlayer.IsInventoryOpen() && Form == EForm::Inventory && NativeWadInventoryView::InBag(Point))
+    {
+        const int32 Page = OwnerPlayer.GetBagPage();
+        ItemSlot=OwnerPlayer.BagItemAt(Page,Point);
+    }
+    else if (OwnerPlayer.IsInventoryOpen() && Form == EForm::Equipment)
+    {
+        for (int32 Location = 0; Location < UE_ARRAY_COUNT(ArmorBoxes); ++Location)
+        { if (ArmorBoxes[Location].IsInside(Point)) { ItemSlot = OwnerPlayer.WornSlots[Location]; break; } }
+        for (int32 Location = 0; Location < UE_ARRAY_COUNT(JewelryBoxes); ++Location)
+        { if (JewelryBoxes[Location].IsInside(Point)) { ItemSlot = OwnerPlayer.GetJewelryInventorySlot(Location); break; } }
+    }
+    return ItemSlot;
+}
+
+void ANativeWadHUD::DrawPointer()
+{
+    auto* Player = Cast<ANativeWadPlayer>(GetOwningPawn());
+    auto* PC = GetOwningPlayerController();
+    if (!Canvas || !ClassicData || !Player || !PC) { return; }
+    const FHudLayout Layout(Canvas->ClipX, Canvas->ClipY);
+    FVector2D Cursor;
+    if (bPointerLookHeld && Layout.Scale > 0 && PC->GetMousePosition(Cursor.X, Cursor.Y))
+    {
+        const FVector2D Point = (Cursor - Layout.Origin) / Layout.Scale;
+        bool bValid = InspectSlot(*Player, Point) != INDEX_NONE || InspectStock(Point) > 0;
+        const FBox2D View(ViewOpening.Min, {Player->IsInventoryOpen() ? 205.0 : ViewOpening.Max.X, ViewOpening.Max.Y});
+        if (!bValid && !Player->IsInWadTown() && View.IsInside(Point))
+        {
+            bValid = NativeWadPicking::FindAt(*Player, Cursor, Layout.Scale) != nullptr;
+        }
+        if (const auto* Eye = NativeWadInterface::Eye(bValid); Eye && Eye->GetResource())
+        {
+            PC->CurrentMouseCursor = EMouseCursor::None;
+            FCanvasTileItem Tile(Cursor - FVector2D(6,3) * Layout.Scale, Eye->GetResource(),
+                FVector2D(Eye->GetSizeX(), Eye->GetSizeY()) * Layout.Scale, FLinearColor::White);
+            Tile.BlendMode = SE_BLEND_Translucent;
+            Canvas->DrawItem(Tile);
+            return;
+        }
+    }
+    if (Player->GetMouseHandItem())
+    {
+        NativeWadInventoryView::DrawMouseHand(*Canvas, *Player, *PC, *ClassicData, Layout.Origin, Layout.Scale,
+            NativeWadTextPalette::ForView(*this,ClassicData->Palette,GetWorld()->GetTimeSeconds()));
+    }
+    else { PC->CurrentMouseCursor = EMouseCursor::Default; }
+}
+
 bool ANativeWadHUD::ExamineAt(const FVector2D& ViewportPoint)
 {
     auto* Player = Cast<ANativeWadPlayer>(GetOwningPawn());
@@ -393,22 +511,17 @@ bool ANativeWadHUD::ExamineAt(const FVector2D& ViewportPoint)
     const auto Layout = InputLayout(Controller);
     if (!Player || !Controller || !ClassicData || Player->IsMouseLook() || Layout.Scale <= 0.0) { return false; }
     const FVector2D Point = (ViewportPoint - Layout.Origin) / Layout.Scale;
-    int32 ItemSlot = Ready.IsInside(Point) ? Player->GetReadySlot() : INDEX_NONE;
-    if (Player->IsInventoryOpen() && Form == EForm::Inventory && NativeWadInventoryView::InBag(Point))
-    {
-        InventoryPage=Player->GetBagPage();
-        ItemSlot=Player->BagItemAt(InventoryPage,Point);
-    }
-    else if (Player->IsInventoryOpen() && Form == EForm::Equipment)
-    {
-        for (int32 Location = 0; Location < UE_ARRAY_COUNT(ArmorBoxes); ++Location)
-        { if (ArmorBoxes[Location].IsInside(Point)) { ItemSlot = Player->WornSlots[Location]; break; } }
-        for (int32 Location = 0; Location < UE_ARRAY_COUNT(JewelryBoxes); ++Location)
-        { if (JewelryBoxes[Location].IsInside(Point)) { ItemSlot = Player->GetJewelryInventorySlot(Location); break; } }
-    }
+    const int32 ItemSlot = InspectSlot(*Player, Point);
     if (Player->GetCarriedItems().IsValidIndex(ItemSlot))
     {
         Player->ShowInteractionMessage(Player->GetInventoryItemDescription(Player->GetCarriedItems()[ItemSlot]));
+        return true;
+    }
+    if (Player->IsInWadTown())
+    {
+        const int32 Type = InspectStock(Point);
+        if (Type <= 0) { return false; }
+        Player->ShowInteractionMessage(Player->GetInventoryItemDescription(Type, true));
         return true;
     }
     const FBox2D VisibleView(ViewOpening.Min, {Player->IsInventoryOpen() ? 205.0 : ViewOpening.Max.X, ViewOpening.Max.Y});
@@ -644,6 +757,7 @@ void ANativeWadHUD::ChangeInventoryPage(int32 Offset)
 
 void ANativeWadHUD::ToggleForm(EForm Requested)
 {
+    if (!AllowsBannerInput()) { return; }
     if (ANativeWadPlayer* Player = Cast<ANativeWadPlayer>(GetOwningPawn()))
     {
         if (!Player->IsInventoryOpen() || Form == Requested)
@@ -802,6 +916,12 @@ void ANativeWadHUD::ClickHUD(const FVector2D& Position)
     const FBox2D VisibleView(ViewOpening.Min,{Player->IsInventoryOpen()?205.0:ViewOpening.Max.X,ViewOpening.Max.Y});
     if(VisibleView.IsInside(Point))
     {NativeWadPicking::CollectAt(*Player,Position,Layout.Scale);return;}
+    ClickBanner(*Player, Point, Position, false);
+}
+
+void ANativeWadHUD::ClickBanner(ANativeWadPlayer& OwnerPlayer, FVector2D Point, const FVector2D& Position, bool bTown)
+{
+    ANativeWadPlayer* Player = &OwnerPlayer;
 
     const auto* Travel = GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
     const bool bHasJournal = Travel && !Travel->JournalPages.IsEmpty();
@@ -816,7 +936,7 @@ void ANativeWadHUD::ClickHUD(const FVector2D& Position)
         return;
     }
     if (Ready.IsInside(Point)) { Player->SwapMouseAndReady(); return; }
-    if (!Player->IsInventoryOpen())
+    if (!Player->IsInventoryOpen() || (bTown && Point.Y >= 151))
     {
         if (Use.IsInside(Point))
         {
@@ -994,6 +1114,12 @@ void ANativeWadHUD::ClickHUD(const FVector2D& Position)
 void ANativeWadHUD::DrawHUD()
 {
     Super::DrawHUD();
+    DrawnButtons.Reset();
+    DrawClassicHUD(false);
+}
+
+void ANativeWadHUD::DrawClassicHUD(bool bTown)
+{
     const ANativeWadPlayer* Player = Cast<ANativeWadPlayer>(GetOwningPawn());
     if (!Canvas || !Player)
     {
@@ -1004,29 +1130,30 @@ void ANativeWadHUD::DrawHUD()
         // Final owner composition includes classic art, early-return forms and
         // the source held cursor drawn by the later guard below.
         const auto Composite=FWadDamageView::ComposeFlash(Player->GetWadColorFlash(),Player->IsDefeated());
-        DrawWadColorFlash(*Canvas,Composite);
+        if (!bTown) { DrawWadColorFlash(*Canvas,Composite); }
     };
     if (!ClassicData || ClassicData->Palette.Num() != 256)
     {
-        DrawFallbackHUD(*Player);
+        if (!bTown) { DrawFallbackHUD(*Player); }
         return;
     }
     const FHudCanvas Screen{*Canvas, *ClassicData, FHudLayout(Canvas->ClipX, Canvas->ClipY),
-        NativeWadTextPalette::ForView(*this,ClassicData->Palette,GetWorld()->GetTimeSeconds())};
+        NativeWadTextPalette::ForView(*this,ClassicData->Palette,GetWorld()->GetTimeSeconds()), *this};
     ON_SCOPE_EXIT
     {
         if (EscapePage != EEscapePage::Closed)
         {
+            DrawnButtons.Reset();
             Screen.Rect(ViewOpening, FLinearColor(0.04f, 0.02f, 0.01f, 0.90f));
             const auto KeyButton = [&Screen](int32 X,int32 Y,const FString& Label)
             {
-                Screen.Picture(TEXT("KEYBUT"),{double(X),double(Y)});
-                Screen.Text(Label,X,Y+1,38,1,true);
+                const int32 Down = Screen.Button(TEXT("KEYBUT"),{double(X),double(Y)});
+                Screen.Text(Label,X+Down,Y+1+Down,38,1,true);
             };
             const auto LineButton = [&Screen](int32 Y,const FString& Label)
             {
-                Screen.Picture(TEXT("ESCMLINE"),{14,double(Y)});
-                Screen.NormalText(Label,14,Y+1,292,1,true);
+                const int32 Down = Screen.Button(TEXT("ESCMLINE"),{14,double(Y)});
+                Screen.NormalText(Label,14+Down,Y+1+Down,292,1,true);
             };
             if (EscapePage == EEscapePage::Options)
             {
@@ -1078,8 +1205,7 @@ void ANativeWadHUD::DrawHUD()
                 KeyButton(14,136,TEXT("Cancel"));KeyButton(268,136,TEXT("Abort"));
             }
         }
-        else if (auto* Controller = GetOwningPlayerController())
-        { NativeWadInventoryView::DrawMouseHand(*Canvas, *Player, *Controller, *ClassicData, Screen.Layout.Origin, Screen.Layout.Scale); }
+        else if (!bTown) { DrawPointer(); }
     };
     if (Screen.Layout.Origin.X > 0.0)
     {
@@ -1095,7 +1221,7 @@ void ANativeWadHUD::DrawHUD()
     }
     Screen.Frame();
     const FWadMagicMap& Map = Player->GetMagicMap();
-    if (Map.bOn)
+    if (Map.bOn && !bTown)
     {
         const auto Markers = (Map.Features&FWadMagicMap::Objects)?Player->GetMagicMapMarkers():TArray<FWadMagicMap::FMarker>();
         const auto Page = Map.Rasterize(Player->GetMagicMapName(),Player->GetMagicMapLines(),Markers,
@@ -1117,21 +1243,35 @@ void ANativeWadHUD::DrawHUD()
             }
         }
     }
-    if (Player->IsMouseLook())
+    if (!bTown && Player->IsMouseLook())
     {
         const float X = Canvas->ClipX * 0.5f;
         const float Y = Canvas->ClipY * 0.5f;
         DrawLine(X - 4.0f, Y, X + 4.0f, Y, FLinearColor::White);
         DrawLine(X, Y - 4.0f, X, Y + 4.0f, FLinearColor::White);
     }
-    DrawWadEffectIcons(*Canvas,*Player,*ClassicData,Screen.Layout.Origin,Screen.Layout.Scale);
+    if (!bTown) { DrawWadEffectIcons(*Canvas,*Player,*ClassicData,Screen.Layout.Origin,Screen.Layout.Scale); }
     const double Time = GetWorld()->GetTimeSeconds();
     Screen.Gauges(*Player, Time);
+    const auto MenuButton = [&](const FBox2D& Box, EForm Page)
+    {
+        Screen.BackgroundButton(Box, Player->IsInventoryOpen() && Form == Page);
+    };
+    MenuButton(InventoryButton, EForm::Inventory);
+    MenuButton(EquipmentButton, EForm::Equipment);
+    MenuButton(StatisticsButton, EForm::Statistics);
+    MenuButton(OptionsButton, EForm::Options);
+    MenuButton(FinancesButton, EForm::Finances);
+    MenuButton(AmmoButton, EForm::Ammo);
+    MenuButton(NotesButton, EForm::Notes);
+    MenuButton(JournalButton, EForm::Journal);
+    Screen.BackgroundButton(Use);
+    Screen.BackgroundButton(CastButton);
     Screen.Item(Player->GetReadyItem(), Ready);
     const auto School = NativeWadRules::SchoolForClass(Player->GetCharacterClass());
     for (int32 Index = 0; Index < RuneCount; ++Index)
     {
-        if (Player->HasRune(Index + 1)) { Screen.Picture(RunePicture(Index, School, false), RuneButton(Index).Min); }
+        if (Player->HasRune(Index + 1)) { Screen.Button(RunePicture(Index, School, false), RuneButton(Index).Min, true); }
         else { Screen.Rect(RuneButton(Index), FLinearColor::Black); }
     }
     const FString Runes = Player->GetRunes();
@@ -1167,12 +1307,15 @@ void ANativeWadHUD::DrawHUD()
     // Source MESSAGE.C retains four rows until scrolled or the adventure ends.
     // Draw separately so a long entry cannot wrap over the following entry.
     int32 MessageY = 5;
-    for (const FString& Message : Player->GetMessageHistory())
+    if (!bTown)
     {
-        DrawWadBitmapText(*Canvas, ClassicData->Tiny, Screen.TextPalette, Message,
-            Screen.Layout.At({6.0, double(MessageY)}), Screen.Layout.Scale,
-            Player->IsInventoryOpen() ? 198 : 306, 1, 0, false, 211, true);
-        MessageY += 10;
+        for (const FString& Message : Player->GetMessageHistory())
+        {
+            DrawWadBitmapText(*Canvas, ClassicData->Tiny, Screen.TextPalette, Message,
+                Screen.Layout.At({6.0, double(MessageY)}), Screen.Layout.Scale,
+                Player->IsInventoryOpen() ? 198 : 306, 1, 0, false, 211, true);
+            MessageY += 10;
+        }
     }
 
     // Keep the original labels visible, with the forms beyond the current port greyed out.
@@ -1196,9 +1339,9 @@ void ANativeWadHUD::DrawHUD()
     {
         Screen.Picture(TEXT("VIEWBAR"), {209, 0});
         Screen.Picture(TEXT("VIEWSB"), {308, 112});
-        Screen.Picture(TEXT("CLOSEWIN"), Close.Min);
-        Screen.Picture(TEXT("UPARROW"), {308, 102});
-        Screen.Picture(TEXT("DNARROW"), {308, 139});
+        Screen.Button(TEXT("CLOSEWIN"), Close.Min);
+        Screen.Button(TEXT("UPARROW"), {308, 102});
+        Screen.Button(TEXT("DNARROW"), {308, 139});
         if (LookPortrait)
         {
             const FBox2D Box = NativeWadLook::PortraitBox(LookPortraitSize);
@@ -1224,14 +1367,14 @@ void ANativeWadHUD::DrawHUD()
         const bool bOptions = Form == EForm::Options;
         Screen.Picture(bOptions ? TEXT("OPTBAR") : TEXT("CNTRLBAR"), {209, 0});
         Screen.Picture(bOptions ? TEXT("OPTSB") : TEXT("CNTRLSB"), {308, bOptions ? 83.0 : 26.0});
-        Screen.Picture(TEXT("CLOSEWIN"), Close.Min);
-        Screen.Picture(TEXT("UPARROW"), {308, bOptions ? 73.0 : 16.0});
-        Screen.Picture(TEXT("DNARROW"), {308, 140});
+        Screen.Button(TEXT("CLOSEWIN"), Close.Min);
+        Screen.Button(TEXT("UPARROW"), {308, bOptions ? 73.0 : 16.0});
+        Screen.Button(TEXT("DNARROW"), {308, 140});
         if (bOptions)
         {
             const auto& Preferences = NativeWadOptions::GetAudioPreferences();
-            Screen.Picture(Preferences.bMusic ? TEXT("CRC_TOG1") : TEXT("CRC_TOG2"), {217, 19});
-            Screen.Picture(Preferences.bEffects ? TEXT("CRC_TOG1") : TEXT("CRC_TOG2"), {217, 44});
+            Screen.Button(Preferences.bMusic ? TEXT("CRC_TOG1") : TEXT("CRC_TOG2"), {217, 19});
+            Screen.Button(Preferences.bEffects ? TEXT("CRC_TOG1") : TEXT("CRC_TOG2"), {217, 44});
             for (int32 Slider = 0; Slider < 2; ++Slider)
             {
                 const double Y = Slider == 0 ? 35 : 60;
@@ -1261,10 +1404,10 @@ void ANativeWadHUD::DrawHUD()
     {
         Screen.Picture(TEXT("NTSBAR"), {209, 0});
         Screen.Picture(TEXT("NOTESSB"), {308, 26});
-        Screen.Picture(TEXT("CLOSEWIN"), Close.Min);
-        Screen.Picture(TEXT("2JOURNBT"), BagEquipmentButton.Min);
-        Screen.Picture(TEXT("UPARROW"), NotesUp.Min);
-        Screen.Picture(TEXT("DNARROW"), NotesDown.Min);
+        Screen.Button(TEXT("CLOSEWIN"), Close.Min);
+        Screen.Button(TEXT("2JOURNBT"), BagEquipmentButton.Min);
+        Screen.Button(TEXT("UPARROW"), NotesUp.Min);
+        Screen.Button(TEXT("DNARROW"), NotesDown.Min);
         if (NotesEditor)
         {
             const auto& Lines = NotesEditor->GetLines();
@@ -1304,19 +1447,19 @@ void ANativeWadHUD::DrawHUD()
         using namespace NativeWadRules;
         static_assert(UE_ARRAY_COUNT(ArmorBoxes) == EquipmentSlotCount);
         Screen.Picture(TEXT("EQPBAR"), {209, 0});
-        Screen.Picture(TEXT("CLOSEWIN"), Close.Min);
-        Screen.Picture(TEXT("2INVBUTN"), BagEquipmentButton.Min);
+        Screen.Button(TEXT("CLOSEWIN"), Close.Min);
+        Screen.Button(TEXT("2INVBUTN"), BagEquipmentButton.Min);
         if(const auto* Art=NativeWadEquipmentView::LoadArt())
         {
-            NativeWadEquipmentView::Draw(*Canvas,*ClassicData,*Art,*Player,Screen.Layout.Origin,Screen.Layout.Scale);
+            NativeWadEquipmentView::Draw(*Canvas,*ClassicData,*Art,*Player,Screen.Layout.Origin,Screen.Layout.Scale,Screen.TextPalette);
         }
         return;
     }
     if (Form == EForm::Journal)
     {
         Screen.Picture(TEXT("JNLBAR"), {209, 0});
-        Screen.Picture(TEXT("CLOSEWIN"), Close.Min);
-        Screen.Picture(TEXT("2NOTESBT"), BagEquipmentButton.Min);
+        Screen.Button(TEXT("CLOSEWIN"), Close.Min);
+        Screen.Button(TEXT("2NOTESBT"), BagEquipmentButton.Min);
         if (!bHasJournal)
         {
             Screen.Text(TEXT("NO PAGES"), 234, 129, 60, 1, true);
@@ -1341,7 +1484,7 @@ void ANativeWadHUD::DrawHUD()
         }
         for (const FJournalButton& Button : JournalButtons)
         {
-            Screen.Picture(Button.Picture, {double(Button.X), 129});
+            Screen.Button(Button.Picture, {double(Button.X), 129});
         }
         Screen.Text(FString::Printf(TEXT("PG %d/%d"), JournalPage + 1, Pages.Num()), 252, 129, 43, 1, true);
         return;
@@ -1369,7 +1512,7 @@ void ANativeWadHUD::DrawHUD()
     if (Form == EForm::Finances && Travel)
     {
         Screen.Picture(TEXT("MONBAR2"), {209, 0});
-        Screen.Picture(TEXT("CLOSEWIN"), Close.Min);
+        Screen.Button(TEXT("CLOSEWIN"), Close.Min);
         const auto DrawCount = [&](int64 Coins, int32 Type, FVector2D Start, int32 FieldWidth)
         {
             const FString Count = LexToString(NativeWadRules::CoinDenominationCount(Coins, Type));
@@ -1383,7 +1526,7 @@ void ANativeWadHUD::DrawHUD()
             DrawCount(Travel->Quest.BankCopper, Type, {260, 101.0 + 12.0 * Row}, 52);
             for (int32 Column = 0; Column < UE_ARRAY_COUNT(CoinButtons[Row]); ++Column)
             {
-                Screen.Picture(CoinButtons[Row][Column], CoinButtonPosition(Row, Column));
+                Screen.Button(CoinButtons[Row][Column], CoinButtonPosition(Row, Column));
             }
         }
         return;
@@ -1391,7 +1534,7 @@ void ANativeWadHUD::DrawHUD()
     if (Form == EForm::Ammo)
     {
         Screen.Picture(TEXT("AMMBAR"), {209, 0});
-        Screen.Picture(TEXT("CLOSEWIN"), Close.Min);
+        Screen.Button(TEXT("CLOSEWIN"), Close.Min);
         for (int32 Index = 0; Index < UE_ARRAY_COUNT(NativeWadRules::CrossbowAmmo); ++Index)
         {
             const int32 Y = 18 + Index * 19;
@@ -1400,19 +1543,19 @@ void ANativeWadHUD::DrawHUD()
             Screen.Text(FString::FromInt(Player->GetAmmoCount(Index)), 270, Y + 8, 22, 1, true);
             if (Player->GetAmmoReserve(Index) > 0)
             {
-                Screen.Picture(TEXT("AMMGET"), {214, double(Y + 8)});
+                Screen.Button(TEXT("AMMGET"), {214, double(Y + 8)});
             }
-            Screen.Picture(Index == Player->GetSelectedAmmo() ? TEXT("AMMSELDN") : TEXT("AMMSELUP"), {296, double(Y)});
+            Screen.Button(Index == Player->GetSelectedAmmo() ? TEXT("AMMSELDN") : TEXT("AMMSELUP"), {296, double(Y)});
         }
         return;
     }
 
     Screen.Picture(TEXT("INVBAR3"), {209, 0});
-    Screen.Picture(TEXT("2EQBUTN"), BagEquipmentButton.Min);
+    Screen.Button(TEXT("2EQBUTN"), BagEquipmentButton.Min);
     const FInventoryView View(*Player, *ClassicData, true, Player->GetMouseHandSlot());
     const int32 Pages = View.PageCount();
     InventoryPage=Player->GetBagPage();
-    NativeWadInventoryView::DrawBagPage(*Canvas,*Player,*ClassicData,Screen.Layout.Origin,Screen.Layout.Scale,InventoryPage);
+    NativeWadInventoryView::DrawBagPage(*Canvas,*Player,*ClassicData,Screen.Layout.Origin,Screen.Layout.Scale,InventoryPage,Screen.TextPalette);
     FVector2D Cursor(-1, -1);
     if (const APlayerController* Controller = GetOwningPlayerController();
         Controller && Controller->GetMousePosition(Cursor.X, Cursor.Y))
@@ -1428,7 +1571,7 @@ void ANativeWadHUD::DrawHUD()
     {
         InspectedSlot = Player->GetReadySlot();
     }
-    if (Player->GetCarriedItems().IsValidIndex(InspectedSlot))
+    if (!bTown && Player->GetCarriedItems().IsValidIndex(InspectedSlot))
     {
         Screen.Rect({{6, 129}, {205, 149}}, FLinearColor(0.01, 0.01, 0.01, 0.92));
         FString Description = Player->GetInventoryItemDescription(Player->GetCarriedItems()[InspectedSlot]);
@@ -1438,9 +1581,9 @@ void ANativeWadHUD::DrawHUD()
         }
         Screen.Text(Description, 9, 132, 193, 2);
     }
-    Screen.Picture(TEXT("CLOSEWIN"), Close.Min);
-    Screen.Picture(TEXT("LTARROW"), PreviousPage.Min);
-    Screen.Picture(TEXT("RTARROW"), NextPage.Min);
+    Screen.Button(TEXT("CLOSEWIN"), Close.Min);
+    Screen.Button(TEXT("LTARROW"), PreviousPage.Min);
+    Screen.Button(TEXT("RTARROW"), NextPage.Min);
     Screen.Text(bKnownWeight?FString::Printf(TEXT("LOAD:%3.1f kg"),Weight/10.0):FString(TEXT("LOAD: --")), 213, 129, 52, 1, true);
     Screen.Text(FString::Printf(TEXT("PG:%d/%d"), InventoryPage + 1, Pages), 287, 129, 27, 1, true);
 }

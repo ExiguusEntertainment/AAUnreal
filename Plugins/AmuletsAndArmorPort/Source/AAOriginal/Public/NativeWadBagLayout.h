@@ -36,7 +36,8 @@ public:
     int32 StackCount(int32 Leader) const;
     TArray<int32> LeadersInOrder() const;
     int32 At(int32 Page,int32 X,int32 Y,TConstArrayView<FWadBagItem> Items) const;
-    bool Place(int32 Slot,int32 Page,FIntPoint GridAnchor,TConstArrayView<FWadBagItem> Items);
+    // Only a mouse-hand transaction can take ownership of a displaced item.
+    bool Place(int32 Slot,int32 Page,FIntPoint GridAnchor,TConstArrayView<FWadBagItem> Items,int32* OutDisplaced=nullptr);
     bool AutoPlace(int32 Slot,TConstArrayView<FWadBagItem> Items,bool bAllowOverflow=false,bool bRowMajor=false);
     void Detach(int32 Slot);
     void RemoveAt(int32 Slot);

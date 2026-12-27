@@ -63,8 +63,14 @@ bool FAAOriginalRetainedMouseHand::RunTest(const FString& Parameters)
     NativeWadInventoryView::FView Bag(*Player, *Catalog, true, Player->GetMouseHandSlot());
     TestEqual(TEXT("Held object is excluded from its displayed bag stack"), Bag.Cells[Bag.CellForSlot(1)].Count, 1);
     TestFalse(TEXT("An occupied hand cannot take another object"), Player->TakeInventoryItem(2));
+    TestEqual(TEXT("A direct take preserves the original held object"), Player->GetMouseHandItem(), 803);
+    const FString BeforeSwap = Player->GetBagLayout().Encode(Player->GetBagItems());
     Player->ClickInventorySlot(2);
-    TestEqual(TEXT("Failed take preserves the original object"), Player->GetMouseHandItem(), 803);
+    TestEqual(TEXT("Dropping on just the mace leaves that mace in hand"), Player->GetMouseHandSlot(), 2);
+    TestTrue(TEXT("The placed potion has its own bag location"), Player->GetBagLayout().LeaderOf(0) == 0);
+    Player->ClickInventorySlot(0);
+    TestEqual(TEXT("Dropping back recovers the exact potion"), Player->GetMouseHandSlot(), 0);
+    TestEqual(TEXT("Restoring both locations preserves all metadata"), Player->GetBagLayout().Encode(Player->GetBagItems()), BeforeSwap);
     Fixture.Press(EKeys::I);
     Fixture.Press(EKeys::I);
     TestEqual(TEXT("Closing a banner preserves the actual mouse-hand location"), Player->GetMouseHandSlot(), 0);

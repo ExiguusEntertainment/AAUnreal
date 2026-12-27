@@ -190,12 +190,28 @@ namespace
                     const FVector2D SlateSize = Geometry.GetLocalSize();
                     if (SlateSize.X > 0 && SlateSize.Y > 0) { Point *= FVector2D(Width, Height) / SlateSize; }
                 }
-                HUD->ClickHUD(Point);
+                HUD->PressPointer(Point);
                 if (HUD.IsValid() && HUD->IsNotesOpen()) { return FReply::Handled().SetUserFocus(SharedThis(this)); }
             }
             return FReply::Handled();
         }
-        virtual FReply OnMouseButtonUp(const FGeometry&, const FPointerEvent&) override { return FReply::Handled(); }
+        virtual FReply OnMouseButtonUp(const FGeometry& Geometry, const FPointerEvent& Event) override
+        {
+            if (HUD.IsValid() && Event.GetEffectingButton() == EKeys::LeftMouseButton)
+            {
+                if (auto* PC = HUD->GetOwningPlayerController())
+                {
+                    int32 W = 0, H = 0;
+                    PC->GetViewportSize(W, H);
+                    const FVector2D Size = Geometry.GetLocalSize();
+                    if (Size.X > 0 && Size.Y > 0)
+                    {
+                        HUD->ReleasePointer(Geometry.AbsoluteToLocal(Event.GetScreenSpacePosition()) * (FVector2D(W,H) / Size));
+                    }
+                }
+            }
+            return FReply::Handled();
+        }
         virtual FReply OnMouseWheel(const FGeometry&, const FPointerEvent& Event) override
         {
             if (HUD.IsValid()) { HUD->ScrollNotes(Event.GetWheelDelta() > 0 ? -3 : 3); }

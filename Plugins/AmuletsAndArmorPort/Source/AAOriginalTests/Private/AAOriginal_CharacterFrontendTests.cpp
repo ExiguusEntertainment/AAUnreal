@@ -45,6 +45,29 @@ namespace WadCharacterFrontendTests
     };
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalCharacterFrontendTitle,"AAOriginal.WAD.Gameplay.CharacterFrontendTitle",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalCharacterFrontendTitle::RunTest(const FString&)
+{
+    using namespace WadCharacterFrontendTests;
+    NativeWadCharacters::FScopedTestStorage Storage;
+    for (const auto& SkipKey : {EKeys::Enter, EKeys::LeftMouseButton, EKeys::Escape})
+    {
+        FFixture F(false);
+        if (!F.Valid()) { return false; }
+        F.World->URL = FURL(nullptr,TEXT("/Game/Maps/WadTown?WadTitlePreview"),TRAVEL_Absolute);
+        F.HUD->OpenCharacterRoster(true);
+        TestEqual(TEXT("Opt-in startup shows the title first"), F.HUD->GetCharacterFrontendPage(), FString(TEXT("Title")));
+        F.HUD->CharacterKey(SkipKey);
+        TestEqual(TEXT("Skip is consumed without activating the roster"), F.HUD->GetCharacterFrontendPage(), FString(TEXT("Roster")));
+        F.HUD->OpenCharacterRoster();
+        TestEqual(TEXT("Reopening the roster does not replay the title"), F.HUD->GetCharacterFrontendPage(), FString(TEXT("Roster")));
+        F.HUD->CharacterKey(EKeys::C, true);
+        TestEqual(TEXT("First post-skip command reaches the roster"), F.HUD->GetCharacterFrontendPage(), FString(TEXT("Create")));
+    }
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalCharacterFrontendEdit,"AAOriginal.WAD.Gameplay.CharacterFrontendEdit",
     EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FAAOriginalCharacterFrontendEdit::RunTest(const FString&)

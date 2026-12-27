@@ -347,6 +347,59 @@ void ANativeWadPlayer::ReadTravelOptions(const FURL& URL)
 void ANativeWadPlayer::SetupPlayerInputComponent(UInputComponent* Input)
 {
     Super::SetupPlayerInputComponent(Input);
+    const auto BindAction=[this,Input](FName Action,void(ANativeWadPlayer::*Method)(),bool bAlt=false)
+    {
+        const FKey Key=NativeWadOptions::GetGameplayKey(Action);
+        if(Key.IsValid()){Input->BindKey(FInputChord(Key,bAlt?EModifierKey::Alt:EModifierKey::None),IE_Pressed,this,Method);}
+    };
+    for(int32 I=0;I<UE_ARRAY_COUNT(RuneKeys);++I)
+    {
+        const FKey Key=NativeWadOptions::GetGameplayKey(*FString::Printf(TEXT("Rune%d"),I+1));
+        if(!Key.IsValid()){continue;}
+        FInputKeyBinding Binding(FInputChord(Key),IE_Pressed);
+        Binding.KeyDelegate.GetDelegateForManualSet().BindWeakLambda(this,[this,I]
+        {
+            auto* PC = GetController<APlayerController>();
+            if (PC && (PC->IsInputKeyDown(EKeys::LeftAlt) || PC->IsInputKeyDown(EKeys::RightAlt))) { return; }
+            if (auto* HUD = PC ? PC->GetHUD<ANativeWadHUD>() : nullptr; HUD && !HUD->AllowsBannerInput()) { return; }
+            EnterRuneKey(RuneKeys[I]);
+        });
+        Input->KeyBindings.Add(MoveTemp(Binding));
+    }
+    FInputKeyBinding RightMouse(FInputChord(EKeys::RightMouseButton), IE_Pressed);
+    RightMouse.KeyDelegate.GetDelegateForManualSet().BindWeakLambda(this, [this]
+    {
+        if(bMouseLook){CastRejuvenate();return;}
+        if(auto* PC=GetController<APlayerController>()){if(auto* HUD=PC->GetHUD<ANativeWadHUD>()){HUD->BeginPointerLook();}}
+    });
+    Input->KeyBindings.Add(MoveTemp(RightMouse));
+    FInputKeyBinding RightRelease(FInputChord(EKeys::RightMouseButton),IE_Released);
+    RightRelease.KeyDelegate.GetDelegateForManualSet().BindWeakLambda(this,[this]
+    {
+        if(auto* PC=GetController<APlayerController>())
+        {
+            FVector2D Point(-1,-1);PC->GetMousePosition(Point.X,Point.Y);
+            if(auto* HUD=PC->GetHUD<ANativeWadHUD>()){HUD->EndPointerLook(Point);}
+        }
+    });
+    Input->KeyBindings.Add(MoveTemp(RightRelease));
+    FInputKeyBinding LeftRelease(FInputChord(EKeys::LeftMouseButton), IE_Released);
+    LeftRelease.bExecuteWhenPaused = true;
+    LeftRelease.KeyDelegate.GetDelegateForManualSet().BindWeakLambda(this,[this]
+    {
+        if (auto* PC = GetController<APlayerController>())
+        {
+            FVector2D Point(-1,-1);
+            PC->GetMousePosition(Point.X, Point.Y);
+            if (auto* HUD = PC->GetHUD<ANativeWadHUD>()) { HUD->ReleasePointer(Point); }
+        }
+    });
+    Input->KeyBindings.Add(MoveTemp(LeftRelease));
+    BindAction(TEXT("AbortSpell"), &ANativeWadPlayer::RuneBackspace);
+    if (!IsInWadTown() || NativeWadOptions::GetGameplayKey(TEXT("CastSpell")) != EKeys::Enter)
+    {
+        BindAction(TEXT("CastSpell"), &ANativeWadPlayer::CastRejuvenate);
+    }
     if (IsInWadTown())
     {
         SetMouseLook(false);
@@ -371,11 +424,6 @@ void ANativeWadPlayer::SetupPlayerInputComponent(UInputComponent* Input)
         Input->BindKey(EKeys::LeftMouseButton, IE_Pressed, this, &ANativeWadPlayer::TownClick);
         return;
     }
-    const auto BindAction=[this,Input](FName Action,void(ANativeWadPlayer::*Method)(),bool bAlt=false)
-    {
-        const FKey Key=NativeWadOptions::GetGameplayKey(Action);
-        if(Key.IsValid()){Input->BindKey(FInputChord(Key,bAlt?EModifierKey::Alt:EModifierKey::None),IE_Pressed,this,Method);}
-    };
     const FKey MapKeys[]={EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Seven};
     for(int32 I=0;I<UE_ARRAY_COUNT(MapKeys);++I)
     {
@@ -402,34 +450,7 @@ void ANativeWadPlayer::SetupPlayerInputComponent(UInputComponent* Input)
     Input->BindKey(EKeys::MouseScrollUp,IE_Pressed,this,&ANativeWadPlayer::InventoryPageUp);
     Input->BindKey(EKeys::MouseScrollDown,IE_Pressed,this,&ANativeWadPlayer::InventoryPageDown);
     BindAction(TEXT("MouseLook"),&ANativeWadPlayer::ToggleMouseLook);
-    BindAction(TEXT("CastSpell"),&ANativeWadPlayer::CastRejuvenate);
-    BindAction(TEXT("AbortSpell"),&ANativeWadPlayer::RuneBackspace);
     if(const FKey Key=NativeWadOptions::GetGameplayKey(TEXT("Pause"));Key.IsValid()){Input->BindKey(Key,IE_Pressed,this,&ANativeWadPlayer::EscapePressed).bExecuteWhenPaused=true;}
-    for(int32 I=0;I<UE_ARRAY_COUNT(RuneKeys);++I)
-    {
-        const FKey Key=NativeWadOptions::GetGameplayKey(*FString::Printf(TEXT("Rune%d"),I+1));
-        if(!Key.IsValid()){continue;}
-        FInputKeyBinding Binding(FInputChord(Key),IE_Pressed);
-        Binding.KeyDelegate.GetDelegateForManualSet().BindWeakLambda(this,[this,I]{EnterRuneKey(RuneKeys[I]);});
-        Input->KeyBindings.Add(MoveTemp(Binding));
-    }
-    FInputKeyBinding RightMouse(FInputChord(EKeys::RightMouseButton), IE_Pressed);
-    RightMouse.KeyDelegate.GetDelegateForManualSet().BindWeakLambda(this, [this]
-    {
-        if(bMouseLook){CastRejuvenate();return;}
-        if(auto* PC=GetController<APlayerController>()){if(auto* HUD=PC->GetHUD<ANativeWadHUD>()){HUD->BeginPointerLook();}}
-    });
-    Input->KeyBindings.Add(MoveTemp(RightMouse));
-    FInputKeyBinding RightRelease(FInputChord(EKeys::RightMouseButton),IE_Released);
-    RightRelease.KeyDelegate.GetDelegateForManualSet().BindWeakLambda(this,[this]
-    {
-        if(auto* PC=GetController<APlayerController>())
-        {
-            FVector2D Point(-1,-1);PC->GetMousePosition(Point.X,Point.Y);
-            if(auto* HUD=PC->GetHUD<ANativeWadHUD>()){HUD->EndPointerLook(Point);}
-        }
-    });
-    Input->KeyBindings.Add(MoveTemp(RightRelease));
     Input->BindAxisKey(EKeys::MouseX, this, &ANativeWadPlayer::LookYaw);
     Input->BindAxisKey(EKeys::MouseY, this, &ANativeWadPlayer::LookPitch);
     if(const FKey Key=NativeWadOptions::GetGameplayKey(TEXT("Jump"));Key.IsValid())
@@ -1343,7 +1364,18 @@ void ANativeWadPlayer::CastRejuvenate()
     using namespace NativeWadSpellFeedback;
     if (UGameplayStatics::IsGamePaused(this)) { Present(*this, CastResult(ECastResult::Paused)); return; }
     if (IsDefeated()) { Present(*this, CastResult(ECastResult::Defeated)); return; }
-    if (bInventoryOpen || Runes.IsEmpty()) { return; }
+    const bool bTown = IsInWadTown();
+    if (bInventoryOpen && !bTown) { return; }
+    if (bTown)
+    {
+        const auto* PC = GetController<APlayerController>();
+        if (const auto* HUD = PC ? PC->GetHUD<ANativeWadHUD>() : nullptr; HUD && !HUD->AllowsBannerInput()) { return; }
+    }
+    if (Runes.IsEmpty())
+    {
+        if (bTown) { ShowInteractionMessage(TEXT("Select runes before casting.")); }
+        return;
+    }
     for (const TCHAR Rune : Runes)
     {
         if (!HasRune(Rune - TEXT('0')))
@@ -1363,6 +1395,12 @@ void ANativeWadPlayer::CastRejuvenate()
                 continue;
             }
             bClearRunesOnNextEntry = true;
+            if (bTown && (Spell.Effect == ESpellEffect::Projectile || Spell.Effect == ESpellEffect::Leap
+                || Spell.Effect == ESpellEffect::Blink))
+            {
+                ShowInteractionMessage(TEXT("That spell needs a dungeon target."));
+                return;
+            }
             if (Mana <= Spell.Mana)
             {
                 Present(*this, CastResult(ECastResult::Exhausted));

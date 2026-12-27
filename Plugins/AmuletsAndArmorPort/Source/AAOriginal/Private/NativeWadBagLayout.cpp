@@ -42,8 +42,9 @@ int32 FWadBagLayout::At(int32 Page,int32 X,int32 Y,TConstArrayView<FWadBagItem> 
     {const auto& P=Entries[I];if(P.Leader==I&&P.Page==Page&&Intersects(P,Footprint(Items[I].Bitmap),{X,Y},{X+1,Y+1})){return I;}}
     return INDEX_NONE;
 }
-bool FWadBagLayout::Place(int32 Slot,int32 Page,FIntPoint A,TConstArrayView<FWadBagItem> Items)
+bool FWadBagLayout::Place(int32 Slot,int32 Page,FIntPoint A,TConstArrayView<FWadBagItem> Items,int32* OutDisplaced)
 {
+    if(OutDisplaced){*OutDisplaced=INDEX_NONE;}
     if(Items.Num()!=Entries.Num()||!Entries.IsValidIndex(Slot)||Items[Slot].bOffPage||Entries[Slot].Leader!=INDEX_NONE
         ||Page<0||Page>=Pages){return false;}
     const FIntPoint F=Footprint(Items[Slot].Bitmap);
@@ -53,12 +54,26 @@ bool FWadBagLayout::Place(int32 Slot,int32 Page,FIntPoint A,TConstArrayView<FWad
     for(int32 I=0;I<Entries.Num();++I)
     {
         const auto& P=Entries[I];
-        if(P.Leader==I&&P.Page==Page&&Intersects(P,Footprint(Items[I].Bitmap),A,B)){if(Overlap==INDEX_NONE||P.Order<Entries[Overlap].Order){Overlap=I;}}
+        if(P.Leader!=I||P.Page!=Page||!Intersects(P,Footprint(Items[I].Bitmap),A,B)){continue;}
+        // Check the entire proposed footprint before changing either owner.
+        // A multi-cell item counts once, even if several of its cells intersect.
+        if(Overlap!=INDEX_NONE){return false;}
+        Overlap=I;
     }
     if(Overlap!=INDEX_NONE)
     {
-        if(Items[Overlap].Type!=Items[Slot].Type||StackCount(Overlap)>=FMath::Max(1,Items[Overlap].StackLimit)){return false;}
-        Entries[Slot]={INDEX_NONE,INDEX_NONE,INDEX_NONE,Overlap,INDEX_NONE};return true;
+        const int32 Count=StackCount(Overlap);
+        if(Items[Overlap].Type==Items[Slot].Type&&Count<FMath::Max(1,Items[Overlap].StackLimit))
+        {
+            Entries[Slot]={INDEX_NONE,INDEX_NONE,INDEX_NONE,Overlap,INDEX_NONE};
+            return true;
+        }
+        // The mouse hand can own only one physical object. Never split or
+        // discard an incompatible stack. Keep record order and the same page,
+        // including when replacing the last item on a legacy overflow page.
+        if(!OutDisplaced||Count!=1){return false;}
+        Entries[Overlap]={INDEX_NONE,INDEX_NONE,INDEX_NONE,INDEX_NONE,Entries[Overlap].Order};
+        *OutDisplaced=Overlap;
     }
     Entries[Slot]={Page,A.X,A.Y,Slot,Entries[Slot].Order};return true;
 }

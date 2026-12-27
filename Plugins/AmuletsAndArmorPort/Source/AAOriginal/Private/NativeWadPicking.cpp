@@ -122,7 +122,7 @@ struct FQuery
         }
         return nullptr;
     }
-    bool Collect(AActor* Actor)
+    bool Collect(AActor* Actor,bool bAutoEquip=false)
     {
         // A future owning client's pixel result must become a validated take
         // request. Only the simulation authority changes ownership here.
@@ -152,12 +152,21 @@ struct FQuery
         Start.Z=End.Z+=0.001;
         FHitResult Hit;if(Player.GetWorld()->LineTraceSingleByChannel(Hit,Start,End,ECC_Visibility,Walls))
         {Player.ShowInteractionMessage(TEXT("Cannot grab through wall."));return false;}
-        return Item->Collect(Player);
+        return Item->Collect(Player,bAutoEquip);
     }
 };
 }
 AActor* FindAt(ANativeWadPlayer& P,FVector2D Point,double Scale){return FQuery(P).At(Point,Scale,false);}
 bool CollectAt(ANativeWadPlayer& P,FVector2D Point,double Scale)
-{if(P.IsDefeated()||P.GetMouseHandItem()!=0){return false;}FQuery Q(P);return Q.Collect(Q.At(Point,Scale,false));}
+{
+    if(P.IsDefeated()||P.GetMouseHandItem()!=0){return false;}
+    // CONTROL.C passes Alt on cursor pickup. INVENTOR.C checks Left Shift
+    // first, directing the item to storage even with Alt held.
+    const auto* PC=P.GetController<APlayerController>();
+    const bool bAutoEquip=PC&&!PC->IsInputKeyDown(EKeys::LeftShift)
+        &&(PC->IsInputKeyDown(EKeys::LeftAlt)||PC->IsInputKeyDown(EKeys::RightAlt));
+    FQuery Q(P);
+    return Q.Collect(Q.At(Point,Scale,false),bAutoEquip);
+}
 bool CollectFromView(ANativeWadPlayer& P){FQuery Q(P);return Q.Collect(Q.At({},1,true));}
 }

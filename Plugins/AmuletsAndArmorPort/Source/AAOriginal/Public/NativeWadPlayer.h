@@ -102,6 +102,7 @@ public:
     const FWadCarriedObjectData* GetCarriedObjectData(int32 Slot) const;
     bool HasValidCarriedObjectData() const;
     bool CollectItemWithAccessoryData(int32 Type, int32 AccessoryData);
+    bool TryEquipPickup(int32 Type, bool bRecorded, int32 AccessoryData);
     bool CreateWadItemInMouseHandWithAccessoryData(int32 Type, int32 AccessoryData);
     TArray<FWadBagItem> GetBagItems() const;
     const FWadBagLayout& GetBagLayout() const;
@@ -402,7 +403,12 @@ public:
     virtual void Tick(float DeltaSeconds) override;
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
     virtual void DrawHUD() override;
-    AAORIGINAL_API void ClickHUD(const FVector2D& Position);
+    AAORIGINAL_API virtual void ClickHUD(const FVector2D& Position);
+    void PressPointer(const FVector2D& Position);
+    void ReleasePointer(const FVector2D& Position);
+    // Classic controls register their actual drawn bounds each frame.
+    bool DrawButtonDown(FName Picture, FVector2D At, FVector2D Size, bool bOnPress = false);
+    virtual bool AllowsBannerInput() const { return true; }
     AAORIGINAL_API FVector2D InventorySlotCenter(int32 Slot) const;
     bool HasClassicHud() const { return ClassicData != nullptr; }
     AAORIGINAL_API FName GetOpenBanner() const;
@@ -435,6 +441,20 @@ public:
 
 private:
     friend class ANativeWadPlayer;
+    friend class ANativeWadTownHUD;
+    void DrawClassicHUD(bool bTown);
+    void DrawPointer();
+    void ClickBanner(ANativeWadPlayer& OwnerPlayer, FVector2D Point, const FVector2D& Position, bool bTown);
+    int32 InspectSlot(ANativeWadPlayer& OwnerPlayer, FVector2D Point) const;
+    virtual int32 InspectStock(FVector2D Point) const { return INDEX_NONE; }
+    struct FDrawnButton
+    {
+        FName Picture;
+        FBox2D Bounds;
+        bool bOnPress;
+    };
+    TArray<FDrawnButton> DrawnButtons;
+    TOptional<FDrawnButton> PressedButton;
     enum class EForm : uint8 { Inventory, Equipment, Statistics, Journal, Ammo, Finances, Notes, Options, Controls, Look };
     void ToggleForm(EForm Requested);
     void ToggleNotes();

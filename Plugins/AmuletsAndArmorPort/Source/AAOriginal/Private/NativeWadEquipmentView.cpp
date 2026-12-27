@@ -1,5 +1,6 @@
 #include "NativeWadEquipmentView.h"
 #include "NativeWadCharacterMiniature.h"
+#include "NativeWadFormField.h"
 #include "NativeWadInventoryView.h"
 #include "NativeWadPlayer.h"
 #include "NativeWadTown.h"
@@ -46,7 +47,7 @@ const UNativeWadTownData* NativeWadEquipmentView::LoadArt()
 }
 
 void NativeWadEquipmentView::Draw(UCanvas& Canvas,const UNativeWadHudData& Catalog,const UNativeWadTownData& Art,
-    const ANativeWadPlayer& Player,FVector2D Origin,double Scale)
+    const ANativeWadPlayer& Player,FVector2D Origin,double Scale,TConstArrayView<FColor> Palette)
 {
     if(!Canvas.Canvas||Scale<=0||Catalog.Palette.Num()!=256){return;}
     const auto Fill=[&](FVector2D At,FVector2D Size)
@@ -65,13 +66,14 @@ void NativeWadEquipmentView::Draw(UCanvas& Canvas,const UNativeWadHudData& Catal
         const int32 Type=View.Miniature.CarriedItems[Slot];const auto* Image=Catalog.Items.FindRef(Type).Get();
         if(!Image||!Image->GetResource()){continue;}
         const FIntPoint Size=Catalog.GetItemBitmapSize(Type);
-        FCanvasTileItem Tile(Origin+JewelryOrigin(Location,Size)*Scale,Image->GetResource(),FVector2D(Size)*Scale,FLinearColor::White);
+        const FVector2D At=Origin+JewelryOrigin(Location,Size)*Scale;
+        FCanvasTileItem Tile(At,Image->GetResource(),FVector2D(Size)*Scale,FLinearColor::White);
         Tile.BlendMode=SE_BLEND_Translucent;Canvas.DrawItem(Tile);
+        NativeWadItemGlow::Draw(Canvas,Type,Size,At,Scale,Palette);
     }
-    for(int32 Index=0;Index<View.Percentages.Num();++Index)
+    for(int32 Index=0;Index<UE_ARRAY_COUNT(NativeWadForm::Percentages) && View.Percentages.IsValidIndex(Index);++Index)
     {
-        const FVector2D At(Index<4?241:294,99+9*(Index%4));
-        DrawWadBitmapText(Canvas,Catalog.Tiny,Catalog.Palette,FString::Printf(TEXT("%d%%"),View.Percentages[Index]),
-            Origin+At*Scale,Scale,17,1,0,true,31);
+        NativeWadForm::Percentages[Index].Draw(Canvas,Catalog.Tiny,Catalog.Palette,
+            FString::Printf(TEXT("%d%%"),View.Percentages[Index]),Origin,Scale);
     }
 }

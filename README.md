@@ -2,7 +2,7 @@
 
 This repository is an in-progress port of the 1997 role-playing game **Amulets & Armor** to Unreal Engine 5.6. It brings the original campaign, game rules, and assets into a native Unreal project while rebuilding the player experience and runtime systems for Windows.
 
-The Windows v0.04 preview candidate has passed automated single-player campaigns for the Priest and Paladin. Hands-on gameplay, audio and installer review are still pending.
+The Windows v0.04 preview candidate passed automated single-player campaigns for the Priest and Paladin. The classic interface changes described below are on main and postdate the tagged v0.04 build. They still need a new Shipping build and hands-on gameplay, audio and installer review.
 
 ## Project status
 
@@ -52,7 +52,7 @@ Run [`tools/texture-preview/RunTexturePreview.bat`](tools/texture-preview/RunTex
 
 ## Characters and saves
 
-A fresh Town start opens the original five-slot character roster. Select an empty slot and **Create**, enter a name, choose a class with the arrows, then accept and begin from the original character preview. Each class uses its original starting attributes and equipment. **Alt+N** reopens the roster in Town; optional passwords are local character-file controls.
+On a fresh standalone launch, press a key or left-click to skip the intro and open the five-slot character roster. Select an empty slot and **Create**, enter a name, choose a class with the arrows, then accept and begin from the character preview. New characters start with the help journal open on the right. Use the arrows below the page to read the introduction and the spells for your class. **Alt+N** reopens the roster in Town. Optional passwords are local character-file controls.
 
 **F5** saves and **F9** loads the active character's own checkpoint. The first roster copies a compatible older unnamed checkpoint into slot 0 as Adventurer, preserving the original file and earned belongings. Named characters have separate inventory, Bank, journal, notes, quest progress and visited worlds.
 
@@ -60,7 +60,11 @@ A fresh Town start opens the original five-slot character roster. Select an empt
 
 - `Tab` toggles mouse-look mode.
 - In mouse-look mode, left mouse attacks; right mouse or `Enter` casts a selected spell.
-- In cursor mode, `Ctrl` attacks or uses the ready item. Right mouse examines an object when no runes are selected.
+- In cursor mode, `Ctrl` attacks or uses the ready item. Hold right mouse to show the eye cursor, then release over an item to inspect it. This also works on merchant stock.
+- In a dungeon, `Alt` + left-click a world pickup with an empty hand to equip it if a suitable slot is free. Otherwise the game tries to store it. `Left Shift` + left-click goes straight to storage.
+- In the bag, drop a held item over a single other item to swap them. Compatible items stack first. A drop spanning multiple items leaves everything in place.
+- In the Store or Bank, `Shift` + left-click a bag item with an empty hand to sell it if the merchant accepts it. Check the tan message bar for the result.
+- In Town, the lower buttons change the right panel without leaving the current service. Use the rune buttons and Cast for character spells such as Rejuvenate. Projectiles and movement spells that need a 3D view require a dungeon.
 - Enter owned runes with the numeric keypad or original rune buttons. Each accepted entry costs 25 mana; casting also pays the spell's cost. A completed sequence remains available for repeated casting. The next rune starts a new sequence; `Backspace` clears all entered runes.
 - `Page Up` / `Page Down` scroll the retained messages. The mouse wheel changes inventory pages or scrolls an open form.
 

@@ -72,8 +72,10 @@ bool ANativeWadPlayer::TryPlaceMouseHandInBag(int32 Page,FVector2D Point)
         ||Point.X<213||Point.X>315||Point.Y<16||Point.Y>129){return false;}
     EnsureBagLayout();auto Items=GetBagItems();const int32 Slot=SelectedInventorySlot;Items[Slot].bOffPage=false;
     const FIntPoint A=FWadBagLayout::Anchor(Point,{213,16},Items[Slot].Bitmap);
-    if(!BagLayout.Place(Slot,Page,A,Items)){return false;}
-    SelectedInventorySlot=INDEX_NONE;return true;
+    int32 Displaced=INDEX_NONE;
+    if(!BagLayout.Place(Slot,Page,A,Items,&Displaced)){return false;}
+    SelectedInventorySlot=Displaced;
+    return true;
 }
 
 int32 ANativeWadPlayer::BagItemAt(int32 Page,FVector2D Point) const

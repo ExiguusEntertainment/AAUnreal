@@ -1,6 +1,7 @@
 #pragma once
 
 #include "NativeWadHudData.h"
+#include "NativeWadItemGlow.h"
 #include "NativeWadPlayer.h"
 #include "CanvasItem.h"
 #include "Engine/Canvas.h"
@@ -84,7 +85,8 @@ namespace NativeWadInventoryView
         for(int32 Y=0;Y<=GridRows;++Y){Rect(Start+FVector2D(0,Y*14),FVector2D(GridColumns*17+1,1),79);}
     }
     inline void DrawFootprintItem(UCanvas& Canvas,const UNativeWadHudData& Data,FVector2D Origin,double Scale,
-        int32 Type,FVector2D Corner,FIntPoint Footprint,FIntPoint Bitmap,int32 Count=1)
+        int32 Type,FVector2D Corner,FIntPoint Footprint,FIntPoint Bitmap,int32 Count=1,
+        TConstArrayView<FColor> Palette={})
     {
         const auto Rect=[&](FVector2D P,FVector2D Size,uint8 Color)
         {
@@ -100,6 +102,7 @@ namespace NativeWadInventoryView
             const FVector2D At=Corner+FVector2D(1+(int32(Span.X)-Bitmap.X)/2,1+(int32(Span.Y)-Bitmap.Y)/2);
             FCanvasTileItem Tile(Origin+At*Scale,Image->GetResource(),FVector2D(Bitmap)*Scale,FLinearColor::White);
             Tile.BlendMode=SE_BLEND_Translucent;Canvas.DrawItem(Tile);
+            NativeWadItemGlow::Draw(Canvas,Type,Bitmap,Origin+At*Scale,Scale,Palette);
         }
         else{DrawWadBitmapText(Canvas,Data.Tiny,Data.Palette,TEXT("?"),Origin+(Corner+FVector2D(2,2))*Scale,Scale,int32(Span.X)-2,1,0,false,144);}
         if(Count>1)
@@ -110,14 +113,15 @@ namespace NativeWadInventoryView
         }
     }
     inline void DrawBagPage(UCanvas& Canvas,const ANativeWadPlayer& Player,const UNativeWadHudData& Data,
-        FVector2D Origin,double Scale,int32 Page)
+        FVector2D Origin,double Scale,int32 Page,TConstArrayView<FColor> Palette={})
     {
         DrawGrid(Canvas,Data,Origin,Scale,Bag.Min,6,8);const FView View(Player,Data);
         for(const auto& Cell:View.Cells)
-        {if(Cell.Page==Page){DrawFootprintItem(Canvas,Data,Origin,Scale,Player.GetCarriedItems()[Cell.FirstSlot],Cell.Box().Min,Cell.Footprint,Cell.Bitmap,Cell.Count);}}
+        {if(Cell.Page==Page){DrawFootprintItem(Canvas,Data,Origin,Scale,Player.GetCarriedItems()[Cell.FirstSlot],Cell.Box().Min,Cell.Footprint,Cell.Bitmap,Cell.Count,Palette);}}
     }
     inline void DrawMouseHand(UCanvas& Canvas, const ANativeWadPlayer& Player,
-        APlayerController& Controller, const UNativeWadHudData& Data, FVector2D Origin, double Scale)
+        APlayerController& Controller, const UNativeWadHudData& Data, FVector2D Origin, double Scale,
+        TConstArrayView<FColor> Palette={})
     {
         const UTexture2D* Image = Data.Items.FindRef(Player.GetMouseHandItem());
         const bool bShow = Image && !Player.IsMouseLook() && !Player.IsDefeated() && Scale > 0.0;
@@ -127,10 +131,13 @@ namespace NativeWadInventoryView
         const FVector2D Local = (Cursor - Origin) / Scale;
         if (Local.X < 0 || Local.Y < 0 || Local.X >= 320 || Local.Y >= 200) { return; }
         // CONTROL.C637 uses the original bitmap centered at its natural width/2,height/2 hotspot.
-        const FVector2D Size(Data.GetItemBitmapSize(Player.GetMouseHandItem()));
-        FCanvasTileItem Tile(Cursor - Size * (Scale * 0.5), Image->GetResource(), Size * Scale, FLinearColor::White);
+        const FIntPoint Bitmap = Data.GetItemBitmapSize(Player.GetMouseHandItem());
+        const FVector2D Size(Bitmap);
+        const FVector2D At = Cursor - Size * (Scale * 0.5);
+        FCanvasTileItem Tile(At, Image->GetResource(), Size * Scale, FLinearColor::White);
         Tile.BlendMode = SE_BLEND_Translucent;
         Canvas.DrawItem(Tile);
+        NativeWadItemGlow::Draw(Canvas,Player.GetMouseHandItem(),Bitmap,At,Scale,Palette);
     }
 
 }

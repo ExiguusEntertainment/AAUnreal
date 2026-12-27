@@ -51,6 +51,14 @@ namespace
 {
     using namespace NativeWadRules;
 
+    bool FitsReadyHand(int32 Type)
+    {
+        const UNativeWadHudData* Catalog = UNativeWadHudData::LoadCatalog();
+        if (!Catalog) { return true; }
+        const FIntPoint Size = Catalog->GetItemBitmapSize(Type);
+        return Size.X < 35 && Size.Y < 27;
+    }
+
     FString FallbackItemName(int32 Type)
     {
         switch (Type)
@@ -461,6 +469,44 @@ bool ANativeWadPlayer::CreateCarriedItemInMouseHand(int32 Type,bool bRecorded,in
     return true;
 }
 
+bool ANativeWadPlayer::TryEquipPickup(int32 Type, bool bRecorded, int32 AccessoryData)
+{
+    // InventoryAutoEquipItemInMouseHand only uses unoccupied locations.
+    // Resolve one before taking ownership so full bags do not prevent an
+    // otherwise valid equip, and blocked equipment falls back to normal GET.
+    const FWadInventoryDetails* Rules = GetItemRules(Type);
+    if (!Rules || !HasAuthority() || IsDefeated() || GetMouseHandItem() || !CanUseWadItem(Type)) { return false; }
+    const bool bWeapon = Rules->WeaponDamage > 0 || Type == IronDagger || Type == Crossbow;
+    int32 Armor = Rules->ArmorSlot;
+    int32 Jewelry = Rules->JewelrySlot;
+    if (bWeapon)
+    {
+        if (ReadySlot != INDEX_NONE || !FitsReadyHand(Type)) { return false; }
+    }
+    else if (Armor >= 0 && Armor < EquipmentSlotCount)
+    {
+        if (Armor == LeftArmSlot && WornSlots[LeftArmSlot] != INDEX_NONE) { Armor = RightArmSlot; }
+        if (WornSlots[Armor] != INDEX_NONE) { return false; }
+    }
+    else if (Jewelry == Ring1Slot || Jewelry == NeckSlot)
+    {
+        const int32 End = Jewelry == NeckSlot ? Ring1Slot : JewelrySlotCount;
+        while (Jewelry < End && JewelrySlots[Jewelry] != INDEX_NONE) { ++Jewelry; }
+        if (Jewelry == End) { return false; }
+    }
+    else { return false; }
+
+    if (!CreateCarriedItemInMouseHand(Type, bRecorded, AccessoryData)) { return false; }
+    NativeWadItemFeedback::Present(*this, Type, NativeWadItemFeedback::ETrigger::Get);
+    // Reuse the real READY transfers, including passive effects and feedback.
+    if (bWeapon) { SwapMouseAndReady(); }
+    else if (Armor != INDEX_NONE) { ClickArmorSlot(Armor); }
+    else { ClickJewelrySlot(Jewelry); }
+    if (SelectedInventorySlot == INDEX_NONE) { return true; }
+    RemoveInventorySlot(SelectedInventorySlot);
+    return false;
+}
+
 bool ANativeWadPlayer::SwapMouseAndReady()
 {
     if (IsDefeated() || !EnsureCarriedObjectData()) { return false; }
@@ -469,12 +515,8 @@ bool ANativeWadPlayer::SwapMouseAndReady()
         const int32 Type = CarriedItems[SelectedInventorySlot];
         if (IsRuneItem(Type) || !CanUseWadItem(Type))
         { ShowInteractionMessage(TEXT("Your class can't use this item.")); return false; }
-        if (const UNativeWadHudData* Catalog = UNativeWadHudData::LoadCatalog())
-        {
-            if (const FIntPoint Size=Catalog->GetItemBitmapSize(Type);
-                Size.X >= 35 || Size.Y >= 27)
-            { ShowInteractionMessage(TEXT("This item won't fit in your ready hand.")); return false; }
-        }
+        if (!FitsReadyHand(Type))
+        { ShowInteractionMessage(TEXT("This item won't fit in your ready hand.")); return false; }
     }
     const int32 OldReady=ReadySlot;
     NativeWadEquipmentFeedback::PresentUnready(*this,MakeArrayView(&OldReady,1),SuppressedFlightEquipment);
@@ -585,8 +627,18 @@ void ANativeWadPlayer::ClickJewelrySlot(int32 Location)
 
 void ANativeWadPlayer::UseReadyHand()
 {
-    if(IsDefeated()||bInventoryOpen||!EnsureCarriedObjectData()){return;}
+    if (IsDefeated() || (bInventoryOpen && !IsInWadTown()) || !EnsureCarriedObjectData()) { return; }
     const int32 Type=GetReadyItem();
+    if (IsInWadTown())
+    {
+        const auto* Item = GetItemRules(Type);
+        if (!Type || Type == Crossbow || Type == WandOfDisintegration || GetEquippedWeapon()
+            || (Item && (Item->bThieving || Item->WandManaCost > 0)))
+        {
+            ShowInteractionMessage(TEXT("You can't use that here."));
+            return;
+        }
+    }
     if(!CanUseWadItem(Type)){ShowInteractionMessage(TEXT("Your class can't use this item."));return;}
     // Preserve original ready-hand priority for identification, thieving and wands,
     // even when an item also has weapon metadata.
@@ -1070,7 +1122,7 @@ void ANativeWadPlayer::ClickPressed()
             FVector2D Cursor;
             if (ANativeWadHUD* HUD = Cast<ANativeWadHUD>(LocalPlayer->GetHUD()); HUD && LocalPlayer->GetMousePosition(Cursor.X, Cursor.Y))
             {
-                HUD->ClickHUD(Cursor);
+                HUD->PressPointer(Cursor);
             }
         }
     }
@@ -1195,7 +1247,7 @@ bool ANativeWadPlayer::HasRune(int32 Rune) const
 
 void ANativeWadPlayer::EnterRune(int32 Rune)
 {
-    if (IsDefeated() || bInventoryOpen || !HasRune(Rune)) { return; }
+    if (IsDefeated() || (bInventoryOpen && !IsInWadTown()) || !HasRune(Rune)) { return; }
     if (bClearRunesOnNextEntry)
     {
         Runes.Reset();

@@ -120,7 +120,7 @@ public:
 };
 
 UCLASS()
-class ANativeWadTownHUD : public AHUD
+class ANativeWadTownHUD : public ANativeWadHUD
 {
     GENERATED_BODY()
 
@@ -130,7 +130,7 @@ public:
     void SelectQuest(int32 Direction);
     void OpenQuest();
     void OpenCharacterPicker();
-    AAORIGINAL_API void OpenCharacterRoster();
+    AAORIGINAL_API void OpenCharacterRoster(bool bStartup = false);
     AAORIGINAL_API void CharacterKey(FKey Key, bool bAlt = false);
     AAORIGINAL_API void CharacterChar(TCHAR Character);
     AAORIGINAL_API bool IsCharacterFrontendOpen() const;
@@ -144,6 +144,11 @@ public:
     void OpenService(FName Name);
     bool RentRoom(int32 Room);
     void ClickAction(const FVector2D& Position);
+    virtual void ClickHUD(const FVector2D& Position) override { ClickAction(Position); }
+    virtual bool AllowsBannerInput() const override;
+    virtual int32 InspectStock(FVector2D Point) const override;
+    AAORIGINAL_API void ClickTownPoint(FVector2D Point, bool bShift);
+    AAORIGINAL_API void OpenNewCharacterHelp();
     AAORIGINAL_API FVector2D ServiceBagItemCenter(int32 Slot) const;
     AAORIGINAL_API FVector2D ServiceStockItemCenter(int32 Type) const;
     AAORIGINAL_API int32 ServiceStockItemPage(int32 Type) const;
@@ -162,11 +167,9 @@ private:
     void DrawService(const UNativeWadTownData& Content, const struct FWadQuestProgress& Progress, const ANativeWadPlayer& Player);
     void ClickService(const UNativeWadTownData& Content, struct FWadQuestProgress& Progress, const FVector2D& Point);
     bool IsBankOpen() const { return Service == TEXT("Bank"); }
-    enum class EServiceBanner : uint8 { Bag, Equipment, Closed };
+    bool bCheckedIntro = false;
     FName Service;
     int32 StockPage = 0;
-    int32 BagPage = 0;
-    EServiceBanner ServiceBanner = EServiceBanner::Bag;
     bool bDialogue = false;
     bool bCharacterPicker = false;
     int32 ChosenClass = 0;

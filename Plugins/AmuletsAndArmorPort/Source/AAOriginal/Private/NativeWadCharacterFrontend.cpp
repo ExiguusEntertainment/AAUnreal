@@ -11,8 +11,11 @@
 #include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
+#include "Misc/App.h"
+#include "Misc/CommandLine.h"
 #include "NativeWadCharacters.h"
 #include "NativeWadCharacterMiniature.h"
+#include "NativeWadInterface.h"
 #include "NativeWadRules.h"
 #include "UObject/StrongObjectPtr.h"
 #include "Widgets/SLeafWidget.h"
@@ -36,7 +39,8 @@ namespace WadCharacterFrontend
         const UNativeWadTownData& Data;
         double Scale;
         FVector2D Origin;
-        FScreen(UCanvas& C, const UNativeWadTownData& D):Canvas(C),Data(D)
+        ANativeWadTownHUD& HUD;
+        FScreen(UCanvas& C, const UNativeWadTownData& D, ANativeWadTownHUD& H):Canvas(C),Data(D),HUD(H)
         {
             Scale=FMath::Min(C.ClipX/320.0,C.ClipY/200.0);
             Origin=(FVector2D(C.ClipX,C.ClipY)-FVector2D(320,200)*Scale)*0.5;
@@ -49,7 +53,16 @@ namespace WadCharacterFrontend
                 Item.BlendMode=SE_BLEND_Translucent;Canvas.DrawItem(Item);
             }
         }
-        void Button(FButton B) const{Picture(B.Picture,B.X,B.Y);}
+        void Button(FButton B) const
+        {
+            if (const auto* Image = Data.Pictures.FindRef(B.Picture).Get())
+            {
+                const FVector2D At(B.X,B.Y), Size(Image->GetSizeX(),Image->GetSizeY());
+                const int32 Down = HUD.DrawButtonDown(B.Picture, At, Size) ? 1 : 0;
+                Picture(B.Picture,B.X+Down,B.Y+Down);
+                if (Down) { Rect(At+FVector2D(1,1), Size, FLinearColor(0,0,0,0.35f)); }
+            }
+        }
         void Text(const FString& S,const FWadTownFont& Font,int32 X,int32 Y,int32 Width,int32 Rows=1,bool Center=false,uint8 Ink=210) const
         {DrawWadBitmapText(Canvas,Font,Data.Palette,S,Origin+FVector2D(X,Y)*Scale,Scale,Width,Rows,0,Center,Ink);}
         void Rect(FVector2D At,FVector2D Size,FLinearColor Color) const
@@ -79,32 +92,74 @@ namespace WadCharacterFrontend
         {
             if(HUD.IsValid())
             {
+                if(HUD->GetCharacterFrontendPage()==TEXT("Title"))
+                {
+                    SkipKey=Event.GetKey();
+                    HUD->CharacterKey(SkipKey);
+                    return FReply::Handled();
+                }
+                // Holding Enter to skip must never activate the first character.
+                if(Event.IsRepeat()&&Event.GetKey()==SkipKey){return FReply::Handled();}
                 if(Event.IsAltDown()&&Event.GetKey()==EKeys::N){HUD->OpenCharacterRoster();}
                 else{HUD->CharacterKey(Event.GetKey(),Event.IsAltDown());}
             }
             return FReply::Handled();
         }
-        virtual FReply OnKeyUp(const FGeometry&,const FKeyEvent&) override{return FReply::Handled();}
+        virtual FReply OnKeyUp(const FGeometry&,const FKeyEvent& Event) override
+        {
+            if(Event.GetKey()==SkipKey){SkipKey=FKey();}
+            return FReply::Handled();
+        }
         virtual FReply OnMouseButtonDown(const FGeometry& Geometry,const FPointerEvent& Event) override
         {
             if(HUD.IsValid()&&Event.GetEffectingButton()==EKeys::LeftMouseButton)
             {
+                bSkipMouseUp=false;
+                if(HUD->GetCharacterFrontendPage()==TEXT("Title"))
+                {
+                    bSkipMouseUp=true;
+                    HUD->CharacterKey(EKeys::LeftMouseButton);
+                    return FReply::Handled().SetUserFocus(SharedThis(this));
+                }
                 FVector2D Point=Geometry.AbsoluteToLocal(Event.GetScreenSpacePosition());
                 if(auto* PC=HUD->GetOwningPlayerController())
                 {
                     int32 W=0,H=0;PC->GetViewportSize(W,H);const auto Size=Geometry.GetLocalSize();
                     if(Size.X>0&&Size.Y>0){Point*=FVector2D(W,H)/Size;}
                 }
-                HUD->ClickAction(Point);
+                HUD->PressPointer(Point);
                 if(HUD.IsValid()&&HUD->IsCharacterFrontendOpen()){return FReply::Handled().SetUserFocus(SharedThis(this));}
             }
             return FReply::Handled();
         }
-        virtual FReply OnMouseButtonUp(const FGeometry&,const FPointerEvent&) override{return FReply::Handled();}
+        virtual FReply OnMouseButtonUp(const FGeometry& Geometry, const FPointerEvent& Event) override
+        {
+            if(bSkipMouseUp&&Event.GetEffectingButton()==EKeys::LeftMouseButton)
+            {
+                bSkipMouseUp=false;
+                return FReply::Handled();
+            }
+            if (HUD.IsValid() && Event.GetEffectingButton() == EKeys::LeftMouseButton)
+            {
+                if (auto* PC = HUD->GetOwningPlayerController())
+                {
+                    int32 W = 0, H = 0;
+                    PC->GetViewportSize(W, H);
+                    const FVector2D Size = Geometry.GetLocalSize();
+                    if (Size.X > 0 && Size.Y > 0)
+                    {
+                        HUD->ReleasePointer(Geometry.AbsoluteToLocal(Event.GetScreenSpacePosition()) * (FVector2D(W,H) / Size));
+                    }
+                }
+            }
+            return FReply::Handled();
+        }
     private:
         virtual int32 OnPaint(const FPaintArgs&,const FGeometry&,const FSlateRect&,FSlateWindowElementList&,int32 Layer,const FWidgetStyle&,bool)const override{return Layer;}
         virtual FVector2D ComputeDesiredSize(float)const override{return FVector2D::ZeroVector;}
         TWeakObjectPtr<ANativeWadTownHUD> HUD;
+        FKey SkipKey;
+        bool bSkipMouseUp=false;
     };
 }
 
@@ -118,6 +173,15 @@ public:
     TArray<bool> ValidPreview;
     int32 Slot=0,Class=0,Caret=0;
     FString Name,Password,OldPassword,Value,Message;
+    TOptional<NativeWadInterface::FTitle> Title;
+
+    bool DismissTitle()
+    {
+        if(!Title){return false;}
+        Title->Finish();
+        Title.Reset();
+        return true;
+    }
 
     bool Refresh()
     {
@@ -273,10 +337,10 @@ public:
         else{if(Hit(StringAccept)){Confirm(HUD);}else if(Hit(StringCancel)){this->Cancel(HUD);}}
         return true;
     }
-    void Draw(UCanvas& Canvas,const UNativeWadTownData& Data)const
+    void Draw(UCanvas& Canvas,const UNativeWadTownData& Data,ANativeWadTownHUD& HUD)const
     {
         using namespace WadCharacterFrontend;
-        const FScreen S(Canvas,Data);
+        const FScreen S(Canvas,Data,HUD);
         const auto Portrait=[&](int32 Type,int32 X,int32 Y){S.Picture(FName(*FString::Printf(TEXT("CHAR%02d"),Type)),X,Y);};
         const auto Edit=[&](const FString& Text,int32 X,int32 Y,int32 W)
         {
@@ -330,8 +394,8 @@ public:
             const int32 Attributes[]={0,5,3,4,2,1};
             for(int32 I=0;I<6;++I){if(P.Attributes.IsValidIndex(Attributes[I])){S.Field(FString::FromInt(P.Attributes[Attributes[I]]),Data.Tiny,255,49+I*10,270,56+I*10);}}
             S.Field(NativeWadRules::CharacterClasses[FMath::Clamp(P.Class,0,10)].Name,Data.Tiny,196,109,270,116);
-            const int32 Title=P.Class*20+FMath::Clamp(P.Level,1,20)-1;
-            if(Data.CharacterTitles.IsValidIndex(Title)){S.Field(Data.CharacterTitles[Title],Data.Tiny,196,119,270,126);}
+            const int32 TitleIndex=P.Class*20+FMath::Clamp(P.Level,1,20)-1;
+            if(Data.CharacterTitles.IsValidIndex(TitleIndex)){S.Field(Data.CharacterTitles[TitleIndex],Data.Tiny,196,119,270,126);}
             S.Field(FString::FromInt(P.Experience),Data.Tiny,219,129,270,136);
             S.Field(FString::FromInt(P.NextExperience),Data.Tiny,219,139,270,146);
             if(Page==EPage::Preview){Edit(Password,104,153,166);}
@@ -350,7 +414,7 @@ public:
     }
 };
 
-void ANativeWadTownHUD::OpenCharacterRoster()
+void ANativeWadTownHUD::OpenCharacterRoster(bool bStartup)
 {
     if(!GetOwningPawn()){return;}
     bCheckedCharacterFrontend=true;Service=NAME_None;bDialogue=bCharacterPicker=false;
@@ -374,6 +438,17 @@ void ANativeWadTownHUD::OpenCharacterRoster()
     {
         CharacterFrontend->Show(LegacyError.IsEmpty()?TEXT("Character not available."):LegacyError,WadCharacterFrontend::EPage::Roster);
     }
+    if(bStartup)
+    {
+        FString Rehearsal;
+        const bool bInteractive=GetWorld()->WorldType==EWorldType::Game && !FApp::IsUnattended()
+            && !FParse::Param(FCommandLine::Get(),TEXT("unattended"))
+            && !FParse::Value(FCommandLine::Get(),TEXT("WadShippingRehearsal="),Rehearsal);
+        if(NativeWadInterface::ShouldShowTitle(GetWorld()->URL,bInteractive))
+        {
+            if(!CharacterFrontend->Title.Emplace().Start(*GetWorld())){CharacterFrontend->Title.Reset();}
+        }
+    }
     SyncCharacterFrontendInput();
 }
 void ANativeWadTownHUD::OpenCharacterCreation()
@@ -386,6 +461,7 @@ bool ANativeWadTownHUD::IsCharacterFrontendOpen()const{return CharacterFrontend&
 FString ANativeWadTownHUD::GetCharacterFrontendPage()const
 {
     if(!CharacterFrontend){return TEXT("Closed");}
+    if(CharacterFrontend->Title){return TEXT("Title");}
     using WadCharacterFrontend::EPage;
     switch(CharacterFrontend->Page)
     {case EPage::Roster:return TEXT("Roster");case EPage::Create:return TEXT("Create");case EPage::Preview:return TEXT("Preview");
@@ -396,10 +472,15 @@ int32 ANativeWadTownHUD::GetSelectedCharacterSlot()const{return CharacterFronten
 FString ANativeWadTownHUD::GetCharacterDraftName()const{return CharacterFrontend?CharacterFrontend->Name:FString();}
 void ANativeWadTownHUD::CharacterChar(TCHAR C){if(IsCharacterFrontendOpen()){CharacterFrontend->Type(C);}}
 void ANativeWadTownHUD::CharacterKey(FKey K,bool Alt)
-{if(IsCharacterFrontendOpen()){CharacterFrontend->Key(*this,K,Alt);if(!IsCharacterFrontendOpen()){ReleaseCharacterFrontend(true);}}}
+{
+    if(!IsCharacterFrontendOpen()||CharacterFrontend->DismissTitle()){return;}
+    CharacterFrontend->Key(*this,K,Alt);
+    if(!IsCharacterFrontendOpen()){ReleaseCharacterFrontend(true);}
+}
 bool ANativeWadTownHUD::ClickCharacterFrontend(FVector2D Point)
 {
     if(!IsCharacterFrontendOpen()){return false;}
+    if(CharacterFrontend->DismissTitle()){return true;}
     int32 W=0,H=0;auto* PC=GetOwningPlayerController();if(!PC){return true;}PC->GetViewportSize(W,H);
     const double Scale=FMath::Min(W/320.0,H/200.0);if(Scale<=0){return true;}
     const auto* Data=NativeWadTown::FindContent(*GetWorld());
@@ -415,10 +496,16 @@ bool ANativeWadTownHUD::DrawCharacterFrontend(const UNativeWadTownData& Content)
         const auto* Player=Cast<ANativeWadPlayer>(GetOwningPawn());
         if(Player&&Player->CanChooseWadClass()&&!URL.HasOption(TEXT("WadLoad"))
             &&!URL.HasOption(TEXT("WadReview"))&&!URL.HasOption(TEXT("WadSkipCharacterFrontend")))
-        {OpenCharacterRoster();}
+        {OpenCharacterRoster(true);}
     }
     if(!IsCharacterFrontendOpen()){return false;}
-    SyncCharacterFrontendInput();CharacterFrontend->Draw(*Canvas,Content);return true;
+    SyncCharacterFrontendInput();
+    if(CharacterFrontend->Title)
+    {
+        if(CharacterFrontend->Title->Draw(*GetWorld(),*Canvas,Content)){return true;}
+        CharacterFrontend->DismissTitle();
+    }
+    CharacterFrontend->Draw(*Canvas,Content,*this);return true;
 }
 void ANativeWadTownHUD::SyncCharacterFrontendInput()
 {
@@ -436,6 +523,7 @@ void ANativeWadTownHUD::SyncCharacterFrontendInput()
 }
 void ANativeWadTownHUD::ReleaseCharacterFrontend(bool Restore)
 {
+    if(CharacterFrontend){CharacterFrontend->DismissTitle();}
     if(CharacterFrontendInput&&GetGameInstance())
     {if(auto* V=GetGameInstance()->GetGameViewportClient()){V->RemoveViewportWidgetContent(CharacterFrontendInput.ToSharedRef());}}
     CharacterFrontendInput.Reset();

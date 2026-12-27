@@ -2,8 +2,8 @@
 #include "CoreMinimal.h"
 #include "Math/RandomStream.h"
 
-// COLOR.C reserved animated colours, owned by one HUD/view. This only tints
-// original font glyphs; it never changes the saved palette, world or materials.
+// COLOR.C reserved animated colours for font glyphs and masked inventory pixels.
+// Each HUD/view has its own clock and leaves the saved palette and world untouched.
 class AAORIGINAL_API FWadTextPalette
 {
 public:

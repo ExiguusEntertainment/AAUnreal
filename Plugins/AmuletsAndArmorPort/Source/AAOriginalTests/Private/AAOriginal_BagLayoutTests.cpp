@@ -109,22 +109,58 @@ bool FAAOriginalBagEdgesAndTraversal::RunTest(const FString& Parameters)
     TestEqual(TEXT("Extreme-anchor refusal retains detached ownership"),Edge.LeaderOf(0),INDEX_NONE);
     B L;TArray<FWadBagItem> Items;
     for(int32 I=0;I<5;++I){Items.Add({123,{19,16},5,true});L.AddSlot();}
-    const auto Place=[&](int32 Slot,FIntPoint P){Items[Slot].bOffPage=false;return L.Place(Slot,0,P,Items);};
+    const auto Place=[&](int32 Slot,FIntPoint P)
+    {Items[Slot].bOffPage=false;const bool OK=L.Place(Slot,0,P,Items);Items[Slot].bOffPage=!OK;return OK;};
     TestTrue(TEXT("First source record at left"),Place(0,{0,0}));
     TestTrue(TEXT("Second separate source record at right"),Place(1,{2,0}));
     TestTrue(TEXT("Stack member of original first record"),Place(2,{0,0}));
     L.Detach(0);Items[0].bOffPage=true;
     TestEqual(TEXT("Native leader promotion changes index but not source record order"),L.LeaderOf(2),2);
-    TestTrue(TEXT("Large held footprint spans both occupied footprints"),Place(3,{1,0}));
-    TestEqual(TEXT("First original intersected record wins, despite its higher native leader index"),L.LeaderOf(3),2);
+    const FString Before=L.Encode(Items);
+    TestFalse(TEXT("Reject an ambiguous drop even when both targets could stack"),Place(3,{1,0}));
+    TestEqual(TEXT("Multiple targets leave both stacks unchanged"),L.Encode(Items),Before);
+    TestTrue(TEXT("Drop onto just the promoted stack still merges"),Place(3,{0,0}));
+    TestEqual(TEXT("Promoted leader retains the merged item"),L.LeaderOf(3),2);
     const auto Order=L.LeadersInOrder();
     TestTrue(TEXT("Source draw/traversal order survives leader promotion"),Order.Num()==2&&Order[0]==2&&Order[1]==1);
     TestTrue(TEXT("Split hand, two manual stacks and stable record order validate"),L.Validate(Items));
     const FString Saved=L.Encode(Items);B Restore;
     TestTrue(TEXT("Record order persists independently of native indices"),Restore.Decode(Saved,Items));
-    TestTrue(TEXT("Reload retains first-overlap order"),Restore.LeadersInOrder()==Order);
+    TestTrue(TEXT("Reload retains traversal order"),Restore.LeadersInOrder()==Order);
     FString Duplicate=Saved.Replace(TEXT("~123,0,0,0,2,0"),TEXT("~123,0,0,0,2,1"));
     TestFalse(TEXT("Duplicate canonical source traversal order rejects"),Restore.Decode(Duplicate,Items));
     TestEqual(TEXT("Failed order decode is atomic"),Restore.Encode(Items),Saved);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalBagSingleSwap,"AAOriginal.WAD.Inventory.BagSingleSwap",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalBagSingleSwap::RunTest(const FString&)
+{
+    TArray<FWadBagItem> Items={{200,{30,25},1,false},{803,{9,11},4,false},
+        {803,{9,11},4,false},{201,{24,23},1,true}};
+    FWadBagLayout Layout;
+    if(!TestTrue(TEXT("Place large item and two potions in one stack"),Layout.Initialize(Items,false,true))){return false;}
+    int32 Hand=3;
+    const auto Drop=[&](FIntPoint Anchor)
+    {
+        int32 Displaced=INDEX_NONE;
+        Items[Hand].bOffPage=false;
+        if(!Layout.Place(Hand,0,Anchor,Items,&Displaced)){Items[Hand].bOffPage=true;return false;}
+        Hand=Displaced;
+        if(Hand!=INDEX_NONE){Items[Hand].bOffPage=true;}
+        return true;
+    };
+    const FString Before=Layout.Encode(Items);
+    TestFalse(TEXT("Two intersected targets refuse the entire hand exchange"),Drop({1,0}));
+    TestFalse(TEXT("One hand cannot displace a two-object potion stack"),Drop({2,0}));
+    TestFalse(TEXT("An out-of-bounds overlap refuses before moving the target"),Drop({-1,0}));
+    TestEqual(TEXT("No refusal mutates ownership or order"),Layout.Encode(Items),Before);
+    if(!TestTrue(TEXT("Four intersected cells of one item permit exchange"),Drop({0,0}))){return false;}
+    if(!TestEqual(TEXT("The exact original object moves to the hand"),Hand,0)){return false;}
+    TestEqual(TEXT("All four cells now belong to the dropped item"),Layout.At(0,1,1,Items),3);
+    TestTrue(TEXT("Displaced owner is detached and saveable"),Layout.Validate(Items));
+    TestTrue(TEXT("Exchange back"),Drop({0,0}));
+    TestEqual(TEXT("Two swaps restore exact original layout and record order"),Layout.Encode(Items),Before);
     return true;
 }

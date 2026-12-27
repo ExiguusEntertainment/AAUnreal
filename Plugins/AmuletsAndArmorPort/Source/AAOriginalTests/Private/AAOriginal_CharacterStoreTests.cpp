@@ -132,7 +132,26 @@ bool FAAOriginalCharacterSlotIsolation::RunTest(const FString& Parameters)
     TestTrue(TEXT("Notes do not cross character slots"),Travel->PlayerNotes.IsEmpty());
     TestTrue(TEXT("Visited levels do not cross character slots"),Travel->VisitedLevels.IsEmpty());
     TestTrue(TEXT("Completed quests do not cross character slots"),Travel->CompletedLevels.IsEmpty());
-    TestTrue(TEXT("Journal ownership does not cross character slots"),Travel->JournalPages.IsEmpty());
+    // A new journal has the 23 intro pages, index 99 and just this class's
+    // starter spells. Verify every page identity so an exchanged page cannot
+    // pass an otherwise correct count.
+    const auto HasExpectedJournal = [Catalog](const auto& Pages, TArray<int32> Extra)
+    {
+        for (int32 Id = 0; Id < 23; ++Id) { Extra.Add(Id); }
+        Extra.Add(99);
+        if (Pages.Num() != Extra.Num()) { return false; }
+        for (int32 Id : Extra)
+        {
+            const auto* Entry = Pages.Find(Id);
+            const auto* Image = Catalog->JournalPageCatalog.FindRef(Id).Get();
+            if (!Entry || !Image || Entry->Get() != Image) { return false; }
+        }
+        return true;
+    };
+    TestTrue(TEXT("The Rogue has only common help and Arcane starter pages"),
+        HasExpectedJournal(Travel->JournalPages, {202,204,206,208}));
+    TestTrue(TEXT("The Rogue has no inherited Priest journal pages"),
+        !Travel->JournalPages.Contains(407) && !Travel->JournalPages.Contains(300));
     FString Error;
     const auto* First=LoadPreview(0,Error);
     if(!TestNotNull(TEXT("The first character has its own complete canonical checkpoint"),First)){return false;}
@@ -141,7 +160,11 @@ bool FAAOriginalCharacterSlotIsolation::RunTest(const FString& Parameters)
     TestEqual(TEXT("Its saved notes are preserved"),First->PlayerNotes,FString(TEXT("First character notes")));
     TestTrue(TEXT("Its visited level state is preserved"),First->VisitedLevels.Contains(TEXT("/Game/Maps/L30")));
     TestTrue(TEXT("Its quest completion is preserved"),First->CompletedLevels.Contains(TEXT("/Game/Maps/L22")));
-    TestTrue(TEXT("Its journal page is preserved"),First->JournalPages.Contains(407));
+    TestTrue(TEXT("The original Priest slot keeps common help, Cleric spells and its earned page"),
+        HasExpectedJournal(First->JournalPages, {300,305,306,307,308,309,407}));
+    const auto* NewSlot = LoadPreview(1,Error);
+    TestTrue(TEXT("The saved Rogue journal matches the new slot without inherited pages"),
+        NewSlot && HasExpectedJournal(NewSlot->JournalPages, {202,204,206,208}));
     const FString FirstOptions=OptionsFor(*First);
     FCharacterStoreFixture Reopened(*FirstOptions);
     if(!Reopened.Valid()){return false;}

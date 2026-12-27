@@ -12,6 +12,9 @@
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "GameFramework/PlayerController.h"
+#include "GameFramework/PlayerInput.h"
+#include "InputKeyEventArgs.h"
+#include "GenericPlatform/GenericPlatformInputDeviceMapper.h"
 #include "Components/CapsuleComponent.h"
 #include "NativeWadLevel.h"
 #include "UObject/UnrealType.h"
@@ -172,6 +175,35 @@ bool FAAOriginalPickingLowWall::RunTest(const FString&)
     Box->DestroyComponent();Wall->Destroy();
     TestTrue(TEXT("Removing only the actual low wall permits the same normal native grab"),NativeWadPicking::CollectFromView(*Player));
     TestEqual(TEXT("Exactly one original item transfers into actual inventory"),Player->GetItemCount(803),Owned+1);
+
+    Controller->PlayerInput=NewObject<UPlayerInput>(Controller);
+    const auto Key=[&](FKey K,EInputEvent Event)
+    {
+        Controller->InputKey(FInputKeyEventArgs(nullptr,IPlatformInputDeviceMapper::Get().GetDefaultInputDevice(),K,Event,FPlatformTime::Cycles64()));
+        TArray<UInputComponent*> Empty;
+        Controller->PlayerInput->ProcessInputStack(Empty,1.0f/70.0f,false);
+    };
+    const auto PlaceRing=[&]()
+    {
+        auto* Ring=World->SpawnActor<ANativeWadPickup>(FVector(100,0,10),FRotator::ZeroRotator);
+        if(!Ring){return false;}
+        Ring->ConfigureAuthored(Plane,Material,417,0,{20,20},0,true,nullptr);
+        TInlineComponentArray<UStaticMeshComponent*> RingMeshes(Ring);
+        for(auto* Mesh:RingMeshes){Mesh->SetWorldRotation(FRotator(90,0,0));}
+        return NativeWadPicking::FindAt(*Player,{},1)==Ring;
+    };
+    Key(EKeys::LeftAlt,IE_Pressed);
+    Key(EKeys::LeftShift,IE_Pressed);
+    if(!TestTrue(TEXT("An Alt and Left Shift click takes the visible ring"),
+        PlaceRing()&&NativeWadPicking::CollectAt(*Player,{},1))){return false;}
+    TestEqual(TEXT("Left Shift overrides Alt and stores the ring"),Player->GetJewelryInventorySlot(NativeWadRules::Ring1Slot),INDEX_NONE);
+    Key(EKeys::LeftShift,IE_Released);
+    if(!TestTrue(TEXT("An Alt click takes the next visible ring"),
+        PlaceRing()&&NativeWadPicking::CollectAt(*Player,{},1))){return false;}
+    TestEqual(TEXT("Only the second ring goes to the free finger"),
+        Player->GetJewelryInventorySlot(NativeWadRules::Ring1Slot),Player->GetCarriedItems().Num()-1);
+    TestEqual(TEXT("Each click granted exactly one item"),Player->GetItemCount(417),2);
+    Key(EKeys::LeftAlt,IE_Released);
     return true;
 }
 
