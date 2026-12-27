@@ -2404,7 +2404,7 @@ namespace
         bool bRetryEntranceRested=false;
         bool bRetryGearRestored=false;
         double RetryConfuseAt=0;
-        NativeWadRecoveryBodyReview::FPush RetryPush;
+        NativeWadRecoveryBodyReview::FPush RetryPush, FlightPush;
         double RetryProgressLogAt=0;
         TSet<TWeakObjectPtr<ANativeWadPickup>> RetryKnownDrops;
         TArray<TWeakObjectPtr<ANativeWadPickup>> RetryDrops;
@@ -3114,6 +3114,7 @@ namespace
             L32InvisibilityUseAt = -1.0;
             bL32InvisibilityUsed = false;
             bL32ConcealmentVerified = false;
+            FlightPush = {};
             L40InvisibilityBefore = INDEX_NONE;
             L40InvisibilityUseAt = -1.0;
             bL40InvisibilityUsed = false;
@@ -10041,6 +10042,50 @@ namespace
                         return WalkTo(Player, FVector2D(Step.Target), Step.Index > 0 ? Step.Index : 0.0);
                     }
                 }
+                const bool ApproachingL40 = CampaignRoute->Map == 40 && Player.CanFly()
+                    && NativeWadReviewFlight::OutsideFlightTarget(
+                        FVector::Dist2D(Player.GetActorLocation(), Step.Target), Step.Index);
+                // Concealment leaves creature collision intact. Require a real
+                // capsule obstruction and a clear melee trace before spending
+                // mana. RetryPush remains exclusive to post-defeat accounting.
+                if (CampaignRoute->Map == 40) { FlightPush.ObserveCast(Player); }
+                if (ApproachingL40 && CampaignStepTime >= 0
+                    && Level.GetWorld()->GetTimeSeconds() - CampaignStepTime >= 1.0
+                    && Player.GetVelocity().Size2D() < 35.0)
+                {
+                    if (auto* Blocker = CloseCampaignMeleePathBlocker(Player, Step))
+                    {
+                        const auto* Capsule = Player.GetCapsuleComponent();
+                        const double FlightZ = NativeWadReviewFlight::DesiredCenterZ(Level, Player.GetActorLocation(),
+                            Capsule->GetScaledCapsuleRadius(), Capsule->GetScaledCapsuleHalfHeight(), Step.Target.Z);
+                        SetFlightThrust(Player, FlightZ - Player.GetActorLocation().Z > 12.0);
+                        if (NativeWadRules::SchoolForClass(Player.GetCharacterClass()) == NativeWadRules::ESpellSchool::Cleric
+                            && Player.GetHealth() >= 2600)
+                        {
+                            const double Now = Level.GetWorld()->GetTimeSeconds();
+                            const auto Request = FlightPush.Next(Player, *Blocker, Now);
+                            using NativeWadRecoveryBodyReview::EInput;
+                            if (Request.Input == EInput::None && Now < FlightPush.RetryAt)
+                            {
+                                WalkTo(Player, FVector2D(Step.Target));
+                                return false;
+                            }
+                            if (Request.Input != EInput::None && Request.Input != EInput::Stop)
+                            {
+                                Stop(Player);
+                                SendPushInput(Player, FlightPush, Request);
+                                if (Request.Input == EInput::Cast)
+                                {
+                                    UE_LOG(LogTemp, Display, TEXT("L40 flight step %d requests owned Push against %s, attempt %d."),
+                                        NextPoint, *Blocker->GetActorNameOrLabel(), FlightPush.Attempts);
+                                }
+                                return false;
+                            }
+                        }
+                        FightCampaignEncounter(Player, *Blocker, true);
+                        return false;
+                    }
+                }
                 // Use the Cleric's owned control spell while escaping a nearby
                 // dragon. Keep steering during rune entry instead of hovering
                 // in melee range to trade repeated healing casts for hits.
@@ -10060,7 +10105,7 @@ namespace
                             Nearest = Distance;
                         }
                     }
-                    if (Threat)
+                    if (Threat && ApproachingL40)
                     {
                         WalkTo(Player, FVector2D(Step.Target));
                         SetFlightThrust(Player, Step.Target.Z - Player.GetActorLocation().Z > 12.0);
@@ -19938,6 +19983,25 @@ namespace
             return true;
         }
 
+        void SendPushInput(ANativeWadPlayer& Player, NativeWadRecoveryBodyReview::FPush& Push,
+                           const NativeWadRecoveryBodyReview::FRequest& Request)
+        {
+            using NativeWadRecoveryBodyReview::EInput;
+            switch (Request.Input)
+            {
+            case EInput::CloseBag: Press(Player, EKeys::I); break;
+            case EInput::ClearRunes: Press(Player, EKeys::BackSpace); break;
+            case EInput::RuneFour: Press(Player, EKeys::NumPadFour); break;
+            case EInput::RuneThree: Press(Player, EKeys::NumPadThree); break;
+            case EInput::Cast:
+                Aim(Player, Request.Aim);
+                Press(Player, EKeys::RightMouseButton);
+                Push.ObserveImmediateInput(Player);
+                break;
+            default: break;
+            }
+        }
+
         bool ControlRecoverySurvival(UWorld& Current,ANativeWadPlayer& Player,const FVector* Pending,FString& Failure)
         {
             const int32 RecoveryMap = NativeWadTown::MapNumber(Current.RemovePIEPrefix(Current.GetMapName()));
@@ -19965,18 +20029,11 @@ namespace
                     if(Request.Input!=EInput::None)
                     {
                         Stop(Player);
-                        switch(Request.Input)
+                        SendPushInput(Player, RetryPush, Request);
+                        if (Request.Input == EInput::Cast)
                         {
-                        case EInput::CloseBag: Press(Player,EKeys::I);break;
-                        case EInput::ClearRunes: Press(Player,EKeys::BackSpace);break;
-                        case EInput::RuneFour: Press(Player,EKeys::NumPadFour);break;
-                        case EInput::RuneThree: Press(Player,EKeys::NumPadThree);break;
-                        case EInput::Cast:
-                            Aim(Player,Request.Aim);Press(Player,EKeys::RightMouseButton);RetryPush.ObserveImmediateInput(Player);
                             UE_LOG(LogTemp,Display,TEXT("Recovery requests owned Push 43 against actual capsule blocker %s, type %d, attempt %d/12; acquired %d, no damage or kill claimed."),
                                 *Blocker->GetActorNameOrLabel(),Blocker->GetSourceType(),RetryPush.Attempts,Blocker->HasAcquiredTarget());
-                            break;
-                        default:break;
                         }
                         return true;
                     }

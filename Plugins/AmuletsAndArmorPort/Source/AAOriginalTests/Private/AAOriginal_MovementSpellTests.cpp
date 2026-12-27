@@ -370,6 +370,21 @@ bool FAAOriginalParalysisCrossEffects::RunTest(const FString&)
     return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalFlightGuardedArrival,
+    "AAOriginal.WAD.Campaign.FlightGuardedArrival",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAAOriginalFlightGuardedArrival::RunTest(const FString&)
+{
+    using NativeWadReviewFlight::OutsideFlightTarget;
+    TestTrue(TEXT("L40 precision target still requires less than five units"),
+             OutsideFlightTarget(5.0, INDEX_NONE) && !OutsideFlightTarget(4.99, INDEX_NONE));
+    TestTrue(TEXT("Fly-through targets honor their authored inclusive radius"),
+             OutsideFlightTarget(160.01, 160) && !OutsideFlightTarget(160.0, 160));
+    TestTrue(TEXT("L40 failed return position remains outside the target"),
+             OutsideFlightTarget(FVector2D::Distance({458.751, 2531.744}, {472, 2504}), INDEX_NONE));
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalFlightWandArrival,
     "AAOriginal.WAD.Campaign.FlightWandArrival",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)

@@ -9,6 +9,14 @@
 // player can ascend here or must first travel out from beneath a low ceiling.
 namespace NativeWadReviewFlight
 {
+    // L40 has both precision arrivals and wide fly-through waypoints.
+    // Once inside the existing radius, let the normal altitude and arrival
+    // checks run even if a dragon is still chasing the player.
+    inline bool OutsideFlightTarget(double Distance, int32 Radius)
+    {
+        return Radius > 0 ? Distance > Radius : Distance >= 5.0;
+    }
+
     inline double ApproachGain(int32 Map)
     {
         switch (Map)

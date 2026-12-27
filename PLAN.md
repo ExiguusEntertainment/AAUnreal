@@ -1,6 +1,6 @@
 # Project Plan
 
-[RC30](docs/verification/2026-12-26-RC30.md) completed L12 revival and five quests on a fresh Priest. The next failure was flight in the L72 wand chamber, map 25 of 30. Velocity steering passed focused tests and an earned return to Town. Fresh campaign verification remains open.
+[RC31](docs/verification/2026-12-26-RC31.md) reached all 30 maps in a fresh Priest run and completed six quests. The final L40 return timed out. An earned L40 replay with the revised controller returned the Orb for the original reward. Both fresh campaigns and final verification remain open.
 
 ## Full Port Roadmap
 
@@ -62,7 +62,9 @@ Single-player completion:
 10. **Complete: measure transition GPU memory.** [Controlled real-RHI repeat tour](ReviewArtifacts/SinglePlayer-20261217/TransitionMemory-Acceptance.json) records zero repeat-cycle texture growth and valid per-process GPU counters. No accumulating or over-budget condition reproduced; full traversal FPS is outside this measurement. Establish an isolated baseline and observe memory after repeated map changes. Fix only a reproducible accumulating or over-budget condition. Editor startup stalls remain closed unless a reproducible symptom returns.
 11. **In progress: final fresh Shipping campaigns and independent reloads.** Both classes must finish all seven quests and the exact 30-map campaign with earned supplies, source-priced Store transactions and legitimate quest repeats on one immutable final Shipping package. Independent final-process reloads and isolated installer/install-smoke/uninstall must use that package. Human play/listening, primary upgrade and publication remain separate and pending.
 
-    [RC30](docs/verification/2026-12-26-RC30.md) passed both 454-test suites. Fresh Priest 22 recovered on L12, turned in the Orb and completed Quest 5 before the L72 flight failure. The review flight correction needs a new full candidate, fresh pair, independent reloads and installer verification.
+    [RC31](docs/verification/2026-12-26-RC31.md) passed both 455-test suites. Fresh Priest 23 reached L40 point 105 after all 30 distinct maps. A separate earned replay used one owned Push to clear an obstructed waypoint and completed the final turn-in. Fresh pair, independent reloads and installer verification remain pending.
+
+    [RC30](docs/verification/2026-12-26-RC30.md) passed both 454-test suites. Fresh Priest 22 recovered on L12, turned in the Orb and completed Quest 5 before the L72 flight failure.
 
     [RC29](docs/verification/2026-12-26-RC29.md) passed 453 tests before and after packaging. Fresh Priest 21 reached L12 equipment recovery. The review driver now verifies recoverable copies from the last live inventory rows and exact dropped objects.
 
