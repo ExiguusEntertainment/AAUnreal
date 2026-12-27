@@ -16,6 +16,7 @@
 #include "NativeWadLevel.h"
 #include "NativeWadPlayer.h"
 #include "NativeWadEncounter.h"
+#include "../../AAOriginal/Private/NativeWadRecoveryTrailReview.h"
 
 namespace AAOriginalL12FloorMechanicsTests
 {
@@ -195,6 +196,102 @@ namespace AAOriginalL12FloorMechanicsTests
         }
     };
 } // namespace AAOriginalL12FloorMechanicsTests
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalL12RecoveryStair,
+                                 "AAOriginal.WAD.Campaign.L12RecoveryStair",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAAOriginalL12RecoveryStair::RunTest(const FString&)
+{
+    using namespace AAOriginalL12FloorMechanicsTests;
+    using namespace NativeWadRecoveryTrailReview;
+    // Priest 19 samples 3256 through 3273. Priest 20 oscillated near the
+    // same riser, but its timeout did not preserve its own trail cursor.
+    const TArray<FVector> Trail{
+        {-3513.878102263, 3600.118230407, -554.849999441},
+        {-3514.940823608, 3600.352543084, -554.849999441},
+        {-3516.341001740, 3600.700834990, -554.849999441},
+        {-3518.072517116, 3601.161039192, -554.849999441},
+        {-3519.123412863, 3601.509331090, -554.849999441},
+        {-3520.474587762, 3601.958170223, -554.849999441},
+        {-3521.500597272, 3602.300250729, -554.849999441},
+        {-3522.864421256, 3602.755281641, -554.849999441},
+        {-3524.559933685, 3603.321214680, -554.849999441},
+        {-3526.581119617, 3603.996038715, -554.849999441},
+        {-3528.922070783, 3604.777786514, -544.152376328},
+        {-3531.576988392, 3605.664519065, -540.982733186},
+        {-3534.540178881, 3606.654332543, -539.379144962},
+        {-3537.806051935, 3607.745357647, -538.849999602},
+        {-3541.369118614, 3608.935758974, -538.849999602},
+        {-3545.223986969, 3610.223742034, -538.849999602},
+        {-3549.365365378, 3611.607537251, -538.849999602},
+        {-3553.788058180, 3613.085407136, -538.849999602},
+    };
+    struct FTiming
+    {
+        int32 PhysicsHz;
+        int32 TicksPerDecision;
+    };
+    for (const FTiming Timing : {FTiming{30, 1}, FTiming{60, 1}, FTiming{60, 2}})
+    {
+        const int32 DecisionHz = Timing.PhysicsHz / Timing.TicksPerDecision;
+        FFixture F(*this, Trail[0]);
+        if (!TestTrue(TEXT("Grounded at the foot of the L12 step"), F.Valid()))
+        {
+            return false;
+        }
+        auto* Move = F.Player->GetCharacterMovement();
+        FState State;
+        FVector Previous = F.Player->GetActorLocation();
+        double MaxDistance = 0;
+        bool Complete = false;
+        for (int32 Frame = 0; Frame < DecisionHz * 3; ++Frame)
+        {
+            const FVector Position = F.Player->GetActorLocation();
+            if (!TestTrue(TEXT("Every stair approach stays grounded"), ObserveMotion(*F.Level, *F.Player, State)))
+            {
+                return false;
+            }
+            const int32 Pending = State.NextIndex;
+            const auto Action = Plan(*F.Level, *F.Player, Trail, State);
+            // A single movement can cross several samples, including the last.
+            // Check each against that movement, independent of the reported cursor.
+            for (int32 Index = Pending; Index < State.NextIndex; ++Index)
+            {
+                MaxDistance = FMath::Max(MaxDistance, FMath::PointDistToSegment(Trail[Index], Previous, Position));
+            }
+            Previous = Position;
+            if (Action.bComplete)
+            {
+                Complete = true;
+                break;
+            }
+            if (Action.bRejected || Action.bWait)
+            {
+                AddError(Action.Reason);
+                break;
+            }
+            if (Action.bBrake)
+            {
+                Move->StopMovementImmediately();
+            }
+            const FVector Direction = (Action.SteeringTarget - Position).GetSafeNormal2D();
+            for (int32 Tick = 0; Tick < Timing.TicksPerDecision; ++Tick)
+            {
+                F.Player->AddMovementInput(Direction, 1);
+                F.Tick(1.f / Timing.PhysicsHz);
+            }
+        }
+        AddInfo(FString::Printf(TEXT("L12 step at %d Hz decisions and %d Hz physics reached %d of %d samples ")
+                                TEXT("with maximum distance %.6f at %s"),
+                                DecisionHz, Timing.PhysicsHz, State.NextIndex, Trail.Num(), MaxDistance,
+                                *F.Player->GetActorLocation().ToString()));
+        TestTrue(TEXT("All samples were crossed on the recorded step within two units"),
+                 Complete && State.NextIndex == Trail.Num() && MaxDistance <= 2.0);
+        TestTrue(TEXT("The character stands on the upper tread"),
+                 Move->IsMovingOnGround() && FMath::Abs(F.Player->GetActorLocation().Z - Trail.Last().Z) < 0.5);
+    }
+    return true;
+}
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalL12CoarseMovingFloor,
                                  "AAOriginal.WAD.Campaign.L12MovingFloorMechanics.CoarseCarry",

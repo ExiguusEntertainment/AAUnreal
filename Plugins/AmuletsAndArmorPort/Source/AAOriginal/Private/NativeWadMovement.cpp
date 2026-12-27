@@ -481,6 +481,14 @@ void UNativeWadMovement::ComputeFloorDist(const FVector& Position,float LineDist
     FFindFloorResult& Out,float SweepRadius,const FHitResult* DownwardSweepResult) const
 {
     Super::ComputeFloorDist(Position,LineDistance,SweepDistance,Out,SweepRadius,DownwardSweepResult);
+    // A step-up probe bridges the interval before the capsule reaches the
+    // upper tread. Once the physical sweep already supports us on that tread,
+    // use its actual distance, including the rounded edge of the capsule.
+    if (Out.IsWalkableFloor() && SourceStepLevel.IsValid() && Out.HitResult.GetActor() == SourceStepLevel.Get()
+        && Out.HitResult.ImpactPoint.Z >= SourceStepFloor - UE_KINDA_SMALL_NUMBER)
+    {
+        return;
+    }
     FFindFloorResult SourceFloor;
     if((FindSourceStepFloor(Position,SourceFloor)||(!Out.IsWalkableFloor()&&FindRestoredSourceStepFloor(Position,SourceFloor)))&&(!Out.IsWalkableFloor()||SourceFloor.FloorDist<Out.FloorDist)) { Out=SourceFloor; }
 }

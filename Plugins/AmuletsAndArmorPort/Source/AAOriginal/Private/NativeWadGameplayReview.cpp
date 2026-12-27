@@ -20021,6 +20021,75 @@ namespace
             return Player.GetHealth()<Player.GetMaxHealth()*3/4&&Heal();
         }
 
+        void RecordRecoveryTrailFailure(UWorld& Current, ANativeWadPlayer& Player, ANativeWadLevel& Level,
+                                        const FString& Reason)
+        {
+            // Observe before Finish releases input or resets movement. No actor/state writes.
+            auto Snapshot=MakeShared<FJsonObject>();
+            const auto VectorJson=[](const FVector& V)
+            {auto J=MakeShared<FJsonObject>();J->SetNumberField(TEXT("x"),V.X);J->SetNumberField(TEXT("y"),V.Y);J->SetNumberField(TEXT("z"),V.Z);return J;};
+            const auto SupportJson=[&](const FVector& V)
+            {
+                auto J=MakeShared<FJsonObject>();const int32 Sector=Level.FindWadSector(FVector2D(V));FVector2D Heights;
+                const bool Valid=Level.GetSectorSurfaceHeights(Sector,Heights);
+                J->SetNumberField(TEXT("sector"),Sector);J->SetBoolField(TEXT("valid"),Valid);
+                if(Valid){J->SetNumberField(TEXT("source_floor"),Heights.X);J->SetNumberField(TEXT("source_ceiling"),Heights.Y);J->SetNumberField(TEXT("walking_floor"),Level.GetWalkingHeight(Sector));}
+                return J;
+            };
+            const auto* Move=Player.GetCharacterMovement();const auto* Capsule=Player.GetCapsuleComponent();const FVector Position=Player.GetActorLocation();
+            Snapshot->SetStringField(TEXT("reason"),Reason);Snapshot->SetNumberField(TEXT("world_seconds"),Current.GetTimeSeconds());
+            Snapshot->SetNumberField(TEXT("route_point"),NextPoint);
+            Snapshot->SetBoolField(TEXT("gear_restored"),bRetryGearRestored);
+            int32 PendingDrops=0;
+            for(const auto& Weak:RetryDrops)
+            {
+                if(const auto* Drop=Weak.Get(); Drop && Drop->IsAvailable()){++PendingDrops;}
+            }
+            Snapshot->SetNumberField(TEXT("pending_drops"),PendingDrops);
+            Snapshot->SetObjectField(TEXT("collapse_admission"),NativeWadRecoveryCollapseReview::Describe(RetryTrailState.Collapse));
+            const auto& Observed=RetryTrailState.Motion;auto Motion=MakeShared<FJsonObject>();
+            Motion->SetStringField(TEXT("error"),Observed.Error);Motion->SetStringField(TEXT("last_reason"),Observed.LastReason);
+            Motion->SetNumberField(TEXT("samples"),Observed.Samples);Motion->SetNumberField(TEXT("pending_segments"),Observed.Deferred.Num());
+            Motion->SetNumberField(TEXT("peak_pending_segments"),Observed.PeakDeferred);Motion->SetNumberField(TEXT("applied_segments"),Observed.AppliedSegments);
+            Motion->SetNumberField(TEXT("last_sample_at"),Observed.LastSampleAt);Motion->SetNumberField(TEXT("last_cursor_plan_at"),Observed.LastPlannedAt);
+            Motion->SetObjectField(TEXT("last_valid_position"),VectorJson(Observed.Position));Motion->SetObjectField(TEXT("last_attempt_position"),VectorJson(Observed.AttemptPosition));
+            TArray<TSharedPtr<FJsonValue>> Segments;
+            for(const auto& Segment:Observed.Deferred)
+            {auto Row=MakeShared<FJsonObject>();Row->SetObjectField(TEXT("from"),VectorJson(Segment.From));Row->SetObjectField(TEXT("to"),VectorJson(Segment.To));Segments.Add(MakeShared<FJsonValueObject>(Row));}
+            Motion->SetArrayField(TEXT("queued_motion"),Segments);Snapshot->SetObjectField(TEXT("motion_observation"),Motion);
+            TArray<TSharedPtr<FJsonValue>> OriginalPoints;
+            for(const FVector& Point:RetryGroundTrail){OriginalPoints.Add(MakeShared<FJsonValueObject>(VectorJson(Point)));}
+            Snapshot->SetArrayField(TEXT("original_ground_trail"),OriginalPoints);
+            Snapshot->SetNumberField(TEXT("cursor"),RetryTrailState.NextIndex);Snapshot->SetNumberField(TEXT("trail_count"),RetryGroundTrail.Num());
+            Snapshot->SetBoolField(TEXT("have_previous"),RetryTrailState.bHavePrevious);
+            Snapshot->SetObjectField(TEXT("position"),VectorJson(Position));Snapshot->SetObjectField(TEXT("previous_position"),VectorJson(RetryTrailState.PreviousPosition));
+            Snapshot->SetObjectField(TEXT("current_support"),SupportJson(Position));Snapshot->SetObjectField(TEXT("previous_support"),SupportJson(RetryTrailState.PreviousPosition));
+            if(RetryGroundTrail.IsValidIndex(RetryTrailState.NextIndex))
+            {Snapshot->SetObjectField(TEXT("pending_point"),VectorJson(RetryGroundTrail[RetryTrailState.NextIndex]));Snapshot->SetObjectField(TEXT("pending_support"),SupportJson(RetryGroundTrail[RetryTrailState.NextIndex]));}
+            Snapshot->SetNumberField(TEXT("movement_mode"),int32(Move->MovementMode));Snapshot->SetNumberField(TEXT("custom_movement_mode"),Move->CustomMovementMode);
+            Snapshot->SetBoolField(TEXT("grounded"),Move->IsMovingOnGround());Snapshot->SetBoolField(TEXT("can_fly"),Player.CanFly());
+            Snapshot->SetObjectField(TEXT("velocity"),VectorJson(Move->Velocity));Snapshot->SetObjectField(TEXT("pending_input"),VectorJson(Player.GetPendingMovementInputVector()));
+            Snapshot->SetNumberField(TEXT("max_step_height"),Move->MaxStepHeight);Snapshot->SetNumberField(TEXT("capsule_radius"),Capsule->GetScaledCapsuleRadius());Snapshot->SetNumberField(TEXT("capsule_half_height"),Capsule->GetScaledCapsuleHalfHeight());
+            Snapshot->SetBoolField(TEXT("current_floor_walkable"),Move->CurrentFloor.IsWalkableFloor());Snapshot->SetNumberField(TEXT("current_floor_distance"),Move->CurrentFloor.FloorDist);
+            Snapshot->SetObjectField(TEXT("current_floor_impact"),VectorJson(Move->CurrentFloor.HitResult.ImpactPoint));
+            Snapshot->SetStringField(TEXT("current_floor_actor"),GetNameSafe(Move->CurrentFloor.HitResult.GetActor()));
+            Snapshot->SetStringField(TEXT("current_floor_component"),GetNameSafe(Move->CurrentFloor.HitResult.GetComponent()));
+            FCollisionQueryParams Query(SCENE_QUERY_STAT(RecoveryFailureObservation),false,&Player);FHitResult Hit;
+            const bool Blocked=Current.SweepSingleByChannel(Hit,Position,Position-FVector(0,0,Move->MaxStepHeight+4),FQuat::Identity,ECC_Pawn,
+                FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(),Capsule->GetScaledCapsuleHalfHeight()),Query,FCollisionResponseParams(Capsule->GetCollisionResponseToChannels()));
+            Snapshot->SetBoolField(TEXT("down_sweep_blocked"),Blocked);Snapshot->SetBoolField(TEXT("down_sweep_penetrating"),Hit.bStartPenetrating);
+            if(Blocked)
+            {
+                Snapshot->SetObjectField(TEXT("down_sweep_impact"),VectorJson(Hit.ImpactPoint));Snapshot->SetObjectField(TEXT("down_sweep_normal"),VectorJson(Hit.ImpactNormal));
+                Snapshot->SetNumberField(TEXT("down_sweep_distance"),Hit.Distance);Snapshot->SetBoolField(TEXT("down_sweep_walkable"),Move->IsWalkable(Hit));
+                Snapshot->SetStringField(TEXT("down_sweep_actor"),GetNameSafe(Hit.GetActor()));Snapshot->SetStringField(TEXT("down_sweep_component"),GetNameSafe(Hit.GetComponent()));
+                if(const auto* Component=Hit.GetComponent())
+                {Snapshot->SetObjectField(TEXT("down_sweep_bounds_origin"),VectorJson(Component->Bounds.Origin));Snapshot->SetObjectField(TEXT("down_sweep_bounds_extent"),VectorJson(Component->Bounds.BoxExtent));Snapshot->SetBoolField(TEXT("down_sweep_can_step_up"),Component->CanCharacterStepUp(&Player));}
+            }
+            FString Text;FJsonSerializer::Serialize(Snapshot,TJsonWriterFactory<>::Create(&Text));
+            NativeWadPersistenceRetry::SaveText(Text,FPaths::GetPath(Output)/TEXT("RecoveryTrailFailure.json"));
+        }
+
         bool TickCampaignRecovery(UWorld& Current,ANativeWadPlayer& Player,bool& Handled)
         {
             using namespace NativeWadCampaignRetry;
@@ -20078,7 +20147,13 @@ namespace
             }
             if(bRetryRecovering)
             {
-                if(Now-RetryRecoveryStarted>120){return Finish(&Player,TEXT("normal breadcrumb/drop recovery exceeded two minutes"));}
+                if(Now-RetryRecoveryStarted>120)
+                {
+                    const TCHAR* Reason=TEXT("normal breadcrumb/drop recovery exceeded two minutes");
+                    const TActorIterator<ANativeWadLevel> Level(&Current);
+                    if(Level){RecordRecoveryTrailFailure(Current,Player,**Level,Reason);}
+                    return Finish(&Player,Reason);
+                }
                 const TActorIterator<ANativeWadLevel> MotionLevel(&Current);
                 if(!MotionLevel){return Finish(&Player,TEXT("recovery motion observation lost its unchanged native level"));}
                 // Sample before every rest/UI/cast/door/pickup early return.
@@ -20165,62 +20240,7 @@ namespace
                     }
                     if(TrailPlan.bRejected)
                     {
-                        // Observe before Finish releases input or resets movement. No actor/state writes.
-                        auto Snapshot=MakeShared<FJsonObject>();
-                        const auto VectorJson=[](const FVector& V)
-                        {auto J=MakeShared<FJsonObject>();J->SetNumberField(TEXT("x"),V.X);J->SetNumberField(TEXT("y"),V.Y);J->SetNumberField(TEXT("z"),V.Z);return J;};
-                        const auto SupportJson=[&](const FVector& V)
-                        {
-                            auto J=MakeShared<FJsonObject>();const int32 Sector=(*RecoveryLevel)->FindWadSector(FVector2D(V));FVector2D Heights;
-                            const bool Valid=(*RecoveryLevel)->GetSectorSurfaceHeights(Sector,Heights);
-                            J->SetNumberField(TEXT("sector"),Sector);J->SetBoolField(TEXT("valid"),Valid);
-                            if(Valid){J->SetNumberField(TEXT("source_floor"),Heights.X);J->SetNumberField(TEXT("source_ceiling"),Heights.Y);J->SetNumberField(TEXT("walking_floor"),(*RecoveryLevel)->GetWalkingHeight(Sector));}
-                            return J;
-                        };
-                        const auto* Move=Player.GetCharacterMovement();const auto* Capsule=Player.GetCapsuleComponent();const FVector Position=Player.GetActorLocation();
-                        Snapshot->SetStringField(TEXT("reason"),TrailPlan.Reason);Snapshot->SetNumberField(TEXT("world_seconds"),Current.GetTimeSeconds());
-                        Snapshot->SetObjectField(TEXT("collapse_admission"),NativeWadRecoveryCollapseReview::Describe(RetryTrailState.Collapse));
-                        const auto& Observed=RetryTrailState.Motion;auto Motion=MakeShared<FJsonObject>();
-                        Motion->SetStringField(TEXT("error"),Observed.Error);Motion->SetStringField(TEXT("last_reason"),Observed.LastReason);
-                        Motion->SetNumberField(TEXT("samples"),Observed.Samples);Motion->SetNumberField(TEXT("pending_segments"),Observed.Deferred.Num());
-                        Motion->SetNumberField(TEXT("peak_pending_segments"),Observed.PeakDeferred);Motion->SetNumberField(TEXT("applied_segments"),Observed.AppliedSegments);
-                        Motion->SetNumberField(TEXT("last_sample_at"),Observed.LastSampleAt);Motion->SetNumberField(TEXT("last_cursor_plan_at"),Observed.LastPlannedAt);
-                        Motion->SetObjectField(TEXT("last_valid_position"),VectorJson(Observed.Position));Motion->SetObjectField(TEXT("last_attempt_position"),VectorJson(Observed.AttemptPosition));
-                        TArray<TSharedPtr<FJsonValue>> Segments;
-                        for(const auto& Segment:Observed.Deferred)
-                        {auto Row=MakeShared<FJsonObject>();Row->SetObjectField(TEXT("from"),VectorJson(Segment.From));Row->SetObjectField(TEXT("to"),VectorJson(Segment.To));Segments.Add(MakeShared<FJsonValueObject>(Row));}
-                        Motion->SetArrayField(TEXT("queued_motion"),Segments);Snapshot->SetObjectField(TEXT("motion_observation"),Motion);
-                        TArray<TSharedPtr<FJsonValue>> OriginalPoints;
-                        for(const FVector& Point:RetryGroundTrail){OriginalPoints.Add(MakeShared<FJsonValueObject>(VectorJson(Point)));}
-                        Snapshot->SetArrayField(TEXT("original_ground_trail"),OriginalPoints);
-                        Snapshot->SetNumberField(TEXT("cursor"),RetryTrailState.NextIndex);Snapshot->SetNumberField(TEXT("trail_count"),RetryGroundTrail.Num());
-                        Snapshot->SetBoolField(TEXT("have_previous"),RetryTrailState.bHavePrevious);
-                        Snapshot->SetObjectField(TEXT("position"),VectorJson(Position));Snapshot->SetObjectField(TEXT("previous_position"),VectorJson(RetryTrailState.PreviousPosition));
-                        Snapshot->SetObjectField(TEXT("current_support"),SupportJson(Position));Snapshot->SetObjectField(TEXT("previous_support"),SupportJson(RetryTrailState.PreviousPosition));
-                        if(RetryGroundTrail.IsValidIndex(RetryTrailState.NextIndex))
-                        {Snapshot->SetObjectField(TEXT("pending_point"),VectorJson(RetryGroundTrail[RetryTrailState.NextIndex]));Snapshot->SetObjectField(TEXT("pending_support"),SupportJson(RetryGroundTrail[RetryTrailState.NextIndex]));}
-                        Snapshot->SetNumberField(TEXT("movement_mode"),int32(Move->MovementMode));Snapshot->SetNumberField(TEXT("custom_movement_mode"),Move->CustomMovementMode);
-                        Snapshot->SetBoolField(TEXT("grounded"),Move->IsMovingOnGround());Snapshot->SetBoolField(TEXT("can_fly"),Player.CanFly());
-                        Snapshot->SetObjectField(TEXT("velocity"),VectorJson(Move->Velocity));Snapshot->SetObjectField(TEXT("pending_input"),VectorJson(Player.GetPendingMovementInputVector()));
-                        Snapshot->SetNumberField(TEXT("max_step_height"),Move->MaxStepHeight);Snapshot->SetNumberField(TEXT("capsule_radius"),Capsule->GetScaledCapsuleRadius());Snapshot->SetNumberField(TEXT("capsule_half_height"),Capsule->GetScaledCapsuleHalfHeight());
-                        Snapshot->SetBoolField(TEXT("current_floor_walkable"),Move->CurrentFloor.IsWalkableFloor());Snapshot->SetNumberField(TEXT("current_floor_distance"),Move->CurrentFloor.FloorDist);
-                        Snapshot->SetObjectField(TEXT("current_floor_impact"),VectorJson(Move->CurrentFloor.HitResult.ImpactPoint));
-                        Snapshot->SetStringField(TEXT("current_floor_actor"),GetNameSafe(Move->CurrentFloor.HitResult.GetActor()));
-                        Snapshot->SetStringField(TEXT("current_floor_component"),GetNameSafe(Move->CurrentFloor.HitResult.GetComponent()));
-                        FCollisionQueryParams Query(SCENE_QUERY_STAT(RecoveryFailureObservation),false,&Player);FHitResult Hit;
-                        const bool Blocked=Current.SweepSingleByChannel(Hit,Position,Position-FVector(0,0,Move->MaxStepHeight+4),FQuat::Identity,ECC_Pawn,
-                            FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(),Capsule->GetScaledCapsuleHalfHeight()),Query,FCollisionResponseParams(Capsule->GetCollisionResponseToChannels()));
-                        Snapshot->SetBoolField(TEXT("down_sweep_blocked"),Blocked);Snapshot->SetBoolField(TEXT("down_sweep_penetrating"),Hit.bStartPenetrating);
-                        if(Blocked)
-                        {
-                            Snapshot->SetObjectField(TEXT("down_sweep_impact"),VectorJson(Hit.ImpactPoint));Snapshot->SetObjectField(TEXT("down_sweep_normal"),VectorJson(Hit.ImpactNormal));
-                            Snapshot->SetNumberField(TEXT("down_sweep_distance"),Hit.Distance);Snapshot->SetBoolField(TEXT("down_sweep_walkable"),Move->IsWalkable(Hit));
-                            Snapshot->SetStringField(TEXT("down_sweep_actor"),GetNameSafe(Hit.GetActor()));Snapshot->SetStringField(TEXT("down_sweep_component"),GetNameSafe(Hit.GetComponent()));
-                            if(const auto* Component=Hit.GetComponent())
-                            {Snapshot->SetObjectField(TEXT("down_sweep_bounds_origin"),VectorJson(Component->Bounds.Origin));Snapshot->SetObjectField(TEXT("down_sweep_bounds_extent"),VectorJson(Component->Bounds.BoxExtent));Snapshot->SetBoolField(TEXT("down_sweep_can_step_up"),Component->CanCharacterStepUp(&Player));}
-                        }
-                        FString Text;FJsonSerializer::Serialize(Snapshot,TJsonWriterFactory<>::Create(&Text));
-                        NativeWadPersistenceRetry::SaveText(Text,FPaths::GetPath(Output)/TEXT("RecoveryTrailFailure.json"));
+                        RecordRecoveryTrailFailure(Current,Player,**RecoveryLevel,TrailPlan.Reason);
                         return Finish(&Player,*TrailPlan.Reason);
                     }
                     if(TrailPlan.bReleaseInputOnly)
