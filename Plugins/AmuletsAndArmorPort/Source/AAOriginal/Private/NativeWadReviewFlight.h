@@ -9,6 +9,32 @@
 // player can ascend here or must first travel out from beneath a low ceiling.
 namespace NativeWadReviewFlight
 {
+    inline double ApproachGain(int32 Map)
+    {
+        switch (Map)
+        {
+        case 40:
+        case 72:
+            return 3.0;
+        case 44:
+            return 8.0;
+        default:
+            return 0.0;
+        }
+    }
+
+    // Aim for a velocity, not just a heading. Near the waypoint this also
+    // cancels tangential speed left over from crossing a portal or turning.
+    inline FVector2D ApproachInput(const UCharacterMovementComponent& Movement, const FVector2D& Offset,
+                                   double Gain, double DeltaSeconds)
+    {
+        if (Gain <= 0) { return FVector2D::ZeroVector; }
+        const FVector2D Desired = Offset.GetClampedToMaxSize(Movement.GetMaxSpeed() / Gain) * Gain;
+        const FVector2D Error = Desired - FVector2D(Movement.Velocity);
+        const double Acceleration = Movement.GetMaxAcceleration() * FMath::Max(0.001, DeltaSeconds);
+        return Acceleration > 0 ? (Error / Acceleration).GetClampedToMaxSize(1.0) : FVector2D::ZeroVector;
+    }
+
     template<typename FReleaseKey>
     void WaitForExpiryInput(ANativeWadPlayer& Player,double DeltaSeconds,FReleaseKey Release)
     {

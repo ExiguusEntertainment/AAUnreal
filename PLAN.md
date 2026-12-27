@@ -1,6 +1,6 @@
 # Project Plan
 
-[RC29](docs/verification/2026-12-26-RC29.md) cleared the L12 lift and stair obstructions. The Priest reached the death drops, where the review driver expected a mana scroll that never dropped. Recovery now checks the original inventory stack limit against physical drops. All 44 focused tests passed. Fresh campaign verification remains open.
+[RC30](docs/verification/2026-12-26-RC30.md) completed L12 revival and five quests on a fresh Priest. The next failure was flight in the L72 wand chamber, map 25 of 30. Velocity steering passed focused tests and an earned return to Town. Fresh campaign verification remains open.
 
 ## Full Port Roadmap
 
@@ -62,7 +62,9 @@ Single-player completion:
 10. **Complete: measure transition GPU memory.** [Controlled real-RHI repeat tour](ReviewArtifacts/SinglePlayer-20261217/TransitionMemory-Acceptance.json) records zero repeat-cycle texture growth and valid per-process GPU counters. No accumulating or over-budget condition reproduced; full traversal FPS is outside this measurement. Establish an isolated baseline and observe memory after repeated map changes. Fix only a reproducible accumulating or over-budget condition. Editor startup stalls remain closed unless a reproducible symptom returns.
 11. **In progress: final fresh Shipping campaigns and independent reloads.** Both classes must finish all seven quests and the exact 30-map campaign with earned supplies, source-priced Store transactions and legitimate quest repeats on one immutable final Shipping package. Independent final-process reloads and isolated installer/install-smoke/uninstall must use that package. Human play/listening, primary upgrade and publication remain separate and pending.
 
-    [RC29](docs/verification/2026-12-26-RC29.md) passed 453 tests before and after packaging. Fresh Priest 21 reached L12 equipment recovery. The review driver now verifies recoverable copies from the last live inventory rows and exact dropped objects. A new candidate still needs the full suite, earned chapter, fresh pair, independent reloads and installer verification.
+    [RC30](docs/verification/2026-12-26-RC30.md) passed both 454-test suites. Fresh Priest 22 recovered on L12, turned in the Orb and completed Quest 5 before the L72 flight failure. The review flight correction needs a new full candidate, fresh pair, independent reloads and installer verification.
+
+    [RC29](docs/verification/2026-12-26-RC29.md) passed 453 tests before and after packaging. Fresh Priest 21 reached L12 equipment recovery. The review driver now verifies recoverable copies from the last live inventory rows and exact dropped objects.
 
     [RC28](docs/verification/2026-12-26-RC28.md) passed 452 tests before and after packaging. Fresh Priest 20 crossed sector 56 and rejoined after the scripted collapse, then timed out near a 16-unit riser. The stair correction passes 33 focused tests.
 

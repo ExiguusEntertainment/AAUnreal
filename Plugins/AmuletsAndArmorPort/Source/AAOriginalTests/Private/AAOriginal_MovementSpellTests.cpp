@@ -370,6 +370,57 @@ bool FAAOriginalParalysisCrossEffects::RunTest(const FString&)
     return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalFlightWandArrival,
+    "AAOriginal.WAD.Campaign.FlightWandArrival",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAAOriginalFlightWandArrival::RunTest(const FString&)
+{
+    // RC30 Priest 22, L72 point 34. Rebase the observed horizontal offset
+    // to an empty room so only native flight momentum and input are involved.
+    const FVector2D Offset(-3392.0 + 3335.433889, 400.0 - 512.521273);
+    const double Gain = NativeWadReviewFlight::ApproachGain(72);
+    if (!TestTrue(TEXT("L72 uses velocity steering"), Gain > 0)) { return false; }
+    for (int32 Rate : {30, 60})
+    {
+        for (bool bSteer : {false, true})
+        {
+            FMovementSpellFixture F(NativeWadRules::PriestClass, TEXT("1~item:805,1,-1,1,5"));
+            if (!TestTrue(TEXT("Native Priest flight fixture"), F.Valid())) { return false; }
+            F.Controller->PlayerInput = NewObject<UPlayerInput>(F.Controller);
+            auto* Move = F.Player->GetCharacterMovement();
+            Move->bRunPhysicsWithNoController = true;
+            F.Box(FVector(0, 0, -10), FVector(2000, 2000, 10));
+            const float Dt = 1.f / Rate;
+            F.Player->Tick(Dt);
+            Move->Velocity = FVector(-502.238153, 317.595744, 83.004705);
+            Move->UpdateComponentVelocity();
+            const FVector2D Goal = FVector2D(F.Player->GetActorLocation()) + Offset;
+            double Closest = Offset.Size();
+            for (int32 Frame = 0; Frame < 3 * Rate; ++Frame)
+            {
+                const FVector2D Delta = Goal - FVector2D(F.Player->GetActorLocation());
+                const FVector2D Input = bSteer ? NativeWadReviewFlight::ApproachInput(*Move, Delta, Gain, Dt)
+                                               : Delta.GetSafeNormal();
+                if (!TestTrue(TEXT("Only bounded input while flying"), Input.Size() <= 1.00001 && Move->IsFlying()))
+                { return false; }
+                F.Player->AddMovementInput(FVector(Input.GetSafeNormal(), 0), Input.Size());
+                Move->TickComponent(Dt, LEVELTICK_All, nullptr);
+                Closest = FMath::Min(Closest, FVector2D::Distance(Goal, FVector2D(F.Player->GetActorLocation())));
+                if (Closest < 5.0) { break; }
+                F.Player->Tick(Dt);
+            }
+            AddInfo(FString::Printf(TEXT("L72 at %d Hz using %s reached %.4f units"), Rate,
+                                    bSteer ? TEXT("velocity steering") : TEXT("forward input"), Closest));
+            if (bSteer)
+            {
+                TestTrue(TEXT("The Priest reaches the original five-unit radius in flight"),
+                         Closest < 5.0 && F.Player->CanFly() && Move->IsFlying());
+            }
+        }
+    }
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalFlightExpiryInput,
     "AAOriginal.WAD.Campaign.FlightExpiryOrdinaryInput",
     EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)

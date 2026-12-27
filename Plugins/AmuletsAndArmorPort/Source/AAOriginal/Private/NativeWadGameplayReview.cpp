@@ -2893,8 +2893,8 @@ namespace
                 Player.GetCharacterMovement()->StopMovementImmediately();
                 bWalking = false;
             }
-            if (bBrakeFlight && Player.CanFly() && CampaignRoute && (CampaignRoute->Map == 40
-                || CampaignRoute->Map == 44))
+            if (bBrakeFlight && Player.CanFly() && CampaignRoute
+                && NativeWadReviewFlight::ApproachGain(CampaignRoute->Map) > 0.0)
             {
                 const FVector2D Velocity(Player.GetVelocity());
                 const double PerFrameAcceleration = Player.GetCharacterMovement()->GetMaxAcceleration()
@@ -3192,21 +3192,14 @@ namespace
                 Player.AddMovementInput(FVector(Input.GetSafeNormal(),0),Input.Size());
                 return false;
             }
-            if (Player.CanFly() && CampaignRoute && (CampaignRoute->Map == 40
-                || CampaignRoute->Map == 44))
+            const double FlightGain = CampaignRoute ? NativeWadReviewFlight::ApproachGain(CampaignRoute->Map) : 0.0;
+            if (Player.CanFly() && FlightGain > 0.0)
             {
-                // Flying has no ground friction. Full forward input while
-                // turning at a point can orbit it indefinitely. Steer toward
-                // a desired velocity and reduce that velocity near the target.
                 Stop(Player, false);
-                UCharacterMovementComponent* Movement = Player.GetCharacterMovement();
-                const double Gain = CampaignRoute->Map == 44 ? 8.0 : 3.0;
-                const FVector2D DesiredVelocity = Offset.GetClampedToMaxSize(Movement->GetMaxSpeed() / Gain) * Gain;
-                const FVector2D Error = DesiredVelocity - FVector2D(Player.GetVelocity());
-                const double PerFrameAcceleration = Movement->GetMaxAcceleration()
-                    * FMath::Max(0.001f, Player.GetWorld()->GetDeltaSeconds());
+                const FVector2D Input = NativeWadReviewFlight::ApproachInput(
+                    *Player.GetCharacterMovement(), Offset, FlightGain, Player.GetWorld()->GetDeltaSeconds());
                 Player.GetController()->SetControlRotation(FVector(Offset, 0).Rotation());
-                Player.AddMovementInput(FVector(Error.GetSafeNormal(), 0), FMath::Min(1.0, Error.Size() / PerFrameAcceleration));
+                Player.AddMovementInput(FVector(Input.GetSafeNormal(), 0), Input.Size());
                 return false;
             }
             Player.GetController()->SetControlRotation(FVector(Offset, 0).Rotation());
