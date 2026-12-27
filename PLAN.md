@@ -1,6 +1,6 @@
 # Project Plan
 
-[v0.04 RC33](docs/verification/2026-12-27-RC33.md) passed both fresh Shipping campaigns, independent final reloads and the isolated installer rehearsal. The next step is [hands-on review](docs/PlayerReview-v0.04.md), including sound and the primary Windows installer. Publication is pending.
+[v0.04 RC33](docs/verification/2026-12-27-RC33.md) passed both fresh Shipping campaigns, independent final reloads and the isolated installer rehearsal. The [first playtest](docs/PlayerReview-v0.04.md#first-playtest) identified 13 open differences. Step 12 starts with the Town controls and feedback. Primary installer review and publication remain pending.
 
 ## Full Port Roadmap
 
@@ -84,7 +84,14 @@ Single-player completion:
 
     [Editor107 earned L12 continuation](ReviewArtifacts/SinglePlayer-20261217/EarnedPriestL12Recovery01/DiagnosticSummary.json) completed the normal Town3 objective/reward with no defeat; it is chapter-only evidence and does not reproduce or resolve the recovery bug. Earlier Source101 L73/L72 and Priest L51/L52/L41/L44 chapter proofs remain historical only. The next candidate requires the current scoped recovery tests and earned chapter, current full native regressions, both fresh Paladin16/Priest17 campaigns on one frozen payload, independent final reloads and isolated installer verification. Preserve every prior failed attempt/profile. Missing-original fallbacks are approved for the preview only; the separately documented L73 56-unit corner admission issue remains open. Human play/listening, primary upgrade and publication remain pending.
 
-12. **Finish single-player release acceptance.** Use the [player review checklist](docs/PlayerReview-v0.04.md) for hands-on play, visual and listening feedback, and the interactive installer or upgrade. Resolve confirmed blockers, verify any changed candidate and publish the approved release with its matching checksum.
+12. **Finish single-player release acceptance.** Work through the [RC33 player findings](docs/PlayerReview-v0.04.md#first-playtest) in the following order. Keep the detailed retest checklist there.
+
+    - [ ] Restore [Town controls and feedback](docs/PlayerReview-v0.04.md#town-controls-and-feedback), including page changes, animation, casting, the tan message bar, help at character creation and button feedback.
+    - [ ] Restore [inventory and equipment controls](docs/PlayerReview-v0.04.md#inventory-and-equipment-controls) for inspecting, swapping, selling and picking up gear.
+    - [ ] Correct [classic artwork and text](docs/PlayerReview-v0.04.md#classic-artwork-and-text) on the quest, equipment and Bank screens.
+    - [ ] Restore the [title sequence](docs/PlayerReview-v0.04.md#startup) and verify its original audio and skip behavior.
+
+    Use focused tests and rendered comparisons for each group. Verify the changed candidate before repeating the affected play and listening checks. Complete primary installer or upgrade review and obtain publication approval before publishing the matching installer and checksum.
 
 Cooperative multiplayer completion:
 
@@ -439,7 +446,7 @@ Night Vision now has separate per-camera instances and a two-view isolation proo
 
 ## Outside Reviews
 
-- [ ] Play [v0.04 RC33](docs/PlayerReview-v0.04.md) with sound. Check movement, lighting, combat, HUD, inventory and saving. Review the primary installer, shortcuts and upgrade separately before publication.
+- [ ] Continue [hands-on play and listening](docs/PlayerReview-v0.04.md#normal-play) and recheck the [reported differences](docs/PlayerReview-v0.04.md#first-playtest) on a corrected build. Review the primary installer, shortcuts and upgrade separately before publication.
 - [ ] If the see-through or stuck position at the L25 church steps recurs, capture a short clip or screenshot showing which corner, which direction the player is looking, and whether this is PIE or the installed game. The current corner checks did not reproduce either symptom.
 - [ ] If you have another original game data archive, check it for the textures and samples in [Asset follow-ups](#asset-follow-ups).
 - [ ] When reviewing audio by ear, compare the native music instrumentation and stereo mix with the original game. Automation verifies source PCM, gain, transport and lifetime with no speaker output; original bank/timbre and exact panning remain documented followups.

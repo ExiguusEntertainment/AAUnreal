@@ -1,6 +1,6 @@
 # v0.04 player review
 
-**Ready for hands-on review of v0.04 RC33.** [Automated verification](verification/2026-12-27-RC33.md) passed on source `e57d001a`. This checklist supports the [single-player acceptance boundary](SinglePlayerAcceptance.md).
+**Hands-on review of v0.04 RC33 is in progress.** [Automated verification](verification/2026-12-27-RC33.md) passed on source `e57d001a`. The [first playtest](#first-playtest) identified 13 differences to address under the [single-player acceptance boundary](SinglePlayerAcceptance.md).
 
 For a first session, open `PlayerReview/Play-v0.04.bat` in the RC33 folder. It starts the tested package in a 1600 by 1000 window with sound. Your character saves go to the separate `PlayerReviewProfile` folder. Use the same launcher to reopen them. The primary installer check is a separate step.
 
@@ -16,6 +16,39 @@ Record the candidate name/source commit, installer checksum, character class, di
 - The numeric keypad enters owned runes; Backspace clears them.
 - F5 saves and F9 loads the active character. Save from a settled, safe position and check the game's feedback.
 - Alt+N opens the Town roster.
+
+## First playtest
+
+December 27, 2026. These are open findings from the player's session. The checks below describe the expected behavior for a follow-up build. Original source and asset checks establish reference behavior where available. No fix has been verified in game yet.
+
+### Town controls and feedback
+
+The original `HARDFORM.C` keeps the lower banner active during a visit. In RC33 the Town branch in `NativeWadPlayer.cpp` returns after binding left mouse down, before the normal inspection, rune and cast bindings. `NativeWadTown.cpp` also draws a separate, limited set of pages. Start by sharing banner input and drawing with the dungeon HUD while keeping the active Town service open.
+
+- [ ] **Page buttons.** Switch between the available single-player pages using the lower buttons in Town, the Inn, Store and Bank. Return to the same service without losing the selected quest, inventory page or held item.
+- [ ] **Animation and casting.** The player confirmed this occurs in Town, including the Inn, Store and Bank. Check lower HUD animation over time, select owned runes and cast a usable spell. Verify the effect, mana and feedback. A rejected cast must explain why. Check that the same click cannot also buy an item or confirm a quest.
+- [ ] **Service messages.** Show greetings, quotes and action results in the tan bar at (6, 139) through (206, 148) in the original 320 by 200 layout. Town and Inn currently write to the right panel. Store and Bank already draw the bar, so also check what happens when a hover price competes with a new message.
+- [ ] **New character help.** Show the first help page on the right when entering play with a new character. `UPDATE.C` opens journal page 0 silently at zero XP. Check that an experienced character's journal is left alone.
+- [ ] **Button feedback throughout the game.** In `BUTTON.C`, pressing an enabled button shifts its face and label one pixel down and right, selects the pressed image or darkens it, and plays sample 6003. Check release and toggle states and one action per click, including on the character and quest screens.
+
+### Inventory and equipment controls
+
+- [ ] **Right-click inspection.** In cursor mode, hold right mouse to show the eye, move between valid and invalid targets, then release to describe the item under the pointer. Restore the previous cursor and held item. Check inventory, equipment and merchant stock. Preserve mouse-look casting. Both `LOOK` and `NOLOOK` cursors exist in `PICS.RES`.
+- [ ] **Single-item swap.** Keep normal empty placement and valid stacking. If the entire drop footprint touches exactly one other item, put that item in the mouse hand and place the held item. Count distinct items, not occupied cells. Reject out-of-bounds and multiple-item overlaps without changing ownership, counts or positions.
+- [ ] **Shift-click sale.** Shift-click a player inventory item to sell it once through the active merchant's normal pricing and acceptance rules. The Bank buys rings and amulets. Check accepted and rejected types, quantity, proceeds and persistence after saving.
+- [ ] **Alt-click pickup.** With an empty mouse hand, Alt+left-click a reachable world pickup. Equip class-eligible gear in an available slot, otherwise try inventory. Do not displace worn gear. Left Shift takes precedence and goes straight to storage. Check a full bag and an occupied slot. The reference path runs from `CONTROL.C` through `ClientRequestTake` to `InventoryTakeItemFromWorld` in `INVENTOR.C`.
+
+The two available copies of the original inventory and store code show stacking, price quotes and sales of held items. Neither copy confirms the single-item swap or Shift-click sale. Both remain requested behaviors. The Alt shortcut is confirmed for world pickups only.
+
+### Classic artwork and text
+
+- [ ] **Town Hall and quest text.** Lower the affected text by one original pixel. `TOWNUI.C` gives the box origins and `TXTBOX.C` draws glyphs at the cursor plus (1, 1). Compare title, goal, rewards, scrolling notes and dialogue at native and scaled sizes. Keep button hit areas fixed.
+- [ ] **Equipment percentages.** All eight fields in `EQPBAR` contain a printed `0%`. Clear and redraw fields 500 through 507 from `BAN00002.FRM` before drawing each value once with the original inset and colors. Check empty and equipped slots in both Town and a dungeon. The overprint alone gives no reason to change armor calculations.
+- [ ] **Bank ring colors.** Animate the glow pixels while leaving the metal and background alone. The four initial rings use palette index 250 for item 426, 254 for items 427 and 400, and 247 and 248 for item 432. Compare frames against the glow channels in `COLOR.C`. Native RGB masks are suitable.
+
+### Startup
+
+- [ ] **Title sequence.** On a normal cold launch, show `COMPANY`, `PRESENTS` and `BEGIN1` in order with the supplied `TITLE` music and lightning cue 3501. Check timing, skipping and transition to character selection without overlapping music. The three 320 by 200 screens and both sound effects (3501 and 6003) are present in the original archives. Keep Unreal's loading banner suppressed during automation.
 
 ## Normal play
 
@@ -61,4 +94,4 @@ This approval covers missing-resource retention for the v0.04 preview only. It d
 
 For each issue, record: **candidate/build; class; map and nearby landmark; action; expected result; actual result; whether it repeats; relevant save or screenshot if convenient.** For sound, add the audio device and music/effects settings.
 
-Final review result: **pending**. Missing-resource retention is approved only for the v0.04 preview. Human visual/play/listening review, installer/upgrade acceptance and publication approval remain pending as separate outcomes; unchecked items remain open.
+**Final review is pending.** The first session identified open gameplay, visual and audio issues. Only missing-resource retention is approved for the v0.04 preview. Gameplay and listening acceptance, primary installer or upgrade review, and publication approval remain separate decisions.
