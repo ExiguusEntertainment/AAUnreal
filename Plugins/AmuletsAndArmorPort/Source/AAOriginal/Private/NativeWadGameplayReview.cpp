@@ -9361,24 +9361,27 @@ namespace
             return {INDEX_NONE,INDEX_NONE};
         }
 
-        bool ControlGroundedFlightReturnWalk(ANativeWadLevel& Level,ANativeWadPlayer& Player,const FCampaignAction& Step)
+        bool ControlL73GroundedRejoin(ANativeWadLevel& Level,ANativeWadPlayer& Player,const FCampaignAction& Step)
         {
-            // Recover an actual landing displaced from the completed flying
-            // approach. This is still the pending Walk before the boulder wait;
-            // no hazard, doorway or trigger action is delegated to navigation.
-            const bool Eligible=bNamedCampaign&&CampaignRoute&&CampaignRoute->Map==73
-                &&Step.Action==ECampaignAction::Walk&&NextPoint>0
-                &&CampaignRoute->Actions[NextPoint-1].Action==ECampaignAction::FlightEnded
-                &&CampaignRoute->Actions[NextPoint-1].Label
-                &&FCString::Strcmp(CampaignRoute->Actions[NextPoint-1].Label,TEXT("L73 flight expires before the rolling boulder lane"))==0
-                &&Player.GetCharacterMovement()->IsMovingOnGround()&&!Player.CanFly();
+            // Only recover the walking leg. Door usage, landing and the boulder
+            // wait remain with their respective actions.
+            const bool Grounded=bNamedCampaign && CampaignRoute && CampaignRoute->Map==73
+                && Player.GetCharacterMovement()->IsMovingOnGround() && !Player.CanFly();
+            const bool PotionRoom=Grounded && Step.Action==ECampaignAction::CrossDoor && Step.Index==246;
+            const bool Landing=Grounded && Step.Action==ECampaignAction::Walk && NextPoint>0
+                && CampaignRoute->Actions[NextPoint-1].Action==ECampaignAction::FlightEnded
+                && CampaignRoute->Actions[NextPoint-1].Label
+                && FCString::Strcmp(CampaignRoute->Actions[NextPoint-1].Label,TEXT("L73 flight expires before the rolling boulder lane"))==0;
+            const bool Eligible=PotionRoom || Landing;
             if(!Eligible){CampaignGroundWalkRoute.Reset();bCampaignGroundWalkAdmitted=false;return false;}
             PendingRouteWalk=FVector2D(Step.Target);PendingRouteWalkWorld=Player.GetWorld();
             if(CampaignGroundWalkPoint!=NextPoint)
             {CampaignGroundWalkPoint=NextPoint;CampaignGroundWalkRoute.Reset();CampaignGroundWalkReplanAt=0;bCampaignGroundWalkAdmitted=false;}
             FHitResult Obstacle;
             const bool Blocked=SweepCampaignWalkObstacle(Player,Step,Obstacle);
-            if(Blocked&&Obstacle.GetActor()!=&Level)
+            // Combat can leave the player beyond the table and chairs. Admit
+            // only real scenery on this side of door 246, never the door itself.
+            if(Blocked && (PotionRoom ? !Cast<ANativeWadScenery>(Obstacle.GetActor()) : Obstacle.GetActor()!=&Level))
             {CampaignGroundWalkRoute.Reset();bCampaignGroundWalkAdmitted=false;return false;}
             // A visible timed door retains its normal E/crossing handler.
             const FVector View=Player.GetPawnViewLocation();
@@ -9387,7 +9390,7 @@ namespace
             FVector2D DoorHeights;
             if(VisibleDoorSector!=INDEX_NONE&&Level.GetSectorSurfaceHeights(VisibleDoorSector,DoorHeights)&&DoorHeights.Y-DoorHeights.X<65)
             {CampaignGroundWalkRoute.Reset();bCampaignGroundWalkAdmitted=false;return false;}
-            if(Blocked&&!bCampaignGroundWalkAdmitted
+            if(Landing&&Blocked&&!bCampaignGroundWalkAdmitted
                 &&WadReviewCanWalkOverNativeStep(Level,Player,Obstacle,FVector2D(Step.Target)))
             {
                 // The long goal ray can hit a perfectly ordinary low riser.
@@ -9411,8 +9414,9 @@ namespace
                 CampaignGroundWalkReplanAt=Now+1;
                 BuildWadGroundedWalkPath(Level,Player,FVector2D(Step.Target),CampaignGroundWalkRoute);
                 if(!CampaignGroundWalkRoute.IsEmpty())
-                {UE_LOG(LogTemp,Display,TEXT("L73 grounded landing rejoin follows %d checked walking points to unchanged endpoint %s; actual wall %s."),
-                    CampaignGroundWalkRoute.Num(),*FVector2D(Step.Target).ToString(),*GetNameSafe(Obstacle.GetComponent()));}
+                {UE_LOG(LogTemp,Display,TEXT("L73 grounded %s rejoin follows %d checked walking points to unchanged endpoint %s, obstacle %s."),
+                    PotionRoom?TEXT("potion room"):TEXT("landing"),CampaignGroundWalkRoute.Num(),
+                    *FVector2D(Step.Target).ToString(),*GetNameSafe(Obstacle.GetActor()));}
             }
             while(!CampaignGroundWalkRoute.IsEmpty()&&FVector2D::Distance(FVector2D(Player.GetActorLocation()),CampaignGroundWalkRoute[0])<2)
             {CampaignGroundWalkRoute.RemoveAt(0);}
@@ -9621,7 +9625,7 @@ namespace
                     }
                 }
                 {
-                    if(ControlGroundedFlightReturnWalk(Level,Player,Step)){return false;}
+                    if(ControlL73GroundedRejoin(Level,Player,Step)){return false;}
                     const bool bTowerWalk = CampaignRoute->Map == 70 || CampaignRoute->Map == 71;
                     const int32 Map=CampaignRoute->Map;
                     const bool bMeasuredScenery=!Player.CanFly()&&Player.GetCharacterMovement()->IsMovingOnGround()
@@ -10416,8 +10420,9 @@ namespace
                 {
                     // The potion-room passage is already behind the player here.
                     // Leave room for the next leg to steer around its jamb.
-                    const double ExitTolerance = CampaignRoute->Map == 73 && Step.Index == 246 ? 12.0 : 0.0;
-                    return WalkTo(Player, FarSide, ExitTolerance);
+                    const bool PotionRoom = CampaignRoute->Map == 73 && Step.Index == 246;
+                    if (PotionRoom && ControlL73GroundedRejoin(Level, Player, Step)) { return false; }
+                    return WalkTo(Player, FarSide, PotionRoom ? 12.0 : 0.0);
                 }
 
                 FVector2D Heights;
@@ -11447,20 +11452,25 @@ namespace
             if (bNamedCampaign && CampaignRoute->Map == 73 && NextPoint == 0 && !bCampaignArrivedInRun
                 && FParse::Param(FCommandLine::Get(), TEXT("WadReviewL73DoorResume")))
             {
-                const auto* ResumeDoorAction=Algo::FindByPredicate(Actions,[](const FCampaignAction& A)
-                {return A.Action==ECampaignAction::CrossDoor&&A.Index==18&&A.Label
-                    &&FCString::Strcmp(A.Label,TEXT("L73's recovery-wing approach door"))==0;});
+                // The potion-room failure still owes its CrossDoor endpoint.
+                // Only the older recovery-wing failure completed that action.
+                const FVector2D Pose(Player.GetActorLocation());
+                const bool PotionRoom=Pose.Equals({-3047.972043,-591.213419},2.0);
+                const auto* ResumeDoorAction=Algo::FindByPredicate(Actions,[PotionRoom](const FCampaignAction& A)
+                {return A.Action==ECampaignAction::CrossDoor && A.Index==(PotionRoom?246:18) && A.Label
+                    && FCString::Strcmp(A.Label,PotionRoom?TEXT("the potion-room doorway after the eastern fight")
+                        :TEXT("L73's recovery-wing approach door"))==0;});
                 const int32 DoorPoint=ResumeDoorAction?int32(ResumeDoorAction-Actions.GetData()):INDEX_NONE;
                 if (FString(Current.URL.GetOption(TEXT("WadLoad="), TEXT(""))) != TEXT("NativeWadCampaignFailureReview")
-                    || !FVector2D(Player.GetActorLocation()).Equals({-1525.656, 1135.986}, 2.0)
+                    || (!PotionRoom && !Pose.Equals({-1525.656, 1135.986}, 2.0))
                     || Player.IsDefeated() || Player.GetCharacterClass() != NativeWadRules::PriestClass
                     || !ResumeDoorAction || !Actions.IsValidIndex(DoorPoint+1)||Actions[DoorPoint+1].Action!=ECampaignAction::Walk
                     || !NativeWadDoorTraversalReview::HasClearedExit(ResumeDoorAction->Destination,
                         FVector2D(ResumeDoorAction->Target), FVector2D(Player.GetActorLocation())))
                 { return Finish(&Player, TEXT("L73 continuation requires its actual post-combat exit-side failure checkpoint")); }
-                NextPoint = DoorPoint+1;
-                UE_LOG(LogTemp, Display, TEXT("Resumed the actual L73 post-combat failure at %s; completed doorway %d remains behind the player, original Walk %d retained."),
-                    *Player.GetActorLocation().ToCompactString(),DoorPoint,NextPoint);
+                NextPoint = PotionRoom ? DoorPoint : DoorPoint+1;
+                UE_LOG(LogTemp, Display, TEXT("Resumed the actual L73 post-combat failure at %s, door sector %d, pending action %d."),
+                    *Player.GetActorLocation().ToCompactString(),ResumeDoorAction->Index,NextPoint);
             }
             if (bNamedCampaign && CampaignRoute->Map == 153 && NextPoint == 0 && !bCampaignArrivedInRun
                 && FParse::Param(FCommandLine::Get(), TEXT("WadReviewL153DoorResume")))

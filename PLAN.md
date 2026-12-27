@@ -1,6 +1,6 @@
 # Project Plan
 
-[RC31](docs/verification/2026-12-26-RC31.md) reached all 30 maps in a fresh Priest run and completed six quests. The final L40 return timed out. An earned L40 replay with the revised controller returned the Orb for the original reward. Both fresh campaigns and final verification remain open.
+[RC32](docs/verification/2026-12-27-RC32.md) completed five quests in a fresh Priest run. The corrected controller finished Quest 6 from the L73 failure save. [RC31](docs/verification/2026-12-26-RC31.md) reached all 30 maps and an isolated L40 replay finished Quest 7. Both classes still need complete fresh runs on the same build.
 
 ## Full Port Roadmap
 
@@ -61,6 +61,8 @@ Single-player completion:
 9. **Complete: class/encounter acceptance matrix.** [Native all-class lifecycle evidence](ReviewArtifacts/SinglePlayer-20261217/ClassMatrix/NativeEvidence.json) passes all eleven classes through original frontend creation, owned equipment/runes, progression and independent-world canonical restoration. [Existing Exiguus archive review](ReviewArtifacts/SinglePlayer-20261217/ExistingExiguusArchive-Review.json) records boss health, skeleton pressure and resource use before new campaign fights. Focused checks across all eleven classes, three spell schools, permitted equipment, progression and resource use; inspect existing Exiguus fight archives for targeting/summon-pressure metrics before requesting additional bounded fights. Keep class-specific profiles and prior earned campaigns separate.
 10. **Complete: measure transition GPU memory.** [Controlled real-RHI repeat tour](ReviewArtifacts/SinglePlayer-20261217/TransitionMemory-Acceptance.json) records zero repeat-cycle texture growth and valid per-process GPU counters. No accumulating or over-budget condition reproduced; full traversal FPS is outside this measurement. Establish an isolated baseline and observe memory after repeated map changes. Fix only a reproducible accumulating or over-budget condition. Editor startup stalls remain closed unless a reproducible symptom returns.
 11. **In progress: final fresh Shipping campaigns and independent reloads.** Both classes must finish all seven quests and the exact 30-map campaign with earned supplies, source-priced Store transactions and legitimate quest repeats on one immutable final Shipping package. Independent final-process reloads and isolated installer/install-smoke/uninstall must use that package. Human play/listening, primary upgrade and publication remain separate and pending.
+
+    [RC32](docs/verification/2026-12-27-RC32.md) passed both 456-test suites. Fresh Priest 24 recovered normally on L12 and reached L73. The test controller walked into a chair after combat. All 29 focused tests passed after the fix. An isolated replay of the failure reached Town with the Quest 6 reward. Fresh campaigns, final reloads and installer verification remain open.
 
     [RC31](docs/verification/2026-12-26-RC31.md) passed both 455-test suites. Fresh Priest 23 reached L40 point 105 after all 30 distinct maps. A separate earned replay used one owned Push to clear an obstructed waypoint and completed the final turn-in. Fresh pair, independent reloads and installer verification remain pending.
 

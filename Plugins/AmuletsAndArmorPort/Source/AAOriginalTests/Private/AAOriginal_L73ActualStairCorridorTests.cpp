@@ -18,6 +18,7 @@
 #include "Components/PrimitiveComponent.h"
 #include "../../AAOriginal/Private/NativeWadCombatPursuitReview.h"
 #include "../../AAOriginal/Private/NativeWadCreatureTerrain.h"
+#include "../../AAOriginal/Private/NativeWadDoorTraversalReview.h"
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalL73ActualEastWestStairs,
  "AAOriginal.WAD.Campaign.L73ActualEastWestStairs",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FAAOriginalL73ActualEastWestStairs::RunTest(const FString&)
@@ -118,6 +119,35 @@ bool FAAOriginalL73ActualEastWestStairs::RunTest(const FString&)
   TestEqual(TEXT("Segment verification supplies no actor displacement"),Player->GetActorLocation(),Before);
  }
  TestTrue(TEXT("North-cap source wall remains collidable after positive corridor proofs"),BlockedChord({-1969,976},{-2025,1086}));
+ // RC32 finished the eastern fight behind the potion-room furniture.
+ // The gate is already behind us, but the authored exit point is still due.
+ const FVector2D PotionNear(-3048,-243),PotionExit(-3048,-343);
+ SetupAt({-3047.972043,-591.213419});
+ const FVector PostCombat=Player->GetActorLocation();
+ TestTrue(TEXT("Door 246 is behind the actual post-combat pose"),
+  NativeWadDoorTraversalReview::HasClearedExit(PotionNear,PotionExit,FVector2D(PostCombat)));
+ FHitResult Chair;
+ TestTrue(TEXT("A real capsule heading directly to the door hits the original chair"),
+  World->SweepSingleByChannel(Chair,PostCombat,FVector(PotionExit,PostCombat.Z),FQuat::Identity,ECC_Pawn,
+   Player->GetCapsuleComponent()->GetCollisionShape(),Query,
+   FCollisionResponseParams(Player->GetCapsuleComponent()->GetCollisionResponseToChannels()))
+  &&Cast<ANativeWadScenery>(Chair.GetActor())&&CastChecked<ANativeWadScenery>(Chair.GetActor())->GetSourceThingId()==80);
+ TestFalse(TEXT("The direct potion-room approach cannot clear the furniture"),
+  WadReviewGroundSegmentSafe(*Level,*Player,*Player,PotionExit));
+ TArray<FVector2D> PotionRoute;
+ TestTrue(TEXT("The original room admits a grounded route around the furniture"),
+  BuildWadGroundedWalkPath(*Level,*Player,PotionExit,PotionRoute));
+ TestEqual(TEXT("Planning never moves the character"),Player->GetActorLocation(),PostCombat);
+ TestTrue(TEXT("The last point remains the same exit past door 246"),
+  PotionRoute.Num()>1&&PotionRoute.Last().Equals(PotionExit,0.001));
+ for(const FVector2D Point:PotionRoute)
+ {
+  TestTrue(TEXT("Every rejoin leg retains capsule clearance, floor support and headroom"),
+   WadReviewGroundSegmentSafe(*Level,*Player,*Player,Point));
+  TestTrue(TEXT("The route remains inside the potion room"),
+   NativeWadDoorTraversalReview::HasClearedExit(PotionNear,PotionExit,Point));
+  SetupAt(Point);
+ }
  // RC22 landed back in source117 after its flying approach. The pending
  // route endpoint is unchanged; its direct chord intersects solid wall535.
  const FVector2D Failed(-3450.315406,1194.438189),Pending(-3260,866);
