@@ -105,6 +105,8 @@ public:
     bool CreateWadItemInMouseHandWithAccessoryData(int32 Type, int32 AccessoryData);
     TArray<FWadBagItem> GetBagItems() const;
     const FWadBagLayout& GetBagLayout() const;
+    // A passive inventory observer must never initialize, place or detach items.
+    const TArray<FWadBagPlacement>& GetRecordedBagPlacements() const { return BagLayout.GetPlacements(); }
     int32 GetBagPage() const;
     void SetBagPage(int32 Page);
     int32 BagItemAt(int32 Page,FVector2D Point) const;

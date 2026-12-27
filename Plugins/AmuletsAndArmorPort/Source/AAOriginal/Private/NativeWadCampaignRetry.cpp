@@ -1,5 +1,6 @@
 #include "NativeWadCampaignRetry.h"
 #include "NativeWadCheckpoint.h"
+#include "NativeWadDeathDrops.h"
 #include "NativeWadPlayer.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
@@ -65,6 +66,59 @@ namespace NativeWadCampaignRetry
             { return Fail(TEXT("Defeat lost a retained source rune owner.")); }
         }
         Error.Reset(); return true;
+    }
+    bool ValidateRecoveryObjects(const FEvent& Event, TConstArrayView<FWadBagPlacement> Placements,
+        TConstArrayView<FWadCarriedObjectData> Drops, TConstArrayView<FWadCarriedObjectData> Recovered, FString& Error)
+    {
+        const FOwnership& Before = Event.Before;
+        if (!ValidateDefeatOwnership(Before, Event.AfterDefeat, Error)) { return false; }
+        NativeWadDeathDrops::FPlan Plan;
+        // Acid destruction is never a way to qualify for normal gear recovery.
+        if (!NativeWadDeathDrops::Resolve(Before.Items, Placements, Before.Ammo, Before.Wallet, false, Plan, Error))
+        { return false; }
+
+        // CLIENT.C ClientDropInventoryItem destroys an entire inventory row after
+        // emitting at most three copies. Never infer loss just from missing items.
+        // If placement failed and some owners of that type stayed on the player,
+        // keep the full requirement rather than guessing which row was retained.
+        TSet<int32> CappedTypes;
+        for (const auto& Row : Plan.Rows)
+        {
+            if (Row.Slots.Num() > Row.DroppedSlots.Num() && !Event.AfterDefeat.Items.Contains(Row.Type))
+            { CappedTypes.Add(Row.Type); }
+        }
+        TArray<FWadCarriedObjectData> Required, Unverified;
+        for (const auto& Row : Plan.Rows)
+        {
+            const bool Capped = CappedTypes.Contains(Row.Type);
+            for (int32 Slot : (Capped ? Row.DroppedSlots : Row.Slots))
+            {
+                Required.Add(Before.Objects[Slot]);
+                if (Capped) { Unverified.Add(Before.Objects[Slot]); }
+            }
+        }
+        for (int32 Slot : Plan.RetainedRuneSlots) { Required.Add(Before.Objects[Slot]); }
+        for (const auto& Drop : Drops)
+        {
+            if (CappedTypes.Contains(Drop.Type) && !Unverified.RemoveSingleSwap(Drop))
+            { Error = TEXT("New death drops do not match the capped inventory rows."); return false; }
+        }
+        if (!Unverified.IsEmpty())
+        { Error = TEXT("Missing physical death drop from a capped inventory row."); return false; }
+
+        for (const auto& Object : Recovered)
+        {
+            if (!Required.RemoveSingleSwap(Object))
+            { Error = TEXT("Drop recovery added an owner or changed its type or accessory."); return false; }
+        }
+        if (!Required.IsEmpty())
+        {
+            Error = FString::Printf(TEXT("Drop recovery is missing %d recoverable objects including type %d."),
+                                    Required.Num(), int32(Required[0].Type));
+            return false;
+        }
+        Error.Reset();
+        return true;
     }
     EProgress ClassifyProgress(int32 PreviousFarthestDefeat, int32 CurrentPoint)
     {

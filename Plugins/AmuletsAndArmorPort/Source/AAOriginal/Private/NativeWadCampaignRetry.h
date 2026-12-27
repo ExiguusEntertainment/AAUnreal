@@ -5,6 +5,7 @@
 class UWorld;
 class ANativeWadPlayer;
 class FJsonObject;
+struct FWadBagPlacement;
 
 // Review-controller policy only. Never revives, reloads, restores ownership or
 // changes the world. The caller sends one ordinary Space press/release pair.
@@ -68,6 +69,9 @@ namespace NativeWadCampaignRetry
     // Actual drops can fail placement and retain ownership, but cannot increase
     // it; source rune types 300..317, bank and XP must survive unchanged.
     AAORIGINAL_API bool ValidateDefeatOwnership(const FOwnership& Before, const FOwnership& After, FString& Error);
+    // Account only for source row overflow corroborated by actual new drops.
+    AAORIGINAL_API bool ValidateRecoveryObjects(const FEvent& Event, TConstArrayView<FWadBagPlacement> Placements,
+        TConstArrayView<FWadCarriedObjectData> Drops, TConstArrayView<FWadCarriedObjectData> Recovered, FString& Error);
     AAORIGINAL_API EProgress ClassifyProgress(int32 PreviousFarthestDefeat, int32 CurrentPoint);
 
     class AAORIGINAL_API FPolicy

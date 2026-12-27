@@ -2410,8 +2410,8 @@ namespace
         TArray<TWeakObjectPtr<ANativeWadPickup>> RetryDrops;
         TMap<TWeakObjectPtr<ANativeWadPickup>,double> RetryLootNextUse;
         TArray<FWadCarriedObjectData> RetryWorn,RetryJewelry;
-        TArray<FWadCarriedObjectData> RetryBeforeObjects;
-        TArray<int32> RetryBeforeAmmo;
+        TArray<FWadBagPlacement> RetryBeforePlacements;
+        TArray<FWadCarriedObjectData> RetryDropObjects;
         FWadCarriedObjectData RetryReady,RetryHand;
         bool bRetryGroundPath=true,bRetryRecovering=false,bRetryDeathCaptured=false;
         int32 RetryTrailIndex=0,RetryPendingPoint=0,RetryDropIndex=0;
@@ -20114,8 +20114,16 @@ namespace
             {
                 bRetryDeathCaptured=true;RetryPendingPoint=NextPoint;RetryDropIndex=0;RetryDrops.Reset();
                 RetryLootNextUse.Reset();
+                RetryDropObjects.Reset();
                 for(TActorIterator<ANativeWadPickup> Item(&Current);Item;++Item)
-                {if(Item->IsDropped()&&Item->IsAvailable()&&!RetryKnownDrops.Contains(*Item)){RetryDrops.Add(*Item);}}
+                {
+                    if(Item->IsDropped() && Item->IsAvailable() && !RetryKnownDrops.Contains(*Item))
+                    {
+                        RetryDrops.Add(*Item);
+                        RetryDropObjects.Add(FWadCarriedObjectData{uint16(Item->GetItemType()), Item->GetAccessoryData(),
+                                                                 Item->HasAccessoryData()});
+                    }
+                }
                 UE_LOG(LogTemp,Display,TEXT("Campaign defeat at L%d pending point %d: %d actual new drops; grounded recovery supported=%d."),
                     Map,RetryPendingPoint,RetryDrops.Num(),bRetryGroundPath&&!RetryGroundTrail.IsEmpty());
             }
@@ -20264,16 +20272,21 @@ namespace
                     if(AimReviewAtVisiblePickupPixel(Player,*Drop)){Press(Player,EKeys::E);}
                     return true;
                 }
-                TArray<FWadCarriedObjectData> Remaining=RetryBeforeObjects;
+                if (CampaignRetry.GetEvents().IsEmpty())
+                { return Finish(&Player,TEXT("Drop recovery lost the recorded defeat.")); }
+                const NativeWadCampaignRetry::FEvent& Death = CampaignRetry.GetEvents().Last();
+                TArray<FWadCarriedObjectData> Recovered;
                 for(int32 I=0;I<Player.GetCarriedItems().Num();++I)
                 {
-                    const auto* Object=Player.GetCarriedObjectData(I);const int32 Match=Object?Remaining.Find(*Object):INDEX_NONE;
-                    if(Match==INDEX_NONE){return Finish(&Player,TEXT("drop recovery changed full object type/accessory ownership"));}
-                    Remaining.RemoveAt(Match);
+                    const auto* Object=Player.GetCarriedObjectData(I);
+                    if (!Object) { return Finish(&Player,TEXT("Missing recovered object metadata.")); }
+                    Recovered.Add(*Object);
                 }
-                if(!Remaining.IsEmpty()){return Finish(&Player,TEXT("not all original object owners were recovered; no gear may be supplied"));}
-                for(int32 I=0;I<RetryBeforeAmmo.Num();++I)
-                {if(Player.GetAmmoReserve(I)!=RetryBeforeAmmo[I]){return Finish(&Player,TEXT("drop recovery did not restore the original loose ammunition"));}}
+                FString RecoveryError;
+                if (!ValidateRecoveryObjects(Death, RetryBeforePlacements, RetryDropObjects, Recovered, RecoveryError))
+                { return Finish(&Player,*RecoveryError); }
+                for(int32 I=0;I<Death.Before.Ammo.Num();++I)
+                {if(Player.GetAmmoReserve(I)!=Death.Before.Ammo[I]){return Finish(&Player,TEXT("drop recovery did not restore the original loose ammunition"));}}
                 if(!bRetryGearRestored)
                 {
                 if(!Player.IsInventoryOpen())
@@ -20372,8 +20385,7 @@ namespace
                 RetryWorn.Reset();for(int32 I=0;I<NativeWadRules::EquipmentSlotCount;++I){RetryWorn.Add(ObjectAt(Player.GetWornSlot(I)));}
                 RetryJewelry.Reset();for(int32 I=0;I<NativeWadRules::JewelrySlotCount;++I){RetryJewelry.Add(ObjectAt(Player.GetJewelryInventorySlot(I)));}
                 RetryReady=ObjectAt(Player.GetReadySlot());RetryHand=ObjectAt(Player.GetMouseHandSlot());
-                RetryBeforeObjects.Reset();for(int32 I=0;I<Player.GetCarriedItems().Num();++I){RetryBeforeObjects.Add(ObjectAt(I));}
-                RetryBeforeAmmo.Reset();for(int32 I=0;I<7;++I){RetryBeforeAmmo.Add(Player.GetAmmoReserve(I));}
+                RetryBeforePlacements = Player.GetRecordedBagPlacements();
             }
             return true;
         }

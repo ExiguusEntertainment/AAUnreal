@@ -11,6 +11,7 @@
 #include "InputCoreTypes.h"
 #include "Json.h"
 #include "NativeWadEncounter.h"
+#include "NativeWadBagLayout.h"
 #include "NativeWadLevel.h"
 #include "NativeWadPlayer.h"
 #include "UObject/UnrealType.h"
@@ -66,6 +67,66 @@ bool FAAOriginalCampaignRetryOwnership::RunTest(const FString& Parameters)
     TestFalse(TEXT("Defeat cannot create ammunition"), ValidateDefeatOwnership(Before.Ownership, Bad, Error));
     Bad = After.Ownership; Bad.Wallet = Before.Ownership.Wallet + 1;
     TestFalse(TEXT("Defeat cannot create money"), ValidateDefeatOwnership(Before.Ownership, Bad, Error));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalCampaignRetryRowCap, "AAOriginal.WAD.Campaign.RetryRowCap",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAAOriginalCampaignRetryRowCap::RunTest(const FString&)
+{
+    using namespace NativeWadCampaignRetry;
+    NativeWadCampaignRetry::FEvent Event;
+    // L12 had six type 362 owners but only five actual drops. Give the
+    // overflow copy distinct metadata so a wrong copy cannot pass by count.
+    Event.Before.Items = {309, 362, 362, 362, 362, 362, 362, 201, 955};
+    Event.Before.Objects = {{309}, {362}, {362, 7, true}, {362}, {362, 9, true},
+                            {362}, {362}, {201}, {955}};
+    Event.Before.Ammo.Init(0, 7);
+    Event.AfterDefeat.Items = {309, 955};
+    Event.AfterDefeat.Objects = {{309}, {955}};
+    Event.AfterDefeat.Ammo.Init(0, 7);
+    TArray<FWadBagPlacement> Bag;
+    Bag.SetNum(Event.Before.Items.Num());
+    for (int32 Slot = 1; Slot <= 4; ++Slot) { Bag[Slot].Leader = 1; }
+    Bag[5].Leader = 5; // Separate stack. Slot 6 is off the page.
+    TArray<FWadCarriedObjectData> Drops{{201}, {362}, {362}, {362}, {362, 7, true}, {362}, {101}};
+    TArray<FWadCarriedObjectData> Actual = Event.Before.Objects;
+    Actual.RemoveAt(4);
+    Actual.Swap(1, 7);
+    FString Error;
+    const auto Accept = [&]() { return ValidateRecoveryObjects(Event, Bag, Drops, Actual, Error); };
+    TestTrue(TEXT("All retained and recoverable owners match across multiple rows"), Accept());
+    Actual.Add({362, 9, true});
+    TestFalse(TEXT("Destroyed overflow cannot be granted back"), Accept());
+    Actual.Pop();
+    Actual.RemoveAt(2);
+    TestFalse(TEXT("Losing a recoverable copy still fails"), Accept());
+    Actual.Add({362, 9, true});
+    TestFalse(TEXT("Substituting overflow accessory data fails"), Accept());
+    Actual.Last() = {362, 7, true};
+    Drops[4] = {362, 9, true};
+    TestFalse(TEXT("The selected accessory must have physically dropped"), Accept());
+    Drops[4] = {362, 7, true};
+    Drops.Add({362});
+    TestFalse(TEXT("An extra physical copy is rejected"), Accept());
+    Drops.Pop();
+    Drops.RemoveAt(1);
+    TestFalse(TEXT("A missing physical copy cannot be counted as overflow"), Accept());
+    Drops.Add({362});
+    Bag[4].Leader = 4;
+    TestFalse(TEXT("Three copies plus separate stacks cannot explain any lost copy"), Accept());
+    Bag[4].Leader = 1;
+    TestTrue(TEXT("The unmodified witness still passes"), Accept());
+    Actual.RemoveSingle({201});
+    TestFalse(TEXT("An uncapped weapon remains mandatory"), Accept());
+    Actual.Add({201});
+    Event.AfterDefeat = Event.Before;
+    Drops.Reset();
+    TestFalse(TEXT("Failed placement cannot excuse lost retained copies"), Accept());
+    Actual.Add({362, 9, true});
+    TestTrue(TEXT("Fully retained rows require the original owners"), Accept());
+    Bag.Pop();
+    TestFalse(TEXT("Missing placement data never qualifies"), Accept());
     return true;
 }
 
