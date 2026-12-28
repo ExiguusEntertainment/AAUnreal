@@ -50,6 +50,20 @@ The two available copies of the original inventory and store code show stacking,
 
 - [ ] **Title sequence.** On a normal cold launch, show `COMPANY`, `PRESENTS` and `BEGIN1` in order with the supplied `TITLE` music and lightning cue 3501. Check timing, skipping and transition to character selection without overlapping music. The three 320 by 200 screens and both sound effects (3501 and 6003) are present in the original archives. Keep Unreal's loading banner suppressed during automation.
 
+## Second playtest
+
+The second round covers the December 27 playtest of main after the first fixes. Use a build containing the [second follow-up](verification/2026-12-27-ClassicInterface2.md). The following items remain open for hands-on review.
+
+- [ ] Let the title finish. The illustrated Exiguus story card follows the main title for five seconds. On another start, check that skipping still goes to the roster.
+- [ ] Select Adventurer and load the preview. A character saved with no belongings should still be playable. Verify that the preview keeps the inventory empty.
+- [ ] Check the purse and Bank counts on Finances, the Inventory load and page labels, and the Ammunition counts. Check the shadows and placement against the field borders.
+- [ ] Watch the colored pixels on the starting Bank rings and on enchanted Store items over several seconds. Check that Iron Chain Mail Leggings fit inside the item box.
+- [ ] Drag the Notes scrollbar by the thumb, including with the pointer outside the track. Release it and check that moving the mouse no longer scrolls. Try a long Town Hall description or another scrollable panel too.
+- [ ] Check the original backing on unowned rune keys and behind the selected runes before and after clearing a spell.
+- [ ] At the Bank, deposit a row with the left arrow. Withdraw one coin with the right arrow. Try a smaller denomination that requires change and a larger one that exceeds the balance.
+- [ ] Open COM in single player. Select a class phrase and press Say. Try typing a message and pressing Enter. Check the voice with audio enabled and make sure typing does not enter spell runes.
+- [ ] Close a service with its X, then use the Town Hall X. Check that the roster opens and the named character retains the new balance on reload.
+
 ## Normal play
 
 - [ ] Movement and mouse look feel comfortable, including the requested vertical mouse direction. Walking, jumping, stairs and liquids behave consistently. Trees and other flat objects remain aligned with the camera when sidestepping close to them.
