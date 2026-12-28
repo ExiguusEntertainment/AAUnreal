@@ -62,3 +62,13 @@ Resume19 completed the six-map third quest, including the timed L34 crusher and 
 ```powershell
 ./scripts/verify_native_coop.ps1 -Name Resume19 -RestoreFrom Resume17 -AfterQuest 2 -EarnThrough 7 -Port 17778
 ```
+
+## Defeating Exiguus and returning from quest four
+
+Resume19 stalled with Exiguus at 602 HP when summons interrupted the Priest's attacks. The review player now presses closer during the end of the fight and still checks movement against the terrain and live return pad. A long recovery has a two-minute limit on stalled progress and a six-minute total limit. Gameplay rules are unchanged.
+
+Resume20 restored both quest-three receipts and defeated Exiguus. Both characters received 50 gold and unlocked tier 4. Return-0 recorded the Priest at 235,339 XP and 6,005 copper, the Paladin at 150,000 XP, 12,000 copper on hand and 400 in the Bank. The next supply list required 595 more copper so the party started another Andrew replay.
+
+```powershell
+./scripts/verify_native_coop.ps1 -Name Resume20 -RestoreFrom Resume19 -AfterQuest 3 -EarnThrough 7 -Port 17778
+```

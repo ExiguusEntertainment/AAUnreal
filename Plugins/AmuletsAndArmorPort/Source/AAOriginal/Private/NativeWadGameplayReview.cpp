@@ -2432,7 +2432,8 @@ namespace
         FWadCarriedObjectData RetryReady,RetryHand;
         bool bRetryGroundPath=true,bRetryRecovering=false,bRetryDeathCaptured=false;
         int32 RetryTrailIndex=0,RetryPendingPoint=0,RetryDropIndex=0;
-        double RetryRecoveryStarted=0;
+        double RetryRecoveryStarted=0,RetryTrailProgressAt=0;
+        int32 RetryFurthestTrail=0;
         bool bCampaignArrivalVerified = false;
         bool bArrivalCaptured = false;
         bool bCheckpointReview = false;
@@ -7444,7 +7445,11 @@ namespace
             // The eastern chamber has authored stairs down to the approach corridor.
             const FVector2D Location(Player.GetActorLocation());
             const FVector2D Retreat = Location + (Location - FVector2D(Target)).GetSafeNormal() * 24.0;
-            const bool bExiguusRetreat = bExiguus && Distance < 61.0 && Retreat.X > -4110 && Retreat.X < -3320
+            // Stay close enough to finish Exiguus before a fresh summon occupies the gap.
+            // All movement still passes the ground, collision and live return pad checks.
+            const bool bPressExiguus = KeepL12BossFocus && Player.GetNetMode() == NM_ListenServer
+                && Boss.GetEncounterHealth() <= 3500;
+            const bool bExiguusRetreat = bExiguus && !bPressExiguus && Distance < 61.0 && Retreat.X > -4110 && Retreat.X < -3320
                 && Retreat.Y > 3480 && Retreat.Y < 3715;
             bool bElymasRetreat = false;
             if (bElymas && Distance < 61.0)
@@ -7469,7 +7474,7 @@ namespace
             bool bNamedCasterRetreat=false;
             bool bBossSideStep=false;
             bool bBossDodgeAdvance=false;
-            if (bNamedMeleeKite&&Distance<72.0&&CombatLevel)
+            if (bNamedMeleeKite&&!bPressExiguus&&Distance<72.0&&CombatLevel)
             {
                 const auto ClearStep=[&](const FVector& Candidate)
                 {
@@ -7516,7 +7521,7 @@ namespace
             const bool bNamedDodgeAdvance = bNamedCampaign && Strafe != 0 && (Distance > 84.0||bBossDodgeAdvance);
             CombatWeapon = bUseElectricMace?234:BestReviewMeleeWeapon(Player);
             const bool bL70MeleeArcher = CampaignRoute && CampaignRoute->Map == 70 && Boss.GetSourceType() == 1014;
-            const double Reach = bRangedArcher ? 300.0 : bGargoyle || bGriffon ? 86.0 : bExiguus || bElymas ? 77.0
+            const double Reach = bRangedArcher ? 300.0 : bGargoyle || bGriffon ? 86.0 : bPressExiguus ? 43.0 : bExiguus || bElymas ? 77.0
                 : bNamedMeleeKite ? 84.0 : bL70MeleeArcher ? 54.0 : bLegionaryOrArcher || bShadow ? 74.0 : bSkeleton ? 64.0 : 54.0;
             bool bAdvance = bBossDodgeAdvance || (!bBossSideStep && !(Strafe != 0 && !bL70ArcherDodgeAdvance && !bNamedDodgeAdvance)
                 && !bBack && (Distance > Reach || bL70ArcherDodgeAdvance || bNamedDodgeAdvance));
@@ -20327,7 +20332,7 @@ namespace
             {
                 if(FVector::Dist2D(Player.GetActorLocation(),RetryGroundTrail[0])>8.0)
                 {return Finish(&Player,TEXT("normal revival did not reach the recorded ground-path entrance"));}
-                bRetryRecovering=true;RetryTrailIndex=0;RetryRecoveryStarted=Now;
+                bRetryRecovering=true;RetryTrailIndex=0;RetryRecoveryStarted=RetryTrailProgressAt=Now;RetryFurthestTrail=0;
                 RetryDoorState.Reset();RetryProgressLogAt=0;
                 RetryTrailState.Reset();bRetryEntranceRested=false;RetryConfuseAt=0;
                 bRetryGearRestored=false;
@@ -20337,9 +20342,17 @@ namespace
             }
             if(bRetryRecovering)
             {
-                if(Now-RetryRecoveryStarted>120)
+                // Give a long walk back time to finish without extending a stalled or looping recovery.
+                if (RetryTrailIndex > RetryFurthestTrail)
                 {
-                    const TCHAR* Reason=TEXT("normal breadcrumb/drop recovery exceeded two minutes");
+                    RetryFurthestTrail = RetryTrailIndex;
+                    RetryTrailProgressAt = Now;
+                }
+                if(Now-RetryTrailProgressAt>120 || Now-RetryRecoveryStarted>360)
+                {
+                    const TCHAR* Reason=Now-RetryTrailProgressAt>120
+                        ? TEXT("normal recovery made no forward trail progress in two minutes")
+                        : TEXT("normal breadcrumb/drop recovery exceeded six minutes");
                     const TActorIterator<ANativeWadLevel> Level(&Current);
                     if(Level){RecordRecoveryTrailFailure(Current,Player,**Level,Reason);}
                     return Finish(&Player,Reason);
