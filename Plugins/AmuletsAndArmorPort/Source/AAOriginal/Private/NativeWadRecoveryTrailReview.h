@@ -11,6 +11,8 @@ namespace NativeWadRecoveryTrailReview
     // Pure geometry functions shared by the runtime planner and its regressions.
     AAORIGINAL_API int32 AdvanceReached(TConstArrayView<FVector> Trail, int32 Pending,
         const FVector& Previous, const FVector& Current, bool bHavePrevious);
+    AAORIGINAL_API int32 StairApproach(TConstArrayView<FVector> Trail, int32 Pending,
+        const FVector& Position, int32 Attempt);
     AAORIGINAL_API bool ChordFollowsTrail(TConstArrayView<FVector> Trail, int32 Pending,
         int32 TargetIndex, const FVector& Current);
     AAORIGINAL_API bool SupportAllows(double Floor, double Ceiling, double PreviousFloor,
@@ -35,9 +37,12 @@ namespace NativeWadRecoveryTrailReview
         int32 NextIndex = 0;
         int32 TrailCount = INDEX_NONE;
         bool bHavePrevious = false;
+        int32 WatchedIndex=INDEX_NONE, ApproachIndex=INDEX_NONE, ApproachAttempts=0;
+        double WatchedSince=0.;
         NativeWadRecoveryCollapseReview::FState Collapse;
         FMotionObservation Motion;
-        void Reset() { BoundLevel.Reset(); PreviousPosition = FVector::ZeroVector; NextIndex = 0; TrailCount = INDEX_NONE; bHavePrevious = false; Collapse={}; Motion={}; }
+        void Reset() { BoundLevel.Reset(); PreviousPosition = FVector::ZeroVector; NextIndex = 0; TrailCount = INDEX_NONE; bHavePrevious = false;
+            WatchedIndex=ApproachIndex=INDEX_NONE; ApproachAttempts=0; WatchedSince=0.; Collapse={}; Motion={}; }
     };
     struct FPlan
     {

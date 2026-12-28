@@ -77,7 +77,9 @@ namespace NativeWadRecoveryDoorReview
         if (State.BoundLevel.Get() != &Level || Player.GetWorld() != Level.GetWorld())
         { return Stop(TEXT("Recovery door query changed its original live world.")); }
         State.LastTime = Now;
-        if (Now - State.Started > 120.0) { return Stop(TEXT("Recovery door queries exceeded the two-minute bound.")); }
+        // Bound the complete walk here as in the caller. It separately stops
+        // after two minutes without progress, and per-door attempts are capped.
+        if (Now - State.Started > 360.0) { return Stop(TEXT("Recovery door queries exceeded the six-minute walk bound.")); }
         if (Player.IsDefeated() || !Player.GetCapsuleComponent())
         { return Stop(TEXT("Recovery door query requires its actual living capsule.")); }
         if (KnownCrossed.IsEmpty()) { return Result; }

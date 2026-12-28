@@ -60,6 +60,34 @@ namespace NativeWadRecoveryTrailReview
         }
         return Pending;
     }
+    // A capsule ascending a stair can be directly under a recorded point.
+    // Turning back and forth over its XY never gets up onto the step. Take
+    // another run from a nearby, already walked point on the same straight.
+    int32 StairApproach(TConstArrayView<FVector> Trail, int32 Pending, const FVector& Position, int32 Attempt)
+    {
+        if (Pending<=0 || !Trail.IsValidIndex(Pending) || Attempt<0 || Attempt>=4 || !FinitePoint(Position))
+        { return INDEX_NONE; }
+        const FVector Lip=Trail[Pending];
+        const double Rise=Lip.Z-Position.Z;
+        if (!FinitePoint(Lip) || Rise<=Reach || Rise>12. || FVector::Dist2D(Position,Lip)>4.) { return INDEX_NONE; }
+        const double Distance=7.+3.*Attempt;
+        double Arc=0.;
+        for (int32 I=Pending-1;I>=0 && Pending-I<=32;--I)
+        {
+            if (!FinitePoint(Trail[I])) { return INDEX_NONE; }
+            Arc+=FVector::Dist(Trail[I],Trail[I+1]);
+            if (Arc>MaximumArc || FMath::Abs(Trail[I].Z-Lip.Z)>24.) { return INDEX_NONE; }
+            if (FVector::Dist2D(Trail[I],Lip)<Distance) { continue; }
+            if (Trail[I].Z>=Lip.Z || FVector::Dist2D(Trail[I],Lip)>20.) { return INDEX_NONE; }
+            for (int32 J=I+1;J<Pending;++J)
+            {
+                if (FMath::PointDistToSegment(FVector(Trail[J].X,Trail[J].Y,0),
+                    FVector(Trail[I].X,Trail[I].Y,0),FVector(Lip.X,Lip.Y,0))>Reach) { return INDEX_NONE; }
+            }
+            return I;
+        }
+        return INDEX_NONE;
+    }
     bool ChordFollowsTrail(TConstArrayView<FVector> Trail, int32 Pending,
         int32 TargetIndex, const FVector& Current)
     {
@@ -225,6 +253,48 @@ namespace NativeWadRecoveryTrailReview
             if (Player.GetWorld()->SweepSingleByChannel(Hit,Position,Target,FQuat::Identity,ECC_Pawn,Shape,Query,Response)
                 || Player.GetWorld()->OverlapBlockingTestByChannel(Target,FQuat::Identity,ECC_Pawn,Shape,Query,Response)) { continue; }
             Result.TargetIndex=Index; Result.SteeringTarget=Trail[Index]; bClearTarget=true;
+        }
+        const double Now=Player.GetWorld()->GetTimeSeconds();
+        if (State.WatchedIndex!=State.NextIndex)
+        {
+            State.WatchedIndex=State.NextIndex;
+            State.ApproachIndex=INDEX_NONE;
+            State.ApproachAttempts=0;
+            State.WatchedSince=Now;
+        }
+        if (State.ApproachIndex==INDEX_NONE && Now-State.WatchedSince>0.75 && Movement->IsMovingOnGround())
+        {
+            State.ApproachIndex=StairApproach(Trail,State.NextIndex,Position,State.ApproachAttempts);
+            if (State.ApproachIndex!=INDEX_NONE)
+            {
+                ++State.ApproachAttempts;
+                State.WatchedSince=Now;
+                UE_LOG(LogTemp,Display,TEXT("Recovery reapproaching stair %d from reached point %d, attempt %d."),
+                    State.NextIndex,State.ApproachIndex,State.ApproachAttempts);
+            }
+        }
+        if (State.ApproachIndex!=INDEX_NONE)
+        {
+            const FVector Back=Trail[State.ApproachIndex];
+            FSupport Support;
+            FHitResult Block;
+            if (Now-State.WatchedSince>0.65 || FVector::Dist2D(Position,Back)<=Reach ||
+                !SupportedPath(Level,Position,Back,Half,MaxStep,Support) ||
+                Player.GetWorld()->SweepSingleByChannel(Block,Position,FVector(Back.X,Back.Y,Position.Z),
+                    FQuat::Identity,ECC_Pawn,Shape,Query,Response))
+            {
+                State.ApproachIndex=INDEX_NONE;
+                State.WatchedSince=Now;
+            }
+            else
+            {
+                // Steering alone changes. AdvanceReached still needs the real
+                // ordered 3D crossing and the door probe stays on the pending point.
+                Result.SteeringTarget=Back;
+                Result.bBrake=FVector::DotProduct((Back-Position).GetSafeNormal2D(),Movement->Velocity.GetSafeNormal2D())<0.85;
+                Result.Reason=TEXT("Walk back along a supported approach to the pending stair.");
+                return Result;
+            }
         }
         const FVector Heading=(Result.SteeringTarget-Position).GetSafeNormal2D();
         const FVector Velocity=Movement->Velocity.GetSafeNormal2D();

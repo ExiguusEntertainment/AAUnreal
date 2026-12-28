@@ -104,3 +104,11 @@ Party21 repeated the four-player circuit with 50 ms simulated outbound lag and 2
 ./scripts/verify_native_coop.ps1 -Name Dungeon22 -Dungeon -Impaired -Port 17779
 ./scripts/verify_native_coop.ps1 -Name Resume22 -RestoreFrom Resume21 -AfterQuest 6 -EarnThrough 7 -Port 17778
 ```
+
+## Final build checks and the L22 stair
+
+Network22Full passed all 478 native tests and verified 476 inputs. Party22 repeated the four-player circuit and cold restart with packet impairment. All four characters received the L32 briefing. A separate check compared the host and guest orders and the receipts carried between the earned runs above. Both visited the same 42 maps in order, counting 30 distinct maps and four paid replays.
+
+FullCampaign22, a fresh start, exposed a problem in the automated return route. After a defeat on L22 the player oscillated just underneath recorded stair point 5,887. The controller now retries from at most four nearby points on a straight, supported approach. Progress still requires the original three-dimensional crossing. Recovery door checks use the same six-minute hard limit as the enclosing walk with two minutes allowed without forward progress. Added tests for the step, deep drops, corners and the retry bound.
+
+Both Win64 targets built again. FullCampaign23 reproduced the defeat and 13 drops at L22 point 70. It walked back from points 5,883, 5,882 and 5,881, completed the climb, retrieved the actual drops, restored the original equipment and completed the journal hand-in without a reload. The controller then completed Andrew and began earning the next supply list.

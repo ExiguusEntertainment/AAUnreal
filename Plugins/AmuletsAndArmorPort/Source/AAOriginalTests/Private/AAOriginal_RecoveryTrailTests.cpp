@@ -105,6 +105,15 @@ bool FAAOriginalRecoveryTrailProgress::RunTest(const FString& Parameters)
     const TArray<FVector> Step{{2,0,32}};
     TestEqual(TEXT("A real short grounded32-unit step is not mistaken for flight"),
         AdvanceReached(Step,0,FVector::ZeroVector,FVector(2,0,32),true),1);
+    const TArray<FVector> Stair{{0,0,0},{4,0,2},{8,0,6},{12,0,10},{16,0,16}};
+    const FVector Under(17,0,11);
+    TestEqual(TEXT("A stair retry steers toward an already reached point"),StairApproach(Stair,4,Under,0),2);
+    TestEqual(TEXT("Being under the step never consumes the pending point"),AdvanceReached(Stair,4,Under,Under,false),4);
+    TestEqual(TEXT("A real subsequent step onto the tread advances"),AdvanceReached(Stair,4,Under,Stair[4],true),5);
+    TestEqual(TEXT("A deep drop cannot request a stair retry"),StairApproach(Stair,4,FVector(16,0,-32),0),INDEX_NONE);
+    TestEqual(TEXT("Four retries exhaust the approach choices"),StairApproach(Stair,4,Under,4),INDEX_NONE);
+    const TArray<FVector> Corner{{0,0,0},{0,6,2},{4,6,4},{6,6,8}};
+    TestEqual(TEXT("The stair retry cannot cut a corner"),StairApproach(Corner,3,FVector(6,6,4),0),INDEX_NONE);
     const TArray<FVector> VerticalGap{{2,0,96}};
     TestEqual(TEXT("Large vertical discontinuity cannot consume source stairs"),
         AdvanceReached(VerticalGap,0,FVector::ZeroVector,FVector(2,0,96),true),0);
