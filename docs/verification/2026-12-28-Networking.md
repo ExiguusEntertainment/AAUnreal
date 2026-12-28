@@ -112,3 +112,17 @@ Network22Full passed all 478 native tests and verified 476 inputs. Party22 repea
 FullCampaign22, a fresh start, exposed a problem in the automated return route. After a defeat on L22 the player oscillated just underneath recorded stair point 5,887. The controller now retries from at most four nearby points on a straight, supported approach. Progress still requires the original three-dimensional crossing. Recovery door checks use the same six-minute hard limit as the enclosing walk with two minutes allowed without forward progress. Added tests for the step, deep drops, corners and the retry bound.
 
 Both Win64 targets built again. FullCampaign23 reproduced the defeat and 13 drops at L22 point 70. It walked back from points 5,883, 5,882 and 5,881, completed the climb, retrieved the actual drops, restored the original equipment and completed the journal hand-in without a reload. The controller then completed Andrew and began earning the next supply list.
+
+## Priority change and optional fresh run
+
+The optional FullCampaign23 run reached L12 on visit 24. The Priest and Paladin had completed the first three quests including two additional Andrew hand-ins. The Priest fell at point 103 in the Exiguus encounter. The run was explicitly stopped during recovery so the native suite could use the machine. The guest exit and launcher error are expected for this cancellation. This run has no uninterrupted completion receipt. The earlier successful L12 return and verified gameplay segments stand. Further automated combat tuning was set aside for human multiplayer feedback.
+
+### Performance observations for the next playtest
+
+Party22 ran on loopback with four hidden Editor game processes, a separate two-player test and forced log flushing. The host's engine-reported LoadMap duration across the 29 four-player dungeon entries had a median of 0.732 seconds and a maximum of 1.368 seconds on L12. L30 had only two members at initial entry and is excluded. These durations exclude some transition and synchronization work. The 29 arrival checks passed without timeout.
+
+Do not estimate the player's wait from log-line timestamps. For example, L64 logged 728 messages about waiting for static meshes. The timestamp gap between the start and end of LoadMap was 9.915 seconds while the engine's own timer measured 1.247 seconds. The reported review age advanced five seconds between lines stamped approximately a second apart. Measure the actual interval from requesting an exit to regaining input on both PCs with monotonic timers before drawing performance conclusions.
+
+## Final native regression
+
+Network23Full passed all 478 native tests on f8d58b3d. This includes the new assertions in AAOriginal.WAD.Campaign.RecoveryTrailReachedProgress. The iteration verifier checked all 476 consumed inputs and the Editor module hashes. The receipt remains local at `ReviewArtifacts/NativeIteration/Network23Full/Verification.json`. Both local and LAN launchers were exercised with `-Check`, including 12 IPv4 filtering cases for the LAN helper. Human sessions on separate PCs, real sound, Internet traversal and a multiplayer installer remain unverified.

@@ -31,7 +31,7 @@ For a headless original-map load, run `RunHeadlessProbe.bat` with an optional ma
 
 ## Play together
 
-To try both sides on this development PC, run [RunLocalCoop.bat](RunLocalCoop.bat). It opens two game windows with separate profiles under `Saved/LocalCoop`. Host on the left and join `127.0.0.1` on the right. Only the left window plays audio. This launcher is restricted to loopback. For separate computers, use the normal game launcher on each machine.
+To try both sides on this development PC, run [RunLocalCoop.bat](RunLocalCoop.bat). It opens two game windows with separate profiles under `Saved/LocalCoop`. Host on the left and join `127.0.0.1` on the right. Only the left window plays audio. This launcher is restricted to loopback. For separate development PCs, run [RunLanCoop.bat](RunLanCoop.bat) on each machine. The console shows the checkout revision and private IPv4 addresses. Use the host's Wi-Fi or Ethernet address for your shared network. See the [two-person playtest](docs/CooperativePlay.md#two-person-playtest).
 
 1. At the character selection screen choose **Host** with Alt+H. Enter a name, select a class and confirm. Return to the same host name to resume a party save.
 2. On another computer choose **Join** with Alt+J. Enter a different name, choose a class and use Tab to enter the host's LAN IPv4 address. The default port is UDP 7777.

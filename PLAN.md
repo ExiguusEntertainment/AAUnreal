@@ -24,6 +24,24 @@ The reserved upper palette region (indices 224 through 255) still matters for au
 
 For surface textures, keep mask sampling aligned with the original UVs, texture offsets, scrolling, animation frames and mip behavior. Keep world materials and interface art separate, preserve original files, and retain independent player/view effect state where appropriate for future multiplayer. Verify representative affected sprites and surface textures in the Editor and cooked game. The source-index census is complete. Shader asset promotion and rendered/cooked acceptance are tracked separately in the active ten-item round.
 
+## Playtesting and verification priorities
+
+| Priority | Work |
+|---|---|
+| High | Unit and regression tests, server authority and multiplayer synchronization, real gameplay defects, human multiplayer sessions |
+| Medium | Targeted campaign segments, especially changed levels, transitions and rewards |
+| Low | Uninterrupted automated campaigns and improvements to automated combat tactics |
+
+Limit work on each automated playing problem to **15 minutes total**, including retries. Log the symptom, map and evidence, preserve useful checkpoints and move on when the budget runs out. The limit does not apply to genuine gameplay bugs, incorrect state or network failures. A full automated campaign is optional for multiplayer development. Keep candidate and release evidence separate.
+
+### Multiplayer review priorities
+
+- [ ] Play with two people on separate PCs and capture each player's observations. Prioritize actual input, readability, responsiveness, interaction conflicts, reconnects and saving. Use the [LAN review guide](docs/CooperativePlay.md#two-person-playtest).
+- [ ] Make joining easier. Check address entry and failure messages with real users. Investigate LAN discovery and reconnect behavior when the host's address changes.
+- [ ] Evaluate NAT traversal and a relay fallback for Internet games, including session invitations, host consent, connection authentication and protection of reconnect credentials. Direct trusted-LAN connections are the current scope. No automatic router or firewall changes.
+- [ ] Measure host and guest frame time, peak network traffic, corrections and map arrival delays in a populated dungeon with two and four players. Recheck under latency and loss before optimizing.
+- [ ] Track fidelity and gameplay issues from both viewpoints, especially effects, sound, sprites, interface updates and transitions. Add focused regressions for confirmed defects.
+
 ## Networking and saved randomness direction
 
 User-confirmed: use server-authoritative client/server networking with a Host listen-server option and Join clients. The server owns gameplay decisions and randomness, validates requests, and replicates outcomes/state. Clients do not need synchronized random calls or lockstep simulation; keep per-player UI/visuals independent of server authority. Multiplayer implementation remains planned.
@@ -103,7 +121,7 @@ Cooperative multiplayer completion:
 17. **Network inventory and services.** Atomic pickup/drop/throw ownership, defeat drops, theft, item transfer/trading and Store/Bank/Inn interactions; prevent duplication and competing claims.
 18. **Network progression and persistence.** Implement the agreed quest/reward sharing and character/save ownership. Verify host saves, player progress, reconnects, late joins, repeatable quests and departures without duplicate rewards or lost items.
 19. **Finish each player's presentation.** Per-view sprite alignment/directional frames, private Night Vision/effects, local HUD/input/audio, and the original Communicate banner/chat. Shared actor/collision transforms must not depend on one viewer.
-20. **Verify cooperative campaigns and failure cases.** Party15 completed the four-player circuit across 30 maps with seven scripted rewards, competing pickup and shop requests, private result pages, a cold restart, 50 ms guest lag and 2% loss. See [multiplayer verification](docs/verification/2026-12-28-Networking.md). Earned co-op gameplay and hands-on LAN review remain distinct checks. Multiple clients through all seven quests/30 maps, plus latency/loss, concurrent interactions, death/recovery, transitions, late joins, disconnects and save/reload. Validate server requests and preserve single-player behavior.
+20. **Verify cooperative campaigns and failure cases.** The host Priest completed the seven quests and 30 maps in verified gameplay segments with a connected Paladin. The final saved heroes reloaded successfully. Party22 completed a separate four-player circuit with scripted objectives, competing pickups and purchases, private results, 50 ms guest lag, 2% loss and a cold restart. Dungeon22 verified guest casting and an in-level restart. See [multiplayer verification](docs/verification/2026-12-28-Networking.md). Hands-on multiplayer review remains open.
 21. **Ship the completed cooperative port.** Regression and player review, performance checks, final installer/upgrade and clean-machine verification, Host/Join documentation, tagged source and matching GitHub installer/checksums.
 
 Outside review and unavailable source assets are explicit dependencies of the relevant steps, not hidden automation successes. The HighRes PBR texture reinterpretation remains a separate optional enhancement track and does not block the faithful port. This roadmap defines the known path to completion; newly demonstrated bugs become substeps under the relevant milestone.

@@ -19,6 +19,21 @@ The leader's name identifies the host's separate `WadCoop_*.sav` campaign. Hosti
 
 Guests rejoin by the same name from the same user profile using the same endpoint. Preserve the guest's `Saved/SaveGames/WadPeer_*.id` reconnect file. It is a local bearer key for a trusted network. The server rejects a duplicate active name or a different key for a reserved name. A disconnected character remains in host memory until the next party save. Changes after the last successful save can be lost if the host process stops unexpectedly.
 
+## Two-person playtest
+
+Use two Windows development PCs with matching builds on the same trusted network. The v0.04 installer predates this branch. Run [RunLanCoop.bat](../RunLanCoop.bat) on both PCs. The console lists private addresses by network adapter and shows a Git revision if available. This identifies the checkout only. Rebuild the project after changing code. The helper starts the regular game with its normal profile. It does not open a port, change firewall rules or configure a router. Use `RunLanCoop.bat -Check` to print only the setup information.
+
+1. **Host** with Alt+H on the first PC. Choose a new name for a fresh party. Tell the second player the address on the shared network, such as `192.168.1.8:7777`. With several adapters, use the one connected to your shared Wi-Fi or Ethernet.
+2. **Join** with Alt+J on the second PC. Use a different hero name, Tab to the host address and confirm with Enter. Avoid `127.0.0.1` between computers. Type `/party` in COM, then send a message and a class saying in both directions.
+3. **Compare Town views.** Deposit a coin as the guest and check that only that player's balance changes. Have the host start the first adventure. Walk around each other and compare movement, sounds, spells and sprites.
+4. **Let the guest lead.** Have the guest operate a switch, cast a spell, fight a creature and use an exit. Try collecting the same drop together. Both screens should agree on what disappeared, who owns the item, and which map loaded.
+5. **Test recovery.** On safe ground have the host press F5 and wait for confirmation. Leave as the guest and rejoin with the same name, profile and address. Compare inventory, position and journal. Close and reopen both games, hosting with the same leader name. Check both heroes again.
+6. **Compare the quest hand-in.** Take the Journal back to Town Hall. Check each player's own result page, the ten-gold reward and the next shop tier. Rejoining should not pay a second time.
+
+For a useful report, include the checkout revision, host or guest, map, approximate time, action, expected behavior and what each player actually saw or heard. The regular launcher prints the log path under `Saved/Logs`. Keep reconnect files and party saves private. Redact addresses and player names from any logs or screenshots you share publicly.
+
+For a single PC, [RunLocalCoop.bat](../RunLocalCoop.bat) starts two loopback-only windows. Use `127.0.0.1` on the right. These profiles are separate from the normal game. Only the left window plays sound.
+
 ## Running a local check
 
 Build `UnrealAAEditor Win64 Development` first. From the repository root, run one scenario at a time with a fresh name. The scripts launch hidden, silent Editor game processes bound to loopback, each with an isolated profile under `Saved/NetworkReview`. The networking branch uses the same project and plugin assets for all peers.
