@@ -99,6 +99,7 @@ void ANativeWadPlayer::ApplyCoopState(const FWadCoopOwnerState& State,bool bForS
             if (UTexture2D* Texture=Data->JournalPageCatalog.FindRef(Id)) { Personal->JournalPages.Add(Id,Texture); }
         }
     }
+    if (!HasAuthority() && NativeLevel.IsValid()) { NativeLevel->ApplyCoopJournalPages(*Personal); }
     // Only the server's world owns the campaign. Loading a hero cannot roll it back.
     if (!HasAuthority())
     {
@@ -242,6 +243,8 @@ void ANativeWadPlayer::RegisterCoopHero(const FString& Name,int32 ClassIndex,con
             { ReviveTransform=GetActorTransform(); break; }
         }
     }
+    // Include newly created late joiners and a host loading a dungeon save.
+    if (NativeLevel.IsValid()) { NativeLevel->ApplyCoopJournalPages(*GetCoopState()); }
     CharacterName=Name;
     CharacterSlot=INDEX_NONE;
     CoopLabel=CharacterName;

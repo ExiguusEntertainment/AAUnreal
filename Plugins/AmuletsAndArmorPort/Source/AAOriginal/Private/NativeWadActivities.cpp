@@ -191,6 +191,19 @@ const FWadScriptActivity* ANativeWadLevel::FindWadActivity(int32 Activity) const
     return ImportedActivities.FindByPredicate([Activity](const FWadScriptActivity& Script) { return Script.Id == Activity; });
 }
 
+void ANativeWadLevel::ApplyCoopJournalPages(UNativeWadTravelState& Personal) const
+{
+    // Activity 0 can run before the character arrives. Reapply those grants
+    // after travel and keep the original map-local artwork on clients.
+    for (const auto& Page : ActivityJournalPages)
+    {
+        if (Page.Value && (GlobalJournalGrants.Contains(Page.Key) || Personal.JournalPages.Contains(Page.Key)))
+        {
+            Personal.JournalPages.Add(Page.Key, Page.Value.Get());
+        }
+    }
+}
+
 bool ANativeWadLevel::RunWadActivity(int32 Activity, ANativeWadPlayer* Player)
 {
     if (!HasAuthority() || (Player && !Player->IsCoopParticipant())) { return false; }
@@ -240,6 +253,14 @@ void ANativeWadLevel::RunWadScriptCommands(int32 Activity, int32 StartCommand, T
                     : Player.IsExplicitlyNull() ? UGameInstance::GetSubsystem<UNativeWadTravelState>(GetGameInstance()) : nullptr)
                 {
                     Travel->JournalPages.Add(Command.Target, Image);
+                    if (Player.IsExplicitlyNull() && GetNetMode()!=NM_Standalone)
+                    {
+                        GlobalJournalGrants.Add(Command.Target);
+                        for (TActorIterator<ANativeWadPlayer> It(GetWorld()); It; ++It)
+                        {
+                            if (It->IsCoopParticipant()) { It->GetCoopState()->JournalPages.Add(Command.Target,Image); }
+                        }
+                    }
                 }
             }
             break;

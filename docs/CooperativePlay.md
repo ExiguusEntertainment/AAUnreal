@@ -9,7 +9,7 @@ At character selection choose **Host** (Alt+H) or **Join** (Alt+J). Pick a name 
 ### What the host owns
 
 - The server runs gameplay randomness, validates actions, simulates encounters and keeps the shared world. Guests send intentions. Their local inputs, cameras, map display and interface stay local.
-- Each player has a separate character, equipment, bag, purse, Bank balance, identification, journal and notes. A new name starts with the selected class kit. No solo character or inventory is imported.
+- Each player has a separate character, equipment, bag, purse, Bank balance, identification, journal and notes. A new name starts with the selected class kit. Global script briefings such as journal page 603 on L32 are shared with each participant. No solo character or inventory is imported.
 - Ground items belong to the world until the server grants one claim. To transfer an item, drop it for the other player. Anyone in reach can claim a dropped item. Party members do not block interactions with switches, doors or pickups. Walls and enemies can still block them. There is no protected trade window.
 - An active player taking an exit moves the entire party. The party shares its quest, maps, world changes and unlocked shop tier. At a dungeon entrance, the server holds encounters, moving sectors and needs for up to 15 seconds while travelling members reconnect. A connected party member can supply the quest item. Consume it once unless the quest says to keep it. A successful return grants the listed gold and experience once per participating hero. Each returning player can page through and close their own Town Hall result. Offline characters do not earn rewards from later outings.
 
@@ -34,7 +34,7 @@ Build `UnrealAAEditor Win64 Development` first. From the repository root, run on
 ```
 
 - The pair scenario checks the Bank, reconnect, COM, movement, combat request, shared sector edits, defeat, revival, a guest holding a test quest item, rewards, and restarting the saved campaign.
-- `-Dungeon` saves inside L30 with the guest away from the entrance. It restarts both programs and checks position, the quest, personal records, a partially open door and a changed sector light without reapplying the changes.
+- `-Dungeon` checks the guest casting Pull with owned runes and saves inside L30 with the guest away from the entrance. It restarts both programs and checks position, the quest, personal records, a partially open door and a changed sector light without reapplying the changes.
 - `-Rendered` runs a pair offscreen and saves separate 960 by 600 views of each setup screen, Town Hall and the other hero in L30. The restart runs headlessly.
 - `-Three` adds a duplicate login attempt and a new character joining in L30. That player tries to buy the same potion twice before receiving the owner update, then sells it back. With `-Four`, a Knight also joins. The two late arrivals request the same ground item and the host checks for a single grant. `-Impaired` requests 50 ms outbound lag and 2% packet loss on guest drivers.
 - `-Circuit` follows the Town catalog through every campaign map. It supplies objectives to exercise ownership and return logic and calls the map transitions directly. It skips the fights and puzzles between exits.

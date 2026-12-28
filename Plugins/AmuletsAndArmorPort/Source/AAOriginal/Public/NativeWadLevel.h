@@ -418,6 +418,7 @@ public:
     int32 GetLineCount() const { return Lines.Num(); }
     int32 GetWadLineFlags(int32 Index) const { return Lines.IsValidIndex(Index) ? int32(Lines[Index].Flags) : 0; }
     uint32 GetWallGeometryRevision() const { return WallGeometryRevision; }
+    void ApplyCoopJournalPages(class UNativeWadTravelState& Personal) const;
 
     // Read the saved lower/middle/upper picture names without exposing mutable topology.
     UFUNCTION(BlueprintPure, Category="WAD|Surfaces")
@@ -522,6 +523,9 @@ private:
 
     UPROPERTY()
     TMap<int32, TObjectPtr<UTexture2D>> ActivityJournalPages;
+
+    // Only pages already granted by a world script, never the whole catalog.
+    TSet<int32> GlobalJournalGrants;
 
     UPROPERTY()
     TArray<FWadAmbientEmitter> AmbientEmitters;

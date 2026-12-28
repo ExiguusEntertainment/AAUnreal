@@ -83,3 +83,24 @@ Dungeon21 saved on L30 and restarted both processes. Both peers independently ob
 ./scripts/verify_native_coop.ps1 -Name Dungeon21 -Dungeon -Port 17779
 ./scripts/verify_native_coop.ps1 -Name Resume21 -RestoreFrom Resume20 -AfterQuest 4 -EarnThrough 7 -Port 17778
 ```
+
+## Completing an earned campaign in stages
+
+Resume21 continued from the fourth quest and its paid Andrew replay. The party completed L51, L52, L41 and L44, defeating Elymas and earning 35 gold and 200,000 XP apiece. They continued to L74, L73 and L72 for 75 gold each. Replaying Andrew again covered a 1,745 copper shortfall. The Priest had 10,505 copper before final supplies. The first L32 entry failed because restoring a character erased the briefing granted by the level's startup script.
+
+The fix retains world-granted journal entries even if the level starts before the player joins. Personal journal grants remain separate. Resume22 restored both receipts from Resume21/Return-2. Both processes verified page 603 against the original map-local texture on L32. They travelled to L71, L70, L61 and L40 and earned 100 gold and 350,000 XP each at the final Town hand-in. Both processes exited, restarted and compared the saved characters with the pre-exit receipts. Both kept 31 journal pages and reached shop tier 7.
+
+| Hero | Level | XP | Copper on hand | Bank | Inventory entries |
+|---|---:|---:|---:|---:|---:|
+| Host Priest | 8 | 879,494 | 10,255 | 0 | 44 |
+| Guest Paladin | 7 | 700,000 | 37,000 | 400 | 18 |
+
+This is a chain of earned returns from Earn15 through Resume17, Resume19, Resume20, Resume21 and Resume22. Each restored run checked both heroes before spending the next supplies. The guest joined each map and stayed at the entrance. The host played the fights and puzzles. The earlier tests stopped on the issues described above. Only Resume22 ran the final reward and two-process reload.
+
+Party21 repeated the four-player circuit with 50 ms simulated outbound lag and 2% loss and matched all four restart receipts. Dungeon22 added real guest rune entry and casting to the in-dungeon restart test under the same impairment. The guest spent 50 mana on two runes and 200 on Pull. The server saw the guest cast, the guest observed mana fall from 2,500 to 2,250, and the host's rune buffer stayed empty. The initial Shipping21 compile identified an Editor-only diagnostic. Both Win64 Development Editor and Shipping22 built successfully after guarding it.
+
+```powershell
+./scripts/verify_native_coop.ps1 -Name Party21 -Four -Circuit -Impaired -Port 17779
+./scripts/verify_native_coop.ps1 -Name Dungeon22 -Dungeon -Impaired -Port 17779
+./scripts/verify_native_coop.ps1 -Name Resume22 -RestoreFrom Resume21 -AfterQuest 6 -EarnThrough 7 -Port 17778
+```

@@ -10398,11 +10398,13 @@ namespace
                     const FVector Eye=Player.GetPawnViewLocation();
                     FHitResult Contact;
                     FCollisionQueryParams UseQuery(SCENE_QUERY_STAT(ReviewSwitchUse),true,&Player);
+#if WITH_EDITOR
                     if (bCoopHostReview && Level.GetWorld()->LineTraceSingleByChannel(Contact,Eye,Step.Target,ECC_Visibility,UseQuery)
                         && Cast<ANativeWadPlayer>(Contact.GetActor()))
                     {
                         UE_LOG(LogTemp,Display,TEXT("Party member in front of the L%d switch at step %d."),CampaignRoute->Map,NextPoint);
                     }
+#endif
                     NativeWadCoop::IgnorePartyForInteraction(Level.GetWorld(),UseQuery);
                     Level.GetWorld()->LineTraceSingleByChannel(Contact,Eye,Step.Target,ECC_Visibility,UseQuery);
                     if (DefendingUseRay(Player,Eye,NextPoint,Contact)) { return false; }

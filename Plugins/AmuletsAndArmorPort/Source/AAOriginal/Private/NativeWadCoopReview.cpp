@@ -35,6 +35,8 @@ struct FWadCoopReview
     bool bRendered=false,bFormReady=false,bDungeon=false;
     FString PendingImage;
     int32 ImageFrames=0;
+    int32 GuestManaBefore=-1;
+    double NextGuestCast=0.;
     int32 Quest=-1,Maps=0;
     int32 ShopStage=0,PotionsBefore=0;
     int64 CashBefore=0;
@@ -317,6 +319,14 @@ struct FWadCoopReview
         if (!P.IsCoopReadyForInput() || !P.GetController() || Age<0.35 || S->bDeparting || S->bLeaving) { return; }
         if (P.CharacterName!=Peer || (Town && !bReload && Quest<0 && P.CarriedItems.IsEmpty() && !bGuest) || Travel->JournalPages.Num()<23)
         { Finish(false,TEXT("wrong character, items or journal")); return; }
+        if (Stage==TEXT("L32") && !Seen(Peer+TEXT("-briefing")))
+        {
+            const auto Page=Travel->JournalPages.FindRef(603).ToSoftObjectPath();
+            if (Page!=FSoftObjectPath(TEXT("/Game/Maps/L32_Assets/Journal/T_NOTE0603.T_NOTE0603")))
+            { Finish(false,TEXT("missing map-local L32 briefing: ")+Page.ToString()); return; }
+            UE_LOG(LogTemp,Display,TEXT("WAD REVIEW %s received L32 journal page 603"),*Peer);
+            Signal(Peer+TEXT("-briefing"));
+        }
         if (bHost) { Signal(TEXT("listening")); }
         if (bReload)
         {
@@ -528,6 +538,38 @@ struct FWadCoopReview
                 P.UseReadyHand();
                 P.Use();
                 bMoved=true;
+            }
+            if (bDungeon && bGuest)
+            {
+                // Pay for the Paladin's original Pull runes. Wait for the
+                // returned owner state before casting. A normal fizzle can
+                // be retried while the character can still afford the cast.
+                if (GuestManaBefore<0)
+                {
+                    if (!P.HasRune(2) || !P.HasRune(3)) { Finish(false,TEXT("missing starting Pull runes")); return; }
+                    GuestManaBefore=P.GetMana();
+                    P.EnterRune(2);
+                    P.EnterRune(3);
+                    return;
+                }
+                if (P.GetRunes()!=TEXT("23")) { return; }
+                if (!Seen(TEXT("pull-cast")))
+                {
+                    if (Now>=NextGuestCast && P.GetMana()>200)
+                    {
+                        P.CastRejuvenate();
+                        NextGuestCast=Now+1.;
+                    }
+                    return;
+                }
+                if (P.GetMana()>GuestManaBefore-200) { return; }
+                UE_LOG(LogTemp,Display,TEXT("WAD REVIEW guest Pull confirmed mana %d to %d"),GuestManaBefore,P.GetMana());
+            }
+            if (bDungeon && bHost && Guest && Guest->GetSuccessfulCasts()>0)
+            {
+                if (Guest->GetRunes()!=TEXT("23") || P.GetSuccessfulCasts()!=0 || !P.GetRunes().IsEmpty())
+                { Finish(false,TEXT("guest spell ownership changed")); return; }
+                Signal(TEXT("pull-cast"));
             }
             if (bRendered)
             {

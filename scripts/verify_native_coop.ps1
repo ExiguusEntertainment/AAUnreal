@@ -136,6 +136,10 @@ foreach ($reload in @($false,$true)) {
                 throw "Missing packet simulation evidence for $peer"
             }
             if (!$reload -and $Three -and $peer -eq 'Scout' -and $log -notmatch 'WAD REVIEW rejected duplicate guest') { throw 'Duplicate name probe did not run' }
+            if ($Dungeon -and !$reload) {
+                if ($peer -eq 'Host' -and $log -notmatch 'Cast Pull for 200 mana') { throw 'Missing server spell proof' }
+                if ($peer -eq 'Guest' -and $log -notmatch 'WAD REVIEW guest Pull confirmed mana') { throw 'Missing guest mana proof' }
+            }
             if ($Dungeon -and $reload) {
                 if ($log -notmatch 'WAD REVIEW shared L30 authority=\d door147=72\.25 light14=173') { throw "Missing restored world for $peer" }
                 if ($peer -eq 'Host' -and $log -notmatch 'WAD REVIEW restored guest position') { throw 'Missing restored guest location' }
