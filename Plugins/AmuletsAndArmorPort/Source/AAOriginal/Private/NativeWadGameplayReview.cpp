@@ -2381,6 +2381,9 @@ namespace
         bool bNamedL22PlateRimVerified=false;
         TWeakObjectPtr<UWorld> NamedPreviousWorld;
         bool bWholeCampaign = false;
+#if WITH_EDITOR
+        bool bCoopHostReview=false;
+#endif
         double WholeCampaignTimeout=3600.0;
         bool bL22RecoveryDiagnostic = false;
         bool bL12RecoveryDiagnostic = false, bL12RecoveryIdentityChecked = false;
@@ -20466,6 +20469,24 @@ namespace
             {
                 return true;
             }
+#if WITH_EDITOR
+            if (bCoopHostReview)
+            {
+                // A joining peer loads each new world independently. Do not
+                // send input to the departing pawn or an unregistered one.
+                if (!Player->IsCoopReadyForInput() || !Current->NextURL.IsEmpty()) { return true; }
+                bool bGuest=false;
+                for (TActorIterator<ANativeWadPlayer> It(Current);It;++It)
+                { if (*It!=Player && It->IsCoopParticipant()) { bGuest=true;break; } }
+                if (!bGuest) { return true; }
+                if (auto* State=Player->GetCoopState(); State && State->Quest.bShowResult)
+                {
+                    const FString Folder=FPaths::GetPath(FPaths::GetPath(Output));
+                    if (!FPaths::FileExists(Folder/(TEXT("Guest-back-")+LexToString(State->Quest.Selected))) ||
+                        FPaths::FileExists(Folder/TEXT("done"))) { return true; }
+                }
+            }
+#endif
             if(bL12RecoveryBodyProbe){return TickL12RecoveryBody(*Current,*Player);}
             if(bNamedRiverSpawnResume)
             {
@@ -21657,6 +21678,15 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
     Review->IntegratedPreparationTarget=PreparationReviewTarget;
     if (bIntegratedPreparation && (PreparationReviewTarget!=6 || bDestructionPreparation)) { NativeWadTownLedger::Begin(*World); }
     Review->bNamedCampaign = bNamedCampaign;
+#if WITH_EDITOR
+    if (Mode==TEXT("namedcampaignchain") && World->GetNetMode()==NM_ListenServer &&
+        FParse::Param(FCommandLine::Get(),TEXT("WadCoopInputs")) && OutputPath.Contains(TEXT("/NetworkReview/")))
+    {
+        // The production Host form has already created the new Priest.
+        Review->NamedStage=6;
+        Review->bCoopHostReview=true;
+    }
+#endif
     if(bIntegratedPreparation){Review->NamedStage=6;Review->bNamedSuppliesPrepared=true;}
     if(bL30Checkpoint)
     {Review->bSlice=true;Review->bCampaign=true;Review->NamedStage=6;Review->bNamedSuppliesPrepared=true;Review->bNamedL30CheckpointResume=true;Review->bNamedL30Only=true;}

@@ -1,4 +1,5 @@
 #include "NativeWadLevel.h"
+#include "NativeWadCoop.h"
 #include "NativeWadGameplayRng.h"
 #include "Components/AudioComponent.h"
 #include "Dom/JsonObject.h"
@@ -273,6 +274,7 @@ int32 ANativeWadLevel::FindDoorFromView(const FVector& Position, const FVector& 
 void ANativeWadLevel::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    if (NativeWadCoop::WaitingForParty(GetWorld())) { return; }
     if (!HasAuthority() || GetNetMode() == NM_Client)
     {
         // Local presentation only. The host controls the script clock, collision

@@ -14,6 +14,7 @@
 #include "Misc/CommandLine.h"
 #include "Misc/App.h"
 #include "NativeWadSharedWorldReview.h"
+#include "NativeWadReview.h"
 #include "Misc/FileHelper.h"
 #include "Misc/PackageName.h"
 #include "Misc/Paths.h"
@@ -26,10 +27,15 @@ struct FWadCoopReview
     bool bHost=false,bGuest=false,bCircuit=false,bReload=false,bThree=false,bDone=false;
     bool bSubmitted=false,bDeposit=false,bRejoining=false,bChat=false,bMoved=false;
     bool bProbeName=false,bSentRevive=false,bKilled=false,bRetried=false;
+    bool bTop=false,bReturned=false;
     int32 Quest=-1,Maps=0;
     int64 LastGold=-1;
     int32 LastXP=-1;
     FString Stage;
+    int32 EarnThrough=0;
+    int32 EarnedReturns=0;
+    TArray<int32> Itinerary;
+    double NextRevive=0.;
     double Began=0,NextLog=0;
     FVector Origin=FVector::ZeroVector;
     TWeakObjectPtr<ANativeWadPlayer> Last;
@@ -38,6 +44,7 @@ struct FWadCoopReview
         const TCHAR* Line=FCommandLine::Get();
         if (!FApp::IsUnattended() || !FParse::Value(Line,TEXT("WadCoopReview="),Peer)) { bDone=true; return; }
         bHost=Peer==TEXT("Host");
+        FParse::Value(Line,TEXT("WadCoopEarnThrough="),EarnThrough);
         bGuest=Peer==TEXT("Guest");
         bThree=FParse::Param(Line,TEXT("WadCoopThree"));
         bReload=FParse::Param(Line,TEXT("WadCoopReload"));
@@ -68,6 +75,37 @@ struct FWadCoopReview
         bDone=true;
         FPlatformMisc::RequestExit(false);
     }
+    void ObserveRoute(ANativeWadPlayer& P,ANativeWadPlayer* Guest,bool bTown,double Now)
+    {
+        auto& Q=P.GetCoopState()->Quest;
+        auto* W=P.GetWorld();
+        if (!bHost && P.IsDefeated() && Now>NextRevive) { P.JumpOrRevive(); NextRevive=Now+1.; }
+        if (!bTown)
+        {
+            if (!P.NativeLevel.IsValid() || Q.Active<0) { return; }
+            const int32 Map=NativeWadTown::MapNumber(Stage);
+            const auto File=Peer+TEXT("-earned-")+LexToString(Q.Active)+TEXT("-")+Stage;
+            if (!Seen(File))
+            {
+                Itinerary.Add(Map);
+                Signal(File);
+                ++Maps;
+                UE_LOG(LogTemp,Display,TEXT("WAD REVIEW earned map %s quest=%d xp=%d"),*Stage,Q.Active,P.GetExperience());
+            }
+            return;
+        }
+        if (Itinerary.IsEmpty()) { return; }
+        if (!bHost) { Signal(Peer+TEXT("-back-")+LexToString(Q.Selected)); Itinerary.Reset(); return; }
+        if (!Q.bShowResult || !Guest || !Seen(TEXT("Guest-back-")+LexToString(Q.Selected))) { return; }
+        const auto* Data=NativeWadTown::FindContent(*W);
+        if (!Data || !Data->Quests.IsValidIndex(Q.Selected) || !Q.bSucceeded ||
+            Data->Quests[Q.Selected].Maps!=Itinerary || !P.SaveCoopCampaign())
+        { Finish(false,TEXT("earned itinerary, quest result or save mismatch"));return; }
+        ++EarnedReturns;
+        UE_LOG(LogTemp,Display,TEXT("WAD REVIEW earned return %d hostXP=%d guestXP=%d"),Q.Selected,P.GetExperience(),Guest->GetExperience());
+        Itinerary.Reset();
+        if (EarnedReturns==EarnThrough) { Signal(TEXT("done")); }
+    }
     void Tick(ANativeWadPlayer& P)
     {
         if (bDone) { return; }
@@ -86,10 +124,12 @@ struct FWadCoopReview
         }
         const double Age=Now-Began;
         const bool Town=Stage==TEXT("WadTown");
-        if (Seen(TEXT("failed")) || Age>100.) { Finish(false,TEXT("timeout or peer failed in ")+Stage); return; }
+        if (Seen(TEXT("failed")) || Age>(EarnThrough?900.:100.)) { Finish(false,TEXT("timeout or peer failed in ")+Stage); return; }
         if (Seen(TEXT("done")))
         {
             if (bHost && (!Seen(TEXT("Guest.pass")) || (bThree && !Seen(TEXT("Scout.pass"))))) { return; }
+            // Wait for real disconnects, not just the peer's final assertion.
+            if (bHost && W->GetNumPlayerControllers()>1) { return; }
             Finish(true,TEXT("session complete"));
             return;
         }
@@ -108,7 +148,7 @@ struct FWadCoopReview
         {
             UE_LOG(LogTemp,Display,TEXT("WAD REVIEW %s %s mode=%d ready=%d owner=%d count=%d quest=%d wallet=%lld bank=%lld age=%.1f %s"),
                 *Peer,*Stage,int32(P.GetNetMode()),P.bCoopReady,P.bReceivedCoopState,Count,Q.Active,Q.GetWalletCopper(),Q.BankCopper,Age,*S->Error);
-            NextLog=Now+5.;
+            NextLog=Now+(EarnThrough?30.:5.);
         }
         if (P.GetNetMode()==NM_Standalone)
         {
@@ -150,6 +190,11 @@ struct FWadCoopReview
             if (bHost && Seen(TEXT("Guest.loaded")) && (!bThree || Seen(TEXT("Scout.loaded")))) { Signal(TEXT("done")); }
             return;
         }
+        if (EarnThrough && Seen(TEXT("departed")))
+        {
+            ObserveRoute(P,Guest,Town,Now);
+            return;
+        }
         if (Town && !Seen(TEXT("departed")))
         {
             if (bGuest)
@@ -184,6 +229,13 @@ struct FWadCoopReview
                 if (Q.GetWalletCopper()!=400 || Q.BankCopper || !Travel->PlayerNotes.IsEmpty() || Guest->GetCoopState()->Quest.BankCopper!=400 || !P.SaveCoopCampaign())
                 { Finish(false,TEXT("isolated bank checkpoint")); return; }
                 Signal(TEXT("departed"));
+                if (EarnThrough)
+                {
+                    if (!StartNativeWadExtensionReview(W,Dir/TEXT("Route/Cooperative.png"),512,TEXT("namedcampaignchain")))
+                    { Finish(false,TEXT("could not start normal campaign input driver")); }
+                    else { UE_LOG(LogTemp,Display,TEXT("WAD REVIEW started normal campaign inputs")); }
+                    return;
+                }
                 Quest=0;
                 Q.Selected=Quest;
                 HUD->OpenQuest();
@@ -211,6 +263,21 @@ struct FWadCoopReview
         }
         if (!P.NativeLevel.IsValid() || Q.Active==INDEX_NONE) { return; }
         const FString At=LexToString(Q.Active)+TEXT("-")+Stage;
+        if (bHost && Stage==TEXT("L31") && !bReturned)
+        {
+            FVector2D Z;
+            if (!P.NativeLevel->GetSectorSurfaceHeights(136,Z)) { Finish(false,TEXT("missing L31 lift"));return; }
+            if ((!bTop && Z.X==188.) || (bTop && Z.X==88.))
+            {
+                const double Expected=bTop?9.:3.;
+                UE_LOG(LogTemp,Display,TEXT("WAD REVIEW L31 lift %.0f after %.3fs"),Z.X,W->GetTimeSeconds());
+                if (!FMath::IsNearlyEqual(double(W->GetTimeSeconds()),Expected,.15))
+                { Finish(false,TEXT("L31 lift clock mismatch"));return; }
+                bReturned=bTop;
+                bTop=true;
+            }
+            if (!bReturned) { return; }
+        }
         if (!NativeWadSharedWorldReview::Check(*P.NativeLevel)) { return; }
         if (bGuest && P.IsDefeated() && !bSentRevive)
         {
@@ -227,7 +294,7 @@ struct FWadCoopReview
             {
                 P.AddMovementInput(P.GetActorForwardVector(),1.f);
                 if (FVector::Dist2D(P.GetActorLocation(),Origin)<7.) { return; }
-                P.AttackPressed();
+                P.UseReadyHand();
                 P.Use();
                 bMoved=true;
             }

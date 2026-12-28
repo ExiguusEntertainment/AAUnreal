@@ -525,6 +525,7 @@ void ANativeWadGuardian::Tick(float DeltaSeconds)
 {
     if (IsHidden()) { SetSpawned(false);return; }
     Super::Tick(DeltaSeconds);
+    if (NativeWadCoop::WaitingForParty(GetWorld())) { return; }
     FacePlayer(*Sprite);
     NativeWadSpriteLighting::Apply(*Sprite,GetLookSourceType());
     if(!HasAuthority()||!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return;}

@@ -7,6 +7,7 @@
 #include "Engine/GameInstance.h"
 #include "Engine/NetDriver.h"
 #include "Engine/World.h"
+#include "GameFramework/WorldSettings.h"
 #include "EngineUtils.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/FileHelper.h"
@@ -88,6 +89,7 @@ void UNativeWadCoopSession::Initialize(FSubsystemCollectionBase& Collection)
 
 void UNativeWadCoopSession::Deinitialize()
 {
+    bLeaving=true;
     if (GEngine)
     {
         GEngine->OnNetworkFailure().RemoveAll(this);
@@ -111,6 +113,8 @@ void UNativeWadCoopSession::ClearLocal()
         State->ArrivingFromMap=0;
         State->TownGameplayRng=FWadGameplayRngState();
     }
+    Started=0.;
+    PreviousDilation.Reset();
     bDeparting=false;
     bConnecting=false;
     Leader.Reset();
@@ -287,7 +291,7 @@ void ANativeWadPlayer::RememberCoopMember(bool bTravelling)
 
 void ANativeWadPlayer::UnPossessed()
 {
-    if (HasAuthority() && GuestState && bCoopReady)
+    if (HasAuthority() && GuestState && bCoopReady && GetWorld() && !GetWorld()->bIsTearingDown && !IsEngineExitRequested())
     {
         if (auto* S=Session(this); S && !S->bDeparting && !S->bLeaving && S->Campaign)
         {
@@ -381,4 +385,28 @@ bool NativeWadCoop::Travel(ANativeWadPlayer& Player,const FString& Package)
     S->bDeparting=true;
     UE_LOG(LogTemp,Display,TEXT("WAD COOP travel %s participants=%d"),*Package,World->GetNumPlayerControllers());
     return true;
+}
+
+// Avoid free regeneration, lethal hits and advancing scripts for the first
+// peer through a map load. This is a bounded barrier, not a dependency on
+// a dropped client. New arrivals never hold up an active game.
+bool NativeWadCoop::WaitingForParty(const UWorld* World)
+{
+    if (!World || World->GetNetMode()!=NM_ListenServer) { return false; }
+    auto* S=Session(World);
+    if (!S || !S->Campaign || S->Started<=0.) { return false; }
+    if (FPlatformTime::Seconds()-S->Started<15.)
+    {
+        for (const auto& Pair:S->Campaign->Members)
+        { if (Pair.Value.bTravelling) { return true; } }
+    }
+    S->Started=0.;
+    if (S->PreviousDilation.IsSet())
+    {
+        World->GetWorldSettings()->SetTimeDilation(*S->PreviousDilation);
+        S->PreviousDilation.Reset();
+        if (S->Leader.IsValid()) { S->Leader->ShowInteractionMessage(TEXT("Adventure begins.")); }
+        UE_LOG(LogTemp,Display,TEXT("WAD COOP party arrival barrier released at %.3f"),World->GetTimeSeconds());
+    }
+    return false;
 }

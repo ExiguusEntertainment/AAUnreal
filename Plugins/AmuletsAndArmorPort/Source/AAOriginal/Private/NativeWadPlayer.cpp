@@ -96,6 +96,17 @@ void ANativeWadPlayer::BeginPlay()
     if (GetNetMode()!=NM_Standalone)
     {
         bRestoreVisitedOnTick=false;
+        if (GetNetMode()==NM_Client)
+        {
+            // Non-seamless server travel can spend several seconds waiting
+            // for the next listen map. The previous server has disconnected
+            // and cannot acknowledge any more predicted movement.
+            GetGameInstance()->OnNotifyPreClientTravel().AddWeakLambda(this,
+                [this](const FString&,ETravelType,bool bSeamless)
+                {
+                    if (!bSeamless && IsLocallyControlled()) { GetCharacterMovement()->SetComponentTickEnabled(false); }
+                });
+        }
         GetCharacterMovement()->DisableMovement();
         GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Pawn,ECR_Ignore);
         return;
@@ -488,7 +499,7 @@ void ANativeWadPlayer::Tick(float DeltaSeconds)
         TickCoop();
         if (!bCoopReady || (!HasAuthority() && !IsLocallyControlled())) { return; }
         const auto* Session=GetGameInstance()->GetSubsystem<UNativeWadCoopSession>();
-        if (Session->bDeparting || Session->bLeaving) { return; }
+        if (Session->bDeparting || Session->bLeaving || NativeWadCoop::WaitingForParty(GetWorld())) { return; }
     }
     // AddAdditiveOffset composes, it does not replace: rebuild this frame's bob/quake once.
     ViewCamera->ClearAdditiveOffset();

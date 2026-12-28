@@ -78,4 +78,7 @@ public:
     int32 Objective = 0;
     TWeakObjectPtr<ANativeWadPlayer> Leader;
     double Started = 0.;
+    TOptional<float> PreviousDilation;
 };
+
+namespace NativeWadCoop { bool WaitingForParty(const UWorld* World); }

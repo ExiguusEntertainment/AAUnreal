@@ -4,10 +4,12 @@ param(
     [ValidateRange(1024,65000)][int]$Port=17777,
     [switch]$Three,
     [switch]$Circuit,
+    [ValidateRange(0,7)][int]$EarnThrough=0,
     [switch]$Impaired,
     [string]$Editor='M:\Games\UE_5.6\Engine\Binaries\Win64\UnrealEditor-Cmd.exe'
 )
 $ErrorActionPreference='Stop'
+if ($EarnThrough -and ($Circuit -or $Three)) { throw 'The input route uses a fresh Host and Guest only.' }
 $root=Split-Path -Parent $PSScriptRoot
 $folder=(Join-Path $root "Saved/NetworkReview/$Name").Replace('\','/')
 if (Test-Path -LiteralPath $folder) { throw "Choose a new review name, preserving $folder" }
@@ -33,12 +35,20 @@ foreach ($reload in @($false,$true)) {
     try {
         foreach ($peer in $profiles) {
             $profileDir="$folder/$peer"
-            if (!$reload) { $null=New-Item -ItemType Directory -Path $profileDir }
+            if ($EarnThrough) { $profileDir+='/Loop13-Cooperative-ShippingRehearsal' }
+            if (!$reload) { $null=New-Item -ItemType Directory -Path $profileDir -Force }
             $options=@($project,'/Game/Maps/WadTown?WadSkipTitle','-game','-unattended','-nop4','-nosplash','-nosound',
                 '-NoEOS','-NoSteam','-NoLiveCoding','-nullrhi','-NoZenAutoLaunch','-ddc=InstalledNoZenLocalFallback',
                 '-FORCELOGFLUSH','-NoVSync','-MULTIHOME=127.0.0.1','-ExecCmds=t.MaxFPS 45',
                 "-UserDir=$profileDir","-abslog=$dir/$peer.log","-WadCoopReview=$peer","-WadCoopDir=$folder","-WadCoopEndpoint=127.0.0.1:$Port")
             if ($peer -eq 'Host') { $options+="-port=$Port" }
+            if ($EarnThrough -and !$reload) {
+                $options+="-WadCoopEarnThrough=$EarnThrough"
+                if ($peer -eq 'Host') {
+                    $options+=@('-WadCoopInputs','-WadReviewLogicalCampaignViewport','-WadReviewLogicalTownViewport','-WadReviewFireWand','-ResX=640','-ResY=400','-UseFixedTimeStep','-FPS=60')
+                    $options=$options -replace 't.MaxFPS 45','t.MaxFPS 60'
+                }
+            }
             if ($Three) { $options+='-WadCoopThree' }
             if ($reload) { $options+='-WadCoopReload' }
             if ($Circuit) { $options+='-WadCoopCircuit' }
@@ -47,19 +57,23 @@ foreach ($reload in @($false,$true)) {
             $running[$peer]=Start-Process -FilePath $Editor -ArgumentList $line -WorkingDirectory (Split-Path -Parent $Editor) -WindowStyle Hidden -PassThru
             Write-Host "$peer PID $($running[$peer].Id) $dir"
         }
-        $deadline=[DateTime]::UtcNow.AddSeconds($(if($Circuit -and !$reload){1800}else{240}))
+        $deadline=[DateTime]::UtcNow.AddSeconds($(if($EarnThrough -and !$reload){7200}elseif($Circuit -and !$reload){1800}else{240}))
         do {
             Start-Sleep -Seconds 1
             if ([DateTime]::UtcNow -gt $deadline -or (Test-Path -LiteralPath "$dir/failed")) { throw "Timed out or peer failed. Inspect $dir" }
+            if ($EarnThrough -and !$reload -and (Test-Path -LiteralPath "$dir/Host.log") -and
+                (Select-String -LiteralPath "$dir/Host.log" -SimpleMatch 'Native WAD port review finished' -Quiet) -and
+                !(Test-Path -LiteralPath "$dir/done")) { throw "Input driver stopped before the requested return. Inspect $dir/Host.log" }
             foreach ($peer in $profiles) {
                 if ($running[$peer].HasExited -and ($running[$peer].ExitCode -ne 0 -or !(Test-Path -LiteralPath "$dir/$peer.pass"))) {
-                    throw "$peer exited without success. Inspect $dir/$peer.log"
+                    throw "$peer exited without success (code $($running[$peer].ExitCode)). Inspect $dir/$peer.log"
                 }
             }
         } while (@($running.Values | Where-Object {!$_.HasExited}).Count)
         foreach ($peer in $profiles) {
             $log=Get-Content -LiteralPath "$dir/$peer.log" -Raw
-            $maps=if ($reload) {0} elseif($Circuit) {30} else {1}
+            $maps=if ($reload) {0} elseif($EarnThrough) { ([regex]::Matches($log,'WAD REVIEW earned map ')).Count } elseif($Circuit) {30} else {1}
+            if ($EarnThrough -and !$reload -and ($maps -lt 5 -or ($peer -eq 'Host' -and ([regex]::Matches($log,'WAD REVIEW earned return ')).Count -ne $EarnThrough))) { throw 'Missing earned return evidence' }
             if ($log -notmatch "WAD REVIEW PASS $peer maps=$maps " -or $log -match 'Fatal error:|Ensure condition failed|Assertion failed|LogNet: Error:|LogTemp: Error:') {
                 throw "Invalid $peer run. Inspect $dir/$peer.log"
             }
@@ -75,6 +89,6 @@ foreach ($reload in @($false,$true)) {
 }
 $after=@(Measure-CoopInputs)
 if (($before -join ',') -ne ($after -join ',')) { throw 'Source or modules changed during verification.' }
-[pscustomobject]@{name=$Name;peers=$profiles;reload=$true;circuit=$Circuit.IsPresent;impaired=$Impaired.IsPresent;verified=$true;utc=[datetime]::UtcNow.ToString('o')} |
+[pscustomobject]@{name=$Name;peers=$profiles;reload=$true;circuit=$Circuit.IsPresent;earnedQuests=$EarnThrough;impaired=$Impaired.IsPresent;verified=$true;utc=[datetime]::UtcNow.ToString('o')} |
     ConvertTo-Json | Set-Content -LiteralPath "$folder/result.json"
 Write-Host "Verified session and cold restart in $folder"

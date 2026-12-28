@@ -15,6 +15,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/GameSession.h"
+#include "GameFramework/WorldSettings.h"
 #include "GameFramework/GameModeBase.h"
 #include "Engine/GameInstance.h"
 #include "Engine/Texture2D.h"
@@ -197,6 +198,33 @@ void ANativeWadPlayer::RegisterCoopHero(const FString& Name,int32 ClassIndex,con
             return;
         }
     }
+    if (!bHost && NativeLevel.IsValid() && (!Entry || Entry->bTravelling || Entry->Map!=GetWorld()->GetOutermost()->GetName()))
+    {
+        // The original maps usually have a single player start. Pick an
+        // adjacent reachable standing spot, falling back to that same start
+        // in narrow passages. Party capsules never cage another player.
+        const FVector Base=GetActorLocation();
+        const auto* Capsule=GetCapsuleComponent();
+        FCollisionQueryParams IgnoreSelf(SCENE_QUERY_STAT(WadPartySpawn),false,this);
+        const FCollisionResponseParams Responses(Capsule->GetCollisionResponseToChannels());
+        for (double Offset:{90.,-90.,180.,45.,-45.,0.})
+        {
+            FVector Goal=Base+FRotator(0,GetActorRotation().Yaw+Offset,0).Vector()*32.;
+            const int32 Sector=NativeLevel->FindWadSector(FVector2D(Goal));
+            FVector2D Heights;
+            if (!NativeLevel->GetSectorSurfaceHeights(Sector,Heights) || NativeLevel->FindLevelLinkAt(FVector2D(Goal))!=INDEX_NONE) { continue; }
+            Goal.Z=NativeLevel->GetActorLocation().Z+NativeLevel->GetWalkingHeight(Sector)+CapsuleHalfHeight+2.;
+            if (FMath::Abs(Goal.Z-Base.Z)>6. || Goal.Z+CapsuleHalfHeight>NativeLevel->GetActorLocation().Z+Heights.Y) { continue; }
+            bool Free=true;
+            for (TActorIterator<ANativeWadPlayer> It(GetWorld());It;++It)
+            {
+                if (*It!=this && It->bCoopReady && FVector::Dist2D(It->GetActorLocation(),Goal)<25.) { Free=false;break; }
+            }
+            if (Free && !GetWorld()->SweepTestByChannel(Base,Goal,FQuat::Identity,Capsule->GetCollisionObjectType(),
+                Capsule->GetCollisionShape(),IgnoreSelf,Responses) && TeleportTo(Goal,GetActorRotation(),false,true))
+            { ReviveTransform=GetActorTransform(); break; }
+        }
+    }
     CharacterName=Name;
     CharacterSlot=INDEX_NONE;
     CoopLabel=CharacterName;
@@ -207,6 +235,16 @@ void ANativeWadPlayer::RegisterCoopHero(const FString& Name,int32 ClassIndex,con
     if (bHost)
     {
         S->Campaign->Members.Remove(Name.ToUpper());
+        S->Started=IsInWadTown()?0.:FPlatformTime::Seconds();
+        if (NativeWadCoop::WaitingForParty(GetWorld()))
+        {
+            // Keep the engine's game-time timers in step with the held
+            // sector/creature simulation. Login and the timeout use real time.
+            auto* Settings=GetWorld()->GetWorldSettings();
+            S->PreviousDilation=Settings->TimeDilation;
+            Settings->SetTimeDilation(0.f);
+            ShowInteractionMessage(TEXT("Waiting for the party..."));
+        }
         if (IsInWadTown())
         {
             CompleteTownArrival();
@@ -317,6 +355,7 @@ bool ANativeWadPlayer::AllowCoopCommand()
 {
     const auto* S=GetGameInstance()->GetSubsystem<UNativeWadCoopSession>();
     if (!HasAuthority() || !bCoopReady || !GetController() || !S->Campaign || S->bDeparting || S->bLeaving) { return false; }
+    if (NativeWadCoop::WaitingForParty(GetWorld())) { return false; }
     const double Now=GetWorld()->GetRealTimeSeconds();
     if (Now-CoopWindow>=1.) { CoopWindow=Now; CoopCommands=0; }
     return ++CoopCommands<=48;
@@ -336,7 +375,7 @@ void ANativeWadPlayer::ServerCoopAction_Implementation(EWadCoopCommand Command,i
     case EWadCoopCommand::Use:
         if (!IsInWadTown() && Now>=NextCoopUse) { NextCoopUse=Now+0.08; Use(); }
         break;
-    case EWadCoopCommand::Attack: if (!IsInWadTown()) { AttackPressed(); } break;
+    case EWadCoopCommand::Attack: if (!IsInWadTown()) { UseReadyHand(); } break;
     case EWadCoopCommand::Rune: if (Value>=1 && Value<=9) { EnterRune(Value); } break;
     case EWadCoopCommand::Clear: RuneBackspace(); break;
     case EWadCoopCommand::Cast:

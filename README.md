@@ -10,7 +10,7 @@ The Windows v0.04 preview candidate passed automated single-player campaigns for
 - Working and verified slices cover movement, combat, spells, creatures, equipment, inventory and item use, authored doors and lifts, quest rewards, banking, and saved checkpoints. Coverage varies by feature and map; see the plan for the exact checks and open issues.
 - Music is available across all 30 maps, with source audio playing on verified routes. HUD, ambient and scripted audio, lighting, and visual parity still need review along the full campaign.
 - On [v0.04 RC33](docs/verification/2026-12-27-RC33.md), a Priest and a Paladin each completed all seven quests and 30 maps from separate empty profiles on the same Shipping build. Each final save passed a cold restart. An isolated installer test also verified Mage creation, saving, restarting and uninstalling.
-- Multiplayer is part of the overall goal. It is planned, and player-specific progression and shared world state should be considered as systems evolve.
+- This branch adds experimental [cooperative play](docs/CooperativePlay.md) for a player-hosted game on a trusted LAN. Use the same Networking build on each machine. The v0.04 installer predates multiplayer.
 
 The roadmap and current completion evidence live in [`PLAN.md`](PLAN.md) and [`LOG.md`](LOG.md). The plan is organized around playable loops, with remaining feature gaps and outside reviews listed there.
 
@@ -28,6 +28,17 @@ The project targets Unreal Engine 5.6 (`UnrealAA.uproject`). Open that file with
 On the current development machine, double-click [`RunGame.bat`](RunGame.bat) to launch the visible WadTown game window. The launcher starts or reuses the project's local Zen cache and uses project-local shader storage to avoid known machine-specific startup issues. Its engine path currently points to `M:\Games\UE_5.6`; update `scripts/run_game.ps1` if your Engine 5.6 installation is elsewhere.
 
 For a headless original-map load, run `RunHeadlessProbe.bat` with an optional map path, map name, and timeout. `AutoTest.bat` runs the L30 WAD automation group. These scripts also use the current machine's UE 5.6 installation path.
+
+## Play together
+
+To try both sides on this development PC, run [RunLocalCoop.bat](RunLocalCoop.bat). It opens two game windows with separate profiles under `Saved/LocalCoop`. Host on the left and join `127.0.0.1` on the right. Only the left window plays audio. This launcher is restricted to loopback. For separate computers, use the normal game launcher on each machine.
+
+1. At the character selection screen choose **Host** with Alt+H. Enter a name, select a class and confirm. Return to the same host name to resume a party save.
+2. On another computer choose **Join** with Alt+J. Enter a different name, choose a class and use Tab to enter the host's LAN IPv4 address. The default port is UDP 7777.
+3. The host starts an adventure at Town Hall. The party travels together when a player takes an exit. Type `/party` in COM to check who is connected.
+4. The host can save on safe ground with F5. Use Alt+N in Town or Escape in a dungeon to leave. Keep the original guest profile and use the same address and character name when reconnecting.
+
+For profile locations, ownership rules, test coverage and limitations see [cooperative play](docs/CooperativePlay.md).
 
 ## Repository layout
 
