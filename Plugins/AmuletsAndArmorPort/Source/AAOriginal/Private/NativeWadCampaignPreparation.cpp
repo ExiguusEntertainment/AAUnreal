@@ -144,6 +144,14 @@ namespace NativeWadCampaignPreparation
             }
             const double S=FMath::Min(W/320.0,H/200.0);HUD.ClickAction((FVector2D(W,H)-FVector2D(320,200)*S)*0.5+Point*S);return true;
         }
+        // Town Hall shares the service close button's coordinates. Clicking
+        // there with no service open leaves the character or the whole party.
+        bool SelectService(ANativeWadTownHUD& HUD,APlayerController& PC,FVector2D Button)
+        {
+            if (bServiceOpen && !Click(HUD,PC,{200,9})) { return false; }
+            bServiceOpen=Click(HUD,PC,Button);
+            return bServiceOpen;
+        }
         void Enter(APlayerController& PC)
         {PC.InputKey(FInputKeyEventArgs(nullptr,IPlatformInputDeviceMapper::Get().GetDefaultInputDevice(),EKeys::Enter,IE_Pressed,FPlatformTime::Cycles64()));Pulsed=EKeys::Enter;PulsedController=&PC;}
         bool Invariant(const ANativeWadPlayer& P,const UNativeWadTravelState& T,FString& Error)
@@ -189,9 +197,19 @@ namespace NativeWadCampaignPreparation
             if(StorePage>=FWadBagLayout::SourcePages){Error=TEXT("held object does not fit the five original bags");return false;}
             if(P.GetBagPage()!=StorePage)
             {if(!Click(HUD,PC,P.GetBagPage()<StorePage?FVector2D(281,132):FVector2D(271,132))){Error=TEXT("normal bag page control unavailable");}return false;}
+            // The held bitmap can extend into another occupied cell even
+            // when the point under the cursor is empty. Check the real
+            // placement rule on a copy, then use the normal HUD click.
+            auto Items=P.GetBagItems();
+            if (!Items.IsValidIndex(StowingSlot)) { Error=TEXT("missing held item"); return false; }
+            Items[StowingSlot].bOffPage=false;
             for(int32 N=0;N<8&&StoreCell<48;++N,++StoreCell)
             {
-                const FVector2D Point(213+(StoreCell%6)*17+8,16+(StoreCell/6)*14+7);if(P.BagItemAt(StorePage,Point)!=INDEX_NONE){continue;}
+                const FVector2D Point(213+(StoreCell%6)*17+8,16+(StoreCell/6)*14+7);
+                const FIntPoint Anchor=FWadBagLayout::Anchor(Point,{213,16},Items[StowingSlot].Bitmap);
+                auto Preview=P.GetBagLayout();
+                int32 Displaced=INDEX_NONE;
+                if (!Preview.Place(StowingSlot,StorePage,Anchor,Items,&Displaced) || Displaced!=INDEX_NONE) { continue; }
                 if(!Click(HUD,PC,Point)){Error=TEXT("normal Store bag placement input unavailable");return false;}
                 if(P.GetMouseHandSlot()==INDEX_NONE)
                 {
@@ -247,7 +265,7 @@ namespace NativeWadCampaignPreparation
                 if(T->Quest.bShowResult){Enter(*PC);return Result;}
                 Phase=Mouse==INDEX_NONE?EPhase::Assess:EPhase::OpenStow;return Result;
             case EPhase::OpenStow:
-                if(!Click(*HUD,*PC,{200,9})||!Click(*HUD,*PC,{122,24})){return Stop(TEXT("original Store input unavailable"));}bServiceOpen=true;Phase=EPhase::StowHeld;return Result;
+                if(!SelectService(*HUD,*PC,{122,24})){return Stop(TEXT("original Store input unavailable"));}Phase=EPhase::StowHeld;return Result;
             case EPhase::StowHeld:
             case EPhase::StowPurchase:
                 if(Stow(P,*HUD,*PC,Error)){Phase=EPhase::Assess;}else if(!Error.IsEmpty()){return Stop(Error);}return Result;
@@ -270,7 +288,7 @@ namespace NativeWadCampaignPreparation
                 Phase=EPhase::OpenStore;return Result;
             }
             case EPhase::OpenBank:
-                if(!Click(*HUD,*PC,{200,9})||!Click(*HUD,*PC,{168,24})){return Stop(TEXT("original Bank input unavailable"));}bServiceOpen=true;Phase=EPhase::Withdraw;return Result;
+                if(!SelectService(*HUD,*PC,{168,24})){return Stop(TEXT("original Bank input unavailable"));}Phase=EPhase::Withdraw;return Result;
             case EPhase::Withdraw:
             {
                 constexpr int64 Coins[]={1000,100,10,1};const int32 Row=WithdrawalRow(Wallet,Bank,Basket.CostCopper);
@@ -282,7 +300,7 @@ namespace NativeWadCampaignPreparation
             case EPhase::CloseBank:
                 if(!Click(*HUD,*PC,{200,9})){return Stop(TEXT("original Bank close unavailable"));}bServiceOpen=false;Phase=EPhase::Assess;return Result;
             case EPhase::OpenStore:
-                if(!Click(*HUD,*PC,{200,9})||!Click(*HUD,*PC,{122,24})){return Stop(TEXT("original Store input unavailable"));}bServiceOpen=true;Phase=EPhase::Buy;return Result;
+                if(!SelectService(*HUD,*PC,{122,24})){return Stop(TEXT("original Store input unavailable"));}Phase=EPhase::Buy;return Result;
             case EPhase::Buy:
             {
                 if(Basket.Missing.IsEmpty()){Phase=EPhase::Assess;return Result;}const auto Need=Basket.Missing[0];const int32 Page=HUD->ServiceStockItemPage(Need.Type);

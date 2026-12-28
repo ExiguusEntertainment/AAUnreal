@@ -16,6 +16,8 @@ struct FWadCoopOwnerState
     UPROPERTY() int32 Active = INDEX_NONE;
     UPROPERTY() int32 Selected = 0;
     UPROPERTY() int32 Tier = 0;
+    UPROPERTY() int32 ResultQuest = INDEX_NONE;
+    UPROPERTY() bool bSucceeded = false;
     UPROPERTY() TArray<int32> Pages;
     UPROPERTY() TArray<int32> Identified;
     UPROPERTY() TArray<int32> Resume;
@@ -25,6 +27,7 @@ struct FWadCoopOwnerState
     {
         return Options == Other.Options && Runes == Other.Runes && Wallet == Other.Wallet
             && Bank == Other.Bank && Active == Other.Active && Selected == Other.Selected
+            && ResultQuest == Other.ResultQuest && bSucceeded == Other.bSucceeded
             && Tier == Other.Tier && Pages == Other.Pages && Identified == Other.Identified
             && Resume == Other.Resume && Notes == Other.Notes;
     }

@@ -25,3 +25,18 @@ Earn11 played the first adventure from fresh profiles through the journal pickup
 ## Native regression suite
 
 Network12Full passed 478 of 478 tests with zero failures in about 169 seconds including input verification. The test runner verified the source and module snapshot, all 476 consumed inputs, the class matrix and test results. Local details are in `ReviewArtifacts/NativeIteration/Network12Full/Verification.json`.
+
+## Four players with competing requests
+
+Network15 passed the Win64 Editor and Shipping builds. The four-process `Party15` run passed in approximately 335 seconds including the cold restart. Its input hashes, logs and receipts are under `Saved/NetworkReview/Party15/`. The full native suite above is the earlier Network12 run.
+
+```powershell
+./scripts/verify_native_coop.ps1 -Name Party15 -Four -Impaired -Circuit -Port 17779
+```
+
+- Two players joined in L30 after the Host and Guest. The server rejected a duplicate name. The two late arrivals sent separate requests for one replicated potion. The server observed both requests, removal of the world object and exactly one extra potion between them.
+- The Scout sent two purchase requests before the next owner update. The Store granted one potion for 300 copper. Resale returned 100 copper. The Paladin's 400 copper stayed in the Bank.
+- Each of the four players logged 30 maps. Each guest opened and dismissed seven personal results. No arrival timed out. All four characters matched their pre-exit receipts on a new connection to the restarted host.
+- Everyone ended at level 7 with 700,000 XP and shop tier 7. The host and Knight each held 29,400 copper. The Paladin held 29,000 plus 400 at the Bank. The Scout held 29,200 after the trades.
+
+The campaign circuit still supplies quest items and requests exits. In the separate input-driven checks, Resume15 and Resume15B validated both earned heroes from Earn11, bought supplies, completed L25 and stopped at L20's closed sector 117. The next task is to investigate the unsuccessful use input.

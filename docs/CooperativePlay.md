@@ -11,7 +11,7 @@ At character selection choose **Host** (Alt+H) or **Join** (Alt+J). Pick a name 
 - The server runs gameplay randomness, validates actions, simulates encounters and keeps the shared world. Guests send intentions. Their local inputs, cameras, map display and interface stay local.
 - Each player has a separate character, equipment, bag, purse, Bank balance, identification, journal and notes. A new name starts with the selected class kit. No solo character or inventory is imported.
 - Ground items belong to the world until the server grants one claim. To transfer an item, drop it for the other player. Anyone in reach can claim a dropped item. There is no protected trade window.
-- An active player taking an exit moves the entire party. The party shares its quest, maps, world changes and unlocked shop tier. At a dungeon entrance, the server holds encounters, moving sectors and needs for up to 15 seconds while travelling members reconnect. A connected party member can supply the quest item. Consume it once unless the quest says to keep it. A successful return grants the listed gold and experience once per participating hero. Offline characters do not earn rewards from later outings.
+- An active player taking an exit moves the entire party. The party shares its quest, maps, world changes and unlocked shop tier. At a dungeon entrance, the server holds encounters, moving sectors and needs for up to 15 seconds while travelling members reconnect. A connected party member can supply the quest item. Consume it once unless the quest says to keep it. A successful return grants the listed gold and experience once per participating hero. Each returning player can page through and close their own Town Hall result. Offline characters do not earn rewards from later outings.
 
 ### Saves and reconnects
 
@@ -27,13 +27,15 @@ Build `UnrealAAEditor Win64 Development` first. From the repository root, run on
 ./scripts/verify_native_coop.ps1 -Name Pair01
 ./scripts/verify_native_coop.ps1 -Name Latency01 -Three -Impaired
 ./scripts/verify_native_coop.ps1 -Name Circuit01 -Three -Circuit
+./scripts/verify_native_coop.ps1 -Name FullParty01 -Four -Circuit -Impaired
 ./scripts/verify_native_coop.ps1 -Name Gameplay01 -EarnThrough 1
 ```
 
 - The pair scenario checks the Bank, reconnect, COM, movement, combat request, shared sector edits, defeat, revival, a guest holding a test quest item, rewards, and restarting the saved campaign.
-- `-Three` adds a duplicate login attempt and a new character joining in L30. `-Impaired` requests 50 ms outbound lag and 2% packet loss on guest drivers.
+- `-Three` adds a duplicate login attempt and a new character joining in L30. That player tries to buy the same potion twice before receiving the owner update, then sells it back. With `-Four`, a Knight also joins. The two late arrivals request the same ground item and the host checks for a single grant. `-Impaired` requests 50 ms outbound lag and 2% packet loss on guest drivers.
 - `-Circuit` follows the Town catalog through every campaign map. It supplies objectives to exercise ownership and return logic and calls the map transitions directly. It skips the fights and puzzles between exits.
-- `-EarnThrough 1` instead uses normal Host gameplay inputs for the first adventure, with a connected guest at each entrance. This is separate from the network circuit. Input tests do not establish rendered or audio quality.
+- `-EarnThrough 1` instead uses normal Host gameplay inputs for the first adventure, with a connected guest at each entrance. This is separate from the network circuit. Use `-EarnThrough 7` for all seven quests. The guest stays near the entrance, so this exercises one active route with a connected companion. Input tests do not establish rendered or audio quality.
+- A successful hand-in stores a copy of the host save and both character receipts in `Return-0`, `Return-1` and subsequent folders. To resume from a completed quest on the same loopback port, use a new run name with `-RestoreFrom EarlierRun -AfterQuest 1 -EarnThrough 2`. This example replays the second quest from the saved first return. The script verifies both restored receipts before starting. Resumed runs are separate evidence from an uninterrupted fresh start. Keep the local profiles private as they include guest reconnect keys.
 
 ## Acceptance
 

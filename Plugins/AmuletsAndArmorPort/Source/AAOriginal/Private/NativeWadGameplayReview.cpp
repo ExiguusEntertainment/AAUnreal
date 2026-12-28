@@ -2383,6 +2383,18 @@ namespace
         bool bWholeCampaign = false;
 #if WITH_EDITOR
         bool bCoopHostReview=false;
+        int32 CoopReturns=0;
+        TWeakObjectPtr<UWorld> CoopValidatedTown;
+        // Keep the normal destination, item, reward and save assertions in
+        // this driver. Only release the party once they have all passed.
+        bool ReachedCoopGoal(int32 Quest) const
+        {
+            int32 Target=0;
+            if (!bCoopHostReview || !FParse::Value(FCommandLine::Get(),TEXT("WadCoopEarnThrough="),Target) || Target!=Quest+1)
+            { return false; }
+            const FString Folder=FPaths::GetPath(FPaths::GetPath(Output));
+            return FFileHelper::SaveStringToFile(TEXT("ok"),*(Folder/TEXT("done")));
+        }
 #endif
         double WholeCampaignTimeout=3600.0;
         bool bL22RecoveryDiagnostic = false;
@@ -2412,6 +2424,8 @@ namespace
         TSet<TWeakObjectPtr<ANativeWadPickup>> RetryKnownDrops;
         TArray<TWeakObjectPtr<ANativeWadPickup>> RetryDrops;
         TMap<TWeakObjectPtr<ANativeWadPickup>,double> RetryLootNextUse;
+        TWeakObjectPtr<ANativeWadPickup> AimingRecoveryDrop;
+        double RecoveryAimStarted=0.;
         TArray<FWadCarriedObjectData> RetryWorn,RetryJewelry;
         TArray<FWadBagPlacement> RetryBeforePlacements;
         TArray<FWadCarriedObjectData> RetryDropObjects;
@@ -4648,7 +4662,15 @@ namespace
                 if (bNamedCampaign)
                 {
                     const bool bPaladin=FParse::Param(FCommandLine::Get(),TEXT("WadReviewPaladin"));
-                    if (Player.GetCharacterName()!=(bPaladin?TEXT("Campaign Paladin"):TEXT("Loop9 Priest?")) || Player.GetCharacterSlot()!=0
+                    bool bExpectedHero=Player.GetCharacterName()==(bPaladin?TEXT("Campaign Paladin"):TEXT("Loop9 Priest?")) && Player.GetCharacterSlot()==0;
+#if WITH_EDITOR
+                    if (bCoopHostReview)
+                    {
+                        bExpectedHero=Player.GetNetMode()==NM_ListenServer && Player.IsLocallyControlled()
+                            && Player.GetCharacterName()==TEXT("Host") && Player.GetCharacterSlot()==INDEX_NONE;
+                    }
+#endif
+                    if (!bExpectedHero
                         || Player.GetCharacterClass()!=(bPaladin?NativeWadRules::PaladinClass:NativeWadRules::PriestClass) || Player.GetCharacterLevel()<2 || Player.GetExperience()<NativeWadRules::FirstLevelThreshold
                         || !SavedNamedFirstQuestMaps(Travel)
                         || !Player.SaveWadCheckpoint()) { return Finish(&Player,TEXT("new named character did not earn and save advancement through the real first quest")); }
@@ -4660,6 +4682,9 @@ namespace
                 UE_LOG(LogTemp, Display, TEXT("Completed the original L22 spawn-to-town route, turned in the journal for ten gold, and saved the original town result."));
                 if (bWholeCampaign)
                 {
+#if WITH_EDITOR
+                    if (ReachedCoopGoal(0)) { return true; }
+#endif
                     CampaignLaunch = &CampaignQuests[0];
                     TownReview = ETownReview::None;
                     bFreshCampaign = false;
@@ -11084,6 +11109,9 @@ namespace
                     }
                     UE_LOG(LogTemp, Display, TEXT("Verified campaign quest %d turn-in: %d gold, %d experience."),
                         Reward->Quest, Reward->Gold, Reward->Experience);
+#if WITH_EDITOR
+                    if (ReachedCoopGoal(Reward->Quest)) { return true; }
+#endif
                     if (bIntegratedPreparationReview && Reward->Quest==6
                         && (IntegratedPreparationTarget==5 || (IntegratedPreparationTarget==6 && !bFundingPreparationOnlyReview)))
                     {
@@ -20257,9 +20285,27 @@ namespace
                 if(NearbyDrop&&!NativeDescentAir&&!MotionRejected)
                 {
                     Stop(Player);
-                    if(!AimReviewAtVisiblePickupPixel(Player,*NearbyDrop)){return true;}
+                    // A pile can hide the next drop behind the one just
+                    // attempted. Do not pin movement forever at the same
+                    // step while alternating two overlapping silhouettes.
+                    const double AimTime=Current.GetTimeSeconds();
+                    if (AimingRecoveryDrop.Get()!=NearbyDrop)
+                    {
+                        AimingRecoveryDrop=NearbyDrop;
+                        RecoveryAimStarted=AimTime;
+                    }
+                    if(!AimReviewAtVisiblePickupPixel(Player,*NearbyDrop))
+                    {
+                        if (AimTime-RecoveryAimStarted>0.25 && RetryTrailIndex<RetryGroundTrail.Num())
+                        {
+                            RetryLootNextUse.Add(NearbyDrop,AimTime+1.);
+                            AimingRecoveryDrop.Reset();
+                        }
+                        return true;
+                    }
+                    AimingRecoveryDrop.Reset();
                     Press(Player,EKeys::E);
-                    RetryLootNextUse.Add(NearbyDrop,Current.GetTimeSeconds()+0.75);
+                    RetryLootNextUse.Add(NearbyDrop,AimTime+0.75);
                     UE_LOG(LogTemp,Display,TEXT("Recovery requests normal E for actual nearby drop %s at %.1f units; breadcrumb %d/%d and original route point %d unchanged."),
                         *NearbyDrop->GetActorNameOrLabel(),FMath::Sqrt(NearestDrop),RetryTrailIndex,RetryGroundTrail.Num(),NextPoint);
                     return true;
@@ -20479,11 +20525,13 @@ namespace
                 for (TActorIterator<ANativeWadPlayer> It(Current);It;++It)
                 { if (*It!=Player && It->IsCoopParticipant()) { bGuest=true;break; } }
                 if (!bGuest) { return true; }
-                if (auto* State=Player->GetCoopState(); State && State->Quest.bShowResult)
+                const FString Folder=FPaths::GetPath(FPaths::GetPath(Output));
+                if (FPaths::FileExists(Folder/TEXT("done"))) { return true; }
+                if (auto* State=Player->GetCoopState(); State && State->Quest.bShowResult && CoopValidatedTown.Get()!=Current)
                 {
-                    const FString Folder=FPaths::GetPath(FPaths::GetPath(Output));
-                    if (!FPaths::FileExists(Folder/(TEXT("Guest-back-")+LexToString(State->Quest.Selected))) ||
-                        FPaths::FileExists(Folder/TEXT("done"))) { return true; }
+                    if (!FPaths::FileExists(Folder/(TEXT("Host-back-")+LexToString(CoopReturns)))) { return true; }
+                    CoopValidatedTown=Current;
+                    ++CoopReturns;
                 }
             }
 #endif
@@ -21685,6 +21733,22 @@ bool StartNativeWadExtensionReview(UWorld* World, const FString& OutputPath, int
         // The production Host form has already created the new Priest.
         Review->NamedStage=6;
         Review->bCoopHostReview=true;
+        Review->WholeCampaignTimeout=10800.0;
+        int32 Completed=0;
+        if (FParse::Value(FCommandLine::Get(),TEXT("WadCoopAfterQuest="),Completed))
+        {
+            auto* Leader=Cast<ANativeWadPlayer>(World->GetFirstPlayerController()->GetPawn());
+            if (Completed<1 || Completed>UE_ARRAY_COUNT(CampaignQuests) || !Leader || !Leader->HasRestoredWadCheckpoint() ||
+                !Leader->GetCoopState() || Leader->GetCoopState()->Quest.Active!=INDEX_NONE ||
+                Leader->GetCoopState()->Quest.ShopTier!=Completed) { return false; }
+            Review->CampaignLaunch=&CampaignQuests[Completed-1];
+            Review->TownReview=ETownReview::None;
+            Review->bFreshCampaign=false;
+            Review->bNamedSuppliesPrepared=true;
+            Review->CoopValidatedTown=World;
+            Review->BeginCampaignMap(*World,*Leader);
+            UE_LOG(LogTemp,Display,TEXT("WAD REVIEW continuing from verified cooperative Town return %d"),Completed);
+        }
     }
 #endif
     if(bIntegratedPreparation){Review->NamedStage=6;Review->bNamedSuppliesPrepared=true;}

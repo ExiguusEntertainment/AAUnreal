@@ -62,6 +62,11 @@ FWadCoopOwnerState ANativeWadPlayer::CaptureCoopState(bool bForSave) const
     Result.Active=Shared.Active;
     Result.Selected=Shared.Selected;
     Result.Tier=Shared.ShopTier;
+    if (GuestState && !bForSave && IsInWadTown())
+    {
+        Result.ResultQuest=Personal->Quest.ResultQuest;
+        Result.bSucceeded=Personal->Quest.bSucceeded;
+    }
     for (const auto& Pair:Shared.ResumeMaps) { Result.Resume.Add(Pair.Key); Result.Resume.Add(Pair.Value); }
     return Result;
 }
@@ -101,6 +106,14 @@ void ANativeWadPlayer::ApplyCoopState(const FWadCoopOwnerState& State,bool bForS
         Q.Active=State.Active;
         Q.Selected=State.Selected;
         Q.ShopTier=State.Tier;
+        if (!bReceivedCoopState)
+        {
+            // Each reader owns their page and dismissal. A new balance or
+            // equipment update must never reopen a dismissed result.
+            Q.ResultQuest=State.ResultQuest;
+            Q.bSucceeded=State.bSucceeded;
+            Q.bShowResult=IsInWadTown() && Q.ResultQuest!=INDEX_NONE;
+        }
         Q.ResumeMaps.Reset();
         for (int32 I=1;I<State.Resume.Num();I+=2) { Q.ResumeMaps.Add(State.Resume[I-1],State.Resume[I]); }
     }
@@ -257,9 +270,18 @@ void ANativeWadPlayer::RegisterCoopHero(const FString& Name,int32 ClassIndex,con
     }
     else
     {
-        GuestState->Quest.ShopTier=GetGameInstance()->GetSubsystem<UNativeWadTravelState>()->Quest.ShopTier;
+        const auto& Shared=GetGameInstance()->GetSubsystem<UNativeWadTravelState>()->Quest;
+        GuestState->Quest.ShopTier=Shared.ShopTier;
         if (Entry)
         {
+            // AwardParty clears the travel bit on success. A failed outing
+            // has no pending award and still carries its travel bit.
+            if (IsInWadTown() && Entry->State.Active==Shared.ResultQuest &&
+                (Entry->bTravelling || Entry->PendingGold>0 || Entry->PendingXP>0))
+            {
+                GuestState->Quest.ResultQuest=Shared.ResultQuest;
+                GuestState->Quest.bSucceeded=Shared.bSucceeded;
+            }
             CoopQuestReward(Entry->PendingGold,Entry->PendingXP);
             Entry->PendingGold=Entry->PendingXP=0;
         }

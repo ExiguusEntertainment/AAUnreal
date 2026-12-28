@@ -237,7 +237,7 @@ bool ValidateJson(const FJsonObject& Proof,FString& Error)
             const auto ExpectedSlot=[&](int64 Slot){return Sell?(Slot==Selection?int64(INDEX_NONE):Slot>Selection?Slot-1:Slot):Slot;};
             if(A.GetNumberField(TEXT("ready"))!=ExpectedSlot(int64(B.GetNumberField(TEXT("ready"))))
                 ||A.GetNumberField(TEXT("hand"))!=(Buy?OldObjects.Num():ExpectedSlot(int64(B.GetNumberField(TEXT("hand")))))
-                ||(Buy&&B.GetNumberField(TEXT("hand"))!=INDEX_NONE))
+                ||(Buy&&B.GetNumberField(TEXT("hand"))!=double(INDEX_NONE)))
             {return Fail(TEXT("trade corrupted ready or mouse-hand ownership"));}
             for(const TCHAR* Key:{TEXT("worn"),TEXT("jewelry")})
             {

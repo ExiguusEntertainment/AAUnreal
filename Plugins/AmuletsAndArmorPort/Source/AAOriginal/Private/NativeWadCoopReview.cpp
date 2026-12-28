@@ -17,6 +17,7 @@
 #include "NativeWadReview.h"
 #include "NativeWadLogicalCampaignViewport.h"
 #include "Misc/FileHelper.h"
+#include "HAL/FileManager.h"
 #include "Misc/PackageName.h"
 #include "Misc/Paths.h"
 
@@ -25,16 +26,25 @@
 struct FWadCoopReview
 {
     FString Peer,Dir,Endpoint;
-    bool bHost=false,bGuest=false,bCircuit=false,bReload=false,bThree=false,bDone=false;
+    bool bHost=false,bGuest=false,bCircuit=false,bReload=false,bDone=false;
+    TArray<FString> Guests;
     bool bSubmitted=false,bDeposit=false,bRejoining=false,bChat=false,bMoved=false;
     bool bProbeName=false,bSentRevive=false,bKilled=false,bRetried=false;
     bool bTop=false,bReturned=false;
     int32 Quest=-1,Maps=0;
+    int32 ShopStage=0,PotionsBefore=0;
+    int64 CashBefore=0;
+    int32 PartyPotions=INDEX_NONE;
+    TWeakObjectPtr<ANativeWadPickup> TestDrop;
+    bool bClaimSent=false,bAwaitingReturn=false;
     int64 LastGold=-1;
     int32 LastXP=-1;
     FString Stage;
     int32 EarnThrough=0;
     int32 EarnedReturns=0;
+    int32 Progress=0;
+    int32 AfterQuest=0;
+    TWeakObjectPtr<UWorld> CountedMap;
     TArray<int32> Itinerary;
     double NextRevive=0.;
     double DepartureHour=-1.;
@@ -47,13 +57,17 @@ struct FWadCoopReview
         if (!FApp::IsUnattended() || !FParse::Value(Line,TEXT("WadCoopReview="),Peer)) { bDone=true; return; }
         bHost=Peer==TEXT("Host");
         FParse::Value(Line,TEXT("WadCoopEarnThrough="),EarnThrough);
+        FParse::Value(Line,TEXT("WadCoopAfterQuest="),AfterQuest);
+        Progress=AfterQuest;
         bGuest=Peer==TEXT("Guest");
-        bThree=FParse::Param(Line,TEXT("WadCoopThree"));
+        Guests.Add(TEXT("Guest"));
+        if (FParse::Param(Line,TEXT("WadCoopThree"))) { Guests.Add(TEXT("Scout")); }
+        if (FParse::Param(Line,TEXT("WadCoopFour"))) { Guests.Add(TEXT("Knight")); }
         bReload=FParse::Param(Line,TEXT("WadCoopReload"));
         bCircuit=FParse::Param(Line,TEXT("WadCoopCircuit"));
         FString Profile=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir());
         FPaths::NormalizeDirectoryName(Profile);
-        if ((!bHost && !bGuest && Peer!=TEXT("Scout")) ||
+        if ((!bHost && !Guests.Contains(Peer)) ||
             !FParse::Value(Line,TEXT("WadCoopDir="),Dir) || !FParse::Value(Line,TEXT("WadCoopEndpoint="),Endpoint)
             || !NativeWadCoop::ValidateAddress(Endpoint) || !Endpoint.StartsWith(TEXT("127.0.0.1:"))
             || !Dir.Contains(TEXT("/NetworkReview/")) || Dir.Contains(TEXT("..")) || !Profile.StartsWith(Dir+TEXT("/")+Peer+TEXT("/")))
@@ -65,6 +79,11 @@ struct FWadCoopReview
         if (bReload) { Dir+=TEXT("/Reload"); }
     }
     bool Seen(const FString& File) const { return FPaths::FileExists(Dir/File); }
+    bool AllGuests(const FString& File) const
+    {
+        for (const auto& Name:Guests) { if (!Seen(Name+File)) { return false; } }
+        return true;
+    }
     void Signal(const FString& File) const
     {
         if (!Seen(File)) { FFileHelper::SaveStringToFile(TEXT("ok"),*(Dir/File)); }
@@ -95,9 +114,10 @@ struct FWadCoopReview
         {
             if (!P.NativeLevel.IsValid() || Q.Active<0) { return; }
             const int32 Map=NativeWadTown::MapNumber(Stage);
-            const auto File=Peer+TEXT("-earned-")+LexToString(Q.Active)+TEXT("-")+Stage;
-            if (!Seen(File))
+            const auto File=Peer+TEXT("-earned-")+LexToString(EarnedReturns)+TEXT("-")+Stage;
+            if (CountedMap.Get()!=W)
             {
+                CountedMap=W;
                 Itinerary.Add(Map);
                 Signal(File);
                 ++Maps;
@@ -106,16 +126,94 @@ struct FWadCoopReview
             return;
         }
         if (Itinerary.IsEmpty()) { return; }
-        if (!bHost) { Signal(Peer+TEXT("-back-")+LexToString(Q.Selected)); Itinerary.Reset(); return; }
-        if (!Q.bShowResult || !Guest || !Seen(TEXT("Guest-back-")+LexToString(Q.Selected))) { return; }
+        const FString Visit=LexToString(EarnedReturns);
+        if (!bHost)
+        {
+            Signal(Peer+TEXT("-back-")+Visit);
+            Itinerary.Reset();
+            ++EarnedReturns;
+            return;
+        }
+        if (!Q.bShowResult || !Guest || !Seen(TEXT("Guest-back-")+Visit)) { return; }
         const auto* Data=NativeWadTown::FindContent(*W);
-        if (!Data || !Data->Quests.IsValidIndex(Q.Selected) || !Q.bSucceeded ||
-            Data->Quests[Q.Selected].Maps!=Itinerary || !P.SaveCoopCampaign())
-        { Finish(false,TEXT("earned itinerary, quest result or save mismatch"));return; }
+        const int32 Index=Q.ResultQuest;
+        if (!Data || !Data->Quests.IsValidIndex(Index) || !Q.bSucceeded || Q.Selected!=Index ||
+            (Index!=Progress && !(Index==1 && Progress>1)) || Data->Quests[Index].Maps!=Itinerary)
+        { Finish(false,TEXT("earned itinerary or quest result mismatch"));return; }
+        for (const int32 Map:Itinerary)
+        {
+            if (!Seen(TEXT("Guest-earned-")+Visit+TEXT("-L")+LexToString(Map)))
+            { Finish(false,TEXT("guest missed a campaign level")); return; }
+        }
+        if (!P.SaveCoopCampaign()) { Finish(false,TEXT("earned checkpoint failed"));return; }
+        // Keep the genuine Town save and both receipts before spending any
+        // money on the next quest. A later diagnostic can start from a copy.
+        const FString CopyDir=Dir/(TEXT("Return-")+Visit);
+        const auto* Session=P.GetGameInstance()->GetSubsystem<UNativeWadCoopSession>();
+        const FString SaveFile=Session->Slot+TEXT(".sav");
+        if (!IFileManager::Get().MakeDirectory(*CopyDir,true) ||
+            IFileManager::Get().Copy(*(CopyDir/SaveFile),*(FPaths::ProjectSavedDir()/TEXT("SaveGames")/SaveFile))!=COPY_OK ||
+            !FFileHelper::SaveStringToFile(Receipt(P),*(CopyDir/TEXT("Host.expected"))) ||
+            !FFileHelper::SaveStringToFile(Receipt(*Guest),*(CopyDir/TEXT("Guest.expected"))))
+        { Finish(false,TEXT("could not retain earned Town save and receipts"));return; }
+        UE_LOG(LogTemp,Display,TEXT("WAD REVIEW earned return %d hostXP=%d guestXP=%d"),Index,P.GetExperience(),Guest->GetExperience());
+        Signal(TEXT("Host-back-")+Visit);
+        if (Index==Progress) { ++Progress; }
         ++EarnedReturns;
-        UE_LOG(LogTemp,Display,TEXT("WAD REVIEW earned return %d hostXP=%d guestXP=%d"),Q.Selected,P.GetExperience(),Guest->GetExperience());
         Itinerary.Reset();
-        if (EarnedReturns==EarnThrough) { Signal(TEXT("done")); }
+    }
+    // Both late joiners contend for the very same replicated actor. Use a
+    // following reliable RPC from each as evidence the server has consumed
+    // both requests before checking the inventory totals.
+    bool CheckClaim(ANativeWadPlayer& P)
+    {
+        if (Seen(TEXT("claimed"))) { return true; }
+        if (bGuest) { return false; }
+        if (bHost)
+        {
+            int32 Owned=0,Received=0;
+            ANativeWadPlayer* Scout=nullptr;
+            for (TActorIterator<ANativeWadPlayer> It(P.GetWorld()); It; ++It)
+            {
+                if (!It->IsCoopParticipant() || (It->CoopLabel!=TEXT("Scout") && It->CoopLabel!=TEXT("Knight"))) { continue; }
+                if (It->CoopLabel==TEXT("Scout")) { Scout=*It; }
+                Owned+=It->GetItemCount(801);
+                if (It->GetCoopState()->PlayerNotes==TEXT("Claim sent")) { ++Received; }
+            }
+            if (!Scout) { return false; }
+            if (PartyPotions==INDEX_NONE)
+            {
+                PartyPotions=Owned;
+                TestDrop=ANativeWadPickup::SpawnDropped(*P.NativeLevel,801,Scout->GetActorLocation());
+                if (!TestDrop.IsValid()) { Finish(false,TEXT("cannot spawn shared test pickup")); }
+                return false;
+            }
+            if (Received<2) { return false; }
+            if (TestDrop.IsValid() || Owned!=PartyPotions+1)
+            { Finish(false,TEXT("contended pickup count mismatch")); return false; }
+            UE_LOG(LogTemp,Display,TEXT("WAD REVIEW two clients claimed the same drop, one item granted"));
+            Signal(TEXT("claimed"));
+            return true;
+        }
+        if (bClaimSent) { return false; }
+        if (!TestDrop.IsValid())
+        {
+            for (TActorIterator<ANativeWadPickup> It(P.GetWorld()); It; ++It)
+            {
+                if (It->IsDropped() && It->GetItemType()==801)
+                { TestDrop=*It; Signal(Peer+TEXT("-saw-drop")); break; }
+            }
+        }
+        if (Seen(TEXT("Scout-saw-drop")) && Seen(TEXT("Knight-saw-drop")))
+        {
+            if (!TestDrop.IsValid() || !P.RequestInventoryAction(ANativeWadPlayer::EInventoryAction::Pickup,
+                INDEX_NONE,FVector2D::ZeroVector,TestDrop.Get()))
+            { Finish(false,TEXT("could not send remote claim"));return false; }
+            P.GetCoopState()->PlayerNotes=TEXT("Claim sent");
+            P.SyncCoopNotes(TEXT("Claim sent"));
+            bClaimSent=true;
+        }
+        return false;
     }
     void Tick(ANativeWadPlayer& P)
     {
@@ -138,7 +236,7 @@ struct FWadCoopReview
         if (Seen(TEXT("failed")) || Age>(EarnThrough?900.:100.)) { Finish(false,TEXT("timeout or peer failed in ")+Stage); return; }
         if (Seen(TEXT("done")))
         {
-            if (bHost && (!Seen(TEXT("Guest.pass")) || (bThree && !Seen(TEXT("Scout.pass"))))) { return; }
+            if (bHost && !AllGuests(TEXT(".pass"))) { return; }
             // Wait for real disconnects, not just the peer's final assertion.
             if (bHost && W->GetNumPlayerControllers()>1) { return; }
             if (!bReload && !FFileHelper::SaveStringToFile(Receipt(P),*(Dir/(Peer+TEXT(".expected")))))
@@ -165,6 +263,8 @@ struct FWadCoopReview
         }
         if (P.GetNetMode()==NM_Standalone)
         {
+            if (EarnThrough && Age>2. && !S->bConnecting && Seen(TEXT("departed")))
+            { Finish(false,TEXT("lost the cooperative session during gameplay")); return; }
             if (bSubmitted && bProbeName && !bRetried && S->bLeaving)
             {
                 UE_LOG(LogTemp,Display,TEXT("WAD REVIEW rejected duplicate guest"));
@@ -176,10 +276,11 @@ struct FWadCoopReview
             if (!bHost && !bGuest && !bReload && !Seen(TEXT("late"))) { return; }
             HUD->OpenCharacterRoster();
             HUD->CharacterKey(bHost?EKeys::H:EKeys::J,true);
-            bProbeName=!bHost && !bGuest && !bReload && !bRetried;
+            bProbeName=Peer==TEXT("Scout") && !bReload && !bRetried;
             const FString Hero=bProbeName?TEXT("Guest"):Peer;
             for (TCHAR C:Hero) { HUD->CharacterChar(C); }
-            const int32 Index=bHost?NativeWadRules::PriestClass:bGuest?NativeWadRules::PaladinClass:NativeWadRules::MageClass;
+            const int32 Index=bHost?NativeWadRules::PriestClass:bGuest?NativeWadRules::PaladinClass:
+                Peer==TEXT("Knight")?NativeWadRules::KnightClass:NativeWadRules::MageClass;
             for (int32 I=0;I<Index;++I) { HUD->CharacterKey(EKeys::Down); }
             if (!bHost)
             {
@@ -205,7 +306,25 @@ struct FWadCoopReview
             { Finish(false,TEXT("cold reload mismatch ")+Restored);return; }
             UE_LOG(LogTemp,Display,TEXT("WAD REVIEW restored %s"),*Restored);
             Signal(Peer+TEXT(".loaded"));
-            if (bHost && Seen(TEXT("Guest.loaded")) && (!bThree || Seen(TEXT("Scout.loaded")))) { Signal(TEXT("done")); }
+            if (bHost && AllGuests(TEXT(".loaded"))) { Signal(TEXT("done")); }
+            return;
+        }
+        if (AfterQuest && !Seen(TEXT("departed")))
+        {
+            if (!Seen(Peer+TEXT(".restored")))
+            {
+                FString Expected;
+                if (!Town || (bHost && !P.HasRestoredWadCheckpoint()) || Q.ShopTier!=AfterQuest ||
+                    !FFileHelper::LoadFileToString(Expected,*(Dir/(Peer+TEXT(".initial")))) || Receipt(P)!=Expected)
+                { Finish(false,TEXT("continuation requires both earned heroes at the expected shop tier: ")+Receipt(P));return; }
+                Signal(Peer+TEXT(".restored"));
+            }
+            if (bHost && Guest && HUD && Seen(TEXT("Guest.restored")))
+            {
+                Signal(TEXT("departed"));
+                if (!StartNativeWadExtensionReview(W,Dir/TEXT("Route/Cooperative.png"),512,TEXT("namedcampaignchain")))
+                { Finish(false,TEXT("could not resume the input driver from Town")); }
+            }
             return;
         }
         if (EarnThrough && Seen(TEXT("departed")))
@@ -266,7 +385,53 @@ struct FWadCoopReview
             if (bHost && !Q.bShowResult) { return; }
             const FString At=TEXT("return-")+LexToString(Q.Selected);
             if (bGuest && Q.BankCopper!=400) { Finish(false,TEXT("bank changed"));return; }
-            if (!bHost) { Signal(Peer+At); return; }
+            if (!bHost)
+            {
+                // The host can signal departure before this client has
+                // unloaded Town. Only a recorded dungeon visit can return.
+                if (!bAwaitingReturn || Seen(Peer+At) || !HUD) { return; }
+                if (!Seen(Peer+At+TEXT("-read")))
+                {
+                    if (!Q.bShowResult || Q.ResultQuest!=Q.Selected || !Q.bSucceeded)
+                    { Finish(false,TEXT("returning guest did not see the correct quest result")); return; }
+                    for (int32 Page=0;Page<6 && Q.bShowResult;++Page) { HUD->ConfirmAction(); }
+                    if (Q.bShowResult) { Finish(false,TEXT("guest could not dismiss the reward pages"));return; }
+                    UE_LOG(LogTemp,Display,TEXT("WAD REVIEW read personal quest result %d"),Q.ResultQuest);
+                    Signal(Peer+At+TEXT("-read"));
+                }
+                if (Q.bShowResult) { Finish(false,TEXT("a new snapshot reopened a dismissed result"));return; }
+                if (Peer==TEXT("Scout") && Q.Selected==0 && ShopStage<3)
+                {
+                    // Two requests leave the client against the same ownership
+                    // stamp. Only one can change a bag or charge for an item.
+                    if (ShopStage==0)
+                    {
+                        CashBefore=Q.GetWalletCopper();
+                        PotionsBefore=P.GetItemCount(801);
+                        if (P.GetMouseHandItem() || !P.TradeWadTownItem(801,false,false) || !P.TradeWadTownItem(801,false,false))
+                        { Finish(false,TEXT("could not request guest purchase"));return; }
+                        ++ShopStage;
+                        return;
+                    }
+                    if (ShopStage==1)
+                    {
+                        if (Q.GetWalletCopper()==CashBefore) { return; }
+                        if (P.GetMouseHandItem()!=801 || P.GetItemCount(801)!=PotionsBefore+1 ||
+                            Q.GetWalletCopper()!=CashBefore-300 || !P.TradeWadTownItem(P.GetMouseHandSlot(),true,false))
+                        { Finish(false,TEXT("wrong guest purchase count or amount"));return; }
+                        ++ShopStage;
+                        return;
+                    }
+                    if (Q.GetWalletCopper()==CashBefore-300) { return; }
+                    if (Q.GetWalletCopper()!=CashBefore-200 || P.GetMouseHandItem() || P.GetItemCount(801)!=PotionsBefore)
+                    { Finish(false,TEXT("wrong guest resale amount or quantity"));return; }
+                    ++ShopStage;
+                    UE_LOG(LogTemp,Display,TEXT("WAD REVIEW simultaneous guest requests bought one potion, sold it back for 100 copper"));
+                }
+                bAwaitingReturn=false;
+                Signal(Peer+At);
+                return;
+            }
             if (DepartureHour>=0.)
             {
                 const double Arrival=FCString::Atod(W->URL.GetOption(TEXT("WadHour="),TEXT("-1")));
@@ -274,7 +439,7 @@ struct FWadCoopReview
                 UE_LOG(LogTemp,Display,TEXT("WAD REVIEW town clock %.6f to %.6f"),DepartureHour,Arrival);
                 DepartureHour=-1.;
             }
-            if (!Guest || !HUD || !Seen(TEXT("Guest")+At) || (bThree && !Seen(TEXT("Scout")+At))) { return; }
+            if (!Guest || !HUD || !AllGuests(At)) { return; }
             if (Guest->GetCoopState()->Quest.GetWalletCopper()!=LastGold || Guest->Experience!=LastXP)
             { Finish(false,TEXT("missing or duplicate reward"));return; }
             if (!Q.bSucceeded || !P.SaveCoopCampaign()) { Finish(false,TEXT("quest turn-in or save")); return; }
@@ -314,7 +479,8 @@ struct FWadCoopReview
         if (Maps==0)
         {
             if (bHost) { Signal(TEXT("late")); }
-            if (Count<(bThree?3:2)) { return; }
+            if (Count<Guests.Num()+1) { return; }
+            if (Guests.Num()==3 && !CheckClaim(P)) { return; }
             if (bGuest && !bMoved)
             {
                 P.AddMovementInput(P.GetActorForwardVector(),1.f);
@@ -326,19 +492,20 @@ struct FWadCoopReview
         }
         if (!bHost)
         {
-            if (Age<0.8 || Count<(bThree?3:2)) { return; }
+            if (Age<0.8 || Count<Guests.Num()+1) { return; }
             int32 Bodies=0;
             for (TActorIterator<ANativeWadPlayer> It(W);It;++It)
             {
                 if (*It!=&P && It->bCoopReady && !It->CoopSprites.IsEmpty()) { ++Bodies; }
             }
-            if (Bodies<(bThree?2:1)) { return; }
+            if (Bodies<Guests.Num()) { return; }
+            bAwaitingReturn=true;
             Signal(Peer+At);
             ++Maps;
             UE_LOG(LogTemp,Display,TEXT("WAD REVIEW arrived %s party=%d bodies=%d"),*At,Count,Bodies);
             return;
         }
-        if (!Guest || !Seen(TEXT("Guest")+At) || (bThree && !Seen(TEXT("Scout")+At)) || Age<1.2) { return; }
+        if (!Guest || !AllGuests(At) || Age<1.2) { return; }
         if (Maps==0 && !bKilled)
         {
             if (Guest->NextMeleeTime<=0 || FVector::Dist2D(Guest->GetActorLocation(),Guest->ReviveTransform.GetLocation())<4.) { return; }

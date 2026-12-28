@@ -37,5 +37,9 @@ bool FWadCoopDelta::RunTest(const FString&)
     TestFalse(TEXT("account"),A==B);
     B=A; B.Resume={1,12};
     TestFalse(TEXT("campaign"),A==B);
+    B=A; B.ResultQuest=0;
+    TestFalse(TEXT("a failed first quest still has its own result page"),A==B);
+    A=B; B.bSucceeded=true;
+    TestFalse(TEXT("victory pages differ from failure pages"),A==B);
     return true;
 }
