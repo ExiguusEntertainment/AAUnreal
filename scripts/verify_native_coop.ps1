@@ -9,10 +9,12 @@ param(
     [switch]$Circuit,
     [ValidateRange(0,7)][int]$EarnThrough=0,
     [switch]$Impaired,
+    [switch]$Rendered,
     [string]$Editor='M:\Games\UE_5.6\Engine\Binaries\Win64\UnrealEditor-Cmd.exe'
 )
 $ErrorActionPreference='Stop'
 if ($Four) { $Three=$true }
+if ($Rendered -and ($Three -or $Circuit -or $EarnThrough -or $RestoreFrom)) { throw 'Rendered review uses a fresh pair for L30.' }
 if ($EarnThrough -and ($Circuit -or $Three)) { throw 'The input route uses a Host and Guest only.' }
 if ($AfterQuest -and (!$RestoreFrom -or $AfterQuest -ge $EarnThrough)) { throw 'Specify -RestoreFrom and an earned target beyond -AfterQuest.' }
 $root=Split-Path -Parent $PSScriptRoot
@@ -72,6 +74,10 @@ foreach ($reload in @($false,$true)) {
                 '-NoEOS','-NoSteam','-NoLiveCoding','-nullrhi','-NoZenAutoLaunch','-ddc=InstalledNoZenLocalFallback',
                 '-FORCELOGFLUSH','-NoVSync','-MULTIHOME=127.0.0.1','-ExecCmds=t.MaxFPS 45',
                 "-UserDir=$profileDir","-abslog=$dir/$peer.log","-WadCoopReview=$peer","-WadCoopDir=$folder","-WadCoopEndpoint=127.0.0.1:$Port")
+            if ($Rendered -and !$reload) {
+                $options=$options -replace '^-nullrhi$','-RenderOffscreen'
+                $options+=@('-WadCoopRendered','-ResX=960','-ResY=600','-windowed')
+            }
             if ($peer -eq 'Host') { $options+="-port=$Port" }
             if ($EarnThrough -and !$reload) {
                 $options+="-WadCoopEarnThrough=$EarnThrough"
@@ -127,6 +133,11 @@ foreach ($reload in @($false,$true)) {
             }
             if (!$reload -and $Four -and $peer -eq 'Host' -and $log -notmatch 'WAD REVIEW two clients claimed the same drop, one item granted') { throw 'Missing pickup contention evidence' }
             if ($log -match 'WAD COOP arrival timeout:') { throw "One or more arrivals timed out in $dir/$peer.log" }
+            if ($Rendered -and !$reload) {
+                foreach ($view in 'Setup','Town','L30') {
+                    if ((Get-Item -LiteralPath "$dir/$peer-$view.png").Length -lt 1024) { throw "Invalid $peer screenshot for $view" }
+                }
+            }
             Write-Host "$peer passed $maps maps"
         }
     }
@@ -139,7 +150,7 @@ foreach ($reload in @($false,$true)) {
 }
 $after=@(Measure-CoopInputs)
 if (($before -join ',') -ne ($after -join ',')) { throw 'Source or modules changed during verification.' }
-[pscustomobject]@{name=$Name;peers=$profiles;reload=$true;circuit=$Circuit.IsPresent;earnedQuests=$(if($RestoreFrom -and !$AfterQuest){0}else{$EarnThrough-$AfterQuest});afterQuest=$AfterQuest;restoredFrom=$RestoreFrom;impaired=$Impaired.IsPresent;verified=$true;utc=[datetime]::UtcNow.ToString('o')} |
+[pscustomobject]@{name=$Name;peers=$profiles;reload=$true;circuit=$Circuit.IsPresent;earnedQuests=$(if($RestoreFrom -and !$AfterQuest){0}else{$EarnThrough-$AfterQuest});afterQuest=$AfterQuest;restoredFrom=$RestoreFrom;impaired=$Impaired.IsPresent;rendered=$Rendered.IsPresent;verified=$true;utc=[datetime]::UtcNow.ToString('o')} |
     ConvertTo-Json | Set-Content -LiteralPath "$folder/result.json"
 if ($RestoreFrom -and !$AfterQuest) { Write-Host "Verified cold restart from $RestoreFrom in $folder" }
 else { Write-Host "Verified session and cold restart in $folder" }

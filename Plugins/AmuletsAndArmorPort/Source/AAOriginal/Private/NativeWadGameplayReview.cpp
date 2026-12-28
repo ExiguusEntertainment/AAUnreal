@@ -2577,6 +2577,8 @@ namespace
         int32 CampaignRecentDoor = INDEX_NONE;
         int32 CampaignRecentDoorWalkPoint = INDEX_NONE;
         int32 CampaignRecentDoorRetries = 0;
+        int32 CampaignOpenAttempts = 0;
+        TWeakObjectPtr<ANativeWadGuardian> DoorUseBlocker;
         double CampaignRecentDoorNextUse = 0.0;
         TWeakObjectPtr<UWorld> CampaignRecentDoorWorld;
         bool bCampaignConcealmentVerified = false;
@@ -10504,6 +10506,61 @@ namespace
                     && (Step.Action == ECampaignAction::OpenDoor ? Heights.Y - Heights.X >= Step.Target.Z
                         : Step.Action == ECampaignAction::CeilingAtMost ? Heights.Y <= Step.Target.Z
                         : FMath::IsNearlyEqual(Step.Action == ECampaignAction::Floor ? Heights.X : Heights.Y, Step.Target.Z, 0.01));
+                // A single E can miss while turning out of combat, or
+                // be consumed by an item in front of a closed door. Keep
+                // the original height assertion and try a visible face.
+                if (!Ready && HasHeights && bNamedCampaign && Step.Action==ECampaignAction::OpenDoor &&
+                    Heights.Y-Heights.X<1. && CampaignOpenAttempts<5 &&
+                    (DoorUseBlocker.IsValid() || Level.GetWorld()->GetTimeSeconds()>=CampaignNextUseTime) &&
+                    CampaignRoute->Actions.IsValidIndex(NextPoint-1) &&
+                    CampaignRoute->Actions[NextPoint-1].Action==ECampaignAction::Use)
+                {
+                    const FVector Eye=Player.GetPawnViewLocation();
+                    const FVector Original=CampaignRoute->Actions[NextPoint-1].Target;
+                    FVector Face=Original;
+                    const double UseAt=Level.GetWorld()->GetTimeSeconds();
+                    int32 Visible=INDEX_NONE;
+                    FHitResult Contact;
+                    Level.GetWorld()->LineTraceSingleByChannel(Contact,Eye,Original,ECC_Visibility,
+                        FCollisionQueryParams(SCENE_QUERY_STAT(ReviewClosedDoor),true,&Player));
+                    // Only defend against a real hostile body on this use
+                    // ray. Keep the normal action deadline while fighting.
+                    auto* Blocker=Cast<ANativeWadGuardian>(Contact.GetActor());
+                    if (Blocker && !Blocker->IsDefeated() && !Blocker->IsHidden()
+                        && (Blocker->GetEncounterProfile().MeleeDamage>0 || Blocker->GetEncounterProfile().BoltDamage>0)
+                        && FVector::DistSquared2D(Blocker->GetActorLocation(),Eye)<FMath::Square(112.))
+                    {
+                        if (DoorUseBlocker.Get()!=Blocker)
+                        {
+                            UE_LOG(LogTemp,Display,TEXT("L%d door %d use ray blocked by %s at %s HP %d, fighting in place."),
+                                CampaignRoute->Map,Step.Index,*Blocker->GetActorNameOrLabel(),
+                                *Blocker->GetActorLocation().ToCompactString(),Blocker->GetEncounterHealth());
+                            DoorUseBlocker=Blocker;
+                        }
+                        FightCampaignEncounter(Player,*Blocker,true);
+                        return false;
+                    }
+                    if (DoorUseBlocker.IsValid()) { ClearCampaignCombatMovement(Player); DoorUseBlocker.Reset(); }
+                    ++CampaignOpenAttempts;
+                    CampaignNextUseTime=UseAt+0.75;
+                    for (const double Offset:{0.,-12.,12.,-24.,24.})
+                    {
+                        const FVector Right=FVector::CrossProduct(FVector::UpVector,(Original-Eye).GetSafeNormal2D());
+                        Face=Original+Offset*Right;
+                        if (Offset!=0.) { Face.Z=Eye.Z; }
+                        Visible=Level.FindDoorFromView(Eye,(Face-Eye).GetSafeNormal(),112.,&Player);
+                        if (Visible==Step.Index) { break; }
+                    }
+                    if (Visible==Step.Index)
+                    {
+                        Aim(Player,Face);
+                        Press(Player,EKeys::E);
+                    }
+                    UE_LOG(LogTemp,Display,TEXT("L%d closed door %d attempt %d from %s toward %s, visible=%d lock=%d input=%d trace=%s/%s at %s feedback=%s"),
+                        CampaignRoute->Map,Step.Index,CampaignOpenAttempts,*Eye.ToCompactString(),*Face.ToCompactString(),
+                        Visible,Level.GetDoorLockStrength(Step.Index),Visible==Step.Index,*GetNameSafe(Contact.GetActor()),
+                        *GetNameSafe(Contact.GetComponent()),*Contact.ImpactPoint.ToCompactString(),*Player.GetInteractionMessage());
+                }
                 if (HasHeights && bNamedCampaign && CampaignRoute->Map==34 && Step.Index==160)
                 {
                     if (Step.Action==ECampaignAction::CeilingAtMost && L34CrusherObservedMinimum<=Step.Target.Z)
@@ -12289,6 +12346,12 @@ namespace
             if (CampaignStepTime < 0.0)
             {
                 CampaignStepTime = Now;
+                if (Step.Action==ECampaignAction::OpenDoor)
+                {
+                    CampaignOpenAttempts=0;
+                    DoorUseBlocker.Reset();
+                    CampaignNextUseTime=Now+0.5;
+                }
                 if (bPaladinHealing)
                 {
                     CampaignHealingWait.Begin(Now,Player.GetHealth(),Player.GetMana(),

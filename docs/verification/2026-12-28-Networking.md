@@ -40,3 +40,15 @@ Network15 passed the Win64 Editor and Shipping builds. The four-process `Party15
 - Everyone ended at level 7 with 700,000 XP and shop tier 7. The host and Knight each held 29,400 copper. The Paladin held 29,000 plus 400 at the Bank. The Scout held 29,200 after the trades.
 
 The campaign circuit still supplies quest items and requests exits. In the separate input-driven checks, Resume15 and Resume15B validated both earned heroes from Earn11, bought supplies, completed L25 and stopped at L20's closed sector 117. The next task is to investigate the unsuccessful use input.
+
+## Normal gameplay inputs and rendered pair
+
+- Earn15 started with two newly created characters. On L22 the Priest died, followed the previous route, recovered the drops, restored the equipment and finished the original journal objective. Both players received ten gold. The Priest had 32,727 XP, 1,005 copper and level 2. The Paladin had 1,000 copper on hand and 400 in the Bank. The run continued to L20 and stopped at the same door as the earlier restored attempts.
+- Resume16 and Resume17 used copies of the first Earn15 Town return and checked both receipts at login. The door trace showed a crossbowman blocking the sight line at L20 sector 117. In Resume17 the controller attacked the actual enemy, used the door normally and verified the required opening. The party finished L60 and received the 20 gold award. The first paid repeat of Andrew also completed. The controller requested one more repeat for the remaining 395 copper supply shortfall.
+- The Host controller plays the route, including combat and Store purchases. The Paladin joins each map at the entrance. The tests use actual level and item data. This is a resumed campaign with one active route controller.
+- Both Win64 targets built. View17 ran two offscreen clients through L30 and a separate cold restart. Inspected the setup, Town and L30 views. Each role sees its own HUD and the other player's equipped sprite. The local images and process logs are in `Saved/NetworkReview/View17/`. The scripted L30 session supplies the test objective.
+
+```powershell
+./scripts/verify_native_coop.ps1 -Name View17 -Rendered -Port 17779
+./scripts/verify_native_coop.ps1 -Name Resume17 -RestoreFrom Earn15 -AfterQuest 1 -EarnThrough 7 -Port 17778
+```

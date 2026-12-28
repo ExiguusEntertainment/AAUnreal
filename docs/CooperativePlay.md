@@ -25,6 +25,7 @@ Build `UnrealAAEditor Win64 Development` first. From the repository root, run on
 
 ```powershell
 ./scripts/verify_native_coop.ps1 -Name Pair01
+./scripts/verify_native_coop.ps1 -Name Pictures01 -Rendered
 ./scripts/verify_native_coop.ps1 -Name Latency01 -Three -Impaired
 ./scripts/verify_native_coop.ps1 -Name Circuit01 -Three -Circuit
 ./scripts/verify_native_coop.ps1 -Name FullParty01 -Four -Circuit -Impaired
@@ -32,6 +33,7 @@ Build `UnrealAAEditor Win64 Development` first. From the repository root, run on
 ```
 
 - The pair scenario checks the Bank, reconnect, COM, movement, combat request, shared sector edits, defeat, revival, a guest holding a test quest item, rewards, and restarting the saved campaign.
+- `-Rendered` runs a pair offscreen and saves separate 960 by 600 views of each setup screen, Town Hall and the other hero in L30. The restart runs headlessly.
 - `-Three` adds a duplicate login attempt and a new character joining in L30. That player tries to buy the same potion twice before receiving the owner update, then sells it back. With `-Four`, a Knight also joins. The two late arrivals request the same ground item and the host checks for a single grant. `-Impaired` requests 50 ms outbound lag and 2% packet loss on guest drivers.
 - `-Circuit` follows the Town catalog through every campaign map. It supplies objectives to exercise ownership and return logic and calls the map transitions directly. It skips the fights and puzzles between exits.
 - `-EarnThrough 1` instead uses normal Host gameplay inputs for the first adventure, with a connected guest at each entrance. This is separate from the network circuit. Use `-EarnThrough 7` for all seven quests. The guest stays near the entrance, so this exercises one active route with a connected companion. Input tests do not establish rendered or audio quality.

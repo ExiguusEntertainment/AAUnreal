@@ -7,6 +7,7 @@
 #include "NativeWadEncounter.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
+#include "UnrealClient.h"
 #include "UObject/Package.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
@@ -31,6 +32,9 @@ struct FWadCoopReview
     bool bSubmitted=false,bDeposit=false,bRejoining=false,bChat=false,bMoved=false;
     bool bProbeName=false,bSentRevive=false,bKilled=false,bRetried=false;
     bool bTop=false,bReturned=false;
+    bool bRendered=false,bFormReady=false;
+    FString PendingImage;
+    int32 ImageFrames=0;
     int32 Quest=-1,Maps=0;
     int32 ShopStage=0,PotionsBefore=0;
     int64 CashBefore=0;
@@ -64,6 +68,7 @@ struct FWadCoopReview
         if (FParse::Param(Line,TEXT("WadCoopThree"))) { Guests.Add(TEXT("Scout")); }
         if (FParse::Param(Line,TEXT("WadCoopFour"))) { Guests.Add(TEXT("Knight")); }
         bReload=FParse::Param(Line,TEXT("WadCoopReload"));
+        bRendered=!bReload && FParse::Param(Line,TEXT("WadCoopRendered")) && FParse::Param(Line,TEXT("RenderOffscreen"));
         bCircuit=FParse::Param(Line,TEXT("WadCoopCircuit"));
         FString Profile=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir());
         FPaths::NormalizeDirectoryName(Profile);
@@ -215,6 +220,16 @@ struct FWadCoopReview
         }
         return false;
     }
+    bool Captured(const FString& View)
+    {
+        if (!bRendered) { return true; }
+        const FString File=Dir/(Peer+TEXT("-")+View+TEXT(".png"));
+        if (IFileManager::Get().FileSize(*File)>0) { return true; }
+        if (PendingImage!=File) { PendingImage=File; ImageFrames=0; }
+        if (++ImageFrames==10) { FScreenshotRequest::RequestScreenshot(File,false,false); }
+        if (ImageFrames>300) { Finish(false,TEXT("missing rendered view ")+View); }
+        return false;
+    }
     void Tick(ANativeWadPlayer& P)
     {
         if (bDone) { return; }
@@ -274,19 +289,25 @@ struct FWadCoopReview
             if (bSubmitted || Age<0.3 || !HUD) { return; }
             if (!bHost && !Seen(TEXT("listening"))) { return; }
             if (!bHost && !bGuest && !bReload && !Seen(TEXT("late"))) { return; }
-            HUD->OpenCharacterRoster();
-            HUD->CharacterKey(bHost?EKeys::H:EKeys::J,true);
-            bProbeName=Peer==TEXT("Scout") && !bReload && !bRetried;
-            const FString Hero=bProbeName?TEXT("Guest"):Peer;
-            for (TCHAR C:Hero) { HUD->CharacterChar(C); }
-            const int32 Index=bHost?NativeWadRules::PriestClass:bGuest?NativeWadRules::PaladinClass:
-                Peer==TEXT("Knight")?NativeWadRules::KnightClass:NativeWadRules::MageClass;
-            for (int32 I=0;I<Index;++I) { HUD->CharacterKey(EKeys::Down); }
-            if (!bHost)
+            if (!bFormReady)
             {
-                HUD->CharacterKey(EKeys::Tab);
-                for (TCHAR C:Endpoint) { HUD->CharacterChar(C); }
+                HUD->OpenCharacterRoster();
+                HUD->CharacterKey(bHost?EKeys::H:EKeys::J,true);
+                bProbeName=Peer==TEXT("Scout") && !bReload && !bRetried;
+                const FString Hero=bProbeName?TEXT("Guest"):Peer;
+                for (TCHAR C:Hero) { HUD->CharacterChar(C); }
+                const int32 Index=bHost?NativeWadRules::PriestClass:bGuest?NativeWadRules::PaladinClass:
+                    Peer==TEXT("Knight")?NativeWadRules::KnightClass:NativeWadRules::MageClass;
+                for (int32 I=0;I<Index;++I) { HUD->CharacterKey(EKeys::Down); }
+                if (!bHost)
+                {
+                    HUD->CharacterKey(EKeys::Tab);
+                    for (TCHAR C:Endpoint) { HUD->CharacterChar(C); }
+                }
+                bFormReady=true;
             }
+            if (!Captured(TEXT("Setup"))) { return; }
+            bFormReady=false;
             HUD->CharacterKey(EKeys::Enter);
             bSubmitted=true;
             UE_LOG(LogTemp,Display,TEXT("WAD REVIEW submitted %s frontend=%s"),*Peer,*HUD->GetCharacterFrontendPage());
@@ -353,6 +374,7 @@ struct FWadCoopReview
                     return;
                 }
                 if (Travel->PlayerNotes!=TEXT("guest notes")) { Finish(false,TEXT("guest notes lost"));return; }
+                if (!Captured(TEXT("Town"))) { return; }
                 if (!bChat)
                 {
                     NativeWadCoop::Chat(P,TEXT("Party ready"),0);
@@ -363,6 +385,7 @@ struct FWadCoopReview
             }
             if (bHost && Guest && HUD && Seen(TEXT("bank")) && P.GetInteractionMessage().Contains(TEXT("Party ready")))
             {
+                if (!Captured(TEXT("Town"))) { return; }
                 if (Q.GetWalletCopper()!=400 || Q.BankCopper || !Travel->PlayerNotes.IsEmpty() || Guest->GetCoopState()->Quest.BankCopper!=400 || !P.SaveCoopCampaign())
                 { Finish(false,TEXT("isolated bank checkpoint")); return; }
                 Signal(TEXT("departed"));
@@ -484,10 +507,24 @@ struct FWadCoopReview
             if (bGuest && !bMoved)
             {
                 P.AddMovementInput(P.GetActorForwardVector(),1.f);
-                if (FVector::Dist2D(P.GetActorLocation(),Origin)<7.) { return; }
+                if (FVector::Dist2D(P.GetActorLocation(),Origin)<(bRendered?125.:7.)) { return; }
                 P.UseReadyHand();
                 P.Use();
                 bMoved=true;
+            }
+            if (bRendered)
+            {
+                if (bGuest) { Signal(TEXT("guest-moved")); }
+                if (!Seen(TEXT("guest-moved"))) { return; }
+                ANativeWadPlayer* Other=nullptr;
+                for (TActorIterator<ANativeWadPlayer> It(W);It;++It)
+                {
+                    if (*It!=&P && It->IsCoopParticipant() && !It->CoopSprites.IsEmpty()) { Other=*It;break; }
+                }
+                if (!Other) { return; }
+                if (Age<3.) { return; }
+                PC->SetControlRotation((Other->GetActorLocation()-P.GetPawnViewLocation()).Rotation());
+                if (!Captured(TEXT("L30"))) { return; }
             }
         }
         if (!bHost)
