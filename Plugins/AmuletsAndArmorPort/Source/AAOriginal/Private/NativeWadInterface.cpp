@@ -71,6 +71,24 @@ namespace NativeWadInterface
         return Audio;
     }
 
+    UTexture2D* BannerPicture(FName Name)
+    {
+        static TMap<FName, TStrongObjectPtr<UTexture2D>> Cache;
+        if (const auto* Entry = Cache.Find(Name)) { return Entry->Get(); }
+        const auto* Data = UNativeWadInterfaceData::LoadCatalog();
+        const auto* Bitmap = Data ? Data->BannerPictures.Find(Name) : nullptr;
+        if (!Bitmap) { return nullptr; }
+        auto* Texture = MakePicture(Bitmap->Size.X, Bitmap->Size.Y, Bitmap->Pixels);
+        if (Texture) { Cache.FindOrAdd(Name).Reset(Texture); }
+        return Texture;
+    }
+
+    void PlaySaying(UWorld& World, int32 Number)
+    {
+        const auto* Data = UNativeWadInterfaceData::LoadCatalog();
+        if (const auto* Clip = Data ? Data->Sayings.Find(Number) : nullptr) { PlayEffect(World, *Clip); }
+    }
+
     void PlayButton(UWorld& World)
     {
         if (const auto* Data = UNativeWadInterfaceData::LoadCatalog()) { PlayEffect(World, Data->Button); }
@@ -79,7 +97,9 @@ namespace NativeWadInterface
     FTitleFrame FrameAt(double Elapsed)
     {
         // TESTME.C IShowScreen uses 70 Hz. COLOR.C fades over 31 two-ms steps.
-        constexpr double Holds[] = {400. / 70., 250. / 70., 1000. / 70.};
+        // Include the original shareware BEGIN2 story card in the normal port intro.
+        constexpr double Holds[] = {400. / 70., 250. / 70., 1000. / 70., 350. / 70.};
+        static_assert(UE_ARRAY_COUNT(Holds) == TitlePageCount);
         constexpr double Fade = 0.062, BlackBeforeTitle = 0.350;
         Elapsed = FMath::Max(0., Elapsed);
         for (int32 Page = 0; Page < UE_ARRAY_COUNT(Holds); ++Page)
@@ -106,7 +126,7 @@ namespace NativeWadInterface
     bool FTitle::Start(UWorld& World)
     {
         const auto* Data = UNativeWadInterfaceData::LoadCatalog();
-        if (!Data || Data->TitlePalette.Num() != 256 || Data->TitleIndices.Num() != 3 * PagePixels) { return false; }
+        if (!Data || Data->TitlePalette.Num() != 256 || Data->TitleIndices.Num() != TitlePageCount * PagePixels) { return false; }
         TArray<FColor> Pixels;
         Pixels.SetNumUninitialized(PagePixels);
         for (int32 Page = 0; Page < UE_ARRAY_COUNT(Pictures); ++Page)
@@ -121,7 +141,7 @@ namespace NativeWadInterface
             Version = TEXT("V") + ProjectVersion;
         }
         // BeginPlay already started TITLE through the travel subsystem. Keep the same
-        // music voice across the three pages, a skip, and the roster transition.
+        // music voice across all pages, a skip, and the roster transition.
         StartedAt = World.GetRealTimeSeconds();
         Lightning = PlayEffect(World, Data->Lightning);
         return true;

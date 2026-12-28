@@ -13,6 +13,14 @@ class UTexture2D;
 class UNativeWadTownData;
 struct FURL;
 
+USTRUCT()
+struct FWadInterfaceBitmap
+{
+    GENERATED_BODY()
+    UPROPERTY() FIntPoint Size = FIntPoint::ZeroValue;
+    UPROPERTY() TArray<FColor> Pixels;
+};
+
 // Small, independently cooked originals used by both HUDs. No runtime dependency
 // on the loose game archives, and no need to regenerate any maps or inventories.
 UCLASS()
@@ -30,15 +38,20 @@ public:
     UPROPERTY() TArray<FColor> NoLook;
     UPROPERTY() FWadSoundSample Lightning;
     UPROPERTY() FWadSoundSample Button;
+    UPROPERTY() TMap<FName, FWadInterfaceBitmap> BannerPictures;
+    UPROPERTY() TMap<int32, FWadSoundSample> Sayings;
     UPROPERTY() TMap<int32, FWadItemGlowMask> ItemGlows;
 };
 
 namespace NativeWadInterface
 {
     inline constexpr int32 TitleWidth = 320, TitleHeight = 200, PagePixels = TitleWidth * TitleHeight;
+    inline constexpr int32 TitlePageCount = 4;
     inline constexpr int32 EyeWidth = 17, EyeHeight = 11;
     AAORIGINAL_API UTexture2D* Eye(bool bValid);
     AAORIGINAL_API void PlayButton(UWorld& World);
+    AAORIGINAL_API UTexture2D* BannerPicture(FName Name);
+    AAORIGINAL_API void PlaySaying(UWorld& World, int32 Number);
 
     struct FTitleFrame
     {
@@ -61,7 +74,7 @@ namespace NativeWadInterface
     private:
         double StartedAt = 0.;
         FString Version;
-        TStrongObjectPtr<UTexture2D> Pictures[3];
+        TStrongObjectPtr<UTexture2D> Pictures[TitlePageCount];
         TWeakObjectPtr<UAudioComponent> Lightning;
     };
 }

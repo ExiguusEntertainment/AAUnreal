@@ -7,6 +7,9 @@
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "NativeWadPlayer.h"
+#include "../../AAOriginal/Private/NativeWadCom.h"
+#include "../../AAOriginal/Private/NativeWadInterface.h"
+#include "../../AAOriginal/Private/NativeWadFormField.h"
 #include "../../AAOriginal/Private/NativeWadCheckpoint.h"
 #include "../../AAOriginal/Private/NativeWadTown.h"
 
@@ -183,5 +186,82 @@ bool FAAOriginalTownShiftSale::RunTest(const FString&)
     TestEqual(TEXT("Sold potion remains gone"), F.Player->GetItemCount(801), Count-1);
     TestEqual(TEXT("Sold ring remains gone"), F.Player->GetItemCount(400), Rings);
     TestTrue(TEXT("New-character journal survives save"), F.Travel->JournalPages.Contains(0) && F.Travel->JournalPages.Contains(300));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalBankArrows, "AAOriginal.WAD.Interface.BankArrows",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAAOriginalBankArrows::RunTest(const FString&)
+{
+    WadTownBannerTests::FFixture F;
+    if (!TestTrue(TEXT("Create a Priest"), F.Start(NativeWadRules::PriestClass))) { return false; }
+    F.HUD->ClickTownPoint({170,22},false);
+    auto& Quest = F.Travel->Quest;
+    constexpr int64 Values[] = {1000,100,10,1};
+    for (int32 I=0; I<4; ++I)
+    {
+        Quest.SetWalletCopper(2345);
+        Quest.BankCopper = 0;
+        const int64 Amount = (I+2)*Values[I];
+        const double Y = 36 + 11*I;
+        F.HUD->ClickTownPoint({123,Y},false);
+        TestEqual(TEXT("Left moves the entire denomination"), Quest.BankCopper, Amount);
+        TestEqual(TEXT("Other rows stay in the purse"), Quest.GetWalletCopper(), 2345-Amount);
+        F.HUD->ClickTownPoint({123,Y},false);
+        TestEqual(TEXT("Left cannot deposit the same row twice"), Quest.BankCopper, Amount);
+        F.HUD->ClickTownPoint({135,Y},false);
+        TestEqual(TEXT("Right moves one coin"), Quest.BankCopper, Amount-Values[I]);
+        TestEqual(TEXT("Purse plus balance conserved"), Quest.BankCopper+Quest.GetWalletCopper(), int64(2345));
+    }
+    Quest.SetWalletCopper(0);
+    Quest.BankCopper=1000;
+    F.HUD->ClickTownPoint({135,69},false);
+    TestEqual(TEXT("Make change from platinum for one copper"), Quest.BankCopper,int64(999));
+    F.HUD->ClickTownPoint({135,36},false);
+    TestEqual(TEXT("No overdraft on platinum"), Quest.GetWalletCopper(),int64(1));
+    Quest.SetWalletCopper(FWadQuestProgress::WalletLimit);
+    F.HUD->ClickTownPoint({135,69},false);
+    TestEqual(TEXT("No loss on full purse"), Quest.BankCopper,int64(999));
+    F.HUD->ClickTownPoint({201,10},false);
+    TestFalse(TEXT("Bank X returns to Town"), F.HUD->IsCharacterFrontendOpen());
+    TestEqual(TEXT("Finances field 507"), NativeWadForm::Money(3,true).TextOffset(),FVector2D(261,138));
+    TestEqual(TEXT("Load field 500"), NativeWadForm::Load.TextOffset(),FVector2D(214,130));
+    TestEqual(TEXT("Inventory page field 501"), NativeWadForm::Page.TextOffset(),FVector2D(288,130));
+    TestEqual(TEXT("Ammunition field 513"), NativeWadForm::Ammo(6,true).TextOffset(),FVector2D(271,141));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalComPage, "AAOriginal.WAD.Interface.Communications",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAAOriginalComPage::RunTest(const FString&)
+{
+    const auto* Art = UNativeWadInterfaceData::LoadCatalog();
+    if (!TestNotNull(TEXT("Original interface"),Art)) { return false; }
+    TestEqual(TEXT("All COM voices"),Art->Sayings.Num(),40);
+    TestEqual(TEXT("Rune key background"),Art->BannerPictures.FindRef(TEXT("KEYBACK")).Size,FIntPoint(16,13));
+    TestEqual(TEXT("Spell strip"),Art->BannerPictures.FindRef(TEXT("SPSTRIP")).Size,FIntPoint(63,15));
+    TestEqual(TEXT("COM art"),Art->BannerPictures.FindRef(TEXT("COMBAR")).Size,FIntPoint(111,152));
+    TSet<int32> Voices;
+    constexpr int32 First[] = {7008,7030,7020,7020,7008,7040,7008,7040,7030,7030,7020};
+    for(int32 Class=0;Class<UE_ARRAY_COUNT(First);++Class)
+    {
+        const auto Lines = NativeWadCom::ForClass(Class);
+        TestEqual(TEXT("First class phrase"), Lines[0].Sound,First[Class]);
+        for(const auto& Line : Lines)
+        {
+            Voices.Add(Line.Sound);
+            const auto* Voice=Art->Sayings.Find(Line.Sound);
+            TestTrue(TEXT("Original clip and caption"), Voice && Voice->UnsignedSamples.Num()>0 && *Line.Caption);
+        }
+    }
+    TestEqual(TEXT("All 40 sayings are reachable"), Voices.Num(),40);
+    WadTownBannerTests::FFixture F;
+    if (!TestTrue(TEXT("Create a Priest"), F.Start(NativeWadRules::PriestClass))) { return false; }
+    F.HUD->ClickTownPoint({30,175},false);
+    TestEqual(TEXT("COM opens in Town"), F.HUD->GetOpenBanner(), FName(TEXT("Communications")));
+    F.HUD->ClickTownPoint({245,101},false);
+    TestEqual(TEXT("Say uses the class voice"), F.Player->GetInteractionMessage(), FString(TEXT("Come here!")));
+    F.HUD->ClickTownPoint({30,175},false);
+    TestTrue(TEXT("COM toggles shut"), F.HUD->GetOpenBanner().IsNone());
     return true;
 }

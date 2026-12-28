@@ -1016,6 +1016,14 @@ void ANativeWadTownHUD::ClickTownPoint(FVector2D Point, bool bShift)
         else if (Clicked(DialogueDown)) { Scroll(1); }
         return;
     }
+    // HARDFORM.C HardFormExit saves the active character when leaving
+    // Town itself. The roster already checkpoints before building previews.
+    if (Clicked(ServiceClose))
+    {
+        ReleaseNotesInput(true);
+        OpenCharacterRoster();
+        return;
+    }
     if (Clicked(QuestButton)) { OpenQuest(); }
     else if (Clicked(LastButton)) { SelectQuest(-1); }
     else if (Clicked(NextButton)) { SelectQuest(1); }
@@ -1088,12 +1096,15 @@ void ANativeWadTownHUD::ClickService(const UNativeWadTownData& Content, FWadQues
             {
                 NativeWadTownLedger::FTransaction Transaction(*Player,TEXT("deposit"),true,Row,Coins[Row]);
                 const int64 Deposit = CoinCount(Wallet, Row) * Coins[Row];
-                if (Progress.BankCopper <= FWadQuestProgress::WalletLimit - Deposit)
+                if (!Deposit) { Player->ShowInteractionMessage(TEXT("No coins of that kind in your purse.")); }
+                else if (Progress.BankCopper <= FWadQuestProgress::WalletLimit - Deposit)
                 {
                     Progress.BankCopper += Deposit;
                     Progress.SetWalletCopper(Wallet - Deposit);
                     Transaction.Accept();
+                    Player->ShowInteractionMessage(FString::Printf(TEXT("Deposited %s."), *FormatMoney(Deposit)));
                 }
+                else { Player->ShowInteractionMessage(TEXT("Your bank account is full.")); }
                 return;
             }
             if (Clicked(CoinButton(Row, true)))
@@ -1104,6 +1115,12 @@ void ANativeWadTownHUD::ClickService(const UNativeWadTownData& Content, FWadQues
                     Progress.BankCopper -= Coins[Row];
                     Progress.SetWalletCopper(Wallet + Coins[Row]);
                     Transaction.Accept();
+                    Player->ShowInteractionMessage(FString::Printf(TEXT("Withdrew %s."), *FormatMoney(Coins[Row])));
+                }
+                else
+                {
+                    Player->ShowInteractionMessage(Progress.BankCopper < Coins[Row]
+                        ? TEXT("Not enough money in the bank.") : TEXT("Your purse is full."));
                 }
                 return;
             }
@@ -1261,6 +1278,7 @@ void ANativeWadTownHUD::DrawHUD()
 {
     AHUD::DrawHUD();
     DrawnButtons.Reset();
+    TextScrollbars.BeginFrame();
     if (!Canvas)
     {
         return;
@@ -1283,7 +1301,7 @@ void ANativeWadTownHUD::DrawHUD()
     Screen.Picture(TEXT("MAINBACK"), 0, 0);
     Screen.Picture(TEXT("CLOSEDBA"), 209, 0);
     DrawClassicHUD(true);
-    if (!AllowsBannerInput()) { DrawnButtons.Reset(); }
+    if (!AllowsBannerInput()) { DrawnButtons.Reset(); TextScrollbars.BeginFrame(); }
     ON_SCOPE_EXIT { DrawPointer(); };
     if (!Service.IsNone())
     {
@@ -1309,6 +1327,7 @@ void ANativeWadTownHUD::DrawHUD()
         }
         return;
     }
+    if (AllowsBannerInput()) { Screen.Button(ServiceClose); }
     for (const FTownButton& Button : {QuestButton, InnButton, StoreButton, BankButton, LastButton, NextButton, UpButton, DownButton})
     {
         Screen.Button(Button);
@@ -1320,8 +1339,13 @@ void ANativeWadTownHUD::DrawHUD()
     Screen.FormField(Quest.Goal, Content->Tiny, NativeWadForm::Goal);
     Screen.FormField(FString::FromInt(Quest.Gold), Content->Tiny, NativeWadForm::Gold);
     Screen.FormField(FString::FromInt(Quest.Experience), Content->Tiny, NativeWadForm::Experience);
-    Screen.FormField(QuestNotes(Quest, QuestDestination(Quest, Progress)), Content->Medium, NativeWadForm::Notes, NotesRows,
-        bDialogue || Progress.bShowResult ? 0 : ScrollLine);
+    const FString Notes = QuestNotes(Quest, QuestDestination(Quest, Progress));
+    Screen.FormField(Notes, Content->Medium, NativeWadForm::Notes, NotesRows, bDialogue || Progress.bShowResult ? 0 : ScrollLine);
+    const auto SetScroll = [this](int32 First){ ScrollLine = First; };
+    if (!bDialogue && !Progress.bShowResult)
+    {
+        DrawTextScrollbar({200,74}, 54, WrapTownText(Notes, Content->Medium, NotesWidth).Num(), NotesRows, ScrollLine, SetScroll);
+    }
 
     if (Progress.bShowResult && Content->Quests.IsValidIndex(Progress.ResultQuest))
     {
@@ -1330,8 +1354,9 @@ void ANativeWadTownHUD::DrawHUD()
         Screen.Button(OkButton);
         Screen.Button(ResultUp);
         Screen.Button(ResultDown);
-        Screen.FormField(ResultText(Content->Quests[Progress.ResultQuest], Progress.bSucceeded, ResultPage),
-            Content->Medium, NativeWadForm::Result, ResultRows, ScrollLine);
+        const FString Result = ResultText(Content->Quests[Progress.ResultQuest], Progress.bSucceeded, ResultPage);
+        Screen.FormField(Result, Content->Medium, NativeWadForm::Result, ResultRows, ScrollLine);
+        DrawTextScrollbar({280,63}, 52, WrapTownText(Result, Content->Medium, ResultWidth).Num(), ResultRows, ScrollLine, SetScroll);
     }
     else if (bDialogue)
     {
@@ -1342,6 +1367,7 @@ void ANativeWadTownHUD::DrawHUD()
         Screen.Button(DialogueUp);
         Screen.Button(DialogueDown);
         Screen.FormField(Quest.Dialogue, Content->Medium, NativeWadForm::Dialogue, DialogueRows, ScrollLine);
+        DrawTextScrollbar({279,30}, 118, WrapTownText(Quest.Dialogue, Content->Medium, DialogueWidth).Num(), DialogueRows, ScrollLine, SetScroll);
     }
     else if (const ANativeWadPlayer* Player = Cast<ANativeWadPlayer>(GetOwningPawn()))
     {

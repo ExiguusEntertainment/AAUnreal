@@ -34,7 +34,7 @@ namespace NativeWadControls
             {2,25,34,TEXT("Equipment"),TEXT("EquipmentAlt"),true},
             {2,26,43,TEXT("Stats"),TEXT("StatisticsAlt"),true},
             {2,27,52,TEXT("Options"),TEXT("OptionsAlt"),true},
-            {2,28,61,TEXT("Communications"),NAME_None,true},
+            {2,28,61,TEXT("Communications"),TEXT("CommunicationsAlt"),true},
             {2,29,70,TEXT("Finances"),TEXT("FinancesAlt"),true},
             {2,30,79,TEXT("Ammo"),TEXT("AmmoAlt"),true},
             {2,31,88,TEXT("Notes"),TEXT("NotesAlt"),true},

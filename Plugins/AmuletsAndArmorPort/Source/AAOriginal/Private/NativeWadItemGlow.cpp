@@ -12,16 +12,18 @@
 bool NativeWadItemGlow::Import(TMap<int32, FWadItemGlowMask>& Out, FOutputDevice& Output)
 {
     const UNativeWadHudData* Catalog = UNativeWadHudData::LoadCatalog();
-    if (!Catalog) { Output.Log(TEXT("Missing inventory catalog for jewelry masks.")); return false; }
+    if (!Catalog) { Output.Log(TEXT("Missing inventory catalog for item palette masks.")); return false; }
+    // Merchant stock, carried copies and the mouse hand all use the same icons.
+    // Full type IDs retain each material variant's original color table.
     TSet<int32> Types;
     for (const auto& Entry : Catalog->ItemDetails)
     {
-        if (Entry.Value.JewelrySlot != INDEX_NONE && Catalog->Items.FindRef(Entry.Key)) { Types.Add(Entry.Key); }
+        if (Catalog->Items.FindRef(Entry.Key)) { Types.Add(Entry.Key); }
     }
     TMap<int32, FWadAuthoredItem> Items;
     if (Types.IsEmpty() || !ReadWadAuthoredItems(Types, Items, Output) || Items.Num() != Types.Num())
     {
-        Output.Log(TEXT("Could not resolve all original jewelry pictures."));
+        Output.Log(TEXT("Could not resolve all original inventory pictures."));
         return false;
     }
     const FString Root = FPaths::ProjectDir() /
@@ -37,27 +39,29 @@ bool NativeWadItemGlow::Import(TMap<int32, FWadItemGlowMask>& Out, FOutputDevice
             || Image.OriginalSize != Catalog->GetItemBitmapSize(Entry.Key)
             || (!Item.ColorTable.IsEmpty() && Item.ColorTable.Num() != 256))
         {
-            Output.Logf(TEXT("Invalid jewelry art for item %d at %s."), Entry.Key, *Item.Picture);
+            Output.Logf(TEXT("Invalid inventory art for item %d at %s."), Entry.Key, *Item.Picture);
             return false;
         }
         // GAME.PAL stores black placeholders. Retain the original CPC indices
         // rather than trying to distinguish the animated pixels by RGB.
         TArray<uint8>& Pixels = Image.Mips[0].Indices;
-        bool bAnimated = false;
+        bool bUsesReservedColors = false;
         for (uint8& Pixel : Pixels)
         {
             if (Pixel && !Item.ColorTable.IsEmpty()) { Pixel = Item.ColorTable[Pixel]; }
-            if (Pixel >= 226 && Pixel <= 254) { bAnimated = true; }
+            // COLOR.C updates 226..254. Keep 225 and 255 at their original
+            // palette values, even when they share a sprite with a moving glow.
+            if (Pixel > 224) { bUsesReservedColors = true; }
             else { Pixel = 0; }
         }
-        if (bAnimated)
+        if (bUsesReservedColors)
         {
             auto& Mask = Masks.Add(Entry.Key);
             Mask.Size = Image.OriginalSize;
             Mask.Indices = MoveTemp(Pixels);
         }
     }
-    Output.Logf(TEXT("Retained animated pixels for %d of %d jewelry images."), Masks.Num(), Items.Num());
+    Output.Logf(TEXT("Retained reserved palette pixels for %d of %d inventory images."), Masks.Num(), Items.Num());
     Out = MoveTemp(Masks);
     return true;
 }

@@ -99,7 +99,7 @@ namespace NativeWadInventoryView
         Rect(Corner,FVector2D(1,Span.Y+1),73);Rect(Corner+FVector2D(Span.X,0),FVector2D(1,Span.Y+1),73);
         if(const UTexture2D* Image=Data.Items.FindRef(Type))
         {
-            const FVector2D At=Corner+FVector2D(1+(int32(Span.X)-Bitmap.X)/2,1+(int32(Span.Y)-Bitmap.Y)/2);
+            const FVector2D At=Corner+FVector2D(FWadBagLayout::BitmapOffset(Bitmap));
             FCanvasTileItem Tile(Origin+At*Scale,Image->GetResource(),FVector2D(Bitmap)*Scale,FLinearColor::White);
             Tile.BlendMode=SE_BLEND_Translucent;Canvas.DrawItem(Tile);
             NativeWadItemGlow::Draw(Canvas,Type,Bitmap,Origin+At*Scale,Scale,Palette);

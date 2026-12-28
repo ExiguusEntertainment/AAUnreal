@@ -45,6 +45,7 @@ namespace NativeWadOptions
             {TEXT("EquipmentAlt"),EKeys::NumPadEight},
             {TEXT("StatisticsAlt"),EKeys::NumPadNine},
             {TEXT("OptionsAlt"),EKeys::NumPadFour},
+            {TEXT("CommunicationsAlt"),EKeys::NumPadFive},
             {TEXT("FinancesAlt"),EKeys::NumPadSix},
             {TEXT("AmmoAlt"),EKeys::NumPadOne},
             {TEXT("NotesAlt"),EKeys::NumPadTwo},

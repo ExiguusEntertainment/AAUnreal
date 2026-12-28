@@ -13,7 +13,7 @@ bool FAAOriginalClassicInterface::RunTest(const FString&)
     using namespace NativeWadInterface;
     const auto* Data = UNativeWadInterfaceData::LoadCatalog();
     if (!TestNotNull(TEXT("Independent cooked interface catalog"), Data)
-        || !TestEqual(TEXT("Three full 320 by 200 index maps"), Data->TitleIndices.Num(), 3 * PagePixels)) { return false; }
+        || !TestEqual(TEXT("Four full 320 by 200 index maps"), Data->TitleIndices.Num(), 4 * PagePixels)) { return false; }
 
     const auto Title = MakeArrayView(Data->TitleIndices);
     // Digests measured from the shipped RES directory entries, excluding just the four-byte picture headers.
@@ -23,6 +23,8 @@ bool FAAOriginalClassicInterface::RunTest(const FString&)
         FString(TEXT("89fe1ed7fef5a0bb81e7fbb0a04fd84ce2fac85d")));
     TestEqual(TEXT("BEGIN1"), NativeWadArt::SHA1(Title.Slice(2 * PagePixels, PagePixels)).ToLower(),
         FString(TEXT("61acfb9a225bc5610b1fc451c3c3ce0d303c9c79")));
+    TestEqual(TEXT("BEGIN2"), NativeWadArt::SHA1(Title.Slice(3 * PagePixels, PagePixels)).ToLower(),
+        FString(TEXT("3d21e6aaa4ac9db5e2f2d2e4f1ce984566113e32")));
     TestEqual(TEXT("Lightning sample 3501"), NativeWadArt::SHA1(Data->Lightning.UnsignedSamples).ToLower(),
         FString(TEXT("ddff8082ff448500caa29de521088a849b8fb463")));
     TestEqual(TEXT("Button sample 6003"), NativeWadArt::SHA1(Data->Button.UnsignedSamples).ToLower(),
@@ -79,6 +81,9 @@ bool FAAOriginalTitleSequence::RunTest(const FString&)
     TestEqual(TEXT("Black pause directly before title"), FrameAt(9.6).Black, 1.f);
     TestEqual(TEXT("Title follows pause"), FrameAt(9.8).Page, 2);
     TestEqual(TEXT("Title holds for 1000 ticks"), FrameAt(24.).Page, 2);
-    TestEqual(TEXT("Roster after final fade"), FrameAt(24.11).Page, INDEX_NONE);
+    TestEqual(TEXT("Second title page shows the Exiguus story"), FrameAt(24.11).Page, 3);
+    TestEqual(TEXT("Story holds for 350 ticks"), FrameAt(29.10).Page, 3);
+    TestTrue(TEXT("Story fades before the roster"), FrameAt(29.14).Black > 0.f);
+    TestEqual(TEXT("Roster after final fade"), FrameAt(29.17).Page, INDEX_NONE);
     return true;
 }

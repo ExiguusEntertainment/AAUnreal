@@ -1,11 +1,14 @@
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
+#include "Misc/OutputDeviceNull.h"
 #include "Misc/Paths.h"
 #include "NativeWadArt.h"
+#include "NativeWadBagLayout.h"
 #include "NativeWadTextPalette.h"
 #include "../../AAOriginal/Private/NativeWadFormField.h"
 #include "../../AAOriginal/Private/NativeWadHudArchive.h"
 #include "../../AAOriginal/Private/NativeWadInterface.h"
+#include "../../AAOriginal/Private/NativeWadItemSource.h"
 
 namespace
 {
@@ -131,5 +134,75 @@ bool FAAOriginalInventoryGlowMasks::RunTest(const FString& Parameters)
         TestEqual(TEXT("Only original glow pixels animate on the next update"), Changes, (Type == 426 || Type == 427) ? 4 : 2);
     }
     TestFalse(TEXT("The plain Ring of Map acquires no tint"), Data->ItemGlows.Contains(435));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalMerchantItemArt, "AAOriginal.WAD.Interface.MerchantItemArt",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAAOriginalMerchantItemArt::RunTest(const FString& Parameters)
+{
+    const auto* Data = UNativeWadInterfaceData::LoadCatalog();
+    const auto* Catalog = static_cast<UNativeWadHudData*>(LoadObject<UObject>(nullptr, UNativeWadHudData::ObjectPath));
+    TArray<uint8> Archive;
+    if (!Data || !Catalog || !FFileHelper::LoadFileToArray(Archive, *(ClassicSource() / TEXT("Exe/PICS.RES"))))
+    {
+        AddError(TEXT("Missing merchant art references."));
+        return false;
+    }
+    // These are the original stock images containing indices above 224 across
+    // all tiers. Check against the independent compiled archive, including the
+    // mace's static index 255 and the dark gaps in the wands' animated runs.
+    const TSet<int32> Reserved{224, 227, 228, 900, 901, 902, 903, 904, 905, 906, 912, 920,
+        400, 405, 408, 426, 427, 429, 430, 432, 438, 600, 602, 603};
+    FOutputDeviceNull Output;
+    int32 Leggings = 0;
+    for (bool bBank : {false, true})
+    {
+        TMap<int32, int32> Stock;
+        if (!ReadWadShopStock(bBank, Stock, Output)) { return false; }
+        TestEqual(TEXT("Every original merchant tier is covered"), Stock.Num(), bBank ? 21 : 187);
+        int32 MaskCount = 0, Pixels = 0;
+        for (const auto& Entry : Stock)
+        {
+            const int32 Type = Entry.Key;
+            const FIntPoint Size = Catalog->GetItemBitmapSize(Type);
+            const FIntPoint Cells = FWadBagLayout::Footprint(Size);
+            const FIntPoint Offset = FWadBagLayout::BitmapOffset(Size);
+            const FIntPoint Span(Cells.X * FWadBagLayout::CellWidth, Cells.Y * FWadBagLayout::CellHeight);
+            TestTrue(FString::Printf(TEXT("Stock item %d fits inside the inclusive grid"), Type),
+                Offset.X >= 0 && Offset.Y >= 0 && Offset.X + Size.X <= Span.X + 1 && Offset.Y + Size.Y <= Span.Y + 1);
+            if ((Type & 0x0fff) == 707)
+            {
+                ++Leggings;
+                TestEqual(TEXT("Chain leggings retain their original CPC size"), Size, FIntPoint(39, 15));
+                TestEqual(TEXT("Chain leggings retain their three-cell footprint"), Cells, FIntPoint(3, 1));
+                TestEqual(TEXT("Last row stays on the frame, not in the next cell"), Offset, FIntPoint(7, 0));
+            }
+            else
+            {
+                TestEqual(TEXT("Other merchant icons retain the original one-pixel inset"),
+                    Offset, FIntPoint(1 + (Span.X - Size.X) / 2, 1 + (Span.Y - Size.Y) / 2));
+            }
+            const auto* Mask = Data->ItemGlows.Find(Type);
+            TestEqual(FString::Printf(TEXT("Stock item %d has the expected palette treatment"), Type),
+                Mask != nullptr, Reserved.Contains(Type));
+            if (!Mask) { continue; }
+            ++MaskCount;
+            const auto Picture = NativeWadHudArchive::FindEntry(Archive, FString::Printf(TEXT("OBJS/%05d/00001"), Type));
+            FWadIndexedMipChain Sprite;
+            if (!NativeWadArt::DecodeSpriteIndices(Picture, Sprite)) { return false; }
+            auto& Expected = Sprite.Mips[0].Indices;
+            for (uint8& Index : Expected)
+            {
+                if (Index <= 224) { Index = 0; }
+                else { ++Pixels; }
+            }
+            TestTrue(FString::Printf(TEXT("Stock item %d preserves exact reserved pixels"), Type),
+                Mask->Size == Size && Mask->Size == Sprite.OriginalSize && Mask->Indices == Expected);
+        }
+        TestEqual(TEXT("All merchant items with special colors receive masks"), MaskCount, 12);
+        TestEqual(TEXT("Only the original reserved pixels are overlaid"), Pixels, bBank ? 59 : 73);
+    }
+    TestEqual(TEXT("Iron and all four shop variants use the corrected placement"), Leggings, 5);
     return true;
 }

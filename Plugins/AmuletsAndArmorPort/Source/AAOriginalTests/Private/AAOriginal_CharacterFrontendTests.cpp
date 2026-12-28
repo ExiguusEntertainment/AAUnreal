@@ -6,7 +6,9 @@
 #include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
 #include "NativeWadPlayer.h"
+#include "NativeWadRules.h"
 #include "../../AAOriginal/Private/NativeWadCharacters.h"
+#include "../../AAOriginal/Private/NativeWadCheckpoint.h"
 #include "../../AAOriginal/Private/NativeWadTown.h"
 
 namespace WadCharacterFrontendTests
@@ -43,6 +45,55 @@ namespace WadCharacterFrontendTests
         bool Valid()const{return World&&Player&&HUD;}
         void Type(const TCHAR* Text)const{for(;*Text;++Text){HUD->CharacterChar(*Text);}}
     };
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalCharacterFrontendEmptyBag,"AAOriginal.WAD.Gameplay.CharacterFrontendEmptyBag",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalCharacterFrontendEmptyBag::RunTest(const FString&)
+{
+    using namespace WadCharacterFrontendTests;
+    using namespace NativeWadCharacters;
+    FScopedTestStorage Storage;
+    FFixture F(false);
+    if (!F.Valid() || !F.Player->SaveWadCheckpoint()) { return false; }
+    auto* Legacy = ReadValidatedCheckpoint(LegacySlot());
+    if (!TestNotNull(TEXT("Isolated empty legacy checkpoint"), Legacy)) { return false; }
+    // Keep the real empty-inventory serialization. Resolve the fixture's transient
+    // package to the Town destination so Begin can queue an ordinary load.
+    Legacy->LevelPackage = TEXT("/Game/Maps/WadTown");
+    Legacy->Version = 4;
+    TestTrue(TEXT("Writer omits all three lists for an empty player"),
+        !Legacy->PlayerOptions.Contains(TEXT("WadItems=")) && !Legacy->PlayerOptions.Contains(TEXT("WadWorn="))
+        && !Legacy->PlayerOptions.Contains(TEXT("WadJewelry=")));
+    if (!UGameplayStatics::SaveGameToSlot(Legacy, LegacySlot(), 0)) { return false; }
+    F.HUD->OpenCharacterRoster();
+    TArray<uint8> Before, After;
+    if (!UGameplayStatics::LoadDataFromSlot(Before, CanonicalSlot(0), 0)) { return false; }
+    F.HUD->CharacterKey(EKeys::L, true);
+    TestEqual(TEXT("Load opens Adventurer instead of an unavailable message"),
+        F.HUD->GetCharacterFrontendPage(), FString(TEXT("Preview")));
+    FNativeWadCharacterPreview Preview;
+    FString Error;
+    if (!TestTrue(TEXT("Empty-bag preview succeeds"), ReadPreview(0, Preview, Error))) { return false; }
+    TestEqual(TEXT("Adopted character keeps the fallback name"), Preview.Name, FString(TEXT("Adventurer")));
+    TestTrue(TEXT("No equipment, runes or starter kit are invented"),
+        Preview.CarriedItems.IsEmpty() && Preview.ReadySlot == INDEX_NONE
+        && Preview.WornSlots.Num() == NativeWadRules::EquipmentSlotCount
+        && !Preview.WornSlots.ContainsByPredicate([](int32 Slot) { return Slot != INDEX_NONE; }));
+    F.HUD->CharacterKey(EKeys::Enter);
+    auto& Context = GEngine->GetWorldContextFromWorldChecked(F.World);
+    const FURL Destination(nullptr, *Context.TravelURL, TRAVEL_Absolute);
+    Context.TravelURL.Reset();
+    TestEqual(TEXT("Begin sends the empty character to Town"), Destination.Map, FString(TEXT("/Game/Maps/WadTown")));
+    TestEqual(TEXT("Begin selects the adopted save"), FString(Destination.GetOption(TEXT("WadLoad="),TEXT(""))), CanonicalSlot(0));
+    TestTrue(TEXT("Preview and Begin preserve the original canonical bytes"),
+        UGameplayStatics::LoadDataFromSlot(After, CanonicalSlot(0), 0) && Before == After);
+    auto* Invalid = LoadPreview(0, Error);
+    if (!Invalid) { return false; }
+    Invalid->PlayerOptions += TEXT("?WadWorn=-1");
+    if (!UGameplayStatics::SaveGameToSlot(Invalid, CanonicalSlot(0), 0)) { return false; }
+    TestFalse(TEXT("An explicitly truncated equipment list still fails"), ReadPreview(0, Preview, Error));
+    return true;
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalCharacterFrontendTitle,"AAOriginal.WAD.Gameplay.CharacterFrontendTitle",

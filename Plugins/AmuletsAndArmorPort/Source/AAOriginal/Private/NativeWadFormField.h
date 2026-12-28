@@ -41,6 +41,19 @@ namespace NativeWadForm
     inline constexpr FWadFormField Notes{6, 64, 198, 137};
     inline constexpr FWadFormField Result{31, 52, 276, 125};
     inline constexpr FWadFormField Dialogue{30, 20, 274, 157};
+    // BAN00001, BAN00006 and BAN00007 share the original shadowed form renderer.
+    inline constexpr FWadFormField Load{213,129,265,136};
+    inline constexpr FWadFormField Page{287,129,314,136};
+    constexpr FWadFormField Money(int32 Row, bool bBank)
+    {
+        const int32 Y = (bBank ? 101 : 32) + Row * 12;
+        return {bBank ? 260 : 284, Y, 312, Y + 9};
+    }
+    constexpr FWadFormField Ammo(int32 Row, bool bCount)
+    {
+        const int32 Y = (bCount ? 26 : 18) + Row * 19;
+        return {bCount ? 270 : 214, Y, 292, Y + 7};
+    }
     // BAN00002.FRM, fields 500 through 507, in source order.
     inline constexpr FWadFormField Percentages[] = {
         {241, 99, 258, 106}, {241, 108, 258, 115}, {241, 117, 258, 124}, {241, 126, 258, 133},

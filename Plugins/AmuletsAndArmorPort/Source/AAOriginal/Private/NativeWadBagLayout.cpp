@@ -20,7 +20,10 @@ FIntPoint FWadBagLayout::Footprint(FIntPoint Bitmap)
 FIntPoint FWadBagLayout::BitmapOffset(FIntPoint Bitmap)
 {
     const FIntPoint F=Footprint(Bitmap);
-    return {1+(F.X*CellWidth-Bitmap.X)/2,1+(F.Y*CellHeight-Bitmap.Y)/2};
+    // The 15-pixel mail leggings occupy one 14-pixel row with both grid
+    // edges included. An extra inset would paint the last row into the next cell.
+    const auto Inset=[](int32 Span,int32 Size){return Size>Span ? 0 : 1+(Span-Size)/2;};
+    return {Inset(F.X*CellWidth,Bitmap.X),Inset(F.Y*CellHeight,Bitmap.Y)};
 }
 FIntPoint FWadBagLayout::Anchor(FVector2D Point,FVector2D Origin,FIntPoint Bitmap)
 {

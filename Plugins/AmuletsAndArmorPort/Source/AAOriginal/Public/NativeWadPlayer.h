@@ -12,6 +12,7 @@
 #include "NativeWadDamageView.h"
 #include "NativeWadEffectIcons.h"
 #include "NativeWadMessageHistory.h"
+#include "NativeWadTextScrollbar.h"
 #include "NativeWadPlayer.generated.h"
 
 class UPrimitiveComponent;
@@ -406,6 +407,9 @@ public:
     AAORIGINAL_API virtual void ClickHUD(const FVector2D& Position);
     void PressPointer(const FVector2D& Position);
     void ReleasePointer(const FVector2D& Position);
+    bool IsDraggingScrollbar() const { return TextScrollbars.Dragging(); }
+    void DragPointer(const FVector2D& Position);
+    void CancelPointerDrag() { TextScrollbars.Cancel(); DraggedOptionSlider = INDEX_NONE; }
     // Classic controls register their actual drawn bounds each frame.
     bool DrawButtonDown(FName Picture, FVector2D At, FVector2D Size, bool bOnPress = false);
     virtual bool AllowsBannerInput() const { return true; }
@@ -413,6 +417,7 @@ public:
     bool HasClassicHud() const { return ClassicData != nullptr; }
     AAORIGINAL_API FName GetOpenBanner() const;
     bool IsNotesOpen() const;
+    bool IsComOpen() const;
     void HandleNotesCharacter(TCHAR Character);
     void HandleNotesKey(const FKey& Key, bool bControl = false, bool bAlt = false);
     void ScrollNotes(int32 Delta);
@@ -455,9 +460,19 @@ private:
     };
     TArray<FDrawnButton> DrawnButtons;
     TOptional<FDrawnButton> PressedButton;
-    enum class EForm : uint8 { Inventory, Equipment, Statistics, Journal, Ammo, Finances, Notes, Options, Controls, Look };
+    FWadTextScrollbars TextScrollbars;
+    void DrawTextScrollbar(FIntPoint At, int32 Height, int32 Total, int32 Rows, int32 First,
+        TFunction<void(int32)> SetFirst);
+    enum class EForm : uint8 { Inventory, Equipment, Statistics, Journal, Ammo, Finances, Notes, Options, Controls, Look, Communicate };
     void ToggleForm(EForm Requested);
     void ToggleNotes();
+    void ToggleCom();
+    void SayComLine();
+    void SelectComLine(int32 Line);
+    void ScrollCom(int32 Delta);
+    int32 ComSelection = 0;
+    int32 ComScroll = 0;
+    FString ComDraft;
     void ToggleJournal();
     void ToggleOptions();
     void ToggleControls();

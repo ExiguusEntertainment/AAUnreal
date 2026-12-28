@@ -243,6 +243,16 @@ bool NativeWadCharacters::ReadPreview(int32 Slot, FNativeWadCharacterPreview& Pr
     if (!Stat(TEXT("WadReady="),Result.ReadySlot) || Result.ReadySlot<INDEX_NONE
         || Result.ReadySlot>=Result.CarriedItems.Num())
     { Error=TEXT("The saved ready-hand slot is not compatible.");return false; }
+    // Empty inventories omit all three lists in MakeTravelOptions. Match the
+    // player's empty-slot defaults without granting a starter kit or rewriting
+    // the save. A partially missing equipment record must still fail below.
+    if (!Options.HasOption(TEXT("WadItems")) && !Options.HasOption(TEXT("WadWorn"))
+        && !Options.HasOption(TEXT("WadJewelry")))
+    {
+        Result.WornSlots.Init(INDEX_NONE, NativeWadRules::EquipmentSlotCount);
+        Preview = MoveTemp(Result);
+        return true;
+    }
     TArray<FString> Worn;
     FString(Options.GetOption(TEXT("WadWorn="),TEXT(""))).ParseIntoArray(Worn,TEXT(","));
     if (Worn.Num()!=NativeWadRules::EquipmentSlotCount)

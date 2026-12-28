@@ -1,5 +1,7 @@
 #include "NativeWadPlayer.h"
 #include "NativeWadInterface.h"
+#include "NativeWadCom.h"
+#include "NativeWadFormField.h"
 
 #include "Engine/Canvas.h"
 #include "Misc/ScopeExit.h"
@@ -49,6 +51,7 @@ namespace
     const FBox2D EquipmentButton({22, 155}, {38, 168});
     const FBox2D StatisticsButton({39, 155}, {55, 168});
     const FBox2D OptionsButton({5, 169}, {21, 182});
+    const FBox2D ComButton({22, 169}, {38, 182});
     const FBox2D FinancesButton({39, 169}, {55, 182});
     const FBox2D AmmoButton({5, 183}, {21, 196});
     const FBox2D NotesButton({22, 183}, {38, 196});
@@ -174,9 +177,15 @@ namespace
             }
         }
 
+        const UTexture2D* FindPicture(FName Name) const
+        {
+            if (const UTexture2D* Image = Data.Pictures.FindRef(Name)) { return Image; }
+            return NativeWadInterface::BannerPicture(Name);
+        }
+
         void Picture(FName Name, FVector2D At) const
         {
-            if (const UTexture2D* Image = Data.Pictures.FindRef(Name))
+            if (const UTexture2D* Image = FindPicture(Name))
             {
                 Texture(*Image, {At, At + FVector2D(Image->GetSizeX(), Image->GetSizeY())});
             }
@@ -184,7 +193,7 @@ namespace
 
         int32 Button(FName Name, FVector2D At, bool bOnPress = false) const
         {
-            const UTexture2D* Image = Data.Pictures.FindRef(Name);
+            const UTexture2D* Image = FindPicture(Name);
             if (!Image) { return 0; }
             const FVector2D Size(Image->GetSizeX(), Image->GetSizeY());
             const bool Down = HUD.DrawButtonDown(Name, At, Size, bOnPress);
@@ -238,11 +247,14 @@ namespace
         {
             if (const UTexture2D* Image = Data.Items.FindRef(Type))
             {
-                const FVector2D NaturalSize(Data.GetItemBitmapSize(Type));
+                const FIntPoint Bitmap = Data.GetItemBitmapSize(Type);
+                const FVector2D NaturalSize(Bitmap);
                 const FVector2D Room = Box.GetSize() - FVector2D(2, 2);
-                const FVector2D Size = NaturalSize * FMath::Min3(1.0, Room.X / NaturalSize.X, Room.Y / NaturalSize.Y);
+                const double Fit = FMath::Min3(1.0, Room.X / NaturalSize.X, Room.Y / NaturalSize.Y);
+                const FVector2D Size = NaturalSize * Fit;
                 const FVector2D Start = Box.GetCenter() - Size * 0.5;
                 Texture(*Image, {Start, Start + Size});
+                NativeWadItemGlow::Draw(Canvas, Type, Bitmap, Layout.At(Start), Layout.Scale * Fit, TextPalette);
             }
             else if (Type > 0)
             {
@@ -323,6 +335,7 @@ void ANativeWadHUD::RefreshControlBindings()
         const FKey Key=NativeWadOptions::GetGameplayKey(Action);
         if (Key.IsValid()) { InputComponent->BindKey(FInputChord(Key,EModifierKey::Alt),IE_Pressed,this,Method); }
     };
+    Bind(TEXT("CommunicationsAlt"),&ANativeWadHUD::ToggleCom);
     Bind(TEXT("NotesAlt"),&ANativeWadHUD::ToggleNotes);
     Bind(TEXT("JournalAlt"),&ANativeWadHUD::ToggleJournal);
     Bind(TEXT("OptionsAlt"),&ANativeWadHUD::ToggleOptions);
@@ -354,6 +367,18 @@ void ANativeWadHUD::Tick(float DeltaSeconds)
         bCaptureControlSnapshot=false;ControlKeysDown=MoveTemp(Down);
     }
     SyncNotesInput();
+    // The text-entry widget receives captured Slate movement directly. The
+    // other banners and Town forms use the controller's viewport coordinates.
+    if (TextScrollbars.Dragging() && !NotesInputWidget)
+    {
+        auto* PC = GetOwningPlayerController();
+        if (!PC || !PC->IsInputKeyDown(EKeys::LeftMouseButton)) { TextScrollbars.Cancel(); }
+        else
+        {
+            FVector2D Cursor;
+            if (PC->GetMousePosition(Cursor.X, Cursor.Y)) { DragPointer(Cursor); }
+        }
+    }
     if (DraggedOptionSlider != INDEX_NONE)
     {
         auto* Controller = GetOwningPlayerController();
@@ -377,7 +402,7 @@ void ANativeWadHUD::EndPlay(const EEndPlayReason::Type Reason)
 bool ANativeWadHUD::IsNotesOpen() const
 {
     const auto* Player = Cast<ANativeWadPlayer>(GetOwningPawn());
-    return Player && Player->IsInventoryOpen() && Form == EForm::Notes;
+    return Player && Player->IsInventoryOpen() && Form == EForm::Notes && AllowsBannerInput();
 }
 
 bool ANativeWadHUD::IsOptionsOpen() const
@@ -404,12 +429,40 @@ bool ANativeWadHUD::DrawButtonDown(FName Picture, FVector2D At, FVector2D Size, 
     return PressedButton.IsSet() && PressedButton->Picture == Picture && PressedButton->Bounds.Min == At;
 }
 
+void ANativeWadHUD::DrawTextScrollbar(FIntPoint At, int32 TrackHeight, int32 Total, int32 Rows, int32 First,
+    TFunction<void(int32)> SetFirst)
+{
+    if (!Canvas || !ClassicData || ClassicData->Palette.Num() != 256 || TrackHeight < 6 || Rows < 1) { return; }
+    const FWadTextScrollbar Bar{At, TrackHeight, Total, Rows, FMath::Clamp(First, 0, FMath::Max(0, Total - Rows))};
+    TextScrollbars.Add(Bar, MoveTemp(SetFirst));
+    const FHudLayout Layout(Canvas->ClipX, Canvas->ClipY);
+    const auto Fill = [&](int32 X, int32 Y, int32 W, int32 H, uint8 Ink)
+    {
+        FCanvasTileItem Tile(Layout.At(FVector2D(X,Y)), FVector2D(W,H) * Layout.Scale,
+            FLinearColor::FromSRGBColor(ClassicData->Palette[Ink]));
+        Canvas->DrawItem(Tile);
+    };
+    const int32 X = At.X + 1, Y = Bar.ThumbTop(), H = Bar.ThumbHeight();
+    Fill(X, Y, 5, H, 66);
+    Fill(X + 1, Y + 1, 3, H - 2, 68);
+    Fill(X, Y, 5, 1, 70);
+    Fill(X, Y, 1, H, 70);
+}
+
+void ANativeWadHUD::DragPointer(const FVector2D& Position)
+{
+    const FHudLayout Layout = InputLayout(GetOwningPlayerController());
+    if (Layout.Scale > 0) { TextScrollbars.Drag((Position.Y - Layout.Origin.Y) / Layout.Scale); }
+}
+
 void ANativeWadHUD::PressPointer(const FVector2D& Position)
 {
     PressedButton.Reset();
+    CancelPointerDrag();
     const FHudLayout Layout = InputLayout(GetOwningPlayerController());
     if (Layout.Scale <= 0) { return; }
     const FVector2D Point = (Position - Layout.Origin) / Layout.Scale;
+    if (!bPointerLookHeld && TextScrollbars.Press(Point)) { return; }
     // Later controls are in front (confirmation prompts, character dialogs).
     for (int32 I = DrawnButtons.Num() - 1; I >= 0; --I)
     {
@@ -424,6 +477,8 @@ void ANativeWadHUD::PressPointer(const FVector2D& Position)
 
 void ANativeWadHUD::ReleasePointer(const FVector2D& Position)
 {
+    if (TextScrollbars.Dragging() && Position != FVector2D(-1,-1)) { DragPointer(Position); }
+    CancelPointerDrag();
     if (!PressedButton.IsSet()) { return; }
     const FDrawnButton Released = *PressedButton;
     PressedButton.Reset();
@@ -591,6 +646,7 @@ void ANativeWadHUD::StoreNotes()
 
 void ANativeWadHUD::ReleaseNotesInput(bool bRestoreInput)
 {
+    CancelPointerDrag();
     StoreNotes();
     if (NotesInputWidget)
     {
@@ -628,18 +684,18 @@ void ANativeWadHUD::ReleaseNotesInput(bool bRestoreInput)
 
 void ANativeWadHUD::SyncNotesInput()
 {
-    if (!IsNotesOpen())
+    if (!IsNotesOpen() && !IsComOpen())
     {
         if (NotesEditor || NotesInputWidget) { ReleaseNotesInput(true); }
         return;
     }
-    if (!NotesEditor && ClassicData)
+    if (IsNotesOpen() && !NotesEditor && ClassicData)
     {
         const auto* Travel = GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
         NotesEditor = MakeShared<FNativeWadNotesEditor>(ClassicData->Tiny, Travel ? Travel->PlayerNotes : FString());
         StoreNotes();
     }
-    if (NotesEditor && !NotesInputWidget && FSlateApplication::IsInitialized())
+    if ((NotesEditor || IsComOpen()) && !NotesInputWidget && FSlateApplication::IsInitialized())
     {
         if (auto* Viewport = GetGameInstance()->GetGameViewportClient())
         {
@@ -661,13 +717,21 @@ void ANativeWadHUD::SyncNotesInput()
 
 void ANativeWadHUD::HandleNotesCharacter(TCHAR Character)
 {
+    if (IsComOpen())
+    {
+        if (Character >= 32 && Character <= 126 && ComDraft.Len() < NativeWadCom::MaxLength) { ComDraft.AppendChar(Character); }
+        return;
+    }
     if (IsNotesOpen() && NotesEditor && NotesEditor->Insert(Character)) { StoreNotes(); }
 }
 
 void ANativeWadHUD::HandleNotesKey(const FKey& Key, bool bControl, bool bAlt)
 {
-    if (!IsNotesOpen() || !NotesEditor) { return; }
-    if (Key == EKeys::Escape) { ToggleForm(EForm::Notes); return; }
+    if (!IsComOpen() && (!IsNotesOpen() || !NotesEditor)) { return; }
+    if (Key == EKeys::Escape) { ToggleForm(Form); return; }
+    if (bAlt && Key == NativeWadOptions::GetGameplayKey(TEXT("CommunicationsAlt"))) { ToggleCom(); return; }
+    if (bAlt && Key == EKeys::NumPadSix) { ToggleForm(EForm::Finances); return; }
+    if (bAlt && Key == EKeys::NumPadSeven) { ToggleForm(EForm::Inventory); return; }
     if (Key == EKeys::F1) { ToggleControls(); return; }
     if (bAlt && Key == EKeys::NumPadTwo) { ToggleNotes(); return; }
     if (bAlt && Key == EKeys::NumPadThree) { ToggleJournal(); return; }
@@ -675,7 +739,59 @@ void ANativeWadHUD::HandleNotesKey(const FKey& Key, bool bControl, bool bAlt)
     if (bAlt && Key == EKeys::NumPadEight) { ToggleEquipment(); return; }
     if (bAlt && Key == EKeys::NumPadNine) { ToggleStatistics(); return; }
     if (bAlt && Key == EKeys::NumPadOne) { ToggleAmmo(); return; }
+    if (IsComOpen())
+    {
+        if (Key == EKeys::Enter) { SayComLine(); }
+        else if (Key == EKeys::BackSpace && !ComDraft.IsEmpty()) { ComDraft.LeftChopInline(1); }
+        else if (Key == EKeys::Up || Key == EKeys::Down) { SelectComLine(ComSelection + (Key == EKeys::Up ? -1 : 1)); }
+        else if (Key == EKeys::Home || Key == EKeys::End) { SelectComLine(Key == EKeys::Home ? 0 : 40); }
+        return;
+    }
     if (NotesEditor->Key(Key, bControl)) { StoreNotes(); }
+}
+
+bool ANativeWadHUD::IsComOpen() const
+{
+    return Form == EForm::Communicate && GetOpenBanner() == TEXT("Communications") && AllowsBannerInput();
+}
+
+void ANativeWadHUD::ToggleCom() { ToggleForm(EForm::Communicate); }
+
+void ANativeWadHUD::SelectComLine(int32 Line)
+{
+    const auto* Speaker = Cast<ANativeWadPlayer>(GetOwningPawn());
+    if (!Speaker || !ClassicData) { return; }
+    const int32 Count = NativeWadCom::ForClass(Speaker->GetCharacterClass()).Num();
+    ComSelection = FMath::Clamp(Line, 0, Count - 1);
+    const int32 Rows = NativeWadCom::VisibleRows(ClassicData->Tiny.Height);
+    ComScroll = FMath::Clamp(ComScroll, FMath::Max(0, ComSelection - Rows + 1), ComSelection);
+    ScrollCom(0);
+}
+
+void ANativeWadHUD::ScrollCom(int32 Delta)
+{
+    const auto* Speaker = Cast<ANativeWadPlayer>(GetOwningPawn());
+    if (!Speaker || !ClassicData) { return; }
+    const int32 Count = NativeWadCom::ForClass(Speaker->GetCharacterClass()).Num();
+    const int32 Rows = NativeWadCom::VisibleRows(ClassicData->Tiny.Height);
+    ComScroll = FMath::Clamp(ComScroll + Delta, 0, FMath::Max(0, Count - Rows));
+}
+
+void ANativeWadHUD::SayComLine()
+{
+    auto* Speaker = Cast<ANativeWadPlayer>(GetOwningPawn());
+    if (!Speaker || !IsComOpen()) { return; }
+    // In single player the original phrase plays locally. No network send.
+    FString Message = ComDraft.TrimStartAndEnd();
+    if (Message.IsEmpty())
+    {
+        SelectComLine(ComSelection);
+        const auto& Saying = NativeWadCom::ForClass(Speaker->GetCharacterClass())[ComSelection];
+        NativeWadInterface::PlaySaying(*GetWorld(), Saying.Sound);
+        Message = Saying.Caption;
+    }
+    Speaker->ShowInteractionMessage(Message);
+    ComDraft.Reset();
 }
 
 void ANativeWadHUD::ToggleNotes() { ToggleForm(EForm::Notes); }
@@ -691,7 +807,7 @@ FName ANativeWadHUD::GetOpenBanner() const
     const auto* Player=Cast<ANativeWadPlayer>(GetOwningPawn());
     if(!Player||!Player->IsInventoryOpen()){return NAME_None;}
     static const FName Names[]={TEXT("Inventory"),TEXT("Equipment"),TEXT("Statistics"),TEXT("Journal"),TEXT("Ammo"),
-        TEXT("Finances"),TEXT("Notes"),TEXT("Options"),TEXT("Controls"),TEXT("Look")};
+        TEXT("Finances"),TEXT("Notes"),TEXT("Options"),TEXT("Controls"),TEXT("Look"),TEXT("Communications")};
     const int32 Index=int32(Form);return Index<UE_ARRAY_COUNT(Names)?Names[Index]:NAME_None;
 }
 
@@ -722,6 +838,7 @@ void ANativeWadHUD::UpdateOptionsSlider(FVector2D ViewportPoint)
 
 void ANativeWadHUD::ScrollNotes(int32 Delta)
 {
+    if (IsComOpen()) { ScrollCom(Delta); return; }
     if (IsNotesOpen() && NotesEditor) { NotesEditor->ScrollLines(Delta); }
 }
 
@@ -758,6 +875,7 @@ void ANativeWadHUD::ChangeInventoryPage(int32 Offset)
 void ANativeWadHUD::ToggleForm(EForm Requested)
 {
     if (!AllowsBannerInput()) { return; }
+    CancelPointerDrag();
     if (ANativeWadPlayer* Player = Cast<ANativeWadPlayer>(GetOwningPawn()))
     {
         if (!Player->IsInventoryOpen() || Form == Requested)
@@ -765,6 +883,8 @@ void ANativeWadHUD::ToggleForm(EForm Requested)
             Player->ToggleInventory();
         }
         Form = Player->IsInventoryOpen() ? Requested : EForm::Inventory;
+        ComDraft.Reset();
+        ComScroll = ComSelection = 0;
         DraggedOptionSlider = INDEX_NONE;
         if (Form == EForm::Options) { OptionsScroll = 0; }
         if (Form == EForm::Controls) { ControlsScroll = 0; }
@@ -926,15 +1046,16 @@ void ANativeWadHUD::ClickBanner(ANativeWadPlayer& OwnerPlayer, FVector2D Point, 
     const auto* Travel = GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
     const bool bHasJournal = Travel && !Travel->JournalPages.IsEmpty();
     if (InventoryButton.IsInside(Point) || EquipmentButton.IsInside(Point) || StatisticsButton.IsInside(Point)
-        || OptionsButton.IsInside(Point) || FinancesButton.IsInside(Point) || AmmoButton.IsInside(Point) || NotesButton.IsInside(Point)
+        || OptionsButton.IsInside(Point) || ComButton.IsInside(Point) || FinancesButton.IsInside(Point) || AmmoButton.IsInside(Point) || NotesButton.IsInside(Point)
         || JournalButton.IsInside(Point))
     {
         const EForm Requested = InventoryButton.IsInside(Point) ? EForm::Inventory : EquipmentButton.IsInside(Point) ? EForm::Equipment
-            : StatisticsButton.IsInside(Point) ? EForm::Statistics : OptionsButton.IsInside(Point) ? EForm::Options : FinancesButton.IsInside(Point) ? EForm::Finances
+            : StatisticsButton.IsInside(Point) ? EForm::Statistics : OptionsButton.IsInside(Point) ? EForm::Options : ComButton.IsInside(Point) ? EForm::Communicate : FinancesButton.IsInside(Point) ? EForm::Finances
             : AmmoButton.IsInside(Point) ? EForm::Ammo : NotesButton.IsInside(Point) ? EForm::Notes : EForm::Journal;
         ToggleForm(Requested);
         return;
     }
+    if (IsComOpen() && Point.Y >= 151) { return; }
     if (Ready.IsInside(Point)) { Player->SwapMouseAndReady(); return; }
     if (!Player->IsInventoryOpen() || (bTown && Point.Y >= 151))
     {
@@ -963,6 +1084,19 @@ void ANativeWadHUD::ClickBanner(ANativeWadPlayer& OwnerPlayer, FVector2D Point, 
     {
         Player->ToggleInventory();
         SyncNotesInput();
+        return;
+    }
+    if (IsComOpen() && ClassicData)
+    {
+        if (FBox2D({214,97},{315,106}).IsInside(Point)) { SayComLine(); }
+        else if (FBox2D({308,16},{316,25}).IsInside(Point)) { ScrollCom(-1); }
+        else if (FBox2D({308,87},{316,96}).IsInside(Point)) { ScrollCom(1); }
+        else if (FBox2D({214,16},{307,96}).IsInside(Point))
+        {
+            const int32 Line = FMath::Max(0, int32(Point.Y)-17) / FMath::Max(1, ClassicData->Tiny.Height);
+            if (Line < NativeWadCom::VisibleRows(ClassicData->Tiny.Height)
+                && ComScroll+Line < NativeWadCom::ForClass(Player->GetCharacterClass()).Num()) { SelectComLine(ComScroll+Line); }
+        }
         return;
     }
     if ((Form == EForm::Notes || Form == EForm::Journal) && BagEquipmentButton.IsInside(Point))
@@ -1115,6 +1249,7 @@ void ANativeWadHUD::DrawHUD()
 {
     Super::DrawHUD();
     DrawnButtons.Reset();
+    TextScrollbars.BeginFrame();
     DrawClassicHUD(false);
 }
 
@@ -1144,6 +1279,8 @@ void ANativeWadHUD::DrawClassicHUD(bool bTown)
         if (EscapePage != EEscapePage::Closed)
         {
             DrawnButtons.Reset();
+            TextScrollbars.BeginFrame();
+            CancelPointerDrag();
             Screen.Rect(ViewOpening, FLinearColor(0.04f, 0.02f, 0.01f, 0.90f));
             const auto KeyButton = [&Screen](int32 X,int32 Y,const FString& Label)
             {
@@ -1261,6 +1398,7 @@ void ANativeWadHUD::DrawClassicHUD(bool bTown)
     MenuButton(EquipmentButton, EForm::Equipment);
     MenuButton(StatisticsButton, EForm::Statistics);
     MenuButton(OptionsButton, EForm::Options);
+    MenuButton(ComButton, EForm::Communicate);
     MenuButton(FinancesButton, EForm::Finances);
     MenuButton(AmmoButton, EForm::Ammo);
     MenuButton(NotesButton, EForm::Notes);
@@ -1272,8 +1410,9 @@ void ANativeWadHUD::DrawClassicHUD(bool bTown)
     for (int32 Index = 0; Index < RuneCount; ++Index)
     {
         if (Player->HasRune(Index + 1)) { Screen.Button(RunePicture(Index, School, false), RuneButton(Index).Min, true); }
-        else { Screen.Rect(RuneButton(Index), FLinearColor::Black); }
+        else { Screen.Picture(TEXT("KEYBACK"), RuneButton(Index).Min); }
     }
+    Screen.Picture(TEXT("SPSTRIP"), {176,181});
     const FString Runes = Player->GetRunes();
     for (int32 Index = 0; Index < Runes.Len(); ++Index)
     {
@@ -1318,19 +1457,8 @@ void ANativeWadHUD::DrawClassicHUD(bool bTown)
         }
     }
 
-    // Keep the original labels visible, with the forms beyond the current port greyed out.
-    const FLinearColor Disabled(0, 0, 0, 0.55);
     const auto* Travel = GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
     const bool bHasJournal = Travel && !Travel->JournalPages.IsEmpty();
-    for (int32 Index = 1; Index < 9; ++Index)
-    {
-        if (Index == 1 || Index == 2 || Index == 3 || Index == 5 || Index == 6 || Index == 7 || Index == 8)
-        {
-            continue;
-        }
-        const FVector2D Corner(5 + Index % 3 * 17, 155 + Index / 3 * 14);
-        Screen.Rect({Corner, Corner + FVector2D(16, 13)}, Disabled);
-    }
     if (!Player->IsInventoryOpen())
     {
         return;
@@ -1355,11 +1483,7 @@ void ANativeWadHUD::DrawClassicHUD(bool bTown)
         DrawWadBitmapText(*Canvas, ClassicData->Tiny, Screen.TextPalette, LookDescription,
             Screen.Layout.At({214, 102}), Screen.Layout.Scale, 92, Rows, LookScroll, false, White);
         const int32 TotalRows = NativeWadOptions::TextLineCount(LookDescription, ClassicData->Tiny, 92);
-        if (TotalRows > Rows)
-        {
-            const double Y = 112 + double(LookScroll) / (TotalRows - Rows) * 24;
-            Screen.Rect({{309, Y}, {314, Y + 3}}, Screen.Color(White));
-        }
+        DrawTextScrollbar({308,112}, 26, TotalRows, Rows, LookScroll, [this](int32 First){ LookScroll = First; });
         return;
     }
     if (Form == EForm::Options || Form == EForm::Controls)
@@ -1392,12 +1516,8 @@ void ANativeWadHUD::DrawClassicHUD(bool bTown)
         DrawWadBitmapText(*Canvas, ClassicData->Tiny, Screen.TextPalette, Text,
             Screen.Layout.At({214, bOptions ? 73.0 : 16.0}), Screen.Layout.Scale, 92, Rows, Scroll, false, White);
         const int32 TotalRows = NativeWadOptions::TextLineCount(Text, ClassicData->Tiny, 92);
-        if (TotalRows > Rows)
-        {
-            const double Top = bOptions ? 83 : 26;
-            const double Y = Top + double(Scroll) / (TotalRows - Rows) * (137 - Top);
-            Screen.Rect({{309, Y}, {314, Y + 3}}, Screen.Color(White));
-        }
+        DrawTextScrollbar({308, bOptions ? 83 : 26}, bOptions ? 56 : 113, TotalRows, Rows, Scroll,
+            [this,bOptions](int32 First){ (bOptions ? OptionsScroll : ControlsScroll) = First; });
         return;
     }
     if (Form == EForm::Notes)
@@ -1433,12 +1553,10 @@ void ANativeWadHUD::DrawClassicHUD(bool bTown)
                 const double Y = 16 + (CursorRow - First) * NotesEditor->GetLineHeight();
                 Screen.Rect({{X, Y}, {X + 1, Y + NotesEditor->GetLineHeight()}}, Screen.Color(White));
             }
-            if (Lines.Num() > NotesEditor->GetVisibleRows())
+            DrawTextScrollbar({308,26}, 101, Lines.Num(), NotesEditor->GetVisibleRows(), First, [this](int32 Row)
             {
-                const double Progress = double(First) / (Lines.Num() - NotesEditor->GetVisibleRows());
-                const double Y = 26 + Progress * 98;
-                Screen.Rect({{309, Y}, {314, Y + 3}}, Screen.Color(White));
-            }
+                if (NotesEditor) { NotesEditor->ScrollLines(Row - NotesEditor->GetScroll()); }
+            });
         }
         return;
     }
@@ -1509,21 +1627,45 @@ void ANativeWadHUD::DrawClassicHUD(bool bTown)
         Screen.Text(FString::FromInt(Player->GetExperienceNeeded()), 263, 139, 50, 1, true);
         return;
     }
+    if (Form == EForm::Communicate)
+    {
+        // BAN00005.FRM, selection field 500 and text entry 501.
+        Screen.Picture(TEXT("COMBAR"), {209,0});
+        Screen.Button(TEXT("CLOSEWIN"), Close.Min);
+        Screen.Picture(TEXT("SB1"), {308,26});
+        Screen.Button(TEXT("UPARROW"), {308,16});
+        Screen.Button(TEXT("DNARROW"), {308,87});
+        Screen.Button(TEXT("SAYBUTN"), {214,97});
+        const auto Lines = NativeWadCom::ForClass(Player->GetCharacterClass());
+        const auto& Font = ClassicData->Tiny;
+        const int32 Rows = NativeWadCom::VisibleRows(Font.Height);
+        DrawTextScrollbar({308,26},60,Lines.Num(),Rows,ComScroll,[this](int32 First){ ComScroll = First; });
+        FWadFormField{214,16,306,95}.Draw(*Canvas,Font,Screen.TextPalette,TEXT(""),Screen.Layout.Origin,Screen.Layout.Scale,Rows);
+        for (int32 I=ComScroll; I<FMath::Min(Lines.Num(),ComScroll+Rows); ++I)
+        {
+            const double Y = 17 + (I-ComScroll)*Font.Height;
+            if (I == ComSelection) { Screen.Rect({{215,Y},{306,Y+Font.Height}},Screen.Color(67)); }
+            DrawWadBitmapText(*Canvas, Font, Screen.TextPalette, Lines[I].Caption,
+                Screen.Layout.At({215,Y}), Screen.Layout.Scale, 91, 1, 0, false, I == ComSelection ? 31 : 210, true);
+        }
+        const bool bCursor = FMath::Fmod(GetWorld()->GetRealTimeSeconds(),1.0) < 0.6;
+        FWadFormField{214,111,314,148}.Draw(*Canvas,Font,Screen.TextPalette,ComDraft + (bCursor ? TEXT("_") : TEXT("")),
+            Screen.Layout.Origin,Screen.Layout.Scale,5);
+        return;
+    }
     if (Form == EForm::Finances && Travel)
     {
         Screen.Picture(TEXT("MONBAR2"), {209, 0});
         Screen.Button(TEXT("CLOSEWIN"), Close.Min);
-        const auto DrawCount = [&](int64 Coins, int32 Type, FVector2D Start, int32 FieldWidth)
-        {
-            const FString Count = LexToString(NativeWadRules::CoinDenominationCount(Coins, Type));
-            DrawWadBitmapText(*Canvas, ClassicData->Medium, Screen.TextPalette, Count, Screen.Layout.At(Start),
-                Screen.Layout.Scale, FieldWidth, 1, 0, true, White);
-        };
         for (int32 Row = 0; Row < UE_ARRAY_COUNT(CoinButtons); ++Row)
         {
             const int32 Type = 106 - 2 * Row;
-            DrawCount(Travel->Quest.GetWalletCopper(), Type, {284, 32.0 + 12.0 * Row}, 28);
-            DrawCount(Travel->Quest.BankCopper, Type, {260, 101.0 + 12.0 * Row}, 52);
+            for (bool bBank : {false, true})
+            {
+                const int64 Coins = bBank ? Travel->Quest.BankCopper : Travel->Quest.GetWalletCopper();
+                NativeWadForm::Money(Row, bBank).Draw(*Canvas, ClassicData->Medium, Screen.TextPalette,
+                    LexToString(NativeWadRules::CoinDenominationCount(Coins, Type)), Screen.Layout.Origin, Screen.Layout.Scale);
+            }
             for (int32 Column = 0; Column < UE_ARRAY_COUNT(CoinButtons[Row]); ++Column)
             {
                 Screen.Button(CoinButtons[Row][Column], CoinButtonPosition(Row, Column));
@@ -1539,8 +1681,10 @@ void ANativeWadHUD::DrawClassicHUD(bool bTown)
         {
             const int32 Y = 18 + Index * 19;
             const auto& Ammo = NativeWadRules::CrossbowAmmo[Index];
-            Screen.Text(Ammo.Name, 214, Y, 78, 1, true);
-            Screen.Text(FString::FromInt(Player->GetAmmoCount(Index)), 270, Y + 8, 22, 1, true);
+            NativeWadForm::Ammo(Index,false).Draw(*Canvas,ClassicData->Tiny,Screen.TextPalette,
+                Ammo.Name, Screen.Layout.Origin, Screen.Layout.Scale);
+            NativeWadForm::Ammo(Index,true).Draw(*Canvas,ClassicData->Tiny,Screen.TextPalette,
+                FString::FromInt(Player->GetAmmoCount(Index)), Screen.Layout.Origin, Screen.Layout.Scale);
             if (Player->GetAmmoReserve(Index) > 0)
             {
                 Screen.Button(TEXT("AMMGET"), {214, double(Y + 8)});
@@ -1584,6 +1728,9 @@ void ANativeWadHUD::DrawClassicHUD(bool bTown)
     Screen.Button(TEXT("CLOSEWIN"), Close.Min);
     Screen.Button(TEXT("LTARROW"), PreviousPage.Min);
     Screen.Button(TEXT("RTARROW"), NextPage.Min);
-    Screen.Text(bKnownWeight?FString::Printf(TEXT("LOAD:%3.1f kg"),Weight/10.0):FString(TEXT("LOAD: --")), 213, 129, 52, 1, true);
-    Screen.Text(FString::Printf(TEXT("PG:%d/%d"), InventoryPage + 1, Pages), 287, 129, 27, 1, true);
+    NativeWadForm::Load.Draw(*Canvas,ClassicData->Tiny,Screen.TextPalette,
+        bKnownWeight ? FString::Printf(TEXT("LOAD:%3.1f kg"),Weight/10.0) : FString(TEXT("LOAD: --")),
+        Screen.Layout.Origin,Screen.Layout.Scale);
+    NativeWadForm::Page.Draw(*Canvas,ClassicData->Tiny,Screen.TextPalette,
+        FString::Printf(TEXT("PG:%d/%d"), InventoryPage + 1, Pages), Screen.Layout.Origin, Screen.Layout.Scale);
 }

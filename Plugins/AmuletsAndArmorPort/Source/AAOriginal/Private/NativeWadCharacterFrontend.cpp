@@ -171,6 +171,7 @@ public:
     TStrongObjectPtr<UNativeWadCharacterRoster> Roster;
     TArray<FNativeWadCharacterPreview> Previews;
     TArray<bool> ValidPreview;
+    TArray<FString> PreviewErrors;
     int32 Slot=0,Class=0,Caret=0;
     FString Name,Password,OldPassword,Value,Message;
     TOptional<NativeWadInterface::FTitle> Title;
@@ -186,17 +187,22 @@ public:
     bool Refresh()
     {
         FString Error;Roster.Reset(NativeWadCharacters::LoadRoster(Error));
-        Previews.SetNum(5);ValidPreview.Init(false,5);
+        Previews.SetNum(5);ValidPreview.Init(false,5);PreviewErrors.Init(FString(),5);
         if(!Roster.IsValid()){Show(Error.IsEmpty()?TEXT("Character not available."):Error,EPage::Roster);return false;}
         for(int32 I=0;I<5;++I)
-        {if(Roster->Slots.IsValidIndex(I)&&Roster->Slots[I].bOccupied){ValidPreview[I]=NativeWadCharacters::ReadPreview(I,Previews[I],Error);}}
+        {if(Roster->Slots.IsValidIndex(I)&&Roster->Slots[I].bOccupied){ValidPreview[I]=NativeWadCharacters::ReadPreview(I,Previews[I],PreviewErrors[I]);}}
         return true;
     }
     bool Occupied()const{return Roster.IsValid()&&Roster->Slots.IsValidIndex(Slot)&&Roster->Slots[Slot].bOccupied;}
     void Show(FString Text,EPage Return){Message=MoveTemp(Text);ReturnPage=Return;Page=EPage::Message;}
     void Preview()
     {
-        if(!Occupied()||!ValidPreview.IsValidIndex(Slot)||!ValidPreview[Slot]){Show(TEXT("Character not available."),EPage::Roster);return;}
+        if(!Occupied()||!ValidPreview.IsValidIndex(Slot)||!ValidPreview[Slot])
+        {
+            Show(PreviewErrors.IsValidIndex(Slot)&&!PreviewErrors[Slot].IsEmpty()
+                ?PreviewErrors[Slot]:TEXT("Character not available."),EPage::Roster);
+            return;
+        }
         Password.Reset();Caret=0;Page=EPage::Preview;
     }
     void Creation()

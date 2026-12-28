@@ -177,38 +177,62 @@ namespace
             return FReply::Handled();
         }
         virtual FReply OnKeyUp(const FGeometry&, const FKeyEvent&) override { return FReply::Handled(); }
+        FVector2D ViewportPoint(const FGeometry& Geometry, const FPointerEvent& Event) const
+        {
+            FVector2D Point = Geometry.AbsoluteToLocal(Event.GetScreenSpacePosition());
+            // Canvas uses viewport pixels. Use the same DPI conversion on all
+            // three phases, including captured movement outside the text area.
+            if (const auto* Controller = HUD->GetOwningPlayerController())
+            {
+                int32 Width = 0, Height = 0;
+                Controller->GetViewportSize(Width, Height);
+                const FVector2D SlateSize = Geometry.GetLocalSize();
+                if (SlateSize.X > 0 && SlateSize.Y > 0) { Point *= FVector2D(Width, Height) / SlateSize; }
+            }
+            return Point;
+        }
         virtual FReply OnMouseButtonDown(const FGeometry& Geometry, const FPointerEvent& Event) override
         {
             if (HUD.IsValid() && Event.GetEffectingButton() == EKeys::LeftMouseButton)
             {
-                FVector2D Point = Geometry.AbsoluteToLocal(Event.GetScreenSpacePosition());
-                // Canvas uses viewport pixels; Slate coordinates may be scaled by the desktop's DPI.
-                if (const auto* Controller = HUD->GetOwningPlayerController())
+                HUD->PressPointer(ViewportPoint(Geometry, Event));
+                if (HUD.IsValid() && (HUD->IsNotesOpen() || HUD->IsComOpen()))
                 {
-                    int32 Width = 0, Height = 0;
-                    Controller->GetViewportSize(Width, Height);
-                    const FVector2D SlateSize = Geometry.GetLocalSize();
-                    if (SlateSize.X > 0 && SlateSize.Y > 0) { Point *= FVector2D(Width, Height) / SlateSize; }
+                    FReply Reply = FReply::Handled().SetUserFocus(SharedThis(this));
+                    bDraggingText = HUD->IsDraggingScrollbar();
+                    if (bDraggingText) { Reply.CaptureMouse(SharedThis(this)); }
+                    return Reply;
                 }
-                HUD->PressPointer(Point);
-                if (HUD.IsValid() && HUD->IsNotesOpen()) { return FReply::Handled().SetUserFocus(SharedThis(this)); }
             }
             return FReply::Handled();
+        }
+        virtual FReply OnMouseMove(const FGeometry& Geometry, const FPointerEvent& Event) override
+        {
+            // Slate also sends hover moves to other widgets. Only the
+            // widget that took this press owns the captured drag.
+            if (!bDraggingText || !HUD.IsValid() || !HUD->IsDraggingScrollbar()) { return FReply::Unhandled(); }
+            if (!Event.IsMouseButtonDown(EKeys::LeftMouseButton))
+            {
+                bDraggingText = false;
+                HUD->CancelPointerDrag();
+                return FReply::Handled().ReleaseMouseCapture();
+            }
+            HUD->DragPointer(ViewportPoint(Geometry, Event));
+            return FReply::Handled();
+        }
+        virtual void OnMouseCaptureLost(const FCaptureLostEvent& Event) override
+        {
+            if (bDraggingText && HUD.IsValid()) { HUD->CancelPointerDrag(); }
+            bDraggingText = false;
+            SLeafWidget::OnMouseCaptureLost(Event);
         }
         virtual FReply OnMouseButtonUp(const FGeometry& Geometry, const FPointerEvent& Event) override
         {
             if (HUD.IsValid() && Event.GetEffectingButton() == EKeys::LeftMouseButton)
             {
-                if (auto* PC = HUD->GetOwningPlayerController())
-                {
-                    int32 W = 0, H = 0;
-                    PC->GetViewportSize(W, H);
-                    const FVector2D Size = Geometry.GetLocalSize();
-                    if (Size.X > 0 && Size.Y > 0)
-                    {
-                        HUD->ReleasePointer(Geometry.AbsoluteToLocal(Event.GetScreenSpacePosition()) * (FVector2D(W,H) / Size));
-                    }
-                }
+                bDraggingText = false;
+                HUD->ReleasePointer(ViewportPoint(Geometry, Event));
+                if (HasMouseCapture()) { return FReply::Handled().ReleaseMouseCapture(); }
             }
             return FReply::Handled();
         }
@@ -221,6 +245,7 @@ namespace
         virtual int32 OnPaint(const FPaintArgs&, const FGeometry&, const FSlateRect&, FSlateWindowElementList&,
             int32 Layer, const FWidgetStyle&, bool) const override { return Layer; }
         virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D::ZeroVector; }
+        bool bDraggingText = false;
         TWeakObjectPtr<ANativeWadHUD> HUD;
     };
 }
