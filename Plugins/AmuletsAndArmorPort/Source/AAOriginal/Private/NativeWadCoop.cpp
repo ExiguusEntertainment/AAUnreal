@@ -411,6 +411,15 @@ bool NativeWadCoop::Travel(ANativeWadPlayer& Player,const FString& Package)
 // Avoid free regeneration, lethal hits and advancing scripts for the first
 // peer through a map load. This is a bounded barrier, not a dependency on
 // a dropped client. New arrivals never hold up an active game.
+void NativeWadCoop::IgnorePartyForInteraction(UWorld* World, FCollisionQueryParams& Query)
+{
+    if (!World || World->GetNetMode()==NM_Standalone) { return; }
+    for (TActorIterator<ANativeWadPlayer> It(World); It; ++It)
+    {
+        Query.AddIgnoredActor(*It);
+    }
+}
+
 bool NativeWadCoop::WaitingForParty(const UWorld* World)
 {
     if (!World || World->GetNetMode()!=NM_ListenServer) { return false; }

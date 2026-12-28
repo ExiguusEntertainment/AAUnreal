@@ -1,6 +1,7 @@
 #include "NativeWadPicking.h"
 #include "NativeWadArt.h"
 #include "NativeWadPlayer.h"
+#include "NativeWadCoop.h"
 #include "NativeWadEncounter.h"
 #include "NativeWadScenery.h"
 #include "NativeWadHudData.h"
@@ -57,6 +58,7 @@ struct FQuery
     FCollisionQueryParams Walls;
     explicit FQuery(ANativeWadPlayer& P,bool bFindPixel=true):Player(P),Walls(SCENE_QUERY_STAT(WadOpaquePixelPick),true,&P)
     {
+        NativeWadCoop::IgnorePartyForInteraction(P.GetWorld(),Walls);
         if(!bFindPixel){return;}
         for(TActorIterator<AActor> It(P.GetWorld());It;++It)
         {

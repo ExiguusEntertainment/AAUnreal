@@ -10,10 +10,12 @@ param(
     [ValidateRange(0,7)][int]$EarnThrough=0,
     [switch]$Impaired,
     [switch]$Rendered,
+    [switch]$Dungeon,
     [string]$Editor='M:\Games\UE_5.6\Engine\Binaries\Win64\UnrealEditor-Cmd.exe'
 )
 $ErrorActionPreference='Stop'
 if ($Four) { $Three=$true }
+if ($Dungeon -and ($Three -or $Circuit -or $EarnThrough -or $RestoreFrom -or $Rendered)) { throw 'Dungeon review uses a fresh pair for L30.' }
 if ($Rendered -and ($Three -or $Circuit -or $EarnThrough -or $RestoreFrom)) { throw 'Rendered review uses a fresh pair for L30.' }
 if ($EarnThrough -and ($Circuit -or $Three)) { throw 'The input route uses a Host and Guest only.' }
 if ($AfterQuest -and (!$RestoreFrom -or $AfterQuest -ge $EarnThrough)) { throw 'Specify -RestoreFrom and an earned target beyond -AfterQuest.' }
@@ -41,11 +43,14 @@ if ($RestoreFrom) {
         $returns=@(Select-String -LiteralPath "$previous/Host.log" -Pattern 'WAD REVIEW earned return (\d+) ')
         $visit=-1
         for ($i=0;$i -lt $returns.Count;$i++) {
-            # Retain the earned proceeds of contiguous repeats at this tier.
-            # An earlier quest replayed after advancing belongs to a later tier.
+            # A paid replay of an earlier quest keeps the active shop tier.
+            # Both characters must still match its receipts on loading.
             $completed=1+[int]$returns[$i].Matches[0].Groups[1].Value
             if ($completed -gt $AfterQuest) { break }
-            if ($completed -eq $AfterQuest) { $visit=$i }
+            $receipt="$previous/Return-$i/Host.expected"
+            if (Test-Path -LiteralPath $receipt) {
+                if ((Get-Content -LiteralPath $receipt -Raw) -match "\btier=$AfterQuest\b") { $visit=$i }
+            } elseif ($completed -eq $AfterQuest) { $visit=$i }
         }
         if ($visit -lt 0) { throw "Missing earlier return for quest $AfterQuest" }
         if (Test-Path -LiteralPath "$previous/Return-$visit") { $checkpoint="$previous/Return-$visit" }
@@ -94,6 +99,7 @@ foreach ($reload in @($false,$true)) {
             if ($Three) { $options+='-WadCoopThree' }
             if ($Four) { $options+='-WadCoopFour' }
             if ($reload) { $options+='-WadCoopReload' }
+            if ($Dungeon) { $options+='-WadCoopDungeon' }
             if ($Circuit) { $options+='-WadCoopCircuit' }
             if ($Impaired -and $peer -ne 'Host') { $options+=@('-PktLag=50','-PktLoss=2') }
             $line=($options | ForEach-Object {'"'+$_+'"'}) -join ' '
@@ -130,7 +136,11 @@ foreach ($reload in @($false,$true)) {
                 throw "Missing packet simulation evidence for $peer"
             }
             if (!$reload -and $Three -and $peer -eq 'Scout' -and $log -notmatch 'WAD REVIEW rejected duplicate guest') { throw 'Duplicate name probe did not run' }
-            if (!$reload -and !$EarnThrough -and $peer -ne 'Host') {
+            if ($Dungeon -and $reload) {
+                if ($log -notmatch 'WAD REVIEW shared L30 authority=\d door147=72\.25 light14=173') { throw "Missing restored world for $peer" }
+                if ($peer -eq 'Host' -and $log -notmatch 'WAD REVIEW restored guest position') { throw 'Missing restored guest location' }
+            }
+            if (!$reload -and !$EarnThrough -and !$Dungeon -and $peer -ne 'Host') {
                 $returns=if ($Circuit) {7} else {1}
                 if (([regex]::Matches($log,'WAD REVIEW read personal quest result ')).Count -ne $returns) { throw "Missing personal results for $peer" }
                 if ($peer -eq 'Scout' -and $log -notmatch 'WAD REVIEW simultaneous guest requests bought one potion') { throw 'Missing guest purchase proof' }
@@ -154,7 +164,7 @@ foreach ($reload in @($false,$true)) {
 }
 $after=@(Measure-CoopInputs)
 if (($before -join ',') -ne ($after -join ',')) { throw 'Source or modules changed during verification.' }
-[pscustomobject]@{name=$Name;peers=$profiles;reload=$true;circuit=$Circuit.IsPresent;earnedQuests=$(if($RestoreFrom -and !$AfterQuest){0}else{$EarnThrough-$AfterQuest});afterQuest=$AfterQuest;restoredFrom=$RestoreFrom;impaired=$Impaired.IsPresent;rendered=$Rendered.IsPresent;verified=$true;utc=[datetime]::UtcNow.ToString('o')} |
+[pscustomobject]@{name=$Name;peers=$profiles;reload=$true;circuit=$Circuit.IsPresent;earnedQuests=$(if($RestoreFrom -and !$AfterQuest){0}else{$EarnThrough-$AfterQuest});afterQuest=$AfterQuest;restoredFrom=$RestoreFrom;impaired=$Impaired.IsPresent;rendered=$Rendered.IsPresent;dungeon=$Dungeon.IsPresent;verified=$true;utc=[datetime]::UtcNow.ToString('o')} |
     ConvertTo-Json | Set-Content -LiteralPath "$folder/result.json"
 if ($RestoreFrom -and !$AfterQuest) { Write-Host "Verified cold restart from $RestoreFrom in $folder" }
 else { Write-Host "Verified session and cold restart in $folder" }

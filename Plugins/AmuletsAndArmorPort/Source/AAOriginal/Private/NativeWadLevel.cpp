@@ -267,6 +267,7 @@ int32 ANativeWadLevel::FindDoorFromView(const FVector& Position, const FVector& 
     const FVector BeforeDoor = FMath::Lerp(Position, End, FMath::Max(0.0, Closest - 0.5 / Reach));
     FHitResult Hit;
     FCollisionQueryParams Query(SCENE_QUERY_STAT(UseNativeWadDoor), true, Player);
+    NativeWadCoop::IgnorePartyForInteraction(GetWorld(),Query);
     Query.bFindInitialOverlaps = false;
     return !GetWorld()->LineTraceSingleByChannel(Hit, Position, BeforeDoor, ECC_Visibility, Query) ? ClosestDoor : INDEX_NONE;
 }

@@ -6,6 +6,7 @@
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "NativeWadCoop.generated.h"
 
+struct FCollisionQueryParams;
 class UNetDriver;
 class ANativeWadPlayer;
 class UNativeWadTravelState;
@@ -27,6 +28,8 @@ namespace NativeWadCoop
     bool CompleteQuest(ANativeWadPlayer& Player, int32 Item, bool bKeep);
     void AwardParty(ANativeWadPlayer& Player, int32 Gold, int32 XP);
     UNativeWadCheckpoint* PendingSave(const ANativeWadPlayer& Player);
+    // A party member at a shared spawn must not shield a switch or loot.
+    void IgnorePartyForInteraction(UWorld* World, FCollisionQueryParams& Query);
     void ReviewTick(ANativeWadPlayer& Player);
 }
 

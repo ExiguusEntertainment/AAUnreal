@@ -32,7 +32,7 @@ struct FWadCoopReview
     bool bSubmitted=false,bDeposit=false,bRejoining=false,bChat=false,bMoved=false;
     bool bProbeName=false,bSentRevive=false,bKilled=false,bRetried=false;
     bool bTop=false,bReturned=false;
-    bool bRendered=false,bFormReady=false;
+    bool bRendered=false,bFormReady=false,bDungeon=false;
     FString PendingImage;
     int32 ImageFrames=0;
     int32 Quest=-1,Maps=0;
@@ -69,6 +69,7 @@ struct FWadCoopReview
         if (FParse::Param(Line,TEXT("WadCoopFour"))) { Guests.Add(TEXT("Knight")); }
         bReload=FParse::Param(Line,TEXT("WadCoopReload"));
         bRendered=!bReload && FParse::Param(Line,TEXT("WadCoopRendered")) && FParse::Param(Line,TEXT("RenderOffscreen"));
+        bDungeon=FParse::Param(Line,TEXT("WadCoopDungeon"));
         bCircuit=FParse::Param(Line,TEXT("WadCoopCircuit"));
         FString Profile=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir());
         FPaths::NormalizeDirectoryName(Profile);
@@ -319,7 +320,23 @@ struct FWadCoopReview
         if (bHost) { Signal(TEXT("listening")); }
         if (bReload)
         {
-            if (!Town || (bHost && !P.HasRestoredWadCheckpoint()) || (bGuest && Q.BankCopper!=400) || (!bGuest && Q.BankCopper!=0))
+            if (bDungeon)
+            {
+                if (Stage!=TEXT("L30") || Q.Active!=0)
+                { Finish(false,TEXT("dungeon checkpoint lost its map or quest")); return; }
+                if (!P.NativeLevel.IsValid() || !NativeWadSharedWorldReview::Check(*P.NativeLevel,false)) { return; }
+                if (bHost)
+                {
+                    if (!Guest || !Seen(TEXT("Guest.loaded"))) { return; }
+                    FString SavedPosition;
+                    FVector ExpectedPosition;
+                    if (!FFileHelper::LoadFileToString(SavedPosition,*(FPaths::GetPath(Dir)/TEXT("Guest.position"))) ||
+                        !ExpectedPosition.InitFromString(SavedPosition) || !ExpectedPosition.Equals(Guest->GetActorLocation(),3.))
+                    { Finish(false,TEXT("guest location mismatch: ")+Guest->GetActorLocation().ToString()+TEXT(" vs ")+SavedPosition); return; }
+                    UE_LOG(LogTemp,Display,TEXT("WAD REVIEW restored guest position %s with saved geometry and lighting"),*SavedPosition);
+                }
+            }
+            if ((!bDungeon && !Town) || (bHost && !P.HasRestoredWadCheckpoint()) || (bGuest && Q.BankCopper!=400) || (!bGuest && Q.BankCopper!=0))
             { Finish(false,TEXT("saved party state mismatch")); return; }
             FString Expected;
             const FString Restored=Receipt(P);
@@ -507,7 +524,7 @@ struct FWadCoopReview
             if (bGuest && !bMoved)
             {
                 P.AddMovementInput(P.GetActorForwardVector(),1.f);
-                if (FVector::Dist2D(P.GetActorLocation(),Origin)<(bRendered?125.:7.)) { return; }
+                if (FVector::Dist2D(P.GetActorLocation(),Origin)<(bRendered||bDungeon?125.:7.)) { return; }
                 P.UseReadyHand();
                 P.Use();
                 bMoved=true;
@@ -546,6 +563,15 @@ struct FWadCoopReview
         if (Maps==0 && !bKilled)
         {
             if (Guest->NextMeleeTime<=0 || FVector::Dist2D(Guest->GetActorLocation(),Guest->ReviveTransform.GetLocation())<4.) { return; }
+            if (bDungeon)
+            {
+                if (!Guest->GetCharacterMovement()->IsMovingOnGround() || Guest->GetVelocity().SizeSquared()>1.) { return; }
+                if (!P.SaveCoopCampaign() || !FFileHelper::SaveStringToFile(Guest->GetActorLocation().ToString(),*(Dir/TEXT("Guest.position"))))
+                { Finish(false,TEXT("in-level party checkpoint failed"));return; }
+                ++Maps;
+                Signal(TEXT("done"));
+                return;
+            }
             bKilled=true;
             Guest->ReceiveEncounterHit(Guest->GetHealth());
             if (!Guest->IsDefeated()) { Finish(false,TEXT("defeat fixture failed")); }

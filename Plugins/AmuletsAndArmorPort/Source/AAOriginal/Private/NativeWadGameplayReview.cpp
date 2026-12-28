@@ -45,6 +45,7 @@
 #include "UnrealClient.h"
 #include "NativeWadLevel.h"
 #include "NativeWadPlayer.h"
+#include "NativeWadCoop.h"
 #include "NativeWadInventoryView.h"
 #include "NativeWadOptions.h"
 #include "WadSurfaceTextures.h"
@@ -10396,8 +10397,14 @@ namespace
                     // Check the sight line before sending the original key.
                     const FVector Eye=Player.GetPawnViewLocation();
                     FHitResult Contact;
-                    Level.GetWorld()->LineTraceSingleByChannel(Contact,Eye,Step.Target,ECC_Visibility,
-                        FCollisionQueryParams(SCENE_QUERY_STAT(ReviewSwitchUse),true,&Player));
+                    FCollisionQueryParams UseQuery(SCENE_QUERY_STAT(ReviewSwitchUse),true,&Player);
+                    if (bCoopHostReview && Level.GetWorld()->LineTraceSingleByChannel(Contact,Eye,Step.Target,ECC_Visibility,UseQuery)
+                        && Cast<ANativeWadPlayer>(Contact.GetActor()))
+                    {
+                        UE_LOG(LogTemp,Display,TEXT("Party member in front of the L%d switch at step %d."),CampaignRoute->Map,NextPoint);
+                    }
+                    NativeWadCoop::IgnorePartyForInteraction(Level.GetWorld(),UseQuery);
+                    Level.GetWorld()->LineTraceSingleByChannel(Contact,Eye,Step.Target,ECC_Visibility,UseQuery);
                     if (DefendingUseRay(Player,Eye,NextPoint,Contact)) { return false; }
                 }
                 Aim(Player, Step.Target);
@@ -10569,8 +10576,9 @@ namespace
                     const double UseAt=Level.GetWorld()->GetTimeSeconds();
                     int32 Visible=INDEX_NONE;
                     FHitResult Contact;
-                    Level.GetWorld()->LineTraceSingleByChannel(Contact,Eye,Original,ECC_Visibility,
-                        FCollisionQueryParams(SCENE_QUERY_STAT(ReviewClosedDoor),true,&Player));
+                    FCollisionQueryParams UseQuery(SCENE_QUERY_STAT(ReviewClosedDoor),true,&Player);
+                    NativeWadCoop::IgnorePartyForInteraction(Level.GetWorld(),UseQuery);
+                    Level.GetWorld()->LineTraceSingleByChannel(Contact,Eye,Original,ECC_Visibility,UseQuery);
                     if (DefendingUseRay(Player,Eye,Step.Index,Contact)) { return false; }
                     ++CampaignOpenAttempts;
                     CampaignNextUseTime=UseAt+0.75;

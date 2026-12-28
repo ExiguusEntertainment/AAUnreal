@@ -27,7 +27,7 @@ namespace
     }
 }
 
-bool NativeWadSharedWorldReview::Check(ANativeWadLevel& Level)
+bool NativeWadSharedWorldReview::Check(ANativeWadLevel& Level, bool bCreateFixture)
 {
     UWorld* World = Level.GetWorld();
     if (!World || !Level.HasActorBegunPlay()) { return false; }
@@ -54,7 +54,7 @@ bool NativeWadSharedWorldReview::Check(ANativeWadLevel& Level)
     }
     if (Level.HasAuthority() != bHost || !Level.GetIsReplicated() || !Level.IsNetStartupActor()
         || !Level.GetSectorSurfaceHeights(Door, Heights)) { return false; }
-    if (bHost && (Heights.Y != Ceiling || Level.GetSectorLightLevel(Approach) != Light))
+    if (bHost && bCreateFixture && (Heights.Y != Ceiling || Level.GetSectorLightLevel(Approach) != Light))
     {
         Level.SetSectorCeilingZ(Door, Ceiling);
         if (!Level.SetSectorLightLevel(Approach, Light)) { return false; }

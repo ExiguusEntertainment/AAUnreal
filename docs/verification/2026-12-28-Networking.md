@@ -72,3 +72,14 @@ Resume20 restored both quest-three receipts and defeated Exiguus. Both character
 ```powershell
 ./scripts/verify_native_coop.ps1 -Name Resume20 -RestoreFrom Resume19 -AfterQuest 3 -EarnThrough 7 -Port 17778
 ```
+
+## Interactions behind a teammate and restarting inside a dungeon
+
+The Andrew replay in Resume20 returned both players with shop tier 4 and 7,405 copper for the host. On L51 the guest stood between the host and the first switch. Sector 138 stayed at 288. Resume21 used the last paid return (Return-1), logged the player in front of the switch and invoked authored activity 9 with the ordinary Use key. The party passed the check for floor 96 and reached L52. Party pawns no longer obscure the interaction ray for a door, wall switch or item. Enemy and wall checks remain.
+
+Dungeon21 saved on L30 and restarted both processes. Both peers independently observed door 147 at 72.25 and sector 14 light 173 without recreating the changes. The host verified the guest's restored position (1789.470, 464.000, 29.150) within three units. The active quest, inventories, notes, balances and character receipts matched.
+
+```powershell
+./scripts/verify_native_coop.ps1 -Name Dungeon21 -Dungeon -Port 17779
+./scripts/verify_native_coop.ps1 -Name Resume21 -RestoreFrom Resume20 -AfterQuest 4 -EarnThrough 7 -Port 17778
+```

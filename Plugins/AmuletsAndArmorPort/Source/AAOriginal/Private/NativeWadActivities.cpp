@@ -123,6 +123,7 @@ bool ANativeWadLevel::UseActivityFromView(ANativeWadPlayer& Player)
     }
     FHitResult Hit;
     FCollisionQueryParams Query(SCENE_QUERY_STAT(UseNativeWadActivity), true, &Player);
+    NativeWadCoop::IgnorePartyForInteraction(GetWorld(),Query);
     const FVector BeforeWall = FMath::Lerp(Start, End, FMath::Max(0.0, Closest - 0.5 / UseReach));
     return !GetWorld()->LineTraceSingleByChannel(Hit, Start, BeforeWall, ECC_Visibility, Query)
         && RunWadActivity(Activity, &Player);
