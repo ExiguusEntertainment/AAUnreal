@@ -169,6 +169,14 @@ bool FAAOriginalPickingLowWall::RunTest(const FString&)
     TestTrue(TEXT("The camera actually sees the opaque item above the low wall"),NativeWadPicking::FindAt(*Player,{},1)==Scenery);
     TestTrue(TEXT("Fixture pickup center is above the wall while source bottom remains at player feet"),Pickup->GetActorLocation().Z>4&&FMath::IsNearlyZero(Scenery->GetSourceSupportTop()-20));
     const int32 Owned=Player->GetItemCount(803);
+    const auto RequestPickup=[&](ANativeWadPickup* Item)
+    {
+        Player->ServerWadInventory_Implementation(uint8(ANativeWadPlayer::EInventoryAction::Pickup), INDEX_NONE,
+            FVector2D::ZeroVector, Item, Player->InventoryOwnershipStamp());
+    };
+    RequestPickup(Pickup);
+    TestTrue(TEXT("Authoritative pickup request also checks mutual-height wall occlusion"),
+        IsValid(Pickup)&&Pickup->IsAvailable()&&Player->GetItemCount(803)==Owned);
     TestFalse(TEXT("Source mutual-bottom wall test refuses a visible item above a low wall"),NativeWadPicking::CollectFromView(*Player));
     TestTrue(TEXT("A blocked grab retains the actual world owner"),Pickup->IsAvailable());
     TestEqual(TEXT("A blocked grab cannot add inventory ownership"),Player->GetItemCount(803),Owned);
@@ -204,6 +212,17 @@ bool FAAOriginalPickingLowWall::RunTest(const FString&)
         Player->GetJewelryInventorySlot(NativeWadRules::Ring1Slot),Player->GetCarriedItems().Num()-1);
     TestEqual(TEXT("Each click granted exactly one item"),Player->GetItemCount(417),2);
     Key(EKeys::LeftAlt,IE_Released);
+    auto* Remote=World->SpawnActor<ANativeWadPickup>(FVector(244,0,10),FRotator::ZeroRotator);
+    if(!Remote){return false;}
+    Remote->ConfigureAuthored(Plane,Material,803,0,{20,20},0,true,nullptr);
+    RequestPickup(Remote);
+    TestTrue(TEXT("Naming a distant pickup cannot extend server reach"),
+        IsValid(Remote)&&Remote->IsAvailable()&&Player->GetItemCount(803)==Owned+1);
+    Remote->SetActorLocation(FVector(100,0,10));
+    RequestPickup(Remote);
+    TestEqual(TEXT("One in-range request transfers exactly one object"),Player->GetItemCount(803),Owned+2);
+    RequestPickup(nullptr);
+    TestEqual(TEXT("A missing target cannot create an object"),Player->GetItemCount(803),Owned+2);
     return true;
 }
 

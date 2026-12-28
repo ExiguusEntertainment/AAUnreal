@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 class ANativeWadPlayer;
+class ANativeWadPickup;
 class UStaticMeshComponent;
 class AActor;
 namespace NativeWadPicking
@@ -11,4 +12,5 @@ namespace NativeWadPicking
     AAORIGINAL_API AActor* FindAt(ANativeWadPlayer& Player,FVector2D ViewportPoint,double ClassicPixelScale);
     AAORIGINAL_API bool CollectAt(ANativeWadPlayer& Player,FVector2D ViewportPoint,double ClassicPixelScale);
     AAORIGINAL_API bool CollectFromView(ANativeWadPlayer& Player);
+    bool CollectRequested(ANativeWadPlayer& Player,ANativeWadPickup& Item,bool bAutoEquip);
 }

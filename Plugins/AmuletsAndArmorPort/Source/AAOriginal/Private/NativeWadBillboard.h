@@ -2,9 +2,21 @@
 
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/PlayerController.h"
+#include "Engine/World.h"
 
 namespace NativeWadBillboard
 {
+    inline APlayerController* LocalController(const UWorld* World)
+    {
+        if (!World || World->GetNetMode() == NM_DedicatedServer) { return nullptr; }
+        if (World->GetNetMode() == NM_Standalone) { return World->GetFirstPlayerController(); }
+        for (auto It = World->GetPlayerControllerIterator(); It; ++It)
+        {
+            if (auto* PC = It->Get(); PC && PC->IsLocalController()) { return PC; }
+        }
+        return nullptr;
+    }
+
     inline FVector AlignToCamera(UStaticMeshComponent& Sprite, const APlayerController& Controller)
     {
         FVector Eye;

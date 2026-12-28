@@ -16,6 +16,11 @@
 
 ANativeWadScenery::ANativeWadScenery()
 {
+    // Ordinary decorations are complete in the map package. Wake only the
+    // actors with a changed script heading or a changed support offset.
+    bReplicates = true;
+    bAlwaysRelevant = true;
+    NetDormancy = DORM_Initial;
     PrimaryActorTick.bCanEverTick = true;
     PrimaryActorTick.TickGroup = TG_PostUpdateWork;
     SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Anchor")));
@@ -90,6 +95,12 @@ uint16 ANativeWadScenery::GetSourceAngle() const
 
 void ANativeWadScenery::SetSourceAngle(uint16 Angle)
 {
+    if (!HasAuthority()) { return; }
+    if (GetNetMode() != NM_Standalone)
+    {
+        FlushNetDormancy();
+        SharedAngle = Angle;
+    }
     SetActorRotation(FRotator(0, Angle * (360.0 / 65536.0), 0));
 }
 
@@ -164,7 +175,7 @@ void ANativeWadScenery::Tick(float DeltaSeconds)
 
     UpdateElevation();
     NativeWadSpriteLighting::Apply(*Sprite,SourceType,Definition.SourceAttributes,Sector);
-    const APlayerController* Controller = GetWorld()->GetFirstPlayerController();
+    const APlayerController* Controller = NativeWadBillboard::LocalController(GetWorld());
     if (!Controller || !Controller->GetViewTarget())
     {
         return;
@@ -233,6 +244,7 @@ double ANativeWadScenery::GetSourceSupportTop() const
 void ANativeWadScenery::SetSourceBottom(double WorldBottom)
 {
     if(!FMath::IsFinite(WorldBottom)||Definition.Frames.IsEmpty()||Definition.Frames[0].Views.IsEmpty()) { return; }
+    if (HasAuthority() && GetNetMode() != NM_Standalone) { FlushNetDormancy(); }
     const double Anchor=WorldBottom+(Definition.bHanging?Definition.Frames[0].Views[0].Size.Y:0.0);
     const double Current=GetSourceUnstackedMount()+(Definition.bHanging?0.0:PickupSupportLift);
     MountOffset+=Anchor-Current;
@@ -254,7 +266,9 @@ void ANativeWadScenery::RefreshSourceCeilingMount(const ANativeWadLevel& Level, 
 
 void ANativeWadScenery::SetPickupSupportLift(double Lift)
 {
-    PickupSupportLift=FMath::IsFinite(Lift)?FMath::Max(0.0,Lift):0.0;
+    const double NewLift=FMath::IsFinite(Lift)?FMath::Max(0.0,Lift):0.0;
+    if (HasAuthority() && NewLift != PickupSupportLift && GetNetMode() != NM_Standalone) { FlushNetDormancy(); }
+    PickupSupportLift=NewLift;
     UpdateElevation();
 }
 
@@ -269,6 +283,7 @@ void UNativeWadPickupSupportWorld::OnWorldBeginPlay(UWorld& World)
 
 void InitializeWadPickupSupports(UWorld& World)
 {
+    if (World.GetNetMode() == NM_Client) { return; }
     using namespace NativeWadObjectSupport;
     ANativeWadLevel* Level=nullptr;for(TActorIterator<ANativeWadLevel> It(&World);It;++It){Level=*It;break;}
     if(!Level){return;}

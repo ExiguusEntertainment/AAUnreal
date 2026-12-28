@@ -97,7 +97,7 @@ Single-player completion:
 Cooperative multiplayer completion:
 
 13. **Define authority and ownership.** Completed in [CooperativePlay.md](docs/CooperativePlay.md). Specify server-owned combat/RNG, world/quest state, per-player characters/inventories, save ownership, trading/loot/rewards and disconnect/reconnect policy. Keep simulation independent of a local host view; listen-server Host/Join is the required player flow, dedicated-server packaging can remain a later option.
-14. **Implement Host/Join and session lifecycle.** Original frontend integration, listen-server startup, joining, player identities/spawns, travel, leaving and clear connection errors. Use client/server networking, not the old lockstep protocol.
+14. **Implement Host/Join and session lifecycle.** Host/Join, reconnect and travel through L30 passed with separate local processes on 2026-12-28. Additional acceptance is tracked under step 20. Original frontend integration, listen-server startup, joining, player identities/spawns, travel, leaving and clear connection errors. Use client/server networking, not the old lockstep protocol.
 15. **Network player movement and combat.** Server-validated inputs/actions, movement correction, targeting, damage, spells, effects, ammunition, equipment and authoritative random outcomes. Clients must not award their own outcomes.
 16. **Network shared worlds.** Replicate AI, creatures/generators, moving floors/ceilings, doors/locks, switches, scripts, hazards and quest transitions with late-join state reconstruction.
 17. **Network inventory and services.** Atomic pickup/drop/throw ownership, defeat drops, theft, item transfer/trading and Store/Bank/Inn interactions; prevent duplication and competing claims.

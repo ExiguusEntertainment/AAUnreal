@@ -8,6 +8,7 @@
 
 bool ANativeWadPlayer::ThrowWadMouseHand(FVector2D Point)
 {
+    if(!HasAuthority()){return RequestInventoryAction(EInventoryAction::Throw,INDEX_NONE,Point);}
     ANativeWadLevel* Level=NativeLevel.Get();
     if(IsDefeated()||!Level||UGameplayStatics::IsGamePaused(this)||!EnsureCarriedObjectData()) {return false;}
     const int32 Slot=SelectedInventorySlot,Type=GetMouseHandItem();

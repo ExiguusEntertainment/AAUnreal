@@ -18,6 +18,7 @@ class AAORIGINAL_API ANativeWadImpact : public AActor
     GENERATED_BODY()
 public:
     ANativeWadImpact();
+    static void Present(UWorld& World, int32 Type, const FVector& Position, UStaticMesh* Plane);
     void Configure(UStaticMesh* Plane,const FWadSceneryDefinition& Art);
     void ConfigureFlame(const FVector& InVelocity);
     FVector GetFlameVelocity() const { return Velocity; }

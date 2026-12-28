@@ -14,9 +14,9 @@ bool ANativeWadPlayer::HasIdentifiedItemType(int32 Type) const
 
 void ANativeWadPlayer::StoreItemIdentification()
 {
-    if (auto* Instance = GetGameInstance())
+    if (GetGameInstance())
     {
-        if (auto* Travel = Instance->GetSubsystem<UNativeWadTravelState>())
+        if (auto* Travel = GetCoopState())
         {
             Travel->bItemIdentificationRecorded = bItemIdentificationInitialized;
             Travel->IdentifiedItemTypes = IdentifiedItemTypes;

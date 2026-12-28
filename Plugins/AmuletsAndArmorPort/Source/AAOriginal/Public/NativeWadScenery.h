@@ -80,6 +80,7 @@ class AAORIGINAL_API ANativeWadScenery : public AActor
 
 public:
     ANativeWadScenery();
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
     virtual void Tick(float DeltaSeconds) override;
     void Configure(ANativeWadLevel& Level, UStaticMesh* Plane, const FWadSceneryDefinition& InDefinition,
         int32 InSector, int32 InThingId, bool bPreserveOverrides = false, int32 InSourceType = 0);
@@ -146,9 +147,12 @@ private:
     UPROPERTY()
     TObjectPtr<UMaterialInterface> SpriteMaterialOverride;
 
-    UPROPERTY()
+    UPROPERTY(ReplicatedUsing=OnRep_Mount)
     double MountOffset = 0.0;
-    double PickupSupportLift = 0.0;
+    UPROPERTY(ReplicatedUsing=OnRep_Mount, Transient) double PickupSupportLift = 0.0;
+    UPROPERTY(ReplicatedUsing=OnRep_SceneryAngle, Transient) int32 SharedAngle = INDEX_NONE;
+    UFUNCTION() void OnRep_Mount();
+    UFUNCTION() void OnRep_SceneryAngle();
 
     UPROPERTY()
     double LastMountedZ = 0.0;

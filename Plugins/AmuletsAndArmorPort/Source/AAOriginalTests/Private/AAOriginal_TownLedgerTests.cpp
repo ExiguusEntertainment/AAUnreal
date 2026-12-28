@@ -42,6 +42,62 @@ namespace AATownLedgerTests
         FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Result);return Result.ToSharedRef();
     }
 }
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAACoopInventoryActions,"AAOriginal.WAD.Coop.InventoryActions",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAACoopInventoryActions::RunTest(const FString&)
+{
+    // Exercise the exact RPC handler locally. Multi-process transport and
+    // private owner snapshots are checked in the separate session review.
+    using E = ANativeWadPlayer::EInventoryAction;
+    AATownLedgerTests::FFixture F;
+    if (!TestTrue(TEXT("Real Town and authoritative character"), F.Valid())) { return false; }
+    auto& Player = *F.Player;
+    auto& Quest = F.Travel->Quest;
+    const auto Send = [&](E Action, int32 Index = INDEX_NONE, FVector2D Point = {0.,0.})
+    {
+        Player.ServerWadInventory_Implementation(uint8(Action), Index, Point, nullptr, Player.InventoryOwnershipStamp());
+    };
+    Send(E::Deposit, 0);
+    TestTrue(TEXT("Server computes the full platinum deposit"), Quest.GetWalletCopper() == 0 && Quest.BankCopper == 1500);
+    Send(E::Withdraw, 0);
+    Send(E::Withdraw, 0);
+    Send(E::Deposit, MAX_int32);
+    TestTrue(TEXT("Insufficient funds and invalid rows cannot issue more money"),
+        Quest.GetWalletCopper() == 1000 && Quest.BankCopper == 500);
+    Send(E::BankBuy, 801);
+    TestEqual(TEXT("A Bank request cannot bypass its catalog"), Player.GetItemCount(801), 0);
+    const uint32 Before = Player.InventoryOwnershipStamp();
+    Send(E::StoreBuy, 801);
+    if (!TestTrue(TEXT("Store purchase uses the server price and puts one potion in hand"),
+        Player.GetMouseHandItem() == 801 && Quest.GetWalletCopper() == 700)) { return false; }
+    const int32 Purchased = Player.GetMouseHandSlot();
+    Player.ServerWadInventory_Implementation(uint8(E::StoreSell), Purchased, FVector2D::ZeroVector, nullptr, Before);
+    TestTrue(TEXT("Old slot state cannot sell a newly purchased item"),
+        Player.GetMouseHandSlot() == Purchased && Quest.GetWalletCopper() == 700);
+    Send(E::BankSell, Purchased);
+    Send(E::Place, 1, {212,16});
+    TestEqual(TEXT("Rejected sale and invalid bag position retain the exact item"), Player.GetMouseHandSlot(), Purchased);
+    Send(E::Place, 1, {224,26});
+    TestEqual(TEXT("Valid placement clears only the mouse hand"), Player.GetMouseHandItem(), 0);
+    Send(E::Take, 0);
+    Send(E::Ready);
+    TestEqual(TEXT("The ready location follows the selected object"), Player.GetReadyItem(), 201);
+    Send(E::StoreSell, 0);
+    TestEqual(TEXT("A fabricated sale cannot sell a readied weapon"), Player.GetReadyItem(), 201);
+    Send(E::StoreSell, Purchased);
+    const int64 AfterSale = Quest.GetWalletCopper();
+    TestTrue(TEXT("A valid sale removes just the owned potion"), Player.GetItemCount(801) == 0 && AfterSale > 700);
+    Send(E::StoreSell, Purchased);
+    Send(E::RetrieveCoin, 801);
+    Send(E::RentRoom, 99);
+    Player.ServerWadInventory_Implementation(255, 801, FVector2D::ZeroVector, nullptr, Player.InventoryOwnershipStamp());
+    TestTrue(TEXT("Repeated sale, fabricated coins and unknown actions cannot change ownership"),
+        Player.GetItemCount(801) == 0 && Quest.GetWalletCopper() == AfterSale && Player.GetMouseHandItem() == 0);
+    TestTrue(TEXT("All remaining identity and placement data validate"),
+        Player.HasValidCarriedObjectData() && Player.GetBagLayout().Validate(Player.GetBagItems()));
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAATownLedger,"AAOriginal.WAD.Campaign.TownTransactionLedger",
     EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FAATownLedger::RunTest(const FString& Parameters)

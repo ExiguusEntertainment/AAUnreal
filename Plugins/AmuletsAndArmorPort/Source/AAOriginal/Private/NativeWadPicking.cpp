@@ -55,8 +55,9 @@ struct FQuery
 {
     ANativeWadPlayer& Player;TArray<FVisibleSprite> Sprites;
     FCollisionQueryParams Walls;
-    explicit FQuery(ANativeWadPlayer& P):Player(P),Walls(SCENE_QUERY_STAT(WadOpaquePixelPick),true,&P)
+    explicit FQuery(ANativeWadPlayer& P,bool bFindPixel=true):Player(P),Walls(SCENE_QUERY_STAT(WadOpaquePixelPick),true,&P)
     {
+        if(!bFindPixel){return;}
         for(TActorIterator<AActor> It(P.GetWorld());It;++It)
         {
             auto* Actor=*It;
@@ -124,12 +125,14 @@ struct FQuery
     }
     bool Collect(AActor* Actor,bool bAutoEquip=false)
     {
-        // A future owning client's pixel result must become a validated take
-        // request. Only the simulation authority changes ownership here.
-        if(!Player.HasAuthority()){return false;}
         auto* Item=Cast<ANativeWadPickup>(Actor);
         if(auto* Scenery=Cast<ANativeWadScenery>(Actor)){Item=Scenery->GetPickup();}
-        if(!Item||!Item->IsAvailable()){return false;}
+        if(!IsValid(Item)||!Item->IsAvailable()){return false;}
+        if(!Player.HasAuthority())
+        {
+            using E=ANativeWadPlayer::EInventoryAction;
+            return Player.RequestInventoryAction(bAutoEquip?E::PickupEquip:E::Pickup,INDEX_NONE,FVector2D::ZeroVector,Item);
+        }
         if(!InGrabRange(Player.GetActorLocation(),Item->GetActorLocation()))
         {Player.ShowInteractionMessage(TEXT("Object too far away to take."));return false;}
         FVector Start=Player.GetActorLocation();Start.Z-=Player.GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
@@ -169,4 +172,18 @@ bool CollectAt(ANativeWadPlayer& P,FVector2D Point,double Scale)
     return Q.Collect(Q.At(Point,Scale,false),bAutoEquip);
 }
 bool CollectFromView(ANativeWadPlayer& P){FQuery Q(P);return Q.Collect(Q.At({},1,true));}
+bool CollectRequested(ANativeWadPlayer& P,ANativeWadPickup& Item,bool bAutoEquip)
+{
+    if(!P.HasAuthority()||P.IsDefeated()||P.GetMouseHandItem()||Item.GetWorld()!=P.GetWorld()
+        ||!Item.HasAuthority()||!Item.IsAvailable()||Item.IsActorBeingDestroyed()
+        ||!InGrabRange(P.GetActorLocation(),Item.GetActorLocation())){return false;}
+    // Resolve the actor on the server; a client cannot supply an item type,
+    // the pickup's accessory data, the player's position or a collision result.
+    FQuery Query(P,false);
+    Query.Walls.AddIgnoredActor(&Item);
+    if(const auto* Scenery=Item.GetSourceScenery()){Query.Walls.AddIgnoredActor(Scenery);}
+    if(P.GetWorld()->LineTraceTestByChannel(P.GetPawnViewLocation(),Item.GetActorLocation(),ECC_Visibility,Query.Walls))
+    { P.ShowInteractionMessage(TEXT("Cannot grab through wall.")); return false; }
+    return Query.Collect(&Item,bAutoEquip);
+}
 }

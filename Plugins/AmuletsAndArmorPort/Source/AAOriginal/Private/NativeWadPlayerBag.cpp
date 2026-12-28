@@ -67,6 +67,7 @@ bool ANativeWadPlayer::AppendBagItem(int32 Type,bool bRecorded,int32 AccessoryDa
 
 bool ANativeWadPlayer::TryPlaceMouseHandInBag(int32 Page,FVector2D Point)
 {
+    if(!HasAuthority()){return RequestInventoryAction(EInventoryAction::Place,Page,Point);}
     if(IsDefeated()||!EnsureCarriedObjectData()||!CarriedItems.IsValidIndex(SelectedInventorySlot)
         ||!FMath::IsFinite(Point.X)||!FMath::IsFinite(Point.Y)
         ||Point.X<213||Point.X>315||Point.Y<16||Point.Y>129){return false;}

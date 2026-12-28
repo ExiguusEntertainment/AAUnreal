@@ -2,6 +2,7 @@
 #include "NativeWadItemFeedback.h"
 #include "NativeWadDeathDrops.h"
 #include "NativeWadPlayer.h"
+#include "NativeWadCoop.h"
 #include "NativeWadWeaponAudio.h"
 #include "NativeWadEquipmentFeedback.h"
 
@@ -420,6 +421,7 @@ bool ANativeWadPlayer::EquipJewelry(int32 Slot, const FWadInventoryDetails& Deta
 
 bool ANativeWadPlayer::TakeInventoryItem(int32 Slot)
 {
+    if (!HasAuthority()) { return RequestInventoryAction(EInventoryAction::Take, Slot); }
     if (IsDefeated() || !EnsureCarriedObjectData() || !CarriedItems.IsValidIndex(Slot) || IsRuneItem(CarriedItems[Slot])) { return false; }
     if (SelectedInventorySlot == Slot) { return true; }
     if (CarriedItems.IsValidIndex(SelectedInventorySlot) || Slot == ReadySlot || IsWornInventorySlot(Slot)) { return false; }
@@ -431,6 +433,7 @@ bool ANativeWadPlayer::TakeInventoryItem(int32 Slot)
 
 void ANativeWadPlayer::StoreMouseHandInInventory()
 {
+    if (!HasAuthority()) { RequestInventoryAction(EInventoryAction::Store); return; }
     if (IsDefeated() || !EnsureCarriedObjectData()) { return; }
     EnsureBagLayout();
     if(!CarriedItems.IsValidIndex(SelectedInventorySlot)){return;}
@@ -509,6 +512,7 @@ bool ANativeWadPlayer::TryEquipPickup(int32 Type, bool bRecorded, int32 Accessor
 
 bool ANativeWadPlayer::SwapMouseAndReady()
 {
+    if (!HasAuthority()) { return RequestInventoryAction(EInventoryAction::Ready); }
     if (IsDefeated() || !EnsureCarriedObjectData()) { return false; }
     if (CarriedItems.IsValidIndex(SelectedInventorySlot))
     {
@@ -584,6 +588,7 @@ void ANativeWadPlayer::ClickInventorySlot(int32 Slot)
 
 void ANativeWadPlayer::ClickArmorSlot(int32 Location)
 {
+    if (!HasAuthority()) { RequestInventoryAction(EInventoryAction::Armor, Location); return; }
     if (IsDefeated() || !EnsureCarriedObjectData() || Location < 0 || Location >= EquipmentSlotCount) { return; }
     const int32 Previous = WornSlots[Location];
     if (!CarriedItems.IsValidIndex(SelectedInventorySlot))
@@ -613,6 +618,7 @@ void ANativeWadPlayer::ClickArmorSlot(int32 Location)
 
 void ANativeWadPlayer::ClickJewelrySlot(int32 Location)
 {
+    if (!HasAuthority()) { RequestInventoryAction(EInventoryAction::Jewelry, Location); return; }
     if (IsDefeated() || !EnsureCarriedObjectData() || Location < 0 || Location >= JewelrySlotCount) { return; }
     const int32 Previous = JewelrySlots[Location];
     const bool bPlacing = CarriedItems.IsValidIndex(SelectedInventorySlot);
@@ -628,6 +634,7 @@ void ANativeWadPlayer::ClickJewelrySlot(int32 Location)
 void ANativeWadPlayer::UseReadyHand()
 {
     if (IsDefeated() || (bInventoryOpen && !IsInWadTown()) || !EnsureCarriedObjectData()) { return; }
+    if (!HasAuthority()) { RequestInventoryAction(EInventoryAction::UseReady); return; }
     const int32 Type=GetReadyItem();
     if (IsInWadTown())
     {
@@ -657,6 +664,7 @@ bool ANativeWadPlayer::QuickUseBagSlot(int32 Slot)
     EnsureBagLayout();const int32 Leader=BagLayout.LeaderOf(Slot);
     if(Leader==INDEX_NONE||!BagLayout.GetPlacements().IsValidIndex(Leader)
         ||BagLayout.GetPlacements()[Leader].Page!=BagPage){return false;}
+    if(!HasAuthority()){return RequestInventoryAction(EInventoryAction::QuickUse,Slot);}
     // INVENTOR.C InventoryUseItem invokes this exact object's USE, without a READY
     // transaction or class/equipment changes. This also preserves duplicate accessory data.
     return UseWadInventorySlot(Slot);
@@ -821,6 +829,7 @@ int32 ANativeWadPlayer::GetAmmoCount(int32 Index) const
 
 void ANativeWadPlayer::SelectAmmo(int32 Index)
 {
+    if (!HasAuthority()) { RequestInventoryAction(EInventoryAction::SelectAmmo, Index); return; }
     if (Index >= 0 && Index < UE_ARRAY_COUNT(CrossbowAmmo) && GetAmmoCount(Index) > 0)
     {
         SelectedAmmo = Index;
@@ -840,6 +849,7 @@ bool ANativeWadPlayer::CollectAmmo(int32 Index, int32 Quantity)
 
 void ANativeWadPlayer::RetrieveAmmo(int32 Index)
 {
+    if (!HasAuthority()) { RequestInventoryAction(EInventoryAction::RetrieveAmmo, Index); return; }
     if (IsDefeated() || GetMouseHandItem() != 0 || Index < 0 || Index >= UE_ARRAY_COUNT(AmmoReserve) || AmmoReserve[Index] <= 0)
     {
         return;
@@ -854,7 +864,8 @@ void ANativeWadPlayer::RetrieveAmmo(int32 Index)
 
 void ANativeWadPlayer::RetrieveCoin(int32 Type)
 {
-    auto* Travel = GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
+    if (!HasAuthority()) { RequestInventoryAction(EInventoryAction::RetrieveCoin, Type); return; }
+    auto* Travel = NativeWadCoop::State(*this);
     if (IsDefeated() || CarriedItems.IsValidIndex(SelectedInventorySlot) || !Travel || CoinValueCopper(Type) == 0)
     {
         return;
@@ -874,6 +885,7 @@ void ANativeWadPlayer::RetrieveCoin(int32 Type)
 
 void ANativeWadPlayer::ReturnSelectedCoin()
 {
+    if (!HasAuthority()) { RequestInventoryAction(EInventoryAction::ReturnCoin); return; }
     if(!EnsureCarriedObjectData()){return;}
     if (CarriedItems.IsValidIndex(SelectedInventorySlot) && AddCoinsToPurse(CarriedItems[SelectedInventorySlot]))
     {
@@ -1009,6 +1021,7 @@ void ANativeWadPlayer::UseConsumable(const FWadInventoryDetails& Details,int32 S
 
 void ANativeWadPlayer::DropInventoryItem()
 {
+    if (!HasAuthority()) { RequestInventoryAction(EInventoryAction::Drop); return; }
     const int32 Slot = GetMouseHandItem() != 0 ? SelectedInventorySlot : ReadySlot;
     ANativeWadLevel* Level = NativeLevel.Get();
     if (IsDefeated() || !CarriedItems.IsValidIndex(Slot) || !Level || !GetCharacterMovement()->IsMovingOnGround())
@@ -1045,6 +1058,7 @@ void ANativeWadPlayer::DropInventoryItem()
 
 void ANativeWadPlayer::DropDefeatedItems()
 {
+    if(!HasAuthority()){return;}
     if(!NativeWadOptions::GetGameplayPreferences().bDyingDropsItems){return;}
     if(!EnsureCarriedObjectData()){return;}
     ANativeWadLevel* Level = NativeLevel.Get();
@@ -1052,7 +1066,7 @@ void ANativeWadPlayer::DropDefeatedItems()
     EnsureBagLayout();
     const FVector Origin=GetActorLocation();
     const int32 DeathSector=Level->FindWadSector(FVector2D(Origin));
-    auto* Travel=UGameInstance::GetSubsystem<UNativeWadTravelState>(GetGameInstance());
+    auto* Travel=NativeWadCoop::State(*this);
     NativeWadDeathDrops::FPlan Plan;FString Error;
     if(!NativeWadDeathDrops::Resolve(CarriedItems,BagLayout.GetPlacements(),MakeArrayView(AmmoReserve),
         Travel?Travel->Quest.GetWalletCopper():0,Level->IsWadSectorAcid(DeathSector),Plan,Error))
@@ -1247,6 +1261,7 @@ bool ANativeWadPlayer::HasRune(int32 Rune) const
 
 void ANativeWadPlayer::EnterRune(int32 Rune)
 {
+    if (!HasAuthority()) { if (bCoopReady) { ServerCoopAction(EWadCoopCommand::Rune,Rune); } return; }
     if (IsDefeated() || (bInventoryOpen && !IsInWadTown()) || !HasRune(Rune)) { return; }
     if (bClearRunesOnNextEntry)
     {
@@ -1263,6 +1278,7 @@ void ANativeWadPlayer::EnterRune(int32 Rune)
 
 void ANativeWadPlayer::RuneBackspace()
 {
+    if (!HasAuthority()) { if (bCoopReady) { ServerCoopAction(EWadCoopCommand::Clear,0); } return; }
     // Source SpellsBackspace clears all four cells, without refunding entry mana.
     Runes.Reset();
 }

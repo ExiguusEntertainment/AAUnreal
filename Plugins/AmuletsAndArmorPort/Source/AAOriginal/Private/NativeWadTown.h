@@ -137,6 +137,9 @@ public:
     AAORIGINAL_API FString GetCharacterFrontendPage() const;
     AAORIGINAL_API int32 GetSelectedCharacterSlot() const;
     AAORIGINAL_API FString GetCharacterDraftName() const;
+    AAORIGINAL_API int32 GetCharacterDraftClass() const;
+    AAORIGINAL_API FString GetCoopDraftAddress() const;
+    AAORIGINAL_API void ClickCharacterPoint(FVector2D Point);
     void ConfirmAction();
     void CancelAction();
     void Scroll(int32 Direction);

@@ -4,6 +4,7 @@
 #include "NativeWadTextPalette.h"
 #include "NativeWadFormField.h"
 #include "NativeWadTownLedger.h"
+#include "NativeWadCoop.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Paths.h"
 
@@ -407,6 +408,7 @@ ANativeWadTownGameMode::ANativeWadTownGameMode()
 
 bool ANativeWadPlayer::IsInWadTown() const
 {
+    if (GetNetMode()==NM_Client) { return GetWorld()->RemovePIEPrefix(GetWorld()->GetMapName())==TEXT("WadTown"); }
     return GetWorld()->GetAuthGameMode<ANativeWadTownGameMode>() != nullptr;
 }
 
@@ -441,11 +443,13 @@ void ANativeWadPlayer::CompleteTownArrival()
     Progress.Selected = Index;
     Progress.ResumeMaps.Remove(Index);
     Progress.ResultQuest = Index;
-    Progress.bSucceeded = Quest.QuestItem == 0 || GetItemCount(Quest.QuestItem) > 0;
+    Progress.bSucceeded = GetNetMode()==NM_Standalone ? (Quest.QuestItem == 0 || GetItemCount(Quest.QuestItem) > 0)
+        : NativeWadCoop::CompleteQuest(*this,Quest.QuestItem,Quest.bKeepItem);
     Progress.bShowResult = true;
     if (Progress.bSucceeded)
     {
-        if (!Quest.bKeepItem && Quest.QuestItem != 0)
+        if (GetNetMode()!=NM_Standalone) { NativeWadCoop::AwardParty(*this,Quest.Gold,Quest.Experience); }
+        else if (!Quest.bKeepItem && Quest.QuestItem != 0)
         {
             ConsumeItem(Quest.QuestItem);
         }
@@ -490,10 +494,11 @@ void ANativeWadPlayer::TownBank() { if (auto* HUD = TownHUD(*this)) { HUD->OpenS
 
 bool ANativeWadPlayer::RentWadRoom(int32 Room)
 {
+    if (!HasAuthority()) { return RequestInventoryAction(EInventoryAction::RentRoom, Room); }
     NativeWadTownLedger::FTransaction Transaction(*this,TEXT("inn_room"),false,Room,
         Room >= 0 && Room < UE_ARRAY_COUNT(RoomPrices) ? RoomPrices[Room] : 0);
-    UNativeWadTravelState* Travel = TownTravel(*GetWorld());
-    if (IsDefeated() || !IsInWadTown() || !Travel || Room < 0 || Room >= UE_ARRAY_COUNT(RoomPrices))
+    UNativeWadTravelState* Travel = NativeWadCoop::State(*this);
+    if (IsDefeated() || !IsInWadTown() || !Travel || Travel->Quest.bShowResult || Room < 0 || Room >= UE_ARRAY_COUNT(RoomPrices))
     {
         return false;
     }
@@ -513,13 +518,18 @@ bool ANativeWadPlayer::RentWadRoom(int32 Room)
         Water = FMath::Min(NativeWadRules::MaxFood, Water + (Room == 1 ? 1000 : 2000));
         PoisonLevel = Room == 3 ? 0 : Room == 2 ? PoisonLevel / 2 : PoisonLevel;
     }
-    ShowInteractionMessage(SaveWadCheckpoint() ? TEXT("Rested at the inn. Checkpoint saved.") : TEXT("Rested at the inn."));
+    // Only the leader can checkpoint a cooperative rest. A guest cannot
+    // trigger a party-wide save or overwrite a single-player character.
+    const bool bSaved = GetNetMode() == NM_Standalone ? SaveWadCheckpoint()
+        : IsLocallyControlled() && SaveCoopCampaign();
+    ShowInteractionMessage(bSaved ? TEXT("Rested at the inn. Checkpoint saved.") : TEXT("Rested at the inn."));
     Transaction.Accept();
     return true;
 }
 
 bool ANativeWadPlayer::CanChooseWadClass() const
 {
+    if (GetNetMode()!=NM_Standalone) { return bCreatingCoopCharacter; }
     const UNativeWadTravelState* Travel = TownTravel(*GetWorld());
     return !IsDefeated() && IsInWadTown() && !bWadCharacterCreated && Experience == 0 && CharacterLevel == 1 && Travel
         && Travel->Quest.Active == INDEX_NONE && Travel->VisitedLevels.IsEmpty();
@@ -556,7 +566,7 @@ bool ANativeWadPlayer::ChooseWadClass(int32 Index)
     const FWadStartingEquipment& Equipment = Catalog->StartingEquipment[Index];
     CarriedItems.Append(StarterItems);
     CarriedObjectData=MoveTemp(StarterData);
-    if (auto* Travel = TownTravel(*GetWorld()))
+    if (auto* Travel = GetCoopState())
     {
         Travel->Quest.SetWalletCopper(FMath::Min(FWadQuestProgress::WalletLimit,
             Travel->Quest.GetWalletCopper() + NativeWadIdentification::CommonStarterCopper));
@@ -592,7 +602,7 @@ bool ANativeWadPlayer::ChooseWadClass(int32 Index)
     }
     // INVENTOR.C gives every new character the introduction, spell index
     // and their school's starter pages. Do this before the first slot save.
-    auto& Pages = TownTravel(*GetWorld())->JournalPages;
+    auto& Pages = GetCoopState()->JournalPages;
     const auto GrantPage = [&](int32 Id)
     {
         if (UTexture2D* Page = Catalog->JournalPageCatalog.FindRef(Id)) { Pages.Add(Id, Page); }
@@ -620,8 +630,14 @@ bool ANativeWadPlayer::ChooseWadClass(int32 Index)
 
 bool ANativeWadPlayer::TradeWadTownItem(int32 Selection, bool bSelling, bool bBank)
 {
+    if (!HasAuthority())
+    {
+        using E = EInventoryAction;
+        return RequestInventoryAction(bBank ? (bSelling ? E::BankSell : E::BankBuy)
+            : (bSelling ? E::StoreSell : E::StoreBuy), Selection);
+    }
     NativeWadTownLedger::FTransaction Transaction(*this,bSelling?TEXT("sale"):TEXT("purchase"),bBank,Selection);
-    UNativeWadTravelState* Travel = TownTravel(*GetWorld());
+    UNativeWadTravelState* Travel = NativeWadCoop::State(*this);
     const UNativeWadTownData* Content = NativeWadTown::FindContent(*GetWorld());
     if (IsDefeated() || !IsInWadTown() || !Travel || !Content || Travel->Quest.bShowResult || Selection == INDEX_NONE
         || (bSelling && !CarriedItems.IsValidIndex(Selection)))
@@ -668,6 +684,44 @@ bool ANativeWadPlayer::TradeWadTownItem(int32 Selection, bool bSelling, bool bBa
     // STORE.C identifies the exact purchased type after the transaction succeeds.
     IdentifyItemType(Type);
     ShowInteractionMessage(FString::Printf(TEXT("Bought for %s"), *FormatMoney(Rules->ValueCopper)));
+    Transaction.Accept();
+    return true;
+}
+
+bool ANativeWadPlayer::TransferWadBankCoin(int32 Row, bool bWithdraw)
+{
+    if (!HasAuthority())
+    {
+        return RequestInventoryAction(bWithdraw ? EInventoryAction::Withdraw : EInventoryAction::Deposit, Row);
+    }
+    auto* Travel = NativeWadCoop::State(*this);
+    if (!Travel || !IsInWadTown() || IsDefeated() || Travel->Quest.bShowResult || Row < 0 || Row >= UE_ARRAY_COUNT(Coins))
+    { return false; }
+    auto& Progress = Travel->Quest;
+    const int64 Wallet = Progress.GetWalletCopper();
+    NativeWadTownLedger::FTransaction Transaction(*this, bWithdraw ? TEXT("withdraw") : TEXT("deposit"), true, Row, Coins[Row]);
+    if (bWithdraw)
+    {
+        if (Progress.BankCopper < Coins[Row] || Wallet > FWadQuestProgress::WalletLimit - Coins[Row])
+        {
+            ShowInteractionMessage(Progress.BankCopper < Coins[Row]
+                ? TEXT("Not enough money in the bank.") : TEXT("Your purse is full."));
+            return false;
+        }
+        Progress.BankCopper -= Coins[Row];
+        Progress.SetWalletCopper(Wallet + Coins[Row]);
+        ShowInteractionMessage(FString::Printf(TEXT("Withdrew %s."), *FormatMoney(Coins[Row])));
+    }
+    else
+    {
+        const int64 Deposit = CoinCount(Wallet, Row) * Coins[Row];
+        if (!Deposit) { ShowInteractionMessage(TEXT("No coins of that kind in your purse.")); return false; }
+        if (Progress.BankCopper > FWadQuestProgress::WalletLimit - Deposit)
+        { ShowInteractionMessage(TEXT("Your bank account is full.")); return false; }
+        Progress.BankCopper += Deposit;
+        Progress.SetWalletCopper(Wallet - Deposit);
+        ShowInteractionMessage(FString::Printf(TEXT("Deposited %s."), *FormatMoney(Deposit)));
+    }
     Transaction.Accept();
     return true;
 }
@@ -730,6 +784,12 @@ void ANativeWadTownHUD::OpenQuest()
 
 void ANativeWadTownHUD::StartQuest()
 {
+    if (GetNetMode()==NM_Client)
+    {
+        if (auto* Hero=Cast<ANativeWadPlayer>(GetOwningPawn())) { Hero->ShowInteractionMessage(TEXT("The host starts the quest.")); }
+        bDialogue=false;
+        return;
+    }
     ANativeWadPlayer* Player = Cast<ANativeWadPlayer>(GetOwningPawn());
     UNativeWadTravelState* Travel = TownTravel(*GetWorld());
     const UNativeWadTownData* Content = NativeWadTown::FindContent(*GetWorld());
@@ -1021,6 +1081,7 @@ void ANativeWadTownHUD::ClickTownPoint(FVector2D Point, bool bShift)
     if (Clicked(ServiceClose))
     {
         ReleaseNotesInput(true);
+        if (GetNetMode()!=NM_Standalone) { NativeWadCoop::Leave(*Player); return; }
         OpenCharacterRoster();
         return;
     }
@@ -1091,39 +1152,8 @@ void ANativeWadTownHUD::ClickService(const UNativeWadTownData& Content, FWadQues
     {
         for (int32 Row = 0; Row < UE_ARRAY_COUNT(Coins); ++Row)
         {
-            const int64 Wallet = Progress.GetWalletCopper();
-            if (Clicked(CoinButton(Row, false)))
-            {
-                NativeWadTownLedger::FTransaction Transaction(*Player,TEXT("deposit"),true,Row,Coins[Row]);
-                const int64 Deposit = CoinCount(Wallet, Row) * Coins[Row];
-                if (!Deposit) { Player->ShowInteractionMessage(TEXT("No coins of that kind in your purse.")); }
-                else if (Progress.BankCopper <= FWadQuestProgress::WalletLimit - Deposit)
-                {
-                    Progress.BankCopper += Deposit;
-                    Progress.SetWalletCopper(Wallet - Deposit);
-                    Transaction.Accept();
-                    Player->ShowInteractionMessage(FString::Printf(TEXT("Deposited %s."), *FormatMoney(Deposit)));
-                }
-                else { Player->ShowInteractionMessage(TEXT("Your bank account is full.")); }
-                return;
-            }
-            if (Clicked(CoinButton(Row, true)))
-            {
-                NativeWadTownLedger::FTransaction Transaction(*Player,TEXT("withdraw"),true,Row,Coins[Row]);
-                if (Progress.BankCopper >= Coins[Row] && Wallet <= FWadQuestProgress::WalletLimit - Coins[Row])
-                {
-                    Progress.BankCopper -= Coins[Row];
-                    Progress.SetWalletCopper(Wallet + Coins[Row]);
-                    Transaction.Accept();
-                    Player->ShowInteractionMessage(FString::Printf(TEXT("Withdrew %s."), *FormatMoney(Coins[Row])));
-                }
-                else
-                {
-                    Player->ShowInteractionMessage(Progress.BankCopper < Coins[Row]
-                        ? TEXT("Not enough money in the bank.") : TEXT("Your purse is full."));
-                }
-                return;
-            }
+            if (Clicked(CoinButton(Row, false))) { Player->TransferWadBankCoin(Row, false); return; }
+            if (Clicked(CoinButton(Row, true))) { Player->TransferWadBankCoin(Row, true); return; }
         }
     }
 

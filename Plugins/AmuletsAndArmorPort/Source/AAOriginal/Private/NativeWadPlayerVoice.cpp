@@ -10,6 +10,7 @@
 
 bool ANativeWadPlayer::MakeWadVoiceSound(int32 Sound)
 {
+    if (HasAuthority() && GuestState && bCoopReady) { ClientCoopVoice(Sound); return true; }
     // PLAYER.C never interrupts or queues a second hurt/jump/Leap voice.
     if(WadVoice.IsValid()&&WadVoice->IsPlaying()){return false;}
     const auto* Data=UNativeWadHudData::LoadCatalog();

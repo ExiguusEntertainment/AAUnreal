@@ -7,6 +7,7 @@ class AAORIGINAL_API ANativeWadMapHazard : public ANativeWadScenery
 {
     GENERATED_BODY()
 public:
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
     virtual void Tick(float DeltaSeconds) override;
     double GetSourcePhase() const { return SourcePhase; }
     bool IsConsumed() const { return bConsumed; }
@@ -14,5 +15,6 @@ public:
     static bool IsInSourceArea(FVector Center, double Radius, FVector Feet, double Height, double TargetRadius);
 private:
     double SourcePhase=0;
-    bool bConsumed=false;
+    UPROPERTY(ReplicatedUsing=OnRep_Consumed, Transient) bool bConsumed=false;
+    UFUNCTION() void OnRep_Consumed();
 };

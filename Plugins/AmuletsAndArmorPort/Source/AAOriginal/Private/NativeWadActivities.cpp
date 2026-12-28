@@ -1,5 +1,7 @@
 #include "NativeWadLevel.h"
 #include "NativeWadGameplayRng.h"
+#include "NativeWadCoop.h"
+#include "NativeWadBillboard.h"
 #include "NativeWadAmbient.h"
 #include "NativeWadAreaSound.h"
 #include "NativeWadSourceAudio.h"
@@ -32,6 +34,12 @@ namespace
     constexpr int32 ScriptBudget = 512;
     constexpr int32 PoisonMissileDamage = 250;
     constexpr int32 PoisonCrossbowDamage = 300;
+
+    const APawn* WadLocalListener(const UWorld* World)
+    {
+        const auto* Local = NativeWadBillboard::LocalController(World);
+        return Local ? Local->GetPawn() : nullptr;
+    }
 
     USoundWaveProcedural* MakeWadSound(const FWadSoundSample& Sample, bool bLoop)
     {
@@ -67,6 +75,7 @@ namespace
 
 bool ANativeWadLevel::UseActivityFromView(ANativeWadPlayer& Player)
 {
+    if (!HasAuthority() || !Player.IsCoopParticipant()) { return false; }
     if (!HasWadActivities())
     {
         return false;
@@ -121,6 +130,7 @@ bool ANativeWadLevel::UseActivityFromView(ANativeWadPlayer& Player)
 
 void ANativeWadLevel::CheckActivitySector(ANativeWadPlayer& Player, int32& PreviousSector)
 {
+    if (!HasAuthority() || !Player.IsCoopParticipant()) { return; }
     const int32 Sector = FindActivitySector(FVector2D(Player.GetActorLocation()), Player.GetCapsuleComponent()->GetScaledCapsuleRadius(), PreviousSector);
     if (Sector != INDEX_NONE && PreviousSector != Sector)
     {
@@ -182,6 +192,7 @@ const FWadScriptActivity* ANativeWadLevel::FindWadActivity(int32 Activity) const
 
 bool ANativeWadLevel::RunWadActivity(int32 Activity, ANativeWadPlayer* Player)
 {
+    if (!HasAuthority() || (Player && !Player->IsCoopParticipant())) { return false; }
     if (!FindWadActivity(Activity))
     {
         return false;
@@ -224,7 +235,8 @@ void ANativeWadLevel::RunWadScriptCommands(int32 Activity, int32 StartCommand, T
         case EWadScriptOperation::AddJournalPage:
             if (UTexture2D* Image = ActivityJournalPages.FindRef(Command.Target))
             {
-                if (auto* Travel = UGameInstance::GetSubsystem<UNativeWadTravelState>(GetGameInstance()))
+                if (auto* Travel = Player.IsValid() ? NativeWadCoop::State(*Player.Get())
+                    : Player.IsExplicitlyNull() ? UGameInstance::GetSubsystem<UNativeWadTravelState>(GetGameInstance()) : nullptr)
                 {
                     Travel->JournalPages.Add(Command.Target, Image);
                 }
@@ -256,7 +268,7 @@ void ANativeWadLevel::RunWadScriptCommands(int32 Activity, int32 StartCommand, T
         case EWadScriptOperation::SlideFloor:
         case EWadScriptOperation::SlideCeiling:
             StartActivitySlide(Command.Target, Command.Value, Command.Ticks,
-                Command.Operation == EWadScriptOperation::SlideCeiling, Command.bPauseOnCrush, Command.CompletionActivity);
+                Command.Operation == EWadScriptOperation::SlideCeiling, Command.bPauseOnCrush, Command.CompletionActivity, Player);
             break;
         case EWadScriptOperation::Block:
             if (ScriptVariables[Command.Target] != 0)
@@ -312,7 +324,11 @@ void ANativeWadLevel::RunWadScriptCommands(int32 Activity, int32 StartCommand, T
         {
             const FIntVector RGB(FWadColorFlash::SignedScriptByte(Command.Position.X),
                 FWadColorFlash::SignedScriptByte(Command.Position.Y),FWadColorFlash::SignedScriptByte(Command.Position.Z));
-            if (ANativeWadPlayer* Pawn = Player.Get()) { Pawn->AddWadColorFlash(RGB); }
+            if (GetNetMode() != NM_Standalone)
+            {
+                MulticastWadFlash(Player.Get(), Player.IsExplicitlyNull(), RGB);
+            }
+            else if (ANativeWadPlayer* Pawn = Player.Get()) { Pawn->AddWadColorFlash(RGB); }
             else if (Player.IsExplicitlyNull())
             {
                 // No contextual owner means a source client-local event. A
@@ -365,7 +381,11 @@ void ANativeWadLevel::RunWadScriptCommands(int32 Activity, int32 StartCommand, T
             PlayActivitySound(Command);
             break;
         case EWadScriptOperation::Earthquake:
-            if (ANativeWadPlayer* LocalPlayer = Cast<ANativeWadPlayer>(UGameplayStatics::GetPlayerPawn(this, 0)))
+            if (GetNetMode() != NM_Standalone)
+            {
+                MulticastWadQuake(float(Command.Ticks / TicksPerSecond));
+            }
+            else if (auto* LocalPlayer = Cast<ANativeWadPlayer>(UGameplayStatics::GetPlayerPawn(this, 0)))
             {
                 LocalPlayer->StartWadEarthquake(Command.Ticks / TicksPerSecond);
             }
@@ -552,7 +572,7 @@ void ANativeWadLevel::TickCreatureGenerators(float DeltaSeconds)
         int32 Sector = Generator.Sector;
         if (Summoner)
         {
-            const ANativeWadPlayer* Target = Cast<ANativeWadPlayer>(UGameplayStatics::GetPlayerPawn(this, 0));
+            const ANativeWadPlayer* Target = Summoner->FindTargetPlayer();
             if (!Target || !Summoner->CanSeePlayer(*Target))
             {
                 State.Remaining = 0.1f;
@@ -617,7 +637,7 @@ void ANativeWadLevel::ScheduleScriptContinuation(int32 Activity, int32 NextComma
 }
 
 void ANativeWadLevel::StartActivitySlide(int32 Sector, double Target, int32 Ticks, bool bCeiling,
-    bool bPauseOnCrush, int32 CompletionActivity)
+    bool bPauseOnCrush, int32 CompletionActivity, TWeakObjectPtr<ANativeWadPlayer> Activator)
 {
     FVector2D HeightsAtStart;
     if (!GetSectorSurfaceHeights(Sector, HeightsAtStart))
@@ -627,13 +647,13 @@ void ANativeWadLevel::StartActivitySlide(int32 Sector, double Target, int32 Tick
     const double From = bCeiling ? HeightsAtStart.Y : HeightsAtStart.X;
     ActivitySlides.RemoveAll([Sector, bCeiling](const FActivitySlide& Slide)
         { return Slide.Sector == Sector && Slide.bCeiling == bCeiling; });
-    ActivitySlides.Add({Sector, From, Target, Ticks / TicksPerSecond, 0.0, bCeiling, bPauseOnCrush, CompletionActivity});
+    ActivitySlides.Add({Sector, From, Target, Ticks / TicksPerSecond, 0.0, bCeiling, bPauseOnCrush, CompletionActivity, Activator});
     SetActorTickEnabled(true);
 }
 
 void ANativeWadLevel::TickActivitySlides(float DeltaSeconds)
 {
-    TArray<int32, TInlineAllocator<4>> CompletedActivities;
+    TArray<TPair<int32, TWeakObjectPtr<ANativeWadPlayer>>, TInlineAllocator<4>> CompletedActivities;
     for (int32 Index = ActivitySlides.Num() - 1; Index >= 0; --Index)
     {
         FActivitySlide& Slide = ActivitySlides[Index];
@@ -649,14 +669,22 @@ void ANativeWadLevel::TickActivitySlides(float DeltaSeconds)
         {
             if (Slide.CompletionActivity != INDEX_NONE)
             {
-                CompletedActivities.Add(Slide.CompletionActivity);
+                CompletedActivities.Emplace(Slide.CompletionActivity, Slide.Activator);
             }
             ActivitySlides.RemoveAtSwap(Index);
         }
     }
-    for (int32 Activity : CompletedActivities)
+    for (const auto& Completion : CompletedActivities)
     {
-        RunWadActivity(Activity, Cast<ANativeWadPlayer>(UGameplayStatics::GetPlayerPawn(this, 0)));
+        if (GetNetMode() == NM_Standalone)
+        {
+            RunWadActivity(Completion.Key, Cast<ANativeWadPlayer>(UGameplayStatics::GetPlayerPawn(this, 0)));
+            continue;
+        }
+        // Retain even a stale weak reference. If a guest leaves mid-slide,
+        // the world callback still runs without redirecting rewards to the host.
+        int32 Budget = ScriptBudget;
+        RunWadScriptCommands(Completion.Key, 0, Completion.Value, Budget);
     }
 }
 
@@ -681,6 +709,7 @@ void ANativeWadLevel::SetActivitySwitch(int32 SideIndex, bool bUp)
     if (UStaticMeshComponent* Mesh = FindActivitySideBand(SideIndex))
     {
         ActivitySwitchStates.Add(SideIndex, bUp);
+        RecordWadWall(SideIndex, NAME_None, bUp);
         Mesh->SetMaterial(0, bUp ? ActivitySwitchUp : ActivitySwitchDown);
     }
 }
@@ -691,6 +720,7 @@ void ANativeWadLevel::SetActivityWallTexture(int32 SideIndex, FName Texture)
     if (UStaticMeshComponent* Mesh = FindActivitySideBand(SideIndex); Mesh && Material)
     {
         ActivityWallTextures.Add(SideIndex, Texture);
+        RecordWadWall(SideIndex, Texture, false);
         Mesh->SetMaterial(0, Material);
     }
 }
@@ -704,7 +734,12 @@ void ANativeWadLevel::PlayActivitySound(const FWadScriptCommand& Command)
     }
     const bool bArea=Command.Operation==EWadScriptOperation::PlayAreaSound;
     const FIntPoint SourcePosition(int16(Command.Position.X),int16(Command.Position.Y));
-    const APawn* Listener=UGameplayStatics::GetPlayerPawn(this,0);
+    if (HasAuthority() && GetNetMode() != NM_Standalone)
+    {
+        MulticastWadSound(Command.Target, bArea, SourcePosition, Command.Ticks, Command.Value);
+        if (GetNetMode() == NM_DedicatedServer) { return; }
+    }
+    const APawn* Listener = WadLocalListener(GetWorld());
     const FVector LocalListener=Listener?GetActorTransform().InverseTransformPosition(Listener->GetActorLocation()):FVector::ZeroVector;
     const int32 SourceVolume=bArea?NativeWadAreaSound::Volume(SourcePosition,Command.Ticks,Command.Value,LocalListener):255;
     USoundWaveProcedural* Wave = bArea?NativeWadSourceAudio::Make(*Sample,false,Listener?
@@ -763,7 +798,7 @@ void ANativeWadLevel::TickAmbientEmitters(float DeltaSeconds)
         return;
     }
     AmbientUpdateTime = 0.0f;
-    const APawn* Listener = UGameplayStatics::GetPlayerPawn(this, 0);
+    const APawn* Listener = WadLocalListener(GetWorld());
     if (!Listener)
     {
         return;
@@ -839,7 +874,7 @@ void ANativeWadLevel::TickAmbientEmitters(float DeltaSeconds)
 
 void ANativeWadLevel::TickScriptAreaSounds()
 {
-    const APawn* Listener=UGameplayStatics::GetPlayerPawn(this,0);
+    const APawn* Listener = WadLocalListener(GetWorld());
     const FVector Local=Listener?GetActorTransform().InverseTransformPosition(Listener->GetActorLocation()):FVector::ZeroVector;
     for(int32 Index=PlayingScriptAreaSounds.Num()-1;Index>=0;--Index)
     {

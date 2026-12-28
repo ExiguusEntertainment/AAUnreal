@@ -3,6 +3,7 @@
 #include "NativeWadCheckpoint.h"
 #include "NativeWadHudData.h"
 #include "NativeWadPlayer.h"
+#include "NativeWadCoop.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "Json.h"
@@ -37,8 +38,8 @@ namespace
     }
     TSharedRef<FJsonObject> Snapshot(const ANativeWadPlayer& Player)
     {
-        auto State=MakeShared<FJsonObject>();const auto* GI=Player.GetWorld()->GetGameInstance();
-        const auto* Travel=GI?GI->GetSubsystem<UNativeWadTravelState>():nullptr;
+        auto State=MakeShared<FJsonObject>();
+        const auto* Travel=NativeWadCoop::State(Player);
         State->SetNumberField(TEXT("wallet"),Travel?Travel->Quest.GetWalletCopper():-1);
         State->SetNumberField(TEXT("bank"),Travel?Travel->Quest.BankCopper:-1);
         State->SetNumberField(TEXT("tier"),Travel?Travel->Quest.ShopTier:-1);
@@ -122,6 +123,7 @@ FTransaction::FTransaction(ANativeWadPlayer& InPlayer,const TCHAR* Action,bool b
 {
     if(!InPlayer.GetWorld()){return;}auto* Ledger=Find(*InPlayer.GetWorld());if(!Ledger){return;}
     Player=&InPlayer;Instance=InPlayer.GetWorld()->GetGameInstance();Session=Ledger->Session;Row=MakeShared<FJsonObject>();
+    if(Player->GetNetMode()!=NM_Standalone){Row->SetStringField(TEXT("player"),Player->GetCharacterName());}
     const bool Selling=FCString::Strcmp(Action,TEXT("sale"))==0;
     const bool Trade=Selling||FCString::Strcmp(Action,TEXT("purchase"))==0;
     const int32 Type=Trade?(Selling?(Player->GetCarriedItems().IsValidIndex(Selection)?Player->GetCarriedItems()[Selection]:0):FMath::Max(0,Selection)):0;

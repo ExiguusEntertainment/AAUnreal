@@ -218,6 +218,9 @@ class AAORIGINAL_API ANativeWadGuardian : public ACharacter
 
 public:
     explicit ANativeWadGuardian(const FObjectInitializer& ObjectInitializer);
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+    virtual void PreReplication(IRepChangedPropertyTracker& ChangedPropertyTracker) override;
+    ANativeWadPlayer* FindTargetPlayer() const;
     virtual void LaunchCharacter(FVector LaunchVelocity,bool bXYOverride,bool bZOverride) override;
     void ApplySourceExternalImpulse(FVector Impulse,bool bVelocityChange);
     bool HasSourceExternalGroundMotion() const { return ExternalGroundMotionSeconds>0; }
@@ -287,6 +290,10 @@ public:
 
 private:
     friend struct FAAWadNativeImport; // Preserve existing packed-encounter art during bounded editor refresh.
+    UPROPERTY(ReplicatedUsing=OnRep_Encounter, Transient) int32 SharedHealth = INDEX_NONE;
+    UPROPERTY(ReplicatedUsing=OnRep_Encounter, Transient) uint8 SharedPose = 0;
+    UFUNCTION() void OnRep_Encounter();
+    TWeakObjectPtr<ANativeWadPlayer> MeleeTarget;
     UPROPERTY(VisibleAnywhere)
     TObjectPtr<UStaticMeshComponent> Sprite;
 
@@ -365,6 +372,7 @@ class AAORIGINAL_API ANativeWadBolt : public AActor
 
 public:
     ANativeWadBolt();
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
     void Launch(UStaticMesh* Plane, UMaterialInterface* Image, const FVector& Velocity, int32 Damage,
         EWadBoltEffect Effect = EWadBoltEffect::Damage, ANativeWadLevel* ScriptLevel = nullptr);
     void SetHomingTarget(AActor* Target) { HomingTarget = Target; }
@@ -387,7 +395,9 @@ private:
     TObjectPtr<UStaticMeshComponent> Sprite;
 
     FVector Velocity = FVector::ZeroVector;
-    int32 SourceProjectileType=0;
+    UPROPERTY(Replicated) int32 SourceProjectileType=0;
+    UPROPERTY(ReplicatedUsing=OnRep_BoltArt, Transient) TObjectPtr<UMaterialInterface> BoltArt;
+    UFUNCTION() void OnRep_BoltArt();
     float BlastRadius = 0.0f;
     uint8 DamageMask = NativeWadRules::NormalDamage;
     int32 Damage = 0;
@@ -403,6 +413,8 @@ class AAORIGINAL_API ANativeWadPickup : public AActor
 
 public:
     ANativeWadPickup();
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+    virtual void PreReplication(IRepChangedPropertyTracker& ChangedPropertyTracker) override;
     virtual void Tick(float DeltaSeconds) override;
     void Configure(UStaticMesh* Plane, UMaterialInterface* Image, int32 InType, int32 InCheckpointRevision = 0);
     void ConfigureAuthored(UStaticMesh* Plane, UMaterialInterface* Image, int32 InType, int32 InCheckpointRevision,
@@ -456,21 +468,23 @@ private:
     UPROPERTY(VisibleAnywhere)
     TObjectPtr<UStaticMeshComponent> Sprite;
 
-    UPROPERTY()
+    UPROPERTY(ReplicatedUsing=OnRep_Pickup)
     int32 ItemType = 0;
 
     UPROPERTY()
     int32 CheckpointRevision = 0;
-    UPROPERTY()
+    UPROPERTY(Replicated)
     int32 AmmoIndex = INDEX_NONE;
-    UPROPERTY()
+    UPROPERTY(Replicated)
     int32 AmmoQuantity = 0;
-    UPROPERTY()
+    UPROPERTY(Replicated)
     bool bAccessoryDataRecorded = false;
-    UPROPERTY()
+    UPROPERTY(Replicated)
     uint16 AccessoryData = 0;
     bool bCollectionCommitted = false;
-    bool bDropped = false;
+    UPROPERTY(ReplicatedUsing=OnRep_Pickup, Transient) bool bDropped = false;
+    UPROPERTY(ReplicatedUsing=OnRep_Pickup, Transient) uint8 SharedPresence = 0;
+    UFUNCTION() void OnRep_Pickup();
     TWeakObjectPtr<ANativeWadLevel> ThrowLevel;
     FVector ThrowVelocity=FVector::ZeroVector;
     double ThrowPhase=0;

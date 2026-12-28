@@ -4,7 +4,7 @@
 
 One player runs the listen server and plays the leader. Up to three guests join by IPv4 address and optional port (default UDP 7777). Use matching builds on a trusted network. Direct connections provide no account service, encryption, public matchmaking, NAT traversal or host migration. The game never changes firewall rules.
 
-At character selection choose **Host** (Alt+H) or **Join** (Alt+J). Pick a name and class. For Join, use Tab to edit the address and Enter to connect. The host selects and starts the quest in Town. Alt+N in Town opens the leave prompt. COM carries typed messages and the original class sayings.
+At character selection choose **Host** (Alt+H) or **Join** (Alt+J). Pick a name and class. For Join, use Tab to edit the address and Enter to connect. The host selects and starts the quest in Town. Alt+N in Town opens the leave prompt. COM carries typed messages and the original class sayings. Type `/party` to see who is connected. Outside Town, use Escape and choose **Leave cooperative game**.
 
 ### What the host owns
 

@@ -1,5 +1,6 @@
 #include "NativeWadSpriteLighting.h"
 #include "NativeWadGameplayRng.h"
+#include "NativeWadCoop.h"
 #include "NativeWadCreatureFlight.h"
 #include "NativeWadMovement.h"
 #include "NativeWadForces.h"
@@ -44,7 +45,7 @@ namespace
 
     void FacePlayer(UStaticMeshComponent& Sprite)
     {
-        const APlayerController* Controller = Sprite.GetWorld()->GetFirstPlayerController();
+        const APlayerController* Controller = NativeWadBillboard::LocalController(Sprite.GetWorld());
         if (Controller && Controller->GetViewTarget())
         {
             NativeWadBillboard::AlignToCamera(Sprite, *Controller);
@@ -78,6 +79,11 @@ namespace
 ANativeWadGuardian::ANativeWadGuardian(const FObjectInitializer& ObjectInitializer)
     : Super(ObjectInitializer.SetDefaultSubobjectClass<UNativeWadMovement>(ACharacter::CharacterMovementComponentName))
 {
+    bReplicates = true;
+    bAlwaysRelevant = true;
+    SetCallPreReplication(true);
+    SetReplicatingMovement(true);
+    SetNetUpdateFrequency(20.f);
     PrimaryActorTick.bCanEverTick = true;
     AutoPossessAI = EAutoPossessAI::Disabled;
     GetCapsuleComponent()->InitCapsuleSize(20.0f, 26.0f);
@@ -389,7 +395,7 @@ void ANativeWadGuardian::Configure(UStaticMesh* Plane, UMaterialInterface* Stand
 void ANativeWadGuardian::BeginPlay()
 {
     ResetSourceSteering();
-    OnCharacterMovementUpdated.AddUniqueDynamic(this,&ANativeWadGuardian::CheckSourceGroundMovement);
+    if (HasAuthority()) { OnCharacterMovementUpdated.AddUniqueDynamic(this,&ANativeWadGuardian::CheckSourceGroundMovement); }
     Super::BeginPlay();
     Profile.ApplySourceRules();
     // Existing maps serialized the engine's default MaxFlySpeed before source flight was restored.
@@ -411,6 +417,7 @@ void ANativeWadGuardian::BeginPlay()
     // A level can park generator members before their own BeginPlay. Super
     // registers ticks again, so reassert dormancy after component startup.
     if (IsHidden()) { SetSpawned(false); }
+    if (!HasAuthority()) { OnRep_Encounter(); }
 }
 
 void ANativeWadGuardian::ConfigureFrom(const ANativeWadGuardian& Example)
@@ -464,6 +471,36 @@ bool ANativeWadGuardian::CanSeePlayer(const ANativeWadPlayer& Player) const
     return CanSeeTarget(Player);
 }
 
+ANativeWadPlayer* ANativeWadGuardian::FindTargetPlayer() const
+{
+    if (!HasAuthority()) { return nullptr; }
+    if (GetNetMode() == NM_Standalone && GetWorld()->GetNumPlayerControllers() <= 1)
+    {
+        return Cast<ANativeWadPlayer>(UGameplayStatics::GetPlayerCharacter(this, 0));
+    }
+    ANativeWadPlayer* Closest = nullptr;
+    double Best = TNumericLimits<double>::Max();
+    const double MinDot = FMath::Cos(FMath::DegreesToRadians(Profile.VisionHalfAngle));
+    for (auto It = GetWorld()->GetPlayerControllerIterator(); It; ++It)
+    {
+        const auto* PC = It->Get();
+        auto* Candidate = PC ? Cast<ANativeWadPlayer>(PC->GetPawn()) : nullptr;
+        if (!IsValid(Candidate) || !Candidate->IsCoopParticipant() || Candidate->IsDefeated()
+            || Candidate->IsConcealed() || Candidate->IsHidden()) { continue; }
+        const FVector Delta = Candidate->GetActorLocation() - GetActorLocation();
+        const double Distance = Delta.SizeSquared();
+        if (Distance >= Best) { continue; }
+        if (!bHasTarget)
+        {
+            const FVector Heading = Profile.bCanFly && EarthboundSeconds == 0.0
+                ? Delta.GetSafeNormal() : Delta.GetSafeNormal2D();
+            if (FVector::DotProduct(GetActorForwardVector(), Heading) < MinDot) { continue; }
+        }
+        if (CanSeePlayer(*Candidate)) { Closest = Candidate; Best = Distance; }
+    }
+    return Closest;
+}
+
 bool ANativeWadGuardian::CanSeeTarget(const AActor& Target) const
 {
     if (const ANativeWadPlayer* Player = Cast<ANativeWadPlayer>(&Target); Player && Player->IsConcealed()) { return false; }
@@ -490,7 +527,7 @@ void ANativeWadGuardian::Tick(float DeltaSeconds)
     Super::Tick(DeltaSeconds);
     FacePlayer(*Sprite);
     NativeWadSpriteLighting::Apply(*Sprite,GetLookSourceType());
-    if(!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return;}
+    if(!HasAuthority()||!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return;}
     if (Profile.RailStart != Profile.RailEnd)
     {
         TickRailHazard(DeltaSeconds);
@@ -509,7 +546,6 @@ void ANativeWadGuardian::Tick(float DeltaSeconds)
             PoisonTime += 5.0;
         }
     }
-    ANativeWadPlayer* Player = Cast<ANativeWadPlayer>(UGameplayStatics::GetPlayerCharacter(this, 0));
     if (IsDefeated())
     {
         TickSourceDeath(DeltaSeconds);
@@ -556,12 +592,15 @@ void ANativeWadGuardian::Tick(float DeltaSeconds)
         ClearBerserkTarget();
         Enemy = nullptr;
     }
+    ANativeWadPlayer* Player = Enemy ? nullptr : FindTargetPlayer();
     AActor* Target = Enemy ? static_cast<AActor*>(Enemy) : static_cast<AActor*>(Player);
-    if (!Target) { return; }
-    const FVector Offset = Target->GetActorLocation() - GetActorLocation();
-    const FVector TowardPlayer = Profile.bCanFly && EarthboundSeconds == 0.0 ? Offset.GetSafeNormal() : Offset.GetSafeNormal2D();
-    const double Distance = Offset.Size2D();
-    const bool bCloseRetreat = Profile.bKeepsBoltDistance && Distance < Profile.MinBoltRange;
+    // A swing that began against one player cannot silently land on a
+    // different player who crossed the attacker's path during wind-up.
+    if (HitTime > 0.0 && GetNetMode() != NM_Standalone && !Enemy && MeleeTarget.Get() != Player)
+    {
+        HitTime = 0.0;
+        MeleeTarget.Reset();
+    }
     const double Now = GetWorld()->GetTimeSeconds();
     UMaterialInterface* Pose = Now < HurtUntil ? HurtMaterial.Get()
         : Now < AttackPoseUntil ? AttackingMaterial.Get() : StandingMaterial.Get();
@@ -569,7 +608,19 @@ void ANativeWadGuardian::Tick(float DeltaSeconds)
     {
         Sprite->SetMaterial(0, Pose);
     }
-    const bool bVisible = (Enemy || (Player && !Player->IsDefeated())) && CanSeeTarget(*Target);
+    if (!Target)
+    {
+        // Co-op target selection skips occluded players. Keep scanning even
+        // when no participant currently has a clear sight line.
+        if (Profile.bDipper && GetNetMode() != NM_Standalone) { TickDipper(DeltaSeconds, bHasTarget); }
+        return;
+    }
+    const FVector Offset = Target->GetActorLocation() - GetActorLocation();
+    const FVector TowardPlayer = Profile.bCanFly && EarthboundSeconds == 0.0 ? Offset.GetSafeNormal() : Offset.GetSafeNormal2D();
+    const double Distance = Offset.Size2D();
+    const bool bCloseRetreat = Profile.bKeepsBoltDistance && Distance < Profile.MinBoltRange;
+    const bool bVisible = Enemy ? CanSeeTarget(*Enemy) :
+        Player && !Player->IsDefeated() && (GetNetMode() != NM_Standalone || CanSeeTarget(*Player));
     // INavDipper first sinks while scanning, then fully emerges before guard navigation.
     const bool bDipperReady = !Profile.bDipper || TickDipper(DeltaSeconds, bHasTarget);
     bool bMeleeHeight = FMath::Abs(Offset.Z) <= 26.0;
@@ -660,7 +711,7 @@ void ANativeWadGuardian::Tick(float DeltaSeconds)
             }
             for (TActorIterator<ANativeWadPlayer> Victim(GetWorld()); Victim; ++Victim)
             {
-                if (!Victim->IsDefeated() && IsWithinDamageRadius(**Victim, Origin, Profile.MeleeRange))
+                if (Victim->IsCoopParticipant() && !Victim->IsDefeated() && IsWithinDamageRadius(**Victim, Origin, Profile.MeleeRange))
                 {
                     Push(**Victim);
                     Victim->ReceiveTypedHit(Profile.MeleeDamage, Profile.MeleeDamageMask);
@@ -672,6 +723,7 @@ void ANativeWadGuardian::Tick(float DeltaSeconds)
     if (bMelee && Profile.MeleeDamage > 0 && MeleeDelay == 0)
     {
         MeleeDelay = Profile.MeleeDelayUpdates;
+        MeleeTarget = Player;
         HitTime = Now + 18 / TicksPerSecond;
         AttackPoseUntil = Now + 20 / TicksPerSecond;
     }
@@ -784,7 +836,7 @@ void ANativeWadGuardian::TickRailHazard(float DeltaSeconds)
     }
     for (TActorIterator<ANativeWadPlayer> Player(GetWorld()); Player; ++Player)
     {
-        if (!Player->IsDefeated() && IsWithinDamageRadius(**Player, GetActorLocation(), Profile.CollisionRadius))
+        if (Player->IsCoopParticipant() && !Player->IsDefeated() && IsWithinDamageRadius(**Player, GetActorLocation(), Profile.CollisionRadius))
         {
             Player->ReceiveTypedHit(Profile.MeleeDamage, Profile.MeleeDamageMask);
         }
@@ -798,7 +850,7 @@ bool ANativeWadGuardian::TakeMeleeHit(ANativeWadPlayer& Player, int32 Damage)
 
 bool ANativeWadGuardian::TakeHit(int32 Damage, ANativeWadPlayer* Credit, uint8 DamageMask)
 {
-    if(!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return false;}
+    if(!HasAuthority()||!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return false;}
     if (IsDefeated() || Damage <= 0 || DamageMask == 0 || Profile.RailStart != Profile.RailEnd)
     {
         return false;
@@ -817,7 +869,7 @@ bool ANativeWadGuardian::TakeHit(int32 Damage, ANativeWadPlayer* Credit, uint8 D
                 if (NextDistance < Distance) { Closest = *Candidate; Distance = NextDistance; }
             }
             const AActor* Previous = BerserkTarget.Get();
-            if (!Previous && bHasTarget) { Previous = UGameplayStatics::GetPlayerCharacter(this, 0); }
+            if (!Previous && bHasTarget) { Previous = FindTargetPlayer(); }
             const bool bCandidatePreferred = Closest && (!Previous || (CanSeeTarget(*Closest)
                 && (!CanSeeTarget(*Previous) || Distance < FVector::DistSquared2D(GetActorLocation(), Previous->GetActorLocation()))));
             bHasTarget = false;
@@ -1040,6 +1092,7 @@ void ANativeWadGuardian::SetDefeatPickup(ANativeWadPickup* Pickup)
 void ANativeWadGuardian::SetSpawned(bool bSpawned)
 {
     if(ActorHasTag(TEXT("WadDayNightExcluded"))) { bSpawned=false; }
+    if (HasAuthority() && IsHidden() == bSpawned && GetNetMode() != NM_Standalone) { ForceNetUpdate(); }
     SetActorHiddenInGame(!bSpawned);
     SetActorEnableCollision(bSpawned);
     SetActorTickEnabled(bSpawned);
@@ -1117,9 +1170,13 @@ void ANativeWadGuardian::FireBolt(AActor& Target)
 
 ANativeWadBolt::ANativeWadBolt()
 {
+    bReplicates = true;
+    SetReplicatingMovement(true);
+    SetNetUpdateFrequency(30.f);
     PrimaryActorTick.bCanEverTick = true;
+    SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("ProjectileOrigin")));
     Sprite = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BoltSprite"));
-    SetRootComponent(Sprite);
+    Sprite->SetupAttachment(GetRootComponent());
     Sprite->SetCollisionProfileName(TEXT("NoCollision"));
 }
 
@@ -1132,15 +1189,24 @@ void ANativeWadBolt::Launch(UStaticMesh* Plane, UMaterialInterface* Image, const
     ScriptTrap = ScriptLevel;
     if (Plane && Image)
     {
+        BoltArt = Image;
         SetSprite(*Sprite, Plane, Image, 0.16);
     }
     SetLifeSpan(2.0f);
+}
+
+void ANativeWadBolt::OnRep_BoltArt()
+{
+    if (!BoltArt) { return; }
+    SetSprite(*Sprite, LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane")), BoltArt, 0.16);
+    FacePlayer(*Sprite);
 }
 
 void ANativeWadBolt::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
     NativeWadSpriteLighting::Apply(*Sprite,SourceProjectileType);
+    if (!HasAuthority()) { FacePlayer(*Sprite); return; }
     const FVector Start = GetActorLocation();
     if (const AActor* Target = HomingTarget.Get())
     {
@@ -1163,17 +1229,11 @@ void ANativeWadBolt::Tick(float DeltaSeconds)
         const auto Impact=GetWadProjectileImpact(SourceProjectileType);
         if(Impact.Sound)
         {
-            if(auto* Player=Cast<ANativeWadPlayer>(UGameplayStatics::GetPlayerPawn(this,0)))
-            { NativeWadSpellFeedback::FCue Cue;Cue.Sound=Impact.Sound;Cue.AreaRadius=800;NativeWadSpellFeedback::PresentAt(*Player,MakeArrayView(&Cue,1),Hit.Location); }
-            if(const auto* Catalog=UNativeWadHudData::LoadCatalog())
-            { if(const auto* Art=Catalog->ProjectileImpactArt.Find(Impact.ObjectType))
-              { if(auto* Visual=GetWorld()->SpawnActor<ANativeWadImpact>(Hit.Location+FVector(0,0,Impact.ZOffset),FRotator::ZeroRotator)) { Visual->Configure(Sprite->GetStaticMesh(),*Art); } }
-              if(Impact.ObjectType==98)
-              { if(const auto* Flame=Catalog->ProjectileImpactArt.Find(85))
-                { for(int32 Index=0;Index<3;++Index)
-                  { if(auto* Visual=GetWorld()->SpawnActor<ANativeWadImpact>(Hit.Location,FRotator::ZeroRotator))
-                    { Visual->Configure(Sprite->GetStaticMesh(),*Flame);
-                      Visual->ConfigureFlame(ANativeWadImpact::SourceShrapnelVelocity(FMath::RandRange(0,32767),FMath::RandRange(0,32767),FMath::RandRange(0,32767),FMath::RandRange(0,32767),FMath::RandRange(0,32767))); } } } }
+            ANativeWadImpact::Present(*GetWorld(), SourceProjectileType, Hit.Location, Sprite->GetStaticMesh());
+            if (GetNetMode() != NM_Standalone)
+            {
+                const TActorIterator<ANativeWadLevel> Level(GetWorld());
+                if (Level) { Level->MulticastWadImpact(SourceProjectileType, Hit.Location); }
             }
         }
         if (BlastRadius > 0.0f)
@@ -1191,7 +1251,7 @@ void ANativeWadBolt::Tick(float DeltaSeconds)
         {
             Guardian->TakeHit(Damage, Cast<ANativeWadPlayer>(GetOwner()), DamageMask);
         }
-        else if (ANativeWadPlayer* Player = Cast<ANativeWadPlayer>(Hit.GetActor()))
+        else if (ANativeWadPlayer* Player = Cast<ANativeWadPlayer>(Hit.GetActor()); Player && Player->IsCoopParticipant())
         {
             switch (Effect)
             {
@@ -1247,7 +1307,7 @@ void ANativeWadBolt::ApplyBlast(const FVector& Origin)
     }
     for (TActorIterator<ANativeWadPlayer> Player(GetWorld()); Player; ++Player)
     {
-        if (!Player->IsDefeated() && IsWithinDamageRadius(**Player, Origin, BlastRadius))
+        if (Player->IsCoopParticipant() && !Player->IsDefeated() && IsWithinDamageRadius(**Player, Origin, BlastRadius))
         {
             ApplyForce(**Player, Origin);
             DamagePlayer(**Player);
@@ -1268,6 +1328,11 @@ void ANativeWadBolt::DamagePlayer(ANativeWadPlayer& Player) const
 
 ANativeWadPickup::ANativeWadPickup()
 {
+    bReplicates = true;
+    bAlwaysRelevant = true;
+    SetCallPreReplication(true);
+    SetReplicatingMovement(true);
+    SetNetUpdateFrequency(10.f);
     PrimaryActorTick.bCanEverTick = true;
     HitTarget = CreateDefaultSubobject<USphereComponent>(TEXT("PickupHitTarget"));
     SetRootComponent(HitTarget);
@@ -1313,6 +1378,7 @@ void ANativeWadPickup::ConfigureAuthored(UStaticMesh* Plane, UMaterialInterface*
 
 ANativeWadPickup* ANativeWadPickup::SpawnDropped(ANativeWadLevel& Level, int32 Type, const FVector& Position)
 {
+    if (!Level.HasAuthority() || Level.GetNetMode() == NM_Client) { return nullptr; }
     const UNativeWadHudData* Catalog = UNativeWadHudData::LoadCatalog();
     const FWadInventoryDetails* Details = Catalog ? Catalog->ItemDetails.Find(Type) : nullptr;
     const int32 Sector = Level.FindWadSector(FVector2D(Position));
@@ -1332,6 +1398,7 @@ ANativeWadPickup* ANativeWadPickup::SpawnDropped(ANativeWadLevel& Level, int32 T
     if (Pickup)
     {
         Pickup->bDropped = true;
+        Pickup->SetNetUpdateFrequency(25.f);
         Pickup->ConfigureAuthored(Plane, Material, Type, 0, Details->SpriteSize, 0, true, nullptr);
         if (!Level.AttachActorToWadFloor(*Pickup, Sector))
         {
@@ -1360,6 +1427,7 @@ void ANativeWadPickup::Destroyed()
 {
     if (IsValid(Scenery) && GetWorld() && GetWorld()->IsGameWorld())
     {
+        if (HasAuthority() && GetNetMode() != NM_Standalone) { Scenery->FlushNetDormancy(); }
         Scenery->SetActorHiddenInGame(true);
         Scenery->SetActorEnableCollision(false);
         Scenery->SetActorTickEnabled(false);
@@ -1373,7 +1441,10 @@ void ANativeWadPickup::Tick(float DeltaSeconds)
     const auto* LightingCatalog=UNativeWadHudData::LoadCatalog();
     const auto* LightingDetails=LightingCatalog?LightingCatalog->ItemDetails.Find(ItemType):nullptr;
     NativeWadSpriteLighting::Apply(*Sprite,ItemType,LightingDetails?TOptional<uint16>(LightingDetails->WorldAttributes):TOptional<uint16>());
-    if(!ThrowVelocity.IsNearlyZero()){AdvanceThrow(DeltaSeconds);}else{UpdateSourceSupport();}
+    if (HasAuthority())
+    {
+        if(!ThrowVelocity.IsNearlyZero()){AdvanceThrow(DeltaSeconds);}else{UpdateSourceSupport();}
+    }
     if (!Scenery)
     {
         FacePlayer(*Sprite);
@@ -1382,9 +1453,36 @@ void ANativeWadPickup::Tick(float DeltaSeconds)
 
 void ANativeWadPickup::SetAvailable(bool bAvailable)
 {
+    if (HasAuthority() && bAvailable != IsAvailable() && GetNetMode() != NM_Standalone) { ForceNetUpdate(); }
     SetActorHiddenInGame(!bAvailable);
     SetActorEnableCollision(bAvailable);
     SetActorTickEnabled(bAvailable);
+}
+
+void ANativeWadPickup::OnRep_Pickup()
+{
+    if (HasAuthority()) { return; }
+    if (bDropped && ItemType > 0 && !Sprite->GetStaticMesh())
+    {
+        const auto* Catalog = UNativeWadHudData::LoadCatalog();
+        const auto* Details = Catalog ? Catalog->ItemDetails.Find(ItemType) : nullptr;
+        auto* Image = Details ? Details->WorldMaterial.LoadSynchronous() : nullptr;
+        auto* Plane = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane"));
+        if (Image && Plane)
+        {
+            // ConfigureAuthored also clears ammo and accessory payloads. Only
+            // reconstruct the dropped proxy's art and pick trace on clients.
+            const FIntPoint Size = Details->SpriteSize;
+            SetSprite(*Sprite, Plane, Image, 1.0);
+            Sprite->SetRelativeScale3D(FVector(Size.X * .01, Size.Y * .01, 1.));
+            HitTarget->SetSphereRadius(FMath::Max(8.f, float(FMath::Min(Size.X, Size.Y)) * .5f));
+            HitTarget->SetCollisionResponseToAllChannels(ECR_Ignore);
+            HitTarget->SetCollisionResponseToChannel(InteractionChannel, ECR_Block);
+            HitTarget->SetCanEverAffectNavigation(false);
+            FacePlayer(*Sprite);
+        }
+    }
+    if (SharedPresence) { SetAvailable(SharedPresence == 1); }
 }
 
 bool ANativeWadPickup::SetAccessoryData(int32 Value)
@@ -1413,6 +1511,8 @@ int32 ANativeWadPickup::GetAmmoQuantity() const
 
 bool ANativeWadPickup::Collect(ANativeWadPlayer& Player, bool bAutoEquip)
 {
+    if (!HasAuthority() || !Player.HasAuthority() || !Player.IsCoopParticipant()
+        || Player.GetWorld() != GetWorld() || (GetNetMode() != NM_Standalone && Player.IsDefeated())) { return false; }
     if (ItemType <= 0 || bCollectionCommitted || IsActorBeingDestroyed() || !IsAvailable()) { return false; }
     if (bAutoEquip && (!Player.HasAuthority() || Player.IsDefeated() || Player.GetMouseHandItem())) { return false; }
     if (ItemType == NativeWadPickupMetadata::JournalObjectType || ItemType == 378)
@@ -1423,8 +1523,7 @@ bool ANativeWadPickup::Collect(ANativeWadPlayer& Player, bool bAutoEquip)
         UTexture2D* Image = Catalog && bAccessoryDataRecorded
             && AccessoryData < NativeWadPickupMetadata::MaximumJournalPages
             ? Catalog->JournalPageCatalog.FindRef(AccessoryData).Get() : nullptr;
-        auto* Instance = Player.GetGameInstance();
-        auto* Travel = Instance ? Instance->GetSubsystem<UNativeWadTravelState>() : nullptr;
+        auto* Travel = NativeWadCoop::State(Player);
         if (!Image || !Travel)
         {
             Player.ShowInteractionMessage(TEXT("You cannot read this journal entry."));

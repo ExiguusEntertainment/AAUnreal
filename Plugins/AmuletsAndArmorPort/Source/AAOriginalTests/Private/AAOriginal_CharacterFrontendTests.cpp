@@ -47,6 +47,87 @@ namespace WadCharacterFrontendTests
     };
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalCharacterFrontendCoop,"AAOriginal.WAD.Gameplay.CharacterFrontendCoop",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FAAOriginalCharacterFrontendCoop::RunTest(const FString&)
+{
+    using namespace WadCharacterFrontendTests;
+    using namespace NativeWadCharacters;
+    FScopedTestStorage Storage;
+    FFixture F;
+    if (!F.Valid()) { return false; }
+    auto* Data = static_cast<UNativeWadTownData*>(LoadObject<UObject>(nullptr,
+        TEXT("/Game/Maps/WadTown_Assets/Town/TownData.TownData")));
+    auto* ContentClass = FindObject<UClass>(nullptr, TEXT("/Script/AAOriginal.NativeWadTownContent"));
+    if (!Data || !ContentClass) { return false; }
+    auto* Content = static_cast<ANativeWadTownContent*>(F.World->SpawnActor(ContentClass));
+    if (!Content) { return false; }
+    Content->Data = Data;
+    auto Key = [&](FKey K, bool bAlt = false) { F.HUD->CharacterKey(K, bAlt); };
+    auto Click = [&](int32 X, int32 Y) { F.HUD->ClickCharacterPoint(FVector2D(X, Y)); };
+    auto Page = [&]() { return F.HUD->GetCharacterFrontendPage(); };
+
+    // Select an occupied local slot. Host and Join must not reuse its name,
+    // overwrite its contents, or require a free single-player slot.
+    Key(EKeys::C,true);
+    F.Type(TEXT("Local hero"));
+    Key(EKeys::Enter);
+    if (!TestEqual(TEXT("Fixture creates a real solo hero"), Page(), FString(TEXT("Preview")))) { return false; }
+    Key(EKeys::Escape);
+    TArray<uint8> Before, After;
+    if (!UGameplayStatics::LoadDataFromSlot(Before, CanonicalSlot(0), 0)) { return false; }
+    Key(EKeys::H,true);
+    TestEqual(TEXT("Alt+H opens the host form"), Page(), FString(TEXT("Host")));
+    TestTrue(TEXT("Host uses a separate name"), F.HUD->GetCharacterDraftName().IsEmpty());
+    Key(EKeys::Enter);
+    TestEqual(TEXT("Empty host names are rejected"), Page(), FString(TEXT("ConnectionError")));
+    Click(158,119);
+    TestEqual(TEXT("Mouse OK returns to host setup"), Page(), FString(TEXT("Host")));
+    F.Type(TEXT("My Host"));
+    Key(EKeys::Up);
+    TestEqual(TEXT("Previous class wraps around"), F.HUD->GetCharacterDraftClass(),
+        int32(NativeWadRules::CharacterClassCount)-1);
+    Click(116,126);
+    TestEqual(TEXT("Original next button wraps back"), F.HUD->GetCharacterDraftClass(), int32(NativeWadRules::CitizenClass));
+    Click(280,187);
+    TestEqual(TEXT("Original Cancel returns to the occupied roster"), Page(), FString(TEXT("Roster")));
+
+    Click(270,68);
+    TestEqual(TEXT("Join button opens address setup"), Page(), FString(TEXT("Join")));
+    F.Type(TEXT("Guest"));
+    Key(EKeys::Enter);
+    F.Type(TEXT("localhost?WadXP=999"));
+    TestEqual(TEXT("Enter advances to the address field"), F.HUD->GetCoopDraftAddress(), FString(TEXT("localhost?WadXP=999")));
+    Key(EKeys::Down);
+    Click(178,187);
+    TestEqual(TEXT("Address with travel options cannot join"), Page(), FString(TEXT("ConnectionError")));
+    Key(EKeys::Escape);
+    TestEqual(TEXT("Returning preserves the guest name"), F.HUD->GetCharacterDraftName(), FString(TEXT("Guest")));
+    TestEqual(TEXT("Returning preserves the guest class"), F.HUD->GetCharacterDraftClass(), 1);
+    Key(EKeys::Tab);
+    F.Type(TEXT(" Two"));
+    TestEqual(TEXT("Tab restores name editing"), F.HUD->GetCharacterDraftName(), FString(TEXT("Guest Two")));
+    Key(EKeys::Escape);
+    Click(193,68);
+    TestEqual(TEXT("Host button is clickable"), Page(), FString(TEXT("Host")));
+    Key(EKeys::Escape);
+    Key(EKeys::J,true);
+    TestEqual(TEXT("Alt+J opens the join form"), Page(), FString(TEXT("Join")));
+    Click(207,65);
+    F.Type(TEXT("192.168.1.8:7778"));
+    Key(EKeys::BackSpace);
+    F.Type(TEXT("7"));
+    Click(221,23);
+    F.Type(TEXT("New guest"));
+    TestEqual(TEXT("Mouse selects the direct address field"), F.HUD->GetCoopDraftAddress(), FString(TEXT("192.168.1.8:7777")));
+    TestEqual(TEXT("Mouse returns to hero name"), F.HUD->GetCharacterDraftName(), FString(TEXT("New guest")));
+    Key(EKeys::Escape);
+    TestTrue(TEXT("No failed or canceled setup modifies the current solo hero"),
+        F.Player->GetCharacterName()==TEXT("Local hero") && UGameplayStatics::LoadDataFromSlot(After,CanonicalSlot(0),0) && Before==After);
+    TestTrue(TEXT("Canceled setup never queued travel"), GEngine->GetWorldContextFromWorldChecked(F.World).TravelURL.IsEmpty());
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalCharacterFrontendEmptyBag,"AAOriginal.WAD.Gameplay.CharacterFrontendEmptyBag",
     EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FAAOriginalCharacterFrontendEmptyBag::RunTest(const FString&)

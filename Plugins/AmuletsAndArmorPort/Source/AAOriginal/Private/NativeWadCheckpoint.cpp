@@ -1,4 +1,5 @@
 #include "NativeWadCreatureFlight.h"
+#include "NativeWadCoop.h"
 #include "NativeWadMapHazard.h"
 #include "NativeWadCheckpoint.h"
 #include "NativeWadCharacters.h"
@@ -691,6 +692,7 @@ bool ANativeWadPlayer::AbortWadQuest()
 
 bool ANativeWadPlayer::SaveWadCheckpoint(const FString& Slot) const
 {
+    if (GetNetMode()!=NM_Standalone) { return SaveCoopCampaign(); }
     const FString Target = NativeWadCharacters::ResolveCheckpointSlot(*this, Slot);
     if (Target.IsEmpty()) { return false; }
     auto* Save = CaptureWadCheckpoint();
@@ -718,6 +720,7 @@ void ANativeWadPlayer::WadSave()
 
 void ANativeWadPlayer::WadLoad()
 {
+    if (GetNetMode()!=NM_Standalone) { ShowInteractionMessage(TEXT("Leave and host again to resume the party save.")); return; }
     const FString Slot = NativeWadCharacters::ResolveCheckpointSlot(*this, FString());
     FString Error;
     const UNativeWadCheckpoint* Save = NativeWadCharacters::IsValidSlot(CharacterSlot)
@@ -735,7 +738,7 @@ void ANativeWadPlayer::RestoreWadCheckpoint()
     const FString Requested=GetWorld()->URL.GetOption(TEXT("WadLoad="),TEXT(""));
     const bool bAborting = GetWorld()->URL.HasOption(TEXT("WadAbortQuest"));
     auto* Travel = GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
-    const UNativeWadCheckpoint* Save=nullptr;
+    const UNativeWadCheckpoint* Save=NativeWadCoop::PendingSave(*this);
     FString CharacterError;
     bool bCharacterSlot=false;
     for (int32 Slot=0;!bAborting && Slot<NativeWadCharacters::SlotCount;++Slot)
@@ -747,7 +750,7 @@ void ANativeWadPlayer::RestoreWadCheckpoint()
     {
         Save = Cast<UNativeWadCheckpoint>(UGameplayStatics::LoadGameFromMemory(Travel->QuestStartCheckpoint));
     }
-    else if (!bAborting && !bCharacterSlot) { Save=ReadCheckpoint(Requested); }
+    else if (!Save && !bAborting && !bCharacterSlot) { Save=ReadCheckpoint(Requested); }
     ANativeWadLevel* Level = NativeLevel.Get();
     if (!Save || !IsValidCheckpoint(Save) || Save->LevelPackage != CheckpointMap(*GetWorld()) || Save->bTown != IsInWadTown()
         || Save->Position.ContainsNaN() || Save->View.ContainsNaN()
@@ -826,6 +829,7 @@ bool ANativeWadPlayer::HasCompletedWadLevel(const FString& Name) const
 
 bool ANativeWadPlayer::OpenWadTown()
 {
+    if (!HasAuthority()) { return false; }
     UNativeWadTravelState* Travel = GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
     if (IsDefeated() || !Travel || !FPackageName::DoesPackageExist(NativeWadTown::Package) || !ArchiveDeparture())
     {
@@ -834,6 +838,7 @@ bool ANativeWadPlayer::OpenWadTown()
     Travel->CompletedLevels.Add(GetWorld()->RemovePIEPrefix(GetWorld()->GetMapName()));
     Travel->ArrivingFromMap = NativeWadTown::MapNumber(CheckpointMap(*GetWorld()));
     UE_LOG(LogTemp, Display, TEXT("Entered WAD campaign form %d."), NativeWadTown::Form);
+    if (GetNetMode()!=NM_Standalone) { return NativeWadCoop::Travel(*this,NativeWadTown::Package); }
     UGameplayStatics::OpenLevelBySoftObjectPtr(this, TSoftObjectPtr<UWorld>(FSoftObjectPath(NativeWadTown::ObjectPath)),
         true, MakeTravelOptions());
     return true;

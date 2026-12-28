@@ -18,6 +18,7 @@ bool ANativeWadMapHazard::IsInSourceArea(FVector Center,double Radius,FVector Fe
 
 void ANativeWadMapHazard::RestoreSourcePhase(double Phase,bool Consumed)
 {
+    if (HasAuthority() && bConsumed != Consumed && GetNetMode() != NM_Standalone) { FlushNetDormancy(); }
     SourcePhase=FMath::IsFinite(Phase)?FMath::Clamp(Phase,0.0,10.0/70.0):0.0;
     bConsumed=Consumed;SetActorHiddenInGame(Consumed);SetActorEnableCollision(false);
 }
@@ -25,7 +26,7 @@ void ANativeWadMapHazard::RestoreSourcePhase(double Phase,bool Consumed)
 void ANativeWadMapHazard::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
-    if(bConsumed||IsHidden()||DeltaSeconds<=0||!FMath::IsFinite(DeltaSeconds)) { return; }
+    if(!HasAuthority()||bConsumed||IsHidden()||DeltaSeconds<=0||!FMath::IsFinite(DeltaSeconds)) { return; }
     const int32 Type=GetSourceType();
     if(Type!=88&&Type!=89&&Type!=31) { return; }
     const auto& D=GetSceneryDefinition();
@@ -41,7 +42,7 @@ void ANativeWadMapHazard::Tick(float DeltaSeconds)
     for(TActorIterator<ACharacter> It(GetWorld());It;++It)
     {
         auto* Player=Cast<ANativeWadPlayer>(*It);auto* Creature=Cast<ANativeWadGuardian>(*It);
-        if((!Player&&!Creature)||It->IsHidden()||(Player&&Player->IsDefeated())||(Creature&&Creature->IsDefeated())) { continue; }
+        if((!Player&&!Creature)||It->IsHidden()||(Player&&(!Player->IsCoopParticipant()||Player->IsDefeated()))||(Creature&&Creature->IsDefeated())) { continue; }
         const auto* Capsule=It->GetCapsuleComponent();if(!Capsule) { continue; }
         const FVector Feet=It->GetActorLocation()-FVector(0,0,Capsule->GetScaledCapsuleHalfHeight());
         const double TargetHeight=Player?60.0:Creature->GetEncounterProfile().SpriteSize.Y>0?Creature->GetEncounterProfile().SpriteSize.Y:Capsule->GetScaledCapsuleHalfHeight()*2.0;
@@ -53,7 +54,7 @@ void ANativeWadMapHazard::Tick(float DeltaSeconds)
             if(Direction.IsNearlyZero()) { Direction=GetActorForwardVector(); }
             NativeWadForces::AddImpulse(**It,Direction*((2500/90)*70.0/8.0),true);
             if(Player) { Player->ReceiveTypedHit(2500,NativeWadRules::SpecialDamageFlag(NativeWadRules::ESpecialDamage::Push)); }
-            bConsumed=true;SetActorHiddenInGame(true);SetActorEnableCollision(false);break;
+            RestoreSourcePhase(SourcePhase, true);break;
         }
         const uint8 Mask=NativeWadRules::DamageFlag(Type==88?NativeWadRules::EProjectileDamage::Fire:NativeWadRules::EProjectileDamage::Poison);
         for(int32 Update=0;Update<Updates;++Update)

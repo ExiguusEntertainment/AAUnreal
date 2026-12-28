@@ -317,6 +317,11 @@ namespace NativeWadSpellFeedback
             if (Cue.Flash != FIntVector::ZeroValue) { Player.AddWadColorFlash(Cue.Flash); }
             if (!Cue.Sound) { continue; }
             if (Cue.Sound == 2000) { Player.MakeWadVoiceSound(Cue.Sound); continue; }
+            if (Player.HasAuthority() && Player.GetNetMode()==NM_ListenServer)
+            {
+                Player.MulticastCoopAudio(Cue.Sound,Cue.Volume,Cue.bAreaSound?Cue.AreaRadius:-1,Position);
+                if (!Cue.bAreaSound && !Player.IsLocallyControlled()) { continue; }
+            }
             const FWadSoundSample* Sample = Catalog ? Catalog->SpellFeedbackSounds.Find(Cue.Sound) : nullptr;
             if (!Sample || Sample->UnsignedSamples.IsEmpty())
             {
@@ -330,7 +335,9 @@ namespace NativeWadSpellFeedback
             if(Cue.bAreaSound)
             {
                 FRandomStream Cosmetic(FGuid::NewGuid().A);
-                PresentSourceArea(Player,*Sample,Cue,Position,NativeWadSourceAudio::Pitch(Cosmetic.GetUnsignedInt(),false));
+                ANativeWadPlayer* Listener=Player.GetNetMode()==NM_ListenServer ?
+                    Cast<ANativeWadPlayer>(UGameplayStatics::GetPlayerPawn(&Player,0)) : &Player;
+                if (Listener) { PresentSourceArea(*Listener,*Sample,Cue,Position,NativeWadSourceAudio::Pitch(Cosmetic.GetUnsignedInt(),false)); }
                 continue;
             }
             // Same original unsigned8 mono/11000Hz conversion as script audio.

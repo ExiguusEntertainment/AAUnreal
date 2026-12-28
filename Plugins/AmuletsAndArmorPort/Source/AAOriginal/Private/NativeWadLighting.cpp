@@ -53,32 +53,26 @@ void ANativeWadLevel::BeginPlay()
             Ceiling->SetWalkableSlopeOverride(FWalkableSlopeOverride(WalkableSlope_Unwalkable, 0.0f));
         }
     }
-    for (const auto& Entry : PickupGenerators)
+    if (HasAuthority())
     {
-        if (IsValid(Entry.Value.Pickup))
+        for (const auto& Entry : PickupGenerators)
         {
-            Entry.Value.Pickup->SetAvailable(false);
-        }
-    }
-    for (const auto& [Id, Generator] : CreatureGenerators)
-    {
-        for (ANativeWadGuardian* Creature : Generator.Creatures)
-        {
-            if (IsValid(Creature))
+            if (IsValid(Entry.Value.Pickup))
             {
-                Creature->SetSpawned(false);
+                Entry.Value.Pickup->SetAvailable(false);
             }
         }
-        for (ANativeWadPickup* Pickup : Generator.Pickups)
+        for (const auto& [Id, Generator] : CreatureGenerators)
         {
-            if (IsValid(Pickup))
+            for (ANativeWadGuardian* Creature : Generator.Creatures)
             {
-                Pickup->SetAvailable(false);
+                if (IsValid(Creature)) { Creature->SetSpawned(false); }
             }
-        }
-        if (Generator.bStartsActive)
-        {
-            ActivateCreatureGenerator(Id);
+            for (ANativeWadPickup* Pickup : Generator.Pickups)
+            {
+                if (IsValid(Pickup)) { Pickup->SetAvailable(false); }
+            }
+            if (Generator.bStartsActive) { ActivateCreatureGenerator(Id); }
         }
     }
     if (DaySky)
@@ -92,6 +86,18 @@ void ANativeWadLevel::BeginPlay()
             ArrivalHour = TimeOfDayHours;
         }
         SetTimeOfDayHours(ArrivalHour);
+    }
+    if (!HasAuthority())
+    {
+        // Initial property bunches can be received before world BeginPlay.
+        // Apply them after the static level topology has been initialized.
+        OnRep_WadPlanes();
+        OnRep_WadWalls();
+        OnRep_WadLocks();
+        OnRep_WadClock();
+        OnRep_WadLights();
+        SetActorTickEnabled(true);
+        return;
     }
     InitializeSourceDayNightSelection();
     // Process-only preview of the proposed defaults, using cooked metadata.
@@ -180,6 +186,7 @@ void ANativeWadLevel::ClearSectorLightOverride(int32 Sector)
 void ANativeWadLevel::RefreshSectorLights()
 {
     InitializeTopology();
+    if (GetNetMode() == NM_Client) { OnRep_WadLights(); return; }
     if(bUseSourceLightFeedback)
     {
         // Door movement, sky changes and manual overrides publish the current

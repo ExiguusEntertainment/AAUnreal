@@ -13,6 +13,7 @@
 #include "NativeWadEffectIcons.h"
 #include "NativeWadMessageHistory.h"
 #include "NativeWadTextScrollbar.h"
+#include "NativeWadCoopTypes.h"
 #include "NativeWadPlayer.generated.h"
 
 class UPrimitiveComponent;
@@ -34,6 +35,18 @@ class AAORIGINAL_API ANativeWadPlayer : public ACharacter
 public:
     explicit ANativeWadPlayer(const FObjectInitializer& ObjectInitializer);
     virtual void BeginPlay() override;
+    virtual void UnPossessed() override;
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const override;
+    bool IsCoopParticipant() const { return GetNetMode() == NM_Standalone || bCoopReady; }
+    class UNativeWadTravelState* GetCoopState() const;
+    FWadCoopOwnerState CaptureCoopState(bool bForSave = false) const;
+    void ApplyCoopState(const FWadCoopOwnerState& State, bool bForSave);
+    void RememberCoopMember(bool bTravelling);
+    void SendCoopChat(const FString& Text, int32 Phrase);
+    bool IsCoopReadyForInput() const { return IsCoopParticipant() && (HasAuthority() || bReceivedCoopState); }
+    void SyncCoopNotes(const FString& Notes);
+    bool SaveCoopCampaign() const;
+    void CoopQuestReward(int32 Gold, int32 XP);
     virtual void CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult) override;
     virtual void SetupPlayerInputComponent(UInputComponent* Input) override;
     virtual void Tick(float DeltaSeconds) override;
@@ -83,11 +96,15 @@ public:
     FString GetCharacterTitle() const;
     bool CreateNamedWadCharacter(int32 Slot, int32 Class, const FString& Name);
     void ForgetDeletedWadCharacter(int32 Slot);
-    void AddWadColorFlash(FIntVector RGB) { ColorFlash.AddGlobalRGB(RGB); }
+    void AddWadColorFlash(FIntVector RGB);
+    UFUNCTION(NetMulticast,Unreliable) void MulticastCoopAudio(int32 Sample,uint8 Volume,int32 AreaRadius,FVector_NetQuantize10 At);
+    UFUNCTION(Client,Unreliable) void ClientCoopVoice(int32 Sample);
+    UFUNCTION(Client,Unreliable) void ClientCoopFlash(FIntVector RGB);
+    UFUNCTION(Client,Unreliable) void ClientCoopRune(bool bAccepted);
     const FWadColorFlash& GetWadColorFlash() const { return ColorFlash; }
     const FWadDamageView& GetWadDamageView() const { return DamageView; }
     const FWadPlayerEffects& GetOwnedEffects() const { return TimedEffects; }
-    void NotifyWadRuneEntry(bool Accepted) { ManaFeedback.Notify(Accepted); }
+    void NotifyWadRuneEntry(bool Accepted);
     FColor GetWadManaBackColor() const { return ManaFeedback.GetColor(); }
     TArray<FWadActiveEffectIcon> GetWadEffectIcons() const;
     bool CanChooseWadClass() const;
@@ -128,6 +145,20 @@ public:
     // One owned object may live in the mouse hand even when every banner is closed.
     int32 GetMouseHandSlot() const { return SelectedInventorySlot; }
     int32 GetMouseHandItem() const { return CarriedItems.IsValidIndex(SelectedInventorySlot) ? CarriedItems[SelectedInventorySlot] : 0; }
+    // The owning client sends intent only. The server resolves ownership, costs,
+    // reachability and effects against this pawn and its own character record.
+    enum class EInventoryAction : uint8
+    {
+        Pickup, PickupEquip, Take, Store, Place, Ready, Armor, Jewelry, QuickUse, UseReady,
+        SelectAmmo, RetrieveAmmo, RetrieveCoin, ReturnCoin, Drop, Throw, Journal,
+        StoreBuy, StoreSell, BankBuy, BankSell, Deposit, Withdraw, RentRoom
+    };
+    bool RequestInventoryAction(EInventoryAction Action, int32 Index = INDEX_NONE, FVector2D Point = FVector2D::ZeroVector,
+        class ANativeWadPickup* Pickup = nullptr);
+    uint32 InventoryOwnershipStamp() const;
+    UFUNCTION(Server, Reliable)
+    void ServerWadInventory(uint8 ActionCode, int32 Index, FVector2D Point, class ANativeWadPickup* Pickup, uint32 ExpectedOwnership);
+    bool TransferWadBankCoin(int32 Row, bool bWithdraw);
     bool TakeInventoryItem(int32 Slot);
     bool CreateWadItemInMouseHand(int32 Type);
     void StoreMouseHandInInventory();
@@ -194,6 +225,38 @@ public:
     static constexpr float CapsuleHalfHeight = 27.0f;
 
 private:
+    UPROPERTY(Replicated) bool bCoopReady = false;
+    UPROPERTY(Replicated) FString CoopLabel;
+    UPROPERTY(Replicated) TArray<int32> CoopParts;
+    UPROPERTY(Transient) TObjectPtr<class UNativeWadTravelState> GuestState;
+    UPROPERTY(Transient) TArray<TObjectPtr<class UBillboardComponent>> CoopSprites;
+    TArray<int32> DrawnCoopParts;
+    FWadCoopOwnerState LastCoopState;
+    bool bSentHello = false;
+    bool bReceivedCoopState = false;
+    bool bCreatingCoopCharacter = false;
+    friend struct FWadCoopReview;
+    double NextCoopSync = 0;
+    double NextCoopChat = 0;
+    double NextCoopNotes = 0;
+    double NextCoopCast = 0;
+    double NextCoopUse = 0;
+    double CoopWindow = 0;
+    int32 CoopCommands = 0;
+    FString LastCoopNotes;
+    FGuid CoopKey;
+    bool AllowCoopCommand();
+    void TickCoop();
+    void UpdateCoopAvatar();
+    void RegisterCoopHero(const FString& Name, int32 ClassIndex, const FGuid& Key);
+    UFUNCTION(Server,Reliable) void ServerCoopJoin(const FString& Name, int32 ClassIndex, FGuid Key);
+    UFUNCTION(Server,Reliable) void ServerCoopAction(EWadCoopCommand Command, int32 Value);
+    UFUNCTION(Server,Reliable) void ServerCoopSay(const FString& Text, int32 Phrase);
+    UFUNCTION(Server,Reliable) void ServerCoopNotes(const FString& Notes);
+    UFUNCTION(Client,Reliable) void ClientCoopMessage(const FString& Text);
+    UFUNCTION(Client,Reliable) void ClientCoopReject(const FString& Reason);
+    UFUNCTION(Client,Reliable) void ClientCoopState(const FWadCoopOwnerState& State);
+    UFUNCTION(NetMulticast,Reliable) void MulticastCoopSay(const FString& Label, const FString& Text, int32 Voice);
     uint16 AcidDamageCount=0;
     void ApplyAcidInventoryDamage(int32 Amount,uint8 Mask);
     friend class ANativeWadHUD;
@@ -285,14 +348,14 @@ private:
     void TickNeeds(float DeltaSeconds);
     void CheckLevelLink();
     bool LaunchWadProjectile(const NativeWadRules::FWadWandProjectile& Projectile);
-    void ReadTravelOptions(const FURL& URL);
+    void ReadTravelOptions(const FURL& URL, bool bLiveUpdate = false);
     void MoveLegacyCoinsToPurse();
     bool AddCoinsToPurse(int32 Type);
     void UpdateWaterWalking(const ANativeWadLevel& Level);
     void TickItemStatuses(float DeltaSeconds);
     void UpdateLavaWalking(const ANativeWadLevel& Level, float DeltaSeconds);
     void TickAcidTerrain(const ANativeWadLevel& Level, float DeltaSeconds);
-    FString MakeTravelOptions() const;
+    FString MakeTravelOptions(bool bLiveUpdate = false) const;
     void RestoreWadCheckpoint();
     class UNativeWadCheckpoint* CaptureWadCheckpoint() const;
     bool RememberQuestStart();

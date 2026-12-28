@@ -1,4 +1,5 @@
 #include "NativeWadPlayer.h"
+#include "NativeWadCoop.h"
 #include "NativeWadInterface.h"
 #include "NativeWadCom.h"
 #include "NativeWadFormField.h"
@@ -640,7 +641,11 @@ void ANativeWadHUD::StoreNotes()
     if (NotesEditor && GetGameInstance())
     {
         if (auto* Travel = GetGameInstance()->GetSubsystem<UNativeWadTravelState>())
-        { Travel->PlayerNotes = NotesEditor->GetText(); }
+        {
+            Travel->PlayerNotes = NotesEditor->GetText();
+            if (auto* Hero=Cast<ANativeWadPlayer>(GetOwningPawn()); Hero && GetNetMode()==NM_Client)
+            { Hero->SyncCoopNotes(Travel->PlayerNotes); }
+        }
     }
 }
 
@@ -781,7 +786,12 @@ void ANativeWadHUD::SayComLine()
 {
     auto* Speaker = Cast<ANativeWadPlayer>(GetOwningPawn());
     if (!Speaker || !IsComOpen()) { return; }
-    // In single player the original phrase plays locally. No network send.
+    if (GetNetMode()!=NM_Standalone)
+    {
+        NativeWadCoop::Chat(*Speaker,ComDraft.TrimStartAndEnd(),ComSelection);
+        ComDraft.Reset();
+        return;
+    }
     FString Message = ComDraft.TrimStartAndEnd();
     if (Message.IsEmpty())
     {
@@ -919,7 +929,7 @@ void ANativeWadHUD::EscapePressed()
     {
         ToggleForm(Form);
     }
-    else if (GetNetMode() == NM_Standalone && !GetWorld()->IsPaused() && Controller->SetPause(true))
+    else if (GetNetMode()!=NM_Standalone || (!GetWorld()->IsPaused() && Controller->SetPause(true)))
     {
         EscapePage = EEscapePage::Options;
         bResumeMouseLook = Player->IsMouseLook();
@@ -930,7 +940,7 @@ void ANativeWadHUD::EscapePressed()
 void ANativeWadHUD::CloseEscapeMenu()
 {
     auto* Controller = GetOwningPlayerController();
-    if (!Controller || !Controller->SetPause(false)) { return; }
+    if (!Controller || (GetNetMode()==NM_Standalone && !Controller->SetPause(false))) { return; }
     EscapePage = EEscapePage::Closed;PendingControlAction=NAME_None;bPointerLookHeld=false;bPointerLookUsed=false;
     if (auto* Player = Cast<ANativeWadPlayer>(GetOwningPawn()))
     {
@@ -987,7 +997,12 @@ void ANativeWadHUD::ClickEscapeMenu(const FVector2D& Point)
     }
     else if (EscapeConfirm.IsInside(Point))
     {
-        if (auto* Player = Cast<ANativeWadPlayer>(GetOwningPawn()); Player && Player->AbortWadQuest())
+        if (auto* Hero=Cast<ANativeWadPlayer>(GetOwningPawn()); Hero && GetNetMode()!=NM_Standalone)
+        {
+            CloseEscapeMenu();
+            NativeWadCoop::Leave(*Hero);
+        }
+        else if (auto* Player = Cast<ANativeWadPlayer>(GetOwningPawn()); Player && Player->AbortWadQuest())
         {
             CloseEscapeMenu();
         }
@@ -1298,7 +1313,7 @@ void ANativeWadHUD::DrawClassicHUD(bool bTown)
                 LineButton(25,TEXT("Resume Game"));
                 LineButton(36,TEXT("Configure Keyboard"));
                 LineButton(47,TEXT("Game Play"));
-                LineButton(58,TEXT("Abort This Level and Go Back to Town!"));
+                LineButton(58,GetNetMode()==NM_Standalone?TEXT("Abort This Level and Go Back to Town!"):TEXT("Leave cooperative game"));
             }
             else if(EscapePage==EEscapePage::Gameplay)
             {
@@ -1338,8 +1353,9 @@ void ANativeWadHUD::DrawClassicHUD(bool bTown)
             }
             else
             {
-                Screen.NormalText(TEXT("^007Abort Level and ^005LOSE ALL PROGRESS^007?"),14,60,292,1,true);
-                KeyButton(14,136,TEXT("Cancel"));KeyButton(268,136,TEXT("Abort"));
+                Screen.NormalText(GetNetMode()==NM_Standalone?TEXT("^007Abort Level and ^005LOSE ALL PROGRESS^007?"):
+                    GetNetMode()==NM_Client?TEXT("Leave the party?"):TEXT("Save and end the game for everyone?"),14,60,292,1,true);
+                KeyButton(14,136,TEXT("Cancel"));KeyButton(268,136,GetNetMode()==NM_Standalone?TEXT("Abort"):TEXT("Leave"));
             }
         }
         else if (!bTown) { DrawPointer(); }

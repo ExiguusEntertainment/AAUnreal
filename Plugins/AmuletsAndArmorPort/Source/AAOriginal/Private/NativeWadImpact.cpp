@@ -2,6 +2,9 @@
 #include "NativeWadImpact.h"
 #include "Components/StaticMeshComponent.h"
 #include "NativeWadBillboard.h"
+#include "NativeWadHudData.h"
+#include "NativeWadSpellFeedback.h"
+#include "NativeWadPlayer.h"
 #include "Engine/World.h"
 
 FWadProjectileImpact GetWadProjectileImpact(int32 Type)
@@ -20,6 +23,44 @@ ANativeWadImpact::ANativeWadImpact()
     Sprite=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("OriginalImpact"));SetRootComponent(Sprite);
     Sprite->SetCollisionEnabled(ECollisionEnabled::NoCollision);Sprite->SetCastShadow(false);
     Sprite->SetCanEverAffectNavigation(false);Sprite->SetAffectDistanceFieldLighting(false);
+}
+
+void ANativeWadImpact::Present(UWorld& World, int32 Type, const FVector& Position, UStaticMesh* Plane)
+{
+    // Impact actors are cosmetic and short lived. Spawn them at the confirmed
+    // hit position on each machine, independent of its projectile channel.
+    const auto Impact = GetWadProjectileImpact(Type);
+    if (!Impact.Sound || World.GetNetMode() == NM_DedicatedServer) { return; }
+    if (const auto* PC = NativeWadBillboard::LocalController(&World))
+    {
+        if (auto* Player = Cast<ANativeWadPlayer>(PC->GetPawn()))
+        {
+            NativeWadSpellFeedback::FCue Cue;
+            Cue.Sound = Impact.Sound;
+            Cue.AreaRadius = 800;
+            NativeWadSpellFeedback::PresentAt(*Player, MakeArrayView(&Cue, 1), Position);
+        }
+    }
+    const auto* Catalog = UNativeWadHudData::LoadCatalog();
+    if (!Catalog) { return; }
+    if (const auto* Art = Catalog->ProjectileImpactArt.Find(Impact.ObjectType))
+    {
+        if (auto* Visual = World.SpawnActor<ANativeWadImpact>(Position + FVector(0, 0, Impact.ZOffset), FRotator::ZeroRotator))
+        {
+            Visual->Configure(Plane, *Art);
+        }
+    }
+    const auto* Flame = Impact.ObjectType == 98 ? Catalog->ProjectileImpactArt.Find(85) : nullptr;
+    if (!Flame) { return; }
+    for (int32 Index = 0; Index < 3; ++Index)
+    {
+        if (auto* Visual = World.SpawnActor<ANativeWadImpact>(Position, FRotator::ZeroRotator))
+        {
+            Visual->Configure(Plane, *Flame);
+            Visual->ConfigureFlame(SourceShrapnelVelocity(FMath::RandRange(0,32767), FMath::RandRange(0,32767),
+                FMath::RandRange(0,32767), FMath::RandRange(0,32767), FMath::RandRange(0,32767)));
+        }
+    }
 }
 void ANativeWadImpact::Configure(UStaticMesh* Plane,const FWadSceneryDefinition& Art)
 {
@@ -56,5 +97,5 @@ void ANativeWadImpact::Tick(float DeltaSeconds)
         const auto& View=Definition.Frames[Index].Views[0];
         Sprite->SetMaterial(0,View.Material);Sprite->SetRelativeScale3D(FVector(View.Size.X*.01,View.Size.Y*.01,1));Frame=Index;
     }
-    if(const auto* Controller=GetWorld()->GetFirstPlayerController()) { NativeWadBillboard::AlignToCamera(*Sprite,*Controller); }
+    if(const auto* Controller=NativeWadBillboard::LocalController(GetWorld())) { NativeWadBillboard::AlignToCamera(*Sprite,*Controller); }
 }

@@ -74,6 +74,11 @@ namespace
 
 ANativeWadLevel::ANativeWadLevel()
 {
+    bReplicates = true;
+    bAlwaysRelevant = true;
+    SetCallPreReplication(true);
+    SetNetUpdateFrequency(20.f);
+    SetMinNetUpdateFrequency(10.f);
     PrimaryActorTick.bCanEverTick = true;
     PrimaryActorTick.bStartWithTickEnabled = false;
     SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("MapOrigin")));
@@ -87,6 +92,7 @@ bool ANativeWadLevel::UseDoor(int32 Sector)
 
 bool ANativeWadLevel::UseDoorForPlayer(int32 Sector, ANativeWadPlayer* Player)
 {
+    if (!HasAuthority() || (Player && !Player->IsCoopParticipant())) { return false; }
     InitializeTopology();
     const int32* Index = DoorBySector.Find(Sector);
     FVector2D DoorHeights;
@@ -148,6 +154,7 @@ int32 ANativeWadLevel::GetDoorLockStrength(int32 Sector)
 
 bool ANativeWadLevel::ModifyDoorLocksNear(const FVector2D& Impact, bool bLock, double Radius)
 {
+    if (!HasAuthority()) { return false; }
     if (!FMath::IsFinite(Radius) || Radius <= 0.0) { return false; }
     InitializeTopology();
     const FVector Local = GetActorTransform().InverseTransformPosition(FVector(Impact, GetActorLocation().Z));
@@ -266,6 +273,14 @@ int32 ANativeWadLevel::FindDoorFromView(const FVector& Position, const FVector& 
 void ANativeWadLevel::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    if (!HasAuthority() || GetNetMode() == NM_Client)
+    {
+        // Local presentation only. The host controls the script clock, collision
+        // planes, day cycle, light rules, generators and world interactions.
+        TickSurfaceScroll(DeltaSeconds);
+        TickAmbientEmitters(DeltaSeconds);
+        return;
+    }
     if(!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return;}
     if (bRunDayClock)
     {
@@ -672,6 +687,7 @@ void ANativeWadLevel::SetSectorCeilingZ(int32 Sector, float Z)
 
 void ANativeWadLevel::SetSectorHeight(int32 Sector, double Z, bool bCeiling)
 {
+    if (!HasAuthority() && !bRestoringCheckpointGeometry) { return; }
     if (!Sectors.IsValidIndex(Sector) || !FMath::IsFinite(Z))
     {
         return;
@@ -693,6 +709,7 @@ void ANativeWadLevel::SetSectorHeight(int32 Sector, double Z, bool bCeiling)
     }
     const double PreviousHeight = Height;
     Height = NewHeight;
+    RecordWadPlane(Sector);
     ++WallGeometryRevision;
     FVector Location = Mesh->GetRelativeLocation();
     Location.Z = Height;
@@ -731,6 +748,7 @@ void ANativeWadLevel::ApplyLight(UStaticMeshComponent& Mesh, int32 Light, bool b
 
 bool ANativeWadLevel::SetSectorLightLevel(int32 Sector, int32 Light)
 {
+    if (!HasAuthority()) { return false; }
     if (!Sectors.IsValidIndex(Sector) || !Sectors[Sector].Floor || !Sectors[Sector].Ceiling)
     {
         return false;

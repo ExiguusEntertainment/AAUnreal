@@ -1,4 +1,5 @@
 #include "NativeWadOptions.h"
+#include "NativeWadCoop.h"
 #include "NativeWadGameplayRng.h"
 #include "NativeWadWeaponAudio.h"
 #include "NativeWadControls.h"
@@ -48,6 +49,9 @@ using namespace NativeWadRules;
 ANativeWadPlayer::ANativeWadPlayer(const FObjectInitializer& ObjectInitializer)
     : Super(ObjectInitializer.SetDefaultSubobjectClass<UNativeWadMovement>(CharacterMovementComponentName))
 {
+    bReplicates=true;
+    bAlwaysRelevant=true;
+    SpawnCollisionHandlingMethod=ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
     GetCapsuleComponent()->InitCapsuleSize(CapsuleRadius, CapsuleHalfHeight);
     GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
     GetCapsuleComponent()->SetCollisionResponseToChannel(ANativeWadLevel::WaterSurfaceChannel, ECR_Ignore);
@@ -89,6 +93,13 @@ void ANativeWadPlayer::BeginPlay()
     {
         NativeLevel = *Level;
     }
+    if (GetNetMode()!=NM_Standalone)
+    {
+        bRestoreVisitedOnTick=false;
+        GetCharacterMovement()->DisableMovement();
+        GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Pawn,ECR_Ignore);
+        return;
+    }
     ReadTravelOptions(GetWorld()->URL);
     // The player's timed effects and initial concealment roll must be ready
     // before live WAD encounters receive their first Tick after level travel.
@@ -104,15 +115,18 @@ void ANativeWadPlayer::BeginPlay()
     }
 }
 
-void ANativeWadPlayer::ReadTravelOptions(const FURL& URL)
+void ANativeWadPlayer::ReadTravelOptions(const FURL& URL,bool bLiveUpdate)
 {
     Runes.Reset();
     bClearRunesOnNextEntry=false;
-    ColorFlash.Reset();
-    DamageView.Reset();
-    ManaFeedback.Reset();
-    ColorFlash.UpdateClock(GetWorld()->GetTimeSeconds());
-    ManaFeedback.UpdateClock(GetWorld()->GetTimeSeconds());
+    if (!bLiveUpdate)
+    {
+        ColorFlash.Reset();
+        DamageView.Reset();
+        ManaFeedback.Reset();
+        ColorFlash.UpdateClock(GetWorld()->GetTimeSeconds());
+        ManaFeedback.UpdateClock(GetWorld()->GetTimeSeconds());
+    }
     CharacterName.Reset();
     CharacterSlot = INDEX_NONE;
     if (const TCHAR* Hex = URL.GetOption(TEXT("WadNameHex="), nullptr))
@@ -134,10 +148,13 @@ void ANativeWadPlayer::ReadTravelOptions(const FURL& URL)
         int32 Parsed;
         if (LexTryParseString(Parsed, Slot) && Parsed >= 0 && Parsed < 5) { CharacterSlot = Parsed; }
     }
-    MagicMap = FWadMagicMap();
-    MagicMapLines.Reset();
-    MagicMapGeometryRevision = MAX_uint32;
-    MagicMapObserverLine = MagicMapObserverSample = 0;
+    if (!bLiveUpdate)
+    {
+        MagicMap = FWadMagicMap();
+        MagicMapLines.Reset();
+        MagicMapGeometryRevision = MAX_uint32;
+        MagicMapObserverLine = MagicMapObserverSample = 0;
+    }
     TravelHour.Reset();
     double Hour;
     if (const TCHAR* Option = URL.GetOption(TEXT("WadHour="), nullptr);
@@ -463,6 +480,16 @@ void ANativeWadPlayer::SetupPlayerInputComponent(UInputComponent* Input)
 void ANativeWadPlayer::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+#if WITH_EDITOR
+    if (IsLocallyControlled()) { NativeWadCoop::ReviewTick(*this); }
+#endif
+    if (GetNetMode()!=NM_Standalone)
+    {
+        TickCoop();
+        if (!bCoopReady || (!HasAuthority() && !IsLocallyControlled())) { return; }
+        const auto* Session=GetGameInstance()->GetSubsystem<UNativeWadCoopSession>();
+        if (Session->bDeparting || Session->bLeaving) { return; }
+    }
     // AddAdditiveOffset composes, it does not replace: rebuild this frame's bob/quake once.
     ViewCamera->ClearAdditiveOffset();
     ColorFlash.UpdateClock(GetWorld()->GetTimeSeconds());
@@ -484,7 +511,7 @@ void ANativeWadPlayer::Tick(float DeltaSeconds)
     }
     if (IsInWadTown())
     {
-        CompleteTownArrival();
+        if (GetNetMode()==NM_Standalone) { CompleteTownArrival(); }
         return;
     }
     TickMagicMap(DeltaSeconds); // Observation runs independently of display/effect activation.
@@ -515,9 +542,12 @@ void ANativeWadPlayer::Tick(float DeltaSeconds)
             if(Preferences.bHeadBob&&QuakeTime<=0&&GetCharacterMovement()->IsMovingOnGround())
             { ViewCamera->AddAdditiveOffset(FTransform(FVector(0,0,FMath::Sin(GetWorld()->GetTimeSeconds()*12.0)*FMath::Min(2.0,GetVelocity().Size2D()/100.0))),0.0f); }
         }
+    }
+    if (const auto* Player=GetController<APlayerController>(); Player && (HasAuthority() || IsLocallyControlled()))
+    {
         // UPDATE.C continues EffectUpdate while dead. Timed ownership must not
         // freeze until revival, but a defeated pawn must remain immobile.
-        TickItemStatuses(float(NativeWadEffectClock::ModeDelta(DeltaSeconds,IsInWadTown(),UGameplayStatics::IsGamePaused(this))));
+        if (HasAuthority()) { TickItemStatuses(float(NativeWadEffectClock::ModeDelta(DeltaSeconds,IsInWadTown(),UGameplayStatics::IsGamePaused(this)))); }
         if (IsDefeated()) { return; }
         const float Forward = float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("Forward")))) - float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("Backward"))));
         float Right = float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("StrafeRight")))) - float(Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("StrafeLeft"))));
@@ -536,11 +566,11 @@ void ANativeWadPlayer::Tick(float DeltaSeconds)
         {
             Movement->SetMovementMode(MOVE_Falling);
         }
-        if (!bInventoryOpen)
+        if (IsLocallyControlled() && !bInventoryOpen)
         {
             MoveInViewDirection(Forward, Right);
         }
-        if (bFlying)
+        if (IsLocallyControlled() && bFlying)
         {
             // The original jump input thrusts upward while the effect is active.
             const bool bAscending = !bInventoryOpen && Player->IsInputKeyDown(NativeWadOptions::GetGameplayKey(TEXT("Jump")));
@@ -549,9 +579,9 @@ void ANativeWadPlayer::Tick(float DeltaSeconds)
         if (const ANativeWadLevel* Level = NativeLevel.Get())
         {
             UpdateWaterWalking(*Level);
-            UpdateLavaWalking(*Level, DeltaSeconds);
-            if (!IsDefeated()) { TickAcidTerrain(*Level, DeltaSeconds); }
-            if (!IsDefeated()) { AdvanceWadCrushDamage(*Level, DeltaSeconds); }
+            UpdateLavaWalking(*Level, HasAuthority() ? DeltaSeconds : 0.0f);
+            if (HasAuthority() && !IsDefeated()) { TickAcidTerrain(*Level, DeltaSeconds); }
+            if (HasAuthority() && !IsDefeated()) { AdvanceWadCrushDamage(*Level, DeltaSeconds); }
             if (IsDefeated())
             {
                 return;
@@ -560,6 +590,7 @@ void ANativeWadPlayer::Tick(float DeltaSeconds)
             const FVector2D CurrentInput = Level->GetCurrentInput(Feet, bOnWaterSurface, bOnLavaSurface);
             AddMovementInput(FVector(CurrentInput.GetSafeNormal(), 0), CurrentInput.Size());
         }
+        if (!HasAuthority()) { return; }
         if (ShouldShowEncounterHUD())
         {
             TickNeeds(DeltaSeconds);
@@ -617,6 +648,7 @@ void ANativeWadPlayer::CheckLevelLink()
 
 void ANativeWadPlayer::TravelToWadLevel(const TSoftObjectPtr<UWorld>& Destination)
 {
+    if (!HasAuthority()) { return; }
     if (IsDefeated()) { return; }
     if (UNativeWadTravelState* Travel = GetGameInstance()->GetSubsystem<UNativeWadTravelState>();
         Travel && Travel->Quest.Active != INDEX_NONE)
@@ -628,10 +660,15 @@ void ANativeWadPlayer::TravelToWadLevel(const TSoftObjectPtr<UWorld>& Destinatio
         }
     }
     ArchiveDeparture();
+    if (GetNetMode()!=NM_Standalone)
+    {
+        NativeWadCoop::Travel(*this,Destination.ToSoftObjectPath().GetLongPackageName());
+        return;
+    }
     UGameplayStatics::OpenLevelBySoftObjectPtr(this, Destination, true, MakeTravelOptions());
 }
 
-FString ANativeWadPlayer::MakeTravelOptions() const
+FString ANativeWadPlayer::MakeTravelOptions(bool bLiveUpdate) const
 {
     FString Options = FString::Printf(TEXT("WadHealth=%d?WadMana=%d?WadFood=%d?WadWater=%d?WadXP=%d?WadReady=%d?WadCasts=%d")
         TEXT("?WadLevel=%d?WadNextXP=%d?WadMaxHealth=%d?WadMaxMana=%d?WadPoison=%d?WadParalysis=%.6f?WadAttributes=%s"),
@@ -682,12 +719,12 @@ FString ANativeWadPlayer::MakeTravelOptions() const
     Options += TEXT("?WadBagLayout=") + GetBagLayout().Encode(GetBagItems());
     Options += FString::Printf(TEXT("?WadBagPage=%d"),GetBagPage());
     Options += TEXT("?WadOwnedEffects=") + TimedEffects.Encode();
-    Options += TEXT("?WadMagicMap=") + MagicMap.Encode();
-    if (const ANativeWadLevel* Level = NativeLevel.Get(); Level && Level->HasDaySky())
+    if (!bLiveUpdate) { Options += TEXT("?WadMagicMap=") + MagicMap.Encode(); }
+    if (const ANativeWadLevel* Level = NativeLevel.Get(); !bLiveUpdate && Level && Level->HasDaySky())
     {
         Options += FString::Printf(TEXT("?WadHour=%.9f"), Level->GetTimeOfDayHours());
     }
-    else if (TravelHour.IsSet())
+    else if (!bLiveUpdate && TravelHour.IsSet())
     {
         Options += FString::Printf(TEXT("?WadHour=%.9f"), TravelHour.GetValue());
     }
@@ -730,6 +767,7 @@ FVector ANativeWadPlayer::GetPawnViewLocation() const
 
 bool ANativeWadPlayer::Use()
 {
+    if (!HasAuthority()) { if (bCoopReady) { ServerCoopAction(EWadCoopCommand::Use,0); } return bCoopReady; }
     if (IsDefeated() || bInventoryOpen)
     {
         return false;
@@ -754,6 +792,7 @@ void ANativeWadPlayer::UsePressed()
 
 void ANativeWadPlayer::AttackPressed()
 {
+    if (!HasAuthority()) { if (bCoopReady) { ServerCoopAction(EWadCoopCommand::Attack,0); } return; }
     const double Now = GetWorld()->GetTimeSeconds();
     if (IsDefeated() || Now < NextMeleeTime)
     {
@@ -829,6 +868,7 @@ FString ANativeWadPlayer::GetInteractionMessage() const
 
 void ANativeWadPlayer::ShowInteractionMessage(FString Message)
 {
+    if (HasAuthority() && GuestState && bCoopReady) { ClientCoopMessage(Message.Left(512)); }
     MessageHistory.Add(Message);
     InteractionMessage = MoveTemp(Message);
 }
@@ -890,6 +930,7 @@ void ANativeWadPlayer::ReleaseWadJump()
 
 void ANativeWadPlayer::JumpOrRevive()
 {
+    if (!HasAuthority() && IsDefeated()) { if (bCoopReady) { ServerCoopAction(EWadCoopCommand::Revive,0); } return; }
     if (!IsDefeated())
     {
         Jump();
@@ -1204,7 +1245,7 @@ void ANativeWadPlayer::TickAcidTerrain(const ANativeWadLevel& Level, float Delta
 bool ANativeWadPlayer::AddCoinsToPurse(int32 Type)
 {
     const int32 Copper = CoinValueCopper(Type);
-    UNativeWadTravelState* Travel = GetGameInstance() ? GetGameInstance()->GetSubsystem<UNativeWadTravelState>() : nullptr;
+    UNativeWadTravelState* Travel = NativeWadCoop::State(*this);
     if (Copper == 0 || !Travel || Travel->Quest.GetWalletCopper() > FWadQuestProgress::WalletLimit - Copper)
     {
         return false;
@@ -1236,7 +1277,7 @@ bool ANativeWadPlayer::CollectCarriedItem(int32 Type,bool bRecorded,int32 Access
 {
     if (const FWadInventoryDetails* Rules = GetItemRules(Type); Rules && Rules->GetCoinCopper > 0)
     {
-        auto* Travel = GetGameInstance() ? GetGameInstance()->GetSubsystem<UNativeWadTravelState>() : nullptr;
+        auto* Travel = NativeWadCoop::State(*this);
         if (!Travel || Travel->Quest.GetWalletCopper() > FWadQuestProgress::WalletLimit - Rules->GetCoinCopper)
         { ShowInteractionMessage(TEXT("Your purse cannot hold any more coins.")); return false; }
         Travel->Quest.SetWalletCopper(Travel->Quest.GetWalletCopper() + Rules->GetCoinCopper);
@@ -1248,7 +1289,7 @@ bool ANativeWadPlayer::CollectCarriedItem(int32 Type,bool bRecorded,int32 Access
     // a carried object. Zero AccData means ten gold in EFFECT_MOD_PLAYER_WEALTH.
     if (Type == 60)
     {
-        auto* Travel = GetGameInstance() ? GetGameInstance()->GetSubsystem<UNativeWadTravelState>() : nullptr;
+        auto* Travel = NativeWadCoop::State(*this);
         const int64 Copper = int64(bRecorded && AccessoryData > 0 ? AccessoryData : 10) * 100;
         if (!Travel || Travel->Quest.GetWalletCopper() > FWadQuestProgress::WalletLimit - Copper)
         { ShowInteractionMessage(TEXT("Your purse cannot hold any more coins.")); return false; }
@@ -1360,6 +1401,7 @@ void ANativeWadPlayer::EnterRuneKey(FKey Key)
 
 void ANativeWadPlayer::CastRejuvenate()
 {
+    if (!HasAuthority()) { if (bCoopReady) { ServerCoopAction(EWadCoopCommand::Cast,0); } return; }
     if(!NativeWadGameplayRng::HasAuthority(this)||NativeWadGameplayRng::IsRestorePending(this)){return;}
     using namespace NativeWadSpellFeedback;
     if (UGameplayStatics::IsGamePaused(this)) { Present(*this, CastResult(ECastResult::Paused)); return; }

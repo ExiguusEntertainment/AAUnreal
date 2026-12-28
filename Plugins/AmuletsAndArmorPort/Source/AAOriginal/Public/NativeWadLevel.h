@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "DoomWadWalls.h"
 #include "Engine/TimerHandle.h"
+#include "Engine/NetSerialization.h"
 #include "NativeWadScript.h"
 #include "NativeWadLightRules.h"
 #include "GameFramework/Actor.h"
@@ -23,6 +24,26 @@ class ANativeWadScenery;
 class UStaticMesh;
 class UTexture2D;
 struct FWadLevelCheckpoint;
+
+// Retained, absolute changes for late joins. The imported geometry and script
+// definitions already exist on both machines and never cross the network.
+USTRUCT()
+struct FWadSharedPlane
+{
+    GENERATED_BODY()
+    UPROPERTY() int32 Sector = INDEX_NONE;
+    UPROPERTY() double Floor = 0;
+    UPROPERTY() double Ceiling = 0;
+};
+
+USTRUCT()
+struct FWadSharedWall
+{
+    GENERATED_BODY()
+    UPROPERTY() int32 Side = INDEX_NONE;
+    UPROPERTY() FName Texture;
+    UPROPERTY() bool bUp = false;
+};
 
 USTRUCT()
 struct FWadAmbientEmitter
@@ -253,6 +274,10 @@ class AAORIGINAL_API ANativeWadLevel : public AActor
 
 public:
     ANativeWadLevel();
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+    virtual void PreReplication(IRepChangedPropertyTracker& ChangedPropertyTracker) override;
+    UFUNCTION(NetMulticast, Unreliable)
+    void MulticastWadImpact(int32 Type, FVector_NetQuantize10 Position);
     virtual void BeginPlay() override;
     void InitializeSourceCeilingLimits();
     double GetSourceMovementCeiling(int32 Sector) const;
@@ -400,6 +425,26 @@ public:
 
 private:
     friend struct FAAWadNativeImport;
+    UPROPERTY(ReplicatedUsing=OnRep_WadPlanes, Transient) TArray<FWadSharedPlane> SharedPlanes;
+    UPROPERTY(ReplicatedUsing=OnRep_WadWalls, Transient) TArray<FWadSharedWall> SharedWalls;
+    UPROPERTY(ReplicatedUsing=OnRep_WadLocks, Transient) TArray<FIntPoint> SharedLocks;
+    UPROPERTY(ReplicatedUsing=OnRep_WadLights, Transient) TArray<uint8> SharedLights;
+    UPROPERTY(ReplicatedUsing=OnRep_WadClock, Transient) float SharedHour = -1.f;
+    UPROPERTY(ReplicatedUsing=OnRep_WadClock, Transient) int32 SharedOutside = INDEX_NONE;
+    UPROPERTY(ReplicatedUsing=OnRep_WadClock, Transient) float SharedScroll = 0.f;
+    UFUNCTION() void OnRep_WadPlanes();
+    UFUNCTION() void OnRep_WadWalls();
+    UFUNCTION() void OnRep_WadLocks();
+    UFUNCTION() void OnRep_WadLights();
+    UFUNCTION() void OnRep_WadClock();
+    void RecordWadPlane(int32 Sector);
+    void RecordWadWall(int32 Side, FName Texture, bool bUp);
+    UFUNCTION(NetMulticast, Unreliable)
+    void MulticastWadSound(int32 Sound, bool bArea, FIntPoint Position, int32 Radius, int32 Volume);
+    UFUNCTION(NetMulticast, Unreliable)
+    void MulticastWadFlash(ANativeWadPlayer* Target, bool bAllPlayers, FIntVector RGB);
+    UFUNCTION(NetMulticast, Unreliable)
+    void MulticastWadQuake(float Duration);
     uint32 WallGeometryRevision = 0;
 
     void InitializeTopology();
@@ -426,7 +471,8 @@ private:
     const FWadScriptActivity* FindWadActivity(int32 Activity) const;
     void RunWadScriptCommands(int32 Activity, int32 StartCommand, TWeakObjectPtr<ANativeWadPlayer> Player, int32& Budget);
     void ScheduleScriptContinuation(int32 Activity, int32 NextCommand, TWeakObjectPtr<ANativeWadPlayer> Player, float Delay);
-    void StartActivitySlide(int32 Sector, double Target, int32 Ticks, bool bCeiling, bool bPauseOnCrush, int32 CompletionActivity);
+    void StartActivitySlide(int32 Sector, double Target, int32 Ticks, bool bCeiling, bool bPauseOnCrush,
+        int32 CompletionActivity, TWeakObjectPtr<ANativeWadPlayer> Activator);
     void TickActivitySlides(float DeltaSeconds);
     void SetActivitySwitch(int32 Side, bool bUp);
     void SetActivityWallTexture(int32 Side, FName Texture);
@@ -448,6 +494,7 @@ private:
         bool bCeiling;
         bool bPauseOnCrush;
         int32 CompletionActivity;
+        TWeakObjectPtr<ANativeWadPlayer> Activator = nullptr;
     };
 
     struct FPendingScriptDelay

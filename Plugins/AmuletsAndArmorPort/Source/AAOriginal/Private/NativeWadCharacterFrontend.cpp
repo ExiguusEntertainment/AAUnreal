@@ -15,6 +15,7 @@
 #include "Misc/CommandLine.h"
 #include "NativeWadCharacters.h"
 #include "NativeWadCharacterMiniature.h"
+#include "NativeWadCoop.h"
 #include "NativeWadInterface.h"
 #include "NativeWadRules.h"
 #include "UObject/StrongObjectPtr.h"
@@ -23,7 +24,22 @@
 
 namespace WadCharacterFrontend
 {
-    enum class EPage : uint8 { Closed, Roster, Create, Preview, DeletePassword, DeleteConfirm, OldPassword, NewPassword, Message };
+    enum class EPage : uint8
+    {
+        Closed, Roster, Create, Preview, DeletePassword, DeleteConfirm, OldPassword, NewPassword, Message,
+        Host, Join, Connecting, Leave, ConnectionError
+    };
+    constexpr bool IsCoopSetup(EPage Page) { return Page == EPage::Host || Page == EPage::Join; }
+    FVector2D PictureSize(const UTexture2D& Image)
+    {
+#if WITH_EDITORONLY_DATA
+        // NullRHI and asynchronous Editor compiles can expose a placeholder
+        // resource before the authored interface art has finished loading.
+        if (Image.Source.GetSizeX()>0 && Image.Source.GetSizeY()>0)
+        { return FVector2D(Image.Source.GetSizeX(),Image.Source.GetSizeY()); }
+#endif
+        return FVector2D(Image.GetSizeX(),Image.GetSizeY());
+    }
     struct FButton { const TCHAR* Picture; int32 X; int32 Y; };
     constexpr FButton Load{TEXT("LOGON_B3"),162,49}, Create{TEXT("LOGON_B4"),200,49},
         Delete{TEXT("LOGON_B5"),238,49}, Exit{TEXT("LOGON_B6"),276,49};
@@ -32,6 +48,27 @@ namespace WadCharacterFrontend
     constexpr FButton Begin{TEXT("LOADC_B1"),45,167}, PasswordButton{TEXT("LOADC_B2"),122,167}, Back{TEXT("LOADC_B3"),199,167};
     constexpr FButton StringAccept{TEXT("ACCEPT"),89,108}, StringCancel{TEXT("CANCEL"),173,108},
         Yes{TEXT("YES"),89,98}, No{TEXT("NO"),173,98}, Ok{TEXT("OK"),131,98};
+
+    // The narrow strip below the original roster buttons is clear with or
+    // without a selected portrait. Use the same bounds for input and drawing.
+    struct FCaption
+    {
+        const TCHAR* Id;
+        const TCHAR* Label;
+        int32 X, Y, Width;
+        static constexpr int32 Height = 11;
+        bool Contains(FVector2D P) const
+        {
+            return P.X >= X && P.Y >= Y && P.X < X + Width && P.Y < Y + Height;
+        }
+    };
+    constexpr FCaption HostButton{TEXT("CoopHost"), TEXT("Host  Alt+H"), 162, 64, 75};
+    constexpr FCaption JoinButton{TEXT("CoopJoin"), TEXT("Join  Alt+J"), 239, 64, 76};
+    constexpr FCaption StartHost{TEXT("CoopStart"), TEXT("Host game"), 133, 182, 114};
+    constexpr FCaption StartJoin{TEXT("CoopConnect"), TEXT("Join game"), 133, 182, 114};
+    const FCaption& CoopSubmit(EPage Page) { return Page == EPage::Join ? StartJoin : StartHost; }
+    constexpr FCaption AbortConnect{TEXT("CoopAbort"), TEXT("Cancel"), 130, 108, 60};
+    constexpr FCaption DismissError{TEXT("CoopDismiss"), TEXT("OK"), 130, 114, 60};
 
     struct FScreen
     {
@@ -49,7 +86,7 @@ namespace WadCharacterFrontend
         {
             if(const auto* T=Data.Pictures.FindRef(Name).Get())
             {
-                FCanvasTileItem Item(Origin+FVector2D(X,Y)*Scale,T->GetResource(),FVector2D(T->GetSizeX(),T->GetSizeY())*Scale,FLinearColor::White);
+                FCanvasTileItem Item(Origin+FVector2D(X,Y)*Scale,T->GetResource(),PictureSize(*T)*Scale,FLinearColor::White);
                 Item.BlendMode=SE_BLEND_Translucent;Canvas.DrawItem(Item);
             }
         }
@@ -57,7 +94,7 @@ namespace WadCharacterFrontend
         {
             if (const auto* Image = Data.Pictures.FindRef(B.Picture).Get())
             {
-                const FVector2D At(B.X,B.Y), Size(Image->GetSizeX(),Image->GetSizeY());
+                const FVector2D At(B.X,B.Y), Size=PictureSize(*Image);
                 const int32 Down = HUD.DrawButtonDown(B.Picture, At, Size) ? 1 : 0;
                 Picture(B.Picture,B.X+Down,B.Y+Down);
                 if (Down) { Rect(At+FVector2D(1,1), Size, FLinearColor(0,0,0,0.35f)); }
@@ -77,6 +114,14 @@ namespace WadCharacterFrontend
         }
         void Field(const FString& Value,const FWadTownFont& Font,int32 X,int32 Y,int32 R,int32 B,bool Center=true)const
         {Box(X,Y,R,B);Text(Value,Font,X+1,Y+1,R-X,FMath::Max(1,(B-Y)/FMath::Max(1,Font.Height)),Center);}
+        void Caption(const FCaption& B) const
+        {
+            const FVector2D At(B.X, B.Y), Size(B.Width, B.Height);
+            const int32 Down = HUD.DrawButtonDown(B.Id, At, Size) ? 1 : 0;
+            const int32 X = B.X + Down, Y = B.Y + Down;
+            Box(X, Y, X + B.Width - 1, Y + B.Height - 1, !Down);
+            Text(B.Label, Data.Medium, X + 1, Y + 1, B.Width - 2, 1, true, Down ? 209 : 210);
+        }
 
     };
 
@@ -87,7 +132,7 @@ namespace WadCharacterFrontend
         void Construct(const FArguments&,ANativeWadTownHUD* InHUD){HUD=InHUD;}
         virtual bool SupportsKeyboardFocus() const override{return true;}
         virtual FReply OnKeyChar(const FGeometry&,const FCharacterEvent& Event) override
-        {if(HUD.IsValid()){HUD->CharacterChar(Event.GetCharacter());}return FReply::Handled();}
+        {if(HUD.IsValid()&&!Event.IsAltDown()&&!Event.IsControlDown()){HUD->CharacterChar(Event.GetCharacter());}return FReply::Handled();}
         virtual FReply OnKeyDown(const FGeometry&,const FKeyEvent& Event) override
         {
             if(HUD.IsValid())
@@ -174,6 +219,8 @@ public:
     TArray<FString> PreviewErrors;
     int32 Slot=0,Class=0,Caret=0;
     FString Name,Password,OldPassword,Value,Message;
+    FString Address;
+    bool bEditAddress = false;
     TOptional<NativeWadInterface::FTitle> Title;
 
     bool DismissTitle()
@@ -210,8 +257,64 @@ public:
         if(Occupied()){Show(TEXT("^001Character slot filled - ^003Delete^001 character first."),EPage::Roster);return;}
         Class=NativeWadRules::CitizenClass;Name.Reset();Caret=0;Page=EPage::Create;
     }
+    void OpenCoop(EPage Setup)
+    {
+        // Co-op never loads gear, credentials, a save slot or stats from the
+        // solo roster. The server resolves an existing profile from the name.
+        Class=NativeWadRules::CitizenClass;
+        Name.Reset();
+        Address.Reset();
+        bEditAddress=false;
+        Caret=0;
+        Page=Setup;
+    }
+    void SetAddressFocus(bool bAddress)
+    {
+        bEditAddress=bAddress;
+        Caret=bAddress?Address.Len():Name.Len();
+    }
+    void ConnectionError(FString Error, EPage Retry)
+    {
+        // Network messages are plain text. A remote error must not be able to
+        // insert palette controls or arbitrary line breaks into a form.
+        Error.ReplaceInline(TEXT("^"),TEXT(" "));
+        Error.ReplaceInline(TEXT("\r"),TEXT(" "));
+        Error.ReplaceInline(TEXT("\n"),TEXT(" "));
+        Message=Error.IsEmpty()?TEXT("Could not connect."):Error.Left(180);
+        Page=EPage::ConnectionError;
+        ReturnPage=Retry;
+    }
+    void Connect(ANativeWadPlayer& Player)
+    {
+        const bool bJoin=Page==EPage::Join;
+        const FString Hero=Name.TrimStartAndEnd();
+        const FString Server=Address.TrimStartAndEnd();
+        if(!NativeWadCoop::ValidateName(Hero))
+        {
+            SetAddressFocus(false);
+            ConnectionError(Hero.IsEmpty()?TEXT("Enter a character name first."):
+                TEXT("Use up to 29 letters, digits, spaces, hyphens, underscores or apostrophes for your name."),Page);
+            return;
+        }
+        if(bJoin&&!NativeWadCoop::ValidateAddress(Server))
+        {
+            SetAddressFocus(true);
+            ConnectionError(TEXT("Enter the host's IPv4 address or localhost. Add a port if needed, as in 192.168.1.8:7777."),Page);
+            return;
+        }
+        FString Error;
+        const bool bStarted=bJoin
+            ?NativeWadCoop::Join(Player,Server,Hero,Class,Error)
+            :NativeWadCoop::Host(Player,Hero,Class,Error);
+        if(!bStarted){ConnectionError(MoveTemp(Error),Page);return;}
+        // Retain focus until travel changes worlds or the connection fails.
+        // Repeated Enter and stray clicks cannot launch another attempt.
+        ReturnPage=Page;
+        Page=EPage::Connecting;
+    }
     FString* Editable()
     {
+        if(WadCharacterFrontend::IsCoopSetup(Page)){return bEditAddress?&Address:&Name;}
         if(Page==EPage::Create){return &Name;}
         if(Page==EPage::Preview){return &Password;}
         if(Page==EPage::DeletePassword||Page==EPage::OldPassword||Page==EPage::NewPassword){return &Value;}
@@ -219,7 +322,8 @@ public:
     }
     void Type(TCHAR C)
     {
-        FString* Text=Editable();const int32 Max=Page==EPage::Create?24:12;
+        FString* Text=Editable();
+        const int32 Max=WadCharacterFrontend::IsCoopSetup(Page)?(bEditAddress?64:29):(Page==EPage::Create?24:12);
         if(!Text||C<32||C>126||Text->Len()>=Max){return;}
         // Preserve literal input; ^nnn is not interpreted as markup while editing.
         Text->InsertAt(FMath::Clamp(Caret,0,Text->Len()),C);++Caret;
@@ -230,6 +334,13 @@ public:
         FString Error;
         switch(Page)
         {
+        case EPage::Host:
+        case EPage::Join:Connect(*Player);break;
+        case EPage::ConnectionError:Page=ReturnPage;break;
+        case EPage::Leave:
+            Page=EPage::Closed;
+            NativeWadCoop::Leave(*Player);
+            break;
         case EPage::Roster:Preview();break;
         case EPage::Create:
             if(!NativeWadCharacters::ValidateName(Name,Error)){Show(Name.IsEmpty()?TEXT("Please enter a character name"):Error,EPage::Create);break;}
@@ -260,6 +371,14 @@ public:
     void Cancel(ANativeWadTownHUD& HUD)
     {
         if(Page==EPage::Closed){return;}
+        if(Page==EPage::ConnectionError){Page=ReturnPage;return;}
+        if(Page==EPage::Leave){Page=EPage::Closed;return;}
+        if(Page==EPage::Connecting)
+        {
+            Page=EPage::Closed;
+            if(auto* Player=Cast<ANativeWadPlayer>(HUD.GetOwningPawn())){NativeWadCoop::Leave(*Player);}
+            return;
+        }
         if(Page==EPage::Roster)
         {
             const auto* Player=Cast<ANativeWadPlayer>(HUD.GetOwningPawn());
@@ -287,10 +406,31 @@ public:
     }
     void Key(ANativeWadTownHUD& HUD,FKey K,bool bAlt)
     {
+        if(Page==EPage::Leave)
+        {
+            if(K==EKeys::Y||K==EKeys::Enter){Confirm(HUD);}
+            else if(K==EKeys::N||K==EKeys::Escape){Cancel(HUD);}
+            return;
+        }
+        if(WadCharacterFrontend::IsCoopSetup(Page))
+        {
+            if(Page==EPage::Join&&(K==EKeys::Tab||(K==EKeys::Enter&&!bEditAddress&&Address.IsEmpty()&&!Name.IsEmpty())))
+            {
+                SetAddressFocus(!bEditAddress);
+                return;
+            }
+            if(K==EKeys::Up||K==EKeys::Down)
+            {
+                constexpr int32 Count=NativeWadRules::CharacterClassCount;
+                Class=(Class+(K==EKeys::Up?Count-1:1))%Count;
+                return;
+            }
+        }
         // Original MAINUI/STATLCUI form scancodes: Alt+L/C/D/E, Alt+B/S/E.
         if(bAlt&&Page==EPage::Roster)
         {
             if(K==EKeys::L){Preview();}else if(K==EKeys::C){Creation();}else if(K==EKeys::D){RequestDelete();}
+            else if(K==EKeys::H){OpenCoop(EPage::Host);}else if(K==EKeys::J){OpenCoop(EPage::Join);}
             else if(K==EKeys::E){UKismetSystemLibrary::QuitGame(&HUD,HUD.GetOwningPlayerController(),EQuitPreference::Quit,false);}
             return;
         }
@@ -320,25 +460,32 @@ public:
     {
         using namespace WadCharacterFrontend;
         const auto Hit=[&](FButton B)
-        {const auto* T=Data.Pictures.FindRef(B.Picture).Get();return T&&FBox2D(FVector2D(B.X,B.Y),FVector2D(B.X+T->GetSizeX(),B.Y+T->GetSizeY())).IsInside(P);};
+        {const auto* T=Data.Pictures.FindRef(B.Picture).Get();return T&&FBox2D(FVector2D(B.X,B.Y),FVector2D(B.X,B.Y)+PictureSize(*T)).IsInside(P);};
         if(Page==EPage::Roster)
         {
             if(FBox2D({162,4},{315,48}).IsInside(P)){Slot=FMath::Clamp(int32((P.Y-4)/FMath::Max(1,Data.Medium.Height)),0,4);}
+            else if(HostButton.Contains(P)){OpenCoop(EPage::Host);}
+            else if(JoinButton.Contains(P)){OpenCoop(EPage::Join);}
             else if(Hit(Load)){Preview();}else if(Hit(Create)){Creation();}else if(Hit(Delete)){RequestDelete();}
             else if(Hit(Exit)){UKismetSystemLibrary::QuitGame(&HUD,HUD.GetOwningPlayerController(),EQuitPreference::Quit,false);}
         }
-        else if(Page==EPage::Create)
+        else if(Page==EPage::Create||IsCoopSetup(Page))
         {
-            if(Hit(Last)){Class=(Class+10)%11;}else if(Hit(Next)){Class=(Class+1)%11;}
-            else if(Hit(Accept)){Confirm(HUD);}else if(Hit(CreationCancel)){this->Cancel(HUD);}
-            else if(FBox2D({138,19},{306,29}).IsInside(P)){Caret=Name.Len();}
+            constexpr int32 Count=NativeWadRules::CharacterClassCount;
+            if(Hit(Last)){Class=(Class+Count-1)%Count;}else if(Hit(Next)){Class=(Class+1)%Count;}
+            else if(IsCoopSetup(Page)?CoopSubmit(Page).Contains(P):Hit(Accept)){Confirm(HUD);}
+            else if(Hit(CreationCancel)){this->Cancel(HUD);}
+            else if(FBox2D({138,19},{306,29}).IsInside(P)){SetAddressFocus(false);}
+            else if(Page==EPage::Join&&FBox2D({142,60},{302,71}).IsInside(P)){SetAddressFocus(true);}
         }
+        else if(Page==EPage::Connecting){if(AbortConnect.Contains(P)){this->Cancel(HUD);}}
+        else if(Page==EPage::ConnectionError){if(DismissError.Contains(P)){Confirm(HUD);}}
         else if(Page==EPage::Preview)
         {
             if(Hit(Begin)){Confirm(HUD);}else if(Hit(PasswordButton)){RequestPassword();}else if(Hit(Back)){this->Cancel(HUD);}
             else if(FBox2D({104,153},{271,163}).IsInside(P)){Caret=this->Password.Len();}
         }
-        else if(Page==EPage::DeleteConfirm){if(Hit(Yes)){Confirm(HUD);}else if(Hit(No)){this->Cancel(HUD);}}
+        else if(Page==EPage::DeleteConfirm||Page==EPage::Leave){if(Hit(Yes)){Confirm(HUD);}else if(Hit(No)){this->Cancel(HUD);}}
         else if(Page==EPage::Message){if(Hit(Ok)){Confirm(HUD);}}
         else{if(Hit(StringAccept)){Confirm(HUD);}else if(Hit(StringCancel)){this->Cancel(HUD);}}
         return true;
@@ -348,48 +495,117 @@ public:
         using namespace WadCharacterFrontend;
         const FScreen S(Canvas,Data,HUD);
         const auto Portrait=[&](int32 Type,int32 X,int32 Y){S.Picture(FName(*FString::Printf(TEXT("CHAR%02d"),Type)),X,Y);};
-        const auto Edit=[&](const FString& Text,int32 X,int32 Y,int32 W)
+        const auto Edit=[&](const FString& Text,int32 X,int32 Y,int32 W,bool bFocused=true)
         {
             // Escape source markup in user-entered text with per-glyph drawing.
-            S.Box(X,Y,X+W,Y+Data.Medium.Height+1,true);
-            int32 At=X+1;
-            for(int32 I=0;I<=Text.Len();++I)
+            S.Box(X,Y,X+W,Y+Data.Medium.Height+1,bFocused);
+            const auto WidthOf=[&](TCHAR C){return Data.Medium.Widths.IsValidIndex(C)?int32(Data.Medium.Widths[C]):8;};
+            const int32 CursorWidth=WidthOf('W');
+            int32 First=0;
+            if(bFocused)
             {
-                if(I==Caret&&Data.Palette.Num()==256)
+                // Keep the insertion point on screen even for a wide name or an address and port.
+                int32 Used=CursorWidth+1;
+                First=FMath::Clamp(Caret,0,Text.Len());
+                while(First>0&&Used+WidthOf(Text[First-1])<=W){Used+=WidthOf(Text[--First]);}
+            }
+            int32 At=X+1;
+            for(int32 I=First;I<=Text.Len();++I)
+            {
+                if(bFocused&&I==Caret&&Data.Palette.Num()==256)
                 {
-                    const int32 CursorWidth=Data.Medium.Widths.IsValidIndex('W')?Data.Medium.Widths['W']:8;
                     for(int32 K=0;K<Data.Medium.Height&&226+K<256;++K)
                     {S.Rect(FVector2D(At+1,Y+K+1),FVector2D(CursorWidth,1),FLinearColor::FromSRGBColor(Data.Palette[226+K]));}
                 }
                 if(I==Text.Len()){break;}
-                const uint8 C=uint8(Text[I]);const int32 Width=Data.Medium.Widths.IsValidIndex(C)?Data.Medium.Widths[C]:8;
+                const int32 Width=WidthOf(Text[I]);
                 if(At+Width>X+W){break;}S.Text(FString::Chr(Text[I]),Data.Medium,At,Y+1,Width+1,1,false,209);At+=Width;
             }
         };
-        S.Picture(TEXT("LOGON_BK"),0,0);
-        for(FButton B:{Load,Create,Delete,Exit}){S.Button(B);}
-        S.Box(162,4,314,47,true);
-        for(int32 I=0;I<5;++I)
+        if(Page==EPage::Leave)
         {
-            const int32 Y=4+I*Data.Medium.Height;
-            if(I==Slot&&Data.Palette.Num()==256){S.Rect({163.0,double(Y+1)},{151.0,double(Data.Medium.Height)},FLinearColor::FromSRGBColor(Data.Palette[215]));}
-            const FString Text=Roster.IsValid()&&Roster->Slots.IsValidIndex(I)&&Roster->Slots[I].bOccupied?Roster->Slots[I].Name:TEXT("<empty>");
-            S.Text(Text,Data.Medium,163,Y+1,151,1,false,I==Slot?209:210);
+            S.Picture(TEXT("LOGON_BK"),0,0);
+            S.Rect({0,0},{320,200},FLinearColor(0,0,0,0.6f));
+            S.Picture(TEXT("PMPTBOOL"),27,79);
+            S.Field(HUD.GetNetMode()==NM_ListenServer?TEXT("End the game for all players?"):TEXT("Leave this co-op game?"),
+                Data.Medium,32,84,286,93);
+            S.Button(Yes);
+            S.Button(No);
+            return;
         }
-        if(Occupied()){Portrait(Roster->Slots[Slot].Class,180,79);}
+        if(Page==EPage::Connecting||Page==EPage::ConnectionError)
+        {
+            S.Picture(TEXT("LOGON_BK"),0,0);
+            S.Rect({0,0},{320,200},FLinearColor(0,0,0,0.6f));
+            if(Page==EPage::Connecting)
+            {
+                S.Box(38,79,281,122);
+                S.Text(ReturnPage==EPage::Host?TEXT("Starting co-op game..."):TEXT("Connecting to host..."),
+                    Data.Medium,44,90,232,1,true);
+                S.Caption(AbortConnect);
+            }
+            else
+            {
+                S.Box(23,58,296,128);
+                S.Text(Message,Data.Medium,30,63,260,6,true);
+                S.Caption(DismissError);
+            }
+            return;
+        }
         const EPage Base=Page==EPage::Message?ReturnPage:Page;
+        if(Base!=EPage::Create&&!IsCoopSetup(Base))
+        {
+            S.Picture(TEXT("LOGON_BK"),0,0);
+            for(FButton B:{Load,Create,Delete,Exit}){S.Button(B);}
+            S.Caption(HostButton);
+            S.Caption(JoinButton);
+            S.Box(162,4,314,47,true);
+            for(int32 I=0;I<5;++I)
+            {
+                const int32 Y=4+I*Data.Medium.Height;
+                if(I==Slot&&Data.Palette.Num()==256){S.Rect({163.0,double(Y+1)},{151.0,double(Data.Medium.Height)},FLinearColor::FromSRGBColor(Data.Palette[215]));}
+                const FString Text=Roster.IsValid()&&Roster->Slots.IsValidIndex(I)&&Roster->Slots[I].bOccupied?Roster->Slots[I].Name:TEXT("<empty>");
+                S.Text(Text,Data.Medium,163,Y+1,151,1,false,I==Slot?209:210);
+            }
+            if(Occupied()){Portrait(Roster->Slots[Slot].Class,180,79);}
+        }
         const bool bPreview=Base==EPage::Preview||Base==EPage::OldPassword||Base==EPage::NewPassword;
-        if(Base==EPage::Create)
+        if(Base==EPage::Create||IsCoopSetup(Base))
         {
             S.Picture(TEXT("CRC_BACK"),0,0);Portrait(Class,10,9);
-            for(FButton B:{Last,Next,Accept,CreationCancel}){S.Button(B);}
+            for(FButton B:{Last,Next,CreationCancel}){S.Button(B);}
+            if(IsCoopSetup(Base))
+            {
+                const bool bJoin=Base==EPage::Join;
+                S.Caption(CoopSubmit(Base));
+                Edit(Name,138,19,167,!bEditAddress);
+                S.Box(138,34,305,116);
+                S.Text(bJoin?TEXT("Join a co-op game"):TEXT("Host a co-op game"),Data.Medium,141,38,162,1,true,209);
+                if(bJoin)
+                {
+                    S.Text(TEXT("Host address"),Data.Medium,142,50,160,1,true);
+                    Edit(Address,142,60,159,bEditAddress);
+                    S.Text(TEXT("Example 192.168.1.8:7777"),Data.Tiny,141,74,162,1,true);
+                    S.Text(TEXT("Tab switches fields."),Data.Medium,141,86,162,1,true);
+                }
+                else
+                {
+                    S.Text(TEXT("Use the same name to\nresume your campaign."),Data.Medium,141,53,162,2,true);
+                    S.Text(TEXT("A new name starts\na new campaign."),Data.Medium,141,77,162,2,true);
+                }
+                S.Text(TEXT("Up/Down changes class."),Data.Medium,141,102,162,1,true);
+            }
+            else
+            {
+                S.Button(Accept);
+                if(Page==EPage::Create){Edit(Name,138,19,167);}else{S.Field(Name,Data.Medium,138,19,305,28,false);}
+            }
             const auto& C=NativeWadRules::CharacterClasses[Class];
             S.Field(C.Name,Data.Medium,29,122,106,131);
             if(Data.CharacterDescriptions.IsValidIndex(Class)){S.Field(Data.CharacterDescriptions[Class],Data.Tiny,11,134,124,189);}
             const int32 Attributes[]={NativeWadRules::StrengthAttribute,NativeWadRules::ConstitutionAttribute,NativeWadRules::AccuracyAttribute,
                 NativeWadRules::SpeedAttribute,NativeWadRules::MagicAttribute,NativeWadRules::StealthAttribute};
             for(int32 I=0;I<6;++I){const int32 X=I<3?202:275,Y=135+(I%3)*13;S.Field(FString::FromInt(C.Base[Attributes[I]]),Data.Medium,X,Y,X+27,Y+9);}
-            if(Page==EPage::Create){Edit(Name,138,19,167);}else{S.Field(Name,Data.Medium,138,19,305,28,false);}
         }
         if(bPreview&&Previews.IsValidIndex(Slot)&&ValidPreview.IsValidIndex(Slot)&&ValidPreview[Slot])
         {
@@ -423,6 +639,18 @@ public:
 void ANativeWadTownHUD::OpenCharacterRoster(bool bStartup)
 {
     if(!GetOwningPawn()){return;}
+    using WadCharacterFrontend::EPage;
+    if(CharacterFrontend&&CharacterFrontend->Page==EPage::Connecting){return;}
+    if(GetNetMode()!=NM_Standalone)
+    {
+        // Alt+N is a leave prompt in a session. Do not migrate, read, save or
+        // modify local single-player slots while the host owns this character.
+        if(bStartup){return;}
+        CharacterFrontend=MakeShared<FNativeWadCharacterFrontend>();
+        CharacterFrontend->Page=EPage::Leave;
+        SyncCharacterFrontendInput();
+        return;
+    }
     bCheckedCharacterFrontend=true;Service=NAME_None;bDialogue=bCharacterPicker=false;
     if(!CharacterFrontend){CharacterFrontend=MakeShared<FNativeWadCharacterFrontend>();}
     CharacterFrontend->Page=WadCharacterFrontend::EPage::Roster;
@@ -444,7 +672,12 @@ void ANativeWadTownHUD::OpenCharacterRoster(bool bStartup)
     {
         CharacterFrontend->Show(LegacyError.IsEmpty()?TEXT("Character not available."):LegacyError,WadCharacterFrontend::EPage::Roster);
     }
-    if(bStartup)
+    const FString NetworkError=bStartup?NativeWadCoop::LastError(this):FString();
+    if(!NetworkError.IsEmpty())
+    {
+        CharacterFrontend->ConnectionError(NetworkError,EPage::Roster);
+    }
+    else if(bStartup)
     {
         FString Rehearsal;
         const bool bInteractive=GetWorld()->WorldType==EWorldType::Game && !FApp::IsUnattended()
@@ -459,6 +692,7 @@ void ANativeWadTownHUD::OpenCharacterRoster(bool bStartup)
 }
 void ANativeWadTownHUD::OpenCharacterCreation()
 {
+    if(GetNetMode()!=NM_Standalone){return;}
     OpenCharacterRoster();if(!CharacterFrontend||CharacterFrontend->Page!=WadCharacterFrontend::EPage::Roster){return;}
     for(int32 I=0;I<5;++I){if(CharacterFrontend->Roster.IsValid()&&!CharacterFrontend->Roster->Slots[I].bOccupied){CharacterFrontend->Slot=I;break;}}
     CharacterFrontend->Creation();
@@ -471,15 +705,20 @@ FString ANativeWadTownHUD::GetCharacterFrontendPage()const
     using WadCharacterFrontend::EPage;
     switch(CharacterFrontend->Page)
     {case EPage::Roster:return TEXT("Roster");case EPage::Create:return TEXT("Create");case EPage::Preview:return TEXT("Preview");
+    case EPage::Host:return TEXT("Host");case EPage::Join:return TEXT("Join");case EPage::Connecting:return TEXT("Connecting");
+    case EPage::Leave:return TEXT("Leave");case EPage::ConnectionError:return TEXT("ConnectionError");
     case EPage::DeletePassword:return TEXT("DeletePassword");case EPage::DeleteConfirm:return TEXT("DeleteConfirm");
     case EPage::OldPassword:return TEXT("OldPassword");case EPage::NewPassword:return TEXT("NewPassword");case EPage::Message:return TEXT("Message");default:return TEXT("Closed");}
 }
 int32 ANativeWadTownHUD::GetSelectedCharacterSlot()const{return CharacterFrontend?CharacterFrontend->Slot:INDEX_NONE;}
 FString ANativeWadTownHUD::GetCharacterDraftName()const{return CharacterFrontend?CharacterFrontend->Name:FString();}
+int32 ANativeWadTownHUD::GetCharacterDraftClass()const{return CharacterFrontend?CharacterFrontend->Class:INDEX_NONE;}
+FString ANativeWadTownHUD::GetCoopDraftAddress()const{return CharacterFrontend?CharacterFrontend->Address:FString();}
 void ANativeWadTownHUD::CharacterChar(TCHAR C){if(IsCharacterFrontendOpen()){CharacterFrontend->Type(C);}}
 void ANativeWadTownHUD::CharacterKey(FKey K,bool Alt)
 {
     if(!IsCharacterFrontendOpen()||CharacterFrontend->DismissTitle()){return;}
+    if(GetNetMode()!=NM_Standalone&&CharacterFrontend->Page!=WadCharacterFrontend::EPage::Leave){return;}
     CharacterFrontend->Key(*this,K,Alt);
     if(!IsCharacterFrontendOpen()){ReleaseCharacterFrontend(true);}
 }
@@ -489,9 +728,15 @@ bool ANativeWadTownHUD::ClickCharacterFrontend(FVector2D Point)
     if(CharacterFrontend->DismissTitle()){return true;}
     int32 W=0,H=0;auto* PC=GetOwningPlayerController();if(!PC){return true;}PC->GetViewportSize(W,H);
     const double Scale=FMath::Min(W/320.0,H/200.0);if(Scale<=0){return true;}
-    const auto* Data=NativeWadTown::FindContent(*GetWorld());
-    if(Data){CharacterFrontend->Click(*this,(Point-(FVector2D(W,H)-FVector2D(320,200)*Scale)*0.5)/Scale,*Data);}
-    if(!IsCharacterFrontendOpen()){ReleaseCharacterFrontend(true);}return true;
+    ClickCharacterPoint((Point-(FVector2D(W,H)-FVector2D(320,200)*Scale)*0.5)/Scale);
+    return true;
+}
+void ANativeWadTownHUD::ClickCharacterPoint(FVector2D Point)
+{
+    if(!IsCharacterFrontendOpen()||CharacterFrontend->DismissTitle()){return;}
+    if(GetNetMode()!=NM_Standalone&&CharacterFrontend->Page!=WadCharacterFrontend::EPage::Leave){return;}
+    if(const auto* Data=NativeWadTown::FindContent(*GetWorld())){CharacterFrontend->Click(*this,Point,*Data);}
+    if(!IsCharacterFrontendOpen()){ReleaseCharacterFrontend(true);}
 }
 bool ANativeWadTownHUD::DrawCharacterFrontend(const UNativeWadTownData& Content)
 {
@@ -500,11 +745,23 @@ bool ANativeWadTownHUD::DrawCharacterFrontend(const UNativeWadTownData& Content)
         bCheckedCharacterFrontend=true;
         const auto& URL=GetWorld()->URL;
         const auto* Player=Cast<ANativeWadPlayer>(GetOwningPawn());
-        if(Player&&Player->CanChooseWadClass()&&!URL.HasOption(TEXT("WadLoad"))
+        if(GetNetMode()==NM_Standalone&&Player&&Player->CanChooseWadClass()&&!URL.HasOption(TEXT("WadLoad"))
             &&!URL.HasOption(TEXT("WadReview"))&&!URL.HasOption(TEXT("WadSkipCharacterFrontend")))
         {OpenCharacterRoster(true);}
     }
     if(!IsCharacterFrontendOpen()){return false;}
+    using WadCharacterFrontend::EPage;
+    if((GetNetMode()!=NM_Standalone)!=(CharacterFrontend->Page==EPage::Leave))
+    {
+        CharacterFrontend->Page=EPage::Closed;
+        ReleaseCharacterFrontend(true);
+        return false;
+    }
+    if(CharacterFrontend->Page==EPage::Connecting)
+    {
+        const FString Error=NativeWadCoop::LastError(this);
+        if(!Error.IsEmpty()){CharacterFrontend->ConnectionError(Error,CharacterFrontend->ReturnPage);}
+    }
     SyncCharacterFrontendInput();
     if(CharacterFrontend->Title)
     {

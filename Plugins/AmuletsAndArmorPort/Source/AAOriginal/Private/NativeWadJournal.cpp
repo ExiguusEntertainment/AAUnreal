@@ -1,5 +1,6 @@
 #include "NativeWadPlayer.h"
 #include "NativeWadCheckpoint.h"
+#include "NativeWadCoop.h"
 #include "NativeWadHudData.h"
 #include "NativeWadPickupMetadata.h"
 #include "NativeWadSpellFeedback.h"
@@ -8,10 +9,10 @@
 
 bool ANativeWadPlayer::TransferWadJournalPage(int32 PageId)
 {
+    if(!HasAuthority()){return RequestInventoryAction(EInventoryAction::Journal,PageId);}
     // NOTES.C NotesTransferJournalPage: the page becomes one owned type-373
     // object with its page ID in AccData. This is not a world GET operation.
-    auto* Instance=GetGameInstance();
-    auto* Travel=Instance?Instance->GetSubsystem<UNativeWadTravelState>():nullptr;
+    auto* Travel=NativeWadCoop::State(*this);
     if(IsDefeated()||!Travel||!EnsureCarriedObjectData()){return false;}
     if(GetMouseHandItem()==0)
     {
