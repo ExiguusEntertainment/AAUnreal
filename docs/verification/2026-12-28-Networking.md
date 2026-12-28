@@ -52,3 +52,13 @@ The campaign circuit still supplies quest items and requests exits. In the separ
 ./scripts/verify_native_coop.ps1 -Name View17 -Rendered -Port 17779
 ./scripts/verify_native_coop.ps1 -Name Resume17 -RestoreFrom Earn15 -AfterQuest 1 -EarnThrough 7 -Port 17778
 ```
+
+## Paid replays and shared experience
+
+Resume17 completed the second Andrew repeat and the party reached the first L153 switch. Resume18 and Resume19 loaded the last earned Andrew receipt in `Resume17/Return-2`, including 6,105 copper for the host and 7,000 on hand plus 400 in the Bank for the Paladin. The controller now fights an actual creature blocking a switch and can use the existing combat time allowance while inflicting damage.
+
+Resume19 completed the six-map third quest, including the timed L34 crusher and the L153 switches. The Orb hand-in raised the Priest's XP from 56,462 to 206,462 and the Paladin's from zero to 150,000. The returning Priest was level 5 and the Paladin level 4. Both unlocked shop tier 3. The saved receipts precede the next purchases.
+
+```powershell
+./scripts/verify_native_coop.ps1 -Name Resume19 -RestoreFrom Resume17 -AfterQuest 2 -EarnThrough 7 -Port 17778
+```

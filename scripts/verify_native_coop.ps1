@@ -41,7 +41,11 @@ if ($RestoreFrom) {
         $returns=@(Select-String -LiteralPath "$previous/Host.log" -Pattern 'WAD REVIEW earned return (\d+) ')
         $visit=-1
         for ($i=0;$i -lt $returns.Count;$i++) {
-            if ([int]$returns[$i].Matches[0].Groups[1].Value -eq ($AfterQuest-1)) { $visit=$i;break }
+            # Retain the earned proceeds of contiguous repeats at this tier.
+            # An earlier quest replayed after advancing belongs to a later tier.
+            $completed=1+[int]$returns[$i].Matches[0].Groups[1].Value
+            if ($completed -gt $AfterQuest) { break }
+            if ($completed -eq $AfterQuest) { $visit=$i }
         }
         if ($visit -lt 0) { throw "Missing earlier return for quest $AfterQuest" }
         if (Test-Path -LiteralPath "$previous/Return-$visit") { $checkpoint="$previous/Return-$visit" }

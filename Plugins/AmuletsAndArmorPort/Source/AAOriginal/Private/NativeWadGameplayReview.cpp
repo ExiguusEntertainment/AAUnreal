@@ -2578,7 +2578,9 @@ namespace
         int32 CampaignRecentDoorWalkPoint = INDEX_NONE;
         int32 CampaignRecentDoorRetries = 0;
         int32 CampaignOpenAttempts = 0;
-        TWeakObjectPtr<ANativeWadGuardian> DoorUseBlocker;
+        TWeakObjectPtr<ANativeWadGuardian> InteractionBlocker;
+        int32 InteractionLowestHealth=MAX_int32;
+        double InteractionProgressAt=-1.;
         double CampaignRecentDoorNextUse = 0.0;
         TWeakObjectPtr<UWorld> CampaignRecentDoorWorld;
         bool bCampaignConcealmentVerified = false;
@@ -9465,6 +9467,35 @@ namespace
             return true;
         }
 
+        bool DefendingUseRay(ANativeWadPlayer& Player,const FVector& Eye,int32 TargetIndex,const FHitResult& Contact)
+        {
+            // Defend against a hostile body on the actual use ray. Only
+            // damaging the blocker earns extra time for a longer fight.
+            auto* Blocker=Cast<ANativeWadGuardian>(Contact.GetActor());
+            if (Blocker && !Blocker->IsDefeated() && !Blocker->IsHidden()
+                && (Blocker->GetEncounterProfile().MeleeDamage>0 || Blocker->GetEncounterProfile().BoltDamage>0)
+                && FVector::DistSquared2D(Blocker->GetActorLocation(),Eye)<FMath::Square(112.))
+            {
+                if (InteractionBlocker.Get()!=Blocker)
+                {
+                    UE_LOG(LogTemp,Display,TEXT("L%d interaction %d use ray blocked by %s at %s HP %d, fighting in place."),
+                        CampaignRoute->Map,TargetIndex,*Blocker->GetActorNameOrLabel(),
+                        *Blocker->GetActorLocation().ToCompactString(),Blocker->GetEncounterHealth());
+                    InteractionBlocker=Blocker;
+                    InteractionLowestHealth=Blocker->GetEncounterHealth();
+                }
+                if (Blocker->GetEncounterHealth()<InteractionLowestHealth)
+                {
+                    InteractionLowestHealth=Blocker->GetEncounterHealth();
+                    InteractionProgressAt=Player.GetWorld()->GetTimeSeconds();
+                }
+                FightCampaignEncounter(Player,*Blocker,true);
+                return true;
+            }
+            if (InteractionBlocker.IsValid()) { ClearCampaignCombatMovement(Player); InteractionBlocker.Reset(); }
+            return false;
+        }
+
         bool TickCampaignAction(ANativeWadLevel& Level, ANativeWadPlayer& Player, const FCampaignAction& Step)
         {
             switch (Step.Action)
@@ -10352,6 +10383,18 @@ namespace
                 {
                     return false;
                 }
+                if (bNamedCampaign && CampaignRoute && CampaignRoute->Actions.IsValidIndex(NextPoint+1) &&
+                    CampaignRoute->Actions[NextPoint+1].Action!=ECampaignAction::OpenDoor)
+                {
+                    // A missed one-shot wall switch can leave the next
+                    // geometry check waiting while the player is under attack.
+                    // Check the sight line before sending the original key.
+                    const FVector Eye=Player.GetPawnViewLocation();
+                    FHitResult Contact;
+                    Level.GetWorld()->LineTraceSingleByChannel(Contact,Eye,Step.Target,ECC_Visibility,
+                        FCollisionQueryParams(SCENE_QUERY_STAT(ReviewSwitchUse),true,&Player));
+                    if (DefendingUseRay(Player,Eye,NextPoint,Contact)) { return false; }
+                }
                 Aim(Player, Step.Target);
                 if (CampaignRoute && CampaignRoute->Map == 70)
                 {
@@ -10511,7 +10554,7 @@ namespace
                 // the original height assertion and try a visible face.
                 if (!Ready && HasHeights && bNamedCampaign && Step.Action==ECampaignAction::OpenDoor &&
                     Heights.Y-Heights.X<1. && CampaignOpenAttempts<5 &&
-                    (DoorUseBlocker.IsValid() || Level.GetWorld()->GetTimeSeconds()>=CampaignNextUseTime) &&
+                    (InteractionBlocker.IsValid() || Level.GetWorld()->GetTimeSeconds()>=CampaignNextUseTime) &&
                     CampaignRoute->Actions.IsValidIndex(NextPoint-1) &&
                     CampaignRoute->Actions[NextPoint-1].Action==ECampaignAction::Use)
                 {
@@ -10523,24 +10566,7 @@ namespace
                     FHitResult Contact;
                     Level.GetWorld()->LineTraceSingleByChannel(Contact,Eye,Original,ECC_Visibility,
                         FCollisionQueryParams(SCENE_QUERY_STAT(ReviewClosedDoor),true,&Player));
-                    // Only defend against a real hostile body on this use
-                    // ray. Keep the normal action deadline while fighting.
-                    auto* Blocker=Cast<ANativeWadGuardian>(Contact.GetActor());
-                    if (Blocker && !Blocker->IsDefeated() && !Blocker->IsHidden()
-                        && (Blocker->GetEncounterProfile().MeleeDamage>0 || Blocker->GetEncounterProfile().BoltDamage>0)
-                        && FVector::DistSquared2D(Blocker->GetActorLocation(),Eye)<FMath::Square(112.))
-                    {
-                        if (DoorUseBlocker.Get()!=Blocker)
-                        {
-                            UE_LOG(LogTemp,Display,TEXT("L%d door %d use ray blocked by %s at %s HP %d, fighting in place."),
-                                CampaignRoute->Map,Step.Index,*Blocker->GetActorNameOrLabel(),
-                                *Blocker->GetActorLocation().ToCompactString(),Blocker->GetEncounterHealth());
-                            DoorUseBlocker=Blocker;
-                        }
-                        FightCampaignEncounter(Player,*Blocker,true);
-                        return false;
-                    }
-                    if (DoorUseBlocker.IsValid()) { ClearCampaignCombatMovement(Player); DoorUseBlocker.Reset(); }
+                    if (DefendingUseRay(Player,Eye,Step.Index,Contact)) { return false; }
                     ++CampaignOpenAttempts;
                     CampaignNextUseTime=UseAt+0.75;
                     for (const double Offset:{0.,-12.,12.,-24.,24.})
@@ -12346,10 +12372,11 @@ namespace
             if (CampaignStepTime < 0.0)
             {
                 CampaignStepTime = Now;
+                InteractionProgressAt=-1.;
+                InteractionBlocker.Reset();
                 if (Step.Action==ECampaignAction::OpenDoor)
                 {
                     CampaignOpenAttempts=0;
-                    DoorUseBlocker.Reset();
                     CampaignNextUseTime=Now+0.5;
                 }
                 if (bPaladinHealing)
@@ -12387,7 +12414,8 @@ namespace
             else if (!(CampaignRoute->Map == 60 && Step.Action == ECampaignAction::LavaWalk)
                 && Now - CampaignStepTime > (Step.Action == ECampaignAction::Rejuvenate
                 || Step.Action == ECampaignAction::FlightEnded || Step.Action == ECampaignAction::DefeatCreature
-                || Step.Action == ECampaignAction::Defeat ? 240.0 : 30.0))
+                || Step.Action == ECampaignAction::Defeat
+                || (InteractionProgressAt>=CampaignStepTime && Now-InteractionProgressAt<30.0) ? 240.0 : 30.0))
             {
                 if (Step.Action == ECampaignAction::Pickup)
                 {
