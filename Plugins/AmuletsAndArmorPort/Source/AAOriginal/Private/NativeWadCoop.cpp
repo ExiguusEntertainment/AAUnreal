@@ -31,6 +31,18 @@ namespace
         return Result;
     }
 
+    // Only this public world value belongs on the network travel URL.
+    // The rest of the character payload stays on the owner channel.
+    FString WorldClockOption(const FString& Map,const FString& PlayerOptions)
+    {
+        const FURL Values(nullptr,*(Map+TEXT("?")+PlayerOptions),TRAVEL_Absolute);
+        const TCHAR* Hour=Values.GetOption(TEXT("WadHour="),nullptr);
+        double Value=0.;
+        if (Hour && LexTryParseString(Value,Hour) && FMath::IsFinite(Value))
+        { return FString::Printf(TEXT("?WadHour=%.9f"),Value); }
+        return {};
+    }
+
     bool CanStart(ANativeWadPlayer& Player, const FString& Name, int32 ClassIndex, FString& Error)
     {
         if (Player.GetNetMode()!=NM_Standalone || !Player.IsLocallyControlled() || !Session(&Player))
@@ -187,7 +199,9 @@ bool NativeWadCoop::Host(ANativeWadPlayer& Player,const FString& Name,int32 Clas
     S->bLeaving=false;
     S->bConnecting=true;
     S->Error.Reset();
-    UGameplayStatics::OpenLevel(&Player,FName(*Map),true, TEXT("listen?WadCoop"));
+    FString Options=TEXT("listen?WadCoop");
+    if (Resume) { Options+=WorldClockOption(Map,Resume->PlayerOptions); }
+    UGameplayStatics::OpenLevel(&Player,FName(*Map),true,Options);
     return true;
 }
 
@@ -284,7 +298,13 @@ void ANativeWadPlayer::RememberCoopMember(bool bTravelling)
     Member.State=CaptureCoopState(true);
     Member.Position=GetActorLocation();
     Member.Rotation=GetControlRotation();
-    Member.NeedsTime=NeedsTime;
+    // As in OpenLevelBySoftObjectPtr, a new map starts a fresh needs
+    // interval. A save/reconnect on this map retains the partial interval.
+    Member.NeedsTime=bTravelling?0.:NeedsTime;
+    if (bTravelling)
+    {
+        UE_LOG(LogTemp,Display,TEXT("WAD COOP departing %s HP=%d XP=%d needs=%.3f"),*CharacterName,Health,Experience,NeedsTime);
+    }
     Member.Map=GetWorld()->GetOutermost()->GetName();
     Member.bTravelling=bTravelling;
 }
@@ -378,7 +398,8 @@ bool NativeWadCoop::Travel(ANativeWadPlayer& Player,const FString& Package)
         !Player.IsCoopParticipant() || !Package.StartsWith(TEXT("/Game/Maps/")) || !FPackageName::DoesPackageExist(Package)) { return false; }
     auto* World=Player.GetWorld();
     if (!World || !World->NextURL.IsEmpty()) { return false; }
-    if (!World->ServerTravel(Package+TEXT("?listen?WadCoop"),false)) { return false; }
+    const FString Hour=WorldClockOption(Package,S->Leader->CaptureCoopState(true).Options);
+    if (!World->ServerTravel(Package+TEXT("?listen?WadCoop")+Hour,false)) { return false; }
     if (Package==NativeWadTown::Package) { BeforeReturn(Player); }
     for (auto& Pair : S->Campaign->Members) { Pair.Value.bTravelling=false; }
     for (TActorIterator<ANativeWadPlayer> It(World); It; ++It) { It->RememberCoopMember(true); }
@@ -400,13 +421,16 @@ bool NativeWadCoop::WaitingForParty(const UWorld* World)
         for (const auto& Pair:S->Campaign->Members)
         { if (Pair.Value.bTravelling) { return true; } }
     }
-    S->Started=0.;
     if (S->PreviousDilation.IsSet())
     {
         World->GetWorldSettings()->SetTimeDilation(*S->PreviousDilation);
+        World->GetWorldSettings()->ForceNetUpdate();
+        if (FPlatformTime::Seconds()-S->Started>=15.)
+        { UE_LOG(LogTemp,Warning,TEXT("WAD COOP arrival timeout: continuing with connected members")); }
         S->PreviousDilation.Reset();
         if (S->Leader.IsValid()) { S->Leader->ShowInteractionMessage(TEXT("Adventure begins.")); }
         UE_LOG(LogTemp,Display,TEXT("WAD COOP party arrival barrier released at %.3f"),World->GetTimeSeconds());
     }
+    S->Started=0.;
     return false;
 }

@@ -15,6 +15,7 @@
 #include "Misc/App.h"
 #include "NativeWadSharedWorldReview.h"
 #include "NativeWadReview.h"
+#include "NativeWadLogicalCampaignViewport.h"
 #include "Misc/FileHelper.h"
 #include "Misc/PackageName.h"
 #include "Misc/Paths.h"
@@ -36,6 +37,7 @@ struct FWadCoopReview
     int32 EarnedReturns=0;
     TArray<int32> Itinerary;
     double NextRevive=0.;
+    double DepartureHour=-1.;
     double Began=0,NextLog=0;
     FVector Origin=FVector::ZeroVector;
     TWeakObjectPtr<ANativeWadPlayer> Last;
@@ -67,12 +69,21 @@ struct FWadCoopReview
     {
         if (!Seen(File)) { FFileHelper::SaveStringToFile(TEXT("ok"),*(Dir/File)); }
     }
+    FString Receipt(const ANativeWadPlayer& P) const
+    {
+        const auto* State=P.GetCoopState();
+        return FString::Printf(TEXT("%s class=%d xp=%d level=%d wallet=%lld bank=%lld items=%d inventory=%u pages=%d tier=%d notes=%s"),
+            *P.GetCharacterName(),P.GetCharacterClass(),P.GetExperience(),P.GetCharacterLevel(),State->Quest.GetWalletCopper(),
+            State->Quest.BankCopper,P.GetCarriedItems().Num(),P.InventoryOwnershipStamp(),State->JournalPages.Num(),
+            State->Quest.ShopTier,*State->PlayerNotes);
+    }
     void Finish(bool Success,const FString& Reason)
     {
         if (bDone) { return; }
         UE_LOG(LogTemp,Display,TEXT("WAD REVIEW %s %s maps=%d %s"),Success?TEXT("PASS"):TEXT("FAIL"),*Peer,Maps,*Reason);
         Signal(Success ? Peer+TEXT(".pass") : TEXT("failed"));
         bDone=true;
+        if (bHost && EarnThrough) { NativeWadLogicalCampaignViewport::Stop(); }
         FPlatformMisc::RequestExit(false);
     }
     void ObserveRoute(ANativeWadPlayer& P,ANativeWadPlayer* Guest,bool bTown,double Now)
@@ -130,6 +141,8 @@ struct FWadCoopReview
             if (bHost && (!Seen(TEXT("Guest.pass")) || (bThree && !Seen(TEXT("Scout.pass"))))) { return; }
             // Wait for real disconnects, not just the peer's final assertion.
             if (bHost && W->GetNumPlayerControllers()>1) { return; }
+            if (!bReload && !FFileHelper::SaveStringToFile(Receipt(P),*(Dir/(Peer+TEXT(".expected")))))
+            { Finish(false,TEXT("could not write hero receipt"));return; }
             Finish(true,TEXT("session complete"));
             return;
         }
@@ -186,6 +199,11 @@ struct FWadCoopReview
         {
             if (!Town || (bHost && !P.HasRestoredWadCheckpoint()) || (bGuest && Q.BankCopper!=400) || (!bGuest && Q.BankCopper!=0))
             { Finish(false,TEXT("saved party state mismatch")); return; }
+            FString Expected;
+            const FString Restored=Receipt(P);
+            if (!FFileHelper::LoadFileToString(Expected,*(FPaths::GetPath(Dir)/(Peer+TEXT(".expected")))) || Restored!=Expected)
+            { Finish(false,TEXT("cold reload mismatch ")+Restored);return; }
+            UE_LOG(LogTemp,Display,TEXT("WAD REVIEW restored %s"),*Restored);
             Signal(Peer+TEXT(".loaded"));
             if (bHost && Seen(TEXT("Guest.loaded")) && (!bThree || Seen(TEXT("Scout.loaded")))) { Signal(TEXT("done")); }
             return;
@@ -249,6 +267,13 @@ struct FWadCoopReview
             const FString At=TEXT("return-")+LexToString(Q.Selected);
             if (bGuest && Q.BankCopper!=400) { Finish(false,TEXT("bank changed"));return; }
             if (!bHost) { Signal(Peer+At); return; }
+            if (DepartureHour>=0.)
+            {
+                const double Arrival=FCString::Atod(W->URL.GetOption(TEXT("WadHour="),TEXT("-1")));
+                if (!FMath::IsNearlyEqual(DepartureHour,Arrival,.02)) { Finish(false,TEXT("town handoff clock mismatch"));return; }
+                UE_LOG(LogTemp,Display,TEXT("WAD REVIEW town clock %.6f to %.6f"),DepartureHour,Arrival);
+                DepartureHour=-1.;
+            }
             if (!Guest || !HUD || !Seen(TEXT("Guest")+At) || (bThree && !Seen(TEXT("Scout")+At))) { return; }
             if (Guest->GetCoopState()->Quest.GetWalletCopper()!=LastGold || Guest->Experience!=LastXP)
             { Finish(false,TEXT("missing or duplicate reward"));return; }
@@ -343,6 +368,7 @@ struct FWadCoopReview
             LastGold=Guest->GetCoopState()->Quest.GetWalletCopper()+100LL*Entry.Gold;
             LastXP=Guest->GetExperience()+Entry.Experience;
             if (Entry.QuestItem && !Guest->CollectItem(Entry.QuestItem)) { Finish(false,TEXT("quest fixture item"));return; }
+            DepartureHour=P.NativeLevel->HasDaySky()?P.NativeLevel->GetTimeOfDayHours():P.TravelHour.Get(-1.);
             if (!P.OpenWadTown()) { Finish(false,TEXT("town exit")); }
         }
     }

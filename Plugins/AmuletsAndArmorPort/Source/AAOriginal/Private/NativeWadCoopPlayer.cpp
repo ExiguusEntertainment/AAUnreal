@@ -15,6 +15,8 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/GameSession.h"
+#include "GameFramework/GameStateBase.h"
+#include "GameFramework/PlayerState.h"
 #include "GameFramework/WorldSettings.h"
 #include "GameFramework/GameModeBase.h"
 #include "Engine/GameInstance.h"
@@ -111,6 +113,7 @@ void ANativeWadPlayer::ClientCoopState_Implementation(const FWadCoopOwnerState& 
     {
         UE_LOG(LogTemp,Display,TEXT("WAD COOP owner ready %s class=%d items=%d"),*CharacterName,CharacterClass,CarriedItems.Num());
         GetGameInstance()->GetSubsystem<UNativeWadCoopSession>()->bConnecting=false;
+        GetCharacterMovement()->SetComponentTickEnabled(true);
     }
     bReceivedCoopState=true;
 }
@@ -178,7 +181,8 @@ void ANativeWadPlayer::RegisterCoopHero(const FString& Name,int32 ClassIndex,con
     else if (Entry)
     {
         ApplyCoopState(Entry->State,true);
-        NeedsTime=Entry->NeedsTime;
+        NeedsTime=Entry->Map==GetWorld()->GetOutermost()->GetName()?Entry->NeedsTime:0.;
+        UE_LOG(LogTemp,Display,TEXT("WAD COOP arriving %s HP=%d XP=%d needs=%.3f"),*Name,Health,Experience,NeedsTime);
         if (bHost)
         {
             if (NativeLevel.IsValid() && TravelHour.IsSet()) { NativeLevel->SetTimeOfDayHours(*TravelHour); }
@@ -282,6 +286,25 @@ void ANativeWadPlayer::TickCoop()
     const double Now=GetWorld()->GetTimeSeconds();
     if (HasAuthority())
     {
+        // UE schedules normal replication with the world's dilated game
+        // clock. A second connection can miss the first GameState update
+        // (including BeginPlay) and then wait for the whole arrival timeout.
+        // Refresh just the channels needed to initialize all local pawns.
+        if (S->Started>0. && IsLocallyControlled() && GFrameCounter%4==0)
+        {
+            auto* W=GetWorld();
+            if (auto* Shared=W->GetGameState()) { Shared->ForceNetUpdate(); }
+            W->GetWorldSettings()->ForceNetUpdate();
+            for (auto It=W->GetPlayerControllerIterator();It;++It)
+            {
+                if (auto* PC=It->Get())
+                {
+                    PC->ForceNetUpdate();
+                    if (auto* Info=PC->GetPlayerState<APlayerState>()) { Info->ForceNetUpdate(); }
+                    if (APawn* Pawn=PC->GetPawn()) { Pawn->ForceNetUpdate(); }
+                }
+            }
+        }
         if (!bCoopReady && GetController())
         {
             if (IsLocallyControlled() && S->Campaign) { RegisterCoopHero(S->Hero,S->HeroClass,{}); }
@@ -317,6 +340,7 @@ void ANativeWadPlayer::TickCoop()
     }
     else if (IsLocallyControlled() && !bSentHello && !S->Hero.IsEmpty())
     {
+        GetCharacterMovement()->SetComponentTickEnabled(false);
         bSentHello=true;
         ServerCoopJoin(S->Hero,S->HeroClass,S->ClientKey);
     }

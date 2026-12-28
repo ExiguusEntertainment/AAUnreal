@@ -37,4 +37,4 @@ Build `UnrealAAEditor Win64 Development` first. From the repository root, run on
 
 ## Acceptance
 
-Track implementation and test results in PLAN.md and LOG.md. These rules describe the target behavior. A successful connection or scripted map tour alone does not establish an earned campaign playthrough. Release acceptance also needs separate computers, real player input, visual and audio review, and installer verification.
+See the [multiplayer verification record](verification/2026-12-28-Networking.md), PLAN.md and LOG.md for tested coverage. These rules describe the target behavior. A successful connection or scripted map tour alone does not establish an earned campaign playthrough. Release acceptance also needs separate computers, real player input, visual and audio review, and installer verification.

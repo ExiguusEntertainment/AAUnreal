@@ -3,6 +3,7 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_-]{0,49}$')][string]$Name,
     [ValidateRange(1024,65000)][int]$Port=17777,
     [switch]$Three,
+    [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_-]{0,49}$')][string]$RestoreFrom,
     [switch]$Circuit,
     [ValidateRange(0,7)][int]$EarnThrough=0,
     [switch]$Impaired,
@@ -25,7 +26,19 @@ function Measure-CoopInputs {
 }
 $before=@(Measure-CoopInputs)
 $before | Set-Content -LiteralPath "$folder/inputs.txt"
+if ($RestoreFrom) {
+    # Restore into a new test directory. Preserve all earlier evidence.
+    $previous=Join-Path $root "Saved/NetworkReview/$RestoreFrom"
+    foreach ($peer in $profiles) {
+        $suffix=if ($EarnThrough) { "$peer/Loop13-Cooperative-ShippingRehearsal/Saved/SaveGames" } else { "$peer/Saved/SaveGames" }
+        $null=New-Item -ItemType Directory -Force -Path "$folder/$suffix"
+        Copy-Item -LiteralPath "$previous/$peer.expected" -Destination "$folder/$peer.expected"
+        Get-ChildItem -LiteralPath "$previous/$suffix" -File | Where-Object { $_.Name -match '^Wad(Coop_[A-Fa-f0-9]+\.sav|Peer_[A-Fa-f0-9_]+\.id)$' } |
+            ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination "$folder/$suffix" }
+    }
+}
 foreach ($reload in @($false,$true)) {
+    if ($RestoreFrom -and !$reload) { continue }
     $dir=$folder
     if ($reload) {
         $dir="$folder/Reload"
@@ -77,6 +90,11 @@ foreach ($reload in @($false,$true)) {
             if ($log -notmatch "WAD REVIEW PASS $peer maps=$maps " -or $log -match 'Fatal error:|Ensure condition failed|Assertion failed|LogNet: Error:|LogTemp: Error:') {
                 throw "Invalid $peer run. Inspect $dir/$peer.log"
             }
+            if ($Impaired -and $peer -ne 'Host' -and ($log -notmatch 'PktLoss set to 2' -or $log -notmatch 'PktLag set to 50')) {
+                throw "Missing packet simulation evidence for $peer"
+            }
+            if (!$reload -and $Three -and $peer -eq 'Scout' -and $log -notmatch 'WAD REVIEW rejected duplicate guest') { throw 'Duplicate name probe did not run' }
+            if ($log -match 'WAD COOP arrival timeout:') { throw "One or more arrivals timed out in $dir/$peer.log" }
             Write-Host "$peer passed $maps maps"
         }
     }
@@ -89,6 +107,7 @@ foreach ($reload in @($false,$true)) {
 }
 $after=@(Measure-CoopInputs)
 if (($before -join ',') -ne ($after -join ',')) { throw 'Source or modules changed during verification.' }
-[pscustomobject]@{name=$Name;peers=$profiles;reload=$true;circuit=$Circuit.IsPresent;earnedQuests=$EarnThrough;impaired=$Impaired.IsPresent;verified=$true;utc=[datetime]::UtcNow.ToString('o')} |
+[pscustomobject]@{name=$Name;peers=$profiles;reload=$true;circuit=$Circuit.IsPresent;earnedQuests=$(if($RestoreFrom){0}else{$EarnThrough});restoredFrom=$RestoreFrom;impaired=$Impaired.IsPresent;verified=$true;utc=[datetime]::UtcNow.ToString('o')} |
     ConvertTo-Json | Set-Content -LiteralPath "$folder/result.json"
-Write-Host "Verified session and cold restart in $folder"
+if ($RestoreFrom) { Write-Host "Verified cold restart from $RestoreFrom in $folder" }
+else { Write-Host "Verified session and cold restart in $folder" }
