@@ -1,5 +1,6 @@
 #include "NativeWadPlayer.h"
 #include "NativeWadCoop.h"
+#include "NativeWadOnline.h"
 #include "NativeWadCheckpoint.h"
 #include "NativeWadTown.h"
 #include "NativeWadHudData.h"
@@ -137,6 +138,8 @@ void ANativeWadPlayer::ServerCoopJoin_Implementation(const FString& Name,int32 C
     if (IsLocallyControlled() || bCoopReady || !GetController() || bSentHello) { return; }
     bSentHello=true;
     auto* S=GetGameInstance()->GetSubsystem<UNativeWadCoopSession>();
+    if (S->Online && !NativeWadOnline::MemberKey(*S,*this,Key))
+    { ClientCoopReject(TEXT("Join this party through the Epic game list.")); return; }
     if (!S->Campaign || !S->Leader.IsValid() || S->bDeparting || !NativeWadCoop::ValidateName(Name) ||
         !Key.IsValid() || ClassIndex<0 || ClassIndex>=UE_ARRAY_COUNT(NativeWadRules::CharacterClasses))
     { ClientCoopReject(TEXT("Host unavailable or invalid character.")); return; }

@@ -40,6 +40,8 @@ To try both sides on this development PC, run [RunLocalCoop.bat](RunLocalCoop.ba
 
 For profile locations, ownership rules, test coverage and limitations see [cooperative play](docs/CooperativePlay.md).
 
+For the optional **Epic Online Services development build**, follow [Epic setup and live testing](docs/EpicOnline.md) before using [RunOnlineCoop.bat](RunOnlineCoop.bat). The host advertises a four-player game and guests can browse by hero name. This path requires a private Epic product and a separate live test. The standard launchers keep using direct connections.
+
 ## Repository layout
 
 | Path | Contents |

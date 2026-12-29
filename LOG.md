@@ -2513,3 +2513,13 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-28 - Networking - Applied the user's testing priorities and a 15-minute cap per automated playing issue. FullCampaign23 reached L12 point 103 after five earned returns, then the Priest died fighting Exiguus. Stopped the optional fresh run during recovery to release the machine for native tests. No combat tuning. Added a trusted-LAN launch helper and a two-person playtest guide. Verified both launchers in check mode and checked 12 IPv4 cases. No firewall, router or external connection changes.
 
 2026-12-28 - Networking - Final Network23Full regression passed 478/478 including the stair checks, with all 476 inputs verified. No optional campaign retry scheduled. The next high-value check is a human LAN session with a guest leading interactions.
+
+2026-12-29 - Networking - Implemented opt-in Epic sign-in, four-player lobby listing, join and EOS transport in the development launcher. Started the Editor build. Verified the existing launch checks and refusal to launch online without a local Epic profile. Portal access is currently unavailable, so a new development product and live tests remain pending.
+
+2026-12-29 - Networking - Win64 Development Editor built. Epic02Focus passed all six selected tests in 179.82 seconds, including the offline game list, lobby filters, Unreal travel URL parsing and direct-IP roster. Five isolated launcher preflight cases passed. Epic02Full is checking 481 tests with live Epic access disabled.
+
+2026-12-29 - Networking - Epic02Full passed 481/481 in 191.33 seconds. EpicLAN02 passed L30 and a two-player cold restart under impairment. EpicFour02 reached four players and awarded one contested item, then timed out waiting for L30's next action. The review now measures the walk from the first deliberate input and records server observations. Rebuilt Epic03 for the four-player retry.
+
+2026-12-29 - Networking - EpicFour03 and EpicLAN03 both passed with 50 ms guest lag, 2% loss and independent cold restarts. Epic03Full passed 481/481 in 156.28 seconds. Win64 Shipping compilation is in progress. Live online testing still needs an authorized browser connection to create the Epic product.
+
+2026-12-29 - Networking - UnrealAA Win64 Shipping compiled and linked in 381.22 seconds. The online launcher targets the development Editor game. No online installer or production deployment was created. Epic sign-in, discovery and relay checks are still pending.

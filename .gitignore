@@ -57,3 +57,6 @@ __pycache__/
 # duplicate source snapshots, binaries, profiles, or Unreal cache files.
 # Previously tracked evidence is retained; this rule affects new files.
 /ReviewArtifacts/
+
+# Development-only Epic client configuration (local to this checkout)
+/Config/Custom/AAOnline/

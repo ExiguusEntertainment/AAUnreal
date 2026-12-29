@@ -38,7 +38,9 @@ Limit work on each automated playing problem to **15 minutes total**, including 
 
 - [ ] Play with two people on separate PCs and capture each player's observations. Prioritize actual input, readability, responsiveness, interaction conflicts, reconnects and saving. Use the [LAN review guide](docs/CooperativePlay.md#two-person-playtest).
 - [ ] Make joining easier. Check address entry and failure messages with real users. Investigate LAN discovery and reconnect behavior when the host's address changes.
-- [ ] Evaluate NAT traversal and a relay fallback for Internet games, including session invitations, host consent, connection authentication and protection of reconnect credentials. Direct trusted-LAN connections are the current scope. No automatic router or firewall changes.
+- [x] Add the optional [Epic development launcher](docs/EpicOnline.md), account login, listing and joining open four-person games, EOS socket transport and separate account-bound host saves. Keep the normal launchers independent of Epic.
+- [ ] Create the new Amulets & Armor development product in the Epic Developer Portal, configure the untrusted client, private deployment and Basic Profile access, and verify login on two accounts.
+- [ ] Run the [live EOS checks](docs/EpicOnline.md#live-acceptance-check) across two networks. Confirm membership, reconnect after changing address, save ownership, direct connectivity, relay fallback and lobby cleanup. Inspect host consent and invitation options before wider testing. No automatic router or firewall changes.
 - [ ] Measure host and guest frame time, peak network traffic, corrections and map arrival delays in a populated dungeon with two and four players. Recheck under latency and loss before optimizing.
 - [ ] Track fidelity and gameplay issues from both viewpoints, especially effects, sound, sprites, interface updates and transitions. Add focused regressions for confirmed defects.
 

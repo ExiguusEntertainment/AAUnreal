@@ -1,6 +1,10 @@
 # Cooperative play on the Networking branch
 
-## Session rules
+## Choose a connection
+
+The standard launchers use direct IP. The optional [Epic Online Services development launcher](EpicOnline.md) replaces address entry with a list of open games. Epic sign-in, discovery and relay use still require live verification. The same host authority and party rules apply to both.
+
+## Direct LAN setup
 
 One player runs the listen server and plays the leader. Up to three guests join by IPv4 address and optional port (default UDP 7777). Use matching builds on a trusted network. Direct connections provide no account service, encryption, public matchmaking, NAT traversal or host migration. The game never changes firewall rules.
 
@@ -13,7 +17,7 @@ At character selection choose **Host** (Alt+H) or **Join** (Alt+J). Pick a name 
 - Ground items belong to the world until the server grants one claim. To transfer an item, drop it for the other player. Anyone in reach can claim a dropped item. Party members do not block interactions with switches, doors or pickups. Walls and enemies can still block them. There is no protected trade window.
 - An active player taking an exit moves the entire party. The party shares its quest, maps, world changes and unlocked shop tier. At a dungeon entrance, the server holds encounters, moving sectors and needs for up to 15 seconds while travelling members reconnect. A connected party member can supply the quest item. Consume it once unless the quest says to keep it. A successful return grants the listed gold and experience once per participating hero. Each returning player can page through and close their own Town Hall result. Offline characters do not earn rewards from later outings.
 
-### Saves and reconnects
+### LAN saves and reconnects
 
 The leader's name identifies the host's separate `WadCoop_*.sav` campaign. Hosting again with that name resumes it. Use another name to start fresh. F5 on safe ground saves the shared world and characters together. The guest cannot rewind the host or overwrite solo slots.
 

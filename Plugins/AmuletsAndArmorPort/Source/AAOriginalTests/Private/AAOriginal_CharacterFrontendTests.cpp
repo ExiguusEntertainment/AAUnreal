@@ -10,6 +10,7 @@
 #include "../../AAOriginal/Private/NativeWadCharacters.h"
 #include "../../AAOriginal/Private/NativeWadCheckpoint.h"
 #include "../../AAOriginal/Private/NativeWadTown.h"
+#include "../../AAOriginal/Private/NativeWadOnline.h"
 
 namespace WadCharacterFrontendTests
 {
@@ -45,6 +46,58 @@ namespace WadCharacterFrontendTests
         bool Valid()const{return World&&Player&&HUD;}
         void Type(const TCHAR* Text)const{for(;*Text;++Text){HUD->CharacterChar(*Text);}}
     };
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FWadOnlineRoster,"AAOriginal.WAD.Network.Epic.Roster",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FWadOnlineRoster::RunTest(const FString&)
+{
+    using namespace NativeWadOnline;
+    NativeWadCharacters::FScopedTestStorage Storage;
+    FTestBrowser Browser;
+    TGuardValue<FTestBrowser*> Guard(TestBrowser,&Browser);
+    WadCharacterFrontendTests::FFixture F;
+    if (!F.Valid()) { return false; }
+    auto Key = [&](FKey K, bool bAlt=false) { F.HUD->CharacterKey(K,bAlt); };
+    auto Page = [&]() { return F.HUD->GetCharacterFrontendPage(); };
+    Key(EKeys::H,true);
+    F.Type(TEXT("Leader"));
+    Key(EKeys::Enter);
+    TestEqual(TEXT("Missing profile prevents hosting"),Page(),FString(TEXT("ConnectionError")));
+    Key(EKeys::Escape);
+    Key(EKeys::Escape);
+    Key(EKeys::J,true);
+    F.Type(TEXT("Guest"));
+    Key(EKeys::Tab);
+    F.Type(TEXT(" Two"));
+    TestEqual(TEXT("Online Join keeps the name field"),F.HUD->GetCharacterDraftName(),FString(TEXT("Guest Two")));
+    TestTrue(TEXT("No host address needed"),F.HUD->GetCoopDraftAddress().IsEmpty());
+    Key(EKeys::Enter);
+    TestEqual(TEXT("Missing profile prevents joining"),Page(),FString(TEXT("ConnectionError")));
+    Key(EKeys::Escape);
+    Browser.bConfigured=true;
+    Key(EKeys::Enter);
+    Key(EKeys::Enter);
+    TestEqual(TEXT("Empty results cannot join"),Browser.Selection,INDEX_NONE);
+    for (int32 I=0;I<10;++I) { Browser.Rows.Add(FString::Printf(TEXT("Host %d"),I)); }
+    Key(EKeys::F5);
+    TestEqual(TEXT("Refresh after an empty result"),Browser.Searches,2);
+    Key(EKeys::PageDown);
+    Key(EKeys::Down);
+    Key(EKeys::Down);
+    Key(EKeys::Enter);
+    TestEqual(TEXT("Selection clamps on the last partial page"),Browser.Selection,9);
+    Key(EKeys::PageUp);
+    Key(EKeys::Enter);
+    TestEqual(TEXT("Selection returns to the first page"),Browser.Selection,1);
+    Key(EKeys::R);
+    Key(EKeys::Enter);
+    TestEqual(TEXT("Refresh resets selection"),Browser.Selection,0);
+    Key(EKeys::Escape);
+    TestEqual(TEXT("Back restores draft"),Page(),FString(TEXT("Join")));
+    TestEqual(TEXT("Guest name retained"),F.HUD->GetCharacterDraftName(),FString(TEXT("Guest Two")));
+    TestTrue(TEXT("No live connection queued"),GEngine->GetWorldContextFromWorldChecked(F.World).TravelURL.IsEmpty());
+    return true;
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAAOriginalCharacterFrontendCoop,"AAOriginal.WAD.Gameplay.CharacterFrontendCoop",

@@ -55,7 +55,7 @@ struct FWadCoopReview
     double NextRevive=0.;
     double DepartureHour=-1.;
     double Began=0,NextLog=0;
-    FVector Origin=FVector::ZeroVector;
+    TOptional<FVector> MoveOrigin;
     TWeakObjectPtr<ANativeWadPlayer> Last;
     FWadCoopReview()
     {
@@ -247,7 +247,7 @@ struct FWadCoopReview
             Began=Now;
             NextLog=0;
             Stage=W->RemovePIEPrefix(W->GetMapName());
-            Origin=P.GetActorLocation();
+            MoveOrigin.Reset();
         }
         const double Age=Now-Began;
         const bool Town=Stage==TEXT("WadTown");
@@ -277,6 +277,12 @@ struct FWadCoopReview
         {
             UE_LOG(LogTemp,Display,TEXT("WAD REVIEW %s %s mode=%d ready=%d owner=%d count=%d quest=%d wallet=%lld bank=%lld age=%.1f %s"),
                 *Peer,*Stage,int32(P.GetNetMode()),P.bCoopReady,P.bReceivedCoopState,Count,Q.Active,Q.GetWalletCopper(),Q.BankCopper,Age,*S->Error);
+            if (bHost && Guest && !Town && !EarnThrough && Maps==0)
+            {
+                UE_LOG(LogTemp,Display,TEXT("WAD REVIEW host sees guest displacement %.1f, attack %d, arrivals %d"),
+                    FVector::Dist2D(Guest->GetActorLocation(),Guest->ReviveTransform.GetLocation()),
+                    Guest->NextMeleeTime>0,AllGuests(LexToString(Q.Active)+TEXT("-")+Stage));
+            }
             NextLog=Now+(EarnThrough?30.:5.);
         }
         if (P.GetNetMode()==NM_Standalone)
@@ -533,8 +539,11 @@ struct FWadCoopReview
             if (Guests.Num()==3 && !CheckClaim(P)) { return; }
             if (bGuest && !bMoved)
             {
+                // Late joins and initial spawn corrections can move the pawn before
+                // its first input. Measure only the deliberate walk after arrival.
+                if (!MoveOrigin) { MoveOrigin=P.GetActorLocation(); }
                 P.AddMovementInput(P.GetActorForwardVector(),1.f);
-                if (FVector::Dist2D(P.GetActorLocation(),Origin)<(bRendered||bDungeon?125.:7.)) { return; }
+                if (FVector::Dist2D(P.GetActorLocation(),MoveOrigin.GetValue())<(bRendered||bDungeon?125.:25.)) { return; }
                 P.UseReadyHand();
                 P.Use();
                 bMoved=true;

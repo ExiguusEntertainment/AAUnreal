@@ -1,5 +1,6 @@
 #include "NativeWadCoop.h"
 #include "NativeWadPlayer.h"
+#include "NativeWadOnline.h"
 #include "NativeWadTown.h"
 #include "NativeWadCheckpoint.h"
 #include "NativeWadPersistenceRetry.h"
@@ -102,6 +103,7 @@ void UNativeWadCoopSession::Initialize(FSubsystemCollectionBase& Collection)
 void UNativeWadCoopSession::Deinitialize()
 {
     bLeaving=true;
+    NativeWadOnline::Close(*this);
     if (GEngine)
     {
         GEngine->OnNetworkFailure().RemoveAll(this);
@@ -141,8 +143,14 @@ void UNativeWadCoopSession::Failure(UWorld* World,UNetDriver* Driver,ENetworkFai
     if (World && World->GetGameInstance()!=GetGameInstance()) { return; }
     if (bLeaving || (Driver && Driver->IsServer() && Type!=ENetworkFailure::NetDriverListenFailure)) { return; }
     if (!bConnecting && Hero.IsEmpty()) { return; }
-    if (Error.IsEmpty()) { Error=bConnecting ? TEXT("Could not connect. Check the host address and port.") : TEXT("Connection to the host was lost."); }
+    if (Error.IsEmpty())
+    {
+        if (!bConnecting) { Error=TEXT("Connection to the host was lost."); }
+        else if (Online) { Error=TEXT("Epic connection failed. Check your network and refresh the game list."); }
+        else { Error=TEXT("Could not connect. Check the host address and port."); }
+    }
     UE_LOG(LogTemp, Warning, TEXT("WAD network failure %d: %s"),int32(Type),*Detail);
+    NativeWadOnline::Close(*this);
     ClearLocal();
     Hero.Reset();
 }
@@ -152,6 +160,7 @@ void UNativeWadCoopSession::TravelFailure(UWorld* World,ETravelFailure::Type Typ
     if (World && World->GetGameInstance()!=GetGameInstance()) { return; }
     if (!bLeaving && (bConnecting || !Hero.IsEmpty()))
     {
+        NativeWadOnline::Close(*this);
         Error=TEXT("Could not load the cooperative map.");
         UE_LOG(LogTemp, Warning, TEXT("WAD network travel failed %d: %s"),int32(Type),*Detail);
         bConnecting=bDeparting=false;
@@ -171,7 +180,10 @@ bool NativeWadCoop::Host(ANativeWadPlayer& Player,const FString& Name,int32 Clas
 {
     if (!CanStart(Player,Name,ClassIndex,Error)) { return false; }
     auto* S=Session(&Player);
-    const FString Slot=TEXT("WadCoop_")+NameKey(Name);
+    const FString OnlineOwner=NativeWadOnline::Owner(*S);
+    if (S->Online && OnlineOwner.IsEmpty()) { Error=TEXT("Epic host identity unavailable."); return false; }
+    const FString Slot=OnlineOwner.IsEmpty() ? TEXT("WadCoop_")+NameKey(Name)
+        : TEXT("WadOnline_")+OnlineOwner+TEXT("_")+NameKey(Name);
     FString Map=NativeWadTown::Package;
     UNativeWadCoopSave* Campaign=nullptr;
     UNativeWadCheckpoint* Resume=nullptr;
@@ -200,6 +212,7 @@ bool NativeWadCoop::Host(ANativeWadPlayer& Player,const FString& Name,int32 Clas
     S->bConnecting=true;
     S->Error.Reset();
     FString Options=TEXT("listen?WadCoop");
+    if (!S->Online) { Options+=TEXT("?bUseIPSockets"); }
     if (Resume) { Options+=WorldClockOption(Map,Resume->PlayerOptions); }
     UGameplayStatics::OpenLevel(&Player,FName(*Map),true,Options);
     return true;
@@ -241,6 +254,25 @@ bool NativeWadCoop::Join(ANativeWadPlayer& Player,const FString& Address,const F
     return true;
 }
 
+bool NativeWadCoop::JoinOnline(ANativeWadPlayer& Player,const FString& Route,const FString& Name,int32 ClassIndex,FString& Error)
+{
+    if (!CanStart(Player,Name,ClassIndex,Error)) { return false; }
+    auto* S=Session(&Player);
+    auto* PC=Player.GetController<APlayerController>();
+    if (!PC || !S->Online || NativeWadOnline::RouteUser(Route).IsEmpty())
+    { Error=TEXT("No valid Epic connection for this party."); return false; }
+    S->ClearLocal();
+    S->Hero=Name;
+    S->HeroClass=ClassIndex;
+    // The host derives the character owner from the authenticated EOS socket.
+    S->ClientKey.Invalidate();
+    S->bConnecting=true;
+    S->bLeaving=false;
+    S->Error.Reset();
+    PC->ClientTravel(Route,TRAVEL_Absolute);
+    return true;
+}
+
 void NativeWadCoop::Leave(ANativeWadPlayer& Player)
 {
     auto* S=Session(&Player);
@@ -248,6 +280,7 @@ void NativeWadCoop::Leave(ANativeWadPlayer& Player)
     if (Player.GetNetMode()==NM_ListenServer && !Save(Player))
     { Player.ShowInteractionMessage(TEXT("Cannot save here. Try again on safe ground.")); return; }
     S->bLeaving=true;
+    NativeWadOnline::Close(*S);
     S->ClearLocal();
     S->Hero.Reset();
     UGameplayStatics::OpenLevel(&Player,FName(NativeWadTown::Package),true,TEXT("WadSkipTitle"));
@@ -399,7 +432,8 @@ bool NativeWadCoop::Travel(ANativeWadPlayer& Player,const FString& Package)
     auto* World=Player.GetWorld();
     if (!World || !World->NextURL.IsEmpty()) { return false; }
     const FString Hour=WorldClockOption(Package,S->Leader->CaptureCoopState(true).Options);
-    if (!World->ServerTravel(Package+TEXT("?listen?WadCoop")+Hour,false)) { return false; }
+    const FString Transport=S->Online ? TEXT("") : TEXT("?bUseIPSockets");
+    if (!World->ServerTravel(Package+TEXT("?listen?WadCoop")+Transport+Hour,false)) { return false; }
     if (Package==NativeWadTown::Package) { BeforeReturn(Player); }
     for (auto& Pair : S->Campaign->Members) { Pair.Value.bTravelling=false; }
     for (TActorIterator<ANativeWadPlayer> It(World); It; ++It) { It->RememberCoopMember(true); }

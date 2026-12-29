@@ -16,6 +16,7 @@
 #include "NativeWadCharacters.h"
 #include "NativeWadCharacterMiniature.h"
 #include "NativeWadCoop.h"
+#include "NativeWadOnline.h"
 #include "NativeWadInterface.h"
 #include "NativeWadRules.h"
 #include "UObject/StrongObjectPtr.h"
@@ -67,6 +68,14 @@ namespace WadCharacterFrontend
     constexpr FCaption StartHost{TEXT("CoopStart"), TEXT("Host game"), 133, 182, 114};
     constexpr FCaption StartJoin{TEXT("CoopConnect"), TEXT("Join game"), 133, 182, 114};
     const FCaption& CoopSubmit(EPage Page) { return Page == EPage::Join ? StartJoin : StartHost; }
+    constexpr FCaption FindOnline{TEXT("FindOnline"),TEXT("Find games"),133,182,114};
+    constexpr FCaption PublicHost{TEXT("PublicHost"),TEXT("Host online"),133,182,114};
+    constexpr FCaption RefreshGames{TEXT("RefreshGames"),TEXT("Refresh"),46,158,70};
+    constexpr FCaption JoinOnline{TEXT("JoinOnline"),TEXT("Join"),125,158,70};
+    constexpr FCaption BackOnline{TEXT("BackOnline"),TEXT("Back"),204,158,70};
+    constexpr FCaption Earlier{TEXT("EarlierGames"),TEXT("<"),48,33,18};
+    constexpr FCaption Later{TEXT("LaterGames"),TEXT(">"),254,33,18};
+    constexpr int32 GamesPerPage=8;
     constexpr FCaption AbortConnect{TEXT("CoopAbort"), TEXT("Cancel"), 130, 108, 60};
     constexpr FCaption DismissError{TEXT("CoopDismiss"), TEXT("OK"), 130, 114, 60};
 
@@ -221,6 +230,7 @@ public:
     FString Name,Password,OldPassword,Value,Message;
     FString Address;
     bool bEditAddress = false;
+    int32 SelectedGame=0;
     TOptional<NativeWadInterface::FTitle> Title;
 
     bool DismissTitle()
@@ -296,14 +306,16 @@ public:
                 TEXT("Use up to 29 letters, digits, spaces, hyphens, underscores or apostrophes for your name."),Page);
             return;
         }
-        if(bJoin&&!NativeWadCoop::ValidateAddress(Server))
+        const bool bOnline=NativeWadOnline::Enabled();
+        if(bJoin&&!bOnline&&!NativeWadCoop::ValidateAddress(Server))
         {
             SetAddressFocus(true);
             ConnectionError(TEXT("Enter the host's IPv4 address or localhost. Add a port if needed, as in 192.168.1.8:7777."),Page);
             return;
         }
         FString Error;
-        const bool bStarted=bJoin
+        SelectedGame=0;
+        const bool bStarted=bOnline ? NativeWadOnline::Begin(Player,!bJoin,Hero,Class,Error) : bJoin
             ?NativeWadCoop::Join(Player,Server,Hero,Class,Error)
             :NativeWadCoop::Host(Player,Hero,Class,Error);
         if(!bStarted){ConnectionError(MoveTemp(Error),Page);return;}
@@ -375,6 +387,12 @@ public:
         if(Page==EPage::Leave){Page=EPage::Closed;return;}
         if(Page==EPage::Connecting)
         {
+            if (NativeWadOnline::Games(HUD) || !NativeWadOnline::Status(HUD).IsEmpty())
+            {
+                NativeWadOnline::Cancel(HUD);
+                Page=ReturnPage;
+                return;
+            }
             Page=EPage::Closed;
             if(auto* Player=Cast<ANativeWadPlayer>(HUD.GetOwningPawn())){NativeWadCoop::Leave(*Player);}
             return;
@@ -412,9 +430,29 @@ public:
             else if(K==EKeys::N||K==EKeys::Escape){Cancel(HUD);}
             return;
         }
+        if (Page==EPage::Connecting)
+        {
+            if (K==EKeys::Escape) { Cancel(HUD);return; }
+            if (const auto* Games=NativeWadOnline::Games(HUD))
+            {
+                if (K==EKeys::F5 || K==EKeys::R)
+                {
+                    Cancel(HUD);
+                    Confirm(HUD);
+                }
+                else if (Games->Num()>0)
+                {
+                    if (K==EKeys::Enter) { NativeWadOnline::Choose(HUD,SelectedGame);return; }
+                    const int32 Delta=K==EKeys::Up?-1:K==EKeys::Down?1:K==EKeys::PageUp?
+                        -WadCharacterFrontend::GamesPerPage:K==EKeys::PageDown?WadCharacterFrontend::GamesPerPage:0;
+                    SelectedGame=FMath::Clamp(SelectedGame+Delta,0,Games->Num()-1);
+                }
+            }
+            return;
+        }
         if(WadCharacterFrontend::IsCoopSetup(Page))
         {
-            if(Page==EPage::Join&&(K==EKeys::Tab||(K==EKeys::Enter&&!bEditAddress&&Address.IsEmpty()&&!Name.IsEmpty())))
+            if(Page==EPage::Join&&!NativeWadOnline::Enabled()&&(K==EKeys::Tab||(K==EKeys::Enter&&!bEditAddress&&Address.IsEmpty()&&!Name.IsEmpty())))
             {
                 SetAddressFocus(!bEditAddress);
                 return;
@@ -461,6 +499,23 @@ public:
         using namespace WadCharacterFrontend;
         const auto Hit=[&](FButton B)
         {const auto* T=Data.Pictures.FindRef(B.Picture).Get();return T&&FBox2D(FVector2D(B.X,B.Y),FVector2D(B.X,B.Y)+PictureSize(*T)).IsInside(P);};
+        if (Page==EPage::Connecting)
+        {
+            if (const auto* Games=NativeWadOnline::Games(HUD))
+            {
+                if (BackOnline.Contains(P)) { Cancel(HUD); }
+                else if (RefreshGames.Contains(P)) { Key(HUD,EKeys::R,false); }
+                else if (JoinOnline.Contains(P)) { Key(HUD,EKeys::Enter,false); }
+                else if (Earlier.Contains(P)) { Key(HUD,EKeys::PageUp,false); }
+                else if (Later.Contains(P)) { Key(HUD,EKeys::PageDown,false); }
+                else if (P.X>=47 && P.X<273 && P.Y>=50 && P.Y<50+GamesPerPage*12)
+                {
+                    const int32 Index=SelectedGame/GamesPerPage*GamesPerPage+int32((P.Y-50)/12);
+                    if (Games->IsValidIndex(Index)) { SelectedGame=Index; }
+                }
+                return true;
+            }
+        }
         if(Page==EPage::Roster)
         {
             if(FBox2D({162,4},{315,48}).IsInside(P)){Slot=FMath::Clamp(int32((P.Y-4)/FMath::Max(1,Data.Medium.Height)),0,4);}
@@ -476,7 +531,7 @@ public:
             else if(IsCoopSetup(Page)?CoopSubmit(Page).Contains(P):Hit(Accept)){Confirm(HUD);}
             else if(Hit(CreationCancel)){this->Cancel(HUD);}
             else if(FBox2D({138,19},{306,29}).IsInside(P)){SetAddressFocus(false);}
-            else if(Page==EPage::Join&&FBox2D({142,60},{302,71}).IsInside(P)){SetAddressFocus(true);}
+            else if(Page==EPage::Join&&!NativeWadOnline::Enabled()&&FBox2D({142,60},{302,71}).IsInside(P)){SetAddressFocus(true);}
         }
         else if(Page==EPage::Connecting){if(AbortConnect.Contains(P)){this->Cancel(HUD);}}
         else if(Page==EPage::ConnectionError){if(DismissError.Contains(P)){Confirm(HUD);}}
@@ -539,8 +594,29 @@ public:
             S.Rect({0,0},{320,200},FLinearColor(0,0,0,0.6f));
             if(Page==EPage::Connecting)
             {
+                if (const auto* Games=NativeWadOnline::Games(HUD))
+                {
+                    S.Box(40,25,279,175);
+                    const int32 First=SelectedGame/GamesPerPage*GamesPerPage;
+                    const int32 Pages=FMath::Max(1,FMath::DivideAndRoundUp(Games->Num(),GamesPerPage));
+                    S.Text(FString::Printf(TEXT("Online games   %d/%d"),First/GamesPerPage+1,Pages),Data.Medium,68,34,184,1,true,209);
+                    if (First>0) { S.Caption(Earlier); }
+                    if (First+GamesPerPage<Games->Num()) { S.Caption(Later); }
+                    if (Games->IsEmpty()) { S.Text(TEXT("No open games found.\nTry Refresh when a host is ready."),Data.Medium,48,80,224,3,true); }
+                    for (int32 I=First;I<Games->Num()&&I<First+GamesPerPage;++I)
+                    {
+                        const int32 Y=50+(I-First)*12;
+                        S.Box(47,Y,272,Y+10,I==SelectedGame);
+                        S.Text((I==SelectedGame?FString(TEXT("> ")):FString(TEXT("  ")))+(*Games)[I],Data.Medium,49,Y+1,222,1,false,I==SelectedGame?209:210);
+                    }
+                    S.Caption(RefreshGames);
+                    if (!Games->IsEmpty()) { S.Caption(JoinOnline); }
+                    S.Caption(BackOnline);
+                    return;
+                }
                 S.Box(38,79,281,122);
-                S.Text(ReturnPage==EPage::Host?TEXT("Starting co-op game..."):TEXT("Connecting to host..."),
+                const FString Info=NativeWadOnline::Status(HUD);
+                S.Text(!Info.IsEmpty()?Info:ReturnPage==EPage::Host?TEXT("Starting co-op game..."):TEXT("Connecting to host..."),
                     Data.Medium,44,90,232,1,true);
                 S.Caption(AbortConnect);
             }
@@ -577,11 +653,18 @@ public:
             if(IsCoopSetup(Base))
             {
                 const bool bJoin=Base==EPage::Join;
-                S.Caption(CoopSubmit(Base));
+                const bool bOnline=NativeWadOnline::Enabled();
+                S.Caption(bOnline?(bJoin?FindOnline:PublicHost):CoopSubmit(Base));
                 Edit(Name,138,19,167,!bEditAddress);
                 S.Box(138,34,305,116);
                 S.Text(bJoin?TEXT("Join a co-op game"):TEXT("Host a co-op game"),Data.Medium,141,38,162,1,true,209);
-                if(bJoin)
+                if (bOnline)
+                {
+                    S.Text(TEXT("Epic Online Services"),Data.Medium,141,52,162,1,true,209);
+                    S.Text(bJoin?TEXT("Sign in to see open games.\nNo IP address needed."):
+                        TEXT("Your hero name will be\nvisible in the game list.\nReuse it to resume."),Data.Medium,141,67,162,4,true);
+                }
+                else if(bJoin)
                 {
                     S.Text(TEXT("Host address"),Data.Medium,142,50,160,1,true);
                     Edit(Address,142,60,159,bEditAddress);

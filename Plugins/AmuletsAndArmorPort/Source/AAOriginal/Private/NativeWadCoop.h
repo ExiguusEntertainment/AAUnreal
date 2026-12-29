@@ -18,6 +18,7 @@ namespace NativeWadCoop
     AAORIGINAL_API bool ValidateAddress(const FString& Address);
     AAORIGINAL_API bool Host(ANativeWadPlayer& Player, const FString& Name, int32 ClassIndex, FString& Error);
     AAORIGINAL_API bool Join(ANativeWadPlayer& Player, const FString& Address, const FString& Name, int32 ClassIndex, FString& Error);
+    bool JoinOnline(ANativeWadPlayer& Player,const FString& Route,const FString& Name,int32 ClassIndex,FString& Error);
     AAORIGINAL_API void Leave(ANativeWadPlayer& Player);
     AAORIGINAL_API FString LastError(const UObject* Context);
     AAORIGINAL_API UNativeWadTravelState* State(const ANativeWadPlayer& Player);
@@ -71,6 +72,7 @@ public:
     void TravelFailure(UWorld* World, ETravelFailure::Type Type, const FString& Detail);
     UPROPERTY(Transient) TObjectPtr<UNativeWadCoopSave> Campaign;
     UPROPERTY(Transient) TObjectPtr<UNativeWadCheckpoint> Resume;
+    TSharedPtr<struct FWadOnlineParty> Online;
     FString Hero, Error, Slot;
     FGuid ClientKey;
     int32 HeroClass = 0;

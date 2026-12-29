@@ -1,3 +1,5 @@
+[CmdletBinding()]
+param([switch]$Online,[switch]$Check)
 $ErrorActionPreference = 'Stop'
 
 $projectDir = Split-Path -Parent $PSScriptRoot
@@ -9,6 +11,19 @@ $saved = Join-Path $projectDir 'Saved'
 $zenData = Join-Path $saved 'ZenReviewCacheAsio'
 $shaderDir = Join-Path $saved 'ShaderWorkingDir'
 $logDir = Join-Path $saved 'Logs'
+
+$onlineFlags=@()
+if ($Online) {
+    & (Join-Path $PSScriptRoot 'setup_online_coop.ps1') -Check
+    $onlineFlags=@('-CustomConfig=AAOnline','-WadOnline')
+}
+if ($Check) {
+    foreach ($file in @($editor,$project,$zen,(Join-Path $projectDir 'Plugins/AmuletsAndArmorPort/Binaries/Win64/UnrealEditor-AAOriginal.dll'))) {
+        if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing $file." }
+    }
+    Write-Host "Game launcher prerequisites found. Additional flags $onlineFlags"
+    return
+}
 
 function Write-Status($Message) {
     Write-Host "[RunGame] $Message"
@@ -93,10 +108,11 @@ try {
     }
     Write-Status 'Zen cache server is ready.'
     Write-Status "Starting WadTown. Log: $log"
-    $game = Start-Process -FilePath $editor -ArgumentList @(
+    $gameArgs = @(
         "`"$project`"", '-game', '-windowed', '-ResX=1280', '-ResY=800', '-NoZenAutoLaunch=127.0.0.1:8558',
         "`"-ShaderWorkingDir=$shaderDir`"", "`"-abslog=$log`""
-    ) -PassThru
+    ) + $onlineFlags
+    $game = Start-Process -FilePath $editor -ArgumentList $gameArgs -PassThru -WindowStyle Normal
 
     if (-not $game.HasExited) {
         $launchLock.Position = 0
