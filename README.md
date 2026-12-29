@@ -38,6 +38,8 @@ To try both sides on this development PC, run [RunLocalCoop.bat](RunLocalCoop.ba
 3. The host starts an adventure at Town Hall. The party travels together when a player takes an exit. Type `/party` in COM to check who is connected.
 4. The host can save on safe ground with F5. Use Alt+N in Town or Escape in a dungeon to leave. Keep the original guest profile and use the same address and character name when reconnecting.
 
+For two **Epic** players on one PC, [RunOnlineCoopPair.bat](RunOnlineCoopPair.bat) opens Host and Guest windows or adds the missing one. Each player needs a different authorized Epic account. See [two-player setup](docs/EpicOnline.md#two-players-on-one-development-pc).
+
 For profile locations, ownership rules, test coverage and limitations see [cooperative play](docs/CooperativePlay.md).
 
 For the optional **Epic Online Services development build**, follow [Epic setup and live testing](docs/EpicOnline.md) before using [RunOnlineCoop.bat](RunOnlineCoop.bat). The host advertises a four-player game and guests can browse by hero name. This path requires a private Epic product and a separate live test. The standard launchers keep using direct connections.

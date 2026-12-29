@@ -17,6 +17,16 @@ For another development PC, use Product Settings > SDK Download & Credentials. M
 
 Run `RunOnlineCoop.bat -Check` in a terminal to check local prerequisites without launching Unreal. It verifies the template and required fields. Only a real sign-in can verify permissions. [RunOnlineCoop.bat](../RunOnlineCoop.bat) loads the profile with `-CustomConfig=AAOnline -WadOnline` and starts the game. Unreal's [EOS subsystem](https://dev.epicgames.com/documentation/en-us/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine?application_version=5.6) handles Epic Account Services login, Connect, lobbies and the EOS socket driver.
 
+## Two players on one development PC
+
+[RunOnlineCoopPair.bat](../RunOnlineCoopPair.bat) starts two visible game windows. It reuses an open online host or guest, so running it again only replaces a missing window. `RunOnlineCoopPair.bat -GuestOnly` starts just the guest. Use `-Check` to inspect the launch plan without starting any games.
+
+- **UnrealAA Host** opens on the left with the usual online saves and audio. If your usual game is already hosting, it stays in place. Press Alt+H and enter your existing hero name to resume.
+- **UnrealAA Guest** opens on the right, muted, with a separate user directory under `Saved/OnlineCoop/Guest` and a separate EOS cache. Press Alt+J and enter a different hero name. The host still saves the guest character.
+- **Use two different Epic accounts.** The sign-in page may recognize the host's browser session. Check the account before approving the guest request. If necessary, use the guest sign-in link in a private browser window with the second account. Keep the link private.
+- During draft testing Epic requires both accounts to be members of the developer organization with access to this product. A player group alone does not grant sign-in before brand review. See [Epic's access rules](https://dev.epicgames.com/docs/dev-portal/product-management). For a second tester, use a [separate Epic account](https://www.epicgames.com/help/c-ategory_epicaccount/c-epicaccountservices/a22838604) and an [organization invitation](https://dev.epicgames.com/docs/dev-portal/organization-management) limited to the necessary product access.
+- Wait until the host reaches Town. In the guest window refresh with F5, select the host's hero, and join. Use `/party` on both sides to verify the roster. A same-PC test cannot confirm cross-router connectivity or relay use.
+
 ## Find a game
 
 - **Host** with Alt+H. Enter a hero name, pick a class and choose **Host online**. Complete Epic sign-in in the browser. Hosting advertises your hero name and open slots to other players with development access. Anyone who can see the lobby can request to join. Use a test name.
@@ -55,4 +65,10 @@ Eight isolated synthetic preflight cases passed. They cover a missing profile, p
 
 Product provisioning and credentials were checked separately from the offline tests. The local profile passed `RunOnlineCoop.bat -Check`. The hidden Win64 Development game launched with the real EOS profile, loaded WadTown, selected EOS as the default online subsystem and received successful platform and product configuration responses. Local evidence is in `Saved/NetworkReview/EpicDev01/Smoke.log`.
 
-A second isolated game reached Epic's browser sign-in flow. The service was still reporting `authorization_pending` when that 89-second test ended. The process exited cleanly without confirming a player login or creating a lobby. A fresh launch and sign-in are required. Live lobby discovery, private deployment access for a second account, peer-to-peer travel, save ownership and relay use remain open. Keep the local service logs private.
+A second isolated game reached Epic's browser sign-in flow. The service was still reporting `authorization_pending` when that 89-second test ended. The process exited cleanly without confirming a player login or creating a lobby. Later interactive testing confirmed that sign-in and lobby creation work. Keep the local service logs private.
+
+## Pair launcher verification on 2026-12-29
+
+On the Networking branch after `c57379af`, both interactive UE 5.6 Windows processes reached Town with EOS loaded and received a successful SDK product configuration response. The host log recorded an Epic lobby connection and a ready host. The guest used the separate cache. Rechecking with both open detected both running processes. Local evidence is in `Saved/OnlineCoop/Host/Game.log` and `Saved/OnlineCoop/Guest/Game.log`. These logs can change on subsequent launches.
+
+Eight isolated launcher checks covered host and guest settings, online flags, guest-only mode, adding a guest to an existing host, replacing a closed host, duplicate suppression, an existing offline game and unrelated Editor processes. A second authorized account is still needed to verify discovery, joining and character recovery.

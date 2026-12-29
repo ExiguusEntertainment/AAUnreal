@@ -41,7 +41,8 @@ Limit work on each automated playing problem to **15 minutes total**, including 
 - [x] Add the optional [Epic development launcher](docs/EpicOnline.md), account login, listing and joining open four-person games, EOS socket transport and separate account-bound host saves. Keep the normal launchers independent of Epic.
 - [x] Create the Epic product **Amulets and Armor** and its private **AA-Development** deployment in the available Live sandbox. Verify the IDs locally and leave the public Live Deployment unused.
 - [x] Configure the untrusted AA-Win64-Dev client with Epic's Peer2Peer policy. Link it to the draft Basic Profile application and verify EOS platform and product configuration at startup.
-- [ ] Verify sign-in on two authorized accounts and confirm both can access the private deployment.
+- [x] Verify Epic host sign-in and lobby creation. Start separate [online host and guest windows](docs/EpicOnline.md#two-players-on-one-development-pc) on one PC using the usual host saves and an isolated guest profile.
+- [ ] Authorize a second Epic account for the private deployment and verify discovery and joining from the guest window.
 - [ ] Run the [live EOS checks](docs/EpicOnline.md#live-acceptance-check) across two networks. Confirm membership, reconnect after changing address, save ownership, direct connectivity, relay fallback and lobby cleanup. Inspect host consent and invitation options before wider testing. No automatic router or firewall changes.
 - [ ] Measure host and guest frame time, peak network traffic, corrections and map arrival delays in a populated dungeon with two and four players. Recheck under latency and loss before optimizing.
 - [ ] Track fidelity and gameplay issues from both viewpoints, especially effects, sound, sprites, interface updates and transitions. Add focused regressions for confirmed defects.
