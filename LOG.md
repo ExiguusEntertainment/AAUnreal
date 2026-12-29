@@ -2523,3 +2523,9 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-29 - Networking - EpicFour03 and EpicLAN03 both passed with 50 ms guest lag, 2% loss and independent cold restarts. Epic03Full passed 481/481 in 156.28 seconds. Win64 Shipping compilation is in progress. Live online testing still needs an authorized browser connection to create the Epic product.
 
 2026-12-29 - Networking - UnrealAA Win64 Shipping compiled and linked in 381.22 seconds. The online launcher targets the development Editor game. No online installer or production deployment was created. Epic sign-in, discovery and relay checks are still pending.
+
+2026-12-29 - Networking - Created the Amulets and Armor product in the Epic Developer Portal. Verified AA-Development is private and active within the enabled Live sandbox. The public Live Deployment is unchanged. Matched the product, sandbox and deployment IDs in the ignored local profile. Client creation requires Epic's Standard Services agreements.
+
+2026-12-29 - Networking - Epic services opened after the organization agreement steps. Created the AA-P2P-Dev Peer2Peer policy and AA-Win64-Dev client, selected only Basic Profile and verified the application link. Generated private SDK settings locally. The game launcher now accepts the punctuation Epic issued for the secret. All eight synthetic preflight cases passed. EpicDev01 loaded Town with EOS and received successful platform and product configuration responses. No public brand or store submission.
+
+2026-12-29 - Networking - RunOnlineCoop.bat -Check passed with the private profile. EpicDev02 reached the Epic browser authorization page. Authorization remained pending through the bounded host smoke check. The process exited normally, with no authenticated lobby or second account verified. No automated game remains running.

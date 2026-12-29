@@ -23,7 +23,10 @@ $actual=[IO.File]::ReadAllText($path).Replace("`r","").Trim()
 $expected=[IO.File]::ReadAllText($template).Replace("`r","").Trim()
 foreach ($item in @('ProductId:YOUR_PRODUCT_ID','SandboxId:YOUR_SANDBOX_ID','DeploymentId:YOUR_DEPLOYMENT_ID','ClientId:YOUR_CLIENT_ID','ClientSecret:YOUR_CLIENT_SECRET')) {
     $field,$marker=$item.Split(':')
-    $pattern='(,'+$field+'=")[A-Za-z0-9_.-]{12,256}"'
+    # Epic can issue a base64 token. Keep punctuation limited to the
+    # secret field and exclude Unreal's artifact-list delimiters.
+    $alphabet=if ($field -eq 'ClientSecret') { '[A-Za-z0-9_./+-]' } else { '[A-Za-z0-9_.-]' }
+    $pattern='(,'+$field+'=")'+$alphabet+'{12,256}"'
     if ($actual.Contains($marker) -or ![regex]::IsMatch($actual,$pattern)) { throw "Missing or invalid $field. Run SetupOnlineCoop.bat." }
     $actual=[regex]::Replace($actual,$pattern,('$1'+$marker+'"'))
 }
