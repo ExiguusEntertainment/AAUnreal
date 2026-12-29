@@ -2531,3 +2531,5 @@ December 16, 2026 - Implementation checkpoint verified: EditorBuild08 and GameBu
 2026-12-29 - Networking - RunOnlineCoop.bat -Check passed with the private profile. EpicDev02 reached the Epic browser authorization page. Authorization remained pending through the bounded host smoke check. The process exited normally, with no authenticated lobby or second account verified. No automated game remains running.
 
 2026-12-29 - Networking - Added RunOnlineCoopPair.bat. Both visible interactive windows reached Town with successful Epic SDK configuration. The host authenticated and opened a lobby. Eight launcher checks passed, including resuming a missing side without duplicating an existing window. The guest requires a separate authorized Epic account. No organization invitation has been sent.
+
+2026-12-29 - Networking - During the paired review, both game windows signed in with matching Epic account identifiers. The guest completed six successful lobby searches. The own-lobby filter excludes the host in this case. A second authorized Epic account is still required to test joining.
